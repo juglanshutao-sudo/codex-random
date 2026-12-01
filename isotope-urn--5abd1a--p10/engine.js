@@ -63,6 +63,29 @@ const Urn = (() => {
     const total=weights.reduce((a,b)=>a+b,0);
     return weights.map(w=>w/total);
   }
+
+  function entropy(probs) {
+    return -probs.reduce((sum,p)=>sum+(p ? p*Math.log2(p) : 0),0);
+  }
+  // Joint weights share the same prior and evidence denominator. The two branches
+  // partition every possible next grain, even after an earlier split was assayed.
+  function forecast(round,observations) {
+    if(observations.length>=12)return [];
+    const recipes=cases[round].mixes;
+    const weights=recipes.map(recipe=>likelihood(recipe,observations));
+    const total=weights.reduce((a,b)=>a+b,0);
+    const priorEntropy=entropy(weights.map(w=>w/total));
+    return filters.map((_,i)=>{
+      const hits=recipes.map(recipe=>likelihood(recipe,[...observations,maskFor(i,true)]));
+      const misses=weights.map((w,j)=>Math.max(0,w-hits[j]));
+      let remainingEntropy=0;
+      for(const branch of [hits,misses]){
+        const mass=branch.reduce((a,b)=>a+b,0);
+        if(mass>0)remainingEntropy+=(mass/total)*entropy(branch.map(w=>w/mass));
+      }
+      return {hit:hits.reduce((a,b)=>a+b,0)/total,gain:Math.max(0,priorEntropy-remainingEntropy)};
+    });
+  }
   const closed = s=>s.results.length>s.round;
   function apply(s, event) {
     if (!event || typeof event!=="object" || !Number.isInteger(event.arg)) throw Error("Invalid replay action.");
@@ -100,6 +123,6 @@ const Urn = (() => {
     return state;
   }
   function record(s) { return {version:1,seed:s.seed,events:s.events.map(e=>({...e}))}; }
-  return {types,filters,cases,start,sealed,likelihood,masks,belief,closed,apply,read,record};
+  return {types,filters,cases,start,sealed,likelihood,masks,belief,forecast,closed,apply,read,record};
 })();
 if (typeof module!=="undefined" && module.exports) module.exports=Urn;

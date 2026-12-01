@@ -4,3 +4,6 @@
 @media(max-width:385px){.mix{font-size:9px}.identity{letter-spacing:.07em}.tools button{font-size:12px}.station,.profiles,.log{min-width:0}.profile-name{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .13s,border-color .13s}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.nav-arrow{width:10px;height:10px;vertical-align:baseline;stroke:currentColor;fill:none;stroke-width:1.5}.legend{display:flex;align-items:center;gap:14px;font:12px/1.4 Arial,sans-serif;margin:0 0 10px}.legend i{font-style:normal;font-size:15px}.mix{font-size:13px;gap:10px}.intro h1{letter-spacing:-.06em}
+@media(max-width:760px){.display img{transform:translateX(8%)}.mix{gap:6px}}
+#forecast{font-size:13px;margin-top:12px}#forecast summary{width:fit-content;cursor:pointer;color:#314d77;padding:3px 0}#forecast summary:focus-visible{outline:3px solid #d97f22;outline-offset:2px}#forecast table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}#forecast td,#forecast th{border-bottom:1px solid var(--line);padding:5px;text-align:right}#forecast th:first-child{text-align:left}

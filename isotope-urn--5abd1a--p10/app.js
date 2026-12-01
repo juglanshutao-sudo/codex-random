@@ -19,17 +19,20 @@ function odds(p){return p===0 ? "0%" : p===1 ? "100%" : p<.005 ? "<1%" : p>.995 
 function render(){
   const s=state(), c=Urn.cases[s.round], done=Urn.closed(s), probs=Urn.belief(s.round,Urn.masks(s.scans));
   const frozen=done||!!view;
+  const shownLens=view ? (s.scans.at(-1)?.filter ?? 0) : filter;
   $("position").textContent=pad(s.round+1)+" / 03";
   $("site").textContent=c.code+"–"+pad(s.round+1)+"   /   "+c.place.toUpperCase();
   $("caseName").textContent=c.name;
   $("vial").style.filter=["none","hue-rotate(335deg)","hue-rotate(163deg)"][s.round];
   $("deck").innerHTML="UNSEEN <b>"+pad(12-s.scans.length)+" / 12</b>";
   $("assays").innerHTML="CAMPAIGN ASSAYS <b>"+s.credits+" / 3</b>";
-  $("filters").innerHTML=Urn.filters.map((f,i)=>'<button class="filter" data-filter="'+i+'" aria-pressed="'+(filter===i)+'" '+(frozen?'disabled':'')+'><i aria-hidden="true" class="orb '+(i?'pearl':'')+'"></i>'+f.name+'</button>').join("");
+  $("filters").innerHTML=Urn.filters.map((f,i)=>'<button class="filter" data-filter="'+i+'" aria-pressed="'+(shownLens===i)+'" '+(frozen?'disabled':'')+'><i aria-hidden="true" class="orb '+(i?'pearl':'')+'"></i>'+f.name+'</button>').join("");
   $("scan").disabled=frozen||s.scans.length===12;
   $("scan").innerHTML=(done ? "Specimen filed" : s.scans.length===12 ? "All grains scanned" : "Scan next grain")+' <span aria-hidden="true">→</span>';
   $("readout").textContent=s.scans.length ? "#"+pad(s.scans.length)+" · "+formatReading(s.scans.at(-1)) : "Awaiting first scan";
-  $("profiles").innerHTML=c.profiles.map((p,i)=>'<button class="profile" data-profile="'+i+'" aria-pressed="'+((done?s.results[s.round].choice:selected)===i)+'" '+(frozen?'disabled':'')+'><span class="profile-id">'+String.fromCharCode(65+i)+'</span><span class="profile-name">'+p+'</span><span class="mix">'+c.mixes[i].map((n,j)=>'<span title="'+Urn.types[j]+'"><i aria-hidden="true" class="type t'+j+'">'+sym[j]+'</i> <span class="sr">'+Urn.types[j]+' </span>'+n+'</span>').join("")+'</span><b class="odds">'+odds(probs[i])+'</b><i class="meter" aria-hidden="true"><i style="width:'+100*probs[i]+'%"></i></i></button>').join("");
+  $("forecast").hidden=done||s.scans.length===12;
+  if(!$("forecast").hidden&&$("forecast").open)showForecast();
+  $("profiles").innerHTML=c.profiles.map((p,i)=>'<button class="profile" aria-label="'+p+', '+c.mixes[i].map((n,j)=>n+' '+Urn.types[j]).join(', ')+', model odds '+odds(probs[i])+'" data-profile="'+i+'" aria-pressed="'+((done?s.results[s.round].choice:(view?null:selected))===i)+'" '+(frozen?'disabled':'')+'><span class="profile-id">'+String.fromCharCode(65+i)+'</span><span class="profile-name">'+p+'</span><span class="mix">'+c.mixes[i].map((n,j)=>'<span title="'+Urn.types[j]+'"><i aria-hidden="true" class="type t'+j+'">'+sym[j]+'</i> <span class="sr">'+Urn.types[j]+' </span>'+n+'</span>').join("")+'</span><b class="odds">'+odds(probs[i])+'</b><i class="meter" aria-hidden="true"><i style="width:'+100*probs[i]+'%"></i></i></button>').join("");
   $("file").disabled=frozen||selected===null||!s.scans.length;
   $("logCount").textContent=pad(s.scans.length)+" / 12";
   $("log").innerHTML=s.scans.length ? s.scans.map((obs,i)=>'<div class="entry"><span class="num">'+pad(i+1)+'</span><div><strong>'+formatReading(obs)+'</strong><small>'+Urn.filters[obs.filter].name+(obs.assay!==null ? " · verified by assay" : obs.hit ? " · single match" : " · split reading")+'</small></div>'+(!obs.hit&&obs.assay===null ? '<button data-assay="'+i+'" '+(frozen||!s.credits?'disabled':'')+' aria-label="Assay reading '+(i+1)+'">Assay (1)</button>' : '<span class="chip">RESOLVED</span>')+'</div>').reverse().join("") : '<p class="empty"><i aria-hidden="true">≋</i> Your first scan will appear here.</p>';
@@ -38,9 +41,14 @@ function render(){
   $("seedfoot").textContent=saveNote || "SEED / "+s.seed;
   if($("advance"))$("advance").onclick=()=>{if(s.round===2){summary();return;}selected=null;filter=0;action("advance",0);};
   const bar=$("replaybar");bar.hidden=!view;
-  if(view) {bar.innerHTML='<b>Record playback · '+cursor+' / '+view.events.length+'</b>'+button("back","Back","")+button("step","Step","")+button("exit","Return to game","");$("back").disabled=!cursor;$("step").disabled=cursor===view.events.length;$("back").onclick=()=>{cursor--;render();};$("step").onclick=()=>{cursor++;render();};$("exit").onclick=()=>{view=null;selected=null;render();};}
+  if(view) {bar.innerHTML='<b>Record playback · '+cursor+' / '+view.events.length+'</b>'+button("back","Back","")+button("step","Step","")+button("exit","Return to game","");$("back").disabled=!cursor;$("step").disabled=cursor===view.events.length;$("back").onclick=()=>{cursor--;render();};$("step").onclick=()=>{cursor++;render();};$("exit").onclick=()=>{view=null;render();};}
 }
-function playback(record){Urn.read(record);view=record;cursor=0;selected=null;filter=0;closeModal();render();scrollTo(0,0);}
+function showForecast(){
+  const s=state(), predictions=Urn.forecast(s.round,Urn.masks(s.scans));
+  $("forecastbody").innerHTML='<p class="note">Match chance is the probability of detecting the named mineral. Higher expected gain means a lens is more likely to distinguish the recipes on average.</p><table><thead><tr><th>Lens</th><th>Match chance</th><th>Expected gain</th></tr></thead><tbody>'+predictions.map((f,i)=>'<tr><th>'+Urn.filters[i].name+'</th><td>'+odds(f.hit)+'</td><td>'+f.gain.toFixed(3)+' bits</td></tr>').join("")+'</tbody></table>';
+}
+$("forecast").ontoggle=()=>{if($("forecast").open)showForecast();};
+function playback(record){Urn.read(record);view=record;cursor=0;closeModal();render();scrollTo(0,0);}
 function summary(){
  const s=live, correct=s.results.filter(r=>r.right).length;
  show(correct>=2?"Campaign cleared":"Campaign concluded",'<p><b>'+correct+' of 3 identified · '+s.results.reduce((a,r)=>a+r.points,0)+' points</b></p><ol>'+s.results.map((r,i)=>'<li>'+Urn.cases[i].name+' — '+Urn.cases[i].profiles[r.truth]+', '+r.points+' points</li>').join("")+'</ol>'+button("watch","Replay this campaign","primary")+button("openmenu","Campaign options"));

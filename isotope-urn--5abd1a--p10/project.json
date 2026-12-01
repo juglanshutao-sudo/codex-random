@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch": "20261201-5abd1a",
+  "slot": "P10",
+  "project_id": "20261201-5abd1a-P10",
+  "title": "Isotope Urn · 密封样本柜",
+  "owner": "/root/p10",
+  "category": "B 完整游戏",
+  "status": "已完成与独立复核",
+  "version": "V3",
+  "project_path": "isotope-urn--5abd1a--p10",
+  "purpose": "以三种有限混合配方和三次共享鉴定体验不完全信息决策",
+  "main_user_action": "选择滤镜，回溯鉴定，比较配方后封存判断",
+  "core_mechanism": "不放回双滤镜抽样、精确后验与信息增益、共享预算战役",
+  "inputs_outputs": "种子和操作生成三关终局、记分和可逆 JSON 重放",
+  "keywords": [
+    "deduction",
+    "finite urn",
+    "Bayesian inference",
+    "game",
+    "offline",
+    "replay"
+  ],
+  "runtime": "Static HTML, CSS and vanilla JavaScript; local HTTP",
+  "entry": "index.html",
+  "readme": "README.md",
+  "demo": "demo/campaign.json",
+  "screenshot": "evidence/final/desktop-play.png",
+  "mobile_screenshot": "evidence/final/mobile-play.png",
+  "v1_commit": "da8b2cec94749fe00790f133f41980ab25386dd4",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/final-tests.txt",
+    "evidence/final-campaign.txt",
+    "evidence/final-layout.txt",
+    "evidence/policy.jsonl",
+    "evidence/final.sha256",
+    "evidence/offline.txt"
+  ],
+  "independent_review": "../_lab/batches/20261201-5abd1a/reviews/p10-product.md"
+}

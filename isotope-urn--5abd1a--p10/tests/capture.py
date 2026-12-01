@@ -2,7 +2,7 @@
 from pathlib import Path
 from localweb import local_site
 import argparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument("stage",nargs="?",default="final")
@@ -24,6 +24,10 @@ with local_site(root) as url, sync_playwright() as pw:
         page.locator("[data-profile='1']").click()
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=out/(name+"-play.png"),full_page=True)
+        if args.stage == "final":
+            page.locator("#forecast summary").click()
+            expect(page.locator("#forecastbody tbody tr")).to_have_count(2)
+            page.screenshot(path=out/(name+"-forecast.png"),full_page=True)
         assert not errors,errors
         assert page.locator(".entry").count()==3
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
