@@ -10,11 +10,23 @@
   "user_action": "输入带时间戳的读数、历史与可选容量，导出估计和可行界",
   "core_mechanism": "历史单小时相位权重、容量截断后的整数分摊和固定总量的逐时锐界",
   "technology": "Python 3.10+ standard library CLI",
-  "keywords": ["累计读数", "守恒", "缺测", "时序分解", "可辨识性"],
+  "keywords": [
+    "累计读数",
+    "守恒",
+    "缺测",
+    "时序分解",
+    "可辨识性"
+  ],
   "demo": "evidence/example.csv",
   "run": "python ledger.py data/anchors.csv --training data/training.csv --max-per-hour 90",
-  "version": "1.0",
-  "status": "v1_ready_for_review",
+  "version": "V3",
+  "status": "pending independent retest",
   "exploratory": true,
-  "evidence": ["evidence/01-research.md", "evidence/v0.json", "evidence/example.csv", "evidence/synthetic.json"]
+  "evidence": [
+    "evidence/01-research.md",
+    "evidence/v0.json",
+    "evidence/example.csv",
+    "evidence/synthetic.json"
+  ],
+  "review": "docs/review-sources.md"
 }
