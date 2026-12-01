@@ -5,6 +5,8 @@
     folder:'M2 6h7l2 2h9v11H2z M2 6V4h7l2 2',
     save:'M4 3h13l3 3v14H4z M8 3v6h8V3 M8 20v-7h8v7',
     down:'M12 3v11m-5-5 5 5 5-5 M4 15v5h16v-5',
+    zoom:'M15 15l6 6 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M7 10h6m-3-3v6',
+    pencil:'M4 16 15 5l4 4L8 20l-5 1z M13 7l4 4',
     dice:'M4 3h15q2 0 2 2v15H3V5q0-2 1-2z M8 7h.1m8 0h.1m-4 5h.1m-4 5h.1m8 0h.1',
     deposit:'m2 7 10-4 10 4-10 4z M2 12l10 4 10-4 M2 17l10 4 10-4',
     erosion:'M2 9c5-6 7 7 12 2s6-4 8-3 M2 16c6-4 7 5 12 1s6-3 8-3',
@@ -35,7 +37,7 @@
     $('frame').max=n;$('frame').value=step;$('frame').disabled=!n;$('play').disabled=!n;
     $('playlabel').textContent=timer?'Pause':step===n||step===0?'Replay':'Play';
     $('playicon').textContent=timer?'Ⅱ':'▷';
-    $('events').innerHTML=recipe.events.map((e,i)=>'<li><button class="event '+(i>=step?'future':i===step-1?'current':'')+'" data-id="'+e.id+'" aria-label="Edit event '+(i+1)+', '+label(e)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+swatch(e)+'<span class="event-name">'+label(e)+'</span><span class="arrow" aria-hidden="true">›</span></button></li>').join('')||'<li class="empty">Basement exposed. Add the first event below.</li>';
+    $('events').innerHTML=recipe.events.map((e,i)=>'<li><button class="event '+(i>=step?'future':i===step-1?'current':'')+'" data-id="'+e.id+'" aria-label="Edit event '+(i+1)+', '+label(e)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+swatch(e)+'<span class="event-name">'+label(e)+'</span><span class="ico edit-hint" aria-hidden="true">'+icon("pencil")+'</span></button></li>').join('')||'<li class="empty">Basement exposed. Add the first event below.</li>';
     document.querySelectorAll('[data-add]').forEach(b=>b.disabled=n>=Strata.MAX_EVENTS);
   }
   function showCommittedSeed(){
@@ -88,6 +90,20 @@
   }
   $('save').onclick=()=>{download(JSON.stringify(recipe,null,2)+'\n','application/json','strata-'+recipe.seed+'.json');message('Recipe downloaded with all '+recipe.events.length+' events.');};
   $('export').onclick=()=>{download(svg,'image/svg+xml','strata-'+recipe.seed+'-event-'+step+'.svg');message('Exported the displayed plate at event '+step+'.');};
+  let viewerUrl='';
+  function zoom(factor){
+    const width=factor?960*factor:$('viewscroll').clientWidth;
+    $('magnified').style.width=width+'px';
+    $('zoomvalue').textContent=Math.round(100*width/960)+'%';
+  }
+  $('inspect').onclick=()=>{
+    stop();render();persist();
+    viewerUrl=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+    $('magnified').src=viewerUrl;$('viewer').showModal();zoom(1);$('viewscroll').focus();
+  };
+  $('fit').onclick=()=>zoom(0);$('actual').onclick=()=>zoom(1);$('double').onclick=()=>zoom(2);
+  $('viewclose').onclick=()=>$('viewer').close();
+  $('viewer').onclose=()=>{URL.revokeObjectURL(viewerUrl);$('magnified').removeAttribute('src');$('inspect').focus();};
   $('open').onclick=()=>$('file').click();
   $('file').onchange=async()=>{
     const file=$('file').files[0];if(!file)return;

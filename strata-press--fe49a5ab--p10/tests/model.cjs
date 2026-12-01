@@ -28,3 +28,21 @@ test('seed, empty history, bounds and foreign data',()=>{
 test('import rejects array-valued material even when its string conversion names a rock',()=>{
   const r=S.defaults();r.events[0].material=['shale'];assert.throws(()=>S.validate(r),/material/);
 });
+test('archived format reproduces all eight V1 preview hashes in sequence',()=>{
+  const legacy=S.validate({...S.defaults(),format:'strata-press/1'});
+  const digest=require('node:crypto').createHash('sha256');
+  for(let step=0;step<=7;step++)digest.update(S.print(legacy,step));
+  assert.equal(digest.digest('hex'),'7fbdd440a62210c094bad0460a3e6ca418b8fabcf0cc8434fea98d9e3e0afac1');
+});
+test('a younger bed drapes smoothly away from the actual fault plane',()=>{
+  function curvature(format){
+    const r=S.defaults();r.format=format;r.events=r.events.slice(0,5);
+    const surface=S.model(r).surface;
+    const reference=S.model({...r,events:r.events.filter(e=>e.type!=='fault')}).surface;
+    const offset=surface.map((v,i)=>v-reference[i]);
+    return Math.max(...Array.from({length:31},(_,j)=>j+97).filter(i=>i!==111&&i!==112)
+      .map(i=>Math.abs(offset[i-1]-2*offset[i]+offset[i+1])));
+  }
+  assert.ok(curvature('strata-press/1')>14);
+  assert.ok(curvature('strata-press/2')<.5);
+});

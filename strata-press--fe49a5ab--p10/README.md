@@ -12,9 +12,9 @@ From this directory run the following command, then open http://localhost:8000 i
 python -m http.server 8000
 ```
 
-Select a row in **Event history** to change its material, position or intensity, move it earlier or later, or remove it. Select **Deposit**, **Erode** or **Fault** to append a new event. The history reads from oldest to youngest. The starting plate contains seven events. The landscape seed controls the basement shape, textures and the individual deposition and erosion profiles.
+Select a row in **Event history** to change its material, position or intensity, move it earlier or later, or remove it. Select **Deposit**, **Erode** or **Fault** to append a new event. The history reads from oldest to youngest. The starting plate contains seven events. **Reroll seed** keeps the event list. The landscape seed controls the basement shape, textures and the individual deposition and erosion profiles.
 
-**Replay** advances through one event at a time. Drag **Geological time** to inspect a stage. **Export SVG** downloads that exact stage. **Save recipe** always downloads the entire history. **Open recipe** restores a JSON file; malformed files leave the current work intact. The browser also retains your last recipe and replay position when local storage is available. A recipe holds up to 24 events and a seed from 0 to 999999.
+**Replay** advances through one event at a time. Drag **Geological time** to inspect a stage. **Inspect** opens the current plate at native size. Choose 200% and pan to read small print details, or **Fit plate** to see the composition. **Export SVG** downloads that exact stage. **Save recipe** always downloads the entire history. **Open recipe** restores a JSON file; malformed files leave the current work intact. The browser also retains your last recipe and replay position when local storage is available. A recipe holds up to 24 events and a seed from 0 to 999999. First-edition files retain their original drape geometry when loaded. New compositions use a smoother 25-column depositional kernel.
 
 ## Inside the print
 
@@ -29,4 +29,4 @@ node --test --test-isolation=none tests/model.cjs
 python tests/browser.py
 ```
 
-The browser test performs desktop and touch operations, reloads saved work, reopens a downloaded recipe and raster-compares the downloaded SVG with the live preview. The screenshots and run records are in [evidence](evidence/). [Design and studied sources](docs/design.md) · [Iteration record](docs/iterations.md) · [Mobile screenshot](evidence/mobile.png)
+The browser test performs desktop and touch operations, reloads saved work, reopens downloaded recipes, inspects at 200% and raster-compares the exported SVG with the live preview at two display sizes. The model tests also check archival reconstruction and the fault drape. The screenshots and run records are in [evidence](evidence/). [Design and studied sources](docs/design.md) · [Iteration record](docs/iterations.md) · [Mobile screenshot](evidence/mobile.png)

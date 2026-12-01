@@ -13,7 +13,7 @@ const Strata = (() => {
   const field=(fn)=>Array.from({length:COLS},(_,i)=>fn(i*DX/WIDTH));
   const wave=(x)=>Math.sin(2*Math.PI*x);
   const fmt=n=>(Math.round(n*10)/10).toString();
-  const defaults=()=>({format:'strata-press/1',seed:417,events:[
+  const defaults=()=>({format:'strata-press/2',seed:417,events:[
     {id:1,type:'deposit',amount:69,material:'shale'},
     {id:2,type:'deposit',amount:56,material:'sand'},
     {id:3,type:'deposit',amount:50,material:'iron'},
@@ -24,7 +24,7 @@ const Strata = (() => {
   ]});
   const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
   function validate(raw) {
-    if(!raw || raw.format!=='strata-press/1'||!integer(raw.seed,0,999999)||!Array.isArray(raw.events)||raw.events.length>MAX_EVENTS)
+    if(!raw || !['strata-press/1','strata-press/2'].includes(raw.format)||!integer(raw.seed,0,999999)||!Array.isArray(raw.events)||raw.events.length>MAX_EVENTS)
       throw Error('Expected a Strata Press recipe with a seed from 0 to 999999 and up to 24 events.');
     const ids=new Set();
     const events=raw.events.map((e,index)=>{
@@ -57,9 +57,21 @@ const Strata = (() => {
       if(event.type==='deposit') {
         const top=field(x=>{
           const i=Math.round(x*(COLS-1));
-          const localMean=(surface[Math.max(0,i-12)]+surface[Math.max(0,i-6)]+surface[Math.min(COLS-1,i+6)]+surface[Math.min(COLS-1,i+12)])/4;
+          // Preserve the original four-point sampler when rebuilding an archived edition.
+          const legacy=recipe.format==='strata-press/1';
+          let localMean;
+          if(legacy) {
+            localMean=(surface[Math.max(0,i-12)]+surface[Math.max(0,i-6)]+surface[Math.min(COLS-1,i+6)]+surface[Math.min(COLS-1,i+12)])/4;
+          } else {
+            let sum=0;
+            for(let j=-12;j<=12;j++) {
+              const column=Math.max(0,Math.min(COLS-1,i+j));
+              sum+=(13-Math.abs(j))*surface[column];
+            }
+            localMean=sum/169;
+          }
           const thickness=event.amount*(1+.42*wave(x*(1.05+f*.55)+p)+.15*wave(x*3.1+q)+.035*wave(x*9+p));
-          return surface[i]+Math.max(1,thickness+.76*(localMean-surface[i]));
+          return surface[i]+Math.max(1,thickness+(legacy ? 0.76 : 0.94)*(localMean-surface[i]));
         });
         beds.push({id:event.id,material:event.material,bottom:surface.slice(),birth:top.slice(),top:top.slice()});
         surface=top;

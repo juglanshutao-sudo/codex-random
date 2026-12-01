@@ -7,12 +7,32 @@
   "category": "A",
   "owner": "/root/p10",
   "purpose": "通过地层事件的先后关系创作可导出的地质剖面版画",
-  "operations": ["选择或更换种子", "编辑、重排、重放沉积侵蚀与断层", "保存配方，导出当前阶段的 SVG"],
+  "operations": [
+    "选择或更换种子",
+    "编辑、重排、重放沉积侵蚀与断层",
+    "保存配方，导出当前阶段的 SVG"
+  ],
   "mechanism": "保留原始层理并按事件时序沉积、局部下切或移动地块，用裁切后的矢量图案表示剩余岩层",
   "form": "离线原生 JavaScript / SVG 浏览器生成艺术工具",
-  "keywords": ["generative art", "stratigraphy", "vector print", "seed", "event replay"],
+  "keywords": [
+    "generative art",
+    "stratigraphy",
+    "vector print",
+    "seed",
+    "event replay"
+  ],
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "index.html",
-  "evidence": ["evidence/v0.txt","evidence/browser-v1.txt","evidence/model-v1.txt","evidence/desktop.png","evidence/mobile.png"]
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/browser-v1.txt",
+    "evidence/browser-v2.txt",
+    "evidence/drape-v3.txt",
+    "evidence/browser-v3.txt",
+    "evidence/model-v3.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/mobile-detail.png"
+  ]
 }

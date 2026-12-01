@@ -6,22 +6,26 @@
 <nav aria-label="Files"><button id="open"><span class="ico" data-icon="folder"></span>Open recipe</button><input type="file" id="file" accept="application/json,.json" hidden><button id="save"><span class="ico" data-icon="save"></span>Save recipe</button><button id="export" class="primary"><span class="ico" data-icon="down"></span>Export SVG</button></nav></header>
 <main>
 <section class="intro"><div><p class="eyebrow">Geological print studio</p><h1>Basin <em>section</em></h1><p class="lead">Compose a cross-section, one geological event at a time.</p></div>
-<form id="seedform" class="seedbox"><label for="seed">Landscape seed</label><div><b aria-hidden="true">#</b><input id="seed" type="number" min="0" max="999999" step="1" required><button type="button" id="shuffle" title="Randomize landscape seed" aria-label="Randomize landscape seed"><span class="ico" data-icon="dice"></span></button><button class="apply" id="apply" type="submit" hidden>Apply</button></div></form></section>
+<form id="seedform" class="seedbox"><label for="seed">Landscape seed</label><div><b aria-hidden="true">#</b><input id="seed" type="number" min="0" max="999999" step="1" required><button type="button" id="shuffle" title="Randomize landscape seed" aria-label="Randomize landscape seed"><span class="ico" data-icon="dice"></span><span>Reroll seed</span></button><button class="apply" id="apply" type="submit" hidden>Apply</button></div></form></section>
 <div class="work">
 <section class="workspace" aria-label="Print preview and playback">
 <div class="board"><div id="print"></div></div>
-<div class="transport"><button id="play" class="play"><span aria-hidden="true" id="playicon">▷</span><span id="playlabel">Replay</span></button><div class="scrub"><div><label for="frame">Geological time</label><output id="counter" for="frame"></output></div><input type="range" id="frame" min="0" step="1" value="0"></div></div>
+<div class="transport"><button id="play" class="play"><span aria-hidden="true" id="playicon">▷</span><span id="playlabel">Replay</span></button><div class="scrub"><div><label for="frame">Geological time</label><output id="counter" for="frame"></output></div><input type="range" id="frame" min="0" step="1" value="0"></div><button id="inspect"><span class="ico" data-icon="zoom"></span>Inspect</button></div>
 </section>
 <aside class="history"><div class="history-head"><h2>Event history</h2><span id="total"></span></div>
 <p class="guide">Oldest first. Select an event to edit.</p><ol id="events" aria-label="Geological events"></ol>
 <fieldset class="add"><legend>Add an event</legend><div><button data-add="deposit"><span class="ico" data-icon="deposit"></span>Deposit</button><button data-add="erosion"><span class="ico" data-icon="erosion"></span>Erode</button><button data-add="fault"><span class="ico" data-icon="fault"></span>Fault</button></div></fieldset>
 </aside></div><p id="status" class="status" role="status"></p>
 </main>
-<dialog id="edit"><form method="dialog" id="editform"><div class="dialog-head"><p class="eyebrow" id="editnum"></p><button type="button" class="square" id="close" aria-label="Close editor">×</button></div><h2 id="edittitle">Edit event</h2>
+<dialog id="edit" aria-labelledby="edittitle"><form method="dialog" id="editform"><div class="dialog-head"><p class="eyebrow" id="editnum"></p><button type="button" class="square" id="close" aria-label="Close editor">×</button></div><h2 id="edittitle">Edit event</h2>
 <label id="matrow" for="material">Bed material<select id="material"></select></label>
 <label for="amount"><span id="amountlabel"></span><div class="range-end"><input id="amount" type="range" min="1" max="100"><output id="amountval"></output></div></label>
 <label id="posrow" for="position">Position along section<div class="range-end"><input id="position" type="range" min="5" max="95"><output id="posval"></output></div></label>
 <label id="dirrow" for="direction">Right block<select id="direction"><option value="1">Drop down</option><option value="-1">Lift up</option></select></label>
 <div class="move"><button type="button" id="earlier">↑ Earlier</button><button type="button" id="later">↓ Later</button></div>
 <div class="dialog-foot"><button id="remove" class="remove" type="button">Remove event</button><button class="primary" value="done">Done</button></div></form></dialog>
+<dialog id="viewer" aria-labelledby="viewtitle"><div class="dialog-head"><h2 id="viewtitle">Print detail</h2><button class="square" id="viewclose" aria-label="Close print detail">×</button></div>
+<div class="zoom-controls"><button id="fit">Fit plate</button><button id="actual">100%</button><button id="double">200%</button><output id="zoomvalue" aria-live="polite"></output></div>
+<div id="viewscroll" role="region" aria-label="Scrollable print detail" tabindex="0"><img id="magnified" alt="Enlarged current geological print"></div>
+</dialog>
 </body></html>

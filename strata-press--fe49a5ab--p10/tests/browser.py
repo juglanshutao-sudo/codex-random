@@ -92,6 +92,16 @@ def run():
         p=mobile.new_page();p.goto(url);p.evaluate("document.fonts.ready")
         p.screenshot(path=str(EVIDENCE/"mobile.png"),full_page=True)
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        p.locator("#inspect").tap()
+        p.wait_for_function("document.querySelector('#magnified').naturalWidth===960")
+        p.locator("#double").tap()
+        assert p.locator("#magnified").evaluate("e=>e.getBoundingClientRect().width")==1920
+        p.locator("#viewscroll").evaluate("e=>{e.scrollLeft=330;e.scrollTop=190}")
+        p.screenshot(path=str(EVIDENCE/"mobile-detail.png"))
+        assert p.locator("#viewscroll").evaluate("e=>e.scrollLeft")>300
+        p.locator("#fit").tap()
+        assert p.locator("#magnified").evaluate("e=>e.width")<390
+        p.locator("#viewclose").tap()
         p.get_by_role("button",name="Edit event 1, Blue shale").tap()
         assert p.locator("#earlier").is_disabled()
         p.get_by_role("button",name="Remove event").tap()
@@ -99,6 +109,28 @@ def run():
         p.locator('[data-add="erosion"]').tap()
         p.locator("#position").fill("90");p.get_by_role("button",name="Done").tap()
         assert p.locator("#total").inner_text()=="7 events"
+        with p.expect_download() as dl:
+            p.locator("#save").tap()
+        mobile_recipe=Path(temp)/"mobile.json";dl.value.save_as(mobile_recipe)
+        p.locator("#shuffle").tap()
+        p.locator("#file").set_input_files(str(mobile_recipe))
+        p.wait_for_function("Number(document.querySelector('#seed').value)===417")
+        p.reload();assert p.locator(".event-name").last.inner_text()=="Channel erosion"
+        with p.expect_download() as dl:
+            p.locator("#export").tap()
+        mobile_svg=Path(temp)/"mobile.svg";dl.value.save_as(mobile_svg)
+        assert mobile_svg.read_text()==p.evaluate("Strata.print(JSON.parse(localStorage.getItem('strata-press-session-v1')).recipe)")
+        # Compare browser-rendered output at a genuine small-screen image size.
+        p.add_style_tag(content="#print{position:fixed!important;left:0;top:0;width:360px!important;z-index:99;box-shadow:none!important}")
+        p.wait_for_timeout(550)  # Let the native touch acknowledgement from Export fade.
+        mobile_live=Path(temp)/"mobile-live.png";p.locator("#print > svg").screenshot(path=str(mobile_live))
+        standalone=mobile.new_page();standalone.set_content("<meta name='viewport' content='width=device-width,initial-scale=1'><style>*{margin:0}body{background:#faf8f2}#sheet{position:fixed;left:0;top:0;width:360px;z-index:99}#sheet>svg{display:block;width:100%;height:auto}</style><div id=sheet>"+mobile_svg.read_text()+"</div>")
+        mobile_export=Path(temp)/"mobile-export.png";standalone.locator("#sheet>svg").screenshot(path=str(mobile_export))
+        # Height is 188.25 CSS pixels. The screenshot's last device row falls beyond the artwork.
+        box=(0,0,360,188)
+        mobile_diff=ImageChops.difference(Image.open(mobile_live).convert("RGB").crop(box),Image.open(mobile_export).convert("RGB").crop(box))
+        assert mobile_diff.getbbox() is None,mobile_diff.getbbox()
+        log.append("Mobile exported print source exact and pixel difference zero at 360px; full recipe saved, reopened and reloaded. Print detail at 200% pans and refits. Legacy recipe eight-stage SHA-256 is tested by model suite.")
         log.append("Touch Chromium 390×844, reduced motion: full-page screenshot, no horizontal overflow, first-event boundary, delete, add erosion and edit position. Zero desktop runtime errors: "+str(errors))
         assert not errors
         browser.close()
