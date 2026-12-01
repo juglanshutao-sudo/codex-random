@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "name": "TurnWitness",
+  "category": "F",
+  "slot": "P02",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P02",
+  "owner": "/root/p02",
+  "project_path": "turn-witness--55f5--p02",
+  "version": "V1",
+  "status": "awaiting-independent-review",
+  "summary": "判断三个 binary64 平面点的精确转向，复现浮点抵消与溢出。",
+  "main_user_action": "输入六个十进制或十六进制坐标，核对符号和计算路径。",
+  "mechanism": "带范围防护的误差过滤器、整数网格回退和独立有理数鞋带公式",
+  "entry": "turnwitness.py",
+  "run": "python3 turnwitness.py 0 0 134217728 134217729 134217729 134217730",
+  "evidence": ["evidence/protocol.md", "evidence/v0.json", "evidence/v1-primary.json", "evidence/example.json", "STAGES.md"],
+  "facts": {"primary_cases": 3584, "filtered_mismatches": 0, "always_exact_mismatches": 0, "ordinary_fast_accepts": 512, "ordinary_n": 512},
+  "keywords": ["orient2d", "binary64", "exact predicate", "numerical geometry"]
+}

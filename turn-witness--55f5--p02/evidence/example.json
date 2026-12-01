@@ -1,0 +1,22 @@
+{
+  "binary64_hex": [
+    "0x0.0p+0",
+    "0x0.0p+0",
+    "0x1.0000000000000p+27",
+    "0x1.0000002000000p+27",
+    "0x1.0000002000000p+27",
+    "0x1.0000004000000p+27"
+  ],
+  "plain": {
+    "sign": 0,
+    "path": "float"
+  },
+  "exact": {
+    "sign": -1,
+    "path": "integer"
+  },
+  "filtered": {
+    "sign": -1,
+    "path": "exact-cancellation"
+  }
+}
