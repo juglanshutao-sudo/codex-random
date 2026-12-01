@@ -10,6 +10,7 @@
 python turnbook.py examples/york-stoke.osm 270186
 python turnbook.py examples/three-arms.osm 1 --format csv > turns.csv 2> diagnostics.txt
 python turnbook.py examples/pender-granville.osm 278079897 --format json > review.json
+python turnbook.py examples/pender-granville.osm 278079897 --relation 7784241
 python -B -m unittest -v
 ```
 
@@ -34,11 +35,18 @@ python -B -m unittest -v
 | 20 | 无已知限制 | 无已知限制 | 无已知限制 |
 | 30 | 无已知限制 | 无已知限制 | 禁止 101 |
 
+## 追查单条关系
+
+`--relation ID` 显示原始关系标签和成员的相邻节点。每条 from/to 路段分别列出物理相邻节点与能沿指定方向通行的节点。若私有通行权或单向规则排除了该路段，两个集合可以不同。过滤后的表只保留这条关系明确支持或排除的行，同时保留那些行上相反的证据。JSON 的 incoming/outgoing 和 applied_relations 描述整个路口，rows、relation_detail 和 diagnostics 对应选中关系；CSV 模式会把解释、诊断写入标准错误。
+
+温哥华的关系 7784241 免除公交类车辆。对本工具设定的普通私人小客车，该关系禁止沿 West Pender Street 原边折返。关系 6930540 的起点道路可驶入，其目标 Granville Street 标为私人通行，报告保留该出口真实邻点和排除原因。[折返证据](evidence/v3-relation-7784241.txt) · [私人出口证据](evidence/v3-private-exit.txt)
+
 ## 判定范围
 
 - 对普通机动车，采用代码中列出的常见机动车道路类型及固定 oneway。显式反向、机动车专属单向、环岛和 motorway 的隐含单向都参与建边。通行许可按 motorcar、motor_vehicle、vehicle、access 的次序读取；私有道路和带所识别条件访问的道路单列。
+- `except=motorcar`、`motor_vehicle` 或 `vehicle` 会免除本画像。仅列出 psv、bus、taxi、bicycle、foot、hgv、motorcycle、tram 中一个或多个时，规则继续适用于私人小客车。空白值与未知类别保留诊断。此工具不计算条件的起止时间，出现车型或时间限制的复合关系仍交人工复核。
 - 普通的 no/only 左、右、直行、掉头共八个值可求值。角色必须是单一 from/to 道路与唯一 via 节点，两条路都明确终止于此。若进出使用同一条路，报告显式区分原边返回；不同道路间的急弯也可按 relation 所标记的方向求值。
-- 车型专用、except、条件限制、多 via、via-way、no_entry/no_exit、内部或重复端点均留作人工复查。一个缺少 via 的关系若接触本路口道路，可作为候选诊断出现。未知 oneway、缺少相邻节点、无法按照单向驶入或驶出的关系会留下 ID。
+- 车型专用、未识别的 except、条件限制、多 via、via-way、no_entry/no_exit、内部或重复端点均留作人工复查。一个缺少 via 的关系若接触本路口道路，可作为候选诊断出现。未知 oneway、缺少相邻节点、无法按照单向驶入或驶出的关系会留下 ID。
 - 结果描述局部切片内所选规则的证据。车道适用规则、途经资格、辖区默认规则、节点障碍、标牌真实状态和几何角度尚未求值。`unopposed` 不能作为导航或合法通行结论。全文件在内存中解析，范围限于街区级 XML 快照。
 
 ## 样本、需求与阶段记录
@@ -46,4 +54,6 @@ python -B -m unittest -v
 - V0 核查真实关系是否能连接到实际路口端点。英国样本两个关系共四个角色全部吻合。[探针](evidence/v0_probe.py) · [输出](evidence/v0.txt)
 - V1 已建立从 XML 到方向边、关系冲突矩阵、连续可读表、CSV 与 JSON 的流程。英国样本 16 对转移，2 对有禁转证据。温哥华样本中两条私有道路被排除，九条附公交例外关系保留诊断；余下四对边均无已求值的限制。对照该结果可看到删减范围对结论的影响。[温哥华报告](evidence/pender-granville.json) · [12 项边界与 CLI 测试](evidence/v1-tests.txt)
 - OSM Inspector 的断链排查、JOSM 的角色/方向诊断、osmium 的引用检查是三项对照。实现复现了所选子集在单个路口的核查与回溯，没有提供全区域概览、图形化编辑或大文件流式检查。2026 年 9 月温哥华编辑者描述过同一入口多个 only 难以解读的情形，已纳入矛盾测试。项目定位与需求、资料链接见[立项记录](registration.md)。
-- P05 负责人完成 V1；独立评审及后续改进按批次安排。样本下载和脱敏投影使用 OSM API、curl 与 Python ElementTree。真实数据 © OpenStreetMap contributors，使用 ODbL 1.0。[来源、许可及快照校验](examples/SOURCES.md)
+- V2 修复自行车专用的单向时段标签导致机动车入口消失的问题。原先三岔口只剩 4 行，修复后恢复 9 行，两条关系均保留。机动车专属和一般单向条件的对照仍各为 4 行。[修正前](evidence/v1-scope-before.txt) · [修正后](evidence/v2-scope-after.txt) · [独立评审](docs/review.md)
+- V3 增加关系级别的逐方向检查以及私人小客车例外核算。在同一温哥华快照上，现在能定位两条适用的禁止掉头关系 7003929、7784241；其余两行维持 unopposed。涉及私有道路的另九条限制留有方向诊断。17 项测试均已通过。[当前完整报告](evidence/pender-granville-v3.json) · [测试](evidence/v3-tests.txt) · [修改与限制](docs/revisions.md)
+- 样本下载和脱敏投影使用 OSM API、curl 与 Python ElementTree。真实数据 © OpenStreetMap contributors，使用 ODbL 1.0。[来源、许可及快照校验](examples/SOURCES.md)

@@ -13,6 +13,10 @@ ROAD = set("motorway trunk primary secondary tertiary motorway_link trunk_link p
 TURNS = {prefix + suffix for prefix in ("no_", "only_")
          for suffix in ("left_turn", "right_turn", "straight_on", "u_turn")}
 ACCESS = ("motorcar", "motor_vehicle", "vehicle", "access")
+ONEWAY = ("oneway:motorcar", "oneway:motor_vehicle", "oneway:vehicle", "oneway")
+# Recognized whole-way selectors for the ordinary private motorcar profile.
+DIRECTIONAL_ACCESS = {f"{key}:{suffix}" for key in ACCESS for suffix in ("forward", "backward")}
+CONDITIONAL_ACCESS = {f"{key}:conditional" for key in (*ACCESS, *ONEWAY, *DIRECTIONAL_ACCESS)}
 
 
 @dataclass(frozen=True, order=True)
@@ -67,7 +71,7 @@ def load(source):
 
 def direction(tags):
     implied = "yes" if (tags.get("junction") == "roundabout" or tags.get("highway") == "motorway") else "no"
-    for key in ("oneway:motorcar", "oneway:motor_vehicle", "oneway:vehicle", "oneway"):
+    for key in ONEWAY:
         if key in tags:
             value = tags[key]
             break
@@ -92,10 +96,7 @@ def build_arms(node, nodes, ways, note):
         if access not in {"yes", "permissive", "designated"}:
             note("way", wid, "access_omitted", f"general motorcar access={access}")
             continue
-        scope = [key for key in tags if
-                 (key.endswith(":conditional") and key.split(":")[0] in {*ACCESS, "oneway"})
-                 or (key.endswith((":forward", ":backward")) and key.split(":")[0] in ACCESS
-                     and ":lanes" not in key)]
+        scope = tags.keys() & (CONDITIONAL_ACCESS | DIRECTIONAL_ACCESS)
         if scope:
             note("way", wid, "qualified_access", ", ".join(sorted(scope)))
             continue
@@ -116,6 +117,25 @@ def build_arms(node, nodes, ways, note):
             if travel in ("both", "reverse"):
                 reverse.add(arm)
     return sorted(incoming), sorted(outgoing), nearby
+
+
+# Disjoint from an ordinary private passenger car during a private trip.
+# Unlisted classes require review. A car in taxi service uses another profile.
+OTHER_MODES = {"psv", "bus", "taxi", "bicycle", "foot", "hgv", "motorcycle", "tram"}
+
+
+def qualification(tags):
+    qualifiers = {k: v for k, v in tags.items() if k.startswith("restriction:") or
+                  k in ("day_on", "day_off", "hour_on", "hour_off")}
+    if tags["type"] != "restriction" or qualifiers:
+        return "qualified_restriction", str({"type": tags["type"], **qualifiers})
+    if "except" in tags:
+        modes = {m.strip() for m in tags["except"].split(";")}
+        if modes & {"motorcar", "motor_vehicle", "vehicle"}:
+            return "motorcar_exempt", f"except={tags['except']}"
+        if not modes <= OTHER_MODES:
+            return "unresolved_exception", f"except={tags['except']}"
+    return None
 
 
 def resolve(rel, node, nearby, ways, incoming, outgoing, note):
@@ -150,10 +170,9 @@ def resolve(rel, node, nearby, ways, incoming, outgoing, note):
         if len(refs) < 2 or refs.count(node) != 1 or node not in (refs[0], refs[-1]):
             return skip("ambiguous_endpoint", f"{role} way {wid}, node {node}")
     tags = rel.tags
-    qualifiers = sorted(k for k in tags if k.startswith("restriction:") or
-                        k in ("except", "day_on", "day_off", "hour_on", "hour_off"))
-    if tags["type"] != "restriction" or qualifiers:
-        return skip("qualified_restriction", str({k: tags[k] for k in ["type", *qualifiers]}))
+    qualifier = qualification(tags)
+    if qualifier:
+        return skip(*qualifier)
     rule = tags.get("restriction", "")
     if rule not in TURNS:
         return skip("unsupported_value", repr(rule))
@@ -164,7 +183,36 @@ def resolve(rel, node, nearby, ways, incoming, outgoing, note):
     return origins[0], exits[0], rule
 
 
-def inspect(source, node):
+def relation_detail(rel, node, report, ways):
+    """Explain the named geometry even when topology or a qualifier omits it."""
+    rid = rel.id
+    reasons = [item for item in report["diagnostics"]
+               if item["object"] == "relation" and item["id"] == rid]
+    if rid not in report["applied_relations"] and not reasons:
+        raise ValueError(f"relation {rid} is outside this junction audit")
+    legs = []
+    for role, kind, ref in rel.members:
+        if role not in ("from", "to") or kind != "way":
+            continue
+        way = ways.get(ref)
+        stream = report["incoming" if role == "from" else "outgoing"]
+        eligible = sorted({a["neighbor"] for a in stream if a["way"] == ref})
+        neighbors = set()
+        if way:
+            for a, b in zip(way.refs, way.refs[1:]):
+                if a != b and node in (a, b):
+                    neighbors.add(a if b == node else b)
+        notes = [item for item in report["diagnostics"]
+                 if item["object"] == "way" and item["id"] == ref]
+        legs.append({"role": role, "way": ref, "name": way.tags.get("name", "") if way else "",
+                     "adjacent_nodes": sorted(neighbors), "eligible_neighbors": eligible,
+                     "way_diagnostics": notes})
+    return {"id": rid, "tags": dict(sorted(rel.tags.items())), "members": rel.members,
+            "profile": "ordinary private motorcar", "legs": legs,
+            "outcome": reasons[0]["code"] if reasons else "evaluated"}
+
+
+def inspect(source, node, relation_id=None):
     nodes, ways, relations = load(source)
     if node not in nodes:
         raise ValueError(f"node {node} is absent from this extract")
@@ -203,10 +251,24 @@ def inspect(source, node):
                          "to_way": dest.way, "to_node": dest.neighbor,
                          "reverse_same_edge": origin == dest, "status": status,
                          "requires": requires, "excludes": excludes})
-    return {"node": node, "incoming": [asdict(a) for a in incoming],
+    report = {"node": node, "incoming": [asdict(a) for a in incoming],
             "outgoing": [asdict(a) for a in outgoing], "applied_relations": applied,
             "way_names": {wid: ways[wid].tags.get("name", "") for wid in sorted(nearby)},
             "rows": rows, "diagnostics": issues}
+
+    if relation_id is not None:
+        rel = relations.get(relation_id)
+        if rel is None:
+            raise ValueError(f"relation {relation_id} is absent from this extract")
+        detail = relation_detail(rel, node, report, ways)
+        report["relation_detail"] = detail
+        report["rows"] = [row for row in rows if relation_id in row["requires"] or relation_id in row["excludes"]]
+        related_ways = {leg["way"] for leg in detail["legs"]}
+        report["diagnostics"] = [d for d in issues if
+                                 (d["object"] == "way" and d["id"] in related_ways) or
+                                 (d["object"] == "relation" and d["id"] == relation_id)]
+    return report
+
 
 
 FIELDS = ["via", "from_way", "from_node", "to_way", "to_node", "reverse_same_edge",
@@ -218,6 +280,14 @@ def diagnostic(item):
 
 
 def emit(report, fmt, stream, errors):
+    detail = report.get("relation_detail")
+    if detail and fmt != "json":
+        target = errors if fmt == "csv" else stream
+        print(f"Relation {detail['id']} | {detail['outcome']} | {detail['profile']}", file=target)
+        print("  " + "  ".join(f"{k}={v}" for k, v in detail["tags"].items()), file=target)
+        for leg in detail["legs"]:
+            print(f"  {leg['role']} w{leg['way']} {leg['name']}: adjacent={leg['adjacent_nodes']} "
+                  f"eligible={leg['eligible_neighbors']}", file=target)
     if fmt == "json":
         json.dump(report, stream, ensure_ascii=False, indent=2)
         print(file=stream)
@@ -244,9 +314,10 @@ def main(argv=None):
     parser.add_argument("map", type=Path, help="OSM XML snapshot")
     parser.add_argument("node", type=int, help="junction node ID")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text")
+    parser.add_argument("--relation", type=int, help="explain one relation, keeping all evidence on its affected rows")
     args = parser.parse_args(argv)
     try:
-        report = inspect(args.map, args.node)
+        report = inspect(args.map, args.node, args.relation)
         emit(report, args.format, sys.stdout, sys.stderr)
     except (OSError, ValueError, ET.ParseError, KeyError) as err:
         parser.exit(2, f"turnbook: {err}\n")

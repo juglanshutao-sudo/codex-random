@@ -50,6 +50,20 @@ class Audit(unittest.TestCase):
         row = self.read()["rows"][1]
         self.assertEqual((row["status"], row["requires"], row["excludes"]), ("conflict", [100], [105]))
 
+    def test_motorcar_conditional_namespace(self):
+        base = self.read()
+        t = ET.SubElement(self.xml.find("way[@id='10']"), "tag", v="yes @ (Mo-Fr 07:00-09:00)")
+        for namespace in ("oneway:bicycle", "oneway:bus", "bicycle"):
+            with self.subTest(namespace=namespace):
+                t.set("k", namespace + ":conditional")
+                self.assertEqual(base, self.read())
+        for namespace in ("oneway", "oneway:motorcar", "oneway:vehicle", "motor_vehicle:forward", "access"):
+            with self.subTest(namespace=namespace):
+                t.set("k", namespace + ":conditional")
+                report = self.read()
+                self.assertEqual(len(report["rows"]), 4)
+                self.assertIn("qualified_access", [d["code"] for d in report["diagnostics"]])
+
     def test_reverse_oneway(self):
         ET.SubElement(self.xml.find("way[@id='10']"), "tag", k="oneway", v="-1")
         report = self.read()
@@ -99,7 +113,8 @@ class Audit(unittest.TestCase):
         self.assertEqual([r["excludes"] for r in uk["rows"] if r["excludes"]], [[113421], [417986]])
         self.assertEqual(len(uk["rows"]), 16)
         ca = turnbook.inspect(ROOT / "examples/pender-granville.osm", 278079897)
-        self.assertEqual(sum(d["code"] == "qualified_restriction" for d in ca["diagnostics"]), 9)
+        self.assertEqual(ca["applied_relations"], [7003929, 7784241])
+        self.assertEqual(sum(r["status"] == "prohibited" for r in ca["rows"]), 2)
         self.assertEqual(len(ca["rows"]), 4)
 
     def cli(self, *args):
@@ -112,6 +127,56 @@ class Audit(unittest.TestCase):
         self.assertIn("relation/102", table.stderr)
         self.assertEqual(json.loads(self.cli(THREE, 1, "--format", "json").stdout)["applied_relations"], [100, 101])
         self.assertIn("3 incoming", self.cli(THREE, 1).stdout)
+
+    def test_exceptions_on_an_ordinary_car(self):
+        rel = self.xml.find("relation[@id='100']")
+        exception = ET.SubElement(rel, "tag", k="except")
+        for value, expect in [("bicycle; psv", "evaluated"), ("motorcar", "motorcar_exempt"),
+                              ("bus;vehicle", "motorcar_exempt"), ("custom_mode", "unresolved_exception"),
+                              ("", "unresolved_exception"), ("psv;unknown", "unresolved_exception")]:
+            with self.subTest(value=value):
+                exception.set("v", value)
+                audit = turnbook.inspect(io.BytesIO(ET.tostring(self.xml)), 1, 100)
+                self.assertEqual(audit["relation_detail"]["outcome"], expect)
+                self.assertEqual(len(audit["rows"]), 3 if expect == "evaluated" else 0)
+                self.assertEqual(audit["relation_detail"]["tags"]["except"], value)
+        exception.set("v", "bicycle")
+        ET.SubElement(rel, "tag", k="restriction:conditional", v="no_right_turn @ (Mo-Fr)")
+        audit = turnbook.inspect(io.BytesIO(ET.tostring(self.xml)), 1, 100)
+        self.assertEqual(audit["relation_detail"]["outcome"], "qualified_restriction")
+        self.assertEqual(audit["rows"], [])
+
+    def test_trace_shows_opposing_evidence(self):
+        self.rule(105, 10, 20, "no_left_turn")
+        audit = turnbook.inspect(io.BytesIO(ET.tostring(self.xml)), 1, 105)
+        self.assertEqual(len(audit["rows"]), 1)
+        self.assertEqual(audit["rows"][0]["requires"], [100])
+        self.assertEqual(audit["rows"][0]["excludes"], [105])
+        self.assertEqual(audit["rows"][0]["status"], "conflict")
+
+    def test_private_exit_and_missing_member_trace(self):
+        ca = ROOT / "examples/pender-granville.osm"
+        detail = turnbook.inspect(ca, 278079897, 6930540)["relation_detail"]
+        self.assertEqual(detail["outcome"], "unavailable_direction")
+        legs = {leg["role"]: leg for leg in detail["legs"]}
+        self.assertEqual(legs["from"]["eligible_neighbors"], [8455831624])
+        self.assertEqual(legs["to"]["eligible_neighbors"], [])
+        self.assertEqual(legs["to"]["adjacent_nodes"], [8455831626])
+        self.assertEqual(legs["to"]["way_diagnostics"][0]["code"], "access_omitted")
+        broken = turnbook.inspect(THREE, 1, 102)
+        self.assertEqual(broken["relation_detail"]["outcome"], "missing_ways")
+        self.assertEqual(broken["rows"], [])
+
+    def test_trace_cli_export(self):
+        csv_cmd = self.cli(THREE, 1, "--relation", 100, "--format", "csv")
+        rows = list(csv.DictReader(io.StringIO(csv_cmd.stdout)))
+        self.assertEqual(csv_cmd.returncode, 0)
+        self.assertEqual([r["status"] for r in rows], ["prohibited", "required", "prohibited"])
+        self.assertIn("eligible=[2]", csv_cmd.stderr)
+        report = json.loads(self.cli(THREE, 1, "--relation", 102, "--format", "json").stdout)
+        self.assertEqual(report["relation_detail"]["outcome"], "missing_ways")
+        self.assertEqual(self.cli(THREE, 1, "--relation", 999).returncode, 2)
+        self.assertEqual(self.cli(THREE, 2, "--relation", 100).returncode, 2)
 
     def test_cli_missing_junction(self):
         cmd = self.cli(THREE, 999)
