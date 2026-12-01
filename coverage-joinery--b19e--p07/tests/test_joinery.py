@@ -97,6 +97,53 @@ class Command(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(blobs[0], (self.home / "out/merged.info").read_bytes())
 
+    def test_singleton_alias_with_numeric_prefix_roundtrip(self):
+        for i, span in enumerate(("5", "5,18")):
+            label = f"modern{i}"
+            (self.home / label).write_text(info(f"FNL:7,{span}\nFNA:7,2,12,worker"))
+            merged = label + "-merged"
+            again = label + "-reopened"
+            for src, dest in [(label, merged), (merged + "/merged.info", again)]:
+                r = self.cli("merge", src, "--out", dest)
+                self.assertEqual(r.returncode, 0, r.stderr)
+            a = json.loads((self.home / again / "audit.json").read_text())["sources"][0]["functions"][0]
+            self.assertEqual((a["start"], a["end"]), (5, 18 if i else None))
+            self.assertEqual([(p["name"], p["count"]) for p in a["aliases"]], [("12,worker", 2)])
+            self.assertEqual((self.home / again / "merged.info").read_bytes(),
+                             (self.home / merged / "merged.info").read_bytes())
+
+    def test_audit_errors_are_atomic(self):
+        (self.home / "one").write_text(info("DA:8,1\nBRDA:8,0,0,1\nFN:8,f\nFNDA:1,f"))
+        self.assertEqual(self.cli("merge", "one", "--out", "ok").returncode, 0)
+        path = self.home / "ok/audit.json"
+        original = path.read_text()
+        for case in ("empty", "bad-root", "record", "input", "at", "count", "negative-id", "definition"):
+            with self.subTest(case=case):
+                audit = json.loads(original)
+                obs = audit["sources"][0]["branches"][0]["observations"][0]
+                if case == "empty":
+                    audit = {}
+                elif case == "bad-root":
+                    audit = []
+                elif case == "record":
+                    obs["record"] = "missing"
+                elif case == "input":
+                    audit["records"]["1.1"]["input"] = 9
+                elif case == "negative-id":
+                    audit["records"]["1.1"]["input"] = 0
+                elif case == "definition":
+                    audit["sources"][0]["functions"][0]["definitions"][0]["record"] = "lost"
+                elif case == "at":
+                    obs["at"] = "seven"
+                else:
+                    obs["count"] = 2
+                path.write_text(json.dumps(audit))
+                r = self.cli("explain", "ok", "a.c", "8")
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertEqual(r.stdout, "")
+                self.assertIn("audit", r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+
     def test_collision_is_transactional(self):
         (self.home / "a.info").write_text(info("DA:9,2,X", "/a/src/file.c"))
         (self.home / "b.info").write_text(info("DA:9,1,Y", "/b/src/file.c"))
@@ -106,6 +153,23 @@ class Command(unittest.TestCase):
         report = json.loads((self.home / "out/audit.json").read_text())
         self.assertEqual(report["issues"][0]["code"], "checksum-conflict")
         self.assertEqual(report["sources"][0]["source"], "./src/file.c")
+
+    def test_impact_groups_aliases_and_records_by_input(self):
+        paired = "FNL:0,5\nFNA:0,0,alias\nFNA:0,1,fn"
+        (self.home / "x").write_text(info("DA:5,1\nBRDA:5,0,0,-\n" + paired) +
+                                     info("DA:5,2\nBRDA:5,0,0,0\n" + paired))
+        (self.home / "y").write_text(info("DA:5,0\nBRDA:5,0,0,1\nFNL:9,5\nFNA:9,1,alias\nFNA:9,0,fn"))
+        self.assertEqual(self.cli("merge", "x", "y", "--out", "ok").returncode, 0)
+        result = self.cli("impact", "ok", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["covered"], {"lines": 1, "branches": 1, "functions": 1})
+        x, y = report["shards"]
+        self.assertEqual(x["hit"], {"lines": 1, "branches": 0, "functions": 1})
+        self.assertEqual(y["hit"], {"lines": 0, "branches": 1, "functions": 1})
+        self.assertEqual(x["unique"]["lines"], [{"source": "a.c", "line": 5}])
+        self.assertEqual(y["unique"]["branches"], [{"source": "a.c", "line": 5, "block": "0", "branch": "0"}])
+        self.assertFalse(any(s["unique"]["functions"] for s in [x, y]))
 
     def test_samefile_twice(self):
         (self.home / "a").write_text(info("DA:1,2"))

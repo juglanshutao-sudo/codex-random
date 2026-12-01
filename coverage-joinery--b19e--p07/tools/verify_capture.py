@@ -54,7 +54,7 @@ def main():
     args = ap.parse_args()
     combined = extract_gcov(args.capture / "combined.gcov")
     tables = [Counter(), Counter(), Counter()]
-    for name in ["negative", "range"]:
+    for name in [p.name.removesuffix(".raw.info") for p in sorted(args.capture.glob("*.raw.info"))]:
         gcc = extract_gcov(args.capture / f"{name}.gcov")
         raw = extract_info(args.capture / f"{name}.raw.info")
         check(name + " exporter line count", gcc[0], raw[0])

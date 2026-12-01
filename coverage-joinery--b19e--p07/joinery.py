@@ -271,7 +271,11 @@ def trace(sources):
         yield "SF:" + s["source"]
         if s["version"] is not None:
             yield "VER:" + s["version"]
-        modern = any(len(f["aliases"]) > 1 for f in s["functions"])
+        # A singleton name beginning with digits and a comma resembles a legacy
+        # end-line field. Keep the modern encoding when a legacy FN is ambiguous.
+        modern = any(len(f["aliases"]) > 1 or
+                     (f["end"] is None and re.match(r"[0-9]+,", f["aliases"][0]["name"]))
+                     for f in s["functions"])
         for index, f in enumerate(s["functions"]):
             span = str(f["start"]) + ("" if f["end"] is None else f",{f['end']}")
             if modern:
@@ -352,10 +356,112 @@ def merge(files, out, maps):
     return 0
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError("invalid audit.json: " + message)
+
+
+def natural(value, minimum=0):
+    return type(value) is int and value >= minimum
+
+
+def read_audit(bundle):
+    """Validate the relationships used for attribution before displaying any results."""
+    path = bundle / "audit.json"
+    try:
+        a = json.loads(path.read_text(encoding="utf-8"))
+        require(isinstance(a, dict) and type(a.get("format")) is int and a["format"] == 1,
+                "unsupported or missing format")
+        if a["status"] == "rejected":
+            raise ValueError("merge rejected; inspect issues in audit.json")
+        require(a["status"] == "merged" and a["issues"] == [], "inconsistent merge status")
+        inputs, records = a["inputs"], a["records"]
+        require(isinstance(inputs, list) and inputs, "missing input table")
+        for i, entry in enumerate(inputs, 1):
+            require(natural(entry["id"], 1) and entry["id"] == i and isinstance(entry["path"], str),
+                    f"malformed input {i}")
+        require(isinstance(records, dict) and records, "missing source records")
+        for key, r in records.items():
+            require(natural(r["input"], 1) and r["input"] <= len(inputs), f"{key}: missing input")
+            require(natural(r["at"], 1) and isinstance(r["test"], str) and isinstance(r["source"], str),
+                    f"{key}: malformed record")
+
+        sources = a["sources"]
+        require(isinstance(sources, list) and sources, "missing sources")
+        seen_sources = set()
+        seen_records = set()
+        for s in sources:
+            name = s["source"]
+            require(isinstance(name, str) and name not in seen_sources, "invalid or duplicate source")
+            seen_sources.add(name)
+            require(isinstance(s["records"], list), "invalid source record list")
+            members = set(s["records"])
+            require(members and len(members) == len(s["records"]) and members.isdisjoint(seen_records),
+                    f"{name}: empty or repeated source records")
+            for key in members:
+                require(key in records and records[key]["source"] == name, f"{name}: invalid record {key!r}")
+            seen_records.update(members)
+            validate_points(s, members)
+            require(counts(s) == s["summary"], f"{name}: summary contradicts coverage points")
+        require(seen_records == set(records), "records absent from source list")
+        return a
+    except (KeyError, TypeError, IndexError, json.JSONDecodeError, UnicodeError, RecursionError) as exc:
+        raise ValueError(f"invalid audit.json: {exc}") from exc
+
+
+def validate_points(s, members):
+    def observations(p, allow_unknown=False):
+        obs = p["observations"]
+        require(isinstance(obs, list) and obs, "empty or malformed point observations")
+        seen = set()
+        for item in obs:
+            key = item["record"]
+            require(key in members and key not in seen, f"invalid point record {key!r}")
+            seen.add(key)
+            require(natural(item["at"], 1), "invalid tracefile position")
+            n = item["count"]
+            require(natural(n) or (allow_unknown and n is None), "invalid observation count")
+        n = p["count"]
+        require((natural(n) or (allow_unknown and n is None)) and n == total(obs),
+                "point count contradicts observations")
+
+    for key in ("lines", "branches", "functions"):
+        require(isinstance(s[key], list), f"malformed {key} collection")
+    line_ids = set()
+    edge_ids = set()
+    names = set()
+    for p in s["lines"]:
+        require(natural(p["line"], 1) and p["line"] not in line_ids, "invalid or duplicate source line")
+        line_ids.add(p["line"])
+        observations(p)
+    for p in s["branches"]:
+        require(natural(p["line"], 1) and isinstance(p["block"], str)
+                and isinstance(p["branch"], str), "invalid branch identity")
+        key = p["line"], p["block"], p["branch"]
+        require(key not in edge_ids, "duplicate branch")
+        edge_ids.add(key)
+        observations(p, allow_unknown=True)
+    for f in s["functions"]:
+        require(natural(f["start"], 1) and isinstance(f["aliases"], list) and f["aliases"],
+                "invalid function group")
+        require(isinstance(f["definitions"], list) and f["definitions"], "missing function definition")
+        defined = set()
+        for definition in f["definitions"]:
+            key = definition["record"]
+            require(key in members and key not in defined and natural(definition["at"], 1),
+                    "invalid function definition record")
+            defined.add(key)
+        for alias in f["aliases"]:
+            name = alias["name"]
+            require(isinstance(name, str) and name and name not in names, "invalid or repeated function alias")
+            names.add(name)
+            observations(alias)
+            require({o["record"] for o in alias["observations"]} == defined,
+                    "function aliases refer to different definition records")
+
+
 def explain(bundle, source, line):
-    audit = json.loads((bundle / "audit.json").read_text(encoding="utf-8"))
-    if audit["status"] != "merged":
-        raise ValueError("merge rejected; inspect issues in audit.json")
+    audit = read_audit(bundle)
     s = next((s for s in audit["sources"] if s["source"] == source), None)
     if s is None:
         raise ValueError(f"source absent: {source}")
@@ -365,14 +471,60 @@ def explain(bundle, source, line):
     points.extend(("function " + a["name"], a) for f in s["functions"] if f["start"] == line for a in f["aliases"])
     if not points:
         raise ValueError("no coverage points reported at this line")
-    print(f"{source}  line {line}")
+    rows = [f"{source}  line {line}"]
     for label, p in points:
         display = lambda n: "– (not evaluated/reported)" if n is None else str(n)
-        print(f"  {label} = {display(p['count'])}")
+        rows.append(f"  {label} = {display(p['count'])}")
         for o in p["observations"]:
             r = audit["records"][o["record"]]
             path = audit["inputs"][r["input"] - 1]["path"]
-            print(f"    {display(o['count'])}  {path}:{o['at']}  TN={r['test']}")
+            rows.append(f"    {display(o['count'])}  {path}:{o['at']}  TN={r['test']}")
+    print("\n".join(rows))
+    return 0
+
+
+def shard_impact(audit):
+    """Compute points that would lose their only positive hit if an input were omitted."""
+    groups = ("lines", "branches", "functions")
+    covered = dict.fromkeys(groups, 0)
+    shards = [dict(input=i["id"], path=i["path"], hit=dict.fromkeys(groups, 0),
+                   unique={k: [] for k in groups}) for i in audit["inputs"]]
+
+    def attribute(group, identity, observations):
+        witnesses = {audit["records"][o["record"]]["input"] for o in observations if o["count"]}
+        if witnesses:
+            covered[group] += 1
+        for index in witnesses:
+            shards[index - 1]["hit"][group] += 1
+        if len(witnesses) == 1:
+            index, = witnesses
+            shards[index - 1]["unique"][group].append(identity)
+
+    for s in audit["sources"]:
+        for p in s["lines"]:
+            attribute("lines", dict(source=s["source"], line=p["line"]), p["observations"])
+        for p in s["branches"]:
+            identity = dict(source=s["source"], line=p["line"], block=p["block"], branch=p["branch"])
+            attribute("branches", identity, p["observations"])
+        for f in s["functions"]:
+            identity = dict(source=s["source"], start=f["start"], aliases=[a["name"] for a in f["aliases"]])
+            observations = (o for a in f["aliases"] for o in a["observations"])
+            attribute("functions", identity, observations)
+    return dict(covered=covered, shards=shards)
+
+
+def impact(bundle, as_json):
+    report = shard_impact(read_audit(bundle))
+    if as_json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+    rows = ["input\tlines lost/hit\tbranches lost/hit\tfunctions lost/hit\tpath"]
+    for shard in report["shards"]:
+        cells = [str(shard["input"])]
+        for group in ("lines", "branches", "functions"):
+            cells.append(f"{len(shard['unique'][group])}/{shard['hit'][group]}")
+        rows.append("\t".join([*cells, shard["path"]]))
+    print("\n".join(rows))
     return 0
 
 
@@ -388,9 +540,16 @@ def main():
     e.add_argument("bundle", type=Path)
     e.add_argument("source")
     e.add_argument("line", type=int)
+    i = commands.add_parser("impact", help="show which coverage hits depend on a single input")
+    i.add_argument("bundle", type=Path)
+    i.add_argument("--json", action="store_true", help="include every uniquely hit source point")
     args = parser.parse_args()
     try:
-        return merge(args.files, args.out, args.map) if args.cmd == "merge" else explain(args.bundle, args.source, args.line)
+        if args.cmd == "merge":
+            return merge(args.files, args.out, args.map)
+        if args.cmd == "impact":
+            return impact(args.bundle, args.json)
+        return explain(args.bundle, args.source, args.line)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"joinery: {exc}\n")
 

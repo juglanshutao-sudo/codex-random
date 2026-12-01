@@ -13,7 +13,12 @@ RUNS = {"negative": ["-2"], "range": ["7", "12"]}
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("destination", type=Path, help="a new directory")
-    dest = ap.parse_args().destination.resolve()
+    ap.add_argument("--with-repeat", action="store_true", help="add a third, partially redundant shard")
+    args = ap.parse_args()
+    dest = args.destination.resolve()
+    runs = dict(RUNS)
+    if args.with_repeat:
+        runs["repeat"] = ["7"]
     dest.mkdir()
     log = []
 
@@ -22,12 +27,12 @@ def main():
         log.append(f"$ {' '.join(map(str, argv))}\n{result.stdout}{result.stderr}")
 
     with tempfile.TemporaryDirectory(prefix="joinery-capture-") as tmp:
-        for shard in [*RUNS, "combined"]:
+        for shard in [*runs, "combined"]:
             build = Path(tmp) / shard
             build.mkdir()
             shutil.copy(ROOT / "examples/grade.c", build)
             run(["gcc", "-O0", "--coverage", "grade.c", "-o", "grade"], build)
-            for args in RUNS.values() if shard == "combined" else [RUNS[shard]]:
+            for args in runs.values() if shard == "combined" else [runs[shard]]:
                 run(["./grade", *args], build)
             run(["gcov", "-bc", "grade.c"], build)
             shutil.copy(build / "grade.c.gcov", dest / f"{shard}.gcov")
