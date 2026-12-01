@@ -1,10 +1,13 @@
 """Read PDF number trees and append a verified catalog revision."""
+from hashlib import sha256
+from io import BytesIO
 import os
 from pathlib import Path
 import tempfile
+import struct
 
-from pypdf import PdfReader, PdfWriter
-from pypdf.generic import (ArrayObject, DictionaryObject, NameObject, NumberObject,
+from pypdf import PdfReader
+from pypdf.generic import (ArrayObject, ByteStringObject, DecodedStreamObject, DictionaryObject, NameObject, NumberObject,
                            TextStringObject, NullObject)
 from labels import FolioError, LabelMap, Section, STYLES
 
@@ -129,6 +132,77 @@ def signed(reader):
         pending.extend((kid, kind) for kid in obj(field.get("/Kids", [])))
     return False
 
+def append_catalog(stream, reader, mapping, output):
+    """Replace the catalog only. A new xref stream is used for complex histories."""
+    stream.seek(reader._startxref)
+    previous_is_stream = stream.read(4) != b"xref"
+    stream.seek(0, os.SEEK_END)
+    # A fresh plain table can safely carry an empty free list. For all other
+    # inputs use a self-indexed stream; unmentioned entries inherit the prior
+    # free chain and compressed-object references unchanged.
+    use_stream = (previous_is_stream or "/Prev" in reader.trailer or
+                  stream.tell() >= 10**10 - 1 or "/XRefStm" in reader.trailer or
+                  any(in_free_list for num, in_free_list in reader.xref_free_entry.get(65535, {}).items()
+                      if num != 0))
+    catalog = DictionaryObject(reader.root_object)
+    if use_stream and reader.pdf_header < "%PDF-1.5" and catalog.get("/Version", "/1.0") < "/1.5":
+        catalog[NameObject("/Version")] = NameObject("/1.5")
+    ref = reader.trailer.raw_get("/Root")
+    catalog[NameObject("/PageLabels")] = export_tree(mapping)
+    body = BytesIO()
+    body.write(f"{ref.idnum} {ref.generation} obj\n".encode("ascii"))
+    catalog.write_to_stream(body)
+    body.write(b"\nendobj\n")
+    revision = body.getvalue()
+    digest = sha256()
+    stream.seek(0)
+    with output.open("wb") as dest:
+        while chunk := stream.read(1 << 20):
+            digest.update(chunk)
+            dest.write(chunk)
+        dest.write(b"\n")  # The previous EOF marker might not have a final newline.
+        catalog_offset = dest.tell()
+        dest.write(revision)
+        xref_offset = dest.tell()
+        # The previous startxref may itself address a PDF 1.5 xref stream.
+        trailer = DictionaryObject({NameObject("/Root"): ref,
+                                    NameObject("/Size"): reader.trailer.raw_get("/Size"),
+                                    NameObject("/Prev"): NumberObject(reader._startxref)})
+        if "/Info" in reader.trailer:
+            trailer[NameObject("/Info")] = reader.trailer.raw_get("/Info")
+        if "/ID" in reader.trailer:
+            ids = reader.trailer["/ID"]
+            if not isinstance(ids, ArrayObject) or len(ids) != 2:
+                raise FolioError("invalid PDF trailer ID pair")
+            first_id = obj(ids[0])
+            if not isinstance(first_id, (TextStringObject, ByteStringObject)):
+                raise FolioError("invalid permanent PDF file identifier")
+            digest.update(revision)
+            trailer[NameObject("/ID")] = ArrayObject([
+                ByteStringObject(first_id.original_bytes),
+                ByteStringObject(digest.digest()[:16])])
+        if use_stream:
+            xr_id = pdf_integer(reader.trailer["/Size"], "trailer size")
+            if xr_id <= ref.idnum:
+                raise FolioError("PDF trailer size does not cover its catalog")
+            xr = DecodedStreamObject()
+            xr.update(trailer)
+            xr[NameObject("/Type")] = NameObject("/XRef")
+            xr[NameObject("/Size")] = NumberObject(xr_id + 1)
+            xr[NameObject("/Index")] = ArrayObject(map(NumberObject, [ref.idnum, 1, xr_id, 1]))
+            xr[NameObject("/W")] = ArrayObject(map(NumberObject, [1, 8, 2]))
+            xr.set_data(struct.pack(">BQHBQH", 1, catalog_offset, ref.generation, 1, xref_offset, 0))
+            dest.write(f"{xr_id} 0 obj\n".encode("ascii"))
+            xr.write_to_stream(dest)
+            dest.write(b"\nendobj")
+        else:
+            dest.write(b"xref\n0 1\n0000000000 65535 f \n")
+            dest.write(f"{ref.idnum} 1\n{catalog_offset:010} {ref.generation:05} n \n".encode("ascii"))
+            dest.write(b"trailer\n")
+            trailer.write_to_stream(dest)
+        dest.write(f"\nstartxref\n{xref_offset}\n%%EOF\n".encode("ascii"))
+
+
 def apply_map(source, mapping, target):
     def create(temp):
         with source.open("rb") as stream:
@@ -140,9 +214,7 @@ def apply_map(source, mapping, target):
             if len(reader.pages) != mapping.pages:
                 raise FolioError(f"page count differs: PDF {len(reader.pages)}, map {mapping.pages}")
             original_refs = page_refs(reader)
-            writer = PdfWriter(reader, incremental=True)
-            writer.root_object[NameObject("/PageLabels")] = export_tree(mapping)
-            writer.write(temp)
+            append_catalog(stream, reader, mapping, temp)
             stream.seek(0)
             with temp.open("rb") as saved:
                 while chunk := stream.read(1 << 20):
