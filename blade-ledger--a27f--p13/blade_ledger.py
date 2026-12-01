@@ -178,6 +178,15 @@ def display(report):
                 print(f'  {blade}: {balance["positive"]} + ({balance["negative"]}) = {balance["net"]}')
 
 
+def unique_fields(pairs):
+    data = {}
+    for name, value in pairs:
+        if name in data:
+            raise ValueError(f"duplicate JSON field {name!r}")
+        data[name] = value
+    return data
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("worksheet",help="input JSON path, or - for standard input")
@@ -187,7 +196,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         data = sys.stdin.read() if args.worksheet == "-" else Path(args.worksheet).read_text(encoding="utf-8")
-        report = run(json.loads(data), args.trace, args.verify)
+        report = run(json.loads(data, object_pairs_hook=unique_fields), args.trace, args.verify)
     except (ValueError, OSError, ArithmeticError) as exc:
         parser.exit(2, f"blade-ledger: {exc}\n")
     if args.json:

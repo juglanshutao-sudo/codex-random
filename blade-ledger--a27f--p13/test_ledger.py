@@ -1,7 +1,6 @@
 import json
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -63,6 +62,22 @@ class WorksheetTests(unittest.TestCase):
                 proc = run_sheet(sig,steps)
                 self.assertEqual(proc.returncode, 2, proc)
                 self.assertNotIn("Traceback", proc.stderr)
+
+    def test_ambiguous_json_keys_diagnosed_at_input(self):
+        docs = [
+            ('{"signature":[1],"signature":[-1],"steps":[{"id":"a","value":"e1"}]}', "signature"),
+            ('{"signature":[1],"steps":[{"id":"a","value":"1","value":"2"}]}', "value"),
+            ('{"signature":[1],"steps":[{"id":"a","value":"e1"},{"id":"b","op":"gp",'
+             '"args":["a","a"],"args":["a","a"]}]}', "args"),
+        ]
+        for data, duplicate in docs:
+            with self.subTest(field=duplicate):
+                proc = subprocess.run([sys.executable,"-B",ENTRY,"-"], input=data,
+                                      text=True,capture_output=True)
+                self.assertEqual(proc.returncode,2,proc.stdout)
+                self.assertIn("duplicate",proc.stderr)
+                self.assertIn(duplicate,proc.stderr)
+                self.assertEqual(proc.stdout,"")
 
     def test_scalar_algebra_and_exact_large_denominator(self):
         rows = self.output([], [value("a","1/10000000000000003"),value("b","3"),
