@@ -39,18 +39,28 @@ def cubic_seed(e, M):
 def solve(e, M, method="cubic", *, tolerance=1e-14, limit=64):
     if not (math.isfinite(e) and 0 <= e < 1 and math.isfinite(M) and abs(M) <= math.pi):
         raise ValueError("require finite 0 <= e < 1 and |M| <= pi radians")
-    if method not in ("mean", "cubic", "bisect", "loose"):
+    if method not in ("mean", "cubic", "bisect", "loose", "tight"):
         raise ValueError("unknown solver")
     if not math.isfinite(tolerance) or tolerance <= 0 or limit < 1:
         raise ValueError("require positive tolerance and iteration limit")
     if e == 0 or M == 0:
         return Result(M, 0, 0, "analytic")
     magnitude = abs(M)
+    delta = 1.0 - e
+    if method != "loose" and magnitude < 2.0 ** -970:
+        # E ≤ M/δ < 2^-917 since δ ≥ 2^-53. The relative cubic contribution
+        # is ≤ E²/(6δ) < 2^-1781, far below a binary64 ulp.
+        return Result(M / delta, 0, 0, "linear_limit")
     # The root lies between M and min(π, M/δ) for 0 ≤ M ≤ π.
     # Round upper endpoints outward so the enclosing float cannot round inward.
     lo = magnitude
     hi = math.nextafter(min(math.pi, magnitude / (1.0 - e)), math.inf)
-    if method == "bisect":
+    if method == "tight" and magnitude < e:
+        # E - sin(E) ≥ 2E³/(3π²). The coefficient 16 > 3π²/2 gives
+        # a conservative upper bound and room for binary rounding.
+        cubic_upper = (16.0 * (magnitude / e)) ** (1.0 / 3.0)
+        hi = min(hi, math.nextafter(cubic_upper, math.inf))
+    if method in ("bisect", "tight"):
         x = lo + (hi - lo) / 2
     elif method == "cubic":
         x = min(hi, max(lo, cubic_seed(e, magnitude)))
@@ -73,7 +83,7 @@ def solve(e, M, method="cubic", *, tolerance=1e-14, limit=64):
         if math.nextafter(lo, math.inf) >= hi:
             status = "adjacent"
             break
-        if method != "bisect":
+        if method not in ("bisect", "tight"):
             slope = (1 - e) + 2 * e * math.sin(x / 2) ** 2
             nxt = x - value / slope
             if nxt == x:

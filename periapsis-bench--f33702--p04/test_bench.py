@@ -51,6 +51,19 @@ class KeplerTests(unittest.TestCase):
             hi = exact(E) - exact(e)*mp.sin(exact(E))
             self.assertLess(abs(exact(residual(E, e, 0))-hi), 3e-16*hi)
 
+    def test_sharper_bracket_and_subnormal(self):
+        for k, M in ((40, 1e-12), (48, 1e-12), (53, 1e-12), (53, 1e-16)):
+            e = 1 - 2.0 ** -k
+            self.assertEqual(solve(e, M, "bisect").status, "limit")
+            improved = solve(e, M, "tight")
+            self.assertNotEqual(improved.status, "limit")
+            self.assertLess(abs(improved.E - float(reference(e, M))), 5*math.ulp(improved.E))
+        for k in (8, 32, 53):
+            e = 1 - 2.0 ** -k
+            M = math.ulp(0.0)
+            for method in ("mean", "cubic", "bisect", "tight"):
+                self.assertEqual(solve(e, M, method).E, float(reference(e,M)))
+
     def test_failure_is_visible(self):
         r = solve(.99, .4, "bisect", limit=1)
         self.assertEqual(r.status, "limit")

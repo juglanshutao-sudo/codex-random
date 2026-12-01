@@ -42,8 +42,18 @@ def metrics(e, M, E, ref):
         nu = math.atan2(y, x)
         wrapped = mp.atan2(mp.sin(exact(nu) - mp.atan2(ty, tx)),
                            mp.cos(exact(nu) - mp.atan2(ty, tx)))
+        residual_mp = abs(Eout - ecc * mp.sin(Eout) - mean)
+        if residual_mp == 0 and 0 < abs(Eout) < 1 and ecc:
+            # A linear-limit solution can cancel exactly at 90 digits although
+            # its cubic correction remains measurable with extra precision.
+            digits = 120 + int(-2 * mp.log10(abs(Eout)))
+            with mp.workdps(digits):
+                residual_mp = abs(Eout - ecc * mp.sin(Eout) - mean)
+        position_mp = mp.hypot(xf - tx, yf - ty)
         return dict(float_residual=abs(residual(E, e, M)),
-                    ref_residual=float(abs(Eout - ecc * mp.sin(Eout) - mean)),
+                    ref_residual=float(residual_mp),
+                    ref_residual_decimal=mp.nstr(residual_mp, 19),
                     E_error=float(abs(Eout - ref)), true_anomaly=nu,
                     angle_error=float(abs(wrapped)), x=x, y=y,
-                    position_error=float(mp.hypot(xf - tx, yf - ty)))
+                    position_error=float(position_mp),
+                    position_error_over_radius=float(position_mp / mp.hypot(tx, ty)))

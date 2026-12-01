@@ -44,3 +44,9 @@ python -m unittest -v
 3. NASA/JPL, *Approximate Positions of the Planets*，阅读第 3–4 步及 Newton 注释。据其椭圆轨道面坐标定义选择可独立检查的单位半长轴实验。本项目不使用行星历表或观测资料。[JPL 算法说明](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 
 实现、生成参数、数据表和图均为本项目产生，外部公式由上述来源注明，无转载数据。mpmath 为 BSD-3-Clause 许可的运行依赖。[mpmath 项目](https://github.com/mpmath/mpmath) 开发记录在 [阶段日志](docs/stages.md)，一个完整运行样例在 [example.json](evidence/example.json)。
+
+## 固定 M 的压力试验
+
+主网格主动沿 M∝(1−e)³ᐟ² 取样，可能漏掉基本二分的坏条件。用固定的 12 个十进制 M 以及最小正 binary64 数，与 7 个偏心率交叉得到 91 个输入。原保括法在 4 个输入耗尽 64 次预算。补充方法 `tight` 利用 1−cos t ≥ 2t²/π² (0≤t≤π) 积分得到 E−sin E ≥ 2E³/(3π²)，进而用 (16M/e)^(1/3) 收紧原上界。这使 4 个超限均恢复，并将最大求值次数降至 54。两个方法的中位数均为 53。这个事后发现独立于预先声明的两项假设。
+
+当 |M|<2⁻⁹⁷⁰ 时，E 的三次修正相对线性项小于 2⁻¹⁷⁸¹；严格求解器直接返回 M/(1−e)，记录为 `linear_limit`。这样规避了次正规残差因下溢而虚报零的问题。ref_residual_decimal 保留极小残差，position_error_over_radius 以该时刻的真实焦距为单位。运行 `python stress.py --out reproduced` 可重建 [全部 182 条压力记录](evidence/bracket_stress.csv)。命令返回 JSON 摘要，仓库里的 [bracket_summary.json](evidence/bracket_summary.json) 为一次实测。变体的性能结论仅针对这 91 个输入。
