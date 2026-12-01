@@ -37,6 +37,12 @@ class WindowTests(unittest.TestCase):
         self.assertTrue(np.allclose(obs["corrected"],3))
         self.assertTrue(np.all((counts>=32)&(counts<=48)))
 
+    def test_large_integer_gap_does_not_wrap(self):
+        gap = 2**62
+        values = rw.observe({"width": gap, "windows": [[0, gap]] * 2})
+        for key in ("complete", "corrected", "exposure_count"):
+            self.assertEqual(values[key], gap)
+
     def test_exact_law(self):
         exact=rw.signature_law({3:F(1)},4)
         self.assertEqual(exact,{(0,3):F(1,3),(1,4):F(1,3),(2,):F(1,3)})

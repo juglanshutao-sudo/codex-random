@@ -175,14 +175,17 @@ def observe(data):
             raise ValueError(f"Window {i+1} event times must strictly increase.")
         counts.update(b-a for a,b in zip(ticks,ticks[1:]))
         events += sum(t>0 for t in ticks)
-    complete, corrected = gap_estimates(np.array(list(counts.values()),dtype=int),
-                                        np.array(list(counts.keys()),dtype=int),width)
-    exposure = width*len(windows)
-    def finite(x):
-        return float(x) if np.isfinite(x) else None
+    # User-supplied integer tick values need not fit an int64 accumulator.
+    pairs = sum(counts.values())
+    total = sum(d * count for d, count in counts.items())
+    weights = {d: Fraction(count, width - d + 1) for d, count in counts.items()}
+    weighted_count = sum(weights.values())
+    exposure = width * len(windows)
     return dict(windows=len(windows), empty=sum(not w for w in windows), width=width,
                 exposure=exposure, event_count=events, complete_gap_histogram=dict(sorted(counts.items())),
-                complete=finite(complete), corrected=finite(corrected),
+                complete=total / pairs if pairs else None,
+                corrected=float(sum(d * w for d, w in weights.items()) / weighted_count)
+                if weighted_count else None,
                 exposure_count=exposure/events if events else None)
 
 
@@ -247,7 +250,7 @@ def main():
         else:
             result=witness(args.width)
         print(json_text(result),end="")
-    except (ValueError,OSError) as exc:
+    except (ValueError, OSError, OverflowError) as exc:
         cli.error(str(exc))
 
 
