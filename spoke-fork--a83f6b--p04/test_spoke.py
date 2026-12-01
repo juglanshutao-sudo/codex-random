@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from calibration import refit
 from spoke import bounded_parameters, fit, frequencies, fem_frequencies, properties
 
 
@@ -34,6 +35,14 @@ class SpokeTests(unittest.TestCase):
         for limit in (-.1, 1., np.nan):
             with self.assertRaises(ValueError):
                 bounded_parameters(self.L, self.mu, self.modes, self.hz, limit)
+
+    def test_calibration_invariance(self):
+        hz = np.vstack((self.hz, self.hz * [1.002, .999, 1.004, .997]))
+        baseline = refit(self.L, self.mu, hz)
+        for span, mass, clock in [(1.05, 1., 1.), (1., 1., 1.02), (.95, 1.03, .98)]:
+            perturbed = refit(self.L * span, self.mu * mass, hz * clock)
+            scale = [mass * span**2 * clock**2, mass * span**4 * clock**2, 1.]
+            np.testing.assert_allclose(perturbed, baseline * scale, atol=1e-12)
 
     def test_fem(self):
         freqs = fem_frequencies(self.L, self.mu, self.T, self.D, 40, 'pinned')
