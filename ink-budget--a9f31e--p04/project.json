@@ -12,8 +12,27 @@
   "claim_sequence": 196,
   "title": "墨点预算 · Ink Budget",
   "owner_task": "/root/p04",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "e699496a93be23160864db0956cefe8920f4a5d0"
+  "v1_commit": "e699496a93be23160864db0956cefe8920f4a5d0",
+  "research": true,
+  "demand": false,
+  "release_candidate": "7c01d24d7886123bebe197ee45a124aa6a9cdfc2",
+  "run": "python ink_budget.py study --out my-study",
+  "demo": "evidence/default/plate.png",
+  "iteration_record": "docs/iterations.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p02",
+    "/root/p03",
+    "/root/p05"
+  ],
+  "verified_files": {
+    "halftone.py": "a5ce1c73cf00b0dc0d03e769adbe092f3e3ed17fb0f8da6bce8aeb3c2ecdb40e",
+    "experiment.py": "1c361b5596734e0e0072bc0dbbf03c4d1a843c5f5899aef58bdc575ad16b4982",
+    "resolution.py": "ca9606a3a2846c4bcb641f1022cdf84500849e72e7f9ed27633d527708f6f059",
+    "evidence/resolution.csv": "93400393049ec57ab9eef62e2ac0c17fca375f3eb3242292fca4ef4d05271dbc"
+  },
+  "experiment": "docs/protocol.md"
 }

@@ -31,3 +31,5 @@ python -m unittest -v
 ## 改变观察尺度
 
 在 64、96、128、192、256、320、384 像素宽下重新从原始照片生成全部四种网点，用固定 8 像素和近似图宽 1/24 两种窗口复算。蛇形的 RMSE 在这 14 种设置下均低于 Bayer。64 像素宽时，单向扩散在两种窗口下都排第一，因此“蛇形在所有方法中最优”不成立。这是同一幅照片的分辨率敏感性实验。运行 `python -B resolution.py my-scale-study.csv` 可从原图重建全部 56 行。[分辨率数据](evidence/resolution.csv) · [迭代记录](docs/iterations.md)
+
+[独立评审、修正情况与最终复验](docs/review.md)
