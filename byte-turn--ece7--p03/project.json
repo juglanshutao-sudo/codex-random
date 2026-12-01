@@ -1,14 +1,28 @@
 {
-  "project_id":"20261201-ece7f16465-P03",
-  "title":"字节班次",
-  "category":"F",
-  "purpose":"核对等权队列的字节服务公平性、量子开销与稀疏记录等待",
-  "main_user_action":"重放带时间与大小的队列 CSV，比较 RR 与 DRR，检查逐条调度账本",
-  "core_mechanism":"逐条轮转与欠额轮转在离散事件轨迹上按字节和时延计量",
-  "keywords":["队列","离散事件","DRR","公平性","稀疏负载"],
-  "status":"V1 已实现，独立审查待开展",
-  "version":"V1",
-  "run":"python3 -B byte_turn.py replay evidence/study/sparse.csv --policy drr --quantum 900",
-  "review":"待独立审查",
-  "evidence":["PROTOCOL.md","docs/stages.md","evidence/study/trials.json","evidence/study/decisions.json","evidence/study.png","evidence/validation.txt"]
+  "project_id": "20261201-ece7f16465-P03",
+  "title": "字节班次",
+  "category": "F",
+  "purpose": "核对等权队列的字节服务公平性、量子开销与稀疏记录等待",
+  "main_user_action": "重放带时间与大小的队列 CSV，比较 RR 与 DRR，检查逐条调度账本",
+  "core_mechanism": "逐条轮转与欠额轮转在离散事件轨迹上按字节和时延计量",
+  "keywords": [
+    "队列",
+    "离散事件",
+    "DRR",
+    "公平性",
+    "稀疏负载"
+  ],
+  "status": "awaiting_independent_retest",
+  "version": "V3",
+  "run": "python3 -B byte_turn.py replay evidence/study/sparse.csv --policy drr --quantum 900",
+  "review": "待独立审查",
+  "evidence": [
+    "PROTOCOL.md",
+    "docs/stages.md",
+    "evidence/study/trials.json",
+    "evidence/study/decisions.json",
+    "evidence/study.png",
+    "evidence/validation.txt",
+    "evidence/heterogeneous.csv"
+  ]
 }
