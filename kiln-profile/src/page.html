@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="拖动陶坯的轮廓，量出一杯水在不同器形里的高度，再带走一张等大的截面图。"
+    />
+    <title>旋坯 · Kiln Profile</title>
+    <!-- STYLE -->
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-exterior" viewBox="0 0 24 24">
+        <path
+          d="M8 4h8c-1.4 2.8-1 4 .7 5.8C21 15 17 19 15 20H9C6 18 3 15 7.3 9.8 9 8 9.4 6.8 8 4z"
+        />
+      </symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24">
+        <path
+          d="M12 3v18M8 4h8c-1.4 2.8-1 4 .7 5.8C21 15 17 19 15 20H9C6 18 3 15 7.3 9.8 9 8 9.4 6.8 8 4zM12.5 11l3-3m-3 8 5-5m-4 8 4-4"
+        />
+      </symbol>
+      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .7 7M4 4v6h6" /></symbol>
+      <symbol id="i-drag" viewBox="0 0 24 24">
+        <path d="M2 12h6m-3-3-3 3 3 3m11-3h6m-3-3 3 3-3 3" />
+        <circle cx="12" cy="12" r="2.5" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24">
+        <path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12z" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M4 10c10 6 26 6 36 0-2 7-8 13-18 13S6 17 4 10Zm3 13c8 5 22 5 30 0-2 7-7 12-15 12S9 30 7 23Zm8 13c5 2 9 2 14 0l-1 4H16Z"
+            />
+            <ellipse
+              cx="22"
+              cy="9"
+              rx="17.8"
+              ry="3.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            /></svg
+          ><strong>旋坯</strong><span>KILN PROFILE</span>
+        </div>
+        <nav aria-label="工作台工具">
+          <button class="manual" id="open-guide" aria-label="使用手册">
+            <svg class="ico"><use href="#i-book" /></svg><span>使用手册</span>
+          </button>
+          <button class="export" id="download">
+            <svg class="ico"><use href="#i-down" /></svg><span>导出 1:1 图纸</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>器形工作台</h1>
+          <p>拖动轮廓上的坯点，看看同一杯水在不同器形里有多深。</p>
+        </div>
+        <div class="unit-note"><span class="unit-rule" aria-hidden="true"></span> 尺寸单位 mm</div>
+      </div>
+      <div class="workbench">
+        <section class="plate" aria-label="器物图版">
+          <div class="plate-head">
+            <div class="spec-title">
+              <span class="ref" id="plate-no">器样 01</span>
+              <h2 id="sample-name">丰肩罐</h2>
+            </div>
+            <div class="modes" role="group" aria-label="观察方式">
+              <button id="view-outer" aria-pressed="true">
+                <svg class="ico"><use href="#i-exterior" /></svg>外观</button
+              ><button id="view-section" aria-pressed="false">
+                <svg class="ico"><use href="#i-cut" /></svg>剖视水位
+              </button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas id="vessel" width="760" height="480" aria-hidden="true"></canvas>
+            <svg id="editor" viewBox="0 0 760 480" aria-label="器形编辑图，使用右侧坯点调整轮廓">
+              <g id="ruler" aria-hidden="true"></g>
+              <g id="watermark" aria-hidden="true"></g>
+              <g id="nodes"></g>
+            </svg>
+          </div>
+          <div class="plate-foot">
+            <span
+              ><svg class="ico"><use href="#i-drag" /></svg
+              ><span id="plate-hint">横向拖动坯点调整半径</span></span
+            ><span class="spec-code" id="spec-en">SHOULDER JAR</span>
+          </div>
+          <dl class="measurements">
+            <div>
+              <dt>器高</dt>
+              <dd><b id="height">—</b> <small>mm</small></dd>
+            </div>
+            <div>
+              <dt>最大外径</dt>
+              <dd><b id="diameter">—</b> <small>mm</small></dd>
+            </div>
+            <div>
+              <dt>满口容量</dt>
+              <dd><b id="capacity">—</b> <small>mL</small></dd>
+            </div>
+          </dl>
+        </section>
+        <aside class="controls" aria-label="制坯工具">
+          <section>
+            <h3>选择器样</h3>
+            <div id="samples" class="samples" role="group" aria-label="器样"></div>
+          </section>
+          <section class="glaze-section">
+            <h3>釉色 <span id="glaze-name" class="right-label"></span></h3>
+            <div id="glazes" class="glazes" role="group" aria-label="釉色"></div>
+          </section>
+          <section class="shape-section">
+            <h3>
+              修坯
+              <button id="reset" class="text-button" title="恢复这件器样的原始轮廓">
+                <svg class="ico"><use href="#i-turn" /></svg>复原器形
+              </button>
+            </h3>
+            <div class="point-row">
+              <label for="point">坯点</label
+              ><select id="point"></select>
+            </div>
+            <div class="radius-row">
+              <label for="radius">半径</label>
+              <div class="stepper">
+                <button id="less" aria-label="半径减一毫米">−</button
+                ><output id="radius-value" for="radius"></output
+                ><button id="more" aria-label="半径加一毫米">＋</button>
+              </div>
+            </div>
+            <input
+              id="radius"
+              type="range"
+              aria-label="坯点半径，毫米"
+              min="14"
+              max="83"
+              step="1"
+            />
+          </section>
+          <section class="water-section">
+            <h3>
+              <span
+                ><svg class="ico"><use href="#i-drop" /></svg>量水</span
+              ><span class="right-label">mL</span>
+            </h3>
+            <div class="water-entry">
+              <label for="water">注入水量</label>
+              <div>
+                <input
+                  id="water"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="5000"
+                  step="1"
+                  value="500"
+                />
+              </div>
+            </div>
+            <div class="water-actions">
+              <button data-water="250">250 mL</button><button data-water="500">500 mL</button
+              ><button data-water="1000">1,000 mL</button>
+            </div>
+            <p class="water-note" id="water-result"></p>
+          </section>
+        </aside>
+      </div>
+      <footer class="bottom">
+        <span>旋坯 <i>／</i> KILN PROFILE</span><span>制坯截面图可按 A4 原尺寸打印</span>
+      </footer>
+      <p class="sr" aria-live="polite" id="announce"></p>
+    </main>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-head">
+        <h2 id="guide-title">使用手册</h2>
+        <button id="close-guide" aria-label="关闭手册">×</button>
+      </div>
+      <ol>
+        <li>
+          <strong>选一只器样</strong>
+          <p>从罐、瓶、钵开始。七个坯点从足底排到口沿，每个点控制该高度的半径。</p>
+        </li>
+        <li>
+          <strong>修一段轮廓</strong>
+          <p>
+            横向拖动空心圆点。也可在「修坯」中选点，用加减键逐毫米微调。选中图上的点后，左右方向键改半径，上下方向键换点。
+          </p>
+        </li>
+        <li>
+          <strong>量一杯水</strong>
+          <p>
+            输入水量或选择一个杯量，剖视会显示水面。换器样时会保留同一杯水。收窄器腹，看水位怎样上升。装不下的水记为溢出。
+          </p>
+        </li>
+        <li>
+          <strong>带走等大图纸</strong>
+          <p>
+            导出的 SVG 包含内外轮廓、水位和 50 mm 校准线。用 A4 纸按 100% 实际大小打印，再用尺核对。
+          </p>
+        </li>
+      </ol>
+      <p class="guide-note">
+        模型假设器形轴对称，侧壁按径向厚度、底部按垂直厚度计算。容量是理想器形的估算值。烧成收缩、倾斜和窑变会影响实物。
+      </p>
+    </dialog>
+    <noscript>请启用 JavaScript 以绘制器形、量水和导出图纸。</noscript>
+    <!-- SCRIPT -->
+  </body>
+</html>

@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="拖动陶坯的轮廓，量出一杯水在不同器形里的高度，再带走一张等大的截面图。"
+    />
+    <title>旋坯 · Kiln Profile</title>
+    <style>
+:root {
+  --paper: #f8f7f2;
+  --card: #fffefa;
+  --ink: #292d26;
+  --muted: #62665b;
+  --rule: #d8d9cf;
+  --clay: #a1442c;
+  --sage: #445943;
+  --serif: "STIX Two Text", Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sans: "Instrument Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+dialog:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 3px;
+}
+button {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+.symbols,
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.mast {
+  border-bottom: 1px solid var(--rule);
+  background: #fcfbf6;
+}
+.mast-inner,
+main {
+  width: calc(100% - clamp(40px, 8.3vw, 144px));
+  max-width: 1440px;
+  margin: auto;
+}
+.mast-inner,
+.brand,
+.mast nav,
+.mast button,
+.intro,
+.spec-title,
+.plate-head,
+.modes,
+.plate-foot,
+.plate-foot > span,
+.text-button,
+.water-section h3 > span:first-child,
+.dialog-head {
+  display: flex;
+  align-items: center;
+}
+.mast-inner {
+  justify-content: space-between;
+  min-height: 68px;
+}
+.brand {
+  gap: 10px;
+}
+.brand svg {
+  width: 36px;
+  height: 36px;
+  color: var(--clay);
+}
+.brand strong {
+  font: 750 26px/1 var(--serif);
+  letter-spacing: 1px;
+}
+.brand span {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 1.7px;
+  margin-left: 6px;
+  padding: 4px 0 4px 15px;
+  border-left: 1px solid #bec1b6;
+  color: #585c50;
+}
+.mast nav {
+  gap: 22px;
+}
+.mast button {
+  gap: 8px;
+  justify-content: center;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.manual {
+  color: #51584a;
+}
+.manual:hover {
+  color: var(--clay);
+}
+.export {
+  background: var(--ink);
+  color: #fffdf4;
+  padding: 0 18px;
+  border-radius: 5px;
+}
+.export:hover {
+  background: #46523e;
+}
+.intro {
+  justify-content: space-between;
+  gap: 15px;
+  padding: 30px 0 24px;
+}
+.intro h1 {
+  font: 650 clamp(36px, 3.25vw, 52px) / 1.22 var(--serif);
+  letter-spacing: -1.5px;
+}
+.intro p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.unit-note {
+  font: 12px var(--mono);
+  color: #697062;
+  align-self: flex-end;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.unit-rule {
+  display: inline-block;
+  width: 32px;
+  height: 9px;
+  border-bottom: 1px solid;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px) left
+    bottom/100% 5px no-repeat;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 26.3vw, 380px);
+  gap: 20px;
+  align-items: start;
+}
+.plate,
+.controls {
+  border: 1px solid #cecec2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.plate {
+  position: relative;
+  background: #eae7dd;
+}
+.plate-head {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  right: 22px;
+  z-index: 1;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.spec-title {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+.spec-title .ref {
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 1.45px;
+  color: #666b5b;
+}
+.spec-title h2 {
+  font: 650 clamp(23px, 2vw, 30px) / 1.2 var(--serif);
+}
+.modes {
+  gap: 2px;
+  border: 1px solid #bfc1b4;
+  border-radius: 5px;
+  padding: 3px;
+  background: #f4f3ea;
+  pointer-events: auto;
+}
+.modes button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 3px;
+  color: #5b6054;
+}
+.modes button[aria-pressed="true"] {
+  background: #354035;
+  color: #fffef5;
+}
+.modes button[aria-pressed="false"]:hover {
+  background: #e6e8dc;
+}
+.modes .ico {
+  width: 15px;
+  height: 15px;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 760/480;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 49% 40%, #f6f1e5cc 2%, #ede8db92 48%, transparent 88%),
+    linear-gradient(90deg, #c1bdac31 1px, transparent 1px) center/32px 32px,
+    linear-gradient(#c1bdac31 1px, transparent 1px) center/32px 32px,
+    linear-gradient(118deg, #e3e0d3, #eeebdf 58%, #dddacd);
+}
+.stage canvas,
+.stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#editor {
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#ruler text,
+#watermark text,
+.node-tag {
+  font-family: var(--mono);
+}
+.hotspot {
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+.hotspot .ring {
+  fill: #fffaf0;
+  stroke: #a05135;
+  stroke-width: 1.8;
+}
+.hotspot .halo {
+  fill: none;
+  stroke: none;
+}
+.hotspot:hover .ring,
+.hotspot:focus-visible .ring,
+.hotspot.active .ring {
+  fill: #aa4b30;
+  stroke: #fff8ed;
+  stroke-width: 2.3;
+}
+.hotspot.active .halo,
+.hotspot:focus-visible .halo {
+  stroke: #ac5437;
+  stroke-width: 1.1;
+}
+.active-line {
+  stroke: #985137;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.node-tag {
+  fill: #904126;
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #ebe8dc;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.plate-foot {
+  position: relative;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -19px 24px 0;
+  padding: 0 0 15px;
+  color: #5d6557;
+  font-size: 12px;
+  pointer-events: none;
+}
+.plate-foot > span {
+  gap: 6px;
+}
+.plate-foot .ico {
+  width: 17px;
+  height: 17px;
+}
+.spec-code {
+  font: 11px var(--mono);
+  letter-spacing: 1.7px;
+}
+.measurements {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.22fr;
+  background: #faf9f3;
+  border-top: 1px solid #cdcec1;
+  padding: 18px 0 19px;
+}
+.measurements > div {
+  padding: 0 clamp(15px, 2.1vw, 36px);
+}
+.measurements > div + div {
+  border-left: 1px solid var(--rule);
+}
+.measurements dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.measurements dd {
+  white-space: nowrap;
+  margin-top: 5px;
+  line-height: 1;
+}
+.measurements b {
+  font: 500 clamp(24px, 2.3vw, 36px) / 1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.measurements small {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-left: 3px;
+}
+.measurements > div:last-child b {
+  color: var(--clay);
+}
+.controls {
+  background: var(--card);
+}
+.controls section {
+  padding: 16px 21px;
+}
+.controls section + section {
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  font: 650 18px/1.45 var(--serif);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.right-label,
+.text-button {
+  font: 500 12px/1.5 var(--sans);
+  color: #626858;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sample {
+  background: #f6f5ed;
+  border: 1px solid #d9d8cc;
+  border-radius: 5px;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 2px 7px;
+  font-size: 13px;
+}
+.sample svg {
+  width: 55px;
+  height: 32px;
+}
+.sample[aria-pressed="true"] {
+  background: #f3e6d7;
+  border-color: #ae674c;
+  color: #8e3c26;
+  box-shadow: inset 0 0 0 0.35px #ae674c;
+}
+.sample:hover {
+  border-color: #a2745e;
+}
+.glazes {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.glaze {
+  position: relative;
+  width: 44px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.glaze::before {
+  content: "";
+  width: 31px;
+  height: 31px;
+  box-shadow:
+    inset 0 0 3px #1f291f66,
+    0 1px 2px #37332233;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.glaze[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 100%;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #4e5749;
+}
+.lapis {
+  --swatch: radial-gradient(ellipse at 34% 28%, #829bba 2%, #456080 28%, #223f63 62%, #17273e);
+}
+.celadon {
+  --swatch: radial-gradient(ellipse at 35% 26%, #daead4 3%, #aec4ad 28%, #89a38e 60%, #586f60);
+}
+.ember {
+  --swatch: radial-gradient(ellipse at 35% 26%, #f0b17e 4%, #c97448 28%, #9e4e2b 62%, #5c3228);
+}
+.text-button {
+  gap: 5px;
+  padding: 4px 0;
+}
+.text-button:hover {
+  color: var(--clay);
+}
+.text-button .ico {
+  width: 13px;
+  height: 13px;
+}
+.point-row,
+.radius-row,
+.water-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.point-row label,
+.radius-row label,
+.water-entry label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.point-row select {
+  background: #f7f7f0;
+  border: 1px solid #cfd3c5;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  min-height: 32px;
+}
+.radius-row {
+  margin-top: 10px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d2d5c9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stepper button {
+  background: #f6f6ee;
+  min-width: 31px;
+  height: 30px;
+  font-size: 18px;
+  line-height: 1;
+}
+.stepper button:hover {
+  background: #e8eadd;
+}
+.stepper output {
+  min-width: 62px;
+  text-align: center;
+  font: 13px var(--mono);
+}
+#radius {
+  width: 100%;
+  margin: 8px 0 0;
+  display: block;
+  height: 21px;
+  background: transparent;
+  accent-color: var(--clay);
+  cursor: ew-resize;
+}
+#radius::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #a9563b var(--filled, 74%), #dedfd3 var(--filled, 74%));
+}
+#radius::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fffdf4;
+  border-radius: 50%;
+  background: #a64b31;
+  box-shadow: 0 0 0 1px #a64b31;
+  margin-top: -5.5px;
+}
+#radius {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.water-section h3 > span:first-child {
+  gap: 6px;
+}
+.water-section h3 .ico {
+  width: 17px;
+  height: 17px;
+  color: #45757b;
+}
+.water-entry input {
+  width: 84px;
+  height: 32px;
+  text-align: center;
+  background: #f8f9f2;
+  border: 1px solid #cdd2c6;
+  border-radius: 4px;
+  font: 14px var(--mono);
+}
+.water-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.water-actions button {
+  flex: 1;
+  border: 1px solid #d2d5c9;
+  border-radius: 4px;
+  padding: 5px 2px;
+  font: 12px var(--mono);
+  min-height: 29px;
+}
+.water-actions button:is(:hover, [aria-pressed="true"]) {
+  background: #e5ebe1;
+  color: #36503e;
+  border-color: #9eae9a;
+}
+.water-note {
+  font-size: 12px;
+  color: #496059;
+  margin-top: 9px;
+  line-height: 1.6;
+}
+.water-note.spill {
+  color: #923c24;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 24px;
+  margin-top: 24px;
+  color: #686e62;
+  font: 11px/1.5 var(--mono);
+  letter-spacing: 0.45px;
+}
+.bottom i {
+  font-style: normal;
+  color: #9b9d90;
+}
+dialog {
+  width: min(475px, calc(100% - 32px));
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid #c2c2b4;
+  border-radius: 9px;
+  background: #fcfbf5;
+  color: var(--ink);
+  padding: 24px 26px;
+  box-shadow: 0 12px 64px #1b251c38;
+}
+dialog::backdrop {
+  background: #1d241ec4;
+}
+.dialog-head {
+  justify-content: space-between;
+}
+.dialog-head h2 {
+  font: 650 25px var(--serif);
+}
+.dialog-head button {
+  font-size: 26px;
+  width: 39px;
+  height: 39px;
+}
+dialog ol {
+  padding-left: 23px;
+}
+dialog li {
+  padding-left: 4px;
+  margin: 13px 0;
+}
+dialog li::marker {
+  font-family: var(--mono);
+  color: var(--clay);
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.guide-note {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  font-size: 13px;
+}
+@media (min-width: 1550px) {
+  .controls section {
+    padding: 20px 24px;
+  }
+  .mast-inner {
+    min-height: 76px;
+  }
+}
+@media (max-width: 1000px) {
+  .mast-inner,
+  main {
+    width: calc(100% - 40px);
+  }
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) 292px;
+    gap: 12px;
+  }
+  .controls section {
+    padding: 13px 15px;
+  }
+  .plate-head {
+    top: 14px;
+    left: 16px;
+    right: 14px;
+  }
+  .plate-foot {
+    margin: -6px 14px 0;
+  }
+  .intro {
+    padding: 22px 0 19px;
+  }
+  .sample svg {
+    height: 27px;
+  }
+  .modes button {
+    padding: 0 7px;
+  }
+  .spec-code {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .mast-inner,
+  main {
+    width: calc(100% - 32px);
+  }
+  .mast-inner {
+    min-height: 59px;
+  }
+  .brand strong {
+    font-size: 24px;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  .brand span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-left: 9px;
+    margin-left: 0;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .mast nav {
+    gap: 12px;
+  }
+  .mast button {
+    font-size: 13px;
+  }
+  .mast .manual span {
+    display: none;
+  }
+  .mast .manual {
+    width: 38px;
+  }
+  .export {
+    padding: 0 12px;
+  }
+  .intro {
+    padding: 21px 0 17px;
+  }
+  .intro h1 {
+    font-size: 34px;
+  }
+  .intro p {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .unit-note {
+    display: none;
+  }
+  .workbench {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .plate-head {
+    position: static;
+    padding: 12px 14px 2px;
+    align-items: center;
+  }
+  .spec-title {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .spec-title h2 {
+    font-size: 21px;
+  }
+  .spec-title .ref {
+    font-size: 10px;
+  }
+  .stage {
+    margin-top: 0;
+  }
+  .plate-foot {
+    padding-bottom: 10px;
+  }
+  .measurements {
+    padding: 13px 0;
+  }
+  .measurements b {
+    font-size: 26px;
+  }
+  .measurements dt {
+    font-size: 11px;
+  }
+  .measurements small {
+    font-size: 10px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls section {
+    padding: 16px;
+  }
+  .controls section + section {
+    border-top: 0;
+  }
+  .controls section:nth-child(even) {
+    border-left: 1px solid var(--rule);
+  }
+  .controls section:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 17px;
+  }
+  .bottom {
+    margin-top: 18px;
+  }
+  .spec-code {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 520px) {
+  .mast-inner,
+  main {
+    width: calc(100% - 24px);
+  }
+  .mast nav {
+    gap: 3px;
+  }
+  .intro p {
+    max-width: 25em;
+  }
+  .controls {
+    display: block;
+  }
+  .controls section + section {
+    border-top: 1px solid var(--rule);
+  }
+  .controls section:nth-child(even) {
+    border-left: 0;
+  }
+  .glaze-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .glaze-section h3 {
+    display: block;
+    margin: 0;
+  }
+  .glaze-section h3 span {
+    display: block;
+    font-size: 12px;
+    font-family: var(--sans);
+    margin-top: 2px;
+  }
+  .sample svg {
+    height: 30px;
+  }
+  .plate-foot {
+    font-size: 10px;
+  }
+  .spec-code {
+    font-size: 9px;
+  }
+  .bottom {
+    font-size: 10px;
+  }
+  .modes button {
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .measurements > div {
+    padding: 0 12px;
+  }
+  .measurements b {
+    font-size: 24px;
+  }
+  .controls section {
+    padding: 14px 16px;
+  }
+  .sample {
+    min-height: 58px;
+  }
+  .stepper button {
+    width: 40px;
+    height: 35px;
+  }
+  .glaze {
+    height: 44px;
+  }
+  .water-actions button {
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* The ruler and annotation sizes follow the space around the object. */
+@media (min-width: 761px) {
+  #ruler {
+    transform: translateX(68px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1130px) {
+  .plate-head {
+    position: static;
+    align-items: center;
+    padding: 12px 14px 0;
+  }
+  .spec-title {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #ruler {
+    transform: none;
+  }
+  #ruler text {
+    font-size: 15px;
+  }
+  .node-tag,
+  #watermark text {
+    font-size: 15px;
+  }
+}
+.modes button {
+  transition: none;
+}
+@media (max-width: 520px) {
+  .stage {
+    aspect-ratio: 1.22;
+    overflow: hidden;
+  }
+  .stage canvas,
+  .stage > svg {
+    width: 134%;
+    height: auto;
+    aspect-ratio: 760/480;
+    left: -17%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  #ruler {
+    transform: translateX(70px);
+  }
+  #ruler text {
+    font-size: 16px;
+  }
+  .hotspot .ring {
+    r: 6.4px;
+    stroke-width: 2px;
+  }
+  .hotspot .halo {
+    r: 9.4px;
+  }
+  .node-tag {
+    font-size: 17px;
+    text-anchor: end;
+    transform: translate(49px, -9px);
+  }
+  #watermark text {
+    display: none;
+  }
+  .plate-foot {
+    margin-top: 0;
+    padding-top: 4px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-exterior" viewBox="0 0 24 24">
+        <path
+          d="M8 4h8c-1.4 2.8-1 4 .7 5.8C21 15 17 19 15 20H9C6 18 3 15 7.3 9.8 9 8 9.4 6.8 8 4z"
+        />
+      </symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24">
+        <path
+          d="M12 3v18M8 4h8c-1.4 2.8-1 4 .7 5.8C21 15 17 19 15 20H9C6 18 3 15 7.3 9.8 9 8 9.4 6.8 8 4zM12.5 11l3-3m-3 8 5-5m-4 8 4-4"
+        />
+      </symbol>
+      <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .7 7M4 4v6h6" /></symbol>
+      <symbol id="i-drag" viewBox="0 0 24 24">
+        <path d="M2 12h6m-3-3-3 3 3 3m11-3h6m-3-3 3 3-3 3" />
+        <circle cx="12" cy="12" r="2.5" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24">
+        <path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12z" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M4 10c10 6 26 6 36 0-2 7-8 13-18 13S6 17 4 10Zm3 13c8 5 22 5 30 0-2 7-7 12-15 12S9 30 7 23Zm8 13c5 2 9 2 14 0l-1 4H16Z"
+            />
+            <ellipse
+              cx="22"
+              cy="9"
+              rx="17.8"
+              ry="3.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            /></svg
+          ><strong>旋坯</strong><span>KILN PROFILE</span>
+        </div>
+        <nav aria-label="工作台工具">
+          <button class="manual" id="open-guide" aria-label="使用手册">
+            <svg class="ico"><use href="#i-book" /></svg><span>使用手册</span>
+          </button>
+          <button class="export" id="download">
+            <svg class="ico"><use href="#i-down" /></svg><span>导出 1:1 图纸</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>器形工作台</h1>
+          <p>拖动轮廓上的坯点，看看同一杯水在不同器形里有多深。</p>
+        </div>
+        <div class="unit-note"><span class="unit-rule" aria-hidden="true"></span> 尺寸单位 mm</div>
+      </div>
+      <div class="workbench">
+        <section class="plate" aria-label="器物图版">
+          <div class="plate-head">
+            <div class="spec-title">
+              <span class="ref" id="plate-no">器样 01</span>
+              <h2 id="sample-name">丰肩罐</h2>
+            </div>
+            <div class="modes" role="group" aria-label="观察方式">
+              <button id="view-outer" aria-pressed="true">
+                <svg class="ico"><use href="#i-exterior" /></svg>外观</button
+              ><button id="view-section" aria-pressed="false">
+                <svg class="ico"><use href="#i-cut" /></svg>剖视水位
+              </button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <canvas id="vessel" width="760" height="480" aria-hidden="true"></canvas>
+            <svg id="editor" viewBox="0 0 760 480" aria-label="器形编辑图，使用右侧坯点调整轮廓">
+              <g id="ruler" aria-hidden="true"></g>
+              <g id="watermark" aria-hidden="true"></g>
+              <g id="nodes"></g>
+            </svg>
+          </div>
+          <div class="plate-foot">
+            <span
+              ><svg class="ico"><use href="#i-drag" /></svg
+              ><span id="plate-hint">横向拖动坯点调整半径</span></span
+            ><span class="spec-code" id="spec-en">SHOULDER JAR</span>
+          </div>
+          <dl class="measurements">
+            <div>
+              <dt>器高</dt>
+              <dd><b id="height">—</b> <small>mm</small></dd>
+            </div>
+            <div>
+              <dt>最大外径</dt>
+              <dd><b id="diameter">—</b> <small>mm</small></dd>
+            </div>
+            <div>
+              <dt>满口容量</dt>
+              <dd><b id="capacity">—</b> <small>mL</small></dd>
+            </div>
+          </dl>
+        </section>
+        <aside class="controls" aria-label="制坯工具">
+          <section>
+            <h3>选择器样</h3>
+            <div id="samples" class="samples" role="group" aria-label="器样"></div>
+          </section>
+          <section class="glaze-section">
+            <h3>釉色 <span id="glaze-name" class="right-label"></span></h3>
+            <div id="glazes" class="glazes" role="group" aria-label="釉色"></div>
+          </section>
+          <section class="shape-section">
+            <h3>
+              修坯
+              <button id="reset" class="text-button" title="恢复这件器样的原始轮廓">
+                <svg class="ico"><use href="#i-turn" /></svg>复原器形
+              </button>
+            </h3>
+            <div class="point-row">
+              <label for="point">坯点</label
+              ><select id="point"></select>
+            </div>
+            <div class="radius-row">
+              <label for="radius">半径</label>
+              <div class="stepper">
+                <button id="less" aria-label="半径减一毫米">−</button
+                ><output id="radius-value" for="radius"></output
+                ><button id="more" aria-label="半径加一毫米">＋</button>
+              </div>
+            </div>
+            <input
+              id="radius"
+              type="range"
+              aria-label="坯点半径，毫米"
+              min="14"
+              max="83"
+              step="1"
+            />
+          </section>
+          <section class="water-section">
+            <h3>
+              <span
+                ><svg class="ico"><use href="#i-drop" /></svg>量水</span
+              ><span class="right-label">mL</span>
+            </h3>
+            <div class="water-entry">
+              <label for="water">注入水量</label>
+              <div>
+                <input
+                  id="water"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="5000"
+                  step="1"
+                  value="500"
+                />
+              </div>
+            </div>
+            <div class="water-actions">
+              <button data-water="250">250 mL</button><button data-water="500">500 mL</button
+              ><button data-water="1000">1,000 mL</button>
+            </div>
+            <p class="water-note" id="water-result"></p>
+          </section>
+        </aside>
+      </div>
+      <footer class="bottom">
+        <span>旋坯 <i>／</i> KILN PROFILE</span><span>制坯截面图可按 A4 原尺寸打印</span>
+      </footer>
+      <p class="sr" aria-live="polite" id="announce"></p>
+    </main>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-head">
+        <h2 id="guide-title">使用手册</h2>
+        <button id="close-guide" aria-label="关闭手册">×</button>
+      </div>
+      <ol>
+        <li>
+          <strong>选一只器样</strong>
+          <p>从罐、瓶、钵开始。七个坯点从足底排到口沿，每个点控制该高度的半径。</p>
+        </li>
+        <li>
+          <strong>修一段轮廓</strong>
+          <p>
+            横向拖动空心圆点。也可在「修坯」中选点，用加减键逐毫米微调。选中图上的点后，左右方向键改半径，上下方向键换点。
+          </p>
+        </li>
+        <li>
+          <strong>量一杯水</strong>
+          <p>
+            输入水量或选择一个杯量，剖视会显示水面。换器样时会保留同一杯水。收窄器腹，看水位怎样上升。装不下的水记为溢出。
+          </p>
+        </li>
+        <li>
+          <strong>带走等大图纸</strong>
+          <p>
+            导出的 SVG 包含内外轮廓、水位和 50 mm 校准线。用 A4 纸按 100% 实际大小打印，再用尺核对。
+          </p>
+        </li>
+      </ol>
+      <p class="guide-note">
+        模型假设器形轴对称，侧壁按径向厚度、底部按垂直厚度计算。容量是理想器形的估算值。烧成收缩、倾斜和窑变会影响实物。
+      </p>
+    </dialog>
+    <noscript>请启用 JavaScript 以绘制器形、量水和导出图纸。</noscript>
+    <script>
+(() => {
+  "use strict";
+
+  const fractions = Object.freeze([0, 0.07, 0.22, 0.44, 0.66, 0.84, 1]);
+
+  // One-sided PCHIP derivative, limited to preserve the endpoint's shape.
+  function endSlope(width, nextWidth, rise, nextRise) {
+    const slope = ((2 * width + nextWidth) * rise - width * nextRise) / (width + nextWidth);
+    if (Math.sign(slope) !== Math.sign(rise)) return 0;
+    if (Math.sign(rise) !== Math.sign(nextRise) && Math.abs(slope) > 3 * Math.abs(rise)) {
+      return 3 * rise;
+    }
+    return slope;
+  }
+
+  function profileSlopes(knots, radii) {
+    const widths = knots.slice(1).map((z, i) => z - knots[i]);
+    const rises = widths.map((width, i) => (radii[i + 1] - radii[i]) / width);
+    const last = rises.length - 1;
+    const slopes = [endSlope(widths[0], widths[1], rises[0], rises[1])];
+    for (let i = 1; i <= last; i++) {
+      const before = rises[i - 1];
+      const after = rises[i];
+      if (before === 0 || after === 0 || Math.sign(before) !== Math.sign(after)) {
+        slopes.push(0);
+      } else {
+        const w1 = 2 * widths[i] + widths[i - 1];
+        const w2 = widths[i] + 2 * widths[i - 1];
+        slopes.push((w1 + w2) / (w1 / before + w2 / after));
+      }
+    }
+    slopes.push(endSlope(widths[last], widths[last - 1], rises[last], rises[last - 1]));
+    return slopes;
+  }
+
+  function sampleProfile(height, radii, wall) {
+    const knots = fractions.map(fraction => height * fraction);
+    const slopes = profileSlopes(knots, radii);
+    const samples = [{ z: 0, r: radii[0] }];
+    // Keep ordinary vessels at 1 mm resolution and bound work on oversized inputs.
+    const step = Math.max(1, height / 10000);
+    for (let i = 0; i < knots.length - 1; i++) {
+      const bottom = knots[i];
+      const top = knots[i + 1];
+      const width = top - bottom;
+      const count = Math.ceil(width / step);
+      const heights = [];
+      for (let j = 1; j < count; j++) heights.push(bottom + width * (j / count));
+      if (wall > bottom && wall < top && !heights.includes(wall)) {
+        heights.push(wall);
+        heights.sort((a, b) => a - b);
+      }
+      const a = radii[i];
+      const b = radii[i + 1];
+      for (const z of heights) {
+        const t = (z - bottom) / width;
+        const u = 1 - t;
+        const r = a + (b - a) * t * t * (3 - 2 * t)
+          + width * t * u * (u * slopes[i] - t * slopes[i + 1]);
+        samples.push({ z, r: Math.max(Math.min(a, b), Math.min(Math.max(a, b), r)) });
+      }
+      samples.push({ z: top, r: b });
+    }
+    return samples;
+  }
+
+  function frustumMl(depth, bottomR, topR) {
+    return Math.PI * depth * (bottomR * bottomR + bottomR * topR + topR * topR) / 3000;
+  }
+
+  function lowerBound(values, target) {
+    let low = 0;
+    let high = values.length - 1;
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      if (values[mid] < target) low = mid + 1;
+      else high = mid;
+    }
+    return low;
+  }
+
+  function model({ height, radii, wall }) {
+    if (!Number.isFinite(height) || height <= 0) throw new RangeError("Height must be positive.");
+    if (!Number.isFinite(wall) || wall < 0 || wall > height) {
+      throw new RangeError("Wall thickness must lie between zero and the vessel height.");
+    }
+    if (!Array.isArray(radii) || radii.length !== fractions.length
+      || !Array.from(radii).every(r => Number.isFinite(r) && r >= 0)) {
+      throw new RangeError("The profile needs seven finite, nonnegative radii.");
+    }
+
+    const outer = sampleProfile(height, radii, wall);
+    const inner = outer.filter(point => point.z >= wall)
+      .map(({ z, r }) => ({ z, r: Math.max(0, r - wall) }));
+    const levels = inner.map(point => point.z);
+    const totals = [0];
+    for (let i = 1; i < inner.length; i++) {
+      const a = inner[i - 1];
+      const b = inner[i];
+      totals.push(totals[i - 1] + frustumMl(b.z - a.z, a.r, b.r));
+    }
+    const capacity = totals[totals.length - 1];
+    if (!Number.isFinite(capacity)) throw new RangeError("Dimensions exceed the supported numeric range.");
+
+    function partialVolume(i, z) {
+      const a = inner[i - 1];
+      const b = inner[i];
+      const depth = z - a.z;
+      const r = a.r + (b.r - a.r) * (depth / (b.z - a.z));
+      return frustumMl(depth, a.r, r);
+    }
+
+    function volumeAt(z) {
+      if (typeof z !== "number" || Number.isNaN(z)) throw new TypeError("A numeric level is required.");
+      if (z <= wall) return 0;
+      if (z >= height) return capacity;
+      const i = lowerBound(levels, z);
+      return totals[i - 1] + partialVolume(i, z);
+    }
+
+    function levelFor(ml) {
+      if (typeof ml !== "number" || Number.isNaN(ml)) throw new TypeError("A numeric volume is required.");
+      if (ml <= 0 || capacity === 0) return wall;
+      if (ml >= capacity) return height;
+      const i = lowerBound(totals, ml);
+      if (ml === totals[i]) return levels[i];
+      const target = ml - totals[i - 1];
+      let low = levels[i - 1];
+      let high = levels[i];
+      // The partial frustum volume is monotone even for a pointed cavity.
+      for (let j = 0; j < 45; j++) {
+        const mid = low + (high - low) / 2;
+        if (partialVolume(i, mid) < target) low = mid;
+        else high = mid;
+      }
+      return low + (high - low) / 2;
+    }
+
+    return { outer, inner, capacity, maxRadius: Math.max(...radii), height, wall, volumeAt, levelFor };
+  }
+
+  globalThis.KilnGeometry = Object.freeze({ fractions, model });
+})();
+
+</script>
+<script>
+globalThis.KilnSamples = [
+  {
+    id: "guan",
+    name: "丰肩罐",
+    en: "SHOULDER JAR",
+    height: 132,
+    radii: [33, 36, 49, 65, 69, 41, 42],
+    wall: 5,
+    glaze: "lapis",
+    point: 3,
+    description: "小底向上舒展成圆腹，饱满的肩头收进短直口。",
+  },
+  {
+    id: "ping",
+    name: "长颈瓶",
+    en: "LONG-NECK BOTTLE",
+    height: 157,
+    radii: [27, 29, 42, 45, 20, 16, 17],
+    wall: 4,
+    glaze: "celadon",
+    point: 4,
+    description: "圆腹托起细长的瓶颈，口沿微微外撇。",
+  },
+  {
+    id: "wan",
+    name: "敞口钵",
+    en: "OPEN BOWL",
+    height: 82,
+    radii: [28, 32, 44, 57, 67, 73, 78],
+    wall: 5,
+    glaze: "ember",
+    point: 3,
+    description: "从窄底向外舒展，弧壁越近口沿越挺直。",
+  },
+];
+
+</script>
+<script>
+/* The clay profile is an orthographic side elevation. The shallow lip and foot
+   ellipses convey the viewing angle without moving the measured side coordinates. */
+(() => {
+  'use strict';
+
+  const W = 760, H = 480, CX = 370, FLOOR = 385, SCALE = 2.05;
+  const TAU = Math.PI * 2;
+  const UV_W = 704, UV_H = 400, NORMAL_STEPS = 1024;
+  const materialCache = new Map();
+  const wheelCache = new Map();
+  const bodyCache = new WeakMap();
+  const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+  const fade = x => x * x * (3 - 2 * x);
+  const mix = (a, b, amount) => a + (b - a) * amount;
+  const zToY = z => FLOOR - z * SCALE;
+
+  function buffer(w, h) {
+    const layer = document.createElement('canvas');
+    layer.width = w;
+    layer.height = h;
+    return layer;
+  }
+
+  function random(seed) {
+    return () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  const randomValue = random(197362);
+  const lattice = Float32Array.from({length: 256 * 256}, () => randomValue());
+  function noise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const a = (ix & 255) + ((iy & 255) << 8);
+    const b = ((ix + 1) & 255) + ((iy & 255) << 8);
+    const u = fade(x - ix), v = fade(y - iy);
+    return mix(mix(lattice[a], lattice[b], u), mix(lattice[(a + 256) & 65535], lattice[(b + 256) & 65535], u), v);
+  }
+
+  const palettes = {
+    lapis: {
+      dark: [22, 43, 93], light: [63, 102, 151], slip: [126, 162, 183],
+      band: [179, 126, 62], foot: [122, 82, 55], rim: '#92a7b0', rimDark: '#414454',
+      interior: ['#11172b', '#293950', '#475b72'], seed: 217
+    },
+    celadon: {
+      dark: [63, 98, 84], light: [135, 165, 140], slip: [183, 196, 159],
+      band: [103, 124, 92], foot: [150, 111, 76], rim: '#b7c2a6', rimDark: '#727d67',
+      interior: ['#283d35', '#4a6658', '#90a18c'], seed: 571
+    },
+    ember: {
+      dark: [82, 39, 28], light: [162, 77, 44], slip: [213, 139, 83],
+      band: [90, 54, 45], foot: [132, 85, 56], rim: '#c18c63', rimDark: '#755246',
+      interior: ['#302124', '#5b342e', '#8f5942'], seed: 877
+    }
+  };
+
+  // This is a cylindrical material map. A fixed seed anchors the mineral deposits
+  // to the vessel as the user changes its shape or raises the water level.
+  function materialFor(glaze) {
+    if (materialCache.has(glaze)) return materialCache.get(glaze);
+    const p = palettes[glaze], rand = random(p.seed);
+    const texture = new Uint8ClampedArray(UV_W * UV_H * 4);
+    for (let y = 0; y < UV_H; y++) {
+      const t = y / (UV_H - 1);
+      for (let x = 0; x < UV_W; x++) {
+        const u = x / (UV_W - 1);
+        const pool = noise(u * 7 + 19, t * 4 + 22);
+        const cloud = noise(u * 16 + pool * 3, t * 13 + pool * 3);
+        const mineral = noise(u * 77 + cloud * 3, t * 91 + pool * 2);
+        const grain = rand();
+        const pigment = clamp(.1 + .48 * pool + .37 * cloud + .16 * mineral);
+        // Poured slip folds into asymmetric, individually tapering trails. The
+        // finer strata follow the same flow as the broader glaze deposits.
+        const flow = u * 10.6 + .74 * Math.sin(t * 6.3 + u * 11) + .32 * Math.sin(t * 9.1 - u * 23) + .4 * t + .27 * pool + cloud * .1;
+        const ridge = Math.cos(TAU * flow);
+        const envelope = fade(clamp((t - .25) * 4.5)) * fade(clamp((1.01 - t) * 7));
+        const folds = fade(clamp((ridge + .41) * 1.15));
+        const hairline = Math.cos(TAU * (flow * 6 + .14 * cloud));
+        let slip;
+        if (glaze === 'lapis') {
+          slip = envelope * folds * (.16 + .37 * cloud + .19 * mineral + .12 * hairline);
+        } else if (glaze === 'celadon') {
+          slip = .11 * pool + envelope * folds * (.13 + .10 * mineral);
+        } else {
+          slip = envelope * folds * (.04 + .34 * cloud) + .22 * Math.pow(mineral, 3);
+        }
+        // The iron-rich break in the blue glaze winds around the lower body.
+        const waviness = .008 * Math.sin(u * 16 + .3) + .006 * Math.sin(u * 29) + .009 * (cloud - .5) + .004 * mineral;
+        const bandTop = (glaze === 'ember' ? .159 : .241) + waviness;
+        const bandBottom = (glaze === 'ember' ? .065 : .166) + .75 * waviness;
+        const band = fade(clamp((bandTop - t) * 260)) * fade(clamp((t - bandBottom) * 340));
+        const edge = Math.max(0, 1 - Math.abs(t - bandTop - .003) / .008);
+        const base = fade(clamp((.032 + .006 * cloud - t) * 270));
+        const ring = Math.sin((t * 98 + .18 * Math.sin(t * 72) + .021 * Math.sin(u * 22)) * TAU);
+        const pinhole = grain > .988 ? -14 - 10 * cloud : grain < .009 ? 12 : 0;
+        const variation = (grain - .5) * 10 + (mineral - .5) * 10 + (1.7 + 1.8 * cloud) * ring + pinhole;
+        const idx = 4 * (x + UV_W * y);
+        for (let c = 0; c < 3; c++) {
+          let value = mix(mix(p.dark[c], p.light[c], pigment), p.slip[c], clamp(slip));
+          value = mix(value, p.band[c] * (.76 + .35 * mineral + .18 * pool), band);
+          value = mix(value, p.band[c] * .59, edge * .62);
+          value = mix(value, p.foot[c] * (.81 + .31 * mineral), base);
+          texture[idx + c] = value + variation;
+        }
+        texture[idx + 3] = clamp(.18 + .36 * mineral + .34 * grain + .13 * ring) * 255;
+      }
+    }
+    materialCache.set(glaze, texture);
+    return texture;
+  }
+
+  const flank = new Float32Array(NORMAL_STEPS + 1);
+  const textureX = new Uint16Array(NORMAL_STEPS + 1);
+  for (let n = 0; n <= NORMAL_STEPS; n++) {
+    const nx = n * 2 / NORMAL_STEPS - 1;
+    flank[n] = Math.sqrt(Math.max(0, 1 - nx * nx));
+    textureX[n] = Math.round((.5 + Math.asin(nx) / Math.PI) * (UV_W - 1));
+  }
+
+  function radialShadow(ctx, x, y, rx, ry, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(rx, ry);
+    const ink = ctx.createRadialGradient(0, 0, .05, 0, 0, 1);
+    ink.addColorStop(0, color);
+    ink.addColorStop(1, 'rgba(58,43,30,0)');
+    ctx.fillStyle = ink;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
+
+  function drawWheel(ctx, dpr) {
+    // The same bat stays in place on the wheel throughout ordinary edits.
+    const rx = 179;
+    let wheel = wheelCache.get(dpr);
+    if (!wheel) {
+      const ry = 25, thickness = 12;
+      const px = Math.ceil((rx * 2 + 4) * dpr), py = Math.ceil((ry * 2 + thickness + 4) * dpr);
+      wheel = buffer(px, py);
+      const wc = wheel.getContext('2d'), image = wc.createImageData(px, py), data = image.data;
+      const rand = random(73);
+      for (let row = 0; row < py; row++) {
+        const y = (row + .5) / dpr - ry - 2;
+        for (let col = 0; col < px; col++) {
+          const x = (col + .5) / dpr - rx - 2;
+          const dx = x / rx;
+          if (Math.abs(dx) >= 1) continue;
+          const arc = ry * Math.sqrt(1 - dx * dx);
+          const alpha = clamp(Math.min(y + arc, arc + thickness - y) * dpr + .5);
+          if (alpha === 0) continue;
+          let r, g, b;
+          const fleck = (rand() - .5) * 7;
+          if (y <= arc) {
+            const depth = y / ry, knot = noise(x * .019 + 30, y * .05);
+            const grain = noise(x * .031, y * 1.75 + 2.7 * knot);
+            const growth = Math.sin(y * 9 + knot * 5 + x * .005);
+            const tone = (grain - .5) * 21 + 2 * growth + fleck + 11 * knot - 13 * dx + 8 * depth;
+            r = 132 + tone; g = 103 + .86 * tone; b = 76 + .69 * tone;
+          } else {
+            const depth = y - arc;
+            const lines = Math.sin(depth * 3.15 + .24 * noise(x * .028, 7));
+            const edgeLight = 24 * Math.exp(-depth * 1.6) - 20 * depth / thickness;
+            const tone = 4 * lines + fleck - 10 * dx + edgeLight + 10 * noise(x * .025, depth * .3);
+            r = 98 + tone; g = 73 + .86 * tone; b = 51 + .65 * tone;
+          }
+          const i = 4 * (col + row * px);
+          data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255 * alpha;
+        }
+      }
+      wc.putImageData(image, 0, 0);
+      if (wheelCache.size > 6) wheelCache.clear();
+      wheelCache.set(dpr, wheel);
+    }
+    radialShadow(ctx, CX + 13, FLOOR + 35, rx + 31, 14, 'rgba(57,45,33,.32)');
+    ctx.drawImage(wheel, CX - rx - 2, FLOOR + 3 - 25 - 2, wheel.width / dpr, wheel.height / dpr);
+  }
+
+  function ellipse(ctx, rx, ry, y, fill) {
+    if (rx <= 0 || ry <= 0) return;
+    ctx.beginPath();
+    ctx.ellipse(CX, y, rx, ry, 0, 0, TAU);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function drawLip(ctx, model, glaze) {
+    const p = palettes[glaze], outer = model.outer.at(-1).r * SCALE, inner = model.inner.at(-1).r * SCALE;
+    if (outer <= 0) return;
+    const y = zToY(model.height), ry = outer * .135, iy = inner * .132;
+    const lip = ctx.createLinearGradient(CX - outer, y - ry, CX + outer, y + ry);
+    lip.addColorStop(0, p.rimDark);
+    lip.addColorStop(.23, p.rim);
+    lip.addColorStop(.51, p.rim);
+    lip.addColorStop(.77, p.rimDark);
+    lip.addColorStop(1, p.interior[1]);
+    ellipse(ctx, outer, ry, y, lip);
+    if (inner > 0) {
+      const bowl = ctx.createLinearGradient(0, y - iy, 0, y + iy);
+      bowl.addColorStop(0, p.interior[2]);
+      bowl.addColorStop(.14, p.interior[1]);
+      bowl.addColorStop(.61, p.interior[0]);
+      bowl.addColorStop(1, p.interior[1]);
+      ellipse(ctx, inner, iy, y, bowl);
+    }
+    // Broken highlights and iron specks sit only on the rounded lip itself.
+    const rand = random(431);
+    for (let i = 0; i < outer * 9; i++) {
+      const angle = rand() * TAU, depth = rand();
+      const x = Math.cos(angle) * mix(inner, outer - .2, depth);
+      const yy = Math.sin(angle) * mix(iy, ry - .2, depth);
+      ctx.fillStyle = rand() > .59 ? 'rgba(229,215,179,.40)' : 'rgba(34,30,37,.26)';
+      ctx.fillRect(CX + x, y + yy, .45 + 1.25 * rand(), .45);
+    }
+    ctx.beginPath();
+    ctx.ellipse(CX, y, Math.max(.1, outer - .55), Math.max(.1, ry - .35), 0, 1.67, 3.67);
+    ctx.strokeStyle = 'rgba(230,224,191,.58)'; ctx.lineWidth = .8; ctx.stroke();
+  }
+
+  function renderBody(model, glaze, dpr) {
+    const tex = materialFor(glaze), profile = model.outer;
+    const topY = zToY(model.height), base = profile[0].r * SCALE;
+    const maxR = model.maxRadius * SCALE, margin = Math.ceil(maxR) + 2;
+    const top = Math.floor(topY - 1), px = Math.ceil(2 * margin * dpr);
+    const py = Math.ceil((FLOOR + .112 * base - top + 2) * dpr);
+    const layer = buffer(px, py), c = layer.getContext('2d'), img = c.createImageData(px, py), data = img.data;
+    const normalScale = new Float32Array(UV_H), normalUp = new Float32Array(UV_H);
+    let normalSegment = 0;
+    for (let i = 0; i < UV_H; i++) {
+      const z = i * model.height / (UV_H - 1);
+      while (normalSegment < profile.length - 2 && profile[normalSegment + 1].z < z) normalSegment++;
+      const lo = profile[normalSegment], hi = profile[normalSegment + 1];
+      const rise = (hi.r - lo.r) / (hi.z - lo.z);
+      normalScale[i] = 1 / Math.hypot(1, rise);
+      normalUp[i] = -rise * normalScale[i];
+    }
+    let segment = profile.length - 2;
+    for (let row = 0; row < py; row++) {
+      const y = top + (row + .5) / dpr, z = clamp((FLOOR - y) / SCALE, 0, model.height);
+      while (segment > 0 && profile[segment].z > z) segment--;
+      const a = profile[segment], b = profile[segment + 1];
+      const slope = (b.r - a.r) / (b.z - a.z);
+      const r = (a.r + slope * (z - a.z)) * SCALE;
+      if (r <= 0 || y < topY) continue;
+      const start = Math.max(0, Math.floor((margin - r - 1) * dpr));
+      const end = Math.min(px, Math.ceil((margin + r + 1) * dpr));
+      for (let col = start; col < end; col++) {
+        const x = (col + .5) / dpr - margin, nx = clamp(x / r, -1, 1);
+        const n = Math.round((nx + 1) * .5 * NORMAL_STEPS), front = flank[n];
+        const edge = Math.min(r - Math.abs(x), FLOOR + .112 * base * front - y);
+        const alpha = clamp(edge * dpr + .5);
+        if (!alpha) continue;
+        const t = clamp((FLOOR - y + .112 * r * front) / (SCALE * model.height));
+        const materialY = Math.round(t * (UV_H - 1));
+        const norm = normalScale[materialY], up = normalUp[materialY];
+        const materialIdx = 4 * (textureX[n] + UV_W * materialY);
+        const glazeGrain = tex[materialIdx + 3] / 255;
+        const key = Math.max(0, (-.64 * nx + .56 * front) * norm + .51 * up);
+        const softbox = Math.max(0, (-.48 * nx + .846 * front) * norm + .23 * up);
+        const square = softbox * softbox, fourth = square * square, eighth = fourth * fourth;
+        const shine = eighth * eighth;
+        const spec = shine * (.55 + .64 * glazeGrain) + shine * shine * shine * (glazeGrain * .52);
+        // A vertical studio window leaves an elongated, feathered reflection.
+        const panelX = clamp(1 - Math.abs(nx + .37 - .05 * up) / .13);
+        const panelTilt = clamp(1 - Math.abs(up - .15) / .72);
+        const windowLight = fade(panelX) * fade(panelTilt) * (6 + 11 * glazeGrain);
+        const rimLight = nx > .62 ? Math.pow((nx - .62) / .38, 2) * .13 : 0;
+        const illumination = .46 + .7 * key + .12 * Math.max(0, up) + .06 * front + rimLight;
+        const idx = 4 * (col + row * px);
+        data[idx] = tex[materialIdx] * illumination + 34 * spec + windowLight + 4 * rimLight;
+        data[idx + 1] = tex[materialIdx + 1] * illumination + 38 * spec + windowLight + 8 * rimLight;
+        data[idx + 2] = tex[materialIdx + 2] * illumination + 40 * spec + windowLight + 19 * rimLight;
+        data[idx + 3] = alpha * 255;
+      }
+    }
+    c.putImageData(img, 0, 0);
+    return {layer, x: CX - margin, y: top};
+  }
+
+  function halfProfile(ctx, points) {
+    ctx.beginPath();
+    ctx.moveTo(CX, zToY(points[0].z));
+    for (const p of points) ctx.lineTo(CX + p.r * SCALE, zToY(p.z));
+    ctx.lineTo(CX, zToY(points.at(-1).z));
+    ctx.closePath();
+  }
+
+  function crossSection(ctx, model, water) {
+    const top = zToY(model.height), inner = model.inner;
+    ctx.save();
+    halfProfile(ctx, model.outer);
+    ctx.fillStyle = '#cc9c74'; ctx.fill(); ctx.clip();
+    // Grog in the exposed clay wall. Its position is constant across water edits.
+    const rand = random(131);
+    const max = model.maxRadius * SCALE, height = FLOOR - top;
+    for (let i = 0; i < max * height * .055; i++) {
+      const x = CX + rand() * max, y = top + rand() * height;
+      ctx.fillStyle = rand() < .6 ? 'rgba(89,48,32,.32)' : 'rgba(254,229,186,.68)';
+      ctx.fillRect(x, y, rand() * 1.3 + .3, .65);
+    }
+    halfProfile(ctx, inner);
+    const cavity = ctx.createLinearGradient(CX, 0, CX + max, 0);
+    cavity.addColorStop(0, '#857266'); cavity.addColorStop(.44, '#9b8777'); cavity.addColorStop(.81, '#ad9680'); cavity.addColorStop(1, '#a08975');
+    ctx.fillStyle = cavity; ctx.fill();
+    ctx.strokeStyle = 'rgba(65,49,42,.48)'; ctx.lineWidth = .8; ctx.stroke();
+    ctx.clip();
+    const innerShade = ctx.createLinearGradient(0, top, 0, FLOOR);
+    innerShade.addColorStop(0, 'rgba(48,39,37,.28)'); innerShade.addColorStop(.34, 'rgba(51,42,38,.02)');
+    innerShade.addColorStop(1, 'rgba(50,42,37,.23)');
+    ctx.fillStyle = innerShade; ctx.fillRect(CX, top, max + 1, height);
+    for (let i = 0; i < height * .36; i++) {
+      const y = top + rand() * height;
+      ctx.beginPath(); ctx.moveTo(CX - 1, y);
+      ctx.quadraticCurveTo(CX + max * .68, y + max * .035, CX + max * 1.12, y - max * .058);
+      ctx.strokeStyle = 'rgba(226,206,175,.055)'; ctx.lineWidth = .55 + rand(); ctx.stroke();
+    }
+    if (water > 0 && model.capacity > 0) {
+      const level = zToY(model.levelFor(water));
+      const liquid = ctx.createLinearGradient(CX, level, CX + max * .32, FLOOR + 2);
+      liquid.addColorStop(0, '#67aab9'); liquid.addColorStop(.43, '#5294a9'); liquid.addColorStop(1, '#33768f');
+      ctx.fillStyle = liquid; ctx.fillRect(CX, level, max + 1, FLOOR + 1 - level);
+      ctx.fillStyle = '#d3eef0'; ctx.fillRect(CX, level, max + 1, 1.4);
+    }
+    ctx.restore();
+  }
+
+  function draw(canvas, model, options = {}) {
+    const glaze = Object.hasOwn(palettes, options.glaze) ? options.glaze : 'lapis';
+    const dpr = Math.min(2, Math.max(1, globalThis.devicePixelRatio || 1));
+    if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
+    if (canvas.height !== Math.round(H * dpr)) canvas.height = Math.round(H * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawWheel(ctx, dpr);
+    const base = model.outer[0].r * SCALE;
+    radialShadow(ctx, CX + 5, FLOOR + 5, base + 37, Math.max(5, base * .19), 'rgba(39,27,23,.76)');
+    const previous = bodyCache.get(model);
+    const body = previous && previous.glaze === glaze && previous.dpr === dpr ? previous.body : renderBody(model, glaze, dpr);
+    bodyCache.set(model, {glaze, dpr, body});
+    ctx.save();
+    if (options.section) {
+      ctx.beginPath(); ctx.rect(0, 0, CX, H); ctx.clip();
+    }
+    ctx.drawImage(body.layer, body.x, body.y, body.layer.width / dpr, body.layer.height / dpr);
+    drawLip(ctx, model, glaze);
+    ctx.restore();
+    if (options.section) crossSection(ctx, model, options.water || 0);
+  }
+
+  globalThis.KilnRender = {draw};
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const xmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+
+  function escapeXml(value) {
+    return String(value)
+      .replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, "")
+      .replace(/[&<>"']/g, character => xmlEntities[character]);
+  }
+
+  // Keep long names inside their printed field. Metadata retains the full text.
+  function printedName(value, limit) {
+    const characters = Array.from(value);
+    let width = 0;
+    for (let index = 0; index < characters.length; index++) {
+      width += /^[a-z0-9 .,-]$/.test(characters[index]) ? 0.7 : 1;
+      if (width > limit) return escapeXml(characters.slice(0, index).join("") + "…");
+    }
+    return escapeXml(value);
+  }
+
+  const coord = number => Number(number.toFixed(4));
+  const measured = number => Number(number.toFixed(1));
+
+  // Traverse from the right lip, down and across the floor, then up to the left lip.
+  function contour(points) {
+    const right = points.slice().reverse().map(({ r, z }) => `${coord(r)} ${coord(z)}`);
+    const left = points.map(({ r, z }) => `${coord(-r)} ${coord(z)}`);
+    return "M" + right.concat(left).join(" L");
+  }
+
+  function metric(x, label, value, ink = "#272c29") {
+    const reading = value > 0 && measured(value) === 0 ? "＜0.1" : measured(value);
+    return `<g transform="translate(${x} 0)" fill="${ink}">
+      <text y="248" class="small">${label}</text>
+      <text y="256.5" class="reading">${reading}<tspan class="unit"> mL</tspan></text>
+    </g>`;
+  }
+
+  function svg(model, { name = "未命名器形", glazeName = "素胎", water = 0 } = {}) {
+    const { outer, inner, maxRadius, height, wall, capacity } = model;
+    const title = String(name);
+    const glaze = String(glazeName);
+    const poured = Math.max(0, Number(water) || 0);
+    const retained = Math.min(capacity, poured);
+    const overflow = Math.max(0, poured - capacity);
+    const level = model.levelFor(retained);
+    const outerPath = contour(outer);
+    const innerPath = contour(inner);
+    const outerLip = outer[outer.length - 1].r;
+    const innerLip = inner[inner.length - 1].r;
+    const axis = 106;
+    const base = 140 + height / 2;
+    const top = base - height;
+    const left = axis - maxRadius;
+    const right = axis + maxRadius;
+    const widest = outer.reduce((a, b) => b.r > a.r ? b : a);
+    const widthY = base + 8.5;
+    const heightX = left - 6;
+    let waterDrawing = "";
+    if (retained > 0) {
+      const upper = inner.findIndex(point => point.z >= level);
+      const b = inner[upper < 0 ? inner.length - 1 : upper];
+      const a = inner[Math.max(0, upper - 1)];
+      const waterRadius = a.z === b.z ? a.r : a.r + (b.r - a.r) * (level - a.z) / (b.z - a.z);
+      const wet = inner.filter(point => point.z < level);
+      wet.push({ z: level, r: waterRadius });
+      waterDrawing = `<path d="${contour(wet)} Z" fill="#e8f0ed"/>
+        <line id="waterline" x1="${coord(-waterRadius)}" x2="${coord(waterRadius)}" y1="${coord(level)}" y2="${coord(level)}"
+          stroke="#326c68" stroke-width=".5" stroke-dasharray="3 1.2"/>`;
+    }
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" lang="zh-CN" role="img" aria-labelledby="sheet-title sheet-description">
+  <title id="sheet-title">${escapeXml(title)} · 器形剖面图</title>
+  <desc id="sheet-description">釉色 ${escapeXml(glaze)}。器高 ${measured(height)} mm，最大外径 ${measured(maxRadius * 2)} mm，壁厚 ${measured(wall)} mm。总容量 ${measured(capacity)} mL，注水 ${measured(poured)} mL，留存 ${measured(retained)} mL，溢出 ${measured(overflow)} mL。</desc>
+  <defs>
+    <pattern id="section-hatch" width="2.1" height="2.1" patternUnits="userSpaceOnUse">
+      <rect width="2.1" height="2.1" fill="#f5f1ea"/>
+      <path d="M-.5 .5 L.5 -.5 M-.5 2.6 L2.6 -.5 M1.6 2.6 L2.6 1.6" fill="none" stroke="#ad9981" stroke-width=".17"/>
+    </pattern>
+    <style>
+      @page { size: A4 portrait; margin: 0; }
+      svg { font-family: "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; color: #272c29; }
+      text { fill: currentColor; }
+      .small { font-size: 2.9px; fill: #505750; }
+      .dimension { font-size: 3.1px; fill: #414b47; }
+      .reading { font: 6.1px Georgia,"Noto Serif CJK SC",serif; fill: inherit; }
+      .unit { font: 2.9px Arial,sans-serif; }
+      .rule { fill: none; stroke: #a4a9a0; stroke-width: .21; }
+      .measure { fill: none; stroke: #647067; stroke-width: .22; }
+    </style>
+  </defs>
+  <rect width="210" height="297" fill="white"/>
+  <g>
+    <text x="12" y="13.5" class="small" letter-spacing=".55">器形剖面图</text>
+    <text x="12" y="27.4" font-family="'Noto Serif CJK SC','Songti SC',serif" font-size="8" font-weight="600">${printedName(title, 16)}</text>
+    <text x="198" y="25.5" text-anchor="end" font-size="4">A4　/　1∶1</text>
+    <path d="M12 32.5H198" fill="none" stroke="#363e38" stroke-width=".42"/>
+    <text x="12" y="40.3" class="small">釉色　${printedName(glaze, 24)}</text>
+    <text x="138" y="40.3" class="small">壁厚　${measured(wall)} mm</text>
+    <text x="198" y="40.3" class="small" text-anchor="end">单位　mm</text>
+  </g>
+  <g id="vessel-section" transform="translate(${axis} ${coord(base)}) scale(1,-1)">
+    ${waterDrawing}
+    <path d="${outerPath} Z ${innerPath} Z" fill="url(#section-hatch)" fill-rule="evenodd"/>
+    <g stroke="#333d36" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path id="outer-contour" d="${outerPath}" stroke-width=".48"/>
+      <path id="inner-contour" d="${innerPath}" stroke-width=".33"/>
+      <path d="M${coord(outerLip)} ${coord(height)}H${coord(innerLip)} M${coord(-outerLip)} ${coord(height)}H${coord(-innerLip)}" stroke-width=".43"/>
+    </g>
+    <line id="center-axis" x1="0" x2="0" y1="-2.2" y2="${coord(height + 4)}" stroke="#778178" stroke-width=".21" stroke-dasharray="6 1.2 1 1.2"/>
+  </g>
+  <g id="height-dimension">
+    <path class="rule" d="M${coord(heightX - 1.2)} ${coord(top)}H${coord(axis - outerLip - 1)} M${coord(heightX - 1.2)} ${coord(base)}H${coord(axis - outer[0].r - 1)}"/>
+    <line class="measure" x1="${coord(heightX)}" y1="${coord(top)}" x2="${coord(heightX)}" y2="${coord(base)}"/>
+    <path fill="#647067" d="M${coord(heightX)} ${coord(top)}l-.72 2.9h1.44z M${coord(heightX)} ${coord(base)}l-.72 -2.9h1.44z"/>
+    <text class="dimension" text-anchor="middle" transform="translate(${coord(heightX - 1.6)} 140) rotate(-90)">器高　${measured(height)} mm</text>
+  </g>
+  <g id="diameter-dimension">
+    <path class="rule" d="M${coord(left)} ${coord(base - widest.z + 1)}V${coord(widthY + 1.1)} M${coord(right)} ${coord(base - widest.z + 1)}V${coord(widthY + 1.1)}"/>
+    <line class="measure" x1="${coord(left)}" y1="${coord(widthY)}" x2="${coord(right)}" y2="${coord(widthY)}"/>
+    <path fill="#647067" d="M${coord(left)} ${coord(widthY)}l2.9 -.72v1.44z M${coord(right)} ${coord(widthY)}l-2.9 -.72v1.44z"/>
+    <text x="${axis}" y="${coord(widthY - 1.4)}" class="dimension" text-anchor="middle">最大外径　${measured(2 * maxRadius)} mm</text>
+  </g>
+  <path d="M12 240H198" fill="none" stroke="#363e38" stroke-width=".42"/>
+  ${metric(12, "总容量", capacity)}
+  ${metric(60, "注水量", poured)}
+  ${metric(108, "留存水量", retained, "#326c68")}
+  ${metric(156, "溢出量", overflow, overflow > 0 ? "#945132" : "#272c29")}
+  <path d="M12 261.4H198" class="rule"/>
+  <g class="small">
+    <rect x="12" y="266.2" width="6.4" height="3" fill="url(#section-hatch)" stroke="#4a534b" stroke-width=".25"/>
+    <text x="21" y="269">胎体剖面</text>
+    <path d="M51 267.8h9" stroke="#778178" stroke-width=".27" stroke-dasharray="4 1 1 1"/>
+    <text x="62.5" y="269">中心轴</text>
+    <path d="M92 267.8h9" stroke="#326c68" stroke-width=".5" stroke-dasharray="3 1.2"/>
+    <text x="103.5" y="269">水位线</text>
+    <text x="198" y="269" text-anchor="end">${retained > 0 ? `水面距器底　${measured(level)} mm` : "空器"}</text>
+  </g>
+  <g id="scale">
+    <line id="calibration-bar" x1="12" y1="282" x2="62" y2="282" stroke="#313a34" stroke-width=".4"/>
+    <path d="M12 279.6v3.8 M22 280.5v1.5 M32 280.5v1.5 M42 280.5v1.5 M52 280.5v1.5 M62 279.6v3.8" stroke="#313a34" fill="none" stroke-width=".32"/>
+    <text x="12" y="288" class="small">0</text>
+    <text x="62" y="288" class="small" text-anchor="end">50 mm</text>
+  </g>
+  <text x="198" y="284.5" text-anchor="end" font-size="3.55">以 100% 实际大小打印</text>
+</svg>`;
+  }
+
+  globalThis.KilnExport = Object.freeze({ svg });
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const samples = KilnSamples,
+    fractions = KilnGeometry.fractions;
+  const glazes = { lapis: "钴蓝釉", celadon: "青瓷釉", ember: "铁赤釉" };
+  const points = ["足底", "足缘", "下腹", "中腹", "肩部", "颈部", "口沿"];
+  const uid = "kiln-profile.studio.v1";
+  const cx = 370,
+    baseY = 385,
+    scale = 2.05;
+  const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const svgNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs = {}) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+  function changesFromSample(s) {
+    return { radii: [...s.radii], glaze: s.glaze, point: s.point };
+  }
+  const drafts = Object.fromEntries(samples.map((s) => [s.id, changesFromSample(s)]));
+  let sample = samples[0],
+    section = false,
+    water = 500;
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(uid));
+      if (!saved) return;
+      for (const s of samples) {
+        const d = saved.drafts?.[s.id];
+        if (
+          Array.isArray(d?.radii) &&
+          d.radii.length === 7 &&
+          d.radii.every((n) => Number.isInteger(n) && n >= 14 && n <= 83) &&
+          Object.hasOwn(glazes, d.glaze) &&
+          Number.isInteger(d.point) &&
+          d.point >= 0 &&
+          d.point < 7
+        ) {
+          drafts[s.id] = { radii: d.radii.slice(), glaze: d.glaze, point: d.point };
+        }
+      }
+      sample = samples.find((s) => s.id === saved.sample) || sample;
+      section = saved.section === true;
+      if (Number.isInteger(saved.water) && saved.water >= 0 && saved.water <= 5000)
+        water = saved.water;
+    } catch {
+      /* The instrument also works when a browser blocks local storage. */
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(uid, JSON.stringify({ drafts, sample: sample.id, section, water }));
+    } catch {
+      /* Saving the standalone drawing is independent of local storage. */
+    }
+  }
+  restore();
+  const draft = () => drafts[sample.id];
+  let geometry;
+  function rebuild() {
+    geometry = KilnGeometry.model({ ...sample, radii: draft().radii });
+  }
+  function say(message) {
+    $("announce").textContent = message;
+  }
+
+  function miniature(s) {
+    const { outer } = KilnGeometry.model(s);
+    const path =
+      outer.map(({ r, z }, i) => (i ? "L" : "M") + -r + " " + -z).join(" ") +
+      " " +
+      outer
+        .slice()
+        .reverse()
+        .map(({ r, z }) => "L" + r + " " + -z)
+        .join(" ") +
+      "Z";
+    const svg = el("svg", { viewBox: "-95 -170 190 180", "aria-hidden": "true" });
+    svg.append(
+      el("path", {
+        d: path,
+        fill: { lapis: "#586879", celadon: "#83927c", ember: "#ab7659" }[s.glaze],
+      }),
+    );
+    svg.append(
+      el("path", {
+        d: `M ${-s.radii[6]} ${-s.height} h ${s.radii[6] * 2}`,
+        stroke: "#424d49",
+        "stroke-width": 3,
+      }),
+    );
+    return svg;
+  }
+  const sampleButtons = samples.map((s) => {
+    const button = document.createElement("button");
+    button.className = "sample";
+    button.dataset.id = s.id;
+    button.title = s.description;
+    button.append(miniature(s), document.createTextNode(s.name));
+    button.addEventListener("click", () => {
+      sample = s;
+      rebuild();
+      refresh();
+      save();
+      say("已选择" + s.name);
+    });
+    $("samples").append(button);
+    return button;
+  });
+  const glazeButtons = Object.entries(glazes).map(([id, label]) => {
+    const button = document.createElement("button");
+    button.className = "glaze " + id;
+    button.dataset.glaze = id;
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", () => {
+      draft().glaze = id;
+      refresh();
+      save();
+      say(label);
+    });
+    $("glazes").append(button);
+    return button;
+  });
+  function pointName(index) {
+    if (sample.id === "wan" && index === 4) return "上腹";
+    if (sample.id === "wan" && index === 5) return "近口";
+    return points[index];
+  }
+  for (let i = 0; i < points.length; i++) $("point").add(new Option(points[i], String(i)));
+  for (let z = 0; z <= 160; z += 5) {
+    const y = baseY - z * scale,
+      major = z % 40 === 0,
+      middle = z % 10 === 0;
+    $("ruler").append(
+      el("line", {
+        x1: major ? 65 : middle ? 71 : 75,
+        x2: 80,
+        y1: y,
+        y2: y,
+        stroke: major ? "#89907f" : "#b6baaa",
+        "stroke-width": 1,
+      }),
+    );
+    if (major) {
+      const label = el("text", {
+        x: 57,
+        y: y + 4,
+        "text-anchor": "end",
+        fill: "#697160",
+        "font-size": 11,
+      });
+      label.textContent = z;
+      $("ruler").append(label);
+    }
+  }
+  const rulerUnit = el("text", {
+    x: 80,
+    y: baseY + 23,
+    fill: "#697160",
+    "font-size": 10,
+    "text-anchor": "end",
+  });
+  rulerUnit.textContent = "mm";
+  $("ruler").append(rulerUnit);
+  const labelLine = el("line", { class: "active-line" });
+  const pointLabel = el("text", { class: "node-tag" });
+  $("nodes").append(labelLine, pointLabel);
+  const waterLabel = el("text", {
+    "text-anchor": "end",
+    fill: "#285960",
+    "font-size": 12,
+    "font-weight": 600,
+  });
+  const levelLine = el("line", {
+    stroke: "#487780",
+    "stroke-width": 1.1,
+    "stroke-dasharray": "4 4",
+  });
+  $("watermark").append(levelLine, waterLabel);
+
+  let drag = null,
+    pendingFrame = 0;
+  function paint() {
+    pendingFrame = 0;
+    KilnRender.draw($("vessel"), geometry, { glaze: draft().glaze, section, water });
+  }
+  function queuePaint() {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(paint);
+  }
+  function setRadius(n) {
+    const current = draft(),
+      i = current.point;
+    const value = clamp(Math.round(n), 14, 83);
+    if (!Number.isFinite(value) || value === current.radii[i]) return;
+    current.radii[i] = value;
+    rebuild();
+    refresh();
+  }
+  function choosePoint(index) {
+    draft().point = index;
+    refresh();
+  }
+  function svgPoint(event) {
+    const pt = new DOMPoint(event.clientX, event.clientY);
+    return pt.matrixTransform($("editor").getScreenCTM().inverse());
+  }
+  // Some mobile browsers hand a long drag on an SVG child back to page scrolling.
+  // Claim only touches that start on a handle; the rest of the plate can still scroll.
+  $("nodes").addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.target.closest(".hotspot") && event.cancelable) event.preventDefault();
+    },
+    { passive: false },
+  );
+  const handles = fractions.map((f, i) => {
+    const g = el("g", {
+      class: "hotspot",
+      tabindex: "0",
+      role: "slider",
+      "aria-orientation": "horizontal",
+      "aria-valuemin": 14,
+      "aria-valuemax": 83,
+      "data-index": i,
+    });
+    g.append(
+      el("circle", { r: 15, fill: "transparent" }),
+      el("circle", { class: "halo", r: 8.1 }),
+      el("circle", { class: "ring", r: 4.6 }),
+    );
+    g.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      const pt = svgPoint(event);
+      // Close foot and lip nodes share a touch target. Pick the closest visible centre.
+      let nearest = i,
+        distance = Infinity;
+      for (let n = 0; n < fractions.length; n++) {
+        const dx = cx + scale * draft().radii[n] - pt.x;
+        const dy = baseY - sample.height * scale * fractions[n] - pt.y;
+        const squared = dx * dx + dy * dy;
+        if (squared < distance) {
+          nearest = n;
+          distance = squared;
+        }
+      }
+      handles[nearest].focus({ preventScroll: true });
+      choosePoint(nearest);
+      drag = { id: event.pointerId, startX: pt.x, initial: draft().radii[nearest] };
+      g.setPointerCapture(event.pointerId);
+    });
+    g.addEventListener("pointermove", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      setRadius(drag.initial + (svgPoint(event).x - drag.startX) / scale);
+    });
+    function release(event) {
+      if (drag?.id !== event.pointerId) return;
+      drag = null;
+      save();
+      say(pointName(draft().point) + "半径 " + draft().radii[draft().point] + " 毫米");
+    }
+    g.addEventListener("lostpointercapture", release);
+    g.addEventListener("pointerup", release);
+    g.addEventListener("pointercancel", release);
+    g.addEventListener("focus", () => {
+      if (draft().point !== i) choosePoint(i);
+    });
+    g.addEventListener("keydown", (event) => {
+      const step = event.shiftKey ? 5 : 1;
+      switch (event.key) {
+        case "ArrowLeft":
+          setRadius(draft().radii[i] - step);
+          break;
+        case "ArrowRight":
+          setRadius(draft().radii[i] + step);
+          break;
+        case "Home":
+          setRadius(14);
+          break;
+        case "End":
+          setRadius(83);
+          break;
+        case "ArrowUp":
+          handles[Math.min(6, i + 1)].focus();
+          break;
+        case "ArrowDown":
+          handles[Math.max(0, i - 1)].focus();
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      save();
+    });
+    $("nodes").append(g);
+    return g;
+  });
+
+  function refresh() {
+    const d = draft(),
+      idx = d.point,
+      radius = d.radii[idx],
+      height = sample.height;
+    $("plate-no").textContent = "器样 " + String(samples.indexOf(sample) + 1).padStart(2, "0");
+    $("sample-name").textContent = sample.name;
+    $("spec-en").textContent = sample.en;
+    $("point").value = idx;
+    for (let i = 0; i < 7; i++) {
+      const label = pointName(i);
+      $("point").options[i].textContent =
+        label + " · 距底 " + Math.round(height * fractions[i]) + " mm";
+      handles[i].setAttribute(
+        "transform",
+        `translate(${cx + scale * d.radii[i]} ${baseY - height * fractions[i] * scale})`,
+      );
+      handles[i].classList.toggle("active", i === idx);
+      handles[i].setAttribute("aria-label", label + "半径");
+      handles[i].setAttribute("aria-valuenow", d.radii[i]);
+      handles[i].setAttribute("aria-valuetext", d.radii[i] + " 毫米");
+    }
+    const x = cx + scale * radius,
+      y = baseY - height * fractions[idx] * scale;
+    const endX = Math.max(570, x + 52);
+    for (const [k, v] of Object.entries({ x1: x + 11, y1: y, x2: endX - 5, y2: y }))
+      labelLine.setAttribute(k, v);
+    pointLabel.setAttribute("x", endX);
+    pointLabel.setAttribute("y", y + 4);
+    pointLabel.textContent = "半径 " + radius + " mm";
+    $("radius").value = radius;
+    $("radius").style.setProperty("--filled", ((radius - 14) / 69) * 100 + "%");
+    $("radius-value").textContent = radius + " mm";
+    $("less").disabled = radius === 14;
+    $("more").disabled = radius === 83;
+    $("glaze-name").textContent = glazes[d.glaze];
+    sampleButtons.forEach((b, i) => b.setAttribute("aria-pressed", samples[i] === sample));
+    glazeButtons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.glaze === d.glaze));
+    $("view-outer").setAttribute("aria-pressed", !section);
+    $("view-section").setAttribute("aria-pressed", section);
+    $("height").textContent = height;
+    $("diameter").textContent = number.format(geometry.maxRadius * 2);
+    $("capacity").textContent = number.format(geometry.capacity);
+    if (document.activeElement !== $("water")) $("water").value = water;
+    document
+      .querySelectorAll("[data-water]")
+      .forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.water) === water));
+    const level = geometry.levelFor(water),
+      depth = water ? level - geometry.wall : 0;
+    const spill = Math.max(0, water - geometry.capacity);
+    const showLevel = section && water > 0;
+    $("watermark").style.display = showLevel ? "" : "none";
+    if (showLevel) {
+      let yy = baseY - level * scale;
+      for (const [k, v] of Object.entries({ x1: 151, y1: yy, x2: cx, y2: yy }))
+        levelLine.setAttribute(k, v);
+      waterLabel.setAttribute("x", 189);
+      waterLabel.setAttribute("y", yy - 7);
+      waterLabel.textContent = "水面";
+    }
+    $("water-result").classList.toggle("spill", spill > 0);
+    $("water-result").textContent =
+      water === 0
+        ? "空器 · 水深 0 mm"
+        : "水深 " +
+          depth.toFixed(1) +
+          " mm" +
+          (spill > 0
+            ? " · 溢出 " + (spill < 0.05 ? "＜0.1" : number.format(spill)) + " mL"
+            : " · 从内底量起");
+    $("plate-hint").textContent = section
+      ? "水深 " + depth.toFixed(1) + " mm · 径向壁厚 " + sample.wall + " mm"
+      : "横向拖动坯点调整半径";
+    queuePaint();
+  }
+  function mode(next) {
+    section = next;
+    refresh();
+    save();
+  }
+  $("view-outer").onclick = () => mode(false);
+  $("view-section").onclick = () => mode(true);
+  $("point").onchange = (e) => {
+    choosePoint(Number(e.target.value));
+    save();
+  };
+  $("less").onclick = () => {
+    setRadius(draft().radii[draft().point] - 1);
+    save();
+  };
+  $("more").onclick = () => {
+    setRadius(draft().radii[draft().point] + 1);
+    save();
+  };
+  $("radius").oninput = (e) => setRadius(Number(e.target.value));
+  $("radius").onchange = save;
+  $("reset").onclick = () => {
+    draft().radii = [...sample.radii];
+    draft().point = sample.point;
+    rebuild();
+    refresh();
+    save();
+    say(sample.name + "的轮廓已复原");
+  };
+  function pour(n) {
+    water = n;
+    $("water").value = n;
+    section = true;
+    refresh();
+    save();
+    say($("water-result").textContent);
+  }
+  function commitWater() {
+    const input = $("water");
+    if (input.value === "" || !Number.isFinite(input.valueAsNumber)) {
+      input.value = water;
+      say("请输入 0 至 5000 之间的整数毫升数");
+      return;
+    }
+    pour(clamp(Math.round(input.valueAsNumber), 0, 5000));
+  }
+  $("water").onchange = commitWater;
+  $("water").addEventListener("blur", () => {
+    if ($("water").value === "") $("water").value = water;
+  });
+  $("water").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      commitWater();
+      $("water").blur();
+    }
+  });
+  document.querySelectorAll("[data-water]").forEach((b) => {
+    b.onclick = () => pour(Number(b.dataset.water));
+  });
+  $("open-guide").onclick = () => $("guide").showModal();
+  $("close-guide").onclick = () => $("guide").close();
+  $("guide").addEventListener("click", (e) => {
+    if (e.target === $("guide")) {
+      const rect = $("guide").getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      )
+        $("guide").close();
+    }
+  });
+  $("download").onclick = () => {
+    const text = KilnExport.svg(geometry, {
+      name: sample.name,
+      glazeName: glazes[draft().glaze],
+      water,
+    });
+    const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "旋坯-" + sample.name + "-A4.svg";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    say("已生成 " + sample.name + " 的 A4 截面图");
+  };
+  rebuild();
+  refresh();
+  new ResizeObserver(queuePaint).observe($("stage"));
+})();
+
+</script>
+  </body>
+</html>

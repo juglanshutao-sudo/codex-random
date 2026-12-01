@@ -26,3 +26,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [回线印务所 · Roulette Press](roulette-press/) — 转动齿轮描出闭合纹样，叠印不同齿比与墨色，导出自己的矢量版画。下载项目内的 `index.html` 即可离线制版。
 
 [回声测绘室 · Roomtone](roomtone-lab/) — 摆放声源与听者，比较同一记拍手在软毡、木板和石墙间的回声，导出 WAV。下载项目内的 `Roomtone.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 开始。
+
+[旋坯 · Kiln Profile](kiln-profile/) — 拖动陶坯轮廓，观察同一杯水在罐、瓶、钵里的深度，导出 1:1 的 A4 截面图。下载项目内的 `index.html` 即可体验。
