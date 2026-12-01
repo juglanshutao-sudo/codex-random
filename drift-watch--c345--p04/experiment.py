@@ -119,6 +119,22 @@ def summarize(rows, condition):
     return summary
 
 
+def matched_budget(first, second, n):
+    return (3 * n <= 100 * first <= 7 * n and 3 * n <= 100 * second <= 7 * n
+            and 100 * abs(first - second) <= 2 * n)
+
+
+def magnitude_verdict(effect, matched):
+    interval = effect["ci95"]
+    if not matched or interval is None:
+        return "误报预算或区间不足"
+    if interval[1] < 8:
+        return "近似区间上限低于 8 点"
+    if interval[0] >= 8:
+        return "近似区间下限达到 8 点"
+    return "近似区间仍覆盖 8 点门槛"
+
+
 def study(seed, calibration_n, holdout_n, shift_n, csv_file):
     writer = csv.DictWriter(csv_file, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
@@ -131,17 +147,17 @@ def study(seed, calibration_n, holdout_n, shift_n, csv_file):
         rows = list(records(seed, case, count, thresholds))
         writer.writerows(rows)
         groups[case.key] = summarize(rows, case)
-    rates = [groups[HOLD.key][m]["rate"] for m in METHODS]
-    matched = all(0.03 <= rate <= 0.07 for rate in rates) and abs(rates[0] - rates[1]) <= 0.02
+    counts = [groups[HOLD.key][m]["false_alarms"] for m in METHODS]
+    matched = matched_budget(*counts, holdout_n)
     effect = groups[PRIMARY.key]["common"]
     if not matched or effect["ci95"] is None:
         decision = "证据不足"
     elif effect["window_minus_ph"] >= 8 and effect["ci95"][0] > 0:
-        decision = "在声明范围内获得支持"
+        decision = "点估计达到 8 点且方向区间为正"
     elif effect["ci95"][1] < 8:
         decision = "8 点优势假设被反驳"
     else:
         decision = "证据不足"
     return {"schema": 1, "seed": seed, "sizes": [calibration_n, holdout_n, shift_n],
             "thresholds": dict(zip(METHODS, thresholds)), "matched": matched,
-            "decision": decision, "groups": groups}
+            "decision": decision, "magnitude": magnitude_verdict(effect, matched), "groups": groups}

@@ -12,7 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from detectors import Scores, SLACK, WARMUP, WINDOW
-from experiment import CHANGE, FIELDS, PRIMARY, first_outcome, measurements, restricted_wait, study
+from experiment import CHANGE, FIELDS, PRIMARY, first_outcome, measurements, restricted_wait, study, matched_budget, magnitude_verdict
 
 BASE = Path(__file__).resolve().parent / "evidence"
 
@@ -57,6 +57,15 @@ def check_endpoints():
 def main():
     check_online_scores()
     check_endpoints()
+    assert matched_budget(5, 3, 100) and matched_budget(5, 7, 100)
+    assert not matched_budget(3, 6, 100) and not matched_budget(2, 4, 100)
+    assert "覆盖" in magnitude_verdict({"ci95": [1.32, 19.10]}, True)
+    from recalibrate import examine
+    with (BASE / "recalibration.csv").open() as stream:
+        saved_blocks = list(csv.DictReader(stream))
+    for block, expected in zip(examine(), saved_blocks, strict=True):
+        assert {k:str(v) for k,v in block.items()} == expected
+    print("通过 · 整数误报边界、点估计与幅度区间、六个独立校准块")
     print("通过 · 独立枚举后缀与移动均值核对、暖机、输入检查、脉冲和漏报边界")
     saved = json.loads((BASE / "summary.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8", newline="") as out:

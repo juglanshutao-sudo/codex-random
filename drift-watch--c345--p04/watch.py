@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from detectors import Scores
-from experiment import ALL, CAL, CHANGE, HOLD, METHODS, PRIMARY_SEED, measurements, study
+from experiment import ALL, CAL, CHANGE, HOLD, METHODS, PRIMARY_SEED, measurements, study, magnitude_verdict
 
 HERE = Path(__file__).resolve().parent
 
@@ -29,7 +29,7 @@ def show(data):
         result = data["groups"][HOLD.key][method]
         print(f"{method:>6}  门限 {data['thresholds'][method]:.5f}  "
               f"{result['false_alarms']}/{result['n']} = {result['rate']:.2%}")
-    print("\n工况            共同风险集   窗口减PH等待     配对95%区间       PH/窗口限期漏报")
+    print("\n工况            共同风险集   窗口减PH等待     配对近似95%区间       PH/窗口限期漏报")
     for key, g in data["groups"].items():
         if "common" not in g:
             continue
@@ -44,6 +44,7 @@ def show(data):
     ar = data["groups"]["ar_null"]
     print(f"AR(1) ρ=0.6 健康流沿用原门限，误报 PH {ar['ph']['rate']:.1%} / 窗口 {ar['window']['rate']:.1%}")
     print("预定主结论 ·", data["decision"])
+    print("8 点幅度的独立区间判据 ·", magnitude_verdict(data["groups"]["step_050"]["common"], data["matched"]))
 
 
 def main():
