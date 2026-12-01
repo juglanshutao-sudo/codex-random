@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P02",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "project_path": "seam-witness--1cb6--p02",
+  "category": "F",
+  "claim_sequence": 178,
+  "purpose": "图像算法研究者",
+  "main_user_action": "比较两种切缝代价并检查反例",
+  "inputs_outputs": "已知形状→逐场景量表、见证图",
+  "distinct_from_related_projects": [
+    "已有 Narrowframe 是交互缩图和保护笔，本题比较新邻接代价与细线消失的冲突"
+  ],
+  "core_mechanism": "同一合成几何场景计算前向和后向切缝，跟踪原像素邻接与细线存活",
+  "outcome": "预登记图像的新邻接灰度差降低 22.2%，追加图像仅降低 11.9%；唯一最优路径也会抹掉细线。",
+  "exploration": true,
+  "demand_counted": false,
+  "demo": "evidence/comparison.png",
+  "run": "python experiment.py --out replay",
+  "research_result": "在预登记集获得支持，追加样本显示外推边界",
+  "title": "消失的细线",
+  "name": "消失的细线",
+  "version": "V3+",
+  "review": "review/README.md",
+  "verified_code_commit": "0772cf36f035b32fc3bd9f28e27b9de0c39f2e29",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p01",
+    "/root/p03",
+    "/root/p04"
+  ]
+}
