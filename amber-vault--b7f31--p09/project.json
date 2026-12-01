@@ -1,16 +1,31 @@
 {
-  "project_id":"20261201-b7f31-P09",
-  "batch_id":"20261201-b7f31",
-  "slot":"P09",
-  "name":"amber-vault",
-  "title":"Amber Vault",
-  "category":"B",
-  "owner":"/root/p09",
-  "purpose":"在结晶扩散前将易碎琥珀移入独立封存槽。",
-  "mechanism":"每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。",
-  "version":"V1",
-  "status":"ready_for_independent_review",
-  "entry":"index.html",
-  "commands":{"run":"python3 -m http.server 8000 --bind 127.0.0.1","verify":"node tests/verify.js","browser":"python3 tests/browser.py"},
-  "screenshots":["evidence/desktop.png","evidence/mobile.png"]
+  "project_id": "20261201-b7f31-P09",
+  "batch_id": "20261201-b7f31",
+  "slot": "P09",
+  "name": "amber-vault",
+  "title": "Amber Vault",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "在结晶扩散前将易碎琥珀移入独立封存槽。",
+  "mechanism": "每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "entry": "index.html",
+  "commands": {
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "verify": "node tests/verify.js",
+    "browser": "python3 tests/browser.py",
+    "test": "node tests/verify.js"
+  },
+  "screenshots": [
+    "evidence/desktop.png",
+    "evidence/mobile.png"
+  ],
+  "project_path": "amber-vault--b7f31--p09",
+  "main_user_action": "在结晶扩散前推动琥珀封存，按当前盘面提示或撤销后重新规划。",
+  "core_mechanism": "每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。",
+  "inputs_outputs": "棋盘与移动操作 → 封存成绩与可重放路径",
+  "demo": "index.html",
+  "preview": "evidence/desktop.png",
+  "evidence": "evidence/browser.json"
 }

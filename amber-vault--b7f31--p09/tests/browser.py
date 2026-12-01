@@ -8,6 +8,8 @@ import sys
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+sys.dont_write_bytecode = True
+from multitab import test_tabs, test_legacy
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='amber-ui-'))
@@ -23,6 +25,8 @@ keys = dict(U='ArrowUp', R='ArrowRight', D='ArrowDown', L='ArrowLeft')
 trace = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+    trace.append(test_tabs(browser,url))
+    trace.append(test_legacy(browser,url))
     page = browser.new_page(viewport={'width':1280,'height':860}, reduced_motion='reduce')
     errors = []
     page.on('pageerror', lambda err: errors.append(str(err)))
@@ -41,6 +45,9 @@ with sync_playwright() as pw:
         for j,d in enumerate(proof['route']):
             page.keyboard.press(keys[d])
             if i==0 and j==2:
+                page.locator('#hint').click()
+                assert page.locator('#hintText').inner_text()=='Move right. Shortest route: 3 more steps.'
+                assert page.locator('#steps').inner_text()=='11'
                 page.screenshot(path=OUT/'desktop.png', full_page=True)
         assert page.locator('#resultTitle').inner_text()=='Chamber secured.'
         assert page.locator('#record').inner_text()==f"Best {proof['shortest']} steps"
@@ -52,11 +59,24 @@ with sync_playwright() as pw:
     page.locator('dialog .row').first.click()
     page.locator('#restart').click()
     assert page.locator('#steps').inner_text()=='14'
-    for d in 'URRRRULLL': page.keyboard.press(keys[d])
+    for d in 'URRRRULL': page.keyboard.press(keys[d])
+    page.keyboard.press('h')
+    assert page.locator('#rewind').inner_text()=='Rewind 1 step'
+    page.locator('#rewind').click()
+    assert page.locator('#steps').inner_text()=='7'
+    page.keyboard.press('h')
+    assert 'Move down' in page.locator('#hintText').inner_text()
+    for d in 'LL': page.keyboard.press(keys[d])
     assert page.locator('#resultTitle').inner_text()=='Recovery required.'
     trace.append({'failure':page.locator('#status').inner_text()})
-    page.locator('#follow').click()
-    assert not page.locator('#result').is_visible()
+    page.locator('#hint').click()
+    assert page.locator('#rewind').inner_text()=='Rewind 2 steps'
+    page.screenshot(path=OUT/'recovery.png',full_page=True)
+    page.locator('#rewind').click()
+    assert not page.locator('#result').is_visible() and page.locator('#steps').inner_text()=='7'
+    page.reload()
+    assert page.locator('#steps').inner_text()=='7'
+    trace.append({'midrun_hint':'3 remaining','active_dead_end_rewind':1,'loss_rewind':2,'survived_refresh':True})
     mobile=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
     mobile.on('pageerror',lambda err:errors.append(str(err)))
     mobile.goto(url)
@@ -68,6 +88,10 @@ with sync_playwright() as pw:
     assert mobile.evaluate('document.documentElement.scrollWidth === innerWidth')
     mobile.screenshot(path=OUT/'mobile.png',full_page=True)
     trace.append({'desktop':'1280x860','mobile':'390x844','browser':browser.version,'touch_steps':2,'page_errors':errors})
+    mobile.set_viewport_size({'width':320,'height':700})
+    mobile.locator('#hint').tap()
+    assert mobile.evaluate('document.documentElement.scrollWidth === innerWidth')
+    assert 'Move right.' in mobile.locator('#hintText').inner_text()
     assert not errors
     browser.close()
 server.shutdown()

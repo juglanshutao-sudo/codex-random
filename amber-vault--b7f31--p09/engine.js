@@ -74,7 +74,20 @@
     }
     return {path:null, inspected:nodes.length};
   }
-  const api = {build,initial,step,solve,neighbor,directions};
+  function advise(room, history) {
+    const current=history.at(-1);
+    if(current.status==='won')return null;
+    // Search the present board first. A failed route may require several undos.
+    for(let i=history.length-1;i>=0;i--) {
+      if(history[i].status!=='active')continue;
+      const result=solve(room,history[i]);
+      if(result.path) return {
+        rewind:history.length-1-i, direction:result.path[0], remaining:result.path.length
+      };
+    }
+    return null;
+  }
+  const api = {build,initial,step,solve,advise,neighbor,directions};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.VaultEngine = api;
 })(globalThis);
