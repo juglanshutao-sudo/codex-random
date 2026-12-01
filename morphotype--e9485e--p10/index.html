@@ -11,10 +11,10 @@
 <p class="hint" id="hint">Drag on the print to add reagent. Run the field to develop the marks.</p>
 <p role="status" id="message"></p></section>
 <aside><section class="library" id="library"><h2>Plate library</h2><div class="samples" id="samples"></div></section>
-<section class="brushbox"><h2>Drawing tools</h2><div id="tools" class="tools">
-<button data-tool="reagent" aria-pressed="true"><span class="toolmark">●</span>Reagent</button>
-<button data-tool="barrier" aria-pressed="false"><span class="toolmark">▨</span>Barrier</button>
-<button data-tool="erase" aria-pressed="false"><span class="toolmark">◇</span>Eraser</button></div>
+<section class="brushbox"><div class="toolhead"><h2>Drawing tools</h2><button id="rewind" title="Rewind the field to just before your latest stroke" disabled>Undo stroke</button></div><div id="tools" class="tools">
+<button data-tool="reagent" aria-pressed="true"><span class="toolmark" aria-hidden="true">●</span>Reagent</button>
+<button data-tool="barrier" aria-pressed="false"><span class="toolmark" aria-hidden="true">▨</span>Barrier</button>
+<button data-tool="erase" aria-pressed="false"><span class="toolmark" aria-hidden="true">◇</span>Eraser</button></div>
 <label class="parameter" for="size"><span>Brush radius</span><output id="sizeval">4 cells</output></label><input type="range" id="size" min="1" max="14" value="4"></section>
 <section class="recipe"><h2>Reaction settings</h2>
 <label class="parameter" for="feed"><span>Feed <em>F</em></span><output id="feedval"></output></label><input id="feed" type="range" min="0.020" max="0.060" step=".0001">

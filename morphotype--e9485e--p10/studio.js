@@ -3,6 +3,7 @@ const {Field,plates,pixels,W,H}=Morphotype;
 const el=id=>document.getElementById(id);
 const canvas=el("print"),ctx=canvas.getContext("2d");
 let field=new Field().start(), tool="reagent", dirty=false, running=false;
+let beforeStroke=null;
 let last=0, pointer=null, pending=null, point=[W>>1,H>>1];
 function say(text){el("message").textContent=text;}
 function draw(scale=3){
@@ -41,7 +42,7 @@ el("confirm").onclose=()=>{
   if(el("confirm").returnValue==="yes")action();
 };
 function setPlate(index,seed,feed=plates[index].feed,kill=plates[index].kill){
-  field=new Field(index,seed);field.feed=feed;field.kill=kill;field.start();dirty=false;update();say("");
+  clearUndo();field=new Field(index,seed);field.feed=feed;field.kill=kill;field.start();dirty=false;update();say("");
   if(matchMedia("(max-width:650px)").matches){
     el("title").focus({preventScroll:true});
     document.querySelector(".work").scrollIntoView({block:"start"});
@@ -83,6 +84,19 @@ function showCursor(pos){
   Object.assign(c.style,{display:"block",left:pos[0]*100/W+"%",top:pos[1]*100/H+"%",
     width:r*200/W+"%",height:r*200/H+"%"});
 }
+function prepareStroke(){
+  beforeStroke={u:field.u.slice(),v:field.v.slice(),wall:field.wall.slice(),
+    feed:field.feed,kill:field.kill,age:field.age};
+  el("rewind").disabled=false;
+}
+function clearUndo(){beforeStroke=null;el("rewind").disabled=true;}
+el("rewind").onclick=()=>{
+  if(!beforeStroke)return;
+  const s=beforeStroke;
+  field.u.set(s.u);field.v.set(s.v);field.wall.set(s.wall);field.neighbours();
+  field.feed=s.feed;field.kill=s.kill;field.age=s.age;dirty=true;
+  clearUndo();update();say("Rewound the field and its settings to just before your last stroke.");
+};
 function paint(start,end){
   const r=Number(el("size").value),dx=end[0]-start[0],dy=end[1]-start[1];
   const count=Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(.75,r*.6)));
@@ -92,7 +106,7 @@ function paint(start,end){
 canvas.onpointerdown=e=>{
   if(pointer!==null||e.button!==0)return;
   canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
-  pointer=e.pointerId;point=position(e);paint(point,point);showCursor(point);
+  pointer=e.pointerId;point=position(e);prepareStroke();paint(point,point);showCursor(point);
 };
 canvas.onpointermove=e=>{
   if(pointer!==null&&e.pointerId!==pointer)return;
@@ -104,7 +118,7 @@ canvas.onblur=()=>{el("cursor").style.display="none";};
 canvas.onfocus=()=>showCursor(point);
 canvas.onkeydown=e=>{
   const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-  if(e.key===" "){e.preventDefault();paint(point,point);showCursor(point);}
+  if(e.key===" "){e.preventDefault();prepareStroke();paint(point,point);showCursor(point);}
   else if(moves[e.key]){
     e.preventDefault();const [dx,dy]=moves[e.key],n=e.shiftKey?8:1;
     point=[Math.max(0,Math.min(W-1,point[0]+n*dx)),Math.max(0,Math.min(H-1,point[1]+n*dy))];showCursor(point);
@@ -130,7 +144,7 @@ el("file").onchange=async e=>{
   try{
     if(file.size>3000000)throw Error("Field file exceeds 3 MB.");
     const restored=Field.open(JSON.parse(await file.text()));
-    ask(()=>{field=restored;dirty=false;update();say("Field opened. Run or step to continue.");});
+    ask(()=>{clearUndo();field=restored;dirty=false;update();say("Field opened. Run or step to continue.");});
   }catch(err){say("Could not open field. "+err.message);}
 };
 update();requestAnimationFrame(tick);
