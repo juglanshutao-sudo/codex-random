@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "辫渡",
+  "category": "B",
+  "claim_event_id": "20261202-c7a91/P16/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 448,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "代数解谜玩家",
+  "main_user_action": "在有限步数里施用辫关系变换和反向消去达到目标",
+  "core_mechanism": "有限演算保存每次合法变换并复播同值证书",
+  "inputs_outputs": "生成元词和玩家走法→验证历史、关卡与终局",
+  "distinct_from_related_projects": [
+    "与织机穿综或线纹求解不同，操作空间是辫群生成元词"
+  ],
+  "project_path": "braid-ferry--c7a91--p16",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.548082+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "填字交叉审计",
+  "category": "G",
+  "claim_event_id": "20261202-c7a91/P15/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 447,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "字谜制作者",
+  "main_user_action": "用词库检查交格传播与全异词分配中无法兼得的槽",
+  "core_mechanism": "从格盘抽取跨槽约束、传播字母与检验词条匹配，输出可解释冲突证据",
+  "inputs_outputs": "格盘和候选词库→词域、冲突交点及匹配证据",
+  "distinct_from_related_projects": [
+    "在研断词以模型预测词内边界，本项目核对字谜全局词位约束"
+  ],
+  "project_path": "cross-slot--c7a91--p15",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.547952+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

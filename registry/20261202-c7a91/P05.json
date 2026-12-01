@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "口述影像留白排程",
+  "category": "C",
+  "claim_event_id": "20261202-c7a91/P05/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 437,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "口述影像录制编辑",
+  "main_user_action": "导入对白保护区及候选口述片段并导出录制单",
+  "core_mechanism": "按片段时窗和次序优化加权接纳并解释落选",
+  "inputs_outputs": "WebVTT与含时长的片段→描述轨、带来源的缺口诊断",
+  "distinct_from_related_projects": [
+    "字幕改行和变速剪辑均不解决口述片段选择和避开对白排程"
+  ],
+  "project_path": "description-gap--c7a91--p05",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.544284+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

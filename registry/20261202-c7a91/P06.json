@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "公交服务日变动账",
+  "category": "C",
+  "claim_event_id": "20261202-c7a91/P06/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 438,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "公交数据发布与验收人员",
+  "main_user_action": "按指定服务日对照两版时刻表",
+  "core_mechanism": "对含日历例外的已开班次建多重集合，跨版本抵消后按线路统计",
+  "inputs_outputs": "两份静态 GTFS 与日期→班次增减明细、聚合和审计依据",
+  "distinct_from_related_projects": [
+    "换乘余量分析接续，线路折线配准处理空间坐标，本项目核对发布差异"
+  ],
+  "project_path": "service-delta--c7a91--p06",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.545106+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "变星观测空档图",
+  "category": "C",
+  "claim_event_id": "20261202-c7a91/P08/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 440,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "编制观测计划的变星观测者",
+  "main_user_action": "对给定周期和多波段观测折相并定位下一次缺口",
+  "core_mechanism": "按滤光片在周期圆周上寻找跨相位零点的最大未采样弧",
+  "inputs_outputs": "时刻、滤光片、星历→相位图、逐带缺口与时间窗",
+  "distinct_from_related_projects": [
+    "已有不均匀谱实验估计未知频率，此处周期已给定，输出覆盖诊断"
+  ],
+  "project_path": "phase-watch--c7a91--p08",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.546196+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "拟随机积分的坐标次序",
+  "category": "F",
+  "claim_event_id": "20261202-c7a91/P04/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 436,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "高维积分算法研究者",
+  "main_user_action": "置换同一函数的输入维序，按相同预算重复估计积分",
+  "core_mechanism": "随机化低差异序列与普通蒙特卡洛在有效维度变化下的配对误差实验",
+  "inputs_outputs": "维度排列、样本预算、随机化重复→RMSE、误差分布和敏感性",
+  "distinct_from_related_projects": [
+    "已有窄峰求积采用一维区间细分，本项目测高维网点维序"
+  ],
+  "project_path": "digit-order--c7a91--p04",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.543932+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}

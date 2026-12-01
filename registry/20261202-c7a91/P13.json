@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c7a91",
+  "project_id": "20261202-c7a91-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "恒星转盘",
+  "category": "D",
+  "claim_event_id": "20261202-c7a91/P13/1",
+  "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+  "claim_sequence": 445,
+  "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+  "purpose": "观星者与星图制作者",
+  "main_user_action": "按纬度与当地恒星时旋转活动星图并输出可打印叠片",
+  "core_mechanism": "将恒星坐标与纬度地平遮罩统一投影，在球面高度上独立校验可见星",
+  "inputs_outputs": "纬度、时刻与星表→转动星图、地平开窗和可打印叠片",
+  "distinct_from_related_projects": [
+    "日晷项目从太阳时角求影线，本作定位恒星并校验地平窗"
+  ],
+  "project_path": "sidereal-wheel--c7a91--p13",
+  "work_branch": "lab/batch-20261202-c7a91",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:26.547644+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行核心验证"
+}
