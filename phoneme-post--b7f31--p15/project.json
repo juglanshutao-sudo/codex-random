@@ -3,8 +3,8 @@
   "project_id": "20261201-b7f31-P15",
   "slot": "P15",
   "category": "E",
-  "version": "1.0",
-  "status": "v1_frozen_for_independent_review",
+  "version": "3.0",
+  "status": "v3_ready_for_independent_recheck",
   "purpose": "训练、审阅和验证可解释的英语拼写到音素序列模型",
   "mechanism": "从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估",
   "requirements": "Python >=3.10, standard library only",
@@ -12,6 +12,8 @@
     "demo": "python phoneme.py predict models/segment.json shred bookwork",
     "train": "python phoneme.py train data/train.tsv my-model.json --skip-unalignable",
     "evaluate": "python phoneme.py evaluate models/segment.json data/heldout.tsv --single models/single.json",
-    "verify": "python verify.py --full"
+    "verify": "python verify.py --full",
+    "correct": "python phoneme.py correct models/segment.json shred decision.json --candidate 3",
+    "align": "python phoneme.py align models/segment.json phoneme F OW N IY M"
   }
 }

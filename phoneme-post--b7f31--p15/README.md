@@ -25,7 +25,7 @@ python verify.py --full
 
 快速检查使用可枚举的小模型穷举每条路径，核对精确候选概率；完整检查还在临时目录从 TSV 重训两个模型、重做 300 个配对实验、比较权重、逐词结果和报告文件。完整实验无需上游词典或联网。
 
-**替换语料**　UTF-8，每行一条，用一个 Tab 分隔拼写与空格分隔的音素。如 `ship<TAB>SH IH P`，其中 `<TAB>` 为实际制表符。同一拼写写在多行可保留多个读音，完全重复的行合并。一个词为 1–48 个字母，先 casefold，再 NFC 规范化；音素标签可以自定义。以 # 开头的行及空行跳过。训练的每一字母最多产生两个音素，默认对超限读音报告词名并退出；可显式选择跳过。评估会拒绝任何与模型训练输入重叠的拼写。所有结果放在指定输出文件，建议使用新路径。
+**替换语料**　UTF-8，每行一条，用一个 Tab 分隔拼写与空格分隔的音素。如 `ship<TAB>SH IH P`，其中 `<TAB>` 为实际制表符。同一拼写写在多行可保留多个读音，完全重复的行合并。一个词为 1–48 个字母，先 casefold，再 NFC 规范化；音素标签可以自定义。以 # 开头的行及空行跳过。训练的每一字母最多产生两个音素，默认对超限读音报告词名并退出；可显式选择跳过。评估会拒绝任何与模型训练输入重叠的拼写。训练与评估会在写入前核对输出路径和所有输入的文件身份，含符号链接及硬链接。保存时先完整写入同目录临时文件，再原子替换目的地。
 
 **权重和对齐**　每一步消费 1–2 个字母并输出 0–2 个音素；可把无声片段显示为 ∅。用位置加权共现初始化词表的单调格，四轮 Viterbi 硬对齐与相对频率重估得到片段分布。较长拼写片段至少见于三种训练拼写。默认长度权重 0.78 和 0.22，可用 `--max-graph 1` 训练单字母消融。模型是普通 JSON，包含片段权重、各轮轨迹、输入摘要和防泄漏用的训练拼写列表。
 
@@ -43,6 +43,28 @@ python verify.py --full
 预测可匹配到不同长度的最邻近参考，表中音素分母因而略有差异。H1 在此语料划分的预定点估计上被反驳。差值 +0.47 个百分点，按词配对 2,000 次重采样的 95% 区间为 −1.47 至 +2.47 个百分点，证据也不足以判定总体方向。H2 在本划分获得支持，按最高候选概率等分后高分组 18/150 词正确，低分组 2/150。前三候选平均共覆盖 11.66% 模型质量。
 
 **看反例**　`pri` 的最高候选 `P R IH` 概率达 40.54%，两种参考分别以 AY 和 IY 结尾。`burgeoning` 的最高候选距其参考 7 次编辑。制约因素包括上下文独立的片段发音、固定长度权重、较小且含专名的训练集。系统忽略重音，也没有句子上下文。完整正反例可在 [逐词配对结果](evidence/paired.jsonl) 中按词检索。[原始报告](evidence/summary.json) · [真实 CLI 示例](evidence/demo.txt)
+
+**独立评审后的词长对照**　评审 A 指出词长可能解释概率排序。按最高概率从高到低的两组，平均字母数为 5.93、8.85；仅按拼写长度从短到长等分，平均长度为 5.75、9.03，已分别有 17/150、3/150 词正确。H2 只描述这个样本上的分组关系，数据无法确立置信度在词长之外的排查价值。此项为事后诊断，可用 `python length_check.py evidence/paired.jsonl` 独立重算。[诊断原始结果](evidence/length_check.json)
+
+**窄束反例**　独立评审 C 在 `amey` 穷举出 2,084 种读音。用 `--beam 1 --top 1` 搜到 AE IY（5.08%），用默认宽度搜到 AH M IY（8.47%，穷举第一名）。若手头已有候选，可直接运行 `python phoneme.py align models/segment.json amey AH M IY`，输出精确路径总概率与最佳对齐，无需让束搜索先发现该候选。
+
+## 保存人工订正并重训
+
+以下演示以新目录保留原模型、训练集与留出结果。先从建议中选择读音，再键入列表之外的读音；两张 JSON 决策单保存模型身份、当时看到的候选与对齐、接受的读音、操作方式和备注。
+
+```sh
+mkdir my-review
+python phoneme.py correct models/segment.json shred my-review/shred.json --candidate 3
+python phoneme.py correct models/segment.json phoneme my-review/phoneme.json --phones 'F OW N IY M'
+python phoneme.py apply models/segment.json data/train.tsv my-review/reviewed.tsv my-review/shred.json my-review/phoneme.json --heldout data/heldout.tsv
+python phoneme.py train my-review/reviewed.tsv my-review/model.json --skip-unalignable
+python phoneme.py align my-review/model.json phoneme F OW N IY M
+python phoneme.py evaluate my-review/model.json data/heldout.tsv --pairs my-review/heldout.jsonl
+```
+
+默认 `--policy add` 可增加一个读音。若要更正词典中整个词的标签，使用 `--policy replace` 将其全部原有变体替换为接受的一个读音。`--note` 可记录依据。决策文件采用只创建语义；同名旧记录会保留。合并时重新计算候选、核对模型及语料摘要，拒绝已经换过模型的决定、同批同词的多个决定及受保护的留出词。手工输入仅由编辑者确认，文件可独立审阅。部署到新的学习轮次时先基于新模型观察并作出新决定。每轮继续保留原始训练资料。
+
+在随附的两个**作者操作示例**中，训练输入由 1,600 词/1,722 条发音变成 1,602/1,724。重训前后 `shred` 已接受读音的精确模型概率从 5.4519% 变为 5.4554%，`phoneme` 从 0.1279% 变为 0.1299%。300 个保护词上的 PER 保持 817/1,890。本次演示检验决策持久化、重放和再评估，原预定消融结果仍以原模型为准。[两张可重放决定](examples/) · [模型与词表摘要、逐词前后对齐](evidence/correction_receipt.json) · [重训留出结果](evidence/reviewed_summary.json)
 
 ## 来源、参照与版本
 

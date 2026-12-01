@@ -4,8 +4,10 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from engine import corpus, decode, load, normalize, save, train
+from engine import corpus, decode, inspect_target, load, normalize, save, train
 from evaluation import evaluate
+from storage import distinct_output, atomic_text
+from corrections import decide, apply
 
 
 def read(path):
@@ -37,16 +39,49 @@ def main(argv=None):
     score.add_argument("heldout")
     score.add_argument("--single", help="second model for a paired ablation comparison")
     score.add_argument("--pairs", help="write per-word predictions and references in JSONL")
-    for cmd in (predict, score):
+    inspect = commands.add_parser("align", help="score a specified pronunciation across every alignment")
+    inspect.add_argument("model")
+    inspect.add_argument("word")
+    inspect.add_argument("phones", nargs="+")
+    correct = commands.add_parser("correct", help="save a replayable pronunciation decision for one word")
+    correct.add_argument("model")
+    correct.add_argument("word")
+    correct.add_argument("output", help="new JSON decision file")
+    choice = correct.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--candidate", type=int, help="rank in the displayed candidates")
+    choice.add_argument("--phones", help="edited space-separated phoneme transcription")
+    correct.add_argument("--policy", choices=("add", "replace"), default="add")
+    correct.add_argument("--note", default="", help="human-readable rationale or source")
+    merge = commands.add_parser("apply", help="replay correction files and export a reviewed training TSV")
+    merge.add_argument("model")
+    merge.add_argument("corpus")
+    merge.add_argument("output")
+    merge.add_argument("decisions", nargs="+")
+    merge.add_argument("--heldout", help="protect these reference spellings from training")
+    for cmd in (predict, score, correct):
         cmd.add_argument("--beam", type=int, default=24)
         cmd.add_argument("--top", type=int, default=3)
     args = parser.parse_args(argv)
     try:
         if args.action == "train":
+            distinct_output(args.output, args.corpus)
             model = train(corpus(args.corpus), args.max_graph, args.iterations, args.skip_unalignable)
             save(args.output, model)
             say({"model": args.output, "training_words_submitted": len(model["train_words"]),
                  "skipped": model["skipped"], "trace": model["trace"]})
+        elif args.action == "align":
+            say(inspect_target(load(read(args.model)), args.word, args.phones))
+        elif args.action == "correct":
+            distinct_output(args.output, args.model)
+            doc = decide(read(args.model), args.word, candidate=args.candidate, policy=args.policy,
+                         phones=args.phones.split() if args.phones is not None else None,
+                         note=args.note, beam=args.beam, top=args.top)
+            save(args.output, doc, create_only=True)
+            say({"decision": args.output, "word": doc["word"], "accepted": doc["accepted"]})
+        elif args.action == "apply":
+            distinct_output(args.output, args.model, args.corpus, args.heldout, *args.decisions)
+            say(apply(read(args.model), corpus(args.corpus), [read(p) for p in args.decisions],
+                      corpus(args.heldout) if args.heldout else {}, args.output))
         elif args.action == "predict":
             model = load(read(args.model))
             results = [decode(model, w, args.beam, args.top) for w in args.words]
@@ -70,12 +105,14 @@ def main(argv=None):
             say([{"spelling": g, "phones": list(p), "weight": q}
                  for p, q in sorted(table[g].items(), key=lambda item: (-item[1], item[0]))])
         else:
+            if args.pairs:
+                distinct_output(args.pairs, args.heldout, args.model, args.single)
             weights = {"segment": read(args.model)}
             if args.single:
                 weights["single"] = read(args.single)
             report, records = evaluate(weights, corpus(args.heldout), args.beam, args.top)
             if args.pairs:
-                with Path(args.pairs).open("w", encoding="utf-8") as f:
+                with atomic_text(args.pairs) as f:
                     for row in records:
                         f.write(json.dumps(row, ensure_ascii=False, sort_keys=True)+"\n")
             say(report)

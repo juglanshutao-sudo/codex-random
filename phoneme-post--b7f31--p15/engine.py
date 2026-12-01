@@ -5,6 +5,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
+from storage import atomic_text
 
 FORMAT = "phoneme-post/1"
 MAX_WORD = 48
@@ -171,6 +172,32 @@ def load(weights):
     return table, weights["max_graph"]
 
 
+def partition(edges, max_graph):
+    # Each conditional emission row sums to one, so only segment boundaries remain.
+    z = [0.] * (len(edges)+1)
+    z[0] = 1.
+    for i, options in enumerate(edges):
+        for g in options:
+            z[i+len(g)] += z[i] * gate(g, max_graph)
+    return z[-1]
+
+
+def inspect_target(model, spelling, target):
+    word = normalize(spelling)
+    table, max_graph = model
+    if not 1 <= len(target) <= 256:
+        raise ValueError("expected 1..256 target phoneme tokens")
+    unknown = sorted(set(word) - table.keys())
+    if unknown:
+        return {"word": word, "phones": list(target), "unknown_letters": unknown,
+                "probability": None, "alignment": []}
+    edges = segments(word, table)
+    path, mass = alignment(word, tuple(target), edges, table, max_graph, forward=True)
+    return {"word": word, "phones": list(target), "unknown_letters": [],
+            "probability": mass / partition(edges, max_graph),
+            "alignment": [[g, list(p)] for g, p in path]}
+
+
 def decode(model, spelling, beam=24, top=3):
     if not 1 <= top <= beam <= 256:
         raise ValueError("require 1 <= top <= beam <= 256")
@@ -180,13 +207,8 @@ def decode(model, spelling, beam=24, top=3):
     if unknown:
         return {"word": word, "unknown_letters": unknown, "candidates": [], "other_mass": 1.}
     edges = segments(word, table)
-    # Z sums all segmentations and target strings. Emission distributions have unit sum.
-    z = [0.] * (len(word)+1)
-    z[0] = 1.
-    for i, options in enumerate(edges):
-        for g in options:
-            z[i+len(g)] += z[i] * gate(g, max_graph)
-    states = [defaultdict(float) for _ in z]
+    total_mass = partition(edges, max_graph)
+    states = [defaultdict(float) for _ in range(len(word)+1)]
     states[0][()] = 1.
     for i, options in enumerate(edges):
         frontier = sorted(states[i].items(), key=lambda s: (-s[1], s[0]))[:beam]
@@ -200,7 +222,7 @@ def decode(model, spelling, beam=24, top=3):
     candidates = []
     for phones, _ in proposals:
         path, mass = alignment(word, phones, edges, table, max_graph, forward=True)
-        candidates.append({"phones": list(phones), "probability": mass / z[-1],
+        candidates.append({"phones": list(phones), "probability": mass / total_mass,
                            "alignment": [[g, list(p)] for g, p in path]})
     candidates.sort(key=lambda c: (-c["probability"], c["phones"]))
     candidates = candidates[:top]
@@ -208,6 +230,7 @@ def decode(model, spelling, beam=24, top=3):
             "other_mass": max(0., 1.-sum(c["probability"] for c in candidates))}
 
 
-def save(path, value):
-    Path(path).write_text(json.dumps(value, ensure_ascii=False, sort_keys=True,
-                                     indent=2) + "\n", encoding="utf-8")
+def save(path, value, *, create_only=False):
+    with atomic_text(path, create_only=create_only) as output:
+        json.dump(value, output, ensure_ascii=False, sort_keys=True, indent=2)
+        output.write("\n")

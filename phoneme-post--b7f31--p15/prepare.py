@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
+from storage import distinct_output, atomic_text
 import re
 
 SHA = "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
@@ -31,8 +32,11 @@ def main():
             groups[word].add(phones)
     sample = order(order(groups, "sample")[:1900], "split")
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    train, test = [args.output_dir / s for s in ("train.tsv", "heldout.tsv")]
+    distinct_output(train, args.source, test)
+    distinct_output(test, args.source)
     for label, words in [("heldout", sample[:300]), ("train", sample[300:])]:
-        with (args.output_dir / (label + ".tsv")).open("w", encoding="utf-8") as f:
+        with atomic_text(args.output_dir / (label + ".tsv")) as f:
             for word in sorted(words):
                 for phones in sorted(groups[word]):
                     f.write(f"{word}\t{' '.join(phones)}\n")

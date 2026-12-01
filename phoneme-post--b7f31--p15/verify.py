@@ -1,5 +1,7 @@
 """Check unit regressions and independently regenerate both weight files and paired outcomes."""
 import argparse
+import json
+from hashlib import sha256
 import subprocess
 import sys
 from pathlib import Path
@@ -18,11 +20,47 @@ def match(actual, expected):
     print("matches", expected, flush=True)
 
 
+def verify_corrections(tmp):
+    original = "models/segment.json"
+    corpus = tmp/"reviewed.tsv"
+    reviewed = tmp/"reviewed.json"
+    # Recreate the author's two example choices, including the exact observed candidates.
+    for word, options, note in [
+        ("shred", ["--candidate","3"], "Selected SH onset for shred."),
+        ("phoneme", ["--phones","F OW N IY M"], "Entered the unstressed transcription for this example.")
+    ]:
+        decision = tmp/(word+".json")
+        cli("correct",original,word,decision,*options,"--note",note,output=subprocess.DEVNULL)
+        match(decision, f"examples/{word}.json")
+    cli("apply", original,"data/train.tsv",corpus,tmp/"shred.json",tmp/"phoneme.json",
+        "--heldout","data/heldout.tsv",output=subprocess.DEVNULL)
+    cli("train",corpus,reviewed,"--skip-unalignable",output=subprocess.DEVNULL)
+    receipt = json.loads((ROOT/"evidence/correction_receipt.json").read_text())
+    for label, file in [("corpus",corpus),("model",reviewed)]:
+        if sha256(file.read_bytes()).hexdigest() != receipt[label+"_sha256"]:
+            raise SystemExit(f"mismatch: corrected {label} digest")
+    for row in receipt["targets"]:
+        for k, model in [("before",original),("after",reviewed)]:
+            out = tmp/"alignment.json"
+            with out.open("wb") as f:
+                cli("align",model,row["word"],*row["target"],output=f)
+            if json.loads(out.read_text()) != row[k]:
+                raise SystemExit(f"mismatch: {row['word']} {k} edited-target score")
+    print("matches evidence/correction_receipt.json",flush=True)
+    for filename, command in [
+            ("reviewed_summary.json", ["evaluate",reviewed,"data/heldout.tsv"]),
+            ("reviewed_predictions.json", ["predict",reviewed,"shred","phoneme","--json"])]:
+        file = tmp/filename
+        with file.open("wb") as f:
+            cli(*command,output=f)
+        match(file, "evidence/"+filename)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="retrain both models and rescore all 300 words")
     args = parser.parse_args()
-    subprocess.run([sys.executable, "-m", "unittest", "-v", "test_g2p"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-m", "unittest", "-v", "test_g2p", "test_review"], cwd=ROOT, check=True)
     with TemporaryDirectory(prefix="phoneme-post-") as temp:
         tmp = Path(temp)
         with (tmp/'demo.txt').open('wb') as out:
@@ -39,6 +77,10 @@ def main():
                     '--pairs',tmp/'paired.jsonl',output=out)
             for file in ('summary.json','paired.jsonl'):
                 match(tmp/file, f'evidence/{file}')
+            with (tmp/"length.json").open("wb") as f:
+                subprocess.run([sys.executable,"length_check.py",tmp/"paired.jsonl"],cwd=ROOT,check=True,stdout=f)
+            match(tmp/"length.json","evidence/length_check.json")
+            verify_corrections(tmp)
 
 
 if __name__ == "__main__":
