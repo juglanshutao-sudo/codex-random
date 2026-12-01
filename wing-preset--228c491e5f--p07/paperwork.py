@@ -135,9 +135,23 @@ def compare(old, new):
         order_b = [k for k in b['rows'] if k in common]
         if rows or a['title'] != b['title'] or order_a != order_b:
             page_changes[pid] = dict(title=b['title'] or a['title'], changes=rows,
-                                     reordered=order_a!=order_b)
+                                     reordered=order_a!=order_b, holds=sorted({r['copy'] for r in b['rows'].values()
+                                         if r['status'] not in ('ok','preset','reset')}))
     return dict(production=old['production'], old_revision=old['revision'], new_revision=new['revision'],
-                events=events,pages=page_changes)
+                events=events,pages=page_changes, holds=sorted(k for k,state in after['final'].items() if state['conflict']))
+
+
+def select_notice(diff, keys):
+    """Select affected role sheets and the changed actions assigned to those sheets."""
+    pages = {}
+    for key in keys:
+        if key not in diff['pages']:
+            raise PlanError(f"no changed sheet {key!r}; affected: {', '.join(diff['pages'])}")
+        pages[key] = diff['pages'][key]
+    moves = {change['key'][5:] for page in pages.values() for change in page['changes']
+             if change['key'].startswith('move/')}
+    return dict(diff, pages=pages, holds=sorted({copy for p in pages.values() for copy in p['holds']}),
+                events=[event for event in diff['events'] if event['move'] in moves])
 
 
 def esc(value):
@@ -191,12 +205,18 @@ def render_packet(plan, pages):
 def row_text(r):
     if not r:
         return '—'
-    return ' · '.join(x for x in (r['when'], r['copy'], r['action'],r['crew'],r['status'],r['note']) if x)
+    return ' · '.join(x for x in (r['when'], r['copy'], r['name'], r['action'],r['crew'],r['status'],r['note']) if x)
+
+
+def hold_notice(copies):
+    if not copies:
+        return ''
+    return '<p class="problem"><strong>HOLD · </strong>Verify custody before using the marked copies: ' + esc(', '.join(copies)) + '.</p>'
 
 
 def render_diff(old, new, diff):
     title = f"{new['title']} · {old['revision']} → {new['revision']}"
-    parts = [f'<section class="sheet"><header>{esc(title)}</header><h1>Revision call</h1>',
+    parts = [f'<section class="sheet"><header>{esc(title)}</header><h1>Revision call</h1>' + hold_notice(diff['holds']),
              '<table><thead><tr><th>Action</th><th>Script edit</th><th>Consequence</th><th>Previous call</th>'
              '<th>Current call</th></tr></thead><tbody>']
     def event_cell(plan,entry):
@@ -211,6 +231,7 @@ def render_diff(old, new, diff):
     parts.append('</tbody></table><p>Changed sheets: '+esc(', '.join(diff['pages']) or 'none')+'</p></section>')
     for key,p in diff['pages'].items():
         parts.append(f'<section class="sheet"><header>{esc(title)} · {esc(key)}</header><h2>{esc(p["title"])}</h2>')
+        parts.append(hold_notice(p['holds']))
         if p['reordered']:
             parts.append('<p>Running order changed. Use the current crew packet for sequence.</p>')
         parts.append('<table><thead><tr><th>Edit</th><th>Previous instruction</th><th>Current instruction</th></tr></thead><tbody>')

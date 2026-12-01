@@ -8,7 +8,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from ledger import PlanError, load_plan, replay
-from paperwork import compare, render_diff, render_packet, sheets
+from paperwork import select_notice, compare, render_diff, render_packet, sheets
 
 
 def emit(content, out, sources):
@@ -39,6 +39,7 @@ def main(args=None):
     diff = commands.add_parser('diff',help='compare two rehearsals and list affected paper instructions')
     diff.add_argument('before')
     diff.add_argument('after')
+    diff.add_argument("--sheet", action="append", help="include a changed role sheet (repeatable)")
     for child in (packet,diff):
         child.add_argument('--format',choices=('html','json'),default='html')
         child.add_argument('-o','--out',help='write atomically to a file; default stdout')
@@ -47,6 +48,8 @@ def main(args=None):
         if ns.command == 'diff':
             old, new = load_plan(ns.before), load_plan(ns.after)
             result = compare(old,new)
+            if ns.sheet:
+                result = select_notice(result, ns.sheet)
             content = render_diff(old,new,result) if ns.format == 'html' else json.dumps(result,ensure_ascii=False,indent=2)
             emit(content,ns.out,[ns.before,ns.after])
             return 0

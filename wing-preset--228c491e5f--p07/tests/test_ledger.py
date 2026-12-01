@@ -19,6 +19,20 @@ def book(n):
 
 
 class Rehearsal(unittest.TestCase):
+    def test_paper_change_notice_names_and_hold(self):
+        from paperwork import render_diff
+        first, broken, fixed = [validate(book(i)) for i in (1, 2, 3)]
+        def notice(a, b):
+            return render_diff(a, b, compare(a, b))
+        self.assertIn("<strong>HOLD", notice(first, broken))
+        self.assertNotIn("<strong>HOLD", notice(broken, fixed))
+        raw = book(1)
+        raw["props"][0]["name"] = "Ribbon Key"
+        renamed = validate(raw)
+        section = notice(first, renamed).split("wing/left</header>")[1].split("</section>")[0]
+        self.assertIn("Ribbon Key", section)
+        self.assertIn(first["props"]["K1"]["name"], section)
+
     def test_baseline_and_misplaced_copy(self):
         first = replay(validate(book(1)))
         changed = replay(validate(book(2)))
@@ -26,6 +40,16 @@ class Rehearsal(unittest.TestCase):
         bad=changed['trace']['again-1']
         self.assertEqual(('mismatch','SL','drop-1'),(bad['status'],bad['before']['position'],bad['before']['last']))
         self.assertEqual(first['final']['K2'],changed['final']['K2'])
+
+    def test_handoff_one_changed_role_without_unrelated_calls(self):
+        from paperwork import select_notice
+        a, b = validate(book(1)), validate(book(2))
+        diff = select_notice(compare(a, b), ["wing/right"])
+        self.assertEqual(list(diff["pages"]), ["wing/right"])
+        self.assertEqual(diff["holds"], ["K1"])
+        self.assertNotIn("get-2", [e["move"] for e in diff["events"]])
+        with self.assertRaises(PlanError):
+            select_notice(compare(a, b), ["no-such-sheet"])
 
     def test_same_beat_requires_order(self):
         raw=book(1)

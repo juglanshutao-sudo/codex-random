@@ -47,3 +47,7 @@ Simpson College 的岗位手册要求道具组制作预置清单、道具追踪�
 | [BackstageOS](https://backstageos.com/resources/guides/how-to-track-props-for-a-play/) | 道具追踪实例说明道具从另一侧退场后需要专人移回。样例把这趟搬运写成具名 runner 动作，所有相关岗位都收到纸单。 |
 
 范围为可重复使用实物的预置及计划排练，不涉及消耗品库存、演员行动时间预算或灯控执行。可信度最难处理的是同拍交接歧义和一处改动引起的跨 cue 连锁失效。验收包括同型实物身份隔离、行乱序结果不变、冲突追至上次可信交接、差异单保留无影响的其他钥匙、修复后追溯至实际计划返还人。阶段证据在 [evidence](evidence)；主入口为 wing_preset.py，ledger.py 负责验证和回放，paperwork.py 负责纸单和版本比较。
+
+### 只交给受影响的岗位
+
+`python3 wing_preset.py diff examples/dress-1.json examples/dress-2.json --sheet wing/right -o right-change.html` 单独汇出右台受影响的指令及相关动作。可重复传入岗位名。未知或本次没有改动的岗位会得到诊断和可选岗位清单。每条旧、新指令都保留实物编号与名称；当前保管链有断点时，摘要与相关岗位页分别印出 **HOLD** 和需现场核对的实物。[右台实际通知](examples/right-change.html)
