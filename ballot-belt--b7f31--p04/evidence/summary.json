@@ -6,16 +6,25 @@
     "up_to_quarter": {
       "count": 2205,
       "different": 169,
+      "same_risk_different_cutoff": 0,
+      "binomial_actual_higher": 1,
+      "binomial_actual_lower": 168,
       "rate": "169/2205"
     },
     "quarter_to_half": {
       "count": 2205,
       "different": 910,
+      "same_risk_different_cutoff": 23,
+      "binomial_actual_higher": 1,
+      "binomial_actual_lower": 886,
       "rate": "26/63"
     },
     "over_half": {
       "count": 4410,
       "different": 3821,
+      "same_risk_different_cutoff": 1182,
+      "binomial_actual_higher": 0,
+      "binomial_actual_lower": 2639,
       "rate": "3821/4410"
     }
   },

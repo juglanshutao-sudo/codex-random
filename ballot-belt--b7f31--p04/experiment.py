@@ -34,7 +34,8 @@ def group(size, draw):
 def write_study(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    groups = {g: {"count": 0, "different": 0} for g in
+    groups = {g: {"count": 0, "different": 0, "same_risk_different_cutoff": 0,
+                  "binomial_actual_higher": 0, "binomial_actual_lower": 0} for g in
               ("up_to_quarter", "quarter_to_half", "over_half")}
     counts = {"rows": 0, "exact_over_budget": 0, "binomial_over_budget": 0}
     largest = Fraction(0)
@@ -63,6 +64,9 @@ def write_study(directory):
                             bucket = groups[group(size, draw)]
                             bucket["count"] += 1
                             bucket["different"] += ce != cb
+                            bucket["same_risk_different_cutoff"] += (ce != cb and rh == rb)
+                            bucket["binomial_actual_higher"] += rb > rh
+                            bucket["binomial_actual_lower"] += rb < rh
         for bucket in groups.values():
             bucket["rate"] = str(Fraction(bucket["different"], bucket["count"]))
         high, low = (Fraction(groups[key]["rate"]) for key in ("over_half", "up_to_quarter"))

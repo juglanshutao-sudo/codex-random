@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from belt import at, distributions, human_rate, plan, risk_level, upper
+from belt import at, distributions, human_rate, minimum_design, plan, risk_level, upper
 from experiment import write_study
 
 
@@ -26,12 +26,23 @@ def main():
             cmd.add_argument("--beta", default="1/10", help="consumer risk budget, e.g. 0.10 or 1/10")
         if name == "belt":
             cmd.add_argument("x", type=int, help="observed defects")
+    design = sub.add_parser("design", help="Find the minimum draw satisfying producer and consumer risk limits.")
+    design.add_argument("N", type=int, help="finite lot size (1..500)")
+    design.add_argument("good", type=int, help="maximum defects in a good lot")
+    design.add_argument("bad", type=int, help="minimum defects in a bad lot, strictly above good")
+    design.add_argument("--alpha", default="1/20", help="maximum probability of rejecting a good lot")
+    design.add_argument("--beta", default="1/10", help="maximum probability of accepting a bad lot")
     study = sub.add_parser("study", help="Reproduce PREREG.md and write paired data, violations and summary.")
     study.add_argument("--out", required=True, help="output directory; replaces the three named study products")
     args = parser.parse_args()
     try:
         if args.action == "study":
             result = write_study(args.out)
+        elif args.action == "design":
+            plans = minimum_design(args.N, args.good, args.bad, args.alpha, args.beta)
+            result = dict(N=args.N, good_at_most=args.good, bad_at_least=args.bad,
+                          alpha=str(risk_level(args.alpha)), beta=str(risk_level(args.beta)),
+                          search_n=[1, args.N], plans=plans)
         elif args.action == "risk":
             exact, approx = distributions(args.N, args.n, args.D)
             result = dict(N=args.N, n=args.n, D=args.D, accept_at_most=args.c,

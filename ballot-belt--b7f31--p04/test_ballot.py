@@ -10,7 +10,7 @@ from itertools import combinations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from belt import at, distributions, plan, upper
+from belt import at, counts, distributions, minimum_design, plan, upper
 from experiment import write_study
 
 ROOT = Path(__file__).resolve().parent
@@ -69,10 +69,58 @@ class ExactChecks(unittest.TestCase):
         run = subprocess.check_output([sys.executable, ROOT/"ballot.py", "belt", "24", "8", "0"])
         self.assertEqual(json.loads(run)["exact_upper_defects"], 5)
 
+    def test_design_weights_and_minimality(self):
+        for size in range(1, 10):
+            for draw in range(1, size+1):
+                for defects in range(size+1):
+                    for k, model in enumerate(("exact", "binomial")):
+                        weights, total = counts(size, draw, defects, model)
+                        self.assertEqual(tuple(Fraction(w,total) for w in weights),
+                                         distributions(size, draw, defects)[k])
+            for good in range(size):
+                for bad in range(good+1, size+1):
+                    for alpha, beta in [(Fraction(1,4), Fraction(1,2)), (Fraction(1,20), Fraction(1,10))]:
+                        result = minimum_design(size, good, bad, alpha, beta)
+                        for i, model in enumerate(("exact", "binomial")):
+                            feasible = []
+                            for n in range(1, size+1):
+                                for c in range(n+1):
+                                    pr = 1 - distributions(size, n, good)[i][c]
+                                    cr = distributions(size, n, bad)[i][c]
+                                    if pr <= alpha and cr <= beta:
+                                        feasible.append((n,c))
+                            if not feasible:
+                                self.assertIsNone(result[model])
+                                continue
+                            nmin = feasible[0][0]
+                            cutoffs = [c for n,c in feasible if n==nmin]
+                            self.assertEqual(result[model]["n"], nmin)
+                            self.assertEqual(result[model]["feasible_cutoffs"], [min(cutoffs), max(cutoffs)])
+                            self.assertEqual(result[model]["chosen_cutoff"], max(cutoffs))
+                            self.assertEqual(Fraction(result[model]["actual_consumer_risk"]["fraction"]),
+                                             distributions(size, nmin, bad)[0][max(cutoffs)])
+
+    def test_design_cli_and_invalid_quality_points(self):
+        run = subprocess.check_output([sys.executable, ROOT/"ballot.py", "design", "36", "1", "6"])
+        report = json.loads(run)
+        self.assertEqual(report["plans"]["exact"]["n"], 18)
+        self.assertIsNone(report["plans"]["binomial"])
+        for good,bad in ((2,2),(3,2),(-1,0)):
+            with self.assertRaises(ValueError):
+                minimum_design(5, good, bad, "0.1", "0.1")
+
     def test_full_study_byte_equivalence(self):
         with TemporaryDirectory() as tmp:
             summary = write_study(tmp)
             for name in ("paired.csv.gz", "summary.json", "violations.csv"):
                 self.assertEqual((Path(tmp)/name).read_bytes(), (ROOT/"evidence"/name).read_bytes())
             with gzip.open(Path(tmp)/"paired.csv.gz", "rt") as data:
-                self.assertEqual(sum(1 for _ in csv.DictReader(data)), summary["rows"])
+                records = list(csv.DictReader(data))
+            self.assertEqual(len(records), summary["rows"])
+            high_group = [r for r in records if 2*int(r["n"]) > int(r["N"]) and 0 < int(r["D"]) < int(r["N"])]
+            same = sum(r["exact_cutoff"] != r["binomial_cutoff"]
+                       and r["exact_risk"] == r["binomial_actual_risk"] for r in high_group)
+            self.assertEqual(summary["groups"]["over_half"]["same_risk_different_cutoff"], same)
+            for bucket in summary["groups"].values():
+                self.assertEqual(bucket["different"], bucket["same_risk_different_cutoff"]
+                                 + bucket["binomial_actual_higher"] + bucket["binomial_actual_lower"])

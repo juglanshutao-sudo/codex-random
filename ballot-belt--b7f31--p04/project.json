@@ -5,9 +5,15 @@
   "category": "F",
   "purpose": "在有限批次的无放回抽检中核验消费者风险与单侧覆盖率",
   "mechanism": "精确有理数超几何与二项式校准并列；枚举缺陷整数与临界值，反演单侧置信界",
-  "version": "V1",
-  "status": "awaiting_independent_review",
-  "commands": {"help": "python3 ballot.py --help", "demo": "python3 ballot.py plan 48 13 47 --beta 1/4", "verify": "python3 -B -m unittest -v", "experiment": "python3 ballot.py study --out evidence"},
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "commands": {
+    "help": "python3 ballot.py --help",
+    "demo": "python3 ballot.py plan 48 13 47 --beta 1/4",
+    "verify": "python3 -B -m unittest -v",
+    "experiment": "python3 ballot.py study --out evidence",
+    "design": "python3 ballot.py design 36 1 6 --alpha 1/20 --beta 1/10"
+  },
   "requires": "Python >=3.10; standard library",
   "license": "MIT"
 }
