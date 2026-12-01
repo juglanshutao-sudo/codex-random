@@ -2,6 +2,7 @@
 """Reduce and check a single differential levelling traverse in millimetres."""
 import argparse
 import csv
+from copy import deepcopy
 from decimal import Decimal, localcontext
 from hashlib import sha256
 import io
@@ -129,6 +130,11 @@ def nearest(numerator, denominator):
 
 
 def reduce_route(control, rows):
+    """Take an independent snapshot for each rule and discard prior derived values."""
+    control = deepcopy(control)
+    derived = {"chainage_mm", "raw_height_mm", "correction_mm", "cumulative_correction_mm",
+               "adjusted_delta_mm", "adjusted_height_mm"}
+    rows = [{key: value for key, value in row.items() if key not in derived} for row in rows]
     start = control["start"]["height_mm"]
     known_end = control["end"]["height_mm"]
     bs = sum(r["backsight_mm"] for r in rows)

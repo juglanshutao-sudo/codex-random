@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
-from level import reduce_route, controls
+from level import reduce_route, controls, stations
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "samples"
@@ -118,6 +118,22 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(a["summary"]["misclosure_mm"], b["summary"]["misclosure_mm"])
         self.assertEqual(a["stations"][0]["adjusted_height_mm"]-b["stations"][0]["adjusted_height_mm"],30)
 
+    def test_repeat_reduction_preserves_prior_report_and_raw_book(self):
+        control = controls((SAMPLES/"courtyard.json").read_bytes())
+        rows = stations((SAMPLES/"courtyard.csv").read_bytes(), control)
+        initial_rows = json.dumps(rows)
+        first = reduce_route(control, rows)
+        snapshot = json.dumps(first)
+        control["rule"]["mm_per_sqrt_km"] = "1"
+        for source in (rows, first["stations"]):
+            second = reduce_route(control, source)
+            self.assertEqual(second["status"], "over_limit")
+            self.assertIsNone(second["summary"]["adjusted_end_height_mm"])
+            self.assertTrue(all("correction_mm" not in r and "adjusted_height_mm" not in r
+                                for r in second["stations"]))
+        self.assertEqual(json.dumps(first),snapshot)
+        self.assertEqual(json.dumps(rows),initial_rows)
+
     def test_rounding_over_400_uneven_routes(self):
         rng = random.Random(14537)
         for _ in range(400):
@@ -132,6 +148,7 @@ class Acceptance(unittest.TestCase):
                     for i,d in enumerate(ds)]
             a = reduce_route(c,rows)
             self.assertEqual(a["summary"]["adjusted_end_height_mm"],100000)
+            rows = a["stations"]
             self.assertEqual(sum(r["correction_mm"] for r in rows),-m)
             self.assertEqual(sum(r["adjusted_delta_mm"] for r in rows),0)
             for r in rows:
