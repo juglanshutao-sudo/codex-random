@@ -1,7 +1,6 @@
 """Generate the demonstration file using AOSP libsparse (host-side only)."""
 import argparse
 import ctypes as C
-import os
 import sys
 from pathlib import Path
 

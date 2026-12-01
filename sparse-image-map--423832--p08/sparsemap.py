@@ -9,6 +9,8 @@ import sys
 import zlib
 from dataclasses import dataclass
 
+from repeated_crc import append_words
+
 HEADER = struct.Struct("<I4H4I")
 CHUNK = struct.Struct("<2H2I")
 KINDS = {0xCAC1: "RAW", 0xCAC2: "FILL", 0xCAC3: "DONT_CARE", 0xCAC4: "CRC32"}
@@ -214,6 +216,9 @@ def verify(image, args):
     for row in image.records():
         if row.kind == "CRC32":
             check(f"chunk-{row.index}", row.payload, int.from_bytes(row.word, "little"), row.start)
+        elif row.kind in ("FILL", "DONT_CARE"):
+            word = row.word if row.kind == "FILL" else bytes(4)
+            crc = append_words(crc, word, row.blocks * (image.block_size // 4))
         else:
             for data in image.buffers(row, 0, row.blocks * image.block_size):
                 crc = zlib.crc32(data, crc)
