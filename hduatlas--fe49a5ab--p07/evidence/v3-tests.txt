@@ -1,0 +1,18 @@
+test_all_archive_pixels_against_cfitsio (test_hduatlas.ReaderTests.test_all_archive_pixels_against_cfitsio) ... ok
+test_archive_integrity_and_inventory (test_hduatlas.ReaderTests.test_archive_integrity_and_inventory) ... ok
+test_decimal_scale_preserves_small_offset (test_hduatlas.ReaderTests.test_decimal_scale_preserves_small_offset) ... ok
+test_exact_unsigned_64 (test_hduatlas.ReaderTests.test_exact_unsigned_64) ... ok
+test_export_reopens (test_hduatlas.ReaderTests.test_export_reopens) ... ok
+test_float_and_integer_formats (test_hduatlas.ReaderTests.test_float_and_integer_formats) ... ok
+test_inventory_skips_payload (test_hduatlas.ReaderTests.test_inventory_skips_payload) ... ok
+test_reject_malformed_and_invalid_windows (test_hduatlas.ReaderTests.test_reject_malformed_and_invalid_windows) ... ok
+test_scaling_blank_units_and_signedness (test_hduatlas.ReaderTests.test_scaling_blank_units_and_signedness) ... ok
+test_skip_table_heap_across_block (test_hduatlas.ReaderTests.test_skip_table_heap_across_block) ... ok
+test_existing_output_and_failed_write (test_stamp.StampTests.test_existing_output_and_failed_write) ... ok
+test_kepler_stamp_reopens_with_parent_coordinates (test_stamp.StampTests.test_kepler_stamp_reopens_with_parent_coordinates) ... ok
+test_undefined_and_floating_payload_bits_preserved (test_stamp.StampTests.test_undefined_and_floating_payload_bits_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.497s
+
+OK

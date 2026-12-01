@@ -13,14 +13,17 @@ def bounds(pair, n):
 
 
 def active(samples, centers, span, is_start, floor):
-    # Compute chunk-local AC energy. A quiet channel may coexist with a live channel.
+    # Center each window on its first sample. Sub-LSB-scale variance near a
+    # large DC bias otherwise disappears in E[x²] - E[x]².
     left = centers if is_start else centers - span
-    chunk = samples[left[0]:left[-1]+span]
-    sums = np.vstack([np.zeros(samples.shape[1]), chunk.cumsum(axis=0)])
-    powers = np.vstack([np.zeros(samples.shape[1]), (chunk**2).cumsum(axis=0)])
-    means = (sums[span:]-sums[:-span])/span
-    var = np.maximum((powers[span:]-powers[:-span])/span - means**2, 0.)
-    return centers[var.mean(axis=1) > floor**2]
+    windows = np.lib.stride_tricks.sliding_window_view(samples, span, axis=0)
+    keep = np.zeros(len(centers), dtype=bool)
+    batch = max(1, 250_000 // (samples.shape[1] * span))
+    for first in range(0, len(centers), batch):
+        selected = windows[left[first:first+batch]]
+        shifted = selected - selected[:, :, :1]
+        keep[first:first+batch] = shifted.var(axis=2).mean(axis=1) > floor**2
+    return centers[keep]
 
 
 def descriptors(s, cuts, head, offsets):
@@ -36,6 +39,45 @@ def descriptors(s, cuts, head, offsets):
         norm = math.sqrt(len(offsets))
         terms.extend(s[cuts+off] / norm for off in offsets)
     return np.concatenate(terms, axis=1)
+
+
+def window_sums(values, length):
+    total = np.concatenate(([0.], np.cumsum(values)))
+    return np.maximum(0., total[length:] - total[:-length])
+
+
+def select_overlap(s, starts, ends, fade):
+    """Scan candidate diagonals and reuse overlapping waveform-error sums.
+
+    At lag d, both windows advance together. Squared amplitude and slope
+    mismatches of all frame pairs on this diagonal are computed just once.
+    """
+    a0, a1 = int(starts[0]), int(starts[-1])
+    b0, b1 = int(ends[0]), int(ends[-1])
+    valid_a = np.zeros(a1-a0+1, dtype=bool)
+    valid_b = np.zeros(b1-b0+1, dtype=bool)
+    valid_a[starts-a0] = True
+    valid_b[ends-b0] = True
+    best = (math.inf, 0, 0)
+    for separation in range(b0-a1, b1-a0+1):
+        first = max(a0, b0-separation)
+        last = min(a1, b1-separation)
+        cuts = np.arange(first, last+1)
+        valid = valid_a[cuts-a0] & valid_b[cuts+separation-b0]
+        if not valid.any():
+            continue
+        tail = first + separation - fade
+        count = last-first+fade
+        delta = s[first:first+count] - s[tail:tail+count]
+        slopes = np.diff(delta, axis=0)
+        level_cost = window_sums(np.einsum('ij,ij->i', delta, delta), fade)/fade
+        slope_cost = window_sums(np.einsum('ij,ij->i', slopes, slopes), fade-1)/(fade-1)
+        costs = np.where(valid, level_cost+slope_cost, np.inf)
+        k = int(np.argmin(costs))
+        a = first+k
+        best = min(best, (float(costs[k]), a, a+separation))
+    cost, a, b = best
+    return a, b, math.sqrt(cost/s.shape[1])
 
 
 def select(audio, start, end, fade=0, floor_db=-72):
@@ -54,6 +96,11 @@ def select(audio, start, end, fade=0, floor_db=-72):
     b = active(s, np.arange(left,right+1), span, False, 10**(floor_db/20))
     if not len(a) or not len(b):
         raise ValueError('no active boundary in a requested window; inspect the windows or lower --floor-db')
+    common = dict(active_starts=len(a), active_ends=len(b), activity_span=span)
+    if fade:
+        first, last, score = select_overlap(s, a, b, fade)
+        return first, last, dict(**common, objective='overlap-waveform-and-slope-rms',
+                                 score=score, context_offsets=[])
     offsets = [o for o in (-24,-12,-6,-3,2,5,11,23) if lo+o >= 0 and right+o < n]
     h = descriptors(s, a, True, offsets)
     t = descriptors(s, b, False, offsets)
@@ -67,8 +114,8 @@ def select(audio, start, end, fade=0, floor_db=-72):
         raise ValueError('no finite seam match')
     j = min(options, key=lambda k: float(np.sum((h[i]-t[k])**2)))
     score = float(np.linalg.norm(h[i]-t[j])/math.sqrt(audio.channels))
-    return int(a[i]), int(b[j]), dict(score=score, active_starts=len(a), active_ends=len(b),
-                                      activity_span=span, context_offsets=offsets)
+    return int(a[i]), int(b[j]), dict(**common, objective='dry-boundary-tangent-and-context',
+                                      score=score, context_offsets=offsets)
 
 
 def render(audio, a, b, fade):

@@ -7,8 +7,10 @@ import os
 import re
 import struct
 import sys
+import tempfile
 from dataclasses import dataclass
 from decimal import Decimal, DecimalException, localcontext
+from urllib.parse import quote_from_bytes
 
 BLOCK = 2880
 FORMATS = {8: "B", 16: "h", 32: "i", 64: "q", -32: "f", -64: "d"}
@@ -137,6 +139,8 @@ def walk(f):
         name = fields.get("EXTNAME", "PRIMARY" if index == 0 else "")
         if not isinstance(name, str):
             raise FitsError(f"HDU {index}: EXTNAME must be a string")
+        if any(type(fields.get(key, 0)) not in (int, Decimal) for key in ("BSCALE", "BZERO")):
+            raise FitsError(f"HDU {index}: BSCALE and BZERO must be numeric")
         if not isinstance(fields.get("BUNIT", ""), str):
             raise FitsError(f"HDU {index}: BUNIT must be a string")
         if "BLANK" in fields:
@@ -169,16 +173,30 @@ def select(hdus, selector):
     raise FitsError(f"no HDU {selector!r}; use inspect to list HDUs")
 
 
-def pixel_rows(f, h, x1, y1, x2, y2):
+def check_window(h, x1, y1, x2, y2):
     if h.kind not in ("IMAGE", "PRIMARY") or len(h.axes) != 2:
         raise FitsError(f"HDU {h.index} is {h.kind} with {len(h.axes)} axes; select a 2-D image")
     width, height = h.axes
     if not (1 <= x1 <= x2 <= width and 1 <= y1 <= y2 <= height):
         raise FitsError(f"window outside 1..{width} by 1..{height}, or reversed corners")
+
+
+def window_chunks(f, h, x1, y1, x2, y2):
+    itemsize = abs(h.bits) // 8
+    for y in range(y1, y2+1):
+        f.seek(h.data + ((y-1)*h.axes[0] + x1-1) * itemsize)
+        for x in range(x1, x2+1, 4096):
+            count = min(4096, x2-x+1)
+            data = f.read(count * itemsize)
+            if len(data) != count * itemsize:
+                raise FitsError(f"short pixel read at ({x},{y})")
+            yield x, y, data
+
+
+def pixel_rows(f, h, x1, y1, x2, y2):
+    check_window(h, x1, y1, x2, y2)
     scale = h.fields.get("BSCALE", 1)
     zero = h.fields.get("BZERO", 0)
-    if any(type(v) not in (Decimal, int) for v in (scale, zero)):
-        raise FitsError("BSCALE and BZERO must be numeric")
     blank = h.fields.get("BLANK")
     if h.bits < 0:
         scale, zero = float(scale), float(zero)
@@ -198,27 +216,90 @@ def pixel_rows(f, h, x1, y1, x2, y2):
                 if required > 10000:
                     raise FitsError("integer scaling exceeds 10000-digit exact arithmetic limit")
                 ctx.prec = required
-        for y in range(y1, y2+1):
-            f.seek(h.data + ((y-1)*width + x1-1) * fmt.size)
-            for x in range(x1, x2+1, 4096):
-                count = min(4096, x2-x+1)
-                data = f.read(count * fmt.size)
-                if len(data) != count * fmt.size:
-                    raise FitsError(f"short pixel read at ({x},{y})")
-                for dx, (stored,) in enumerate(fmt.iter_unpack(data)):
-                    if stored == blank:
-                        value, status = "", "blank"
-                    elif h.bits < 0 and math.isnan(stored):
-                        value, status = "", "nan"
-                    else:
-                        value = stored * scale + zero
-                        status = "ok"
-                        if h.bits < 0 and not math.isfinite(value):
-                            if math.isnan(value):
-                                value, status = "", "nan"
-                            else:
-                                status = "infinite"
-                    yield h.index, x+dx, y, stored, value, status, unit
+        for x, y, data in window_chunks(f, h, x1, y1, x2, y2):
+            for dx, (stored,) in enumerate(fmt.iter_unpack(data)):
+                if stored == blank:
+                    value, status = "", "blank"
+                elif h.bits < 0 and math.isnan(stored):
+                    value, status = "", "nan"
+                else:
+                    value = stored * scale + zero
+                    status = "ok"
+                    if h.bits < 0 and not math.isfinite(value):
+                        if math.isnan(value):
+                            value, status = "", "nan"
+                        else:
+                            status = "infinite"
+                yield h.index, x+dx, y, stored, value, status, unit
+
+
+def stamp_header(f, h, window):
+    x1, y1, x2, y2 = window
+
+    def card(key, literal):
+        field = literal.ljust(20) if literal.startswith("'") else literal.rjust(20)
+        return f"{key:<8}= {field}".ljust(80).encode("ascii")
+
+    cards = [card("SIMPLE", "T"), card("BITPIX", str(h.bits)), card("NAXIS", "2"),
+             card("NAXIS1", str(x2-x1+1)), card("NAXIS2", str(y2-y1+1))]
+    # Preserve original card representation (including D exponents and quoted unit strings).
+    # Observation metadata here comes from the selected HDU only.
+    keep = {"BSCALE", "BZERO", "BLANK", "BUNIT", "OBJECT", "TELESCOP", "INSTRUME",
+            "KEPLERID", "FILTER", "EXPTIME", "DATE-OBS"}
+    f.seek(h.start)
+    continuation = False
+    while f.tell() < h.data:
+        block = f.read(BLOCK)
+        if len(block) != BLOCK:
+            raise FitsError("source header changed during export")
+        for pos in range(0, BLOCK, 80):
+            raw = block[pos:pos+80]
+            key = raw[:8].decode("ascii").strip()
+            if key == "END":
+                break
+            if key in keep or (continuation and key == "CONTINUE"):
+                cards.append(raw)
+                continuation = bool(re.match(rb" *'(?:''|[^'])*&'", raw[10:]))
+            else:
+                continuation = False
+    source_path = getattr(f, "name", None)
+    if isinstance(source_path, (str, bytes, os.PathLike)):
+        source_name = quote_from_bytes(os.fsencode(os.path.basename(source_path)), safe="._-")
+        if len(source_name) <= 68:
+            cards.append(card("SRCFILE", f"'{source_name}'"))
+        else:
+            for i in range(0, len(source_name), 64):
+                cards.append(("HISTORY SRCFILE " + source_name[i:i+64]).ljust(80).encode("ascii"))
+    cards.extend([card("SRCHDU", str(h.index)),
+                  card("WCSNAME", "'Parent image pixels'"),
+                  card("WCSAXES", "2")])
+    for axis, origin in ((1, x1), (2, y1)):
+        cards.extend([card(f"CTYPE{axis}", "'LINEAR'"), card(f"CUNIT{axis}", "'pix'"),
+                      card(f"CRPIX{axis}", "1"), card(f"CRVAL{axis}", str(origin)),
+                      card(f"CDELT{axis}", "1")])
+    cards.append(b"HISTORY HDU Atlas stamp; WCS gives 1-based x,y in the input image.".ljust(80))
+    cards.append(b"END".ljust(80))
+    header_bytes = b"".join(cards)
+    return header_bytes.ljust(padded(len(header_bytes)), b" ")
+
+
+def write_stamp(f, h, window, path):
+    check_window(h, *window)
+    if os.path.lexists(path):
+        raise FitsError(f"destination already exists: {path}")
+    header_bytes = stamp_header(f, h, window)
+    directory = os.path.dirname(os.path.abspath(path))
+    # Link only after a complete write, and fail atomically if the destination already exists.
+    out = tempfile.NamedTemporaryFile(dir=directory, prefix=".hduatlas-", delete=False)
+    try:
+        with out:
+            out.write(header_bytes)
+            for _, _, chunk in window_chunks(f, h, *window):
+                out.write(chunk)
+            out.write(bytes(-out.tell() % BLOCK))
+        os.link(out.name, path)
+    finally:
+        os.unlink(out.name)
 
 
 def run(argv=None):
@@ -233,6 +314,9 @@ def run(argv=None):
         command.add_argument("hdu", help="zero-based HDU index or unique EXTNAME")
         for coord in coords:
             command.add_argument(coord, type=int, help="one-based inclusive FITS coordinate")
+        if action == "cutout":
+            command.add_argument("--fits", metavar="NEW_FILE",
+                                 help="create a standalone image with a parent pixel-coordinate WCS")
     args = parser.parse_args(argv)
     with open(args.file, "rb") as f:
         hdus = walk(f)
@@ -249,6 +333,9 @@ def run(argv=None):
         h = select(hdus, args.hdu)
         window = ((args.x, args.y, args.x, args.y) if args.action == "pixel"
                   else (args.x1, args.y1, args.x2, args.y2))
+        if args.action == "cutout" and args.fits is not None:
+            write_stamp(f, h, window, args.fits)
+            return
         rows = pixel_rows(f, h, *window)
         first = next(rows)
         writer = csv.writer(sys.stdout, lineterminator="\n")

@@ -121,4 +121,73 @@ class WaveTests(unittest.TestCase):
         self.assertEqual(diag['context_offsets'],[])
 
 
+
+class OverlapSearchTests(unittest.TestCase):
+    def test_reviewed_periodic_tone_independent_pcm_reopen(self):
+        with TemporaryDirectory() as td:
+            src=Path(td)/'tone.wav'
+            x=np.rint(24000*np.sin(2*np.pi*np.arange(512)/64)).astype('<i2')
+            with wave.open(str(src),'wb') as writer:
+                writer.setparams((1,2,16000,0,'NONE','')); writer.writeframes(x.tobytes())
+            out=Path(td)/'export'
+            self.assertEqual(cli('cut',src,'--start','64:64','--end','288:320','--fade',32,'-o',out).returncode,0)
+            ledger=json.loads((out/'ledger.json').read_text())
+            self.assertEqual((ledger['source_start'],ledger['source_end_exclusive']),(64,288))
+            _,_,y=readwav(out/'loop.wav')
+            np.testing.assert_array_equal(np.tile(y[:,0],3),np.tile(x[96:160],9))
+
+    def test_low_amplitude_dc_offset_invariance(self):
+        x=np.tile([-3,3],256).astype(np.int32)[:,None]
+        for bias in (0,2**30,-2**30):
+            a,b,diag=select(Audio(22500,4,x+bias),(64,64),(288,320),32,-190)
+            self.assertEqual((a,b),(64,288))
+            self.assertEqual(diag['active_ends'],33)
+            with self.assertRaises(ValueError):
+                select(Audio(22500,4,np.full_like(x,bias)),(64,64),(288,320),32,-190)
+
+    def test_overlap_vs_direct_three_channel_oracle(self):
+        rng=np.random.default_rng(314)
+        v=rng.integers(-30000,30000,(520,3),dtype=np.int16)
+        for fade in (2,9,35,79):
+            a,b,diag=select(Audio(16000,2,v),(32,49),(320,341),fade)
+            def score(pair):
+                a,b=pair
+                d=(v[a:a+fade].astype(float)-v[b-fade:b])/32768.
+                return np.sqrt((d**2).mean()+(np.diff(d,axis=0)**2).mean())
+            best=min(itertools.product(range(32,50),range(320,342)),key=score)
+            self.assertEqual((a,b),best)
+            self.assertAlmostEqual(diag['score'],score(best))
+
+class AuditionTests(unittest.TestCase):
+    def test_preview_reopens_each_cycle_and_reports_actual_power(self):
+        with TemporaryDirectory() as td:
+            d=Path(td)
+            cut=cli('cut',FLUTE,'--start','3800:4050','--end','7850:8100','--fade',64,'-o',d/'bundle')
+            self.assertEqual(cut.returncode,0,cut.stderr)
+            play=cli('audition',FLUTE,d/'bundle','--cycles',3,'-o',d/'play.wav')
+            self.assertEqual(play.returncode,0,play.stderr)
+            _,_,loop=readwav(d/'bundle/loop.wav'); _,_,preview=readwav(d/'play.wav')
+            np.testing.assert_array_equal(preview,np.tile(loop,(3,1)))
+            report=json.loads(play.stdout)
+            self.assertEqual(report['preview_frames'],len(preview))
+            rms=float(np.sqrt(np.mean((loop[-64:,0].astype(float))**2)))
+            self.assertAlmostEqual(report['overlap']['rendered_rms_lsb'][0],rms)
+            self.assertTrue(0 < report['overlap']['rms_ratio'][0] <= 1.001)
+            self.assertEqual(cli('audition',FLUTE,d/'bundle','-o',d/'play.wav').returncode,2)
+            loopfile=d/'bundle/loop.wav'; data=bytearray(loopfile.read_bytes()); data[-1]^=1
+            loopfile.write_bytes(data)
+            self.assertEqual(cli('audition',FLUTE,d/'bundle','-o',d/'bad.wav').returncode,2)
+            self.assertFalse((d/'bad.wav').exists())
+
+    def test_dry_preview_and_incorrect_source(self):
+        with TemporaryDirectory() as td:
+            d=Path(td)
+            cut=cli('cut',FLUTE,'--start','3900:3900','--end','7954:7954','-o',d/'bundle')
+            self.assertEqual(cut.returncode,0,cut.stderr)
+            self.assertIsNone(json.loads(cli('audition',FLUTE,d/'bundle','--cycles',2,'-o',d/'dry.wav').stdout)['overlap'])
+            bad=cli('audition',d/'dry.wav',d/'bundle','-o',d/'wrong.wav')
+            self.assertEqual(bad.returncode,2)
+            self.assertIn('source WAV does not match',bad.stderr)
+
+
 if __name__=='__main__': unittest.main()

@@ -19,50 +19,42 @@
     ]
   },
   "floor_dbfs": -72,
-  "source_start": 3841,
-  "source_end_exclusive": 8047,
+  "source_start": 3843,
+  "source_end_exclusive": 8054,
   "crossfade_frames": 64,
   "search": {
-    "score": 0.029337409905716684,
     "active_starts": 251,
     "active_ends": 251,
     "activity_span": 64,
-    "context_offsets": [
-      -24,
-      -12,
-      -6,
-      -3,
-      2,
-      5,
-      11,
-      23
-    ]
+    "objective": "overlap-waveform-and-slope-rms",
+    "score": 0.043965313138571264,
+    "context_offsets": []
   },
   "raw_seam": {
     "jump_lsb": [
-      -665
+      -2450
     ],
     "slope_change_lsb": [
-      174
+      -969
     ],
     "tangent_residual_lsb": [
-      278.0
+      -3098.5
     ]
   },
   "exported_seam": {
     "jump_lsb": [
-      235
+      -170
     ],
     "slope_change_lsb": [
-      891
+      -695
     ],
     "tangent_residual_lsb": [
-      -472.5
+      -963.5
     ]
   },
   "output": {
     "file": "loop.wav",
-    "frames": 4142,
-    "sha256": "b0d6492d3c3cdfe30eba9f49d9319b3a6f1e9e87278f64b58edc3638ee3eb843"
+    "frames": 4147,
+    "sha256": "6ae99e70fd4431bb55678d08b4d3f84036a5cf1370fb962df9cbbdb8437f5c44"
   }
 }

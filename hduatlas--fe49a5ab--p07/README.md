@@ -17,6 +17,18 @@ python hduatlas.py cutout "$sample" APERTURE 4 3 7 5 > aperture.csv
 
 HDU 编号从 0 开始。图像轴按 FITS 的 x、y 排列，坐标从 1 开始，矩形两端都包含。输出从最小 y 开始，每行沿 x 递增。若名称重复，请选编号。检查目录的机器可读格式可用 `inspect "$sample" --json`。[样本目录 JSON](evidence/kepler-hdus.json)
 
+## 交付可重开的 FITS 子图
+
+```sh
+python hduatlas.py cutout "$sample" APERTURE 4 3 7 5 --fits aperture-stamp.fits
+python hduatlas.py inspect aperture-stamp.fits
+python hduatlas.py pixel aperture-stamp.fits 0 2 2
+```
+
+输出是单主图像 FITS，可以交给其他读取器。子图 (2,2) 对应输入图像 (5,4)，像素值仍为 3。其线性 WCS 表示**当前输入图像的一基像素坐标**，保留轴向和像素间距。需要赤经、赤纬或 CCD 探测器行列时，通过源文件名、HDU 编号和原图坐标回到源文件。文件名字段使用百分号编码以容纳非 ASCII 名称。
+
+程序直接复制选中像素的存储字节、BSCALE、BZERO、BLANK、BUNIT，并复制所选头中的观测对象、仪器等识别字段。浮点 NaN 的位模式同样保留。使用新的输出路径；已有文件会得到明确提示。保存的 4×3 子图可用 CFITSIO 独立重读。[下载示例 FITS](evidence/aperture-stamp.fits) · [CFITSIO 复验输出](evidence/v3-stamp.txt)
+
 ## 核对数值与缺失标记
 
 ```sh
@@ -27,12 +39,13 @@ python hduatlas.py cutout samples/calibration.fits 0 1 1 3 2
 
 ## 可读范围与复验
 
-普通本地 FITS 文件支持六种标准 BITPIX，目录可跳过 ASCII 和二进制表、表堆及随机组。像素读取支持二维的主图像和 IMAGE 扩展，使用图像本地的像素坐标。压缩图像扩展标记为 COMPRESSED_IMAGE。解压缩、读取表列、WCS 天球坐标变换和 FITS 子图写出属于其他工作流。截断的头部、缺少填充、表被选作图像、坐标越界等错误会给出诊断并返回失败退出码。
+普通本地 FITS 文件支持六种标准 BITPIX，目录可跳过 ASCII 和二进制表、表堆及随机组。像素读取支持二维的主图像和 IMAGE 扩展，使用图像本地的像素坐标。压缩图像扩展标记为 COMPRESSED_IMAGE。解压缩、读取表列、WCS 天球坐标变换属于其他工作流。截断的头部、缺少填充、表被选作图像、坐标越界等错误会给出诊断并返回失败退出码。
 
 ```sh
 python -m unittest discover -s tests -v
 sh evidence/replay.sh
 python tests/oracle.py
+python evidence/stamp-check.py
 ```
 
-前两条命令可离线运行。第三条调用可选的原生 CFITSIO；本次在 Linux、CPython 3.12.14、CFITSIO 4.6.2 上逐一核对了真实文件的全部 70 个像素。缺少 CFITSIO 时单元测试会明确跳过交叉核对项。[设计与阶段记录](docs/design.md) · [数据来源、再分发与参照](docs/sources.md) · [验证原始输出](evidence/v1-tests.txt)
+前两条命令可离线运行。后两条调用可选的原生 CFITSIO。本次在 Linux、CPython 3.12.14、CFITSIO 4.6.2 上逐一核对了真实文件的全部 70 个像素。缺少 CFITSIO 时单元测试会明确跳过交叉核对项。[设计与阶段记录](docs/design.md) · [数据来源、再分发与参照](docs/sources.md) · [13 项最终测试](evidence/v3-tests.txt)

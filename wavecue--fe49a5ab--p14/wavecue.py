@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from audition import audition
 from pcm import decode, encode
 from search import render, seam, select
 
@@ -54,12 +55,20 @@ def main(argv=None):
     run.add_argument('--fade', type=int, default=0, metavar='FRAMES')
     run.add_argument('--floor-db', type=float, default=-72, help='minimum local AC RMS in dBFS')
     run.add_argument('-o', '--output', type=Path, required=True, help='new bundle directory')
+    hear = cmds.add_parser('audition', help='verify a bundle against its source and render repeated cycles')
+    hear.add_argument('input', type=Path, help='original source WAV')
+    hear.add_argument('bundle', type=Path, help='directory with loop.wav and ledger.json')
+    hear.add_argument('--cycles', type=int, default=8)
+    hear.add_argument('-o', '--output', type=Path, required=True, help='new repeated WAV file')
     args = cli.parse_args(argv)
     try:
         raw = args.input.read_bytes()
         clip = decode(raw)
         if args.command == 'info':
             print(f'{len(clip.samples)} frames  |  {clip.rate} Hz  |  {clip.width*8}-bit PCM  |  {clip.channels} channels')
+        elif args.command == 'audition':
+            report = audition(raw, clip, args.bundle, args.cycles, args.output)
+            print(json.dumps(report, indent=2, allow_nan=False))
         else:
             cut(args, raw, clip)
     except (ValueError, OSError, OverflowError) as error:

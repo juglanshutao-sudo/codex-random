@@ -8,7 +8,15 @@
   "entry": "python3 -B wavecue.py cut examples/flute-g6.wav --start 3800:4050 --end 7850:8100 --fade 64 -o my-flute",
   "tests": "python3 -B -m unittest -v",
   "demo": "evidence/audition.wav",
-  "stage": "V1",
+  "stage": "V3",
   "evidence": "evidence/iterations.md",
-  "keywords": ["sampler", "PCM", "loop editing", "crossfade", "k-d tree"]
+  "keywords": [
+    "sampler",
+    "PCM",
+    "loop editing",
+    "crossfade",
+    "k-d tree"
+  ],
+  "review": "evidence/review-v1.md",
+  "verification": "evidence/flute-check.json"
 }
