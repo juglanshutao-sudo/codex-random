@@ -55,6 +55,7 @@ function act(a) {
 }
 function portClick(p) {
   const c=E.lock(state,p), active=focusCall(state);
+  if(c?.stage==="calling" && E.freePair(state)!==undefined) return act({type:"answer",call:c.id});
   if(active?.stage==="heard"&&p===active.to) return act({type:"patch",call:active.id,port:p});
   if(c?.stage==="calling") return act({type:"answer",call:c.id});
   if(live(c)) {selected=c.id;feedback="";render();return;}
@@ -86,13 +87,14 @@ function wireDisplay(){
     const c=state.calls.find(c=>c.circuit===i);
     Array.from(cords[i].querySelectorAll(".plug")).forEach((plug,k)=>{
       const docks=loc(plug),target=c&&(k===0||c.stage!=="heard")?loc(jacks[k===0?c.from:c.to].querySelector(".socket")):null;
-      const [x,y]=target||docks;
-      const x2=docks[0]+(k?4:-4), y2=plate.height-1;
-      // Cords leave the plug downward, then bow into the space between columns.
-      const bend=(k?1:-1)*Math.min(22,plate.width*.045);
-      const path='M'+x+' '+y+' C'+(x+bend)+' '+(y+36)+' '+(x2+bend)+' '+(y2-40)+' '+x2+' '+y2;
+      plug.classList.toggle("in-use",!!target);
+      if(!target) return;
+      const [x,y]=target, [x2,y2]=docks;
+      const bend=(k?1:-1)*Math.min(24,plate.width*.05);
+      // Keep the cord's slack inside the cabinet and terminate at its own ferrule.
+      const path='M'+x+' '+y+' C'+(x+bend)+' '+(y+32)+' '+(x2+bend)+' '+(y2+30)+' '+x2+' '+y2;
       array.push('<path d="'+path+'" fill="none" stroke="#122d23" stroke-width="8"/><path d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="5.5"/>');
-      if(target)array.push('<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+colors[i]+'" stroke="#eadcb3" stroke-width="2"/>');
+      array.push('<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+colors[i]+'" stroke="#eadcb3" stroke-width="2"/>');
     });
   }
   $("wires").innerHTML=array.join("");
@@ -118,10 +120,12 @@ function render() {
   });
   $("log").replaceChildren(...state.events.slice(-3).reverse().map(([t,m])=>{const li=document.createElement("li"),time=document.createElement("time");time.textContent=num(t);li.append(time,m);return li;}));
   $("saved").textContent=restoring?"Unreadable save · fresh desk opened":saved?"Progress saved on this device":"Storage unavailable · playing in memory";
-  $("boardcue").textContent=s[1];
+  $("boardline").textContent=feedback || s[1];
+  $("compactAction").textContent=s[3];
+  $("compactAction").onclick=$("primary").onclick;
   requestAnimationFrame(wireDisplay);
 }
-const boardcue=document.createElement("div");boardcue.id="boardcue";document.querySelector(".plate-head").after(boardcue);
+const boardcue=document.createElement("div");boardcue.id="boardcue";boardcue.innerHTML='<span id="boardline"></span><button type="button" id="compactAction"></button>';document.querySelector(".plate-head").after(boardcue);
 function modal(title,content) {
   $("modalTitle").textContent=title;$("modalBody").replaceChildren();
   $("modalBody").innerHTML=content;

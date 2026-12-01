@@ -24,10 +24,10 @@ def operate(page, shift, tap=False):
             press(page.locator(f'[data-port="{a["port"]}"]'))
         elif a["type"] in ("ring","clear"):
             press(page.locator(f'[data-pair="{c["circuit"]}"]'))
-            press(page.locator("#primary"))
+            press(page.locator("#compactAction" if tap else "#primary"))
         else:
             assert page.locator("#primary").inner_text()=="Wait one beat",model
-            press(page.locator("#primary"))
+            press(page.locator("#compactAction" if tap else "#primary"))
         completed += 1
         assert int(page.locator("#beat").inner_text()) == completed, (completed,a,page.locator("#detail").inner_text())
         if completed==2:
@@ -63,6 +63,21 @@ def main():
                 assert "Wrong subscriber" in page.locator("#detail").inner_text()
                 assert int(page.locator("#beat").inner_text())==1
                 page.locator("#restart").click();page.locator("#confirm").click()
+            if tap:
+                page.locator("#shift").select_option("1")
+                for _ in range(14): page.locator("#compactAction").tap()
+                page.locator('[data-port="2"]').tap()
+                assert "Printworks" in page.locator("#cue").inner_text()
+                page.locator('[data-port="5"]').tap()
+                assert int(page.locator("#beat").inner_text())==16
+                assert page.locator('[data-pair="1"] small').inner_text()=="On hold"
+                assert page.locator('[data-pair="0"] small').inner_text()=="On hold"
+                page.locator('[data-pair="0"]').tap()
+                page.locator('[data-port="5"]').tap()
+                assert "is busy" in page.locator("#detail").inner_text()
+                assert int(page.locator("#beat").inner_text())==16
+                report.append({"regression":"answer calling destination into Pair B; preserve busy-line refusal","beat":16})
+                page.locator("#restart").tap();page.locator("#confirm").tap()
             report.append(operate(page,shift,tap))
             page.locator("#shift").select_option(str(1-shift))
             assert int(page.locator("#beat").inner_text())==0
