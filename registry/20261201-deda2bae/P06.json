@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P06",
+  "slot": "P06",
+  "name": "第十格记分簿",
+  "category": "C",
+  "owner": "20261201-deda2bae:/root/p06",
+  "claim_event_id": "20261201-deda2bae/P06/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 582,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "保龄球记分员核算未完赛与终局积分",
+  "main_user_action": "输入逐球倒瓶或记分符号，逐格追踪全中与补中的待计红利",
+  "core_mechanism": "按球架组与第十格补球状态机记账，维护未结奖励对后续投球的依赖",
+  "inputs_outputs": "逐球记录→逐格已定积分、待定原因、修订回算",
+  "distinct_from_related_projects": [
+    "区别于锦标赛依胜负排名或竞价游戏；复核的是具体一场十格倒瓶计分"
+  ],
+  "project_path": "tenth-frame--deda--p06",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208864+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

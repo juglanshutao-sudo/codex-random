@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P13",
+  "slot": "P13",
+  "name": "分枝数组档案",
+  "category": "G",
+  "owner": "20261201-deda2bae:/root/p13",
+  "claim_event_id": "20261201-deda2bae/P13/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 589,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "学习共享存储的版本如何分叉与合并",
+  "main_user_action": "派生数组版本，对两个后继做三方合并并定位冲突",
+  "core_mechanism": "持久化树路径复制、利用子树共享剪枝、三方合并输出冲突区间",
+  "inputs_outputs": "基础数组和版本编辑→版本图、冲突范围与合并数组",
+  "distinct_from_related_projects": [
+    "区别于同期递归Datalog推导和其他项目回放；提交间的数组合并语义"
+  ],
+  "project_path": "branch-array--deda--p13",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.209972+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

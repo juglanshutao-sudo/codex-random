@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P12",
+  "slot": "P12",
+  "name": "焦散光谱册",
+  "category": "A",
+  "owner": "20261201-deda2bae:/root/p12",
+  "claim_event_id": "20261201-deda2bae/P12/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 588,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "生成一套由反射光束构成的原创动态和静态光版",
+  "main_user_action": "改变曲镜曲线和入射光方向，比对包络如何迁移",
+  "core_mechanism": "参数曲线法线反射、相邻光线求交和有限曝光积累",
+  "inputs_outputs": "镜面及光源参数→种子图版系列、真实渲染和动画",
+  "distinct_from_related_projects": [
+    "不同于双线性鞍点等值线和既有偏振项目；计算反射光线包络"
+  ],
+  "project_path": "catacaustic-folios--deda--p12",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.209872+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

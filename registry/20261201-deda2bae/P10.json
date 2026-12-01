@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P10",
+  "slot": "P10",
+  "name": "半词客厅",
+  "category": "B",
+  "owner": "20261201-deda2bae:/root/p10",
+  "claim_event_id": "20261201-deda2bae/P10/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 586,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "以有限词典展开可重玩的接字博弈",
+  "main_user_action": "轮流加字母避免先完成一个词，也可质疑对手造出的无效前缀",
+  "core_mechanism": "不完整公开词片段的挑战/举证、最短成词约束、可核查词典树策略和多局结算",
+  "inputs_outputs": "原创词库、回合命令与种子→挑战证据、比分与逐步复盘",
+  "distinct_from_related_projects": [
+    "不同于墩牌和竞价游戏；核心是语言前缀与举证"
+  ],
+  "project_path": "prefix-parlor--deda--p10",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.209434+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

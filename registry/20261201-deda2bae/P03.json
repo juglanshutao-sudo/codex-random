@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P03",
+  "slot": "P03",
+  "name": "网格重排账本",
+  "category": "F",
+  "owner": "20261201-deda2bae:/root/p03",
+  "claim_event_id": "20261201-deda2bae/P03/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 579,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "确定稀疏矩阵重排在哪些条件下回本",
+  "main_user_action": "更改图族与排列，运行 CSR 矩阵向量乘",
+  "core_mechanism": "逆 Cuthill–McKee 与原序及度排序，计半带宽、profile和预处理摊销",
+  "inputs_outputs": "网格与坏例→排列、逐种子指标与回本次数",
+  "distinct_from_related_projects": [
+    "稀疏数值计算；无铁路调度、地形或制版逻辑"
+  ],
+  "project_path": "mesh-order-budget--deda--p03",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208347+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P14",
+  "slot": "P14",
+  "name": "伴随磁带",
+  "category": "G",
+  "owner": "20261201-deda2bae:/root/p14",
+  "claim_event_id": "20261201-deda2bae/P14/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 590,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "程序语言学习者核对共享表达式的导数",
+  "main_user_action": "定义向量计算图，选择种子余切量并重放反向传播",
+  "core_mechanism": "小型反向模式自动微分磁带、共享子表达式梯度累加、广播的反向归约与方向导数交叉检查",
+  "inputs_outputs": "张量表达式与样本→原值、逐节点伴随和梯度校验",
+  "distinct_from_related_projects": [
+    "区别于自动机等价、递归事实和稀疏线性代数重排；核心为可检验微分语义"
+  ],
+  "project_path": "adjoint-tape--deda--p14",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.210121+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

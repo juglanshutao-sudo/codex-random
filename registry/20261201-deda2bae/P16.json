@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P16",
+  "slot": "P16",
+  "name": "双泊松赛果台",
+  "category": "E",
+  "owner": "20261201-deda2bae:/root/p16",
+  "claim_event_id": "20261201-deda2bae/P16/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 592,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "帮助业余赛事记录者用已有比分估计下一场得分分布",
+  "main_user_action": "从比赛表训练队伍攻防参数、时序留出预测并回填赛果复核",
+  "core_mechanism": "两个进球数的有正则泊松对数线性模型，主场项和对手攻防拆解，留出概率评分及冷队回退",
+  "inputs_outputs": "历史赛果→完整计分概率、胜平负、逐场回测与更正",
+  "distinct_from_related_projects": [
+    "不同于评分邻域推荐和计量去噪；模型对象是对阵双方的比分分布"
+  ],
+  "project_path": "scoreline-workshop--deda--p16",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.210512+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

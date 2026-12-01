@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P09",
+  "slot": "P09",
+  "name": "归子俱乐部",
+  "category": "B",
+  "owner": "20261201-deda2bae:/root/p09",
+  "claim_event_id": "20261201-deda2bae/P09/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 585,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "玩家在双陆棋脱子残局与电脑作多局竞速",
+  "main_user_action": "掷两枚骰子、安排合法出子次序并对照可选路线",
+  "core_mechanism": "不同骰序的合法走法枚举、必须尽用点数与高骰优先、超点脱子和双骰四步、先脱尽胜",
+  "inputs_outputs": "残局种子与走子→完整对局、局间比分、回放与算法提示",
+  "distinct_from_related_projects": [
+    "区别于同步移动及骰池顺序对攻；以双陆棋封闭内盘脱子规则为核心"
+  ],
+  "project_path": "bearoff-club--deda--p09",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.209283+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

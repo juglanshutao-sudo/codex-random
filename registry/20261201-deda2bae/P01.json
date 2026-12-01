@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P01",
+  "slot": "P01",
+  "name": "遥测积分边界",
+  "category": "F",
+  "owner": "20261201-deda2bae:/root/p01",
+  "claim_event_id": "20261201-deda2bae/P01/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 577,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "研究不规则采样所允许的信号总量",
+  "main_user_action": "输入读数、量程与斜率界，检查每段不确定性",
+  "core_mechanism": "积分相交的分段线性 Lipschitz 上下包络，量化缺测与抖动",
+  "inputs_outputs": "时间率样本→可达积分区间、分段贡献和比较实验",
+  "distinct_from_related_projects": [
+    "不同于回声测距或树轮时间配准；本题输出受约束的积分范围"
+  ],
+  "project_path": "slewbound-quadrature--deda--p01",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208020+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

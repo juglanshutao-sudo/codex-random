@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P08",
+  "slot": "P08",
+  "name": "歌单迁移簿",
+  "category": "C",
+  "owner": "20261201-deda2bae:/root/p08",
+  "claim_event_id": "20261201-deda2bae/P08/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 584,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "媒体收藏者在搬动音乐库后恢复 M3U 引用",
+  "main_user_action": "给出旧歌单与新库，预演逐条匹配、选择歧义结果并导出",
+  "core_mechanism": "保序路径后缀层次匹配、人工歧义解决、安全相对路径与重新读取验证",
+  "inputs_outputs": "M3U8、旧根和新库→候选/归因报告、可移植歌单",
+  "distinct_from_related_projects": [
+    "不同于现场母带索引和音轨加工，本题按文件树重新定位清单引用"
+  ],
+  "project_path": "playlist-resettle--deda--p08",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.209167+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

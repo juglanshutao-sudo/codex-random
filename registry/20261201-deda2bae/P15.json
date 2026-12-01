@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P15",
+  "slot": "P15",
+  "name": "逐格曝光单",
+  "category": "D",
+  "owner": "20261201-deda2bae:/root/p15",
+  "claim_event_id": "20261201-deda2bae/P15/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 591,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "协助动画作者将少量手绘姿态组织成完整拍摄时序",
+  "main_user_action": "编辑曝光单、重开并按帧导出可播放片段",
+  "core_mechanism": "分层摄影表将保持格/换画/空格与原始图稿映射为离散帧",
+  "inputs_outputs": "源图与摄影表→帧序列、时间账目和预览动画",
+  "distinct_from_related_projects": [
+    "不同于诡盘排八相和纸页拼版；承诺逐层摄影表合成"
+  ],
+  "project_path": "exposure-ledger--deda--p15",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.210415+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P02",
+  "slot": "P02",
+  "name": "词库重启间距实验",
+  "category": "G",
+  "owner": "20261201-deda2bae:/root/p02",
+  "claim_event_id": "20261201-deda2bae/P02/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 578,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "研究磁盘字典读放大与空间折中",
+  "main_user_action": "在可复现词库上改变前缀压缩重启间距并执行点查",
+  "core_mechanism": "字节串前缀差分、周期独立重启点二分加顺序解码；对照无压缩有序块及逐词检索预言机",
+  "inputs_outputs": "词库与查询轨迹→真实编码字节、每查还原字节和反例",
+  "distinct_from_related_projects": [
+    "不同于先登记的位图交计数及 radix trie；这里是线性前缀差分块中随机访问的成本"
+  ],
+  "project_path": "lexicon-restarts--deda--p02",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208226+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

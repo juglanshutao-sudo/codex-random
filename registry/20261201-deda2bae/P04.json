@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P04",
+  "slot": "P04",
+  "name": "双库补货前沿",
+  "category": "F",
+  "owner": "20261201-deda2bae:/root/p04",
+  "claim_event_id": "20261201-deda2bae/P04/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 580,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "比较双阶库存策略在不同需求相位下的成本",
+  "main_user_action": "改变提前期和策略，检查缺货轨迹",
+  "core_mechanism": "显式双运输管线、旧欠单优先、共同需求轨迹配对政策",
+  "inputs_outputs": "需求过程与控制参数→服务率成本曲线与逐期守恒记录",
+  "distinct_from_related_projects": [
+    "不同于车厢调度游戏；这是库存政策对照实验"
+  ],
+  "project_path": "pipeline-frontier--deda--p04",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208568+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}

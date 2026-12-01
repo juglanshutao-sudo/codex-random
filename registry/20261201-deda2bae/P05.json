@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-deda2bae",
+  "project_id": "20261201-deda2bae-P05",
+  "slot": "P05",
+  "name": "条纹留白尺",
+  "category": "C",
+  "owner": "20261201-deda2bae:/root/p05",
+  "claim_event_id": "20261201-deda2bae/P05/1",
+  "transaction_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "attempt_id": "2f1ce98a-cb6d-4686-964f-7e08472198e1",
+  "claim_sequence": 581,
+  "based_on_coordination_commit": "e476da80870bd36f2e86e313a4887258d967f77d",
+  "purpose": "帮助标签制作者从实际栅格打样检查 EAN-13 主符号",
+  "main_user_action": "选择扫描行并核对每段模组和左右静区",
+  "core_mechanism": "跨扫描行灰阶二值化、护栏和奇偶校验反解13位编码、按模组计静区与分歧",
+  "inputs_outputs": "标签 PNG→解码、静区实测和可定位的失败账目",
+  "distinct_from_related_projects": [
+    "不同于图像模板切刻、OCR 字符预测和色块色差；只处理一维零售条码"
+  ],
+  "project_path": "quiet-stripes--deda--p05",
+  "work_branch": "lab/20261201-deda2bae",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:36.208684+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证与分波研发"
+}
