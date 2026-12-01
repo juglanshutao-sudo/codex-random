@@ -2,18 +2,18 @@
 
 两人的 GEDCOM 记录隔了几步？哪一份家庭记录、哪几行原文支持每一步？这里的离线工具从研究者已有的家谱导出文件回答这两个问题。无需服务或第三方包。负责人为 P08，项目号为 20261201-2791e7e3-P08。
 
-## 从一个真实发布的示例开始
+## 从港城家谱样例开始
 
 用 Python 3.10 或更新版本在本目录运行。实测解释器版本见 [环境记录](evidence/environment.txt)。
 
 ```sh
-python3 kinship.py people examples/upstream/remarriage2.ged
-python3 kinship.py audit examples/upstream/remarriage2.ged
-python3 kinship.py path examples/upstream/remarriage2.ged I1 I2
+python3 kinship.py people examples/harbor.ged
+python3 kinship.py audit examples/harbor.ged
+python3 kinship.py path examples/harbor.ged LIN JO
 python3 kinship.py path examples/mixed.ged C U --json > trail.json
 ```
 
-John 和 Jane 的复婚记录给出两条长度为 1 的家庭伴侣路径。一条来自 @F1@，四个互指的证据行是 7、13、21、22。另一条来自 @F3@，对应 9、14、33、34。同一文件中 I2 至 I3 的路径需要经 I1。公开文件旨在测试数据交换，人物详情仅代表样例记录。[原始输出](evidence/remarriage.txt) · [样本来源](examples/SOURCES.md)
+自建虚构家谱中，Lin 和 Jo 的两次婚姻分别记录在 @HARBOR@ 和 @QUAY@。程序找到两条长度为 1 的家庭伴侣路径，对应互指行分别为 6、12、28、29 和 8、11、21、22。同一份文件还能验证 Tan 至 Lin 的亲子边与空指针。[离线样本](examples/harbor.ged) · [运行输出](evidence/harbor.txt)
 
 在自建样本中，C 属于两个家庭。由 C 查 U 可读到收养事件中指定的 WIFE、收养记录名称和页码 42。由 C 查 T，家长类型为 UNSPECIFIED。SIB 至 C 可经 P 或 Q，均为两步。传入 `--limit 1` 可只展开第一条，输出仍含最短路径总数。路径按家庭和参与人 ID 确定性构造。ID 区分大小写，支持 `I1` 和 `@I1@`。
 
@@ -50,3 +50,11 @@ sh verify.sh
 ```
 
 `verify.sh` 运行全部测试、对真实文件重新生成结果，并与保存的验收输出作逐字节对比。所有输入均在仓库内。实现位于 kinship.py，CLI 回归位于 tests/，V0 原型位于 experiments/，公开与自建样本分别位于 examples/upstream/ 与 examples/，原始运行见 evidence/。[迭代记录](ITERATIONS.md)
+
+### 可选官方样本复核
+
+曾在 FamilySearch 官方发布的复婚和亲子样例上逐行核对路径，并保留了独立评审记录。以下命令从固定提交获取两份原件，在临时目录中验证 SHA-256、经由 CLI 产出的路径和每行证据，退出后清理临时副本。需要网络；默认离线验收无需此步。已自行取得两份原件时，可附加 `--local /path/to/samples`。[固定来源与授权核查](examples/SOURCES.md) · [官方样本核验输出](evidence/optional-official.txt) · [独立评审](reviews/review-p01.md)
+
+```sh
+python3 tools/check_familysearch.py
+```
