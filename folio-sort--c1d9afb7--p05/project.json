@@ -1,0 +1,22 @@
+{
+  "id": "20261201-c1d9afb7-P05",
+  "batch": "20261201-c1d9afb7",
+  "slot": "P05",
+  "name": "Folio Sort",
+  "directory": "folio-sort--c1d9afb7--p05",
+  "category": "practical",
+  "purpose": "从 MARCXML 书目导出中追查重复控制号、ISBN 线索及无效标识符",
+  "interaction": "输入一份或多份 MARCXML，阅读逐字段的人工审查报告或导出 JSON",
+  "mechanism": "按机构加控制号及校验后的 ISBN-13 建立独立直接证据组",
+  "form": "Python CLI",
+  "keywords": ["MARCXML", "cataloging", "ISBN", "identifier audit"],
+  "status": "review_requested",
+  "stage": "V1",
+  "owner": "/root/p05",
+  "entry": "folio.py",
+  "demo": "evidence/v1-session.txt",
+  "evidence": ["WORKLOG.md", "evidence/v0-reference.txt", "evidence/v1-tests.txt", "evidence/v1-sha256.txt"],
+  "references": "WORKLOG.md",
+  "demand": true,
+  "exploratory": false
+}
