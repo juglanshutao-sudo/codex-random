@@ -20,9 +20,10 @@
   ],
   "project_path": "projects/delta-choir--3eeb--p13",
   "work_branch": "lab/batch-20261202-3eeb2655",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "status": "reviewed",
+  "last_material_progress_at": "2026-12-01T18:58:06.264074+00:00",
   "replaces_claim_event": null,
   "risks": "双端同时改写与负计数",
-  "validation": "全量重算参照"
+  "validation": "全量重算参照",
+  "blocker_or_next_action": "2c92cba, atomic failure and streaming pipe regressions independently closed."
 }
