@@ -19,16 +19,16 @@ POLICIES = [Policy("single", 1), Policy("eager", CAPACITY), Policy("count", CAPA
 POLICIES.extend(Policy("deadline", CAPACITY, w) for w in (40, 120, 400))
 
 
-def workloads():
+def workloads(count=N):
     for name, gap in (("smooth", 50), ("burst8", 50), ("sparse", 2000), ("overload", 8)):
         trace = []
-        for i in range(N):
+        for i in range(count):
             if name == "burst8":
                 arrival = i//8 * 8 * gap + i%8 * 3
             else:
                 arrival = i * gap
             trace.append(Request(f"t{i:03d}", arrival, RECORD_PATTERN[i % len(RECORD_PATTERN)]))
-        yield name, trace, N * gap
+        yield name, trace, count * gap
 
 
 def save_gzip(path, rows):
