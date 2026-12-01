@@ -11,10 +11,10 @@ from reportlab.pdfgen import canvas
 CLI = Path(__file__).with_name("ledger.py")
 
 
-def form(path, value):
+def form(path, value, font="Helvetica"):
     page = canvas.Canvas(str(path), invariant=1)
     page.drawString(50, 730, "Certificate")
-    page.acroForm.textfield(name="person", value=value, x=50, y=660)
+    page.acroForm.textfield(name="person", value=value, x=50, y=660, fontName=font)
     page.acroForm.checkbox(name="approved", checked=value == "Ada", x=50, y=610)
     page.showPage()
     page.save()
@@ -96,6 +96,75 @@ class LedgerTests(unittest.TestCase):
         fields = PdfReader(output).get_fields()
         self.assertEqual(len(fields["doc1.person"]["/Kids"]), 2)
         self.assertEqual(fields["doc2.person"]["/V"], "Grace")
+
+    def test_merge_preserves_fonts_from_both_sources(self):
+        form(self.b, "Grace", font="Courier")
+        target = self.root / "fonts.pdf"
+        response = self.cli("merge", "-o", target, self.a, self.b)
+        self.assertEqual(response.returncode, 0, response.stderr)
+        reader = PdfReader(target)
+        fonts = reader.root_object["/AcroForm"]["/DR"]["/Font"]
+        self.assertEqual(fonts["/Helv"]["/BaseFont"], "/Helvetica")
+        self.assertEqual(fonts["/Cour"]["/BaseFont"], "/Courier")
+
+    def test_alias_conflict_rejects_without_output(self):
+        from pypdf.generic import NameObject, TextStringObject
+
+        form(self.b, "Grace", font="Courier")
+        writer = PdfWriter(clone_from=self.b)
+        form_dict = writer.root_object["/AcroForm"]
+        fonts = form_dict["/DR"]["/Font"]
+        fonts[NameObject("/Helv")] = fonts.pop(NameObject("/Cour"))
+        for obj in [form_dict, *[ref.get_object() for ref in form_dict["/Fields"]]]:
+            if "/DA" in obj:
+                obj[NameObject("/DA")] = TextStringObject(obj["/DA"].replace("/Cour", "/Helv"))
+        writer.write(self.b)
+        target = self.root / "conflict.pdf"
+        response = self.cli("merge", "-o", target, self.a, self.b)
+        self.assertEqual(response.returncode, 2, response.stderr)
+        self.assertIn("font alias conflict /Helv", response.stderr)
+        self.assertFalse(target.exists())
+
+    def test_missing_font_is_reported_in_audit_and_merge(self):
+        from pypdf.generic import NameObject
+
+        writer = PdfWriter(clone_from=self.b)
+        writer.root_object["/AcroForm"]["/DR"]["/Font"].pop(NameObject("/Helv"))
+        writer.write(self.b)
+        target = self.root / "missing-font.pdf"
+        for args in (("audit",), ("merge", "-o", target)):
+            with self.subTest(command=args[0]):
+                response = self.cli(*args, self.a, self.b)
+                self.assertEqual(response.returncode, 2, response.stderr)
+                self.assertIn("default appearance references missing font /Helv", response.stderr)
+                self.assertFalse(target.exists())
+
+    def test_need_appearances_preserves_effective_boolean(self):
+        from pypdf.generic import BooleanObject, NameObject
+
+        writer = PdfWriter(clone_from=self.b)
+        writer.root_object["/AcroForm"][NameObject("/NeedAppearances")] = BooleanObject(False)
+        writer.write(self.b)
+        target = self.root / "keep-false.pdf"
+        response = self.cli("merge", "-o", target, self.a, self.b)
+        self.assertEqual(response.returncode, 0, response.stderr)
+        result = PdfReader(target)
+        self.assertFalse(result.root_object["/AcroForm"]["/NeedAppearances"].value)
+
+    def test_widget_appearance_fingerprint_is_verified(self):
+        target = self.root / "appearance.pdf"
+        response = self.cli("merge", "-o", target, self.a, self.b)
+        self.assertEqual(response.returncode, 0, response.stderr)
+        report = json.loads(response.stdout)
+        fields = {item["name"]: item for item in report["output_fields"]}
+        alice_button = fields["doc1.approved"]["widgets"][0]
+        other_button = fields["doc2.approved"]["widgets"][0]
+        self.assertEqual(len(alice_button["appearance_sha256"]), 64)
+        self.assertEqual(len(other_button["appearance_sha256"]), 64)
+        self.assertNotEqual(
+            fields["doc1.person"]["widgets"][0]["appearance_sha256"],
+            fields["doc2.person"]["widgets"][0]["appearance_sha256"],
+        )
 
     def test_existing_output_is_left_untouched(self):
         response = self.cli("merge", "-o", self.a, self.a, self.b)

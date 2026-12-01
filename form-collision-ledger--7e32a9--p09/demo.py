@@ -12,7 +12,7 @@ def main():
     args = parser.parse_args()
     args.directory.mkdir()
     form(args.directory / "one.pdf", "Ada")
-    form(args.directory / "two.pdf", "Grace")
+    form(args.directory / "two.pdf", "Grace", font="Courier")
 
 
 if __name__ == "__main__":

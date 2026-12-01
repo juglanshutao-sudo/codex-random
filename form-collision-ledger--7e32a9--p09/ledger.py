@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 from itertools import accumulate
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,10 @@ import tempfile
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.errors import PyPdfError
-from pypdf.generic import ByteStringObject, NameObject
+from pypdf.generic import (
+    BooleanObject, ByteStringObject, ContentStream, DecodedStreamObject,
+    DictionaryObject, NameObject, StreamObject,
+)
 
 
 def identity(obj):
@@ -32,6 +36,70 @@ def value_record(value):
     raise ValueError(f"unsupported PDF field value type: {type(value).__name__}")
 
 
+def font_resources(reader):
+    form = reader.root_object.get("/AcroForm")
+    if form is None:
+        return {}
+    resources = form.get_object().get("/DR")
+    if resources is None:
+        return {}
+    fonts = resources.get_object().get("/Font")
+    if fonts is None:
+        return {}
+    return {str(key): value.get_object() for key, value in fonts.get_object().items()}
+
+
+def resource_fingerprint(obj, active=frozenset()):
+    """Compare font/appearance structures independently of PDF object IDs."""
+    obj = obj.get_object()
+    key = identity(obj)
+    if key in active:
+        raise ValueError("font or widget resource contains a cycle")
+    active = active | {key}
+    if isinstance(obj, dict):
+        entries = [
+            (str(key), resource_fingerprint(value, active))
+            for key, value in sorted(obj.items())
+            if not isinstance(obj, StreamObject) or key != "/Length"
+        ]
+        if isinstance(obj, StreamObject):
+            entries.append(("decoded_stream_sha256", sha256(obj.get_data()).hexdigest()))
+        return type(obj).__name__, entries
+    if isinstance(obj, list):
+        return type(obj).__name__, [resource_fingerprint(item, active) for item in obj]
+    return type(obj).__name__, str(obj)
+
+
+def appearance_fonts(raw, reader, available):
+    if raw is None:
+        return []
+    if not isinstance(raw, (str, bytes)):
+        raise ValueError("default appearance must be a PDF string")
+    stream = DecodedStreamObject()
+    stream.set_data(raw.original_bytes if hasattr(raw, "original_bytes") else bytes(raw))
+    fonts = set()
+    for operands, operator in ContentStream(stream, reader).operations:
+        if operator != b"Tf":
+            continue
+        if len(operands) != 2 or not isinstance(operands[0], NameObject):
+            raise ValueError("malformed font selection in default appearance")
+        alias = str(operands[0])
+        if alias not in available:
+            raise ValueError(f"default appearance references missing font {alias}")
+        fonts.add(alias)
+    return sorted(fonts)
+
+
+def merge_fonts(readers):
+    union = {}
+    for reader in readers:
+        for alias, font in font_resources(reader).items():
+            if alias in union and resource_fingerprint(font) != resource_fingerprint(union[alias]):
+                raise ValueError(f"font alias conflict {alias}")
+            union.setdefault(alias, font)
+    return union
+
+
 def inventory(reader):
     if reader.is_encrypted:
         raise ValueError("encrypted input is unsupported")
@@ -40,7 +108,13 @@ def inventory(reader):
     if form is not None and "/XFA" in form.get_object():
         raise ValueError("XFA forms are unsupported")
 
+    form_default = None if form is None else form.get_object().get("/DA")
+    available_fonts = font_resources(reader)
+    if form_default is not None:
+        appearance_fonts(form_default.get_object(), reader, available_fonts)
+
     fields = {}
+    field_defaults = {}
     widget_owners = {}
     visited = set()
 
@@ -56,7 +130,7 @@ def inventory(reader):
         names = (*names, attribute)
         full_name = ".".join(names)
         props = inherited | {
-            field_key: obj[field_key] for field_key in ("/FT", "/V", "/DV", "/Ff") if field_key in obj
+            field_key: obj[field_key] for field_key in ("/FT", "/V", "/DV", "/Ff", "/DA") if field_key in obj
         }
         field_children = []
         widgets = []
@@ -80,12 +154,15 @@ def inventory(reader):
             raise ValueError(f"digital signature field unsupported: {full_name!r}")
         if props.get("/FT") not in ("/Btn", "/Tx", "/Ch"):
             raise ValueError(f"unsupported field type for {full_name!r}")
+        field_default = props.get("/DA")
+        field_defaults[full_name] = field_default
         fields[full_name] = {
             "name": full_name,
             "type": str(props.get("/FT")),
             "value": value_record(props.get("/V")),
             "default": value_record(props.get("/DV")),
             "flags": int(props.get("/Ff", 0)),
+            "default_appearance_fonts": appearance_fonts(field_default, reader, available_fonts),
             "widgets": [],
         }
         for widget in widgets:
@@ -95,7 +172,7 @@ def inventory(reader):
             widget_owners[wid] = full_name
 
     for ref in trees:
-        walk(ref, (), {})
+        walk(ref, (), {"/DA": form_default.get_object()} if form_default is not None else {})
     used_widgets = set()
     for index, page in enumerate(reader.pages, 1):
         annotations = page.get("/Annots")
@@ -110,11 +187,20 @@ def inventory(reader):
                 raise ValueError(f"orphan widget on page {index}")
             used_widgets.add(key)
             appearance = widget.get("/AP")
-            fields[widget_owners[key]]["widgets"].append({
+            owner = widget_owners[key]
+            widget_default = widget.get("/DA", field_defaults[owner])
+            fields[owner]["widgets"].append({
                 "page": index,
                 "rect": [float(coord) for coord in widget.get("/Rect", [])],
                 "appearance_state": value_record(widget.get("/AS")),
+                "default_appearance_fonts": appearance_fonts(
+                    widget_default.get_object() if widget_default is not None else None,
+                    reader, available_fonts,
+                ),
                 "has_normal_appearance": appearance is not None and "/N" in appearance.get_object(),
+                "appearance_sha256": None if appearance is None else sha256(
+                    json.dumps(resource_fingerprint(appearance), ensure_ascii=True).encode("ascii")
+                ).hexdigest(),
             })
     if used_widgets != widget_owners.keys():
         raise ValueError("form tree contains a widget absent from all pages")
@@ -161,11 +247,34 @@ def expected_inventory(reports):
 
 def merge(readers, report, output):
     expected = expected_inventory(report["sources"])
+    fonts = merge_fonts(readers)
     writer = PdfWriter()
+    needs_appearances = False
     for reader, source in zip(readers, report["sources"], strict=True):
         if source["fields"]:
-            reader.add_form_topname(source["namespace"])
+            form = reader.root_object["/AcroForm"]
+            form_default = form.get("/DA")
+            flag = form.get("/NeedAppearances")
+            if flag is not None:
+                flag = flag.get_object()
+                if not isinstance(flag, BooleanObject):
+                    raise ValueError("/NeedAppearances must be a PDF boolean")
+                needs_appearances |= flag.value
+            group = reader.add_form_topname(source["namespace"])
+            if form_default is not None:
+                group[NameObject("/DA")] = form_default.get_object()
         writer.append(reader)
+    merged_form = writer.root_object.get("/AcroForm")
+    if merged_form is not None:
+        merged_form = merged_form.get_object()
+        merged_form.pop("/DA", None)
+        merged_form[NameObject("/NeedAppearances")] = BooleanObject(needs_appearances)
+        if fonts:
+            resources = merged_form.get("/DR", DictionaryObject()).get_object()
+            resources[NameObject("/Font")] = DictionaryObject(
+                {NameObject(alias): obj.clone(writer) for alias, obj in fonts.items()}
+            )
+            merged_form[NameObject("/DR")] = resources
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".form-ledger-", delete=False) as stream:
@@ -173,6 +282,15 @@ def merge(readers, report, output):
             writer.write(stream)
         result = PdfReader(temp_path)
         actual = {field["name"]: field for field in inventory(result)}
+        output_form = result.root_object.get("/AcroForm")
+        if output_form is not None and output_form.get_object()["/NeedAppearances"].value != needs_appearances:
+            raise ValueError("reopened PDF /NeedAppearances differs from the source policy")
+        output_fonts = font_resources(result)
+        if output_fonts.keys() != fonts.keys() or any(
+            resource_fingerprint(output_fonts[alias]) != resource_fingerprint(font)
+            for alias, font in fonts.items()
+        ):
+            raise ValueError("reopened PDF font resources differ from the source union")
         if len(result.pages) != sum(item["page_count"] for item in report["sources"]):
             raise ValueError("reopened PDF has an unexpected page count")
         if actual != expected:
@@ -186,6 +304,7 @@ def merge(readers, report, output):
     report["fields_verified"] = len(actual)
     report["widgets_verified"] = sum(len(field["widgets"]) for field in actual.values())
     report["output_fields"] = list(actual.values())
+    report["font_aliases_verified"] = sorted(fonts)
 
 
 def cli(argv=None):
