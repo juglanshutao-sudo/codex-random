@@ -91,6 +91,8 @@ def run():
         assert Fraction(sum(hist[:-1]), sum(hist)) == Fraction(want)
     print("Three V0 tie risks matched exactly.")
     verify_exports()
+    from verify_paired import check_v3
+    check_v3()
 
 
 if __name__ == "__main__":
