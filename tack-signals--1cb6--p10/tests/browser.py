@@ -1,11 +1,12 @@
 """Exercise the normal offline UI. Set STAGE to name the verification artifacts."""
-import json, os, pathlib, http.server, threading
+import json, os, pathlib, http.server, threading, tempfile
 from functools import partial
 from playwright.sync_api import sync_playwright
 
 project = pathlib.Path(__file__).resolve().parents[1]
 stage = os.getenv("STAGE","v3")
-out = project / "evidence"
+out = pathlib.Path(tempfile.mkdtemp(prefix="regatta-check-"))
+print("Run artifacts:", out)
 server = http.server.ThreadingHTTPServer(("127.0.0.1",0),partial(http.server.SimpleHTTPRequestHandler,directory=project))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/index.html"
@@ -46,7 +47,7 @@ with sync_playwright() as p:
     with page.expect_download() as dl: page.locator("#export").click()
     payload=json.loads(pathlib.Path(dl.value.path()).read_text())
     assert payload["rounds"]==[list(a) for a in orders]
-    (project/"examples"/"meridian-412.json").write_text(json.dumps(payload,indent=2)+"\n")
+    (out/"meridian-412.json").write_text(json.dumps(payload,indent=2)+"\n")
     page.locator("#seed").fill("19"); page.locator("#sail").click()
     assert "0019" in page.locator("#courseNumber").inner_text()
     page.locator("#courseOpen").click()

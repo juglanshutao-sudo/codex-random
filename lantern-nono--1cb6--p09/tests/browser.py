@@ -1,3 +1,4 @@
+import tempfile
 """Offline UI checks. Run from anywhere with Python Playwright and Chromium."""
 import argparse
 import os
@@ -12,6 +13,8 @@ PARSER = argparse.ArgumentParser()
 PARSER.add_argument("--version", default="v3")
 args = PARSER.parse_args()
 version = args.version
+output = Path(tempfile.mkdtemp(prefix="lantern-check-"))
+print("Run artifacts:", output)
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
@@ -28,7 +31,7 @@ with sync_playwright() as pw:
     page=desktop.new_page()
     errors=[]; page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url); page.locator("#hint").wait_for()
-    page.screenshot(path=ROOT/"evidence"/(version+"-desktop.png"))
+    page.screenshot(path=output/(version+"-desktop.png"))
     key="lantern-press.play.v1"
     def state(): return page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
     def cell(i): return page.locator(".cell").nth(i)
@@ -57,7 +60,7 @@ with sync_playwright() as pw:
         assert len(page.locator(".proof-row.common .strip i").all())==5
         page.locator("#proof-select").select_option("4")
         assert page.locator(".proof-samples .proof-row").count()==5
-        page.screenshot(path=ROOT/"evidence"/(version+"-proof.png"))
+        page.screenshot(path=output/(version+"-proof.png"))
         page.locator("#close").click()
         page.locator(".clues.col").first.click()
         assert page.locator("#proof-select").input_value()=="5"
@@ -76,21 +79,21 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width":320,"height":700})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             assert cell(63).bounding_box()["width"]>=26
-            page.screenshot(path=ROOT/"evidence"/(version+"-narrow.png"))
+            page.screenshot(path=output/(version+"-narrow.png"))
             page.set_viewport_size({"width":1280,"height":850})
         for ink in [1,2]:
             page.locator('[data-tool="'+str(ink)+'"]').click()
             for j,ch in enumerate(art):
                 if ch==str(ink) and cell(j).get_attribute("data-v")!=ch: cell(j).click()
         assert page.locator("dialog").is_visible() and state()["records"][i]["collected"]
-        if i==1: page.screenshot(path=ROOT/"evidence"/(version+"-reward.png"))
+        if i==1: page.screenshot(path=output/(version+"-reward.png"))
         if i<3: page.locator('dialog .primary').click()
     assert "四灯齐明" in page.locator("dialog").inner_text()
-    page.screenshot(path=ROOT/"evidence"/(version+"-ending.png"))
+    page.screenshot(path=output/(version+"-ending.png"))
     page.locator('dialog .primary').click(); assert "4 / 4" in page.locator("dialog").inner_text()
     if version=="v3":
         assert page.locator(".album-preview .mini").count()==4
-        page.screenshot(path=ROOT/"evidence"/(version+"-collection.png"))
+        page.screenshot(path=output/(version+"-collection.png"))
     page.locator('[data-go="0"]').click();page.locator('[data-action="replay"]').click();page.locator('[data-action="reset"]').click()
     assert state()["records"][0]["board"].count(-1)==23 and sum(x["collected"] for x in state()["records"])==4
     page.reload();assert state()["active"]==0 and cell(1).get_attribute("data-v")=="-1"
@@ -103,7 +106,7 @@ with sync_playwright() as pw:
     mobile=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
     mobile.route("**/*",only_local)
     mob=mobile.new_page();mob.goto(url);mob.locator("#hint").wait_for()
-    mob.screenshot(path=ROOT/"evidence"/(version+"-mobile.png"))
+    mob.screenshot(path=output/(version+"-mobile.png"))
     mob.locator('[data-tool="2"]').tap();mob.locator(".cell").nth(10).tap();assert mob.locator(".cell").nth(10).get_attribute("data-v")=="2"
     assert mob.evaluate("document.documentElement.scrollWidth<=innerWidth")
     if version=="v3":
