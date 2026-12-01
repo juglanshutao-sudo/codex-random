@@ -1,0 +1,107 @@
+{
+  "schema": "tm-concord/1",
+  "query": "air filter",
+  "from": "en-US",
+  "to": "zh-CN",
+  "mode": "phrase",
+  "threshold": 0.45,
+  "limit": 15,
+  "total_hits": 3,
+  "files": [
+    {
+      "file": "examples/workshop.tmx",
+      "units": 6,
+      "pairs": 5,
+      "without_pair": 1,
+      "languages": {
+        "zh-CN": 6,
+        "en-US": 5,
+        "fr": 2
+      },
+      "header_source": "en-US"
+    }
+  ],
+  "results": [
+    {
+      "file": "examples/workshop.tmx",
+      "unit": 5,
+      "tuid": "filter-8",
+      "source": {
+        "index": 1,
+        "lang": "en-US",
+        "text": "Air filter status",
+        "subflows": [],
+        "props": []
+      },
+      "target": {
+        "index": 2,
+        "lang": "zh-CN",
+        "text": "空气滤芯状态",
+        "subflows": [],
+        "props": []
+      },
+      "props": [
+        {
+          "type": "document",
+          "value": "ui/status.md"
+        }
+      ],
+      "match": "phrase",
+      "score": 1.0
+    },
+    {
+      "file": "examples/workshop.tmx",
+      "unit": 1,
+      "tuid": "filter-7",
+      "source": {
+        "index": 2,
+        "lang": "en-US",
+        "text": "Remove the air filter.",
+        "subflows": [],
+        "props": []
+      },
+      "target": {
+        "index": 1,
+        "lang": "zh-CN",
+        "text": "拆下空气滤芯。",
+        "subflows": [],
+        "props": []
+      },
+      "props": [
+        {
+          "type": "document",
+          "value": "service/airflow.md"
+        }
+      ],
+      "match": "phrase",
+      "score": 1.0
+    },
+    {
+      "file": "examples/workshop.tmx",
+      "unit": 2,
+      "tuid": "filter-8",
+      "source": {
+        "index": 1,
+        "lang": "en-US",
+        "text": "Replace the air filter.",
+        "subflows": [],
+        "props": []
+      },
+      "target": {
+        "index": 2,
+        "lang": "zh-CN",
+        "text": "更换空气滤芯。",
+        "subflows": [],
+        "props": []
+      },
+      "props": [
+        {
+          "type": "document",
+          "value": "service/airflow.md"
+        }
+      ],
+      "match": "phrase",
+      "score": 1.0
+    }
+  ]
+}

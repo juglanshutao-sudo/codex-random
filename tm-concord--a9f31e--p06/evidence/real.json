@@ -1,0 +1,47 @@
+{
+  "schema": "tm-concord/1",
+  "query": "Help menu",
+  "from": "en",
+  "to": "cs",
+  "mode": "phrase",
+  "threshold": 0.45,
+  "limit": 15,
+  "total_hits": 1,
+  "files": [
+    {
+      "file": "examples/CG6400-cs.tmx",
+      "units": 46,
+      "pairs": 46,
+      "without_pair": 0,
+      "languages": {
+        "en": 46,
+        "cs": 46
+      },
+      "header_source": "en"
+    }
+  ],
+  "results": [
+    {
+      "file": "examples/CG6400-cs.tmx",
+      "unit": 7,
+      "tuid": null,
+      "source": {
+        "index": 1,
+        "lang": "en",
+        "text": "Help menu",
+        "subflows": [],
+        "props": []
+      },
+      "target": {
+        "index": 2,
+        "lang": "cs",
+        "text": "Nabídka nápovědy",
+        "subflows": [],
+        "props": []
+      },
+      "props": [],
+      "match": "exact",
+      "score": 1.0
+    }
+  ]
+}

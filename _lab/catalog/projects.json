@@ -18,6 +18,18 @@
     "path": "apex-line"
   },
   {
+    "title": "预约回填实验 · Backfill Lane",
+    "summary": "多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真",
+    "category": "F",
+    "status": "审查中",
+    "source": "backfill-lane--a9f31e--p03/project.json",
+    "source_sha256": "bb050798697450430817731bb80be496175617e429edba617e5e2f88fcf75649",
+    "project_id": "20261202-a9f31e-P03",
+    "version": "V1",
+    "batch_id": "20261202-a9f31e",
+    "path": "backfill-lane--a9f31e--p03"
+  },
+  {
     "title": "后缀书架",
     "summary": "BWT、秩检查点与抽样后缀恢复",
     "category": "G",
@@ -93,6 +105,18 @@
     "path": "chladni-sand-lab"
   },
   {
+    "title": "封路棋 · Countermarch",
+    "summary": "棋子移动后将格子变为障碍的隔离博弈、对弈搜索",
+    "category": "B",
+    "status": "已登记",
+    "source": "countermarch--a9f31e--p09/project.json",
+    "source_sha256": "87c5339e4beed6b50269c2ec9932d4c538762303c76f58f4fc05a98442581063",
+    "project_id": "20261202-a9f31e-P09",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "countermarch--a9f31e--p09"
+  },
+  {
     "title": "悬衡 · Counterpoise",
     "summary": "一个可以亲手调平的悬挂雕塑工作台。把悬点往较低的一端挪，看横杆逐渐回到水平。把一枚重吊片换到另一根杆上，看影响一路传到哪些悬点。三件原创习作分别有两根、三根和四根横杆。",
     "category": "历史",
@@ -146,6 +170,18 @@
     "path": "cutback-room"
   },
   {
+    "title": "循环谱与测量刻度 · Cycle Amplitude",
+    "summary": "四点/栈式雨流循环与量化前后幅值幂和对照，保留半循环并扫描分辨率",
+    "category": "F",
+    "status": "审查中",
+    "source": "cycle-amplitude--a9f31e--p02/project.json",
+    "source_sha256": "61913ed148ae51a2835b717051a94c708bf2182e8059aca061904ac7b8c4f2a0",
+    "project_id": "20261202-a9f31e-P02",
+    "version": "V1",
+    "batch_id": "20261202-a9f31e",
+    "path": "cycle-amplitude--a9f31e--p02"
+  },
+  {
     "title": "Deadline Glass",
     "summary": "独立事件队列模拟抢占式EDF和固定优先级",
     "category": "F",
@@ -183,6 +219,18 @@
     "source": "echo-survey/README.md",
     "source_sha256": "9bd7eda5baf544f305c41a457177b7eba2316ce512f35e7709f1a398493a54e8",
     "path": "echo-survey"
+  },
+  {
+    "title": "边色图块工坊 · Edge Quilt",
+    "summary": "共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位",
+    "category": "D",
+    "status": "已登记",
+    "source": "edge-quilt--a9f31e--p10/project.json",
+    "source_sha256": "588eecb32ffa616d74fc9fcc43dbee84e55a15b21b3be60525e3dcf31471db37",
+    "project_id": "20261202-a9f31e-P10",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "edge-quilt--a9f31e--p10"
   },
   {
     "title": "编辑走廊 · Edit Corridor",
@@ -337,6 +385,30 @@
     "path": "gravity-post"
   },
   {
+    "title": "毛刺时序台 · Hazard Relay",
+    "summary": "事件堆、同步事件分批、惯性延迟与传输延迟比较",
+    "category": "G",
+    "status": "已登记",
+    "source": "hazard-relay--a9f31e--p14/project.json",
+    "source_sha256": "92d7416df46e84151246a502bf822c8c5dd6ca6fa4c80007e0011dc90bb9f317",
+    "project_id": "20261202-a9f31e-P14",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "hazard-relay--a9f31e--p14"
+  },
+  {
+    "title": "墨点预算 · Ink Budget",
+    "summary": "Bayer 与误差扩散策略的密度、边缘与方向指标",
+    "category": "F",
+    "status": "审查中",
+    "source": "ink-budget--a9f31e--p04/project.json",
+    "source_sha256": "7b13f6c2205c59f6b5b318218cfe3c3f43e48f466dfb95886f466e1028cb40d3",
+    "project_id": "20261202-a9f31e-P04",
+    "version": "V1",
+    "batch_id": "20261202-a9f31e",
+    "path": "ink-budget--a9f31e--p04"
+  },
+  {
     "title": "Ink Neighbor",
     "summary": "训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验",
     "category": "E",
@@ -474,6 +546,18 @@
     "source": "mispick/README.md",
     "source_sha256": "f8316849bc10abea65b933cf9db6c8e6d88a34a2b35f87e6ac747c8d229824df",
     "path": "mispick"
+  },
+  {
+    "title": "单声道折叠检查 · Mono Fold",
+    "summary": "分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听",
+    "category": "C",
+    "status": "审查中",
+    "source": "mono-fold--a9f31e--p05/project.json",
+    "source_sha256": "86792c393f879c2c0274da91d76d7d816b4df22ea1591962c99a577102a80425",
+    "project_id": "20261202-a9f31e-P05",
+    "version": "V1",
+    "batch_id": "20261202-a9f31e",
+    "path": "mono-fold--a9f31e--p05"
   },
   {
     "title": "虫灯夜班 · Moth Census",
@@ -675,6 +759,18 @@
     "path": "punch-tape"
   },
   {
+    "title": "区间分位索引 · Quantile Weft",
+    "summary": "坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映",
+    "category": "G",
+    "status": "已登记",
+    "source": "quantile-weft--a9f31e--p12/project.json",
+    "source_sha256": "68759d2376303eed1878215fe615c96bc24cb849d5fe7631d0f1e5f6db16cfe6",
+    "project_id": "20261202-a9f31e-P12",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "quantile-weft--a9f31e--p12"
+  },
+  {
     "title": "排队的代价 · Queue Orbit",
     "summary": "带老化的优先队列同 FIFO 比较",
     "category": "F",
@@ -703,6 +799,18 @@
     "path": "quorum-dice--a93e6c--p03"
   },
   {
+    "title": "辐射冷却时间 · Radiant Rest",
+    "summary": "Stefan-Boltzmann 非线性积分与固定线化传热系数的偏差，检验温差范围与反例",
+    "category": "F",
+    "status": "审查中",
+    "source": "radiant-rest--a9f31e--p01/project.json",
+    "source_sha256": "ed322cf1d002ff8fd5fae6fdbaf4e4fd51f63050d4efa2422689a062c58de56d",
+    "project_id": "20261202-a9f31e-P01",
+    "version": "V1",
+    "batch_id": "20261202-a9f31e",
+    "path": "radiant-rest--a9f31e--p01"
+  },
+  {
     "title": "图幅落界",
     "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
     "category": "C",
@@ -723,6 +831,18 @@
     "source": "ridgeline-records/README.md",
     "source_sha256": "a3d0387bed8372564e6a501b1fe1629dffd0de2df0537d071881ccf78feceeb3",
     "path": "ridgeline-records"
+  },
+  {
+    "title": "波光灯室 · Ripple Lantern",
+    "summary": "根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理",
+    "category": "A",
+    "status": "已登记",
+    "source": "ripple-lantern--a9f31e--p16/project.json",
+    "source_sha256": "205adbb44e202e885c4a4c320d11dc66cd8524e799bd498ceeaad1c55660f88d",
+    "project_id": "20261202-a9f31e-P16",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "ripple-lantern--a9f31e--p16"
   },
   {
     "title": "Roomtone · 回声测绘室",
@@ -763,6 +883,18 @@
     "source": "sapwood-register/README.md",
     "source_sha256": "da2578a1eecc81fec9477b5a1ccb1a189bf3fcad22f813c777109abf425f767a",
     "path": "sapwood-register"
+  },
+  {
+    "title": "同分审计 · Score Tie",
+    "summary": "根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献",
+    "category": "C",
+    "status": "在研",
+    "source": "score-tie--a9f31e--p08/project.json",
+    "source_sha256": "301c36f9d690811b8b378d3751f58f093001a37d085093400482976bf4826c77",
+    "project_id": "20261202-a9f31e-P08",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "score-tie--a9f31e--p08"
   },
   {
     "title": "透物室 · Section Room",
@@ -824,6 +956,18 @@
     "source": "shadowplay-studio/README.md",
     "source_sha256": "797cc867e4ac14cdb4c8dd681d228ddb6739a6d02137335f091ba8a5d88759c5",
     "path": "shadowplay-studio"
+  },
+  {
+    "title": "书架邻居 · Shelf Neighbor",
+    "summary": "物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分",
+    "category": "E",
+    "status": "已登记",
+    "source": "shelf-neighbor--a9f31e--p11/project.json",
+    "source_sha256": "5a3a90dfcc8c7192460c76c914358404f177313507347ae42460cb2d55b40595",
+    "project_id": "20261202-a9f31e-P11",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "shelf-neighbor--a9f31e--p11"
   },
   {
     "title": "合器 · The Sherd Room",
@@ -985,6 +1129,18 @@
     "path": "stereofold--8fd9--p16"
   },
   {
+    "title": "条带复原 · Stripe Salvage",
+    "summary": "GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组",
+    "category": "G",
+    "status": "已登记",
+    "source": "stripe-salvage--a9f31e--p13/project.json",
+    "source_sha256": "542b6361f85f0f72ac90c1bab074f566cca29b367fab81441280fd3947e272f9",
+    "project_id": "20261202-a9f31e-P13",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "stripe-salvage--a9f31e--p13"
+  },
+  {
     "title": "暮航 · 追着日落飞",
     "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。",
     "category": "历史",
@@ -1046,6 +1202,18 @@
     "source": "tidepost/README.md",
     "source_sha256": "b2fd1ff794a61fd3a566d6283608d84a91bcc4b1578d3dc45fc790b2b6f67aec",
     "path": "tidepost"
+  },
+  {
+    "title": "翻译记忆检索 · TM Concord",
+    "summary": "TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位",
+    "category": "C",
+    "status": "在研",
+    "source": "tm-concord--a9f31e--p06/project.json",
+    "source_sha256": "98aa888ba55259b416c195bb6b5888aa212f743d07485c9dd57b401fb4902a8a",
+    "project_id": "20261202-a9f31e-P06",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "tm-concord--a9f31e--p06"
   },
   {
     "title": "变迁可达簿",
@@ -1113,6 +1281,18 @@
     "path": "type-tide--a93e6c--p15"
   },
   {
+    "title": "暗流墩牌 · Undertow Tricks",
+    "summary": "两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演",
+    "category": "B",
+    "status": "已登记",
+    "source": "undertow-tricks--a9f31e--p15/project.json",
+    "source_sha256": "a72fd919f1a4f5c55794292b593fce423cc5646c5a86e24e6e812c742d176621",
+    "project_id": "20261202-a9f31e-P15",
+    "version": "登记",
+    "batch_id": "20261202-a9f31e",
+    "path": "undertow-tricks--a9f31e--p15"
+  },
+  {
     "title": "Unit Forge",
     "summary": "源码位置解析、量纲运算和绝对温度/温差类型语义",
     "category": "G",
@@ -1123,6 +1303,20 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "unit-forge--a93e6c--p13"
+  },
+  {
+    "title": "Variant Folio · 见证读本与校勘表",
+    "summary": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
+    "category": "C",
+    "status": "V1 冻结待审",
+    "source": "variant-folio--a9f31e--p07/project.json",
+    "source_sha256": "5a646eb4cb8a560e95eb3a18a09224219efcbb661ab5be1d9e5314efb39ff440",
+    "project_id": "20261202-a9f31e-P07",
+    "version": "1.0",
+    "demo": "evidence/chaucer.tsv",
+    "run": "python3 variant_folio.py read examples/chaucer.xml La",
+    "batch_id": "20261202-a9f31e",
+    "path": "variant-folio--a9f31e--p07"
   },
   {
     "title": "Vein Garden",
