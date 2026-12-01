@@ -1,4 +1,5 @@
 import shutil
+import wave
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,71 @@ class ChapterTests(unittest.TestCase):
                 with self.assertRaises(sp.PlanError, msg=cues):
                     sp.plan(path, sp.inspect_master(WAV))
 
+    def test_master_and_trailing_backslash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            truncated = root / "cut.wav"
+            truncated.write_bytes(WAV.read_bytes()[:48044])
+            with self.assertRaisesRegex(sp.PlanError, "166342 PCM bytes, read 48000"):
+                sp.inspect_master(truncated)
+            master = sp.inspect_master(WAV)
+            sheet = root / "edit.tsv"
+            sheet.write_text("start\ttitle\n0\t#;=\\ 漢字\n0.0000005\tnext\\\n")
+            rows = sp.plan(sheet, master)
+            bundle = root / "end-slash"
+            sp.compile_plan(rows, WAV, master, bundle)
+            self.assertEqual(sp.probe_rows(bundle / "episode.mka")[-1].title, "next\\")
+            sheet.write_text("start\ttitle\n0\tinterior\\\n1\tlast\n")
+            with self.assertRaisesRegex(sp.PlanError, "chapter 1: FFmetadata"):
+                sp.plan(sheet, master)
+            new_wav = root / "replaced.wav"
+            data = bytearray(WAV.read_bytes())
+            data[-2] ^= 128
+            new_wav.write_bytes(data)
+            with self.assertRaisesRegex(sp.PlanError, "PCM content differs"):
+                sp.audit(rows, sp.inspect_master(new_wav), bundle)
+
+    def test_sidecar_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            master = sp.inspect_master(WAV)
+            rows = sp.plan(SHEET, master)
+            bundle = root / "book"
+            sp.compile_plan(rows, WAV, master, bundle)
+            path = bundle / "podcast.json"
+            original = path.read_text()
+            for old, new, error in [("1.001000", "1.001001", "chapter 1 end"),
+                                    ("1.001000", '"1.001000"', "must be a nonnegative JSON number"),
+                                    ("1.2.0", "0.2.0", "expected a version"),
+                                    ('"title":', '"title":"wrong","title":', "duplicate JSON key"),
+                                    ("0.000000", "false", "must be a nonnegative JSON number")]:
+                path.write_text(original.replace(old, new, 1))
+                with self.assertRaisesRegex(sp.PlanError, error):
+                    sp.audit(rows, master, bundle)
+            # Long program, no large synthetic audio required for this timebase-only fixture.
+            edge = Q(1999999, 2000000) + 3600 * 17
+            linear = [sp.Chapter('A "quote" / 海', Q(0), edge), sp.Chapter("B", edge, edge + 1)]
+            path.write_text(sp.podcast_text(linear))
+            self.assertEqual(sp.podcast_rows(path)[1].start, 17 * 3600 + 1)
+            self.assertEqual(sp.podcast_rows(path)[0].title, linear[0].title)
+            label = root / "labels.txt"
+            label.write_text("0/1\t1/1\tTitle")
+            with self.assertRaisesRegex(sp.PlanError, "decimal seconds"):
+                sp.labels(label)
+
+    def test_pcm_stream_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for width in (1, 2, 3, 4):
+                path = root / f"{width}.wav"
+                with wave.open(str(path), "wb") as wav:
+                    wav.setparams((2, width, 44100, 0, "NONE", ""))
+                    wav.writeframes(bytes((i * 37 + 19) % 256 for i in range(2 * width * 176400)))
+                master = sp.inspect_master(path)
+                rows = sp.plan(SHEET, master)
+                report = sp.compile_plan(rows, path, master, root / f"bundle-{width}")
+                self.assertEqual(report["audio"]["pcm_sha256"], master.digest)
+
     def test_real_files_and_tamper(self):
         with tempfile.TemporaryDirectory() as tmp:
             bundle = Path(tmp) / "book"
@@ -49,7 +115,7 @@ class ChapterTests(unittest.TestCase):
             self.assertIn(b"chapter 1 end", result.stderr)
             labels.write_text(original)
             shutil.copyfile(WAV, bundle / "episode.mka")
-            self.assertIn(b"expected 4 chapters", run("audit").stderr)
+            self.assertEqual(run("audit").returncode, 2)
 
 
 if __name__ == "__main__":

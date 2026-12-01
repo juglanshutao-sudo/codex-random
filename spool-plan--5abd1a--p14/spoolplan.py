@@ -120,7 +120,9 @@ def command(args):
 
 
 def probe(path):
-    return json.loads(command(["ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(path.resolve())])).get("chapters", [])
+    demuxer = "ffmetadata" if path.suffix == ".ffmeta" else "matroska"
+    return json.loads(command(["ffprobe", "-v", "error", "-f", demuxer, "-show_chapters",
+                               "-of", "json", str(path.resolve())])).get("chapters", [])
 
 
 def probe_rows(path):
@@ -140,6 +142,8 @@ def labels(path):
         fields = raw.split("\t")
         if len(fields) != 3:
             raise PlanError(f"{path.name}:{line}: expected three tab-separated fields")
+        if any(not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value) for value in fields[:2]):
+            raise PlanError(f"{path.name}:{line}: label times must be decimal seconds")
         rows.append(Chapter(fields[2], Q(fields[0]), Q(fields[1])))
     return rows
 
@@ -155,7 +159,16 @@ def podcast_text(chapters):
 
 
 def podcast_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal, parse_int=Decimal)
+    def unique_keys(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise PlanError(f"{path.name}: duplicate JSON key {key!r}")
+            obj[key] = value
+        return obj
+
+    data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal, parse_int=Decimal,
+                      object_pairs_hook=unique_keys)
     if not isinstance(data, dict) or data.get("version") != "1.2.0" or not isinstance(data.get("chapters"), list):
         raise PlanError(f"{path.name}: expected a version 1.2.0 chapter list")
     rows = []
