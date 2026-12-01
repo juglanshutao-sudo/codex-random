@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-c1d9afb7-P07",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P07",
+  "title": "Swatch Ledger · 印刷打样色卡验收",
+  "category": "C",
+  "owner": "/root/p07",
+  "directory": "swatch-ledger--c1d9afb7--p07",
+  "purpose": "印刷打样人员比较参考色卡与测量色卡并定位超差、漏扫、多扫",
+  "core_mechanism": "按稳定编号对齐同测量条件的 Lab，核算 CIEDE2000 与用户容差",
+  "inputs_outputs": "参考/测量 CSV 与容差 → 逐色块 CSV 和含统计及源文件指纹的 JSON",
+  "keywords": ["印刷打样", "CIEDE2000", "品质控制", "CIELAB"],
+  "implementation": "Python 标准库 CLI",
+  "status": "待独立审查",
+  "version": "V1",
+  "run": "python3 demo.py",
+  "demo": "evidence/v1-reports/first/report.json",
+  "evidence": "evidence/stages.md",
+  "exploratory": false
+}
