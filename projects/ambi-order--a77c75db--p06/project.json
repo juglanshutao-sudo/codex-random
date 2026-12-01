@@ -13,12 +13,15 @@
   "schema_version": "1.0",
   "name": "声场换序台",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "已登记",
-  "version": null,
+  "status": "待独立审查",
+  "version": "V1",
   "exploration": false,
   "demand_evidence": [],
   "references": [],
   "reviews": [],
-  "evidence": [],
-  "source_commit": null
+  "evidence": [
+    "examples/audit.json"
+  ],
+  "source_commit": "6d0077e24ef3a88473401361dd02474d7b60b7e7",
+  "demo": "examples/audit.json"
 }

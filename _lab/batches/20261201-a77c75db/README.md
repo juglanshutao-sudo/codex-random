@@ -4,15 +4,15 @@
 
 |槽位|项目与机制|状态|证据|
 |---|---|---|---|
-|P01 · F|重绘面积实验。对比逐矩形、包围盒与考虑调用成本的贪心/精确分组，以真实覆盖并集与重复绘制像素计代价|实现中|四点最优分组穷举；原始实验 1,400 行|
-|P02 · F|热场罗盘。研究二维五点显式格式截断误差的角向抵消点及其随模态旋转的变化，用傅里叶算子分离时空误差|实现中|二维方向交换与棋盘模实测|
-|P03 · F|正反读数台。同一模拟传感器按 AB 与 ABBA 极性反转序列测量，比较线性漂移抵消及不等间距时间加权方法在二次漂移下的失效|实现中|换向权重的精确分数校验；9 个条件|
-|P04 · F|下一抽的未知量。用 singleton 比例及独立留出估计对照已知分布的精确缺失概率，改变稀有长尾与非独立抽样|已登记|远端登记已回读|
-|P05 · C|字幕时码校样。识别 cue 与非 cue 块，只改可恢复的时间标记，审阅差异并验证幂等|已登记|远端登记已回读|
-|P06 · C|声场换序台。解析四声道 PCM WAV，以显式旧式 FuMa 和 ACN/SN3D 排列及归一化转换、报告量化与溢出|实现中|已执行四声道基向量与 PCM 量化验证|
-|P07 · C|旧图逐点校样。解析 IFF ILBM 位平面和 ByteRun1，逐行解出 HAM6 基色或单分量修改链，追踪每个 RGB 分量的来源横坐标|实现中|raw 和 ByteRun1 的 HAM6 微图验算|
-|P08 · C|棋谱变例拆页。解析 SAN 与递归注释变例，恢复各分支局面并导出带 FEN 的独立练习及原路径|已登记|远端登记已回读|
-|P09 · B|冰壶末局。瞄准并配置投掷力，推进等步长圆体碰撞与摩擦，按离中心最近的同色壶逐局计分|实现中|完整冰壶规则与实现进行中|
+|P01 · F|[重绘面积实验](../../../projects/damage-atlas--a77c75db--p01/)。对比逐矩形、包围盒与考虑调用成本的贪心/精确分组，以真实覆盖并集与重复绘制像素计代价|待独立审查|[evidence/summary.json](../../../projects/damage-atlas--a77c75db--p01/evidence/summary.json)|
+|P02 · F|[热场罗盘](../../../projects/heat-compass--a77c75db--p02/)。研究二维五点显式格式截断误差的角向抵消点及其随模态旋转的变化，用傅里叶算子分离时空误差|待独立审查|[results/heat-compass.png](../../../projects/heat-compass--a77c75db--p02/results/heat-compass.png)|
+|P03 · F|[正反读数台](../../../projects/drift-chopper--a77c75db--p03/)。同一模拟传感器按 AB 与 ABBA 极性反转序列测量，比较线性漂移抵消及不等间距时间加权方法在二次漂移下的失效|待独立审查|[evidence/summary.json](../../../projects/drift-chopper--a77c75db--p03/evidence/summary.json)|
+|P04 · F|下一抽的未知量。用 singleton 比例及独立留出估计对照已知分布的精确缺失概率，改变稀有长尾与非独立抽样|在研|[evidence/decisions.csv](../../../projects/unseen-mass--a77c75db--p04/evidence/decisions.csv)|
+|P05 · C|[字幕时码校样](../../../projects/cue-proof--a77c75db--p05/)。识别 cue 与非 cue 块，只改可恢复的时间标记，审阅差异并验证幂等|待独立审查|[verify_demo.py](../../../projects/cue-proof--a77c75db--p05/verify_demo.py)|
+|P06 · C|[声场换序台](../../../projects/ambi-order--a77c75db--p06/)。解析四声道 PCM WAV，以显式旧式 FuMa 和 ACN/SN3D 排列及归一化转换、报告量化与溢出|待独立审查|[examples/audit.json](../../../projects/ambi-order--a77c75db--p06/examples/audit.json)|
+|P07 · C|旧图逐点校样。解析 IFF ILBM 位平面和 ByteRun1，逐行解出 HAM6 基色或单分量修改链，追踪每个 RGB 分量的来源横坐标|在研|[evidence/historical.json](../../../projects/ham-lantern--a77c75db--p07/evidence/historical.json)|
+|P08 · C|[棋谱变例拆页](../../../projects/variation-press--a77c75db--p08/)。解析 SAN 与递归注释变例，恢复各分支局面并导出带 FEN 的独立练习及原路径|待独立审查|[examples/book/index.json](../../../projects/variation-press--a77c75db--p08/examples/book/index.json)|
+|P09 · B|冰壶末局。瞄准并配置投掷力，推进等步长圆体碰撞与摩擦，按离中心最近的同色壶逐局计分|在研|[evidence/engine-results.json](../../../projects/button-ice--a77c75db--p09/evidence/engine-results.json)|
 |P10 · B|最后三墩。合法跟牌、将吃与双明手 minimax，以成约墩数检验选择|已登记|远端登记已回读|
 |P11 · A|摆写信笺。两组独立的阻尼摆驱动正交笔位，可将分段抬笔与触纸编成图形乐句，选择相位叠印成组信笺|已登记|远端登记已回读|
 |P12 · D|书口暗画工房。把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证|已登记|远端登记已回读|

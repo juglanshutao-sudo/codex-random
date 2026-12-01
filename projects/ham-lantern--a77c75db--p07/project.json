@@ -13,12 +13,15 @@
   "schema_version": "1.0",
   "name": "旧图逐点校样",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "已登记",
-  "version": null,
+  "status": "在研",
+  "version": "V1",
   "exploration": false,
   "demand_evidence": [],
   "references": [],
   "reviews": [],
-  "evidence": [],
-  "source_commit": null
+  "evidence": [
+    "evidence/historical.json"
+  ],
+  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+  "demo": "evidence/historical.json"
 }
