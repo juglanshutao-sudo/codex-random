@@ -29,7 +29,8 @@ def read(path):
 
 
 def group(xs):
-    return "{" + ", ".join(xs) + "}" if xs else "∅"
+    rendered = [x if x.isidentifier() else json.dumps(x, ensure_ascii=False) for x in xs]
+    return "{" + ", ".join(rendered) + "}" if xs else "∅"
 
 
 def summary(spec, r):

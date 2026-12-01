@@ -22,6 +22,15 @@ class Interface(unittest.TestCase):
         self.assertEqual(verified.returncode, 0, verified.stderr)
         self.assertIn("重放通过", verified.stdout)
 
+    def test_punctuation_distinguishes_one_attribute_from_two(self):
+        names = ["A, B", "A", "B"]
+        fds = [{"lhs": ["A, B"], "rhs": ["A", "B"]}, {"lhs": ["A", "B"], "rhs": ["A, B"]}]
+        spec = {"attributes": names, "fds": fds, "parts":[names]}
+        report = run("analyze", "-", stdin=json.dumps(spec))
+        self.assertEqual(report.returncode, 0)
+        self.assertIn('{"A, B"}', report.stdout)
+        self.assertIn('{A, B}', report.stdout)
+
     def test_input_errors(self):
         for raw in ('{', '{"attributes":[],"attributes":["A"]}', '[]'):
             got = run("analyze", "-", stdin=raw)
