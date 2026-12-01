@@ -54,3 +54,16 @@ class Limits(unittest.TestCase):
             ab=next(r for r in result["matrix"] if (r["left"],r["right"])==("A","B"))
             self.assertEqual((ab["wins"],ab["ties"],ab["losses"],ab["decisive_win"]),(0,2,4,"0"))
             self.assertFalse(result["target_met"])
+
+    def test_die_ids_can_match_inventory_column_names(self):
+        import csv
+        spec={"sizes":{"label":2,"available":2},"inventory":[1,1,3,3],
+              "edges":[["available","label"]],"rule":"majority"}
+        with tempfile.TemporaryDirectory() as t:
+            p,q=Path(t)/"spec.json",Path(t)/"kit"
+            p.write_text(json.dumps(spec))
+            self.assertEqual(cli("solve",p,q).returncode,0)
+            with (q/"inventory.csv").open() as stream:
+                for row in csv.DictReader(stream):
+                    self.assertEqual(set(row),{"label","available","allocated","die/label","die/available"})
+                    self.assertEqual(int(row["available"]),int(row["die/label"])+int(row["die/available"]))

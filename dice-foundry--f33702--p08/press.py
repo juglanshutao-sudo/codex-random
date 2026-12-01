@@ -40,7 +40,7 @@ def emit(path, spec, faces):
     matrix = result["matrix"]
     table(path/"matrix.csv",list(matrix[0]),(r.values() for r in matrix))
     names = list(spec["sizes"])
-    table(path/"inventory.csv",["label","available","allocated",*names],
+    table(path/"inventory.csv",["label","available","allocated",*(f"die/{n}" for n in names)],
           ([r["label"],r["available"],r["allocated"],*(r["by_die"][n] for n in names)] for r in result["inventory"]))
     table(path/"witness.csv",["left","right","left_face","right_face","left_value","right_value","outcome"],
           ((a,b,i,j,x,y,"win" if x>y else "loss" if x<y else "tie") for a in names for b in names

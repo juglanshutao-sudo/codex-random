@@ -2,7 +2,7 @@
   "batch_id":"20261201-f33702","project_id":"20261201-f33702-P08","slot":"P08",
   "title":"Dice Foundry","category":"D","purpose":"桌游作者按库存配制有指定优势关系的自制骰组，并打印试玩。",
   "mechanism":"多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
-  "path":"dice-foundry--f33702--p08","owner":"p08","status":"in_review",
+  "path":"dice-foundry--f33702--p08","owner":"/root/p08","status":"in_review",
   "run":"python3 demo.py","verify":"python3 -m unittest -v && python3 benchmarks.py",
   "demo":"proof/table-kit/table-kit.pdf","research":false,"demand":true,"docs":"docs/stages.md"
 }
