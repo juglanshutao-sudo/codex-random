@@ -1,0 +1,131 @@
+{
+  "seed": 891216,
+  "generated": {
+    "generated": 640,
+    "infeasible": 152,
+    "tied_minimum": 7,
+    "greedy_costlier": 13
+  },
+  "cases": [
+    {
+      "name": "closed proof",
+      "text": "At noon we locked the proof and sent it to press.",
+      "width": 12,
+      "optimum": 610,
+      "greedy": 610,
+      "ties": 1
+    },
+    {
+      "name": "catalogue label",
+      "text": "Set case 4 beside case 8 before the long galley.",
+      "width": 12,
+      "optimum": 3762,
+      "greedy": 3762,
+      "ties": 1
+    },
+    {
+      "name": "editing two endings",
+      "text": "Paper takes a clear mark.\r\nInk dries first.\n\n",
+      "width": 13,
+      "optimum": 562,
+      "greedy": 562,
+      "ties": 1
+    },
+    {
+      "name": "soft hyphen ladder",
+      "text": "type­set­ter work­ing on a nar­row gal­ley",
+      "width": 6,
+      "optimum": 1013,
+      "greedy": 1013,
+      "ties": 1
+    },
+    {
+      "name": "optimum tie",
+      "text": "an an an ink",
+      "width": 5,
+      "optimum": 532,
+      "greedy": 532,
+      "ties": 2
+    },
+    {
+      "name": "blank margin",
+      "text": "  note   and  ink  ",
+      "width": 11,
+      "optimum": 44,
+      "greedy": 44,
+      "ties": 1
+    },
+    {
+      "name": "unbreakable identifier",
+      "text": "Proof id XLVIII",
+      "width": 7,
+      "optimum": null,
+      "greedy": null,
+      "ties": 0
+    },
+    {
+      "name": "overfull optional hyphen",
+      "text": "gel­id",
+      "width": 3,
+      "optimum": null,
+      "greedy": null,
+      "ties": 0
+    },
+    {
+      "name": "exact shrink",
+      "text": "a a a",
+      "width": 4,
+      "optimum": 90,
+      "greedy": 90,
+      "ties": 1
+    },
+    {
+      "name": "clipped stretch",
+      "text": "Ink on thin sheets",
+      "width": 8,
+      "optimum": 926,
+      "greedy": 926,
+      "ties": 1
+    },
+    {
+      "name": "breaking beside NBSP",
+      "text": "id  4 and id  5",
+      "width": 6,
+      "optimum": 542,
+      "greedy": 542,
+      "ties": 1
+    },
+    {
+      "name": "empty document",
+      "text": "",
+      "width": 8,
+      "optimum": 0,
+      "greedy": 0,
+      "ties": 1
+    },
+    {
+      "name": "two empty hard lines",
+      "text": "\n\r\n",
+      "width": 2,
+      "optimum": 20,
+      "greedy": 20,
+      "ties": 1
+    },
+    {
+      "name": "single unbroken word",
+      "text": "forme",
+      "width": 5,
+      "optimum": 10,
+      "greedy": 10,
+      "ties": 1
+    },
+    {
+      "name": "global improvement",
+      "text": "a b c d",
+      "width": 6,
+      "optimum": 30,
+      "greedy": 34,
+      "ties": 1
+    }
+  ]
+}
