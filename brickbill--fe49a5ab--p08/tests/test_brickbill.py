@@ -73,6 +73,21 @@ class BrickbillTests(unittest.TestCase):
             data = json.loads(run(path).stdout)
             self.assertEqual(data["total"],1)
 
+    def test_export_cannot_replace_a_catalog_part(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            model = directory/"model.ldr"
+            model.write_text(ref(4,"leaf.dat"))
+            catalog = directory/"parts"
+            catalog.mkdir()
+            part = catalog/"leaf.dat"
+            part.write_text("0 Known physical part\n")
+            previous = part.read_bytes()
+            result = run(model, "-o", part, catalog=catalog)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(part.read_bytes(), previous)
+            self.assertEqual(run(model, "-o", directory/"bill.json", catalog=catalog).returncode, 0)
+
     def test_invalid_reference_and_source_overwrite(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/"model.ldr"

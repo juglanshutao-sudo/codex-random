@@ -218,6 +218,17 @@ def main(argv=None):
         if args.output and any(p and p.resolve()==args.output.resolve() for p in (args.model,args.stock,args.catalog)):
             raise BillError("output must be different from the inputs")
         blocks = parse_model(args.model)
+        if args.output and args.catalog.is_dir():
+            destination = args.output.resolve()
+            # Directory catalogues treat top-level .dat files as physical inputs.
+            if (args.output.parent.resolve() == args.catalog.resolve() and
+                    args.output.suffix.lower() == ".dat"):
+                raise BillError("output would replace or create a catalogue part")
+            if destination.exists() and any(
+                part.is_symlink() and part.suffix.lower() == ".dat" and part.resolve() == destination
+                for part in args.catalog.iterdir()
+            ):
+                raise BillError("output would replace a linked catalogue part")
         catalog = load_catalog(args.catalog)
         stock = load_stock(args.stock)
         root = key(args.root) if args.root else next(iter(blocks))
