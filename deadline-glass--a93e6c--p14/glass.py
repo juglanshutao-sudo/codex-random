@@ -8,10 +8,11 @@ from pathlib import Path
 import sys
 import tempfile
 
-from engine import FORMAT, account, first_difference, load_json, simulate, snapshot
+from demand import FiniteDemand, interval
+from engine import FORMAT, account, first_difference, load_json, rank, simulate, snapshot
 
 
-def atomically_save(path, trace):
+def atomically_save(path, trace, replace=False):
     path = Path(path)
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8",
                                      delete=False) as handle:
@@ -20,7 +21,13 @@ def atomically_save(path, trace):
         with tmp.open("w", encoding="utf-8") as out:
             json.dump(trace, out, ensure_ascii=False, indent=2, allow_nan=False)
             out.write("\n")
-        os.replace(tmp, path)
+        if replace:
+            os.replace(tmp, path)
+        else:
+            try:
+                os.link(tmp, path)
+            except FileExistsError:
+                raise ValueError(f"output already exists: {path}; choose a new file or use --replace") from None
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -77,11 +84,13 @@ def select_scenario(args):
 
 
 def do_run(args):
+    if args.replace and not args.out:
+        raise ValueError("--replace requires an --out path")
     trace = simulate(select_scenario(args), args.policy)
     if args.out:
         if Path(args.out).resolve() == Path(args.scenario).resolve():
             raise ValueError("choose a trace path different from the scenario")
-        atomically_save(args.out, trace)
+        atomically_save(args.out, trace, args.replace)
     show_summary(trace)
 
 
@@ -97,6 +106,53 @@ def do_compare(args):
         print(f"\nFirst different dispatch at {t}   EDF {id_or_idle(left)}   FP {id_or_idle(right)}")
     else:
         print("\nBoth policies used the same CPU intervals in this window.")
+
+
+def show_interval(report):
+    start, end = report["start"], report["end"]
+    print(f"Interval [{start},{end})   demand {report['demand']}   capacity {report['capacity']}")
+    for row in report["rows"]:
+        print(f"  {row['task']}  #{row['first']}..#{row['last']}  {row['count']} x {row['cost']} = {row['demand']}")
+    if report["excess"] > 0:
+        print(f"Overload witness: at least {report['excess']} units cannot fit by {end} on one CPU.")
+    else:
+        print(f"Spare capacity against contained demand: {-report['excess']}.")
+
+
+def do_pressure(args):
+    spec = load_json(args.scenario)
+    analysis = FiniteDemand(spec, args.through)
+    if args.interval is not None:
+        start, end = args.interval
+        if end > analysis.through:
+            raise ValueError("interval end exceeds --through")
+        show_interval(interval(spec, start, end))
+        return
+    witness = analysis.first()
+    if witness is None:
+        print(f"No interval with excess contained demand through {analysis.through} "
+              f"(job deadlines in the window: {len(analysis.jobs)}).")
+    else:
+        print(f"Earliest overload endpoint through {analysis.through}: {witness['end']}")
+        show_interval(witness)
+
+
+def do_budget(args):
+    analysis = FiniteDemand(load_json(args.scenario), args.through)
+    result = analysis.budget(args.task)
+    print(f"Finite-window demand budget for {args.task}, through {analysis.through}. All other costs fixed.")
+    if result["status"] == "other_overload":
+        print("Other work already exceeds capacity with the selected task's cost set to 0.")
+    elif result["status"] == "no_deadline":
+        print("No selected job has a deadline in this window; these inequalities impose no finite upper bound.")
+        return
+    else:
+        limit = result["limit"]
+        print(f"Maximum integer execution cost satisfying all interval demand inequalities: {limit}")
+        if limit == 0:
+            print("Every positive execution cost violates at least one interval.")
+        print(f"First failing cost {limit+1}:")
+    show_interval(result["witness"])
 
 
 def do_replay(trace, args):
@@ -161,6 +217,53 @@ def do_explain(trace, args):
         print(f"Finish {job['finish']}   response {job['response']}   tardiness {max(0,job['finish']-job['deadline'])}")
 
 
+def do_audit(trace, args):
+    cohort = trace["first_misses"]
+    if not cohort:
+        if args.job:
+            raise ValueError("this trace has no first-miss cohort")
+        print(f"No deadline miss observed through {trace['scenario']['horizon']}.")
+        return
+    names = [e["job"] for e in cohort]
+    subject = args.job if args.job is not None else names[0]
+    if subject not in names:
+        raise ValueError(f"choose a first-miss job from {', '.join(names)}")
+    jobs = {j["id"]: j for j in trace["jobs"]}
+    job = jobs[subject]
+    start, due = job["release"], job["deadline"]
+    policy = trace["policy"]
+    print(f"First miss at {due}, cohort: {', '.join(names)}")
+    print(f"Audit {subject} under {policy.upper()}   release={start}   due={due}   demand={job['budget']}")
+    own_key = rank(job, policy)
+    labels = ("absolute deadline" if policy == "edf" else "priority", "release", "task ID")
+    served = 0
+    blocked = 0
+    print("CPU occupancy while the selected job was pending:")
+    for seg in trace["segments"]:
+        lo, hi = max(start, seg["start"]), min(due, seg["end"])
+        if lo >= hi:
+            continue
+        owner = seg["job"]
+        if owner == subject:
+            reason = "selected job"
+            served += hi - lo
+        else:
+            other_key = rank(jobs[owner], policy)
+            idx = next(i for i in range(3) if own_key[i] != other_key[i])
+            reason = f"{labels[idx]}: {other_key[idx]} < {own_key[idx]}"
+            blocked += hi - lo
+        print(f"  [{lo},{hi})  {owner}  {hi-lo}  {reason}")
+    print(f"Window {due-start} = self {served} + other jobs {blocked}")
+    print(f"Demand {job['budget']} = self {served} + owed {job['miss_remaining']}")
+    alternative = "fp" if policy == "edf" else "edf"
+    other_trace = simulate(trace["scenario"], alternative)
+    for label, record in ((policy, job), (alternative, next(j for j in other_trace["jobs"] if j["id"] == subject))):
+        finish = str(record["finish"]) if record["finish"] is not None else "pending at H"
+        response = str(record["response"]) if record["response"] is not None else "unknown"
+        print(f"  {label.upper()}  {subject}  owed at {due}={record['miss_remaining'] or 0}  "
+              f"finish={finish}  response={response}")
+
+
 def do_jobs(trace, args):
     if args.task and not any(t["id"] == args.task for t in trace["scenario"]["tasks"]):
         raise ValueError("unknown task")
@@ -180,26 +283,41 @@ def main():
         p.add_argument("scenario", help="scenario JSON")
         p.add_argument("--horizon", type=int, help="override observation horizon")
     run.add_argument("--policy", choices=["edf", "fp"], required=True)
-    run.add_argument("--out", help="destination trace JSON; replaces an existing trace")
+    run.add_argument("--out", help="destination trace JSON (new file by default)")
+    run.add_argument("--replace", action="store_true", help="allow replacement of the output file")
+    pressure = cmds.add_parser("pressure", help="test interval demand independent of policy")
+    budget = cmds.add_parser("budget", help="bound one task's integer cost by finite-window demand")
+    for p in (pressure, budget):
+        p.add_argument("scenario", help="scenario JSON")
+        p.add_argument("--through", type=int, help="last deadline to consider (default horizon)")
+    pressure.add_argument("--interval", type=int, nargs=2, metavar=("START", "END"),
+                          help="inspect one interval's contained demand")
+    budget.add_argument("--task", required=True)
     replay = cmds.add_parser("replay", help="replay recorded events and CPU intervals")
     replay.add_argument("--from", dest="start", type=int, default=0)
     replay.add_argument("--to", dest="end", type=int)
     at = cmds.add_parser("at", help="inspect the ready queue just after an instant's events")
     explain = cmds.add_parser("explain", help="account for CPU service before a deadline")
     explain.add_argument("--job", help="job ID, defaults to a first miss")
+    audit = cmds.add_parser("audit", help="reconstruct the first miss with dispatch reasons and the other policy")
+    audit.add_argument("--job", help="select a member of the simultaneous first-miss cohort")
     jobs = cmds.add_parser("jobs", help="list per-job finish times, responses and debt")
     jobs.add_argument("--task", help="restrict to a task ID")
-    for p in (replay, at, explain, jobs):
+    for p in (replay, at, explain, jobs, audit):
         p.add_argument("trace", help="recorded trace JSON")
     at.add_argument("time", type=int)
     args = parser.parse_args()
     try:
         if args.cmd == "run":
             do_run(args)
+        elif args.cmd == "pressure":
+            do_pressure(args)
+        elif args.cmd == "budget":
+            do_budget(args)
         elif args.cmd == "compare":
             do_compare(args)
         else:
-            actions = dict(replay=do_replay, at=do_at, explain=do_explain, jobs=do_jobs)
+            actions = dict(audit=do_audit, replay=do_replay, at=do_at, explain=do_explain, jobs=do_jobs)
             actions[args.cmd](read_trace(args.trace), args)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"error: {exc}\n")

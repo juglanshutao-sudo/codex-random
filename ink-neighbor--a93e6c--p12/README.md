@@ -4,7 +4,16 @@
 
 如浏览器限制直接打开本地文件，在项目目录运行 `python -m http.server 4112 --bind 127.0.0.1`，访问 `http://127.0.0.1:4112/`。浏览无需 Python 机器学习库或网络连接。
 
-![读取一张高分误判的原图并对照近邻](evidence/desktop.png)
+![V3 中同图对照真实近邻并标出贡献格](evidence/v3/desktop.png)
+
+## 比较两种模型
+
+1. 在 **Specimen** 选 **Models disagree**。固定的源图 #46 会在同一张图上给出两种模型的首选数字和最近训练图。选择 **Wrong · accepted** 可看 #129。橙色格对应说明中的实际像素坐标。
+2. 将 **Transform** 从 **clean** 改为 **right 1 px**。图 #129 的线性首选从 1 变成 3。首选分数从 98.26% 降到 81.60%，距离从 1.318 增到 1.829，两项均触发拒答。形变保留原标签并展示所有输入像素。
+3. 在 **At the same coverage** 选择共同距离阈值。线性模型和 1-NN 在完全相同的图像上作答，对照表给出各自错了几张。表上方显示这个规则对当前单图的处理。默认的线性双阈值决策仍显示在检视区，此处仅用共同距离作配对评估。
+4. 点 **Save inspection JSON** 将原始及变换后 64 像素、两个模型的预测、拒答依据、当前共同规则、近邻 ID、贡献格保存为本地副本。对无标签的导入图，真值为 null。页面另有逐图两份 CSV 下载。[配对预测 CSV](evidence/v3/paired-predictions.csv) · [含重叠错例的分组计数](evidence/v3/paired-metrics.json)
+
+在干净校准距离第 90 百分位（1.40325）下，两者都回答 319/360，线性错 6，1-NN 错 1，其中 5 张仅 1-NN 正确，1 张两者都错。逆时针转 15° 后两者都错 2/93，但各有 1 张对方答对的例子。右移一格时两者只回答 18/360，线性错 2，1-NN 错 0。这样的样本量不能支持分布外零错误的推断。本次配对是在已经看过原测试集结果后进行的描述性分析。[对照方案](docs/v3-method.md) · [同覆盖率操作视图](evidence/v3/paired.png)
 
 ## 这次实验能回答什么
 
@@ -38,6 +47,8 @@ OPENBLAS_NUM_THREADS=1 python train.py
 OPENBLAS_NUM_THREADS=1 python verify.py
 ```
 
-[V0 实测](evidence/v0.json)在训练区内部拟合 840 张，探测 237 张；固定 0.7 原始分数阈值后，212 张回答中错 3 张，全答错 11 张。V1 依预注册单独拟合温度和阈值。核验脚本独立计算 360 个最近距离，从 CSV 回读每组分母及错判数，对照 7 个浏览器样例、导入 3 张实际 PNG、空图与无效输入，再生成两张截图。桌面高分误判与手机拒答案例已分别打开检查。手机 390×844 没有水平溢出；截图记录了上传控件箭头缺字的版本。随后已从 HTML 删掉该装饰符；第二次截图请求的自动审批因用量上限未能完成，故所附两张图保留首次实测状态。可用 python verify.py --data-only 单独检查模型数据。
+[V0 实测](evidence/v0.json)在训练区内部拟合 840 张，探测 237 张；固定 0.7 原始分数阈值后，212 张回答中错 3 张，全答错 11 张。V1 依预注册单独拟合温度和阈值。V3 核验从源数据独立重建 1,800 个形变实例的线性与近邻标签，再核对 25 个共同拒识子集和四个距离阈值。浏览器真实执行了 200 个样本、形变与策略组合，导入三张 PNG 和一个空图，验证无效输入保留先前判读。检查两个 CSV 下载的字节、已知及未知标签 JSON 的内容，以及 320 和 390 像素屏宽。可用 `python verify.py --data-only` 仅执行数据复核。
 
-[研究目标、反驳标准、来源及设计](docs/protocol.md) · [结果明细](evidence/metrics.json) · [逐图 CSV](evidence/test-predictions.csv) · [手机截图](evidence/mobile.png)
+[当前桌面图](evidence/v3/desktop.png) · [当前手机图](evidence/v3/mobile.png) · [手机近邻细节](evidence/v3/mobile-neighbors.png) · [V2/V3 修订及验证](docs/iterations.md)
+
+[研究目标与 V1 设计](docs/protocol.md) · [线性模型指标](evidence/metrics.json) · [线性逐图 CSV](evidence/test-predictions.csv) · [V1 历史桌面图](evidence/desktop.png) · [V1 历史手机图](evidence/mobile.png)

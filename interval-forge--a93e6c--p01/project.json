@@ -24,5 +24,16 @@
   "demo": "README.md",
   "evidence": "evidence/v3-verification.txt",
   "review": "docs/reviews/sources-v1.md",
-  "v3_commit": "1765d224ff3e30454f2b5b1b9c2dd2c7e25abae8"
+  "v3_commit": "1765d224ff3e30454f2b5b1b9c2dd2c7e25abae8",
+  "code_version": "1765d224ff3e30454f2b5b1b9c2dd2c7e25abae8",
+  "run": "python3 forge.py compare examples/alerts.csv examples/releases.csv",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B verify.py",
+  "demand_sources": []
 }

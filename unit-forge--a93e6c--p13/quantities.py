@@ -67,7 +67,9 @@ class Unit:
         if self.point != q.point:
             target = "point" if self.point else "interval"
             raise Fault("E_AFFINE", f"cannot display {q.kind()} on a temperature {target} scale")
-        return (q.n - (self.offset or 0)) / self.scale
+        projected = (q.n - (self.offset or 0)) / self.scale
+        bounded(projected, self.dims)
+        return projected
 
 
 def unit(scale, dims, offset=None):

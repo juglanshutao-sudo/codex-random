@@ -21,8 +21,19 @@
     "dice"
   ],
   "v1_commit": "6bea2cf2572bace04bc3250d494e32b59d97679e",
-  "demo": "README.md",
+  "demo": "evidence/first-hits.png",
   "evidence": "evidence/verification-v3.txt",
   "review": "docs/reviews/sources-v1.md",
-  "v3_commit": "ff629eefc091019cf0058508bb37de7a0675ed7b"
+  "v3_commit": "ff629eefc091019cf0058508bb37de7a0675ed7b",
+  "code_version": "ff629eefc091019cf0058508bb37de7a0675ed7b",
+  "run": "python3 paired.py --looks every",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B verify.py",
+  "demand_sources": []
 }

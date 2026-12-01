@@ -1,0 +1,130 @@
+Python 3.12.14
+test_all_interval_pairs_and_all_budget_values (test_demand.DemandAnalysis.test_all_interval_pairs_and_all_budget_values) ... ok
+test_cli_certificates_and_invalid_queries (test_demand.DemandAnalysis.test_cli_certificates_and_invalid_queries) ... ok
+test_create_only_race_and_preserved_files (test_demand.DemandAnalysis.test_create_only_race_and_preserved_files) ... ok
+test_latest_start_for_equal_excess_and_horizon_cut (test_demand.DemandAnalysis.test_latest_start_for_equal_excess_and_horizon_cut) ... ok
+test_no_positive_budget_and_simultaneous_audit_selection (test_demand.DemandAnalysis.test_no_positive_budget_and_simultaneous_audit_selection) ... ok
+test_offset_review_workload_repeats_external_predictions (test_demand.DemandAnalysis.test_offset_review_workload_repeats_external_predictions) ... ok
+test_scaled_course_question_and_independent_grid (test_demand.DemandAnalysis.test_scaled_course_question_and_independent_grid) ... ok
+test_sweep_at_job_cap (test_demand.DemandAnalysis.test_sweep_at_job_cap) ... ok
+test_export_replay_and_invalid_records (test_glass.EndToEnd.test_export_replay_and_invalid_records) ... ok
+test_500_seeded_scenarios_two_policies (test_glass.Simulator.test_500_seeded_scenarios_two_policies) ... ok
+test_horizon_completion_meets_deadline_and_no_release (test_glass.Simulator.test_horizon_completion_meets_deadline_and_no_release) ... ok
+test_invalid_input (test_glass.Simulator.test_invalid_input) ... ok
+test_no_release_and_observation_end (test_glass.Simulator.test_no_release_and_observation_end) ... ok
+test_overlapping_instances_and_service_evidence (test_glass.Simulator.test_overlapping_instances_and_service_evidence) ... ok
+test_simultaneous_misses_and_truncation (test_glass.Simulator.test_simultaneous_misses_and_truncation) ... ok
+test_sparse_horizon_uses_five_boundaries (test_glass.Simulator.test_sparse_horizon_uses_five_boundaries) ... ok
+test_tie_stability_and_absolute_deadlines (test_glass.Simulator.test_tie_stability_and_absolute_deadlines) ... ok
+test_uppsala_comparison_and_independent_fp_response (test_glass.Simulator.test_uppsala_comparison_and_independent_fp_response) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.963s
+
+OK
+EDF   window [0,35]   CPU busy 34/35
+No deadline miss observed through 35.
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  4
+B  5  5  0  0  6
+
+FP   window [0,35]   CPU busy 34/35
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  2
+B  5  5  1  0  8
+
+First different dispatch at 5   EDF B#1   FP A#2
+FP   window [0,9]   CPU busy 9/9
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  2  2  0  0  2
+B  2  1  1  1  8
+FP events [5,8]
+     5  deadline_met  A#1
+     5  release       A#2 deadline=10
+     5  preempt       B#1 by=A#2 remaining=1
+     5  dispatch      A#2
+     7  complete      A#2 response=2
+     7  miss          B#1 remaining=1
+     7  release       B#2 deadline=14
+     7  dispatch      B#1
+     8  complete      B#1 response=8
+     8  dispatch      B#2
+CPU intervals [5,8)
+  [5,7)  A#2
+  [7,8)  B#1
+t=7   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(2,0,B)  MISSED
+  B#2  remaining=4  rank=(2,7,B)
+B#1   released 0   absolute deadline 7   demand 4
+CPU account over [0,7)
+  interference A#1  2
+  self         B#1  3
+  interference A#2  2
+Service received 3 / 4
+Deadline missed at 7, owed 1.
+Finish 8   response 8   tardiness 1
+job  release  due  finish  response  remaining  owed-at-deadline
+B#1  0  7  8  8  0  1
+B#2  7  14  —  —  3  —
+EDF   window [0,12]   CPU busy 11/12
+No deadline miss observed through 12.
+task  released  completed  missed  pending  max completed response
+T1  2  2  0  0  4
+T2  4  4  0  0  2
+T3  3  3  0  0  2
+EDF   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 1), sync#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  9
+sync  3  1  2  2  5
+
+FP   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 3)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  11
+sync  3  2  0  1  2
+
+First different dispatch at 2   EDF ingest#1   FP sync#1
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+First miss at 4, cohort: α#1
+Audit α#1 under FP   release=1   due=4   demand=2
+CPU occupancy while the selected job was pending:
+  [1,3)  A#1  2  priority: 0 < 2
+  [3,4)  B#1  1  priority: 1 < 2
+Window 3 = self 0 + other jobs 3
+Demand 2 = self 0 + owed 2
+  FP  α#1  owed at 4=2  finish=pending at H  response=unknown
+  EDF  α#1  owed at 4=0  finish=3  response=2
+No interval with excess contained demand through 4 (job deadlines in the window: 1).
+Earliest overload endpoint through 13: 5
+Interval [0,5)   demand 7   capacity 5
+  A  #1..#1  1 x 2 = 2
+  B  #1..#1  1 x 3 = 3
+  α  #1..#1  1 x 2 = 2
+Overload witness: at least 2 units cannot fit by 5 on one CPU.
+No interval with excess contained demand through 35 (job deadlines in the window: 12).
+Finite-window demand budget for T3, through 12. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 1
+First failing cost 2:
+Interval [0,12)   demand 14   capacity 12
+  T1  #1..#2  2 x 2 = 4
+  T2  #1..#4  4 x 1 = 4
+  T3  #1..#3  3 x 2 = 6
+Overload witness: at least 2 units cannot fit by 12 on one CPU.
+Finite-window demand budget for T3, through 36. All other costs fixed.
+Maximum integer execution cost satisfying all interval demand inequalities: 4
+First failing cost 5:
+Interval [0,36)   demand 39   capacity 36
+  T1  #1..#2  2 x 6 = 12
+  T2  #1..#4  4 x 3 = 12
+  T3  #1..#3  3 x 5 = 15
+Overload witness: at least 3 units cannot fit by 36 on one CPU.
