@@ -128,7 +128,7 @@ func run(m *Machine, r io.Reader, w io.Writer) error {
 			}
 			b := m.Branches[i-1]
 			xs := append(cloneEntries(b.Prefix), b.Future...)
-			err = save(strings.TrimSpace(path), Log{Version: 1, Program: m.Program, Cursor: len(b.Prefix), Active: xs})
+			err = save(strings.TrimSpace(path), Log{Version: m.version, Program: m.Program, Cursor: len(b.Prefix), Active: xs})
 		case "help":
 			fmt.Fprintln(w, helpText)
 		case "quit":

@@ -9,8 +9,15 @@
   "project_path": "reverse-leaf--7e32a9--p14",
   "purpose": "体验确定性程序的反向调试和历史分叉",
   "core_mechanism": "用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支",
-  "version": "V1",
+  "version": "V3",
   "status": "in_review",
   "run": "go run . program examples/fork.json",
-  "evidence": ["evidence/v0-green.txt", "evidence/v1-tests.txt", "evidence/cli.txt"]
+  "evidence": [
+    "evidence/v0-green.txt",
+    "evidence/v1-tests.txt",
+    "evidence/cli.txt",
+    "evidence/v2-v3-green.txt",
+    "evidence/growth-bench.txt",
+    "evidence/v3-legacy.txt"
+  ]
 }

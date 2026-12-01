@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -49,11 +50,13 @@ type delta struct {
 }
 type Machine struct {
 	Snapshot
-	Program  []Instruction
-	Cursor   int
-	Branches []Branch
-	active   []Entry
-	undo     []delta
+	Program                 []Instruction
+	Cursor                  int
+	Branches                []Branch
+	active                  []Entry
+	undo                    []delta
+	version                 int
+	stackRoots, outputRoots hashChain
 }
 
 func New(p []Instruction) (*Machine, error) {
@@ -75,9 +78,51 @@ func New(p []Instruction) (*Machine, error) {
 			return nil, fmt.Errorf("instruction %d: unknown opcode %q", i, x.Op)
 		}
 	}
-	return &Machine{Program: append([]Instruction(nil), p...)}, nil
+	return &Machine{Program: append([]Instruction(nil), p...), version: 2}, nil
+}
+
+type hashChain [][32]byte
+
+func (c hashChain) root() [32]byte {
+	if len(c) == 0 {
+		return [32]byte{}
+	}
+	return c[len(c)-1]
+}
+func (c hashChain) update(values []int64, keep int) hashChain {
+	c = c[:min(keep, len(c), len(values))]
+	for _, value := range values[len(c):] {
+		var leaf [41]byte
+		leaf[0] = 1
+		prior := c.root()
+		copy(leaf[1:], prior[:])
+		binary.LittleEndian.PutUint64(leaf[33:], uint64(value))
+		c = append(c, sha256.Sum256(leaf[:]))
+	}
+	return c
+}
+func (m *Machine) updateRoots(d delta) {
+	if m.version == 2 {
+		m.stackRoots = m.stackRoots.update(m.Stack, d.stack-d.count)
+		m.outputRoots = m.outputRoots.update(m.Out, d.out)
+	}
 }
 func (m *Machine) Digest() string {
+	if m.version == 2 {
+		var data [90]byte
+		data[0] = 2
+		if m.Halted {
+			data[1] = 1
+		}
+		binary.LittleEndian.PutUint64(data[2:], uint64(m.PC))
+		binary.LittleEndian.PutUint64(data[10:], uint64(len(m.Stack)))
+		binary.LittleEndian.PutUint64(data[18:], uint64(len(m.Out)))
+		stack, out := m.stackRoots.root(), m.outputRoots.root()
+		copy(data[26:], stack[:])
+		copy(data[58:], out[:])
+		sum := sha256.Sum256(data[:])
+		return hex.EncodeToString(sum[:])
+	}
 	s := m.Snapshot
 	if len(s.Stack) == 0 {
 		s.Stack = nil
@@ -154,6 +199,7 @@ func (m *Machine) rewind(d delta) {
 	m.PC, m.Halted = d.pc, d.halted
 	m.Out = m.Out[:d.out]
 	m.Stack = append(m.Stack[:d.stack-d.count], d.lost[:d.count]...)
+	m.updateRoots(d)
 }
 func sameInput(a, b *int64) bool { return a == nil && b == nil || a != nil && b != nil && *a == *b }
 func cloneEntries(xs []Entry) []Entry {
@@ -186,6 +232,7 @@ func (m *Machine) Step(input *int64) error {
 	if err != nil {
 		return err
 	}
+	m.updateRoots(d)
 	hash := m.Digest()
 	if replay {
 		if prior.Digest != hash {
@@ -217,10 +264,10 @@ func (m *Machine) Log() Log {
 	for i, b := range m.Branches {
 		branches[i] = Branch{cloneEntries(b.Prefix), cloneEntries(b.Future)}
 	}
-	return Log{1, append([]Instruction(nil), m.Program...), m.Cursor, cloneEntries(m.active), branches}
+	return Log{m.version, append([]Instruction(nil), m.Program...), m.Cursor, cloneEntries(m.active), branches}
 }
 func (m *Machine) MarshalLog() ([]byte, error) { return json.Marshal(m.Log()) }
-func checkRun(p []Instruction, xs []Entry) (*Machine, error) {
+func checkRun(p []Instruction, xs []Entry, version int) (*Machine, error) {
 	if len(xs) > maxHistory {
 		return nil, errors.New("instruction history exceeds limit")
 	}
@@ -228,6 +275,7 @@ func checkRun(p []Instruction, xs []Entry) (*Machine, error) {
 	if err != nil {
 		return nil, err
 	}
+	m.version = version
 	for i, e := range xs {
 		if err = m.Step(e.Input); err != nil {
 			return nil, fmt.Errorf("step %d: %w", i, err)
@@ -239,10 +287,10 @@ func checkRun(p []Instruction, xs []Entry) (*Machine, error) {
 	return m, nil
 }
 func Restore(l Log) (*Machine, error) {
-	if l.Version != 1 || l.Cursor < 0 || l.Cursor > len(l.Active) || len(l.Branches) > maxBranches {
+	if (l.Version != 1 && l.Version != 2) || l.Cursor < 0 || l.Cursor > len(l.Active) || len(l.Branches) > maxBranches {
 		return nil, errors.New("unsupported log or invalid cursor/branch count")
 	}
-	m, err := checkRun(l.Program, l.Active)
+	m, err := checkRun(l.Program, l.Active, l.Version)
 	if err != nil {
 		return nil, err
 	}
@@ -251,7 +299,7 @@ func Restore(l Log) (*Machine, error) {
 			return nil, fmt.Errorf("branch %d: invalid length", i+1)
 		}
 		xs := append(cloneEntries(b.Prefix), b.Future...)
-		if _, err := checkRun(l.Program, xs); err != nil {
+		if _, err := checkRun(l.Program, xs, l.Version); err != nil {
 			return nil, fmt.Errorf("branch %d: %w", i+1, err)
 		}
 		m.Branches = append(m.Branches, Branch{cloneEntries(b.Prefix), cloneEntries(b.Future)})
@@ -276,9 +324,16 @@ func OpenLog(data []byte) (*Machine, error) {
 	if len(data) > maxLogBytes {
 		return nil, errors.New("log exceeds byte limit")
 	}
-	var l Log
-	if err := decode(data, &l); err != nil {
+	var wire struct {
+		Log
+		Cursor *int `json:"cursor"`
+	}
+	if err := decode(data, &wire); err != nil {
 		return nil, err
 	}
-	return Restore(l)
+	if wire.Cursor == nil {
+		return nil, errors.New("log cursor must be an integer")
+	}
+	wire.Log.Cursor = *wire.Cursor
+	return Restore(wire.Log)
 }
