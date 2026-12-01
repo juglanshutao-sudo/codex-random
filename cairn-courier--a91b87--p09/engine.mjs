@@ -86,8 +86,13 @@ export function act(state, action) {
   next.log.push({watch:next.turn,weather,note});
   return next;
 }
+export function scoring(s) {
+  const finished=s.status==='won';
+  return {receipts:s.receipts.length*100,finish:finished?50:0,
+          time:finished?Math.max(0,limit-s.turn)*5:0,stamina:finished?s.energy:0};
+}
 export function score(s) {
-  return s.receipts.length*100+(s.status==='won'?50+Math.max(0,limit-s.turn)*5+s.energy:0);
+  return Object.values(scoring(s)).reduce((sum,points)=>sum+points,0);
 }
 export function record(s) {
   return {format:'cairn-courier-1',seed:s.seed,actions:[...s.history],result:s.status,score:score(s),journal:s.log};

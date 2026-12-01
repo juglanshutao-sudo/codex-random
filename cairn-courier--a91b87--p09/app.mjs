@@ -1,4 +1,4 @@
-import {begin,act,routes,actions,places,forecast,capacity,load,score,record,restore,limit} from './engine.mjs';
+import {begin,act,routes,actions,places,forecast,capacity,load,score,scoring,record,restore,limit} from './engine.mjs';
 import {drawMap} from './map.mjs';
 
 const $=id=>document.getElementById(id);
@@ -23,10 +23,11 @@ function render(message='') {
   $('locationlabel').textContent=active?'Current station':'Last station';
   $('place').textContent=here.name;$('desc').textContent=here.detail;
   $('energy').textContent=state.energy+' / '+capacity;$('pack').textContent=load(state)+' kg';$('food').textContent=state.rations;
-  $('winds').innerHTML=[0,1,2].map(n=>{
+  document.querySelector('.forecast').hidden=!active;
+  $('winds').innerHTML=active ? [0,1,2].map(n=>{
     const wind=forecast(state.seed,state.turn+n);
     return '<div class="wind"><em aria-hidden="true">'+windMarks[wind]+'</em><small>'+(n===0?'NOW':'WATCH '+(state.turn+n))+'</small><strong>'+wind+'</strong></div>';
-  }).join('');
+  }).join('') : '';
   if(active){
     const choices=actions(state);
     const delivery=choices.includes('deliver')?actionButton('deliver','deliver','Deliver letter at '+here.name,'1 watch · unload '+[3,2,1][state.targets.indexOf(state.place)]+' kg','✉'):'';
@@ -39,7 +40,10 @@ function render(message='') {
     $('gameplay').innerHTML=delivery+'<h3>Choose your trail</h3>'+paths+camp;
   } else {
     const [title,description]=outcome[state.status];
-    $('gameplay').innerHTML='<div class="end"><h3>'+title+'</h3><p>'+description+'</p><b>'+score(state)+' points · '+sealed+'/3 delivered</b></div><button id="replay" class="new-btn">Replay this seed ↻</button>';
+    const pts=scoring(state);
+    const components=[['Receipts · '+sealed+' × 100',pts.receipts],['Packet caught',pts.finish],['Unused watches × 5',pts.time],['Remaining stamina',pts.stamina]];
+    const breakdown=components.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
+    $('gameplay').innerHTML='<div class="end"><h3>'+title+'</h3><p>'+description+'</p><dl class="scoring">'+breakdown+'</dl><b>'+score(state)+' points · '+sealed+'/3 delivered</b></div><button id="replay" class="new-btn">Replay this seed ↻</button>';
     $('replay').onclick=()=>restart(state.seed);
   }
   $('progress').textContent=sealed+'/3';

@@ -32,6 +32,8 @@ def check(out):
                     desktop.reload()
                     assert desktop.locator("#progress").inner_text()=="1/3"
             assert "379 points" in desktop.locator(".end").inner_text()
+            assert desktop.locator(".scoring dd").all_text_contents()==["300","50","25","4"]
+            assert not desktop.locator(".forecast").is_visible()
             desktop.screenshot(path=out/"finished.png",full_page=True)
             with desktop.expect_download() as event:
                 desktop.locator("#export").click()
