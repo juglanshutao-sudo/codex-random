@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P06",
+  "slot": "P06",
+  "title": "声场换序台",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_sequence": 566,
+  "project_path": "projects/ambi-order--a77c75db--p06",
+  "purpose": "全景音频编辑将一阶 B 格式录音交给 AmbiX 工作流",
+  "core_mechanism": "解析四声道 PCM WAV，以显式旧式 FuMa 和 ACN/SN3D 排列及归一化转换、报告量化与溢出",
+  "inputs_outputs": "四声道 WAV 加输入输出约定→转换音频与逐通道峰值报告",
+  "schema_version": "1.0",
+  "name": "声场换序台",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "待独立审查",
+  "version": "V1",
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [],
+  "reviews": [],
+  "evidence": [
+    "examples/audit.json"
+  ],
+  "source_commit": "6d0077e24ef3a88473401361dd02474d7b60b7e7",
+  "demo": "examples/audit.json"
+}
