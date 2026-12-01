@@ -28,3 +28,20 @@ for row in cases:
 ```
 
 **初审结论。** 主条件的数据和语义复核通过。已请负责人将注册规模的充分预算对照纳入可复现交付；此项仍开放，待对修订版本作独立复查。
+
+## 修订复查与签结
+
+独立方法审查员于 V3 提交 `98850344efa3e2058fd8d725807781fcbe4be3d1` 复查。新增预算参数输出的 K=16 表与保留的充分预算记录逐字节相同，四个结构组分别为 100、1、1、1 棵树。两种调度全部为零。默认主实验 CSV 仍逐字节复现。独立从原始行重算整批降幅 0.3854907539、逐树降幅均值 0.3662698413；README 已区分两种估计量，主判据采用整批降幅。初审发现的充分预算报告缺项已关闭。
+
+```sh
+python -B spill.py experiment --registers 16 > /tmp/a27f-method-p04-sufficient
+cmp /tmp/a27f-method-p04-sufficient evidence/sufficient.txt
+python -B spill.py experiment --csv > /tmp/a27f-method-p04-stable.csv
+cmp /tmp/a27f-method-p04-stable.csv evidence/pairs.csv
+python -B robustness.py orientation --csv > /tmp/a27f-method-p04-orientation.csv
+cmp /tmp/a27f-method-p04-orientation.csv evidence/orientation.csv
+python -B robustness.py oracle --max-leaves 7 > /tmp/a27f-method-p04-oracle.txt
+cmp /tmp/a27f-method-p04-oracle.txt evidence/oracle.txt
+```
+
+复查的事后扩展产生 400 条朝向记录。同组 SU 始终 864 次，LTR 在原始、镜像、高压在左、高压在右四种情况下依次为 1406、1394、864、1936 次。每个变换后的表达式都有自己的语义参考。审阅下界搜索的节点依赖、寄存器容量、任意地址暂存/载入及边成本；运行至七叶，591 组均与发射的 SU 访问成本相同。结论只覆盖这些树形和预算。
