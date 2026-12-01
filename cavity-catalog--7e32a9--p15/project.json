@@ -14,7 +14,7 @@
     "topology"
   ],
   "project_path": "cavity-catalog--7e32a9--p15",
-  "status": "in_review",
+  "status": "独立评审通过，工作分支",
   "version": "V3",
   "run": "python3 catalog.py examples/courtyard.pgm --threshold 15",
   "demo": "evidence/courtyard.json",
@@ -25,5 +25,6 @@
     "evidence/v2-v3-red.txt",
     "evidence/v2-v3-green.txt"
   ],
-  "review": "ITERATIONS.md"
+  "review": "REVIEW.md",
+  "verified_revision": "91153d39"
 }
