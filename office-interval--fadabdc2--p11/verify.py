@@ -72,6 +72,19 @@ def main():
         for row in output:
             z = row["base_log_odds"] + sum(row["log_odds_contributions"].values())
             assert abs(row["p_occupied"] - 1/(1+math.exp(-z))) < 1e-12
+        # Reject malformed saved parameters before emitting the first prediction.
+        forged = temp/"wrong-model.json"
+        for change in ({"features": ["Light"]}, {"scale": [0]*5}, {"coef": [True]*5},
+                       {"features": ["Light"]*5}, {"mean": ["1"]*5}, {"offset": float("nan")}):
+            forged.write_text(json.dumps({**model, **change}))
+            cmd = [sys.executable, "-B", str(ROOT/"office.py"), "predict", "--model", str(forged), str(examples)]
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            assert proc.returncode == 1 and not proc.stdout and "office:" in proc.stderr, change
+        malformed = temp/"wide-feedback.csv"
+        demo = (ROOT/"examples/demo-feedback.csv").read_text().rstrip()
+        malformed.write_text(demo + ",unexpected\n")
+        assert "field count" in cli("run", "--out", temp/"wide", "--feedback", malformed, expect=1)
+        assert not (temp/"wide").exists()
         patched = temp/"patched"
         cli("run", "--out", patched, "--feedback", ROOT/"examples/demo-feedback.csv")
         alt = read(patched/"model.json")

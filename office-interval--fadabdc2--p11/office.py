@@ -72,7 +72,9 @@ def apply_feedback(fit_rows, path):
         reader = csv.DictReader(stream)
         if reader.fieldnames != ["date", "original", "replacement"]:
             raise ValueError("feedback columns must be date,original,replacement")
-        for patch in reader:
+        for line, patch in enumerate(reader, 2):
+            if None in patch or None in patch.values():
+                raise ValueError(f"wrong feedback field count at line {line}")
             date = patch["date"]
             row = by_date.get(date)
             if row is None or date in seen:
@@ -221,8 +223,26 @@ def load_readings(path):
 
 def predict(path, model_path):
     model = json.loads(model_path.read_text())
-    if model.get("format") != "office-interval-v1":
+    if not isinstance(model, dict) or model.get("format") != "office-interval-v1":
         raise ValueError("unrecognized model format")
+    features = model.get("features")
+    if not isinstance(features, list) or not features or any(f not in FEATURES for f in features):
+        raise ValueError("model must declare a nonempty list of recognized features")
+    if len(set(features)) != len(features):
+        raise ValueError("model contains duplicate features")
+
+    def finite_number(value):
+        return type(value) in (int, float) and abs(value) <= sys.float_info.max
+
+    for name in ("mean", "scale", "coef"):
+        vector = model.get(name)
+        if not isinstance(vector, list) or len(vector) != len(features) or not all(map(finite_number, vector)):
+            raise ValueError(f"model {name} must contain one finite number per declared feature")
+    if any(scale <= 0 for scale in model["scale"]):
+        raise ValueError("model scales must be positive")
+    for name in ("intercept", "slope", "offset"):
+        if not finite_number(model.get(name)):
+            raise ValueError(f"model {name} must be a finite number")
     for date, x in load_readings(path):
         p, terms, bias = infer(model, x[None, :])
         probability = float(p[0])
