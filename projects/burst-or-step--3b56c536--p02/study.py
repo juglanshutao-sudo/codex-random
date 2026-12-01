@@ -74,6 +74,14 @@ def write_csv(path, rows):
 
 def run(p, output):
     validate(p)
+    tol = p["match_tolerance"]
+    p = {**p,
+         "event_rule": f"One fitted segment matches the planted event level and both endpoints "
+                       f"are within {tol} sample{'s' if tol != 1 else ''} of truth.",
+         "threshold_rule": "First tested duration with event detection in at least half the replicates.",
+         "decision_rule": "Pool all available artifact cells of duration 1. Report unavailable "
+                          "if none exist. Pass if average extra cuts fall strictly and mean "
+                          "persistent-step recall loses no more than 0.10."}
     groups = defaultdict(list)
     rows = []
     clean = p["step_levels"][0]

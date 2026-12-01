@@ -74,6 +74,23 @@ def invoke(*args):
     return subprocess.run([sys.executable, "-B", *map(str, args)], cwd=ROOT, capture_output=True, text=True)
 
 
+def check_review_regressions():
+    from study import run
+    try:
+        fit([1e-200], [0], 1, 1, 1)
+    except ValueError as exc:
+        assert "underflow" in str(exc)
+    else:
+        raise AssertionError("a positive objective silently underflowed to zero")
+    cfg = json.loads((ROOT/"protocol.json").read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        run({**cfg, "match_tolerance": 0, "seed_count": 1}, out)
+        saved = json.loads((out/"protocol.json").read_text())
+        assert "0 samples" in saved["event_rule"]
+        assert "one sample" not in saved["event_rule"]
+
+
 def check_io():
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
@@ -107,4 +124,5 @@ def check_io():
 if __name__ == "__main__":
     check_fitter()
     check_match()
+    check_review_regressions()
     check_io()
