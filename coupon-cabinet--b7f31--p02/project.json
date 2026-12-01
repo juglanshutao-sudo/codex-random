@@ -1,0 +1,8 @@
+{
+  "project_id": "20261201-b7f31-P02", "slot": "P02", "name": "coupon-cabinet",
+  "category": "F", "owner": "/root/p02", "version": "1.0", "status": "ready_for_independent_review",
+  "purpose": "检验把非均匀权重误当均匀时，集齐概率与分位预算的偏差",
+  "mechanism": "带权子集整数动态规划、均匀计数链及种子化逐卡抽样",
+  "commands": {"demo":"python3 cabinet.py examples/museum.json --draws 24", "verify":"python3 -B verify.py",
+               "experiment":"python3 experiment.py --out /tmp/coupon-cabinet-study"}
+}
