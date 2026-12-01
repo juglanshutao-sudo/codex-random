@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P06",
+  "slot": "P06",
+  "title": "Service Almanac",
+  "category": "C",
+  "purpose": "公交数据编辑核查同一份 GTFS 中的节假日及跨午夜始发变化",
+  "mechanism": "覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数",
+  "path": "service-almanac--f33702--p06",
+  "owner": "/root/p06",
+  "status": "in_review",
+  "run": "python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25",
+  "verify": "python -B -m unittest discover -s tests -v",
+  "demo": "evidence/cairns-christmas.txt",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md"
+}
