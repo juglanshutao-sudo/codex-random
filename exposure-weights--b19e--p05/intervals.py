@@ -36,3 +36,22 @@ class Coverage:
         if stop <= start:
             raise ValueError("Each observation bin must have positive duration.")
         return self.integral(stop) - self.integral(start)
+
+    def gaps(self, start, stop):
+        """Report uncovered spans in a bin; skip earlier GTIs via the same index."""
+        if stop <= start:
+            raise ValueError("Each observation bin must have positive duration.")
+        cursor = start
+        i = max(0, bisect_right(self.starts, start) - 1)
+        while i < len(self.intervals):
+            a, b = self.intervals[i]
+            if a >= stop:
+                break
+            if cursor < a:
+                yield cursor, min(a, stop)
+            cursor = max(cursor, b)
+            if cursor >= stop:
+                return
+            i += 1
+        if cursor < stop:
+            yield cursor, stop

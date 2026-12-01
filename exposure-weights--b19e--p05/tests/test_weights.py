@@ -87,6 +87,20 @@ class Weights(unittest.TestCase):
         self.assertEqual([r["start_s"] for r in r["rows"]],["0","4","8"])
         self.assertTrue(all(row["good_s"]=="0" and row["rate_count_s"] is None for row in r["rows"]))
 
+    def test_gap_witness_partitions_every_bin(self):
+        import random
+        rng = random.Random(331)
+        for _ in range(200):
+            raw = [tuple(sorted(rng.sample(range(-20,21), 2))) for _ in range(rng.randrange(8))]
+            cover = Coverage(raw)
+            lo, hi = sorted(rng.sample(range(-24,26), 2))
+            gaps = list(cover.gaps(lo, hi))
+            missing = {x for x in range(lo,hi) if not any(a <= x < b for a,b in raw)}
+            self.assertEqual(missing, {x for a,b in gaps for x in range(a,b)})
+            self.assertEqual(sum(b-a for a,b in gaps) + cover.seconds(lo,hi), hi-lo)
+        real = inspect(BINS, GTI, 1, 2, include_gaps=True)
+        self.assertEqual([len(row["gaps_s"]) for row in real["rows"]], [1,0,0,0,1])
+
     def test_invalid_geometry(self):
         with self.assertRaisesRegex(ValueError,"ends before"):
             Coverage([(D(1),D(0))])

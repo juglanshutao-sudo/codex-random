@@ -62,7 +62,7 @@ def decimal_text(value):
     return format(value.normalize(), "f")
 
 
-def inspect(bins_path, gti_path, bins_hdu="RATE", gti_hdu="GTI"):
+def inspect(bins_path, gti_path, bins_hdu="RATE", gti_hdu="GTI", *, include_gaps=False):
     with localcontext() as ctx:
         ctx.prec = 40
         for path in (bins_path, gti_path):
@@ -98,6 +98,9 @@ def inspect(bins_path, gti_path, bins_hdu="RATE", gti_hdu="GTI"):
                              "fracexp": decimal_text(exposure / (b - a)),
                              "counts": int(count) if count is not None else None,
                              "rate_count_s": decimal_text(rate), "flag": flag})
+                if include_gaps:
+                    rows[-1]["gaps_s"] = [[decimal_text(lo), decimal_text(hi)]
+                                          for lo, hi in merged.gaps(a, b)]
             if any(r["flag"] == "counts_without_exposure" for r in rows):
                 warnings.append("Positive COUNTS occur outside all GTIs. Check filtering and input clocks before interpreting rates.")
             return {"schema": "exposure-weights/1", "epoch_mjd": str(bc.epoch),
@@ -150,10 +153,13 @@ def main():
     p.add_argument("--bins-hdu", default="RATE", help="name or zero-based index (default RATE)")
     p.add_argument("--gti-hdu", default="GTI", help="name or zero-based index (default GTI)")
     p.add_argument("--json", action="store_true", help="emit machine-readable decimal strings")
+    p.add_argument("--gaps", action="store_true", help="with --json, list each bin's uncovered half-open spans")
     p.add_argument("--output", help="publish a new report at this path")
     args = p.parse_args()
     try:
-        result = inspect(args.bins, args.gti, args.bins_hdu, args.gti_hdu)
+        if args.gaps and not args.json:
+            p.error("--gaps requires --json")
+        result = inspect(args.bins, args.gti, args.bins_hdu, args.gti_hdu, include_gaps=args.gaps)
         body = (json.dumps(result, ensure_ascii=False, indent=2) if args.json else report_text(result)) + "\n"
         if args.output:
             save_new(args.output, body)

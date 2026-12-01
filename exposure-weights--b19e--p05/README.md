@@ -64,3 +64,7 @@ V0 使用离散格点 oracle 对照 3,000 个区间，再检查跨历元的 100 
 | [Astropy FITS 表文档](https://docs.astropy.org/en/stable/io/fits/usage/table.html) | 使用 Astropy 二进制表读取器，计时语义和区间计算由本项目实现。 |
 
 本项目交付可运行 CLI、来源样本、重建脚本、可重开的 JSON 和回归测试。重点难点为跨历元的小偏移精度及重叠 GTI 去重。相较同仓库的行星测光分析，本工具计算筛选窗口与观测分箱的交集。原始数据和依赖许可见示例说明。新增源码和测试按 MIT 许可发布。
+
+## 追查部分曝光
+
+`python exposure_weights.py examples/rxte-bins.fits examples/xte_test.evt.gz --gti-hdu 2 --json --gaps` 增加每个分箱内未曝光的半开时段 `gaps_s`。首箱缺 36 秒，末箱缺 238 秒，三个中间箱完整。时间原点沿用报告的 MJD；分箱缺段之和与有效曝光相加等于箱宽。未指定该选项时保留紧凑的原表。COUNTS 未注明单位时按列名解释为事件数；接受 ct、count、counts，拒绝已经归一化的速率及不相容量纲。[实际缺段报告](evidence/rxte-gaps.json)
