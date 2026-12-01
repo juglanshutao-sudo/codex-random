@@ -1,0 +1,746 @@
+{
+  "batch_id": "20261201-6f39c2",
+  "selected": [
+    {
+      "slug": "relay-pool-trials",
+      "name": "连续批次的继电器合检",
+      "category": "运筹与概率研究",
+      "purpose": "评估继电器批次存在成串断路时，利用工序相关性规划分组能否减少检测夹具调用。",
+      "action": "输入批长、稳态缺陷率、相邻相关及夹具容量，生成相邻分组，依次执行组检和逐个确认，比较每批成本与最终缺陷位置。",
+      "mechanism": "虚拟夹具用 OR 返回一组是否含断路件。用两态平稳 Markov 链求各连续组阴性概率，以动态规划最小化有限批长的期望总检测数，检查逐件确认与单件终组的成本；和同一物理顺序下假设独立的最优组规划及全逐件检测比较。",
+      "io": "批长、p、ρ、容量或显式位串 → 分组、组检及复检计数、缺陷索引与重复试验的配对成本。",
+      "difference": "研究相关缺陷序列上的有限批长组检与全部复检预算；同批序与完整终检对照。登记检索未找到已有的 Dorfman 批次分组研究。",
+      "difficulties": [
+        "相邻组结果相关，计算均值可利用线性性，估计分布必须按整批重复",
+        "组检阳性后所有成员均须复验，单元素组直接确认；非整除批长需要独立优化。"
+      ],
+      "uncertainty": "生产模型的相关性估错时，增大组长可能使成本反超独立模型规划。",
+      "validation": "N=193、容量 32，p 为 0.02/0.05/0.10，ρ 为 0/0.4/0.75/0.9。预设 6 个高相关组中至少 5 组的解析期望成本比独立规划低 10%，且所有回放缺陷完全识别。逐批配对模拟，负对照 ρ=0，错配相关性构造压力组，小批穷举核对期望和规划。",
+      "needs": "Python 标准库，理想确定性 OR 夹具仿真，已知或用户给定的工序参数。",
+      "value": "量化相邻零件同批复检的成本及工序状态估错的代价，对理想非破坏性开路夹具制定批次计划。",
+      "refs": [
+        {
+          "title": "Dorfman, The Detection of Defective Members of Large Populations",
+          "url": "https://webpages.tuni.fi/uta_statistics/liski-arkisto/mtt-perusteet10/mttp-kurssi10/Materiaalia/Dorfman-Ann1943.pdf",
+          "note": "原文定义两阶段成组筛查和阳性池逐件复验。"
+        },
+        {
+          "title": "Lendle、Hudgens 与 Qaqish，Group Testing for Case Identification with Correlated Responses",
+          "url": "https://biostats.bepress.com/uncbiostat/art16/",
+          "note": "研究相关二元变量的分组排列对单位检测数的影响，论文采用交换型组模型。"
+        },
+        {
+          "title": "Ravi 与 Shomorony，Fundamental Limits of Non-Adaptive Group Testing With Markovian Correlation",
+          "url": "https://proceedings.mlr.press/v300/ravi26a.html",
+          "note": "原文研究 Markov 成串标记及非自适应编码方案，本项目验证有限批次两阶段复检。"
+        }
+      ],
+      "slot": "P01",
+      "project_id": "20261201-6f39c2-P01",
+      "project_path": "relay-pool-trials--6f39c2--p01"
+    },
+    {
+      "slug": "toppling-clocks",
+      "name": "沙堆雪崩的两把尺",
+      "category": "离散动力系统研究",
+      "purpose": "检验有限开边界阿贝尔沙堆中，倾倒总量和同步轮数是否会把同一底盘上的两次单粒扰动排成相反顺序。",
+      "action": "向稳定方阵的指定格加一粒沙，用逐格队列和每轮并行倾倒各回放一次；在同一已达再生类的底盘分别向边界和内部投沙，统计严重度排序逆转。",
+      "mechanism": "每格达四粒即向四邻各送一粒，越界进入汇点。核对串行及并行最终格高、逐格总倾倒和汇点损失；同步步开始时的每个不稳定格仅倾倒一次。用总倾倒和非空同步轮数作两种严重度。",
+      "io": "整数稳定方阵及投放行列，或预设尺寸、种子、快照数 → 终盘、各格倾倒数、每轮活跃格数、总倾倒、并行时长、出界粒数、配对样本表和可回放逆序反例。",
+      "difference": "实时协调分支检索 sandpile/沙堆/砂堆/阿贝尔/筹码发射无相关登记。核心为开边界守恒、稳定化序无关性及同底盘两种严重度的直接排序检验。",
+      "difficulties": [
+        "必须冻结每轮初始活跃格；动态队列长度或通常的 Dhar 波数与同步轮数不同。",
+        "零事件和单项并列会遮蔽逆序；同底盘分叉且两种探测都不写回主驱动，逐类记录分母。"
+      ],
+      "uncertainty": "在较小方阵或边界损失较强时，大多数可比对可能在两项指标上同序，严格逆序率未必达到预设下限。",
+      "validation": "L=7/11/15，种子 17/31/73/109，每种子每尺寸 96 对。由全三再生状态均匀随机单粒驱动 8L² 步，之后每隔 L 步取快照；边界与非边界均匀单点在同盘分别加一。主命题为至少两种尺寸在双非零且两项均不并列的样本中逆序率 ≥2%。报告全体与条件分母、零和并列、逐种子结果。所有样本的两种执行次序逐格相同且质量恒等式精确成立；2×2 全稳定盘穷举及一个可复现严格逆序样本独立核验。",
+      "needs": "Python 标准库，整数网格和可复现伪随机种子。",
+      "value": "给出什么时候仅用倾倒次数衡量格网扰动会排错持续时间，以及边界与内部条件对结论的有限样本影响。",
+      "refs": [
+        {
+          "title": "SageMath, Abelian Sandpile Model",
+          "url": "https://www.sagemath.org/doc/thematic_tutorials/sandpile.html",
+          "note": "带汇点稳定化返回终态与逐点发射向量，可设计序无关性验证。"
+        },
+        {
+          "title": "Dhar, The Abelian sandpile and related models",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0378437198004932",
+          "note": "综述阿贝尔沙堆、再生类与雪崩规模的理论背景。"
+        },
+        {
+          "title": "Ivashkevich、Ktitarev、Priezzhev, Waves of topplings in an Abelian sandpile",
+          "url": "https://www.sciencedirect.com/science/article/pii/0378437194901880",
+          "note": "研究分波及边界源雪崩；此处测量预定义并行更新轮数，与按源格复倾分波区别。"
+        }
+      ],
+      "slot": "P02",
+      "project_id": "20261201-6f39c2-P02",
+      "project_path": "toppling-clocks--6f39c2--p02"
+    },
+    {
+      "slug": "pip-cycle-atlas",
+      "name": "等和骰子的补集对偶与循环谱",
+      "category": "组合概率研究",
+      "purpose": "研究固定点数预算的骰子全集中，每种三循环最弱优势出现多少次；解释互异面值设计取补集为何保留全图的整数优势，却改变归一化强度。",
+      "action": "输入面数、上限、总和与重复规则，导出全部环的最弱边频数、极值见证和负对照。互异面值时枚举补集参数并逐边检验原图和对偶图。",
+      "mechanism": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
+      "io": "d、M、S、可否重复 → 骰子数、循环谱（整数最弱边及个数）、严格三循环数、最优最弱边与胜平负见证或零解证书；互异模式输出补集参数、整数边核验及归一化比率。",
+      "difference": "既有 #552 dice-foundry 为用户指定的优势循环合成骰子。本研究枚举给定预算下的整个设计空间，计算每一级弱边的环数，并证明互异骰补集对偶保留整张图及其循环谱。无目标图输入；见证仅用于核查极值。",
+      "difficulties": [
+        "平局必须显式计数，P(胜)>P(负) 不等于 P(胜)>1/2",
+        "三循环旋转不可重复计数，返回的最优见证还应能由独立逐面核算。"
+      ],
+      "uncertainty": "原预设九组的重复策略强度阈值仍单独保留。探索网格上 4 面及 6 面互异骰出现相同谱，由此提出补集对偶；用独立验证域检查非中心预算及退化图，分别记录探索与验证。",
+      "validation": "保留原预设：d∈{4,5,6}、M∈{6,8,10}、S=floor(d(M+1)/2) 的九组，允许重复时至少 6/9 组存在最弱边 Δ/d²≥1/9；对照禁重复及镜像对称骰。新增主验证：M∈{7,9,11,12}，每个 1≤d≤floor(M/2) 和所有可行 S 的互异骰，穷查补映射、对应边的 Δ 和循环谱；预设容许差异数 0。数学推导说明对所有满足 0<d<M 的互异骰成立。",
+      "needs": "Python 标准库、组合枚举和有向图；无需联网或随机采样。",
+      "value": "把相同总点数下的单个骰子案例推广为完整频数分布；设计者可估计抽取三种设计构成强环的稀有度，并用补集直接推算另一面数和预算的循环谱。",
+      "refs": [
+        {
+          "title": "Conrey 等，Intransitive Dice",
+          "url": "https://arxiv.org/abs/1311.6511",
+          "note": "研究有界且具有固定总点数的骰子及相互胜出的判据。"
+        },
+        {
+          "title": "Schaefer 与 Schweig，Balanced Non-Transitive Dice",
+          "url": "https://arxiv.org/abs/1602.00969",
+          "note": "证明带额外三边平衡约束的非传递骰存在并给出判定方法。"
+        },
+        {
+          "title": "Hur 与 Kim，Possible probability and irreducibility of balanced non-transitive dice",
+          "url": "https://arxiv.org/abs/2006.12866",
+          "note": "研究平衡循环的胜率分布，提供与本项目有限极值目标不同的对照。"
+        }
+      ],
+      "slot": "P03",
+      "project_id": "20261201-6f39c2-P03",
+      "project_path": "pip-cycle-atlas--6f39c2--p03"
+    },
+    {
+      "slug": "tail-tilt-bench",
+      "name": "异质计数的尾部抽样",
+      "category": "随机模拟研究",
+      "purpose": "测量指定计数阈值在朴素抽样预算内不可见时，指数倾斜能否给出可校准估计。",
+      "action": "输入一组成功概率和阈值，比较等预算抽样、倾斜强度与精确尾概率。",
+      "mechanism": "用二分求统一 log-odds 偏移令新分布期望落在阈值处，以对数似然比回权；动态规划独立计算尾概率和估计器二阶矩。",
+      "io": "独立伯努利概率、阈值和预算 → 尾概率、零命中率、重复试验误差与理论方差。",
+      "difference": "加入低估与过度倾斜的消融，并对照由原分布概率质量函数得到的精确方差。 与 #67 的序贯决策检验不同，这里估计固定独立伯努利和的右尾，用精确卷积及二阶矩校准。",
+      "difficulties": [
+        "极小尾概率不能通过 1-CDF 相减",
+        "过度倾斜会令少数权重主导，命中率高仍可估计不稳"
+      ],
+      "uncertainty": "阈值匹配是否跨异质概率形状维持足够方差收益。",
+      "validation": "比较三类概率谱、多阈值及固定预算重复样本；当精确尾概率位于 [1e-8,1e-3] 时要求匹配倾斜的理论相对标准误差至多为朴素的 1/4，另报告实测偏差和零命中。",
+      "needs": "Python 标准库、独立试验模型、动态规划。",
+      "value": "给小规模离散事件模型提供判断稀有事件估计可信度的参照。",
+      "refs": [
+        {
+          "title": "Art Owen, Importance sampling",
+          "url": "https://artowen.su.domains/mc/Ch-var-is.pdf",
+          "note": "介绍似然权重、方差和指数倾斜。"
+        },
+        {
+          "title": "Peres、Lee、Keich",
+          "url": "https://arxiv.org/abs/2004.07429",
+          "note": "讨论泊松二项尾部数值精度与指数平移；其主算法为卷积。"
+        },
+        {
+          "title": "SciPy poisson_binom",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.poisson_binom.html",
+          "note": "用于核对分布定义和 survival function 的阈值语义。"
+        }
+      ],
+      "slot": "P04",
+      "project_id": "20261201-6f39c2-P04",
+      "project_path": "tail-tilt-bench--6f39c2--p04"
+    },
+    {
+      "slug": "score-cues",
+      "name": "Score Cues 排练号索引",
+      "category": "乐团排练筹备",
+      "purpose": "帮助排练助理定位排练号和各分谱休止后重新进入的小节。",
+      "action": "选择一份总谱，以排练号为起点查看每种乐器在下一排练号前的首次新发声位置与可数休止小节，导出表格。",
+      "mechanism": "解包 MXL，再把各声部按书写小节与分数四分音符坐标对齐；按方向标记切段，识别休止、延音和多声部游标回退，定位每种乐器的新起音。",
+      "io": "partwise MusicXML 或 MXL → 含排练段、乐器、排练起点、首次起音小节与小节内位置的 CSV / JSON。",
+      "difference": "围绕排练号提示各乐器的进场位置，可跨声部核对休止后进入；与现有排版、排练日程、音符合成项目的用户动作和产物均不同。",
+      "difficulties": [
+        "排练号可出现在小节中间或仅在顶行标注；须按乐谱时间跨声部对齐。",
+        "一小节内存在 backup/forward、多声部、和弦与连音延续；同名排练号还可重复出现。"
+      ],
+      "uncertainty": "标记所属的书写时间与谱面展示坐标可能不同；按 MusicXML 音乐时间处理，未展开反复。",
+      "validation": "对含中途排练号、延音接续、多声部及重复记号的双声部总谱手算小节与四分音符偏移，并对公开 MusicXML 样本核对。",
+      "needs": "乐团依排练字母和小节号定位排练。",
+      "value": "形成纸面排练可查的声部进场信息。",
+      "refs": [
+        "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/rehearsal/",
+        "https://handbook.musescore.org/text/rehearsal-marks",
+        "https://www.w3.org/2021/06/musicxml40/tutorial/compressed-mxl-files/",
+        "https://musescore.org/en/node/57296"
+      ],
+      "demand": "MuseScore 的排练记号手册说明乐团用这类记号直接定位总谱与分谱中的特定位置，社区提问具体描述需要在乐谱内使用小节号作为排练标记。https://handbook.musescore.org/text/rehearsal-marks https://musescore.org/en/node/57296",
+      "slot": "P05",
+      "project_id": "20261201-6f39c2-P05",
+      "project_path": "score-cues--6f39c2--p05"
+    },
+    {
+      "slug": "forkleg",
+      "name": "ForkLeg 定向赛分段复盘",
+      "category": "体育赛事计时",
+      "purpose": "定向俱乐部教练和计时员比较个人赛中可比线路的打卡区间，找出明显慢于同组的赛段。",
+      "action": "读取 IOF 结果，按组别和路线分支输出各赛段用时、名次、与中位数之差及不可比原因。",
+      "mechanism": "将累计秒数差分，以有序控制点序列划分叉线，用打卡状态中断差分链；只在同一路线及位置聚合，再计算秩与中位数。",
+      "io": "IOF 3.0 ResultList XML → 赛段复盘 CSV 或 JSON，含控制点对和分母。",
+      "difference": "针对路线重复打卡、分叉与漏打卡造成的错误横向比较。",
+      "difficulties": [
+        "相同打卡编号在一条路线内可以多次出现，不能只凭编号合并。",
+        "缺卡、额外打卡、未完成成绩需要保留状态，避免跨过缺口虚构赛段。"
+      ],
+      "uncertainty": "部分计时系统导出额外打卡的表达不统一，首版限定个人赛及 3.0 标准。",
+      "validation": "用两条叉线、连续重复编号、漏卡和并列选手手算名次、中位数和空值。",
+      "needs": "俱乐部在赛后公布计时软件导出的 IOF XML，教练用分段成绩复盘。",
+      "value": "保留成绩出处与样本数，允许俱乐部在发布前离线生成便于复核的训练表。",
+      "refs": [
+        "https://orienteering.sport/iof/it/data-standard-3-0/",
+        "https://github.com/international-orienteering-federation/datastandard-v3/blob/master/IOF.xsd",
+        "https://slow.org.uk/club/posting-guidelines/posting-event-results/",
+        "https://obasen.orientering.se/winsplits/help.aspx?lang=en"
+      ],
+      "demand": "South London Orienteers 描述计时软件导出 IOF XML 并上传 WinSplits 的实际步骤。WinSplits 明确列出分段比较及导入能力。https://slow.org.uk/club/posting-guidelines/posting-event-results/",
+      "slot": "P06",
+      "project_id": "20261201-6f39c2-P06",
+      "project_path": "forkleg--6f39c2--p06"
+    },
+    {
+      "slug": "ancestor-slots",
+      "name": "Ancestor Slots 家谱重复祖先审阅",
+      "category": "家谱档案整理",
+      "purpose": "帮助整理者在系谱中定位同一祖先经多条代际路径出现的位置。",
+      "action": "选择 GEDCOM 起始人物和代数，生成每代已知位置、唯一人物、重复祖先及两条可复查的亲属链。",
+      "mechanism": "解析人物与家庭交叉引用，按代传播路径计数，检测环并保留两条证据路径。",
+      "io": "UTF-8 GEDCOM 7 家谱 + 起始 ID、深度 → 代际表与重复人物路径清单。",
+      "difference": "以起始人物为根，分代输出已知槽位、唯一祖先、重叠路径及多条定位链；同期项目分别求最短亲缘路径、校验外键及检查出生日期。",
+      "difficulties": [
+        "同一祖先重复出现与显式祖先环的区别。",
+        "多组父母、未知关系与采养关系不能静默合并。"
+      ],
+      "uncertainty": "无亲属关系类别的记录需公开约定，避免把推断写成事实。",
+      "validation": "手造菱形家系、不同代重复和引用环，核对路径与计数。",
+      "needs": "家谱整理人员需要定位重复祖先的两条实际路径。",
+      "value": "从去重总数追踪到具体家庭记录，全程离线。",
+      "refs": [
+        "https://gramps.discourse.group/t/pedigree-collapse/782",
+        "https://www.gramps-project.org/wiki/index.php/Addon%3AAncestor_Fill_Report",
+        "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html"
+      ],
+      "demand": "Gramps 使用者明确表示需要定位重复祖先，单有统计不足以进行个案复查。https://gramps.discourse.group/t/pedigree-collapse/782",
+      "slot": "P07",
+      "project_id": "20261201-6f39c2-P07",
+      "project_path": "ancestor-slots--6f39c2--p07"
+    },
+    {
+      "slug": "epw-gaps",
+      "name": "EPW Gaps 建筑气象缺测定位",
+      "category": "建筑能耗模拟输入",
+      "purpose": "建筑性能建模人员在模拟前查找天气文件中连续缺失的辐射、风速、气温等关键字段及其季节分布。",
+      "action": "按选定变量和月份列出覆盖率、连续缺失区间、重复或缺少的时间槽，定位应回到源数据检查的位置。",
+      "mechanism": "解析 EPW 八行标头和逐时记录，将字段专用哨兵值与时间轴空槽分别编码，按运行序列识别缺测区间，按月汇总。",
+      "io": "逐时单期 EPW → 含字段、开始结束时间和源行号的缺测报告及月覆盖表。",
+      "difference": "明确分开指定变量缺测及整条记录缺失，定位可执行的数据修复范围。",
+      "difficulties": [
+        "EPW 的小时为 1–24，典型年月份可来自不同年份，按自然年拼接会伪造缺口。",
+        "辐射、风速、温度等的缺失哨兵不同，真实的零值必须计为有效。"
+      ],
+      "uncertainty": "多数据段和亚小时文件需单独建模，初版给出明确格式诊断。",
+      "validation": "手造跨月、24→1、来源年份变化、零辐射、重复小时和哨兵值文件核对缺口。",
+      "needs": "EnergyPlus 用户在运行能耗模型前检查天气数据，并定位转换器提示的缺失记录。",
+      "value": "可按原文件行号交回供应方修复，月覆盖率可跨站点比较。",
+      "refs": [
+        "https://energyplus.readthedocs.io/en/v26.2.0/auxiliary-programs/auxiliary-programs.html",
+        "https://bigladdersoftware.com/epx/docs/9-4/auxiliary-programs/energyplus-weather-file-epw-data-dictionary.html",
+        "https://docs.ladybug.tools/ladybug-primer/components/0_import/import_epw"
+      ],
+      "demand": "EnergyPlus 的 Weather Converter 文档给出真实处理流程和发现缺失天气数据时的 audit 输出样例；Ladybug 的导入组件逐变量说明缺失处理。https://energyplus.readthedocs.io/en/v26.2.0/auxiliary-programs/auxiliary-programs.html",
+      "slot": "P08",
+      "project_id": "20261201-6f39c2-P08",
+      "project_path": "epw-gaps--6f39c2--p08"
+    },
+    {
+      "slug": "orchard-commons",
+      "name": "四畦果园",
+      "category": "图形逻辑游戏",
+      "purpose": "为爱解纸笔谜题的人设计一张能即时重画的果园地籍图。",
+      "action": "选择水井，将相邻田块划入井区，让每区等面积并恰好包含一棵授粉树。",
+      "mechanism": "以水井为锚的连通多格区域精确覆盖；局部计数反馈，撤销，全盘核验。",
+      "io": "手工关卡、地块归属操作→界线、归属、通关及步数",
+      "difference": "graft-table 掷骰接枝；edge-quilt 旋转既有砖形。本作允许玩家创造任意边邻连通区域。",
+      "difficulties": [
+        "防止对角误连或旧区被挖断。",
+        "挑出有唯一解且能按线索推理的不同难度关卡。"
+      ],
+      "uncertainty": "地图能否在手机上同时看清井、授粉树和区域边界。",
+      "validation": "枚举每口井的合法区并精确覆盖证唯一；以浏览器完成关卡，复验错解、回退与窄屏。",
+      "needs": "纸笔逻辑谜爱好者。",
+      "value": "同一棵树的位置可能决定两个区域的形状。",
+      "refs": [
+        "https://legacy.districtr.org/guide",
+        "https://pweilstudio.com/project/redistricting-game/",
+        "https://en.boardgamearena.com/gamepanel?game=mapmaker"
+      ],
+      "demand": "游戏假设：从重画边界得到因果清楚的反馈。",
+      "slot": "P09",
+      "project_id": "20261201-6f39c2-P09",
+      "project_path": "orchard-commons--6f39c2--p09"
+    },
+    {
+      "slug": "cane-bestiary",
+      "name": "千花玻璃兽谱",
+      "category": "生成艺术版画",
+      "purpose": "用玻璃棒截面的工艺语法创作一套同源微型生物图谱。",
+      "action": "编辑芯棒、包层与组束；缩拉后重新排列，切出一整版带谱系的兽纹圆片。",
+      "mechanism": "有向无环配方树；截面坐标递归逆变换，按外包颜色与有序子棒的形状填充。",
+      "io": "配方 JSON、组合布局→三款原创图版 PNG/SVG 及逐代剖面图",
+      "difference": "tessera-ledger 配库存马赛克，overprint-studio 分色错位。本作通过嵌套截面复制、缩放及有向旋转生成细节。",
+      "difficulties": [
+        "深层缩小后图形可辨且避免几何越界。",
+        "组合树上色顺序与中心取样必须一致。"
+      ],
+      "uncertainty": "缩拉后的眼与角是否仍可辨识；以三枚不同轮廓核实。",
+      "validation": "手算两层芯棒色块、检查边界与周期；改一层配方重渲染整版，审阅实际图像。",
+      "needs": "生成艺术读者、玻璃工艺爱好者。",
+      "value": "看见复合截面如何将一只动物的眼睛变成另一只动物的斑纹。",
+      "refs": [
+        "https://www.metmuseum.org/essays/mosaic-glass-from-islamic-lands",
+        "https://glasscollection.cmog.org/objects/64184/millefiori-cane",
+        "https://www.metmuseum.org/art/collection/search/186160"
+      ],
+      "demand": "艺术作品；展品和工艺文献支持文化参照，几何演绎不模拟热玻璃。",
+      "slot": "P10",
+      "project_id": "20261201-6f39c2-P10",
+      "project_path": "cane-bestiary--6f39c2--p10"
+    },
+    {
+      "slug": "dead-air-duet",
+      "name": "沉默电台双人案",
+      "category": "纸本合作推理",
+      "purpose": "两位玩家各持一份残缺的档案，共同找回五段留声筒的播放次序。",
+      "action": "依据各自的约束卡，轮流选择有限种电报提问，对照对方可证明的答复填写播出单。",
+      "mechanism": "枚举排列并按角色证词筛选信息集；根据可证真/假/未知生成电报答复，两个信息集的交集锁定次序。",
+      "io": "双角色线索、提问→双份可分发角色纸、行动记录、结算页及可复验唯一次序",
+      "difference": "forkbook 处理分支出口，#28 双向阅读。本作的行动是向另一位知情不全的真人索取判别信息。",
+      "difficulties": [
+        "任一角色单独均有多解，联合唯一。",
+        "限次对话中存在可达解，答未知时仍有后续行动。"
+      ],
+      "uncertainty": "两个人能否理解只能回答自己能证明的关系；提供完整演练局。",
+      "validation": "穷举 5!，独立计算每角色候选数和推荐通信记录；核验角色页不泄露另一组线索。",
+      "needs": "愿意隔桌玩合作游戏的二人。",
+      "value": "信息不对称驱动真实对话，材料可分开打印。",
+      "refs": [
+        "https://keeptalkinggame.com/presskit/sheet.php?p=keep_talking_and_nobody_explodes",
+        "https://www.asmodeenordics.com/product/hanabi/",
+        "https://store.steampowered.com/app/582500/We_Were_Here/"
+      ],
+      "demand": "娱乐作品；上述三款合作游戏提供互补信息与限次提示的对照。",
+      "slot": "P11",
+      "project_id": "20261201-6f39c2-P11",
+      "project_path": "dead-air-duet--6f39c2--p11"
+    },
+    {
+      "slug": "spine-poem",
+      "name": "字脊诗摺",
+      "category": "约束文学创作",
+      "purpose": "让诗歌作者从自己的文本中选出贯穿诗行中央的一个名字，并查明每个片段的原句。",
+      "action": "输入一段英文和一个名字；选择 50% 或 100% 规则，对照两张字脊诗及出处。",
+      "mechanism": "按原词序选择脊字，用动态规划保留可续接路径，重组翼词；逐对脊字复核禁用字母。",
+      "io": "来源文本、字脊、规则→可阅读的等宽诗版/打印作品、词位溯源及首个不可成行字母",
+      "difference": "回文轨道双向走词环，type-tide 渲染动态文字。本作从给定来源抽取单向骨架，字母间排斥约束决定成诗。",
+      "difficulties": [
+        "100%禁止出现任一相邻脊字且需检查词内后缀和前缀。",
+        "来源中同一词出现多次需要保留真实原位。"
+      ],
+      "uncertainty": "简单取首次匹配会不会漏掉可用诗行序列；用穷举小例验证。",
+      "validation": "自写来源示例，验证原词序、规则、重复字母、失败解释和反例；渲染整张印样。",
+      "needs": "教写作工作坊的人和约束诗作者。",
+      "value": "同一来源从两个名字生成不同可朗读作品，每行能回到其原文。",
+      "refs": [
+        "https://mesostics.sas.upenn.edu/about.html",
+        "https://writing.upenn.edu/epc/authors/perloff/cage.html",
+        "https://johncage.org/cage-autobiographical-statement"
+      ],
+      "demand": "宾大实际维护的 mesostic 生成器列出翼词、50% 与 100% 功能和应用；本作增加可核查的词位和失败诊断。",
+      "slot": "P12",
+      "project_id": "20261201-6f39c2-P12",
+      "project_path": "spine-poem--6f39c2--p12"
+    },
+    {
+      "slug": "patch-kiln",
+      "name": "PatchKiln 缺损照片的图像块字典",
+      "category": "离线无监督学习与图像恢复",
+      "purpose": "从独立照片学习局部纹理，把有缺损掩膜的灰度照片补回并评估局限。",
+      "action": "训练纹理字典、输入照片和掩膜、比较修补图及基线。",
+      "mechanism": "无监督训练小图像块原子，按每块可见像素投影并用正交匹配追踪求稀疏系数，重叠融合到未知区域，已知像素原样输出。",
+      "io": "干净训练照片、待修复图与缺损掩膜 → 字典与重构图、仅缺损区域的误差评估。",
+      "difference": "历史 #76 预测数字类别和拒答；此处无标签学习连续纹理，利用缺损掩膜预测连续灰度。历史行预测编码测码长，此处生成缺损像素。",
+      "difficulties": [
+        "每个局部掩膜改变可见字典列的范数，选择原子时必须校正，整块缺失时需可记录的回退。",
+        "训练与评估图像完全分开；原有像素多时全图误差会虚高，因此单独报告缺损区域误差。"
+      ],
+      "uncertainty": "纹理字典对未见主题及大孔不一定胜过空间插值；两种掩膜分别比较。",
+      "validation": "独立真实照片上固定种子随机缺点与缺块，同最近邻/迭代插值比较，报告缺损处 PSNR、已知像素恒等及回退计数；全已知、全缺失与输入非法分别检查。",
+      "needs": "scikit-learn 提供词典学习修复图像的教程及可离线获取的真实样本图，持续可复现小规模恢复实验。",
+      "value": "在本地直接看到训练出的可复用纹理及在何种缺损形态上值得采用。",
+      "refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/18229804/",
+        "https://www.ipol.im/pub/art/2021/286/",
+        "https://scikit-learn.org/stable/auto_examples/decomposition/plot_image_denoising.html",
+        "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_sample_images.html"
+      ],
+      "slot": "P13",
+      "project_id": "20261201-6f39c2-P13",
+      "project_path": "patch-kiln--6f39c2--p13"
+    },
+    {
+      "slug": "palette-pact",
+      "name": "Palette Pact 配色约束求解器",
+      "category": "颜色计算与约束优化",
+      "purpose": "在整套主题中同时修复多条相邻颜色的对比度。",
+      "action": "指定颜色和使用关系，锁定品牌色，求满足约束的最小改动方案。",
+      "mechanism": "以相对亮度验证每条边，在量化候选色集上分支定界，并报告导致不可行的边组。",
+      "io": "主题色、边的对比阈值、锁定色 → 可行配色、逐边证据或冲突子集。",
+      "difference": "历史 #135 量测现有对比，#272 色彩聚类、#500 调色板几何均缺少约束求解。本题同时限制文本与非文本多条边，并求离散调色板上最小改动，保留可以独立复算的不可行证据。",
+      "difficulties": [
+        "一个颜色可能同时担任前景与背景。",
+        "锁色与调色板边界可能产生全局不可行。"
+      ],
+      "uncertainty": "有限调色板中的最优解不一定是连续色域的最优解。",
+      "validation": "小调色板全枚举验证最优与无解，逐边重新计算相对亮度。",
+      "needs": "W3C 分别为文本和非文本组件规定了对比度场景。",
+      "value": "可给多处复用同色的主题生成有可验证约束的修改。",
+      "refs": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "https://www.w3.org/TR/css-color-4/"
+      ],
+      "slot": "P14",
+      "project_id": "20261201-6f39c2-P14",
+      "project_path": "palette-pact--6f39c2--p14"
+    },
+    {
+      "slug": "loopledger",
+      "name": "LoopLedger 针织线圈生命周期追踪器",
+      "category": "纺织机器指令解释",
+      "purpose": "在小样上逐行定位翻针、漏针和意外掉圈。",
+      "action": "输入针织指令，检查某针的现存线圈与形成路径。",
+      "mechanism": "解释 knit、tuck、xfer、drop、rack 子集，在前后针床维护线圈栈，记录穿套祖先和转移位置。",
+      "io": "Knitout 子集 .k → 线圈图、逐针回放、出错源码行及针床状态。",
+      "difference": "织机综框追踪经纬交叉；该工具关注针织成圈、含圈转移和掉圈后拓扑关系。",
+      "difficulties": [
+        "翻针在有机架偏移时才可能对齐，正负方向相反。",
+        "集圈之后一次成圈会同时穿过多个旧线圈，不能简化为每针一个布尔值。"
+      ],
+      "uncertainty": "线圈存在性可以验证，张力和最终三维形态不在模型中。",
+      "validation": "依据规范手推小样，核查集圈、转移、成圈、掉圈和非法翻针；线圈计数与图拓扑独立检查。",
+      "needs": "Knitout 面向机器和仿真器；CMU 维护的二维可视化器展示了编程者查看指令结果的需求。",
+      "value": "小样无需机器即可定位错误行并检查线圈祖先。",
+      "refs": [
+        "https://textiles-lab.github.io/knitout/knitout.html",
+        "https://github.com/textiles-lab/knitout-live-visualizer",
+        "https://github.com/textiles-lab/knitout-visualizer"
+      ],
+      "slot": "P15",
+      "project_id": "20261201-6f39c2-P15",
+      "project_path": "loopledger--6f39c2--p15"
+    },
+    {
+      "slug": "roomrotor",
+      "name": "RoomRotor 稳定搭档配对与反证",
+      "category": "组合算法与匹配",
+      "purpose": "在同一组人各自给出偏好排序后，找出没有私下换搭档动机的配对，或解释无解过程。",
+      "action": "录入偶数人各自的完整严格偏好表，执行求解，检查候选配对里的阻塞对或回放消除过程。",
+      "mechanism": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
+      "io": "匿名成员编号与完整排序 → 配对或无解消除轨迹；给定配对 → 所有阻塞对。",
+      "difference": "单侧偏好市场中稳定解可能不存在；整数分配或总满意度最大化无法替代对阻塞对的逐项判定。。同期 roster-rank (#276) 处理志愿与职位容量，RoomRotor 双方都是同一集合的成员，检验阻塞对而非覆盖与福利。",
+      "difficulties": [
+        "旋转的下标错一位可能误删真正的稳定解。",
+        "无解必须能通过可核查删边轨迹或小例全枚举独立确认。"
+      ],
+      "uncertainty": "只处理偶数、完全严格偏好；排序并不反映所有真实搭档需要。",
+      "validation": "用全部 1296 种四人排序组合与配对穷举比对，有解、无解和必须消除旋转的较大用例再独立验证。",
+      "needs": "格拉斯哥原作者发布了读取偏好表的求解程序；Python matching 也单独提供稳定室友求解接口。",
+      "value": "看清为什么表面合理的搭档安排仍有两人想私下换组。",
+      "refs": [
+        "https://www.sciencedirect.com/science/article/abs/pii/0196677485900331",
+        "https://www.dcs.gla.ac.uk/research/algorithms/stable/software/Roommates_Ada/READ_ME_Roommates.htm",
+        "https://daffidwilde.github.io/matching/docs/reference/stable_roommates.html"
+      ],
+      "slot": "P16",
+      "project_id": "20261201-6f39c2-P16",
+      "project_path": "roomrotor--6f39c2--p16"
+    }
+  ],
+  "alternates": [
+    {
+      "slug": "nightwindow-cadence",
+      "name": "夜间复访与日频混叠",
+      "category": "天文观测采样研究",
+      "purpose": "在相同观测次数与可见时间窗下减少周期恢复中的一日别名错误。",
+      "action": "为每夜一次的人造观测生成时刻表，注入多组盲测频率，恢复并对照真频。",
+      "mechanism": "逐夜从许可时刻选择使一日与二日频率偏移的谱窗最大旁瓣最低的候选时刻，再用浮动均值正弦最小二乘恢复频率。",
+      "io": "夜历、每夜可见时段、噪声和信号种子 → 观测日程、谱窗、混淆矩阵与真频命中率。",
+      "difference": "预算匹配的均匀随机时刻与固定时刻共同对照，检验优化谱窗能否改善下游识别。",
+      "difficulties": [
+        "每日观测会产生真峰的相邻重复峰",
+        "需要保证盲测频率、噪声与选时规则独立，并处理并列频峰"
+      ],
+      "uncertainty": "候选窗口偏窄时，旁瓣降低是否足以改变周期判决。",
+      "validation": "至少 96 组配对注入，固定预算和时间窗；预设相对随机时刻的绝对命中率上升 10 个百分点，分别报告每日混叠及其它误差；窄窗为压力组。",
+      "needs": "Python、合成观测日历与固定随机种子；小矩阵可直接求解。",
+      "value": "使观测人员能估计调节曝光时刻能挽回多少错误周期。",
+      "refs": [
+        {
+          "title": "Astropy Lomb–Scargle",
+          "url": "https://docs.astropy.org/en/stable/timeseries/lombscargle.html",
+          "note": "说明窗口导致的一日混叠及频率网格。"
+        },
+        {
+          "title": "VanderPlas, Understanding the Lomb–Scargle Periodogram",
+          "url": "https://arxiv.org/abs/1703.09824",
+          "note": "讨论不规则采样、别名和周期图解释。"
+        },
+        {
+          "title": "SciPy lombscargle",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.lombscargle.html",
+          "note": "给出浮动均值正弦最小二乘及角频率约定。"
+        }
+      ],
+      "status": "rejected",
+      "rejection": "与历史 #33 pulse-sieve 的浮动均值周期图及日别名识别重合。"
+    },
+    {
+      "slug": "rice-block-seams",
+      "name": "音频残差的分块代价",
+      "category": "信息编码研究",
+      "purpose": "测量信号体制突变时可变块长所节省的真实码长是否抵得过索引开销。",
+      "action": "将合成整数 PCM 变换成可解码的预测残差帧，再比较固定与动态分块。",
+      "mechanism": "按候选切点计算固定阶预测后 Rice 码精确位数，动态规划累加头部成本选块。",
+      "io": "整数 PCM、头部成本和候选边界 → 码长、切点、开销与逐样本回解。",
+      "difference": "显式计算头部与模型重置成本，比较平稳和混合波形。",
+      "difficulties": [
+        "预测器冷启动必须计入成本",
+        "变长边界选择必须保持无损解码"
+      ],
+      "uncertainty": "平稳段可能因额外头部完全抵消收益。",
+      "validation": "分段波形节省至少 5%，平稳负对照无虚假收益，所有波形逐样本回解。",
+      "needs": "Python、标准库 wave、确定性整数 PCM。",
+      "value": "在设计轻量无损记录格式时定量选择分块策略。",
+      "refs": [
+        {
+          "title": "IETF RFC 9639",
+          "url": "https://www.rfc-editor.org/rfc/rfc9639.html",
+          "note": "预测及残差分区原理。"
+        },
+        {
+          "title": "Xiph FLAC",
+          "url": "https://xiph.org/flac/format.html",
+          "note": "无损编码格式背景。"
+        },
+        {
+          "title": "Python wave",
+          "url": "https://docs.python.org/3/library/wave.html",
+          "note": "整数 PCM 的读写接口。"
+        }
+      ]
+    },
+    {
+      "slug": "hoopfit",
+      "name": "HoopFit 绣框试排单",
+      "category": "纺织打样与刺绣",
+      "purpose": "刺绣操作员开机前用 DST 已编码针路检查矩形可绣区域及换色分段。",
+      "action": "给出绣框的可绣宽高、周边余量和是否容许旋转 90 度，报告可放置方向及逐段针数、跳针距离。",
+      "mechanism": "读取 DST 三字节相对动作的带符号位权，累积为 0.1 毫米坐标；区分落针、跳步和停色，计算行程包围盒、旋转包围盒及可用余量。",
+      "io": "DST 二进制 + 绣框可绣尺寸（毫米）→ 方向与边缘余量、分色工单 CSV/JSON。",
+      "difference": "直接依据机器文件中的针路及移位裁定矩形适配，标注方向与剩余尺寸。",
+      "difficulties": [
+        "几何范围须纳入无针移动与原始起点，缝线距离必须排除跳针。",
+        "命令维护颜色段和终止符，识别截断流及不支持的亮片指令。"
+      ],
+      "uncertainty": "自动剪线编码因设备而异，保留跳针数量和距离，实际剪线另行打样。",
+      "validation": "构造已知 0.1 毫米位移、混合正负路径、旋转后刚好容纳、跳针越界及截断帧的二进制样本。",
+      "needs": "刺绣店预检设计尺寸、运行路径和颜色顺序，确定绣框后做布样。",
+      "value": "能在制作现场用离线机器文件计算余量，避免只信设计头部给出的尺寸。",
+      "refs": [
+        "https://inkstitch.org/docs/workflow/",
+        "https://github.com/EmbroidePy/pyembroidery",
+        "https://www.pandapatches.com/tools/dst-viewer"
+      ],
+      "demand": "Ink/Stitch 操作手册明确在上机前用打印预览规划尺寸与位置。Panda Patches 展示接单时核对源文件的尺寸、针数及换色数。https://inkstitch.org/docs/workflow/ https://www.pandapatches.com/tools/dst-viewer"
+    },
+    {
+      "slug": "pagewake",
+      "name": "Pagewake 断写事务日志",
+      "category": "存储系统与恢复实验",
+      "purpose": "在单文件键值事务中观察任意掉电位置究竟会留下哪些已提交修改。",
+      "action": "写入批次、重启恢复、切断日志，查看键值状态与恢复偏移。",
+      "mechanism": "长度与校验保护事务帧，提交边界建立原子可见性，快照和日志世代用原子替换交接。",
+      "io": "批量 PUT/DELETE、日志或故障偏移 → 恢复键值视图与最后完整提交位置。",
+      "difference": "#45 逆向虚拟机恢复执行轨迹，#30 双时间记录历史事实。这里判定磁盘只落下一部分字节时一个批次是否可见。",
+      "difficulties": [
+        "区分撕裂尾帧和中段损坏，不能把有效尾部静默吃掉。",
+        "检查点切换的每个中断点都必须保留同一组已确认事务。"
+      ],
+      "uncertainty": "文件系统对断电与目录同步的承诺不同，仿真验证限定故障模型。",
+      "validation": "枚举每个字节前缀，对照完整提交的内存模型；注入中段校验损坏及各检查点阶段中断，验证恢复幂等。",
+      "needs": "SQLite 文档给出 WAL、检查点与掉电的约束；LevelDB 格式实践提供紧凑实现的比较对象。",
+      "value": "把原子性从术语变成可逐偏移检查的具体结果。",
+      "refs": [
+        "https://www.sqlite.org/wal.html",
+        "https://www.sqlite.org/atomiccommit.html",
+        "https://github.com/google/leveldb/blob/main/doc/impl.md"
+      ]
+    },
+    {
+      "slug": "flex-route",
+      "name": "折面游历",
+      "category": "纸模型",
+      "purpose": "探索折纸翻面路径。",
+      "action": "按指令夹折、翻转，抵达隐藏图像。",
+      "mechanism": "各叠片有向树的夹折状态变换。",
+      "io": "面片编号→路径和纸模",
+      "difference": "foldroom 仅拼版小册。",
+      "difficulties": [
+        "叶片方向。",
+        "隐藏面漏枚举。"
+      ],
+      "uncertainty": "不同纸张的可折性。",
+      "validation": "检查逆操作和状态计数。",
+      "needs": "纸玩具爱好者。",
+      "value": "从看似相同的面找到不同入口。",
+      "refs": [
+        "https://loki3.com/flex/explore/",
+        "https://github.com/loki3/flexagonator/blob/master/docs/flex-notation.md"
+      ],
+      "demand": "备用纸艺体验。"
+    },
+    {
+      "slug": "night-market-gavel",
+      "name": "夜市暗价簿",
+      "category": "桌面竞买游戏",
+      "purpose": "在有限暗标机会下组齐三种茶。",
+      "action": "每人秘密写一项交叉估价，同时翻牌。",
+      "mechanism": "组合估值与第二价清算。",
+      "io": "估价卡和暗标→成交、交货、盈亏。",
+      "difference": "与公开倒计时出价区分。",
+      "difficulties": [
+        "平标。",
+        "隐藏信息公平。"
+      ],
+      "uncertainty": "需与多方竞价作品比较。",
+      "validation": "列举平局及边际成交个案。",
+      "needs": "纸牌玩家。",
+      "value": "适合对谈和复盘。",
+      "refs": [],
+      "demand": "备用，现有拍卖题材提高重复风险。"
+    },
+    {
+      "slug": "capillary-rise",
+      "name": "油墨毛细柱的减速段",
+      "category": "工程科研",
+      "purpose": "在可重复仿真中读墨柱上升高度，并判断早期平方根律何时失效。",
+      "action": "设置毛细半径、黏度和液柱重力，比较轨迹。",
+      "mechanism": "将含重力的 Washburn 常微分方程与隐式积分真值比较，扫描无量纲高度。",
+      "io": "半径和液体参数 → 高度误差、越界时间",
+      "difference": "与热传导和控制器研究分开，状态为液柱高度。",
+      "difficulties": [
+        "初始奇点的数值处理",
+        "接近平衡高度时参考解的消去误差"
+      ],
+      "uncertainty": "忽略惯性后最早阶段的适用性。",
+      "validation": "用远离零时刻的隐式真值、量纲缩放和终端高度验证。",
+      "needs": "标准库，合成参数，明确物性范围。",
+      "value": "探索流动模型何时可用于工艺估时。"
+    },
+    {
+      "slug": "pluck-shadow",
+      "name": "弦上缺失的泛音",
+      "category": "工程与声音",
+      "purpose": "在给定拨弦录音模型里区分哪些拨弦位置声学上不可辨。",
+      "action": "选择琴弦长度、拾音点和可观测谐波，查看可相混位置。",
+      "mechanism": "三角初始位形的傅里叶系数乘拾音位置响应，以离散谱所含零点构造歧义证书。",
+      "io": "位置、频带 → 候选区间与无法区分的点对",
+      "difference": "已有音高跟踪器测基频；这里在已知基频时反演激励点。",
+      "difficulties": [
+        "关于弦中点的镜像不可辨",
+        "拾音节点与拨弦节点叠加"
+      ],
+      "uncertainty": "小量噪声是否破坏由零点形成的定位能力。",
+      "validation": "独立时域波形投影与闭式谱比较，保留反例。",
+      "needs": "线性理想弦与离线数值计算。",
+      "value": "研究有限频带中的物理可辨识性。"
+    },
+    {
+      "slug": "mobile-plumb",
+      "name": "悬枝印谱",
+      "category": "可打印创作",
+      "purpose": "制作可从单页剪出的悬挂小雕塑，预览有孔形状逐层平衡的结果。",
+      "action": "以作者提供的不对称纸片创作，修改镂空与金属夹位置并导出切割纸样。",
+      "mechanism": "用带符号轮廓矩计算片重与质心，沿树回传子枝重量和力矩，以真实单位安放吊点。",
+      "io": "轮廓、扣件、线长 → 平衡树、剪切图和复核表",
+      "difference": "重点是悬挂树层间载荷与镂空创作，区别于既有单体平衡游戏。",
+      "difficulties": [
+        "镂空质心与近零面积",
+        "多级装配次序和部件编号映射"
+      ],
+      "uncertainty": "纸张密度与连接件误差的现实幅度。",
+      "validation": "已知矩形和带孔形状校核力矩，打印成品核对尺度，仿真与实物分列。",
+      "needs": "SVG、纸片材料参数；实物制作可不作完成声明。",
+      "value": "创造一份可重制的动态雕塑作品。"
+    },
+    {
+      "slug": "silent-proof",
+      "name": "无声换幕",
+      "category": "双人纸本游戏",
+      "purpose": "两位舞监分别掌握道具和场景中的一半信息，在固定四次提示内完成换幕。",
+      "action": "各自选择隐藏排练牌和公开提示，核对两份终场顺序。",
+      "mechanism": "一人握有排他约束，另一人掌握偏序，通过有限的双向手势词表共同排出合法动作。",
+      "io": "两叠卡和手势历史 → 成功舞台或可解释失败",
+      "difference": "与真实演出人员分配分开，重点是双人受限通信。",
+      "difficulties": [
+        "保证各种开局可解",
+        "避免一人推断两边而使队友失去作用"
+      ],
+      "uncertainty": "允许的手势词汇是否仍带有充分决策空间。",
+      "validation": "穷举小局面可达协议，试玩不同手牌，打印盲测。",
+      "needs": "原创故事、纸卡、明确结束条件。",
+      "value": "共同推理与舞台叙事。"
+    }
+  ],
+  "transactions": [
+    {
+      "base": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+      "transaction": "e8c0233b325947fbbfbd47566631faa5",
+      "slots": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "base": "3ea6912ee03b7d38ff26d6c482ebe2d5351f0fc5",
+      "transaction": "e9b8687f6d7744d4ba611ca3932b1910",
+      "slots": [
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ]
+    }
+  ]
+}
