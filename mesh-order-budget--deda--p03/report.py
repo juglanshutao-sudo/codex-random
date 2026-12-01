@@ -5,15 +5,31 @@ from pathlib import Path
 from statistics import median
 
 
+def validate_registration(rows):
+    from mesh import METHODS, cases
+
+    expected = {
+        ("x".join(map(str, shape)), "star" if star else "grid", label, str(seed), method)
+        for shape, star, label, seed in cases("full", (), False, "", 0)
+        for method in METHODS
+    }
+    for row in rows:
+        key = tuple(row[column] for column in ("shape", "graph", "label", "seed", "method"))
+        if key not in expected:
+            raise ValueError(f"unexpected or duplicate registered row {key}")
+        expected.remove(key)
+    if expected:
+        raise ValueError(f"missing registered row {min(expected)}")
+
+
 def render(folder):
     with (folder / "metrics.csv").open() as f:
         rows = list(csv.DictReader(f))
+    validate_registration(rows)
     cells = {}
     for row in rows:
         if row["graph"] == "grid" and row["label"] == "shuffled" and row["shape"] != "512x512":
             cells.setdefault(row["shape"], {}).setdefault(row["seed"], {})[row["method"]] = row
-    if len(cells) != 6 or any(len(v) != 5 for v in cells.values()):
-        raise ValueError("expected a completed full run with six cells and five seeds")
     print("# 六个打乱标号的网格单元\n")
     print("逐种子先算 RCM / 基线，再取中位数。H1 要求所有单元的四列都 ≤ 0.50。\n")
     print("| 网格 | 带宽/原序 | 带宽/度序 | 轮廓/原序 | 轮廓/度序 |")
@@ -44,4 +60,8 @@ def render(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("full_run", type=Path)
-    render(parser.parse_args().full_run)
+    args = parser.parse_args()
+    try:
+        render(args.full_run)
+    except (KeyError, ValueError, OSError) as exc:
+        parser.error(str(exc))
