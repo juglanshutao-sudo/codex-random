@@ -32,6 +32,7 @@ class Group:
     lines: list = field(default_factory=list)
     clip: str = ''
     motion: list = field(default_factory=list)
+    audio_channels: list = field(default_factory=list)
 
 def issue(code, line, message, **details):
     return {'code': code, 'line': line, 'message': message, **details}
@@ -81,6 +82,12 @@ def records(lines):
                 current.clip = name[1]
             continue
         if s.startswith('*'):
+            continue
+        channel = re.fullmatch(r'AUD\s+([1-9][0-9]*)', s, re.I)
+        if channel and current and all(len(f) >= 4 and AUDIO.fullmatch(f[2].upper())
+                                       for _, _, f in current.lines):
+            current.audio_channels.append(dict(event=current.event, line=number, raw=raw,
+                                               channel=channel[1]))
             continue
         if fields[0].upper() == 'M2' and current is not None:
             current.motion.append((number, raw))
@@ -147,18 +154,33 @@ def audit(text, rate_arg, override='auto'):
     mode, error = count_mode(lines,rate,override)
     title = next((s.strip().partition(':')[2].strip() for s in lines if s.strip().upper().startswith('TITLE:')), '')
     report = {'schema':1, 'title':title, 'rate':rate, 'mode':mode, 'cuts':[], 'issues':[],
-              'audio_events':0, 'barriers':0}
+              'audio_events':0, 'audio_annotations':[], 'segments':[], 'barriers':0}
     if error:
         report['issues'].append(error)
         return report
     segment = []
+
+    def close_segment():
+        if not segment:
+            return
+        diagnostics = list(coverage(segment))
+        report['issues'].extend(diagnostics)
+        start = min(c['record_start'] for c in segment)
+        end = max(c['record_end'] for c in segment)
+        gaps = sum(i['frames'] for i in diagnostics if i['code'] == 'GAP')
+        union = end - start - gaps
+        report['segments'].append(dict(first_line=segment[0]['line'], last_line=segment[-1]['line'],
+                                       start=start, end=end, covered=union, gap_frames=gaps,
+                                       extra_layers=sum(c['record_duration'] for c in segment)-union))
+        segment.clear()
+
     for record in records(lines):
         kind, data = interpret(record,base,mode=='df') if isinstance(record,Group) else ('barrier', record)
         if kind == 'audio':
             report['audio_events'] += 1
+            report['audio_annotations'].extend(record.audio_channels)
         elif kind == 'barrier':
-            report['issues'].extend(coverage(segment))
-            segment = []
+            close_segment()
             report['issues'].append(data)
             report['barriers'] += 1
         else:
@@ -168,7 +190,7 @@ def audit(text, rate_arg, override='auto'):
             if cut['source_duration'] != cut['record_duration']:
                 report['issues'].append(issue('DURATION_MISMATCH', cut['line'], '源时长与成片时长不等',
                                               source=cut['source_duration'], record=cut['record_duration']))
-    report['issues'].extend(coverage(segment))
+    close_segment()
     if not report['cuts']:
         report['issues'].append(issue('NO_PICTURE_CUTS',None,'没有可核验的视频硬切'))
     report['issues'].sort(key=lambda item: item['line'] if item['line'] is not None else len(lines)+1)
@@ -202,6 +224,9 @@ def write_report(report, fmt):
         print(f"{report['title'] or '无标题'} | {report['rate']} fps | {report['mode'] or '计数待确认'}")
         print(f"视频硬切 {len(report['cuts'])}，跳过音频事件 {report['audio_events']}，"
               f"中断 {report['barriers']}，待复核 {len(report['issues'])}")
+        for group in report['segments']:
+            print(f"L{group['first_line']}–L{group['last_line']} 连续段：净覆盖 {group['covered']} 帧，"
+                  f"缺口 {group['gap_frames']} 帧，重复图层 {group['extra_layers']} 帧")
         for cut in report['cuts']:
             print(f"L{cut['line']}  #{cut['event']} {cut['reel']}  {cut['record_in']} → {cut['record_out']}  "
                   f"{cut['record_duration']} 帧  {cut['clip']}")

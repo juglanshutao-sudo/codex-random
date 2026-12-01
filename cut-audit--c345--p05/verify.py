@@ -62,8 +62,17 @@ def verify():
         tc=lambda n: f'00:00:{n//24:02}:{n%24:02}'
         def event(num, start, end, track='V'):
             return f'{num:03d} R {track} C {tc(0)} {tc(end-start)} {tc(start)} {tc(end)}\n'
+        audio_gap=(ROOT/'evidence/audio-layback.edl').read_text()
+        actual=trial(audio_gap)
+        assert [(i['code'], i['frames']) for i in actual['issues']]==[('GAP',12)]
+        assert actual['audio_annotations'][0]['line']==5 and actual['segments'][0]['covered']==48
+        clean=event(1,0,8)+event(2,0,8,'AA')+'AUD 3\n'+event(3,8,14)
+        assert trial(clean,0)['segments'][0]['gap_frames']==0
+        for loose in ('AUD 3\n','AUD -3\n'):
+            assert trial(event(1,0,8)+loose+event(2,20,25))['barriers']==1
         case=trial(event(1,0,22)+event(2,4,7)+event(3,11,14)+event(4,22,25))
         assert [(i['code'],i.get('frames')) for i in case['issues']]==[('OVERLAP',3),('OVERLAP',3)]
+        assert case['segments'][0]['extra_layers']==6 and case['segments'][0]['covered']==25
         for middle,code in [('002 AX V C broken\n','MALFORMED_EVENT'),('junk\n','UNKNOWN_LINE'),
                               (event(2,9,14)+'M2 R 12.0 00:00:00:00\n','UNSUPPORTED_EVENT')]:
             case=trial(event(1,0,3)+middle+event(3,23,25))
