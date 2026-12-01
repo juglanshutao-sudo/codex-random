@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-d389ba24-P10",
+  "slot": "P10",
+  "name": "种盘法庭",
+  "owner": "/root/p10",
+  "category": "B",
+  "project_path": "seed-court--d389ba24--p10",
+  "version": "V1",
+  "status": "in_review",
+  "purpose": "播棋对局与分支复盘",
+  "core_mechanism": "连续播种、空坑夺子、即时终局与可解释的变方搜索",
+  "run": "python court.py play --out match.json",
+  "evidence": [
+    "evidence/match.json",
+    "evidence/v1-analysis.txt",
+    "evidence/v0-tests.txt"
+  ]
+}
