@@ -1,0 +1,14 @@
+{
+  "id": "20261201-deda2bae-P02",
+  "slot": "P02",
+  "batch_id": "20261201-deda2bae",
+  "name": "词库重启间距实验",
+  "category": "G",
+  "main_user_action": "打包词库、重开点查并比较不同间距的真实解码成本",
+  "core_mechanism": "线性有序词典的前缀差分、重启点二分与块内顺序还原",
+  "entry": "lexicon.py",
+  "run": "python3 study.py",
+  "demo": "python3 lexicon.py build examples/terms.txt demo.lxr --interval 3 && python3 lexicon.py get demo.lxr 望远镜/目镜",
+  "evidence": ["evidence/study.csv", "evidence/v0.txt", "evidence/demo.jsonl", "evidence/tests.txt"],
+  "status": "V1 ready for independent review"
+}
