@@ -1,5 +1,6 @@
 """A two-page singer's edition. Distances are printer points, degrees are movable."""
 import json
+import math
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor, white
 from music import ROOT, ENTRIES, KEYS, PARTS, staff_step, syllable
@@ -94,7 +95,7 @@ def draw_clef_key(c, base, part, key, first):
     else:
         glyph(c,'g',x,base+.7,.0227)
         if part == 'tenor':
-            label(c,x+7.6,base-13.0,'8','Times-Bold',7.5,anchor='center')
+            label(c,x+7.6,base-19.5,'8','Times-Bold',11,anchor='center')
     count = KEYS[key][1]
     steps = ([8,5,9,6,3,7,4] if count > 0 else [4,7,3,6,2,5,1])
     for i, step in enumerate(steps[:abs(count)]):
@@ -109,6 +110,19 @@ def draw_clef_key(c, base, part, key, first):
             label(c,x,base+dy,'4','Times-Bold',16,anchor='center')
 
 
+def onset_positions(bar, width):
+    """Give short notes breathing room while aligning shared beats on all staves."""
+    onsets = sorted({n.onset for notes in bar.values() for n in notes} | {8})
+    weights = [math.sqrt(b-a) for a, b in zip(onsets, onsets[1:])]
+    unit = (width-12) / sum(weights)
+    x = 11
+    result = {}
+    for onset, weight in zip(onsets, weights):
+        result[onset] = x
+        x += weight*unit
+    return result
+
+
 def system(c, bars, key, section, top):
     start = section*4
     bottom = top - 3*64 - 4*SPACE
@@ -116,6 +130,7 @@ def system(c, bars, key, section, top):
     left = 99 + abs(KEYS[key][1])*7 + (14 if first else 0)
     right = 579
     cell = (right-left)/4
+    columns = [onset_positions(bar, cell) for bar in bars[start:start+4]]
     title_y = top + (40 if section % 2 == 0 else 33)
     label(c,33,title_y,SECTIONS[section],'Times-Bold',16,ACCENT)
     label(c,right,title_y,f'BARS {start+1:02} – {start+4:02}','Helvetica-Bold',8,MUTED,'right')
@@ -144,7 +159,7 @@ def system(c, bars, key, section, top):
                     c.setFillColor(INK)
                     c.rect(at+.5*cell-4.2,base+3*SPACE-3.6,8.4,3.6,stroke=0,fill=1)
                 else:
-                    x = at + 11 + n.onset*(cell-12)/8
+                    x = at + columns[j][n.onset]
                     draw_note(c,x,base,lyric_y,part,key,n)
             c.setStrokeColor(INK)
             c.setLineWidth(.7)

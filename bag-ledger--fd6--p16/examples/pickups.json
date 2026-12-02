@@ -32,6 +32,14 @@
       "op": "except_all", "left": {"op": "scan", "table": "received"},
       "right": {"op": "scan", "table": "requested"}
     },
+    "correct_by_depot": {
+      "op": "project", "columns": ["depot"],
+      "input": {
+        "op": "except_all",
+        "left": {"op": "scan", "table": "requested"},
+        "right": {"op": "scan", "table": "received"}
+      }
+    },
     "premature_projection": {
       "op": "except_all",
       "left": {"op": "project", "columns": ["depot"], "input": {"op": "scan", "table": "requested"}},

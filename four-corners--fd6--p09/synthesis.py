@@ -15,14 +15,15 @@ TIMBRES = {
 }
 
 
-def render(bars, key, bpm, part, start, end, cues):
+def mix_voices(bars, key, bpm, levels, cue_part, start, end, cues, entry_taps):
+    """Return unmastered stereo audio so paired passes can share one gain."""
     tick = RATE * 30 / bpm
     pre = 8 if cues else 0
     frames = round((pre + 8 * (end - start + 1)) * tick)
     mix = np.zeros((frames, 2), dtype=float)
-    wanted = PARTS if part == 'square' else (part,)
-    for voice in wanted:
+    for voice, level in levels.items():
         pan, spectrum, weight = TIMBRES[voice]
+        weight *= level
         stereo = np.array([math.sqrt((1-pan)/2), math.sqrt((1+pan)/2)])
         for index in range(start-1, end):
             for degree, length, onset in bars[index][voice]:
@@ -41,25 +42,58 @@ def render(bars, key, bpm, part, start, end, cues):
     if cues:
         # One preparatory bar. Hear the first sounding pitch for this excerpt.
         next_notes = [n.degree for bar in bars[start-1:end] for n in
-                      bar['tenor' if part == 'square' else part] if n.degree is not None]
+                      bar[cue_part] if n.degree is not None]
         ref = midi(next_notes[0], key) if next_notes else KEYS[key][0]
         t = np.arange(round(1.5*tick))/RATE
         bell = np.sin(2*np.pi*440*2**((ref-69)/12)*t)
         env = np.minimum(1,t/.015)*np.minimum(1,(t[-1]-t)/.03)
         mix[:len(t)] += (.48*bell*env)[:, None]
         clicks = {2, 4, 6}
-        if part != 'square' and start < ENTRIES[part] <= end:
-            entry = pre + (ENTRIES[part]-start)*8
+        if entry_taps and start < ENTRIES[cue_part] <= end:
+            entry = pre + (ENTRIES[cue_part]-start)*8
             clicks.update(range(entry-8, entry, 2))
         for p in clicks:
             a = round(p*tick)
             t = np.arange(round(.052*RATE))/RATE
             tap = .61*np.exp(-t*93)*np.sin(2*np.pi*1160*t)
             mix[a:a+len(t)] += tap[:, None]
-    peak = float(np.max(np.abs(mix)))
+    return mix
+
+
+def to_pcm(mix, peak):
     if peak:
         mix *= .86 / peak
     return np.round(mix*32767).astype('<i2')
+
+
+def render(bars, key, bpm, part, start, end, cues):
+    wanted = PARTS if part == 'square' else (part,)
+    levels = dict.fromkeys(wanted, 1)
+    cue_part = 'tenor' if part == 'square' else part
+    mix = mix_voices(bars, key, bpm, levels, cue_part, start, end, cues, part != 'square')
+    return to_pcm(mix, float(np.max(np.abs(mix))))
+
+
+def write_rehearsal(path, bars, key, bpm, part, start, end, passes, cycles):
+    """Give the singer one focused pass, then a pass with their seat open."""
+    if not any(n.degree is not None for bar in bars[start-1:end] for n in bar[part]):
+        raise ValueError(f'{part} rests throughout bars {start}–{end}; include a sounding bar')
+    modes = ('guided', 'open') if passes == 'exchange' else (passes,)
+    mixes = []
+    for mode in modes:
+        levels = {voice: 0.52 for voice in PARTS if voice != part}
+        if mode == 'guided':
+            levels[part] = 1.15
+        mix = mix_voices(bars, key, bpm, levels, part, start, end, True, mode == 'guided')
+        mixes.append(mix)
+    # Share mastering across the exchange so the answering voices hold their level.
+    peak = max(float(np.max(np.abs(mix))) for mix in mixes)
+    blocks = [to_pcm(mix, peak).tobytes() for mix in mixes]
+    with wave.open(str(path), 'wb') as fp:
+        fp.setparams((2, 2, RATE, 0, 'NONE', 'not compressed'))
+        for _ in range(cycles):
+            for block in blocks:
+                fp.writeframesraw(block)
 
 
 def write_wave(path, pcm):

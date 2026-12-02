@@ -3,8 +3,8 @@
   "batch_id": "20261201-fd6c785e3e",
   "title": "Bag Ledger",
   "category": "G",
-  "core_mechanism": "Typed multiset relational algebra with counted hash joins, colliding projections, duplicate-aware set operations and recursive tuple witnesses",
-  "version": "1.0.0",
+  "core_mechanism": "Typed multiset relational algebra with counted hash joins, colliding projections, duplicate-aware set operations and recursive tuple witnesses and per-tuple query-result comparison",
+  "version": "3.0.0",
   "run": "python3 bagledger.py --help",
   "demo": "python3 bagledger.py examples/transit.json -q zone_load --why '[\"North\"]'",
   "status": "in_review"

@@ -20,6 +20,18 @@ Print both pages at actual size on US Letter, or fit them to A4. Place them side
 3. Count your rests in the second system. Four light taps lead back to your fuging entry. Sing its dotted quarter, eighth, quarter, quarter as a single gesture, then let the line descend.
 4. Try your line against the full square. The ensemble track starts straight at bar 1. These additive electronic tones carry pitch and rhythm. The singers supply the syllables.
 
+### Rehearse the entrances
+
+[Play the alto exchange](demo/alto-exchange.mp3). Follow bars 5–9 at 84 beats per minute. Each pass begins with your D and three taps. In the first pass, count three bars while the other voices enter. Four taps in bar 7 lead into the alto answer at **0:11.43**. Sing with that answer. The count-in returns at **0:17.14**. Count the three bars again and supply the missing alto at **0:28.57**, singing “sol la mi sol · fa mi sol” through bar 9.
+
+To make the exchange for your seat, choose a voice, tonic, bar range and tempo. This command alternates the guided excerpt and the same excerpt with the bass removed. It repeats that pair three times and writes one ordinary stereo WAV.
+
+```sh
+python four_corners.py rehearse bass-exchange.wav --part bass --from-bar 5 --to-bar 9 --tonic F3 --bpm 84 --cycles 3
+```
+
+Each pass opens with the singer's first sounding pitch. The three remaining voices keep the same level between passes. Only the guided pass adds the selected voice and four taps in the bar before its fuging entry. Use `--passes guided` to repeat that pass alone or `--passes open` to practice without the guide. The default exchange spans bars 5–9, including the alto's descending answer on the second page.
+
 ### Make a rehearsal copy
 
 Python 3.10+ with NumPy and ReportLab. All source paths resolve relative to the script. Use any writable output directory.
@@ -44,10 +56,11 @@ python -m pip install PyMuPDF
 python verify.py
 python evidence/probe.py
 python evidence/audition.py /tmp/four-corners-audition.wav
+python evidence/exchange.py
 python demo/build.py
 ```
 
-The last two commands require FFmpeg with MP3 decoding/encoding. The audition command decodes all five full MP3s and saves brief windows around the entrances for a listening comparison. The demo builder recreates the shipped PDF, MIDI and MP3s. [Verification](evidence/verification.txt) · [Decoded audio measurements](evidence/audio.json) · [Iterations, constraints and visual evidence](WORKLOG.md) · [References](DESIGN.md)
+The last three commands require FFmpeg with MP3 decoding/encoding. The audition command decodes the ensemble MP3 and all four full-length part MP3s and saves brief windows around the entrances for a listening comparison. The exchange check measures the two passes in the sixth MP3. The demo builder recreates the shipped PDF, MIDI and all six MP3s. [Verification](evidence/verification.txt) · [Decoded audio measurements](evidence/audio.json) · [Iterations, constraints and visual evidence](WORKLOG.md) · [References](DESIGN.md)
 
 This is an original contemporary piece drawing on four-shape singing. A synthesized stereo guide cannot recreate the sound or social experience of singers facing each other in a hollow square. A singer or ensemble has yet to assess the writing in rehearsal.
 

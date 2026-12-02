@@ -1,5 +1,6 @@
-usage: bagledger.py [-h] [-q QUERY] [--list] [--check] [--json] [--groups]
-                    [--why WHY] [--why-limit WHY_LIMIT]
+usage: bagledger.py [-h] [-q QUERY] [--against EXPECTED]
+                    [--difference-limit N] [--list] [--check] [--json]
+                    [--groups] [--why WHY] [--why-limit WHY_LIMIT]
                     workbook
 
 Explore a typed relational algebra workbook.
@@ -12,6 +13,10 @@ options:
   -h, --help            show this help message and exit
   -q QUERY, --query QUERY
                         query name; optional for a single-query workbook
+  --against EXPECTED    compare result counts with another named query; exit 1
+                        for differences
+  --difference-limit N  maximum differing tuples shown (default 10); totals
+                        cover all differences
   --list                list named queries
   --check               check query schema without evaluating the plan
   --json                emit structured JSON

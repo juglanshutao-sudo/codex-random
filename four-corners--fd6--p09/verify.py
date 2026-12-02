@@ -146,5 +146,47 @@ class EditionTest(unittest.TestCase):
         self.assertEqual(f.read_bytes(),b'old edition')
 
 
+    def test_06_rehearsal_exchange(self):
+        path = self.out/'exchange.wav'
+        self.run_cli('rehearse',path,'--part','tenor','--from-bar','5','--to-bar','6',
+                     '--bpm','120','--cycles','2')
+        with wave.open(str(path)) as wav:
+            x=np.frombuffer(wav.readframes(wav.getnframes()),'<i2').reshape(-1,2)
+        self.assertEqual(len(x),22050*24)
+        guided, opened, again_guided, again_opened = np.split(x,4)
+        np.testing.assert_array_equal(guided,again_guided)
+        np.testing.assert_array_equal(opened,again_opened)
+        np.testing.assert_array_equal(guided[:44100],opened[:44100]) # same pitch and count-in
+        self.assertGreater(abs(guided[44100:88200]).max(),4000)
+        self.assertEqual(abs(opened[44100:88200]).max(),0) # only tenor sings bar 5
+        self.assertGreater(abs(opened[88200:]).max(),4000) # bass remains in bar 6
+        # First bass note in bar 6 is G2. The open seat should have no tenor C4 here.
+        segment=opened[round(4.1*22050):round(4.6*22050)].mean(axis=1)
+        bins=abs(np.fft.rfft(segment*np.hanning(len(segment))))
+        hz=np.fft.rfftfreq(len(segment),1/22050)
+        self.assertAlmostEqual(hz[np.argmax(bins)],98,delta=1)
+        self.assertLess(bins[np.abs(hz-261.6).argmin()],bins.max()*.005)
+
+    def test_07_rehearsal_options_and_bounds(self):
+        path=self.out/'mode.wav'
+        for mode in ['guided','open']:
+            self.run_cli('rehearse',path,'--part','alto','--passes',mode,
+                         '--tonic','Eb3','--bpm','137','--cycles','1')
+            with wave.open(str(path)) as wav:
+                self.assertEqual(wav.getnframes(),round(22050*6*4*60/137))
+        original=path.read_bytes()
+        for opts in [['--from-bar','5','--to-bar','7'],['--cycles','9']]:
+            res=subprocess.run([*CLI,'rehearse',path,'--part','alto',*opts],capture_output=True)
+            self.assertNotEqual(res.returncode,0)
+            self.assertEqual(path.read_bytes(),original)
+
+    def test_08_print_spacing(self):
+        from evidence.spacing import measure
+        data=measure(ROOT/'demo/four-corners.pdf')
+        self.assertGreater(data['tenor_bar_5']['clearance_pt'],8)
+        self.assertGreater(data['tenor_bar_14']['clearance_pt'],8)
+        self.assertEqual(data['octave_size_pt'],11)
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

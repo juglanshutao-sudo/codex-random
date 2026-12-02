@@ -3,6 +3,8 @@ import operator
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from heapq import nsmallest
+from itertools import chain
 
 
 class LedgerError(ValueError):
@@ -289,3 +291,19 @@ def explain(node, target, limit=64):
         return result
 
     return visit(node, target)
+
+
+def bag_difference(actual, expected, limit):
+    """Summarize all multiplicity differences. Retain a sorted prefix for display."""
+    extra = actual.rows - expected.rows
+    missing = expected.rows - actual.rows
+    different_groups = len(extra) + len(missing)
+    rows = nsmallest(limit, chain(extra, missing))
+    differences = [
+        dict(row=row, actual=actual.rows[row], expected=expected.rows[row],
+             delta=actual.rows[row] - expected.rows[row]) for row in rows
+    ]
+    return dict(actual=actual.path, expected=expected.path, schema=actual.schema,
+                equal=different_groups == 0, different_groups=different_groups,
+                extra_copies=sum(extra.values()), missing_copies=sum(missing.values()),
+                differences=differences, omitted_groups=different_groups - len(rows))

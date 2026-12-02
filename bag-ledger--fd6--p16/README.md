@@ -17,6 +17,18 @@ At Oak, two copies of a paid A1 boarding match three identical zone tags, contri
 
 The crate reconciliation example illustrates a different composition error. Alder is missing three produce crates and has one extra dry crate. Subtracting after dropping the crate type hides one missing produce crate. Run `-q premature_projection --why '["Alder"]'` on the same workbook to see the two-copy result. [Typed reconciliation](evidence/outstanding.txt) · [Early projection](evidence/premature-projection.txt)
 
+## Compare two query results
+
+To check a rewrite against a reference on the same data, give the candidate with `-q` and the reference with `--against`. Both queries must produce identical ordered column names and types.
+
+```sh
+python3 bagledger.py examples/pickups.json -q premature_projection --against correct_by_depot
+```
+
+This example exits 1 and identifies the sole differing tuple, `["Alder"]`. The candidate finds two outstanding crates and the reference finds three. Both explanations are printed together. A matching result exits 0. Invalid input exits 2. Equality applies to the supplied workbook. Assessing algebraic equivalence over every possible input would require a different method. [Comparison transcript](evidence/query-comparison.txt)
+
+The comparison reports all extra and missing copies, with signed delta computed as candidate minus reference. It shows the first ten differing tuples in typed lexicographic order. Choose a positive display bound with `--difference-limit N`. Both sides explain the first displayed difference by default. Use `--why '[...]'` to inspect any chosen tuple, including one that agrees. Each side has its own `--why-limit` budget. Use `--groups` for both complete plans, `--json` for a structured diff, or `--check` to validate both schemas without running either query.
+
 ## Write a workbook
 
 ```json
@@ -51,7 +63,7 @@ Every node reports its typed schema, total count of row copies and count of dist
 
 `--why` takes a tuple in output schema order. It can also ask about an absent tuple such as `--why '["West"]'`. A projection enumerates the existing input groups which project to the target. An empty contributor list therefore says only that no existing input group projects there. A binary set operation examines that tuple on both sides. A join splits the complete output tuple, checks the keys and shows both factors. Explanations default to a global budget of 64 visited nodes, adjustable with `--why-limit N`. A truncation marker identifies omitted branches. Exact counts are independent of this display budget.
 
-The evaluator stores groups for each plan node, builds a hash index over the right join input, and never expands a count into physical rows. Every distinct output combination still needs memory. Sorting and enumerating groups for explanations can be expensive. Inputs, plan and results reside in memory. There is a depth limit of 64 edges. There is no query optimizer, SQL parser, concurrent storage or general Boolean expression language.
+The evaluator stores groups for each plan node, builds a hash index over the right join input, and never expands a count into physical rows. Every distinct output combination still needs memory. Sorting and enumerating groups for explanations can be expensive. Input integer tokens are subject to the active interpreter's decimal parsing limit. Computed counts can exceed that limit and export as exact decimal integers in both text and JSON. A consuming JSON library may need arbitrary-precision numeric parsing for extremely large tokens. Inputs, plan and results reside in memory. There is a depth limit of 64 edges. There is no query optimizer, SQL parser, concurrent storage or general Boolean expression language.
 
 ## Reproduce the checks
 
@@ -62,7 +74,7 @@ python3 -B compare.py --seeds 256 > /tmp/bag-comparison.tsv
 diff evidence/differential.tsv /tmp/bag-comparison.tsv
 ```
 
-The comparison executes SQLite SELECTs at each node of composed projection, filter, equijoin, union and distinct expressions. An expanded-list oracle physically consumes one matching row at a time for intersection and difference, also checking their descendants and enclosing union and projection. The corpus varies input sizes, duplicates, conditions, composite keys, projection order and final operator within two fixed plan shapes. Python's unbounded integers, empty schemas and large compressed counts have dedicated engine tests. [Raw seed results](evidence/differential.tsv) · [Tests](test_ledger.py) · [Iteration record](ITERATIONS.md)
+The comparison executes SQLite SELECTs at each node of composed projection, filter, equijoin, union and distinct expressions. An expanded-list oracle physically consumes one matching row at a time for intersection and difference, also checking their descendants and enclosing union and projection. The corpus varies input sizes, duplicates, conditions, composite keys, projection order and final operator within two fixed plan shapes. Python's unbounded integers, empty schemas and large compressed counts have dedicated engine tests. [Raw seed results](evidence/differential.tsv) · [Tests](test_ledger.py) · [Final test run](evidence/final-tests.txt) · [Iteration record](ITERATIONS.md)
 
 ## Design and provenance
 
