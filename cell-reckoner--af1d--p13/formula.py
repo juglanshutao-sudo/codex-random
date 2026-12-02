@@ -2,6 +2,7 @@
 import math
 import operator
 import re
+from statistics import mean
 from dataclasses import dataclass
 
 NUMBER = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?"
@@ -188,7 +189,8 @@ def evaluate(tree, lookup):
     if func == "AVERAGE":
         if not values:
             raise Calculation("#DIV/0!", "AVERAGE has no numeric values")
-        return checked(sum(values, 0.0) / len(values))
+        # mean accumulates finite inputs as exact ratios before one final rounding.
+        return float(mean(values))
     if func == "SUM":
         return checked(sum(values, 0.0))
     return (min if func == "MIN" else max)(values, default=0.0)

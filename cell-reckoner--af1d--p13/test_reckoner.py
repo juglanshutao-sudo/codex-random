@@ -56,6 +56,18 @@ class WorkbookTests(unittest.TestCase):
             b.edit({"A1":222, "bad!":7})
         self.assertEqual(b.explain("A1")["value"], -9)
 
+    def test_mean_of_extreme_finite_inputs(self):
+        tiny = float.fromhex("0x0.0000000000001p-1022")
+        book = self.book({"A1": 1e308, "A2": 1e308, "B1": "=AVERAGE(A1:A2)",
+                          "C1": "=SUM(A1:A2)", "D1": "=B1-A1"})
+        self.assertEqual(book.explain("B1")["value"], 1e308)
+        self.assertEqual(book.explain("C1")["value"], "#NUM!")
+        self.assertEqual(book.explain("D1")["value"], 0)
+        book.edit({"A3": -1e308, "A4": -1e308, "A5": 5, "B1": "=AVERAGE(A1:A5)"})
+        self.assertEqual(book.explain("B1")["value"], 1)
+        book.edit({"B1": "=AVERAGE(A1:A2)", "A1": tiny, "A2": tiny})
+        self.assertEqual(book.explain("B1")["value"], tiny)
+
     def test_random_edits_match_cold_rebuild(self):
         rng = random.Random(487)
         cells = {f"A{i}":i for i in range(1,24)}
