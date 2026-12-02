@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "期刊移动墙对账",
+  "category": "C",
+  "claim_event_id": "88ba674b-initial-51bdde72-P05",
+  "claim_sequence": 1361,
+  "transaction_id": "88ba674b-initial-51bdde72",
+  "based_on_coordination_commit": "51bdde72a84a3939ff87ce0b9c20a710093a22fa",
+  "purpose": "维护期刊链接解析器的电子资源馆员",
+  "main_user_action": "以同一结算日比较两份 KBART 馆藏清单，逐刊找出新增、失去及无法确认的可访问日期段，并定位原始行。",
+  "core_mechanism": "按显式包内 title_id 或唯一规范 ISSN 对应题名，将分行覆盖、开终点、P/R 日历粒度移动墙与指定分析窗相交，按 coverage_depth 分组做区间并、差，同时保留来源。",
+  "inputs_outputs": "两份 KBART TSV、结算日和分析窗 → 各刊 gained/lost/unchanged 区间、人工复核 TSV、逐行来源。",
+  "distinct_from_related_projects": "Folio Sort（folio-sort--c1d9afb7--p05）以 MARCXML 书目号和 ISBN 匹配馆藏记录；本题计算电子期刊可访问期段，会给出同一刊跨多段的实际缺口。",
+  "project_path": "serial-wall--88ba674b--p05",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:23.384378+00:00"
+}

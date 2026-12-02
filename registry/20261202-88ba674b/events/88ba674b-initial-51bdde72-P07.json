@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-88ba674b",
+  "project_id": "20261202-88ba674b-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "行星档案字段取样",
+  "category": "C",
+  "claim_event_id": "88ba674b-initial-51bdde72-P07",
+  "claim_sequence": 1363,
+  "transaction_id": "88ba674b-initial-51bdde72",
+  "based_on_coordination_commit": "51bdde72a84a3939ff87ce0b9c20a710093a22fa",
+  "purpose": "从行星探测档案提取特定仪器通道的研究人员",
+  "main_user_action": "查看 PDS4 表的重复组结构，按完整字段路径选取一行或一段记录中的组实例，导出取样值与原始字节位置。",
+  "core_mechanism": "从 detached XML 的 File_Area_Observational 绑定本地数据，按 Table_Binary 的对象 offset、record_length、1 起算的 group/field location 和 group_length/repetitions 递归展开实例；以声明的端序和数值类型解码。",
+  "inputs_outputs": "PDS4 XML＋相邻二进制实体、表标识、记录范围、带出现序号的组和字段选择器 → CSV 以及含绝对字节范围/原始十六进制/类型的 JSON。",
+  "distinct_from_related_projects": "segy-tracebook--8e47ad13--p07 依 SEG-Y 固定定义索引地震道；这里执行由独立 PDS4 XML 声明的任意支持类型及嵌套重复组，可解释跨表偏移与同名字段。 并发 Null Spine（projects/null-spine-table--386df166--p05）按 VOTable BINARY2 每行空值位图顺序消耗可变宽单元；本题依 PDS4 标签从外置实体直接 seek，沿嵌套重复组和同名字段实例生成绝对字节起止与十六进制核验。",
+  "project_path": "orbital-fieldcut--88ba674b--p07",
+  "work_branch": "lab/20261202-88ba674b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:23.384378+00:00"
+}
