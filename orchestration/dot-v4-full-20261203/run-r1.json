@@ -1,0 +1,21 @@
+{
+  "task_id": "dot-v4-full-20261203",
+  "revision": 1,
+  "mode": "dot_coordinate",
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "scope": {
+    "v3": 1120,
+    "batches": 70,
+    "historical": 63,
+    "total": 1183
+  },
+  "scope_decision": "User expanded from pilot-first to direct repository-wide coverage. Perform full structural screening and stratification, with evidence-led runtime/deep review and scoped changes. No blanket rewrites, no new creation batches.",
+  "linked_independent_audit": "../dot-v4-pilot-atlas-p11/audit-r1.json",
+  "state": {
+    "dispatch": "existing P11 reviewer accepted; full screen started",
+    "development": "no changes",
+    "review": "baseline screening in progress",
+    "storage": "base pinned on main"
+  },
+  "public_privacy": "No private conversation IDs or transcripts."
+}
