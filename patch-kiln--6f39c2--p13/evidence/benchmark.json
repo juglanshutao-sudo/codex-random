@@ -10,12 +10,22 @@
   },
   "test_sha256": "b23fd597318e66ca9d794b3fc1003df5d4cdf05c80f9c30c4b26bcd64d7687cc",
   "metric": "missing pixels only; 8-bit PNG values",
+  "dct_atoms": 32,
+  "block_detail": {
+    "top": 98,
+    "left": 17,
+    "width": 30,
+    "height": 30,
+    "missing": 196
+  },
   "trials": [
     {
       "mask": "points-25",
       "seed": 13,
       "missing_pixels": 3500,
+      "patch_estimates": 3336,
       "model_patches": 3336,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 18.5444,
@@ -28,13 +38,25 @@
       "learned": {
         "psnr_db": 22.8139,
         "mae_graylevels": 9.0389
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 22.1216,
+        "mae_graylevels": 9.7726
+      },
+      "adaptive": {
+        "psnr_db": 22.9463,
+        "mae_graylevels": 9.0577
+      },
+      "validation_pixels": 678,
+      "learned_weight": 0.3415041170320502
     },
     {
       "mask": "points-25",
       "seed": 37,
       "missing_pixels": 3384,
+      "patch_estimates": 3336,
       "model_patches": 3336,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 18.5545,
@@ -47,13 +69,25 @@
       "learned": {
         "psnr_db": 23.0842,
         "mae_graylevels": 8.8824
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 22.4048,
+        "mae_graylevels": 9.4152
+      },
+      "adaptive": {
+        "psnr_db": 23.3244,
+        "mae_graylevels": 8.6105
+      },
+      "validation_pixels": 657,
+      "learned_weight": 0.29498675601127183
     },
     {
       "mask": "points-25",
       "seed": 61,
       "missing_pixels": 3401,
+      "patch_estimates": 3337,
       "model_patches": 3337,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 18.1249,
@@ -66,13 +100,25 @@
       "learned": {
         "psnr_db": 22.7779,
         "mae_graylevels": 9.1397
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 22.5236,
+        "mae_graylevels": 9.3187
+      },
+      "adaptive": {
+        "psnr_db": 23.0499,
+        "mae_graylevels": 8.8339
+      },
+      "validation_pixels": 654,
+      "learned_weight": 0.4551718771722421
     },
     {
       "mask": "points-55",
       "seed": 13,
       "missing_pixels": 7765,
-      "model_patches": 3330,
+      "patch_estimates": 3330,
+      "model_patches": 3329,
+      "intercept_only_patches": 1,
       "fallback_pixels": 1,
       "nearest": {
         "psnr_db": 18.0777,
@@ -85,13 +131,25 @@
       "learned": {
         "psnr_db": 20.0791,
         "mae_graylevels": 12.2107
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 19.0771,
+        "mae_graylevels": 14.1486
+      },
+      "adaptive": {
+        "psnr_db": 20.6165,
+        "mae_graylevels": 12.0282
+      },
+      "validation_pixels": 890,
+      "learned_weight": 0.17144289169554647
     },
     {
       "mask": "points-55",
       "seed": 37,
       "missing_pixels": 7658,
+      "patch_estimates": 3328,
       "model_patches": 3328,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 18.019,
@@ -104,13 +162,25 @@
       "learned": {
         "psnr_db": 20.8051,
         "mae_graylevels": 11.5635
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 19.8153,
+        "mae_graylevels": 13.1414
+      },
+      "adaptive": {
+        "psnr_db": 21.182,
+        "mae_graylevels": 11.3885
+      },
+      "validation_pixels": 842,
+      "learned_weight": 0.0
     },
     {
       "mask": "points-55",
       "seed": 61,
       "missing_pixels": 7640,
+      "patch_estimates": 3338,
       "model_patches": 3338,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 18.3112,
@@ -123,13 +193,25 @@
       "learned": {
         "psnr_db": 20.9304,
         "mae_graylevels": 11.4063
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 20.0493,
+        "mae_graylevels": 12.9043
+      },
+      "adaptive": {
+        "psnr_db": 21.3907,
+        "mae_graylevels": 11.1219
+      },
+      "validation_pixels": 912,
+      "learned_weight": 0.20540660512911185
     },
     {
       "mask": "scratches",
       "seed": 13,
       "missing_pixels": 1142,
+      "patch_estimates": 705,
       "model_patches": 705,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 22.936,
@@ -142,13 +224,25 @@
       "learned": {
         "psnr_db": 23.5778,
         "mae_graylevels": 5.88
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 23.7005,
+        "mae_graylevels": 6.0385
+      },
+      "adaptive": {
+        "psnr_db": 24.3836,
+        "mae_graylevels": 5.3424
+      },
+      "validation_pixels": 1142,
+      "learned_weight": 0.23326611616923829
     },
     {
       "mask": "scratches",
       "seed": 37,
       "missing_pixels": 1243,
+      "patch_estimates": 885,
       "model_patches": 885,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 17.4472,
@@ -161,13 +255,25 @@
       "learned": {
         "psnr_db": 19.0142,
         "mae_graylevels": 15.8069
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 17.6643,
+        "mae_graylevels": 19.5889
+      },
+      "adaptive": {
+        "psnr_db": 19.5823,
+        "mae_graylevels": 15.7683
+      },
+      "validation_pixels": 1154,
+      "learned_weight": 0.053142076172888145
     },
     {
       "mask": "scratches",
       "seed": 61,
       "missing_pixels": 1238,
+      "patch_estimates": 880,
       "model_patches": 880,
+      "intercept_only_patches": 0,
       "fallback_pixels": 0,
       "nearest": {
         "psnr_db": 17.7412,
@@ -180,13 +286,25 @@
       "learned": {
         "psnr_db": 18.3453,
         "mae_graylevels": 16.8021
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 17.8622,
+        "mae_graylevels": 19.2997
+      },
+      "adaptive": {
+        "psnr_db": 18.875,
+        "mae_graylevels": 15.996
+      },
+      "validation_pixels": 1238,
+      "learned_weight": 0.01593065562277216
     },
     {
       "mask": "blocks",
       "seed": 13,
       "missing_pixels": 719,
+      "patch_estimates": 184,
       "model_patches": 184,
+      "intercept_only_patches": 0,
       "fallback_pixels": 203,
       "nearest": {
         "psnr_db": 18.0097,
@@ -199,13 +317,25 @@
       "learned": {
         "psnr_db": 17.7211,
         "mae_graylevels": 16.7399
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 17.8685,
+        "mae_graylevels": 16.3588
+      },
+      "adaptive": {
+        "psnr_db": 18.5864,
+        "mae_graylevels": 17.5299
+      },
+      "validation_pixels": 719,
+      "learned_weight": 0.11301881507955441
     },
     {
       "mask": "blocks",
       "seed": 37,
       "missing_pixels": 784,
+      "patch_estimates": 224,
       "model_patches": 224,
+      "intercept_only_patches": 0,
       "fallback_pixels": 196,
       "nearest": {
         "psnr_db": 11.4547,
@@ -218,13 +348,25 @@
       "learned": {
         "psnr_db": 11.739,
         "mae_graylevels": 43.602
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 11.74,
+        "mae_graylevels": 43.1569
+      },
+      "adaptive": {
+        "psnr_db": 12.1251,
+        "mae_graylevels": 44.8355
+      },
+      "validation_pixels": 716,
+      "learned_weight": 0.0
     },
     {
       "mask": "blocks",
       "seed": 61,
       "missing_pixels": 680,
+      "patch_estimates": 180,
       "model_patches": 180,
+      "intercept_only_patches": 0,
       "fallback_pixels": 207,
       "nearest": {
         "psnr_db": 17.7846,
@@ -237,7 +379,17 @@
       "learned": {
         "psnr_db": 18.1752,
         "mae_graylevels": 19.45
-      }
+      },
+      "fixed_dct": {
+        "psnr_db": 19.0575,
+        "mae_graylevels": 18.3956
+      },
+      "adaptive": {
+        "psnr_db": 20.0213,
+        "mae_graylevels": 16.2485
+      },
+      "validation_pixels": 680,
+      "learned_weight": 0.21415246291008608
     }
   ]
 }

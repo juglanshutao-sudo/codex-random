@@ -14,7 +14,12 @@ from scipy import ndimage
 
 
 def fit_patch(values, known, atoms, sparsity):
-    """Masked OMP with a free DC term. Atoms are rows of the dictionary."""
+    """Predict a complete patch using masked OMP with a free DC term."""
+    return _fit_patch(values, known, atoms, sparsity)[0]
+
+
+def _fit_patch(values, known, atoms, sparsity):
+    """Return the prediction and the number of selected non-DC atoms."""
     observed = values[known]
     observed_mean = observed.mean()
     restricted = atoms[:, known]
@@ -38,8 +43,8 @@ def fit_patch(values, known, atoms, sparsity):
         coefficients = np.linalg.lstsq(design, target, rcond=1.e-8)[0]
         residual = target - design @ coefficients
     if not selected:
-        return np.full_like(values, observed_mean)
-    return observed_mean + coefficients @ (atoms[selected] - offsets[selected, None])
+        return np.full_like(values, observed_mean), 0
+    return observed_mean + coefficients @ (atoms[selected] - offsets[selected, None]), len(selected)
 
 
 def patch_size(atoms):
@@ -74,7 +79,7 @@ def starts(length, side, stride):
     return positions
 
 
-def restore(image, missing, atoms, sparsity=3):
+def restore(image, missing, atoms, sparsity=None):
     side = patch_size(atoms)
     if image.ndim != 2 or image.shape != missing.shape or missing.dtype != bool:
         raise ValueError("require same-sized grayscale image and binary mask")
@@ -82,11 +87,14 @@ def restore(image, missing, atoms, sparsity=3):
         raise ValueError("image dimensions must be at least the model patch size")
     if not np.isfinite(image).all() or np.min(image) < 0 or np.max(image) > 1:
         raise ValueError("image values must be finite and in [0, 1]")
+    if sparsity is None:
+        sparsity = min(3, len(atoms))
     if not 1 <= sparsity <= len(atoms):
         raise ValueError("sparsity must be in [1, number of atoms]")
     if missing.all():
         raise ValueError("at least one observed pixel is required")
-    stats = dict(missing_pixels=int(missing.sum()), model_patches=0, fallback_pixels=0)
+    stats = dict(missing_pixels=int(missing.sum()), patch_estimates=0, model_patches=0,
+                 intercept_only_patches=0, fallback_pixels=0)
     if not missing.any():
         return image.copy(), stats
 
@@ -102,10 +110,11 @@ def restore(image, missing, atoms, sparsity=3):
             count = int(known.sum())
             if count < max(3, side) or known.all():
                 continue
-            guess = fit_patch(image[region].ravel(), known, atoms, sparsity)
+            guess, atom_count = _fit_patch(image[region].ravel(), known, atoms, sparsity)
             estimates[region] += np.clip(guess.reshape(side, side), 0., 1.) * window
             weights[region] += window
-            stats['model_patches'] += 1
+            stats['patch_estimates'] += 1
+            stats['model_patches' if atom_count else 'intercept_only_patches'] += 1
     fallback = missing & (weights == 0)
     stats['fallback_pixels'] = int(fallback.sum())
     result = image.copy()
@@ -114,6 +123,37 @@ def restore(image, missing, atoms, sparsity=3):
     supported = missing & ~fallback
     result[supported] = estimates[supported] / weights[supported]
     return result, stats
+
+
+def restore_adaptive(image, missing, atoms, sparsity=None):
+    """Estimate a global blend from pseudo-holes on observed pixels."""
+    learned, stats = restore(image, missing, atoms, sparsity)
+    stats.update(validation_pixels=0, learned_weight=1.)
+    if not missing.any():
+        return learned, stats
+
+    # Translate the actual mask to preserve its geometry. For dense masks,
+    # use a spaced subset of tiles so validation doesn't hide most observations.
+    height, width = image.shape
+    pseudo = np.roll(missing, (height // 2, width // 2), axis=(0, 1)) & ~missing
+    if np.count_nonzero(pseudo) > max(80, (~missing).sum() // 6):
+        yy, xx = np.ogrid[:height, :width]
+        pseudo &= (yy // 12 + 3 * (xx // 12)) % 4 == 0
+    if not pseudo.any() or (missing | pseudo).all():
+        return learned, stats
+
+    folded_mask = missing | pseudo
+    held_input = np.where(folded_mask, 0., image)
+    held_learned, _ = restore(held_input, folded_mask, atoms, sparsity)
+    held_spatial = spatial_fill(held_input, folded_mask)[1][pseudo]
+    delta = held_learned[pseudo] - held_spatial
+    denom = float(delta @ delta)
+    weight = 0. if denom < 1e-12 else float(np.clip(delta @ (image[pseudo] - held_spatial) / denom, 0., 1.))
+    _, harmonic = spatial_fill(image, missing)
+    combined = image.copy()
+    combined[missing] = weight * learned[missing] + (1. - weight) * harmonic[missing]
+    stats.update(validation_pixels=int(pseudo.sum()), learned_weight=weight)
+    return combined, stats
 
 
 def read_image(path):
@@ -213,7 +253,9 @@ def main():
     r = sub.add_parser('restore', help='write an 8-bit grayscale PNG; white mask pixels are missing')
     for name in ('photo', 'mask', 'model', 'output'):
         r.add_argument(name, type=Path)
-    r.add_argument('--sparsity', type=int, default=3)
+    r.add_argument('--sparsity', type=int, help='default: up to 3 available atoms')
+    r.add_argument('--blend', choices=('off', 'auto'), default='off',
+                   help='auto: mix learned and harmonic fills using observed-pixel validation')
     args = p.parse_args()
     try:
         if args.task == 'train':
@@ -226,7 +268,8 @@ def main():
             if args.output.resolve() in {a.resolve() for a in (args.photo, args.mask, args.model)}:
                 raise ValueError("choose a separate PNG output")
             atoms, meta = load_model(args.model)
-            restored, result = restore(read_image(args.photo), read_mask(args.mask), atoms, args.sparsity)
+            runner = restore_adaptive if args.blend == 'auto' else restore
+            restored, result = runner(read_image(args.photo), read_mask(args.mask), atoms, args.sparsity)
             atomic_output(args.output, lambda temp: save_png(restored, temp))
             result.update(model_sha256=file_hash(args.model), train_sha256=meta['train_sha256'],
                           output_sha256=file_hash(args.output))

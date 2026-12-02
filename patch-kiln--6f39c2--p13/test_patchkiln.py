@@ -50,6 +50,26 @@ class RestorationTest(unittest.TestCase):
             pk.restore(self.x, self.m | True, self.d, 2)
         result, _ = pk.restore(self.x * 0 + .4, self.m, self.d, 2)
         np.testing.assert_allclose(result, .4)
+        _, stats = pk.restore(self.x * 0 + .4, self.m, self.d, 2)
+        self.assertGreater(stats['intercept_only_patches'], 0)
+        self.assertEqual(stats['model_patches'], 0)
+        self.assertEqual(stats['patch_estimates'], stats['intercept_only_patches'])
+
+    def test_observation_blend_cannot_see_hidden_values(self):
+        a, first = pk.restore_adaptive(np.where(self.m, .02, self.x), self.m, self.d, 2)
+        b, second = pk.restore_adaptive(np.where(self.m, .98, self.x), self.m, self.d, 2)
+        np.testing.assert_array_equal(a, b)
+        np.testing.assert_array_equal(a[~self.m], self.x[~self.m])
+        self.assertEqual(first, second)
+        self.assertGreater(first['validation_pixels'], 0)
+        self.assertTrue(0 <= first['learned_weight'] <= 1)
+
+    def test_dct_atom_count_and_norms(self):
+        from benchmark import dct_atoms
+        atoms = dct_atoms(5, 32)
+        self.assertEqual(atoms.shape, (32, 25))
+        np.testing.assert_allclose(atoms.mean(axis=1), 0, atol=1e-12)
+        np.testing.assert_allclose(np.linalg.norm(atoms, axis=1), 1)
 
     def test_mismatched_mask_and_invalid_dictionary(self):
         with self.assertRaises(ValueError):
@@ -85,6 +105,23 @@ class FilesTest(unittest.TestCase):
             proc = self.cli('restore', ROOT / 'evidence/damaged.png', ROOT / 'evidence/mask.png', model, out)
             self.assertEqual(proc.returncode, 2)
             self.assertEqual(out.read_bytes(), b'sentinel')
+
+    def test_two_atom_default_roundtrip_and_explicit_overshoot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model = root / 'two.npz'
+            proc = self.cli('train', ROOT / 'examples/architecture.png', model,
+                            '--side', 3, '--atoms', 2, '--samples', 120)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            args = ('restore', ROOT / 'evidence/damaged.png', ROOT / 'evidence/mask.png',
+                    model, root / 'out.png')
+            default = self.cli(*args)
+            self.assertEqual(default.returncode, 0, default.stderr)
+            first = (root / 'out.png').read_bytes()
+            self.assertEqual(self.cli(*args, '--sparsity', 2).returncode, 0)
+            self.assertEqual(first, (root / 'out.png').read_bytes())
+            self.assertEqual(self.cli(*args, '--sparsity', 3).returncode, 2)
+            self.assertEqual(first, (root / 'out.png').read_bytes())
 
     def test_invalid_mask(self):
         with tempfile.TemporaryDirectory() as temp:
