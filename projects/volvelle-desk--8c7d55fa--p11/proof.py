@@ -1,6 +1,7 @@
 """Measure exported ink, registration marks and cutter outline in page coordinates."""
 import csv
 import json
+import unicodedata
 import math
 import xml.etree.ElementTree as ET
 
@@ -65,15 +66,21 @@ def angle(point):
     return math.atan2(point[0], -point[1])
 
 
+def printed_line(line):
+    text = line.get("aria-label", "")
+    refs = [f"#u{ord(ch):x}" for ch in text if not ch.isspace()]
+    uses = list(line)
+    if len(refs) != len(uses):
+        raise ValueError("字形引用数量与印刷文字不符")
+    for glyph, ref in zip(uses, refs):
+        if (glyph.tag != f"{{{NS}}}use" or glyph.get("href") != ref
+                or glyph.get("{http://www.w3.org/1999/xlink}href") != ref):
+            raise ValueError("字形引用与印刷文字不符")
+    return text
+
+
 def printed_text(group, skip=0):
-    parts = []
-    for line in list(group)[skip:]:
-        text = line.get("aria-label","")
-        uses = [u.get("href", "") for u in line if u.tag.endswith("use")]
-        if uses != [f"#u{ord(ch):x}" for ch in text if not ch.isspace()]:
-            raise ValueError("字形引用与编辑源不符")
-        parts.append(text)
-    return "".join(parts)
+    return "".join(printed_line(line) for line in list(group)[skip:])
 
 
 def edge_distances(points, poly):
@@ -125,7 +132,7 @@ def verify(folder, design):
         angles.append(bearing)
         rotations.append(angle(tip)-bearing)
         label, value = layer(wheel,f"key-{i}"),layer(wheel,f"value-{i}")
-        if (printed_text(label),printed_text(value,skip=1)) != (row["key"], row["value"]):
+        if (printed_text(label),printed_text(value,skip=1)) != tuple(unicodedata.normalize("NFC",row[field]) for field in ("key","value")):
             raise ValueError(f"第 {i} 档与设计文字不符")
         samples, core = ink_points(wheel,value,with_core=True)
         values.append(samples-hubs[1])

@@ -63,7 +63,8 @@ class Letterpress:
     def width(self, label):
         return sum(self.glyph(ch)[0] for ch in label) / self.unit
 
-    def text(self, parent, label, x, y, size, *, fill=INK, align="middle", width=None, floor=2.4):
+    def text(self, parent, label, x, y, size, *, fill=INK, align="middle", width=None, floor=2.4, role=None):
+        label = unicodedata.normalize("NFC", label)
         advance = self.width(label)
         if width:
             size = min(size, width / max(advance, 0.001))
@@ -72,6 +73,8 @@ class Letterpress:
         shift = {"middle": 0.5, "start": 0, "end": 1}[align] * size * advance
         scale = size / self.unit
         group = node(parent, "g", fill=fill, transform=f"translate({x-shift:.5f} {y:.5f}) scale({scale:.8f} {-scale:.8f})", aria_label=label)
+        if role is not None:
+            group.set("id", role)
         offset = 0
         for ch in label:
             adv, path = self.glyph(ch)
@@ -91,7 +94,7 @@ class Letterpress:
 
 def format_page(press, design, kind):
     root = ET.Element("svg", xmlns=SVG, width="210mm", height="297mm", viewBox="0 0 210 297")
-    ET.SubElement(root, "title").text = f"{design['title']} · {kind}"
+    ET.SubElement(root, "title").text = unicodedata.normalize("NFC", design["title"]) + f" · {kind}"
     node(root, "rect", x=0, y=0, width=210, height=297, fill="white")
     txt = press.text
     rule(root, 15, 15, 195, 15, stroke=PINE, stroke_width=1.05)
@@ -118,6 +121,7 @@ def format_page(press, design, kind):
 
 def readout(press, group, value, index, count, mid, width_at):
     """Keep a word or numeric shelf code intact when choosing a line break."""
+    value = unicodedata.normalize("NFC", value)
     one_y = mid + 4.3
     available = width_at(one_y)
     stamp = f"{index:02d} / {count:02d}" if count <= 12 else f"{index:02d}"
@@ -133,10 +137,15 @@ def readout(press, group, value, index, count, mid, width_at):
             continue
         if left[-1].isascii() and right[0].isascii() and left[-1].isalnum() and right[0].isalnum():
             continue
+        if unicodedata.category(right[0]).startswith("M"):
+            continue
         if unicodedata.category(right[0]) in ("Pe","Pf","Po") or unicodedata.category(left[-1]) in ("Ps","Pi"):
             continue
-        size = min(4.0, width_at(first_y)/press.width(left), width_at(second_y)/press.width(right))
-        imbalance = abs(press.width(left)-press.width(right))
+        left_width, right_width = press.width(left), press.width(right)
+        if min(left_width, right_width) <= 0:
+            continue
+        size = min(4.0, width_at(first_y)/left_width, width_at(second_y)/right_width)
+        imbalance = abs(left_width-right_width)
         options.append((size, left[-1].isspace(), -imbalance, left, right))
     if options:
         size, _, _, left, right = max(options)
@@ -175,8 +184,8 @@ def build_pages(d, dest):
     press.text(face, "读数窗   /   READOUT", CX, CY-near+6, 2.65, fill=PINE)
     circle(face, 7.5, fill="none", stroke=PINE, stroke_width=.25)
     circle(face, hole, id="pivot", fill="white", stroke=RUST, stroke_width=.32)
-    press.text(face, d["title"], CX, CY+23, 9.4, width=face_r*1.4, floor=4.2)
-    press.text(face, d["subtitle"], CX, CY+32, 3.3, fill=PINE, width=face_r*1.42)
+    press.text(face, d["title"], CX, CY+23, 9.4, width=face_r*1.4, floor=4.2, role="heading-title")
+    press.text(face, d["subtitle"], CX, CY+32, 3.3, fill=PINE, width=face_r*1.42, role="heading-subtitle")
     rule(face, CX-15, CY+39, CX+15, CY+39, stroke=RUST, stroke_width=.55)
     press.text(face, f"{n:02d} 档   /   对线读取", CX, CY+47, 2.95, fill=PINE)
     press.definitions(face)

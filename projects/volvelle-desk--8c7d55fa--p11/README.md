@@ -29,3 +29,15 @@ python tests/regressions.py
 独立评审在实际 PDF 中发现窗框底边缺失。现已显式闭合该边，并在 `check` 中检查成品 PDF 四边的剪线墨色。另以 Poppler 在 254 dpi 渲染，每边取五处样点，旧样刊底边 0/5，新样刊四边均为 5/5。安装 Poppler 后可运行 `python tests/printed_edges.py sample` 独立复查。[成品剪线实测](evidence/printed-edges.txt)
 
 [独立评审、问题处理与复验](reviews/README.md)
+
+## 校对韩文纸名和窗面标题
+
+排印前，程序将主标题、副标题、外圈名称和格位值统一为 Unicode NFC，再测宽、分行和选取字形。因此以完整音节或分解字母输入的「한지」印在同一位置。另存的 `source.json`、编辑历史和撤销结果保留作者原来的码点。此排版器逐个安放字体轮廓。阿拉伯文连写、双向文序和 NFC 合成后仍须按字体定位的组合标记超出当前排印能力。
+
+`check` 从窗面中逐字核对主副标题的两种 SVG 引用，从印件自带轮廓重建标题校样，再与完整 SVG 和实际 PDF 中能看到的墨迹对照。新制版次的 `edition.json` 另存标题字形轮廓及位置的 SHA-256 指纹。旧样刊可直接复核。指定 `VOLVELLE_FONT` 或集合序号只影响制版，校对已导出的成品可以换机执行。这是源文案、制版记录和印件之间的一致性检查。三者若被同时重新制作，校样不能确认作者身份。
+
+此次修复对应工单 `dot-v4-cedar-p11-fix r1`，起点为 Git 提交 `dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2`。独立脚本在 254 dpi 的 PDF 中测得两个「한지」都宽 57 像素，墨迹掩模逐像素相同。单改主标题或副标题均返回 2；用新文案重新制版可以通过。样刊原文件沿用。新增回归需要 Poppler 的 `pdftoppm`、fontconfig、Noto Sans CJK 与 Noto Serif CJK。
+
+```sh
+python -B tests/text_identity.py
+```

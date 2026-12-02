@@ -12,6 +12,7 @@ from pathlib import Path
 import fitz
 import numpy as np
 
+from headings import heading_sheet, verify_headings
 from layout import build_pages
 from proof import as_pdf, export_pdf, layer, pix, polygon, preview, save_report, verify
 
@@ -23,7 +24,7 @@ BOUNDS = {"wheel_radius_mm": (72,89), "pivot_diameter_mm": (1.5,5),
 def valid_string(value, field):
     if not isinstance(value,str) or not value.strip() or any(unicodedata.category(c).startswith("C") for c in value):
         raise ValueError(f"{field} 必须是可见的单行文字")
-    if len(value) > 100:
+    if len(unicodedata.normalize("NFC",value)) > 100:
         raise ValueError(f"{field} 超过 100 字符")
 
 
@@ -137,7 +138,7 @@ def check_printed_aperture(page, face_path):
                 raise ValueError(f"PDF 读数窗第 {number} 边缺少印刷剪线")
 
 
-def inspect_pdf(folder):
+def inspect_pdf(folder, design):
     with fitz.open(folder / "print.pdf") as pdf:
         if len(pdf)!=2:
             raise ValueError("印刷 PDF 页数应为 2")
@@ -145,6 +146,7 @@ def inspect_pdf(folder):
             page = pdf[i]
             if part == "face":
                 check_printed_aperture(page, folder / "face.svg")
+                verify_headings(folder,page,design)
             mm = np.array([page.rect.width,page.rect.height])*25.4/72
             if not np.allclose(mm,[210,297],atol=.02):
                 raise ValueError("印刷 PDF 不是 A4 原寸")
@@ -168,12 +170,15 @@ def build(args):
         fontname = build_pages(design,folder)
         rows = verify(folder,design)
         require_pass(rows)
+        face = ET.parse(folder/"face.svg").getroot()
+        _, hashes, _ = heading_sheet(face,design)
+        edition = dict(outline_font=fontname,format=1,positions=len(rows),heading_sha256=hashes)
+        (folder/"edition.json").write_text(json_text(edition),encoding="utf-8")
         export_pdf(folder)
-        inspect_pdf(folder)
+        inspect_pdf(folder,design)
         preview(folder,rows)
         save_report(folder,rows)
         (folder/"source.json").write_text(json_text(design),encoding="utf-8")
-        (folder/"edition.json").write_text(json_text(dict(outline_font=fontname,format=1,positions=len(rows))),encoding="utf-8")
         folder.rename(out)
     print(f"{out} · {len(rows)} 档全通过 · 2 页 A4 · 字形 {fontname}")
 
@@ -205,10 +210,11 @@ def main():
         elif args.command=="build":
             build(args)
         else:
-            rows=verify(args.folder,read_source(args.folder/"source.json"))
+            design=read_source(args.folder/"source.json")
+            rows=verify(args.folder,design)
             print(json_text(rows),end="")
             require_pass(rows)
-            inspect_pdf(args.folder)
+            inspect_pdf(args.folder,design)
             print("通过 · SVG 与两页 PDF 显像一致")
     except (OSError,ValueError,RuntimeError,KeyError,IndexError,ET.ParseError) as exc:
         print(f"转盘密窗 · {exc}",file=sys.stderr)
