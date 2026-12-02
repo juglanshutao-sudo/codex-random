@@ -1,0 +1,126 @@
+{
+  "agents": {
+    "Z": 0,
+    "S": 1,
+    "Add": 2
+  },
+  "rules": [
+    {
+      "pair": [
+        "Add",
+        "Z"
+      ],
+      "nodes": {},
+      "wires": [
+        [
+          "L:1",
+          "L:2"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        "Add",
+        "S"
+      ],
+      "nodes": {
+        "new": "S",
+        "op": "Add"
+      },
+      "wires": [
+        [
+          "L:1",
+          "new:0"
+        ],
+        [
+          "new:1",
+          "op:1"
+        ],
+        [
+          "op:2",
+          "L:2"
+        ],
+        [
+          "op:0",
+          "R:1"
+        ]
+      ]
+    }
+  ],
+  "net": {
+    "nodes": {
+      "aadd": "Add",
+      "axs0": "S",
+      "axs1": "S",
+      "axz": "Z",
+      "ays0": "S",
+      "ays1": "S",
+      "ays2": "S",
+      "ayz": "Z",
+      "badd": "Add",
+      "bxs0": "S",
+      "bxz": "Z",
+      "bys0": "S",
+      "byz": "Z"
+    },
+    "interface": [
+      "a",
+      "b"
+    ],
+    "wires": [
+      [
+        "@a",
+        "aadd:1"
+      ],
+      [
+        "aadd:0",
+        "axs0:0"
+      ],
+      [
+        "axs0:1",
+        "axs1:0"
+      ],
+      [
+        "axs1:1",
+        "axz:0"
+      ],
+      [
+        "aadd:2",
+        "ays0:0"
+      ],
+      [
+        "ays0:1",
+        "ays1:0"
+      ],
+      [
+        "ays1:1",
+        "ays2:0"
+      ],
+      [
+        "ays2:1",
+        "ayz:0"
+      ],
+      [
+        "@b",
+        "badd:1"
+      ],
+      [
+        "badd:0",
+        "bxs0:0"
+      ],
+      [
+        "bxs0:1",
+        "bxz:0"
+      ],
+      [
+        "badd:2",
+        "bys0:0"
+      ],
+      [
+        "bys0:1",
+        "byz:0"
+      ]
+    ],
+    "loops": 0
+  }
+}

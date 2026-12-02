@@ -1,0 +1,16 @@
+{
+  "title": "双端口算术台",
+  "project_id": "port-redex--0f263e--p14",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "G",
+  "status": "v1-review",
+  "version": "1.0.0",
+  "summary": "编写局部规则，比较两个归约次序，并从开放端回放一元加法。",
+  "core_mechanism": "主口匹配、线性端口、两匹配图路径拼合与可回放连线差分",
+  "keywords": ["交互网", "Peano", "图归约", "开放端口"],
+  "run": "python3 port_redex.py demo/two-sums.json",
+  "demo": "demo/two-sums.json",
+  "review": "reviews",
+  "author": "/root/p14",
+  "evidence": ["evidence/worklog.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/v1-left.json", "evidence/v1-right.json"]
+}

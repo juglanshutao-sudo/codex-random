@@ -1,0 +1,307 @@
+{
+  "status": "normal",
+  "strategy": "right",
+  "steps": 5,
+  "net": {
+    "nodes": {
+      "ays0": "S",
+      "ays1": "S",
+      "ays2": "S",
+      "ayz": "Z",
+      "bys0": "S",
+      "byz": "Z",
+      "g1_0": "S",
+      "g3_0": "S",
+      "g4_0": "S"
+    },
+    "interface": [
+      "a",
+      "b"
+    ],
+    "wires": [
+      [
+        "@a",
+        "g3_0:0"
+      ],
+      [
+        "@b",
+        "g1_0:0"
+      ],
+      [
+        "ays0:0",
+        "g4_0:1"
+      ],
+      [
+        "ays0:1",
+        "ays1:0"
+      ],
+      [
+        "ays1:1",
+        "ays2:0"
+      ],
+      [
+        "ays2:1",
+        "ayz:0"
+      ],
+      [
+        "bys0:0",
+        "g1_0:1"
+      ],
+      [
+        "bys0:1",
+        "byz:0"
+      ],
+      [
+        "g3_0:1",
+        "g4_0:0"
+      ]
+    ],
+    "loops": 0
+  },
+  "ready": [],
+  "unmatched": [],
+  "trace": [
+    {
+      "step": 1,
+      "pair": [
+        "badd",
+        "bxs0"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed_nodes": {
+        "badd": "Add",
+        "bxs0": "S"
+      },
+      "added_nodes": {
+        "g1_0": "S",
+        "g1_1": "Add"
+      },
+      "removed_wires": [
+        [
+          "@b",
+          "badd:1"
+        ],
+        [
+          "badd:0",
+          "bxs0:0"
+        ],
+        [
+          "badd:2",
+          "bys0:0"
+        ],
+        [
+          "bxs0:1",
+          "bxz:0"
+        ]
+      ],
+      "added_wires": [
+        [
+          "@b",
+          "g1_0:0"
+        ],
+        [
+          "bxz:0",
+          "g1_1:0"
+        ],
+        [
+          "bys0:0",
+          "g1_1:2"
+        ],
+        [
+          "g1_0:1",
+          "g1_1:1"
+        ]
+      ],
+      "new_loops": 0
+    },
+    {
+      "step": 2,
+      "pair": [
+        "g1_1",
+        "bxz"
+      ],
+      "rule": [
+        "Add",
+        "Z"
+      ],
+      "removed_nodes": {
+        "g1_1": "Add",
+        "bxz": "Z"
+      },
+      "added_nodes": {},
+      "removed_wires": [
+        [
+          "bxz:0",
+          "g1_1:0"
+        ],
+        [
+          "bys0:0",
+          "g1_1:2"
+        ],
+        [
+          "g1_0:1",
+          "g1_1:1"
+        ]
+      ],
+      "added_wires": [
+        [
+          "bys0:0",
+          "g1_0:1"
+        ]
+      ],
+      "new_loops": 0
+    },
+    {
+      "step": 3,
+      "pair": [
+        "aadd",
+        "axs0"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed_nodes": {
+        "aadd": "Add",
+        "axs0": "S"
+      },
+      "added_nodes": {
+        "g3_0": "S",
+        "g3_1": "Add"
+      },
+      "removed_wires": [
+        [
+          "@a",
+          "aadd:1"
+        ],
+        [
+          "aadd:0",
+          "axs0:0"
+        ],
+        [
+          "aadd:2",
+          "ays0:0"
+        ],
+        [
+          "axs0:1",
+          "axs1:0"
+        ]
+      ],
+      "added_wires": [
+        [
+          "@a",
+          "g3_0:0"
+        ],
+        [
+          "axs1:0",
+          "g3_1:0"
+        ],
+        [
+          "ays0:0",
+          "g3_1:2"
+        ],
+        [
+          "g3_0:1",
+          "g3_1:1"
+        ]
+      ],
+      "new_loops": 0
+    },
+    {
+      "step": 4,
+      "pair": [
+        "g3_1",
+        "axs1"
+      ],
+      "rule": [
+        "Add",
+        "S"
+      ],
+      "removed_nodes": {
+        "g3_1": "Add",
+        "axs1": "S"
+      },
+      "added_nodes": {
+        "g4_0": "S",
+        "g4_1": "Add"
+      },
+      "removed_wires": [
+        [
+          "axs1:0",
+          "g3_1:0"
+        ],
+        [
+          "axs1:1",
+          "axz:0"
+        ],
+        [
+          "ays0:0",
+          "g3_1:2"
+        ],
+        [
+          "g3_0:1",
+          "g3_1:1"
+        ]
+      ],
+      "added_wires": [
+        [
+          "axz:0",
+          "g4_1:0"
+        ],
+        [
+          "ays0:0",
+          "g4_1:2"
+        ],
+        [
+          "g3_0:1",
+          "g4_0:0"
+        ],
+        [
+          "g4_0:1",
+          "g4_1:1"
+        ]
+      ],
+      "new_loops": 0
+    },
+    {
+      "step": 5,
+      "pair": [
+        "g4_1",
+        "axz"
+      ],
+      "rule": [
+        "Add",
+        "Z"
+      ],
+      "removed_nodes": {
+        "g4_1": "Add",
+        "axz": "Z"
+      },
+      "added_nodes": {},
+      "removed_wires": [
+        [
+          "axz:0",
+          "g4_1:0"
+        ],
+        [
+          "ays0:0",
+          "g4_1:2"
+        ],
+        [
+          "g4_0:1",
+          "g4_1:1"
+        ]
+      ],
+      "added_wires": [
+        [
+          "ays0:0",
+          "g4_0:1"
+        ]
+      ],
+      "new_loops": 0
+    }
+  ]
+}
