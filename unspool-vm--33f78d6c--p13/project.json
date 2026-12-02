@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P13",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P13",
+  "name": "Unspool Vm",
+  "category": "G",
+  "project_path": "unspool-vm--33f78d6c--p13",
+  "summary": "语言学习者逐条执行程序并回退分支和副作用。基于栈式字节码和可撤销日志还原指令前的控制与内存状态。",
+  "purpose": "语言学习者逐条执行程序并回退分支和副作用",
+  "core_mechanism": "基于栈式字节码和可撤销日志还原指令前的控制与内存状态",
+  "inputs_outputs": "汇编及步骤→状态轨迹、回退和重放",
+  "conditions": "Python",
+  "owner": "/root/p13",
+  "research": false,
+  "keywords": [
+    "系统",
+    "G",
+    "unspool-vm"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "2e0f3776f09b1813c6c319fc9e847a8ca15db5f7",
+  "source": "README.md",
+  "review": null,
+  "evidence": "evidence/v1-tests.txt",
+  "demo": "examples/countdown.session"
+}
