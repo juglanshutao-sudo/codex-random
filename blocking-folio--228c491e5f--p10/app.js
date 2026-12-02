@@ -4,47 +4,90 @@ const {stage,layout,printable,esc,fmt,code,color}=Drawing;
 const storageKey='blocking-folio-draft-v1';
 let book=structuredClone(SAMPLE),sceneNumber=0,time=0,hits=[],highlight=null,previous=null,playing=false,frame=0,drag=null;
 let notice='样剧已打开 · 编辑会保存到本机。';
-let draftDB=null,draftVersion=0,openedFile=0;
+let draftDB=null,draftVersion=0,openedFile=0,baseRevision=null;
+let saveQueue=Promise.resolve(),conflict=false,unsaved=false;
+function guardClose(e){e.preventDefault();e.returnValue=''}
+function setUnsaved(value){
+  if(unsaved===value)return;
+  unsaved=value;
+  if(value)window.addEventListener('beforeunload',guardClose);
+  else window.removeEventListener('beforeunload',guardClose);
+}
+function lockEditor(value){
+  document.querySelector('main').inert=value;
+  document.querySelector('header').inert=value;
+}
 async function restore(){
-  document.querySelector('main').inert=true;
-  document.querySelector('header').inert=true;
+  lockEditor(true);
   try{
     draftDB=await Archive.openDraftStore();
-    let saved=await Archive.draft(draftDB);
-    if(!saved){
-      const legacy=localStorage.getItem(storageKey);
-      if(legacy){
-        saved=Folio.validate(JSON.parse(legacy));
-        await Archive.draft(draftDB,saved);
-        localStorage.removeItem(storageKey);
-      }
-    }
-    if(saved){book=Folio.validate(saved);notice='已恢复本机草稿。'}
+    const head=await Archive.loadDraft(draftDB);
+    baseRevision=head.revision;
+    if(head.book){book=head.book;notice='已恢复本机草稿。'}
   }catch{
+    draftDB=null;
     notice='本机草稿无法读取，请使用项目文件。';
     try{
       const old=localStorage.getItem(storageKey);
       if(old){book=Folio.validate(JSON.parse(old));notice='已恢复旧草稿；请保存项目文件。'}
     }catch{}
   }finally{
-    document.querySelector('main').inert=false;
-    document.querySelector('header').inert=false;
+    lockEditor(false);
     render();say(notice);
   }
 }
 const scene=()=>book.scenes[sceneNumber];
-function say(msg){$('status').textContent=msg}
+const normalOpen=$('open').textContent,normalSave=$('save').textContent;
+function setConflict(value){
+  conflict=value;
+  $('open').textContent=value?'取回已存稿':normalOpen;
+  $('save').textContent=value?'导出本页副本':normalSave;
+}
+function say(msg){
+  $('status').textContent=conflict?msg+'。关闭本页前可导出副本，或取回已存稿。':msg;
+}
 function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶';$('play').setAttribute('aria-label','播放走位')}
-async function persist(msg){
-  const version=++draftVersion;
+function persist(msg){
+  const version=++draftVersion,snapshot=book;
+  setUnsaved(true);
+  if(conflict){say(msg+' · 仅保留在本页，可导出副本');return}
   say(msg+' · 正在保存草稿…');
-  try{
+  // Each write compares against the last durable version this tab observed,
+  // including the preceding write from this queue. Later snapshots supersede queued work.
+  saveQueue=saveQueue.then(async()=>{
+    if(conflict||version!==draftVersion)return;
     if(!draftDB)throw Error('本机存储不可用');
-    await Archive.draft(draftDB,book);
-    if(version===draftVersion)say(msg+' · 已存本机');
-  }catch{
+    const result=await Archive.saveDraft(draftDB,baseRevision,snapshot);
+    if(result.conflict){
+      setConflict(true);
+      say('草稿冲突 · 本页修改尚未写入本机草稿');
+      return;
+    }
+    baseRevision=result.revision;
+    if(version===draftVersion){setUnsaved(false);say(msg+' · 已存本机')}
+  }).catch(()=>{
     if(version===draftVersion)say(msg+' · 本机草稿未更新，请保存项目文件');
-  }
+  });
+}
+function exportLocal(){
+  download(book.title+(conflict?'－本页副本':'')+'.json',Archive.encode(book),'application/json');
+  // A download request cannot certify delivery to disk. Keep the conflict visible.
+  say(conflict?'已请求导出本页副本 · 本机仍保留已确认稿':'已导出可编辑项目文件。');
+}
+async function recoverDraft(){
+  if(!window.confirm('将下载本页副本，然后载入本机已确认的草稿。继续吗？'))return;
+  lockEditor(true);++openedFile;
+  try{
+    exportLocal();
+    await saveQueue;
+    const head=await Archive.loadDraft(draftDB);
+    if(!head.book)throw Error('找不到已确认草稿');
+    previous={book,sceneNumber,time,localConflict:true};
+    stop();book=head.book;baseRevision=head.revision;sceneNumber=0;time=0;
+    highlight=null;setConflict(false);
+    setUnsaved(false);render();say('已请求导出本页副本，并载入已确认的本机草稿。');
+  }catch(err){say('载入失败 · '+err.message+'。本页编辑仍可导出。')}
+  finally{lockEditor(false)}
 }
 function commit(edit,message,after){
   const next=structuredClone(book);
@@ -104,7 +147,9 @@ $('warnings').onclick=e=>{
 $('scenePicker').onchange=e=>{stop();sceneNumber=Number(e.target.value);time=0;highlight=null;render()};
 $('undo').onclick=()=>{
   if(!previous)return;
-  stop();({book,sceneNumber,time}=previous);previous=null;highlight=null;render();persist('已撤销');
+  stop();
+  if(previous.localConflict)setConflict(true);
+  ({book,sceneNumber,time}=previous);previous=null;highlight=null;render();persist('已撤销');
 };
 function textInput(id,title,value,wide=true){
   return '<label class="'+(wide?'wide':'')+'">'+title+'<input id="'+id+'" maxlength="72" value="'+esc(value)+'" required></label>';
@@ -253,9 +298,9 @@ function download(filename,data,type){
   const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');
   link.href=url;link.download=filename;link.hidden=true;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-$('save').onclick=()=>{download(book.title+'.json',Archive.encode(book),'application/json');say('已导出可编辑项目文件。')};
+$('save').onclick=exportLocal;
 $('export').onclick=()=>{download(book.title+'-走台图册.html',printable(book),'text/html;charset=utf-8');say('图册文件已生成，打开后可打印或另存为 PDF。')};
-$('open').onclick=()=>$('file').click();
+$('open').onclick=()=>{if(conflict)recoverDraft();else $('file').click()};
 $('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   const sequence=++openedFile;
@@ -263,7 +308,7 @@ $('file').onchange=async e=>{
     const data=await Archive.read(file);
     if(sequence!==openedFile)return;
     previous={book,sceneNumber,time};book=data;sceneNumber=0;time=0;highlight=null;stop();render();persist('已打开 '+book.title);
-  }catch(err){if(sequence===openedFile){++draftVersion;say('打开失败 · '+err.message)}}
+  }catch(err){if(sequence===openedFile)say('打开失败 · '+err.message)}
   if(sequence===openedFile)e.target.value='';
 };
 restore();
