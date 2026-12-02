@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "改口的渡船",
+  "category": "B",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P16",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1449,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "玩家从三地原创方言语料推断连续音变",
+  "main_user_action": "比较见证词，选择环境化规则并排序，预言保留词的读音",
+  "core_mechanism": "规则馈入与阻断产生能区分不同次序的词例，独立留词检验假说",
+  "inputs_outputs": "词表、音位与玩家规则序列→派生轨迹、盲测及关卡结局",
+  "distinct_from_related_projects": [
+    "手稿谱系与既有文字谜题都不以音变规则顺序改变后续匹配环境作为推理核心"
+  ],
+  "project_path": "ferry-of-sounds--cfd2505b6a--p16",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

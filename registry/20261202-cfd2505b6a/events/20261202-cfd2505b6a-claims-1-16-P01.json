@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "入席机会",
+  "category": "F",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P01",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1434,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "研究公民审议团中配额与个体入选机会的冲突",
+  "main_user_action": "给定名册、配额与票数，复验各个体最差边际",
+  "core_mechanism": "枚举有效委员会，用整数票册优化最低个人边际，与均匀抽有效委员会比较",
+  "inputs_outputs": "名册与席位规则→可验票册、边际和反例",
+  "distinct_from_related_projects": [
+    "pivotal-deal 估投票权，本题研究配额联合约束下的实际成团概率"
+  ],
+  "project_path": "panel-tickets--cfd2505b6a--p01",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

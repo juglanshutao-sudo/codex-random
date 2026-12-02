@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "错字家谱",
+  "category": "B",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P11",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1444,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "玩家从手稿异文恢复抄写谱系和跨支借抄",
+  "main_user_action": "对照见证本、选择父本和借抄片段，提交与重玩",
+  "core_mechanism": "用共同讹误和局部异读分辨继承与借抄，关卡可核验",
+  "inputs_outputs": "抄本读法与玩家假说→关系判定、解释和结局",
+  "distinct_from_related_projects": [
+    "TEI 展示校勘表不提供可解的祖本与横向污染推理游戏"
+  ],
+  "project_path": "copyists-crossing--cfd2505b6a--p11",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

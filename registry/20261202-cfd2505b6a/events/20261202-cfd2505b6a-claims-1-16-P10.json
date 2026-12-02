@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "下一班货列",
+  "category": "C",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P10",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1443,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "模型铁路操作员按会话使用车卡与循环运单产生可执行取送清单",
+  "main_user_action": "载入车位与运单，运行一班、登记交付，再开下一班",
+  "core_mechanism": "以实际抵达和交接为条件推进运单相位，处理未交付与在途车",
+  "inputs_outputs": "车卡、运单、站点状态→取送清单与可重开班次状态",
+  "distinct_from_related_projects": [
+    "night-yard 为固定线路调车谜题，本题管理跨班运单生命周期"
+  ],
+  "project_path": "waybill-shift--cfd2505b6a--p10",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "钢网孔尺",
+  "category": "C",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P07",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1440,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "制板人员在送制前核查焊膏层开口的释放几何",
+  "main_user_action": "读取受支持的 Gerber 焊膏层并定位可疑开口",
+  "core_mechanism": "解析闪绘、单位和孔径，再以开口面积与侧壁面积的比例按厚度检查",
+  "inputs_outputs": "焊膏 Gerber 与钢网厚度→可复查坐标、判据及不支持命令",
+  "distinct_from_related_projects": [
+    "与其他 PCB 连通或格式检查器的价值差异是可复现的钢网开口释放几何"
+  ],
+  "project_path": "paste-window--cfd2505b6a--p07",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

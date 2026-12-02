@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "只交一次",
+  "category": "G",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P14",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1447,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "语言学习者撰写消耗资源的规则并核验推演是否成立",
+  "main_user_action": "编写规则、给定库存和目标，生成并独立重验证书",
+  "core_mechanism": "规则的多重集前提、资源单用与持久规则形成可重放的证明语义",
+  "inputs_outputs": "规则与起止多重集→证明轨迹或失败见证",
+  "distinct_from_related_projects": [
+    "普通规则脚本的布尔真值不表达每份资源消耗及证书检查"
+  ],
+  "project_path": "once-ledger--cfd2505b6a--p14",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

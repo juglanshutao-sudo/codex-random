@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "第九个字模",
+  "category": "D",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P05",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1438,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "字符液晶作者将超出常驻槽数的动画制作成可重放写入序列",
+  "main_user_action": "提交帧和五乘八点阵，编译、模拟重放并检查不可行帧",
+  "core_mechanism": "在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
+  "inputs_outputs": "帧与字形→可重放的命令、预览与容量诊断",
+  "distinct_from_related_projects": [
+    "其他字库及像素画工具没有 LCD 可编程槽及屏幕引用生命周期"
+  ],
+  "project_path": "glyph-lease--cfd2505b6a--p05",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

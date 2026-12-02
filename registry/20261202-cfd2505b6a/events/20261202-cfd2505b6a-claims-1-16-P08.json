@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "两锅之间",
+  "category": "C",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P08",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1441,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "烘焙机操作者对照两份导出的实测温度曲线与阶段事件",
+  "main_user_action": "输入两批记录，映射投豆、转黄、一爆和出豆时刻，比较实际时长与同工艺相位温差",
+  "core_mechanism": "事件锚定分段时轴，保留原始时钟与缺测遮罩，在对照相位积分温差并报告可比较覆盖范围",
+  "inputs_outputs": "Artisan 工作流的批次导出与事件→叠合曲线、原时标对照、区间差异与缺口报告",
+  "distinct_from_related_projects": [
+    "区别一般对齐工具，按烘焙阶段事件和实测温度建立有来源的逐阶段对照"
+  ],
+  "project_path": "roast-phases--cfd2505b6a--p08",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

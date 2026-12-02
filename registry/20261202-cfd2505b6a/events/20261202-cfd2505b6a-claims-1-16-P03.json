@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "该留几张座",
+  "category": "F",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P03",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1436,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "研究者检验相同均值、不同尾部与有条件需求的订座保护",
+  "main_user_action": "扫描容量、价格、预测分布与真实分布，复验收益反转",
+  "core_mechanism": "Littlewood 边际尾概率给出保护量，对照精确期望收益枚举、均值保护与先到先得，拆分条件信息价值和错设代价",
+  "inputs_outputs": "离散到达分布与价格→保护政策、收益曲线与后悔值",
+  "distinct_from_related_projects": [
+    "seat-forge 依偏好分配已知席位，本题研究需求未实现时的两阶段收益决策"
+  ],
+  "project_path": "fare-hold--cfd2505b6a--p03",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}

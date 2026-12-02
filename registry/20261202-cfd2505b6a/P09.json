@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "偏心放样尺",
+  "category": "D",
+  "claim_event_id": "20261202-cfd2505b6a-claims-1-16-P09",
+  "transaction_id": "20261202-cfd2505b6a-claims-1-16",
+  "attempt_id": "20261202-cfd2505b6a-claims-1-16-956568d109",
+  "claim_sequence": 1442,
+  "based_on_coordination_commit": "956568d109561b8d9ef3f5edbde69e13c63f4da6",
+  "purpose": "制作偏心圆管过渡段纸模的工艺作者",
+  "main_user_action": "设置大小口、轴偏、分段，实尺导出并核对边长",
+  "core_mechanism": "截面圆周配对，逐三角用真实三维边长展开放样并标注接缝",
+  "inputs_outputs": "管口几何→1:1 模板和三角边长验算",
+  "distinct_from_related_projects": [
+    "Taper Atelier 仅支持同心扇环，本题用偏心两环的三维斜距逐三角展开，检验左右不对称及接缝"
+  ],
+  "project_path": "eccentric-gore--cfd2505b6a--p09",
+  "work_branch": "lab/batch-20261202-cfd2505b6a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:43:19.977030+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证及 V1 实现；按审查反馈深化"
+}
