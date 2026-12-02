@@ -1,4 +1,5 @@
 """CIEDE2000 for two CIELAB triples under unit parametric factors."""
+from fractions import Fraction
 from math import atan2, cos, degrees, exp, hypot, radians, sin, sqrt
 
 
@@ -24,10 +25,21 @@ def delta_e_00(reference, measured):
     hue_mean = (h1 + h2) / 2
     if c1 == 0 or c2 == 0:
         hue_delta, hue_mean = 0, h1 + h2
-    # Roundoff can put an exactly antipodal pair a few ulps above 180.
-    elif abs(hue_delta) > 180 + 1e-12:
-        hue_delta += -360 if hue_delta > 0 else 360
-        hue_mean += 180 if hue_mean < 180 else -180
+    elif (b1 < 0) != (b2 < 0):
+        # Only opposite half-planes can have a raw angle gap above 180.
+        # The adjusted determinant has the same sign as the unadjusted
+        # determinant because the common factor multiplying a* is positive.
+        # Its exact sign distinguishes both sides of an antipodal pair even
+        # when both atan2 differences round to precisely 180 degrees.
+        x1y2 = Fraction(a1) * Fraction(b2)
+        y1x2 = Fraction(b1) * Fraction(a2)
+        cross = x1y2 - y1x2
+        wraps = cross > 0 if b1 < 0 else cross < 0
+        if wraps:
+            hue_delta += 360 if b1 < 0 else -360
+            # On this branch the angle sum lies between 180 and 540.
+            # The sign of its sine places the mean on the proper side of zero.
+            hue_mean += 180 if x1y2 + y1x2 < 0 else -180
 
     chroma_mean = (c1 + c2) / 2
     light_offset = (l1 + l2) / 2 - 50

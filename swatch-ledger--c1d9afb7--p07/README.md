@@ -1,6 +1,6 @@
 # Swatch Ledger · 印刷打样色卡验收
 
-给打样员的离线命令行工具。把参考色卡和分光仪导出的测量 CSV 按色块 ID 对齐，指定本工单允许的最大 ΔE₀₀，即可得到要复测的具体色块。参考表中的编号可保留前导零，测量表可按扫描次序排列。支持 Python 3.9 及以上，只使用标准库。
+给打样员的离线命令行工具。直接导入 Fogra 的 CGATS 参考表或自备 CSV，与分光仪导出的测量表按色块 ID 对齐，指定本工单允许的最大 ΔE₀₀，即可得到要复测的具体色块。参考表中的编号可保留前导零，测量表可按扫描次序排列。支持 Python 3.9 及以上，只使用标准库。
 
 ## 实跑一次验收
 
@@ -22,7 +22,7 @@ python3 -m unittest discover -s tests -v
 
 ## 接入自己的色卡
 
-使用 UTF-8 逗号分隔 CSV，可带 BOM，首行为区分大小写的字段名。两份文件都须含以下字段；附加业务列可保留在源文件。分光仪如导出 CGATS 或 Excel，应先映射为此 CSV。
+使用 UTF-8 逗号分隔 CSV，可带 BOM，首行为区分大小写的字段名。两份文件都须含以下字段；附加业务列可保留在源文件。仪器专有格式和 Excel 工作簿可先映射为此 CSV。
 
 |字段|含义与处理|
 |---|---|
@@ -30,11 +30,29 @@ python3 -m unittest discover -s tests -v
 |L, a, b|CIELAB 原始数值，L* 在 0 至 100，三个分量均须有限，小数点使用英文句点。|
 |illuminant|计算输入 Lab 时所用的光源，支持 A、C、D50、D55、D65、D75、E、F2、F7、F11。|
 |observer|2 表示 CIE 1931 2°，10 表示 CIE 1964 10°。|
-|geometry, backing, measurement_mode|可选测量几何、衬底和仪器测量模式。例如 45/0、white、M1。两表均声明对应列时值须相同，只在一侧声明也会报错。|
+|geometry, backing, measurement_mode, polarization|可选测量几何、衬底、仪器测量模式与偏振状态。例如 45/0、white、M1、none。两表均声明对应列时值须相同，只在一侧声明也会报错。|
 
 一份文件须具有一致条件，两份文件的已声明条件也须一致。软件依据仪器提供的 Lab 直接计算，每个参数因子 kL、kC、kH 都取 1。它不会从光谱计算 Lab 或进行光源转换。操作者仍须核对未录入的仪器模式、衬底、取样方式和仪器校准。演示用的容差 2 是示例工单约定。特定标准的整张样张认证还涉及规定色块、统计量和测量条件。
 
 **报告与退出码**。无舍入的 ΔE₀₀ ≤ 容差判为 PASS。逐块状态包括 PASS、FAIL、MISSING、EXTRA。文件先按参考表次序列出，再追加测量表独有 ID。汇总均值和最大值只统计成功配对项，未配对时为 JSON null。最大值并列时列首个参考 ID。报告记录两个输入文件名、各自 SHA-256、样本数、条件、容差和参数。程序退出码 0 表示整单合格，1 表示有例外需处置，2 表示输入或输出错误。导入表格软件时把 patch_id 列设为文本。
+
+## 从印刷参考表直接打样
+
+```bash
+python3 swatch.py examples/FOGRA39-seven.txt examples/press-first-conditions.csv --tolerance 2 --out results/cgats-first
+python3 swatch.py examples/FOGRA39-seven.txt examples/press-retest-conditions.csv --tolerance 2 --out results/cgats-retest
+```
+
+两份输入均可使用受支持的表格。程序按文件首行识别 ISO28178 或 CGATS.17 单表，以 SAMPLE_ID 和 LAB_L/A/B 读取 CIELAB，检查 NUMBER_OF_FIELDS、NUMBER_OF_SETS、字段唯一性以及 END_DATA。其余 CMYK、XYZ 数值可与 Lab 共存。随附七行表从 ICC 公布的 FOGRA39 原文件抽样，仅更新色块总数并以 LF 保存。首样和复测是模拟仪器导出。[首样报告](evidence/v3-first-proof/report.json) · [复测逐块表](evidence/v3-second-proof/patches.csv)
+
+支持 Fogra 样式的 INSTRUMENTATION 逗号分隔条件。光源与 2°/10° 观察者必须明确。支持 45/0、0/45、d/8、8/d 几何，white/black backing、no polarisation filter 和 M0–M3 模式。程序保留原说明、衬底、几何和声明的滤镜/模式；仅写 ISO 13655 时不推断 M0 或 M1。未知条件短语、重复说明、多表和不支持的表头关键字返回退出码 2。光谱表、仅 XYZ 和含其他仪器专有关键字的文件需先按前述方法转换。若测量 CSV 未标偏振状态，与声明了无偏振滤镜的 FOGRA39 比较将提示条件不一致。
+
+**整表复验**。下载 ICC 的文件，以本机 LittleCMS 的独立 IT8 解析结果生成倒序测量表，再在容差 0 下核对 1,485 个编号及全部 4,455 个 Lab 分量。日常打样只需 Python。此项复验另需系统安装 LittleCMS 2。[原文件](https://registry.color.org/cmyk-registry/chardata/FOGRA39.txt) · [复验输出](evidence/v3-full-source.txt)
+
+```bash
+curl -fsSLo FOGRA39.txt https://registry.color.org/cmyk-registry/chardata/FOGRA39.txt
+python3 -B evidence/check_fogra.py FOGRA39.txt
+```
 
 ## 为什么选这些参照
 
@@ -51,6 +69,7 @@ python3 -m unittest discover -s tests -v
 
 负责人为 P07（/root/p07），登记目录为 swatch-ledger--c1d9afb7--p07。重点是跨越色相分支时的数值正确性，以及色卡行顺序变化时的可追溯性。以全部公开测试对、异常输入、首样失败和复样通过作为验收条件。开发使用 Python、unittest、公开文档检索、Superpowers 的测试驱动与完成前验证方法。
 
-- [V0/V1 阶段与验收资料](evidence/stages.md)
+- [V0 至 V3 阶段与验收资料](evidence/stages.md)
+- [V1 独立评审](../_lab/batches/20261201-c1d9afb7/reviews/p07-v1.md) · [对径高精度测试](tests/antipodes.csv) · [V3 全部测试](evidence/v3-tests.txt)
 - [34 对逐项原始结果](evidence/v0-vectors.csv) · [运行记录](evidence/v1-tests.txt) · [导出重开记录](evidence/v1-workflow.txt)
 - 数值核验数据来自 Sharma、Wu、Dalal 的[公开补充测试表](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/dataNprograms/ciede2000testdata.txt)，本地仅保留七列数值。未引入第三方实现代码。FOGRA39 七组数值的来源见上表。原创代码与原创说明采用 [MIT 许可证](LICENSE)，第三方公开数值及其归属单列于此。
