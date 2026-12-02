@@ -44,4 +44,4 @@ V1 独立使用发现仅有悬空指针的人物详情会漏报。V2 加入未�
 
 ## 本批独立验收
 
-已验证源码版本 [`8c1f098024`](https://github.com/juglanshutao-sudo/codex-random/tree/8c1f09802416cf743e844a66bb48fe444efce5ee/gedcom-kin--b7f31--p06)。独立审查记录见 [P06-root](../_lab/batches/20261201-b7f31/reviews/P06-root.md)。
+已验证源码版本 [`8c1f098024`](https://github.com/juglanshutao-sudo/codex-random/tree/8c1f09802416cf743e844a66bb48fe444efce5ee/gedcom-kin--b7f31--p06)。独立审查记录见 [P06-accept_gedcom](../_lab/batches/20261201-b7f31/reviews/P06-accept_gedcom.md)、[P06-root](../_lab/batches/20261201-b7f31/reviews/P06-root.md)。

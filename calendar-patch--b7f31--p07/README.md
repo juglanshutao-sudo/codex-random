@@ -51,4 +51,4 @@ python3 -B calendar_patch.py examples/readiness-before.rss examples/readiness-af
 
 ## 本批独立验收
 
-已验证源码版本 [`8b0402bf31`](https://github.com/juglanshutao-sudo/codex-random/tree/8b0402bf312f86a6b00b50f6ec1074525e9c0ffe/calendar-patch--b7f31--p07)。独立审查记录见 [P07-root](../_lab/batches/20261201-b7f31/reviews/P07-root.md)。
+已验证源码版本 [`8b0402bf31`](https://github.com/juglanshutao-sudo/codex-random/tree/8b0402bf312f86a6b00b50f6ec1074525e9c0ffe/calendar-patch--b7f31--p07)。独立审查记录见 [P07-accept_calendar](../_lab/batches/20261201-b7f31/reviews/P07-accept_calendar.md)、[P07-root](../_lab/batches/20261201-b7f31/reviews/P07-root.md)。
