@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_long_title_wraps_and_reserves_title_height (test_stitch.CompilerTests.test_long_title_wraps_and_reserves_title_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 79, in test_long_title_wraps_and_reserves_title_height
+    self.assertGreater(len(heading), 1)
+AssertionError: 0 not greater than 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=1)

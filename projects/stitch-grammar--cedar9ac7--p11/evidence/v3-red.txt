@@ -1,0 +1,99 @@
+======================================================================
+FAIL: test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) (row='K, [K2]*, K')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 111, in test_ambiguous_and_impossible_fills_explain_failure
+    self.assertIn(reason, proc.stderr)
+AssertionError: 'remainder 1' not found in '/tmp/tmp91kkrvbb/pattern.knit:2:14: expected xN after ]\n1 RS: K, [K2]*, K\n             ^\n'
+
+======================================================================
+FAIL: test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) (row='[YO]*, K5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 111, in test_ambiguous_and_impossible_fills_explain_failure
+    self.assertIn(reason, proc.stderr)
+AssertionError: 'consumes no old' not found in '/tmp/tmp91kkrvbb/pattern.knit:2:11: expected xN after ]\n1 RS: [YO]*, K5\n          ^\n'
+
+======================================================================
+FAIL: test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) (row='[K]*, [P]*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 111, in test_ambiguous_and_impossible_fills_explain_failure
+    self.assertIn(reason, proc.stderr)
+AssertionError: 'one fill' not found in '/tmp/tmp91kkrvbb/pattern.knit:2:10: expected xN after ]\n1 RS: [K]*, [P]*\n         ^\n'
+
+======================================================================
+FAIL: test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) (row='[[K]*]x2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 111, in test_ambiguous_and_impossible_fills_explain_failure
+    self.assertIn(reason, proc.stderr)
+AssertionError: 'top level' not found in '/tmp/tmp91kkrvbb/pattern.knit:2:11: expected xN after ]\n1 RS: [[K]*]x2\n          ^\n'
+
+======================================================================
+FAIL: test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) (row='K5, [P]*, P')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 111, in test_ambiguous_and_impossible_fills_explain_failure
+    self.assertIn(reason, proc.stderr)
+AssertionError: 'fixed instructions need 6' not found in '/tmp/tmp91kkrvbb/pattern.knit:2:14: expected xN after ]\n1 RS: K5, [P]*, P\n             ^\n'
+
+======================================================================
+FAIL: test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops (test_stitch.CompilerTests.test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops) (cast=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 89, in test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /tmp/tmp_omtdbjs/pattern.knit:2:25: expected xN after ]
+1 RS: K, [[YO, K2TOG]x2]*, P
+                        ^
+
+
+======================================================================
+FAIL: test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops (test_stitch.CompilerTests.test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops) (cast=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 89, in test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /tmp/tmp_omtdbjs/pattern.knit:2:25: expected xN after ]
+1 RS: K, [[YO, K2TOG]x2]*, P
+                        ^
+
+
+======================================================================
+FAIL: test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops (test_stitch.CompilerTests.test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops) (cast=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 89, in test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /tmp/tmp_omtdbjs/pattern.knit:2:25: expected xN after ]
+1 RS: K, [[YO, K2TOG]x2]*, P
+                        ^
+
+
+======================================================================
+FAIL: test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops (test_stitch.CompilerTests.test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops) (cast=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 89, in test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /tmp/tmp_omtdbjs/pattern.knit:2:25: expected xN after ]
+1 RS: K, [[YO, K2TOG]x2]*, P
+                        ^
+
+
+======================================================================
+FAIL: test_fill_solves_using_inputs_even_when_output_grows (test_stitch.CompilerTests.test_fill_solves_using_inputs_even_when_output_grows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 99, in test_fill_solves_using_inputs_even_when_output_grows
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : /tmp/tmpihgilybu/pattern.knit:2:15: expected xN after ]
+1 RS: K, [KFB]*, K => 8
+              ^
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.208s
+
+FAILED (failures=10)
