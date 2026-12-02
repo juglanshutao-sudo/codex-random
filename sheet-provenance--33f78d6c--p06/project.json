@@ -18,11 +18,27 @@
     "C",
     "sheet-provenance"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "2500e5f3817b4f36f75f4327e4429e25751711f2",
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a188229d4af770a1329812ee1674c1b56832888d",
   "source": "README.md",
-  "review": null,
-  "evidence": null,
-  "demo": null
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-trace.json",
+  "demo": "examples/palmer/observations.zip",
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "run": "python sheet_provenance.py verify examples/palmer/observations.zip",
+  "references": [
+    "https://csvkit.readthedocs.io/en/latest/scripts/csvstack.html",
+    "https://www.w3.org/TR/tabular-data-model/#simple-example",
+    "https://specs.frictionlessdata.io/table-schema/",
+    "https://www.rfc-editor.org/rfc/rfc4180#section-2"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "examples/palmer/prepare.py": "be81472209aa1bfff7cee28b32da9010c99310de51b289c137065d1cf6b243bb",
+    "sheet_provenance.py": "03e4a76ce6bcf23e28107b01e3ba7413c00e632491e395bc3b8ebb5e67a672ab",
+    "tests/test_workflow.py": "8d0c7b2cf542ed7b3945d14497db563cea74cd9e6ac944b55bbd5d48281b3f56"
+  }
 }
