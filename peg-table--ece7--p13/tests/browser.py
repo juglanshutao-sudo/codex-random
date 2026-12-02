@@ -60,8 +60,15 @@ def run():
         page.locator("#seedInput").fill("0317")
         page.locator("#begin").click()
         full_deal = json.loads((ROOT/"examples"/"table-0317.json").read_text())
-        for col in full_deal["moves"]:
+        for step, col in enumerate(full_deal["moves"], start=1):
             page.keyboard.press(str(col+1))
+            if step == 17:
+                fourth = page.locator("[data-col='3']")
+                assert page.locator("#count").inner_text() == "29"
+                assert fourth.is_disabled() and "梅花4" in fourth.get_attribute("aria-label")
+                assert fourth.locator(".blocked-tag").inner_text() == "超出 31"
+                assert fourth.locator("..").locator(".next").inner_text() == "下张 A♠"
+                page.screenshot(path=OUT/"blocked.png", animations="disabled")
         assert page.locator("#score").inner_text()=="36"
         assert page.locator("#left").inner_text()=="余牌 0 / 52"
         page.locator("#new").click()
@@ -82,6 +89,8 @@ def run():
         small=phone.new_page()
         small.on("pageerror", lambda e: errors.append(str(e)))
         small.goto(base)
+        assert small.locator("#quick").evaluate("(e)=>e.open")
+        assert "目标 35 分，覆盖 0 至 39 分" in small.locator("#pegboard").get_attribute("aria-label")
         small.locator("[data-col='2']").tap()
         small.locator("[data-col='3']").tap()
         assert small.locator("#score").inner_text()=="2"
@@ -90,8 +99,18 @@ def run():
         small.set_viewport_size({"width":320,"height":640})
         assert small.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert small.locator("[data-col='0']").bounding_box()["width"]>=44
+        small.set_viewport_size({"width":390,"height":844})
+        small.locator("#new").tap()
+        small.locator("#mode").select_option("lesson")
+        small.locator("#begin").tap()
+        for i in [4,1,2,1,4,3,2,3]:
+            small.keyboard.press(str(i))
+        assert small.evaluate("document.activeElement.id") == "finish"
+        finish_rect = small.locator("#finish").bounding_box()
+        assert finish_rect["y"] >= 0 and finish_rect["y"] + finish_rect["height"] <= 844
+        small.screenshot(path=OUT/"mobile-win.png", animations="disabled")
         assert not errors, errors
-        results={"browser":"Chromium "+browser.version,"checks":["52 keyboard plays for 36 points, replay import, completed reload and 0–52 history","8-card win 21 and loss 11 using keyboard","two plays, saved reload, export round-trip fields, invalid import kept current game","390×844 touch play; 320px overflow and minimum card width"],"desktop":"1280×850","mobile":"390×844","pageErrors":errors}
+        results={"browser":"Chromium "+browser.version,"mobileWin":{"focus":"finish","bounds":finish_rect},"checks":["35 target visible on same board as 2 points; initial mobile rules open","separate blocked 4♣ at 29 and next A♠ at step 17","52 keyboard plays for 36 points, replay import, completed reload and 0–52 history","8-card win 21 and loss 11 using keyboard","two plays, saved reload, export round-trip fields, invalid import kept current game","390×844 touch play; 320px overflow and minimum card width"],"desktop":"1280×850","mobile":"390×844","pageErrors":errors}
         print(json.dumps(results,ensure_ascii=False,indent=2))
         browser.close()
     server.shutdown()

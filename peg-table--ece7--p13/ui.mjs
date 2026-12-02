@@ -355,10 +355,10 @@ function board() {
     )
     ctx.stroke()
   }
-  const start = Math.floor(state.score / 30) * 30
+  const rows = Math.max(2, Math.floor(Math.max(state.score, goal) / 10) + 1)
   const x0 = 28,
     dx = (w - 2 * x0) / 9,
-    dy = (h - 28) / 2,
+    dy = (h - 28) / (rows - 1),
     r = Math.min(4, dx * 0.24)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -368,7 +368,7 @@ function board() {
     14 + Math.floor(n / 10) * dy,
   ]
   ctx.beginPath()
-  for (let n = 0; n < 30; n++) {
+  for (let n = 0; n < rows * 10; n++) {
     const [x, y] = position(n)
     if (n) ctx.lineTo(x, y)
     else ctx.moveTo(x, y)
@@ -376,11 +376,11 @@ function board() {
   ctx.strokeStyle = '#6e4c2b6b'
   ctx.lineWidth = 1.2
   ctx.stroke()
-  for (let row = 0; row < 3; row++) {
+  for (let row = 0; row < rows; row++) {
     ctx.fillStyle = '#533b26'
-    ctx.fillText(String(start + 10 * row), row % 2 ? w - 12 : 12, 14 + row * dy)
+    ctx.fillText(String(10 * row), row % 2 ? w - 12 : 12, 14 + row * dy)
   }
-  for (let n = 0; n < 30; n++) {
+  for (let n = 0; n < rows * 10; n++) {
     const [x, y] = position(n)
     ctx.beginPath()
     ctx.arc(x, y + 0.8, r + 1, 0, 7)
@@ -390,7 +390,27 @@ function board() {
     ctx.arc(x, y, r, 0, 7)
     ctx.fillStyle = '#634c34'
     ctx.fill()
-    if (n + start === state.score) {
+    if (n === goal) {
+      ctx.beginPath()
+      for (const [i, [rx, ry]] of [
+        [0, -1],
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+      ].entries()) {
+        const px = x + rx * (r + 4.2),
+          py = y + ry * (r + 4.2)
+        if (i === 0) ctx.moveTo(px, py)
+        else ctx.lineTo(px, py)
+      }
+      ctx.closePath()
+      ctx.fillStyle = '#ffe29c'
+      ctx.fill()
+      ctx.strokeStyle = '#68491c'
+      ctx.lineWidth = 1.5
+      ctx.stroke()
+    }
+    if (n === state.score) {
       ctx.beginPath()
       ctx.arc(x, y - 1, r + 2.5, 0, 7)
       ctx.fillStyle = '#a63c2c'
@@ -404,12 +424,13 @@ function board() {
     'aria-label',
     '钉板当前位置 ' +
       state.score +
-      ' 分，本段 ' +
-      start +
-      ' 至 ' +
-      (start + 29),
+      ' 分，目标 ' +
+      goal +
+      ' 分，覆盖 0 至 ' +
+      (rows * 10 - 1) +
+      ' 分',
   )
-  $('range').textContent = start + ' – ' + (start + 29) + ' 分'
+  $('boardGoal').textContent = goal + ' 分'
 }
 function awards(e) {
   return e.awards.map((a) => a.name + ' +' + a.pts).join(' · ')
@@ -458,9 +479,8 @@ function render() {
         (can ? '' : 'disabled') +
         '>' +
         (c ? cardFace(c) : '空列') +
-        '</button><div class="next">' +
-        (c && !can ? '超出 31' : '下张') +
-        ' <b>' +
+        (c && !can ? '<span class="blocked-tag">超出 31</span>' : '') +
+        '</button><div class="next">下张 <b>' +
         (next ? face(next) : '—') +
         '</b></div></div>'
       )
@@ -469,6 +489,10 @@ function render() {
   document.querySelectorAll('.portrait').forEach(portrait)
   $('score').textContent = state.score
   $('target').textContent = goal
+  $('pegboard').style.setProperty(
+    '--peg-rows',
+    Math.max(2, Math.floor(Math.max(state.score, goal) / 10) + 1),
+  )
   board()
   const scored = state.log
     .filter((e) => e.delta)
@@ -498,7 +522,7 @@ function render() {
       ' 点' +
       (last.delta ? '　<b>' + awards(last) + '</b>' : '　无组合') +
       (last.stop && state.left ? '　· 新轮归零' : '')
-    : '点击列顶牌，或按键盘 1–4 出牌。'
+    : '选列顶牌或按 1–4。凑 15 / 31 得 2 分，末尾成对或成顺也得分。'
   $('finish').hidden = !!state.left
   if (!state.left) {
     $('finishTitle').textContent =
@@ -521,6 +545,10 @@ function choose(i, fromKeyboard = false) {
   state = play(state, i)
   save()
   render()
+  if (!state.left) {
+    $('finish').focus()
+    return
+  }
   if (fromKeyboard)
     document
       .querySelector(
@@ -592,6 +620,7 @@ $('file').onchange = async () => {
     save()
     $('dialog').close()
     render()
+    if (!state.left) $('finish').focus()
   } catch (e) {
     $('loadError').textContent = '导入失败，当前牌局已保留。' + e.message
   }
@@ -655,11 +684,6 @@ $('replayBtn').onclick = () => {
   $('next').onclick = () => show(Number($('step').value) + 1)
   show(n)
 }
-const wide = matchMedia('(min-width: 681px)')
-const sizeQuick = () => {
-  $('quick').open = wide.matches
-}
-sizeQuick()
-wide.addEventListener('change', sizeQuick)
+$('quick').open = true
 new ResizeObserver(board).observe($('pegboard'))
 render()

@@ -68,7 +68,10 @@
           <figure>
             <canvas id="pegboard" role="img"></canvas>
             <figcaption>
-              <span><i class="peg"></i> 当前位置</span><span id="range"></span>
+              <span><i class="peg"></i> 当前位置</span
+              ><span
+                ><i class="goal-mark"></i> 目标 <b id="boardGoal"></b
+              ></span>
             </figcaption>
           </figure>
           <div class="side-bottom">
@@ -88,7 +91,14 @@
           </details>
         </aside>
       </div>
-      <div class="finish" id="finish" hidden>
+      <div
+        class="finish"
+        id="finish"
+        role="region"
+        aria-labelledby="finishTitle"
+        tabindex="-1"
+        hidden
+      >
         <div>
           <strong id="finishTitle"></strong>
           <p id="finishText"></p>

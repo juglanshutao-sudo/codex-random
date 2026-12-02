@@ -846,3 +846,42 @@ dialog small {
     font-size: 15px;
   }
 }
+#pegboard {
+  height: calc(12px + 26px * var(--peg-rows, 4));
+}
+.goal-mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #68491c;
+  background: #ffe29c;
+  transform: rotate(45deg);
+  margin-right: 2px;
+}
+.blocked-tag {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 24%;
+  padding: 2px 0;
+  text-align: center;
+  background: #23382f;
+  color: #fffde9;
+  font: 600 12px/1.4 var(--sans);
+  border-radius: 2px;
+}
+.playing:disabled:has(.blocked-tag) {
+  filter: none;
+}
+.playing:disabled:has(.blocked-tag) > :not(.blocked-tag) {
+  opacity: 0.45;
+}
+.finish:focus {
+  outline: 2px solid #8a6536;
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .scoreboard #pegboard {
+    height: calc(12px + 21px * var(--peg-rows, 4));
+  }
+}

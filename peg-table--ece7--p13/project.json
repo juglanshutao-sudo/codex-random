@@ -5,10 +5,28 @@
   "purpose": "单人玩家从四列公开牌顶选择下一张以累积钉板分",
   "main_user_action": "看列顶和次牌预告，选择列以规划凑点、对子和顺子的出牌顺序",
   "core_mechanism": "限和 31 的连续出牌，按末尾点级顺序计分，四列揭牌形成残局计划",
-  "keywords": ["单人纸牌", "cribbage", "pegging", "四列残局", "确定性回放"],
-  "status": "v1_awaiting_independent_review",
-  "version": "V1",
+  "keywords": [
+    "单人纸牌",
+    "cribbage",
+    "pegging",
+    "四列残局",
+    "确定性回放"
+  ],
+  "status": "v2_awaiting_recheck",
+  "version": "V2",
   "run": "python3 -m http.server 8013 --bind 127.0.0.1（在本目录运行，然后访问 http://localhost:8013/）",
-  "review": "作者自验通过，待独立功能与视觉审查",
-  "evidence": ["examples/v0.mjs", "evidence/v0.json", "evidence/engine.txt", "evidence/browser.json", "evidence/desktop.png", "evidence/mobile.png", "examples/table-0317.json", "examples/end-08.json", "DEVELOPMENT.md"]
+  "review": "已修复视觉盲审与独立功能评审的问题，已实操自验，待独立复验",
+  "evidence": [
+    "examples/v0.mjs",
+    "evidence/v0.json",
+    "evidence/engine.txt",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "examples/table-0317.json",
+    "examples/end-08.json",
+    "DEVELOPMENT.md",
+    "evidence/blocked.png",
+    "evidence/mobile-win.png"
+  ]
 }
