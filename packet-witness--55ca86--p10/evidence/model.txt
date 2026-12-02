@@ -1,0 +1,25 @@
+失踪的外封 LR {
+  count: 3,
+  holes: [ [ 35, 19 ], [ 65, 19 ], [ 135, 19 ] ],
+  top: 'R−',
+  bottomToTop: [ 'M+', 'L−', 'R−' ]
+}
+失踪的外封 RL {
+  count: 3,
+  holes: [ [ 35, 19 ], [ 65, 19 ], [ 135, 19 ] ],
+  top: 'L−',
+  bottomToTop: [ 'M+', 'R−', 'L−' ]
+}
+偏航的针眼 D {
+  count: 2,
+  holes: [ [ 31, 61 ], [ 61, 31 ] ],
+  top: 'E−',
+  bottomToTop: [ 'S+', 'E−' ]
+}
+偏航的针眼 U {
+  count: 2,
+  holes: [ [ 19, 49 ], [ 31, 61 ] ],
+  top: 'W−',
+  bottomToTop: [ 'S+', 'W−' ]
+}
+Verified two-stage ambiguity, both independent inverses, invalid folds, packet edge, outside and unsatisfiable evidence.

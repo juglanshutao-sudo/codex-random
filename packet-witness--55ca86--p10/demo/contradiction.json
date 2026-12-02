@@ -1,0 +1,38 @@
+{
+  "case": "harbour",
+  "stage": 2,
+  "compatible": [
+    "LR"
+  ],
+  "inspections": [
+    {
+      "history": "RL",
+      "count": 3,
+      "holes": [
+        [
+          35,
+          19
+        ],
+        [
+          65,
+          19
+        ],
+        [
+          135,
+          19
+        ]
+      ],
+      "top": "L−",
+      "bottomToTop": [
+        "M+",
+        "R−",
+        "L−"
+      ],
+      "firstConflict": {
+        "id": "A",
+        "expected": "R−",
+        "actual": "L−"
+      }
+    }
+  ]
+}

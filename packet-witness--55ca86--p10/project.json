@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "title": "折信侦探台",
+  "category": "B",
+  "purpose": "纸谜玩家",
+  "main_user_action": "依据折后可见的窗、戳与纸锁线索复原操作并验解",
+  "core_mechanism": "离散翻折跟踪纸片方向和层序，通过可见痕迹搜索等价折史",
+  "inputs_outputs": "有序折法、纸面线索→解证书、逐步打开及可印纸模",
+  "distinct_from_related_projects": [
+    "折纸展示之外，玩家需从外部痕迹推断折史"
+  ],
+  "project_path": "packet-witness--55ca86--p10",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "09d118aef93d4e0294691e0a01f74a1d",
+  "claim_event_id": "55ca865826-intake-P10",
+  "claim_sequence": 1329,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1_ready_for_independent_review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立评审及针对性返工",
+  "version": "V1",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "demo/dossier.pdf",
+  "review": "pending"
+}

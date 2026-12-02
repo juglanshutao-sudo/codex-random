@@ -1,0 +1,50 @@
+{
+  "case": "compass",
+  "stage": 1,
+  "compatible": [
+    "D",
+    "U"
+  ],
+  "inspections": [
+    {
+      "history": "D",
+      "count": 2,
+      "holes": [
+        [
+          31,
+          61
+        ],
+        [
+          61,
+          31
+        ]
+      ],
+      "top": "E−",
+      "bottomToTop": [
+        "S+",
+        "E−"
+      ],
+      "firstConflict": null
+    },
+    {
+      "history": "U",
+      "count": 2,
+      "holes": [
+        [
+          19,
+          49
+        ],
+        [
+          31,
+          61
+        ]
+      ],
+      "top": "W−",
+      "bottomToTop": [
+        "S+",
+        "W−"
+      ],
+      "firstConflict": null
+    }
+  ]
+}
