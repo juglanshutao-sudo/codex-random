@@ -81,6 +81,28 @@ class AlarmTests(unittest.TestCase):
         d.budget = F(0)
         self.assertTrue(all(r.threshold is None for r in prepare(d)[2].values()))
 
+    def test_exported_interval_endpoints_roundtrip(self):
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td)/"out"
+            cmd = [sys.executable, "-B", str(ROOT/"alarm.py"), "study", str(CONFIG),
+                   "--out", str(dest), "--fractions"]
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            interval = json.loads((dest/"budget-interval.json").read_text())
+            self.assertIn(interval["lower"], result.stdout)
+            self.assertIn(interval["upper"], result.stdout)
+            d = read_design(CONFIG)
+            chosen = prepare(d)[2]
+            d.budget = F(interval["lower"])
+            self.assertEqual(chosen, prepare(d)[2])
+            d.budget = F(interval["upper"])
+            self.assertNotEqual(chosen, prepare(d)[2])
+            self.assertTrue(interval["lower_inclusive"])
+            self.assertFalse(interval["upper_inclusive"])
+            d.budget = F(1)
+            from alarm import stable_interval
+            _, risk, selected, above = prepare(d)
+            self.assertEqual(stable_interval(risk, selected, above)[1:], (F(1), True))
+
     def test_pareto_same_cost_ties_and_undefined(self):
         rows = [dict(null_fa=f, conditional=c)
                 for f, c in ((0, 0), (1, 0), (1, 2), (1, 2), (2, 1), (3, None))]

@@ -240,12 +240,22 @@ def scan(d, null, risk, selected):
     return candidates, grid, timeline
 
 
+def stable_interval(risk, selected, above):
+    lower = max(risk[r] for r in selected.values())
+    ends = [risk[r] for r in above.values() if r is not None]
+    return lower, min(ends) if ends else Fraction(1), not ends
+
+
 def study(d, path, dest, exact):
     if dest is not None and (dest.exists() or dest.is_symlink()):
         raise ValueError(f"choose a new output directory; {dest} already exists")
     null, risk, selected, above = prepare(d)
     calibration = calibrate(d, risk, selected, above)
     candidates, grid, timeline = scan(d, null, risk, selected)
+    lower, upper, closed_upper = stable_interval(risk, selected, above)
+    bounds = {"lower": str(lower), "lower_inclusive": True,
+              "upper": str(upper), "upper_inclusive": closed_upper}
+    bracket = "]" if closed_upper else ")"
     if dest is not None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as work:
@@ -254,6 +264,8 @@ def study(d, path, dest, exact):
             for name, rows in (("calibration", calibration), ("candidates", candidates),
                                ("grid", grid), ("timeline", timeline)):
                 save_csv(stage / (name + ".csv"), rows, exact)
+            (stage / "budget-interval.json").write_text(
+                json.dumps(bounds, indent=2) + "\n", encoding="utf-8")
             shutil.copyfile(path, stage / "input.json")
             stage.rename(dest)
     print(f"Null budget {display(d.budget)} across {d.horizon} inspections; "
@@ -261,10 +273,9 @@ def study(d, path, dest, exact):
     for row in calibration:
         print(f"{row['family']:5} threshold {row['threshold']}: risk {display(row['null_fa'])}, "
               f"next more sensitive risk {display(row['above_null_fa']) or 'none'}")
-    lower = max(risk[r] for r in selected.values())
-    ends = [risk[r] for r in above.values() if r]
-    hi = f"{display(min(ends))})" if ends else "1]"
-    print(f"Both choices stay fixed for budget in [{display(lower)}, {hi}.")
+    if not exact:
+        print(f"Approximate budget interval: [{display(lower)}, {display(upper)}{bracket}.")
+    print(f"Exact budget interval (copy endpoints as strings): [{lower}, {upper}{bracket}.")
     focus = next(x for x in grid if (x["p"], x["length"]) == d.focus)
     print(f"Focus p={display(focus['p'])}, length={focus['length']}; conditional detection:")
     print(f"  cusum {display(focus['cusum'])}, run {display(focus['run'])}, higher {focus['higher']}")
