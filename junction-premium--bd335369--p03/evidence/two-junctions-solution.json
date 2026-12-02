@@ -1,0 +1,108 @@
+{
+  "kmb": {
+    "cost": 9,
+    "edges": [
+      [
+        "A",
+        "X",
+        2
+      ],
+      [
+        "B",
+        "X",
+        2
+      ],
+      [
+        "C",
+        "Y",
+        2
+      ],
+      [
+        "D",
+        "Y",
+        2
+      ],
+      [
+        "X",
+        "Y",
+        1
+      ]
+    ],
+    "closure_sum": 13,
+    "paths": [
+      {
+        "terminals": [
+          "A",
+          "B"
+        ],
+        "distance": 4,
+        "path": [
+          "A",
+          "X",
+          "B"
+        ]
+      },
+      {
+        "terminals": [
+          "A",
+          "C"
+        ],
+        "distance": 5,
+        "path": [
+          "A",
+          "X",
+          "Y",
+          "C"
+        ]
+      },
+      {
+        "terminals": [
+          "C",
+          "D"
+        ],
+        "distance": 4,
+        "path": [
+          "C",
+          "Y",
+          "D"
+        ]
+      }
+    ],
+    "expanded_union_cost": 9
+  },
+  "one_hub": null,
+  "optimum": {
+    "cost": 9,
+    "edges": [
+      [
+        "A",
+        "X",
+        2
+      ],
+      [
+        "B",
+        "X",
+        2
+      ],
+      [
+        "C",
+        "Y",
+        2
+      ],
+      [
+        "D",
+        "Y",
+        2
+      ],
+      [
+        "X",
+        "Y",
+        1
+      ]
+    ]
+  },
+  "tie_rule": "first",
+  "ratio": "1",
+  "premium": 0,
+  "at_least_20_percent": false
+}
