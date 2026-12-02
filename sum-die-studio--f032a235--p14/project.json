@@ -9,14 +9,16 @@
   "purpose": "概率教学者从只保留总点数的重复投掷学习同一枚骰子的面概率并解释隐藏组合",
   "core_mechanism": "在卷积系数上训练潜在独立同分布面的 EM 模型，逐回合总点数产生条件面数后验和样本外对数似然",
   "inputs_outputs": "每回合投掷次数、总和及人工订正 → 可保存模型、下一组总和预测和隐含面数解释",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "V3 已保存，待终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+    "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2",
+    "V2": "c1b9219114a677bebdb68a086e15a33907a237bf",
+    "V3": "6c17cf2d8da425e40624913cee5b333021c71c23"
   },
   "owner": "/root/p14",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "run": "python3 studio.py modes examples/sevens.csv 2",
+  "demo": "evidence/sevens-modes.json",
   "research": false
 }

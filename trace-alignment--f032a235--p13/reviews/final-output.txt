@@ -1,0 +1,23 @@
+python3 -B -m unittest discover -s tests -v
+test_cli_roundtrip_exit_and_overwrite (test_alignment.AlignmentTests.test_cli_roundtrip_exit_and_overwrite) ... ok
+test_concurrency_silent_loop_and_duplicate_label (test_alignment.AlignmentTests.test_concurrency_silent_loop_and_duplicate_label) ... ok
+test_explicit_graph_240_nets (test_alignment.AlignmentTests.test_explicit_graph_240_nets) ... ok
+test_forged_report (test_alignment.AlignmentTests.test_forged_report) ... ok
+test_invalid_sources (test_alignment.AlignmentTests.test_invalid_sources) ... ok
+test_saved_witness (test_alignment.AlignmentTests.test_saved_witness) ... ok
+test_unreachable_and_budget (test_alignment.AlignmentTests.test_unreachable_and_budget) ... ok
+test_material_tie_both_id_orders (test_ambiguity.Alternatives.test_material_tie_both_id_orders) ... ok
+test_negative_certificate_tampering (test_ambiguity.Alternatives.test_negative_certificate_tampering) ... ok
+test_reorder_and_id_change_do_not_count (test_ambiguity.Alternatives.test_reorder_and_id_change_do_not_count) ... ok
+test_zero_cost_cycle_after_goal (test_ambiguity.Alternatives.test_zero_cost_cycle_after_goal) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.114s
+
+OK
+
+python3 -B trace_align.py check-alternatives examples/tie.json examples/tie.csv evidence/tie-primary.json evidence/tie-alternative.json --case m
+verified alternative
+
+python3 -B trace_align.py check-alternatives examples/sequence.json examples/cases.csv evidence/sequence.json evidence/missing-exhausted.json --case missing
+verified exhausted
