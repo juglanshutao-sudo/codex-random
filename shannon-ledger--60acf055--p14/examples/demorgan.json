@@ -1,0 +1,6 @@
+{
+  "variables": ["idle", "rain", "wind", "audit"],
+  "left": "!(rain | wind)",
+  "right": "!rain & !wind",
+  "orders": [["idle", "rain", "wind", "audit"]]
+}
