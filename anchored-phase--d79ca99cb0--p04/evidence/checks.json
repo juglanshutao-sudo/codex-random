@@ -1,0 +1,232 @@
+{
+  "experiment_records": 288,
+  "oracle_seed": 720461,
+  "oracle_results": {
+    "ambiguous": 128,
+    "infeasible": 450,
+    "unique": 62
+  },
+  "ambiguous": {
+    "status": "ambiguous",
+    "split_index": 1,
+    "labels": [
+      [
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "feasible_angles": [
+      [
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          -180,
+          -180
+        ],
+        [
+          180,
+          180
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "witnesses": [
+      {
+        "angle": [
+          0,
+          -180,
+          0
+        ],
+        "labels": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "angle": [
+          0,
+          180,
+          0
+        ],
+        "labels": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "greedy_labels": [
+      0,
+      0,
+      0
+    ]
+  },
+  "dropout": {
+    "status": "unique",
+    "split_index": null,
+    "labels": [
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "feasible_angles": [
+      [
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          90,
+          90
+        ]
+      ],
+      [
+        [
+          290,
+          290
+        ]
+      ],
+      [
+        [
+          390,
+          390
+        ]
+      ]
+    ],
+    "witnesses": [
+      {
+        "angle": [
+          0,
+          90,
+          290,
+          390
+        ],
+        "labels": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "greedy_labels": [
+      0,
+      0,
+      -1,
+      1
+    ]
+  },
+  "inconsistent": {
+    "status": "infeasible",
+    "empty_at_index": 2,
+    "labels": [
+      [],
+      [],
+      []
+    ],
+    "feasible_angles": [
+      [],
+      [],
+      []
+    ],
+    "witnesses": [],
+    "greedy_labels": [
+      0,
+      0,
+      0
+    ]
+  },
+  "noisy": {
+    "status": "unique",
+    "split_index": null,
+    "labels": [
+      [
+        -1
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "feasible_angles": [
+      [
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          6,
+          6
+        ]
+      ]
+    ],
+    "witnesses": [
+      {
+        "angle": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "labels": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "greedy_labels": [
+      -1,
+      0,
+      0,
+      0
+    ]
+  }
+}

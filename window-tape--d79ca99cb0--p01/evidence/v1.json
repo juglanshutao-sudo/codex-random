@@ -1,0 +1,673 @@
+{
+  "seed": 39623,
+  "dpCases": 570,
+  "executedPlans": 8194,
+  "experiments": [
+    {
+      "profile": "cluster",
+      "shift": 0,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            20,
+            24,
+            29
+          ],
+          "terms": 764,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            21,
+            26,
+            32
+          ],
+          "terms": 416,
+          "peak": 8
+        }
+      },
+      "saving": 0.39181286549707606
+    },
+    {
+      "profile": "cluster",
+      "shift": 1,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            21,
+            25,
+            30
+          ],
+          "terms": 640,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            22,
+            27,
+            33
+          ],
+          "terms": 444,
+          "peak": 8
+        }
+      },
+      "saving": 0.3508771929824561
+    },
+    {
+      "profile": "cluster",
+      "shift": 4,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            23,
+            28,
+            33
+          ],
+          "terms": 448,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            25,
+            30,
+            36
+          ],
+          "terms": 484,
+          "peak": 8
+        }
+      },
+      "saving": 0.29239766081871343
+    },
+    {
+      "profile": "cluster",
+      "shift": 8,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            27,
+            32,
+            37
+          ],
+          "terms": 534,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            29,
+            34,
+            40
+          ],
+          "terms": 605,
+          "peak": 8
+        }
+      },
+      "saving": 0.11549707602339176
+    },
+    {
+      "profile": "cluster",
+      "shift": 16,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            35,
+            39,
+            44
+          ],
+          "terms": 944,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            37,
+            42,
+            48
+          ],
+          "terms": 1066,
+          "peak": 8
+        }
+      },
+      "saving": -0.5584795321637428
+    },
+    {
+      "profile": "cluster",
+      "shift": 32,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 684,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            50,
+            54,
+            59
+          ],
+          "terms": 1956,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            25,
+            53,
+            58
+          ],
+          "terms": 1054,
+          "peak": 8
+        }
+      },
+      "saving": -0.5409356725146199
+    },
+    {
+      "profile": "spikes",
+      "shift": 0,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            12,
+            30,
+            47
+          ],
+          "terms": 356,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            12,
+            30,
+            48
+          ],
+          "terms": 312,
+          "peak": 8
+        }
+      },
+      "saving": 0.11864406779661019
+    },
+    {
+      "profile": "spikes",
+      "shift": 1,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            13,
+            31,
+            48
+          ],
+          "terms": 340,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            31,
+            49
+          ],
+          "terms": 356,
+          "peak": 8
+        }
+      },
+      "saving": -0.005649717514124353
+    },
+    {
+      "profile": "spikes",
+      "shift": 4,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            33,
+            51
+          ],
+          "terms": 370,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            16,
+            34,
+            52
+          ],
+          "terms": 402,
+          "peak": 8
+        }
+      },
+      "saving": -0.13559322033898313
+    },
+    {
+      "profile": "spikes",
+      "shift": 8,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            12,
+            29,
+            46
+          ],
+          "terms": 401,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            11,
+            29,
+            47
+          ],
+          "terms": 478,
+          "peak": 8
+        }
+      },
+      "saving": -0.3502824858757063
+    },
+    {
+      "profile": "spikes",
+      "shift": 16,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            19,
+            36,
+            52
+          ],
+          "terms": 432,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            9,
+            28,
+            46
+          ],
+          "terms": 452,
+          "peak": 8
+        }
+      },
+      "saving": -0.2768361581920904
+    },
+    {
+      "profile": "spikes",
+      "shift": 32,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 354,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            34,
+            52
+          ],
+          "terms": 402,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            16,
+            35,
+            53
+          ],
+          "terms": 434,
+          "peak": 8
+        }
+      },
+      "saving": -0.22598870056497167
+    },
+    {
+      "profile": "uniform",
+      "shift": 0,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    },
+    {
+      "profile": "uniform",
+      "shift": 1,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    },
+    {
+      "profile": "uniform",
+      "shift": 4,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    },
+    {
+      "profile": "uniform",
+      "shift": 8,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    },
+    {
+      "profile": "uniform",
+      "shift": 16,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    },
+    {
+      "profile": "uniform",
+      "shift": 32,
+      "policies": {
+        "even": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "quantile": {
+          "starts": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "terms": 144,
+          "peak": 8
+        },
+        "optimal": {
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "terms": 144,
+          "peak": 8
+        }
+      },
+      "saving": 0
+    }
+  ]
+}
