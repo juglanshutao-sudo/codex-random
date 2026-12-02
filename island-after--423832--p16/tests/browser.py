@@ -40,6 +40,7 @@ def main():
         page.click("#new");page.select_option("#mode","duet");page.click("#start")
         page.focus("#cell-15");page.keyboard.press("ArrowRight");page.keyboard.press("Enter")
         assert page.inner_text("#turnheading")=="Seal a square"
+        page.screenshot(path=OUT/"seal.png",full_page=True)
         page.reload();page.wait_for_selector("#cell-15.legal")
         assert page.inner_text("#turnheading")=="Seal a square"
         page.click("#cell-15")
@@ -55,6 +56,11 @@ def main():
         page.wait_for_selector("dialog",state="hidden")
         page.click("#new");page.select_option("#pickchart","hinge");page.click("#start");page.click("#hint")
         assert "E4" in page.inner_text("#studyinfo")
+        page.click("#overlay");page.click("#cell-31")
+        assert page.locator("#cell-31").get_attribute("aria-label")=="D5, Coral beacon"
+        assert "Shared" in page.locator("#cell-19").get_attribute("aria-label") or "Coral only" in page.locator("#cell-19").get_attribute("aria-label")
+        assert page.locator("#counts span").all_text_contents()==["Coral only 1","Tide only 0","Shared 5"]
+        page.click("#cancel");page.click("#overlay")
         page.click("#cell-25");page.click("#cell-24")
         page.wait_for_function("document.querySelector('#replaylabel').textContent === '2 / 2'")
         page.click("#overlay");assert page.locator(".tile.tint-coral").count()+page.locator(".tile.tint-tide").count()>0
@@ -64,6 +70,22 @@ def main():
         mobile.screenshot(path=OUT/"mobile.png",full_page=True)
         mobile.locator(".legal").first.tap();assert mobile.inner_text("#turnheading")=="Seal a square"
         assert mobile.evaluate("document.body.scrollWidth<=window.innerWidth")
+        standalone=browser.new_page()
+        path=url+"offline.html"
+        requests=[]
+        def isolated(route):
+            if route.request.url==path:
+                route.continue_()
+            else:
+                requests.append(route.request.url)
+                route.abort()
+        standalone.route("http**/*", isolated)
+        standalone.goto(path)
+        standalone.locator(".legal").first.click(timeout=5000)
+        standalone.locator(".legal").first.click()
+        standalone.wait_for_function("document.querySelector('#replaylabel').textContent==='2 / 2'")
+        assert not requests,requests
+        print("Standalone HTML played human and navigator turns with all other HTTP requests denied.")
         assert not problems,problems
         print("Desktop 1280×900; touch 390×844; keyboard slide; source seal; pending and replay reload; file export, rejection, import; study hint, AI reply, territory overlay; no page errors.")
         browser.close()

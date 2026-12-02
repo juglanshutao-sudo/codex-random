@@ -168,9 +168,9 @@ function render() {
         ? slides(s)
         : seals(s, pending)
       : [];
-  const a = analyze(s),
-    visible = s.pieces.slice();
+  const visible = s.pieces.slice();
   if (pending !== null) visible[s.turn] = pending;
+  const a = analyze({ ...s, pieces: visible });
   const current = finished ? won : s.turn,
     last = record.moves[cursor - 1];
   $("chartname").textContent = chart.name;
@@ -205,7 +205,8 @@ function render() {
         ", " +
         label +
         (available ? ", legal " + (pending === null ? "slide" : "seal") : "") +
-        (overlay && owner ? ", " + names[owner] : ""),
+        (overlay && owner ? ", " + names[owner] : "") +
+        (last?.seal === i ? ", most recent seal" : ""),
     );
     b.innerHTML =
       side !== -1
@@ -272,6 +273,8 @@ function render() {
   $("legendmark").className =
     "sample " + (legal.length ? (pending === null ? "dot" : "seal") : "");
   $("legendmark").textContent = pending === null ? "" : "×";
+  $("lastkey").hidden = !last;
+  $("lastkey").textContent = last ? "Last seal " + coord(last.seal) : "";
   $("open").textContent = openCount(s) + " open cells";
   $("regionnote").textContent =
     a.islands.length +

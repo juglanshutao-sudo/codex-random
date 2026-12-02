@@ -528,9 +528,19 @@ i.stranded,
 .tile.tint-shared {
   background: repeating-linear-gradient(
     130deg,
-    transparent 0 7px,
-    #72785c27 7px 8px
+    transparent 0 8px,
+    #71684455 8px 10px
   ) !important;
+}
+.tile.tint-shared::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 20%;
+  height: 13%;
+  border: 1px solid #746a45;
+  background: repeating-linear-gradient(130deg, #f7eac0 0 2px, #6e674a 2px 4px);
 }
 .tile.tint-stranded {
   background: #42545655 !important;
@@ -774,5 +784,45 @@ dialog .dark {
   .tile.legal:hover .dot,
   .tile.legal:hover .seal {
     transform: scale(1.15);
+  }
+}
+
+h1 em {
+  margin-left: 0.055em;
+}
+.nextmark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px 1px 8px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.nextmark::after {
+  content: "";
+  display: block;
+  height: 1.5px;
+  width: 9px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: translate(-2px, -1px) rotate(-45deg);
+}
+#lastkey {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#lastkey::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  border: 1px solid #f2c287;
+  border-radius: 50%;
+}
+@media (max-width: 420px) {
+  .plate-foot {
+    gap: 6px;
+    font-size: 10px;
   }
 }
