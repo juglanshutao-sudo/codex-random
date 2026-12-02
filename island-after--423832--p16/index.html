@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <title>Island After — a territory game</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand">
+        <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span
+        ><span>Island <em>After</em></span>
+      </div>
+      <nav>
+        <button id="rules">How to play</button
+        ><button id="new" class="dark">
+          New game <span aria-hidden="true">↗</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <p class="kicker">A GAME OF TERRITORY</p>
+          <h1>Island <em>After</em></h1>
+        </div>
+        <p class="intro">
+          Slide a beacon. Seal a square.<br />Leave your rival without a move.
+        </p>
+      </div>
+      <div class="desk">
+        <section class="plate" aria-label="Playing chart">
+          <div class="plate-head">
+            <div>
+              <span class="plate-icon" aria-hidden="true">⌖</span>
+              <h2 id="chartname">Twin Shoals</h2>
+            </div>
+            <span id="chartmeta">7 × 7</span>
+          </div>
+          <div class="plot">
+            <div class="letters" aria-hidden="true"></div>
+            <div class="numbers" aria-hidden="true"></div>
+            <div class="map">
+              <canvas id="drawing" aria-hidden="true"></canvas>
+              <div
+                id="grid"
+                role="group"
+                aria-label="Island board. Use arrow keys to explore and Enter to select."
+              ></div>
+            </div>
+          </div>
+          <div class="plate-foot">
+            <span id="legendmark" class="sample dot"></span
+            ><span id="legend">Legal slide</span><span class="plate-rule"></span
+            ><span id="open">Open cells</span>
+          </div>
+        </section>
+        <aside>
+          <div class="turnbox">
+            <div class="turnmeta">
+              <span id="turnnum">TURN 01</span
+              ><span id="modebadge">SOLO GAME</span>
+            </div>
+            <div class="turntitle">
+              <span id="badge"></span>
+              <h2 id="turnheading"></h2>
+            </div>
+            <p id="instruction" aria-live="polite" aria-atomic="true"></p>
+            <div class="steps" id="steps">
+              <span id="step1">1 &nbsp; Slide</span
+              ><span id="step2">2 &nbsp; Seal</span>
+            </div>
+            <button id="cancel" hidden>Choose another slide</button>
+            <div id="studyinfo" hidden></div>
+            <div role="status" id="notice"></div>
+          </div>
+          <div class="analysis">
+            <div class="sectionhead">
+              <h3>Territory</h3>
+              <button id="overlay" aria-pressed="false">Show on chart</button>
+            </div>
+            <p id="regionnote"></p>
+            <div id="bar" aria-hidden="true"></div>
+            <div id="counts"></div>
+          </div>
+          <div class="record">
+            <div class="sectionhead">
+              <h3>Move log</h3>
+              <button id="filemenu">Record file</button>
+            </div>
+            <div id="log"></div>
+            <div id="transport">
+              <button id="prev" aria-label="Previous position">←</button
+              ><span id="replaylabel"></span
+              ><button id="next" aria-label="Next position">→</button
+              ><button id="live">Live</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="dlghead">
+        <h2 id="dlgtitle"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dlgcontent"></div>
+    </dialog>
+    <input type="file" id="importfile" accept=".json,application/json" hidden />
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
