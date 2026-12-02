@@ -1,5 +1,7 @@
 import {names, labels, species, ROUNDS, newGame, apply, archive, restore, canDefer, totals, value} from './engine.mjs';
 
+import {afterword} from './strategy.mjs';
+
 const byId = id => document.getElementById(id);
 const storeKey = 'split-pot-harbor-v1';
 let state = newGame('LOW-TIDE');
@@ -85,14 +87,19 @@ function nextManifest() {
   if (state.round + 1 >= ROUNDS) return '';
   return '<details><summary>Next round’s manifest</summary><p>' + state.deals[state.round+1].map(c => speciesName(c) + ' ' + c.base).join(' · ') + '</p></details>';
 }
+let lastAnalyzed;
+let solvedGame;
 function analysis(row) {
-  const cargo = state.deals[row.round];
-  const mine = row.taken.find(t => t.player === 0).lot;
-  const forbidden = row.taken[0].player === 1 ? row.taken[0].lot : -1;
-  const alternatives = row.groups.map((g, i) => i === forbidden ? '' : crateName(i) + ' ' + value(cargo, g, state.goals[0]) + ' pts').filter(Boolean);
-  const best = Math.max(...row.groups.map((g, i) => i === forbidden ? -1 : value(cargo, g, state.goals[0])));
-  const gap = best - row.payouts[0].total;
-  return '<p>When you picked, your available values were ' + alternatives.join(', ') + '. You took ' + crateName(mine) + ', ' + (gap ? gap + ' below the largest immediate return.' : 'matching the largest immediate return.') + '</p>';
+  if (lastAnalyzed !== state || !solvedGame) {
+    solvedGame = afterword(state); lastAnalyzed = state;
+  }
+  const solved = solvedGame[row.round];
+  const sign = n => n > 0 ? '+' + n : String(n);
+  const cargo = state.deals[row.round].map((c,i) => '#' + (i+1) + ' ' + speciesName(c) + ' ' + c.base).join(', ');
+  return '<h3>Open-contract analysis</h3><p>Projected margin from this round: ' + sign(solved.openingMargin) + ' pts with optimal play. The solver knows both contracts and the remaining manifest.</p>'
+    + '<table><thead><tr><th>Decision</th><th>Your line</th><th>Best line</th></tr></thead><tbody>' + solved.decisions.map(d =>
+      '<tr><th>' + d.kind + '</th><td>' + d.played + ' (' + sign(d.margin) + ')</td><td>' + d.example + ' (' + sign(d.best) + ')</td></tr>').join('') + '</tbody></table>'
+    + (row.divider === 0 ? '<p>Packing indices: ' + cargo + '. Slashes separate crates.</p>' : '');
 }
 function ledgerRows(includeAnalysis = false) {
   return state.history.map(r => '<details><summary>Round ' + (r.round+1) + ' · You +' + r.payouts[0].total + ' / Marlow +' + (state.phase === 'end' ? r.payouts[1].total : r.payouts[1].base) + (state.phase === 'end' ? '' : ' base') + '</summary><p>Divider: ' + names[r.divider] + '. ' + (r.deferred === null ? 'No seal spent.' : names[r.deferred] + ' spent a seal.') + ' Pick order: ' + r.taken.map(t => names[t.player] + ' → ' + crateName(t.lot)).join(', ') + '.</p>'
@@ -106,10 +113,20 @@ function render() {
   const heading = ended ? winner() : settled ? 'Catch landed.' : picking ? 'Choose your crate.' : 'Divide the catch.';
   byId('title').textContent = heading;
   byId('eyebrow').textContent = 'Round ' + String(s.round+1).padStart(2,'0') + ' / 06   ·   ' + (ended ? 'Final tally' : settled ? 'Settlement' : picking ? (s.taken.length ? 'Second pick' : 'First pick') : 'Your offer');
-  byId('instruction').textContent = ended ? 'Both contracts are open. Compare the scores and revisit your choices.' : settled ? 'Both crews have claimed a crate. The unclaimed catch goes back to sea.' : picking ? (s.taken.length ? 'Marlow claimed ' + crateName(s.taken[0].lot) + '. Choose one of the two remaining crates.' : s.priority === 0 ? 'Your saved priority gives you first pick from your own split.' : 'Marlow split the catch. Take one crate or spend a seal to go second.') : 'Select a catch, then place it in a crate. ' + (s.priority === 0 ? 'You have first pick.' : 'Marlow has first pick.');
+  let instruction;
+  if (ended) instruction = 'Both contracts are open. Compare the scores and revisit your choices.';
+  else if (settled) instruction = 'Both crews have claimed a crate. The unclaimed catch goes back to sea.';
+  else if (!picking) instruction = 'Select a catch, then place it in a crate. ' + (s.priority === 0 ? 'You have first pick.' : 'Marlow has first pick.');
+  else if (s.taken.length) instruction = 'Marlow claimed ' + crateName(s.taken[0].lot) + '. Choose one of the two remaining crates.';
+  else if (s.deferred === 1) instruction = 'Marlow spent a seal to go second. Take first from your own split.';
+  else if (s.priority === 0) instruction = 'Your saved priority gives you first pick from your own split.';
+  else instruction = 'Marlow split the catch. ' + (canDefer(s) ? 'Take one crate or spend a seal to go second.' : 'Take first from the three crates.');
+  byId('instruction').textContent = instruction;
   byId('contract').textContent = species[s.goals[0]] + ' +2 each';
   byId('yours').textContent = totals(s, 0) + ' pts';
-  byId('rivalLabel').textContent = ended ? 'Marlow · final' : 'Marlow · base only';
+  byId('rivalLabel').textContent = ended ? 'Marlow · final' : 'Marlow · public base';
+  byId('hiddenScore').hidden = ended;
+  byId('rival').title = ended ? 'Includes contract bonuses' : 'Contract bonuses are revealed after round six';
   byId('rival').textContent = totals(s,1,ended ? 'total' : 'base') + ' pts';
   byId('seals').textContent = 'You ' + s.seals[0] + ' · Marlow ' + s.seals[1];
   byId('seedLabel').textContent = 'Harbor seed · ' + s.seed;
