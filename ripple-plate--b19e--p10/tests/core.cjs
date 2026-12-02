@@ -20,6 +20,6 @@ for (const study of R.studies) {
     close(re*Math.cos(t) + im*Math.sin(t), expected);
   }
 }
-for (const bad of [{sources:[]},{sources:[null]},{angle:NaN},{ink:'toString'},{wavelength:0},{version:2}])
+for (const bad of [{sources:[]},{sources:[null]},{angle:NaN},{ink:'toString'},{wavelength:0},{version:2},{ink:['moss']}])
   assert.throws(() => R.validate({...r,...bad}));
-console.log('passed: 51 anti-phase nodes, 5 mirror pairs, 540 independent direct sums, 3 recipe round trips, 6 malformed inputs');
+console.log('passed: 51 anti-phase nodes, 5 mirror pairs, 540 independent direct sums, 3 recipe round trips, 7 malformed inputs');

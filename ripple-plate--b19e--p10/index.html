@@ -7,26 +7,30 @@
   <div class="files"><button id="open">Open recipe</button><button id="export" class="primary">Export print <span aria-hidden="true">↓</span></button><input id="file" type="file" accept=".json,application/json" hidden></div>
 </header>
 <div class="workbench">
-<section aria-label="Print and studies" class="editor">
+<section id="editor" aria-label="Print and studies" class="editor">
   <div class="figure-heading"><h2 id="title"></h2><span id="plate-state">Frozen frame</span></div>
-  <div class="mount"><div class="field-wrap" id="art"><canvas id="field" width="750" height="500" role="img" aria-label="Interference print"></canvas><div id="markers"></div></div></div>
-  <div class="transport"><button id="play" aria-pressed="false">▶ Animate</button><span id="frame">042°</span><button id="handles" aria-pressed="true">Hide pins</button></div>
+  <div class="mount"><div class="field-wrap" id="art"><canvas id="field" width="1200" height="800" role="img" aria-label="Interference print"></canvas><div id="markers"></div></div></div>
+  <div class="transport"><button id="play" aria-pressed="false">Animate</button><span id="frame">042°</span><button id="handles" aria-pressed="true">Hide pins</button></div>
   <p class="hint">Drag a pin to move a source, or use the position controls.</p>
   <div class="studies"><h3>Starting plates</h3><div id="gallery"></div></div>
 </section>
 <aside aria-label="Plate settings">
+  <a class="mobile-proof" href="#editor"><canvas id="mini" width="150" height="100" aria-hidden="true"></canvas><span>Back to plate ↑</span></a>
   <div class="aside-heading"><span class="kicker">Press settings</span><h2>Wave controls</h2></div>
   <section class="group"><div class="group-head"><h3>Sources</h3><span class="numeric" id="count"></span></div><div id="source-row" class="source-row"></div>
     <div class="coordinates"><label>Position X<input type="number" min="0" max="150" step="any" id="x"></label><label>Position Y<input type="number" min="0" max="100" step="any" id="y"></label></div>
-    <label class="range" for="phase"><span>Source phase</span><output id="phase-value" for="phase"></output></label><input id="phase" type="range" min="0" max="360" step="1" aria-label="Source phase in degrees">
+    <label class="range" for="phase"><span>Source phase</span><output id="phase-value" for="phase"></output></label><input id="phase" type="range" min="0" max="360" step="any" aria-label="Source phase in degrees">
     <button class="subtle" id="remove">Remove source</button>
   </section>
   <section class="group">
-    <label class="range" for="wavelength"><span>Wavelength</span><output id="wave-value" for="wavelength"></output></label><input id="wavelength" type="range" min="8" max="40" step="1" aria-label="Wavelength in plate units">
+    <label class="range" for="wavelength"><span>Wavelength</span><output id="wave-value" for="wavelength"></output></label><input id="wavelength" type="range" min="8" max="40" step="any" aria-label="Wavelength in plate units">
     <div class="range-ends"><span>Dense</span><span>Open</span></div>
   </section>
-  <section class="group"><h3>Ink pair</h3><div id="inks" class="ink-row"></div><p id="ink-name"></p></section>
+  <section class="group"><h3>Ink pair</h3><div id="inks" class="ink-row"></div><p id="ink-name"></p>
+    <label class="proof-select">Plate preview<select id="film"><option value="composite">Both inks</option><option value="crest">Crest film</option><option value="trough">Trough film</option></select></label>
+    <button id="films">Export both films <span aria-hidden="true">↓</span></button>
+  </section>
   <section class="group recipe"><h3>Recipe</h3><div><button id="save">Save to shelf</button><button id="download">Download JSON</button></div><button class="subtle" id="recall">Reopen shelf recipe</button></section>
 </aside></div>
 <footer><p id="status" role="status">Ready to print.</p><span>150 × 100 plate units</span></footer>
-</main><script src="engine.js"></script><script src="studio.js"></script></body></html>
+</main><script src="engine.js"></script><script src="films.js"></script><script src="studio.js"></script></body></html>

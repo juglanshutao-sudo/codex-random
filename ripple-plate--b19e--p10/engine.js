@@ -21,7 +21,7 @@ const Ripple = (() => {
   }
   function validate(data) {
     if (!data || data.version !== 1 || typeof data.name !== 'string' || !data.name.trim() ||
-        data.name.length > 64 || !Object.hasOwn(palettes, data.ink) ||
+        data.name.length > 64 || typeof data.ink !== 'string' || !Object.hasOwn(palettes, data.ink) ||
         !finite(data.wavelength, 8, 40) || !finite(data.angle, 0, 360) ||
         !Array.isArray(data.sources) || data.sources.length < 1 || data.sources.length > 5 ||
         !data.sources.every(s => s && finite(s.x, 0, WIDTH) && finite(s.y, 0, HEIGHT) && finite(s.phase, 0, 360))) {
@@ -58,12 +58,17 @@ const Ripple = (() => {
     const distance = Math.min(Math.abs(z - .16) - .019, Math.abs(z - .29) - .023, Math.abs(z - .43) - .038);
     return Math.min(1, Math.max(0, .5 - distance / .014));
   }
-  function inkTable(palette) {
+  function inkTable(palette, film = 'composite') {
     const n = 2048, table = new Uint8ClampedArray((2*n + 1)*4);
     for (let i = -n; i <= n; i++) {
       const z = i / n, coverage = inkCoverage(Math.abs(z)), pos = (i + n)*4;
-      const ink = z >= 0 ? palette.crest : palette.trough;
-      for (let c=0; c<3; c++) table[pos+c] = palette.paper[c] + (ink[c] - palette.paper[c])*coverage;
+      if (film === 'composite') {
+        const ink = z >= 0 ? palette.crest : palette.trough;
+        for (let c=0; c<3; c++) table[pos+c] = palette.paper[c] + (ink[c] - palette.paper[c])*coverage;
+      } else {
+        const hasInk = film === (z >= 0 ? 'crest' : 'trough');
+        table.fill(hasInk ? 255 * (1-coverage) : 255, pos, pos+3);
+      }
       table[pos+3] = 255;
     }
     return new Uint32Array(table.buffer);

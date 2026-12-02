@@ -38,3 +38,13 @@ aside{padding-left:clamp(18px,2.1vw,32px);border-left:1px solid var(--line)}
 @media(max-width:680px){main{padding-inline:16px}header{padding:17px 0 15px;flex-wrap:wrap}.brand svg{width:39px;height:42px}.brand{gap:10px}.brand p{margin:5px 0 0 1px;font-size:11px}.files button{font-size:13px;padding:8px 10px}.workbench{display:flex;flex-direction:column;padding-top:18px;gap:10px}.mount{padding:11px}.aside-heading h2{font-size:30px}.figure-heading{margin-bottom:8px}.figure-heading h2{font-size:28px}.studies{margin:16px 0 4px}.study{display:flex;flex-direction:column;align-items:flex-start;font-size:12px;gap:4px}.study canvas{aspect-ratio:2.9;object-fit:cover;margin:0}.source-row button,.files button,.ink-row button,.transport button{min-height:44px}aside{border-left:0;padding:16px 0 0;border-top:1px solid var(--black)}.aside-heading{padding-bottom:10px}.group{padding:12px 0}.recipe{padding-bottom:0}.group input[type=range]{height:36px}.subtle{min-height:40px}}
 @media(max-width:440px){header{gap:13px}.files{width:100%}.files button{flex:1}.transport{padding:5px 0}.hint{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.mobile-proof{display:none}
+#play:before{content:'';display:inline-block;margin-right:7px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+#play[aria-pressed=true]:before{width:4px;height:10px;border:0;border-left:2px solid currentColor;border-right:2px solid currentColor}
+@media(max-width:680px){.mobile-proof{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px;margin-bottom:9px;background:var(--paper);border-block:1px solid var(--line);font-size:13px;color:var(--black)}.mobile-proof canvas{width:84px;height:56px}.mobile-proof:focus-visible{outline:3px solid #006c87}}
+
+.proof-select{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:11px;gap:6px}
+.proof-select select{font:inherit;background:#fbf9f1;border:1px solid #818779;color:var(--black);padding:7px;min-height:36px}
+.proof-select select:focus-visible{outline:3px solid #006c87;outline-offset:2px}
+#films{margin-top:8px;font-size:13px}#films span{margin-left:7px}

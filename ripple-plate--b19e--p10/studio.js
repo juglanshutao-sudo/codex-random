@@ -8,6 +8,8 @@
   let selected = 0, showPins = true, moving = false, dirty = true;
   let coefficients, imageData, scheduled = false, previousTime;
   const tables = Object.fromEntries(Object.entries(Ripple.palettes).map(([key,p]) => [key, Ripple.inkTable(p)]));
+  const masks = {crest:Ripple.inkTable(null,'crest'),trough:Ripple.inkTable(null,'trough')};
+  const lookup = (plate,mode) => mode==='composite' ? tables[plate.ink] : masks[mode];
   const say = msg => { $('status').textContent = msg; };
   const round = x => Math.round(x*10)/10;
   const nameAt = i => 'Source ' + letters[i];
@@ -25,23 +27,26 @@
       imageData = ctx.createImageData(field.width,field.height);
       dirty = false;
     }
-    Ripple.paint(coefficients,recipe.angle,tables[recipe.ink],imageData.data);
+    Ripple.paint(coefficients,recipe.angle,lookup(recipe,$('film').value),imageData.data);
     ctx.putImageData(imageData,0,0);
+    if (matchMedia('(max-width:680px)').matches) {
+      const mini=$('mini'); mini.getContext('2d').drawImage(field,0,0,mini.width,mini.height);
+    }
     $('frame').textContent = String(Math.floor(recipe.angle)%360).padStart(3,'0') + '°';
     if (moving) schedule();
   }
   function setMotion(on) {
     moving = on; previousTime = undefined;
-    $('play').textContent = on ? 'Ⅱ Freeze' : '▶ Animate';
+    $('play').textContent = on ? 'Freeze' : 'Animate';
     $('play').setAttribute('aria-pressed',String(on));
     $('plate-state').textContent = on ? 'Live frame' : 'Frozen frame';
     $('plate-state').classList.toggle('live',on);
     schedule();
   }
-  function drawPrint(canvas,r) {
+  function drawPrint(canvas,r,mode='composite',cached=null) {
     const g = canvas.getContext('2d',{alpha:false});
     const pixels = g.createImageData(canvas.width,canvas.height);
-    Ripple.paint(Ripple.field(r,canvas.width,canvas.height),r.angle,tables[r.ink],pixels.data);
+    Ripple.paint(cached || Ripple.field(r,canvas.width,canvas.height),r.angle,lookup(r,mode),pixels.data);
     g.putImageData(pixels,0,0);
   }
   function renderParameters() {
@@ -52,7 +57,7 @@
     $('count').textContent=recipe.sources.length+' / 5';
     $('remove').disabled=recipe.sources.length===1;
     $('title').textContent=recipe.name;
-    $('field').setAttribute('aria-label',recipe.name+' interference print with '+recipe.sources.length+' wave sources in '+Ripple.palettes[recipe.ink].name);
+    $('field').setAttribute('aria-label',recipe.name+', '+$('film').selectedOptions[0].textContent+', '+recipe.sources.length+' wave sources in '+Ripple.palettes[recipe.ink].name);
     $('ink-name').textContent=Ripple.palettes[recipe.ink].name;
     for (const b of $('inks').children) b.setAttribute('aria-pressed',String(b.dataset.ink===recipe.ink));
     for (const b of $('gallery').children) b.setAttribute('aria-pressed',String(JSON.stringify(Ripple.studies[Number(b.dataset.index)])===JSON.stringify(recipe)));
@@ -71,8 +76,8 @@
   function pick(i) { selected=i; renderParameters(); updatePins(); }
   function moveSource(x,y) {
     const s=recipe.sources[selected];
-    s.x=round(Math.max(0,Math.min(Ripple.WIDTH,x)));
-    s.y=round(Math.max(0,Math.min(Ripple.HEIGHT,y)));
+    s.x=Math.max(0,Math.min(Ripple.WIDTH,x));
+    s.y=Math.max(0,Math.min(Ripple.HEIGHT,y));
     renderParameters(); updatePins(); schedule(true);
   }
   function buildSources() {
@@ -92,7 +97,7 @@
       pin.onpointermove=e=>{
         if(e.pointerId!==activePointer) return;
         const rect=field.getBoundingClientRect();
-        moveSource((e.clientX-rect.left)*Ripple.WIDTH/rect.width,(e.clientY-rect.top)*Ripple.HEIGHT/rect.height);
+        moveSource(round((e.clientX-rect.left)*Ripple.WIDTH/rect.width),round((e.clientY-rect.top)*Ripple.HEIGHT/rect.height));
       };
       pin.onlostpointercapture=()=>{activePointer=null;};
       pin.onkeydown=e=>{
@@ -115,7 +120,7 @@
   }
   function load(data) {
     const next=Ripple.validate(data);
-    setMotion(false); recipe=next;selected=0;buildSources();schedule(true);
+    setMotion(false); recipe=next;selected=0;$('film').value='composite';buildSources();schedule(true);
   }
   function download(blob,suffix,baseName) {
     const url=URL.createObjectURL(blob), a=document.createElement('a');
@@ -145,8 +150,20 @@
       const s=recipe.sources[selected];moveSource(axis==='x'?v:s.x,axis==='y'?v:s.y);
     };
   }
-  $('phase').oninput=()=>{recipe.sources[selected].phase=$('phase').valueAsNumber;renderParameters();schedule(true);};
-  $('wavelength').oninput=()=>{recipe.wavelength=$('wavelength').valueAsNumber;renderParameters();schedule(true);};
+  // Accept imported fractional values exactly. Keep human keyboard steps
+  // predictable even though native step="any" varies across browsers.
+  for (const id of ['phase','wavelength']) {
+    const control=$(id);
+    control.onkeydown=e=>{
+      const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+      if (!step) return;
+      e.preventDefault();
+      control.value=Math.max(+control.min,Math.min(+control.max,control.valueAsNumber+step));
+      control.dispatchEvent(new Event('input'));
+    };
+  }
+  $('phase').oninput=e=>{recipe.sources[selected].phase=e.isTrusted?round($('phase').valueAsNumber):$('phase').valueAsNumber;renderParameters();schedule(true);};
+  $('wavelength').oninput=e=>{recipe.wavelength=e.isTrusted?round($('wavelength').valueAsNumber):$('wavelength').valueAsNumber;renderParameters();schedule(true);};
   $('play').onclick=()=>setMotion(!moving);
   $('handles').onclick=()=>{showPins=!showPins;$('markers').hidden=!showPins;$('handles').setAttribute('aria-pressed',String(showPins));$('handles').textContent=showPins?'Hide pins':'Show pins';};
   $('open').onclick=()=>$('file').click();
@@ -167,20 +184,44 @@
     catch{say('Shelf recipe is unavailable. Open a recipe file or save a new frame.');}
   };
   $('download').onclick=()=>{download(new Blob([JSON.stringify(recipe,null,2)+'\n'],{type:'application/json'}),'.ripple.json',recipe.name);say('Recipe downloaded with the current frame.');};
-  $('export').onclick=()=>{
-    setMotion(false);const snapshot=Ripple.validate(recipe),b=$('export');b.disabled=true;
-    say('Rendering the print…');
-    setTimeout(()=>{
-      try{
-        const c=document.createElement('canvas');c.width=1800;c.height=1200;drawPrint(c,snapshot);
-        c.toBlob(blob=>{
-          b.disabled=false;
-          if(!blob){say('The browser could not encode the print.');return;}
-          download(blob,'.png',snapshot.name);say('Exported '+snapshot.name+' · 1800 × 1200 PNG.');
-        },'image/png');
-      }catch{b.disabled=false;say('The browser could not render the print.');}
-    },0);
+  $('film').onchange=()=>{
+    const mode=$('film').value;
+    $('field').setAttribute('aria-label',recipe.name+' · '+$('film').selectedOptions[0].textContent);
+    say(mode==='composite'?'Viewing both inks.':'Viewing the '+mode+' film. Black marks where ink lands.');
+    schedule();
   };
+  async function renderExport(asFilms) {
+    setMotion(false);
+    const snapshot=Ripple.validate(recipe);
+    $('export').disabled=true;$('films').disabled=true;
+    say(asFilms?'Separating the two inks…':'Rendering the print…');
+    try {
+      await new Promise(resolve=>setTimeout(resolve,0));
+      const canvas=document.createElement('canvas');
+      canvas.width=1800;canvas.height=1200;
+      const cached=Ripple.field(snapshot,canvas.width,canvas.height);
+      const png=async mode=>{
+        drawPrint(canvas,snapshot,mode,cached);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob)throw Error('The browser could not encode the print.');
+        return blob;
+      };
+      if(asFilms) {
+        const entries=[];
+        for(const mode of ['crest','trough']) entries.push([mode+'.png',await png(mode)]);
+        entries.push(['plate.ripple.json',new Blob([JSON.stringify(snapshot,null,2)+'\n'],{type:'application/json'})]);
+        download(await FilmArchive.zip(entries),'-films.zip',snapshot.name);
+        say('Exported two registered films and their frozen recipe.');
+      } else {
+        download(await png('composite'),'.png',snapshot.name);
+        say('Exported '+snapshot.name+' · 1800 × 1200 PNG.');
+      }
+    } catch(e) { say('Export failed. '+e.message); }
+    finally { $('export').disabled=false;$('films').disabled=false; }
+  }
+  $('export').onclick=()=>renderExport(false);
+  $('films').onclick=()=>renderExport(true);
   try{$('recall').disabled=!localStorage.getItem(key);}catch{$('recall').disabled=true;}
+  matchMedia('(max-width:680px)').addEventListener('change',()=>schedule());
   buildSources();schedule(true);
 })();

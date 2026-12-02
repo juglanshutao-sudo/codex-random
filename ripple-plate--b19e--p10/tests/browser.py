@@ -10,7 +10,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from math import cos, hypot, pi
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
+from io import BytesIO
+from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -86,6 +88,32 @@ with serve() as url, sync_playwright() as pw:
                     assert im.getpixel((i,j))[:3]==expected
                     n+=1
         assert n>100
+    page.locator('#film').select_option('crest')
+    page.wait_for_function("""() => { const c=document.querySelector('#field'), d=c.getContext('2d').getImageData(0,0,150,100).data;
+      return d.every((v,i)=>i%4!==0 || v===d[i+1] && v===d[i+2]); }""")
+    page.screenshot(path=OUT/'crest-film.png',full_page=True)
+    zipped=file_download(page,'films','registered-films.zip')
+    with ZipFile(zipped) as z:
+        assert z.testzip() is None and set(z.namelist())=={'crest.png','trough.png','plate.ripple.json'}
+        assert json.loads(z.read('plate.ripple.json')) == original
+        paper=Image.new('RGB',(1800,1200),(249,234,205))
+        masks=[]
+        for name,rgb in [('crest',(34,49,77)),('trough',(206,74,44))]:
+            with Image.open(BytesIO(z.read(name+'.png'))) as film:
+                assert film.size==(1800,1200)
+                chan=film.convert('RGB').split()
+                assert ImageChops.difference(chan[0],chan[1]).getbbox() is None
+                assert ImageChops.difference(chan[1],chan[2]).getbbox() is None
+                mask=ImageOps.invert(chan[0])
+                assert mask.getextrema()==(0,255)
+                masks.append(mask)
+                paper=Image.composite(Image.new('RGB',paper.size,rgb),paper,mask)
+        assert ImageChops.darker(*masks).getbbox() is None
+        with Image.open(png) as actual:
+            diff=ImageChops.difference(paper,actual.convert('RGB'))
+            max_error=max(b for _,b in diff.getextrema())
+            assert max_error <= 1
+    page.locator('#film').select_option('composite')
     desktop.set_offline(False);page.reload();desktop.set_offline(True);page.get_by_role("button",name="Reopen shelf recipe").click()
     page.get_by_role("button",name="Edit Source B").click()
     assert page.locator("#phase-value").inner_text()=="66°"
@@ -101,6 +129,19 @@ with serve() as url, sync_playwright() as pw:
     page.locator("#title").click()
     page.screenshot(path=OUT/"desktop.png",full_page=True)
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    fractional={**original,"wavelength":17.6,"sources":[{"x":43.25,"y":20.056,"phase":13.7}]}
+    def upload(data):
+        page.locator("#file").set_input_files({"name":"probe.json","mimeType":'application/json',"buffer":json.dumps(data).encode()})
+    upload(fractional)
+    page.wait_for_function("document.querySelector('#wave-value').textContent === '17.6 u'")
+    assert float(page.locator('#phase').input_value()) == 13.7
+    assert float(page.locator('#wavelength').input_value()) == 17.6
+    page.locator('#x').fill('80');page.locator('#x').press('Tab')
+    assert page.locator('#y').input_value() == '20.056'
+    upload({**fractional,"ink":["moss"]})
+    page.wait_for_function("document.querySelector('#status').textContent.startsWith('Could not open')")
+    saved=json.loads(file_download(page,'download','precision.ripple.json').read_text())
+    assert saved == {**fractional,"sources":[{**fractional["sources"][0],"x":80}]}
     mobile=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="reduce")
     tab=mobile.new_page();tab.on("pageerror",lambda error: errors.append(str(error)))
     tab.goto(url);mobile.set_offline(True)
@@ -110,9 +151,20 @@ with serve() as url, sync_playwright() as pw:
     tab.locator("#y").fill("32");tab.locator("#y").press("Tab")
     slider(tab,"wavelength","ArrowLeft")
     tab.locator("#save").tap()
+    tab.locator('#phase').scroll_into_view_if_needed()
+    tab.evaluate("document.querySelector('#phase').scrollIntoView({block:'center'})")
+    preview=tab.locator('.mobile-proof').bounding_box()
+    assert 0 <= preview['y'] and preview['y']+preview['height'] < 844
+    before=tab.locator('#mini').evaluate("c=>c.toDataURL()")
+    slider(tab,'phase','ArrowRight')
+    tab.wait_for_function("before=>document.querySelector('#mini').toDataURL() !== before",arg=before)
+    tab.screenshot(path=OUT/'mobile-detail.png')
+    tab.locator('.mobile-proof').tap()
+    assert 0 <= tab.locator('#field').bounding_box()['y'] < 200
     assert tab.locator("#count").inner_text()=="3 / 5" and tab.locator("#wave-value").inner_text()=="22 u"
+    tab.wait_for_timeout(400)  # Let the native touch highlight clear.
     tab.evaluate("window.scrollTo(0,0)");tab.screenshot(path=OUT/"mobile.png",full_page=True)
     assert tab.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors, errors
-    print(f"PASS Chromium {browser.version}. Desktop drag, keyboard, live/freeze, PNG ({n} independent pixels), JSON round trip, shelf reload, invalid recipe preservation. Mobile touch, X/Y, wavelength, no overflow. Artifacts: {OUT}")
+    print(f"PASS Chromium {browser.version}. Desktop drag, keyboard, live/freeze, PNG ({n} independent pixels), JSON round trip, shelf reload, invalid recipe preservation. ZIP checksums and three members, grayscale films, nonoverlap, 2,160,000 recomposed pixels (max channel error {max_error}). Fractional slider, single-axis precision, typed ink rejection. Mobile touch, live sticky proof, return link, X/Y, wavelength, no overflow. Artifacts: {OUT}")
     browser.close()
