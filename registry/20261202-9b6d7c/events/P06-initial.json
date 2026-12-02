@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "角规样地测树汇算",
+  "category": "C",
+  "claim_event_id": "20261202-9b6d7c-initial-P06",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1571,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "林业调查员导入逐样点胸径与边界测量记录，复核样木取舍及估计的断面积和株数密度。",
+  "main_user_action": "林业调查员导入逐样点胸径与边界测量记录，复核样木取舍及估计的断面积和株数密度。",
+  "core_mechanism": "按断面积系数与胸径求临界半径、按水平距离判定边界树；入样木各自按 BAF/树干断面积展开，保留空样点再对林分取平均。",
+  "inputs_outputs": "样点、树种、胸径、水平距离、BAF 表 → 入样判定、逐树展开系数、分树种每英亩株数及林分断面积。",
+  "distinct_from_related_projects": [
+    "与样条重采样或流场粒子项目不同，实地样木按几何角度以不等概率入样，同一直径条件下可直接复核临界距离。"
+  ],
+  "project_path": "prism-tally--9b6d7c--p06",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

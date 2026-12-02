@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "方格航线",
+  "category": "F",
+  "claim_event_id": "20261202-9b6d7c-initial-P16",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1581,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "几何学习者改变方格的左右、上下粘合，发射一条有理方向的直线，求它第一次返回起始状态的时间或首次触及顶点的位置。",
+  "main_user_action": "几何学习者改变方格的左右、上下粘合，发射一条有理方向的直线，求它第一次返回起始状态的时间或首次触及顶点的位置。",
+  "core_mechanism": "两个置换 h、v 指示穿过每张方格的右边、上边去往何处。边事件用有理数比较，反向穿边用逆置换。对 primitive 整数方向，以基环面单位周期的穿边词求起始方格的置换轨道。遇顶点按明确的首触边界结束，并输出角点等价类。",
+  "inputs_outputs": "h、v、有理内部起点、非零整数方向 → 穿边航海日志、周期或顶点首触证书，另给连通分量与亏格。在 h=(1 2)、v=(1 3) 的三方格曲面，方格 1 从 (1/2,1/3) 朝 (1,0) 返回需 2 时间单位，方格 3 同方向为 1；交换子是三循环，连通曲面亏格 2。",
+  "distinct_from_related_projects": [
+    "hemisphere-topology--60acf055--p16 校验一般面网格的可定向性和亏格；mirror-folio--55f5--p12 从多边形边界反射轨迹制作图像。本题沿方格边平移到另一张方格，位置加方格编号共同决定有理轨道周期。"
+  ],
+  "project_path": "square-voyages--9b6d7c--p16",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

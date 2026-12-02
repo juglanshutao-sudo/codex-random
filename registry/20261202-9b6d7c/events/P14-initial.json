@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "闭圈乘法",
+  "category": "G",
+  "claim_event_id": "20261202-9b6d7c-initial-P14",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1579,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "代数学学习者按顺序叠放平面配对图，找出消失在接缝中的闭圈，并判定两个生成元词是否在通用参数下等值。",
+  "main_user_action": "代数学学习者按顺序叠放平面配对图，找出消失在接缝中的闭圈，并判定两个生成元词是否在通用参数下等值。",
+  "core_mechanism": "Temperley–Lieb 基图上下各有 n 个边界点。把上一图底部逐点粘到下一图顶部，沿各连通分量恢复外部配对；每个纯内圈贡献一个形式因子 δ；规范边界配对与 δ 指数共同决定单项乘积。",
+  "inputs_outputs": "宽度、生成元序列或非交叉配对图 → 每步外部连线、内圈、δ 次数、等值结果。n=3 时 e1·e1=δe1，而 e1·e2·e1=e1。两者最终配对相同，闭圈数相差 1。",
+  "distinct_from_related_projects": [
+    "braid-ferry--c7a91--p16 搜索 Artin 辫词局部改写，knotfolio--fadabdc2--p16 记录交叉处的股线顺序。本题由上下无交叉配对图的粘合和失去外端的分量定义乘法，结果含形式系数。"
+  ],
+  "project_path": "loop-product--9b6d7c--p14",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

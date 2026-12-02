@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "洗牌时最后一张没碰过的牌",
+  "category": "F",
+  "claim_event_id": "20261202-9b6d7c-initial-P03",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1568,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "在小牌组上检验，随机抽一张移到顶部时，标记牌数的尾概率究竟怎样界定整副牌与均匀分布的距离。",
+  "main_user_action": "在小牌组上检验，随机抽一张移到顶部时，标记牌数的尾概率究竟怎样界定整副牌与均匀分布的距离。",
+  "core_mechanism": "置换概率逐步精确推进，与已触碰牌数的出生链独立计算。分开算总变差与分离距离，对比碰过 n−1 张或 n 张牌的停时。",
+  "inputs_outputs": "牌数、步数、初始排列 → 逐步的两种距离、触碰停时尾概率、最难达到的目标排列及最小见证。",
+  "distinct_from_related_projects": [
+    "缺卡归因（20261201-b7f31-P02）对抽卡缺失情况建模。此题另有一个真实的置换链，以两种不同的混合距离对照可观测停时。",
+    "Catchword（20261201-heliograph-4e0021-P11）处理拼接散乱书叶；此处研究随机过程的混合。"
+  ],
+  "project_path": "last-untouched-card--9b6d7c--p03",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "水文站率定换版复算簿",
+  "category": "C",
+  "claim_event_id": "20261202-9b6d7c-initial-P08",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1573,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "水文资料整编员选定测站、换版时间和实测水位序列，定位修订关系表后流量变化的时段与数值。",
+  "main_user_action": "水文资料整编员选定测站、换版时间和实测水位序列，定位修订关系表后流量变化的时段与数值。",
+  "core_mechanism": "读取已展开的离散水位—流量表并匹配原版、修订版的生效区间。以明确标注的格点线性插值处理表内水位，逐时求双版本流量、差幅与最大变化时刻，对表外、不匹配版次及缺测留标。",
+  "inputs_outputs": "原/新率定表、各自生效时间、站点与水位 CSV → 时间对齐的原流量/新流量、差值、依据格点和受影响区间 CSV。",
+  "distinct_from_related_projects": [
+    "一条断面的流量用垂线深度与多点流速作中断面积分，盐峰流量簿从已知示踪剂质量与电导峰面积反演单次流量。本站整编工具使用已批准率定表和连续水位记录，维护换版生效区间，追溯哪些历史数据需更正及差幅。"
+  ],
+  "project_path": "gauge-revision--9b6d7c--p08",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

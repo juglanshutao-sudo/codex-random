@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "赔款发展三角回测台",
+  "category": "C",
+  "claim_event_id": "20261202-9b6d7c-initial-P05",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1570,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "财险准备金复核员导入累计赔款三角，分别查看指定评估日的已知赔款、预测发展与下一年回测误差。",
+  "main_user_action": "财险准备金复核员导入累计赔款三角，分别查看指定评估日的已知赔款、预测发展与下一年回测误差。",
+  "core_mechanism": "按事故年加发展期确定可见单元，仅用同一对发展期均有观测的事故年求加权链梯因子。逐行从最新累计额滚推，按日历对角线封存下一期后再比较预测与实际。",
+  "inputs_outputs": "事故年×发展期 CSV、评估年与显式尾因子 → 配对分子分母、补全三角、各年未决金额和独立留出误差 CSV。",
+  "distinct_from_related_projects": [
+    "现有项目没有按事故年/发展年三角处理准备金。随机粒子滤波与时序预测均不处理对角截断、成对风险暴露与损失发展。"
+  ],
+  "project_path": "diagonal-reserve--9b6d7c--p05",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}

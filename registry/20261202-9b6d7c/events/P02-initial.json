@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-9b6d7c",
+  "project_id": "20261202-9b6d7c-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "曝光期间的布朗步长",
+  "category": "F",
+  "claim_event_id": "20261202-9b6d7c-initial-P02",
+  "transaction_id": "20261202-9b6d7c-initial",
+  "claim_sequence": 1567,
+  "based_on_coordination_commit": "2f505ee604d12588d426e947ce82d42e03ad62c5",
+  "purpose": "改变快门占空比、定位误差和轨迹长度，找到一步均方位移恰巧无偏的条件，测量协方差校正的精度代价。",
+  "main_user_action": "改变快门占空比、定位误差和轨迹长度，找到一步均方位移恰巧无偏的条件，测量协方差校正的精度代价。",
+  "core_mechanism": "零漂移、单轴、连续均匀开快门。直接采样相关的布朗端点增量与帧内位移积分，叠加独立读出噪声；方差与相邻增量协方差组合估计扩散系数。另从协方差矩阵或 Wick 恒等式导出研究标尺。",
+  "inputs_outputs": "D、帧间隔、曝光时长、定位标准差、帧数、种子 → 每轨迹的原始估计、偏差、RMSE、负估计比例、相邻协方差和解析期望。",
+  "distinct_from_related_projects": [
+    "Brownian Barrier（20261201-a9e47c31-P02）估计观测间的越界概率。此题以帧内时间平均为观测，识别扩散估值的测量偏差。",
+    "平方根观测器（20261202-d5305138-P02）研究滤波舍入误差，此题比较有限轨迹估计的统计偏差和方差。"
+  ],
+  "project_path": "shutter-walk--9b6d7c--p02",
+  "work_branch": "batch/20261202-9b6d7c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:46.059677+00:00"
+}
