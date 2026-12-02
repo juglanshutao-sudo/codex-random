@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P05",
+  "slot": "P05",
+  "title": "站序往返",
+  "category": "C",
+  "core_mechanism": "CF contiguous/indexed ragged转换，保留逆置换与布局元数据，校验后恢复",
+  "user_action": "气象资料归档员转换实时交错的站点记录",
+  "inputs_outputs": "NetCDF时序 → 可逆重排文件和审计",
+  "directory": "cf-ragged-repack--7f16ad890e--p05",
+  "owner": "/root/p05",
+  "version": "V1",
+  "status": "V1 已冻结，独立评审中",
+  "verified_code": "7237441c0bc097d295322c1781187ece8476dd2e",
+  "run": "python examples/demo.py --output demo-results",
+  "demo": "examples/weather-stream.nc"
+}

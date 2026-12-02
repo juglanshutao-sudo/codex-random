@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P08",
+  "slot": "P08",
+  "title": "连字光标尺",
+  "category": "C",
+  "core_mechanism": "读真实OpenType GDEF LigCaretList和GSUB连字来源；定位缺失/歧义并给出字形级证据",
+  "user_action": "字体工程师检查连字内部插入点",
+  "inputs_outputs": "字体 → 带来源的连字光标清单",
+  "directory": "caret-folio--7f16ad890e--p08",
+  "owner": "/root/p08",
+  "version": "V1",
+  "status": "V1 已冻结，独立评审中",
+  "verified_code": "23426d8d0ef3203157bba5f8445330b02cc6e1fb",
+  "run": "python caret_folio.py samples/NotoSansArabic-Regular.ttf --glyph uniFDF2",
+  "demo": "evidence/arabic.txt"
+}

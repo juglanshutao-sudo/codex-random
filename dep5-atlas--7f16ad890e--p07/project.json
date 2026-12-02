@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P07",
+  "slot": "P07",
+  "title": "版权段落地图",
+  "category": "C",
+  "core_mechanism": "解释DEP5 Files模式的顺序覆盖、遗漏和遮蔽，模拟修改的版权归属差异",
+  "user_action": "Debian 打包者核查上游文件匹配的版权段落",
+  "inputs_outputs": "源文件树与版权声明 → 路径/段落解释、差异",
+  "directory": "dep5-atlas--7f16ad890e--p07",
+  "owner": "/root/p07",
+  "version": "V1",
+  "status": "V1 已冻结，独立评审中",
+  "verified_code": "2e758317c1f91c90c5b6bc3bf11eb14646309af7",
+  "run": "python dep5atlas.py diff demo/source demo/before.dep5 demo/after.dep5",
+  "demo": "demo/reroll.txt"
+}

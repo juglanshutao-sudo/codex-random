@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P04",
+  "slot": "P04",
+  "title": "夜窗寻周期",
+  "category": "F",
+  "core_mechanism": "限制逐频搜索预算，比较浮动均值与插值周期图的真频回收和日混叠",
+  "user_action": "天文时间序列研究者判断日混叠",
+  "inputs_outputs": "夜间数据与注入频率 → 校准阈值、混叠归因",
+  "directory": "night-window--7f16ad890e--p04",
+  "owner": "/root/p04",
+  "version": "V1",
+  "status": "V1 已冻结，独立评审中",
+  "verified_code": "eddf8a244898a6005bfe4708968326b49546c1d2",
+  "run": "python experiment.py --out reproduced",
+  "demo": "results/recovery.png"
+}
