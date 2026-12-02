@@ -1,0 +1,34 @@
+{
+  "id": "P13",
+  "title": "Heatwork Relay · 火候换班",
+  "slug": "heatwork-relay",
+  "category": "B",
+  "value": "Original finite-horizon solo strategy campaign",
+  "experience": "Swap adjacent racks, fire every occupied position, dispatch ware inside its quality window, and finish dated commissions before the kiln shifts end. A visible FIFO queue makes the next decision calculable.",
+  "mechanism": "Every beat requires one adjacent rack swap. Dose simultaneously by resulting zone (3, 2, 1 game units). Over-window wares fail. Within the beat permit only a bounded dispatch of a ready order, then refill vacancies in a declared deterministic order from the visible FIFO queue. Orders carry distinct ware types, acceptable heat bands and deadlines. Transit determines both the next piece admitted and the remaining firing time.",
+  "history": "Registry 20261202-7f16ad890e/P09 conducts heat between glass positions, controls insulation and cooling phases to manage stress. Here the zones are fixed, no heat conduction, stress or barrier simulation occurs; the decision is to permute racks and schedule irreversible FIFO deliveries before overexposure. 20261201-cedar9ac7/P15 rotates double-sided clay tiles to link runes. kiln-profile revolves a vessel silhouette. None of these uses cyclic dose windows tied to a finite delivery queue.",
+  "hard": [
+    "Define simultaneous zone exposures, overfiring, dispatch, deadlines and replenishment unambiguously; each completed ware must appear exactly once in the ledger.",
+    "Craft puzzle contracts with meaningful shelf and dispatch choices; an apparently attractive immediate sale should jeopardize another attainable order. Provide honest hints and an explanation of loss in a finite state graph."
+  ],
+  "uncertainty": "Compulsory adjacent swaps may make lightly populated levels equivalent; enumerate changed optimal outcomes, branching and nontrivial losses, then choose original levels accordingly.",
+  "validation": "Verify three-zone hand trace and thresholds; prove a pair of locally plausible choices diverges in feasibility. Independently enumerate small boards for reachability/optimality; replay a full campaign, a deadline miss, an overfire, undo, restart and end-state consistency. Do not imply safety or operational guidance from abstract swaps of hot shelves.",
+  "conditions": "Offline standard-library game or browser, original levels and text. Heat is a unitless game mechanic, not a physical prediction.",
+  "refs": [
+    {
+      "url": "https://www.ortonceramic.com/pyrometric-cones-resources",
+      "read": "Orton technical resource, guide/firing/guard cones; heating rate and duration change the deformation endpoint.",
+      "benchmark": "Represent the accumulated exposure and give the player an explicit under/in/over state; do not present integer doses as real kiln temperatures."
+    },
+    {
+      "url": "https://skutt.com/images/TESTING-1-2-3-Gamble.pdf",
+      "read": "David Gamble, Testing 1-2-3, pages 1–2: compares labelled glaze test tiles, logged heat work and position across shelves.",
+      "benchmark": "Expose shelf-specific contributions per batch and include a legible result for each individual piece."
+    },
+    {
+      "url": "https://www.zachtronics.com/opus-magnum/",
+      "read": "Developer product description of open-ended machine-building and competing optimization criteria; did not play the game.",
+      "benchmark": "Show an exact replay and a turn-count target after contract success; permit alternate winning sequences."
+    }
+  ]
+}

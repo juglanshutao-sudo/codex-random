@@ -1,0 +1,255 @@
+[
+  {
+    "slug": "public-rehearsal",
+    "title": "发言之后 · 公共宣告剧场",
+    "category": "G",
+    "user": "逻辑谜题作者、一堂离散数学课的出题人",
+    "usecase": "作者写三位守夜人各自能看见的灯和分轮问答，排练哪一轮演员能够如实报出自己的灯色；试删一句对白，查看谁仍无法作答，得到两种无法区分的现场。",
+    "input": "有限世界与命名事实、各角色观察键、待选的诚实台词、先后轮次或同轮发言、指定真实世界。",
+    "output": "可独立重演的剧本、每轮角色卡、存活世界与反例证词；在指定原句库中搜索能达成指定揭晓的最短发言子序列。",
+    "mechanism": "按角色观测建立 S5 等价类。K_i 在当前等价类上做全称判断，嵌套 K 按子公式求值。每轮先在同一轮前模型求所有发言，再一次性诱导子模型；沿原句索引与剩余世界集合搜索最短诚实子序列。",
+    "innovation": "让作者删改台词并取得最短可演版本，保留言者的反事实视角与同轮语义，明示提前泄底的具体轮次。",
+    "hard": [
+      "同轮声明不能在第一人发言后就改写第二人的观察域；含有自我否定知识的发言在更新前为真、更新后可以为假。",
+      "删句会改变下游台词在实际世界的真实性。状态需含原句游标与幸存世界，搜索只承诺有界原句库内的最短性。"
+    ],
+    "uncertainty": "一次展示多少反事实才读得懂，需用两轮与三轮原创排练稿比较角色卡，否则证据树会掩盖台词。",
+    "verification": [
+      "三孩蒙泥例中公开至少一人有泥，世界数从 8 到 7，两次全体沉默依次缩为 4 和 1。",
+      "同轮与逐句更新的区分用两代理小模型做穷举；独立朴素关系解释器验证每张反例卡中的可达世界与谓词值。",
+      "穷举至多八句的全部子序列，核对最短台词、无解和预算耗尽三种结果。"
+    ],
+    "conditions": "限有限、公共、诚实、完美记忆的 S5 舞台。真实世界被台词排除时停止排练并指出原句；超出搜索预算报告未决。",
+    "neighbors": "dead-air-duet 按角色个人证词筛选排列后取交集；本题处理关于他人知识的嵌套发言及会改变发言真实性的时序删句。clause-kiln 计算正 Datalog 不动点。",
+    "references": [
+      [
+        "Stanford Encyclopedia of Philosophy · Dynamic Epistemic Logic",
+        "https://plato.stanford.edu/entries/dynamic-epistemic/",
+        "记下公开宣告诱导子模型及群体知识定义，采用诚实公开事件的有限模型。"
+      ],
+      [
+        "van Ditmarsch, Ruan & Verbrugge · Sum and Product in Dynamic Epistemic Logic",
+        "https://www.cs.otago.ac.nz/staffpriv/hans/sumpro/sumandproduct06.pdf",
+        "对话中后一句是否真实取决于前一句更新后的知识，给出分轮语义的实例。"
+      ],
+      [
+        "SMCDEL 官方文档与可执行样例",
+        "https://github.com/jrclogic/SMCDEL",
+        "三孩例用 OBS 描述各自视野，用同一合取表达全体沉默，附可独立比较的结论。"
+      ]
+    ],
+    "status": "selected",
+    "slot": "P09"
+  },
+  {
+    "slug": "bobbin-itinerary",
+    "title": "梭花走线谱",
+    "category": "D",
+    "user": "练习梭结花边的制谱者与工坊教师",
+    "usecase": "给四对彩色梭线写一条有边的花边练习带，试换中央一处针法，找出哪根彩线在第几次重复时才回到原位；导出一人可逐行照做的工序和寻线卡。",
+    "input": "命名梭线起始顺序、针位坐标、两对相邻梭组的会合序列、C/T/L/R 与插针点、有限条带重复数。",
+    "output": "每针操作/插针卡，标出压上或压下的逐线 SVG，重复单元末端的真实梭线置换、最小颜色复归周期及一处改动后的分歧路线。",
+    "mechanism": "将相邻两对的针法逐条展开成四根有身份线的局部交换与跨越记录，针位留下工序锚点；闭合边界处以末端置换作用于线色，计算彩线恢复排列的最小重复数。",
+    "innovation": "同一针位拓扑改一个 C/T，会改变颜色重复周期。把这种变化定位到实体梭线，并把换色重现的首段移交给教师。",
+    "hard": [
+      "CT 与 TC 的惯例不同，需要精确定义左/右、压线方向与每条原线身份，半针会重组梭对。",
+      "颜色相同的不同梭线可早于所有梭子回位；逐个置换环的颜色词周期取最小公倍数，多个边界梭对不能遗漏。"
+    ],
+    "uncertainty": "固定离散针位可表达走线拓扑，纸上间距未计线粗与张力；首版标明示意比例，物理花边手感需另外打样。",
+    "verification": [
+      "手动回放 4 根标色线的 C、T、CT、CTC，逐步对照 Jo Edkins 的针法与哪两根线交叉。",
+      "独立按邻位交换穷举至多 8 根线的两色配置，核对恢复周期，包含同色及无色重复的情况。",
+      "重读 SVG，逐线检查起止 ID、交叉顺序、原始针位和改针后首次分歧；在两针重复的原创条带上输出照做工序。"
+    ],
+    "conditions": "每针明确指定相邻梭对和约定的 cross-twist 传统；编织面、图面方向固定；边界线数守恒。",
+    "neighbors": "stitchround 用上一圈针顶追踪钩针祖先，stitch-graph 求刺绣走针连通路径，inverse-weave-lab 计算机织绑综。此处处理实体梭线的分对与跨越和颜色周期。",
+    "references": [
+      [
+        "Irvine & Ruskey · Developing a Mathematical Model for Bobbin Lace",
+        "https://webhome.cs.uvic.ca/~ruskey/Publications/Bobbin/BobbinLace.html",
+        "较粗的花边地组织有向图可在每个顶点替换不同编法，故同一针位网络可作变化比较。"
+      ],
+      [
+        "GroundForge · Getting Started",
+        "https://d-bl.github.io/GroundForge-help/",
+        "区分梭对图和单线图，C/T/L/R 允许半边加捻；适合作为线程路由基线。"
+      ],
+      [
+        "Jo Edkins · Cloth Stitch and Twist",
+        "https://www.theedkins.co.uk/jo/lace/stclothtw.htm",
+        "限定 cross-twist 惯例，区分同名异法；整针加捻保留梭对，双 Torchon 地组织在两次针法之间插针。"
+      ]
+    ],
+    "status": "excluded",
+    "exclusion": "登记增量 51bdde72 的 Pillow Pricking 已占梭花逐梭线路与针谱，撤回，不占名额。"
+  },
+  {
+    "slug": "cadence-underlay",
+    "title": "给一首诗安放终止式",
+    "category": "D",
+    "user": "领唱员与为短诗排练素歌的作曲者",
+    "usecase": "把亲手切分音节的原创双半句短诗套进指定诗篇调，比较两个终止式会迫使哪些词改重音；排练时按角色色标读出准备音节与重音落点。",
+    "input": "带词界、人工音节、候选重音、半句界和强制落点的短诗，含引子、朗诵音、过中式与终止式的一份可编辑调式。",
+    "output": "可演唱的 GABC 乐谱、指谱的歌词与音节对音簇清单、等价候选分歧及无法套入的最短前后文。",
+    "mechanism": "各半句的终止模板从右往左对齐重音，允许有界的附属音节和准备音节。有限状态动态规划处理朗诵音的可延长、引子占位及人工锁定，原音节可承载多个音。",
+    "innovation": "同一首诗同屏输出两个可调终止式的不同落点，作曲者能锁定某一重音并留下改谱原因；逐音节的演唱清单和 GABC 均从选中方案生成。",
+    "hard": [
+      "两重音终止、三音节词尾、准备音和引子可能争抢少数音节；并列候选需保留供领唱者选择。",
+      "一音节多音及词间空格在 GABC 中有不同语义。回读导出谱必须恢复同一文本、词界、音簇和半句界。"
+    ],
+    "uncertainty": "不同传统对短句、词末附加音和特殊重音的处理各异；首版只实现明列规则的两个调式，需人工给出音节，模棱两可处列候选。",
+    "verification": [
+      "将圣本笃会所列 Tone 2 的过中式与带一个准备音节的终止式作为独立手算框架；另做双重音长句与音节不足的短句。",
+      "为至多 9 音节的随机标注穷举位置，核对最优解集与失败原因；锁定重音后确认原句和无关半句逐字保留。",
+      "依 Gregorio 语法重读 GABC，比对词界、音节与音簇；独立人员使用原文和角色清单对照完整朗诵。"
+    ],
+    "conditions": "旋律字母和词均为团队原创或明确可用；限定已声明的调式与有界模板，不推断自动分词和语言重音。",
+    "neighbors": "footfall-press 按韵律生成文本，retrograde-room 将已有音符逆序和延迟叠置。这里固定词，解决按音节/词重音落入特定旋律公式的配词选择。",
+    "references": [
+      [
+        "Order of Saint Benedict · Gregorian Chant Psalm Tones",
+        "https://archive.osb.org/gen/topics/psalmtones.html",
+        "逐调列出过中式及终止式所需重音和准备音节数，释出短句和三音节尾型的例外。"
+      ],
+      [
+        "Gregorio · GABC notation",
+        "https://gregorio-project.github.io/gabc/",
+        "每个音节后括起一个或多个音，词间空格保留文本结构。"
+      ],
+      [
+        "Benjamin Bloomfield · Psalm Tone Tool",
+        "https://bbloomf.github.io/jgabc/psalmtone.html",
+        "显示现有工具能区分准备音节与重音、切换引子重复并导出 GABC；本题差异为手写文本下的候选对齐和约束解释。"
+      ]
+    ],
+    "status": "selected",
+    "slot": "P11"
+  },
+  {
+    "slug": "straightedge-edition",
+    "title": "三尺列线图",
+    "category": "D",
+    "user": "设计纸上计算器的数学教师和出版设计师",
+    "usecase": "做一张不用电的暗房印刷放大比或印刷材料用量换算卡；选择纸宽与可容许的落尺误差，看到哪一段刻度必须放大，再打印交给同学用直尺读数。",
+    "input": "受限的三项可分离方程、单调变换和有界数值域，纸幅、最小刻距、直尺定位公差、用户检验点。",
+    "output": "有物理尺寸和校准条的 SVG 三平行标尺、可打印校准题卡、难读区间与重读坐标所得的实测数值区间报告。",
+    "mechanism": "把 F(a)+G(b)+H(c)=0 的三个函数置于平行线，选取三轴相对水平位移与共同纵向比例；计算由两个落尺端的纵向误差诱导的读数区间，按最坏误差选择尺距，疏密刻度按毫米可读性生成。",
+    "innovation": "编辑器以实际印出的刻线和直尺宽容差作为评价，输出针对给定值域和纸幅的刻度布局与失真高点，交付一张具有可检验读数的纸尺。",
+    "hard": [
+      "倒数、对数及反向单调轴的端点与定义域需严格区分；不可达读数不能投影为最邻近刻线。",
+      "三轴位置改变内插或外推误差。独立复核必须从实际导出坐标算交点并反解数值，避免直接调用制图公式冒充复核。"
+    ],
+    "uncertainty": "误差来自声明的轴上毫米级标定、触点及刻距；纸张伸缩、斜持和打印缩放需人手量校准条，不将计算界限描述为实际测量精度。",
+    "verification": [
+      "真值例 a+b=c 和 log a+log b=log c，取端点/中点与随机项；独立几何代码重读 SVG，令外尺两点连线截中尺，再从刻度反算 c。",
+      "左右接触点各偏差 ±δ 的四个极端情况独立求交，必须落入输出区间；手动区分区间之外与刻度不足。",
+      "将 100 毫米标定条、非单位纸幅和反向刻度纳入导出检验。"
+    ],
+    "conditions": "有界单调函数仅开放恒等、仿射、对数和合法倒数，检验框架限定输入两轴、读出中轴；对误差无法达到要求的纸幅保留未达标区间。",
+    "neighbors": "sidereal-wheel 将星空投影至旋转盘，riser-type 做固定视点逆投影；本题真值由跨越三个函数标尺的直线读出并量化定位误差。",
+    "references": [
+      [
+        "PyNomo · Type 1 block",
+        "https://lefakkomies.github.io/pynomo-doc/types/types.html",
+        "官方类型 1 的三平行标尺表达三项可分离函数之和为零，展示线性例与刻度参数。"
+      ],
+      [
+        "Ron Doerfler · Creating Nomograms with PyNomo",
+        "https://deadreckonings.com/wp-content/uploads/2009/07/creatingnomogramswithpynomo.pdf",
+        "实例先以对数把乘积变为可加项，再改变三个坐标轴的排列改善版面。"
+      ],
+      [
+        "PyNomo software dataset for sciences and engineering nomogram construction",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9679483/",
+        "提供实际尺段、纸幅和方程参数的输入实例，可用于独立对照公式与可读的纸上输出。"
+      ]
+    ],
+    "status": "selected",
+    "slot": "P12"
+  },
+  {
+    "slug": "principal-wire",
+    "title": "双口规约机",
+    "category": "G",
+    "backup": true,
+    "user": "教授图改写与并行求值的程序语言教师",
+    "usecase": "学生写一条自然数加法的交互网规则，选择两个互不相交的活动对以相反顺序规约，检查输出端口是否得出同一个网；错误规则可定位到断开的原线。",
+    "input": "有序端口和唯一主端口的节点签名、按无序符号对定义的线性重写规则、具名外端口的初始网、规约策略与步数预算。",
+    "output": "逐步可重放的局部剪接日志、初末端口连线、两种调度后的保接口同构检查，以及无规则的主口对和步数用尽诊断。",
+    "mechanism": "仅两主端口互接成为活动对，替换时沿规则接口一一拼接原邻边。队列只更新受影响边，独立扫描解释器重演；对互不冲突活动对给出交换图。",
+    "innovation": "直接让学生比较调度并取出接口保持的局部菱形证明；能定位规则对端口重用/丢弃，适合讲解局部性和初等算术程序。",
+    "hard": [
+      "内部环边、两条边通向同一外节点以及简单直通线可能在剪接时错误合并；需在删除旧对象前保存完整边界邻接。",
+      "施行第一步可能重命名新节点和端口，比较两条轨迹要比较保端口次序和外接口的图同构，不可以内部 ID 或打印顺序相等代替。"
+    ],
+    "uncertainty": "循环网可无限运行，某些无规则主口对会卡住。界内可提交交换证据，超步数只报告未决。",
+    "verification": [
+      "手算一元自然数 2+1 的端口轨迹，比对正常形 3；构造空网、单直通线、无规则对及短预算。",
+      "全图重新扫描的朴素解释器逐步验证优化队列结果；对两对不相交 redex 反顺序规约，比对保接口同构。",
+      "故意多用/漏用一个外端口及调换两个辅助端口；分别拒绝不线性规则并检出错误图映射。"
+    ],
+    "conditions": "每个端口只连单条边、每个符号对最多一条规则、具名有序接口。普通有限图可重写，步数及节点数有显式上限。",
+    "neighbors": "binder-trace 对 lambda 项做移位与替换，rendeztrace 在通道上原子同步，unify-trace 解一阶项方程。本题按照主端口相接对有序端口图作线性局部替换。",
+    "references": [
+      [
+        "Yves Lafont · Interaction Combinators（论文全文）",
+        "https://chorasimilarity.wordpress.com/wp-content/uploads/2024/01/ic-lafont-1.pdf",
+        "论文图 1 演示一元算术，说明无规则主口对与循环可令规约停滞，图 2 给出基本相互作用。"
+      ],
+      [
+        "A Tool for Programming with Interaction Nets",
+        "https://webarchive.di.uminho.pt/haslab.uminho.pt/jsp/files/07tpin.pdf",
+        "给出节点、主端口、外接口以及活动对替换；明确允许同一节点的两个端口互连。"
+      ],
+      [
+        "Inpla 官方实现与教程",
+        "https://github.com/inpla/inpla",
+        "提供以命名连线编写规则、执行规约和读取结果端口的例子，支持检验教学接口。"
+      ]
+    ],
+    "status": "excluded",
+    "exclusion": "近期新增「端口二重奏」已占交互网主端口规约与调度比较，撤回，不占名额。"
+  },
+  {
+    "slug": "margin-counters",
+    "title": "把乘法摆上棋盘",
+    "category": "D",
+    "status": "reserve",
+    "backup": true,
+    "user": "数学史教师与博物馆教育人员",
+    "usecase": "把 19×13 的两个边码铺成实体棋子，记录哪两枚合为一枚。给同学一盘中途停下的局面，用相同棋值自行接着归并并比对终局。",
+    "input": "非负整数因子、棋盘边长、带原棋编号的棋局或指令。",
+    "output": "可打印纸棋盘与操作课卡、逐步棋值及原棋谱系、两种归并顺序的终局、缺失或越界的着法报告。",
+    "mechanism": "因子按二进制置于两侧边，各置位交点放一枚权重 2^(i+j) 的棋。沿等值斜线平移，成对归并至高一位，直至边码规范化。",
+    "innovation": "把自主操作的每一步记录为整数值不变量和棋子祖先；更改任一步后可从现场重新接算，比较同值不同轨迹。",
+    "hard": [
+      "区分平移、进位与因子布阵的阶段。一个局部数值守恒的操作还必须满足棋格邻接及原棋单次消费。",
+      "多条合法归并路径会产生不同祖先树，比较最终规范边码同时保留可重演的区别；溢出保留未进位的两枚棋。"
+    ],
+    "uncertainty": "历史图会把棋盘旋转 45 度，首版采用轴标 i/j 并同时给原书方向图例；教学操作限定乘法和归一，不声称复刻整套除法与开方。",
+    "verification": [
+      "Napier 本书两例 19×13=247 和 1206×604=728424，逐步从导出的棋盘读权重。",
+      "用独立整型乘法逐一对照至 31 的因子，随机选择合法进位顺序后重读边码；覆盖零、全一、连锁进位及棋盘不够大。",
+      "手工篡改回放为重复消费同枚棋、跳过一位或溢出，重演应指向具体步骤。"
+    ],
+    "conditions": "包含原书版面查过的乘法及有界实体盘；不沿用任何现成页面图像。",
+    "neighbors": "palace-of-sums 用列进位约束求唯一算式填字解。本题复算摆在棋盘上的二进制部分积与逐枚归并。登记索引中以中英术语检索纳皮尔、棋盘算术、算筹和 location arithmetic 未发现同项。",
+    "references": [
+      [
+        "John Napier · Rabdologiae, 1617, Tomash Library 扫描，第九章",
+        "https://www.sliderulemuseum.com/Papers/Napier_John.Rabdologiae.1617.Edinburgh.pdf#page=84",
+        "读到置位边线交点落子、8 位二子合入 16 位，以及 19×13 与 1206×604 两个原例。"
+      ],
+      [
+        "Mathematical Association of America · John Napier’s Binary Chessboard Calculator, Simplified",
+        "https://old.maa.org/node/1634268",
+        "介绍棋盘原图与简化棋盘的方向，以及倍增减半的操作。"
+      ],
+      [
+        "W. Kusner · Napier’s Bones, Plate III",
+        "https://wkusner.github.io/napier/",
+        "同一组实体器械中单列了 location arithmetic 棋盘与移动筹码，提供不同于十进制计算棒的比较入口。"
+      ]
+    ]
+  }
+]
