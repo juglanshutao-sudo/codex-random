@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 import statistics
 
-from interval_mass import fit, cdf
+from interval_mass import fit, cdf, sorted_midpoints
 
 SEED = 73001
 REPEATS = 40
@@ -45,9 +45,9 @@ def simulate(repeat, law):
     return records
 
 
-def measure(rows, law):
+def measure(rows, law, regional=False):
     m = fit(rows)
-    midpoints = sorted(l + (r-l)/2 for l, r in rows)
+    midpoints = sorted_midpoints(rows)
     e_mid, e_tb, widths = [], [], []
     for t in GRID:
         truth = true_cdf(t, law)
@@ -56,9 +56,16 @@ def measure(rows, law):
         e_tb.append(abs(rep - truth))
         widths.append(hi - lo)
     em, et = statistics.fmean(e_mid), statistics.fmean(e_tb)
-    return {"midpoint_iae": em, "turnbull_iae": et, "difference": et - em,
+    result = {"midpoint_iae": em, "turnbull_iae": et, "difference": et - em,
             "width": statistics.fmean(widths), "cells": len(m["cells"]),
             "iterations": m["iterations"], "gap": m["gap"], "converged": m["converged"]}
+
+    if regional:
+        diff = [a - b for a, b in zip(e_tb, e_mid)]
+        for name, section in (("early", diff[:60]), ("interior", diff[60:180]),
+                              ("late", diff[180:])):
+            result[name] = statistics.fmean(section)
+    return result
 
 
 def summarize(metrics):

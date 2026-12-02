@@ -1,7 +1,9 @@
 """Turnbull likelihood for independent finite intervals (L, R]."""
 import argparse
+from bisect import bisect_right
 from collections import Counter
 import csv
+from fractions import Fraction
 import json
 import math
 import sys
@@ -60,6 +62,11 @@ def cdf(model, t):
     return tuple(min(1.0, x) for x in (lower, middle, upper))
 
 
+def sorted_midpoints(rows):
+    """Exact midpoints of the input binary floats, including adjacent endpoints."""
+    return sorted((Fraction(l) + Fraction(r)) / 2 for l, r in rows)
+
+
 def read_rows(path):
     with open(path, newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream)
@@ -84,10 +91,11 @@ def main():
     try:
         rows = read_rows(args.csv)
         model = fit(rows, args.tol, args.max_iter)
+        midpoints = sorted_midpoints(rows) if args.times else []
         points = []
         for t in args.times:
             lo, rep, hi = cdf(model, t)
-            baseline = sum(a + (b-a)/2 <= t for a, b in rows) / len(rows)
+            baseline = bisect_right(midpoints, t) / len(rows)
             points.append({"t": t, "lower": lo, "uniform": rep, "upper": hi,
                            "midpoint_ecdf": baseline})
         print(json.dumps({**model, "cdf": points}, indent=2, allow_nan=False))
