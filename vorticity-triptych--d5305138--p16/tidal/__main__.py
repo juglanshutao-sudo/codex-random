@@ -65,6 +65,19 @@ def main():
     s.add_argument('--output',type=Path,required=True)
     s=sub.add_parser('verify-media',help='Probe metadata, decode every video frame, and verify print images.')
     s.add_argument('--output',type=Path,default=Path('outputs/master'))
+    s=sub.add_parser('transport-probe',help='Run the independent analytic scalar transport comparison.')
+    s.add_argument('--output',type=Path,default=Path('evidence/v3/analytic-translation'))
+    s=sub.add_parser('compare-transport',help='Render the full 72-second common-flow scalar comparison.')
+    s.add_argument('--study',type=Path,default=Path('recipes/transport-study-v3.json'))
+    s.add_argument('--recipe',type=Path,default=Path('recipes/tidal-seam.json'))
+    s.add_argument('--output',type=Path,default=Path('outputs/v3'))
+    s.add_argument('--segment-budget',type=int)
+    s=sub.add_parser('resume-pair',help='Continue both physical fields and the bound mass ledger from a saved pair.')
+    s.add_argument('--checkpoint',type=Path,required=True)
+    s.add_argument('--frames',type=int,required=True)
+    s.add_argument('--output',type=Path,required=True)
+    s=sub.add_parser('verify-comparison',help='Count/decode the full comparison and extract actual encoded frames.')
+    s.add_argument('--output',type=Path,default=Path('outputs/v3'))
     args=p.parse_args()
     try:
         if args.command=='make-score':
@@ -91,6 +104,24 @@ def main():
             sim.save(args.output)
             result={'frame':sim.frame,'state_sha256':sim.state_hash(),'checkpoint':str(args.output),
                     'migration':sim.checkpoint_origin}
+        elif args.command=='transport-probe':
+            from .transport_probe import run_probe
+            result=run_probe(args.output)
+        elif args.command=='compare-transport':
+            from .comparison_render import render_comparison
+            result=render_comparison(json.loads(args.study.read_text()),validate_score(json.loads(args.recipe.read_text())),args.output,args.segment_budget)
+        elif args.command=='resume-pair':
+            from .comparison import Pair
+            if args.frames<0:raise ValueError('--frames must be nonnegative.')
+            pair=Pair.load(args.checkpoint)
+            if pair.frame+args.frames>1728:raise ValueError('Resume would exceed frame 1728.')
+            before=pair.physical_hash()
+            for _ in range(args.frames):pair.step()
+            pair.save(args.output)
+            result={'frame':pair.frame,'initial_physical_sha256':before,'physical_sha256':pair.physical_hash(),'complete_envelope_sha256':pair.state_hash(),'checkpoint':str(args.output)}
+        elif args.command=='verify-comparison':
+            from .comparison_render import verify_comparison
+            result=verify_comparison(args.output)
         else:
             result=verify_media(args.output)
         print(json.dumps(result,ensure_ascii=False,indent=2))

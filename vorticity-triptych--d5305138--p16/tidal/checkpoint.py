@@ -104,8 +104,8 @@ def load(cls,path):
         if fmt not in ('tidal-checkpoint-1',FORMAT):
             raise ValueError('Unsupported checkpoint format; explicit migration required.')
         legacy=fmt=='tidal-checkpoint-1'
-        version=LEGACY_VERSION if legacy else NUMERICAL_VERSION
-        if metadata['version']!=version:
+        version=metadata['version']
+        if version not in ((LEGACY_VERSION,) if legacy else (LEGACY_VERSION,NUMERICAL_VERSION)):
             raise ValueError('Checkpoint numerical version does not match this solver.')
         if legacy and set(metadata['config'])!=LEGACY_CONFIG_KEYS:
             raise ValueError('Legacy checkpoint config is not the supported original schema.')
@@ -128,11 +128,18 @@ def load(cls,path):
         verified=legacy_hash(obj,metadata['config'])
     else:
         expected=header(obj)
-        if any(metadata.get(key)!=value for key,value in expected.items()):
+        if set(metadata)!=set(expected)|{'state_hash'}:
+            raise ValueError('Checkpoint envelope fields do not match its format.')
+        if any(metadata.get(key)!=value for key,value in expected.items() if key not in ('version','config')):
             raise ValueError('Checkpoint geometry/configuration envelope mismatch.')
-        verified=state_hash(obj)
+        if version==LEGACY_VERSION and any(getattr(obj.cfg,k)!=v for k,v in {'dye_dtype':'float32','dye_scheme':'bounded-maccormack','scalar_velocity':'bilinear','transport_cfl':.8}.items()):
+            raise ValueError('Old numerical version cannot declare a new scalar algorithm.')
+        raw_header={k:v for k,v in metadata.items() if k!='state_hash'}
+        h=hashlib.sha256(canonical(raw_header).encode())
+        _arrays_hash(h,(obj.u,obj.v,obj.p,obj.dye));verified=h.hexdigest()
     if verified!=metadata['state_hash']:
         raise ValueError('Checkpoint state checksum mismatch.')
-    obj.checkpoint_origin={'loaded_format':fmt,'written_format':FORMAT,'migrated':legacy,
+    obj.checkpoint_origin={'loaded_format':fmt,'written_format':FORMAT,'migrated':legacy or version!=NUMERICAL_VERSION,
+                           'numerical_version_from':version,'numerical_version_to':NUMERICAL_VERSION,
                            'original_state_sha256':metadata['state_hash']}
     return obj

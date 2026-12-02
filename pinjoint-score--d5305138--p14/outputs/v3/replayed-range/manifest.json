@@ -1,0 +1,53 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.1.0",
+  "title": "A visitor at the paper bridge",
+  "settings": {
+    "start": 2.13,
+    "end": 5.37,
+    "fps": 24,
+    "formats": [
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 2.1666666666666665,
+  "last_score_time": 5.333333333333333,
+  "frame_count": 77,
+  "encoded_duration": 3.2083333333333335,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "95418ad2fbfeca5622c8690776211800f910366f76b323502c6c17d9e860ab29",
+  "audit_passed": true,
+  "files": {
+    "audit.json": {
+      "bytes": 1135,
+      "sha256": "22ce6c1a193ca99d8c1e10ba09b43430e2866711082e85c35acb68f02d863f89"
+    },
+    "contact-sheet.png": {
+      "bytes": 128272,
+      "sha256": "155f035a08e6b10ed19a262df3d802d054d8529bcd0b78693b633e66a694419e"
+    },
+    "diagnostics.csv": {
+      "bytes": 46032,
+      "sha256": "7ee9e5998880621ada8e3c11bb9dfdcaf6f204fb1dbce66ab8c53cf9c9d12afd"
+    },
+    "poses.json": {
+      "bytes": 169755,
+      "sha256": "022975430dd0373ecee83393af1545425c90437998d07f0348c7f450df0a307f"
+    },
+    "recipe.json": {
+      "bytes": 870178,
+      "sha256": "95418ad2fbfeca5622c8690776211800f910366f76b323502c6c17d9e860ab29"
+    },
+    "representative.svg": {
+      "bytes": 25391,
+      "sha256": "7e173148fb91ba68684883b21e1ae15c6ba45a6e1f41e15374ed16f6d315c718"
+    },
+    "svg-frames.zip": {
+      "bytes": 355738,
+      "sha256": "9795f6af59cc07e5362e777ec343a578cf968ba17e4b515a01a298d26979441b"
+    }
+  }
+}

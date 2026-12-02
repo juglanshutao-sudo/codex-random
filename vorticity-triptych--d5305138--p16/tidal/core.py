@@ -10,7 +10,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
 from .score import canonical, score_hash, envelope, validate_score
 
-NUMERICAL_VERSION = 'mac-rk2-bounded-maccormack-1'
+NUMERICAL_VERSION = 'mac-rk2-transport-2'
 
 
 @dataclass(frozen=True)
@@ -23,8 +23,22 @@ class Config:
     viscosity: float = .000016
     drag: float = .085
     cfl: float = .75
+    dye_dtype: str = 'float32'
+    dye_scheme: str = 'bounded-maccormack'
+    scalar_velocity: str = 'bilinear'
+    transport_cfl: float = .8
 
     def __post_init__(self):
+        if any(type(v) is not int for v in (self.nx,self.ny,self.dye_scale,self.fps)):
+            raise ValueError('Grid sizes, dye scale and fps must be integers.')
+        if not all(np.isfinite(x) for x in (self.time_scale,self.viscosity,self.drag,self.cfl,self.transport_cfl)):
+            raise ValueError('All numerical configuration values must be finite.')
+        if self.dye_dtype not in ('float32','float64') or self.dye_scheme not in ('bounded-maccormack','fct-mc-ssp2') or self.scalar_velocity not in ('bilinear','rt0'):
+            raise ValueError('Unsupported dye precision, scheme or velocity reconstruction.')
+        if not 0<self.transport_cfl<=1:
+            raise ValueError('Scalar outgoing CFL must be in (0,1].')
+        if self.dye_scheme=='fct-mc-ssp2' and (self.dye_dtype!='float64' or self.scalar_velocity!='rt0'):
+            raise ValueError('FCT uses float64 and the conservative RT0 face reconstruction.')
         if self.nx < 16 or self.ny < 12 or self.nx > 768 or self.ny > 432:
             raise ValueError('Flow grid must be 16..768 by 12..432.')
         if self.dye_scale not in (1,2,3,4):
@@ -46,7 +60,7 @@ class Fluid:
         self.u = np.zeros((ny,nx+1), dtype=np.float64)
         self.v = np.zeros((ny+1,nx), dtype=np.float64)
         self.p = np.zeros((ny,nx), dtype=np.float64)
-        self.dye = np.zeros((2,ny*s,nx*s), dtype=np.float32)
+        self.dye = np.zeros((2,ny*s,nx*s), dtype=np.dtype(config.dye_dtype))
         yu,xu = np.indices(self.u.shape)
         yv,xv = np.indices(self.v.shape)
         yd,xd = np.indices(self.dye.shape[1:])
@@ -139,9 +153,13 @@ class Fluid:
         b = map_coordinates(v,[y/self.h,x/self.h-.5],order=1,mode='nearest',prefilter=False)
         return a,b
 
-    def backtrace(self,x,y,dt,u=None,v=None):
-        a,b = self.sample_velocity(x,y,u,v)
-        ma,mb = self.sample_velocity(x-.5*dt*a,y-.5*dt*b,u,v)
+    def backtrace(self,x,y,dt,u=None,v=None,transport=False):
+        sampler=self.sample_velocity
+        if transport and self.cfg.scalar_velocity=='rt0':
+            from .transport import rt0_sample
+            sampler=lambda xx,yy,uu,vv:rt0_sample(self,xx,yy,uu,vv)
+        a,b = sampler(x,y,u,v)
+        ma,mb = sampler(x-.5*dt*a,y-.5*dt*b,u,v)
         bx = np.clip(x-dt*ma,0,self.width-1e-10)
         by = np.clip(y-dt*mb,0,1-1e-10)
         ix = np.minimum((bx/self.h).astype(np.int32),self.cfg.nx-1)
@@ -187,8 +205,15 @@ class Fluid:
         self.v *= np.exp(-drag*dt)
 
     def advect_dye(self,dt):
-        bx,by = self.backtrace(self.dx,self.dy,dt)
-        fx,fy = self.backtrace(self.dx,self.dy,-dt)
+        if self.cfg.dye_scheme=='fct-mc-ssp2':
+            from .transport import fine_faces,advect_fct
+            u,v=fine_faces(self)
+            self.transport_stats={}
+            for k in range(2):
+                self.dye[k],self.transport_stats=advect_fct(self.dye[k],u,v,self.dye_fluid,self.h/self.cfg.dye_scale,dt,self.cfg.transport_cfl)
+            return
+        bx,by = self.backtrace(self.dx,self.dy,dt,transport=True)
+        fx,fy = self.backtrace(self.dx,self.dy,-dt,transport=True)
         scale = self.cfg.dye_scale/self.h
         cx,cy = bx*scale-.5,by*scale-.5
         rx,ry = fx*scale-.5,fy*scale-.5
@@ -206,7 +231,7 @@ class Fluid:
             self.dye[k] = np.clip(corrected,lo,hi)
         self.dye[:,~self.dye_fluid] = 0
 
-    def inject(self,t,dt):
+    def source_deposits(self,t,dt):
         for e in self.score['emitters']:
             env = envelope(t,e['start'],e['end'],e.get('ramp',2))
             if env == 0:
@@ -219,13 +244,17 @@ class Fluid:
             g = np.exp(-.5*((x/rx)**2+(y/ry)**2))
             # A bristled source is advected by the solver; it is not a render warp.
             bristles = .46+.54*np.cos(y/(ry*.25)+theta*.8)**2
-            self.dye[e['colour']] += (dt*e['rate']*env*g*bristles).astype(np.float32)
+            yield e['colour'],(dt*e['rate']*env*g*bristles).astype(self.dye.dtype)
+
+    def inject(self,t,dt):
+        for colour,delta in self.source_deposits(t,dt):
+            self.dye[colour] += delta
         decay = self.score['material']['dye_decay'] if t<48 else self.score['material']['afterimage_decay']
-        self.dye *= np.float32(np.exp(-dt*decay))
+        self.dye *= self.dye.dtype.type(np.exp(-dt*decay))
         np.clip(self.dye,0,4,out=self.dye)
         self.dye[:,~self.dye_fluid] = 0
 
-    def step(self):
+    def step(self,scalar_step=None):
         t = self.frame/self.cfg.fps
         gap = self.score['apertures'][0]['gap']
         for change in self.score['apertures']:
@@ -249,8 +278,11 @@ class Fluid:
             largest_before=max(largest_before,before)
             largest_after=max(largest_after,after)
             largest_linf=max(largest_linf,linf)
-            self.advect_dye(dt)
-            self.inject(st,dt)
+            if scalar_step is None:
+                self.advect_dye(dt)
+                self.inject(st,dt)
+            else:
+                scalar_step(self,st,dt)
         self.frame += 1
         if not all(np.isfinite(a).all() for a in (self.u,self.v,self.p,self.dye)):
             raise FloatingPointError(f'Nonfinite fluid state at frame {self.frame}.')

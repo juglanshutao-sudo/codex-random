@@ -13,6 +13,7 @@ from .engine import sample,evaluate
 from .audit import audit
 from .export import export_score,reopen_export
 from .render import build_scene
+from . import composition_cli
 
 
 def _write_options(p):
@@ -57,6 +58,7 @@ def parser():
     frame.add_argument("score");frame.add_argument("--time",type=float,required=True);frame.add_argument("--out",required=True);frame.add_argument("--diagnostic",action="store_true");frame.add_argument("--force",action="store_true")
     replay=sub.add_parser("replay",help="Reopen an export and repeat its saved range/settings")
     replay.add_argument("export");replay.add_argument("--out",required=True);replay.add_argument("--force",action="store_true")
+    composition_cli.add_parsers(sub)
     return p
 
 
@@ -67,6 +69,9 @@ def main(argv=None):
     args=parser().parse_args(argv)
     try:
         cmd=args.command
+        if cmd in composition_cli.COMMANDS:
+            _print(composition_cli.run(args))
+            return 0
         if cmd=="init":
             save(make_template(args.template),args.output,overwrite=args.force)
             print(f"Created {args.output}; edit with `pinjoint key` or any JSON editor.")

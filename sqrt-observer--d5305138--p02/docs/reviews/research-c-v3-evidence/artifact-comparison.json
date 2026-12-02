@@ -1,0 +1,58 @@
+[
+  {
+    "file": "study/cases.json",
+    "equal_numeric_content": true,
+    "new_sha256": "a45365bc427957386f1cd98e81be24585b270f3694431f5d315a390253034beb",
+    "old_sha256": "352d196e442d28054b75ccda366d10f9d4f478b96ce9217618925b4c014794de",
+    "exclusion": "cpu_ns only; gzip header ignored"
+  },
+  {
+    "file": "study/steps.csv.gz",
+    "equal_numeric_content": true,
+    "new_sha256": "406300782c567b9a9aa4d92652a2634b3d5c8ae100ea27675a944229a27554ce",
+    "old_sha256": "406300782c567b9a9aa4d92652a2634b3d5c8ae100ea27675a944229a27554ce",
+    "exclusion": "cpu_ns only; gzip header ignored"
+  },
+  {
+    "file": "study/verdicts.json",
+    "equal_numeric_content": true,
+    "new_sha256": "9374968618d9b32fde2d0b9a7e3102c6f9ed3d3b84ecec3cb3d1d7a2a2766cba",
+    "old_sha256": "9374968618d9b32fde2d0b9a7e3102c6f9ed3d3b84ecec3cb3d1d7a2a2766cba",
+    "exclusion": "cpu_ns only; gzip header ignored"
+  },
+  {
+    "file": "attribution/attribution.csv",
+    "equal_numeric_content": true,
+    "new_sha256": "47911d43a3c6ff60555818fc8f9f782d6379605f4e553570fffea75c3f6ea440",
+    "old_sha256": "47911d43a3c6ff60555818fc8f9f782d6379605f4e553570fffea75c3f6ea440",
+    "exclusion": null
+  },
+  {
+    "file": "attribution/cases.json",
+    "equal_numeric_content": true,
+    "new_sha256": "8ad7ebf92f1dc1613ae5057cd9891c1b8a4cfd6c0cfdd822757f5d814d586c46",
+    "old_sha256": "8ad7ebf92f1dc1613ae5057cd9891c1b8a4cfd6c0cfdd822757f5d814d586c46",
+    "exclusion": null
+  },
+  {
+    "file": "attribution/dominance.json",
+    "equal_numeric_content": true,
+    "new_sha256": "3be210ac9dd2efa312b3319e7d34c5a8572ce6552329e0c6706cf77d314f7316",
+    "old_sha256": "3be210ac9dd2efa312b3319e7d34c5a8572ce6552329e0c6706cf77d314f7316",
+    "exclusion": null
+  },
+  {
+    "file": "attribution/inputs.json",
+    "equal_numeric_content": true,
+    "new_sha256": "1e907bcf6dbe795dae4310a0b8e9d50ef49440d4372a4ca77732acdb2d9ac7cb",
+    "old_sha256": "1e907bcf6dbe795dae4310a0b8e9d50ef49440d4372a4ca77732acdb2d9ac7cb",
+    "exclusion": null
+  },
+  {
+    "file": "attribution/summary.json",
+    "equal_numeric_content": true,
+    "new_sha256": "67bcb7af716ae1fa115afa1cdb326ad7cf284bf965a8d3ef1352b53f5172df9b",
+    "old_sha256": "67bcb7af716ae1fa115afa1cdb326ad7cf284bf965a8d3ef1352b53f5172df9b",
+    "exclusion": null
+  }
+]

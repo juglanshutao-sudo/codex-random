@@ -1,0 +1,9 @@
+# Independent reviewer C plan (frozen before C reruns)
+
+Reviewer: `/root/research_c`; no implementation or A/B review participation. Binding is in source-manifest.json.
+
+I will rerun all 24 frozen additive cells, all seven persisted affine calibration CLI cases, and the production tests. I will compare regenerated numeric files to committed artifacts. I will independently reconstruct each adaptive PCG sample from the input law and seed schedule, compute order-statistic endpoint bands and stop decisions, and retain hashes of reconstructible raw arrays. An additional independent PCG64DXSM stream of 262144 draws per cell/case will check interval masses, moments where finite, covariance, and the hypotheses. This independent reference does not reuse the author's Philox data. Calibration variance will also be calculated using 70-digit derivatives of the physical measurement equations.
+
+Boundary checks, selected before the rerun: pure common gain must cancel; exact denominator contact with one/two uniform/triangular sources must distinguish finite mean/variance; crossing must retain invalid mass; an artificially tight endpoint tolerance must end at the cap without convergence. Endpoint convergence is separate from interval probability accuracy.
+
+Initial visual observation, made by opening evidence/study/map.png before reading its implementation: the two panels use shared fractions 0 and 0.8, four margins and three noise scales, signed labelled tiles and explicit pole marks. Error signs and labels are visible without interpolation. Largest displayed deficits are near −9.3 percentage points; the colourbar is in probability units while tile labels are percentage points, explicitly separated by the title. This figure alone cannot establish endpoint convergence or validate a physical instrument.

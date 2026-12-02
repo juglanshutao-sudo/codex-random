@@ -1,0 +1,17 @@
+{
+  "schema": "tidal-transport-study-1",
+  "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+  "nx": 320,
+  "ny": 180,
+  "dye_scale": 3,
+  "dye_dtype": "float64",
+  "scalar_velocity": "rt0",
+  "transport_cfl": 0.8,
+  "frames": 1728,
+  "fps": 24,
+  "video_size": [1920,1080],
+  "methods": ["bounded-maccormack", "fct-mc-ssp2"],
+  "sample_seconds": [1,8,16,23,25,32,40,47,49,56,64,71],
+  "print_seconds": [20,42,63],
+  "protocol": "docs/transport-v3-protocol.md"
+}

@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "test_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_exit": 0,
+  "normal_audit_command": [
+    "python",
+    "-m",
+    "pinjoint",
+    "audit",
+    "outputs/v3/performance"
+  ],
+  "normal_audit_exit": 0,
+  "numeric_pose_leaves_mutated": 81,
+  "numeric_mutation_cases": 486,
+  "original_v1_file_count": 33,
+  "missing_v1_files": [],
+  "changed_v1_files": [],
+  "verified_exports": [
+    {
+      "name": "performance",
+      "tool_version": "1.1.0",
+      "frame_count": 216,
+      "audit_passed": true,
+      "file_count": 10
+    },
+    {
+      "name": "range",
+      "tool_version": "1.1.0",
+      "frame_count": 77,
+      "audit_passed": true,
+      "file_count": 7
+    },
+    {
+      "name": "replayed-range",
+      "tool_version": "1.1.0",
+      "frame_count": 77,
+      "audit_passed": true,
+      "file_count": 7
+    },
+    {
+      "name": "overreach",
+      "tool_version": "1.1.0",
+      "frame_count": 48,
+      "audit_passed": false,
+      "file_count": 9
+    }
+  ]
+}

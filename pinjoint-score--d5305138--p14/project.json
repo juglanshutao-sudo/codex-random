@@ -4,14 +4,14 @@
   "slot": "P14",
   "title": "纸偶动作谱 · Pinjoint Score",
   "category": "D",
-  "core_mechanism": "Readable task-space animation scores evaluated by constrained planar CCD/two-link IK, explicit root/contact priority and rigid cutout rendering with exact recipe replay",
+  "core_mechanism": "Reusable normalized task-space gesture clips with ordered retiming/blending, explicit contact ownership, compatible-rig transfer and constrained rigid IK; self-contained editable plans and exact export replay",
   "path": "pinjoint-score--d5305138--p14",
   "owner": "/root/p14",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
-  "run": "python3 -m pinjoint render examples/wave.json --out my-wave",
-  "demo": "outputs/wave/animation.mp4",
-  "preview": "outputs/wave/contact-sheet.png",
+  "version": "1.1.0",
+  "run": "python3 -m pinjoint render examples/v3/performance.json --out my-performance",
+  "demo": "outputs/v3/performance/animation.mp4",
+  "preview": "outputs/v3/performance/contact-sheet.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
@@ -28,6 +28,13 @@
       "observed": "Official IK workflow exposes targets, pole targets, chain length and stretching",
       "inference": "Goal, constraint, contact priority and unresolved residual should remain explicit authoring concepts",
       "read_date": "2026-12-02"
+    },
+    {
+      "source": "Blender NLA Sidebar manual",
+      "url": "https://docs.blender.org/manual/en/5.0/editors/nla/sidebar.html",
+      "observed": "Official indexed manual text distinguishes action/strip timing, replacement/additive influence, blending and hold-forward extrapolation; direct fetch unavailable",
+      "inference": "An editable partial-gesture library and explicit contact ownership enable new performances assembled from existing scores",
+      "read_date": "2026-12-02"
     }
   ],
   "reference_urls": [
@@ -35,7 +42,8 @@
     "https://andreasaristidou.com/publications/papers/FABRIK.pdf",
     "https://wiki.synfig.org/Doc:Basic_Bone_Tutorial",
     "https://wiki.synfig.org/Skeleton_Layer",
-    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html"
+    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html",
+    "https://docs.blender.org/manual/en/5.0/editors/nla/sidebar.html"
   ],
   "keywords": [
     "cutout animation",
@@ -45,25 +53,36 @@
     "JSON score",
     "SVG",
     "MP4",
-    "creative tool"
+    "creative tool",
+    "gesture composition",
+    "retiming",
+    "compatible-rig transfer",
+    "contact ownership"
   ],
   "evidence": [
     "evidence/v0-naive-contact.txt",
     "evidence/tests-v1.txt",
     "evidence/workflow-v1.json",
-    "evidence/build-results.json"
+    "evidence/build-results.json",
+    "evidence/v2/red/results.json",
+    "evidence/v2/green/results.json",
+    "evidence/v3/tests-final.txt",
+    "evidence/v3/results.json",
+    "evidence/v3/workflow-commands.json"
   ],
   "iteration_state": {
     "V0": "executed",
     "V1": "implemented",
-    "V2": "pending independent review",
-    "V3": "planned substantive composition workflow"
+    "V2": "author corrections executed; P14-CR-001/002 pending independent recheck",
+    "V3": "implemented reusable gesture composition; pending independent review"
   },
   "references": [
     "https://docs.blender.org/manual/en/4.2/animation/constraints/tracking/ik_solver.html",
     "https://andreasaristidou.com/publications/papers/FABRIK.pdf",
     "https://wiki.synfig.org/Doc:Basic_Bone_Tutorial",
     "https://wiki.synfig.org/Skeleton_Layer",
-    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html"
-  ]
+    "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html",
+    "https://docs.blender.org/manual/en/5.0/editors/nla/sidebar.html"
+  ],
+  "owner_report": "docs/owner-report-v3.md"
 }

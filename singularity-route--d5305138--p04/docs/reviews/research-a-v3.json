@@ -1,0 +1,135 @@
+{
+  "project_id": "P04",
+  "reviewer": "/root/research_a",
+  "role": "A",
+  "implementation_participation": false,
+  "reviewed_commit": "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+  "reviewed_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+  "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+  "verdict": "pass",
+  "review_date": "2026-12-02",
+  "source_file_count": 85,
+  "source_mismatches": [],
+  "initial_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "source_binding_change": "Four restored visual attachments only; all 81 prior production/evidence files unchanged",
+  "findings": [],
+  "checks": [
+    {
+      "id": "P04-A3-C01",
+      "result": "pass",
+      "subject": "independent reachability witness and all 960 step/candidate geometries"
+    },
+    {
+      "id": "P04-A3-C02",
+      "result": "pass",
+      "subject": "shared policy and instrumented work counts including skipped directions"
+    },
+    {
+      "id": "P04-A3-C03",
+      "result": "pass",
+      "subject": "full 30-case replay and error/velocity/acceleration accounting"
+    },
+    {
+      "id": "P04-A3-C04",
+      "result": "pass",
+      "subject": "reachable no-action counterexample; unit/frame and fixed-noise comparisons"
+    },
+    {
+      "id": "P04-A3-C05",
+      "result": "pass",
+      "subject": "independent legacy tuning and H1/H2 raw regrouping"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python _lab/batches/20261202-d5305138/source_manifest.py c5ec878d9c78523ec82cee6d94c7d53152d02ead singularity-route--d5305138--p04 --summary",
+      "outcome": "exit 0; 85 source files match current disk; only four additions from a5fb"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python -m singularity_route escape-study --out docs/reviews/research-a-v3/replay",
+      "outcome": "exit 0; 44 CSV/JSON/SVG byte identical"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python docs/reviews/research-a-v3/independent.py",
+      "outcome": "exit 0; all assertions pass; reachable radius .99999 poll failure retained"
+    },
+    {
+      "command": "ffprobe evidence/escape-cli/replay.mp4; ffmpeg extract at .5s",
+      "outcome": "exit 0; H264 700x400 20fps 20 frames 1s; extracted frame actually viewed"
+    }
+  ],
+  "limitations": [
+    "No global convergence or reachability certification",
+    "Finite fixed poll fails reachable radius .99999 example",
+    "No acceleration bound or dynamics/collision/hardware validation",
+    "Single targeted known counterexample is not a blind holdout",
+    "V3 restored renders viewed after functional explanation; original primary renders viewed first",
+    "No full V1 rerun"
+  ],
+  "report": "docs/reviews/research-a-v3.md",
+  "evidence": [
+    "docs/reviews/research-a-v3/counterexample-0.95-adaptive-dls.csv",
+    "docs/reviews/research-a-v3/counterexample-0.95-fixed-dls.csv",
+    "docs/reviews/research-a-v3/counterexample-0.95-pinv.csv",
+    "docs/reviews/research-a-v3/counterexample-0.99999-adaptive-dls.csv",
+    "docs/reviews/research-a-v3/counterexample-0.99999-fixed-dls.csv",
+    "docs/reviews/research-a-v3/counterexample-0.99999-pinv.csv",
+    "docs/reviews/research-a-v3/extra-attachments.json",
+    "docs/reviews/research-a-v3/independent-results.json",
+    "docs/reviews/research-a-v3/independent.py",
+    "docs/reviews/research-a-v3/independent.stdout",
+    "docs/reviews/research-a-v3/initial-visual-observations.md",
+    "docs/reviews/research-a-v3/replay/known/adaptive-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/known/adaptive-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/known/arm.json",
+    "docs/reviews/research-a-v3/replay/known/fixed-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/known/fixed-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/known/frame.png",
+    "docs/reviews/research-a-v3/replay/known/path.csv",
+    "docs/reviews/research-a-v3/replay/known/pinv-observe.csv",
+    "docs/reviews/research-a-v3/replay/known/pinv-poll.csv",
+    "docs/reviews/research-a-v3/replay/known/replay.svg",
+    "docs/reviews/research-a-v3/replay/observe.json",
+    "docs/reviews/research-a-v3/replay/ordinary/adaptive-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/adaptive-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/arm.json",
+    "docs/reviews/research-a-v3/replay/ordinary/fixed-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/fixed-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/path.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/pinv-observe.csv",
+    "docs/reviews/research-a-v3/replay/ordinary/pinv-poll.csv",
+    "docs/reviews/research-a-v3/replay/outward/adaptive-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/outward/adaptive-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/outward/arm.json",
+    "docs/reviews/research-a-v3/replay/outward/fixed-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/outward/fixed-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/outward/path.csv",
+    "docs/reviews/research-a-v3/replay/outward/pinv-observe.csv",
+    "docs/reviews/research-a-v3/replay/outward/pinv-poll.csv",
+    "docs/reviews/research-a-v3/replay/poll.json",
+    "docs/reviews/research-a-v3/replay/radial.png",
+    "docs/reviews/research-a-v3/replay/rotated/adaptive-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/rotated/adaptive-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/rotated/arm.json",
+    "docs/reviews/research-a-v3/replay/rotated/fixed-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/rotated/fixed-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/rotated/path.csv",
+    "docs/reviews/research-a-v3/replay/rotated/pinv-observe.csv",
+    "docs/reviews/research-a-v3/replay/rotated/pinv-poll.csv",
+    "docs/reviews/research-a-v3/replay/summary.csv",
+    "docs/reviews/research-a-v3/replay/tight/adaptive-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/tight/adaptive-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/tight/arm.json",
+    "docs/reviews/research-a-v3/replay/tight/fixed-dls-observe.csv",
+    "docs/reviews/research-a-v3/replay/tight/fixed-dls-poll.csv",
+    "docs/reviews/research-a-v3/replay/tight/path.csv",
+    "docs/reviews/research-a-v3/replay/tight/pinv-observe.csv",
+    "docs/reviews/research-a-v3/replay/tight/pinv-poll.csv",
+    "docs/reviews/research-a-v3/replay.stdout",
+    "docs/reviews/research-a-v3/restored-visual-observations.md",
+    "docs/reviews/research-a-v3/source-manifest-a5fb.json",
+    "docs/reviews/research-a-v3/source-manifest.json",
+    "docs/reviews/research-a-v3/video-midpoint.png",
+    "docs/reviews/research-a-v3/video-probe.json"
+  ]
+}

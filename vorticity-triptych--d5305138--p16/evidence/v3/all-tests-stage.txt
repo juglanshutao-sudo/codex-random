@@ -1,0 +1,22 @@
+test_boundary_inconsistent_state_cannot_be_saved (test_checkpoint_integrity.CheckpointIntegrity.test_boundary_inconsistent_state_cannot_be_saved) ... ok
+test_end_of_step_aperture_semantics_and_roundtrip (test_checkpoint_integrity.CheckpointIntegrity.test_end_of_step_aperture_semantics_and_roundtrip) ... ok
+test_geometry_changes_state_identity (test_checkpoint_integrity.CheckpointIntegrity.test_geometry_changes_state_identity) ... ok
+test_original_review_trigger_is_rejected (test_checkpoint_integrity.CheckpointIntegrity.test_original_review_trigger_is_rejected) ... ok
+test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) ... ok
+test_checkpoint_across_aperture_topology_change (test_core.CoreContract.test_checkpoint_across_aperture_topology_change) ... ok
+test_gate_opens_and_remaining_boundary_is_closed (test_core.CoreContract.test_gate_opens_and_remaining_boundary_is_closed) ... ok
+test_invalid_recipe_parameters_fail_before_simulation (test_core.CoreContract.test_invalid_recipe_parameters_fail_before_simulation) ... ok
+test_manufactured_gradient_is_removed (test_core.CoreContract.test_manufactured_gradient_is_removed) ... ok
+test_random_projection_and_closed_faces (test_core.CoreContract.test_random_projection_and_closed_faces) ... ok
+test_recipe_gate_geometry_controls_actual_mask (test_core.CoreContract.test_recipe_gate_geometry_controls_actual_mask) ... ok
+test_same_seed_and_checkpoint (test_core.CoreContract.test_same_seed_and_checkpoint) ... ok
+test_baffle_mass_bounds_and_fine_divergence (test_transport.ConservativeTransport.test_baffle_mass_bounds_and_fine_divergence) ... ok
+test_constant_scalar_preserved_on_incompressible_grid (test_transport.ConservativeTransport.test_constant_scalar_preserved_on_incompressible_grid) ... ok
+test_fct_checkpoint_exact_continuation (test_transport.ConservativeTransport.test_fct_checkpoint_exact_continuation) ... ok
+test_zero_flow_exact_identity (test_transport.ConservativeTransport.test_zero_flow_exact_identity) ... ok
+test_pair_ledger_and_geometry_are_bound_and_replay_is_exact (test_transport.PairState.test_pair_ledger_and_geometry_are_bound_and_replay_is_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 14.482s
+
+OK

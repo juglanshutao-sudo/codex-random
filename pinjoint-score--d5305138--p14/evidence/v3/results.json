@@ -1,0 +1,888 @@
+{
+  "tool_version": "1.1.0",
+  "rejected_conflict_wrote_nothing": true,
+  "exact_compile_after_plan_reopen": true,
+  "exact_range_vs_full": true,
+  "exact_range_pose_and_svg_replay": true,
+  "original_v1_changed_files": [],
+  "performance_frames": 216,
+  "range_frames": 77,
+  "media": {
+    "performance": {
+      "full_decode_exit": 0,
+      "decode_command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/v3/performance/animation.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "decode_stderr": "",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1000,
+            "height": 720,
+            "avg_frame_rate": "24/1",
+            "duration": "9.000000",
+            "nb_read_frames": "216"
+          }
+        ]
+      },
+      "gif": {
+        "frames": 216,
+        "duration_ms": 9000,
+        "size": [
+          800,
+          576
+        ]
+      }
+    },
+    "overreach": {
+      "full_decode_exit": 0,
+      "decode_command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/v3/overreach/animation.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "decode_stderr": "",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1000,
+            "height": 720,
+            "avg_frame_rate": "24/1",
+            "duration": "2.000000",
+            "nb_read_frames": "48"
+          }
+        ]
+      }
+    }
+  },
+  "performance": {
+    "schema": "pinjoint-composition-report/v1",
+    "plan_sha256": "48aad138e6df44e10d898074430b9088d19da71ea3822223a465385b7ad483eb",
+    "bake_keys": 561,
+    "fps": 24,
+    "layers": [
+      {
+        "name": "Cross the bridge",
+        "clip_sha256": "d277896dc3685837741cc506b43412fce454efa124686e797636c1223c0cbf96",
+        "source": {
+          "score_sha256": "e310156db5c6a3b9849a6851679f9ab894691023914f8af818e85cd1318cf53a",
+          "range": [
+            0.0,
+            6.0
+          ],
+          "reference_root": [
+            -0.6,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.0,
+        "duration": 4.0,
+        "weight": 1.0,
+        "mapping": {
+          "left_leg": "left_leg",
+          "right_leg": "right_leg"
+        },
+        "mode": "replace",
+        "contacts": "import",
+        "hold": true
+      },
+      {
+        "name": "A travelling greeting",
+        "clip_sha256": "b0c93865a1e7f6c5b08931240ecb93afa3420b215266bccfc59ff9f69aa0ee15",
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.35,
+        "duration": 3.5,
+        "weight": 0.85,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "An offering",
+        "clip_sha256": "71fc12f60971149398a6698d961776a5fafe986b3c5bd80d7547a9d39dee4719",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "A small bow",
+        "clip_sha256": "a3819f7edb819218762cedf63be936d42fc462bc74e7b1c4d35322b6eb9baed2",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {},
+        "mode": "additive",
+        "contacts": "ignore",
+        "hold": false
+      }
+    ],
+    "contact_conflicts": [],
+    "contact_intervals": [
+      {
+        "chain": "left_leg",
+        "start": 0.0,
+        "end": 0.5333333333333333,
+        "point": [
+          -0.38,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: left support",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "right_leg",
+        "start": 0.0,
+        "end": 1.8,
+        "point": [
+          0.38,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: right support",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "left_leg",
+        "start": 1.4000000000000001,
+        "end": 9.0,
+        "point": [
+          0.39999999999999986,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: left landing",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "right_leg",
+        "start": 2.8666666666666667,
+        "end": 9.0,
+        "point": [
+          1.52,
+          0.0800000000000003
+        ],
+        "label": "Cross the bridge: right landing",
+        "owner": "Cross the bridge"
+      }
+    ],
+    "audit": {
+      "frame_count": 216,
+      "chain_samples": 864,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "reported_angles_consistent": true,
+        "contact_lock": true,
+        "frame_continuity": true
+      },
+      "passed": true,
+      "max_bone_length_error": 3.3306690738754696e-16,
+      "max_angle_violation_degrees": 0.0,
+      "max_anchor_error": 4.965068306494546e-16,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 7.108895957933346e-16,
+      "max_residual_report_error": 2.220446049250313e-16,
+      "max_reported_angle_error_degrees": 5.684341886080802e-14,
+      "max_joint_step": 0.10726192337668078,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 0.625,
+        "chain": "right_arm",
+        "joint": 2
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 0,
+      "structure_errors": [],
+      "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."
+    },
+    "max_endpoint_residual": 7.108895957933346e-16,
+    "max_authored_target_residual": 0.5652344090945602,
+    "contact_conflict_frames": 0,
+    "weight_ranges": {
+      "Cross the bridge": [
+        1.0,
+        1.0
+      ],
+      "A travelling greeting": [
+        0.0,
+        0.85
+      ],
+      "An offering": [
+        0.0,
+        1.0
+      ],
+      "A small bow": [
+        0.0,
+        1.0
+      ]
+    },
+    "diagnostics_passed": true,
+    "interpretation": "Targets are blended before rigid IK. Contact conflicts are explicit discrete choices. Baked task tracks are an approximation between sample/event times; no global feasibility proof."
+  },
+  "conflict": {
+    "schema": "pinjoint-composition-report/v1",
+    "plan_sha256": "786dc1907b1d5a072202285b50bf3ca522e1b376efaaff7eb5dfb3a9397a8944",
+    "bake_keys": 561,
+    "fps": 24,
+    "layers": [
+      {
+        "name": "Cross the bridge",
+        "clip_sha256": "d277896dc3685837741cc506b43412fce454efa124686e797636c1223c0cbf96",
+        "source": {
+          "score_sha256": "e310156db5c6a3b9849a6851679f9ab894691023914f8af818e85cd1318cf53a",
+          "range": [
+            0.0,
+            6.0
+          ],
+          "reference_root": [
+            -0.6,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.0,
+        "duration": 4.0,
+        "weight": 1.0,
+        "mapping": {
+          "left_leg": "left_leg",
+          "right_leg": "right_leg"
+        },
+        "mode": "replace",
+        "contacts": "import",
+        "hold": true
+      },
+      {
+        "name": "A travelling greeting",
+        "clip_sha256": "b0c93865a1e7f6c5b08931240ecb93afa3420b215266bccfc59ff9f69aa0ee15",
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.35,
+        "duration": 3.5,
+        "weight": 0.85,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "An offering",
+        "clip_sha256": "71fc12f60971149398a6698d961776a5fafe986b3c5bd80d7547a9d39dee4719",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "A small bow",
+        "clip_sha256": "a3819f7edb819218762cedf63be936d42fc462bc74e7b1c4d35322b6eb9baed2",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {},
+        "mode": "additive",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "Conflicting left foothold",
+        "clip_sha256": "83bc2fe272682b598dae6aeb1aaff9f83f0ed169d2566f5725a2fbe67710e7fd",
+        "source": {
+          "score_sha256": "e310156db5c6a3b9849a6851679f9ab894691023914f8af818e85cd1318cf53a",
+          "range": [
+            0.0,
+            6.0
+          ],
+          "reference_root": [
+            -0.6,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.0,
+        "duration": 4.0,
+        "weight": 0.6,
+        "mapping": {
+          "left_leg": "left_leg",
+          "right_leg": "right_leg"
+        },
+        "mode": "replace",
+        "contacts": "import",
+        "hold": true
+      }
+    ],
+    "contact_conflicts": [
+      {
+        "chain": "left_leg",
+        "start": 0.0,
+        "end": 0.5333333333333333,
+        "owners": [
+          "Cross the bridge",
+          "Conflicting left foothold"
+        ],
+        "states": [
+          {
+            "locked": true,
+            "point": [
+              -0.38,
+              0.08000000000000007
+            ]
+          },
+          {
+            "locked": true,
+            "point": [
+              1.6,
+              0.08000000000000007
+            ]
+          }
+        ],
+        "max_anchor_separation": 1.98,
+        "policy": "later",
+        "selected_owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "left_leg",
+        "start": 1.4000000000000001,
+        "end": 1.8,
+        "owners": [
+          "Cross the bridge",
+          "Conflicting left foothold"
+        ],
+        "states": [
+          {
+            "locked": true,
+            "point": [
+              0.3999999999999998,
+              0.08000000000000007
+            ]
+          },
+          {
+            "locked": true,
+            "point": [
+              2.378524468768162,
+              0.0035740457327457786
+            ]
+          }
+        ],
+        "max_anchor_separation": 1.9799999999999998,
+        "policy": "later",
+        "selected_owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "left_leg",
+        "start": 1.8,
+        "end": 2.8666666666666667,
+        "owners": [
+          "Cross the bridge",
+          "Conflicting left foothold"
+        ],
+        "states": [
+          {
+            "locked": true,
+            "point": [
+              0.3999999999999998,
+              0.08000000000000007
+            ]
+          },
+          {
+            "locked": true,
+            "point": [
+              2.378524468768162,
+              0.0035740457327457786
+            ]
+          }
+        ],
+        "max_anchor_separation": 1.9799999999999998,
+        "policy": "later",
+        "selected_owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "left_leg",
+        "start": 2.8666666666666667,
+        "end": 9.0,
+        "owners": [
+          "Cross the bridge",
+          "Conflicting left foothold"
+        ],
+        "states": [
+          {
+            "locked": true,
+            "point": [
+              0.3999999999999998,
+              0.08000000000000007
+            ]
+          },
+          {
+            "locked": true,
+            "point": [
+              2.378524468768162,
+              0.0035740457327457786
+            ]
+          }
+        ],
+        "max_anchor_separation": 1.9799999999999998,
+        "policy": "later",
+        "selected_owner": "Conflicting left foothold"
+      }
+    ],
+    "contact_intervals": [
+      {
+        "chain": "left_leg",
+        "start": 0.0,
+        "end": 0.5333333333333333,
+        "point": [
+          1.6,
+          0.08000000000000007
+        ],
+        "label": "Conflicting left foothold: left support",
+        "owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "right_leg",
+        "start": 0.0,
+        "end": 1.8,
+        "point": [
+          0.38,
+          0.08000000000000007
+        ],
+        "label": "Conflicting left foothold: right support",
+        "owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "left_leg",
+        "start": 1.4000000000000001,
+        "end": 9.0,
+        "point": [
+          2.378524468768162,
+          0.0035740457327457786
+        ],
+        "label": "Conflicting left foothold: left landing",
+        "owner": "Conflicting left foothold"
+      },
+      {
+        "chain": "right_leg",
+        "start": 2.8666666666666667,
+        "end": 9.0,
+        "point": [
+          1.52,
+          0.0800000000000003
+        ],
+        "label": "Conflicting left foothold: right landing",
+        "owner": "Conflicting left foothold"
+      }
+    ],
+    "audit": {
+      "frame_count": 216,
+      "chain_samples": 864,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "reported_angles_consistent": true,
+        "contact_lock": true,
+        "frame_continuity": false
+      },
+      "passed": false,
+      "max_bone_length_error": 4.440892098500626e-16,
+      "max_angle_violation_degrees": 5.684341886080802e-14,
+      "max_anchor_error": 4.449557262054371e-16,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 3.86271464971939e-14,
+      "max_residual_report_error": 4.440892098500626e-16,
+      "max_reported_angle_error_degrees": 5.684341886080802e-14,
+      "max_joint_step": 1.9849314703687162,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 1.4166666666666667,
+        "chain": "left_leg",
+        "joint": 2
+      },
+      "max_root_correction": 0.9688797056159868,
+      "unresolved_chain_samples": 125,
+      "structure_errors": [],
+      "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."
+    },
+    "max_endpoint_residual": 0.1650069776272463,
+    "max_authored_target_residual": 2.1615923280485116,
+    "contact_conflict_frames": 0,
+    "weight_ranges": {
+      "Cross the bridge": [
+        1.0,
+        1.0
+      ],
+      "A travelling greeting": [
+        0.0,
+        0.85
+      ],
+      "An offering": [
+        0.0,
+        1.0
+      ],
+      "A small bow": [
+        0.0,
+        1.0
+      ],
+      "Conflicting left foothold": [
+        0.6,
+        0.6
+      ]
+    },
+    "diagnostics_passed": false,
+    "interpretation": "Targets are blended before rigid IK. Contact conflicts are explicit discrete choices. Baked task tracks are an approximation between sample/event times; no global feasibility proof."
+  },
+  "overreach": {
+    "schema": "pinjoint-composition-report/v1",
+    "plan_sha256": "47cba2362252273b2b1d35854943ca2de3df484ae9fea506afc18c50d78fa78b",
+    "bake_keys": 563,
+    "fps": 24,
+    "layers": [
+      {
+        "name": "Cross the bridge",
+        "clip_sha256": "d277896dc3685837741cc506b43412fce454efa124686e797636c1223c0cbf96",
+        "source": {
+          "score_sha256": "e310156db5c6a3b9849a6851679f9ab894691023914f8af818e85cd1318cf53a",
+          "range": [
+            0.0,
+            6.0
+          ],
+          "reference_root": [
+            -0.6,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.0,
+        "duration": 4.0,
+        "weight": 1.0,
+        "mapping": {
+          "left_leg": "left_leg",
+          "right_leg": "right_leg"
+        },
+        "mode": "replace",
+        "contacts": "import",
+        "hold": true
+      },
+      {
+        "name": "A travelling greeting",
+        "clip_sha256": "b0c93865a1e7f6c5b08931240ecb93afa3420b215266bccfc59ff9f69aa0ee15",
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.35,
+        "duration": 3.5,
+        "weight": 0.85,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "An offering",
+        "clip_sha256": "71fc12f60971149398a6698d961776a5fafe986b3c5bd80d7547a9d39dee4719",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "A small bow",
+        "clip_sha256": "a3819f7edb819218762cedf63be936d42fc462bc74e7b1c4d35322b6eb9baed2",
+        "source": {
+          "score_sha256": "acaee3c0b420fe9ec533f97412da9541c3a3b53f7809e7081c8a890f6f287169",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 4.4,
+        "duration": 4.1,
+        "weight": 1.0,
+        "mapping": {},
+        "mode": "additive",
+        "contacts": "ignore",
+        "hold": false
+      },
+      {
+        "name": "An impossible invitation",
+        "clip_sha256": "1c4e91017ef9fdde6fdba64944f19ee130d465a6c94386bb39f7b266691c3229",
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "at": 0.35,
+        "duration": 3.5,
+        "weight": 1.0,
+        "mapping": {
+          "left_arm": "left_arm",
+          "right_arm": "right_arm"
+        },
+        "mode": "replace",
+        "contacts": "ignore",
+        "hold": false
+      }
+    ],
+    "contact_conflicts": [],
+    "contact_intervals": [
+      {
+        "chain": "left_leg",
+        "start": 0.0,
+        "end": 0.5333333333333333,
+        "point": [
+          -0.38,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: left support",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "right_leg",
+        "start": 0.0,
+        "end": 1.8,
+        "point": [
+          0.38,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: right support",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "left_leg",
+        "start": 1.4000000000000001,
+        "end": 9.0,
+        "point": [
+          0.39999999999999986,
+          0.08000000000000007
+        ],
+        "label": "Cross the bridge: left landing",
+        "owner": "Cross the bridge"
+      },
+      {
+        "chain": "right_leg",
+        "start": 2.8666666666666667,
+        "end": 9.0,
+        "point": [
+          1.52,
+          0.0800000000000003
+        ],
+        "label": "Cross the bridge: right landing",
+        "owner": "Cross the bridge"
+      }
+    ],
+    "audit": {
+      "frame_count": 216,
+      "chain_samples": 864,
+      "checks": {
+        "complete_pose_structure": true,
+        "fixed_bone_lengths": true,
+        "joint_angle_limits": true,
+        "rig_attachment": true,
+        "source_targets_consistent": true,
+        "honest_residuals": true,
+        "reported_angles_consistent": true,
+        "contact_lock": true,
+        "frame_continuity": false
+      },
+      "passed": false,
+      "max_bone_length_error": 3.3306690738754696e-16,
+      "max_angle_violation_degrees": 3.907985046680551e-14,
+      "max_anchor_error": 4.965068306494546e-16,
+      "max_source_target_error": 0.0,
+      "max_contact_error": 7.108895957933346e-16,
+      "max_residual_report_error": 4.440892098500626e-16,
+      "max_reported_angle_error_degrees": 5.684341886080802e-14,
+      "max_joint_step": 0.2637596628221662,
+      "step_threshold": 0.18,
+      "worst_joint_step": {
+        "time": 1.2916666666666667,
+        "chain": "right_arm",
+        "joint": 1
+      },
+      "max_root_correction": 0.0,
+      "unresolved_chain_samples": 42,
+      "structure_errors": [],
+      "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."
+    },
+    "max_endpoint_residual": 1.3860161629675396,
+    "max_authored_target_residual": 1.3860161629675396,
+    "contact_conflict_frames": 0,
+    "weight_ranges": {
+      "Cross the bridge": [
+        1.0,
+        1.0
+      ],
+      "A travelling greeting": [
+        0.0,
+        0.85
+      ],
+      "An offering": [
+        0.0,
+        1.0
+      ],
+      "A small bow": [
+        0.0,
+        1.0
+      ],
+      "An impossible invitation": [
+        0.0,
+        1.0
+      ]
+    },
+    "diagnostics_passed": false,
+    "interpretation": "Targets are blended before rigid IK. Contact conflicts are explicit discrete choices. Baked task tracks are an approximation between sample/event times; no global feasibility proof."
+  }
+}

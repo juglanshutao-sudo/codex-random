@@ -1,0 +1,5 @@
+# Artifact and source binding scope
+
+`evidence/artifact-manifest.json` is the historical V1 delivery snapshot. Its entries include then-current source and bookkeeping documents. It is retained unchanged as history; it is not a promise that mutable project/review/iteration records remain forever identical after V2/V3. The V1 media, recipe, checkpoints and reviewer inputs are separately checked against `evidence/v2/historical-bytes.json`.
+
+V3 renderer fingerprints bind only named executable implementation files, requirements, the exact study/score and encoder configuration. Mutable README/project metadata, owner reports, iteration status and all independent-review documents are excluded. Final V3 release payload hashes will similarly exclude mutable bookkeeping and the manifest itself. This avoids making review closure or publication status change the identity of numerical/media payloads. The root agent's final Git tree is the independent binding for all bytes, including bookkeeping, at a specific commit; the owner does not invent or self-sign a remote commit.

@@ -83,7 +83,7 @@ def verify_existing_export(path):
     if m.get("source_sha256")!=files["recipe.json"]["sha256"]:raise ScoreError("Recipe identity differs from manifest")
     poses=_strict_read(path/"poses.json");validate_pose_records(score,poses)
     if not isinstance(m.get('tool_version'),str) or not m['tool_version']:raise ScoreError('Missing tool version')
-    if isinstance(m.get('frame_count'),bool) or m.get('frame_count')!=len(poses):raise ScoreError('Manifest frame count mismatch')
+    if not isinstance(m.get('frame_count'),int) or isinstance(m['frame_count'],bool) or m['frame_count']!=len(poses):raise ScoreError('Manifest frame count mismatch')
     for key in ('first_score_time','last_score_time','encoded_duration'):number(m.get(key),'manifest.'+key)
     fps=settings.get('fps')
     if not isinstance(fps,int) or isinstance(fps,bool) or not 1<=fps<=120:raise ScoreError('Invalid export fps')
@@ -106,6 +106,7 @@ def verify_existing_export(path):
     if 'png' in formats and len([n for n in files if n.startswith('png/')])!=len(poses):raise ScoreError('PNG frame count mismatch')
     report=_strict_read(path/'audit.json')
     if not isinstance(report,dict) or not isinstance(report.get('passed'),bool):raise ScoreError('Invalid saved audit report')
+    if not isinstance(m.get('audit_passed'),bool) or m['audit_passed']!=report['passed']:raise ScoreError('Saved audit summary differs from manifest')
     return m,hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 
 

@@ -1,0 +1,248 @@
+{
+  "project_id": "P02",
+  "project_path": "sqrt-observer--d5305138--p02",
+  "reviewer": "/root/research_c",
+  "role": "C",
+  "implementation_participation": false,
+  "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+  "reviewed_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+  "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+  "verdict": "pass",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 0.8474264144897461,
+      "log": "tests.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "sqrt_observer",
+        "study",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/study"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 4.014413356781006,
+      "log": "study.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "sqrt_observer",
+        "attribution",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/attribution"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 2.1219589710235596,
+      "log": "attribution.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 1,
+      "log": "independent-attempt1.log",
+      "interpretation": "C oracle helper used an unsupported mpmath constructor form, producing zero differences; assertion caught it; corrected explicit element construction before full rerun"
+    },
+    {
+      "argv": [
+        "python3",
+        "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "log": "independent.log"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-P02-001",
+      "severity": "informational",
+      "status": "verified_boundary_retained",
+      "location": "singular-prior float32 Joseph/subtractive actual stored C",
+      "input": "predeclared degenerate prior input in attribution/inputs.json",
+      "observed": "exact principal determinant -488217/1125899906842624; both production trajectories accept 16 steps, but represented-model references and signed attribution are suppressed",
+      "expected": "indefinite P0 must not be described as a Gaussian prior",
+      "impact": "accepted numerical output is not a validity certificate for stored probabilistic model",
+      "evidence": [
+        "storage-audits.json",
+        "raw-trajectories.json",
+        "batch-reference-comparisons.json"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    },
+    {
+      "id": "C-P02-002",
+      "severity": "informational",
+      "status": "counterexample_reproduced",
+      "location": "common-dyadic float32 control, all 16 steps",
+      "input": "exactly equal stored physical model and observations across algorithms",
+      "observed": "median covariance numerical errors Joseph 6.89417490234396e-8, QR 7.803400553051094e-8, subtractive 5.438480953749136e-7",
+      "expected": "report method comparisons without universal QR-superiority claim",
+      "impact": "method ordering depends on inputs/precision and computational geometry",
+      "evidence": [
+        "independent-summary.json",
+        "batch-reference-comparisons.json"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    },
+    {
+      "id": "C-P02-003",
+      "severity": "informational",
+      "status": "hypothesis_rejection_reproduced",
+      "location": "V1 raw/normalized paired grid",
+      "input": "fresh 288-run full matrix",
+      "observed": "H1 median covariance ratio 46.7932 meets >=10; H2 normalized state ratio 34.2834 violates <=2; normalized exponent repetitions are duplicates",
+      "expected": "retain H2 rejection and avoid treating repeated normalized conditions as independent evidence",
+      "impact": "unit normalization is not sufficient for the frozen H2 claim",
+      "evidence": [
+        "study/steps.csv.gz",
+        "independent-summary.json"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    }
+  ],
+  "summary": {
+    "legacy_runs": 288,
+    "legacy_accepted_steps": 9090,
+    "legacy_failures": 4,
+    "legacy_hypotheses": {
+      "raw": {
+        "paired_ratios": [
+          0.4911342206138406,
+          0.4911342206138406,
+          91.54151584931974,
+          91.54151584931974,
+          2.0448003423907406,
+          2.0448003423907406,
+          128.60261652010573,
+          128.60261652010573
+        ],
+        "median_ratio": 46.79315809585524,
+        "metric": "cov",
+        "threshold": 10
+      },
+      "normalized": {
+        "paired_ratios": [
+          5.933245280352808,
+          3.020565797995558,
+          62.633630501605396,
+          100.59171926108228,
+          5.933245280352808,
+          3.020565797995558,
+          62.633630501605396,
+          100.59171926108228
+        ],
+        "median_ratio": 34.2834378909791,
+        "metric": "state",
+        "threshold": 2
+      }
+    },
+    "attribution_cases": 36,
+    "attribution_raw_steps": 560,
+    "independent_batch_metric_comparisons": 636,
+    "independent_batch_precision_digits": 110,
+    "invalid_initial_cases": [
+      {
+        "case": "singular-prior",
+        "method": "joseph",
+        "dtype": "float32",
+        "selected_steps": [
+          1,
+          4,
+          8,
+          16
+        ],
+        "actual_P0_PSD": {
+          "valid": false,
+          "minor": [
+            0,
+            1
+          ],
+          "exact_determinant": "-488217/1125899906842624"
+        },
+        "represented_model_equals_desired": null,
+        "accepted": 16,
+        "production_failure": null
+      },
+      {
+        "case": "singular-prior",
+        "method": "subtractive",
+        "dtype": "float32",
+        "selected_steps": [
+          1,
+          4,
+          8,
+          16
+        ],
+        "actual_P0_PSD": {
+          "valid": false,
+          "minor": [
+            0,
+            1
+          ],
+          "exact_determinant": "-488217/1125899906842624"
+        },
+        "represented_model_equals_desired": null,
+        "accepted": 16,
+        "production_failure": null
+      }
+    ],
+    "invalid_initial_comparisons_total_only": 24,
+    "max_signed_closure": 0.0,
+    "dyadic_max_input": 0.0,
+    "dyadic_float32_median_covariance_error": {
+      "qr": 7.803400553051094e-08,
+      "joseph": 6.89417490234396e-08,
+      "subtractive": 5.438480953749136e-07
+    },
+    "QR_not_universally_best_counterexample_retained": true,
+    "raw_trajectory_sha256": "bffcc6e51c37b419917950874f283978c2ec22bca5ae6cbe9c90b8c55be6d82f",
+    "verdict": "pass"
+  },
+  "source_unchanged": true,
+  "evidence_root": "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence",
+  "limits": [
+    "110-digit batch oracle uses predeclared steps 1,4,8,16 for every condition, all steps for dyadic; not every V3 step independently recomputed.",
+    "All full V1/V3 production runs executed; timing excluded from byte/numeric identity comparison.",
+    "Only dimensions <=3 and the frozen finite input set tested.",
+    "The initial negative determinant means indefinite/non-PSD, not negative definite.",
+    "Fixed local immutable commit binding; parent handles remote mapping."
+  ]
+}

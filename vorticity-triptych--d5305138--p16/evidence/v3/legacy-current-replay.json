@@ -1,0 +1,26 @@
+{
+  "source": "outputs/master/checkpoints/frame-0576.npz",
+  "source_sha256": "4d3f986b2fcd9b6ce487aafa49caad705e11d29584912ba4dbc9d86a037a01aa",
+  "continued_frames": 24,
+  "frame": 600,
+  "current_config": {
+    "nx": 320,
+    "ny": 180,
+    "dye_scale": 3,
+    "fps": 24,
+    "time_scale": 0.38,
+    "viscosity": 1.6e-05,
+    "drag": 0.085,
+    "cfl": 0.75,
+    "dye_dtype": "float32",
+    "dye_scheme": "bounded-maccormack",
+    "scalar_velocity": "bilinear",
+    "transport_cfl": 0.8
+  },
+  "known_v1_600_state_hash": "98d929625ee28c03a20fa3e6d0c8ed4e7f139d823f53140609732f1daea6df9a",
+  "actual_legacy_state_hash": "98d929625ee28c03a20fa3e6d0c8ed4e7f139d823f53140609732f1daea6df9a",
+  "current_state_hash": "5a4dafcde04437fa0c46f72a916ba7c9581a845959820df7f1888aa089d96e07",
+  "new_save_and_reload_exact": true,
+  "temporary_saved_file_sha256": "4e3083168290cbc8654a4d077028453b06b45986b9c68ff906485857baf71b07",
+  "seconds": 16.188087638999605
+}
