@@ -1,0 +1,230 @@
+{
+  "work_order": "dot-v4-portglass-dialog-01",
+  "revision": 1,
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "command": "python3 -B scripts/dialog_acceptance.py",
+  "environment": "Linux, Debian Chromium in headless mode, native CDP accessibility tree over a loopback HTTP origin",
+  "baseline_exit": 1,
+  "baseline_result": {
+    "browser": "Chrome/156.0.8078.79",
+    "protocol": "Accessibility.getFullAXTree",
+    "index_html_sha256": "aa992442e99ea4f82ca91329bac34e8172fd752bfc289f94cfb66df1e77b6cb0",
+    "fresh_board": {
+      "pairs": "0 PAIRS",
+      "layouts": "08",
+      "first_socket": "Socket A, unset"
+    },
+    "played_board": {
+      "pairs": "1 PAIR",
+      "layouts": "04",
+      "first_socket": "Socket A, slash"
+    },
+    "dialogs": [
+      {
+        "dialog": "#rules",
+        "ax": {
+          "role": "dialog",
+          "name": "",
+          "label_ids": []
+        },
+        "dismissed_by": "Escape",
+        "focus_after": "help",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "",
+          "label_ids": []
+        },
+        "dismissed_by": "Escape",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "",
+          "label_ids": []
+        },
+        "dismissed_by": "Keep playing",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        },
+        "board_after_reload": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "",
+          "label_ids": []
+        },
+        "dismissed_by": "Restart",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "0 PAIRS",
+          "layouts": "08",
+          "first_socket": "Socket A, unset"
+        },
+        "board_after_reload": {
+          "pairs": "0 PAIRS",
+          "layouts": "08",
+          "first_socket": "Socket A, unset"
+        }
+      }
+    ],
+    "exact_name_failures": [
+      "#reset-dialog",
+      "#rules"
+    ],
+    "byte_identical_cli_replays": {
+      "first-light": {
+        "bytes": 811,
+        "sha256": "6d0b07fa9029e73de7d386fb58436ba5d734194507f2f7be3d7ff8151f004739"
+      },
+      "vanishing-point": {
+        "bytes": 408,
+        "sha256": "35fd1c996a119d890cbf666014d89a61009b72502554c00dd3e83b5e6b56d49f"
+      }
+    }
+  },
+  "revision_exit": 0,
+  "revision_result": {
+    "browser": "Chrome/156.0.8078.79",
+    "protocol": "Accessibility.getFullAXTree",
+    "index_html_sha256": "ec7909c9008b10d69483867ea71c43ee07f3fbc6c310a5bb2d16021653ff9be5",
+    "fresh_board": {
+      "pairs": "0 PAIRS",
+      "layouts": "08",
+      "first_socket": "Socket A, unset"
+    },
+    "played_board": {
+      "pairs": "1 PAIR",
+      "layouts": "04",
+      "first_socket": "Socket A, slash"
+    },
+    "dialogs": [
+      {
+        "dialog": "#rules",
+        "ax": {
+          "role": "dialog",
+          "name": "How to play",
+          "label_ids": [
+            "rules-title"
+          ]
+        },
+        "dismissed_by": "Escape",
+        "focus_after": "help",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "Restart this chamber?",
+          "label_ids": [
+            "reset-title"
+          ]
+        },
+        "dismissed_by": "Escape",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "Restart this chamber?",
+          "label_ids": [
+            "reset-title"
+          ]
+        },
+        "dismissed_by": "Keep playing",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        },
+        "board_after_reload": {
+          "pairs": "1 PAIR",
+          "layouts": "04",
+          "first_socket": "Socket A, slash"
+        }
+      },
+      {
+        "dialog": "#reset-dialog",
+        "ax": {
+          "role": "dialog",
+          "name": "Restart this chamber?",
+          "label_ids": [
+            "reset-title"
+          ]
+        },
+        "dismissed_by": "Restart",
+        "focus_after": "reset",
+        "board_after": {
+          "pairs": "0 PAIRS",
+          "layouts": "08",
+          "first_socket": "Socket A, unset"
+        },
+        "board_after_reload": {
+          "pairs": "0 PAIRS",
+          "layouts": "08",
+          "first_socket": "Socket A, unset"
+        }
+      }
+    ],
+    "exact_name_failures": [],
+    "byte_identical_cli_replays": {
+      "first-light": {
+        "bytes": 811,
+        "sha256": "6d0b07fa9029e73de7d386fb58436ba5d734194507f2f7be3d7ff8151f004739"
+      },
+      "vanishing-point": {
+        "bytes": 408,
+        "sha256": "35fd1c996a119d890cbf666014d89a61009b72502554c00dd3e83b5e6b56d49f"
+      }
+    }
+  },
+  "additional_checks": {
+    "python3 -B scripts/verify.py": [
+      "1. First light: 8 assignments, 8 boundary patterns, 19 independently ranked survivor sets. Mean queries 3.000 minimax / 3.000 first informative.",
+      "2. Folded passage: 32 assignments, 32 boundary patterns, 75 independently ranked survivor sets. Mean queries 4.000 minimax / 4.000 first informative.",
+      "3. Double refraction: 256 assignments, 192 boundary patterns, 427 independently ranked survivor sets. Mean queries 4.188 minimax / 4.781 first informative.",
+      "4. Vanishing point: 16 assignments, 12 boundary patterns, 27 independently ranked survivor sets. Mean queries 2.562 minimax / 2.562 first informative.",
+      "PASS: 312 complete port maps match the independent graph oracle. Both CLI transcripts reproduce."
+    ],
+    "python3 -B scripts/browser.py (isolated project copy)": [
+      "Desktop keyboard, native rules dialog, repeat probe, persistence, wrong/unique/equivalent guesses, progression and reset passed.",
+      "Touch probes, mirror input, mobile hint and width checks 320/360/390/768/1280 passed.",
+      "Browser 156.0.8078.79"
+    ]
+  }
+}
