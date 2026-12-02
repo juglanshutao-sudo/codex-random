@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spinefold — Mesostic workshop</title><link rel="stylesheet" href="style.css">
+<header><h1>Spinefold<span>.</span></h1><p>Mesostic workshop</p></header>
+<main>
+  <form id="work">
+    <label for="source">Source passage</label>
+    <textarea id="source" maxlength="24000" rows="7" required>Salt gathers on the sill of the ferry house. A bell leans into the fog. Below the jetty a mooring ring holds a little moon. One gull tugs a ribbon of weed through the dark. We set the cups upside down before we leave. In the morning, the ring will be warm again.</textarea>
+    <div class="fields"><div><label for="name">Spine</label><input id="name" type="text" value="NIGHTFALL" maxlength="64" required></div>
+    <div><label for="wings">Wings per side</label><select id="wings"><option value="0">None</option><option value="1">1 word</option><option value="2" selected>2 words</option></select></div></div>
+    <button class="pull" type="submit">Set the poem</button>
+    <p id="notice" role="status"></p>
+    <details><summary>How the rules work</summary><p>Read the capitals down the page. Between two capitals, 50% excludes the next letter. At 100%, both letters are excluded. The poem keeps source order and can skip words.</p></details>
+  </form>
+  <section class="proof" aria-label="Poem proofs">
+    <div class="tools"><div class="switch" aria-label="Show rule"><button type="button" data-rule="50">50%</button><button type="button" data-rule="100" aria-pressed="true">100%</button><button type="button" data-rule="both">Compare</button></div><button id="print" type="button">Print proof</button></div>
+    <div id="pages"></div>
+    <div id="trace" aria-live="polite"></div>
+    <div class="after"><span>Select a poem line to find its source.</span><button type="button" id="save">Save text ↓</button></div>
+  </section>
+</main>
+<script src="engine.js"></script><script src="ui.js"></script></html>
