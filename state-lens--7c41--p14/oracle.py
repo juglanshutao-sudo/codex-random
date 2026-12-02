@@ -31,9 +31,37 @@ def model_from_edges(size, edges):
     return {"states": rows, "alphabet": ["b", "a"], "initial": "0"}
 
 
+def verify_certificate(left, right, certificate):
+    """Check total coverage, initial equality, and congruence without the search algorithm."""
+    signatures = {}
+    initial = []
+    for side, table in (("left", left), ("right", right)):
+        labels = certificate[side]
+        initial.append(labels[table["initial"]])
+        seen = {table["initial"]}
+        frontier = list(seen)
+        for state in frontier:
+            for edge in table["states"][state].values():
+                if edge["next"] not in seen:
+                    seen.add(edge["next"])
+                    frontier.append(edge["next"])
+        assert set(labels) == seen
+        for state, label in labels.items():
+            signature = tuple((row["out"], labels[row["next"]])
+                              for _, row in sorted(table["states"][state].items()))
+            assert signatures.setdefault(label, signature) == signature
+    assert initial[0] == initial[1]
+
+
 def check_pair(left, right, probes, left_outputs, right_outputs):
     first = next((w for w, a, b in zip(probes, left_outputs, right_outputs) if a != b), None)
     actual = compare(left, right)
+    compact = compare(left, right, compact=True)
+    if first is None:
+        assert compact["equivalent"]
+        verify_certificate(left, right, compact["certificate"])
+    else:
+        assert compact == actual
     assert actual["equivalent"] == (first is None)
     if first is None:
         relation = set(map(tuple, actual["relation"]))
@@ -84,7 +112,7 @@ def main():
         check_quotient(left)
         for j, right in enumerate(tables):
             check_pair(left, right, probes, streams[i], streams[j])
-    print("256 two-state binary machines, 65,536 ordered comparisons and 256 quotients passed")
+    print("256 two-state binary machines, 65,536 ordered comparisons in each mode and 256 quotients passed")
 
     rng = random.Random(7421)
     def random_model():
@@ -98,7 +126,7 @@ def main():
                    [observe(left, w)[1] for w in probes], [observe(right, w)[1] for w in probes])
         check_quotient(left)
         check_quotient(right)
-    print("150 seeded larger comparisons and 300 further quotient checks passed")
+    print("150 seeded larger comparisons in each mode and 300 further quotient checks passed")
 
 
 if __name__ == "__main__":

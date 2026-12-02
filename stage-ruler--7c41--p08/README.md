@@ -1,6 +1,6 @@
 # Stage Ruler · 显微刻尺量测
 
-把显微刻尺的两组刻线坐标换成每个成像配置的 X、Y 比例，再量出样品图中两个端点之间的实际长度。报告同时给出刻线拟合造成的一个标准不确定度，保存原始观测，支持离线复算。
+把显微刻尺的两组刻线坐标换成每个成像配置的 X、Y 比例，再量出样品图中两个端点之间的实际长度。报告保存原始观测与拟合标准不确定度。同一把刻尺用于两轴时，还可输入间距的扩展不确定度与覆盖因子，计算该刻尺对长度的共同影响。
 
 ## 从刻线到量测结果
 
@@ -32,7 +32,34 @@ u_fit(L) = hypot((dx sx / L) dx u(sx), (dy sy / L) dy u(sy))
 
 CSV 的 `dx_um`、`dy_um` 保留图像轴方向。若参与量测的任一轴只有两个刻线，长度仍可计算，`u_status` 为 `insufficient-dof`，不确定度留空。零长线段在原点无法用该导数传播估计，状态为 `zero-length`。空值在 JSON 中为 `null`。
 
-该模型适用于相互垂直的成像轴及沿轴对齐的刻尺。拟合假设每轴各点像素读数的误差相互独立、方差相同，刻线序号和间距给定。证书间距误差可能同时影响两轴，此外还有样品端点定位、畸变及离焦误差；这些因素均在当前 `u_fit_um` 的范围之外。大散布、曲线状残差或配置变化时需复查刻线并重新标定。硬件、真实刻尺证书以及操作者读点精度未经本项目实测。复算 SHA-256 用于识别和关联账本，无法认证采集者身份。
+该模型适用于相互垂直的成像轴及沿轴对齐的刻尺。拟合假设每轴各点像素读数的误差相互独立、方差相同，刻线序号和间距给定。大散布、曲线状残差或配置变化时需复查刻线并重新标定。样品端点定位、光学畸变及离焦均需另行评估。硬件和操作者读点精度未经本项目实测。复算 SHA-256 用于识别和关联账本。
+
+## 共用刻尺的标准不确定度
+
+两轴均由同一间距 `p` 定标时，间距偏大 1% 会让整个长度也偏大 1%。若参考资料给出扩展不确定度 `U` 和覆盖因子 `k`，这一项的标准不确定度为 `u_shared_pitch_um = L × U / (k × p)`。在间距误差与像素拟合误差独立的假设下，两项合成为 `u_fit_and_pitch_um = hypot(u_fit_um, u_shared_pitch_um)`。
+
+```sh
+python stage_ruler.py calibrate examples/rm8820-marks.csv --references examples/rm8820-reference.csv -o ref-cal.json
+python stage_ruler.py measure ref-cal.json examples/rm8820-segments.csv -o ref-report.json
+python stage_ruler.py replay ref-report.json
+python stage_ruler.py export ref-report.json -o ref-lengths.csv
+```
+
+参考表每个配置最多一行，填写 `config,reference,pitch,expanded_u,k,unit`。其中 `pitch` 和 `expanded_u` 使用同一单位，间距经换算须与两轴观测一致。可以只给部分配置提供数据，其他配置在 CSV 中相应列留空。仅两点的活动轴仍可计算间距项，合成值留空。零长线段的共同间距项为零，拟合和合成值留空。`u_status` 描述拟合项的状态，`pitch_reference` 标明间距项的来源。
+
+样例的间距与扩展不确定度取自 NIST SP 250-96 附录 A 的 RM 8820 Feature C，分别为 0.402 µm 和 0.020 µm，覆盖因子 2。换算的相对标准不确定度为 2.49%，与附录中两轴的间距项一致。样例的刻线像素和样品端点均为合成输入。量得 2.009251 µm，拟合项 0.001696 µm，共同间距项 0.049981 µm，合成标准不确定度 0.050010 µm。[NIST 原文，第 13–15 页](https://doi.org/10.6028/NIST.SP.250-96) · [参考输入](examples/rm8820-reference.csv) · [完整报告](evidence/v3-report.json) · [导出表](evidence/v3-measurements.csv)
+
+## 复算旧报告与重新量测
+
+新版端点先按输入的十进制文本求位移，再转为浮点计算长度。把 1 px 线段从原点平移到 `10000000000000000` 时，两处均得到 0.25 µm。若非零位移在像素或 µm 的浮点表示中下溢成零，命令返回 2。刻线拟合本身使用浮点数，刻线坐标跨度过小会报错。
+
+对于 `stage-ruler/measurements/1` 报告，`replay` 和 `export` 使用生成时的端点算法并输出版本提示。`remeasure` 先校验完整旧报告，再用其中的原始坐标写一份新版报告。下列命令可查看 P13 指出的大原点失精及新版修正结果。[原始评审](reviews/p13.md) · [旧报告](evidence/v1-offset.json) · [重新量测报告](evidence/v2-offset.json)
+
+```sh
+python stage_ruler.py replay evidence/v1-offset.json
+python stage_ruler.py remeasure evidence/v1-offset.json -o corrected.json
+python stage_ruler.py replay corrected.json
+```
 
 ## 需求与三个参照
 
@@ -44,13 +71,14 @@ ImageJ 的公开教学实例对同倍率的刻尺图和共焦扫描头图传递�
 | OME 2016-06 XSD，blob `56c8ddc` | `PhysicalSizeX/Y` 分别描述两个方向的尺度及其长度单位 | 账本分别保存两轴 µm/px 并测试非方形像素；目前通过 CSV/JSON 交换。[规范](https://github.com/ome/ome-model/blob/master/specification/src/main/resources/released-schema/2016-06/ome.xsd) |
 | SciPy `linregress` 源码，blob `cede56d`，并实跑 1.17.0 | 可用独立实现检验斜率、截距和斜率标准误 | 每套配置的两轴都与 SciPy 对照；对长度的不确定度另外使用中心差分校验。[实现](https://github.com/scipy/scipy/blob/main/scipy/stats/_stats_py.py) |
 
-代码与示例观测为本项目编写；引用资料仅作工作流和算法核对。SciPy（BSD-3-Clause）仅用于可选验证，无需安装即可执行四个业务命令。
+代码与示例像素观测为本项目编写。SciPy（BSD-3-Clause）用于可选数值验证，所有业务命令使用 Python 标准库。
 
 ## 证据与复现
 
 ```sh
 python -m unittest -v
 python oracle.py
+python -B evidence/budget_check.py
 ```
 
-`oracle.py` 需要 SciPy；标准库测试在缺少 SciPy 时跳过对应对照项。端到端、误差传播、配置选择和一致性校验的执行记录见 [V0 数值实验](evidence/v0.txt)、[V1 测试结果](evidence/v1-tests.txt) 和 [迭代记录](iterations.md)。项目负责人为 P08，目录为 `stage-ruler--7c41--p08`。
+`oracle.py` 需要 SciPy，标准库测试在缺少 SciPy 时跳过对应对照项。`budget_check.py` 使用标准库的有理数计算检查端点差值及共同间距扰动。项目负责人为 P08。[V0 数值实验](evidence/v0.txt) · [V1 测试](evidence/v1-tests.txt) · [V2/V3 对照](evidence/v3-budget-check.txt) · [全套测试](evidence/v3-tests.txt) · [迭代记录](iterations.md)

@@ -34,5 +34,19 @@ paths.forEach((path,k)=>{
   }
   assert.deepEqual(rebuilt,masks[k]);
 });
-console.log(JSON.stringify({samples:report,checks:['round-trip','mutually-exclusive masks','monotone protection','seam brush','pole clipping','one-pixel motif','empty passes','invalid archive','SVG masks reconstructed']},null,2));
+const sizes=[48,69,128,193,240];
+for(const width of sizes){
+  const centre='translate('+((297-width)/2)+' '+((210-width/2)/2)+')';
+  for(let k=0;k<4;k++){
+    const singleProof=proof(masks,0,k,width);
+    assert(singleProof.includes('data-pass="'+(k+1)+'" transform="'+centre+'"'));
+    assert.equal((singleProof.match(/data-pass=/g)||[]).length,1);
+    assert(singleProof.includes('width="'+width+'" height="'+width/2+'" stroke-dasharray'));
+    assert(singleProof.includes('scale('+width/W+')" fill="#211b20" d="'+paths[k]+'"'));
+  }
+}
+for(const [layer,width] of [[-1,129],[0,241],[4,128],[0,47],[-2,128],[0,77.5]]){
+  assert.throws(()=>proof(masks,0,layer,width),RangeError);
+}
+console.log(JSON.stringify({samples:report,checks:['round-trip','mutually-exclusive masks','monotone protection','seam brush','pole clipping','one-pixel motif','empty passes','invalid archive','SVG masks reconstructed','four overlay layers at five widths','physical limits and invalid inputs']},null,2));
 if(process.argv.includes('--proof'))fs.writeFileSync('evidence/solar-proof.svg',xml);

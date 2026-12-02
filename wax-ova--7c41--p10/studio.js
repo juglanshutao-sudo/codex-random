@@ -63,22 +63,16 @@
       more.textContent=matches.toLocaleString()+' / '+N.toLocaleString()+' 格与终稿一致';
     }else{
       const n=plan.counts[step],covered=plan.counts.slice(0,step+1).reduce((a,b)=>a+b,0);
-      value.textContent=n.toLocaleString();metric.append(value,' 格新增蜡');
-      more.textContent=(n?'':'本轮无需添蜡。')+(view==='bath'?'已封区域保留原色。':'深色标出所选蜡区。')+'累计保护 '+(100*covered/N).toFixed(1)+'%';
+      const open=N-covered;
+      const measures={new:[n,' 格新增蜡'],all:[covered,' 格累计保护'],bath:[open,' 格接受浸染']};
+      value.textContent=measures[view][0].toLocaleString();metric.append(value,measures[view][1]);
+      more.textContent=(n?'':'本轮无需添蜡。')+'本轮新增 '+n.toLocaleString()+' 格 · 累计已封 '+covered.toLocaleString()+' 格 · 未封 '+open.toLocaleString()+' 格';
     }
     metric.append(more);
   }
   function refreshPattern() {step=0;plan=null;rounds=null;chooseMode('edit');}
   function setSpecimen(n) {
     specimen=n;target=sample(n);turn=0;hist=[];dirty=false;refreshPattern();remember();tell('已载入「'+samples[n][0]+'」');
-  }
-  function colorAt(i) {
-    if(mode==='edit')return pigments[target[i]];
-    if(step===4)return pigments[rounds[3].shell[i]];
-    const view=$('filter').value;
-    if(view==='bath')return pigments[rounds[step].shell[i]];
-    const mask=view==='new'?plan.masks[step]:rounds[step].sealed;
-    return mask[i]?maskInk:maskPaper;
   }
   function surfacePoint(nx,ny) {
     if(Math.abs(ny)>=1)return null;
@@ -213,7 +207,28 @@
     catch(err){tell('无法打开文件，当前色稿已保留。');}
     e.target.value='';
   };
-  $('export').onclick=()=>{const p=decompose(target);download(proof(p.masks,specimen),'image/svg+xml','wax-ova-registration.svg');tell('已导出 A4 横向四层套准印样');};
+  for(let k=0;k<4;k++)$('printLayer').add(new Option('第 '+(k+1)+' 层 · '+dyes[k][0],k));
+  function printSummary(){
+    const layer=+$('printLayer').value, width=$('printWidth');
+    const scope=layer<0?'四层总览':'第 '+(layer+1)+' 层';
+    $('printSummary').textContent=scope+' · '+(width.validity.valid?width.value+' mm':'请检查版宽');
+    $('printHelp').textContent=(layer<0?'四层同页，版宽 48–128 毫米。':'单层居中，版宽 48–240 毫米。同宽各层可叠合。')+'按 100% 打印后量取页底标尺。';
+  }
+  $('printLayer').onchange=()=>{
+    const width=$('printWidth'),max=+$('printLayer').value<0?128:240;
+    width.max=max;if(width.valueAsNumber>max)width.value=max;printSummary();
+  };
+  $('printWidth').oninput=printSummary;
+  $('export').onclick=()=>{
+    const width=$('printWidth'),layer=+$('printLayer').value;
+    if(!width.validity.valid){
+      width.closest('details').open=true;width.reportValidity();width.focus();return;
+    }
+    const {masks}=decompose(target);
+    const suffix=layer<0?'registration':'pass-'+(layer+1);
+    download(proof(masks,specimen,layer,width.valueAsNumber),'image/svg+xml','wax-ova-'+suffix+'.svg');
+    tell('已导出 '+(layer<0?'四层总览':'第 '+(layer+1)+' 层印样')+' · 版宽 '+width.value+' 毫米');
+  };
   try{const recent=localStorage.getItem('wax-ova-draft');if(recent){load(JSON.parse(recent));dirty=true;}else refreshPattern();}
   catch(e){refreshPattern();tell('草稿无法读取，已显示原创样板。');}
   new ResizeObserver(queueRender).observe(egg);

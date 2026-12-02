@@ -128,8 +128,15 @@
     return {target:data,specimen:doc.specimen,turn:doc.turn};
   }
   // Draw one mark per horizontal run. Identical geometry for all four masks.
-  function proof(masks,specimen) {
-    const slots=masks.map((m,k)=>{
+  function proof(masks,specimen,layer=-1,width=128) {
+    const overview=layer===-1;
+    if(!Number.isInteger(layer)||layer< -1||layer>3||!Number.isInteger(width)||width<48||width>(overview?128:240)) {
+      throw RangeError('印样层号或毫米尺寸超出范围');
+    }
+    const height=width/2, patternScale=width/W;
+    const layers=overview?[0,1,2,3]:[layer];
+    const slots=layers.map(k=>{
+      const m=masks[k];
       let runs='';
       for(let y=0;y<H;y++) for(let x=0;x<W;) {
         if(!m[y*W+x]) {x++;continue;}
@@ -137,14 +144,15 @@
         while(x<W&&m[y*W+x]) x++;
         runs+='M'+start+' '+y+'h'+(x-start)+'v1h-'+(x-start)+'z';
       }
-      const tx=14+(k%2)*140, ty=29+Math.floor(k/2)*85;
-      const marks=[[0,0],[128,0],[0,64],[128,64]].map(([x,y])=>{
+      const tx=overview?14+(k%2)*140+(128-width)/2:(297-width)/2;
+      const ty=overview?29+Math.floor(k/2)*85+(64-height)/2:(210-height)/2;
+      const marks=[[0,0],[width,0],[0,height],[width,height]].map(([x,y])=>{
         const dx=x?-1:1,dy=y?-1:1;
         return '<path d="M'+(x-3*dx)+' '+y+'h'+(2.5*dx)+' M'+x+' '+(y-3*dy)+'v'+(2.5*dy)+'"/>';
       }).join('');
-      return '<g transform="translate('+tx+' '+ty+')"><text y="-5" font-size="3.7">0'+(k+1)+'  /  Reserve '+dyes[k][1]+'  →  Dye '+dyes[k+1][1]+'</text><g fill="none" stroke="#252021" stroke-width=".22">'+marks+'<rect width="128" height="64" stroke-dasharray="1 .8"/></g><path transform="scale(0.333333333333)" fill="#211b20" d="'+runs+'"/></g>';
+      return '<g data-pass="'+(k+1)+'" transform="translate('+tx+' '+ty+')"><text y="-5" font-size="3.7">0'+(k+1)+'  /  Reserve '+dyes[k][1]+'  →  Dye '+dyes[k+1][1]+'</text><g fill="none" stroke="#252021" stroke-width=".22">'+marks+'<rect width="'+width+'" height="'+height+'" stroke-dasharray="1 .8"/></g><path transform="scale('+patternScale+')" fill="#211b20" d="'+runs+'"/></g>';
     });
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210"><title>Wax Ova — '+samples[specimen][1]+' registration proof</title><rect width="297" height="210" fill="white"/><g fill="#211b20" font-family="sans-serif"><text x="14" y="12" font-size="6">Wax Ova  /  '+samples[specimen][1]+'</text>'+slots.join('')+'<text x="14" y="190" font-size="3.4">Black = new wax only. Align corner marks. Left and right join at 0° longitude. North is up.</text><path d="M14 198h20m-20-1.3v2.6m20-2.6v2.6" fill="none" stroke="#211b20" stroke-width=".3"/><text x="37" y="199" font-size="3">20 mm at 100%  ·  A4 landscape  ·  128 × 64 mm per flat chart</text></g></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210"><style>@page{size:A4 landscape;margin:0}</style><title>Wax Ova — '+samples[specimen][1]+' registration proof</title><rect width="297" height="210" fill="white"/><g fill="#211b20" font-family="sans-serif"><text x="14" y="12" font-size="6">Wax Ova  /  '+samples[specimen][1]+'</text>'+slots.join('')+'<text x="14" y="190" font-size="3.4">Black = new wax only. Align corner marks. Left and right join at 0° longitude. North is up.</text><path d="M14 198h20m-20-1.3v2.6m20-2.6v2.6" fill="none" stroke="#211b20" stroke-width=".3"/><text x="37" y="199" font-size="3">20 mm at 100%  ·  A4 landscape  ·  '+width+' × '+height+' mm per flat chart</text></g></svg>';
   }
   const api={W,H,N,dyes,samples,wrap,sample,decompose,simulate,brush,encode,decode,proof};
   if(typeof module!=='undefined') module.exports=api;
