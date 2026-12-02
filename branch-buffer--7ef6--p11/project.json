@@ -1,0 +1,37 @@
+{
+  "id": "20261201-7ef6eccb27-P11",
+  "name": "分支文本缓冲区 · Branch Buffer",
+  "category": "G",
+  "use": "Fork text edits and query per-version line coordinates",
+  "mechanism": "Persistent AVL piece trees with immutable indexed sources",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "piece table",
+    "AVL",
+    "Unicode",
+    "branching history"
+  ],
+  "run": "python branch.py demo.json",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/demo.jsonl",
+    "evidence/v2.txt",
+    "evidence/v3.txt",
+    "evidence/measure.txt",
+    "evidence/demo-v3.jsonl",
+    "reviews/final.md"
+  ],
+  "demo": "demo.json",
+  "project_id": "20261201-7ef6eccb27-P11",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p11",
+  "slot": "P11",
+  "core_mechanism": "Persistent AVL piece trees with immutable indexed sources",
+  "verified_commit": "da354ed01579e2bb8232731a041492b2af9bb7f3",
+  "review": "reviews/final.md",
+  "demos": [
+    "demo.json"
+  ]
+}

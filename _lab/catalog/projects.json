@@ -167,6 +167,29 @@
     "path": "amber-vault--b7f31--p09"
   },
   {
+    "title": "Anchor Diff | 文本锚点实验",
+    "summary": "Unique common lines are ordered by LIS. Linear-space Hirschberg LCS solves gaps, with global LCS and SequenceMatcher baselines.",
+    "category": "G",
+    "status": "已通过独立验收",
+    "source": "anchor-diff--7ef6--p01/project.json",
+    "source_sha256": "c67005b9f9eae9d9e2bb47c1149b37208f798436000cd03e735def75738db80e",
+    "project_id": "20261201-7ef6eccb27-P01",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "examples/report.json",
+    "run": "python anchor_diff.py compare examples/before.txt examples/after.txt",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "diff",
+      "LCS",
+      "patience",
+      "text alignment",
+      "benchmark",
+      "patch replay"
+    ],
+    "path": "anchor-diff--7ef6--p01"
+  },
+  {
     "title": "Aperture Card",
     "summary": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
     "category": "C",
@@ -813,6 +836,28 @@
     "path": "bottle-flags--8e47ad13--p06"
   },
   {
+    "title": "夹逼求根账 · Bracket Ledger",
+    "summary": "Endpoint-secant proposals alternate with midpoint fallback after insufficient contraction. A passive observer gives pure secant the same certificate test.",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "bracket-ledger--7ef6--p04/project.json",
+    "source_sha256": "b7b35c2ffe7a20dc18cd5196651c7fb7da0715155b22143f1664daf925239b72",
+    "project_id": "20261201-7ef6eccb27-P04",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/demo.json",
+    "run": "python cli.py solve quadratic_-3_1",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "root finding",
+      "bisection",
+      "secant",
+      "evaluation budget",
+      "scientific computing"
+    ],
+    "path": "bracket-ledger--7ef6--p04"
+  },
+  {
     "title": "曝光括号清单 · Bracket Manifest",
     "summary": "按相机隔离和 EXIF 偏移证据重建包围序列、保留缺帧与同刻歧义",
     "category": "C",
@@ -925,6 +970,27 @@
     "run": "python3 -B branch_array.py --help",
     "batch_id": "20261201-deda2bae",
     "path": "branch-array--deda--p13"
+  },
+  {
+    "title": "分支文本缓冲区 · Branch Buffer",
+    "summary": "Persistent AVL piece trees with immutable indexed sources",
+    "category": "G",
+    "status": "已通过独立验收",
+    "source": "branch-buffer--7ef6--p11/project.json",
+    "source_sha256": "2150706c157b78ade80060fa5b033178964544c27ca8012a776d29222afc8bcb",
+    "project_id": "20261201-7ef6eccb27-P11",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "demo.json",
+    "run": "python branch.py demo.json",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "piece table",
+      "AVL",
+      "Unicode",
+      "branching history"
+    ],
+    "path": "branch-buffer--7ef6--p11"
   },
   {
     "title": "Branch Goban · 围棋变化复盘",
@@ -1703,6 +1769,28 @@
     "path": "cellar-heat--a93e6c--p02"
   },
   {
+    "title": "方差的有效位",
+    "summary": "对实际 binary64 样本建立精确有理数参考，并比较原始矩、双遍中心化、Welford、平衡和左折叠归并。",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "centered-moments--7ef6--p02/project.json",
+    "source_sha256": "f9bb7a0e8bb0444361c76c80c081e7162e67f90764693e35e504ceaf2504797f",
+    "project_id": "20261201-7ef6eccb27-P02",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/demo.json",
+    "run": "python variance.py --input examples/telemetry.txt --offset 1e12 --chunk 2",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "sample variance",
+      "Welford",
+      "parallel reduction",
+      "floating point",
+      "numerical experiments"
+    ],
+    "path": "centered-moments--7ef6--p02"
+  },
+  {
     "title": "CF Lens",
     "summary": "按CF约定在存储域判断缺失/有效范围，再应用缩放偏移",
     "category": "C",
@@ -2192,6 +2280,27 @@
     "path": "commit-window--18dc73--p03"
   },
   {
+    "title": "方向平均的盲区",
+    "summary": "Unit-vector averaging, resultant-length abstention, paired errors and coverage across fixed mixtures and noise.",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "compass-resultant--7ef6--p03/project.json",
+    "source_sha256": "f4458066aa223a9b1f9b43ce5f3ed34ef70460472f06c77e9d09905e290b59ad",
+    "project_id": "20261201-7ef6eccb27-P03",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/v1/coverage.png",
+    "run": "python compass.py estimate examples/seam.json",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "directional statistics",
+      "circular mean",
+      "abstention",
+      "compass"
+    ],
+    "path": "compass-resultant--7ef6--p03"
+  },
+  {
     "title": "竞逐时钟 · Competing Clocks",
     "summary": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
     "category": "F",
@@ -2548,6 +2657,28 @@
     "run": "python3 -m http.server 8016 --bind 127.0.0.1",
     "batch_id": "20261201-e9485e",
     "path": "crater-colony--e9485e--p16"
+  },
+  {
+    "title": "Crease Census · 折痕顶点诊断",
+    "summary": "Exact decimal topology, cyclic Kawasaki and Hull minimum-run tests, Maekawa and shared-edge cardinality propagation with bounded enumeration.",
+    "category": "D",
+    "status": "已通过独立验收",
+    "source": "crease-census--7ef6--p10/project.json",
+    "source_sha256": "7a7a966267143a587c0dcee733dced49ca730c3dcaf495987b1e642d6872b3b8",
+    "project_id": "20261201-7ef6eccb27-P10",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "examples/pair.fold",
+    "run": "python census.py examples/pair-conflict.fold",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "origami",
+      "FOLD",
+      "Maekawa",
+      "Kawasaki",
+      "constraint solver"
+    ],
+    "path": "crease-census--7ef6--p10"
   },
   {
     "title": "折线议会",
@@ -4594,6 +4725,27 @@
     "path": "gauge-pack--33bd978d--p04"
   },
   {
+    "title": "针数放码簿",
+    "summary": "Enumerate motif-compatible cast-ons, rank reachable finishes, and replay spaced edge changes",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "gauge-shaper--7ef6--p07/project.json",
+    "source_sha256": "ad2990da5b92e5d87608817372304c1c5a322fc033f53576cd8ac1c21a60ec8e",
+    "project_id": "20261201-7ef6eccb27-P07",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/sleeve.txt",
+    "run": "python shaper.py examples/sleeve.json",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "knitting",
+      "sleeve",
+      "gauge",
+      "shaping"
+    ],
+    "path": "gauge-shaper--7ef6--p07"
+  },
+  {
     "title": "齿轮历 Gear Almanac",
     "summary": "广义 CRT 合并、原始规则最小冲突见证、整数序列计数及按秩分页",
     "category": "G",
@@ -4955,6 +5107,28 @@
     "path": "hankel-decay--7e32a9--p01"
   },
   {
+    "title": "请求占时对照 · Overlap Clock",
+    "summary": "Aggregate simultaneous half-open request boundary changes; integrate active concurrency into an exact integer histogram; report known phase totals with coverage.",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "har-occupancy--7ef6--p05/project.json",
+    "source_sha256": "1fab929cea8841ee60c3b8589350d49fa38976760c41a183ca11ec7e3712ed55",
+    "project_id": "20261201-7ef6eccb27-P05",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/paired.txt",
+    "run": "python clockhar.py compare examples/sequential.har examples/parallel.har",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "HAR 1.2",
+      "web performance",
+      "concurrency",
+      "occupancy",
+      "CLI"
+    ],
+    "path": "har-occupancy--7ef6--p05"
+  },
+  {
     "title": "Harp Passage · 竖琴排练踏板谱",
     "summary": "按七组踏板位置与等音拼写搜索和弦可演奏状态，优化相邻变换并输出踏板图",
     "category": "D",
@@ -5121,6 +5295,29 @@
       "固件归档"
     ],
     "path": "hex-strata--a27f--p05"
+  },
+  {
+    "title": "铰链灯笼 · Hinge Lantern",
+    "summary": "A spanning tree of shared polygon edges propagates rigid rotations; valid cycle exchanges change the net and convex clipping detects endpoint overlaps. One-exchange searches preview clear endpoint nets ranked by bounding area.",
+    "category": "A",
+    "status": "已通过独立验收",
+    "source": "hinge-lantern--7ef6--p14/project.json",
+    "source_sha256": "3b6282f724664e15bb2d8898427e9de4222b914882000d7057482f01c4878e69",
+    "project_id": "20261201-7ef6eccb27-P14",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8014 --bind 127.0.0.1",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "spatial art",
+      "polyhedron",
+      "hinge",
+      "net",
+      "choreography",
+      "SVG"
+    ],
+    "path": "hinge-lantern--7ef6--p14"
   },
   {
     "title": "Horner Witness",
@@ -5897,6 +6094,28 @@
     "path": "jug-calendar--f9ea--p12"
   },
   {
+    "title": "旋席剧场 · Jury Carousel",
+    "summary": "Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
+    "category": "B",
+    "status": "已通过独立验收",
+    "source": "jury-carousel--7ef6--p13/project.json",
+    "source_sha256": "b7356ede6169b31c03954e2982f20f37d83c17da48aa170686e90fc4c820638e",
+    "project_id": "20261201-7ef6eccb27-P13",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "strategy puzzle",
+      "directed ring",
+      "theatre",
+      "simultaneous vote",
+      "replay"
+    ],
+    "path": "jury-carousel--7ef6--p13"
+  },
+  {
     "title": "Kayles Stage",
     "summary": "拆列后的 Sprague–Grundy 异或及可回放的最优回应",
     "category": "B",
@@ -6032,6 +6251,28 @@
     "run": "python3 kinship.py path examples/harbor.ged LIN JO",
     "batch_id": "20261201-2791e7e3",
     "path": "kinship-trail--2791--p08"
+  },
+  {
+    "title": "配料缺口台",
+    "summary": "Integer bipartite flow with binary search, deterministic bin picks and an independently verifiable minimum cut. Optional minimum-unit restock plan with a complete feasible next pick list.",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "kit-shortfall--7ef6--p08/project.json",
+    "source_sha256": "d31278521cb5e0a9947f660a5469ce6be40b79973d9184687e342decc6b1db38",
+    "project_id": "20261201-7ef6eccb27-P08",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/xy-restock.json",
+    "run": "python kit.py --replenish examples/workbench.json",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "BOM",
+      "inventory",
+      "substitutes",
+      "max-flow",
+      "kitting"
+    ],
+    "path": "kit-shortfall--7ef6--p08"
   },
   {
     "title": "KnotBudget · 节点预算实验室",
@@ -7110,6 +7351,28 @@
     "path": "meter-walk--55f5--p06"
   },
   {
+    "title": "近词检索树 · Metric Lexicon",
+    "summary": "Exact NFC lookup at radius zero and BK-tree pruning over extended-grapheme Levenshtein distance, with tie-aware ranking and script witnesses.",
+    "category": "G",
+    "status": "已通过独立验收",
+    "source": "metric-lexicon--7ef6--p12/project.json",
+    "source_sha256": "f58e450386811798792b4f1ea881e7751eaca5c9b7f14814c30bde8d89c378b5",
+    "project_id": "20261201-7ef6eccb27-P12",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "examples/demo.sh",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "BK-tree",
+      "Unicode",
+      "grapheme",
+      "Levenshtein",
+      "fuzzy dictionary"
+    ],
+    "path": "metric-lexicon--7ef6--p12"
+  },
+  {
     "title": "Mileage Intervals",
     "summary": "训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计",
     "category": "E",
@@ -7233,6 +7496,28 @@
     "run": "python3 catalog.py examples/ordered.json --rank 2",
     "batch_id": "20261202-ef739a",
     "path": "missing-ribbon--ef739a--p13"
+  },
+  {
+    "title": "Mix Ticket · 分段面团称量单",
+    "summary": "Rational baker percentages, staged mass subtraction and largest-remainder scale-unit apportionment.",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "mix-ticket--7ef6--p06/project.json",
+    "source_sha256": "fd9a7be3f3a42aaa320f45d5ab28de1b4631e44fd52544e58b3717c2f1d89610",
+    "project_id": "20261201-7ef6eccb27-P06",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "evidence/rye-ticket.txt",
+    "run": "python mix_ticket.py examples/rye.json --pieces 13 --piece-g 93.7 --scale-g 0.5",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "bread",
+      "weigh-out",
+      "preferment",
+      "baker percentages",
+      "mass conservation"
+    ],
+    "path": "mix-ticket--7ef6--p06"
   },
   {
     "title": "摩尔纹对版",
@@ -7974,6 +8259,30 @@
     "run": "python3 -m http.server 3000",
     "batch_id": "20261201-fen-781d",
     "path": "palace-parcel--fen--p16"
+  },
+  {
+    "title": "参考色研习簿",
+    "summary": "Deterministic pixel-weighted RGB8 centroid or fixed-point CIELAB source-medoid fitting, immutable user centers and a reopenable indexed codebook.",
+    "category": "E",
+    "status": "已通过独立验收",
+    "source": "palette-apprentice--7ef6--p16/project.json",
+    "source_sha256": "c4e2a00ce2672f6d644309ebde7622dda57c065b4c56fdbc3287a17b5dd94363",
+    "project_id": "20261201-7ef6eccb27-P16",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "examples/perceptual/distance-plate.png",
+    "run": "python verify.py",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "palette",
+      "pixel art",
+      "weighted k-means",
+      "color transfer",
+      "indexed PNG",
+      "CIELAB",
+      "medoids"
+    ],
+    "path": "palette-apprentice--7ef6--p16"
   },
   {
     "title": "Palette Tide · 归航灯",
@@ -15751,6 +16060,30 @@
     "path": "umbra-film--13021313--p10"
   },
   {
+    "title": "影幕曲谱 · Umbra Score",
+    "summary": "Ray–plane intersection converts keyed lamp and cutout depth to screen-space transforms. Adaptive subdivision bounds geometry error in standalone SVG playback.",
+    "category": "D",
+    "status": "已通过独立验收",
+    "source": "umbra-score--7ef6--p15/project.json",
+    "source_sha256": "609c95fa2544330b336cb96a4bb289f742e89dbcff050f5b21910eacac9e50f4",
+    "project_id": "20261201-7ef6eccb27-P15",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "demo/loop.svg",
+    "run": "python3 umbra.py render examples/bellwether.json --out build/crossing",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "projection",
+      "cut paper",
+      "shadow theatre",
+      "keyframes",
+      "SVG",
+      "SMIL",
+      "contact sheet"
+    ],
+    "path": "umbra-score--7ef6--p15"
+  },
+  {
     "title": "遗漏的分支",
     "summary": "用构造子专门化与默认矩阵递归求有用性，重建具体见证，并以首匹配解释器复验。",
     "category": "G",
@@ -16181,6 +16514,28 @@
     "run": "python3 -B experiment.py --out reproduced",
     "batch_id": "20261202-bcb7c28963",
     "path": "wall-inverse--bcb7c28963--p03"
+  },
+  {
+    "title": "Warp Letter · 名字织谱",
+    "summary": "Letter-group shaft mapping, minimum cyclic parity bridges and two-face cyclic float enumeration",
+    "category": "D",
+    "status": "已通过独立验收",
+    "source": "warp-letter--7ef6--p09/project.json",
+    "source_sha256": "f35318714536fe13c57aa861249c2e18905fcc7a9265d3d8ef08f7c7cf9d93c9",
+    "project_id": "20261201-7ef6eccb27-P09",
+    "version": "V3",
+    "review": "reviews/final.md",
+    "demo": "examples/seam/loom.svg",
+    "run": "python warp.py name 'Wren Alder' my-wren",
+    "batch_id": "20261201-7ef6eccb27",
+    "keywords": [
+      "namedraft",
+      "weaving",
+      "textile",
+      "cyclic floats",
+      "SVG"
+    ],
+    "path": "warp-letter--7ef6--p09"
   },
   {
     "title": "迟到事件工坊",

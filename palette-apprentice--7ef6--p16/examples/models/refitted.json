@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "space": "sRGB8",
+  "budget": 8,
+  "seed": 16,
+  "swatches": [
+    {
+      "rgb": [
+        255,
+        191,
+        103
+      ],
+      "locked": true
+    },
+    {
+      "rgb": [
+        16,
+        24,
+        38
+      ],
+      "locked": true
+    },
+    {
+      "rgb": [
+        108,
+        81,
+        97
+      ],
+      "locked": false
+    },
+    {
+      "rgb": [
+        68,
+        64,
+        85
+      ],
+      "locked": false
+    },
+    {
+      "rgb": [
+        192,
+        137,
+        112
+      ],
+      "locked": false
+    },
+    {
+      "rgb": [
+        38,
+        50,
+        71
+      ],
+      "locked": false
+    },
+    {
+      "rgb": [
+        154,
+        105,
+        101
+      ],
+      "locked": false
+    },
+    {
+      "rgb": [
+        23,
+        37,
+        56
+      ],
+      "locked": false
+    }
+  ],
+  "training": {
+    "algorithm": "weighted-rgb8-lloyd-v1",
+    "image_sha256": "ec9b8f4dfc7649c4f1c2bd09c30e8582c71c0c91d3aa7f23be5cb92409a57cd3",
+    "size": [
+      192,
+      112
+    ],
+    "source_colors": 41,
+    "sse": 3085132,
+    "winning_attempt": 2,
+    "attempts": [
+      {
+        "sse": 3128800,
+        "iterations": 4,
+        "converged": true,
+        "codebook_size": 8
+      },
+      {
+        "sse": 3085132,
+        "iterations": 3,
+        "converged": true,
+        "codebook_size": 8
+      },
+      {
+        "sse": 3743986,
+        "iterations": 3,
+        "converged": true,
+        "codebook_size": 8
+      },
+      {
+        "sse": 3340865,
+        "iterations": 3,
+        "converged": true,
+        "codebook_size": 8
+      }
+    ]
+  }
+}

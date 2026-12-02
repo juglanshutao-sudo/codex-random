@@ -1,0 +1,22 @@
+test_train_edit_refit_reopen_and_apply (test_palette.CliTests.test_train_edit_refit_reopen_and_apply) ... ok
+test_validation_errors_leave_inputs_untouched (test_palette.CliTests.test_validation_errors_leave_inputs_untouched) ... ok
+test_analytic_weighting_and_locks (test_palette.CoreTests.test_analytic_weighting_and_locks) ... ok
+test_empty_free_cluster_reseeds_without_moving_lock (test_palette.CoreTests.test_empty_free_cluster_reseeds_without_moving_lock) ... ok
+test_fixed_baseline_respects_each_budget (test_palette.CoreTests.test_fixed_baseline_respects_each_budget) ... ok
+test_lock_only_and_differs_from_ref (test_palette.CoreTests.test_lock_only_and_differs_from_ref) ... ok
+test_mapping_ties_and_lab_known_values (test_palette.CoreTests.test_mapping_ties_and_lab_known_values) ... ok
+test_repeatable_and_emitted_sse (test_palette.CoreTests.test_repeatable_and_emitted_sse) ... ok
+test_two_color_and_sparse_budget (test_palette.CoreTests.test_two_color_and_sparse_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.432s
+
+OK
+V0 analytic evidence reproduced.
+related/transfer: emitted RGB SSE 3,009,103, mean ΔE76 3.984145
+related/fixed_rgb_grid: emitted RGB SSE 356,029,736, mean ΔE76 39.453091
+related/pillow_median_cut: emitted RGB SSE 5,564,018, mean ΔE76 4.046951
+distant/transfer: emitted RGB SSE 432,671,830, mean ΔE76 52.667518
+distant/fixed_rgb_grid: emitted RGB SSE 289,315,148, mean ΔE76 48.080641
+distant/pillow_median_cut: emitted RGB SSE 27,741,800, mean ΔE76 9.421306
+Reference SSE, reopened PNG identity, both locks and six emitted comparisons verified.

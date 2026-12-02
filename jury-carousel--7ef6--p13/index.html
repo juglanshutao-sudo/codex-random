@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163b3a"><title>Jury Carousel · The Lantern Theatre</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><i class="fan" aria-hidden="true"></i> THE LANTERN THEATRE</div><nav aria-label="Game tools"><button id="rules">How to play</button><button id="replay">Replay desk</button></nav></header>
+<main><div class="mast"><div><p class="kicker">A FESTIVAL SEATING PUZZLE</p><h1>Jury <em>Carousel</em></h1></div><label class="program">FESTIVAL PROGRAMME <select id="level" aria-label="Festival programme"></select></label></div>
+<section class="spread" aria-label="Festival jury"><div class="stage-side">
+<div class="stage"><div class="stage-top"><span>THE JURY CIRCLE</span><span>FIVE SEATS</span></div><div class="circle" id="circle"><div class="orbit"></div><div class="seal"><img alt="" src="art/masks.png"><span>ROUND TABLE</span></div></div><div class="stage-foot"><span>●</span> Select a juror to inspect their vote</div></div>
+<div class="inspector" id="inspector"></div></div>
+<article class="ticket" id="ticket" aria-label="Ballot and actions"></article></section>
+<section class="season"><div class="season-head"><h2>Programme notes</h2><span>THREE-ACT MANDATE</span></div><div id="timeline"></div></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main><dialog id="dialog"><div class="dialog-top"><div class="kicker">THE LANTERN THEATRE</div><button id="close" aria-label="Close dialog">Close ×</button></div><div id="dialogBody"></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>

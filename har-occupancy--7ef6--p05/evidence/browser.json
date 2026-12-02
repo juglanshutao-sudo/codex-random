@@ -1,0 +1,239 @@
+{
+  "schema": 2,
+  "duration_unit": "ns",
+  "baseline": {
+    "page_number": 1,
+    "selected": 4,
+    "used": 4,
+    "excluded": 0,
+    "interval_issues": {},
+    "zero_duration": 0,
+    "peak": 1,
+    "metrics": {
+      "span": 362567000,
+      "busy": 339170000,
+      "idle": 23397000,
+      "overlapping_wall": 0,
+      "cumulative_request": 339170000,
+      "excess_concurrent_work": 0
+    },
+    "histogram": {
+      "0": 23397000,
+      "1": 339170000
+    },
+    "phases": {
+      "blocked": {
+        "known": 0,
+        "missing": 4,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": null
+      },
+      "dns": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      },
+      "connect": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      },
+      "send": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 0
+      },
+      "wait": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 331021000
+      },
+      "receive": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 8149000
+      },
+      "ssl": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      }
+    }
+  },
+  "candidate": {
+    "page_number": 1,
+    "selected": 4,
+    "used": 4,
+    "excluded": 0,
+    "interval_issues": {},
+    "zero_duration": 0,
+    "peak": 3,
+    "metrics": {
+      "span": 125682000,
+      "busy": 115624000,
+      "idle": 10058000,
+      "overlapping_wall": 109581000,
+      "cumulative_request": 334664000,
+      "excess_concurrent_work": 219040000
+    },
+    "histogram": {
+      "0": 10058000,
+      "1": 6043000,
+      "2": 122000,
+      "3": 109459000
+    },
+    "phases": {
+      "blocked": {
+        "known": 0,
+        "missing": 4,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": null
+      },
+      "dns": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      },
+      "connect": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      },
+      "send": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 0
+      },
+      "wait": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 327067000
+      },
+      "receive": {
+        "known": 4,
+        "missing": 0,
+        "unavailable": 0,
+        "invalid": 0,
+        "sum": 7597000
+      },
+      "ssl": {
+        "known": 0,
+        "missing": 0,
+        "unavailable": 4,
+        "invalid": 0,
+        "sum": null
+      }
+    }
+  },
+  "candidate_minus_baseline": {
+    "metrics": {
+      "span": -236885000,
+      "busy": -223546000,
+      "idle": -13339000,
+      "overlapping_wall": 109581000,
+      "cumulative_request": -4506000,
+      "excess_concurrent_work": 219040000
+    },
+    "histogram": {
+      "0": -13339000,
+      "1": -333127000,
+      "2": 122000,
+      "3": 109459000
+    },
+    "peak": 2,
+    "known_phase_sums": {
+      "blocked": null,
+      "dns": null,
+      "connect": null,
+      "send": 0,
+      "wait": -3954000,
+      "receive": -552000,
+      "ssl": null
+    },
+    "span_components": {
+      "idle": -13339000,
+      "request_work": -4506000,
+      "concurrency_credit": -219040000
+    },
+    "phase_coverage": {
+      "blocked": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "dns": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "connect": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      },
+      "send": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": 0
+      },
+      "wait": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": -3954000
+      },
+      "receive": {
+        "baseline_known": 4,
+        "baseline_selected": 4,
+        "candidate_known": 4,
+        "candidate_selected": 4,
+        "complete": true,
+        "complete_delta": -552000
+      },
+      "ssl": {
+        "baseline_known": 0,
+        "baseline_selected": 4,
+        "candidate_known": 0,
+        "candidate_selected": 4,
+        "complete": false,
+        "complete_delta": null
+      }
+    }
+  }
+}

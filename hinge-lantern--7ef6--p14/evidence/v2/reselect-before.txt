@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/hinge-lantern--7ef6--p14/tests/browser.py", line 84, in <module>
+    assert page.input_value('#join')==dropped and page.input_value('#release')==joined, 'Active form reset the edited tree'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Active form reset the edited tree

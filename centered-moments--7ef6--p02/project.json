@@ -1,0 +1,39 @@
+{
+  "id": "20261201-7ef6eccb27-P02",
+  "name": "方差的有效位",
+  "category": "F",
+  "use": "比较高偏移量遥测流的样本方差，检查存储量化、累计舍入和归并树的影响。",
+  "mechanism": "对实际 binary64 样本建立精确有理数参考，并比较原始矩、双遍中心化、Welford、平衡和左折叠归并。",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "sample variance",
+    "Welford",
+    "parallel reduction",
+    "floating point",
+    "numerical experiments"
+  ],
+  "run": "python variance.py --input examples/telemetry.txt --offset 1e12 --chunk 2",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/trials.csv",
+    "evidence/summary.json",
+    "evidence/edge_cases.json",
+    "evidence/v0.json",
+    "verify.py",
+    "evidence/ulp-sweep.csv",
+    "reviews/final.md"
+  ],
+  "demo": "evidence/demo.json",
+  "project_id": "20261201-7ef6eccb27-P02",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p02",
+  "slot": "P02",
+  "core_mechanism": "对实际 binary64 样本建立精确有理数参考，并比较原始矩、双遍中心化、Welford、平衡和左折叠归并。",
+  "verified_commit": "18465a20d6c38eed9e7b9ea2892bb4acf0b37cb4",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/telemetry.txt",
+    "evidence/demo.json"
+  ]
+}

@@ -1,0 +1,11 @@
+Geometry: cross, residual, cyclic minima, odd degree, and straight two-ray vertex passed.
+Shared pair: 32 solutions / 63 nodes. Opposed shared edge: 0 / 1. Both truncation modes passed.
+Oracle: all 128 complete assignments, 100 seeded partial pair patterns; exact candidate sets match.
+Oracle: 50 seeded six-sector fans × 64 full assignments; exact sets match.
+Import: malformed geometry, labels, overlap, intersection, exterior edge, boundary-only scope passed.
+CLI: indexed export, re-import, overwrite protection, malformed stdin passed.
+V2: scale 1e-6, translation 999999999999: all 32 candidates and diagnostic reports identical.
+V2: 12 exact decimal coordinate pairs preserved as numbers; candidate 17 reopened; true duplicate rejected.
+V3 parity: 12 rotations, 1458 partial fans; exact match with independent signed-interval enumeration.
+V3 equality: all-equal fan skipped; distinct decimals 1e-21 apart stay distinct; strict flank tolerance passed.
+V3 FOLD: exact dot/determinant signatures identify wrapping 4-sector plateau across unequal ray lengths.

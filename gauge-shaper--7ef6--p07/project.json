@@ -1,0 +1,36 @@
+{
+  "id": "20261201-7ef6eccb27-P07",
+  "name": "针数放码簿",
+  "category": "C",
+  "use": "Compute sleeve shaping from a blocked swatch",
+  "mechanism": "Enumerate motif-compatible cast-ons, rank reachable finishes, and replay spaced edge changes",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "keywords": [
+    "knitting",
+    "sleeve",
+    "gauge",
+    "shaping"
+  ],
+  "run": "python shaper.py examples/sleeve.json",
+  "demo": "evidence/sleeve.txt",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/verify.txt",
+    "evidence/sleeve.txt",
+    "evidence/parity.json",
+    "evidence/capacity.json",
+    "evidence/v2.txt",
+    "reviews/final.md"
+  ],
+  "project_id": "20261201-7ef6eccb27-P07",
+  "batch_id": "20261201-7ef6eccb27",
+  "owner": "/root/p07",
+  "slot": "P07",
+  "core_mechanism": "Enumerate motif-compatible cast-ons, rank reachable finishes, and replay spaced edge changes",
+  "verified_commit": "a4f284d71e04136394bcf2b3414084ae88714700",
+  "review": "reviews/final.md",
+  "demos": [
+    "examples/sleeve.json"
+  ]
+}

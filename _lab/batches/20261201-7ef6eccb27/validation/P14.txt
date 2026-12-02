@@ -1,0 +1,108 @@
+{
+  "cube": {
+    "trees": 384,
+    "frames": 4224,
+    "drift": 0,
+    "stretch": 1.3322676295501878e-15,
+    "flat": 1.267014836896551e-15,
+    "overlapCount": 0,
+    "overlapExample": null,
+    "defaultHits": []
+  },
+  "oblique": {
+    "trees": 384,
+    "frames": 4224,
+    "drift": 1.6184737617153636e-15,
+    "stretch": 3.1086244689504383e-15,
+    "flat": 2.220446049250313e-15,
+    "overlapCount": 68,
+    "overlapExample": {
+      "tree": [
+        "0-2",
+        "0-4",
+        "0-5",
+        "1-3",
+        "1-5"
+      ],
+      "hit": [
+        {
+          "a": 3,
+          "b": 4,
+          "area": 0.029865317432659855
+        }
+      ]
+    },
+    "defaultHits": []
+  }
+}
+{"defaultTreeValidExchanges":34,"scoreRoundTrip":true,"invalidScoreRejections":12,"sampleEndpointOverlaps":3}
+{
+  "cube": {
+    "clearTrees": 384,
+    "overlappingTrees": 0,
+    "oneMoveClearOptions": null
+  },
+  "oblique": {
+    "clearTrees": 316,
+    "overlappingTrees": 68,
+    "oneMoveClearOptions": {
+      "min": 3,
+      "max": 18,
+      "total": 770
+    }
+  }
+}
+{
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 850
+    },
+    "control_y": {
+      "swap": 519.1,
+      "capture": 720.2
+    },
+    "uncaptured_reselect_preserved": true,
+    "saved_poses": 4,
+    "tapped_edge": "1-3",
+    "drag_opening": 74,
+    "joined": "1-5",
+    "released": "1-4",
+    "replay": "Replay complete.",
+    "endpoint": "At 100% \u00b7 overlap \u00b7 A/F, C/F, E/F",
+    "clear_option": "Option 2 of 11 \u00b7 clear at 100%. Use Exchange hinges to apply.",
+    "preview_kept_tree": true,
+    "applied_clear_and_reversed": true,
+    "page_errors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "control_y": {
+      "swap": 673.6,
+      "capture": 673.6
+    },
+    "uncaptured_reselect_preserved": true,
+    "saved_poses": 4,
+    "tapped_edge": "1-3",
+    "drag_opening": 75,
+    "joined": "1-5",
+    "released": "1-4",
+    "replay": "Reduced motion \u00b7 showing the final pose. Select any numbered pose to step through.",
+    "endpoint": "At 100% \u00b7 overlap \u00b7 A/F, C/F, E/F",
+    "clear_option": "Option 2 of 11 \u00b7 clear at 100%. Use Exchange hinges to apply.",
+    "preview_kept_tree": true,
+    "applied_clear_and_reversed": true,
+    "page_errors": []
+  },
+  "short_phone": {
+    "viewport": [
+      360,
+      640
+    ],
+    "action_bottom": 598.9,
+    "exchanged_and_recorded_without_scroll": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    {"line":"Input link","per_kit":2,"approved":["J-A","J-B"]},
+    {"line":"Test link","per_kit":1,"approved":["J-A"]},
+    {"line":"Washer","per_kit":2,"approved":["W"]}
+  ],
+  "stock": [
+    {"bin":"Cart","sku":"J-B","available":3},
+    {"bin":"Blue drawer","sku":"J-A","available":2},
+    {"bin":"Tray 2","sku":"W","available":10},
+    {"bin":"Tray 1","sku":"W","available":2},
+    {"bin":"Reel","sku":"J-B","available":1}
+  ]
+}

@@ -1,0 +1,398 @@
+✔ uses actual pivot distance beyond the radius (2.879383ms)
+✔ checks both inclusive edges and skips the out-of-band subtree (0.744894ms)
+✔ preserves the boundary distance-frequency tie and orders by Unicode scalar (0.512683ms)
+✔ aggregates NFC aliases and duplicates and preserves case (0.643761ms)
+✔ uses grapheme units and a deterministic script for ambiguous alignments (0.424851ms)
+✔ rejects invalid TSV and unsupported query parameters (1.284838ms)
+✔ CLI help and snapshot workflow load the same model and reject malformed files (620.963253ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 633.383879
+✔ V2 rejects duplicate batch keys including escaped spellings without partial results (163.148059ms)
+✔ V2 accepts quoted field-like text in request values (48.816879ms)
+✔ V2 retains an entire boundary tie with one-grapheme ZWJ witnesses (2.229653ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.251656
+{
+  "runtime": "v24.22.3",
+  "icu": "78.3",
+  "unicode": "17.0",
+  "totalFullSearches": 2960,
+  "totalLimitedSearches": 5920,
+  "totalTracedExactSearches": 592,
+  "totalTracedExactVisits": 2988,
+  "totalWitnessReplays": 179536,
+  "totalTieExpansions": 968,
+  "fixtures": [
+    {
+      "name": "exhaustive short strings",
+      "inputRows": 39,
+      "uniqueTerms": 39,
+      "queries": 40,
+      "orderings": 4,
+      "witnessReplays": 19104,
+      "limitTieExpansions": 448,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 160,
+          "visited": 0,
+          "scan": 6240,
+          "pruned": 0,
+          "bypassed": 6240,
+          "directLookups": 160,
+          "tracedSearches": 160,
+          "tracedVisits": 655,
+          "minVisits": 0,
+          "maxVisits": 0,
+          "distinctVisitCountsAcrossOrders": 0
+        },
+        {
+          "radius": 1,
+          "searches": 160,
+          "visited": 4300,
+          "scan": 6240,
+          "pruned": 1940,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 8,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 40
+        },
+        {
+          "radius": 2,
+          "searches": 160,
+          "visited": 6155,
+          "scan": 6240,
+          "pruned": 85,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 25,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 16
+        },
+        {
+          "radius": 3,
+          "searches": 160,
+          "visited": 6240,
+          "scan": 6240,
+          "pruned": 0,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 39,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 0
+        },
+        {
+          "radius": 4,
+          "searches": 160,
+          "visited": 6240,
+          "scan": 6240,
+          "pruned": 0,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 39,
+          "maxVisits": 39,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    },
+    {
+      "name": "seed 5183",
+      "inputRows": 264,
+      "uniqueTerms": 236,
+      "queries": 54,
+      "orderings": 4,
+      "witnessReplays": 82440,
+      "limitTieExpansions": 180,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 216,
+          "visited": 0,
+          "scan": 50976,
+          "pruned": 0,
+          "bypassed": 50976,
+          "directLookups": 216,
+          "tracedSearches": 216,
+          "tracedVisits": 1175,
+          "minVisits": 0,
+          "maxVisits": 0,
+          "distinctVisitCountsAcrossOrders": 0
+        },
+        {
+          "radius": 1,
+          "searches": 216,
+          "visited": 17468,
+          "scan": 50976,
+          "pruned": 33508,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 1,
+          "maxVisits": 142,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 2,
+          "searches": 216,
+          "visited": 35225,
+          "scan": 50976,
+          "pruned": 15751,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 3,
+          "maxVisits": 223,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 4,
+          "searches": 216,
+          "visited": 48715,
+          "scan": 50976,
+          "pruned": 2261,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 146,
+          "maxVisits": 236,
+          "distinctVisitCountsAcrossOrders": 39
+        },
+        {
+          "radius": 7,
+          "searches": 216,
+          "visited": 50976,
+          "scan": 50976,
+          "pruned": 0,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 236,
+          "maxVisits": 236,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    },
+    {
+      "name": "seed 9179",
+      "inputRows": 264,
+      "uniqueTerms": 233,
+      "queries": 54,
+      "orderings": 4,
+      "witnessReplays": 77992,
+      "limitTieExpansions": 340,
+      "cells": [
+        {
+          "radius": 0,
+          "searches": 216,
+          "visited": 0,
+          "scan": 50328,
+          "pruned": 0,
+          "bypassed": 50328,
+          "directLookups": 216,
+          "tracedSearches": 216,
+          "tracedVisits": 1158,
+          "minVisits": 0,
+          "maxVisits": 0,
+          "distinctVisitCountsAcrossOrders": 0
+        },
+        {
+          "radius": 1,
+          "searches": 216,
+          "visited": 18192,
+          "scan": 50328,
+          "pruned": 32136,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 1,
+          "maxVisits": 132,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 2,
+          "searches": 216,
+          "visited": 36135,
+          "scan": 50328,
+          "pruned": 14193,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 1,
+          "maxVisits": 222,
+          "distinctVisitCountsAcrossOrders": 54
+        },
+        {
+          "radius": 4,
+          "searches": 216,
+          "visited": 47380,
+          "scan": 50328,
+          "pruned": 2948,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 19,
+          "maxVisits": 233,
+          "distinctVisitCountsAcrossOrders": 43
+        },
+        {
+          "radius": 7,
+          "searches": 216,
+          "visited": 50328,
+          "scan": 50328,
+          "pruned": 0,
+          "bypassed": 0,
+          "directLookups": 0,
+          "tracedSearches": 0,
+          "tracedVisits": 0,
+          "minVisits": 233,
+          "maxVisits": 233,
+          "distinctVisitCountsAcrossOrders": 0
+        }
+      ]
+    }
+  ]
+}
+{
+  "runtime": "v24.22.3",
+  "icu": "78.3",
+  "fixture": "U+4E00 to U+4FFF, one Han scalar per term, frequency one",
+  "cases": [
+    {
+      "name": "absent, exact",
+      "word": "☂",
+      "radius": 0,
+      "untraced": {
+        "strategy": "exact-lookup",
+        "uniqueTerms": 512,
+        "directLookups": 1,
+        "visitedPivots": 0,
+        "prunedPivots": 0,
+        "bypassedPivots": 512,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      }
+    },
+    {
+      "name": "present at deepest node, exact",
+      "word": "俿",
+      "radius": 0,
+      "untraced": {
+        "strategy": "exact-lookup",
+        "uniqueTerms": 512,
+        "directLookups": 1,
+        "visitedPivots": 0,
+        "prunedPivots": 0,
+        "bypassedPivots": 512,
+        "prunedBranches": 0,
+        "totalMatches": 1,
+        "displayedMatches": 1
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 1,
+        "displayedMatches": 1
+      }
+    },
+    {
+      "name": "every term ties at radius one",
+      "word": "☂",
+      "radius": 1,
+      "untraced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 512,
+        "displayedMatches": 512
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 512,
+        "displayedMatches": 512
+      }
+    },
+    {
+      "name": "no terms qualify at radius one",
+      "word": "☂☀",
+      "radius": 1,
+      "untraced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      },
+      "traced": {
+        "strategy": "bk-tree",
+        "uniqueTerms": 512,
+        "directLookups": 0,
+        "visitedPivots": 512,
+        "prunedPivots": 0,
+        "bypassedPivots": 0,
+        "prunedBranches": 0,
+        "totalMatches": 0,
+        "displayedMatches": 0
+      }
+    }
+  ]
+}
+V0 probe, CLI and review checks, exhaustive oracle, dense Han fixture, and CLI demo passed.

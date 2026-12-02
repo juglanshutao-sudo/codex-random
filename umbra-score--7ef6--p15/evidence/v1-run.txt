@@ -1,0 +1,28 @@
+test_blank_degenerate_invalid_svg_and_unknown_values_fail (test_umbra.InputTests.test_blank_degenerate_invalid_svg_and_unknown_values_fail) ... ok
+test_duplicate_json_keys_fail_in_loader (test_umbra.InputTests.test_duplicate_json_keys_fail_in_loader) ... ok
+test_nonfinite_and_boolean_coordinates_fail_at_the_field (test_umbra.InputTests.test_nonfinite_and_boolean_coordinates_fail_at_the_field) ... ok
+test_oversized_json_integer_uses_author_facing_error (test_umbra.InputTests.test_oversized_json_integer_uses_author_facing_error) ... ok
+test_seam_and_order_constraints_identify_track (test_umbra.InputTests.test_seam_and_order_constraints_identify_track) ... ok
+test_cli_invalid_score_leaves_existing_output_intact (test_umbra.OutputTests.test_cli_invalid_score_leaves_existing_output_intact) ... ok
+test_cli_writes_identical_bytes_for_same_score (test_umbra.OutputTests.test_cli_writes_identical_bytes_for_same_score) ... ok
+test_exports_are_self_contained_and_animate_both_occluders (test_umbra.OutputTests.test_exports_are_self_contained_and_animate_both_occluders) ... ok
+test_angles_use_shortest_arc (test_umbra.ProjectionTests.test_angles_use_shortest_arc) ... ok
+test_depth_by_itself_changes_projection (test_umbra.ProjectionTests.test_depth_by_itself_changes_projection) ... ok
+test_displaced_lamp_reverses_shadow_and_preserves_width (test_umbra.ProjectionTests.test_displaced_lamp_reverses_shadow_and_preserves_width) ... ok
+test_positive_but_unsafe_plane_gap_is_rejected (test_umbra.ProjectionTests.test_positive_but_unsafe_plane_gap_is_rejected) ... ok
+test_sampler_includes_still_and_authored_times (test_umbra.ProjectionTests.test_sampler_includes_still_and_authored_times) ... ok
+test_wrong_plane_between_unsynchronized_keys_is_rejected (test_umbra.ProjectionTests.test_wrong_plane_between_unsynchronized_keys_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.212s
+
+OK
+V0 rational calculations agree with the archive
+/tmp/umbra-verify-tst1nqgh/bellwether/loop.svg
+/tmp/umbra-verify-tst1nqgh/bellwether/contact.svg
+The Bellwether Crossing | 2 occluders | 204 samples | 6 contact frames
+demo/loop.svg 69,760 bytes  sha256 d75c912319d834d01dff70ae64d3e99b03658f6aa9b061481515d6ccdf4635a0
+demo/contact.svg 38,403 bytes  sha256 68c7c10dd257d013c3e5c0871d673d1bd1d412091f595d23b4bba3e36412398e
+/tmp/umbra-verify-tst1nqgh/minimal/loop.svg
+/tmp/umbra-verify-tst1nqgh/minimal/contact.svg
+Lamp sweep | 2 occluders | 73 samples | 4 contact frames

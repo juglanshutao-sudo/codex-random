@@ -1,0 +1,28 @@
+test_adaptive_export_bounds_moving_lamp_rotation_and_scale (test_umbra.ProjectionTests.test_adaptive_export_bounds_moving_lamp_rotation_and_scale) ... ERROR
+test_adaptive_export_controls_the_reviewers_depth_ramp (test_umbra.ProjectionTests.test_adaptive_export_controls_the_reviewers_depth_ramp) ... FAIL
+
+======================================================================
+ERROR: test_adaptive_export_bounds_moving_lamp_rotation_and_scale (test_umbra.ProjectionTests.test_adaptive_export_bounds_moving_lamp_rotation_and_scale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 128, in test_adaptive_export_bounds_moving_lamp_rotation_and_scale
+    scene = compile_scene(parse_score(data))
+                          ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/score.py", line 218, in parse_score
+    fields(data, "score", required, ("caption", "fps", "scenery", "frames"))
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/score.py", line 79, in fields
+    raise ScoreError(f"{path}: unknown field {min(unexpected)!r}")
+score.ScoreError: score: unknown field 'tolerance_px'
+
+======================================================================
+FAIL: test_adaptive_export_controls_the_reviewers_depth_ramp (test_umbra.ProjectionTests.test_adaptive_export_controls_the_reviewers_depth_ramp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 113, in test_adaptive_export_controls_the_reviewers_depth_ramp
+    self.assertLess(abs(rendered(0.12)[2] - 64 / 5.5), 0.5 / math.sqrt(2))
+AssertionError: 23.563636363636366 not less than 0.35355339059327373
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=1, errors=1)

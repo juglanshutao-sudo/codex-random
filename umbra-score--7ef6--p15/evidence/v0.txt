@@ -1,0 +1,8 @@
+centered: (('-2', '-2'), ('2', '2'))
+displaced: (('-5', '0'), ('-1', '4'))
+nearer lamp: (('-17', '3'), ('-7', '13'))
+depth=0: expected lamp < blocker < screen
+depth=-1: expected lamp < blocker < screen
+depth=10: expected lamp < blocker < screen
+depth=11: expected lamp < blocker < screen
+depth=1/100: magnification 1000 > 64

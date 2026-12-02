@@ -1,0 +1,75 @@
+{
+  "mode": "sector",
+  "tolerance_deg": 1e-06,
+  "boundary_vertices": [],
+  "vertices": [
+    {
+      "vertex": 0,
+      "edges_ccw": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sectors_deg": [
+        30.0,
+        30.0,
+        70.0,
+        70.0,
+        80.0,
+        80.0
+      ],
+      "alternating_sums_deg": [
+        180.0,
+        180.0
+      ],
+      "alternating_difference_deg": 0.0,
+      "opposite_pairs": [],
+      "minimum_plateaus": [
+        {
+          "sector_indices": [
+            0,
+            1
+          ],
+          "outside_sector_indices": [
+            5,
+            2
+          ],
+          "edges": [
+            0,
+            1,
+            2
+          ],
+          "angle_deg": 30.0,
+          "mountain_totals": [
+            1,
+            2
+          ]
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "active_edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "unconstrained_unknown_edges": [],
+  "candidates": [],
+  "nodes": 1,
+  "complete": true,
+  "stop": "exhausted",
+  "first_rejection": {
+    "before_propagation": "MMMMVV",
+    "after_propagation": "MMMMVV",
+    "reason": "vertex 0: Hull minimum plateau impossible on edges [0, 1, 2], M=3, U=0, allowed M totals=[1, 2]",
+    "deductions": []
+  },
+  "status": "contradiction"
+}
