@@ -1,0 +1,27 @@
+{
+  "slot": "P05",
+  "slug": "affine-crosscheck",
+  "title": "双坐标体素尺",
+  "category": "C",
+  "purpose": "神经影像归档与转换维护者",
+  "main_user_action": "打开 NIfTI-1 文件，检查两套有效坐标变换所指向的同一体素位置",
+  "core_mechanism": "从四元数、体素尺度与 qfac 重建 qform，对比 sform 的基向量、手性和八角点距离，区分未知坐标系",
+  "inputs_outputs": "NIfTI-1 头→成对空间映射、位移与代码解释",
+  "distinct_from_related_projects": [
+    "近期 DCP 登记促使改选。历史影像检查关注曝光/像素网格，本工具对照同一 NIfTI 文件中两套物理空间声明"
+  ],
+  "project_path": "affine-crosscheck--1b487f9b--p05",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-1b487f9b/P05/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1289,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

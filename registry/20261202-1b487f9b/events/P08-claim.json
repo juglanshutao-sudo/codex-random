@@ -1,0 +1,27 @@
+{
+  "slot": "P08",
+  "slug": "disturbance-clock",
+  "title": "录波分段时标簿",
+  "category": "C",
+  "purpose": "录波档案维护者",
+  "main_user_action": "读 CFG+ASCII DAT，对照端点、时钟倍率与记录时间",
+  "core_mechanism": "按分段采样率积分样本时刻，和显式时间戳对账并定位缺号",
+  "inputs_outputs": "CFG/DAT→逐段时标残差和证据",
+  "distinct_from_related_projects": [
+    "既有连续音频采样时钟未处理 COMTRADE 配置与DAT分段结束样号"
+  ],
+  "project_path": "disturbance-clock--1b487f9b--p08",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-1b487f9b/P08/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1292,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

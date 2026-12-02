@@ -1,0 +1,27 @@
+{
+  "slot": "P14",
+  "slug": "borrow-the-slope",
+  "title": "借坡学车",
+  "category": "E",
+  "purpose": "强化学习学习者",
+  "main_user_action": "训练坡谷小车、察看动作值与真实回合回放，改变初始位置检验",
+  "core_mechanism": "连续位置与速度上的错位瓦片特征和半梯度 SARSA，状态反馈训练与规则基线",
+  "inputs_outputs": "种子、起点和训练回合→可保存策略、分区动作与逐步轨迹",
+  "distinct_from_related_projects": [
+    "历史学习器处理文本或表格，任务为连续动力学中的回合内时序差分控制"
+  ],
+  "project_path": "borrow-the-slope--1b487f9b--p14",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-1b487f9b/P14/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1298,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

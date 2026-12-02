@@ -1,0 +1,27 @@
+{
+  "slot": "P06",
+  "slug": "palette-cast",
+  "title": "字形取色清单",
+  "category": "C",
+  "purpose": "彩色字体设计与质检者",
+  "main_user_action": "选取字体字形和色板，审计每层实际取色及空闲槽",
+  "core_mechanism": "连接 COLR v0 glyph→layer→CPAL index，辨认前景继承与色板替换",
+  "inputs_outputs": "字体→层追踪、引用色槽与异常清单",
+  "distinct_from_related_projects": [
+    "历史字体工具重覆盖率或轮廓，并无彩色层到色板槽使用关系"
+  ],
+  "project_path": "palette-cast--1b487f9b--p06",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-1b487f9b/P06/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1290,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,27 @@
+{
+  "slot": "P16",
+  "slug": "muster-lines",
+  "title": "潮标合队棋",
+  "category": "B",
+  "purpose": "双人策略棋与残局学习者",
+  "main_user_action": "沿线跳跃精确枚数、试合己方连通块，以残局和完整对局重玩",
+  "core_mechanism": "整行棋子总数定步长，可跨己不可越敌，以八邻域连通裁决；每人可一次将计数用中立潮标移入腾空原格",
+  "inputs_outputs": "局面和走法→合法移动、合队判决与可复核棋谱",
+  "distinct_from_related_projects": [
+    "定距来自当前整线占量，棋子可越友但终点合队决定胜负，区别固定跳子和连线得分"
+  ],
+  "project_path": "muster-lines--1b487f9b--p16",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-1b487f9b/P16/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1300,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

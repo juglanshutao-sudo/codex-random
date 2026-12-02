@@ -1,0 +1,27 @@
+{
+  "slot": "P07",
+  "slug": "passband-library",
+  "title": "光谱过带台",
+  "category": "C",
+  "purpose": "遥感光谱资料使用者",
+  "main_user_action": "用目标中心与半高宽对实测谱库重采样并检查覆盖",
+  "core_mechanism": "源带区间与目标高斯响应积分重叠权重，单位归一并追踪贡献",
+  "inputs_outputs": "ENVI谱库HDR/二进制与传感器带→重采样谱和空支撑标记",
+  "distinct_from_related_projects": [
+    "不同于影像色彩和时序重采样，本题追踪实测谱库对有宽度传感器通带的贡献"
+  ],
+  "project_path": "passband-library--1b487f9b--p07",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-1b487f9b/P07/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1291,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}

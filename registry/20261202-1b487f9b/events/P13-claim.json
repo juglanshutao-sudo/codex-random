@@ -1,0 +1,27 @@
+{
+  "slot": "P13",
+  "slug": "receipt-timer",
+  "title": "回执时钟",
+  "category": "G",
+  "purpose": "协议学习与模拟器开发者",
+  "main_user_action": "输入离线的发送与确认事件，解释每次计时器更新时间",
+  "core_mechanism": "离散事件驱动的RTO估计、重传样本歧义排除、指数退避",
+  "inputs_outputs": "本地抽象事件→状态轨迹和超时解释",
+  "distinct_from_related_projects": [
+    "历史队列和确认窗口并无在途计时器、Karn采样及退避的组合语义"
+  ],
+  "project_path": "receipt-timer--1b487f9b--p13",
+  "schema_version": "1.0",
+  "batch_id": "20261202-1b487f9b",
+  "project_id": "20261202-1b487f9b-P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-1b487f9b/P13/1",
+  "transaction_id": "820875c46f2441c28245bf0b545e63e0",
+  "attempt_id": "820875c46f2441c28245bf0b545e63e0",
+  "claim_sequence": 1297,
+  "based_on_coordination_commit": "661c90f37d8c45c8acb2a61545ff7936d5497216",
+  "work_branch": "batch/20261202-1b487f9b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:39:34.603325+00:00",
+  "replaces_claim_event": null
+}
