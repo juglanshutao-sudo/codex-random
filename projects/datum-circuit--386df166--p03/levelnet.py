@@ -26,12 +26,18 @@ def cholesky(a):
     return lower
 
 
-def solve(lower, rhs):
+def forward_solve(lower, rhs):
     n = len(rhs)
     y = [0.] * n
-    x = [0.] * n
     for i in range(n):
         y[i] = (rhs[i] - dot(lower[i][:i], y[:i])) / lower[i][i]
+    return y
+
+
+def solve(lower, rhs):
+    n = len(rhs)
+    y = forward_solve(lower, rhs)
+    x = [0.] * n
     for i in reversed(range(n)):
         v = math.fsum(lower[j][i] * x[j] for j in range(i + 1, n))
         x[i] = (y[i] - v) / lower[i][i]
@@ -80,6 +86,7 @@ class Network:
         self.rows = [[int(n == e.dst) - int(n == e.src) for n in self.free]
                      for e in self.edges]
         self.tree = self.tree_operator()
+        self.cycle_columns = self.whitened_cycle_columns()
 
     def tree_operator(self):
         # Breadth-first, with input order breaking ties. Each row is a signed path.
@@ -108,14 +115,33 @@ class Network:
         lower = cholesky(normal)
         return list(zip(*(solve(lower, col) for col in zip(*atw))))
 
+    def whitened_cycle_columns(self):
+        # C consists of each chord minus its signed tree path. Bridge columns are
+        # identically zero. Whitening independent closures avoids subtracting a
+        # near-unit leverage from 1 on highly precise observations.
+        cycles = []
+        paths = list(zip(*self.tree))
+        for i, row in enumerate(self.rows):
+            cycle = [int(i == j) - dot(row, path) for j, path in enumerate(paths)]
+            if any(cycle):
+                cycles.append(cycle)
+        if not cycles:
+            return [[] for _ in self.edges]
+        scaled = [[c * e.sigma_mm for c, e in zip(row, self.edges)] for row in cycles]
+        lower = cholesky([[dot(a, b) for b in scaled] for a in scaled])
+        return [forward_solve(lower, column) for column in zip(*cycles)]
+
     def diagnostics(self, gain, observations_mm):
         x = [dot(row, observations_mm) for row in gain]
+        closures = [dot(row, observations_mm) for row in zip(*self.cycle_columns)]
         out = []
-        for i, (row, e, y) in enumerate(zip(self.rows, self.edges, observations_mm)):
-            residual = y - dot(row, x)
-            redundancy = max(0., 1 - dot(row, [g[i] for g in gain]))
-            z = None if redundancy < 1e-12 else residual / (e.sigma_mm * math.sqrt(redundancy))
-            out.append(dict(edge=e.id, residual_mm=residual, redundancy=redundancy, z=z))
+        for column, edge in zip(self.cycle_columns, self.edges):
+            norm = math.hypot(*column)
+            redundancy = (edge.sigma_mm * norm) ** 2
+            projection = dot(column, closures)
+            residual = edge.sigma_mm ** 2 * projection
+            z = projection / norm if norm else None
+            out.append(dict(edge=edge.id, residual_mm=residual, redundancy=redundancy, z=z))
         return x, out
 
 

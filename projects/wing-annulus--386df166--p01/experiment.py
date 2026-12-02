@@ -63,20 +63,36 @@ def detector(width, beta, phase, radii, order=6):
     return star, weight
 
 
-def response(width, beta, phase, radii, order=6):
-    star, weight = detector(width, beta, phase, radii, order)
-    return float(np.sum(weight*star))
+def response(width, beta, phase, radii, order=None):
+    def integrate(n):
+        star, weight = detector(width, beta, phase, radii, n)
+        return float(np.sum(weight*star))
+    if order is not None:
+        return integrate(order)
+    # A minimum order tied to the source width prevents two coarse quadratures
+    # from both missing the peak of a narrow star centered between their nodes.
+    if width < .05:
+        raise ValueError('adaptive pixel integration supports FWHM >= 0.05 pixel')
+    n = max(6, math.ceil(2/width))
+    previous = integrate(n)
+    while n < 192:
+        n = min(2*n, 192)
+        current = integrate(n)
+        if abs(current-previous) <= 1e-10+1e-8*abs(current):
+            return current
+        previous = current
+    raise ValueError('pixel response did not converge through order 192')
 
 
-def evaluate(width, beta, phase, geometry, model_width, model_beta):
+def evaluate(width, beta, phase, geometry, model_width, model_beta, order=None):
     radii = tuple(width*r for r in geometry)
-    actual = response(width, beta, phase, radii)
+    actual = response(width, beta, phase, radii, order)
     net = throughput(radii, width, beta)
     ap = enclosed(radii[0], width, beta)
     assumed = throughput(radii, model_width, model_beta)
-    calibration = np.mean([response(width, beta, q, radii) for q in CALIBRATORS])
+    calibration = np.mean([response(width, beta, q, radii, order) for q in CALIBRATORS])
     def bias(fraction):
-        return 100*(actual/fraction-1)
+        return None if abs(fraction) <= 1e-12 else float(100*(actual/fraction-1))
     return dict(fwhm_px=width, beta=beta, x_phase=phase[0], y_phase=phase[1],
                 aperture_fwhm=geometry[0], inner_fwhm=geometry[1], outer_fwhm=geometry[2],
                 assumed_fwhm_px=model_width, assumed_beta=model_beta,
@@ -96,11 +112,11 @@ def write_table(path, rows):
 
 def sweep(out):
     out.mkdir(parents=True, exist_ok=True)
-    rows = [evaluate(w, b, phase, (1., s, t), w, b)
+    rows = [evaluate(w, b, phase, (1., s, t), w, b, order=6)
             for w in WIDTHS for b in BETAS for s, t in [(1.5, 2.5), (3., 4.)]
             for phase in PHASES]
     write_table(out/'grid.csv', rows)
-    mismatch = [evaluate(3., 2.5, PHASES[1], (1., 1.5, 2.5), 3.*factor, beta)
+    mismatch = [evaluate(3., 2.5, PHASES[1], (1., 1.5, 2.5), 3.*factor, beta, order=6)
                 for factor in (.9, 1., 1.1) for beta in (1.8, 2.5, 4.765)]
     write_table(out/'mismatch.csv', mismatch)
     checks = []
@@ -146,7 +162,14 @@ def main():
         parser.error('pixel phases must lie in [-0.5, 0.5]')
     if args.fwhm*args.radii[-1] > 200:
         parser.error('outer radius exceeds the supported 200 pixel stamp radius')
-    print(json.dumps(evaluate(args.fwhm,args.beta,args.phase,args.radii,aw,ab),indent=2))
+    try:
+        with np.errstate(over='raise', invalid='raise', divide='raise'):
+            result = evaluate(args.fwhm, args.beta, args.phase, args.radii, aw, ab)
+        result['integration'] = 'adaptive flux convergence'
+        result['signal_resolved'] = abs(result['pixel_response']) > 1e-10
+        print(json.dumps(result, indent=2, allow_nan=False))
+    except (ValueError, ArithmeticError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == '__main__':

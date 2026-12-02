@@ -30,6 +30,33 @@ class SurveyChecks(unittest.TestCase):
         for a, b in zip(before["diagnostics"], after["diagnostics"]):
             self.assertAlmostEqual(a["residual_mm"], b["residual_mm"])
 
+    def test_precise_parallel_edge_remains_testable(self):
+        diagnostics = adjust(Network(fixture("parallel")))["diagnostics"]
+        self.assertTrue(0. < diagnostics[0]["redundancy"] < 1e-12)
+        for d in diagnostics:
+            self.assertAlmostEqual(abs(d["z"]), 5., places=9)
+
+    def test_tree_only_has_no_testable_observations(self):
+        survey = fixture("triangle")
+        survey["edges"].pop()
+        out = adjust(Network(survey))
+        self.assertEqual(out["degrees_of_freedom"], 0)
+        for d in out["diagnostics"]:
+            self.assertEqual((d["redundancy"], d["z"]), (0., None))
+
+    def test_second_connection_ties_in_blunder_ranking(self):
+        survey = fixture("field")
+        survey["edges"].append({"id": "BE", "from": "B", "to": "E",
+                                "dh_m": -.890, "sigma_mm": .9})
+        out = adjust(Network(survey))
+        d = {obs["edge"]: obs for obs in out["diagnostics"]}
+        self.assertGreater(abs(d["DE"]["z"]), 3)
+        self.assertAlmostEqual(abs(d["DE"]["z"]), abs(d["BE"]["z"]))
+        self.assertAlmostEqual(sum(a["redundancy"] for a in d.values()), out["degrees_of_freedom"])
+        for e in survey["edges"]:
+            dh = out["heights_m"][e["to"]] - out["heights_m"][e["from"]]
+            self.assertAlmostEqual((e["dh_m"] - dh) * 1000, d[e["id"]]["residual_mm"])
+
     def test_translation_and_reversal(self):
         survey = fixture("field")
         original = adjust(Network(survey))

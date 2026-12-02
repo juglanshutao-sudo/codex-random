@@ -1,0 +1,158 @@
+{
+  "seed": 38603,
+  "trials": 2000,
+  "scenarios": {
+    "equal": {
+      "rmse_mm": {
+        "tree": 1.1311901451547237,
+        "ols": 0.8747679237450698,
+        "wls": 0.8747679237450698
+      },
+      "theory_rmse_mm": {
+        "tree": 1.118033988749895,
+        "ols": 0.8660254037844388,
+        "wls": 0.8660254037844388
+      },
+      "mean_E_error_mm": -0.013601660247033635,
+      "any_alarms": 31,
+      "fault_alarms": null,
+      "innocent_alarms": 31,
+      "unique_highest_fault": null,
+      "tied_highest_fault": null,
+      "redundancy_DE": 0.0
+    },
+    "varied": {
+      "rmse_mm": {
+        "tree": 1.824266888471154,
+        "ols": 1.4199500289535225,
+        "wls": 0.9740366545002118
+      },
+      "theory_rmse_mm": {
+        "tree": 1.7867568385205637,
+        "ols": 1.4001674007060732,
+        "wls": 0.9664943489831856
+      },
+      "mean_E_error_mm": 0.005548773524107503,
+      "any_alarms": 32,
+      "fault_alarms": null,
+      "innocent_alarms": 32,
+      "unique_highest_fault": null,
+      "tied_highest_fault": null,
+      "redundancy_DE": 0.0
+    },
+    "core_AB": {
+      "rmse_mm": {
+        "tree": 6.287446223565968,
+        "ols": 4.224398428459165,
+        "wls": 1.428082112118405
+      },
+      "theory_rmse_mm": {
+        "tree": 6.260391361568381,
+        "ols": 4.208380775310145,
+        "wls": 1.4153455503861867
+      },
+      "mean_E_error_mm": 1.085928444315888,
+      "any_alarms": 1565,
+      "fault_alarms": 1544,
+      "innocent_alarms": 330,
+      "unique_highest_fault": 1517,
+      "tied_highest_fault": 0,
+      "redundancy_DE": 0.0
+    },
+    "bridge_DE": {
+      "rmse_mm": {
+        "tree": 6.278836887139906,
+        "ols": 6.161429524355064,
+        "wls": 6.081286051934621
+      },
+      "theory_rmse_mm": {
+        "tree": 6.260391361568381,
+        "ols": 6.161206760854565,
+        "wls": 6.077344101383138
+      },
+      "mean_E_error_mm": 12.005548773524069,
+      "any_alarms": 32,
+      "fault_alarms": 0,
+      "innocent_alarms": 32,
+      "unique_highest_fault": 0,
+      "tied_highest_fault": 0,
+      "redundancy_DE": 0.0
+    },
+    "strong_clean": {
+      "rmse_mm": {
+        "tree": 2.318449294468751,
+        "ols": 1.3899277655389621,
+        "wls": 0.929828174995247
+      },
+      "theory_rmse_mm": {
+        "tree": 2.2638462845343543,
+        "ols": 1.367225749464952,
+        "wls": 0.9211380247495626
+      },
+      "mean_E_error_mm": 0.020391759152177884,
+      "any_alarms": 38,
+      "fault_alarms": null,
+      "innocent_alarms": 38,
+      "unique_highest_fault": null,
+      "tied_highest_fault": null,
+      "redundancy_DE": 0.3593812061189288
+    },
+    "strong_DE": {
+      "rmse_mm": {
+        "tree": 2.318449294468751,
+        "ols": 3.4249460245673258,
+        "wls": 3.740194781164937
+      },
+      "theory_rmse_mm": {
+        "tree": 2.2638462845343543,
+        "ols": 3.404307014650705,
+        "wls": 3.727000648825764
+      },
+      "mean_E_error_mm": 7.040234665580841,
+      "any_alarms": 2000,
+      "fault_alarms": 2000,
+      "innocent_alarms": 2000,
+      "unique_highest_fault": 0,
+      "tied_highest_fault": 1988,
+      "redundancy_DE": 0.3593812061189288
+    },
+    "weak_clean": {
+      "rmse_mm": {
+        "tree": 10.05314894583328,
+        "ols": 5.274437467765676,
+        "wls": 0.9739842695998887
+      },
+      "theory_rmse_mm": {
+        "tree": 10.243168455121687,
+        "ols": 5.367926159141907,
+        "wls": 0.9662976138243263
+      },
+      "mean_E_error_mm": 0.006326784485756008,
+      "any_alarms": 35,
+      "fault_alarms": null,
+      "innocent_alarms": 35,
+      "unique_highest_fault": null,
+      "tied_highest_fault": null,
+      "redundancy_DE": 0.0015961260472130798
+    },
+    "weak_DE": {
+      "rmse_mm": {
+        "tree": 10.05314894583328,
+        "ols": 6.1766645102248425,
+        "wls": 6.070751870778968
+      },
+      "theory_rmse_mm": {
+        "tree": 10.243168455121687,
+        "ols": 6.20762686136981,
+        "wls": 6.066395707720485
+      },
+      "mean_E_error_mm": 11.984208325532093,
+      "any_alarms": 45,
+      "fault_alarms": 13,
+      "innocent_alarms": 45,
+      "unique_highest_fault": 0,
+      "tied_highest_fault": 13,
+      "redundancy_DE": 0.0015961260472130798
+    }
+  }
+}
