@@ -1,0 +1,18 @@
+# Stage record
+
+## V0 • 2026-12-01 • Feasibility and identifiability
+
+The written charter set a stopping rule before the game UI existed. Test whether a transcript of anonymous two-ward counts can identify a defensible allocation even when ward preferences remain sealed. The executable spike enumerated all 216 rank profiles, kept the 156 with a feasible strong charter, and searched the tree of possible comparison results. At a tree leaf all candidates must share at least one strong allocation. Each internal step chooses the query minimizing the worst remaining depth.
+
+`python3 -B spike.py` found a worst-case depth of seven among nine possible comparisons. The witness policy used two to seven queries, depending on the answers. See [V0 output](../evidence/v0.json). This supports proceeding with progressively thinner opening minutes.
+
+## V1 • 2026-12-01 and 2026-12-02 • A playable campaign
+
+Three original hearings now join the underlying model to a real reading and filing workflow. The human chooses the wards and works to compare. The evidence book retains every compatible joint profile, reports per-ward ranking counts, and lets the player inspect complete examples. A one-to-one allocation editor, reversible draft, binding confirmation, three individually disclosed ballots and a verdict close each hearing. The final archive holds the three outcomes, downloads reproducible minutes, and offers a new or repeated deal. Filing before all rankings are known can deliver a provable charter.
+
+- `python3 -B verify.py` checked all 156 game profiles, their 1,404 two-ward tallies and 936 outcomes against independent Python enumeration. It also checked repeat calls, motion exhaustion, allocation swaps, filing guards, save round-trips and terminal transitions. The three chapters guarantee proof in at most 5, 6 and 7 paid motions. [Complete counts](../evidence/exhaustive.json)
+- `python3 -B browser_journey.py --output /tmp/proof-weights-replay` drove live Chromium through three hearings on each viewport. The controller used only the rendered public counts to choose queries. It verified archive reopening, the exported minutes, an alternative ending after replay, and a new seed. Desktop 1440×960 on folio 3179 used 1, 4 and 6 motions. Touch-sized 360×640 on folio 16073 used 5, 4 and 5. Both achieved three proven strong charters. The immediate-filing replays reached *The unfinished record* and *A divided house*. No page errors occurred. Additional 320, 720, 800 and 1024 pixel widths had no page-level horizontal overflow on any main page. [Browser journeys](../evidence/journeys.json)
+- Owner visual inspection opened the actual [desktop hearing](../evidence/desktop-hearing.png), [phone opening](../evidence/mobile-hearing.png), [phone controls](../evidence/mobile-floor.png) and both unsealed-ballot views. On desktop both the comparison form and current division fit in the viewport. At 360×640 the opening shows the first pair selector. Scrolling exposes all six choices, the call button and the tally. Three ranked ballots stack on the phone; the assigned row remains marked. Candidate counts use labels as well as colour.
+- Public references, their relationship to the mechanism and four rejected/selected interface directions are recorded in [references](references.md) and [design](design.md).
+
+The playthroughs used Chromium with mouse and touch emulation. Human difficulty and the reading burden of the evidence book have yet to be measured in a player study. An external reviewer owns V2. Open questions for that review are whether the opening communicates the win condition soon enough, whether a split count is interpretable, and whether the evidence book makes a binding decision manageable.
