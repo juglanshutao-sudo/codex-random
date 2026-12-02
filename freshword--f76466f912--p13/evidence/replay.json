@@ -1,0 +1,74 @@
+{
+  "left": {
+    "final": "yes",
+    "accept": true,
+    "trace": [
+      {
+        "state": "first",
+        "register": null,
+        "tag": "scan",
+        "name": "a",
+        "guard": "other",
+        "action": "store",
+        "target": "pair",
+        "after": "a"
+      },
+      {
+        "state": "pair",
+        "register": "a",
+        "tag": "scan",
+        "name": "b",
+        "guard": "other",
+        "action": "keep",
+        "target": "third",
+        "after": "a"
+      },
+      {
+        "state": "third",
+        "register": "a",
+        "tag": "scan",
+        "name": "c",
+        "guard": "other",
+        "action": "clear",
+        "target": "yes",
+        "after": null
+      }
+    ]
+  },
+  "right": {
+    "final": "dead",
+    "accept": false,
+    "trace": [
+      {
+        "state": "first",
+        "register": null,
+        "tag": "scan",
+        "name": "a",
+        "guard": "other",
+        "action": "store",
+        "target": "pair",
+        "after": "a"
+      },
+      {
+        "state": "pair",
+        "register": "a",
+        "tag": "scan",
+        "name": "b",
+        "guard": "other",
+        "action": "store",
+        "target": "third",
+        "after": "b"
+      },
+      {
+        "state": "third",
+        "register": "b",
+        "tag": "scan",
+        "name": "c",
+        "guard": "other",
+        "action": "clear",
+        "target": "dead",
+        "after": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,998 @@
+{
+  "selected_pair": [
+    "A",
+    "D"
+  ],
+  "legal_exchanges": 54,
+  "distinct_designs": 23,
+  "original_reappears": true,
+  "robust_designs": 18,
+  "robust_groups": [
+    {
+      "intact_selected": "10/11",
+      "worst_after_loss": "9",
+      "design_count": 4,
+      "pareto": true
+    },
+    {
+      "intact_selected": "8/7",
+      "worst_after_loss": "22/3",
+      "design_count": 8,
+      "pareto": true
+    },
+    {
+      "intact_selected": "6/5",
+      "worst_after_loss": "6",
+      "design_count": 6,
+      "pareto": true
+    }
+  ],
+  "outcomes": [
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B2",
+        "C"
+      ],
+      "blocks": {
+        "B1": [
+          "C",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "A"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "2",
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B4",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "D",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "A",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B4",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "E",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "A"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B5",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "E",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "A",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B5",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "F",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "A"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B6",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "F",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "A",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B6",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "D",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "A"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B4",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "B",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B4",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "E",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "B"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B5",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "E",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "B",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B5",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "F",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "B"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B6",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "F",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "B",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B6",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "B"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B7",
+        "A"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "A",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "B",
+          "D"
+        ]
+      },
+      "intact_selected": "4",
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B7",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "B"
+        ]
+      },
+      "intact_selected": "4",
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B4",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "D",
+          "A"
+        ],
+        "B4": [
+          "C",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B4",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "E",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "C"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B5",
+        "E"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "E",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "C",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B5",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "F",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "C"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B6",
+        "F"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "F",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "C",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B6",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "D",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "C"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B5",
+        "E",
+        "B7",
+        "A"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "A",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "E",
+          "D"
+        ]
+      },
+      "intact_selected": "4",
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B5",
+        "E",
+        "B7",
+        "D"
+      ],
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "D",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "E"
+        ]
+      },
+      "intact_selected": "4",
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    }
+  ]
+}

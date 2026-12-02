@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P05",
+  "title": "前后桩号簿 · Station Equations",
+  "category": "C",
+  "core_mechanism": "将前桩、后桩和增减方向编为闭区段，用整数微单位反求所有沿线位置，保留同址两侧见证",
+  "keywords": ["station equations", "道路测量", "桩号", "断链", "linear referencing", "CLI"],
+  "status": "V1 完成，待独立评审",
+  "version": "V1",
+  "run": "python3 station.py examples/missouri.json inverse 185+40",
+  "demo": "evidence/field-sheet.csv",
+  "review": "docs/iterations.md"
+}

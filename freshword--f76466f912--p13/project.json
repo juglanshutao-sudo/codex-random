@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P13",
+  "title": "新字见证 · Freshword",
+  "category": "G",
+  "core_mechanism": "相等关系轨道商、广度优先最短数据词和可独立检查的归纳闭包",
+  "keywords": ["register automata", "orbit finite", "equivalence", "data words", "最短反例"],
+  "status": "V1 冻结，独立评审待执行",
+  "version": "V1",
+  "run": "python3 -B freshword.py compare examples/left.json examples/right.json",
+  "demo": "evidence/replay.json",
+  "review": "docs/phases.md"
+}

@@ -1,0 +1,4 @@
+base (1, 0, 3, 2) blockers []
+base stable ['1032', '1230', '3012', '3210']
+swap L0 positions 1,2 (1, 0, 3, 2) blockers [(0, 0)]
+swap L0 positions 1,2 stable ['1230', '3012', '3210']

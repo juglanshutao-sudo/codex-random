@@ -1,0 +1,1038 @@
+{
+  "selected_pair": [
+    "A",
+    "D"
+  ],
+  "replications": {
+    "A": 3,
+    "B": 2,
+    "C": 2,
+    "D": 3,
+    "E": 2,
+    "F": 2
+  },
+  "blocks": {
+    "B1": [
+      "A",
+      "B"
+    ],
+    "B2": [
+      "B",
+      "E"
+    ],
+    "B3": [
+      "C",
+      "A"
+    ],
+    "B4": [
+      "D",
+      "E"
+    ],
+    "B5": [
+      "C",
+      "F"
+    ],
+    "B6": [
+      "F",
+      "D"
+    ],
+    "B7": [
+      "A",
+      "D"
+    ]
+  },
+  "cases": [
+    {
+      "lost": null,
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "6/5"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "28/15"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "28/15"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "28/15"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "14/5"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "28/15"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "14/5"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "22/15"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "8/3"
+        }
+      ],
+      "selected": "6/5",
+      "worst_all_pairs": "14/5"
+    },
+    {
+      "lost": "B1",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "6"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "6"
+    },
+    {
+      "lost": "B2",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "11/2"
+    },
+    {
+      "lost": "B3",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "6"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "6"
+    },
+    {
+      "lost": "B4",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "6"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "6"
+    },
+    {
+      "lost": "B5",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "7/2"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "11/2"
+    },
+    {
+      "lost": "B6",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "7/2"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "4"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "2"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "3/2"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "11/2"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "6"
+        }
+      ],
+      "selected": "3/2",
+      "worst_all_pairs": "6"
+    },
+    {
+      "lost": "B7",
+      "components": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      ],
+      "estimable": 15,
+      "pair_count": 15,
+      "pairs": [
+        {
+          "pair": [
+            "A",
+            "B"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "A",
+            "C"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "A",
+            "D"
+          ],
+          "variance_factor": "3"
+        },
+        {
+          "pair": [
+            "A",
+            "E"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "A",
+            "F"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "B",
+            "C"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "B",
+            "D"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "B",
+            "E"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "B",
+            "F"
+          ],
+          "variance_factor": "3"
+        },
+        {
+          "pair": [
+            "C",
+            "D"
+          ],
+          "variance_factor": "8/3"
+        },
+        {
+          "pair": [
+            "C",
+            "E"
+          ],
+          "variance_factor": "3"
+        },
+        {
+          "pair": [
+            "C",
+            "F"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "D",
+            "E"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "D",
+            "F"
+          ],
+          "variance_factor": "5/3"
+        },
+        {
+          "pair": [
+            "E",
+            "F"
+          ],
+          "variance_factor": "8/3"
+        }
+      ],
+      "selected": "3",
+      "worst_all_pairs": "3"
+    }
+  ]
+}
