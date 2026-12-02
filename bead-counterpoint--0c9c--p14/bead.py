@@ -121,7 +121,17 @@ def main():
             data = midi(score, grid, parts)
         elif ext == ".wav":
             sections = [grid] if args.compare is None else [replay(score, args.compare), grid]
-            data = audio(score, sections, parts)
+            data, identical = audio(score, sections, parts)
+            if identical:
+                changed = [p for p in parts if sections[0][p-1] != grid[p-1]]
+                if args.compare == revision:
+                    detail = f"both takes use revision {revision}"
+                elif not changed:
+                    detail = "the selected voice lines are unchanged between these revisions"
+                else:
+                    choices = " or ".join(f"--solo {p}" for p in changed)
+                    detail = f"the mix masks the changed lines; audition separately with {choices}"
+                print(f"A/B samples are identical: {detail}.")
         else:
             raise ValueError("use .mid or .wav; --compare requires .wav")
         save(args.output, data)

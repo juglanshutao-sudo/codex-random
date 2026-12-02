@@ -1,4 +1,5 @@
 """Portable SMF format 1 and signed PCM previews. Both use a quarter-note grid."""
+import hashlib
 import io
 import math
 import struct
@@ -57,9 +58,11 @@ def tone(freq, length, timbre):
 def audio(score, sections, parts):
     """Each section is a matrix, separated by exactly one beat of silence."""
     output = io.BytesIO()
+    section_hashes = []
     with wave.open(output, "wb") as wav:
         wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         for section, grid in enumerate(sections):
+            fingerprint = hashlib.sha256()
             if section:
                 wav.writeframes(bytes(2 * round(RATE * 60 / score["bpm"])))
             for col in range(len(grid)):
@@ -78,5 +81,9 @@ def audio(score, sections, parts):
                 pcm = array("h", (round(v * 30_000) for v in mix))
                 if sys.byteorder != "little":
                     pcm.byteswap()
-                wav.writeframes(pcm.tobytes())
-    return output.getvalue()
+                frames = pcm.tobytes()
+                wav.writeframes(frames)
+                fingerprint.update(frames)
+            section_hashes.append(fingerprint.digest())
+    identical = len(section_hashes) == 2 and section_hashes[0] == section_hashes[1]
+    return output.getvalue(), identical
