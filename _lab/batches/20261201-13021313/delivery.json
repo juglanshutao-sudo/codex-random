@@ -195,11 +195,11 @@
       "title": "展件偏好标尺",
       "category": "E",
       "owner": "/root/p11",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "V2 已冻结，异常输入独立复测及 V3 改进中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null,
-      "source_commit": "5ce5ec389151014d504326521082df9f09e987da",
+      "source_commit": "a7ba9d43666e3385a88c96eac335c6b4a0540d2b",
       "evidence": "README.md"
     },
     "P12": {
@@ -238,10 +238,12 @@
       "title": "六面墨旅",
       "category": "B",
       "owner": "/root/p14",
-      "status": "开发中，已恢复中断的负责人任务",
+      "status": "已完成盲审和实玩评审，正在修正存档恢复与移动端辨识",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "8faa1205bc9fbaed8fab0b3080eae2b69346a8c6",
+      "evidence": "evidence/v1/mobile.png"
     },
     "P15": {
       "directory": "seamorder--13021313--p15",
