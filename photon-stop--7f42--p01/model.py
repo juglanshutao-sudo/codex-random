@@ -16,8 +16,10 @@ class Operator:
         if (psf.ndim != 2 or any(n % 2 == 0 for n in psf.shape)
                 or any(k > n for k, n in zip(psf.shape, shape))):
             raise ValueError("PSF must have odd dimensions fitting the image")
-        if not np.isfinite(psf).all() or np.any(psf < 0) or psf.sum() <= 0:
+        if not np.isfinite(psf).all() or np.any(psf < 0) or not np.any(psf > 0):
             raise ValueError("PSF weights must be finite, nonnegative, with positive sum")
+        # Scaling first preserves the normalized PSF even near the float maximum.
+        psf = psf / psf.max()
         kernel = np.zeros(shape, dtype=float)
         h, w = psf.shape
         kernel[:h, :w] = psf / psf.sum()

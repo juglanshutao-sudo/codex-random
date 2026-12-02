@@ -8,6 +8,12 @@ from octave import run_case
 
 
 class DemoTests(unittest.TestCase):
+    def test_silent_and_constant_sections_cannot_validate_a_beat(self):
+        import numpy as np
+        from measure_audio import estimate
+        for level in (0, 1, 12000):
+            self.assertIsNone(estimate(np.full(8 * 16000, level, dtype=np.int16), 16000))
+
     def test_length_and_no_out_of_band_write(self):
         pairs, scales, _ = run_case(220, .0002, .0004, .65)
         with tempfile.TemporaryDirectory() as temp:

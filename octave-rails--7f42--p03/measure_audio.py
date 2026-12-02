@@ -15,10 +15,11 @@ def estimate(samples, rate):
     block = rate//100
     x = envelope[rate//4:-rate//4].reshape(-1, block).mean(axis=1)
     t = np.arange(len(x))*block/rate
-    x -= x.mean()
+    level = x.mean()
+    x -= level
     tss = np.dot(x, x)
-    if tss < 1.e-16:
-        return 0., 1.
+    if not np.isfinite(tss) or level <= 0 or tss <= len(x) * (1.e-6 * level)**2:
+        return None
 
     def residual(hz):
         phase = 2*np.pi*hz*t
@@ -51,8 +52,13 @@ def main():
     writer.writerow(["method", "target_hz", "measured_hz", "error_hz", "fit_r2", "status"])
     for i, name in enumerate(("tet", "first", "multi")):
         start = i*int(8.5*rate)
-        hz, fit_r2 = estimate(x[start:start+8*rate], rate)
+        measurement = estimate(x[start:start+8*rate], rate)
         target = targets[name]
+        if measurement is None:
+            writer.writerow([name, f"{target:.6f}", "", "", "", "no measurable modulation"])
+            ok = False
+            continue
+        hz, fit_r2 = measurement
         if not .05 <= target <= 40:
             status = "outside validated band"
         else:

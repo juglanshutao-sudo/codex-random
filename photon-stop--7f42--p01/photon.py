@@ -70,8 +70,10 @@ def run_case(data, op, exposure, out, title):
         flags.append("no training photons; candidate ranking uninformative")
     if not np.isfinite(loss).any():
         flags.append("all candidate losses infinite; step 1 fallback")
-    info = dict(title=title, selected=selected, total_counts=int(counts.sum()),
-                fit_counts=int(fit.sum()), validation_counts=int(valid.sum()), exposure=exposure,
+    fit_total = sum(map(int, fit.flat))
+    valid_total = sum(map(int, valid.flat))
+    info = dict(title=title, selected=selected, total_counts=fit_total + valid_total,
+                fit_counts=fit_total, validation_counts=valid_total, exposure=exposure,
                 ranking_flags=flags)
     payload = dict(counts=counts, train=fit, validation=valid,
                    reconstruction=reconstruction, assumed_transfer=op.transfer)
