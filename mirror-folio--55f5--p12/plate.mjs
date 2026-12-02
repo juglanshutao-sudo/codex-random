@@ -12,7 +12,9 @@ export function recipe(settings, steps) {
 export function readRecipe(value) {
   if(value?.format!=='mirror-folio' || value.version!==1) throw new Error('Choose a Mirror Folio print or settings file.');
   const s=value.settings;
-  if(!s || !Object.hasOwn(geometries,s.geometry) || !Object.hasOwn(palettes,s.ink)
+  if(!s || typeof s!=='object' || Array.isArray(s)
+    || typeof s.geometry!=='string' || !Object.hasOwn(geometries,s.geometry)
+    || typeof s.ink!=='string' || !Object.hasOwn(palettes,s.ink)
     || !Number.isInteger(s.seed) || s.seed<0 || s.seed>4294967295
     || !Number.isInteger(s.angle) || s.angle<0 || s.angle>179
     || !Number.isInteger(s.depth) || s.depth<4 || s.depth>96
