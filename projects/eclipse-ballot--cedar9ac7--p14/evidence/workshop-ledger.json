@@ -1,0 +1,36 @@
+{
+  "from": "Museum",
+  "to": "Workshop",
+  "unranked": "abstain",
+  "totals": {
+    "forward": 5,
+    "reverse": 8,
+    "none": 7
+  },
+  "ballots": [
+    {
+      "ballot": 1,
+      "weight": 8,
+      "direction": "reverse",
+      "basis": "rank-order"
+    },
+    {
+      "ballot": 2,
+      "weight": 5,
+      "direction": "forward",
+      "basis": "transitive-pair"
+    },
+    {
+      "ballot": 3,
+      "weight": 4,
+      "direction": "none",
+      "basis": "unranked-abstention"
+    },
+    {
+      "ballot": 4,
+      "weight": 3,
+      "direction": "none",
+      "basis": "unranked-abstention"
+    }
+  ]
+}
