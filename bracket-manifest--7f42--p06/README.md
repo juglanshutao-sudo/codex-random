@@ -25,8 +25,13 @@ python -c 'import json; print(json.dumps([g["paths"] for g in json.load(open("ma
 - 默认以生产商和 BodySerialNumber 标识机身。同型号的两台机身保持分离。没有机身号时保留原片待核。已从单机存储卡单独拷贝时，可用 `--single-camera CARD-A` 声明身份；如已有元数据表明多机，拒绝此声明。
 - 按 DateTimeOriginal、SubSecTimeOriginal 排序。同一机身的时间有 UTC 偏移则换算到统一时基；有的有偏移、有的没有，或有未定时帧，会整机转人工。不同精度的子秒区间重叠时，保留为异议。相同时间及精度下，仅当所有 ImageNumber 存在且唯一时才用它解开顺序。文件名、操作系统文件时间均不参与判断。
 - 当相邻记录的时间标签间隔大于 `--max-gap 3` 秒时断组。时间取 EXIF 表示的区间起点，精度以输入标签为限。偏移返回较早的模式档位时开始新组。重复档位留在原组。意外偏移、缺曝光证据、同刻歧义都会隔断两侧的候选组。
+- 有偏移标签时，若同组至少两张还带有快门、ISO 和光圈，工具以其中第一张为基准交叉验证。补偿差与设置差超过容差，整组标记 `settings_disagree_with_bias`，在 `settings_check` 列出基准帧、各可比帧、两种差值。无这三个设置的帧仍可用补偿标签单独核验。光照变化和自动测光也可能引起分歧，应查看原片判断。
 - 无偏移标签时，要求每张均有正值快门秒数、ISO 和光圈数，计算 `log2(t) + log2(ISO) − 2 log2(N)`，以首帧为基准核对整组相对级差。此方法假设光照近似稳定、相机响应一致、场景相同，且没有改变滤镜和闪光行为。整段长度无法分为整数个组时把该段全数留下。显式补偿和推算证据分段处理。
 - JSON 每张输入在 `groups[].paths` 恰出现一次。只有 `complete` 才适合交给批处理。审查 `review` 时对照 `reasons`、`missing_ev`、`repeated_ev` 和 `frames[路径].exif`。分组是对**已提供**文件的元数据检查。目录遗漏、拍摄者移动机位、画面运动或景深变化需要结合原片判断。损坏像素不在元数据读取的检查范围内。多页 TIFF 留待人工拆页。
+
+## 一组不能直接交接的照片
+
+`examples/conflict` 中 3 张 JPEG 的偏移标签分别是 −2、0、+2，实际都记录为 1/400 秒、f/4、ISO 100。运行 `python bracket_manifest.py examples/conflict`，末张相对首张的补偿差为 +4 EV，设置差为 0 EV。程序保留整组 3 张让摄影师复核。[异议清单](evidence/conflict.json)
 
 ## 参照、来源与差距
 

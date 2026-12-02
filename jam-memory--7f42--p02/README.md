@@ -55,3 +55,14 @@ python3 study.py --config short-window.json --out short-window
 3. 开边界实验研究车辆进出如何改变可达相态。本实验锁定车辆数和周期边界以隔离初值，外推到匝道、开放车流须另行建模。[2002 年开边界研究](https://doi.org/10.1103/PhysRevE.66.046113)
 
 负责人为本批 P02。数据由本项目模拟生成，图件由 Matplotlib 从相同设置生成，未复制文献图、道路数据或论文代码。随机数序列采用公开领域 SplitMix64 的混合常数与算法。Python、NumPy（BSD-3-Clause）及 Matplotlib（PSF-compatible）作为外部运行依赖。原始实现和本项目生成的图表、数据使用 [MIT 许可](LICENSE)。[SplitMix64 来源及许可](https://prng.di.unimi.it/splitmix64.c) · [阶段记录](evidence/stages.md)
+
+## 独立随机场与误报对照
+
+两段都从均匀初值出发时，没有初值差可检测；都从静止簇出发时也是如此。在主实验之外，另取 48 个不相交的种子，把相同初值各跑一次，用两条独立轨迹的流量差校准检测器。每个条件同时给出原共享随机场、两个初值独立随机场、均匀对均匀和静止簇对静止簇四个比较。原始文件保存四个整数位移，汇总表提供绝对差超过 0.05 的次数及二项 Wilson 95% 区间。同一行使用的四种对比相关；每个条件的 48 对种子互不重叠。
+
+```sh
+python3 sensitivity.py --study reproduction --out noise-reproduction
+cmp noise-reproduction/noise-trials.csv.gz controls/noise-trials.csv.gz
+```
+
+例如，128 格、密度 5/32、慢启动的末 64 步，独立随机场的均匀对静止簇有 21/48 次越线；静止簇对静止簇却有 31/48 次越线，均匀对均匀为 0/48 次。随机刹车可以让两支相同静止车队出现截然不同的末段流量。因此单次越线的含义取决于零对照的初值。这里是补充描述性实验，主假设、阈值和判决沿用原计划。[完整误报对照](controls/noise-summary.csv) · [四轨迹整数位移](controls/noise-trials.csv.gz)

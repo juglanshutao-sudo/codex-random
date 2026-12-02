@@ -8,7 +8,7 @@ R = TiffImagePlugin.IFDRational
 BASE = datetime(2025, 11, 18, 8, 59, 58)
 
 
-def capture(path, serial, offset, bias, *, subsec=None, number=None, shutter=None, fmt="JPEG"):
+def capture(path, serial, offset, bias, *, subsec=None, number=None, shutter=None, iso=100, aperture=4, fmt="JPEG"):
     path.parent.mkdir(parents=True, exist_ok=True)
     image = Image.new("RGB", (96, 64))
     pen = ImageDraw.Draw(image)
@@ -27,7 +27,7 @@ def capture(path, serial, offset, bias, *, subsec=None, number=None, shutter=Non
     if number is not None:
         inner[37393] = number
     if shutter is not None:
-        inner.update({33434: R(1, shutter), 33437: R(4, 1), 34855: 100})
+        inner.update({33434: R(1, shutter), 33437: R(aperture, 1), 34855: iso})
     exif[34665] = inner
     image.save(path, format=fmt, exif=exif.tobytes())
 
@@ -50,4 +50,10 @@ def demo(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    demo(parser.parse_args().directory)
+    parser.add_argument("--conflict", action="store_true", help="make a tagged but fixed-exposure three-frame example")
+    args = parser.parse_args()
+    if args.conflict:
+        for i, bias in enumerate((-2, 0, 2)):
+            capture(args.directory / f"fixed-{i}.jpg", "D-204", i, bias, shutter=400)
+    else:
+        demo(args.directory)

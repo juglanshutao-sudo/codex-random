@@ -104,17 +104,16 @@ def read_frame(path, base, assumed):
         return frame
     if raw.get("image_number", "").isascii() and raw.get("image_number", "").isdigit():
         frame.number = int(raw["image_number"])
+    values = [finite(tags.get(TAGS[k])) for k in ("seconds", "iso", "f_number")]
+    if all(x is not None and x > 0 for x in values):
+        t, iso, aperture = values
+        frame.signal = math.log2(t) + math.log2(iso) - 2 * math.log2(aperture)
     if "bias_ev" in raw:
         frame.bias = finite(tags[TAGS["bias_ev"]])
         if frame.bias is None:
             frame.reason = "invalid_bias"
-    else:
-        values = [finite(tags.get(TAGS[k])) for k in ("seconds", "iso", "f_number")]
-        if all(x is not None and x > 0 for x in values):
-            t, iso, aperture = values
-            frame.signal = math.log2(t) + math.log2(iso) - 2 * math.log2(aperture)
-        else:
-            frame.reason = "missing_exposure_evidence"
+    elif frame.signal is None:
+        frame.reason = "missing_exposure_evidence"
     return frame
 
 
@@ -132,6 +131,22 @@ class Audit:
             "status": status, "reasons": reasons, "paths": [f.path for f in frames], **detail,
         })
 
+    def cross_check(self, frames):
+        measured = [f for f in frames if f.signal is not None]
+        if len(measured) < 2:
+            return None
+        anchor = measured[0]
+        comparisons = []
+        for frame in measured[1:]:
+            tagged = frame.bias - anchor.bias
+            observed = frame.signal - anchor.signal
+            comparisons.append({
+                "path": frame.path, "tag_delta_ev": round(tagged, 8),
+                "settings_delta_ev": round(observed, 8),
+                "agrees": abs(observed - tagged) <= self.tolerance + 1e-12,
+            })
+        return {"relative_to": anchor.path, "comparisons": comparisons}
+
     def explicit(self, frames):
         batch = []
         indexes = []
@@ -142,9 +157,13 @@ class Audit:
             missing = [v for i, v in enumerate(self.pattern) if i not in indexes]
             repeated = [v for i, v in enumerate(self.pattern) if indexes.count(i) > 1]
             reasons = (["missing_offsets"] if missing else []) + (["duplicate_offsets"] if repeated else [])
+            comparison = self.cross_check(batch)
+            if comparison and not all(c["agrees"] for c in comparison["comparisons"]):
+                reasons.append("settings_disagree_with_bias")
             self.record(batch, "review" if reasons else "complete", reasons,
                         method="ExposureBiasValue", offsets_ev=[f.bias for f in batch],
-                        missing_ev=missing, repeated_ev=repeated)
+                        missing_ev=missing, repeated_ev=repeated,
+                        **({"settings_check": comparison} if comparison else {}))
             batch.clear()
             indexes.clear()
 
@@ -170,7 +189,7 @@ class Audit:
         for i in range(0, len(frames), n):
             group = frames[i:i+n]
             deltas = [f.signal - group[0].signal for f in group]
-            matches = all(abs(d - (ev - self.pattern[0])) <= self.tolerance
+            matches = all(abs(d - (ev - self.pattern[0])) <= self.tolerance + 1e-12
                           for d, ev in zip(deltas, self.pattern))
             self.record(group, "complete" if matches else "review", [] if matches else ["metered_pattern_mismatch"],
                         method="settings", relative_to_first_ev=[round(d, 8) for d in deltas])

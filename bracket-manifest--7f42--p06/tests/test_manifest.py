@@ -86,6 +86,28 @@ class ManifestTests(unittest.TestCase):
         b = timestamp({"captured":"2024:12:31 23:15:01", "utc_offset":"+00:00", "subsecond":"040"})
         self.assertEqual(a, b)
 
+    def test_tagged_bias_contradicts_actual_settings(self):
+        self.shoot(shutter=400)
+        group = self.report(code=1)["groups"][0]
+        self.assertEqual(group["reasons"], ["settings_disagree_with_bias"])
+        self.assertEqual(group["settings_check"]["relative_to"], "0.jpg")
+        last = group["settings_check"]["comparisons"][-1]
+        self.assertEqual((last["path"], last["tag_delta_ev"], last["settings_delta_ev"]), ("2.jpg", 4, 0))
+
+    def test_cross_check_uses_iso_and_squared_aperture(self):
+        # Same shutter; aperture change gives two stops, ISO change gives another two.
+        for i, (bias, aperture, iso) in enumerate([(-2, 8, 100), (0, 4, 100), (2, 4, 400)]):
+            capture(self.root/f"{i}.jpg", "A", i, bias, shutter=400, aperture=aperture, iso=iso)
+        g = self.report()["groups"][0]
+        self.assertEqual([t["settings_delta_ev"] for t in g["settings_check"]["comparisons"]], [2, 4])
+
+    def test_partial_settings_can_flag_contradictory_pair(self):
+        self.shoot(shutter=400)
+        capture(self.root/"0.jpg", "body01", 0, -2)
+        g = self.report(code=1)["groups"][0]
+        self.assertEqual(g["settings_check"]["relative_to"], "1.jpg")
+        self.assertEqual([c["path"] for c in g["settings_check"]["comparisons"]], ["2.jpg"])
+
     def test_sparse_metered(self):
         self.shoot((None, None), times=(0,1), shutter=50)
         self.assertEqual(self.report(code=1)["groups"][0]["reasons"], ["metered_run_length"])
