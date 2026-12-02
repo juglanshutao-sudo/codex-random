@@ -1,0 +1,17 @@
+{
+  "task_id": "3eeb-P15-audit",
+  "revision": 1,
+  "mode": "audit_existing",
+  "batch": "20261202-3eeb2655",
+  "slot": "P15",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "tree": "0476769a40504f5ace2674cd10d2b8173203b05c",
+  "path": "projects/ledger-ctc--3eeb--p15",
+  "target": "v4_pilot_audit，独立新审查任务",
+  "write_scope": "只读项目，仅向主控回报。",
+  "objective": "核对常规双输出失败恢复和已有普通文件的保护，实际运行 CLI，检查既有证据和未覆盖的真实使用场景，提出可独立复验的实际差距。",
+  "dispatch": "prepared",
+  "development": "基线已存",
+  "review": "待独立检查",
+  "storage": "基线已在 main"
+}

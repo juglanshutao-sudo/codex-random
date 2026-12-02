@@ -1,0 +1,208 @@
+{
+  "task_id": "dot-v4-original-3eeb2655",
+  "revision": 1,
+  "parent": "V4 原批次群发 r1",
+  "batch": "20261202-3eeb2655",
+  "mode": "dot_coordinate",
+  "scope": "本原批 16 个既有项目，P15 单项目先行，已接收。",
+  "main": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "coordination": "8d12ca8c4a93a01278c055532ee6f1e058acc3b1",
+  "spec_blob": "f11e837d9fef9dd9def34dc42ee5a403ffd4e49f",
+  "catalog_entries": 1183,
+  "screening": "读取整份索引和所有本批登记；读取规范分支 orchestration 全部记录并检索批次与目录，存在全仓父任务 dot-v4-full-20261203，未见本批重复派单。GitHub issue/PR 的批次检索亦未发现匹配。",
+  "mapping": "本会话为原批主会话，前次回执、工作树及项目树三方核对。原负责人记录在各槽位。宿主当前活跃团队列表只列主会话；可寻址的旧子任务另按实际投递验明。",
+  "candidates": [
+    "P15 多文件输出保护，先审查普通用户可观察的失败和恢复",
+    "P16 最后交付的证书路径，试点后检查",
+    "其他项目按代码变动、既有证据及实际差距分层"
+  ],
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "projects/record-stop--3eeb--p01",
+      "tree": "ae93f39fe5792a0061114be5e7f722010654e71b",
+      "owner": "/root/p01",
+      "previous_tree": "ae93f39fe5792a0061114be5e7f722010654e71b",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p06",
+        "p07",
+        "p08"
+      ]
+    },
+    {
+      "slot": "P02",
+      "path": "projects/noisy-compass--3eeb--p02",
+      "tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788",
+      "owner": "/root/p02",
+      "previous_tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p01",
+        "p04",
+        "p11",
+        "p14"
+      ]
+    },
+    {
+      "slot": "P03",
+      "path": "projects/clock-sieve--3eeb--p03",
+      "tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4",
+      "owner": "/root/p03",
+      "previous_tree": "5c5d19068b86a0b23dc70e32303c12d5e385caa4",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p02",
+        "p11",
+        "p13"
+      ]
+    },
+    {
+      "slot": "P04",
+      "path": "projects/shelf-shadow--3eeb--p04",
+      "tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65",
+      "owner": "/root/p04",
+      "previous_tree": "8c41f40e1518c47af1e05d5d660984b0f0bb2a65",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p03",
+        "p05",
+        "p12"
+      ]
+    },
+    {
+      "slot": "P05",
+      "path": "projects/scene-eighths--3eeb--p05",
+      "tree": "7f035507ef153005b74e42ba7322e5ccbc0ee2f8",
+      "owner": "/root/p05",
+      "previous_tree": "7f035507ef153005b74e42ba7322e5ccbc0ee2f8",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p06"
+      ]
+    },
+    {
+      "slot": "P06",
+      "path": "projects/plural-witness--3eeb--p06",
+      "tree": "780118099415ca02cac119a3c5f5fb37f5284ec2",
+      "owner": "/root/p06",
+      "previous_tree": "780118099415ca02cac119a3c5f5fb37f5284ec2",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p04"
+      ]
+    },
+    {
+      "slot": "P07",
+      "path": "projects/wheel-tags--3eeb--p07",
+      "tree": "c90ca370798706aefb6636a7ba62de78a8a2d0c4",
+      "owner": "/root/p07",
+      "previous_tree": "c90ca370798706aefb6636a7ba62de78a8a2d0c4",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p08"
+      ]
+    },
+    {
+      "slot": "P08",
+      "path": "projects/loop-ledger--3eeb--p08",
+      "tree": "0205fbb38571c05bf67cd46e5ef8f4973328ae70",
+      "owner": "/root/p08",
+      "previous_tree": "0205fbb38571c05bf67cd46e5ef8f4973328ae70",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p07"
+      ]
+    },
+    {
+      "slot": "P09",
+      "path": "projects/salt-council--3eeb--p09",
+      "tree": "19088c709a0b4460962834468e8a9a58cc4a059d",
+      "owner": "/root/p09",
+      "previous_tree": "19088c709a0b4460962834468e8a9a58cc4a059d",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p10"
+      ]
+    },
+    {
+      "slot": "P10",
+      "path": "projects/mirror-verse--3eeb--p10",
+      "tree": "c8b29a6627c81f7ed31dc59c0a419d2ce4d42f67",
+      "owner": "/root/p10",
+      "previous_tree": "c8b29a6627c81f7ed31dc59c0a419d2ce4d42f67",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p09"
+      ]
+    },
+    {
+      "slot": "P11",
+      "path": "projects/reed-organ--3eeb--p11",
+      "tree": "de4914db1077d7f2ef952e90695bd6dd59afb37e",
+      "owner": "/root/p11",
+      "previous_tree": "de4914db1077d7f2ef952e90695bd6dd59afb37e",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p08"
+      ]
+    },
+    {
+      "slot": "P12",
+      "path": "projects/stitch-graph--3eeb--p12",
+      "tree": "0ad9ae5fbcd0753071691d9097b8ea433ecec016",
+      "owner": "/root/p12",
+      "previous_tree": "0ad9ae5fbcd0753071691d9097b8ea433ecec016",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p13"
+      ]
+    },
+    {
+      "slot": "P13",
+      "path": "projects/delta-choir--3eeb--p13",
+      "tree": "b95438da7f02384771cfc7e5da9e5df218f34c15",
+      "owner": "/root/p13",
+      "previous_tree": "b95438da7f02384771cfc7e5da9e5df218f34c15",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p12"
+      ]
+    },
+    {
+      "slot": "P14",
+      "path": "projects/lantern-ferry--3eeb--p14",
+      "tree": "2a14a68889f67f2c4d8c45d3240ad871cae12697",
+      "owner": "/root/p14",
+      "previous_tree": "2a14a68889f67f2c4d8c45d3240ad871cae12697",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p11"
+      ]
+    },
+    {
+      "slot": "P15",
+      "path": "projects/ledger-ctc--3eeb--p15",
+      "tree": "0476769a40504f5ace2674cd10d2b8173203b05c",
+      "owner": "/root/p15",
+      "previous_tree": "0476769a40504f5ace2674cd10d2b8173203b05c",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p16",
+        "reaudit15"
+      ]
+    },
+    {
+      "slot": "P16",
+      "path": "projects/braid-group--3eeb--p16",
+      "tree": "bdc513f9457f0742e532523d0ff07743bcbd70f2",
+      "owner": "/root/p16",
+      "previous_tree": "bdc513f9457f0742e532523d0ff07743bcbd70f2",
+      "previous_delivery": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+      "previous_reviewers": [
+        "p14",
+        "reaudit16"
+      ]
+    }
+  ]
+}
