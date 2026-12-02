@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "谁参与了共识值",
+  "category": "F",
+  "purpose": "实验室间比对研究者",
+  "main_user_action": "改变参与实验室数量及共有偏差，复现评分遮蔽与误警",
+  "core_mechanism": "在固定外部考核尺度上，配对比较含自身共识与逐室留一均值/稳健中心，并用解析比例和模拟检验",
+  "inputs_outputs": "实验室读数、偏差组与种子→自含与留一分数、误警、漏警和共同漂移反例",
+  "distinct_from_related_projects": [
+    "与一般异常检测、先导分层抽样不同，专测被评值自身进入赋值基准引起的统计依赖"
+  ],
+  "project_path": "consensus-offset--55ca86--p02",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "7cdd3b27106e47d3a2566da060cf5494",
+  "claim_event_id": "55ca865826-intake-P02",
+  "claim_sequence": 1321,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1-ready",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立复现与审查",
+  "run": "python3 consensus.py demo/five_labs.csv --scale 1 --reference 10",
+  "demo": "demo/operating-rates.png",
+  "review": "awaiting independent review",
+  "version": "V1",
+  "evidence": "evidence/v1/study/checks.csv"
+}
