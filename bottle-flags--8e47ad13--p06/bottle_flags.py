@@ -108,10 +108,13 @@ def read_cells(source, options):
         key = tuple(values[i] for i in keys)
         if any(value in ("", "-999") for value in key):
             raise FormatError(f"line {number}: missing closure identifier in {key}")
-        if key in seen:
-            raise FormatError(f"line {number}: duplicate closure {key}, first seen on line {seen[key]}")
-        seen[key] = number
         expo, station, cast, sample = key
+        if not re.fullmatch(r"[+-]?[0-9]+", cast):
+            raise FormatError(f"line {number}: CASTNO must be an integer, got {cast!r}")
+        identity = (expo, station, int(cast), sample)
+        if identity in seen:
+            raise FormatError(f"line {number}: duplicate closure {key}, first seen on line {seen[identity]}")
+        seen[identity] = number
         if options.station and station not in options.station:
             continue
         bottle = values[index["BTLNBR"]] if "BTLNBR" in index else ""
@@ -141,7 +144,8 @@ def main():
     summary = subs.add_parser("summary", help="station and parameter counts")
     summary.add_argument("--json", action="store_true", help="include source identity in a JSON report")
     cells = subs.add_parser("cells", help="CSV with physical line, columns and closure identity")
-    for sub in (summary, cells):
+    cross = subs.add_parser("cross", help="cross-tabulate fill state and flag with a source witness for every combination")
+    for sub in (summary, cells, cross):
         sub.add_argument("input", type=Path, help="local _hy1.csv file")
         sub.add_argument("--station", action="append", help="exact STNNBR, repeatable")
         sub.add_argument("--parameter", action="append", help="exact WHP name, repeatable")
@@ -154,6 +158,7 @@ def main():
         ) as staged:
             writer = csv.DictWriter(staged, FIELDS, lineterminator="\n")
             groups = {}
+            combinations = {}
             count = 0
             if options.action == "cells":
                 writer.writeheader()
@@ -163,6 +168,12 @@ def main():
                     writer.writerow(cell)
                     continue
                 key = tuple(cell[k] for k in ("expo", "station", "parameter", "unit", "family"))
+                if options.action == "cross":
+                    signature = key + (cell["state"], cell["flag"], cell["meaning"])
+                    if signature not in combinations:
+                        combinations[signature] = [0, cell]
+                    combinations[signature][0] += 1
+                    continue
                 if key not in groups:
                     groups[key] = (Counter(), Counter())
                 states, flags = groups[key]
@@ -175,6 +186,13 @@ def main():
             if options.action == "cells":
                 staged.seek(0)
                 shutil.copyfileobj(staged, sys.stdout)
+            elif options.action == "cross":
+                columns = ("expo", "station", "parameter", "unit", "family", "state", "flag", "meaning",
+                           "count", "first_line", "value_column", "flag_column")
+                table = csv.writer(sys.stdout, lineterminator="\n")
+                table.writerow(columns)
+                for signature, (frequency, witness) in sorted(combinations.items()):
+                    table.writerow((*signature, frequency, witness["line"], witness["value_column"], witness["flag_column"]))
             else:
                 report = []
                 for key, (states, flags) in sorted(groups.items()):

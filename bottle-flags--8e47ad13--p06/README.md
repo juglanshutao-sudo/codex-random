@@ -35,3 +35,5 @@ python3 bottle_flags.py summary examples/i09n-start.csv --parameter OXYGEN --jso
 - `parameter_flags.json` 提取自 CCHDO 2026.5.0 参数表，仅含名称、单位和旗标族。公开机器可读原表 SHA-256 为 `e464b1d8fec805c40f20adf4aa3b77e497a915f16890ba8a8b9c73a2ecd263ea`。随附 BSD-3-Clause 通知。[上游包](https://pypi.org/project/cchdo.params/2026.5.0/) [许可证](PARAMETERS-LICENSE.txt)
 
 负责人为 P06。本地 CLI 与测试使用 Python 标准库，研发中采用原档固定列探查、测试驱动开发和完整命令复验。实施和独立评审状态见[阶段记录](STAGES.md)。
+
+用 `python3 bottle_flags.py cross examples/i09n-start.csv --parameter SALNTY` 可看到值状态和质量旗的联合频数；同一旗标同时出现在缺测和非缺测数据时，会分成两行。每行附第一条原始观测的行号及值、旗两列的位置。[样本联合表](examples/salinity-joint.csv)

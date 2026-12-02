@@ -73,6 +73,20 @@ class LedgerTests(unittest.TestCase):
                 self.assertFalse(out.stdout)
                 self.assertNotIn("Traceback", out.stderr)
 
+    def test_integer_cast_and_character_identifiers(self):
+        collision = self.fixture([ROW, ROW.replace(",2,001,", ",02,001,")])
+        out = self.run_file(collision)
+        self.assertEqual(out.returncode, 2)
+        self.assertIn("duplicate closure", out.stderr)
+        good = self.fixture([ROW, ROW.replace(",2,001,", ",02,1,")])
+        self.assertEqual(len(self.cells(self.run_file(good, "--parameter", "OXYGEN"))), 2)
+
+    def test_joint_flag_and_missing_states(self):
+        rows = [ROW, ROW.replace(",001,", ",002,").replace("0.000", "-999")]
+        result = self.cells(self.run_file(self.fixture(rows), "--parameter", "OXYGEN", action="cross"))
+        self.assertEqual({(r["state"], r["flag"], r["count"], r["first_line"]) for r in result},
+                         {("missing", "6", "1", "6"), ("present", "6", "1", "5")})
+
     def test_no_selection(self):
         out = self.cli(SAMPLE, "--station", "999", action="cells")
         self.assertEqual(out.returncode, 3)

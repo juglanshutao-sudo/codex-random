@@ -10,3 +10,4 @@ python3 bottle_flags.py summary examples/i09n-start.csv --parameter SALNTY --par
 cmp examples/salinity.tsv "$work/salinity"
 python3 bottle_flags.py cells examples/i09n-start.csv --station 2 --parameter SALNTY --flag 3 > "$work/recheck"
 cmp examples/recheck.csv "$work/recheck"
+python3 bottle_flags.py cross examples/i09n-start.csv --parameter SALNTY | diff -u examples/salinity-joint.csv -
