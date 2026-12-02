@@ -70,3 +70,38 @@ for scale in (1,1<<128):
 ```
 
 签署 `/root/science_methods`。
+
+## V3 最终方法复核
+
+**通过，M1 已关闭。** 审查版本 `ee37e5d9c66c749c4855d4bcd57ff21a19352a25`。独立归档中重跑上述 V1 审计及 `python3 -B -m unittest -q`，9 项测试通过。`python3 -B stress.py --out /tmp/stress` 逐字节重现两份 V3 原始文件，`python3 -B verify_certificate.py /tmp/stress/stress-certificates.jsonl` 回读 28 份证书、38 个根位置。V1 的 76 份证书与 228 项网格比较也由原审计通过。
+
+另按输入系数，用独立 SymPy 因子、链、根数和网点代入重算全部压力行。整式的共同内容、去除内容后的系数位长及链系数最大位长均与表格一致。共同缩放下的计数保持不变；本原三次多项式的输入位长 6→130 时，链位长由 22 增至 394；同时 72 个 Horner 步与 25 个长除步在五行保持不变。增加次数、缩小根距、缩小目标宽度各有独立对照。根距系列求值数 51、45、105、201，研究如实保留中间下降。结论限于构造的代数输入与明确的计数指标，未把步骤数外推到运行时间。
+
+下面是独立复核代码，从本项目目录以 `python3 -B` 运行。
+
+~~~python
+import csv,json,math
+import sympy as s
+from pathlib import Path
+x=s.Symbol('x')
+records=[json.loads(line) for line in Path('results/stress-certificates.jsonl').read_text().splitlines()]
+table=list(csv.DictReader(open('results/stress.csv')))
+for c,row in zip(records,table,strict=True):
+    p=s.Poly.from_list(c['coeffs_desc'],gens=x,domain=s.QQ)
+    q=p.sqf_part().monic(); factors={m:f.monic() for f,m in p.sqf_list()[1]}
+    assert q.count_roots(0,1)==len(c['roots'])==int(row['exact_found'])
+    for v in c['roots']:
+        l,r=map(s.Rational,(v['left'],v['right'])); f=factors[v['multiplicity']]
+        assert r-l<=s.Rational(row['width'])
+        assert (f.eval(l)==0 if l==r else f.count_roots(l,r)-int(f.eval(l)==0)==1)
+    chains=[q.sturm()]+[f.sturm() for f in factors.values()]
+    bits=max(max(abs(int(a.p)).bit_length(),int(a.q).bit_length()) for chain in chains for pp in chain for a in pp.all_coeffs())
+    assert bits==int(row['chain_bits'])
+    v=c['coeffs_desc']; content=math.gcd(*v)
+    assert (max(abs(z//content).bit_length() for z in v),content.bit_length())==(int(row['primitive_bits']),int(row['content_bits']))
+    cells=int(row['cells']); vals=[p.eval(s.Rational(i,cells)) for i in range(cells+1)]
+    assert sum(y==0 for y in vals)+sum(bool(y*z<0) for y,z in zip(vals,vals[1:]))==int(row['scan_found'])
+print("28 stress inputs / 38 roots; grid detection; primitive content and Sturm heights verified")
+~~~
+
+最终签署 `/root/science_methods`，2026-12-02 UTC。

@@ -41,6 +41,10 @@ def render():
                 lines[-1] += " · " + link("演示", path + "/" + p["demo"])
             if p.get("review"):
                 lines[-1] += " · " + link("评审记录", path + "/" + p["review"])
+            if p.get("run"):
+                lines.extend(["", f"在项目目录运行 `{p['run']}`。"])
+            if p.get("reviews") and len(p["reviews"]) > 1:
+                lines.extend(["", " · ".join(link(Path(report).stem, report) for report in p["reviews"])])
             lines.append("")
     return "\n".join(lines) + "\n"
 
