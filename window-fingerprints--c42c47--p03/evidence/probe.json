@@ -1,0 +1,125 @@
+{
+  "oracle_comparisons": 16400,
+  "six_token_binary_documents": 64,
+  "aligned_intervals": [
+    {
+      "k": 1,
+      "w": 1,
+      "by_length": {
+        "1": 73728,
+        "2": 25600,
+        "3": 8192,
+        "4": 2304,
+        "5": 512,
+        "6": 64
+      }
+    },
+    {
+      "k": 1,
+      "w": 3,
+      "by_length": {
+        "3": 8192,
+        "4": 2304,
+        "5": 512,
+        "6": 64
+      }
+    },
+    {
+      "k": 2,
+      "w": 2,
+      "by_length": {
+        "3": 8192,
+        "4": 2304,
+        "5": 512,
+        "6": 64
+      }
+    },
+    {
+      "k": 2,
+      "w": 3,
+      "by_length": {
+        "4": 2304,
+        "5": 512,
+        "6": 64
+      }
+    },
+    {
+      "k": 3,
+      "w": 2,
+      "by_length": {
+        "4": 2304,
+        "5": 512,
+        "6": 64
+      }
+    }
+  ],
+  "short_witness": {
+    "k": 2,
+    "w": 3,
+    "left": [
+      "ash",
+      "ash",
+      "ash",
+      "ink",
+      "ash",
+      "ash"
+    ],
+    "right": [
+      "ash",
+      "ink",
+      "ash",
+      "ink",
+      "ash",
+      "ink"
+    ],
+    "start_left": 2,
+    "start_right": 2,
+    "length": 3,
+    "left_selected": [
+      1,
+      4
+    ],
+    "right_selected": [
+      2,
+      4
+    ],
+    "left_windows": [
+      1,
+      1,
+      4
+    ],
+    "right_windows": [
+      2,
+      2,
+      4
+    ]
+  },
+  "one_bit_collision": {
+    "candidates": 10,
+    "verified": 0,
+    "false_collisions": 10,
+    "examples": [],
+    "collision_examples": [
+      [
+        1,
+        0,
+        [
+          "ink"
+        ],
+        [
+          "oil"
+        ]
+      ],
+      [
+        2,
+        0,
+        [
+          "rain"
+        ],
+        [
+          "oil"
+        ]
+      ]
+    ]
+  }
+}
