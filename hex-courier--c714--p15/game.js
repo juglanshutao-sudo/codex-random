@@ -145,13 +145,17 @@ $("wait").onclick=()=>go("WAIT");
 $("undo").onclick=()=>{moves.pop();state=Rules.replay(level,moves);checkCrossing();message="Last turn erased.";save();render();};
 $("restart").onclick=()=>{moves=[];state=Rules.initial(level);checkCrossing();message="Route reset. Your best score is kept.";save();render();};
 $("hint").onclick=()=>{const hint=Rules.solve(level,state);if(!hint)message="No route remains from here. Undo to a safe turn.";else {const a=hint.witness[0],s=Rules.step(level,state,a);message=a==="WAIT"?"Hint: wait here for the next tide.":"Hint: travel "+a+" to "+address(s.x,s.y)+"."; }render();};
-function modal(html){$("dialogbody").innerHTML=html;$("dialog").showModal();}
+function modal(title, html) {
+  $("dialog-title").textContent = title;
+  $("dialogbody").innerHTML = html;
+  $("dialog").showModal();
+}
 function showIndex() {
-  modal('<h2>Chart index</h2>'+Levels.map((l,i)=>`<button class="pick" data-level="${i}">${i+1}. ${l.name}<small>${l.difficulty} · ${l.mail.length} dispatch${l.mail.length===1?"":"es"} · ${saved.scores[l.id]===undefined?"Open chart":saved.scores[l.id]===standard(l).minimum?"Shortest certified":"Best "+saved.scores[l.id]+" turns"}</small></button>`).join(""));
+  modal("Chart index", Levels.map((l,i)=>`<button class="pick" data-level="${i}">${i+1}. ${l.name}<small>${l.difficulty} · ${l.mail.length} dispatch${l.mail.length===1?"":"es"} · ${saved.scores[l.id]===undefined?"Open chart":saved.scores[l.id]===standard(l).minimum?"Shortest certified":"Best "+saved.scores[l.id]+" turns"}</small></button>`).join(""));
   document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{$("dialog").close();select(Levels[Number(b.dataset.level)]);});
 }
 $("charts").onclick=showIndex; $("close").onclick=()=>$("dialog").close();
-$("rules").onclick=()=>modal('<h2>How to play</h2><p>Move the red courier one hex per turn. Visit an envelope to collect its letter, then the flag with the same letter to deliver it. You can carry all letters together.</p><p>The tide advances before you land. Numbered shoals flood on the phases shown in the forecast. Ringed hexes are safe on arrival. Wait advances one turn and requires a dry landing on your current hex.</p><p>Every move and wait costs one turn. Match the shortest route to earn a certified delivery. Undo works after delivery too. Tab between legal hexes and press Enter to move.</p>');
+$("rules").onclick=()=>modal("How to play", '<p>Move the red courier one hex per turn. Visit an envelope to collect its letter, then the flag with the same letter to deliver it. You can carry all letters together.</p><p>The tide advances before you land. Numbered shoals flood on the phases shown in the forecast. Ringed hexes are safe on arrival. Wait advances one turn and requires a dry landing on your current hex.</p><p>Every move and wait costs one turn. Match the shortest route to earn a certified delivery. Undo works after delivery too. Tab between legal hexes and press Enter to move.</p>');
 function packet() { return {format:"hex-courier/1",chart:level.id,actions:moves.slice(),certificate:cert}; }
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(packet(),null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download=level.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
 $("import").onclick=()=>$("file").click();
@@ -168,7 +172,7 @@ $("file").onchange=async()=>{
     const newState=Rules.replay(l,p.actions), proof=Rules.solve(l);
     if(!p.certificate || p.certificate.minimum!==proof.minimum || !Array.isArray(p.certificate.witness) || p.certificate.witness.length!==proof.minimum || !Rules.done(l,Rules.replay(l,p.certificate.witness)) || JSON.stringify(p.certificate.exhaustedLayers)!==JSON.stringify(proof.exhaustedLayers))throw Error("Certificate does not verify.");
     playback=null; level=l; state=newState; moves=p.actions; cert=proof; checkCrossing(); message="Route verified and opened.";save();render();
-  }catch(e){modal("<h2>Could not open route</h2><p id='reason'></p>");$("reason").textContent=e.message;}
+  }catch(e){modal("Could not open route", "<p id='reason'></p>");$("reason").textContent=e.message;}
   $("file").value="";
 };
 function review(actions, name) {
@@ -180,7 +184,7 @@ function review(actions, name) {
 }
 $("replay").onclick=()=>{
   if (!Rules.done(level,state)) { review(moves, "Your route"); return; }
-  modal('<h2>Review crossing</h2><button class="pick" id="mine">Your route · '+moves.length+' turns</button><button class="pick" id="fastest">Certified witness · '+cert.minimum+' turns</button>');
+  modal("Review crossing", '<button class="pick" id="mine">Your route · '+moves.length+' turns</button><button class="pick" id="fastest">Certified witness · '+cert.minimum+' turns</button>');
   $("mine").onclick=()=>{$("dialog").close();review(moves,"Your route");};
   $("fastest").onclick=()=>{$("dialog").close();review(cert.witness,"Certified witness");};
 };
