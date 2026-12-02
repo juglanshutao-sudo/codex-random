@@ -1,6 +1,6 @@
 # 批次 20261201-60acf055
 
-本批从 main 的 36bfbe02 启动，读取根目录说明书 v3 第 0–15 节、设计分支及附录 A、C。当前执行主机 Linux x86_64，使用 Python、GCC、Go、Node、FFmpeg、Chromium，未使用外部付费服务或实物。初始 checkout 与索引干净，根目录没有 AGENTS.md。唯一局部说明位于其他团队的独立项目目录。
+本批从 main 的 36bfbe02 启动，读取根目录说明书 v3 第 0–15 节、设计分支及附录 A、C。当前执行主机 Linux x86_64，环境备有 Python、GCC、Go、Node、FFmpeg 和 Chromium，未使用外部付费服务或实物。初始 checkout 与索引干净，根目录没有 AGENTS.md。唯一局部说明位于其他团队的独立项目目录。
 
 [立项与备选记录](proposals.json) 保存输入输出、困难、验证方法和参照。共同登记分支为 lab/coordination，工作分支为 lab/20261201-60acf055。五个筹备任务分别调研科学、需求、创作、系统与历史目录。宿主并发上限为主智能体加六个子任务，各项目负责人按波次独立工作。主智能体串行处理批次 Git 写入。
 
@@ -49,6 +49,6 @@
 
 ## 版本与复现
 
-整批在源码提交 `7d2082b8e1438879a0606d3015fc68b3173f7f9c` 的干净导出中运行，16 套项目检查全部通过。[完整运行记录](verification.txt)。登记分支完成状态回执为 `3dccd3b2f5123ba9b6b746d1fa135e93611e3326`。最后一组作品在 [c133c412](https://github.com/juglanshutao-sudo/codex-random/commit/c133c412e58fef12db1a96e83cc0caa03e9791a8) 合入 main，并重新生成[公共索引](../../catalog/README.md)。33 份快照回执覆盖 16 个 V1、16 个 V3，以及报警实验的 V4。
+整批在源码提交 `7d2082b8e1438879a0606d3015fc68b3173f7f9c` 的干净导出中运行，16 套项目检查全部通过。[完整运行记录](verification.txt)。登记分支完成状态回执为 `3dccd3b2f5123ba9b6b746d1fa135e93611e3326`。最后一组作品在 [c133c412](https://github.com/juglanshutao-sudo/codex-random/commit/c133c412e58fef12db1a96e83cc0caa03e9791a8) 合入 main，并重新生成[公共索引](https://github.com/juglanshutao-sudo/codex-random/blob/c133c412e58fef12db1a96e83cc0caa03e9791a8/_lab/catalog/README.md)。33 份快照回执覆盖 16 个 V1、16 个 V3，以及报警实验的 V4。
 
 所有项目均能从上表进入独立目录。单项复现用项目 README；历史问题的原始触发条件、修正前后对照及评审者的独立命令见评审记录。
