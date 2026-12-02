@@ -67,17 +67,50 @@ def sorted_midpoints(rows):
     return sorted((Fraction(l) + Fraction(r)) / 2 for l, r in rows)
 
 
+def _csv_records(stream):
+    reader = csv.reader(stream, strict=True)
+    try:
+        for fields in reader:
+            yield reader.line_num, fields
+    except csv.Error as error:
+        raise ValueError(f"invalid CSV syntax on line {reader.line_num}: {error}") from error
+
+
+def _csv_endpoint(fields, index, name, line):
+    if index >= len(fields) or not fields[index].strip():
+        raise ValueError(f"CSV line {line}: missing {name} value")
+    try:
+        return float(fields[index])
+    except ValueError as error:
+        raise ValueError(f"CSV line {line}: {name} must be a number") from error
+
+
 def read_rows(path):
     with open(path, newline="", encoding="utf-8") as stream:
-        reader = csv.DictReader(stream)
-        if not reader.fieldnames or not {"L", "R"} <= set(reader.fieldnames):
-            raise ValueError("CSV requires L and R columns")
+        records = _csv_records(stream)
+        _, header = next(records, (0, []))
+        for name in ("L", "R"):
+            count = header.count(name)
+            if count == 0:
+                raise ValueError(f"CSV header on line 1: missing {name} column")
+            if count > 1:
+                raise ValueError(f"CSV header on line 1: duplicate {name} column; keep exactly one")
+        for column, name in enumerate(header, 1):
+            if not name.strip():
+                raise ValueError(f"CSV header on line 1: give column {column} a name or remove it")
+        left, right = header.index("L"), header.index("R")
         rows = []
-        for line, row in enumerate(reader, 2):
-            try:
-                rows.append((float(row["L"]), float(row["R"])))
-            except (TypeError, ValueError) as error:
-                raise ValueError(f"invalid interval on CSV line {line}") from error
+        for line, fields in records:
+            if not fields:
+                continue
+            if len(fields) > len(header):
+                raise ValueError(f"CSV line {line}: {len(fields)} fields for {len(header)} columns; "
+                                 "name the extra columns in the header or remove the extra fields")
+            l = _csv_endpoint(fields, left, "L", line)
+            r = _csv_endpoint(fields, right, "R", line)
+            if not (math.isfinite(l) and math.isfinite(r) and 0 <= l < r):
+                raise ValueError(f"CSV line {line}: endpoints must be finite with 0 <= L < R")
+            rows.append((l, r))
         return rows
 
 
