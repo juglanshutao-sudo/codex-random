@@ -3,7 +3,7 @@ import random
 import json
 import unittest
 from pathlib import Path
-from chalkback import VM, Debugger, Fault, compile_source, replay, unique_fields
+from chalkback import VM, Debugger, Fault, compile_source, replay, unique_fields, compare_writes
 
 
 class Semantics(unittest.TestCase):
@@ -124,6 +124,63 @@ class Semantics(unittest.TestCase):
         dbg.command(["reverse-watch", "x"])
         self.assertEqual(dbg.vm.steps, 1)
         self.assertEqual(dbg.vm.stack, [3])
+
+    def test_compare_by_ordinal(self):
+        def finish(code):
+            vm = VM(code, 0)
+            while not vm.halted:
+                vm.step()
+            return vm.trace()
+        left = finish("push 2\nstore x\npush 2\nstore x\nhalt")
+        right = finish("# empty first line\npush 2\nstore x\nhalt")
+        for a, b, side in [(left, right, "left"), (right, left, "right")]:
+            diff = compare_writes(a, b, "x")["first_difference"]
+            self.assertEqual(diff["ordinal"], 2)
+            self.assertEqual(diff[side], {"step": 4, "before_step": 3, "previous": 2,
+                                           "value": 2, "source_line": 4})
+            self.assertIsNone(diff["right" if side == "left" else "left"])
+            self.assertIsNone(compare_writes(a, b, "x", True)["first_difference"])
+        self.assertEqual(compare_writes(left, right, "missing")["left_count"], 0)
+
+    def test_comparison_verifies_tail_after_mismatch(self):
+        left = json.loads(Path("evidence/lesson.json").read_text())
+        right = json.loads(Path("evidence/corrected.json").read_text())
+        diff = compare_writes(left, right, "total")["first_difference"]
+        self.assertEqual((diff["ordinal"], diff["left"]["value"], diff["right"]["value"]), (2, 5, 4))
+        right["state"]["output"] = [0]
+        for a, b in [(left, right), (right, left)]:
+            with self.assertRaisesRegex(Fault, "replay mismatch"):
+                compare_writes(a, b, "total")
+
+    def test_context_ends_on_matching_witness(self):
+        left, right = (json.loads(Path(f"evidence/{name}.json").read_text())
+                       for name in ["lesson", "corrected"])
+        result = compare_writes(left, right, "total", context=3)["context"]
+        for side, step, value in [("left", 12, 5), ("right", 10, 4)]:
+            sample = result[side]
+            self.assertEqual(sample["anchor"], "write")
+            self.assertEqual(sample["through_step"], step)
+            self.assertEqual([frame["step"] for frame in sample["frames"]], list(range(step-2, step+1)))
+            last = sample["frames"][-1]
+            self.assertEqual((last["op"], last["stack_top_before"], last["watched_before"],
+                              last["watched_after"]), ("store", [value], 0, value))
+        self.assertNotIn("context", compare_writes(left, left, "n", context=3))
+
+    def test_context_missing_and_empty(self):
+        left = json.loads(Path("evidence/lesson.json").read_text())
+        empty = VM("halt").trace()
+        context = compare_writes(empty, left, "total", context=32)["context"]
+        self.assertEqual(context["left"], {"anchor":"end-of-prefix", "through_step":0,"frames":[]})
+        self.assertEqual(context["right"]["frames"][-1]["watched_after"], 0)
+        vm = VM("push 9\nprint\nhalt")
+        while not vm.halted:
+            vm.step()
+        context = compare_writes(left, vm.trace(), "total", context=1)["context"]["right"]
+        self.assertEqual(context["anchor"], "end-of-prefix")
+        self.assertEqual([f["op"] for f in context["frames"]], ["halt"])
+        for n in [-1, 33]:
+            with self.assertRaises(Fault):
+                compare_writes(left, empty, "total", context=n)
 
     def test_store_watch(self):
         vm = VM("push 1\ndup\nstore x\nstore x\nhalt")

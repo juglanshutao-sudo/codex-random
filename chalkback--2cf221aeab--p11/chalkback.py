@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import zip_longest
 import os
 from collections import deque
 from dataclasses import dataclass
@@ -196,7 +197,7 @@ def unique_fields(pairs):
     return fields
 
 
-def replay(record):
+def certificate_program(record):
     if not isinstance(record, dict) or record.get("format") != "chalkback/1":
         raise Fault("unknown trace format")
     source = record.get("source")
@@ -206,12 +207,86 @@ def replay(record):
     steps = state.get("steps")
     if type(steps) is not int or not 0 <= steps <= MAX_STEPS:
         raise Fault("invalid step count")
+    return source, steps
+
+
+def verify_final(vm, record):
+    if compact(vm.trace()) != compact(record):
+        raise Fault("replay mismatch in digest, schema, or state")
+
+
+
+def replay(record):
+    source, steps = certificate_program(record)
     vm = VM(source, history=0)
     for _ in range(steps):
         vm.step()
-    if compact(vm.trace()) != compact(record):
-        raise Fault("replay mismatch in digest, schema, or state")
+    verify_final(vm, record)
     return vm
+
+
+def read_certificate(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+
+
+def verified_writes(record, name, changes_only):
+    """Yield only committed writes, then validate the entire supplied certificate."""
+    source, steps = certificate_program(record)
+    vm = VM(source, history=0)
+    for _ in range(steps):
+        line, op, arg = vm.code[vm.pc]
+        before = vm.env.get(name)
+        changed = vm.step()
+        if op == "store" and arg == name and (not changes_only or changed == name):
+            yield {"step": vm.steps, "before_step": vm.steps - 1,
+                   "source_line": line, "previous": before, "value": vm.env[name]}
+    verify_final(vm, record)
+
+
+def instruction_window(record, name, write, size):
+    """Reconstruct only the end of the certified prefix leading to this witness."""
+    target = write["step"] if write is not None else record["state"]["steps"]
+    vm = VM(record["source"], history=0)
+    recent = deque(maxlen=size)
+    for _ in range(target):
+        capture = vm.steps >= target - size
+        if capture:
+            line, op, arg = vm.code[vm.pc]
+            frame = {"step": vm.steps + 1, "source_line": line, "op": op, "arg": arg,
+                     "stack_depth_before": len(vm.stack), "stack_top_before": vm.stack[-3:],
+                     "watched_before": vm.env.get(name)}
+        vm.step()
+        if capture:
+            frame["watched_after"] = vm.env.get(name)
+            recent.append(frame)
+    return {"anchor": "write" if write is not None else "end-of-prefix",
+            "through_step": target, "frames": list(recent)}
+
+
+def compare_writes(left, right, name, changes_only=False, context=0):
+    if not NAME.fullmatch(name):
+        raise Fault("invalid variable name")
+    if type(context) is not int or not 0 <= context <= 32:
+        raise Fault("context size outside 0..32")
+    reports = [verified_writes(record, name, changes_only) for record in (left, right)]
+    totals = [0, 0]
+    first = None
+    for ordinal, pair in enumerate(zip_longest(*reports), 1):
+        a, b = pair
+        totals[0] += a is not None
+        totals[1] += b is not None
+        if first is None and (a is None or b is None or a["value"] != b["value"]):
+            first = {"ordinal": ordinal, "left": a, "right": b}
+    # Exhaust both streams even after the first discrepancy so both tails verify.
+    result = {"variable": name, "mode": "changes" if changes_only else "all-stores",
+              "left_count": totals[0], "right_count": totals[1], "first_difference": first,
+              "left_digest": left["execution_digest"], "right_digest": right["execution_digest"]}
+    if context and first is not None:
+        result["context"] = {
+            side: instruction_window(record, name, first[side], context)
+            for side, record in (("left", left), ("right", right))
+        }
+    return result
 
 
 class Debugger:
@@ -314,11 +389,36 @@ def main():
     run.add_argument("--export", type=Path)
     check = subs.add_parser("replay", help="re-execute and verify a self-contained trace")
     check.add_argument("trace", type=Path)
+    compare = subs.add_parser("compare", help="compare a variable's writes in two verified certificates")
+    compare.add_argument("left", type=Path)
+    compare.add_argument("right", type=Path)
+    compare.add_argument("name")
+    compare.add_argument("--context", type=int, default=0, metavar="N",
+                         help="include the last N instructions at each witness (0..32)")
+    compare.add_argument("--changes-only", action="store_true", help="ignore stores of the existing value")
+    inspect = subs.add_parser("inspect", help="verify a certificate, then inspect an exact prefix state")
+    inspect.add_argument("trace", type=Path)
+    inspect.add_argument("step", type=int)
     args = parser.parse_args()
     try:
         if args.action == "replay":
-            vm = replay(json.loads(args.trace.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
+            vm = replay(read_certificate(args.trace))
             print(compact({"verified_steps": vm.steps, "execution_digest": vm.digest.hex()}))
+            return 0
+        if args.action == "compare":
+            result = compare_writes(read_certificate(args.left), read_certificate(args.right),
+                                    args.name, args.changes_only, args.context)
+            print(compact(result))
+            return 0
+        if args.action == "inspect":
+            final = replay(read_certificate(args.trace))
+            if not 0 <= args.step <= final.steps:
+                raise Fault(f"inspect outside certified prefix 0..{final.steps}")
+            prefix = VM(final.source, history=0)
+            for _ in range(args.step):
+                prefix.step()
+            print(compact({"state": prefix.state(), "next_line": prefix.code[prefix.pc][0],
+                           "prefix_digest": prefix.digest.hex()}))
             return 0
         if args.export and args.export.resolve() in {
                 p.resolve() for p in (args.program, args.script) if p is not None}:
