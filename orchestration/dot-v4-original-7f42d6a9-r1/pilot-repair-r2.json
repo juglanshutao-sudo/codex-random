@@ -1,0 +1,16 @@
+{
+  "batch": "20261201-7f42d6a9",
+  "round": "V4 原批次群发 r1",
+  "revision": 2,
+  "task_id": "7f42-r1-pilot-repair",
+  "supersedes": "pilot-repair.json/r1",
+  "mode": "deepen_existing",
+  "projects": [
+    "P07"
+  ],
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "target": "/root/p07",
+  "allowed_writes": "原 P07 单目录与测试，保留 r1 已完成工作。",
+  "acceptance": "保留 r1 的 Garmin 49 秒反例、严格十进制与旧审查计划约定。额外核对原件 P73 时间文字内部有合法 XML 注释（或处理指令）时字符值和原件一致；四点小数时差 1e-19 秒的回拨和超限均正确识别，严格相等保留不命中。补充真实 end-to-end 复验。",
+  "dispatch": "待投递"
+}
