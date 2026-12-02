@@ -8,7 +8,7 @@ from pathlib import Path
 from ir import parse
 from machine import execute, source_machine
 from verifier import check
-from workbench import compile_program
+from workbench import compare, compile_program
 
 ROOT = Path(__file__).parent
 LOOP = (ROOT / "examples/loop.ir").read_text()
@@ -101,6 +101,54 @@ class WorkbenchTests(unittest.TestCase):
             for k in (1, 2, 4):
                 r = compile_program(p, k)
                 self.assertEqual(execute(p, r["machine"], [], 20)["value"], expected)
+
+    def test_certificate_requires_json_integers(self):
+        p = parse("entry:\n x = const 7\n dead = const 0\n ret x")
+        r = compile_program(p, 1)
+        for field in ("registers", "peak_live", "spill_slots"):
+            for fake in (float(r[field]), bool(r[field])):
+                with self.subTest(field=field, fake=fake), self.assertRaisesRegex(ValueError, "integer"):
+                    check(p, {**r, field: fake}, 1)
+        for witness in (False, True):
+            q = copy.deepcopy(r)
+            item = q["edges"][0] if witness else q["blocks"]["entry"]["instructions"][0]
+            item["line"] = float(item["line"])
+            with self.subTest(witness=witness), self.assertRaises(ValueError):
+                check(p, q, 1)
+        # The original reviewer fixture has a zero-valued slot field.
+        p = parse("entry:\n x = const 7\n ret x")
+        q = compile_program(p, 1)
+        q["spill_slots"] = False
+        with self.assertRaisesRegex(ValueError, "integer"):
+            check(p, q, 1)
+
+    def test_profile_sweep_and_cost_model(self):
+        p = parse(LOOP)
+        table = compare(p, [6, 2, 1, 2], [17], [7], 300)
+        self.assertEqual((table["value"], table["steps"], table["profile_steps"]), (64, 136, 61))
+        self.assertEqual([r["k"] for r in table["rows"]], [1, 1, 2, 2, 6, 6])
+        baseline, profile = table["rows"][2:4]
+        self.assertEqual((baseline["executed_loads"], baseline["executed_stores"]), (96, 38))
+        self.assertEqual((profile["executed_loads"], profile["executed_stores"]), (61, 29))
+        self.assertEqual((profile["static_loads"], profile["static_stores"]), (5, 7))
+        for row in table["rows"][-2:]:
+            self.assertEqual((row["spilled"],row["executed_loads"],row["executed_stores"]), ([],0,0))
+        repeated = compare(p, [1,2,3,4], [7], [7], 300)
+        for row in repeated["rows"]:
+            predicted = sum(repeated["profile_accesses_if_spilled"][v] for v in row["spilled"])
+            self.assertEqual(predicted, row["executed_loads"] + row["executed_stores"])
+
+    def test_profile_mismatch_and_bad_inputs(self):
+        p = parse(LOOP)
+        table = compare(p, [2], [17], [0], 300)
+        baseline, profiled = table["rows"]
+        total = lambda row: row["executed_loads"] + row["executed_stores"]
+        self.assertGreater(total(profiled), total(baseline))
+        for budgets, args, training, limit in (([], [1], [1], 100), ([0], [1], [1], 100),
+                                               ([2], [], [1], 100), ([2], [1], [], 100),
+                                               ([2], [7], [0], 10)):
+            with self.subTest(budgets=budgets), self.assertRaises(ValueError):
+                compare(p, budgets, args, training, limit)
 
     def test_cli_bad_input(self):
         result = subprocess.run([sys.executable, "-B", str(ROOT/"workbench.py"), "analyze", "-", "-k", "2"],

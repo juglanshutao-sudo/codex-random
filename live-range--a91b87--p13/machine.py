@@ -32,7 +32,7 @@ def lower(blocks, homes):
     return machine
 
 
-def execute(blocks, program, arguments, limit):
+def execute(blocks, program, arguments, limit, visits=None):
     """Control-flow budget is measured in source-level instructions on both machines."""
     if limit < 1:
         raise ValueError("step limit must be positive")
@@ -40,6 +40,8 @@ def execute(blocks, program, arguments, limit):
     block, index = next(iter(blocks)), 0
     traffic = {"load": 0, "store": 0}
     for step in range(1, limit + 1):
+        if visits is not None:
+            visits[block, index] += 1
         group = program[block][index]
         index += 1
         for op, *args in group:

@@ -92,7 +92,14 @@
         "offset": 43020,
         "sector": 21,
         "path": "/MAPS",
-        "detail": "row 2 extent differs from L (offset 38924)"
+        "detail": "row 2 extent differs from L (offset 38924)",
+        "related": {
+          "source": "L",
+          "offset": 38924,
+          "sector": 19,
+          "path": "/MAPS",
+          "field": "extent"
+        }
       },
       {
         "code": "table.extent",
@@ -100,7 +107,14 @@
         "offset": 43020,
         "sector": 21,
         "path": "/MAPS",
-        "detail": "table LBA 25; directory LBA 24 at byte 47174"
+        "detail": "table LBA 25; directory LBA 24 at byte 47174",
+        "related": {
+          "source": "directory",
+          "offset": 47174,
+          "sector": 23,
+          "path": "/MAPS",
+          "field": "extent LBA"
+        }
       }
     ]
   }

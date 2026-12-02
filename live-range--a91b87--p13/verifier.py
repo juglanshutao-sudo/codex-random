@@ -10,7 +10,11 @@ def require(condition, reason):
 
 
 def check(blocks, report, budget):
-    require(isinstance(report, dict) and report.get("registers") == budget, "wrong budget")
+    require(type(budget) is int and budget > 0, "invalid budget")
+    require(isinstance(report, dict), "certificate must be an object")
+    for name in ("registers", "peak_live", "spill_slots"):
+        require(type(report.get(name)) is int, f"{name} must be an integer")
+    require(report["registers"] == budget, "wrong budget")
     points = {(b, j): inst for b, code in blocks.items() for j, inst in enumerate(code)}
     preds = defaultdict(list)
     succ = {}
@@ -71,7 +75,8 @@ def check(blocks, report, budget):
                 block_def.add(inst.dest)
             label = f"{b}, line {inst.line}"
             row = view["instructions"][j]
-            require(row["line"] == inst.line and row["instruction"] == inst.text, label + ": source")
+            require(type(row["line"]) is int and row["line"] == inst.line and
+                    row["instruction"] == inst.text, label + ": source")
             require(row["before"] == sorted(live) and row["after"] == sorted(after),
                     label + ": instruction liveness")
             peak = max(peak, len(live), len(after))
@@ -90,6 +95,7 @@ def check(blocks, report, budget):
     for edge in report["edges"]:
         # Verify that the source line really witnesses this edge.
         require(edge["reason"] in {"live before", "live after or written"}, "invalid edge reason")
+        require(type(edge["line"]) is int, "witness line must be an integer")
         where = witnesses.get(edge["line"], {}).get(edge["reason"], set())
         require(set(edge["pair"]) <= where, "invalid interference witness")
     return len(points)

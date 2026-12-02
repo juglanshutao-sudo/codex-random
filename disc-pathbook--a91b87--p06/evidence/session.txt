@@ -17,4 +17,6 @@ Tables L=4  M=4
        26 LBA  /NOTES
 4 directories, 2 file records, 2 findings
 table.mirror  M  byte 43020 (sector 21)  /MAPS  row 2 extent differs from L (offset 38924)
+    ↳ L extent at byte 38924 (sector 19)  /MAPS
 table.extent  M  byte 43020 (sector 21)  /MAPS  table LBA 25; directory LBA 24 at byte 47174
+    ↳ directory extent LBA at byte 47174 (sector 23)  /MAPS

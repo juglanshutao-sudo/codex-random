@@ -46,13 +46,18 @@ def checked(api, op, handle, *args):
     return result
 
 
-def create(api, file):
+def wide_entries():
+    folders = tuple(f"F{index:03}" for index in range(190))
+    return folders + ("F010/KITE", "F010/KITE/EAST.TXT", "F140/KITE", "F140/KITE/WEST.TXT")
+
+
+def create(api, file, entries=ENTRIES):
     archive = api["write_new"]()
     try:
         checked(api, "write_set_format_iso9660", archive)
         checked(api, "write_set_options", archive, b"!rockridge,!joliet")
         checked(api, "write_open_filename", archive, bytes(file))
-        for name in ENTRIES:
+        for name in entries:
             entry = api["entry_new"]()
             try:
                 is_file = name.endswith("TXT")
@@ -89,10 +94,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("create", "list"))
     parser.add_argument("image", type=Path)
+    parser.add_argument("--wide", action="store_true", help="create the multi-sector fixture")
     args = parser.parse_args()
     api = bind()
     if args.action == "create":
         if args.image.exists():
             parser.error("choose a new output path")
-        create(api, args.image)
+        create(api, args.image, wide_entries() if args.wide else ENTRIES)
     print(api["version_string"]().decode(), *listing(api, args.image), sep="\n")

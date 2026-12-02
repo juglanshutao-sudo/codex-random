@@ -1,8 +1,9 @@
 """Block fixed point, instruction interference and optimistic graph coloring."""
+from fractions import Fraction
 from itertools import combinations
 
 
-def analyze(blocks, k):
+def analyze(blocks, k, spill_costs=None):
     if type(k) is not int or k < 1:
         raise ValueError("register budget must be positive")
     use, defs = {}, {}
@@ -66,7 +67,13 @@ def analyze(blocks, k):
     while pending:
         degree = {v: len(neighbors[v] & pending) for v in pending}
         easy = [v for v in pending if degree[v] < k]
-        v = min(easy, key=lambda a: (degree[a], a)) if easy else min(pending, key=lambda a: (-degree[a], a))
+        if easy:
+            v = min(easy, key=lambda a: (degree[a], a))
+        elif spill_costs is None:
+            v = min(pending, key=lambda a: (-degree[a], a))
+        else:
+            # Price one freed interference neighbour in sampled stack accesses.
+            v = min(pending, key=lambda a: (Fraction(spill_costs[a], degree[a]), -degree[a], a))
         stack.append({"variable": v, "degree": degree[v], "optimistic": not bool(easy)})
         pending.remove(v)
     homes = {}

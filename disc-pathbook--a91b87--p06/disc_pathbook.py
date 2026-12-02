@@ -37,6 +37,11 @@ class Row:
     xattr: int
     offset: int
     path: str | None
+    level: int | None
+
+
+def witness(source, offset, path, field):
+    return dict(source=source, offset=offset, sector=offset // SECTOR, path=path, field=field)
 
 
 def child_path(parent, name):
@@ -59,11 +64,14 @@ class Audit:
         self.volume_id = None
         self.volume_blocks = None
 
-    def issue(self, code, source, offset, path, detail):
+    def issue(self, code, source, offset, path, detail, related=None):
         self.count += 1
         if len(self.issues) < MAX_DIAGNOSTICS:
-            self.issues.append(dict(code=code, source=source, offset=offset,
-                                    sector=offset // SECTOR, path=path, detail=detail))
+            finding = dict(code=code, source=source, offset=offset,
+                           sector=offset // SECTOR, path=path, detail=detail)
+            if related is not None:
+                finding["related"] = related
+            self.issues.append(finding)
 
     def number(self, offset, width, order):
         return int.from_bytes(self.data[offset:offset + width], order)
@@ -73,7 +81,8 @@ class Audit:
         right = self.number(offset + width, width, "big")
         if left != right:
             self.issue("field.endian", source, offset + width, path,
-                       f"{field}: little-endian {left}, big-endian {right}")
+                       f"{field}: little-endian {left}, big-endian {right}",
+                       witness(source, offset, path, field + " (little-endian)"))
         return left
 
     def in_bounds(self, offset, size, source, field_offset, path):
@@ -131,6 +140,8 @@ class Audit:
             self.issue("directory.record", source, at, path, f"invalid record or identifier length ({length}, {size})")
             return None
         name = self.data[at + 33:at + 33 + size]
+        if name not in (b"\0", b"\1"):
+            path = child_path(path, name)
         extent = self.both(at + 2, 4, source, path, "extent LBA")
         data_len = self.both(at + 10, 4, source, path, "data length")
         sequence = self.both(at + 28, 2, source, path, "volume sequence")
@@ -222,21 +233,44 @@ class Audit:
             name = self.data[pos + 8:pos + 8 + length]
             extent = self.number(pos + 2, 4, order)
             parent = self.number(pos + 6, 2, order)
-            path = None
+            path, level = None, None
             if number == 1:
-                path = "/"
+                path, level = "/", 1
                 if (name, parent) != (b"\0", 1):
                     self.issue("table.root", label, pos, "/", "row 1 must identify the root with parent 1")
             elif not 1 <= parent < number:
                 self.issue("table.parent", label, pos + 6, None, f"row {number} references invalid parent {parent}")
             elif rows[parent - 1].path is not None:
                 path = child_path(rows[parent - 1].path, name)
+                level = rows[parent - 1].level + 1
             if length % 2 and self.data[pos + advance - 1]:
                 self.issue("table.padding", label, pos+advance-1, path, f"nonzero row {number} padding")
-            rows.append(Row(name, parent, extent, self.data[pos+1], pos, path))
+            row = Row(name, parent, extent, self.data[pos+1], pos, path, level)
+            if rows:
+                self.check_order(label, number, rows[-1], row)
+            rows.append(row)
             pos += advance
         if not rows:
             self.issue("table.empty", label, start, "/", "no complete path records")
+
+    def check_order(self, label, number, prev, row):
+        if row.level is None or prev.level is None:
+            return
+        # ECMA-119 §7.9.2 uses a space filler when identifiers differ in length.
+        key_length = max(len(row.name), len(prev.name))
+        prior = (prev.level, prev.parent, prev.name.ljust(key_length, b" "))
+        current = (row.level, row.parent, row.name.ljust(key_length, b" "))
+        if current >= prior:
+            return
+        if row.level != prev.level:
+            criterion, field, offset = "hierarchy level", "parent number", 6
+        elif row.parent != prev.parent:
+            criterion, field, offset = "parent number", "parent number", 6
+        else:
+            criterion, field, offset = "identifier", "identifier", 8
+        self.issue("table.order", label, row.offset + offset, row.path,
+                   f"row {number} sorts before row {number-1} by {criterion}",
+                   witness(label, prev.offset + offset, prev.path, field))
 
     def compare(self):
         first = self.tables.get("L", [])
@@ -248,7 +282,8 @@ class Audit:
                     for field, delta in (("name", 8), ("parent", 6), ("extent", 2), ("xattr", 1)):
                         if getattr(row, field) != getattr(other, field):
                             self.issue("table.mirror", label, row.offset+delta, row.path,
-                                       f"row {index + 1} {field} differs from L (offset {other.offset+delta})")
+                                       f"row {index + 1} {field} differs from L (offset {other.offset+delta})",
+                                       witness("L", other.offset + delta, other.path, field))
                 if row.path is None:
                     continue
                 if row.path in present:
@@ -260,10 +295,14 @@ class Audit:
                 else:
                     if row.extent != node.extent:
                         self.issue("table.extent", label, row.offset+2, row.path,
-                                   f"table LBA {row.extent}; directory LBA {node.extent} at byte {node.offset+2}")
+                                   f"table LBA {row.extent}; directory LBA {node.extent} at byte {node.offset+2}",
+                                   witness("PVD" if row.path == "/" else "directory",
+                                           node.offset + 2, row.path, "extent LBA"))
                     if row.xattr != node.xattr:
                         self.issue("table.xattr", label, row.offset+1, row.path,
-                                   f"table XAR blocks {row.xattr}; directory reports {node.xattr}")
+                                   f"table XAR blocks {row.xattr}; directory reports {node.xattr}",
+                                   witness("PVD" if row.path == "/" else "directory",
+                                           node.offset + 1, row.path, "XAR blocks"))
             if label != "L" and len(rows) != len(first):
                 offset = rows[0].offset if rows else 0
                 self.issue("table.count", label, offset, "/", f"{len(rows)} rows versus {len(first)} in L")
@@ -330,6 +369,10 @@ def main():
         for issue in report["diagnostics"]:
             print(f"{issue['code']}  {issue['source']}  byte {issue['offset']} (sector {issue['sector']})  "
                   f"{issue['path'] or '-'}  {issue['detail']}")
+            if "related" in issue:
+                ref = issue["related"]
+                print(f"    ↳ {ref['source']} {ref['field']} at byte {ref['offset']} "
+                      f"(sector {ref['sector']})  {ref['path'] or '-'}")
         if report["diagnostic_count"] > MAX_DIAGNOSTICS:
             print(f"Showing first {MAX_DIAGNOSTICS} findings")
     return {"consistent": 0, "inconsistent": 1}.get(report["status"], 2)

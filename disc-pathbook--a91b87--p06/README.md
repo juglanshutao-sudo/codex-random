@@ -60,3 +60,21 @@ python3 disc_pathbook.py /tmp/field-new.iso
 V0 核心探针在真实镜像上从 PVD、L、M 和根目录自身记录独立读到根扇区 23。[V0 原始结果](evidence/v0.json)
 
 V1 作者测试覆盖嵌套树、M 表 extent 错位、可选副本、L/M 同时写错父目录、目录双端序冲突、截断和不支持的块大小。演示同时执行成功和分歧两个 CLI 分支并核对退出值。
+
+### 同序错误与多扇区镜像
+
+V2 根据独立审查复现了两表共同交换同父目录、同时修正子目录父号的样本。V1 将它判为一致。当前版本按 ECMA-119 §7.9.2 独立检查每张表的层级、父行号和目录标识符顺序，目录标识符依规范以空格补齐比较。该样本返回退出值 1，L 和 M 各给出一条 `table.order`。每条指向当前字段，并附上一条记录的对应字段。可运行以下命令复验。
+
+```sh
+python3 -B -m unittest discover -s tests -k same_wrong_order
+```
+
+V3 增加了指向对照字段的结构化 `related`。例如 `table.extent` 的主位置是路径表 extent 字段，`related.offset` 指向实际目录记录中的 extent 字段，二者分别带有来源、扇区和路径。双端序冲突同样列出两个字段；普通文件或子目录的数值冲突报告关联到具体条目。在 [JSON 回放](evidence/reports.json) 中可以直接提取这些位置。
+
+另附一张由 libarchive 生成并独立枚举的宽目录镜像。它有 193 个目录和 2 条普通文件记录，根目录占 4 个扇区，两张路径表各有 2314 字节，均有跨扇区行。V3 测试分别改动根目录第 4 扇区的 `/F189` 和两张表尾的同名不同父条目。前者能定位大小端字段，后者能指出父序错误。两组原始目录与映射都能完整读回。[宽目录实测记录](evidence/wide-oracle.json) · [12 项作者复测](evidence/author-tests.txt)
+
+```sh
+python3 demo/archive_oracle.py create /tmp/other-wide-disc.iso --wide
+python3 disc_pathbook.py /tmp/other-wide-disc.iso --json
+python3 -B -m unittest discover -s tests -v
+```
