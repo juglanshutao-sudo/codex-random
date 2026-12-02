@@ -131,6 +131,8 @@ def main(argv=None):
     inspect = sub.add_parser("inspect", help="explain one cell, its edges and any root cause")
     inspect.add_argument("workbook")
     inspect.add_argument("cell")
+    inspect.add_argument("--all-causes", action="store_true",
+                         help="trace one path per distinct stored root error in all upstream branches")
     for command in [run, show, inspect]:
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     args = parser.parse_args(argv)
@@ -147,6 +149,8 @@ def main(argv=None):
                 save(book, args.save)
         elif args.command == "inspect":
             info = book.explain(args.cell)
+            if args.all_causes:
+                info["causes"] = book.causes(args.cell)
             if args.json:
                 dump(info)
             else:
@@ -158,6 +162,15 @@ def main(argv=None):
                 if "cycle" in info:
                     print("  cycle      " + " → ".join(info["cycle"]))
                     print("  members    " + ", ".join(info["members"]))
+                if args.all_causes:
+                    print(f"  upstream root errors: {len(info['causes'])}")
+                    for cause in info["causes"]:
+                        print(f"    {' → '.join(cause['path'])}   {cause['code']}  {cause['message']}")
+                        if "cycle" in cause:
+                            if len(cause["entry_to_cycle"]) > 1:
+                                print("      entry  " + " → ".join(cause["entry_to_cycle"]))
+                            print("      cycle  " + " → ".join(cause["cycle"]))
+                            print("      group  " + ", ".join(cause["members"]))
         else:
             values = {c:display(book.values[c]) for c in sorted(book.sources, key=coordinates)}
             if args.json:

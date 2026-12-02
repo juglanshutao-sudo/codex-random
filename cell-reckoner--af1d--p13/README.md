@@ -39,6 +39,23 @@ python -B -m unittest -v
 
 `inspect` 可检查任意合法地址。输入边从当前公式指向它引用的格子。若所选地址被错误阻断，`path` 沿这种边走到根错误；遇到环时，`cycle` 列出能逐边验证的闭环，`members` 给出该强连通分量的所有成员。一个分量可能有多个环。检查器给出一个确定的闭环，附上选中地址到该环的路径。
 
+## 同一个余量背后的两个故障
+
+另一份排程把装配并行线数 F2 填成 0，又把返工时间 G4 设成了包装总时长 D4 的 10%。两个问题都能阻止 D7 出数。沿首因检查时会先看到 D2 除零；加上 `--all-causes` 则同时找到 D4 与 G4 的环。在上面创建的目录中运行以下命令。
+
+```bash
+python -B reckon.py run "$run_dir/base.json" examples/two-errors.jsonl --save "$run_dir/audit.json"
+python -B reckon.py inspect "$run_dir/audit.json" D7 --all-causes
+echo '{"set":{"F2":2}}' | python -B reckon.py run "$run_dir/audit.json" - --save "$run_dir/lanes.json"
+python -B reckon.py inspect "$run_dir/lanes.json" D7 --all-causes
+echo '{"set":{"G4":"=B4*C4*0.1"}}' | python -B reckon.py run "$run_dir/lanes.json" - --save "$run_dir/complete.json"
+python -B reckon.py inspect "$run_dir/complete.json" D7 --all-causes --json
+```
+
+实际回放中，根因数依次为 2、1、0。以两条装配线和一小时返工量重算后总工时为 41，余量为 23。[双故障实录](evidence/multiple-causes.txt)
+
+诊断沿当前已出错的输入边广度优先遍历。每个独立错误地址、每个环组各保留一次；相同错误码出现在不同地址时会列出两项。每项的 `path` 是到达该来源地址的最短路径，若路径进入较大的环组，`entry_to_cycle` 给出从入口到闭环证据的路段。诊断只列出工作簿中已出现的错误值。单个公式内部尚未执行的后续运算，在修复其首个错误后才可能出现新的本地错误。
+
 ## 公式与边界
 
 | 写法或条件 | 语义 |
@@ -63,7 +80,7 @@ python -B -m unittest -v
 | --- | --- |
 | Microsoft Excel | 官方重算文档区分传递脏标记与实际计算链。这里把两阶段体现为反向闭包和实际访问轨迹，便于从终端检查本次编辑的代价。[Excel Recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation) |
 | HyperFormula | 官方示例中，100 个逐行增大的范围会产生 5050 个直接依赖，项目用范围节点复用前缀。这里采用有上限的显式范围，所有地址可逐个核对，重复出现的位置只存一条输入边，同时保留聚合中的计数重数。[Dependency graph](https://handsontable.com/docs/hyperformula/guide/dependency-graph.html) |
-| LibreOffice Calc | Detective 的 Trace Error 把出错的先行单元格与所选格用箭头连起来。本项目在 JSON 中提供一条可复制的首因路径，另外给出真正闭合的证据和环组成员。[Trace Error](https://help.libreoffice.org/latest/en-US/text/scalc/01/06030600.html) |
+| LibreOffice Calc | Detective 的 Trace Error 把出错的先行单元格与所选格用箭头连起来。本项目提供可复制的首因路径及闭环证据。依照 Detective 的多来源追踪工作流，`--all-causes` 还能列出其他分支上的当前错误，逐个修复后可观察根因数量的变化。[Trace Error](https://help.libreoffice.org/latest/en-US/text/scalc/01/06030600.html) |
 
 **实际工作流。** Microsoft 支持文档示范了总计公式把自身包含在范围中的错误，建议检查引用并逐次修正。HyperFormula 的一个 2.4.0 用户报告则记录了清空一个格子后错误没有随之消失，维护者给出整表重算或重新设置公式的临时办法。报告涉及数组溢出。本项目据此推导出标量模型的测试要求，即编辑、清空或修复后，按依赖更新的结果应与冷重建一致。排程示例用于复现这一检查流程，没有针对上述第三方问题做兼容性验证。[Microsoft 循环引用排查](https://support.microsoft.com/en-us/office/remove-or-allow-a-circular-reference-in-excel-8540bd0f-6e97-4483-bcf7-1b49cd50d123) · [HyperFormula issue 1287](https://github.com/handsontable/hyperformula/issues/1287)
 

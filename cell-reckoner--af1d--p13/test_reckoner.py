@@ -68,6 +68,18 @@ class WorkbookTests(unittest.TestCase):
         book.edit({"B1": "=AVERAGE(A1:A2)", "A1": tiny, "A2": tiny})
         self.assertEqual(book.explain("B1")["value"], tiny)
 
+    def test_cause_paths_deduplicate_shared_cycle_and_keep_distinct_equal_errors(self):
+        b = self.book({"A1": "=B1+C1", "B1": "=A1", "C1": "=A1", "D1": "=A1",
+                       "E1": "=C1+D1+F1+G1", "F1": "=1/0", "G1": "=1/0"})
+        causes = {record["origin"]:record for record in b.causes("E1")}
+        self.assertEqual(set(causes), {"C1", "F1", "G1"})
+        self.assertEqual(causes["C1"]["path"], ["E1", "C1"])
+        self.assertEqual(causes["C1"]["entry_to_cycle"], ["C1", "A1"])
+        self.assertEqual(causes["C1"]["cycle"], ["A1", "B1", "A1"])
+        for origin in ("F1", "G1"):
+            self.assertEqual(causes[origin]["path"], ["E1", origin])
+            self.assertEqual(causes[origin]["code"], "#DIV/0!")
+
     def test_random_edits_match_cold_rebuild(self):
         rng = random.Random(487)
         cells = {f"A{i}":i for i in range(1,24)}

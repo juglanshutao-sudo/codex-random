@@ -173,6 +173,41 @@ class Workbook:
             raise Calculation("#BLOCKED!", f"dependency {address} has an error", address)
         return value
 
+    def causes(self, address):
+        """One shortest input path to each stored root error or reachable cyclic SCC."""
+        coordinates(address)
+        name = address.upper()
+        parents = {name: None}
+        queue = deque([name])
+        roots = []
+        reported = set()
+        while queue:
+            node = queue.popleft()
+            fault = self.values.get(node)
+            if not isinstance(fault, Fault):
+                continue
+            # An SCC is one repair target even if several members feed this result.
+            key = fault.members[0] if fault.members else node
+            if fault.code != "#BLOCKED!" and key not in reported:
+                reported.add(key)
+                path = [node]
+                while parents[path[-1]] is not None:
+                    path.append(parents[path[-1]])
+                record = {"origin":node, "path":list(reversed(path)), "code":fault.code,
+                          "message":fault.message}
+                if fault.cycle:
+                    entry = [node]
+                    while self.values[entry[-1]].via:
+                        entry.append(self.values[entry[-1]].via)
+                    record.update(members=list(fault.members), cycle=list(fault.cycle),
+                                  entry_to_cycle=entry)
+                roots.append(record)
+            for source in sorted(self.refs.get(node, ())):
+                if source not in parents and isinstance(self.values.get(source), Fault):
+                    parents[source] = node
+                    queue.append(source)
+        return roots
+
     def explain(self, address):
         coordinates(address)
         name = address.upper()
