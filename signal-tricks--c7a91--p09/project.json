@@ -1,0 +1,43 @@
+{
+  "id": "20261202-c7a91-P09",
+  "project_id": "20261202-c7a91-P09",
+  "slot": "P09",
+  "name": "信号墩 · Signal Tricks",
+  "category": "B",
+  "description": "海岸信号站主题的单人跟花残局与最少线索制题器。",
+  "core_mechanism": "枚举固定引牌与公开手牌的合法赢家谱，验证全局最少区分线索并逐墩回放每个关键线索的反例。",
+  "main_user_action": "解局后选择制题目标、删除契约线索，重放证明另一条赢家谱的逐手反例。",
+  "entrypoint": "index.html",
+  "run": "python -m http.server 8090 --bind 127.0.0.1",
+  "test": "node tests/v0.mjs && node tests/records.mjs && python tests/browser.py",
+  "project_path": "signal-tricks--c7a91--p09",
+  "owner": "/root/p09",
+  "version": "1.0.0",
+  "status": "review",
+  "type": "browser-game",
+  "keywords": [
+    "trick-taking",
+    "deduction",
+    "minimum distinguishing subset",
+    "counterexample"
+  ],
+  "license": "MIT",
+  "evidence": [
+    "evidence/browser.json",
+    "evidence/composer.png",
+    "evidence/desktop.png",
+    "evidence/discovery.jsonl",
+    "evidence/mobile.png",
+    "evidence/v0-enumeration.json",
+    "evidence/witness.png"
+  ],
+  "source_sha256": {
+    "index.html": "1dcf72abebf689164b9603237a805b660b77da6c2238e84c6faa12e81ddba256",
+    "style.css": "6f4224cb1cf0de2b394d4b76ff87a4fa4d5b8f8eb7625bebd5ca16c99c1f8875",
+    "src/app.mjs": "8ba222ef27d27aef27062ded41f849bd6388dd5ebce54b4be744d110561ac0ab",
+    "src/deals.mjs": "c683617dd89577fea94b7c6983eabf71d6309d01f5a971274e03f3a9307f7b28",
+    "src/solver.mjs": "27b5ff0d5814176b51b19a0ef66de7b8c0a18fde2ca4b3d068e2f64170c28b53",
+    "src/state.mjs": "6f77903689737ae9c947196416c5f5590698563e65d831af185af8944a3b5497",
+    "art/north-head.png": "f2a3581bc960bf69aa49d0990a50ee20454927d7930349752372b2dd84f580bf"
+  }
+}

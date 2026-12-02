@@ -1,0 +1,79 @@
+"""Exercise the actual static app. Writes screenshots and a replay transcript."""
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from functools import partial
+from pathlib import Path
+from threading import Thread
+import os,json
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'evidence'
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+Thread(target=srv.serve_forever,daemon=True).start()
+addr=f'http://127.0.0.1:{srv.server_port}/'
+checks=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+ pg=b.new_page(viewport={'width':1280,'height':820},device_scale_factor=1)
+ errors=[]
+ pg.on('pageerror',lambda e:errors.append(str(e)))
+ pg.goto(addr);pg.get_by_role('heading',name='Your hand').wait_for()
+ assert pg.locator('.card:enabled').count()==2
+ pg.screenshot(path=OUT/'desktop.png')
+ pg.locator('button[data-action=rules]').click();assert pg.locator('dialog').evaluate('(e)=>e.open');pg.keyboard.press('Escape')
+ pg.keyboard.press('1');assert pg.locator('.hero').inner_text().find('Tide 8')>=0
+ pg.get_by_role('button',name='Undo').click();assert 'Flare 6' in pg.locator('.hero').inner_text()
+ checks.append('Native guide modal, keyboard play, follow-suit guard, undo')
+ pg.keyboard.press('2');pg.reload();assert 'Tide 8' in pg.locator('.hero').inner_text()
+ for card in ['T2','T9','F1','R8']:pg.locator(f'[data-card="{card}"]').click()
+ assert 'Contract met' in pg.locator('.hero').inner_text()
+ official=pg.locator('.log').inner_text()
+ pg.locator('[data-action=use-route]').click()
+ for i in [2,3,4]:pg.locator(f'[data-toggle="{i}"]').click()
+ assert 'Minimum reached' in pg.locator('.result').inner_text()
+ pg.locator('[data-action=file]').click()
+ assert 'Filed best: 2' in pg.locator('.result').inner_text()
+ pg.screenshot(path=OUT/'composer.png')
+ pg.locator('[data-removed="0"]').click()
+ for _ in range(5):pg.locator('[data-action=step]').press('Enter')
+ witness=pg.locator('.log').inner_text()
+ assert pg.locator('[data-action=step]').is_disabled()
+ assert pg.locator('tbody tr').nth(0).locator('td').nth(2).inner_text().endswith('Open')
+ pg.screenshot(path=OUT/'witness.png')
+ pg.locator('[data-action=backstep]').click()
+ assert pg.locator('.log li').count()==4
+ pg.locator('[data-action=exit-replay]').click()
+ pg.locator('[data-toggle="0"]').press('Enter')
+ assert pg.locator('[data-action=file]').is_disabled()
+ pg.locator('button.proof').filter(has_text='Alternative').click()
+ assert pg.get_by_role('heading',name='Counterexample').is_visible()
+ pg.locator('[data-action=exit-replay]').click();pg.locator('[data-action=draft]').click()
+ for card in ['F1','T9','T2','R8','F8']:pg.locator(f'[data-card="{card}"]').click()
+ custom=pg.locator('.clue strong').all_inner_texts()
+ assert ''.join(custom)=='LWLLW'
+ pg.reload();assert ''.join(pg.locator('.clue strong').all_inner_texts())=='LWLLW'
+ pg.locator('[data-action=preset]').click();assert 'Filed best: 2' in pg.locator('.result').inner_text()
+ pg.locator('[data-action=play]').click();pg.locator('[data-action=restart]').click()
+ for card in ['F1','T9','T2','R8','F8']:pg.locator(f'[data-card="{card}"]').click()
+ assert pg.get_by_role('heading',name='Signal missed').is_visible()
+ pg.select_option('#station','cape')
+ assert pg.locator('.card').count()==7
+ checks+=['Legal win/loss and custom routes, 5-step witness, unique and ambiguous masks, minimum record survives reload','Station switching and restart']
+ mobile=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
+ mobile.goto(addr);mobile.locator('.card').first.wait_for();mobile.screenshot(path=OUT/'mobile.png',full_page=True)
+ assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ mobile.locator('[data-card="F8"]').tap();assert 'Tide 8' in mobile.locator('.hero').inner_text()
+ mobile.locator('[data-action=compose]').tap();mobile.locator('[data-toggle="2"]').tap()
+ assert mobile.locator('[data-toggle="2"]').get_attribute('aria-pressed')=='false'
+ for width in [320,360,768,1024]:
+  mobile.set_viewport_size({'width':width,'height':800});assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+ checks+=['390 px touch play and compose, width guard at 320/360/768/1024 CSS pixels']
+ pg.evaluate("localStorage.setItem('signal-tricks.coastal.v1','corrupt')");pg.reload()
+ assert pg.locator('.card').count()==5
+ assert not errors,errors
+ checks+=['Corrupt save recovered, no uncaught browser errors']
+ b.close()
+srv.shutdown()
+(OUT/'browser.json').write_text(json.dumps({'browser':'Chromium via Playwright','checks':checks,'solved_hand':official,'counterexample':witness,'custom_target':''.join(custom)},indent=2)+'\n')
+print('\n'.join(checks))
