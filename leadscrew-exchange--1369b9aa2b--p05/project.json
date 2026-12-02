@@ -1,0 +1,14 @@
+{
+  "title": "车床挂轮选配台 · Leadscrew Exchange",
+  "category": "C",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "core_mechanism": "精确分数齿轮比、受实物件数约束的单级与复合挂轮枚举、可重算工单",
+  "keywords": ["change gears", "挂轮", "车床", "丝杠", "库存", "螺距"],
+  "status": "review",
+  "version": "V1",
+  "run": "python3 gears.py plan examples/grizzly-13.json --pick 2",
+  "demo": "evidence/grizzly-demo.txt"
+}
