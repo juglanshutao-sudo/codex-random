@@ -115,10 +115,22 @@ def summary(model):
 
 
 def run(args):
+    if args.command == "modes":
+        from diagnostics import modes
+        validate_rolls(args.rolls)
+        return modes(read_records(args.csv), args.rolls)
     if args.command == "train":
-        model = model_for(read_records(args.csv))
+        rows = read_records(args.csv)
+        model = model_for(rows)
+        if args.diagnose_rolls is not None:
+            from diagnostics import modes
+            validate_rolls(args.diagnose_rolls)
+            model["diagnostics"] = modes(rows, args.diagnose_rolls, model)
         atomic_write(args.output, json_text(model), args.csv)
-        return summary(model)
+        result = summary(model)
+        if "diagnostics" in model:
+            result["diagnostics"] = model["diagnostics"]
+        return result
     if args.command == "revise":
         rows = read_records(args.csv)
         index = next((i for i, row in enumerate(rows) if row[0] == args.id), None)
@@ -158,6 +170,10 @@ def main():
     train = sub.add_parser("train", help="fit from per-round totals, save model JSON")
     train.add_argument("csv", type=Path)
     train.add_argument("output", type=Path)
+    train.add_argument("--diagnose-rolls", type=int, metavar="N")
+    mode = sub.add_parser("modes", help="compare near-best fits on every sum for N new rolls")
+    mode.add_argument("csv", type=Path)
+    mode.add_argument("rolls", type=int)
     rev = sub.add_parser("revise", help="copy CSV while correcting one observed total")
     rev.add_argument("csv", type=Path)
     rev.add_argument("id")

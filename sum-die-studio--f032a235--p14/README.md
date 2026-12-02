@@ -72,3 +72,13 @@ diff evidence/counterexamples.json "$out/counterexamples.json"
 ## 文件与许可
 
 核心卷积、E 步及条件面数在 [die.py](die.py)。公开命令在 [studio.py](studio.py)，复现实验在 [experiment.py](experiment.py)。使用的工具是 Python、unittest、命令行及公开教学文献。项目作者负责本实现、原创合成数据和自测，源码、示例与合成数据按 MIT 许可分发。参照资料保留各自许可，本项目只链接来源。[许可证](LICENSE) · [阶段记录](docs/iterations.md)
+
+### 哪些预测会因等价解释而改变
+
+```bash
+python -B studio.py modes examples/sevens.csv 2
+out=$(mktemp -d)
+python -B studio.py train examples/sevens.csv "$out/model.json" --diagnose-rolls 2
+```
+
+180 条合成回合全部是双掷 7。六个固定起点产生三个可区分的近最优模型；三者训练对数似然均为 −126.758210，惩罚目标均为 −140.626450。它们对双掷 7 的预测均约为 0.494498，对未见总和 2 的预测分别为 0.24724516、0.00000191、0.00000191。结果中 candidates 保存实际六面向量、起点编号（0 起算）和从总和 N 到 6N 的整幅预测；outcomes 同时列出对应训练频数及预测范围。默认模型继续使用原来的三个起点。有限起点得到的范围仅覆盖找到的候选。[逐候选报告](evidence/sevens-modes.json)
