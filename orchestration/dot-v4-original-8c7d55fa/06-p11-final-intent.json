@@ -1,0 +1,18 @@
+{
+  "task_id": "dot-v4-cedar-p11-final",
+  "revision": 1,
+  "batch_id": "20261201-8c7d55fa",
+  "scope": "P11 only",
+  "mode": "final_review",
+  "parent": "dot-v4-cedar-p11-fix r1",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "candidate": "bb891025815b6150e30f11afc5e0d30b996b904a",
+  "target": "/root/cedar_p11_audit (original independent V4 auditor; no implementation contribution)",
+  "criteria": [
+    "Use independent CLI and Poppler against exported frozen Git project; compare both original failure cases and real title visibility, test portable edition without build font, output consistency and old specimen preservation.",
+    "Report checks, remaining limits and pass or return; do not change implementation."
+  ],
+  "allowed_writes": "isolated reviewer reports and reproductions only",
+  "development": "original author has frozen six files and returned candidate; public sample and project.json unchanged",
+  "dispatch": "intent, to be followed by actual delivery and acceptance"
+}
