@@ -36,10 +36,10 @@
   </div>
   <div class="footer"><span id="save-info"></span><button id="reset">Restart chamber</button></div>
 </main>
-<dialog id="rules"><form method="dialog"><div class="heading"><h2>How to play</h2><button class="close" aria-label="Close rules">×</button></div>
+<dialog id="rules" aria-labelledby="rules-title"><form method="dialog"><div class="heading"><h2 id="rules-title">How to play</h2><button class="close" aria-label="Close rules">×</button></div>
 <ol><li><b>Probe the box.</b> Select a numbered port. The light travels straight until a mirror turns it through 90°. The glowing pair marks where the ray entered and left. Either direction gives the same clue.</li>
 <li><b>Turn your mirrors.</b> Select a lettered socket to cycle between /, &#92; and ?. A diagonal without a letter is fixed. For a ray moving right, / sends it up and &#92; sends it down.</li>
 <li><b>Prove the layout.</b> Keep probing until every surviving layout gives the same port pairs. Then enter your diagonals and test them. “Suggest a port” finds the probe with the smallest worst-case number of layouts left.</li></ol>
 <p>Three campaign chambers have unique answers. The bonus chamber accepts every optically equivalent layout.</p><button class="primary">Back to the bench</button></form></dialog>
-<dialog id="reset-dialog"><form method="dialog"><h2>Restart this chamber?</h2><p>This clears the chamber’s probes and mirror settings.</p><div class="modalbuttons"><button class="secondary" value="keep">Keep playing</button><button class="primary" value="restart">Restart</button></div></form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title">Restart this chamber?</h2><p>This clears the chamber’s probes and mirror settings.</p><div class="modalbuttons"><button class="secondary" value="keep">Keep playing</button><button class="primary" value="restart">Restart</button></div></form></dialog>
 </body></html>
