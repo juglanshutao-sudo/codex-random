@@ -27,7 +27,7 @@
   "batch_id": "20261201-228c491e5f",
   "owner_agent": "/root/p02",
   "title": "索的自重",
-  "run": "python cable.py --help",
+  "run": "python cable.py infer --span 100 --weight 12 --sag 10 --error 0.1",
   "demo": "evidence/crossings.png",
   "research_validated": true,
   "review": "reviews/README.md",
