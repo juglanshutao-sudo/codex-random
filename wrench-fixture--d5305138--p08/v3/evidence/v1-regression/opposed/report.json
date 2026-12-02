@@ -1,0 +1,2446 @@
+{
+  "report_version": 1,
+  "software": {
+    "name": "wrench-fixture",
+    "version": "1.1.0",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "design_name": "Opposed-jaw benchmark",
+  "design_sha256": "ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8",
+  "display_case": "lever_overload",
+  "conventions": {
+    "wrench_order": [
+      "Fx [N]",
+      "Fy [N]",
+      "Tz [N*m]"
+    ],
+    "positive_moment": "counter-clockwise",
+    "normal": "fixture into object",
+    "reference_origin_m": [
+      0.0,
+      0.0
+    ]
+  },
+  "force_closure": {
+    "rank": 3,
+    "dimension": 3,
+    "force_closure": true,
+    "meaning": "unlimited normals for enabled contacts with positive caps; not bounded load capacity",
+    "positive_null_margin": 0.25,
+    "null_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "reason": "full rank plus numerically strict positive normalized null vector"
+  },
+  "cases": [
+    {
+      "id": "lift",
+      "nominal": {
+        "external_wrench": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": 40.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "feasible",
+        "contacts": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": -10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              20.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 2e-07,
+          "moment_tolerance_nm": 1e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 20.0,
+              "tangent_n": -10.0,
+              "moment_nm": 0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        }
+      },
+      "load_factor": {
+        "status": "optimal",
+        "factor": 2.0,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": 20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              40.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": -20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              40.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 4e-07,
+          "moment_tolerance_nm": 2e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 40.0,
+              "tangent_n": 20.0,
+              "moment_nm": -1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 40.0,
+              "tangent_n": -20.0,
+              "moment_nm": 1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      },
+      "tolerance": {
+        "requested_box_status": "feasible",
+        "requested_box_feasible": true,
+        "radii": [
+          0.0,
+          2.0,
+          0.1
+        ],
+        "vertices": [
+          {
+            "offset": [
+              0.0,
+              -2.0,
+              -0.1
+            ],
+            "wrench": [
+              0.0,
+              -22.0,
+              -0.1
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                -22.0,
+                -0.1
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": 48.0,
+              "solver_status": 0,
+              "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "status": "feasible",
+              "contacts": [
+                {
+                  "id": "left",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    24.0,
+                    10.0
+                  ],
+                  "normal_n": 24.0,
+                  "tangent_n": 10.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.6,
+                  "edge_coefficients_n": [
+                    2.0000000000000018,
+                    22.0
+                  ]
+                },
+                {
+                  "id": "right",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    -24.000000000000004,
+                    12.000000000000002
+                  ],
+                  "normal_n": 24.000000000000004,
+                  "tangent_n": -12.000000000000002,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.6000000000000001,
+                  "edge_coefficients_n": [
+                    24.000000000000004,
+                    0.0
+                  ]
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "residual": [
+                  -3.552713678800501e-15,
+                  0.0,
+                  8.326672684688674e-17
+                ],
+                "force_tolerance_n": 2.4000000000000003e-07,
+                "moment_tolerance_nm": 1.2000000000000002e-08,
+                "contacts": [
+                  {
+                    "id": "left",
+                    "normal_n": 24.0,
+                    "tangent_n": 10.0,
+                    "moment_nm": -0.5,
+                    "friction_slack_n": 2.0,
+                    "normal_slack_n": 16.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  },
+                  {
+                    "id": "right",
+                    "normal_n": 24.000000000000004,
+                    "tangent_n": -12.000000000000002,
+                    "moment_nm": 0.6000000000000001,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 15.999999999999996,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  }
+                ],
+                "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+              }
+            }
+          },
+          {
+            "offset": [
+              0.0,
+              -2.0,
+              0.1
+            ],
+            "wrench": [
+              0.0,
+              -22.0,
+              0.1
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                -22.0,
+                0.1
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": 48.0,
+              "solver_status": 0,
+              "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "status": "feasible",
+              "contacts": [
+                {
+                  "id": "left",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    24.000000000000004,
+                    12.000000000000002
+                  ],
+                  "normal_n": 24.000000000000004,
+                  "tangent_n": 12.000000000000002,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.6000000000000001,
+                  "edge_coefficients_n": [
+                    0.0,
+                    24.000000000000004
+                  ]
+                },
+                {
+                  "id": "right",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    -24.0,
+                    10.0
+                  ],
+                  "normal_n": 24.0,
+                  "tangent_n": -10.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.6,
+                  "edge_coefficients_n": [
+                    22.0,
+                    2.0000000000000018
+                  ]
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "residual": [
+                  3.552713678800501e-15,
+                  0.0,
+                  -8.326672684688674e-17
+                ],
+                "force_tolerance_n": 2.4000000000000003e-07,
+                "moment_tolerance_nm": 1.2000000000000002e-08,
+                "contacts": [
+                  {
+                    "id": "left",
+                    "normal_n": 24.000000000000004,
+                    "tangent_n": 12.000000000000002,
+                    "moment_nm": -0.6000000000000001,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 15.999999999999996,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  },
+                  {
+                    "id": "right",
+                    "normal_n": 24.0,
+                    "tangent_n": -10.0,
+                    "moment_nm": 0.5,
+                    "friction_slack_n": 2.0,
+                    "normal_slack_n": 16.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 1.7763568394002505e-15,
+                    "passed": true
+                  }
+                ],
+                "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+              }
+            }
+          },
+          {
+            "offset": [
+              0.0,
+              2.0,
+              -0.1
+            ],
+            "wrench": [
+              0.0,
+              -18.0,
+              -0.1
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                -18.0,
+                -0.1
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": 40.0,
+              "solver_status": 0,
+              "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "status": "feasible",
+              "contacts": [
+                {
+                  "id": "left",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    20.0,
+                    8.0
+                  ],
+                  "normal_n": 20.0,
+                  "tangent_n": 8.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.5,
+                  "edge_coefficients_n": [
+                    1.9999999999999996,
+                    18.0
+                  ]
+                },
+                {
+                  "id": "right",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    -20.0,
+                    10.0
+                  ],
+                  "normal_n": 20.0,
+                  "tangent_n": -10.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.5,
+                  "edge_coefficients_n": [
+                    20.0,
+                    0.0
+                  ]
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "residual": [
+                  0.0,
+                  0.0,
+                  -2.7755575615628914e-17
+                ],
+                "force_tolerance_n": 2e-07,
+                "moment_tolerance_nm": 1e-08,
+                "contacts": [
+                  {
+                    "id": "left",
+                    "normal_n": 20.0,
+                    "tangent_n": 8.0,
+                    "moment_nm": -0.4,
+                    "friction_slack_n": 2.0,
+                    "normal_slack_n": 20.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  },
+                  {
+                    "id": "right",
+                    "normal_n": 20.0,
+                    "tangent_n": -10.0,
+                    "moment_nm": 0.5,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 20.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  }
+                ],
+                "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+              }
+            }
+          },
+          {
+            "offset": [
+              0.0,
+              2.0,
+              0.1
+            ],
+            "wrench": [
+              0.0,
+              -18.0,
+              0.1
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                -18.0,
+                0.1
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": 40.0,
+              "solver_status": 0,
+              "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "status": "feasible",
+              "contacts": [
+                {
+                  "id": "left",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    19.999999999999996,
+                    9.999999999999998
+                  ],
+                  "normal_n": 19.999999999999996,
+                  "tangent_n": 9.999999999999998,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.4999999999999999,
+                  "edge_coefficients_n": [
+                    0.0,
+                    19.999999999999996
+                  ]
+                },
+                {
+                  "id": "right",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    -20.0,
+                    8.0
+                  ],
+                  "normal_n": 20.0,
+                  "tangent_n": -8.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.5,
+                  "edge_coefficients_n": [
+                    18.0,
+                    1.9999999999999996
+                  ]
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "residual": [
+                  -3.552713678800501e-15,
+                  0.0,
+                  8.326672684688674e-17
+                ],
+                "force_tolerance_n": 2e-07,
+                "moment_tolerance_nm": 1e-08,
+                "contacts": [
+                  {
+                    "id": "left",
+                    "normal_n": 19.999999999999996,
+                    "tangent_n": 9.999999999999998,
+                    "moment_nm": -0.49999999999999994,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 20.000000000000004,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  },
+                  {
+                    "id": "right",
+                    "normal_n": 20.0,
+                    "tangent_n": -8.0,
+                    "moment_nm": 0.4,
+                    "friction_slack_n": 2.0,
+                    "normal_slack_n": 20.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 4.440892098500626e-16,
+                    "passed": true
+                  }
+                ],
+                "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+              }
+            }
+          }
+        ],
+        "scale_margin": 5.0,
+        "margin_verified": true,
+        "semantics": "adjustable allocations: each uncertainty realization may select its own contact forces",
+        "status": "optimal",
+        "margin_vertices": [
+          {
+            "wrench": [
+              0.0,
+              -30.0,
+              -0.5
+            ],
+            "allocation": [
+              {
+                "id": "left",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  40.0,
+                  10.0
+                ],
+                "normal_n": 40.0,
+                "tangent_n": 10.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 1.0,
+                "edge_coefficients_n": [
+                  10.0,
+                  30.0
+                ]
+              },
+              {
+                "id": "right",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  -40.0,
+                  20.0
+                ],
+                "normal_n": 40.0,
+                "tangent_n": -20.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 1.0,
+                "edge_coefficients_n": [
+                  40.0,
+                  0.0
+                ]
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "residual": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "force_tolerance_n": 4e-07,
+              "moment_tolerance_nm": 2e-08,
+              "contacts": [
+                {
+                  "id": "left",
+                  "normal_n": 40.0,
+                  "tangent_n": 10.0,
+                  "moment_nm": -0.5,
+                  "friction_slack_n": 10.0,
+                  "normal_slack_n": 0.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                },
+                {
+                  "id": "right",
+                  "normal_n": 40.0,
+                  "tangent_n": -20.0,
+                  "moment_nm": 1.0,
+                  "friction_slack_n": 0.0,
+                  "normal_slack_n": 0.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                }
+              ],
+              "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+            }
+          },
+          {
+            "wrench": [
+              0.0,
+              -30.0,
+              0.5
+            ],
+            "allocation": [
+              {
+                "id": "left",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  40.0,
+                  20.0
+                ],
+                "normal_n": 40.0,
+                "tangent_n": 20.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 1.0,
+                "edge_coefficients_n": [
+                  0.0,
+                  40.0
+                ]
+              },
+              {
+                "id": "right",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  -40.0,
+                  10.0
+                ],
+                "normal_n": 40.0,
+                "tangent_n": -10.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 1.0,
+                "edge_coefficients_n": [
+                  30.0,
+                  10.0
+                ]
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "residual": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "force_tolerance_n": 4e-07,
+              "moment_tolerance_nm": 2e-08,
+              "contacts": [
+                {
+                  "id": "left",
+                  "normal_n": 40.0,
+                  "tangent_n": 20.0,
+                  "moment_nm": -1.0,
+                  "friction_slack_n": 0.0,
+                  "normal_slack_n": 0.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                },
+                {
+                  "id": "right",
+                  "normal_n": 40.0,
+                  "tangent_n": -10.0,
+                  "moment_nm": 0.5,
+                  "friction_slack_n": 10.0,
+                  "normal_slack_n": 0.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                }
+              ],
+              "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+            }
+          },
+          {
+            "wrench": [
+              0.0,
+              -10.0,
+              -0.5
+            ],
+            "allocation": [
+              {
+                "id": "left",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  20.0,
+                  0.0
+                ],
+                "normal_n": 20.0,
+                "tangent_n": 0.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 0.5,
+                "edge_coefficients_n": [
+                  10.0,
+                  10.0
+                ]
+              },
+              {
+                "id": "right",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  -20.0,
+                  10.0
+                ],
+                "normal_n": 20.0,
+                "tangent_n": -10.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 0.5,
+                "edge_coefficients_n": [
+                  20.0,
+                  0.0
+                ]
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "residual": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "force_tolerance_n": 2e-07,
+              "moment_tolerance_nm": 1e-08,
+              "contacts": [
+                {
+                  "id": "left",
+                  "normal_n": 20.0,
+                  "tangent_n": 0.0,
+                  "moment_nm": -0.0,
+                  "friction_slack_n": 10.0,
+                  "normal_slack_n": 20.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                },
+                {
+                  "id": "right",
+                  "normal_n": 20.0,
+                  "tangent_n": -10.0,
+                  "moment_nm": 0.5,
+                  "friction_slack_n": 0.0,
+                  "normal_slack_n": 20.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                }
+              ],
+              "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+            }
+          },
+          {
+            "wrench": [
+              0.0,
+              -10.0,
+              0.5
+            ],
+            "allocation": [
+              {
+                "id": "left",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  20.0,
+                  10.0
+                ],
+                "normal_n": 20.0,
+                "tangent_n": 10.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 0.5,
+                "edge_coefficients_n": [
+                  0.0,
+                  20.0
+                ]
+              },
+              {
+                "id": "right",
+                "enabled": true,
+                "available": true,
+                "force_n": [
+                  -20.0,
+                  0.0
+                ],
+                "normal_n": 20.0,
+                "tangent_n": 0.0,
+                "normal_cap_n": 40.0,
+                "cap_utilization": 0.5,
+                "edge_coefficients_n": [
+                  10.0,
+                  10.0
+                ]
+              }
+            ],
+            "verification": {
+              "passed": true,
+              "residual": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "force_tolerance_n": 2e-07,
+              "moment_tolerance_nm": 1e-08,
+              "contacts": [
+                {
+                  "id": "left",
+                  "normal_n": 20.0,
+                  "tangent_n": 10.0,
+                  "moment_nm": -0.5,
+                  "friction_slack_n": 0.0,
+                  "normal_slack_n": 20.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                },
+                {
+                  "id": "right",
+                  "normal_n": 20.0,
+                  "tangent_n": 0.0,
+                  "moment_nm": 0.0,
+                  "friction_slack_n": 10.0,
+                  "normal_slack_n": 20.0,
+                  "cone_violation_n": 0.0,
+                  "cap_violation_n": 0.0,
+                  "disabled_violation_n": 0.0,
+                  "edge_violation_n": 0.0,
+                  "passed": true
+                }
+              ],
+              "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+            }
+          }
+        ],
+        "interpretation": "rho scales every declared half-width about fixed nominal load"
+      }
+    },
+    {
+      "id": "torque",
+      "nominal": {
+        "external_wrench": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": 40.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "feasible",
+        "contacts": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -20.0,
+              -10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 2e-07,
+          "moment_tolerance_nm": 1e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        }
+      },
+      "load_factor": {
+        "status": "optimal",
+        "factor": 2.0,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": 20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              40.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -40.0,
+              -20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": 20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              40.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 4e-07,
+          "moment_tolerance_nm": 2e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 40.0,
+              "tangent_n": 20.0,
+              "moment_nm": -1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 40.0,
+              "tangent_n": 20.0,
+              "moment_nm": -1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      },
+      "tolerance": {
+        "requested_box_status": "feasible",
+        "requested_box_feasible": true,
+        "radii": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          {
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wrench": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": 40.0,
+              "solver_status": 0,
+              "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+              "status": "feasible",
+              "contacts": [
+                {
+                  "id": "left",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    20.0,
+                    10.0
+                  ],
+                  "normal_n": 20.0,
+                  "tangent_n": 10.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.5,
+                  "edge_coefficients_n": [
+                    0.0,
+                    20.0
+                  ]
+                },
+                {
+                  "id": "right",
+                  "enabled": true,
+                  "available": true,
+                  "force_n": [
+                    -20.0,
+                    -10.0
+                  ],
+                  "normal_n": 20.0,
+                  "tangent_n": 10.0,
+                  "normal_cap_n": 40.0,
+                  "cap_utilization": 0.5,
+                  "edge_coefficients_n": [
+                    0.0,
+                    20.0
+                  ]
+                }
+              ],
+              "verification": {
+                "passed": true,
+                "residual": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "force_tolerance_n": 2e-07,
+                "moment_tolerance_nm": 1e-08,
+                "contacts": [
+                  {
+                    "id": "left",
+                    "normal_n": 20.0,
+                    "tangent_n": 10.0,
+                    "moment_nm": -0.5,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 20.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  },
+                  {
+                    "id": "right",
+                    "normal_n": 20.0,
+                    "tangent_n": 10.0,
+                    "moment_nm": -0.5,
+                    "friction_slack_n": 0.0,
+                    "normal_slack_n": 20.0,
+                    "cone_violation_n": 0.0,
+                    "cap_violation_n": 0.0,
+                    "disabled_violation_n": 0.0,
+                    "edge_violation_n": 0.0,
+                    "passed": true
+                  }
+                ],
+                "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+              }
+            }
+          }
+        ],
+        "scale_margin": null,
+        "margin_verified": true,
+        "semantics": "adjustable allocations: each uncertainty realization may select its own contact forces",
+        "status": "unbounded",
+        "reason": "zero-width box"
+      }
+    },
+    {
+      "id": "lever_overload",
+      "nominal": {
+        "external_wrench": [
+          0.0,
+          -30.0,
+          0.8
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": null,
+        "solver_status": 2,
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is Infeasible)",
+        "status": "infeasible_certified",
+        "contacts": [],
+        "witness": {
+          "covector": [
+            -0.025,
+            0.025,
+            -0.5
+          ],
+          "covector_units": [
+            "1/N",
+            "1/N",
+            "1/(N*m)"
+          ],
+          "target_contact_wrench": [
+            -0.0,
+            30.0,
+            -0.8
+          ],
+          "solver_status": 0,
+          "verified": true,
+          "verification": {
+            "passed": true,
+            "target_projection": 1.15,
+            "attainable_support": 1.0,
+            "gap": 0.1499999999999999,
+            "tolerance": 1.1499999999999999e-08,
+            "contributions": [
+              {
+                "id": "left",
+                "edge_projections_per_n": [
+                  -0.05,
+                  0.0
+                ],
+                "support": 0.0
+              },
+              {
+                "id": "right",
+                "edge_projections_per_n": [
+                  0.025,
+                  0.025
+                ],
+                "support": 1.0
+              }
+            ],
+            "inequality": "(-external) dot y > sum(cap * max(0, edge_minus dot y, edge_plus dot y))",
+            "precision": "floating-point support separation with reported tolerance, not exact arithmetic"
+          }
+        },
+        "limitation": "normal_cap_limited"
+      },
+      "load_factor": {
+        "status": "optimal",
+        "factor": 0.8695652173913043,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": 20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              40.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -40.0,
+              6.086956521739133
+            ],
+            "normal_n": 40.0,
+            "tangent_n": -6.086956521739133,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              26.086956521739133,
+              13.913043478260867
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            3.552713678800501e-15,
+            1.1102230246251565e-16
+          ],
+          "force_tolerance_n": 4e-07,
+          "moment_tolerance_nm": 2e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 40.0,
+              "tangent_n": 20.0,
+              "moment_nm": -1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 40.0,
+              "tangent_n": -6.086956521739133,
+              "moment_nm": 0.30434782608695665,
+              "friction_slack_n": 13.913043478260867,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      },
+      "tolerance": {
+        "requested_box_status": "infeasible_certified",
+        "requested_box_feasible": false,
+        "radii": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          {
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wrench": [
+              0.0,
+              -30.0,
+              0.8
+            ],
+            "result": {
+              "external_wrench": [
+                0.0,
+                -30.0,
+                0.8
+              ],
+              "objective": "minimum sum of all contact normal forces",
+              "units": {
+                "force": "N",
+                "moment": "N*m"
+              },
+              "total_normal_n": null,
+              "solver_status": 2,
+              "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is Infeasible)",
+              "status": "infeasible_certified",
+              "contacts": [],
+              "witness": {
+                "covector": [
+                  -0.025,
+                  0.025,
+                  -0.5
+                ],
+                "covector_units": [
+                  "1/N",
+                  "1/N",
+                  "1/(N*m)"
+                ],
+                "target_contact_wrench": [
+                  -0.0,
+                  30.0,
+                  -0.8
+                ],
+                "solver_status": 0,
+                "verified": true,
+                "verification": {
+                  "passed": true,
+                  "target_projection": 1.15,
+                  "attainable_support": 1.0,
+                  "gap": 0.1499999999999999,
+                  "tolerance": 1.1499999999999999e-08,
+                  "contributions": [
+                    {
+                      "id": "left",
+                      "edge_projections_per_n": [
+                        -0.05,
+                        0.0
+                      ],
+                      "support": 0.0
+                    },
+                    {
+                      "id": "right",
+                      "edge_projections_per_n": [
+                        0.025,
+                        0.025
+                      ],
+                      "support": 1.0
+                    }
+                  ],
+                  "inequality": "(-external) dot y > sum(cap * max(0, edge_minus dot y, edge_plus dot y))",
+                  "precision": "floating-point support separation with reported tolerance, not exact arithmetic"
+                }
+              },
+              "limitation": "not_diagnosed"
+            }
+          }
+        ],
+        "scale_margin": null,
+        "margin_verified": false,
+        "semantics": "adjustable allocations: each uncertainty realization may select its own contact forces",
+        "status": "nominal_not_verified_feasible",
+        "nominal": {
+          "external_wrench": [
+            0.0,
+            -30.0,
+            0.8
+          ],
+          "objective": "minimum sum of all contact normal forces",
+          "units": {
+            "force": "N",
+            "moment": "N*m"
+          },
+          "total_normal_n": null,
+          "solver_status": 2,
+          "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is Infeasible)",
+          "status": "infeasible_certified",
+          "contacts": [],
+          "witness": {
+            "covector": [
+              -0.025,
+              0.025,
+              -0.5
+            ],
+            "covector_units": [
+              "1/N",
+              "1/N",
+              "1/(N*m)"
+            ],
+            "target_contact_wrench": [
+              -0.0,
+              30.0,
+              -0.8
+            ],
+            "solver_status": 0,
+            "verified": true,
+            "verification": {
+              "passed": true,
+              "target_projection": 1.15,
+              "attainable_support": 1.0,
+              "gap": 0.1499999999999999,
+              "tolerance": 1.1499999999999999e-08,
+              "contributions": [
+                {
+                  "id": "left",
+                  "edge_projections_per_n": [
+                    -0.05,
+                    0.0
+                  ],
+                  "support": 0.0
+                },
+                {
+                  "id": "right",
+                  "edge_projections_per_n": [
+                    0.025,
+                    0.025
+                  ],
+                  "support": 1.0
+                }
+              ],
+              "inequality": "(-external) dot y > sum(cap * max(0, edge_minus dot y, edge_plus dot y))",
+              "precision": "floating-point support separation with reported tolerance, not exact arithmetic"
+            }
+          },
+          "limitation": "not_diagnosed"
+        }
+      }
+    }
+  ],
+  "model_limits": "fixed contacts; rigid planar body; static Coulomb friction; no hardware certification",
+  "force_domain": {
+    "external_moment_nm": 0.8,
+    "moment_range_nm": [
+      -2.0,
+      2.0
+    ],
+    "samples_requested": 64,
+    "vertices": [
+      [
+        0.0,
+        24.0
+      ],
+      [
+        -40.0,
+        -16.0
+      ],
+      [
+        -32.0,
+        -24.0
+      ],
+      [
+        0.0,
+        -24.0
+      ],
+      [
+        40.0,
+        16.0
+      ],
+      [
+        32.0,
+        24.0
+      ]
+    ],
+    "support_samples": [
+      {
+        "angle_rad": 0.0,
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 40.0,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.09817477042468103,
+        "direction": [
+          0.9951847266721969,
+          0.0980171403295606
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 41.375663312160846,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.19634954084936207,
+        "direction": [
+          0.9807852804032304,
+          0.19509032201612825
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 42.35285636838727,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.2945243112740431,
+        "direction": [
+          0.9569403357322088,
+          0.29028467725446233
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 42.92216826535975,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.39269908169872414,
+        "direction": [
+          0.9238795325112867,
+          0.3826834323650898
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 43.078116218292905,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.4908738521234052,
+        "direction": [
+          0.881921264348355,
+          0.47139673682599764
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 42.819198363150164,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.5890486225480862,
+        "direction": [
+          0.8314696123025452,
+          0.5555702330196022
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 42.147908220415445,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.6872233929727672,
+        "direction": [
+          0.773010453362737,
+          0.6343932841636455
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 41.07071068112781,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.7853981633974483,
+        "direction": [
+          0.7071067811865476,
+          0.7071067811865475
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 39.59797974644666,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.8835729338221293,
+        "direction": [
+          0.6343932841636455,
+          0.773010453362737
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 38.85283597394234,
+        "verified": true
+      },
+      {
+        "angle_rad": 0.9817477042468103,
+        "direction": [
+          0.5555702330196023,
+          0.8314696123025452
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 37.73351815188836,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.0799224746714913,
+        "direction": [
+          0.4713967368259978,
+          0.8819212643483549
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 36.25080592279245,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.1780972450961724,
+        "direction": [
+          0.38268343236508984,
+          0.9238795325112867
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 34.418978615953755,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.2762720155208536,
+        "direction": [
+          0.29028467725446233,
+          0.9569403357322089
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 32.255677729715806,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.3744467859455345,
+        "direction": [
+          0.19509032201612833,
+          0.9807852804032304
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 29.781737034193636,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.4726215563702154,
+        "direction": [
+          0.09801714032956077,
+          0.9951847266721968
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 27.02098193067867,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.5707963267948966,
+        "direction": [
+          6.123233995736766e-17,
+          1.0
+        ],
+        "force_n": [
+          32.0,
+          24.0
+        ],
+        "support_n": 24.000000000000004,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.6689710972195777,
+        "direction": [
+          -0.09801714032956065,
+          0.9951847266721969
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 23.884433440132725,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.7671458676442586,
+        "direction": [
+          -0.1950903220161282,
+          0.9807852804032304
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 23.53884672967753,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.8653206380689396,
+        "direction": [
+          -0.29028467725446216,
+          0.9569403357322089
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 22.966568057573014,
+        "verified": true
+      },
+      {
+        "angle_rad": 1.9634954084936207,
+        "direction": [
+          -0.3826834323650897,
+          0.9238795325112867
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 22.17310878027088,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.061670178918302,
+        "direction": [
+          -0.4713967368259977,
+          0.881921264348355
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 21.166110344360522,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.1598449493429825,
+        "direction": [
+          -0.555570233019602,
+          0.8314696123025455
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 19.955270695261092,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.2580197197676637,
+        "direction": [
+          -0.6343932841636454,
+          0.7730104533627371
+        ],
+        "force_n": [
+          0.0,
+          24.0
+        ],
+        "support_n": 18.552250880705692,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.356194490192345,
+        "direction": [
+          -0.7071067811865475,
+          0.7071067811865476
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 16.970562748477136,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.454369260617026,
+        "direction": [
+          -0.773010453362737,
+          0.6343932841636455
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 20.77012558789115,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.552544031041707,
+        "direction": [
+          -0.8314696123025453,
+          0.5555702330196022
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 24.369660763788175,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.650718801466388,
+        "direction": [
+          -0.8819212643483549,
+          0.47139673682599786
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 27.73450278471823,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.748893571891069,
+        "direction": [
+          -0.9238795325112867,
+          0.3826834323650899
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 30.832246382610034,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.84706834231575,
+        "direction": [
+          -0.9569403357322088,
+          0.2902846772544624
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 33.63305859321695,
+        "verified": true
+      },
+      {
+        "angle_rad": 2.945243112740431,
+        "direction": [
+          -0.9807852804032304,
+          0.1950903220161286
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 36.10996606387116,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.043417883165112,
+        "direction": [
+          -0.9951847266721968,
+          0.09801714032956083
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 38.2391148216149,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.141592653589793,
+        "direction": [
+          -1.0,
+          1.2246467991473532e-16
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 40.0,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.2397674240144743,
+        "direction": [
+          -0.9951847266721969,
+          -0.09801714032956059
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 41.375663312160846,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.3379421944391554,
+        "direction": [
+          -0.9807852804032304,
+          -0.19509032201612836
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 42.35285636838727,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.436116964863836,
+        "direction": [
+          -0.9569403357322089,
+          -0.2902846772544621
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 42.92216826535975,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.5342917352885173,
+        "direction": [
+          -0.9238795325112868,
+          -0.38268343236508967
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 43.078116218292905,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.6324665057131984,
+        "direction": [
+          -0.881921264348355,
+          -0.47139673682599764
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 42.819198363150164,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.730641276137879,
+        "direction": [
+          -0.8314696123025455,
+          -0.555570233019602
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 42.147908220415445,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.8288160465625602,
+        "direction": [
+          -0.7730104533627371,
+          -0.6343932841636453
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 41.07071068112781,
+        "verified": true
+      },
+      {
+        "angle_rad": 3.9269908169872414,
+        "direction": [
+          -0.7071067811865477,
+          -0.7071067811865475
+        ],
+        "force_n": [
+          -40.0,
+          -16.0
+        ],
+        "support_n": 39.59797974644667,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.025165587411922,
+        "direction": [
+          -0.6343932841636459,
+          -0.7730104533627367
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 38.85283597394235,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.123340357836604,
+        "direction": [
+          -0.5555702330196022,
+          -0.8314696123025452
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 37.733518151888354,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.221515128261284,
+        "direction": [
+          -0.47139673682599786,
+          -0.8819212643483549
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 36.25080592279245,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.319689898685965,
+        "direction": [
+          -0.38268343236509034,
+          -0.9238795325112865
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 34.41897861595377,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.417864669110647,
+        "direction": [
+          -0.29028467725446244,
+          -0.9569403357322088
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 32.25567772971581,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.516039439535327,
+        "direction": [
+          -0.19509032201612866,
+          -0.9807852804032303
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 29.781737034193647,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.614214209960009,
+        "direction": [
+          -0.09801714032956045,
+          -0.9951847266721969
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 27.020981930678662,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.71238898038469,
+        "direction": [
+          -1.8369701987210297e-16,
+          -1.0
+        ],
+        "force_n": [
+          -32.0,
+          -24.0
+        ],
+        "support_n": 24.000000000000007,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.81056375080937,
+        "direction": [
+          0.09801714032956009,
+          -0.9951847266721969
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 23.884433440132725,
+        "verified": true
+      },
+      {
+        "angle_rad": 4.908738521234052,
+        "direction": [
+          0.1950903220161283,
+          -0.9807852804032304
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 23.53884672967753,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.006913291658733,
+        "direction": [
+          0.29028467725446205,
+          -0.9569403357322089
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 22.966568057573014,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.105088062083414,
+        "direction": [
+          0.38268343236509,
+          -0.9238795325112866
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 22.17310878027088,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.203262832508095,
+        "direction": [
+          0.4713967368259976,
+          -0.881921264348355
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 21.166110344360522,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.301437602932776,
+        "direction": [
+          0.5555702330196018,
+          -0.8314696123025455
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 19.955270695261092,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.399612373357457,
+        "direction": [
+          0.6343932841636456,
+          -0.7730104533627369
+        ],
+        "force_n": [
+          0.0,
+          -24.0
+        ],
+        "support_n": 18.552250880705685,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.497787143782138,
+        "direction": [
+          0.7071067811865474,
+          -0.7071067811865477
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 16.970562748477132,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.595961914206819,
+        "direction": [
+          0.7730104533627367,
+          -0.6343932841636459
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 20.770125587891133,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.6941366846315,
+        "direction": [
+          0.8314696123025452,
+          -0.5555702330196022
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 24.369660763788175,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.792311455056181,
+        "direction": [
+          0.8819212643483548,
+          -0.4713967368259979
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 27.734502784718224,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.890486225480862,
+        "direction": [
+          0.9238795325112865,
+          -0.3826834323650904
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 30.83224638261001,
+        "verified": true
+      },
+      {
+        "angle_rad": 5.988660995905543,
+        "direction": [
+          0.9569403357322088,
+          -0.2902846772544625
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 33.63305859321695,
+        "verified": true
+      },
+      {
+        "angle_rad": 6.086835766330224,
+        "direction": [
+          0.9807852804032303,
+          -0.19509032201612872
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 36.10996606387115,
+        "verified": true
+      },
+      {
+        "angle_rad": 6.1850105367549055,
+        "direction": [
+          0.9951847266721969,
+          -0.0980171403295605
+        ],
+        "force_n": [
+          40.0,
+          16.0
+        ],
+        "support_n": 38.23911482161491,
+        "verified": true
+      }
+    ],
+    "area_n2": 2176.0,
+    "approximation": "convex hull of sampled support maximizers; feasible inner polygon, not claimed complete",
+    "status": "feasible",
+    "dimension": 2
+  }
+}

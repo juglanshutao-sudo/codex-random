@@ -10,6 +10,7 @@ import numpy
 import scipy
 from . import __version__
 from .model import Design, DesignError, number, write_json
+from .replay import CertificateError, load_certificate, verify_domain
 from .solver import solve, ray_capacity, robust_box, force_closure, force_domain
 
 SUMMARY_FIELDS = ["variant", "case", "status", "total_normal_n", "load_factor", "load_factor_status", "tolerance_scale",
@@ -101,15 +102,36 @@ def _pairs(values, label):
     return result
 
 
+def _vector_pairs(values, label):
+    result = {}
+    for item in values:
+        if "=" not in item:
+            raise DesignError(f"{label}: use CONTACT=X,Y")
+        cid, raw = item.split("=", 1)
+        if cid in result:
+            raise DesignError(f"{label}: duplicate contact '{cid}'")
+        try:
+            pair = [number(float(v), label) for v in raw.split(",")]
+        except ValueError as exc:
+            raise DesignError(f"{label}: expected two finite numbers") from exc
+        if len(pair) != 2:
+            raise DesignError(f"{label}: expected X,Y")
+        result[cid] = pair
+    return result
+
+
 def _edit_options(parser):
     for name in ["disable", "enable"]:
         parser.add_argument("--" + name, action="append", default=[], metavar="CONTACT")
     parser.add_argument("--mu", action="append", default=[], metavar="CONTACT=VALUE")
     parser.add_argument("--cap", action="append", default=[], metavar="CONTACT=NEWTONS")
+    parser.add_argument("--position-m", action="append", default=[], metavar="CONTACT=X,Y", help="contact position in metres, independent of input units")
+    parser.add_argument("--normal", action="append", default=[], metavar="CONTACT=NX,NY", help="nonzero inward direction, normalized on save")
 
 
 def _edited(args):
-    return Design.load(args.design).edited(disable=args.disable, enable=args.enable, mu=_pairs(args.mu, "--mu"), caps=_pairs(args.cap, "--cap"), name=getattr(args, "name", None))
+    return Design.load(args.design).edited(disable=args.disable, enable=args.enable, mu=_pairs(args.mu, "--mu"), caps=_pairs(args.cap, "--cap"), name=getattr(args, "name", None),
+        positions=_vector_pairs(args.position_m, "--position-m"), normals=_vector_pairs(args.normal, "--normal"))
 
 
 def has_uncertainty(report):
@@ -156,8 +178,58 @@ def main(argv=None):
     scan.add_argument("--values", required=True, help="1–200 distinct nonnegative comma-separated values")
     scan.add_argument("--out", required=True)
     scan.add_argument("--no-render", action="store_true")
+    refine = sub.add_parser("refine", help="adaptive rational inner/outer force slice with replayable error bound")
+    refine.add_argument("design")
+    refine.add_argument("--case")
+    refine.add_argument("--out", required=True)
+    refine.add_argument("--budget", type=int, default=48, help="maximum support LP calls, 1–128")
+    refine.add_argument("--tolerance", type=float, default=.05, help="absolute force-space distance target in N")
+    refine.add_argument("--no-render", action="store_true")
+    _edit_options(refine)
+    replay = sub.add_parser("replay", help="independently audit a saved force-slice certificate; no LP solves")
+    replay.add_argument("design")
+    replay.add_argument("certificate")
+    replay.add_argument("--out", help="optional JSON audit output")
     args = parser.parse_args(argv)
     try:
+        if args.command == "replay":
+            design = Design.load(args.design)
+            audit = verify_domain(design, load_certificate(args.certificate))
+            if args.out:
+                write_json(args.out, audit)
+            print(json.dumps(audit, ensure_ascii=False, indent=2))
+            return 0 if audit["passed"] else 4
+        if args.command == "refine":
+            from fractions import Fraction
+            from .certified import adaptive_domain, seal
+            design = _edited(args)
+            case = design.case(args.case)
+            report = adaptive_domain(design, case.wrench[2], tolerance=args.tolerance, budget=args.budget)
+            report["display_case"] = case.id
+            report["software"] = {"name": "wrench-fixture", "version": __version__, "python": platform.python_version(), "scipy": scipy.__version__}
+            seal(report)
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            design.save(out / "design.resolved.json")
+            write_json(out / "certificate.json", report)
+            audit = verify_domain(Design.load(out / "design.resolved.json"), load_certificate(out / "certificate.json"))
+            write_json(out / "replay.json", audit)
+            if not audit["passed"]:
+                raise DesignError("saved adaptive certificate failed independent replay: " + audit["error"])
+            samples = [{"query": i, "ux": s["direction_n"][0], "uy": s["direction_n"][1],
+                        "fx_n": s["point_n"][0], "fy_n": s["point_n"][1], "support_exact": s["support_exact"],
+                        "multiplier_exact": s["multiplier_exact"], "lp_status": s["lp"]["status"],
+                        "lp_moment_residual_exact": s["lp"].get("moment_residual_exact"),
+                        "exact_candidates_checked": s["exact_candidates_checked"]} for i, s in enumerate(report["samples"], 1)]
+            write_csv(out / "samples.csv", samples, ["query", "ux", "uy", "fx_n", "fy_n", "support_exact", "multiplier_exact", "lp_status", "lp_moment_residual_exact", "exact_candidates_checked"])
+            write_csv(out / "bounds.csv", report["trace"], ["queries", "area_inner_exact", "area_outer_exact", "hausdorff_squared_upper_exact"])
+            if not args.no_render:
+                from .adaptive_render import render_adaptive
+                render_adaptive(design, report, out)
+            gap = report["hausdorff_upper_n"]
+            print(f"{report['status']}: {report['query_count']}/{report['budget']} support LP calls; distance upper N={gap}; independent replay passed")
+            print(f"Saved {out / 'certificate.json'} and design.resolved.json; exact bounds apply to the saved generator model.")
+            return 0 if report["status"] in {"target_met", "empty"} else 3
         if args.command == "init":
             if Path(args.output).exists():
                 raise DesignError(f"refusing to overwrite existing '{args.output}'")
@@ -253,7 +325,7 @@ def main(argv=None):
                 render_scan(rows, args.parameter + (f" at {args.contact}" if args.contact else " multiplier"), out)
             print(f"Solved {len(values)} scan points; {out / 'scan.csv'}")
             return 3 if any(r["status"] not in {"feasible", "infeasible_certified"} or r["capacity_status"] == "numerical_uncertainty" for r in rows) else 0
-    except (DesignError, OSError) as exc:
+    except (DesignError, CertificateError, OSError, json.JSONDecodeError) as exc:
         print(f"wrench-fixture: {exc}", file=sys.stderr)
         return 2
 

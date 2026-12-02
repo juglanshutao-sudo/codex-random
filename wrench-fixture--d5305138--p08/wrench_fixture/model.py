@@ -205,9 +205,10 @@ class Design:
                 return case
         raise DesignError(f"unknown case '{case_id}'; available: {', '.join(c.id for c in self.load_cases)}")
 
-    def edited(self, *, disable=(), enable=(), mu=None, caps=None, name=None):
+    def edited(self, *, disable=(), enable=(), mu=None, caps=None, name=None, positions=None, normals=None):
         mu, caps = mu or {}, caps or {}
-        unknown = (set(disable) | set(enable) | set(mu) | set(caps)) - {c.id for c in self.contacts}
+        positions, normals = positions or {}, normals or {}
+        unknown = (set(disable) | set(enable) | set(mu) | set(caps) | set(positions) | set(normals)) - {c.id for c in self.contacts}
         if unknown:
             raise DesignError(f"unknown contact(s): {', '.join(sorted(unknown))}")
         if set(disable) & set(enable):
@@ -217,5 +218,13 @@ class Design:
             friction, cap = number(mu.get(c.id, c.mu), "mu"), number(caps.get(c.id, c.normal_cap), "cap")
             if min(friction, cap) < 0:
                 raise DesignError("friction and normal caps must be nonnegative")
-            contacts.append(replace(c, mu=friction, normal_cap=cap, enabled=False if c.id in disable else True if c.id in enable else c.enabled))
+            position = vector(positions.get(c.id, c.position), 2, "position in m")
+            normal = vector(normals.get(c.id, c.normal), 2, "normal")
+            norm = math.hypot(*normal)
+            if norm < 1e-12:
+                raise DesignError("normal: nonzero direction into object is required")
+            if abs(norm - 1) > 5e-15:
+                normal = tuple(value / norm for value in normal)
+            contacts.append(replace(c, position=position, normal=normal, mu=friction, normal_cap=cap,
+                                    enabled=False if c.id in disable else True if c.id in enable else c.enabled))
         return replace(self, contacts=tuple(contacts), name=name_text(name) if name is not None else self.name)

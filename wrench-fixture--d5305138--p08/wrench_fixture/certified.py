@@ -11,6 +11,7 @@ import math
 import numpy as np
 from scipy.optimize import linprog
 from .model import DesignError, number
+from . import __version__
 
 MODEL = 'exact-rational-of-canonical-binary64-generators/1'
 SCHEMA = 'wrench-fixture-domain/1'
@@ -166,7 +167,7 @@ def _numeric_query(contacts,u,b):
         else:record['raw_coefficients_exact']=None
         record['multiplier_guess_exact']=str(guess)
         return guess,record
-    except (ValueError,FloatingPointError,OverflowError) as exc:
+    except (ValueError,FloatingPointError,OverflowError,RuntimeError) as exc:
         return ZERO,{'status':4,'message':str(exc),'iterations':0,'raw_coefficients_exact':None,'multiplier_guess_exact':'0'}
 
 
@@ -193,7 +194,7 @@ def _support(contacts,u,b):
             coefficients=low if ml==mh else _mix(low,high,(b-ml)/(mh-ml))
             w=_wrench(contacts,coefficients);point=(-w[0],-w[1]);upper=q*b+total
             if w[2]!=b or _dot(u,point)!=upper:raise ArithmeticError('exact support reconstruction failed')
-            if 'support_exact' in lp:lp['optimality_gap_exact']=str(upper-Q(lp['support_exact']))
+            if 'support_exact' in lp:lp['candidate_support_difference_exact']=str(upper-Q(lp['support_exact']))
             return {'direction_exact':_strings(u),'direction_n':[float(x) for x in u],
                     'point_exact':_strings(point),'point_n':[float(x) for x in point],
                     'support_exact':str(upper),'multiplier_exact':str(q),
@@ -217,7 +218,7 @@ def adaptive_domain(design,moment=0.0,*,tolerance=0.05,budget=48):
     contacts,norm_error=_model(design);b=-_q(moment)
     lo=sum((min(v[2] for v in c['vertices']) for c in contacts),ZERO)
     hi=sum((max(v[2] for v in c['vertices']) for c in contacts),ZERO)
-    report={'certificate_schema':SCHEMA,'model_contract':MODEL,'design_sha256':design.digest,
+    report={'certificate_schema':SCHEMA,'algorithm':'adaptive-scalar-dual-exact/1','software_version':__version__,'model_contract':MODEL,'design_sha256':design.digest,
             'external_moment_nm':moment,'contact_moment_exact':str(b),
             'tolerance_n':tolerance,'tolerance_squared_exact':str(_q(tolerance)**2),'budget':budget,
             'contact_ids':[c['id'] for c in contacts],'contact_moment_interval_exact':[str(lo),str(hi)],

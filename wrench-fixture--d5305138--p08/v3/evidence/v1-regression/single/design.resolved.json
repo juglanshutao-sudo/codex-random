@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "Single-contact diagnostic",
+  "description": "",
+  "units": {
+    "position": "m",
+    "force": "N",
+    "moment": "N*m"
+  },
+  "reference_origin": [
+    0.0,
+    0.0
+  ],
+  "outline": [],
+  "contacts": [
+    {
+      "id": "floor",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0
+      ],
+      "mu": 0.5,
+      "normal_cap": 100.0,
+      "enabled": true
+    }
+  ],
+  "load_cases": [
+    {
+      "id": "boundary",
+      "wrench": [
+        -20.0,
+        -40.0,
+        0.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "friction_failure",
+      "wrench": [
+        -30.0,
+        -40.0,
+        0.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "moment_failure",
+      "wrench": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

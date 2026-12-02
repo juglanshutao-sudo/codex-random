@@ -1,8 +1,93 @@
-# Wrench Fixture · 夹持力域工作台
+# Wrench Fixture 1.1.0 · 夹持力域工作台
+
+有限接触容量、精确二维摩擦锥 LP，以及可保存和独立复验的**自适应力域内外界**。当前 V3 已实现，状态保持 `implemented_pending_review`，等待根代理安排最终独立复核。原 V1 的工况求解、α/ρ、失败分离证书、编辑/扫描/比较流程和历史产物均保留。
+
+![Adaptive force slice](v3/demo/edited/adaptive.png)
+
+## 新的完整工作流
+
+从项目目录执行。安装方式仍为 `python -m pip install .`；也可在已有依赖的环境直接使用源码。
+
+```bash
+python -m wrench_fixture edit examples/bench_fixture.json --out out/edited.json --name "Offset jaw / revised capacity" --position-m left_jaw=-0.065,0.004 --normal left_jaw=1,0.08 --mu right_jaw=0.32 --cap support_A=105
+python -m wrench_fixture refine out/edited.json --case drilling --out out/refined --budget 32 --tolerance 0.05
+python -m wrench_fixture replay out/refined/design.resolved.json out/refined/certificate.json --out out/replayed.json
+```
+
+`--position-m CONTACT=X,Y` 始终使用米，独立于输入文件的位置单位；`--normal CONTACT=NX,NY` 指定向内方向并规范化保存。编辑后实际保存重开，新的报告绑定生效设计的 SHA-256。更改位置、法向、摩擦或容量后，旧证书会因设计不匹配被拒绝。
+
+`refine` 固定所选工况的 Tz，计算 Fx/Fy 截面。默认最多 48 次支持查询、绝对距离目标 0.05 N；允许预算 1–128，距离目标可以为零。输出 `design.resolved.json`、`certificate.json`、`replay.json`、`samples.csv`、`bounds.csv`、`adaptive.svg` 和 `adaptive.png`。SVG 可直接用于打印。`--no-render` 跳过绘图。
+
+独立检查还提供**仅标准库**的入口，不导入 NumPy、SciPy 或 Matplotlib，也不求解 LP：
+
+```bash
+python -m wrench_fixture.replay out/refined/design.resolved.json out/refined/certificate.json --out out/audit.json
+```
+
+| 状态/退出码 | 含义 |
+|---|---|
+| `refine`: `target_met`，退出 0 | 已证明这个力域内多边形的距离误差满足目标；**不表示某个名义载荷可行** |
+| `refine`: `empty`，退出 0 | 指定外力矩在保存模型的精确可达区间之外 |
+| `refine`: `budget_exhausted` / `stalled`，退出 3 | 保留可复验的包络；请求的误差目标尚未建立 |
+| `replay`: 退出 0 | 数学证据与设计绑定通过；若原结果预算不足，其 `target_met` 仍为 false |
+| `replay`: 退出 4 | 设计不匹配、证书篡改或算术断言失败 |
+| 输入/文件错误，退出 2 | 不把非法输入当作物理不可行 |
+
+要判断外载荷和三维容差盒，继续使用下方 `analyze` 工作流。力域精度、有限载荷能力和无限法向力闭合是三个不同问题。
+
+## 界为何可复验
+
+证书首先明确一个有限数学模型：把保存的 SI binary64 数值精确解释为有理数，然后精确计算摩擦边、力臂与每个接触三角形。法向已由原加载器用浮点数规范化；这里没有包住该规范化与实际测量误差。法向容量是原模型中两个锥边系数之和的上限。**严格包络只针对这个保存的生成元模型，不针对理想无限精度法向或真实硬件。** 报告导出法向模平方偏离 1 的数值。
+
+每个接触的三个顶点是零力和两个达到法向容量的摩擦边。设顶点的接触力为 fᵢⱼ、力矩为 mᵢⱼ，所需总接触力矩 b=−Tz。对外力方向 u 和任意有理数 q，都有：
+
+$$h_K(u)\le q b+\sum_i\max_j(-u^T f_{ij}-q m_{ij}).$$
+
+HiGHS 提供一个近似 q 以加快寻找。程序随后考察有限个精确折点，找到可插值达到 b 的最大值接触面，重建精确可行分配，并证明该分配的支持值**等于上述上界**。即使浮点 LP 失败，有限折点回退仍可提供同样的算术证据；状态和成本如实保存。重放器不需要重做这项搜索，只检查提供的等式与容量。
+
+已验证支持点的凸包 P 是内集，已验证支持半平面的交 Q 是外集，所以 `P ⊆ K ⊆ Q`。计算 Q 每个顶点到 P 的精确距离平方，最大值 E² 给出 `Hausdorff(K,P)² ≤ E²`；凸性将顶点上的界延伸到整个 Q。面积由内外多边形的精确面积夹住。终止比较使用有理数平方，显示的平方根朝外舍入。
+
+生产代码用多边形裁剪和 monotone-chain 凸包；独立重放器用边界线交点和 gift-wrap 凸包，从原设计重新计算每个支持证书、每步历史、面积和最终距离。报告校验和只防意外混用，不是身份签名；测试会重新计算篡改后的校验和，再要求算术检查拒绝它。
+
+完整推导与冻结矩阵见 [V3 design](v3/docs/design.md)。原始资料及实际阅读范围见 [V3 references](v3/docs/references.md)。这是已有凸优化方法在此有限模型上的实现，不宣称新算法。
+
+## 固定矩阵的实际结果与代价
+
+新增独立 oracle 枚举小规模接触三角形乘积的顶点和边，再与力矩平面求交；它不导入任何生产 LP、支撑或重放算法。固定 8 个案例、8/16/32 次预算，共 18 对、36 行结果；所有负面/中性结果都保留在 [study.csv](v3/evidence/study.csv)。
+
+| 同一预算上限 | 原固定角采样最坏遗漏 | V3 内集实际最坏遗漏 | V3 可证明距离上界 |
+|---|---:|---:|---:|
+| 四接触，8 次 | 32.061 N | 6.255 N | 25.347 N，目标未达 |
+| 四接触，16 次 | 6.022 N | 1.305 N | 2.741 N，目标未达 |
+| 四接触，32 次 | 约 4.89e−11 N | 0 N，实际用 22 次 | 0 N |
+| 薄旋转双夹，16 次 | 1.2 N | 0 N，实际用 10 次 | 约 1.35e−15 N |
+
+这不是所有输入的速度/精度承诺。V3 的有理计算在四接触例子上更慢；构造与重放时间在 CSV 中分别记录，单次主机计时不作统计性能结论。也保留了一个必要的负结果：力矩双夹和薄旋转例在 8 次时，独立 oracle 已看出内集完整，V3 仍因外界未足够收紧而报告预算不足；不会借 oracle 结果伪造生产成功。
+
+实际不良缩放案例使用 1e−12 m 力臂、1e12 N 容量和 1e−10 摩擦。HiGHS 的原始候选虽返回 optimal，某方向支持值与精确结果相差约 480 N。该差值并非未经可行性检查的“严格最优差距”；报告同时保存原始力矩/容量残差。V3 重建后用 10 次查询得到内外一致，独立检查通过。见 [bad-scaling.json](v3/evidence/bad-scaling.json)。
+
+![Budget and cost comparison](v3/demo/study-comparison.png)
+
+## 复现与存档
+
+```bash
+python -m unittest discover -s tests -v
+python v3/reproduce.py
+```
+
+完整脚本在 `v3/` 内记录新证据，不覆盖原 `demo/` 与 V1 `evidence/`。当前测试覆盖原 26 项以及 21 项新增解析/边界/重放/CLI 检查；实际最终执行记录见 [V3 reproduce.json](v3/evidence/reproduce.json)。脚本包括原 9 条 CLI 回归、13 条 V3 工作流、完整研究矩阵、实际 wheel 安装与 3 个安装副本调用。
+
+`v3/source-manifest.json` 仅绑定稳定代码/输入；`v3/artifact-manifest.json` 绑定输出产物。两者排除评审、可变元数据、运行日志与清单自身。原 `evidence/source-manifest.json` 和 `delivery-manifest.json` 是 1.0.1 的历史作者冻结清单，不是当前源摘要。最终完整文件字节由根代理的 Git tree 固定。
+
+剩余范围仍包括真实材料/几何不确定性、共享执行器、弹性和动态接触；V1 的最小法向、α/ρ 最优上界仍由 HiGHS 状态支持，V3 仅升级固定力矩支持函数及多边形证据。没有浏览器或硬件验证。当前版本不能自称最终独立评审通过。
+
+---
+
+## 保留的 V1 全工作流与模型说明
 
 二维刚体、固定接触、有限法向载荷的静力分析工具。输入接触位置、朝向、摩擦和容量，以及多组外力/外力矩，得到接触力分配、独立平衡复核、载荷倍率、完整外载荷容差盒余量、固定力矩力域、可复查的失败证据和图表。
 
-**当前版本 1.0.1；V0/V1 已实现，独立评审与 V2/V3 待完成。** 执行环境更换后，本目录为语义重建版本，不宣称与丢失的 1.0.0 字节一致。`evidence/` 内的执行记录来自当前环境重新运行。本项目服务于机械教学与夹具方案初步分析；不模拟接触形成、弹性预紧或动态滑移，也不构成真实夹具的认证。
+**下面保留 V1 工作流和 1.0.1 历史验证说明；当前可执行版本为 1.1.0，新增 V3 能力见上方。** 执行环境更换后，本目录为语义重建版本，不宣称与丢失的 1.0.0 字节一致。`evidence/` 内的执行记录来自当前环境重新运行。本项目服务于机械教学与夹具方案初步分析；不模拟接触形成、弹性预紧或动态滑移，也不构成真实夹具的认证。
 
 ![Four-contact fixture](demo/workbench.png)
 
@@ -140,7 +225,7 @@ $$(-w_{external})\cdot y > \sum_i C_i\max(0,\,g_i^-\cdot y,\,g_i^+\cdot y).$$
 
 ### 固定力矩力域
 
-主图固定选定工况的外部 Tz，在 Fx/Fy 平面求多个方向上的支持最大点，然后取凸包。每个点都附有独立可行性复核，凸包是**可行内多边形**；没有声称 64 个方向已发现所有顶点，也没有给出面积或距离误差界。空截面和点/线段退化情况单独处理。图中的虚线框只展示 Fx/Fy 半宽，完整的 Tz 容差另由三维盒检查决定。V3 候选将增加自适应细化和可独立重算的误差/最优性界，当前尚未实现。
+主图固定选定工况的外部 Tz，在 Fx/Fy 平面求多个方向上的支持最大点，然后取凸包。每个点都附有独立可行性复核，凸包是**可行内多边形**；没有声称 64 个方向已发现所有顶点，也没有给出面积或距离误差界。空截面和点/线段退化情况单独处理。图中的虚线框只展示 Fx/Fy 半宽，完整的 Tz 容差另由三维盒检查决定。这是 `analyze` 保留的 V1 语义；新增 `refine` 已实现下述独立可复验的有理数内外界，原 `analyze` 不被悄悄改成另一种算法。
 
 ## 实际重跑的结果
 

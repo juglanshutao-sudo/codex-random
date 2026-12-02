@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "Diagonal segment",
+  "description": "",
+  "units": {
+    "position": "m",
+    "force": "N",
+    "moment": "N*m"
+  },
+  "reference_origin": [
+    0.0,
+    0.0
+  ],
+  "outline": [],
+  "contacts": [
+    {
+      "id": "diagonal",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      "mu": 0.0,
+      "normal_cap": 10.0,
+      "enabled": true
+    }
+  ],
+  "load_cases": [
+    {
+      "id": "slice",
+      "wrench": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

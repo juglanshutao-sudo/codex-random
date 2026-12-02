@@ -1,25 +1,30 @@
-# 独立审查入口 — 当前待审
+# 独立审查入口 — V2/V3 当前待复审
 
-项目 `20261202-d5305138-P07`，作者 `/root/p07`，恢复 V1 版本 1.0.1。
+项目 `20261202-d5305138-P07`，作者 `/root/p07`。当前软件 **1.1.1**，默认求解器 **structured-swaps-3**。V2 两项 Minor 的作者修正与 V3 实现、实测已完成；新的独立复审尚待根负责人绑定不可变源码目标后派发。作者没有自行签署通过或执行 Git。
 
-**状态：等待根负责人冻结确切源码并派发独立评审。** 作者没有自行签署独立通过，也没有自行执行 Git。确切 Git 提交、评审者和评审报告由根负责人在交接后绑定；本文件不虚构这些标识。
+根负责人传回的旧 V1 ops 独立审查确曾执行，其原始报告/枚举日志在第二次环境丢失时未保存。这里不补造该日志，不把历史结果当作当前独立证明。原 V1 生产证据、作者报告和旧负结果均保留，新审查须针对当前确切冻结版本真实重跑。
 
-## 审查目标
+## 先读与定位
 
-先阅读本项目 `README.md`、`docs/owner-report.md` 和批次 `briefs/P07.md` / `briefs/REVIEW.md`。产品是可复现 CLI 和图册；无浏览器验证。按冻结提交审查，勿以目录当前头部悄悄替代该版本。
+- `README.md`：使用流程、约束语义、输入/输出和当前限制。
+- `docs/owner-report.md`：本轮真实命令、数据、比较公平性、软目标退步和仍unknown的压力输入。
+- `docs/format.md`：分量构造条件、CSP支持缓存/回退、必要容量界、预算计量与独立校验边界。
+- `docs/v3-design.md`、`v3-validation-protocol.md`、`v3-refinement-protocol.md`：实现/运行前固定的协议。
+- 批次 `briefs/P07.md` / `briefs/REVIEW.md`：范围与独立审查要求。
 
-建议独立检查：
+## 建议独立动作
 
-- `python3 -m unittest discover -s tests -v`，以及 `scripts/reproduce.py` 的 5 个实际端到端案例。
-- 手工推导容量不均衡的行/列目标；与空表、单占用行的 Cramér's V 分母区别。观察 `test_v0.py` 的独立 oracle。
-- 预留/边缘/控制/固定单位交互、重复名、跨样本记录的处理内生物分组、不可行证明与搜索耗尽措辞。
-- 阅读 `verify.py` 的独立物理孔遍历、候选校验及 CSV 全字段比对；它不导入 core/io。执行 `scripts/check_adversarial.py` 或自行构造“改内容再重算 SHA”的反例。
-- 从 CSV 或 JSON 实际重开；检查手工候选选择的原因、父方案散列和更改后的选择策略；观察 `--force` 只删除上一份清单里的旧生成文件。
-- 先直接打开 `evidence/preview-96.png`、`preview-384-detail.png` 与全部联系表再看渲染源码；查看中文 SVG/PDF 字形。渲染清单不是图像观察的替代品。
-- 复核 `docs/v3-feasibility-probe.md` 与六个已知可行棋盘的失败证据；这是真实算法缺口，而不是新方法已完成的宣称。
+1. `python -m unittest discover -s tests -v`。检查旧V0容量目标与Cramér’s V已知答案，以及真实图/CSP、固定身份、预算和重封反例；不要仅按测试数量判断正确。
+2. 独立推导和枚举小图，覆盖断开图、奇数组容量、固定单位、空位、父处理与生物上限同时出现。作者已有180例/17,862枚举，但新的评审应自行设计反例。重点审查trail回退后support是否精确，以及容量上界/强制是否可能误剪可行解。
+3. 对满96/384严格双色seed0/1/2复核已知物理见证、zero-soft-swap初始化，并改变孔洞与固定位置，排除棋盘特判。原random对照与V1六个失败仍可查阅。
+4. 复核 `evidence/v3-refinement/extra-four-color-stress.json`：三个已知可行四色384仍unknown。节点、工作计量和墙时分开，`domain-scan-v1`与`support-bitsets-v2`工作不可直接比值声称加速。
+5. 阅读不导入生产求解器的 `verify.py`，自行重封SHA的布局/初始分数/预算等反例；验证器不能认证搜索计数是否真实执行，这个边界已公开。
+6. 在新输出路径实际执行plan→validate→export、比较和带原因选择。整轮脚本可用 `python scripts/reproduce_v3.py --run-label independent`；名称必须未使用，不能覆盖作者或历史证据。
+7. 先实际打开 `evidence/v3-refinement/preview-print-original-96.png`、`preview-print-original-96-feasibility.png`、`preview-strict-384-detail.png` 与所有九张联系表，再查看渲染源码。五图册57页、十张SVG均有真实图像。没有浏览器、硬件或真实实验验证。
+8. 用 `python scripts/source_manifest.py --check` 核对**当前**schema-2源码范围；添加评审文件不应使其失败。旧schema-1 `evidence/source-manifest.json`保留历史范围，不应在当前源码上重建覆盖。category应精确为C。
 
-## 已知范围和交接材料
+## 源码与交付绑定
 
-五份当前冻结成品在 `examples/output-*`，执行摘要在 `evidence/v1-results.json`，全测试在 `evidence/tests-current.txt`，安装在 `evidence/installed-smoke.json`。源文件的内容清单将写入 `evidence/source-manifest.json`，以方便审查者验证待审代码与运行证据的内容对应；根负责人仍需绑定不可变 Git 目标。
+`evidence/source-manifest-current.json` 绑定生产代码、测试、脚本、原始输入和列明的技术文档。reviews、owner/iterations/visual状态、project.json、生成证据和成品被明确排除，避免审查报告与被审散列互相包含。报告可引用该source-only散列；完整交付和评审目标仍由根负责人的不可变Git快照绑定。
 
-本轮 Git 工作仅由根负责人负责。评审报告应包含准确源版本、真实操作、发现/严重性/复现路径和仍未验证的部分；发现后回派同一负责人修正，保留原始反例和新复验结果。
+当前作者证据：`evidence/v3-refinement/`；当前成品：`examples/v3-refinement/`。历史primary：`evidence/v3/`、`examples/v3/output-*`；历史V1：`evidence/v1-results.json`、`examples/output-*`、`docs/owner-report-v1.md`。保留所有负结果；新发现回派同一负责人修正后，分别追加新验证，不把旧失败改写成成功。

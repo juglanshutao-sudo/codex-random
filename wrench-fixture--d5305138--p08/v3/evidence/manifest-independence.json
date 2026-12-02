@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "method": "real file mutations in an isolated temporary copy; no production metadata temporarily modified",
+  "mutated_excluded_records": [
+    "project.json",
+    "docs/owner-report.md",
+    "docs/iterations.md",
+    "docs/reviews/new-review.json",
+    "v3/source-manifest.json",
+    "v3/artifact-manifest.json"
+  ],
+  "before": "8fa1405d8c7c2dd26d9bae76f27df8e7921bbb3914aec767fef844e35da5621b",
+  "after_metadata_changes": "8fa1405d8c7c2dd26d9bae76f27df8e7921bbb3914aec767fef844e35da5621b",
+  "after_production_change": "b650bc8ae1cc7907a9c3aefe90c559372a8512462fdd6b34806f8bc133f57b86",
+  "metadata_invariant": true,
+  "production_sensitive": true,
+  "source_files": 40,
+  "artifact_files": 152
+}

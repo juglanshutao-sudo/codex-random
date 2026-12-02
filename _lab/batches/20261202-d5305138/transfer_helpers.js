@@ -64,7 +64,7 @@
     let group = [], characters = 0;
     for (const entry of [...transfer.entries, ...attached]) {
       const size = JSON.stringify(entry).length;
-      if (group.length && characters + size > 220000) {
+      if (group.length && characters + size > 600000) {
         groups.push(group); group = []; characters = 0;
       }
       group.push(entry); characters += size;

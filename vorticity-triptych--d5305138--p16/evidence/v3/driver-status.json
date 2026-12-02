@@ -1,0 +1,133 @@
+{
+  "run_id": "20261202T113010Z-3",
+  "pid": 3,
+  "status": "completed_media_verified_owner_inspection_pending",
+  "project_directory": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+  "target_frames": 1728,
+  "completed_frames": 1728,
+  "started_utc": "2026-12-02T11:30:10.096734+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "compare-transport",
+        "--study",
+        "recipes/transport-study-v3.json",
+        "--recipe",
+        "recipes/tidal-seam.json",
+        "--output",
+        "outputs/v3",
+        "--segment-budget",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "evidence/v3/driver-runs/20261202T113010Z-3/segment-03.log",
+      "seconds": 598.4719463700003
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "compare-transport",
+        "--study",
+        "recipes/transport-study-v3.json",
+        "--recipe",
+        "recipes/tidal-seam.json",
+        "--output",
+        "outputs/v3",
+        "--segment-budget",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "evidence/v3/driver-runs/20261202T113010Z-3/segment-04.log",
+      "seconds": 761.2064371679999
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "compare-transport",
+        "--study",
+        "recipes/transport-study-v3.json",
+        "--recipe",
+        "recipes/tidal-seam.json",
+        "--output",
+        "outputs/v3",
+        "--segment-budget",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "evidence/v3/driver-runs/20261202T113010Z-3/segment-05.log",
+      "seconds": 447.40856072799943
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "compare-transport",
+        "--study",
+        "recipes/transport-study-v3.json",
+        "--recipe",
+        "recipes/tidal-seam.json",
+        "--output",
+        "outputs/v3",
+        "--segment-budget",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "evidence/v3/driver-runs/20261202T113010Z-3/segment-06.log",
+      "seconds": 367.07202186700033
+    }
+  ],
+  "run_directory": "evidence/v3/driver-runs/20261202T113010Z-3",
+  "current_segment": 6,
+  "current_log": "evidence/v3/driver-runs/20261202T113010Z-3/segment-06.log",
+  "per_channel_max_relative_residual": {
+    "bounded-maccormack": {
+      "blue": 0.048445693646327136,
+      "ochre": 0.04308858672879264
+    },
+    "fct-mc-ssp2": {
+      "blue": 6.8850356940674e-15,
+      "ochre": 4.4605465322318296e-15
+    }
+  },
+  "completed_utc": "2026-12-02T12:06:24.748130+00:00",
+  "comparison_report_sha256": "7ae2453aea681399de7882a970f8ae667e3da9a74f31f01a7bde499b6dc5f573",
+  "verification_sha256": "e7ecc5b8e72822b69ef1d8cc135df4395e46e36d2c0ef6851dff601d2780d681",
+  "movies_sha256": {
+    "transport-comparison.mp4": "5763a580e84da8c1def5ebd615cded1f432e90f3923a6874db49a83981825476",
+    "tidemarks-conservative.mp4": "b8ee94c38f162a1098383ac5ce200505e058b63235cb14a56f7cb7740d9078d3"
+  },
+  "movie_bytes": {
+    "transport-comparison.mp4": 6074831,
+    "tidemarks-conservative.mp4": 7565192
+  },
+  "mass_summary": {
+    "bounded-maccormack": {
+      "max_total_relative_mass_residual": 0.045142556953307246,
+      "final_total_relative_mass_residual": 0.04313248653357877,
+      "final_signed_total_mass_residual": 0.007246535494305047,
+      "final_mass": 0.08090185623622875,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 600.0876738480247,
+      "scalar_subcycles": 2021
+    },
+    "fct-mc-ssp2": {
+      "max_total_relative_mass_residual": 5.024215236220276e-15,
+      "final_total_relative_mass_residual": 1.8585610550936904e-15,
+      "final_signed_total_mass_residual": -3.122502256758253e-16,
+      "final_mass": 0.07365532074192341,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 1684.5928678349965,
+      "scalar_subcycles": 5300
+    }
+  }
+}

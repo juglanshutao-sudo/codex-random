@@ -4,28 +4,54 @@
   "slot": "P07",
   "title": "孔板排布册 / Plate Ledger",
   "category": "C",
-  "core_mechanism": "固定种子的多候选约束交换分配，分别计算容量比例平衡与占用边际行列关联，冻结完整布局并由不导入求解器的验证器逐孔复算",
+  "core_mechanism": "实际可用孔图的分量方向构造与有界计数CSP，支持可回退域缓存和残余行列容量传播；保留软平衡交换、冻结初始见证和独立逐孔验算",
   "path": "plate-layout--d5305138--p07",
   "owner": "/root/p07",
   "status": "implemented_pending_review",
-  "version": "1.0.1",
+  "version": "1.1.1",
   "run": "python3 -m plate_layout plan examples/kinase-96.json --seed 20261202 --out output/my-plate",
-  "demo": "examples/output-96/plate.svg",
-  "preview": "evidence/preview-96.png",
+  "demo": "examples/v3-refinement/print-original-96/plate.svg",
+  "preview": "evidence/v3-refinement/preview-print-original-96.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
-    {"url": "https://github.com/ssi-dk/CD-MRG-PlatePlanner", "read_date": "2026-12-02", "scope": "官方 README、恢复前实际阅读 QC 配置与 Study 实现展示；恢复时重新读取 README", "observation": "样本清单、分组随机化、QC 固定模式与运行列表是已有实际工作流"},
-    {"url": "https://bioconductor.org/packages/3.24/bioc/vignettes/OSAT/inst/doc/OSAT.pdf", "read_date": "2026-12-02", "scope": "第2节工作流与第3节目标函数、分块初始化和有限交换；恢复时重新阅读", "observation": "不完整/不均衡样本需要容量比例目标，冻结分配需转交 CSV"},
-    {"url": "https://docs.opentrons.com/python-api/labware/", "read_date": "2026-12-02", "scope": "Custom labware、Well ordering 与 Accessor methods；恢复时重新阅读", "observation": "孔位名称和行优先/列优先顺序必须显式保留，防止转交歧义"}
+    {
+      "url": "https://github.com/ssi-dk/CD-MRG-PlatePlanner",
+      "read_date": "2026-12-02",
+      "scope": "官方 README、恢复前实际阅读 QC 配置与 Study 实现展示；恢复时重新读取 README",
+      "observation": "样本清单、分组随机化、QC 固定模式与运行列表是已有实际工作流"
+    },
+    {
+      "url": "https://bioconductor.org/packages/3.24/bioc/vignettes/OSAT/inst/doc/OSAT.pdf",
+      "read_date": "2026-12-02",
+      "scope": "第2节工作流与第3节目标函数、分块初始化和有限交换；恢复时重新阅读",
+      "observation": "不完整/不均衡样本需要容量比例目标，冻结分配需转交 CSV"
+    },
+    {
+      "url": "https://docs.opentrons.com/python-api/labware/",
+      "read_date": "2026-12-02",
+      "scope": "Custom labware、Well ordering 与 Accessor methods；恢复时重新阅读",
+      "observation": "孔位名称和行优先/列优先顺序必须显式保留，防止转交歧义"
+    }
   ],
   "references": [
     "https://github.com/ssi-dk/CD-MRG-PlatePlanner",
     "https://bioconductor.org/packages/release/bioc/html/OSAT.html",
-    "https://docs.opentrons.com/python-api/labware/"
+    "https://docs.opentrons.com/python-api/labware/",
+    "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html",
+    "https://networkx.org/documentation/stable/_modules/networkx/algorithms/bipartite/basic.html",
+    "https://developers.google.com/optimization/cp/cp_solver"
   ],
-  "evidence": "evidence/v1-results.json",
+  "evidence": "evidence/v3-refinement/results-refinement.json",
   "owner_report": "docs/owner-report.md",
-  "keywords": ["plate layout", "constrained randomization", "96 well", "384 well", "audit", "CSV", "printable atlas"],
-  "recovery": "Same project and owner; original unpushed V1 lost after environment replacement. Version 1.0.1 reconstructed and all current evidence rerun; independent V2 and substantive V3 pending."
+  "keywords": [
+    "plate layout",
+    "constrained randomization",
+    "96 well",
+    "384 well",
+    "audit",
+    "CSV",
+    "printable atlas"
+  ],
+  "recovery": "Same project and owner. V1 1.0.1 was rebuilt and truly rerun after environment losses; historical bundles remain. V2 minor fixes and V3 1.1.1 implementation are complete as owner work; a new independent review is pending. Lost independent V1 raw logs are not represented as available evidence."
 }

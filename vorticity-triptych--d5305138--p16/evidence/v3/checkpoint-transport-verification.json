@@ -37,20 +37,80 @@
         "metadata"
       ],
       "second_restore": "already_present_and_verified"
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0864.npz.parts.json",
+      "bytes": 17305038,
+      "sha256": "a8cde40c88033227618d103fe90539a14b354059eca372cfabfa28f287d36865",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1152.npz.parts.json",
+      "bytes": 16946411,
+      "sha256": "d089c8f9b6d973cd9a5faed4c59b10cd1968311fc1d44fc3f240abd08b92de8c",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1440.npz.parts.json",
+      "bytes": 16813787,
+      "sha256": "e5e3eeab2bd1330be8a4c3564664c4086bc928809a496e16ae81f8fc342a5aa5",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1728.npz.parts.json",
+      "bytes": 16804137,
+      "sha256": "be69e374347b803f66b7520524c80b18fce3f35e9b27ac0083aeb9e010eb177a",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
     }
   ],
   "deterministic_two_part_fixture_failure_cases": [
     {
       "case": "missing_part",
       "exit_code": 2,
-      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-b4gwdzlh/missing_part/pair-0001.npz.part-000.bin",
+      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-nsyqzbuj/missing_part/pair-0001.npz.part-000.bin",
       "foreign_bytes_unchanged": true,
       "partial_output_not_published": true
     },
     {
       "case": "corrupt_part",
       "exit_code": 2,
-      "stderr": "checkpoint parts: Part SHA256 mismatch: /tmp/tidal-transport-verify-b4gwdzlh/corrupt_part/pair-0001.npz.part-000.bin",
+      "stderr": "checkpoint parts: Part SHA256 mismatch: /tmp/tidal-transport-verify-nsyqzbuj/corrupt_part/pair-0001.npz.part-000.bin",
       "foreign_bytes_unchanged": true,
       "partial_output_not_published": true
     },
@@ -85,14 +145,14 @@
     {
       "case": "foreign_destination",
       "exit_code": 2,
-      "stderr": "checkpoint parts: Refusing to replace different existing checkpoint: /tmp/tidal-transport-verify-b4gwdzlh/foreign_destination/out/pair-0001.npz",
+      "stderr": "checkpoint parts: Refusing to replace different existing checkpoint: /tmp/tidal-transport-verify-nsyqzbuj/foreign_destination/out/pair-0001.npz",
       "foreign_bytes_unchanged": true,
       "partial_output_not_published": true
     },
     {
       "case": "symlink_destination",
       "exit_code": 2,
-      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-b4gwdzlh/symlink_destination/out/pair-0001.npz",
+      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-nsyqzbuj/symlink_destination/out/pair-0001.npz",
       "foreign_bytes_unchanged": true,
       "partial_output_not_published": true
     }

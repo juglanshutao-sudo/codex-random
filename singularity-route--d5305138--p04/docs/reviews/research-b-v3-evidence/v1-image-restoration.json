@@ -1,0 +1,129 @@
+{
+  "reviewer": "/root/research_b",
+  "restored_at_utc": "2026-12-02T12:00:56.110709+00:00",
+  "original_review_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "current_bound_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "old_report_conclusions_unchanged": true,
+  "overwritten_existing_files": false,
+  "historical_video_frame_checksums_match": true,
+  "original_video_sha256": "3bb4744d2b113ce610cafe5960ff9777c36c7b68d5087997d90a2952854c1a28",
+  "old_renderer_source_sha256": "f9c4688850effe3468ed42a86fa28e0e127f0897dfd4f60ed694ee49300b924c",
+  "requested_derived_pngs": 7,
+  "additional_missing_still": 1,
+  "records": [
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-frame-01.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "ce35e63d8f063561a962011da4be66702c013dfd397842022f557cf569ecd1ed"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-frame-02.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "290e6a77445f8fa04b4cebd957408b66ab45525af7892dc5f35cc69f537ab2c2"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-frame-03.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "d6fab2b567f3ac673eb9c713b3424cefc28b8e28a038c214cb31addf24008041"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-frame-04.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "ba602b516458f3d9554c7d145bff0ff5261b5c6619692abf9ac796cf0dc0c23d"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-frame-05.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "eb77d0e0d906c213ce4cbfb3895df2b07f38cb985bcf80af2b8e47092c84c180"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/initial-video-contact.png",
+      "source_video": "evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "8fa064388e34d8ceb64f160c702075b137ed512c01ce7324d592db29e26fdf3c"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/regenerated-final.png",
+      "source_video": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/demo/replay.mp4",
+      "kind": "new derived PNG from surviving video; original PNG bytes unavailable",
+      "sha256": "eb77d0e0d906c213ce4cbfb3895df2b07f38cb985bcf80af2b8e47092c84c180"
+    },
+    {
+      "destination": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/stuck-output/frame.png",
+      "source": "saved V1 stuck-arm.json/stuck-path.csv/stuck-output/trace.csv; visual.py hash identical to V1",
+      "kind": "new rendering of missing additional still, not original PNG recovery",
+      "sha256": "c46ba75f2d1223a2b8dcb21a588ad19999f9f52577ef1e8a73ba65a45b19fef1"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "evidence/demo/replay.mp4",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-01.stdout.txt",
+      "stderr": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-01.stderr.txt"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/demo/replay.mp4",
+        "-f",
+        "framemd5",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-02.stdout.txt",
+      "stderr": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-02.stderr.txt"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "evidence/demo/replay.mp4",
+        "-vf",
+        "select=eq(n\\,0)+eq(n\\,20)+eq(n\\,40)+eq(n\\,60)+eq(n\\,79)",
+        "-vsync",
+        "vfr",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/initial-frame-%02d.png"
+      ],
+      "returncode": 0,
+      "stdout": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-03.stdout.txt",
+      "stderr": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-03.stderr.txt"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/demo/replay.mp4",
+        "-vf",
+        "select=eq(n\\,79)",
+        "-frames:v",
+        "1",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/regenerated-final.png"
+      ],
+      "returncode": 0,
+      "stdout": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-04.stdout.txt",
+      "stderr": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/v1-image-restoration/command-04.stderr.txt"
+    }
+  ]
+}

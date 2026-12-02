@@ -4,13 +4,13 @@
   "slot": "P08",
   "title": "夹持力域工作台 / Wrench Fixture",
   "category": "C",
-  "core_mechanism": "Exact planar Coulomb cone edges and moment arms form bounded contact LPs, with independent Cartesian equilibrium and support-separation checks.",
+  "core_mechanism": "Bounded planar Coulomb-edge LPs with independent equilibrium/separation checks; adaptive fixed-moment inner/outer force polygons certified by exact rational scalar-dual faces and standalone replay.",
   "path": "wrench-fixture--d5305138--p08",
   "owner": "/root/p08",
   "status": "implemented_pending_review",
-  "version": "1.0.1",
-  "run": "python -m wrench_fixture analyze examples/bench_fixture.json --out out --case drilling",
-  "demo": "demo/workbench.png",
+  "version": "1.1.0",
+  "run": "python -m wrench_fixture refine examples/bench_fixture.json --case drilling --out out --budget 32 --tolerance 0.05",
+  "demo": "v3/demo/edited/adaptive.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
@@ -39,17 +39,26 @@
   "references": [
     "https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/",
     "https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_static_friction_cone_constraint.html",
-    "https://graspit-simulator.github.io/build/html/grasp_quality.html"
+    "https://graspit-simulator.github.io/build/html/grasp_quality.html",
+    "https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf",
+    "https://docs.python.org/3.12/library/fractions.html",
+    "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"
   ],
-  "evidence": "evidence/reproduce.json",
+  "evidence": "v3/evidence/reproduce.json",
   "owner_report": "docs/owner-report.md",
   "verification": {
-    "phase": "post-environment-replacement real execution",
-    "unit_tests_passed": 26,
-    "cli_workflows_passed": 9,
-    "saved_reopened_report_equal": true,
-    "package_build_and_installed_import_passed": true,
-    "rendered_pngs_actually_opened": 4,
+    "phase": "fresh current V3 execution 2026-12-02T12:15:45–12:16:30Z",
+    "unit_tests_passed": 47,
+    "unchanged_v1_tests": 26,
+    "new_v3_tests": 21,
+    "v1_cli_workflows_passed": 9,
+    "v3_cli_workflows_expected_outcomes": 13,
+    "subprocesses_with_expected_exit": 29,
+    "saved_reopened_v1_report_equal": true,
+    "installed_copy_checks": 3,
+    "v3_rendered_pngs_actually_opened": 4,
+    "independent_oracle_study_rows": 36,
+    "independent_oracle_case_budget_pairs": 18,
     "browser_verified": false,
     "hardware_verified": false,
     "independent_review_completed": false
@@ -61,18 +70,23 @@
     "old_logs_reused_as_new": false
   },
   "stages": {
-    "V0": "complete_with_fresh_analytic_and_negative_evidence",
-    "V1": "implemented_pending_independent_review",
-    "V2": "pending_independent_review_and_fix",
-    "V3": "pending_adaptive_support_refinement_independent_bounds_and_report_binding"
+    "V0": "complete_with_preserved_analytic_and_negative_evidence",
+    "V1": "complete_preserved_with_fresh_26_test_and_9_CLI_regression",
+    "V2": "no_independent_fix_completion_claimed; previous_initial_raw_review_lost; final_recheck_pending",
+    "V3": "implemented_exact_adaptive_enclosures_and_independent_replay_pending_review"
   },
   "limits": [
-    "Fixed contacts, one planar rigid body and static friction only.",
-    "Objective sums every contact normal, including supports; not actuator sizing.",
-    "Independent physical feasibility/certificate checks are floating-point, not exact rational proof.",
-    "Optimal normal sum and alpha/rho upper bounds rely on HiGHS optimal status.",
-    "Sampled force slice is an inner polygon without a V1 error bound.",
-    "Uncertainty allows different contact allocations for each realization."
+    "Strict V3 enclosure is for canonical binary64 data interpreted as exact rational generators; normalization and real measurement error excluded.",
+    "V3 exact certificates cover fixed-moment support subproblems, not V1 normal-sum/alpha/rho optimal upper bounds.",
+    "Fixed contacts, one planar rigid body and static friction; no shared actuators, compliance, pressure or hardware certification.",
+    "Query budgets may retain a valid enclosure without meeting requested error.",
+    "Exact reconstruction and replay add measured computational cost; independent exponential oracle limited to five active contacts.",
+    "Report digests bind content/design but are not identity or timing authentication."
   ],
-  "category_description": "机械与工程分析工具：二维固定接触静力工作台"
+  "category_description": "机械与工程分析工具：二维固定接触静力工作台",
+  "source_manifest": "v3/source-manifest.json",
+  "artifact_manifest": "v3/artifact-manifest.json",
+  "v3_reading_record": "v3/docs/references.md",
+  "v3_frozen_protocol": "v3/docs/design.md",
+  "v3_results": "v3/docs/results.md"
 }

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "stage": "Owner V2/V3 handoff; independent review pending",
+  "software_version": "1.1.1",
+  "source_tree_sha256": "04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937",
+  "source_files": 57,
+  "binding_scope": "Selected author evidence and status at handoff; not an independent certificate or signature. This binding record is excluded from the source-only manifest.",
+  "files": [
+    {
+      "path": "evidence/source-manifest-current.json",
+      "sha256": "5c08c5c58c3897f6131e4029d04443d297a0dab671093bb0e26ea7b28873aeeb"
+    },
+    {
+      "path": "evidence/source-manifest.json",
+      "sha256": "8db8e4b6dd4c20ccb2a17de4a9170074a915790e7e7b19f00498426c57b74d67"
+    },
+    {
+      "path": "evidence/v1-results.json",
+      "sha256": "8327629f17d6c20fde9b1920673e1f4f3a229ac4ee3a4d4c0af29b45d408bca9"
+    },
+    {
+      "path": "evidence/v3-feasibility-probe.json",
+      "sha256": "57b407af7e604ef3149d6fb2914295bd33da2be8523c3fc3e1d916d95cecec6b"
+    },
+    {
+      "path": "evidence/v3/results-primary.json",
+      "sha256": "e94feaef93d76888472722be9e9f3d0577aa99048b2e3bccaa6d2a3f6282b4ee"
+    },
+    {
+      "path": "evidence/v3/oracle-primary.json",
+      "sha256": "1cd73004d5d0e1be15d00557fdf4ae0fb80b7f60bbe7ce3ab170d698cdf9a9ff"
+    },
+    {
+      "path": "evidence/v3-refinement/results-refinement.json",
+      "sha256": "ede925b8749ac57bbbac0de0b71eb76dc0b2e46c6099fa9ab7c8e5f5c3bd8e5b"
+    },
+    {
+      "path": "evidence/v3-refinement/oracle-final.json",
+      "sha256": "88b5d6536e5c7a234be459eb94ed2ccaa7efc860c1fdbb6e726e6352374b48ef"
+    },
+    {
+      "path": "evidence/v3-refinement/tests-final.txt",
+      "sha256": "33ba4efc47e3077fe11b7273548ee997a1c056cf3916c7a113f7759494326d18"
+    },
+    {
+      "path": "evidence/v3-refinement/export-visual-audit.json",
+      "sha256": "0767e312a40055cc7a5ae366f5624d014dd09703113148e3c609354c06e16e77"
+    },
+    {
+      "path": "evidence/v3-refinement/installed-smoke.json",
+      "sha256": "357e918a095985078e24931f977b32e4edab1f18f6c2eb4b1de719104e0ffcb1"
+    },
+    {
+      "path": "docs/owner-report.md",
+      "sha256": "818d6e7fec9d7f7019156f1a136d3a5f3a8d003e1566b039fd48183a2796a085"
+    },
+    {
+      "path": "docs/visual-review-v3.md",
+      "sha256": "b808802e9d6b11fd5b6fd476beb910f8f3e56bb2872c5d9b202bd3bb17656454"
+    },
+    {
+      "path": "project.json",
+      "sha256": "2b1249fb2ff6ae461edcea46d5800a113fbc8f2b14af806af956a8f44efeeada"
+    }
+  ]
+}

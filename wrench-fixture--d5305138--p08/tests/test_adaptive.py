@@ -108,4 +108,122 @@ class AdaptivePersistenceChecks(unittest.TestCase):
             self.assertEqual(main(['refine','examples/opposed_jaws.json','--case','lift','--budget','1','--out',str(out),'--no-render']),3)
 
 
+class AdaptiveAdversarialChecks(unittest.TestCase):
+    def setUp(self):
+        self.jaws=Design.load('examples/opposed_jaws.json')
+
+    def test_independent_product_edge_oracle_across_nonzero_slices(self):
+        from v3.oracle import slice_vertices,directed_distance2
+        for mu,cap,moment in [(.1,20,.08),(.3,50,.6),(.7,35,-.8),(.5,40,.8)]:
+            d=self.jaws.edited(mu={'left':mu,'right':mu},caps={'left':cap,'right':cap})
+            r=adaptive_domain(d,moment,tolerance=1e-9,budget=32)
+            oracle=slice_vertices(d.to_dict(),moment)['vertices']
+            inner=[tuple(map(Fraction,p)) for p in r['inner_vertices_exact']]
+            outer=[tuple(map(Fraction,p)) for p in r['outer_vertices_exact']]
+            self.assertEqual(directed_distance2(inner,oracle),0)
+            self.assertEqual(directed_distance2(oracle,outer),0)
+            self.assertTrue(verify_domain(d,r)['passed'])
+
+    def test_bad_scaling_still_has_exact_support_evidence(self):
+        from v3.oracle import slice_vertices,directed_distance2
+        d=self.jaws.edited(positions={'left':[-1e-12,0],'right':[1e-12,0]},
+                          mu={'left':1e-10,'right':1e-10},caps={'left':1e12,'right':1e12})
+        r=adaptive_domain(d,7e-11,tolerance=.01,budget=32)
+        oracle=slice_vertices(d.to_dict(),7e-11)['vertices']
+        self.assertTrue(verify_domain(d,r)['passed'])
+        self.assertEqual(directed_distance2([tuple(map(Fraction,p)) for p in r['inner_vertices_exact']],oracle),0)
+        self.assertEqual(directed_distance2(oracle,[tuple(map(Fraction,p)) for p in r['outer_vertices_exact']]),0)
+
+    def test_lp_runtime_failure_uses_proven_exact_fallback(self):
+        from unittest.mock import patch
+        with patch('wrench_fixture.certified.linprog',side_effect=RuntimeError('deliberate failure injection')):
+            r=adaptive_domain(self.jaws,0,tolerance=.01,budget=16)
+        self.assertEqual(r['status'],'target_met')
+        self.assertEqual(r['lp_nonoptimal_calls'],r['lp_calls'])
+        self.assertTrue(verify_domain(self.jaws,r)['passed'])
+
+    def test_exact_endpoint_is_a_point(self):
+        d=self.jaws.edited(positions={'left':[-.125,0],'right':[.125,0]})
+        r=adaptive_domain(d,5,tolerance=0,budget=16)
+        self.assertEqual(r['status'],'target_met')
+        self.assertEqual(r['dimension_inner'],0)
+        self.assertTrue(verify_domain(d,r)['passed'])
+
+    def test_translated_coordinate_frame_preserves_exact_slice(self):
+        d=self.jaws.edited(positions={'left':[-.125,0],'right':[.125,0]})
+        r=adaptive_domain(d,.5,tolerance=0,budget=24)
+        data=d.to_dict();data['reference_origin']=[.5,-.25]
+        for c in data['contacts']:c['position']=[c['position'][0]+.5,c['position'][1]-.25]
+        shifted=Design.from_dict(data);other=adaptive_domain(shifted,.5,tolerance=0,budget=24)
+        self.assertEqual(r['inner_vertices_exact'],other['inner_vertices_exact'])
+        self.assertFalse(verify_domain(shifted,r)['passed'])
+
+    def test_origin_change_requires_moment_shear(self):
+        from v3.oracle import point_distance2,slice_vertices
+        d=self.jaws.edited(positions={'left':[-.125,0],'right':[.125,0]})
+        data=d.to_dict();data['reference_origin']=[.125,0];shifted=Design.from_dict(data)
+        point=(Fraction(0),Fraction(-20))
+        self.assertEqual(point_distance2(point,slice_vertices(d.to_dict(),1)['vertices']),0)
+        self.assertEqual(point_distance2(point,slice_vertices(shifted.to_dict(),3.5)['vertices']),0)
+        r=adaptive_domain(shifted,3.5,tolerance=1e-8,budget=24)
+        self.assertTrue(verify_domain(shifted,r)['passed'])
+
+    def test_rotation_matches_independent_geometry(self):
+        import math
+        from v3.oracle import slice_vertices,directed_distance2
+        a=.47;cs,sn=math.cos(a),math.sin(a);data=self.jaws.to_dict()
+        for c in data['contacts']:
+            for key in ['position','normal']:
+                x,y=c[key];c[key]=[cs*x-sn*y,sn*x+cs*y]
+        d=Design.from_dict(data);r=adaptive_domain(d,0,tolerance=1e-8,budget=32)
+        truth=slice_vertices(d.to_dict(),0)['vertices']
+        self.assertEqual(directed_distance2([tuple(map(Fraction,p)) for p in r['inner_vertices_exact']],truth),0)
+        self.assertTrue(verify_domain(d,r)['passed'])
+
+    def test_rehashed_polygon_history_and_count_tampering_rejected(self):
+        r=adaptive_domain(self.jaws,0,tolerance=.01,budget=16)
+        bad=deepcopy(r);bad['outer_vertices_exact'][0][0]='999'
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+        bad=deepcopy(r);bad['trace'][0]['area_outer_exact']='1'
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+        bad=deepcopy(r);bad['query_count']+=1
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+
+    def test_rehashed_lp_residual_and_target_tampering_rejected(self):
+        r=adaptive_domain(self.jaws,0,tolerance=.01,budget=1)
+        bad=deepcopy(r);bad['samples'][0]['lp']['moment_residual_exact']='1'
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+        bad=deepcopy(r);bad['target_met']=True;bad['status']='target_met'
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+        bad=deepcopy(r);bad['external_moment_nm']=.5;bad['contact_moment_exact']='-1/2'
+        self.assertFalse(verify_domain(self.jaws,rehash(bad))['passed'])
+
+    def test_invalid_budget_tolerance_and_geometry_are_rejected(self):
+        from wrench_fixture.model import DesignError
+        for budget in [0,129,True,1.5]:
+            with self.assertRaises(DesignError):adaptive_domain(self.jaws,budget=budget)
+        for tolerance in [-1,float('nan'),True]:
+            with self.assertRaises(DesignError):adaptive_domain(self.jaws,tolerance=tolerance)
+        with self.assertRaises(DesignError):self.jaws.edited(normals={'left':[0,0]})
+        with self.assertRaises(DesignError):self.jaws.edited(positions={'unknown':[0,0]})
+        self.assertFalse(verify_domain(self.jaws,None)['passed'])
+
+    def test_report_roundtrip_exact_and_replay_has_no_numeric_imports(self):
+        import subprocess,sys,tempfile
+        from pathlib import Path
+        r=adaptive_domain(self.jaws,0,tolerance=.01,budget=16)
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'certificate.json';p.write_text(json.dumps(r));self.assertEqual(json.loads(p.read_text()),r)
+            code="""import sys
+class Block:
+ def find_spec(self,name,*args):
+  if name.split('.')[0] in {'numpy','scipy','matplotlib'}:raise RuntimeError('forbidden numeric dependency '+name)
+sys.meta_path.insert(0,Block())
+from wrench_fixture.replay import main
+raise SystemExit(main(sys.argv[1:]))
+"""
+            result=subprocess.run([sys.executable,'-c',code,'examples/opposed_jaws.json',str(p)],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+
+
 if __name__=='__main__':unittest.main()

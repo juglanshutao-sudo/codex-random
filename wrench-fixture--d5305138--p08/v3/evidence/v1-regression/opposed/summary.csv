@@ -1,0 +1,4 @@
+variant,case,status,total_normal_n,load_factor,load_factor_status,tolerance_scale,tolerance_status,requested_box_status,requested_box_feasible,residual_fx_n,residual_fy_n,residual_tz_nm,limitation
+Opposed-jaw benchmark,lift,feasible,40.0,2.0,optimal,5.0,optimal,feasible,True,0.0,0.0,0.0,none
+Opposed-jaw benchmark,torque,feasible,40.0,2.0,optimal,,unbounded,feasible,True,0.0,0.0,0.0,none
+Opposed-jaw benchmark,lever_overload,infeasible_certified,,0.8695652173913043,optimal,,nominal_not_verified_feasible,infeasible_certified,False,,,,normal_cap_limited

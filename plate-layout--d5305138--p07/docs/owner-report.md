@@ -1,104 +1,124 @@
-# P07 恢复 V1 负责人交接报告
+# P07 V2 → V3 负责人交接报告
 
-项目：`20261202-d5305138-P07`，目录 `plate-layout--d5305138--p07/`，负责人 `/root/p07`。版本 **1.0.1**，状态 **implemented_pending_review**。本报告不是独立审查通过证书。
+项目 `20261202-d5305138-P07`，目录 `plate-layout--d5305138--p07/`，负责人 `/root/p07`。当前软件 **1.1.1**，默认求解器 **structured-swaps-3**，category **C**，状态 **implemented_pending_review**。这是作者完成实现和实测后的交接，不是独立通过证书。根负责人负责不可变 Git 目标、远端保存与新的独立复审；本作者没有执行 Git，也没有编辑其他项目。
 
-## 交接结论
+## 结论与范围
 
-同一个 P07 的 V0/V1 已恢复到可冻结、可独立重跑的状态：严格输入与约束求解、多个候选、单独的容量平衡/占用关联诊断、可重开的冻结记录、完整 CSV、打印 SVG/PDF、独立验证器和可证伪的失败证据全部存在。当前 36 项测试通过，五个完整案例的 JSON/CSV 独立校验通过，安装包从源码目录外工作。
+V2 两个 Minor 已修正；V3 是实际算法改进：基于真实可用孔图的连通分量方向构造、通用有界计数 CSP、可回退支持 bitset 与必要的残余行列容量传播。新初始化与原软平衡交换相接，冻结完整初始见证，独立验证初始/最终布局，并生成可打印搜索审计页。原 V1 36 测试和全部五套成品保留；当前有 **52 项测试**、**180 例独立 oracle / 17,862 个完整枚举 / 360 个策略结果一致**、**39 条实际 CLI**，以及真实安装与 PDF/SVG 检查。
 
-原 V1 在环境替换时尚未推送，原文件已丢失。本轮依据保留上下文重新实现并真实运行；版本升为 1.0.1，重新冻结的计划散列不同，不复制旧日志、不声称原字节还原。算法仍是 `annealed-swaps-1`，恢复不是 V2 或 V3。作者没有进行 Git；根负责人此前持续保存源码检查点，最终不可变提交与远端状态由根负责人确认。
+最初的六个满 96/384 严格双色难例，现在六个都找到硬约束可行布局；同样软交换预算的随机初始化对照仍六个耗尽。原 384 孔 144 个生物组实例，V3 primary 的六次初始化先耗尽工作预算；二轮 refinement 的六次全部在预算内完成。额外四色 384 紧行列上限仍三次 unknown，不能宣称通用完备可行率。原 384 最终软目标本轮为 **0.181124**，历史为 **0.177460**；本轮可行性改善没有被包装成所有软分数也改善。
 
-## 实质内容与文件
+原恢复 V1 报告已原样存为 `docs/owner-report-v1.md`。旧 `examples/output-*`、`evidence/v1-results.json`、旧六个负探针和 `evidence/source-manifest.json` 未覆盖。1.1.0 primary 保存在 `examples/v3/output-*`、`evidence/v3/`；1.1.1 新结果只在 `examples/v3-refinement/`、`evidence/v3-refinement/`。根负责人传回的早先独立 ops 审查确曾执行，但其原始日志在第二次环境丢失时未保存；这里没有伪造那份报告或把其历史枚举数当成本轮证据。
 
-| 文件/目录 | 已恢复能力 |
+## V2 两项修正
+
+| 发现 | 实质修正 | 当前证据与边界 |
+|---|---|---|
+| P07-OPS-001 | `source_manifest.py` 改为明确的 schema-2 生产范围；排除 reviews、owner/iterations/visual、project metadata、证据和输出。新默认文件 `source-manifest-current.json`；拒绝向旧 schema 写入。 | 三项红→绿回归检查状态添加不改源码散列、源码修改会被发现、技术协议/输入仍被绑定。`evidence/v2/`。新独立复审待根负责人关闭。 |
+| P07-OPS-002 | `project.json.category` 精确为 `C`。 | 元数据已更新到 1.1.1；元数据不再与源码散列形成自引用。 |
+
+历史 schema-1 清单文件 SHA-256 仍是 `8db8e4b6dd4c20ccb2a17de4a9170074a915790e7e7b19f00498426c57b74d67`。它保留当时范围和版本，不要求对当前代码通过检查。当前 source-only 清单和根负责人的全交付 Git 快照是不同范围的标识。
+
+## 生产实现和设计依据
+
+| 位置 | 当前实现 |
 |---|---|
-| `plate_layout/core.py` | 严格输入、单位展开、容量目标、独立集上界等必要条件、全量诊断、小板穷举、大板多起点有界退火交换。 |
-| `plate_layout/verify.py` | 标准库独立验算，无 core/io 导入；重建每个物理孔、单位、容量、边、关联表、约束、候选及 CSV 全字段。 |
-| `plate_layout/io.py` | CSV 嵌入、版本化冻结 JSON、规范化 SHA、两种 CSV 索引、原子单文件写入。 |
-| `plate_layout/cli.py` | template、explain、plan、validate、export、compare、select 完整主流程与明确错误退出。 |
-| `plate_layout/render.py` | 共用矢量模型生成 A4 横向 SVG/PDF；384 分区、候选审计、完整身份清单。 |
-| `tests/test_v0.py`、`tests/test_workflow.py` | 4 个 V0 已知答案/独立 oracle，加 32 个输入、约束、伪造和工作流测试。 |
-| `examples/` | 6 个规格和 1 个样本 CSV；5 套当前完整成品。 |
-| `scripts/` | 输入重建、全工作流复现、安装外部导入验证、导出/伪造检查、PDF/SVG 渲染、固定矩阵负探针、源内容清单。 |
-| `docs/` | 实现前设计、实际来源/需求、迭代、自审、待审入口与本报告。 |
+| `plate_layout/feasibility.py` | 实际图分量、固定兼容方向、数量 subset-sum 与联合 cap 搜索；迭代 counted CSP；处理/生物分组/空位、可回退支持掩码、计数与邻接传播、残余容量上下界、明确节点/工作预算。 |
+| `plate_layout/core.py` | 先必要检查、保留 ≤8 可用孔穷举，再结构化初始化与原交换；初始化 unknown 可继续随机兜底；任何可行初值均作为 incumbent 保留。显式 random 仍可作原对照。 |
+| `plate_layout/verify.py` | 不导入求解器、normalizer 或评分函数；重建物理孔和单位，复算初始/最终约束与软目标、行列关联、所有可行候选、工作分项一致性与全部 CSV 字段。 |
+| `plate_layout/io.py` / `cli.py` | 新初始化选项与独立预算；冻结完整初始布局、状态、预算和计量版本；候选 CSV 增加计量口径、回溯、剪枝；重开/选择/比较保留。 |
+| `plate_layout/render.py` | 新 `feasibility.svg` / PDF 搜索页，读冻结版本的页脚；原整板、384 分区、审计和完整身份清单继续工作。 |
+| `tests/` / `scripts/` | 52 unittest；不调用生产诊断的物理布局 oracle；保留旧例的按名称分轮 CLI；三阶段剖析/测量、实际安装、全页渲染和逐文件核对。 |
+| `docs/v3-design.md`、`v3-validation-protocol.md`、`v3-refinement-protocol.md` | 生产改动与各阶段运行前声明的风险、方法、矩阵及拒绝条件。当前技术合约在 `docs/format.md`。 |
 
-接口、数学定义、输入示例与所有 CLI 用法已写入根 README。所有生产源码为本项目原创；三项上游参照没有复制代码或数据。详细参考阅读范围、许可证和差距在 `docs/references.md`；其中 SSI 深入文档页在恢复前实际读过，恢复时重新访问失败，已明确区分；OSAT 和 Opentrons 本轮重新阅读成功。
+图构造读取实际可用顶点和物理边，不是硬编码棋盘坐标。控制、预留和边缘能切断分量，固定单位保持具体身份；不同组数量、多色、空位与生物/处理联合行列上限进入通用 CSP。生物有效键仍是 `(treatment, biological_replicate)`，不能将组数量解读为真实独立受试者数。
 
-## 当前真实命令与结果
+三项主要需求参照为实际阅读的 SSI PlatePlanner、OSAT 3.24 vignette §§2–3/手册、Opentrons well ordering/accessors；V3 另实际阅读 Berkeley CSP filtering/ordering、NetworkX 官方二分图源码与 Google CP-SAT 状态说明。确切链接、阅读范围、许可证/归属与实现差距在 `docs/references.md`。使用已知图论/CSP 方法，没有宣称新理论、运行上游对照包或复制其代码。
 
-以下均在本目录下、恢复环境中实际执行。运行时 Python **3.12.16**、ReportLab **4.4.9**；视觉检查使用 Poppler 和 Inkscape **1.4**。未使用 pytest；测试用 unittest。
+## 实际命令和结果
 
-| 命令 | 当前结果与原始证据 |
-|---|---|
-| `python3 -m unittest discover -s tests -v` | 36 通过，日志报告 0.289 秒；`evidence/tests-current.txt`。 |
-| V0 写测试后、核心恢复前的 unittest；随后核心实现后重跑 | 首次真实失败、随后 4 通过；`evidence/v0-red.txt`、`v0-green.txt`。 |
-| `python3 scripts/create_examples.py` | 重建六个合成规格和一个 CSV；不是患者数据或真实实验。 |
-| `python3 scripts/reproduce.py` | 5 个完整案例、不可行反例、重新导出、同种子重放、候选比较、手工选择全部达到预定退出/核验条件；`evidence/v1-results.json` 及 `run-*.txt`。 |
-| `python3 scripts/check_adversarial.py` | 3 个修改后重新计算 SHA 的伪造被语义拒绝；`independent-adversarial.json`。 |
-| `python3 -m pip install --no-deps --no-build-isolation --target tmp/install .` | 实际构建并安装；`evidence/install.txt`。 |
-| `python3 scripts/install_smoke.py` | 从安装目标目录导入，而非源码；源码目录外跑 template→plan→CSV validate，通过；`installed-smoke.json`。 |
-| `python3 scripts/render_previews.py` | 5 份 PDF 的全部 38 页真实渲染；全部七张联系表及关键全尺寸页实际打开；`render-manifest.json`、`docs/visual-review.md`。 |
-| `python3 scripts/render_svg_previews.py` | 五张 SVG 总览经 Inkscape 实际渲染，五张均实际打开；`svg-render-manifest.json`。 |
-| `python3 scripts/check_exports.py` | 63 个产物散列匹配，38 SVG 解析成功；中文 PDF 八段指定文本均提取成功；`export-integrity.json`、`unicode-text-check.json`。 |
-| `python3 scripts/probe_feasibility.py` | 六个已知可行的严格棋盘案例在有限预算内全部搜索耗尽，保留负结果；`v3-feasibility-probe.json`。 |
+以下均在当前环境实际执行。Python 3.12.16，ReportLab 4.4.9，视觉用 Poppler、Pillow、Inkscape 1.4。未使用 pytest；未进行浏览器验证。
 
-测试覆盖：重复显示名不混淆 ID、重复 ID 拒绝、非法坐标/NaN/布尔整数/未知字段、超容量、边缘控制与预留冲突、邻接独立集上界、固定孔冲突、行列组上界、处理内跨样本的同生物分组、非对称容量已知答案、空板/完全预留板、增量评分对全量复算、完整固定种子重放、导出两种顺序、重算 SHA 的伪造分数/布局/候选、改 CSV、未知孔、拒绝未授权覆盖、清理仅上一批旧生成文件及真实 CLI 错误退出。
+| 命令 | 实际结果 | 新证据 |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | 52 通过，最终记录 1.036 秒；包括旧 V0/V1 与图/CSP、预算、固定单位、32×48、manifest 和重封伪造回归。 | `evidence/v3-refinement/tests-final.txt` |
+| `python scripts/check_v3_oracle.py --out evidence/v3-refinement/oracle-final.json` | 180 例，17,862 枚举，140 可行、40 无解；auto/csp 共360结果全部一致。容量规则在可行/无解实例上实际触发。 | `oracle-final.json` / `.txt`；容量阶段另保留 `oracle-capacity.json`，原始180输入仍为 `evidence/v3/oracle-inputs.json` |
+| `python scripts/measure_initializer.py --label baseline`，随后 cache-only、capacity | 同原384的六个具体初始化种子和四色压力种子0/1/2，分别实测和剖析；包含缓存前真实红灯。 | 三组 `*-measurements.json/.txt`、`*-profile.txt` 和 `regression-red.txt` |
+| `python scripts/reproduce_v3.py --run-label refinement` | 39 CLI 预定退出码全部匹配；九主例 plan→validate→export，98文件逐字节重开一致，同种子完整计划一致；两证明无解、一个预算unknown；比较/选择、旧计划和原输入重跑通过。 | `results-refinement.json`、`reproduce-refinement.txt`、逐命令日志 |
+| 同上脚本的重封反例 | 复制初始单位、伪造初始分数、越预算、伪造状态、分项总数、删计量口径、删审计、布尔schema等8个修改，重算SHA后仍语义拒绝。 | `initialization-adversarial.json` |
+| `python -m pip install --no-deps --no-build-isolation --target tmp/v3-refinement/install .` | 真实构建与安装1.1.1。 | `install.txt` |
+| `python scripts/install_smoke.py --target tmp/v3-refinement/install --work tmp/v3-refinement/installed-work --out evidence/v3-refinement/installed-smoke.json` | 模块确从安装目录导入；源码目录外 template→plan→CSV validate 通过。 | `installed-smoke.json/.txt` |
+| `python scripts/audit_v3_exports.py --run-label refinement` | 12套输出110文件散列匹配，57 SVG解析；五份PDF全部57页渲染；九联系表和十独立SVG实际打开，另看两关键全尺寸PDF页。 | `export-visual-audit.json/.txt`、全部预览和 `docs/visual-review-v3.md` |
+| `python scripts/source_manifest.py`，随后 `--check` | 绑定明确生产范围；最终数值见本报告末尾的冻结条目。 | `evidence/source-manifest-current.json` |
 
-## 五例冻结结果
+baseline 测量首次启动因测试 oracle 尚未支持标准格式的 `plate.format` 而退出；原错误在 `baseline-launch-error.txt` 保留。修正了独立 oracle 的标准尺寸解析后才实际取得 baseline 测量，未把错误日志覆盖成成功。
 
-所有选中布局的硬违反均为 0。生物分组数是 `(treatment, biological_replicate)` 的数量，不能据此推断真实独立受试者数。
+当前版本也重新独立验证了五份 V1 冻结方案和十一份 1.1.0 primary 方案。旧 plan 内容和单位仍可重开；因为新版候选CSV和审计说明不同，不承诺跨版本重新导出的文件与旧打印文件字节相同。同版本98文件的字节一致是单独实际检查的结论。
 
-| 案例 | 技术单位 / 生物分组 | 样本可用 / 留空 | 总目标 | 行 V | 列 V | 同处理邻接 | PDF 页 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 96 孔 | 48 / 24 | 58 / 10 | 0.1300039635 | 0 | 0.1721325932 | 0 | 7 |
-| 384 孔 | 288 / 144 | 304 / 16 | 0.1774598915 | 0.0630791689 | 0.0747400869 | 29 | 22 |
-| 自定义 4×6 | 12 / 6 | 18 / 6 | 0.2592592593 | 0 | 0.3535533906 | 0 | 3 |
-| 空样本 2×3 | 0 / 0 | 4 / 4 | 0 | 无定义 | 无定义 | 0 | 3 |
-| 中文 2×3 | 4 / 2 | 4 / 0 | 0 | 0 | 0 | 0 | 3 |
+## 当前完整案例
 
-96 孔用种子 20261202，6×20,000 次交换，实际进程耗时 2.816 秒；384 用种子 384，6×30,000，5.066 秒；自定义用种子 2406，6×12,000，1.312 秒。两个小例按默认规则穷举。时间是本环境单次运行，不作稳定性能保证或与上游软件的比较。
+所有最终布局的硬违反为0。目标是容量比例行列平方偏差及软邻接代价；行列 Cramér’s V 使用实际占用边际，两个问题仍分开。
 
-96 孔行 V=0，行容量损失仍为 0.0047562426；这是两个统计问题使用不同目标/边际的真实区别。384 的 29 对同处理相邻是允许的软目标残差，其同生物相邻为零且重复行列上限满足；不把软目标残差误称硬违规。三个大例均为所记录候选中最好可行解，没有全局最优证明。
+| 案例 | 样本单位 / 生物组 | 可用 / 留空 | 目标 | 初始化 |
+|---|---:|---:|---:|---|
+| strict-96 | 96 / 2 | 96 / 0 | 0 | 两候选均分量构造；每个1决策/773工作。 |
+| strict-384 | 384 / 2 | 384 / 0 | 0 | 两候选均分量构造；每个1决策/3,085工作。 |
+| holes-96 | 56 / 2 | 56 / 0 | 0.0382653061 | 边缘、三个控制、三个预留、固定单位；两候选可行。 |
+| multicolor-24 | 24 / 3 | 24 / 0 | 0.1666666667 | 三色、联合行列上限，CSP可行。 |
+| biological-16 | 16 / 4 | 16 / 0 | 0.525 | 同处理的四个生物组；生物相邻/行列禁忌满足。 |
+| mixed-24 | 12 / 6 | 21 / 9 | 0.2585034014 | 稀疏、控制、固定、处理和生物混合上限。 |
+| disconnected-9 | 7 / 2 | 7 / 0 | 0.4081632653 | 三分量含孤立孔，3次方向决策。 |
+| odd-25 | 25 / 2 | 25 / 0 | 0.192 | 13/12不同组容量、固定第7技术单位、行列上限。 |
+| four-color-96 | 96 / 4 | 96 / 0 | 0 | 紧行列上限；一般CSP与容量传播。 |
+| 原96输入 | 48 / 24 | 58 / 10 | 0.1300039635 | 六CSP均可行；20,000软交换/候选。 |
+| 原384输入 | 288 / 144 | 304 / 16 | 0.1811239997 | 六CSP均可行；30,000软交换/候选。 |
 
-当前完整计划散列：
+生物-only案例同处理邻接24对是允许的软残差，行列V因只有一个处理为null；不能把它误称硬违规或完美零混杂。原96行V=0而行容量损失非0；原384本轮同处理邻接26对且同生物邻接为0，所有生物行列上限满足。
+
+代表成品是 `examples/v3-refinement/print-original-96/plate-atlas.pdf`（8页）与 `output-strict-384/plate-atlas.pdf`（28页，包括四分区）。两份计划内容SHA分别为：
 
 ```text
-96       2c56a504bfdb7d80f2e330ef80c38817f72dedae3046d52c2383964ff0b55a06
-384      34a348e60be7a60026a372111255e961fb1dce32d3658f5dfbc8a521326f366f
-custom   a1d8d4d3e32d3a766a845dd6eab79f0130fb94cf2d0776ee2db3ccc017d499c4
-empty    92e6f9cf1d3a8aff45a4a747a15897c957c9a36a611b31f978d97d71642f2279
-unicode  d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41
+original-96  60e76fd30ed66dd0a6a9f48a189f7923ea04c5115420bdd2aaf803b0f3fb0d9a
+strict-384   ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2
+original-384 e53d2d82f6801222c7700c1ac1b17bac623762d31ba9ab2cb8568c5e66c9d889
 ```
 
-这些是新的计划内容散列，不是 Git SHA 或原已丢失 V1 的散列。根负责人可绑定 `evidence/source-manifest.json` 中的当前源文件散列，再冻结到确切 Git 提交供独立审查。
+这些是计划内容散列，不是源码、Git SHA或签名；全11例散列在 `results-refinement.json`。
 
-## 保存、转交和打印证据
+## 比较公平性、已知失败和性能证据
 
-96 孔从其 `plan.json` 重新导出后，包含 PDF/SVG/CSV/验证结果/导出清单的 **13 个文件逐字节相同**；种子及预算不变重新求解时，整份冻结 `plan.json` 逐字节相同。此结论限定当前软件与依赖版本。手工选择已有可行候选 5 后，原因与父计划散列被保留，新方案独立 JSON/CSV 校验通过。
+严格双色96/384的seed0/1/2对照沿用2候选×10,000软交换。随机初始化6次全search_exhausted；结构化6次全可行且目标0。结构化方法新增独立初始化预算，因此不能把它说成同总计算量或从六例推断普遍成功率。独立棋盘见证核查了96孔172条、384孔728条物理边；生产方法遍历图分量而非使用该见证代码。
 
-示例输出含全部 516 个物理孔的 CSV；352 个样本技术单位无重复、无遗漏。控制、预留、边缘和可用但空着的孔有独立状态。CSV 支持行/列优先排序，两个索引同时记录。文件散列只保证内容完整性，不是来源签名。
+原384初始化的分阶段实测如下。决策单位始终为尝试的分支替代项；工作计量在缓存阶段变更，不能用下面数值之比当作性能提升倍数。时间每种子只有一次无剖析观察，不是统计基准。
 
-PDF 7+22+3+3+3 页全部实际渲染和查看。大板分区、短码、固定标记、可追溯页脚、候选表和跨页完整清单都有真实预览。中文文字提取和汉字字形均检查，但标准 CID 字体在其他 PDF 查看器上的效果未证实。完整作者自审在 `docs/visual-review.md`，仍需独立视觉观察。
+| 实现阶段 | 六种子状态 | 决策/例 | 工作/例及口径 | 无剖析墙时范围 |
+|---|---|---:|---|---:|
+| 1.1.0 baseline | 全unknown | 144–145 | 5,000,000，domain-scan-v1 | 1.081–1.140秒 |
+| cache-only | 全feasible | 303 | 715,333–716,488，support-bitsets-v2 | 0.341–0.448秒 |
+| capacity refinement | 全feasible | 303 | 1,486,456–1,554,141，support-bitsets-v2，含容量检查 | 0.308–0.331秒 |
 
-## 当前限制与建议实质 V3
+cache-only/capacity的隔离测量在软件版本号尚未提升前执行，文件中的版本仍为1.1.0；每组另外记录实际feasibility.py源码散列来区分实现。随后1.1.1完整CLI矩阵重跑了最终算法，六个初始化的节点/工作与capacity阶段一致。
 
-最重要的算法差距已通过固定协议证伪：整板两组严格二色相邻分离存在显式可行棋盘，但 V1 的随机初始化和局部交换可能无法到达它。
+baseline剖析单独重复一次，总5.366秒，传播累计5.161秒；它不是上表墙时。capacity新增工作但本次墙时比cache-only略小，存在环境波动，不能据此推断该规则加速了这个没有触发容量剪枝的实例。真实改善是缓存使同默认预算下完成了原本只做一半的可行性构造。原384最终整CLI本轮8.005秒，仍不作跨机器承诺。
 
-| 几何 | 种子 | 两候选最好硬违反数 | 状态 |
-|---|---:|---|---|
-| 8×12 | 0 | 13、11 | search_exhausted |
-| 8×12 | 1 | 3、4 | search_exhausted |
-| 8×12 | 2 | 5、10 | search_exhausted |
-| 16×24 | 0 | 79、89 | search_exhausted |
-| 16×24 | 1 | 68、92 | search_exhausted |
-| 16×24 | 2 | 92、86 | search_exhausted |
+额外满384四色约束有独立 `(row+column)%4` 拉丁式可行见证，但当前CSP seed0/1/2分别在 **3,576 / 3,676 / 3,157** 决策，**5,000,000 / 5,000,000 / 4,999,996** 新工作后返回unknown；对应回溯 **1,662 / 1,704 / 1,445**、剪枝 **1,669 / 1,721 / 1,455**。最后一个还有4单位余量，是下一次字长操作放不下，不是突破预算。容量规则分别发现57/15/41次矛盾并强制2,532/2,438/3,480个域，仍不能完成。这些负结果连同cache-only更慢的压力观察均保留，不选择性删除。
 
-每次固定 2 候选×10,000 次交换；显式见证按棋盘奇偶分组，并独立检查每条物理边（96 孔 172 条，384 孔 728 条）与组数量。这六个失败在恢复环境新执行，历史结果仅用于恢复上下文，不用来填表。
+## 剩余风险与下一步
 
-建议下一轮从可用孔二分图/连通分量与固定孔一致性构造可行初始布局，或用有明确预算的整数可行性辅助器，然后保留原软目标优化与独立复算。应在同一预算/样本/种子矩阵比较，并加入缺孔、固定位置、邻接与重复上限混合、真不可行对照；不能只特判完整棋盘。此项目前仅有失败证据和设计建议，尚未实施 V3。
+1. 通用CSP仍受预算限制；残余容量是必要界，不是完整全局基数/流约束或冲突学习。密集多色问题仍需要更强推理、结构化分解或专业后端，并应继续用独立oracle防止误剪可行解。
+2. 软优化仍无全局最优保证、非均匀随机化；原384分数较旧版略高是本轮已知取舍。候选均保留，使用者可比较或带原因手选，不能把版本更新等同于每个目标必然改善。
+3. 独立verifier复算见证和指标，不重执行搜索轨迹，不证明记录的预算计数真实性；SHA不认证作者。完整不可行性在小例由独立枚举核查，大规模形式证明证书未实现。
+4. 单板工具仍不做跨板/多协变量层化、液体体积、机器人协议、实测空间误差或统计推断。声明的生物重复不能自动推断真实独立性。
+5. 输出逐文件原子，非整目录事务；中文标准CID和SVG字体回退的跨平台表现、物理打印和真实实验未验证。本轮无浏览器，也没有冒充截图。
 
-其他范围：没有跨板均衡、多协变量层化、液体体积、仪器位置模型、机器人协议或实验数据分析；生物身份由用户声明，不自动判断跨处理同供体关系。必要检查不完备，启发式不保证全局可行率；候选不是均匀随机样本，不报告随机化分布或假设检验 p 值。输出目录为逐文件原子写入而非整体事务。没有浏览器、机器人、实物打印或真实实验验证。
+当前请求根负责人冻结完整项目并派新的独立功能/算法/视觉审查。负责人继续承担后续发现修正；没有自签V2/V3独立通过。
 
-## 下一步责任边界
+## 最终源码冻结条目
 
-请求根负责人冻结当前 V1、绑定真实源码提交并派独立 V2。收到评审后由同一负责人修正并真实复验；之后实施有证据支持的 V3，不把本轮恢复/补文档算作深化。作者不自行完成独立审查，不伪造上传状态，也没有编辑其他项目或批次共享文件。
+当前 schema-2 清单绑定 **57 个生产源码/输入/技术文档文件**，source-only SHA-256：
+
+```text
+04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937
+```
+
+`python scripts/source_manifest.py --check` 已实际通过，日志 `evidence/v3-refinement/source-freeze.txt`。本报告被清单明确排除，填写这个散列不会形成自引用；后续评审可添加记录而不改变生产范围。完整交付的不可变Git提交由根负责人另行绑定。
