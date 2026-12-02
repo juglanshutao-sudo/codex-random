@@ -1,6 +1,10 @@
 import copy
+import random
+from sympy import groebner, sympify, symbols
+from pathlib import Path
+import tempfile
 import unittest
-from witness import prove, check, Invalid
+from witness import prove, check, load, Invalid
 
 PAIR = {"generators": ["2*x*y-2", "3*x-3*y^2"], "query": "y^3-1"}
 
@@ -46,9 +50,37 @@ class WitnessTests(unittest.TestCase):
         with self.assertRaises(Invalid):
             check(dict(PAIR,query="y^3"),proof)
         damaged = copy.deepcopy(proof)
-        damaged["basis"][0]["multipliers"][0] = "0"
+        damaged["basis"][0]["multipliers"][0] = "127"
         with self.assertRaises(Invalid):
             check(PAIR,damaged)
+
+    def test_reduced_basis_independent_reference(self):
+        x,y = symbols("x y")
+        rng = random.Random(7901)
+        pool = [1,x,y,x*y,x**2,y**2]
+        for _ in range(40):
+            inputs = [sum(rng.randrange(-2,3)*m for m in rng.sample(pool,3))
+                      for _ in range(rng.randint(1,3))]
+            query = sum(rng.randrange(-3,4)*m for m in rng.sample(pool,3))
+            p = dict(generators=list(map(str,inputs)), query=str(query))
+            proof = prove(p)
+            check(p,proof)
+            oracle = groebner(inputs,x,y,domain="QQ",order="lex")
+            self.assertEqual([sympify(row["polynomial"]) for row in proof["basis"]], list(oracle))
+            self.assertEqual(sympify(proof["remainder"]), oracle.reduce(sympify(query))[1])
+
+    def test_duplicate_fields_fail_at_any_level(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "data.json"
+            samples = [
+                '{"generators":["x"],"query":"x","query":"1"}',
+                '{"member":true,"member":false}',
+                '{"basis":[{"polynomial":"1","polynomial":"x"}]}',
+            ]
+            for raw in samples:
+                file.write_text(raw)
+                with self.subTest(raw=raw), self.assertRaisesRegex(Invalid,"duplicate JSON key"):
+                    load(file)
 
     def test_operand_errors(self):
         for bad in ["a","0.5*x","x/(x+y)","x^-1","y/0","open('x')","x @ y"]:

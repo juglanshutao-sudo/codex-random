@@ -33,3 +33,7 @@ python3 witness.py check examples/nonmember.json examples/nonmember.proof.json
 - **Macaulay2**。查阅 forceGB 的 ChangeMatrix 如何表达从基回到原生成元的坐标。JSON 的每一行保留相同方向的坐标并显式复核；本工具没有推广到模。没有运行 Macaulay2。[ChangeMatrix 文档](https://www.macaulay2.com/doc/Macaulay2-1.26.06/share/doc/Macaulay2/Macaulay2Doc/html/_force__G__B_lp..._cm__Change__Matrix_eq_gt..._rp.html)
 
 核心难点是首一化与临界对约化后仍保持原始坐标，以及区分一般余式与能证明非成员的标准余式。验收包括对近邻正负例、高次文献样本、篡改证书与零理想实际执行。阶段证据见 STAGES.md，独立评审见 reviews/。负责人 /root/p12。自编源码、测试及正负例按 MIT 许可；Sage 文档的数学输入已注明出处，没有分发其实现。SymPy 依赖采用 BSD-3-Clause 协议。
+
+## 证书大小与修订
+
+生成端输出按字典序排列的首一约化基，固定理想的基元可逐行比较。验证器也接受满足全部条件的旧版完备基。高次样本的导出从 1818 字节减至 901 字节，验证临界对数从 21 减至 6。运行 `python3 evidence/compact.py` 可同时重建两种证书并查看比较。验证入口对任意层的重复 JSON 键都会报错，防止接收方对同一文件认出不同的查询或结论。运行 `./verify.sh` 还会用 40 组固定种子系统对照参考算法。
