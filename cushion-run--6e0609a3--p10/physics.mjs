@@ -87,7 +87,12 @@ export function trace(level,start,next,angle,power,distance=reach(power)){
     }
     const kind=contact.some(h=>h.kind==='rail')?'rail':'bumper';
     if(kind==='rail') rails++;
-    events.push({kind,d:walked});
+    const event={kind,d:walked};
+    if(kind==='rail'){
+      event.sides=contact.filter(h=>h.kind==='rail').map(({normal:n})=>
+        n.x>0?'左':n.x<0?'右':n.y>0?'上':'下');
+    }
+    events.push(event);
   }
   return {pos,next,result,points,events,distance:walked};
 }

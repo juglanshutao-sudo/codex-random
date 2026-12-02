@@ -10,3 +10,11 @@
  .legend{order:2;gap:9px;margin:7px 0}.scorecard{order:3}.level-note{order:4;margin:7px 0 1px}
  .target-number{font-size:30px;font-family:Arial,sans-serif}.future-frame{stroke-width:3.2px}.bank-symbol{stroke-width:1.6px}
 }
+.inspect-link{background:none;border:0;border-bottom:1px solid var(--green);padding:4px 0;color:var(--green);font-size:12px;font-weight:700;margin-top:5px}
+.scorecard.inspecting>:not(#inspector){display:none}.scorecard.inspecting{display:block;border-top-color:var(--accent)}
+#inspector .eyebrow{color:var(--accent)}#inspector h3{font:700 24px/1.2 var(--sans);margin:14px 0 5px}#trace-stroke,#trace-counts{font-size:13px;margin:7px 0}
+.trace-focus{margin:14px 0 9px;border-left:3px solid var(--accent);padding:8px 11px;background:#f5f0df}
+.trace-focus small,.trace-focus strong{display:block}.trace-focus small{font:12px var(--mono);color:var(--muted)}.trace-focus strong{font-size:21px;margin-top:3px}
+#inspector label{display:flex;justify-content:space-between;margin:13px 0 2px;font-size:13px;font-weight:700}
+#trace-range{display:block;height:28px}.trace-nav{display:flex;gap:8px;margin-top:8px}.trace-nav button{flex:1;border:1px solid var(--green);background:transparent;padding:8px 2px;font-size:13px}.trace-nav button:disabled{opacity:.38}
+@media(max-width:700px){.inspect-link{grid-column:1/-1;justify-self:start;margin-top:1px}.scorecard.inspecting{width:100%}#inspector h3{font-size:19px;margin:7px 0 2px}.trace-focus{margin:7px 0;padding:4px 9px}.trace-focus strong{font-size:18px}#trace-stroke,#trace-counts{margin:4px 0}.trace-nav{margin-top:3px}.trace-nav button{min-height:40px}#inspector label{margin-top:6px}}

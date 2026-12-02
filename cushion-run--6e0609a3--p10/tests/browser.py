@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3610'
 WITNESSES = json.loads((ROOT/'tests/witnesses.json').read_text())
-OUT = Path(os.environ.get('CUSHION_EVIDENCE', ROOT/'evidence/v2'))
+OUT = Path(os.environ.get('CUSHION_EVIDENCE', ROOT/'evidence/v3'))
 OUT.mkdir(parents=True,exist_ok=True)
 
 def sliders(page, angle, power):

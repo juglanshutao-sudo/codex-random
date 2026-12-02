@@ -2,7 +2,7 @@
 
 在五张原创球台上调整白球出发角度与力度，依次穿过编号球靶。库边和木障会反弹，条纹陷阱会结束本局。带菱形的目标必须在本杆先碰过库边才能点亮。
 
-![真实桌面游玩画面](evidence/v2/desktop.png)
+![真实桌面游玩画面](evidence/v3/desktop.png)
 
 ## 开始游玩
 
@@ -13,6 +13,8 @@ python -m http.server 3610 --bind 127.0.0.1
 ```
 
 点击或拖动台面瞄准，调整力度后按 **击球**。也可先聚焦球桌，用左右键调整角度、上下键调整力度，按住 Shift 每次调五格，空格或回车出杆。右方是 0°，逆时针为正。首台保持初始设置即可一杆试通。五台均可直接选择，重开会保留最佳成绩。
+
+出杆后点 **逐点复盘**，用上一处、下一处或时间线停在任一接触点。计分卡显示该杆的角度、力度、碰库次数和截至该点的命中数。按 **返回球局** 或 Esc 恢复原来的球位。
 
 下方 **击球记录与回放** 显示每杆的触靶和碰库顺序，可回放、导出或读入 JSON 杆谱。进度和每台最佳杆数保存在当前浏览器；出杆时立即保存，动画中刷新会到达该杆的结算位置。导出文件可带到其他设备重新读入。
 
@@ -31,12 +33,15 @@ python -m http.server 3610 --bind 127.0.0.1
 ```sh
 node tests/physics.mjs
 node tests/campaign.mjs
+node tests/timeline.mjs
+python tests/inspection.py http://127.0.0.1:3610
 python tests/browser.py http://127.0.0.1:3610
 ```
 
-- [可运行页面](index.html) · [手机画面](evidence/v2/mobile.png) · [五台全清画面](evidence/v2/finale.png)
+- [可运行页面](index.html) · [手机画面](evidence/v3/mobile.png) · [五台全清画面](evidence/v3/finale.png)
 - [V0 高速碰撞与角点算例](docs/V0.md) · [V1 浏览器功能和画面实测](docs/V1.md)
 - [V1 独立盲审](docs/reviews/blind-v1.md) · [V1 独立功能复核](docs/reviews/game-v1.md) · [V2 小屏修正与前后对照](docs/V2.md)
+- [V3 逐点复盘实测](docs/V3.md) · [桌面碰上库瞬间](evidence/v3/inspection-desktop.png) · [同一接触的手机画面](evidence/v3/inspection-mobile.png)
 - [四种设计取舍、三个公开参照及具体差距](docs/design.md) · [五台标准杆输入](tests/witnesses.json)
 
 ## 物理与复现边界

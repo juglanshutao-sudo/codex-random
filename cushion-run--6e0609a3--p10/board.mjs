@@ -52,3 +52,14 @@ export function drawTrail(turn,d){
  const points=turn.points.filter(p=>p.d<d);points.push(positionAt(turn,d));
  by('aim').innerHTML=`<polyline points="${points.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#f8db89" stroke-width="2.5" stroke-opacity=".8" stroke-dasharray="5 4"/>`;
 }
+
+export function drawContact(turn,step){
+ drawTrail(turn,step.d);
+ const trail=by('aim'),ghost=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+ ghost.setAttribute('points',turn.points.map(p=>p.x+','+p.y).join(' '));
+ ghost.setAttribute('fill','none');ghost.setAttribute('stroke','#e4e6c8');ghost.setAttribute('stroke-width','2');
+ ghost.setAttribute('stroke-dasharray','2 7');ghost.setAttribute('opacity','.5');trail.prepend(ghost);
+ const pos=positionAt(turn,step.d);
+ drawBall(pos);
+ by('contact-pin').innerHTML=`<g transform="translate(${pos.x} ${pos.y})"><circle r="18" fill="none" stroke="#fff7d3" stroke-width="2"/><path d="M-24 0h5m38 0h5M0 -24v5m0 38v5" stroke="#fff7d3" stroke-width="3"/></g>`;
+}

@@ -1,6 +1,7 @@
 import {levels} from './levels.mjs';
 import {clamp,replay,positionAt} from './physics.mjs';
-import {surface,furniture,drawTargets,drawAim,drawBall,drawTrail} from './board.mjs';
+import {surface,furniture,drawTargets,drawAim,drawBall,drawTrail,drawContact} from './board.mjs';
+import {timeline,eventText} from './timeline.mjs';
 const $=id=>document.getElementById(id);
 const key='cushion-run.edition-1';
 const emptyRecord=()=>({shots:[],best:null});
@@ -29,10 +30,10 @@ try{
 }catch{storageMessage='未能读取本机记录，已进入新局。';}
 function save(){try{localStorage.setItem(key,JSON.stringify(store));}catch{storageMessage='浏览器无法保存，可使用导出杆谱。';}}
 let i=store.level,level,round,play,angle,power,busy=false,animation=0;
-const eventText=e=>({rail:'碰库',bumper:'碰挡板',target:'命中 '+(e.i+1)+' 号',early:'提前碰到 '+(e.i+1)+' 号',unbanked:(e.i+1)+' 号缺少碰库',hazard:'落入陷阱'})[e.kind];
+let inspection=null;
 const resultText=()=>({won:'清台成功',exhausted:'杆数用完',hazard:'落入陷阱',rest:'准备出杆'})[play.result];
 function loadLevel(index,focus=false){
- animation++;busy=false;i=index;store.level=i;level=levels[i];round=store.rounds[i];play=validShots(level,round.shots);
+ endInspection();animation++;busy=false;i=index;store.level=i;level=levels[i];round=store.rounds[i];play=validShots(level,round.shots);
  angle=level.angle;power=level.power;
  if(round.shots.length){const last=round.shots.at(-1);angle=last.angle;power=last.power;}
  furniture(level);$('level-count').textContent='TABLE '+String(i+1).padStart(2,'0');$('level-name').textContent=level.name;$('par').textContent='标准 '+level.par+' 杆';$('note').textContent=level.note;
@@ -58,6 +59,8 @@ function locks(){
  $('export').disabled=busy||!round.shots.length;$('replay').disabled=!round.shots.length;
  $('replay').textContent=busy?'停止播放':'回放本局';
  $('reset').disabled=false;$('import').disabled=busy;
+ $('inspect').hidden=!round.shots.length;$('inspect').disabled=busy;
+ $('inspect-log').disabled=busy||!round.shots.length;
 }
 function render(message=''){
  $('remaining').textContent=level.strokes-round.shots.length;$('total').textContent='/ '+level.strokes;seq(play.next);drawTargets(level,play.next);drawBall(play.pos);
@@ -99,12 +102,13 @@ function animateTurn(turn,firstNext,token,stroke){
  });
 }
 async function shoot(){
- if(busy||play.result!=='rest')return;
+ if(inspection||busy||play.result!=='rest')return;
  const shot={angle,power},initial=play.next;round.shots.push(shot);play=replay(level,round.shots);best();save();
  const token=++animation;busy=true;locks();$('remaining').textContent=level.strokes-round.shots.length;
  if(await animateTurn(play.turns.at(-1),initial,token,shot)){busy=false;render();}
 }
 async function playback(){
+ if(inspection){endInspection();render();}
  if(busy){animation++;busy=false;render('已结束播放。');return;}
  if(!round.shots.length)return;
  const token=++animation;busy=true;locks();$('board-result').hidden=true;
@@ -135,7 +139,7 @@ $('reset').onclick=reset;$('result-action').onclick=()=>play.result==='won'&&i<l
 $('angle').oninput=e=>{angle=Number(e.target.value);updateAim();};$('power').oninput=e=>{power=Number(e.target.value);updateAim();};
 const table=$('table');
 function aimed(e){
- if(busy||play.result!=='rest')return;
+ if(inspection||busy||play.result!=='rest')return;
  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(table.getScreenCTM().inverse());
  const dx=pt.x-play.pos.x,dy=play.pos.y-pt.y;if(Math.hypot(dx,dy)<3)return;
  angle=(Math.round(Math.atan2(dy,dx)*180/Math.PI)+360)%360;updateAim();
@@ -144,7 +148,7 @@ table.onpointerdown=e=>{if(!e.isPrimary)return;table.focus({preventScroll:true})
 table.onpointermove=e=>{if(table.hasPointerCapture(e.pointerId))aimed(e);};
 table.onpointerup=e=>{if(table.hasPointerCapture(e.pointerId)){aimed(e);table.releasePointerCapture(e.pointerId);}};
 table.onkeydown=e=>{
- if(busy||play.result!=='rest')return;
+ if(inspection||busy||play.result!=='rest')return;
  const n=e.shiftKey?5:1;
  if(e.key===' '||e.key==='Enter')shoot();
  else if(e.key==='ArrowLeft')angle=(angle+n)%360;
@@ -168,4 +172,43 @@ $('file').onchange=async e=>{
   store.rounds[imported.i].shots=imported.shots;loadLevel(imported.i,true);best();save();render('杆谱已恢复。');$('file-status').textContent='已读入第 '+(i+1)+' 台的 '+round.shots.length+' 杆。';
  }catch(err){$('file-status').textContent='读入失败，请检查 JSON 杆谱。'+(err.message||'');}finally{e.target.value='';}
 };
+function endInspection(){
+ inspection=null;
+ $('inspector').hidden=true;$('inspector').parentElement.classList.remove('inspecting');
+ $('contact-pin').replaceChildren();
+}
+function inspectAt(value){
+ const idx=clamp(value,0,inspection.steps.length-1),s=inspection.steps[idx];
+ inspection.index=idx;
+ const turn=play.turns[s.shot],shot=round.shots[s.shot];
+ drawTargets(level,s.next);drawContact(turn,s);
+ $('trace-stroke').textContent='第 '+(s.shot+1)+' / '+round.shots.length+' 杆　'+shot.angle+'° · '+shot.power+'%';
+ $('trace-ordinal').textContent=s.ordinal;$('trace-event').textContent=s.label;
+ $('trace-counts').textContent='本杆碰库 '+s.rails+' 次　已命中 '+s.next+' / '+level.targets.length+' 靶';
+ const range=$('trace-range');range.max=inspection.steps.length-1;range.value=idx;
+ range.style.setProperty('--fill',(idx/Number(range.max)*100)+'%');
+ range.setAttribute('aria-valuetext',s.ordinal+'，'+s.label);
+ $('trace-index').textContent=(idx+1)+' / '+inspection.steps.length;
+ $('trace-prev').disabled=idx===0;$('trace-next').disabled=idx===inspection.steps.length-1;
+}
+function beginInspection(){
+ if(busy||!round.shots.length)return;
+ inspection={steps:timeline(play),index:0};
+ $('board-result').hidden=true;$('inspector').hidden=false;
+ $('inspector').parentElement.classList.add('inspecting');inspectAt(0);
+ $('trace-range').focus({preventScroll:true});
+ $('shell').closest('.layout').scrollIntoView({block:'start',behavior:'instant'});
+}
+function leaveInspection(){
+ endInspection();render('已返回原局。');
+ $('inspect').focus({preventScroll:true});
+}
+$('inspect').onclick=beginInspection;$('inspect-log').onclick=beginInspection;
+$('leave-inspect').onclick=leaveInspection;
+$('trace-range').oninput=e=>inspectAt(Number(e.target.value));
+$('trace-prev').onclick=()=>inspectAt(inspection.index-1);
+$('trace-next').onclick=()=>inspectAt(inspection.index+1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&inspection&&!$('rules').open){e.preventDefault();leaveInspection();}
+});
 surface();loadLevel(i);
