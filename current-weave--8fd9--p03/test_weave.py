@@ -78,6 +78,8 @@ class Verification(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
             s = run_study(out)
+            self.assertEqual(s["deletion_outcomes"], {"already_open": 1, "new_open": 28,
+                                                       "increased": 219, "unchanged": 5})
             self.assertEqual((s["cases"], s["branches"], s["deletions"]), (27,253,253))
             self.assertTrue(s["H1_supported"] and s["H2_supported"] and s["invariants_supported"])
             self.assertEqual(json.loads((out/"summary.json").read_text()), s)

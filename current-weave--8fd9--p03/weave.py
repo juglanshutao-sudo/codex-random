@@ -1,13 +1,14 @@
 """Compare a minimum-resistance single path with the Kirchhoff solution."""
 import argparse
+from collections import Counter
 import csv
 from fractions import Fraction
 import json
 from pathlib import Path
 import sys
 
-from cases import study_cases
-from network import parse_circuit, measure, deletions
+from cases import mechanism_controls, study_cases
+from network import parse_circuit, measure, deletions, predict_deletions
 
 
 def decimal_integer(value):
@@ -74,7 +75,8 @@ def run_study(out):
     write_csv(out / "deletions.csv", sensitivity)
     (out / "circuits.json").write_text(dump_json(cases), encoding="utf-8")
     cross_i, cross_delta = bridge_results["unbalanced"]
-    result = {"cases": len(cases), "branches": len(branches), "deletions": len(sensitivity),
+    outcome_counts = Counter(row["outcome"] for row in sensitivity)
+    result = {"deletion_outcomes": dict(sorted(outcome_counts.items())), "cases": len(cases), "branches": len(branches), "deletions": len(sensitivity),
               "H1_cases": len(h1), "H1_supported": all(h1),
               "H2_supported": bridge_results["balanced"] == (0, 0) and cross_i == -Fraction(1,11) and cross_delta > 0,
               "invariant_cases": len(invariant), "invariants_supported": all(invariant)}
@@ -82,11 +84,46 @@ def run_study(out):
     return result
 
 
+def compare_deletions(circuit, base):
+    predictions = predict_deletions(circuit, base)
+    observed = {row["edge"]: row for row in deletions(circuit, base)}
+    results = []
+    for prediction in predictions:
+        actual = observed[prediction["edge"]]
+        match = (prediction["predicted_outcome"] == actual["outcome"]
+                 and prediction["predicted_delta_ohm"] == actual["delta_ohm"])
+        results.append({**prediction, **actual, "prediction_exact": match})
+    return results
+
+
+def run_mechanism(out):
+    out.mkdir(exist_ok=True, parents=True)
+    cases = {name: data for name, _, _, data in study_cases()}
+    controls = dict(mechanism_controls())
+    cases.update(controls)
+    evidence = []
+    for name, data in cases.items():
+        circuit = parse_circuit(data)
+        base = measure(circuit)
+        group = "added_control" if name in controls else "original"
+        evidence.extend({"case": name, "group": group, "before_ohm": base["effective_ohm"], **row}
+                        for row in compare_deletions(circuit, base))
+    write_csv(out / "predictions.csv", evidence)
+    (out / "circuits.json").write_text(dump_json(cases), encoding="utf-8")
+    summary = {"cases": len(cases), "rows": len(evidence), "H3_exact": all(row["prediction_exact"] for row in evidence),
+               "outcomes": dict(sorted(Counter(row["outcome"] for row in evidence).items())),
+               "prediction_kinds": dict(sorted(Counter(row["prediction_kind"] for row in evidence).items()))}
+    (out / "summary.json").write_text(dump_json(summary), encoding="utf-8")
+    return summary
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     study = sub.add_parser("study", help="run the preregistered grid and all controls")
     study.add_argument("--out", required=True, type=Path)
+    mechanism = sub.add_parser("mechanism", help="compare intact-network deletion predictions with full re-solves")
+    mechanism.add_argument("--out", required=True, type=Path)
     examine = sub.add_parser("measure", help="measure a JSON circuit and all single-edge deletions")
     examine.add_argument("circuit", type=Path)
     examine.add_argument("--out", type=Path, help="save as JSON; default is stdout")
@@ -95,11 +132,13 @@ def main():
         if args.cmd == "study":
             result = run_study(args.out)
             print(dump_json(result), end="")
+        elif args.cmd == "mechanism":
+            print(dump_json(run_mechanism(args.out)), end="")
         else:
             data = json.loads(args.circuit.read_text(encoding="utf-8"))
             c = parse_circuit(data)
             base = measure(c)
-            report = dump_json({"measurement": base, "deletions": deletions(c, base)})
+            report = dump_json({"measurement": base, "deletions": compare_deletions(c, base)})
             if args.out:
                 args.out.write_text(report, encoding="utf-8")
             else:
