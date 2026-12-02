@@ -256,7 +256,7 @@
       "title": "六面墨旅",
       "category": "B",
       "owner": "/root/p14",
-      "status": "研发与独立复验通过，等待主分支整合",
+      "status": "已交付主分支并核对远端",
       "exploration": false,
       "reviews": [
         "reviews/final.md",
@@ -265,7 +265,10 @@
       ],
       "tested_commit": "e5a7149c765bdcb7f4db878e6cd0476e69f03877",
       "source_commit": "e5a7149c765bdcb7f4db878e6cd0476e69f03877",
-      "evidence": "evidence/v3/mobile-route-check.png"
+      "evidence": "evidence/v3/mobile-route-check.png",
+      "integrated_verified": true,
+      "delivery_commit": "6a2436fe3659cc67e4dcae32fb55f8cf10393694",
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
     },
     "P15": {
       "directory": "seamorder--13021313--p15",
