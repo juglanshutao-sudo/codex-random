@@ -12,11 +12,12 @@
   "inputs_outputs": "SRT and sync points to timed subtitle and audit",
   "path": "cue-loom--e903cee0--p07",
   "owner": "/root/p07",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 215,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
   "v1_code_commit": "649667370e8580eddb757e16bb157ecca00ccf91",
+  "final_code_commit": "ce2d450d6d231c0f5aefe365b1754bf7212ce18e",
   "demo": "evidence/final-cut.srt",
   "evidence": "evidence/ffprobe.json",
   "demand_evidence": "docs/references.md",
@@ -25,6 +26,7 @@
     "python -B -m unittest discover -s tests -v"
   ],
   "review_files": [
+    "reviews/P07-final.md",
     "reviews/P07-independent.md"
   ]
 }

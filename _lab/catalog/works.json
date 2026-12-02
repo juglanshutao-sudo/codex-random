@@ -104,9 +104,9 @@
     "title": "Cue Loom",
     "category": "C",
     "description": "按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "cue-loom--e903cee0--p07/project.json",
-    "source_sha256": "68565680ae9343ff28a8b8350a24cd6e82725fafa9c637dc50109c815a85320a",
+    "source_sha256": "816d2631984be4dc9107dbbe783b1d123f1d5a2be410d595d1e9a85f74ef270e",
     "readme": "cue-loom--e903cee0--p07/README.md",
     "links": {
       "demo": "cue-loom--e903cee0--p07/evidence/final-cut.srt",
@@ -119,9 +119,9 @@
     "title": "Curve Budget",
     "category": "F",
     "description": "在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape.",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "curve-budget--e903cee0--p04/project.json",
-    "source_sha256": "bf96c523ef39e36101748f038ab5b8df5900151c5c21a467ac34744e002700a9",
+    "source_sha256": "238f2acc27d13f34a5e04fda3f779ac97a5154eabc3ed55649a347d98ad7a558",
     "readme": "curve-budget--e903cee0--p04/README.md",
     "links": {
       "demo": "curve-budget--e903cee0--p04/results/witnesses.svg",
@@ -187,6 +187,21 @@
     "source_sha256": "9bd7eda5baf544f305c41a457177b7eba2316ce512f35e7709f1a398493a54e8",
     "readme": "echo-survey/README.md",
     "links": {}
+  },
+  {
+    "path": "fivefold-press--e903cee0--p12",
+    "title": "Fivefold Press",
+    "category": "A",
+    "description": "用五组网格制作非周期菱形版画。De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations.",
+    "status": "独立审查中",
+    "source": "fivefold-press--e903cee0--p12/project.json",
+    "source_sha256": "7c12ad372f95390f26d5ee4c3682a28eaa1c946beefebb996f19653e7911230e",
+    "readme": "fivefold-press--e903cee0--p12/README.md",
+    "links": {
+      "demo": "fivefold-press--e903cee0--p12/editions/three-studies.pdf",
+      "evidence": "fivefold-press--e903cee0--p12/evidence/series.png"
+    },
+    "project_id": "20261201-e903cee0-P12"
   },
   {
     "path": "float-ink",
@@ -281,6 +296,21 @@
     "links": {}
   },
   {
+    "path": "kerf-folio--e903cee0--p15",
+    "title": "Kerf Folio",
+    "category": "D",
+    "description": "用实尺试片校准激光切割接缝。Calibrated slot-width series and explicit centerline/tool-removal geometry.",
+    "status": "独立审查中",
+    "source": "kerf-folio--e903cee0--p15/project.json",
+    "source_sha256": "45f65246cd8f49944faea67ff4fbe93efa4ecb798006271dd83fc234a593df3f",
+    "readme": "kerf-folio--e903cee0--p15/README.md",
+    "links": {
+      "demo": "kerf-folio--e903cee0--p15/evidence/comb.png",
+      "evidence": "kerf-folio--e903cee0--p15/evidence/inkscape.txt"
+    },
+    "project_id": "20261201-e903cee0-P15"
+  },
+  {
     "path": "kiln-profile",
     "title": "旋坯 · Kiln Profile",
     "category": "legacy",
@@ -349,6 +379,21 @@
     "source_sha256": "4430747658e7eeb78e5fb1d1174680b39dc0670e6fca9a3b052ed846000a5f16",
     "readme": "light-post/README.md",
     "links": {}
+  },
+  {
+    "path": "linkage-almanac--e903cee0--p14",
+    "title": "Linkage Almanac",
+    "category": "F",
+    "description": "检查四杆机构支路与极限位置。Analytic circle intersection with open/crossed assembly tracking, toggle and transmission-angle diagnostics.",
+    "status": "独立审查中",
+    "source": "linkage-almanac--e903cee0--p14/project.json",
+    "source_sha256": "5e661a5d13bc6396d9f782c12a06412b2f482610783627bb461e8f96e916527e",
+    "readme": "linkage-almanac--e903cee0--p14/README.md",
+    "links": {
+      "demo": "linkage-almanac--e903cee0--p14/evidence/lift-guide/trace.svg",
+      "evidence": "linkage-almanac--e903cee0--p14/evidence/lift-guide/summary.json"
+    },
+    "project_id": "20261201-e903cee0-P14"
   },
   {
     "path": "lumen-rake--e903cee0--p09",
@@ -845,6 +890,21 @@
     "source_sha256": "b2fd1ff794a61fd3a566d6283608d84a91bcc4b1578d3dc45fc790b2b6f67aec",
     "readme": "tidepost/README.md",
     "links": {}
+  },
+  {
+    "path": "version-cairn--e903cee0--p13",
+    "title": "Version Cairn",
+    "category": "G",
+    "description": "给出依赖版本解或最小冲突证据。Constraint propagation and backtracking over finite versions with transitive dependencies, deletions for subset-minimal conflict witnesses.",
+    "status": "独立审查中",
+    "source": "version-cairn--e903cee0--p13/project.json",
+    "source_sha256": "5d6141830abf5e694019e7c2e0423c17bd5f0446b79bf77cbc8a9aaedc612b99",
+    "readme": "version-cairn--e903cee0--p13/README.md",
+    "links": {
+      "demo": "version-cairn--e903cee0--p13/evidence/session.lock.json",
+      "evidence": "version-cairn--e903cee0--p13/evidence/conflict.json"
+    },
+    "project_id": "20261201-e903cee0-P13"
   },
   {
     "path": "whale-lift",

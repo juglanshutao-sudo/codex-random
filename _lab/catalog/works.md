@@ -2,6 +2,10 @@
 
 点击项目名查看运行或复现步骤。可按分类浏览，也可在本页搜索用途和机制。[机器索引](works.json)
 
+## 视觉与交互作品（1）
+
+- [Fivefold Press](../../fivefold-press--e903cee0--p12/README.md) （独立审查中） 用五组网格制作非周期菱形版画。De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations. [体验](../../fivefold-press--e903cee0--p12/editions/three-studies.pdf) [验证](../../fivefold-press--e903cee0--p12/evidence/series.png)
+
 ## 完整游戏（1）
 
 - [Bell Orchard](../../bell-orchard--e903cee0--p05/README.md) （独立审查中） 从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules. [体验](../../bell-orchard--e903cee0--p05/index.html) [验证](../../bell-orchard--e903cee0--p05/evidence/v1-desktop.png)
@@ -10,13 +14,15 @@
 
 - [Axis Cabinet](../../axis-cabinet--e903cee0--p08/README.md) （独立审查中） 读出可变字体的轴、命名实例与坐标。Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records. [体验](../../axis-cabinet--e903cee0--p08/examples/inspect.txt) [验证](../../axis-cabinet--e903cee0--p08/evidence/fonttools.json)
 
-- [Cue Loom](../../cue-loom--e903cee0--p07/README.md) （独立审查中） 按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics. [体验](../../cue-loom--e903cee0--p07/evidence/final-cut.srt) [验证](../../cue-loom--e903cee0--p07/evidence/ffprobe.json)
+- [Cue Loom](../../cue-loom--e903cee0--p07/README.md) （研发及独立复验通过） 按多个同步点校准字幕时轴。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics. [体验](../../cue-loom--e903cee0--p07/evidence/final-cut.srt) [验证](../../cue-loom--e903cee0--p07/evidence/ffprobe.json)
 
 - [Lumen Rake](../../lumen-rake--e903cee0--p09/README.md) （独立审查中） 从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications. [体验](../../lumen-rake--e903cee0--p09/evidence/gallery-ledger.json) [验证](../../lumen-rake--e903cee0--p09/evidence/ledalite-comparison.json)
 
 - [Marc Folio](../../marc-folio--e903cee0--p10/README.md) （独立审查中） 可逆编辑 MARC21 二进制书目记录。ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8. [体验](../../marc-folio--e903cee0--p10/evidence/demo.json) [验证](../../marc-folio--e903cee0--p10/evidence/layout.jsonl)
 
-## 创作工具（1）
+## 创作工具（2）
+
+- [Kerf Folio](../../kerf-folio--e903cee0--p15/README.md) （独立审查中） 用实尺试片校准激光切割接缝。Calibrated slot-width series and explicit centerline/tool-removal geometry. [体验](../../kerf-folio--e903cee0--p15/evidence/comb.png) [验证](../../kerf-folio--e903cee0--p15/evidence/inkscape.txt)
 
 - [Reed Atlas](../../reed-atlas--e903cee0--p06/README.md) （独立审查中） 把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI. [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [验证](../../reed-atlas--e903cee0--p06/evidence/estuary.ogg)
 
@@ -24,17 +30,21 @@
 
 - [Cycle Cast](../../cycle-cast--e903cee0--p11/README.md) （独立审查中） 在时间留出集检验自行车需求预测。Regularized autoregressive count forecast with cyclical calendar features, recursive multi-step inference and chronological holdout against seasonal persistence. [体验](../../cycle-cast--e903cee0--p11/evidence/forecast-audit.png) [验证](../../cycle-cast--e903cee0--p11/evidence/backtest/summary.json)
 
-## 工程与科研（3）
+## 工程与科研（4）
 
-- [Curve Budget](../../curve-budget--e903cee0--p04/README.md) （独立审查中） 在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape. [体验](../../curve-budget--e903cee0--p04/results/witnesses.svg) [验证](../../curve-budget--e903cee0--p04/results/raw.csv)
+- [Curve Budget](../../curve-budget--e903cee0--p04/README.md) （研发及独立复验通过） 在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape. [体验](../../curve-budget--e903cee0--p04/results/witnesses.svg) [验证](../../curve-budget--e903cee0--p04/results/raw.csv)
 
 - [Impact Almanac](../../impact-almanac--e903cee0--p02/README.md) （独立审查中） 碰撞在哪一个时间步被看见。Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time. [体验](../../impact-almanac--e903cee0--p02/docs/impact-errors.png) [验证](../../impact-almanac--e903cee0--p02/data/checks.json)
 
 - [Lantern Survival](../../lantern-survival--e903cee0--p03/README.md) （独立审查中） 删失如何改变平均存活时长。Kaplan–Meier restricted mean versus complete-case and censor-as-event estimates on generated event/censor clocks. [体验](../../lantern-survival--e903cee0--p03/evidence/bias.png) [验证](../../lantern-survival--e903cee0--p03/evidence/summary.csv)
 
-## 基础系统（1）
+- [Linkage Almanac](../../linkage-almanac--e903cee0--p14/README.md) （独立审查中） 检查四杆机构支路与极限位置。Analytic circle intersection with open/crossed assembly tracking, toggle and transmission-angle diagnostics. [体验](../../linkage-almanac--e903cee0--p14/evidence/lift-guide/trace.svg) [验证](../../linkage-almanac--e903cee0--p14/evidence/lift-guide/summary.json)
+
+## 基础系统（2）
 
 - [Bloom Orchard](../../bloom-orchard--e903cee0--p01/README.md) （研发及独立复验通过） 位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing. [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv) [验证](../../bloom-orchard--e903cee0--p01/evidence/trials.csv)
+
+- [Version Cairn](../../version-cairn--e903cee0--p13/README.md) （独立审查中） 给出依赖版本解或最小冲突证据。Constraint propagation and backtracking over finite versions with transitive dependencies, deletions for subset-minimal conflict witnesses. [体验](../../version-cairn--e903cee0--p13/evidence/session.lock.json) [验证](../../version-cairn--e903cee0--p13/evidence/conflict.json)
 
 ## 历史作品（63）
 
