@@ -20,10 +20,10 @@
   ],
   "project_path": "projects/detentbench--3b56c536--p14",
   "work_branch": "batch/20261201-3b56c536",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:11:01+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:25:51+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent review or retest of release revisions, followed by catalog and remote verification.",
+  "blocker_or_next_action": "Delivered on main. Reproduce with the command and immutable code version in the batch verification receipt.",
   "milestones": [
     {
       "status": "in_review",
@@ -32,6 +32,14 @@
       "next": "Independent review or retest of release revisions, followed by catalog and remote verification.",
       "at": "2026-12-02T02:11:01+00:00",
       "based_on": "208d58f366ffb17c60ec5f9a3868a56f548694e9"
+    },
+    {
+      "status": "completed",
+      "code_commit": "e7c6403a6932d6028d85cd72332c58f2cf2e037f",
+      "evidence": "projects/detentbench--3b56c536--p14/reviews/README.md",
+      "next": "Delivered on main. Reproduce with the command and immutable code version in the batch verification receipt.",
+      "at": "2026-12-02T02:25:51+00:00",
+      "based_on": "d95462448d7dab7e0672adf5cffe9bff0ff7d497"
     }
   ]
 }
