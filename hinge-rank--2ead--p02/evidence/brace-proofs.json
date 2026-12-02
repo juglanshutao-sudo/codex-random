@@ -1,0 +1,519 @@
+{
+  "original": {
+    "model": {
+      "vertices": {
+        "A": [
+          "0",
+          "0"
+        ],
+        "B": [
+          "2",
+          "0"
+        ],
+        "C": [
+          "2",
+          "2"
+        ],
+        "D": [
+          "0",
+          "2"
+        ],
+        "E": [
+          "4",
+          "0"
+        ]
+      },
+      "bars": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ],
+      "candidates": [
+        [
+          "A",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ]
+    },
+    "count_threshold": 7,
+    "count_predicts_rigid": true,
+    "generic_rank": 6,
+    "generic_rigid": false,
+    "realized_rank": 6,
+    "first_order_rigid": false,
+    "rank_gap": 0,
+    "generic_basis": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ]
+    ],
+    "overfull_subsets": [
+      {
+        "rejected_edge": [
+          "C",
+          "D"
+        ],
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "capacity": 5,
+        "bars": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      }
+    ],
+    "trivial_dimension": 3,
+    "internal_motion_dimension": 1,
+    "witness": {
+      "velocities": {
+        "A": [
+          "0",
+          "0"
+        ],
+        "B": [
+          "0",
+          "-1"
+        ],
+        "C": [
+          "1",
+          "-1"
+        ],
+        "D": [
+          "1",
+          "0"
+        ],
+        "E": [
+          "0",
+          "0"
+        ]
+      },
+      "bar_residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "trivial_plus_witness_rank": 4
+    },
+    "brace_options": [
+      {
+        "edge": [
+          "A",
+          "E"
+        ],
+        "generic_gain": 1,
+        "realized_gain": 0,
+        "realized_proof": {
+          "kind": "row_combination",
+          "terms": [
+            {
+              "edge": [
+                "A",
+                "B"
+              ],
+              "weight": "2"
+            },
+            {
+              "edge": [
+                "B",
+                "E"
+              ],
+              "weight": "2"
+            }
+          ]
+        }
+      },
+      {
+        "edge": [
+          "C",
+          "E"
+        ],
+        "generic_gain": 1,
+        "realized_gain": 1,
+        "realized_proof": {
+          "kind": "unit_rate_motion",
+          "velocities": {
+            "A": [
+              "0",
+              "0"
+            ],
+            "B": [
+              "0",
+              "1/4"
+            ],
+            "C": [
+              "-1/4",
+              "1/4"
+            ],
+            "D": [
+              "-1/4",
+              "0"
+            ],
+            "E": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      },
+      {
+        "edge": [
+          "D",
+          "E"
+        ],
+        "generic_gain": 1,
+        "realized_gain": 1,
+        "realized_proof": {
+          "kind": "unit_rate_motion",
+          "velocities": {
+            "A": [
+              "0",
+              "0"
+            ],
+            "B": [
+              "0",
+              "1/4"
+            ],
+            "C": [
+              "-1/4",
+              "1/4"
+            ],
+            "D": [
+              "-1/4",
+              "0"
+            ],
+            "E": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "braced": {
+    "model": {
+      "vertices": {
+        "A": [
+          "0",
+          "0"
+        ],
+        "B": [
+          "2",
+          "0"
+        ],
+        "C": [
+          "2",
+          "2"
+        ],
+        "D": [
+          "0",
+          "2"
+        ],
+        "E": [
+          "4",
+          "0"
+        ]
+      },
+      "bars": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "candidates": [
+        [
+          "A",
+          "E"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ]
+    },
+    "count_threshold": 7,
+    "count_predicts_rigid": true,
+    "generic_rank": 7,
+    "generic_rigid": true,
+    "realized_rank": 7,
+    "first_order_rigid": true,
+    "rank_gap": 0,
+    "generic_basis": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "E"
+      ]
+    ],
+    "overfull_subsets": [
+      {
+        "rejected_edge": [
+          "C",
+          "D"
+        ],
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "capacity": 5,
+        "bars": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      }
+    ],
+    "trivial_dimension": 3,
+    "internal_motion_dimension": 0,
+    "witness": null,
+    "brace_options": [
+      {
+        "edge": [
+          "A",
+          "E"
+        ],
+        "generic_gain": 0,
+        "realized_gain": 0,
+        "realized_proof": {
+          "kind": "row_combination",
+          "terms": [
+            {
+              "edge": [
+                "A",
+                "B"
+              ],
+              "weight": "2"
+            },
+            {
+              "edge": [
+                "B",
+                "E"
+              ],
+              "weight": "2"
+            }
+          ]
+        }
+      },
+      {
+        "edge": [
+          "D",
+          "E"
+        ],
+        "generic_gain": 0,
+        "realized_gain": 0,
+        "realized_proof": {
+          "kind": "row_combination",
+          "terms": [
+            {
+              "edge": [
+                "A",
+                "B"
+              ],
+              "weight": "-1"
+            },
+            {
+              "edge": [
+                "A",
+                "C"
+              ],
+              "weight": "1"
+            },
+            {
+              "edge": [
+                "A",
+                "D"
+              ],
+              "weight": "-1"
+            },
+            {
+              "edge": [
+                "B",
+                "C"
+              ],
+              "weight": "-2"
+            },
+            {
+              "edge": [
+                "B",
+                "D"
+              ],
+              "weight": "2"
+            },
+            {
+              "edge": [
+                "B",
+                "E"
+              ],
+              "weight": "1"
+            },
+            {
+              "edge": [
+                "C",
+                "E"
+              ],
+              "weight": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

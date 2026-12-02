@@ -1,0 +1,34 @@
+{
+  "project_id": "20261202-2ead8e54c8-P02",
+  "batch_id": "20261202-2ead8e54c8",
+  "title": "铰架秩证",
+  "category": "F",
+  "path": "hinge-rank--2ead--p02",
+  "core_mechanism": "用 Laman 子集上界与有理数雅可比秩比较同一根撑杆在抽象图和给定构形中的独立增量。",
+  "keywords": [
+    "平面刚性",
+    "有理数",
+    "Laman 稀疏性",
+    "无穷小运动",
+    "加撑"
+  ],
+  "status": "研究、独立审查及复验通过",
+  "version": "V3",
+  "demo": "evidence/brace-demo.txt",
+  "run": "python hinge.py examples/leaf.json --brace C E",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/study.json",
+    "evidence/tests-v1.txt",
+    "iterations.md",
+    "evidence/brace-study.json",
+    "evidence/brace-proofs.json",
+    "evidence/tests-v3.txt",
+    "evidence/v3-sources.sha256"
+  ],
+  "review": "review.md",
+  "figure": "evidence/brace-comparison.png",
+  "purpose": "区分整体计数、一般刚性秩与给定构形一阶刚性，并核验撑杆选择。",
+  "action": "移动顶点、选择候选撑杆，比较两个秩增量并直接验算证明。",
+  "owner": "/root/p02"
+}

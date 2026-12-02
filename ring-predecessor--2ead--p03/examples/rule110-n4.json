@@ -1,0 +1,115 @@
+{
+  "rule": 110,
+  "length": 4,
+  "targets": 16,
+  "no_preimage": 6,
+  "single": 4,
+  "multiple": 6,
+  "zero_fraction": 0.375,
+  "degree_histogram": {
+    "0": 6,
+    "1": 4,
+    "2": 6
+  },
+  "total_closed": 16,
+  "total_open": 64,
+  "open_excess": 48,
+  "by_target": [
+    {
+      "target": "0000",
+      "closed": 2,
+      "open": 3,
+      "open_excess": 1
+    },
+    {
+      "target": "0001",
+      "closed": 0,
+      "open": 3,
+      "open_excess": 3
+    },
+    {
+      "target": "0010",
+      "closed": 0,
+      "open": 1,
+      "open_excess": 1
+    },
+    {
+      "target": "0011",
+      "closed": 1,
+      "open": 5,
+      "open_excess": 4
+    },
+    {
+      "target": "0100",
+      "closed": 0,
+      "open": 1,
+      "open_excess": 1
+    },
+    {
+      "target": "0101",
+      "closed": 0,
+      "open": 1,
+      "open_excess": 1
+    },
+    {
+      "target": "0110",
+      "closed": 1,
+      "open": 4,
+      "open_excess": 3
+    },
+    {
+      "target": "0111",
+      "closed": 2,
+      "open": 6,
+      "open_excess": 4
+    },
+    {
+      "target": "1000",
+      "closed": 0,
+      "open": 3,
+      "open_excess": 3
+    },
+    {
+      "target": "1001",
+      "closed": 1,
+      "open": 3,
+      "open_excess": 2
+    },
+    {
+      "target": "1010",
+      "closed": 0,
+      "open": 1,
+      "open_excess": 1
+    },
+    {
+      "target": "1011",
+      "closed": 2,
+      "open": 5,
+      "open_excess": 3
+    },
+    {
+      "target": "1100",
+      "closed": 1,
+      "open": 5,
+      "open_excess": 4
+    },
+    {
+      "target": "1101",
+      "closed": 2,
+      "open": 5,
+      "open_excess": 3
+    },
+    {
+      "target": "1110",
+      "closed": 2,
+      "open": 6,
+      "open_excess": 4
+    },
+    {
+      "target": "1111",
+      "closed": 2,
+      "open": 12,
+      "open_excess": 10
+    }
+  ]
+}
