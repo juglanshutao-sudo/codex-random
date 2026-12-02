@@ -92,16 +92,41 @@ class Orchard:
         self.parked = set()
         self.messages = {}
 
+    def replica_records(self):
+        return {a: {"parked": a in self.parked, "state": s.pack()}
+                for a, s in sorted(self.nodes.items())}
+
     def pack(self):
-        return {"schema": "dot-orchard/1",
-                "replicas": {a: {"parked": a in self.parked, "state": s.pack()}
-                             for a, s in sorted(self.nodes.items())},
+        # Keep the public JSON trace and show output readable and backwards compatible.
+        return {"schema": "dot-orchard/1", "replicas": self.replica_records(),
                 "messages": {k: s.pack() for k, s in sorted(self.messages.items())}}
+
+    def checkpoint(self):
+        snapshots, labels = [], {}
+        by_identity, by_value = {}, {}
+        for label, state in sorted(self.messages.items()):
+            identity = id(state)
+            if identity not in by_identity:
+                # A join may construct a different object with the same clock and live dots.
+                value = (frozenset(state.clock.items()), frozenset(state.live.items()))
+                if value not in by_value:
+                    by_value[value] = len(snapshots)
+                    snapshots.append(state.pack())
+                by_identity[identity] = by_value[value]
+            labels[label] = by_identity[identity]
+        return {"schema": "dot-orchard/2", "replicas": self.replica_records(),
+                "snapshots": snapshots, "messages": labels}
 
     @classmethod
     def unpack(cls, data):
-        fields(data, "schema", "replicas", "messages")
-        require(data["schema"] == "dot-orchard/1", "unknown checkpoint schema")
+        require(isinstance(data, dict) and data.get("schema") in ("dot-orchard/1", "dot-orchard/2"),
+                "unknown checkpoint schema")
+        pooled = data["schema"] == "dot-orchard/2"
+        if pooled:
+            fields(data, "schema", "replicas", "messages", "snapshots")
+            require(isinstance(data["snapshots"], list), "invalid snapshot table")
+        else:
+            fields(data, "schema", "replicas", "messages")
         nodes, messages = data["replicas"], data["messages"]
         require(isinstance(nodes, dict) and nodes and isinstance(messages, dict), "invalid checkpoint maps")
         orchard = cls()
@@ -112,10 +137,16 @@ class Orchard:
             if spec["parked"]:
                 orchard.parked.add(actor)
             orchard.nodes[actor] = State.unpack(spec["state"], nodes)
-        for label, raw in messages.items():
-            orchard.messages[name(label)] = State.unpack(raw, nodes)
+        if pooled:
+            saved_states = [State.unpack(raw, nodes) for raw in data["snapshots"]]
+            for label, index in messages.items():
+                require(type(index) is int and 0 <= index < len(saved_states), "invalid snapshot reference")
+                orchard.messages[name(label)] = saved_states[index]
+        else:
+            orchard.messages = {name(label): State.unpack(raw, nodes) for label, raw in messages.items()}
+            saved_states = orchard.messages.values()
         owners = {}
-        for state in [*orchard.nodes.values(), *orchard.messages.values()]:
+        for state in [*orchard.nodes.values(), *saved_states]:
             for actor, n in state.clock.items():
                 require(n <= orchard.nodes[actor].clock.get(actor, 0), "replica counter behind known history")
             for key, a, n in dot_rows(state):
@@ -128,6 +159,12 @@ class Orchard:
         return self.nodes[actor]
 
     def step(self, words):
+        event = self.apply(words, explain=True)
+        if "state" in event:
+            event["state"] = event["state"].pack()
+        return event
+
+    def apply(self, words, explain=False):
         op, *args = words
         for arg in args:
             name(arg)
@@ -143,13 +180,13 @@ class Orchard:
             require(args, "expect needs a replica and optional keys")
             state = self.replica(args[0], active=False)
             require(sorted(args[1:]) == sorted(state.live), f"expect failed, visible keys {sorted(state.live)}")
-            return {"replica": args[0], "state": state.pack()}
+            return {"replica": args[0], "state": state}
         require(op in arity, f"unknown command {op!r}")
         require(len(args) == arity[op], f"{op} takes {arity[op]} argument(s)")
         if op == "converged":
             first = next(iter(self.nodes.values()))
             require(all(s == first for s in self.nodes.values()), "converged failed: states differ")
-            return {"members": sorted(self.nodes), "state": first.pack()}
+            return {"members": sorted(self.nodes), "state": first}
         if op == "deliver":
             label, actor = args
             require(label in self.messages, f"unknown message {label!r}")
@@ -157,10 +194,12 @@ class Orchard:
             sent = self.messages[label]
             result = before.join(sent)
             self.nodes[actor] = result
+            if not explain:
+                return
             old_dots, new_dots = dot_rows(before), dot_rows(result)
             changes = {"learned": sorted(new_dots - old_dots), "retired": sorted(old_dots - new_dots),
                        "stale": sorted(dot_rows(sent) - new_dots)}
-            return {"replica": actor, "state": result.pack(), **changes}
+            return {"replica": actor, "state": result, **changes}
         actor = args[0]
         state = self.replica(actor, active=op != "restore")
         if op == "send":
@@ -176,20 +215,26 @@ class Orchard:
             self.nodes[actor] = state.add(actor, args[1])
         elif op == "remove":
             self.nodes[actor] = state.remove(args[1])
-        return {"replica": actor, "parked": actor in self.parked, "state": self.nodes[actor].pack()}
+        return {"replica": actor, "parked": actor in self.parked, "state": self.nodes[actor]}
 
 
-def replay(lines, orchard):
-    trace = []
+def events(lines, orchard, *, explain):
     for line_no, text in enumerate(lines, 1):
         try:
             words = shlex.split(text, comments=True)
             if words:
-                trace.append({"line": line_no, "command": words, **orchard.step(words)})
+                if explain:
+                    yield {"line": line_no, "command": words, **orchard.step(words)}
+                else:
+                    orchard.apply(words)
+                    yield None
         except ValueError as error:
             raise ValueError(f"line {line_no}: {error}") from error
     require(orchard.nodes, "empty scenario")
-    return trace
+
+
+def replay(lines, orchard):
+    return list(events(lines, orchard, explain=True))
 
 
 def load_store(path):
@@ -249,7 +294,9 @@ def main(argv=None):
     run = sub.add_parser("run", help="execute a scenario and print its causal trace")
     run.add_argument("scenario", type=Path)
     run.add_argument("--store", type=Path, help="create or continue a persistent session")
-    run.add_argument("--json", action="store_true", help="machine-readable trace and final state")
+    output = run.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="machine-readable trace and final state")
+    output.add_argument("--summary", action="store_true", help="print counts and omit per-step trace")
     show = sub.add_parser("show", help="validate and print a saved session")
     show.add_argument("store", type=Path)
     args = parser.parse_args(argv)
@@ -262,15 +309,22 @@ def main(argv=None):
         if store is not None:
             require(store != scenario.resolve() and not (store.exists() and store.samefile(scenario)),
                     "store and scenario must be separate")
-        lines = scenario.read_text(encoding="utf-8").splitlines()
         with writer_lock(store) if store else nullcontext():
             world = load_store(store) if store and store.exists() else Orchard()
-            trace = replay(lines, world)
-            data = world.pack()
+            with scenario.open(encoding="utf-8") as lines:
+                if args.summary:
+                    count = sum(1 for _ in events(lines, world, explain=False))
+                else:
+                    trace = replay(lines, world)
+            if store or args.summary:
+                archive = world.checkpoint()
             if store:
-                save(store, data)
-        if args.json:
-            print(json.dumps({"trace": trace, "state": data}, ensure_ascii=False, sort_keys=True))
+                save(store, archive)
+        if args.summary:
+            print(json.dumps({"commands": count, "replicas": len(world.nodes),
+                              "messages": len(world.messages), "snapshots": len(archive["snapshots"])}))
+        elif args.json:
+            print(json.dumps({"trace": trace, "state": world.pack()}, ensure_ascii=False, sort_keys=True))
         else:
             readable(trace)
         return 0
