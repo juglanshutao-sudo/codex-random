@@ -1,0 +1,9 @@
+# 独立评审与复验
+
+| 评审任务 | 首轮发现 | 最终复验 |
+|---|---|---|
+| /root/literature | [V1 评审](P02-literature.md) | [修正后复验](P02-literature-final.md) |
+| /root/method | [V1 评审](P02-method.md) | [修正后复验](P02-method-final.md) |
+| /root/replication | [V1 评审](P02-replication.md) | [修正后复验](P02-replication-final.md) |
+
+负责人为 /root/p02。最终复验针对[源代码版本 1a2ce00c10](https://github.com/juglanshutao-sudo/codex-random/commit/1a2ce00c1084bcb737114e9d6b3a7d58231e3df1)。研究结论、产品边界及各评审的实际检查范围见上表。

@@ -3,7 +3,6 @@ import argparse
 import csv
 import json
 import shutil
-import sys
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
@@ -11,6 +10,7 @@ from tempfile import mkdtemp
 import numpy as np
 from PIL import Image, PngImagePlugin
 from solver import decode, encode, solve
+from calibration import estimate, parse_readings, write_chart
 from contracts import validate_png, validate_settings
 
 PRESETS = {
@@ -126,6 +126,34 @@ def render(args):
         print(f'{name:>4}  RMSE {values["rmse"]:.6f}   max |error| {values["max_abs"]:.6f}')
 
 
+def chart(args):
+    with fresh_directory(args.output) as stage:
+        write_chart(stage)
+    print(f'{args.output}: eight display patches and a blank meter readings sheet')
+
+
+def calibrate(args):
+    settings=json.loads((args.project/'folio.json').read_text(encoding='utf-8'))
+    validate_settings(settings)
+    red,cyan=pair(args.project/'red.png',args.project/'cyan.png')
+    readings=parse_readings(args.readings)
+    diagnostic=estimate(readings,args.kind,args.source,args.tolerance)
+    with fresh_directory(args.output) as stage:
+        write_json(stage/'calibration.json',diagnostic)
+        shutil.copyfile(args.readings,stage/'readings.csv')
+        if diagnostic['status']=='accepted':
+            settings['matrix']=[row['row'] for row in diagnostic['filters']]
+            settings['profile_source']=f'{args.kind} / {args.source}'
+            validate_settings(settings)
+            write_json(stage/'folio.json',settings)
+            save_png(stage/'red.png',red)
+            save_png(stage/'cyan.png',cyan)
+    if diagnostic['status']=='rejected':
+        failed=', '.join(diagnostic['failed_checks'])
+        raise ValueError(f'held-out tolerance exceeded for {failed}; see {args.output}/calibration.json')
+    print(f'{args.output}: accepted {len(diagnostic["held_out"])} held-out patches; {args.kind} readings')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
@@ -136,9 +164,18 @@ def main():
     run=commands.add_parser('render',help='reopen a project and write a fresh proof package')
     run.add_argument('project',type=Path)
     run.add_argument('output',type=Path)
+    patch=commands.add_parser('chart',help='generate small-area sRGB patches and a measurement CSV')
+    patch.add_argument('output',type=Path)
+    fit=commands.add_parser('calibrate',help='derive a project response from patch readings and check held-out patches')
+    fit.add_argument('project',type=Path)
+    fit.add_argument('readings',type=Path)
+    fit.add_argument('output',type=Path)
+    fit.add_argument('--kind',choices=['measured','simulated'],required=True)
+    fit.add_argument('--source',required=True,help='identify device, filter, meter and conditions')
+    fit.add_argument('--tolerance',type=float,default=.02,help='maximum absolute held-out error (default 0.02)')
     args=parser.parse_args()
     try:
-        (new if args.command=='new' else render)(args)
+        {'new':new,'render':render,'chart':chart,'calibrate':calibrate}[args.command](args)
     except (OSError, ValueError, TypeError, Image.DecompressionBombError) as error:
         parser.exit(2, f'Filter Folio: {error}\n')
 

@@ -22,7 +22,7 @@ Verified UNSAT: 4 core clauses, 4 deletion witnesses, 8 assignments exhausted.
 
 | 去掉的条件 | 电源 | 继电器 | 灯 | 备用开关 |
 |---|---|---|---|---|
-| 1 电源必须开 | 关 | 关 | 灭 | 关 |
+| 1 电源必须开 | 关 | 断 | 灭 | 关 |
 | 2 通电使继电器闭合 | 开 | 断 | 灭 | 关 |
 | 3 继电器闭合使灯亮 | 开 | 合 | 灭 | 关 |
 | 4 检修时灯须灭 | 开 | 合 | 亮 | 关 |
@@ -49,6 +49,35 @@ python3 court.py verify examples/forgery.cnf examples/forgery.json
 
 第一题源子句 1、2 本身矛盾，但正向删减会留下 3、4、5。这说明“再删一条就无矛盾”可以和“条数最少”产生不同结果。第二题的伪造证书为两个单位子句各给出一个看似合理的删除模型。命令应返回 2，并指出两变量全真即可同时满足它们。这是独立检查核无解的原因。
 
+## 同一张排练通告里有几处冲突？
+
+一张排练通告确认晚场，却释放了必需的舞台人员，也没有预订必需的房间。钢琴送达和取消送达的两份回执也冲突了。这个原创练习有七条条件。先用原来的 solve 命令定位一个冲突，再让 alternatives 寻找其他彼此不同的源子句集合。
+
+```sh
+python3 court.py solve examples/rehearsal.cnf
+python3 court.py alternatives examples/rehearsal.cnf -o rehearsal-results
+python3 court.py verify examples/rehearsal.cnf rehearsal-results/core-001.json
+python3 court.py verify examples/rehearsal.cnf rehearsal-results/core-002.json
+python3 court.py verify examples/rehearsal.cnf rehearsal-results/core-003.json
+```
+
+| 证书 | 原条款 | 对排练通告的解释 |
+|---|---|---|
+| core-001.json | 6、7 | 两份钢琴回执互相否定。 |
+| core-002.json | 1、2、3 | 晚场需要人员，通告却已释放人员。 |
+| core-003.json | 1、4、5 | 晚场需要房间，通告却没有房间。 |
+
+如果取消第 1 条，人员、房间两个矛盾都会解除，钢琴回执仍须改正。请试着在副本删去第 1 条并将标题中的子句数改为 6，再重新枚举。子句 ID 随新文件重新编号。
+
+程序先把每个子句表示成可满足它的真值表行集合，以位运算交集判断子集是否可满足。全题有模型时，任意子集也有模型，工具直接给出 sat.json。全题无解时，按子集大小递增、同大小按原始 ID 顺序检查。包含已知核的集合都可跳过；一个无解集合若未包含任何已发现的核，因其所有更小子集都已考察，它就给出一个新的极小核。删除其中某条以后，用交集中首个可用真值行形成见证。每份证书都可由原有 verify 命令单独核验。
+
+alternatives 支持最多 16 条来源子句，保留不同重复出现的 ID。默认最多报告 8 个核、计入 4096 个候选子集。可以指定 `--max-results 1..32`、`--max-subsets 1..65536`；命令中的数值须写成一个整数。遇到已存在的输出目录会报错，请为新实验选新目录。manifest.json 记录完整性、预算、实际检查的候选数量、核的 ID 及证书路径。其中 examined_subsets 包含可按已知核排除的候选；全题的初始真值检查单独进行。complete 为 true 表示已列全。partial 的 subset-budget 表示剩余候选未考察，additional-core-found 表示已发现一个超出结果上限的核。达到上限仍会检查后续候选，因此结果恰好填满限额时仍可能确认完整。verify 复核单个结论；重新跑相同预算可复现整个清单。示例结果在 examples/rehearsal-bundle/。
+
+```sh
+python3 court.py alternatives examples/rehearsal.cnf -o rehearsal-short --max-results 1
+python3 court.py alternatives examples/rehearsal.cnf -o rehearsal-prefix --max-subsets 1
+```
+
 ## 开发记录与复现
 
 | 阶段 | 目的及实现 | 命令与实测 | 范围或遗留 |
@@ -56,6 +85,7 @@ python3 court.py verify examples/forgery.cnf examples/forgery.json
 | V0 | 核实删除见证能否沿着后续删减保留。实现 DPLL、最小化及两变量真值表试验。 | `python3 spike.py` 遍历全部 512 个候选公式，95 个 SAT、417 个 UNSAT，核对 636 个删除见证。原始计数见 evidence/v0-census.json。 | 规范子句集不能覆盖语法错误、重复输入及多分支较大实例。 |
 | V1 | 完成 DIMACS → JSON → 独立核验闭环、四组可携带的正反例和限额处理。 | `python3 -m unittest -v`；10 组用例含 240 个固定种子实例、14 变量边界的 16384 组赋值、证书篡改、输入输出同路径保护和公开 CLI 往返。运行记录见 evidence/v1-tests.txt。 | 最大规模面向课堂小题。现阶段未做真人可用性研究。 |
 | V2 | 根据独立审查收紧证书字段。审查者向有效 SAT 证书加入 core/witnesses、向有效 UNSAT 证书加入 model，原版都接受。新增文件级回归在修改前确认这两种混合与两种未知字段伪造都能通过。 | `python3 -m unittest -v`；11 组通过，四种伪证书现均返回 2。记录见 evidence/v2-tests.txt。 | 封闭字段集需在新的格式版本中引入扩展。 |
+| V3 | 让学习者找出不同矛盾的交集，逐个移交核及删除见证。新增真值行位集与有界枚举、新目录成包发布、结果及预算截断和排练通告练习。 | `python3 -m unittest -v`；15 组通过。将全部 512 个两变量公式的**全部核集合**与独立真值表目录逐一比对。七条通告的 128 个候选产生三份可独立复核的证书。实测见 evidence/v3-tests.txt 和 evidence/v3-rehearsal.txt。 | 限制子句数量和搜索预算以适应课堂。一个核只解释源子句层面的矛盾。 |
 
 两变量试验对每个变量选缺席、正或负，得到九种子句（含空子句），枚举其所有子集。单测另含重复、重言式、空公式、多余输入与多核反例。运行全部练习无需下载数据、开户或安装第三方包。
 
@@ -68,5 +98,7 @@ python3 court.py verify examples/forgery.cnf examples/forgery.json
 Belov 与 Marques-Silva 解释了删去必要子句时求得的模型为何能成为见证，并介绍了模型旋转等加速技术。本实现保留原始删除模型，让读者可以直接检验每一行。[MUSer2，§2.2](https://doi.org/10.3233/SAT190094)
 
 WhyUnsat 区分了单条子句构成的核与按高层约束分组的核。Clause Court 的解释粒度是源子句，一条业务规则拆成多条时应回查编码。[WhyUnsat，§2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.39/LIPIcs.SAT.2026.39.html)
+
+Liffiton 和 Malik 的 MARCO 工作展示了逐个寻找多个极小矛盾解释的用途，以及批量枚举随问题变大而遇到的困难。本项目针对小题采用可逐步核对的真值表和按大小搜索，清楚标识未搜完的结果。这里没有测评 MARCO 的工业性能。[Enumerating Infeasibility](https://markliffiton.com/publications/cpaior13_liffiton_MARCO.pdf)
 
 本目录中的实现、教学题、证书和测试均为此次项目原创，采用 MIT 许可。参考文献的原文及其许可归各作者。
