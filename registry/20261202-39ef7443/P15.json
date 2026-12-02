@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P15",
+  "slot": "P15",
+  "owner": "20261202-39ef7443/P15-lead",
+  "name": "折城街",
+  "category": "D",
+  "claim_event_id": "20261202-39ef7443-P15-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1628,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "让纸艺作者设计平行折的立体街景并打印裁折图",
+  "main_user_action": "编辑街面尺寸，展开裁折线并改变书脊开角预览",
+  "core_mechanism": "平行折台阶在平面纸片与三维折开姿态间双向映射，检查切线相交与面板冲突",
+  "inputs_outputs": "街面尺寸、位置与开角 → 可打印的分型线及开合重建",
+  "distinct_from_related_projects": [
+    "Flexagon Atelier 处理翻转多面循环；此处解单张卡纸切折形成的街景台阶。"
+  ],
+  "project_path": "fold-alley--39ef7443--p15",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

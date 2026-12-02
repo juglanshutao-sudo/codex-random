@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P03",
+  "slot": "P03",
+  "owner": "20261202-39ef7443/P03-lead",
+  "name": "静桥符号",
+  "category": "F",
+  "claim_event_id": "20261202-39ef7443-P03-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1616,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "量化两个声段之间何时失去相对符号的信息",
+  "main_user_action": "更改静默间隔、连接强度、窗口后测幅谱可分辨性和重建",
+  "core_mechanism": "将仅翻转后半段符号的信号配对，从局部STFT支撑的连接性到幅值扰动和重建失败逐级核对",
+  "inputs_outputs": "双声段样本、窗口、噪声 → 相对符号反例、误差及可辨识性图",
+  "distinct_from_related_projects": [
+    "Spectral Void 编辑时频掩膜并听取残差；本题研究给定幅值下的非唯一性和弱连接。"
+  ],
+  "project_path": "quiet-bridge--39ef7443--p03",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P13",
+  "slot": "P13",
+  "owner": "20261202-39ef7443/P13-lead",
+  "name": "火候换班",
+  "category": "B",
+  "claim_event_id": "20261202-39ef7443-P13-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1626,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "在有限窑次里用三个不同温区的窑架完成定期陶件订单",
+  "main_user_action": "逐拍交换相邻窑架或守位，选择出窑交单，使易烧坏的器皿和候补队列同时受益",
+  "core_mechanism": "每拍给三层货物同步累加不同热量；不可逆出窑和先进先出补货把单件火候窗口与整批交期耦合",
+  "inputs_outputs": "原创订单与动作序列 → 成色、废品、订单结算、解法与回放",
+  "distinct_from_related_projects": [
+    "Kiln Shelf 旋转带符号瓷砖形成链；本题操控离散热区、货位交换与补货队列，和棋子连通性及纹样均无关。"
+  ],
+  "project_path": "heatwork-relay--39ef7443--p13",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

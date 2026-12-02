@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P14",
+  "slot": "P14",
+  "owner": "20261202-39ef7443/P14-lead",
+  "name": "棋盘上的乘法",
+  "category": "G",
+  "claim_event_id": "20261202-39ef7443-P14-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1627,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "让数学史学习者用纳皮尔位置算术重演乘法，并知道每颗筹码来自何处",
+  "main_user_action": "把两个数布到边界，放入交叉格筹码，推动斜移与成对进位，核对最终积",
+  "core_mechanism": "行列权值乘成单格的二次幂，每次保值平移或二并一进位建立来源图；动作重放可验证读数和原始因子项",
+  "inputs_outputs": "两个非负整数、筹码变换 → 计数板、操作证明、进位来源与结果",
+  "distinct_from_related_projects": [
+    "Palace of Sums 解字母算术谜；本项目重建历史位置棋盘算法并为每次等值操作恢复原乘积项。"
+  ],
+  "project_path": "margin-counters--39ef7443--p14",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

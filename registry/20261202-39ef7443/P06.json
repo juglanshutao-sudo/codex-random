@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P06",
+  "slot": "P06",
+  "owner": "20261202-39ef7443/P06-lead",
+  "name": "旧图复测簿",
+  "category": "C",
+  "claim_event_id": "20261202-39ef7443-P06-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1619,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "让档案地图配准者知道哪些控制点值得回到原图复测",
+  "main_user_action": "读取控制点，逐一留出拟合并找出样本内误差掩盖的高杠杆点",
+  "core_mechanism": "以局部米制坐标、仿射可辨识性和凸包外推标识，区分拟合残差与独立控制点误差",
+  "inputs_outputs": "Allmaps控制点 → 预测偏差、外推证据与复测顺序",
+  "distinct_from_related_projects": [
+    "Tile Pier 校验栅格瓦片边界；这里对已配准地图逐点删除及重估，定位有误导性的低残差。"
+  ],
+  "project_path": "map-holdout--39ef7443--p06",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

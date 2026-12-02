@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P05",
+  "slot": "P05",
+  "owner": "20261202-39ef7443/P05-lead",
+  "name": "磁带换面索引",
+  "category": "C",
+  "claim_event_id": "20261202-39ef7443-P05-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1618,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "帮助口述史编目者把缺少面号、每面时钟归零的纸本索引迁入访问母带",
+  "main_user_action": "输入顺序索引、可选面号锚点和磁带面时长，恢复可证实的时间位置",
+  "core_mechanism": "通过前后向动态规划只保留能构成整段索引的面号分配；对歧义给出不同完整路径见证，对唯一位置投影母带时码",
+  "inputs_outputs": "磁带面长、索引与稀疏锚点 → 唯一时码、歧义证据及迁移清单",
+  "distinct_from_related_projects": [
+    "cue-splice 根据已知编辑表平移提示；这里根据跨条目的约束推断缺失源面身份并证明解是否唯一。"
+  ],
+  "project_path": "side-index--39ef7443--p05",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

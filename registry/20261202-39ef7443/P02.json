@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P02",
+  "slot": "P02",
+  "owner": "20261202-39ef7443/P02-lead",
+  "name": "熵温航线",
+  "category": "F",
+  "claim_event_id": "20261202-39ef7443-P02-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1615,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "测量熵正则运输在有限迭代下的代价偏差",
+  "main_user_action": "扫描正则强度和求解预算，同精确运输进行比较",
+  "core_mechanism": "用精确一维单调配对及小规模线性规划区分熵偏差、边际约束残差与数值收敛误差",
+  "inputs_outputs": "带权点云、温度、迭代预算 → 可行性、误差分解、最优预算区间",
+  "distinct_from_related_projects": [
+    "Projection Offset研究交替凸投影；本题测离散质量运输的正则化与有限求解预算。"
+  ],
+  "project_path": "thermal-transport--39ef7443--p02",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

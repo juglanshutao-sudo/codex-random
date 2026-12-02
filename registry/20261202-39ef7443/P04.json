@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P04",
+  "slot": "P04",
+  "owner": "20261202-39ef7443/P04-lead",
+  "name": "收缩矩阵的两把尺",
+  "category": "F",
+  "claim_event_id": "20261202-39ef7443-P04-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1617,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "研究样本协方差收缩的不同损失目标何时改变方法排序",
+  "main_user_action": "切换样本维数比与真谱，比较估计量对矩阵恢复和预测分数的影响",
+  "core_mechanism": "在同一球形目标收缩路径上比较LW、OAS和训练内交叉验证，同时计算已知总体的Frobenius风险与高斯预测损失",
+  "inputs_outputs": "预设真谱、样本预算与种子 → 成对损失、排序翻转、控制和反例",
+  "distinct_from_related_projects": [
+    "sqrt-observer 跟踪滤波传播误差；本题从有限独立样本估计协方差，分离两个总体风险目标。"
+  ],
+  "project_path": "shrinkage-score--39ef7443--p04",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

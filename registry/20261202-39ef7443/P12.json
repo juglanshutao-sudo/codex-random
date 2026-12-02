@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P12",
+  "slot": "P12",
+  "owner": "20261202-39ef7443/P12-lead",
+  "name": "三尺列线图",
+  "category": "D",
+  "claim_event_id": "20261202-39ef7443-P12-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1625,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "让图表作者把有界三变量关系编译为可校准的纸面列线图",
+  "main_user_action": "指定标尺函数、单位和范围，排定刻度，读出未知量并核对",
+  "core_mechanism": "把可分离相加关系映至三条投影标尺，用共线交点读数并以数值反解验证印样",
+  "inputs_outputs": "关系、尺度与范围 → 带刻度列线图、校准题和误差记录",
+  "distinct_from_related_projects": [
+    "Umbra Dial 将影端映至太阳时刻；本作是三变量共线求值图的编译与校验。"
+  ],
+  "project_path": "line-of-three--39ef7443--p12",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

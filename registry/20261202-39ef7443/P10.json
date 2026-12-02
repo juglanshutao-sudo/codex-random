@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P10",
+  "slot": "P10",
+  "owner": "20261202-39ef7443/P10-lead",
+  "name": "谱线窗界",
+  "category": "C",
+  "claim_event_id": "20261202-39ef7443-P10-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1623,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "给射电光谱使用者把速度选窗转换为不等宽频率道的有效覆盖",
+  "main_user_action": "提供频带边界、静止频率、参考系和速度定义，筛出整道与边道",
+  "core_mechanism": "反演射电、光学及相对论速度约定，对升序或降序通道按频率测度求重叠，拒绝未转换的参考系",
+  "inputs_outputs": "速度范围、谱线与通道界 → 分数覆盖、争议边道与溯源",
+  "distinct_from_related_projects": [
+    "现有天文工具测量FITS像素、折相信号或时间关系；本作把不同观测速度定义映回各频率道的物理界面。"
+  ],
+  "project_path": "line-window--39ef7443--p10",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

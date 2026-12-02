@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P07",
+  "slot": "P07",
+  "owner": "20261202-39ef7443/P07-lead",
+  "name": "单开关排练簿",
+  "category": "C",
+  "claim_event_id": "20261202-39ef7443-P07-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1620,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "帮助辅助沟通伙伴从开关日志理解一次自动扫描如何选中词格",
+  "main_user_action": "重放一次可匿名的按压时间序列，对照两组扫描参数和目标词",
+  "core_mechanism": "以精确定义的扫描状态机恢复行列聚焦、选择窗口、错过与回到起点的路径",
+  "inputs_outputs": "单页OBF、按压时刻、扫描设置 → 选择文字、窗口轨迹与两配置差异",
+  "distinct_from_related_projects": [
+    "Board Route 沿沟通板的跨页链接制作纸本；本作复原单页上的定时开关动作。"
+  ],
+  "project_path": "switch-rehearsal--39ef7443--p07",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

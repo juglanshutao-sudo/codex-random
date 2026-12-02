@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P16",
+  "slot": "P16",
+  "owner": "20261202-39ef7443/P16-lead",
+  "name": "镜鼓放映所",
+  "category": "A",
+  "claim_event_id": "20261202-39ef7443-P16-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1629,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "观看原创循环动作如何在多面转镜鼓中停止游动，将其输出为成套可印帧条",
+  "main_user_action": "选择转角和观看位置，重放原画帧，导出帧条与反射几何尺寸",
+  "core_mechanism": "按面镜法线把观察射线反射到同节距的转鼓带，比较镜面中帧相接和印刷方向，呈现镜鼓循环",
+  "inputs_outputs": "镜鼓尺寸、面数、观看点和原画动作 → 模拟放映、射线和可印画带",
+  "distinct_from_related_projects": [
+    "Slit Album 通过栅缝选择交错帧，Dusk Pins 以针阵投影成像；本作通过转动的多面镜反射读取独立画格。"
+  ],
+  "project_path": "mirror-reel--39ef7443--p16",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

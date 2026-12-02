@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P08",
+  "slot": "P08",
+  "owner": "20261202-39ef7443/P08-lead",
+  "name": "边码纪年",
+  "category": "C",
+  "claim_event_id": "20261202-39ef7443-P08-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1621,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "帮助胶片档案员为未标注的胶片约束可能的片基制造年份",
+  "main_user_action": "逐项录入边码、片幅与取得年代限制，查看证据和未消歧年份",
+  "core_mechanism": "在明确限定的厂商片基编码表上枚举周期复用的符号组合，与独立日期证据求交集，区分制造日期和拍摄日期",
+  "inputs_outputs": "卷件边码及出处 → 每元素候选年份、证据出处及歧义清单",
+  "distinct_from_related_projects": [
+    "Perforation Log 记录胶片孔距与物理片长；本作推断周期性边码年份的多解范围。"
+  ],
+  "project_path": "edge-year--39ef7443--p08",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

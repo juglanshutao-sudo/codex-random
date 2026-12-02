@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P01",
+  "slot": "P01",
+  "owner": "20261202-39ef7443/P01-lead",
+  "name": "未访峰",
+  "category": "F",
+  "claim_event_id": "20261202-39ef7443-P01-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1614,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "研究重要性采样诊断何时漏报未覆盖的混合分量",
+  "main_user_action": "调整提议概率，在固定样本预算下比较估计、诊断和真实误差",
+  "core_mechanism": "由已知混合密度生成配对抽样，用潜在分量访问与解析积分区分未访事件和诊断静默误差",
+  "inputs_outputs": "预设质量、分离度、预算、种子 → 逐次积分估计、告警率、反例",
+  "distinct_from_related_projects": [
+    "Particle Order 比较重采样方差；本题在重采样之前审计提议分布缺失质量与尾诊断。"
+  ],
+  "project_path": "unseen-mode--39ef7443--p01",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}

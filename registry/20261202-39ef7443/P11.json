@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-39ef7443",
+  "project_id": "20261202-39ef7443-P11",
+  "slot": "P11",
+  "owner": "20261202-39ef7443/P11-lead",
+  "name": "诗篇调指谱",
+  "category": "D",
+  "claim_event_id": "20261202-39ef7443-P11-initial",
+  "transaction_id": "20261202-39ef7443-initial",
+  "attempt_id": "b8ac836f-2412-4059-8367-eaf9cc37deb7",
+  "claim_sequence": 1624,
+  "based_on_coordination_commit": "86496db04aca2639ec29763b06df3c63d0ef417c",
+  "purpose": "给领唱者把有重音标记的歌词配到诗篇调公式，保留演唱依据",
+  "main_user_action": "给半节分音节和标重音，选择调式并重新排谱",
+  "core_mechanism": "将起音、诵音、中止和终结公式约束到两个半节，区分重音前后音节和可延长诵音",
+  "inputs_outputs": "带重音歌词与乐句公式 → 逐音节配谱、调错提示、可检查输出",
+  "distinct_from_related_projects": [
+    "Footfall Press 创作格律文本，本作把现有文字嵌入有固定终止公式的吟唱谱。"
+  ],
+  "project_path": "psalm-pointer--39ef7443--p11",
+  "work_branch": "lab/create/20261202-39ef7443",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:52+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人进行 V0 核心验证并保存原始结果。"
+}
