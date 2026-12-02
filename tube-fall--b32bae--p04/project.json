@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856/P04",
+  "slot": "P04",
+  "title": "管中落球｜用实测壁阻因子核查黏度修正",
+  "category": "F",
+  "core_mechanism": "按管径比对比无限域 Stokes 基线、五次 Faxén 与 Haberman–Sayre 壁阻预测，以独立实验和共享球径的区间传播核验黏度",
+  "status": "V1",
+  "version": "V1",
+  "demo": "evidence/wall_effect.png",
+  "run": "python -B run.py row 0.89",
+  "keywords": ["falling sphere", "viscosity", "Stokes", "Faxen", "wall effect", "Haberman-Sayre", "测量区间", "落球黏度"]
+}
