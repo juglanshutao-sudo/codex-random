@@ -5,7 +5,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from binary2 import Field, FormatError, rows
-from nullspine import extract
+from nullspine import extract, projection
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +33,13 @@ class Reader(unittest.TestCase):
         self.assertEqual(out, [{"snr":None,"flux":None},{"snr":6.25,"flux":[]},
                                {"snr":3.5,"flux":[1.5,-0.5,4.0]}])
         self.assertEqual(list(out[0]),["snr","flux"])
+
+    def test_duplicate_field_names_and_ordinal_collision(self):
+        fields = [ET.Element("FIELD", name=name) for name in ("count","count","#1","valid")]
+        self.assertEqual(projection(fields, None), [(0,"#1"),(1,"#2"),(2,"#3"),(3,"valid")])
+        with self.assertRaisesRegex(FormatError, "absent or ambiguous"):
+            projection(fields, ["count"])
+        self.assertEqual(projection(fields, ["#3","#2"]), [(2,"#3"),(1,"#2")])
 
     def test_truncation(self):
         with self.assertRaisesRegex(FormatError, r"row 1, column 1 .*payload at byte 5: need 8, have 4"):

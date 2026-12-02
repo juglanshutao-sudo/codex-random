@@ -48,3 +48,23 @@ python -m venv .oracle-env
 - V1 提供多表选择、列投影和诊断。标准图 4 的两行数据按其字段布局重新编码，其中字符串用 NUL 补齐。此样例是依照规范重建的向量。参见[标准示例输出](evidence/figure4.jsonl)、[演示输入](examples/survey.vot)、[双向对读记录](evidence/crossread.txt)。
 - 对齐失败的判据是任何后续行的值或结束偏移偏离已知向量。数值对读按 IEEE 单精度展开后的值比较。损坏字节测试核对具体行、列、偏移与所需长度。
 - 负责人 `/root/p05`，批次 `20261202-386df166`，P05。入口 `nullspine.py`，行解码 `binary2.py`，离线样例位于 `examples/`。项目目录 `projects/null-spine-table--386df166--p05/`。
+
+## 归档数据的实测与大表导出
+
+Astropy 7.2.0 自带的回归样例保存了两条天文查询。一个 ObsCore 结果使用有长度上限的字符串返回 DataLink 媒体类型。另一份 Gaia DR2 查询返回三个源的坐标、消光量及访问链接。两个解析器的源编号、坐标、消光量和 DataLink 链接均一致；三个历元测光链接的空值处理有差异。归档行的掩码为 `0x14`，第六列已标为空。Null Spine 输出 `null`，Astropy 7.2.0 返回空字符串。运行 `tests/astropy_oracle.py` 可复现。Gaia 的 64 位源编号以十进制整数原样写入 JSONL，后续读取器应支持 64 位整数。[Gaia 查询样例](https://github.com/astropy/astropy/blob/v7.2.0/astropy/io/votable/tests/data/binary2_masked_strings.xml) · [ObsCore 查询样例](https://github.com/astropy/astropy/blob/v7.2.0/astropy/io/votable/tests/data/binary2_variable_length_char.xml)
+
+```sh
+python nullspine.py examples/survey.vot -t stars -c source_id -c flux -o stars.jsonl
+python evidence/bench_projection.py
+```
+
+`-o` 在目标目录暂存结果，验证完行数与文件末尾后一次替换。如最后一行被截断，旧的输出文件仍可使用。默认整行提取使用列 ID 或名称，若重名、无名或名称为保留的 `#N` 形式，就用各自的列序号作为键。显式按名称提取仍要求匹配唯一列。
+
+V3 改用 64 KiB XML 分块。元数据留在内存，选中表的 BINARY2 增量解码到临时文件，允许跳过不读取的列。临时目录需能容纳所选表解码后的大小；实际输出的单行和被选中的数组仍需内存。首行在 XML 解析结束后输出。以下为在 x86_64、CPython 3.12.14 中取出大型像素列**之后**的信噪比，统计 tracemalloc 跟踪的 Python 分配峰值，排除造数、操作系统文件缓存及临时磁盘占用。两种版本均取到 6.25。
+
+| 跳过的像素列 | V1（字节） | V3（字节） |
+|---|---:|---:|
+| 1 MiB | 3,852,927 | 462,382 |
+| 12 MiB | 46,144,053 | 462,358 |
+
+V2 对应[独立首审](reviews/root.md)发现的合法同名列问题，已加入默认提取、显式歧义与真实列名碰撞回归。V3 同时覆盖分块边界、其他表的无效编码、截断时的回滚和待替换文件清理。[V1 内存原始输出](evidence/memory-v1.txt) · [V3 内存原始输出](evidence/memory-v3.txt) · [基准脚本](evidence/bench_projection.py) · [CLI 回归](tests/test_cli.py)
