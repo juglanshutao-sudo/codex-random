@@ -32,10 +32,12 @@ class ExactGeometry(unittest.TestCase):
         p = subprocess.run([sys.executable,str(ROOT/"lattice.py"),"-"],input=raw,text=True,capture_output=True)
         self.assertEqual(json.loads(p.stderr)["kind"],"ill_conditioned")
 
-    def test_two_distinct_points_collapse_in_float(self):
+    def test_short_distinct_vertical_edge_retains_exact_horizontal_mode(self):
         raw = (ROOT/"examples/shallow_pair.json").read_text().replace("[-1,0]","[1,1]").replace("[0,1e-17]","[1,1.00000000000000001]")
         p = subprocess.run([sys.executable,str(ROOT/"lattice.py"),"-"],input=raw,text=True,capture_output=True)
-        self.assertEqual(json.loads(p.stderr)["kind"],"coordinate_resolution")
+        diagnostic = json.loads(p.stderr)
+        self.assertEqual(diagnostic["kind"],"mechanism")
+        self.assertEqual(abs(diagnostic["mode"]["C.x"]),1)
 
     def test_component_with_true_and_apparent_zero_modes(self):
         data = model("shallow_pair")

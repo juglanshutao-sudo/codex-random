@@ -16,11 +16,11 @@
     "刚度矩阵",
     "机构"
   ],
-  "status": "V3 终审修正候选待独立复验",
+  "status": "V3 平移复核修正候选待独立复验",
   "version": "V3",
   "run": "python lattice.py examples/three_joint.json",
   "demo": "evidence/v1/load-path.png",
-  "evidence": "evidence/post-v3/SHA256SUMS",
+  "evidence": "evidence/translation/SHA256SUMS",
   "exploratory": true,
   "reviewed_candidate": "f52a82cbd116fa9b41697ed29d8b8421407a35ca"
 }

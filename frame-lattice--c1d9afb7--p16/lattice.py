@@ -5,8 +5,9 @@ import math
 import sys
 from pathlib import Path
 from decimal import Decimal
+from fractions import Fraction
 
-from exact_geometry import ExactBudget, nullspace
+from exact_geometry import ExactBudget, coordinate, nullspace
 
 import numpy as np
 
@@ -55,19 +56,54 @@ def unique(pairs):
     return obj
 
 
+def exact_point(point, name):
+    result = []
+    for value in pair(point, name):
+        if type(value) not in (int,float,Decimal):
+            raise ModelError(f"{name}: expected finite numeric coordinates")
+        if (isinstance(value,float) and not math.isfinite(value)) or (isinstance(value,Decimal) and not value.is_finite()):
+            raise ModelError(f"{name}: expected finite numeric coordinates")
+        try:
+            result.append(coordinate(value))
+        except ExactBudget:
+            raise ModelError(f"{name}: coordinate exceeds exact representation budget",
+                             "coordinate_range") from None
+    return result
+
+
+def metre_vector(exact_delta, where):
+    result = []
+    for value in exact_delta:
+        try:
+            component = float(value)
+        except OverflowError:
+            raise ModelError(f"{where}: coordinate difference in metres exceeds floating-point range",
+                             "coordinate_range") from None
+        if component == 0 and value != 0:
+            raise ModelError(f"{where}: nonzero offset in metres is below floating-point resolution",
+                             "coordinate_resolution")
+        result.append(component)
+    return np.array(result)
+
+
 def build(data):
     fields(data, ["units","nodes","members","supports","cases"], "model")
     units = data["units"]
     if not isinstance(units, str) or units not in UNITS:
         raise ModelError(f"units must be one of {list(UNITS)}")
-    length_unit, force_unit, stress_unit, area_unit = UNITS[units]
+    _, force_unit, stress_unit, area_unit = UNITS[units]
     nodes = mapping(data["nodes"], "nodes")
     members = mapping(data["members"], "members")
     if not nodes or not members:
         raise ModelError("nodes and members must be nonempty")
     index = {name:i for i, name in enumerate(nodes)}
-    coords = np.array([[number(x, name) for x in pair(point, name)]
-                       for name, point in nodes.items()]) * length_unit
+    # Subtract the original coordinates exactly, then convert the displacement to SI.
+    # Use the exact unit ratio. Rounding each absolute coordinate would change member slopes.
+    divisor = 1000 if units == "mm-N-MPa" else 1
+    points = [exact_point(point,name) for name,point in nodes.items()]
+    exact_arms = [[(v-origin)/divisor for v,origin in zip(point,points[0])] for point in points]
+    arms = np.array([metre_vector(arm,"moment arm") for arm in exact_arms])
+    lost_arm_precision = False
     width = 2*len(nodes)
     compatibility = np.zeros((len(members), width))
     weights = np.empty(len(members))
@@ -77,12 +113,17 @@ def build(data):
         if any(not isinstance(n, str) or n not in nodes for n in ends):
             raise ModelError(f"{name}: unknown endpoint")
         i, j = [index[n] for n in ends]
-        delta = coords[j] - coords[i]
-        length = np.hypot(*delta)
+        delta = metre_vector([(b-a)/divisor for a,b in zip(points[i],points[j])], name)
+        # If distant arms hide local member geometry, summing two floating-point
+        # dot products can erase local couples. Retain exact arms for that case.
+        with np.errstate(over="ignore"):
+            arm_delta = arms[j]-arms[i]
+            if not np.allclose(arm_delta, delta, rtol=8*np.finfo(float).eps, atol=0.):
+                lost_arm_precision = True
+            length = np.hypot(*delta)
+        if not math.isfinite(length):
+            raise ModelError(f"{name}: member length exceeds floating-point range", "coordinate_range")
         if length == 0:
-            if nodes[ends[0]] != nodes[ends[1]]:
-                raise ModelError(f"{name}: distinct input coordinates collapse at working precision",
-                                 "coordinate_resolution")
             raise ModelError(f"{name}: zero member length")
         area = number(member["A"], name)*area_unit
         modulus = number(member["E"], name)*stress_unit
@@ -111,7 +152,7 @@ def build(data):
         loads[case] = force
     if not loads:
         raise ModelError("at least one load case is required")
-    return coords, compatibility, weights, fixed, loads
+    return arms, exact_arms if lost_arm_precision else None, compatibility, weights, fixed, loads
 
 
 def connected_parts(nodes, members):
@@ -204,7 +245,7 @@ def reduced_stiffness(compatibility, weights):
 
 
 def solve(data, case=None, work=None):
-    coords, c, weights, fixed, loads = build(data)
+    arms, exact_arms, c, weights, fixed, loads = build(data)
     selected = tuple(work) if work is not None else (case,) if case is not None else tuple(loads)
     for name in selected:
         if name not in loads:
@@ -230,14 +271,20 @@ def solve(data, case=None, work=None):
         residual = c.T @ axial - force
         reaction = np.where(fixed, residual, 0.)
         external = (reaction+force).reshape(-1,2)
-        arms = coords - coords[0]
+        if exact_arms is None:
+            moment = float(arms[:,0] @ external[:,1] - arms[:,1] @ external[:,0])
+        else:
+            # Force values are the binary64 reactions actually reported, kept
+            # exact for this sum to avoid premature loss of the smaller moment.
+            moment = float(sum(x*Fraction(float(fy)) - y*Fraction(float(fx))
+                               for (x,y),(fx,fy) in zip(exact_arms,external)))
         result["cases"][name] = {
             "displacement_m": nodal(displacement), "reaction_N": nodal(reaction),
             "axial_N": dict(zip(data["members"], axial.tolist())),
             "extension_m": dict(zip(data["members"], extension.tolist())),
             "strain_energy_J": float(axial @ extension / 2),
             "force_residual_N": external.sum(axis=0).tolist(),
-            "moment_residual_Nm": float(arms[:,0] @ external[:,1] - arms[:,1] @ external[:,0]),
+            "moment_residual_Nm": moment,
             "free_residual_max_N": float(np.max(abs(residual[idx]), initial=0.))}
     if work is not None:
         a,b = work
