@@ -1,0 +1,137 @@
+[
+  {
+    "label": "source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_verify_source.py",
+      "bridge-ratio--d5305138--p01"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.10343889600062539,
+    "stdout": "docs/reviews/research-b-v1-evidence/source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/source-binding.stderr.txt"
+  },
+  {
+    "label": "manifest-summary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+      "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+      "bridge-ratio--d5305138--p01",
+      "--summary"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0931339279995882,
+    "stdout": "docs/reviews/research-b-v1-evidence/manifest-summary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/manifest-summary.stderr.txt"
+  },
+  {
+    "label": "full-study",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "-m",
+      "bridge_ratio",
+      "study",
+      "protocol.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/study"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.4663685750001605,
+    "stdout": "docs/reviews/research-b-v1-evidence/full-study.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/full-study.stderr.txt"
+  },
+  {
+    "label": "independent-probe",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "docs/reviews/research-b-v1-evidence/independent_probe.py"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 0.13139317400055006,
+    "stdout": "docs/reviews/research-b-v1-evidence/independent-probe.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/independent-probe.stderr.txt"
+  },
+  {
+    "label": "independent-probe-corrected-harness",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "env",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v1-evidence/independent_probe.py"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.0265068909993715,
+    "stdout": "docs/reviews/research-b-v1-evidence/independent-probe-corrected-harness.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/independent-probe-corrected-harness.stderr.txt"
+  },
+  {
+    "label": "example-case",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "-m",
+      "bridge_ratio",
+      "case",
+      "examples/divider.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/case"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.9056408289998217,
+    "stdout": "docs/reviews/research-b-v1-evidence/example-case.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/example-case.stderr.txt"
+  },
+  {
+    "label": "invalid-input",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "-m",
+      "bridge_ratio",
+      "case",
+      "docs/reviews/research-b-v1-evidence/invalid.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/invalid-output"
+    ],
+    "returncode": 2,
+    "elapsed_seconds": 0.805673745000604,
+    "stdout": "docs/reviews/research-b-v1-evidence/invalid-input.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/invalid-input.stderr.txt"
+  },
+  {
+    "label": "shipped-tests",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.8325592920000418,
+    "stdout": "docs/reviews/research-b-v1-evidence/shipped-tests.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/shipped-tests.stderr.txt"
+  },
+  {
+    "label": "reopen-case",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "command": [
+      "python",
+      "-c",
+      "import json,csv; from pathlib import Path; p=Path('docs/reviews/research-b-v1-evidence/case'); r=json.loads((p/'case.json').read_text()); a=list(csv.DictReader((p/'distribution.csv').open())); assert len(a)==201; assert all(float(a[i]['resistance_ohm'])<=float(a[i+1]['resistance_ohm']) for i in range(200)); assert float(a[5]['resistance_ohm'])==r['intervals_ohm']['mc'][0]; assert float(a[195]['resistance_ohm'])==r['intervals_ohm']['mc'][1]; print('201 quantile rows reopen; monotonic; 2.5%/97.5% endpoints match case JSON')"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.02739219700015383,
+    "stdout": "docs/reviews/research-b-v1-evidence/reopen-case.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/reopen-case.stderr.txt"
+  }
+]

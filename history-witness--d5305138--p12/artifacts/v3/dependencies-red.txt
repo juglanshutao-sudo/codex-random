@@ -1,0 +1,21 @@
+test_dependencies (unittest.loader._FailedTest.test_dependencies) ... ERROR
+
+======================================================================
+ERROR: test_dependencies (unittest.loader._FailedTest.test_dependencies)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dependencies
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_dependencies.py", line 13, in <module>
+    from history_witness.reduce import minimize, verify_reduction
+ImportError: cannot import name 'verify_reduction' from 'history_witness.reduce' (/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/history_witness/reduce.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

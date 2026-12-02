@@ -4,14 +4,14 @@
   "slot": "P11",
   "title": "内容边界快照 · Boundary Vault",
   "category": "G",
-  "core_mechanism": "C++ FastCDC内容定义分块、SHA-256不可变内容寻址、fsync原子快照发布与逐块/整文件校验的新目录恢复",
+  "core_mechanism": "C++ FastCDC内容定义分块、SHA-256不可变内容寻址、fsync原子快照发布与逐块/整文件校验的新目录恢复；全图可达性验证和排他锁下显式残留清理",
   "path": "boundary-vault--d5305138--p11",
   "owner": "/root/p11",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run": "make demo",
   "demo": "evidence/demo/boundaries.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/systems-v1.md",
   "research": false,
   "interface": "Linux CLI with JSON output",
   "technologies": [
@@ -42,18 +42,34 @@
     "evidence/v1-tests.txt",
     "evidence/failure-probes.json",
     "evidence/demo/results.json",
-    "evidence/package-check.json"
+    "evidence/package-check.json",
+    "evidence/v2/original-probe-before.json",
+    "evidence/v2/original-probe-after.json",
+    "evidence/v2/tests-green.txt",
+    "evidence/v3/all-tests.txt",
+    "evidence/v3/recovery-probes.json",
+    "evidence/v3/package-check.json",
+    "evidence/v3/source-manifest.json"
   ],
   "limitations": [
     "未加密且未认证，不称为安全备份系统",
     "仅Linux本地普通文件与目录，符号链接和特殊文件拒收",
     "非跨文件瞬时快照；源应用需静止",
     "进程中断验证不等同物理断电验证",
-    "独立审查、V2修正和实质V3待完成"
+    "V1独立评审changes_required；V2路径修正和实质V3已实现，等待独立复验",
+    "recover仅清理通过验证的无引用项；未知/损坏项阻止清理，不重建丢失快照或修复损坏",
+    "依赖正常写入者遵守flock；不保证抵抗恶意同用户在最后检查/unlink之间的并发替换",
+    "恢复清理执行全仓库扫描/哈希，尚无索引或自动保留策略"
   ],
   "reference_urls": [
     "https://files.usenix.org/s3fs-public/cdn/atc16-paper-xia.pdf",
     "https://github.com/restic/restic/blob/master/doc/design.rst",
     "https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html"
-  ]
+  ],
+  "review_status": "V1 changes_required; V2 correction and V3 recover implemented, pending independent recheck",
+  "iterations": {
+    "v1": "independently_reviewed_changes_required",
+    "v2": "P11-SYS-001_fixed_pending_independent_recheck",
+    "v3": "recover_implemented_pending_independent_recheck"
+  }
 }

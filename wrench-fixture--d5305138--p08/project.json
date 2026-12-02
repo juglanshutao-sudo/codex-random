@@ -1,0 +1,78 @@
+{
+  "project_id": "20261202-d5305138-P08",
+  "batch_id": "20261202-d5305138",
+  "slot": "P08",
+  "title": "夹持力域工作台 / Wrench Fixture",
+  "category": "C",
+  "core_mechanism": "Exact planar Coulomb cone edges and moment arms form bounded contact LPs, with independent Cartesian equilibrium and support-separation checks.",
+  "path": "wrench-fixture--d5305138--p08",
+  "owner": "/root/p08",
+  "status": "implemented_pending_review",
+  "version": "1.0.1",
+  "run": "python -m wrench_fixture analyze examples/bench_fixture.json --out out --case drilling",
+  "demo": "demo/workbench.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "source": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/",
+      "read_on": "2026-12-02",
+      "read_scope": "Full relevant force-closure transcript, positive span and squeezing-force caveat",
+      "observed": "Geometric force closure does not ensure available squeezing capacity.",
+      "inference": "A capacity-aware teaching workflow should separate geometry from load-specific feasibility."
+    },
+    {
+      "source": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_static_friction_cone_constraint.html",
+      "read_on": "2026-12-02",
+      "read_scope": "Official class description, friction cone equations, normal conditions and force/torque distinction",
+      "observed": "Static contact optimization needs normal and tangential friction constraints.",
+      "inference": "A compact planar tool can expose those constraints and independently check exported reactions."
+    },
+    {
+      "source": "https://graspit-simulator.github.io/build/html/grasp_quality.html",
+      "read_on": "2026-12-02",
+      "read_scope": "Official grasp quality chapter including GWS, projection and normalized/actual force limits",
+      "observed": "Grasp analysis includes wrench-space views and distinct quality/force-optimization semantics.",
+      "inference": "Saved scenario comparisons and fixed-torque force slices are useful for preliminary fixture analysis."
+    }
+  ],
+  "references": [
+    "https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/",
+    "https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_static_friction_cone_constraint.html",
+    "https://graspit-simulator.github.io/build/html/grasp_quality.html"
+  ],
+  "evidence": "evidence/reproduce.json",
+  "owner_report": "docs/owner-report.md",
+  "verification": {
+    "phase": "post-environment-replacement real execution",
+    "unit_tests_passed": 26,
+    "cli_workflows_passed": 9,
+    "saved_reopened_report_equal": true,
+    "package_build_and_installed_import_passed": true,
+    "rendered_pngs_actually_opened": 4,
+    "browser_verified": false,
+    "hardware_verified": false,
+    "independent_review_completed": false
+  },
+  "recovery": {
+    "environment_replaced_on": "2026-12-02",
+    "semantic_reconstruction": true,
+    "byte_identical_restore_claimed": false,
+    "old_logs_reused_as_new": false
+  },
+  "stages": {
+    "V0": "complete_with_fresh_analytic_and_negative_evidence",
+    "V1": "implemented_pending_independent_review",
+    "V2": "pending_independent_review_and_fix",
+    "V3": "pending_adaptive_support_refinement_independent_bounds_and_report_binding"
+  },
+  "limits": [
+    "Fixed contacts, one planar rigid body and static friction only.",
+    "Objective sums every contact normal, including supports; not actuator sizing.",
+    "Independent physical feasibility/certificate checks are floating-point, not exact rational proof.",
+    "Optimal normal sum and alpha/rho upper bounds rely on HiGHS optimal status.",
+    "Sampled force slice is an inner polygon without a V1 error bound.",
+    "Uncertainty allows different contact allocations for each realization."
+  ],
+  "category_description": "机械与工程分析工具：二维固定接触静力工作台"
+}

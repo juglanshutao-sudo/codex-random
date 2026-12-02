@@ -1,0 +1,309 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--output",
+      "artifacts/v3/demo/formal.jsonl",
+      "--report",
+      "artifacts/v3/demo/formal.report.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "minimize-formal",
+    "stderr": "minimize-formal.stderr.txt",
+    "stdout": "minimize-formal.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/demo/set-racy.jsonl",
+      "artifacts/v3/demo/formal.jsonl",
+      "artifacts/v3/demo/formal.report.json",
+      "--output",
+      "artifacts/v3/demo/formal.verification.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "verify-formal",
+    "stderr": "verify-formal.stderr.txt",
+    "stdout": "verify-formal.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/v3/demo/formal.jsonl",
+      "--output",
+      "artifacts/v3/demo/formal.analysis.json",
+      "--svg",
+      "artifacts/v3/demo/formal.svg"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "name": "check-formal",
+    "stderr": "check-formal.stderr.txt",
+    "stdout": "check-formal.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--output",
+      "artifacts/v3/demo/closed.jsonl",
+      "--report",
+      "artifacts/v3/demo/closed.report.json",
+      "--dependencies",
+      "artifacts/v3/demo/declared.dependencies.json",
+      "--output-dependencies",
+      "artifacts/v3/demo/closed.dependencies.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "minimize-closed",
+    "stderr": "minimize-closed.stderr.txt",
+    "stdout": "minimize-closed.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/demo/set-racy.jsonl",
+      "artifacts/v3/demo/closed.jsonl",
+      "artifacts/v3/demo/closed.report.json",
+      "--output",
+      "artifacts/v3/demo/closed.verification.json",
+      "--dependencies",
+      "artifacts/v3/demo/declared.dependencies.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "verify-closed",
+    "stderr": "verify-closed.stderr.txt",
+    "stdout": "verify-closed.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "artifacts/v3/demo/closed.jsonl",
+      "--output",
+      "artifacts/v3/demo/closed.analysis.json",
+      "--svg",
+      "artifacts/v3/demo/closed.svg"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "name": "check-closed",
+    "stderr": "check-closed.stderr.txt",
+    "stdout": "check-closed.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/v3/demo/closed.jsonl",
+      "--dependencies",
+      "artifacts/v3/demo/closed.dependencies.json",
+      "--output",
+      "artifacts/v3/demo/repeated.jsonl",
+      "--report",
+      "artifacts/v3/demo/repeated.report.json",
+      "--output-dependencies",
+      "artifacts/v3/demo/repeated.dependencies.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "repeat-closed",
+    "stderr": "repeat-closed.stderr.txt",
+    "stdout": "repeat-closed.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/v3/demo/closed.jsonl",
+      "artifacts/v3/demo/repeated.jsonl",
+      "artifacts/v3/demo/repeated.report.json",
+      "--dependencies",
+      "artifacts/v3/demo/closed.dependencies.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "verify-repeated",
+    "stderr": "verify-repeated.stderr.txt",
+    "stdout": "verify-repeated.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--dependencies",
+      "artifacts/v3/demo/declared.dependencies.json",
+      "--max-states",
+      "0",
+      "--output",
+      "artifacts/v3/demo/unknown.jsonl",
+      "--report",
+      "artifacts/v3/demo/unknown.report.json",
+      "--output-dependencies",
+      "artifacts/v3/demo/unknown.dependencies.json"
+    ],
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "name": "unknown-start",
+    "stderr": "unknown-start.stderr.txt",
+    "stdout": "unknown-start.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--dependencies",
+      "artifacts/v3/demo/declared.dependencies.json",
+      "--max-checks",
+      "1",
+      "--output",
+      "artifacts/v3/demo/incomplete.jsonl",
+      "--report",
+      "artifacts/v3/demo/incomplete.report.json"
+    ],
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "name": "incomplete-closed",
+    "stderr": "incomplete-closed.stderr.txt",
+    "stdout": "incomplete-closed.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/demo/set-racy.jsonl",
+      "artifacts/v3/demo/incomplete.jsonl",
+      "artifacts/v3/demo/incomplete.report.json",
+      "--dependencies",
+      "artifacts/v3/demo/declared.dependencies.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "name": "verify-incomplete",
+    "stderr": "verify-incomplete.stderr.txt",
+    "stdout": "verify-incomplete.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/demo/set-racy.jsonl",
+      "artifacts/v3/demo/closed.jsonl",
+      "artifacts/v3/demo/closed.report.json",
+      "--max-checks",
+      "1"
+    ],
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "name": "verify-budget",
+    "stderr": "verify-budget.stderr.txt",
+    "stdout": "verify-budget.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--dependencies",
+      "artifacts/v3/demo/invalid.dependencies.json",
+      "--output",
+      "artifacts/v3/demo/invalid.jsonl",
+      "--report",
+      "artifacts/v3/demo/invalid.report.json"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "name": "invalid-declaration",
+    "stderr": "invalid-declaration.stderr.txt",
+    "stdout": "invalid-declaration.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "artifacts/demo/set-racy.jsonl",
+      "--dependencies",
+      "artifacts/v3/demo/stale.dependencies.json",
+      "--output",
+      "artifacts/v3/demo/stale.jsonl",
+      "--report",
+      "artifacts/v3/demo/stale.report.json"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "name": "stale-declaration",
+    "stderr": "stale-declaration.stderr.txt",
+    "stdout": "stale-declaration.stdout.txt"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "artifacts/demo/set-racy.jsonl",
+      "artifacts/v3/demo/closed.jsonl",
+      "artifacts/v3/demo/tampered.report.json"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "name": "tampered-report",
+    "stderr": "tampered-report.stderr.txt",
+    "stdout": "tampered-report.stdout.txt"
+  }
+]

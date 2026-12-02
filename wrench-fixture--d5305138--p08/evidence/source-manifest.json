@@ -1,0 +1,102 @@
+{
+  "version": "1.0.1",
+  "source_set_sha256": "7558bd5fc93aaf893b5b9da4c56e14e86d6e221a36c103b8bfc4652adbb49bfd",
+  "meaning": "Owner-local digest of listed production, tests, tools, examples and package files; not a Git commit/tree or independent review binding.",
+  "files": [
+    {
+      "path": "examples/bench_fixture.json",
+      "bytes": 971,
+      "sha256": "dd0d30851c7b45de2987f0f92682f5c255302fbca2c15a18023a23c470d8bb4c"
+    },
+    {
+      "path": "examples/low_friction.json",
+      "bytes": 2052,
+      "sha256": "f4d7177a85777a4eaef598bc695077a9b43eab0080823da31aa5623d2430709d"
+    },
+    {
+      "path": "examples/opposed_jaws.json",
+      "bytes": 1342,
+      "sha256": "af27eca90cda9378bf0d0ac9d7701c71e5ed409c19b5ce4280153e3f33864ecd"
+    },
+    {
+      "path": "examples/single_contact.json",
+      "bytes": 370,
+      "sha256": "ae805f9cea306dfd5d7d59a52bd0f62831a314beea62f3852b849321012e73f8"
+    },
+    {
+      "path": "examples/support_missing.json",
+      "bytes": 2058,
+      "sha256": "fe66d098c91df9f5bac00995ea90090ba92cd3eb165a5aba3d8041396df07118"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 484,
+      "sha256": "8d10addd35ffd81b250619616fac2e01da142f3f9eddab72cab8cd96e1249868"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "b73b102878a0d81b09a3cae8cc01c554f256aeeec5f9c6a83892633630eecfeb"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 2540,
+      "sha256": "cd117acc063f375d4a0f62ada8a2a77ba37fe1b0e2ff88aa0d1e3a613439cfe5"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "bytes": 10930,
+      "sha256": "0182891aff964ad054551258edfa56714a1684e28acff883ff15aadfe93e065d"
+    },
+    {
+      "path": "tools/check_package.py",
+      "bytes": 1613,
+      "sha256": "65c1eb98b0f6d47a272a7f94dd3780f8147c76f9b8dbc1e36f65f786885e5d69"
+    },
+    {
+      "path": "tools/reproduce.py",
+      "bytes": 3117,
+      "sha256": "e17f2bceb1424160c08e9907b59ee39fde3fbd6a0f511178c541a211a0046d54"
+    },
+    {
+      "path": "tools/v0_probe.py",
+      "bytes": 2472,
+      "sha256": "161033518dfeab9d4004be0be6070d31fc51c010b4523516e941b59cf15ca5cf"
+    },
+    {
+      "path": "wrench_fixture/__init__.py",
+      "bytes": 161,
+      "sha256": "bbbbd8e64e0100dbf4adfb69ca0e73bfbc0f48b38614d9b174ee1e1e49595e86"
+    },
+    {
+      "path": "wrench_fixture/__main__.py",
+      "bytes": 47,
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "wrench_fixture/cli.py",
+      "bytes": 16711,
+      "sha256": "434c413b3cc0c25ffb4882660fa477a590a77a9961eb398c0e5d7b83a4a5c1f5"
+    },
+    {
+      "path": "wrench_fixture/model.py",
+      "bytes": 10058,
+      "sha256": "9cf24f58aeae89366e127b21d066b3a8cf99034820a0ed2aa266169e1cffb38e"
+    },
+    {
+      "path": "wrench_fixture/render.py",
+      "bytes": 14982,
+      "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd"
+    },
+    {
+      "path": "wrench_fixture/solver.py",
+      "bytes": 15060,
+      "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5"
+    },
+    {
+      "path": "wrench_fixture/verify.py",
+      "bytes": 5419,
+      "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876"
+    }
+  ]
+}

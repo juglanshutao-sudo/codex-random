@@ -109,6 +109,17 @@ def main(argv=None):
     p.add_argument("history")
     p.add_argument("--output", required=True, help="reduced JSONL history")
     p.add_argument("--report", required=True, help="reduction certificate/report JSON")
+    p.add_argument("--dependencies", help="explicit requires declaration bound to this history; default is formal deletion")
+    p.add_argument("--output-dependencies", help="write projected declaration bound to the reduced history")
+    p.add_argument("--max-checks", type=int, default=200)
+    p.add_argument("--total-seconds", type=float, default=30.0)
+    _budget(p)
+    p = commands.add_parser("verify-reduction", help="reopen and recheck a reduction's finite-history/minimality claims")
+    p.add_argument("history", help="original history")
+    p.add_argument("reduced", help="saved reduced history")
+    p.add_argument("report", help="saved reduction report")
+    p.add_argument("--dependencies", help="optional original declaration to compare with the report")
+    p.add_argument("--output", help="write verification result JSON")
     p.add_argument("--max-checks", type=int, default=200)
     p.add_argument("--total-seconds", type=float, default=30.0)
     _budget(p)
@@ -152,16 +163,41 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, sort_keys=True))
             return 2 if result.get("status") == "unknown" else 0
         if args.command == "minimize":
-            _distinct_paths([args.history], [args.output, args.report])
+            _distinct_paths([args.history, args.dependencies], [args.output, args.report, args.output_dependencies])
             from .reduce import minimize
+            from .dependencies import read_dependencies
+            if args.output_dependencies and not args.dependencies:
+                raise HistoryError("--output-dependencies requires --dependencies")
             h = read_history(args.history)
             _model_permission(h.meta["model"], args.allow_plugin)
-            report, reduced = minimize(h, _limits(args), args.max_checks, args.total_seconds, isolated_check)
+            declaration = read_dependencies(args.dependencies) if args.dependencies else None
+            report, reduced = minimize(h, _limits(args), args.max_checks, args.total_seconds, isolated_check,
+                                       dependencies=declaration)
             if report["status"] == "nonlinearizable":
                 reduced.write(args.output)
+            else:
+                write_json(args.output, {"format": "history-witness-no-reduced-history/v1",
+                    "status": report["status"], "reason": report["reason"], "history_sha256": h.digest})
+            if args.output_dependencies:
+                write_json(args.output_dependencies, report.get("projected_dependencies") or
+                           {"format": "history-witness-no-dependencies/v1", "status": report["status"]})
             write_json(args.report, report)
             print(json.dumps(report, ensure_ascii=False, sort_keys=True))
-            return 0 if report["minimality"] == "one_minimal" else 2
+            return 0 if report["minimality"] in ("one_minimal", "dependency_closed_one_minimal") else 2
+        if args.command == "verify-reduction":
+            _distinct_paths([args.history, args.reduced, args.report, args.dependencies], [args.output])
+            from .reduce import verify_reduction
+            from .dependencies import read_dependencies
+            original, reduced = read_history(args.history), read_history(args.reduced)
+            _model_permission(original.meta["model"], args.allow_plugin)
+            report = loads(Path(args.report).read_text(encoding="utf-8"))
+            declaration = read_dependencies(args.dependencies) if args.dependencies else None
+            result = verify_reduction(original, reduced, report, _limits(args), args.max_checks,
+                                      args.total_seconds, isolated_check, dependencies=declaration)
+            if args.output:
+                write_json(args.output, result)
+            print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+            return 2 if result["status"] == "unknown" else 0
         if args.command == "render":
             _distinct_paths([args.history, args.analysis], [args.output])
             from .render import write_svg

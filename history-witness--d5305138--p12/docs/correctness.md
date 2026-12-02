@@ -82,9 +82,11 @@ For example, deleting writes can leave a read whose value has no remaining produ
 The real set race in `artifacts/demo/set-racy.reduction.json` exhibits this: its
 formal one-minimal subhistory is the final nonempty snapshot alone. We retain the
 full recorded history, report this limitation and do not describe that reduced
-file as a reproduction of the lost-update race. Optional dependency annotations
-and dependency-closed deletion are a concrete V3 improvement candidate, with this
-observed example as motivation. Neither arbitrary causal dependencies nor a
+file as a reproduction of the lost-update race. V3 now supplies an optional explicit dependency document and dependency-closed
+deletion, with this observed example as motivation. The original formal mode and
+its evidence are retained. The new mode is documented in
+[dependencies.md](dependencies.md); it guarantees declared retention constraints
+and one-root-closure minimality, not actual causal replay. Neither arbitrary causal dependencies nor a
 smallest cardinality counterexample are inferred by V1.
 
 ## Claims deliberately bounded

@@ -27,3 +27,15 @@ claims of measured linearization instants; the legend explicitly says so. Long
 labels are summarized, with source JSON retained. This is an author observation,
 not independent visual acceptance. The independent reviewer can inspect these
 PNG/SVG files without a browser. CLI-only operation has no web interaction claim.
+
+
+## V3 comparison observation
+
+Rendered the actual retained V1 set-race formal and dependency-constrained outputs
+with sharp into `artifacts/v3/formal.preview.png` and `closed.preview.png`; actually
+opened both image files. The formal sheet visibly contains the orphan snapshot;
+the constrained sheet retains both overlapping adds and the later snapshot. Labels,
+JSON values and interval caps are readable with no clipped rows. Neither sheet
+claims the dependency relation is a real-time edge; that distinction stays in the
+reduction report and accompanying explanation. This is author visual observation,
+not independent acceptance or a browser screenshot. The V1 previews are unchanged.

@@ -1,0 +1,164 @@
+{
+  "commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "project": "bridge-ratio--d5305138--p01",
+  "project_tree": "5482ab85d87e271b71075af2db59507201ced6e0",
+  "source_sha256": "7cc9c72657a1115da1483b4f6ba3ee61640e141c659a69c05f48ddc62120c8ef",
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "a2870c753a3b46306cf2d8110ce7c64cfb3a94300ec791c0195eaebfc365d1fd",
+      "bytes": 4549
+    },
+    {
+      "path": "bridge_ratio/__init__.py",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "bridge_ratio/__main__.py",
+      "mode": "100644",
+      "sha256": "2df4103dd555674995aa8b624265543b87e00d6de5e0e957825f8ea2879f4c6a",
+      "bytes": 6609
+    },
+    {
+      "path": "bridge_ratio/model.py",
+      "mode": "100644",
+      "sha256": "f6c3999ef99306b8a9fbda1b56f211969ca254805b6b3f87a010e146fbbd7374",
+      "bytes": 3171
+    },
+    {
+      "path": "bridge_ratio/moments.py",
+      "mode": "100644",
+      "sha256": "da287117cc194192591426d45a889dca3a03939e50f49ae3cb7633a26d71c507",
+      "bytes": 1217
+    },
+    {
+      "path": "bridge_ratio/propagate.py",
+      "mode": "100644",
+      "sha256": "cf161bfc35b9f1fe301b9a4bfa1d1fd76b4d5ce673dfc43030ee6ceb0fd85ea6",
+      "bytes": 2812
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "3f686c3a8326cdf8df87807679e0486c29ff3bc767afde5f541e9123797a27fb",
+      "bytes": 2103
+    },
+    {
+      "path": "docs/references.md",
+      "mode": "100644",
+      "sha256": "d41fc3bf45127dbe94609ffc5f58770877aea3363028340aa76d4894bed7748f",
+      "bytes": 1309
+    },
+    {
+      "path": "evidence/case.stdout",
+      "mode": "100644",
+      "sha256": "9262256b95b1c994b1ee9b1434b9c0d689049a5d2b132d4254d855c3648bc978",
+      "bytes": 348
+    },
+    {
+      "path": "evidence/case/case.json",
+      "mode": "100644",
+      "sha256": "2a650b1c00cf4d738a4af068c2bf9bd01e1ba11b3a91290a20c39c10522149b0",
+      "bytes": 4592
+    },
+    {
+      "path": "evidence/case/distribution.csv",
+      "mode": "100644",
+      "sha256": "70f52c07ecf1b696f18229a12bfc84e4c4eed43fcc7d8a516eb084e944b00545",
+      "bytes": 5419
+    },
+    {
+      "path": "evidence/study.stdout",
+      "mode": "100644",
+      "sha256": "e293ad88a104e1ae3a70f131a45c4360cbc03d8b48d8507bb3c7a166f7d6e468",
+      "bytes": 178
+    },
+    {
+      "path": "evidence/study/cells.json",
+      "mode": "100644",
+      "sha256": "4568dc1d396b798c4686ac80bc6f16fb86533524d7110565c50e60ed5c87c5e8",
+      "bytes": 110038
+    },
+    {
+      "path": "evidence/study/map.csv",
+      "mode": "100644",
+      "sha256": "9387f72d4db3c2904cf29fb4c1c8660c0de50728507a785f176978ef1c2d2874",
+      "bytes": 5813
+    },
+    {
+      "path": "evidence/study/map.png",
+      "mode": "100644",
+      "sha256": "0a84a657deccdf57c0ca96a2b17e16427d170b815a50e18d077aa0df4570d1e8",
+      "bytes": 81149
+    },
+    {
+      "path": "evidence/study/summary.json",
+      "mode": "100644",
+      "sha256": "e293ad88a104e1ae3a70f131a45c4360cbc03d8b48d8507bb3c7a166f7d6e468",
+      "bytes": 178
+    },
+    {
+      "path": "evidence/tests.txt",
+      "mode": "100644",
+      "sha256": "1fb8df7d7aff7a08cda537c209e5dfa0d8bbf49b5229a0bb5eaa6f41c25138be",
+      "bytes": 660
+    },
+    {
+      "path": "evidence/v0-probe.txt",
+      "mode": "100644",
+      "sha256": "a7cf597a82bb7a665e021e936c8d1d47f9fa5684bed58a34b1063ae387628d73",
+      "bytes": 181
+    },
+    {
+      "path": "evidence/v0-red.txt",
+      "mode": "100644",
+      "sha256": "c9f7aade42b332e762832f09d978184085ca6609603a60479d1208aeb1c45eff",
+      "bytes": 1020
+    },
+    {
+      "path": "evidence/v0_probe.py",
+      "mode": "100644",
+      "sha256": "6af12a467e56e54428b8cf34bc086fcc38a871afbbea2d3722767754fa97dd69",
+      "bytes": 406
+    },
+    {
+      "path": "evidence/v1-tail-probe.txt",
+      "mode": "100644",
+      "sha256": "bc35ea098bc2a1a55b97ba33d3794381cd76d52808f7deed34ffb1dd2d09f700",
+      "bytes": 1805
+    },
+    {
+      "path": "examples/divider.json",
+      "mode": "100644",
+      "sha256": "369758aad16b10c6c2dc8ac83f09fe761bb88f8184d747fc32063d5922f7692c",
+      "bytes": 252
+    },
+    {
+      "path": "protocol.json",
+      "mode": "100644",
+      "sha256": "28eae58934a11dd2266b347cdf58d32757c3745557c6a3a248500187397affee",
+      "bytes": 194
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "sha256": "48061e7fa7686b876b0221aaf663c6576c4aacc7227c1bb192d6250c5d037494",
+      "bytes": 40
+    },
+    {
+      "path": "tests/test_core.py",
+      "mode": "100644",
+      "sha256": "060fcce5ecc1962d0c57b2663c94b9f916b300b34bc62b486282f813fabfd789",
+      "bytes": 3139
+    }
+  ],
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ]
+}

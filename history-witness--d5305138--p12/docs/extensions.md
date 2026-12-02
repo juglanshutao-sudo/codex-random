@@ -62,7 +62,16 @@ sharing it.
 
 `Recorder.call(client, name, args, function)` records a call before executing the
 function and an `ok` response after it returns. The one-process recorder uses a
-lock around timestamps/events so record order is coherent. Exceptions are `info`
+lock around timestamps/events so record order is coherent. Initial state and each
+argument/result are validated JSON value snapshots at their recording boundary;
+subsequent caller reuse cannot change past events. `history()` and the `events`
+view copy the complete captured prefix under that lock, so separate returned
+snapshots cannot mutate each other or the recorder. The ordinary function return
+value keeps its identity; only the recorded result is copied. JSON containers in a
+returned History are caller-owned data, not a read-only object graph. Unsupported
+response data raises a capture error and retains an `info` event, never a known
+no-effect `fail`. Callers must not concurrently mutate an object while its value is
+being captured; the recorder does not lock application-owned objects. Exceptions are `info`
 by default, since a failure can happen after a side effect. `KnownNoEffect` is an
 explicit adapter assertion and records `fail`.
 

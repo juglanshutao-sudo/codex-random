@@ -1,12 +1,18 @@
 # Independent review status
 
-V1 is implemented and locally verified; independent review is pending.
-The author has not issued a passing review for this project.
-The batch maintainer will bind an immutable source commit, dispatch reviewers and
-return findings for V2. Reviewers should execute the README commands, inspect
-`tests/oracle.py`, pending semantics, partition proof, reducer limitations and
-`artifacts/*.preview.png`. Raw outputs are evidence, not a substitute for re-running.
+V1 was independently reviewed by `/root/review_systems` against its frozen source;
+[systems-v1.md](systems-v1.md) and [systems-v1.json](systems-v1.json) report
+`changes_required`, with one Important finding, P12-SYS-001, on mutable recorder
+payloads. The original reports and their complete evidence are preserved unchanged.
 
-Required independent check: attempt a pending-write false negative, compare the
-atomic torn-read example with its passing per-key projections, tamper with a witness,
-force each budget, and inspect whether reduction's narrow formal contract is clear.
+The owner has implemented the V2 capture-boundary correction and the substantive
+V3 declared-dependency reduction. Author evidence is in
+[../v2-v3-fixes.md](../v2-v3-fixes.md). The original mutation probe was run unchanged
+to new output directories; successful fixed invariants are documented without
+rewriting the original failed trace or self-closing the finding.
+
+**Current state: pending the same reviewer's independent recheck on a new immutable
+source target.** No independent pass is claimed. Root binds commits and dispatches
+that recheck. Reviewers should exercise the fixed capture API, explicit declaration
+validation/closure, original-versus-constrained reduction comparison, budget exits,
+report tampering, output reopen/repeat and isolated wheel behavior.

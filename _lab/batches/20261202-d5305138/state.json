@@ -7,8 +7,16 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V1-restored-V3-recovery-pending",
-      "review_assignments": [],
+      "stage": "V3-recovery-active",
+      "review_assignments": [
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "v1_verdict": "pass",
+          "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+          "report": "docs/reviews/research-b-v1.json"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -19,8 +27,16 @@
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V1-restored-awaiting-final-review",
-      "review_assignments": [],
+      "stage": "V1-B-reviewed-V3-pending",
+      "review_assignments": [
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "v1_verdict": "pass",
+          "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+          "report": "docs/reviews/research-b-v1.json"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -31,8 +47,16 @@
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V1-restored-awaiting-final-review",
-      "review_assignments": [],
+      "stage": "V1-independent-B-review-active",
+      "review_assignments": [
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "v1_verdict": "in_progress",
+          "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+          "report": "docs/reviews/research-b-v1.json"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -43,8 +67,16 @@
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V1-restored-awaiting-final-review",
-      "review_assignments": [],
+      "stage": "V1-independent-B-review-active",
+      "review_assignments": [
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "v1_verdict": "in_progress",
+          "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+          "report": "docs/reviews/research-b-v1.json"
+        }
+      ],
       "remote_delivery": null,
       "checkpoint": {
         "commit": "d93e2565cd5b1b334e6e398466f1ddda1c24565e",
@@ -87,7 +119,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "V1-reconstruction-active",
+      "stage": "V1-restored-ready",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -118,7 +150,7 @@
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "V2-V3-active",
+      "stage": "V3-ready-independent-recheck-pending",
       "review_assignments": [
         {
           "reviewer": "/root/review_systems",

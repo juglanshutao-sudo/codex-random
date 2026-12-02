@@ -126,10 +126,12 @@ engineered fixtures, not general workload or paper-performance reproduction.
 
 ## Stages and remaining depth
 
-V0 validates semantics and core failure probes. V1 delivers complete package/CLI,
-examples, real reopening and independent checks. V2 is pending independent review
-from root; the author cannot sign it. A justified V3 candidate is recoverable
-orphan inspection/cleanup with a reachability proof and exclusive lock, reducing
-crash residue without risking live content. Metadata scales with entry/chunk
-counts in V1; large-file and large-tree costs will be measured before choosing
-the final V3 work.
+V0 validated semantics and core failure probes. V1 delivered the complete package,
+examples, real reopening and independent checks. Independent V1 review found
+P11-SYS-001, a missing full-file-path bound in verify; V2 corrects it and awaits
+independent recheck. The six observed capture interruption residues motivated
+V3's actual explicit `recover` command. Its stricter graph/inventory checks,
+cleanup contract and failure probes are in `docs/recovery-design.md` and
+`docs/iterations.md`. V2/V3 independent approval remains the root's responsibility.
+Metadata still scales with entry/chunk counts; recovery performs full scans and
+hashing rather than an indexed fast path. No new performance superiority is claimed.

@@ -1,14 +1,82 @@
-# P11 owner report — V1 implemented, independent review pending
+# P11 owner report — V2/V3 implemented, independent recheck pending
 
 Owner `/root/p11`; project `20261202-d5305138-P11`; directory
 `boundary-vault--d5305138--p11/`. No Git operation, shared-index edit, other-project
 write or subagent dispatch was performed by this owner. The root agent controls
 saved source targets and independent reviewers. This report is not self-approval.
 
+## Current handoff: version 1.1.0
+
+The immutable V1 independent review returned `changes_required` for Important
+P11-SYS-001. `verify` accepted a full 4097-byte file path while `restore` rejected
+it. V2 corrects the defect with one UTF-8 byte-bound validator shared by verify
+and tree loading for every file/directory entry. The independent original probe
+was copied byte-for-byte into the author's V2 evidence area and run before and
+after correction; the original review evidence was not altered. Before: verify
+0 / restore 3. After: verify 3 / restore 3 / no target. The old-bug probe's own
+final assertion consequently exits 1 after producing its fixed-result JSON.
+The run record explains this rather than presenting it as an unexplained failure.
+
+The independent fixture builder `scripts/manifest_cases.py` uses canonical JSON
+and hashlib directly. Eight boundary variants cover file/directory, 4096/4097
+UTF-8 bytes, and ASCII/multibyte names, plus existing-target preservation. The
+two over-limit file variants failed before the correction. V2 then passed 19
+tests; evidence is under `evidence/v2/`. Independent confirmation remains pending.
+
+V3 implements `recover`, grounded in the six actual V1 residue observations.
+It defaults to a shared-lock dry-run: validates the entire recognized namespace,
+fully verifies all published snapshot graphs and reconstructed files, then reports
+reachable IDs and candidate temporary/orphan entries. Explicit `--apply` takes
+the exclusive lock, rescans the plan and performs descriptor-relative unlinks
+with parent fsync; `--expect-plan` optionally binds a previously inspected plan.
+No published snapshot is a deletion candidate. Corrupt graphs, corrupt orphan
+objects/metadata, unknown names, links and special types block deletion.
+
+The plan includes inode/content/parent identities. Per-item checks catch a changed
+candidate or parent even after earlier candidates were removed. Cooperative flock
+is the concurrency contract; POSIX unlink has no conditional-inode primitive, so
+this does not promise protection against a malicious same-UID process racing the
+last check. The command never follows symlinks, never recursively removes a shard,
+and leaves empty shards. Interrupted cleanup can be resumed with a fresh plan;
+there is no all-or-nothing cleanup transaction or rollback requirement.
+
+### New actual validation
+
+| Command or probe | Observed result / evidence |
+| --- | --- |
+| Byte-identical independent path probe copied outside reviews | Old mismatch reproduced, corrected rejection recorded; `evidence/v2/original-probe-before.json`, `original-probe-after.json`, associated run records |
+| `python3 -m unittest discover -s tests -v` after V2 | 19 tests passed; `evidence/v2/tests-green.txt` |
+| `python3 -m unittest discover -s tests -p test_recovery.py -v` | 12 recovery test methods passed; `evidence/v3/recovery-tests.txt` |
+| `python3 -m unittest discover -s tests -v` after V3 | 31 tests passed; `evidence/v3/all-tests.txt` |
+| `python3 scripts/recovery_probes.py --out evidence/v3/recovery-probes.json` | 148 real CLI processes; six capture residues, three cleanup exits, 31 byte-identical retained-snapshot restores, locks, stale-plan/promoted reference, corruption and symlink guard; dry-runs changed no names/types/content; completed reruns deleted zero items |
+| `python3 scripts/package_check.py --out evidence/v3/package-check.json` | 1.1.0 source archive built into platform wheel; installed import confirmed in clean venv; console command outside source cwd recovered real residue, repeated with zero deletions, and restored the retained 210123-byte file exactly |
+
+In six independent capture cases, candidate counts were 1 / 2 / 19 / 20 / 25 / 1
+at chunk-temp / chunk-publish / tree-temp / tree-publish / snapshot-temp /
+snapshot-publish. All were removed and every published root retained. The final
+case's 462-byte temporary pathname was a hard link to a live snapshot and thus
+reported **zero** reclaimable inode bytes. The three cleanup interruption probes
+left 20 / 19 / 19 candidates from 20; fresh apply completed each and retained
+snapshots remained byte-identical both before and after resumed cleanup.
+
+Installed-artifact validation is recorded separately in
+`evidence/v3/package-check.json`: source archive → platform wheel → clean venv,
+outside-source console entry point, version check, capture/verify/restore, actual
+interrupted capture, installed dry-run/apply/idempotence and final restore. New
+release filenames use 1.1.0; the 1.0.0 archives and original evidence remain.
+
+New source areas: `boundary_vault/recovery.py`, `tests/test_paths.py`,
+`tests/test_recovery.py`, `scripts/manifest_cases.py`, `scripts/recovery_probes.py`,
+and `docs/recovery-design.md`. Versioned V2/V3 source manifests bind the owner's
+checkpoints; authoritative Git/remote target assignment stays with root.
+
+The rest of this report retains the V1 implementation, measurements and historical
+verification. These benchmark values have not been silently replaced by new runs.
+
 ## Delivered behavior
 
 A standalone C++20 streaming FastCDC/Gear/fixed chunker and Python standard-library
-CLI implement `build/init/snapshot/list/diff/verify/restore/inspect`. The repository
+CLI implement `build/init/snapshot/list/diff/verify/restore/inspect/recover`. The repository
 stores immutable SHA-256 content objects, directory trees and final snapshot
 manifests. Compression is zlib level 6 only if smaller. The default min/target/max
 is 2/8/64 KiB with normalization level 2; the exact own Gear table and boundary
@@ -46,7 +114,7 @@ No external dataset, credential or third-party source code is bundled. Runtime
 binaries, caches, source fixture repositories and temporary environments are
 rebuildable and ignored; small installation artifacts and evidence are retained.
 
-## Actual verification commands and outcomes
+## Historical V1 verification commands and outcomes
 
 Commands run from the project root on Linux, Python 3.12.16, g++ 14.2.0.
 
@@ -109,20 +177,14 @@ The contribution is the working inspectable combination, explicit byte-level
 profile and durable local storage semantics, with independent checks and failure
 probes. FastCDC is an existing method, not a claimed new algorithm.
 
-## Remaining limits, V2 and a substantive V3
+## Remaining limits and independent recheck
 
-**V2 remains pending** independent review at the root's saved source target.
-Reviewers should inspect the failure semantics, source-change limits, path and
-schema validators, C++ lookahead boundary, installed package and test oracle.
+V2's correction and V3's actual cleanup capability are implemented and validated
+by the owner as recorded above. Independent V2/V3 recheck at the root's saved
+target remains pending. Reviewers should check full-path consistency, whole-live-
+graph preconditions, plan invalidation, aliases and reclaim accounting, candidate
+and parent replacement before/during cleanup, and the installed new command.
 The owner has not issued an independent pass.
-
-Every one of the six abrupt-exit experiments left one hidden temporary file;
-pre-snapshot failures can also leave unreachable blocks/trees. This is benign for
-visible snapshots but a concrete reliability/space gap. The recommended **V3** is
-an exclusive-lock `recover` command: dry-run reports reachability and residues,
-explicit `--apply` removes only validated unreferenced entries, fails closed when
-any published graph is corrupt, and survives interruption with retained snapshots
-still byte-identical. This is not implemented or counted as completed yet.
 
 Other limits: data is **unencrypted and unauthenticated**; no secure-backup claim.
 Only Linux local filesystem semantics have been tested. Source checking is not an
@@ -131,8 +193,14 @@ xattrs, sparse allocation and hardlink identity are not restored. Streaming file
 content memory is bounded by chunk/buffer sizes, while metadata grows with file
 and chunk references; each directory tree JSON has a 32 MiB cap. No remote storage,
 retention, automatic garbage collection, pack index or file cache is implemented.
-`verify --all` checks published reachable snapshots, not unreferenced residue.
-The same-user adversarial mutation of the filesystem is outside the threat model.
+`verify --all` checks published reachable snapshots, not unreferenced residue;
+`recover` inventories all recognized entries but refuses cleanup of unclassifiable
+or corrupted residue. It does not reconstruct lost snapshots, repair data or
+clean arbitrary initialization/restore stages outside the repository. Full scans
+and rehashing make recovery expensive for large stores. Reclaim estimates exclude
+filesystem overhead; deleting a hard-link alias is not counted as freeing its
+retained inode. The same-user adversarial mutation of the filesystem is outside
+the threat model, including the final pathname-check/unlink race window.
 
 An actual V1 self-found bug (empty directory bypassed invalid read-buffer checks)
 was reproduced before fixing, with the red trace preserved. Validation now runs

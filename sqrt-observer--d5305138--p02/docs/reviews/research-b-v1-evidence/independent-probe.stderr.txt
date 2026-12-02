@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-b-v1-evidence/independent_probe.py", line 32, in <module>
+    expected=(np.array(list(batchMean),float),np.array(batchP.tolist(),float),np.array(batchGain[:,-sensor:].tolist(),float))
+                                                                                       ~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/mpmath/matrices/matrices.py", line 472, in __getitem__
+    raise IndexError('Column index out of bounds')
+IndexError: Column index out of bounds

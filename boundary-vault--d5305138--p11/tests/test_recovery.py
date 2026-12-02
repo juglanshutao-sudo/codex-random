@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.manifest_cases import canonical_fixture, forge_path
 from scripts.common import fixture
@@ -257,6 +258,47 @@ class RecoveryContract(unittest.TestCase):
         self.assertEqual(namespace_bytes(self.repo), before)
         self.cli('recover', self.repo, '--apply')
         self.assert_live('promoted')
+
+    def test_replacement_during_cleanup_stops_before_touching_replacement(self):
+        recovery = self.module()
+        from boundary_vault.repository import Repository
+        for kind in ('candidate', 'shard'):
+            with self.subTest(kind=kind):
+                self.residue(label='during-' + kind)
+                outside = self.area / ('outside-' + kind)
+                outside.mkdir()
+                (outside / 'keep').write_bytes(b'outside must survive')
+                changed = []
+                with Repository(self.repo, write=True) as repo:
+                    plan = recovery.plan_recovery(repo)
+                    orphan = next(c for c in plan.report['candidates'] if c['kind'] == 'orphan_object')
+                    path = self.repo / orphan['path']
+                    saved = self.area / ('saved-' + kind)
+
+                    def replace_after_first_fsync(point):
+                        if point != 'recover_after_fsync' or changed:
+                            return
+                        if kind == 'candidate':
+                            path.rename(saved)
+                            path.symlink_to(outside / 'keep')
+                        else:
+                            path.parent.rename(saved)
+                            path.parent.symlink_to(outside, target_is_directory=True)
+                        changed.append(True)
+
+                    with patch.object(recovery, 'fault', replace_after_first_fsync):
+                        result = recovery.apply_recovery(repo, plan)
+                    self.assertFalse(result['ok'])
+                    self.assertGreater(result['removed_entries'], 0)
+                    self.assertTrue(changed)
+                    self.assertEqual((outside / 'keep').read_bytes(), b'outside must survive')
+                    link = path if kind == 'candidate' else path.parent
+                    self.assertTrue(link.is_symlink())
+                    link.unlink()
+                    saved.rename(link)
+                self.assert_live('during-' + kind)
+                self.cli('recover', self.repo, '--apply')
+                self.assertEqual(self.cli('recover', self.repo)['candidate_count'], 0)
 
     def test_cleanup_crashes_leave_reachable_snapshots_and_resume(self):
         for point in ('recover_before_delete', 'recover_after_unlink', 'recover_after_fsync'):

@@ -1,0 +1,7143 @@
+{
+  "all_agreed": true,
+  "closed_subsets_across_graphs": 224,
+  "closure_comparisons": 336,
+  "graphs": 64,
+  "history": [
+    {
+      "clock": "logical",
+      "format": "history-witness/v1",
+      "initial": [],
+      "model": "set",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "value": "a"
+      },
+      "client": "add-a",
+      "id": "add-a",
+      "op": "add",
+      "time": 0,
+      "type": "invoke"
+    },
+    {
+      "args": {
+        "value": "b"
+      },
+      "client": "add-b",
+      "id": "add-b",
+      "op": "add",
+      "time": 1,
+      "type": "invoke"
+    },
+    {
+      "client": "add-b",
+      "id": "add-b",
+      "result": true,
+      "time": 2,
+      "type": "ok"
+    },
+    {
+      "client": "add-a",
+      "id": "add-a",
+      "result": true,
+      "time": 3,
+      "type": "ok"
+    },
+    {
+      "args": {},
+      "client": "snapshot",
+      "id": "snapshot",
+      "op": "snapshot",
+      "time": 4,
+      "type": "invoke"
+    },
+    {
+      "client": "snapshot",
+      "id": "snapshot",
+      "result": [
+        "a"
+      ],
+      "time": 5,
+      "type": "ok"
+    }
+  ],
+  "history_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+  "matrix": [
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 0,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 1,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 2,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 3,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 4,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 5,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 6,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 7,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 8,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 9,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 10,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 11,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 12,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 13,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 14,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 15,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 16,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 17,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 18,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 19,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 20,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 21,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 22,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 23,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 24,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 25,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 26,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 27,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 28,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 29,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "snapshot"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 30,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 31,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 32,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 33,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 34,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 35,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 36,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 37,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 38,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 39,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 40,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 41,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 42,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-a",
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 43,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 44,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 45,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 46,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 47,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 48,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 49,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 50,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [
+            "add-b"
+          ],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 51,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-b"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 52,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-b",
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 53,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 54,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 55,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 56,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 57,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 58,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 59,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "snapshot"
+        ],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "snapshot"
+          ],
+          "retained": [
+            "snapshot"
+          ],
+          "root": "snapshot"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 60,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": []
+      },
+      "retained_ids": [
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 61,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 62,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    },
+    {
+      "closed_subsets": [
+        [],
+        [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ]
+      ],
+      "closure_trials": [
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-a"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "add-b"
+        },
+        {
+          "expected_removed": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "retained": [
+            "add-a",
+            "add-b",
+            "snapshot"
+          ],
+          "root": "snapshot"
+        }
+      ],
+      "final_oracle_trials": [
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-a"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "add-b"
+        },
+        {
+          "candidate_ids": [],
+          "oracle_linearizable": true,
+          "root": "snapshot"
+        }
+      ],
+      "graph_index": 63,
+      "minimality": "dependency_closed_one_minimal",
+      "report_reverified": true,
+      "requires": {
+        "add-a": [
+          "add-b",
+          "snapshot"
+        ],
+        "add-b": [
+          "add-a",
+          "snapshot"
+        ],
+        "snapshot": [
+          "add-a",
+          "add-b"
+        ]
+      },
+      "retained_ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ]
+    }
+  ],
+  "method": "Expected closures enumerate every dependency-closed retained subset; validity uses independent permutation oracle, not production check.",
+  "subhistory_oracle_results": [
+    {
+      "ids": [],
+      "linearizable": true
+    },
+    {
+      "ids": [
+        "snapshot"
+      ],
+      "linearizable": false
+    },
+    {
+      "ids": [
+        "add-b"
+      ],
+      "linearizable": true
+    },
+    {
+      "ids": [
+        "add-b",
+        "snapshot"
+      ],
+      "linearizable": false
+    },
+    {
+      "ids": [
+        "add-a"
+      ],
+      "linearizable": true
+    },
+    {
+      "ids": [
+        "add-a",
+        "snapshot"
+      ],
+      "linearizable": true
+    },
+    {
+      "ids": [
+        "add-a",
+        "add-b"
+      ],
+      "linearizable": true
+    },
+    {
+      "ids": [
+        "add-a",
+        "add-b",
+        "snapshot"
+      ],
+      "linearizable": false
+    }
+  ]
+}

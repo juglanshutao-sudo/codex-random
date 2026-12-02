@@ -89,8 +89,10 @@ the requested witness path, preventing an earlier success from being mistaken fo
 the current result. Inputs and output paths must be distinct.
 
 Exit codes: 0 = witnessed success; 1 = exhausted nonlinearizability; 2 = budget
-unknown; 3 = input/specification/I/O/certificate error. `minimize` returns 0 only for
-proved one-minimal reduction; otherwise 2. `record`, `render`, `replay` return 0 on
+unknown; 3 = input/specification/I/O/certificate error. `minimize` returns 0 for proved `one_minimal` or
+`dependency_closed_one_minimal`; otherwise 2. `verify-reduction` returns 0 for a
+verified advertised claim, 2 for budget unknown, and 3 for an invalid claim.
+See [declared dependency reduction](dependencies.md) for the additional format. `record`, `render`, `replay` return 0 on
 success, 3 on errors; replay may return 2 on its wall budget.
 
 Defaults: 200,000 expanded states, 1,000,000 transition work units, 10 seconds.

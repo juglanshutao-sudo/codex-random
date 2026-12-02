@@ -74,7 +74,8 @@ linkat-equivalent `os.link` publishes without replacement; directory fsync makes
 the new name durable. Temporary link removal and another directory fsync follow.
 Data is published before reachable trees, and the root snapshot is published last.
 Existing content is verified before reuse. A lock serializes access in this
-release. Reader operations take a shared lock; capture takes an exclusive lock.
+release. Reader operations and recovery dry-runs take a shared lock; capture and
+recovery apply take an exclusive lock.
 
 `new_object_bytes` counts actual encoded object file lengths, including 13-byte
 headers. `new_raw_bytes` counts their plaintext length, `reused_bytes` counts
@@ -87,3 +88,21 @@ Python process plus its native chunker children. Times are local observations.
 An interrupted capture can leave temporary files, data and trees unreachable
 from any published snapshot. V1 never deletes that residue automatically. There
 is no retention/prune operation. No physical-power-loss experiment is claimed.
+
+Version 1.1.0 keeps format 1 and adds explicit `recover --apply`. Temporary names
+recognized for cleanup must match `.tmp-` followed by exactly 32 lowercase hex
+characters; partial temporary bytes are allowed within the containing namespace's
+normal size limit. Ordinary orphan objects must pass header, decompression,
+length and plaintext-hash validation. Orphan trees must pass their own canonical
+JSON/hash/schema validation; their unrooted references need not form a complete
+snapshot. Every published root, including all reconstructed-file hashes and full
+UTF-8 path bounds, must validate before any candidate can be removed. Unknown or
+corrupt entries block cleanup. Published snapshot names are never candidates.
+
+The recovery plan token is SHA-256 of a canonical inventory including repository
+ID, directory device/inode/mode, file identity/size/mode/mtime/ctime/link count and
+raw-byte hashes. It is a local state comparison token, not a signature or portable
+archive identity. It excludes access times, which ordinary reads may update.
+Successful unlinks fsync their parent directories; rerunning after interruption
+recomputes reachability and handles the remaining names. Empty shards stay in
+place. See `docs/recovery-design.md` for concurrency and replacement boundaries.

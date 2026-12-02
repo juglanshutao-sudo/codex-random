@@ -1,0 +1,187 @@
+{
+  "wheel": "history_witness-1.1.0-py3-none-any.whl",
+  "wheel_sha256": "a417e18afbe23c89d39182632e982f5fa81b433c97598541ca81e210c0d8ed5e",
+  "isolated_install_exit": 0,
+  "outside_source_cwd": true,
+  "packaged_source_files": 12,
+  "source_mismatches": [],
+  "capture_regression": {
+    "stable_digest": true,
+    "status": "linearizable"
+  },
+  "replay_valid": true,
+  "reduction_verified": true,
+  "commands": [
+    {
+      "command": [
+        "check",
+        "examples/pending-observed.jsonl",
+        "--witness",
+        ".package-check-9e4mbtsn/witness.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+        "partition": {
+          "groups": [
+            [
+              "uncertain-write",
+              "observed",
+              "irrelevant-pending"
+            ]
+          ],
+          "strategy": "whole_object"
+        },
+        "reason": "witness_found",
+        "stats": {
+          "cache_hits": 0,
+          "elapsed_seconds": 0.000191,
+          "memo_peak_entries": 0,
+          "states": 2,
+          "transitions": 4
+        },
+        "status": "linearizable"
+      }
+    },
+    {
+      "command": [
+        "replay",
+        ".package-check-9e4mbtsn/witness.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "dropped": 1,
+        "final_state": 7,
+        "history_sha256": "9e9e0d23801aac2c06c81f084d727a8a4dc09352c582cfcc61c478e2e6f2611a",
+        "independent_builtin_evaluator": true,
+        "steps": 2,
+        "valid": true
+      }
+    },
+    {
+      "command": [
+        "minimize",
+        "examples/set-lost-update.jsonl",
+        "--dependencies",
+        "examples/set-lost-update.dependencies.json",
+        "--output",
+        ".package-check-9e4mbtsn/reduced.jsonl",
+        "--report",
+        ".package-check-9e4mbtsn/report.json",
+        "--output-dependencies",
+        ".package-check-9e4mbtsn/deps.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "checks": 4,
+        "claims_causal_replay": false,
+        "claims_global_minimum": false,
+        "closure_preserved": true,
+        "dependencies": {
+          "description": "Explicit user constraint for this workload: keeping the snapshot requires retaining both adds. This is not an inferred unique read-from relation.",
+          "format": "history-witness-dependencies/v1",
+          "history_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+          "requires": {
+            "snapshot": [
+              "add-a",
+              "add-b"
+            ]
+          }
+        },
+        "dependencies_sha256": "484694a9ccf624d6f485afd5ed13d4ca63e82d6b4297ba916c3c9c1ac6c02ed9",
+        "elapsed_seconds": 0.217013,
+        "format": "history-witness-reduction/v2",
+        "minimality": "dependency_closed_one_minimal",
+        "minimality_scope": "single_root_dependency_closure",
+        "mode": "declared_dependencies",
+        "operations": 3,
+        "original_operations": 3,
+        "original_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+        "projected_dependencies": {
+          "description": "Explicit user constraint for this workload: keeping the snapshot requires retaining both adds. This is not an inferred unique read-from relation.",
+          "format": "history-witness-dependencies/v1",
+          "history_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+          "requires": {
+            "snapshot": [
+              "add-a",
+              "add-b"
+            ]
+          }
+        },
+        "reason": "dependency_closure_reduction",
+        "reduced_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+        "retained_ids": [
+          "add-a",
+          "add-b",
+          "snapshot"
+        ],
+        "status": "nonlinearizable"
+      }
+    },
+    {
+      "command": [
+        "verify-reduction",
+        "examples/set-lost-update.jsonl",
+        ".package-check-9e4mbtsn/reduced.jsonl",
+        ".package-check-9e4mbtsn/report.json",
+        "--dependencies",
+        "examples/set-lost-update.dependencies.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "checked_trials": [
+          {
+            "candidate_operations": 1,
+            "candidate_sha256": "4e3797ecd109ac588cd935fdf57f7d090df1057161ea9c832995f118bf6a1ae0",
+            "reason": "witness_found",
+            "removed_ids": [
+              "add-a",
+              "snapshot"
+            ],
+            "roots": [
+              "add-a"
+            ],
+            "status": "linearizable"
+          },
+          {
+            "candidate_operations": 1,
+            "candidate_sha256": "11d63f73a2cf03fc1171b4723307d34530803b0fb639efbb69e09d50c101ef07",
+            "reason": "witness_found",
+            "removed_ids": [
+              "add-b",
+              "snapshot"
+            ],
+            "roots": [
+              "add-b"
+            ],
+            "status": "linearizable"
+          },
+          {
+            "candidate_operations": 2,
+            "candidate_sha256": "0ec418b4063a368d024451199ea0075bcd4ed6173a764339e588691d62b36780",
+            "reason": "witness_found",
+            "removed_ids": [
+              "snapshot"
+            ],
+            "roots": [
+              "snapshot"
+            ],
+            "status": "linearizable"
+          }
+        ],
+        "checks": 4,
+        "claims_causal_replay": false,
+        "claims_global_minimum": false,
+        "dependencies_sha256": "484694a9ccf624d6f485afd5ed13d4ca63e82d6b4297ba916c3c9c1ac6c02ed9",
+        "elapsed_seconds": 0.190449,
+        "minimality": "dependency_closed_one_minimal",
+        "mode": "declared_dependencies",
+        "original_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+        "reduced_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+        "status": "verified",
+        "valid": true,
+        "verified_claim": "dependency_closed_one_minimal"
+      }
+    }
+  ]
+}

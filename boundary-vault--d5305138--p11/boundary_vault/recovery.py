@@ -211,7 +211,7 @@ def plan_recovery(repo):
         check = verify(repo, all_snapshots=True)
         report['live_verification'] = check
         if not check['ok']:
-            report['blockers'].extend({'kind': 'live_graph', **issue} for issue in check['issues'])
+            report['blockers'].extend({'scope': 'live_graph', **issue} for issue in check['issues'])
             return plan
         snapshot_ids = repo.snapshot_ids()
         trees, objects = set(), set()
@@ -325,8 +325,9 @@ def apply_recovery(repo, plan, expected_token=None):
         post = verify(repo, all_snapshots=True)
         report['live_verification_after'] = post
         if not post['ok']:
-            report['blockers'].extend({'kind': 'live_graph', **issue} for issue in post['issues'])
+            report['blockers'].extend({'scope': 'live_graph', **issue} for issue in post['issues'])
         report['ok'] = post['ok']
+        report['can_apply'] = post['ok']
         report['completed'] = post['ok']
     except (VaultError, OSError) as exc:
         report['ok'] = False

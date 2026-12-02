@@ -100,5 +100,8 @@ def main(argv=None):
         print(json.dumps({'error': 'io', 'message': str(exc)}), file=sys.stderr)
         return 4
     except KeyboardInterrupt:
-        print(json.dumps({'error': 'interrupted', 'message': 'Command interrupted; no partial snapshot is published.'}), file=sys.stderr)
+        message = ('Cleanup interrupted; run recover again to inspect remaining residue.'
+                   if args.command == 'recover' and args.apply else
+                   'Command interrupted; no partial snapshot is published.')
+        print(json.dumps({'error': 'interrupted', 'message': message}), file=sys.stderr)
         return 130

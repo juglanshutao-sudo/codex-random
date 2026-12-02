@@ -3,8 +3,9 @@
 **A small, auditable linearizability checker with evidence you can reopen.**
 Record concurrent calls, search for a legal sequential order, independently replay
 its certificate, or reduce a proven failure and inspect an SVG interval sheet.
-Python 3.12+, standard library only. This is the V1 implementation, pending
-independent V2 review; no independent approval is claimed.
+Python 3.12+, standard library only. Version 1.1.0 includes the V2 recorder correction and V3 declared-dependency
+reduction. The V1 independent review requested a recorder fix; these changes await
+the same reviewer’s independent recheck. No approval is claimed.
 
 ![Pending write observed by a completed read](artifacts/pending-observed.preview.png)
 
@@ -55,7 +56,7 @@ commands and preserves their outputs, including saved-file reopens.
 | Legal partitioning | Keyed register footprint components; atomic multi-key calls join their keys |
 | Result | `linearizable`, `nonlinearizable` only after exhaustion, or `unknown` on a budget |
 | Evidence | Self-contained successful certificate, independent built-in replay, bounded failure diagnostics |
-| Reduction | Deletion-only formal failing subhistory; fixed initial state; preserved event order and real-time relations; qualified 1-minimality |
+| Reduction | Formal mode plus explicit dependency-closure deletion; unchanged initial state/events; distinct local minimality labels and bounded `verify-reduction` |
 | Export | Accessible SVG with invocation/response caps, unresolved intervals, info markers and witness order |
 | Extension | Trusted Python factory; finite pure transitions and optional nondeterminism; explicit CLI opt-in |
 
@@ -110,7 +111,55 @@ same commands. No network dependency is required at runtime. Optional PNG render
 uses Node + `sharp`: `node scripts/render_previews.cjs`. SVG export itself needs no
 third-party packages and can be opened by an SVG viewer.
 
-## Measured V1 evidence
+## Current correction and dependency workflow
+
+The V1 reviewer reproduced a real capture defect: reusing a mutable request after
+a completed write/read could rewrite recorded arguments and flip the verdict. The
+recorder now validates and copies initial/argument/result JSON at event boundaries;
+returned histories and event views are detached snapshots made under its lock. The
+unmodified independent probe now records identical before/after history and digest,
+with both checks legal. [Correction evidence](artifacts/v2/probe-recheck-summary.json)
+is author verification; [the original independent finding](docs/reviews/systems-v1.md)
+remains open pending independent recheck.
+
+For a reduction that retains explicitly declared workload dependencies:
+
+```bash
+python3 -m history_witness minimize examples/set-lost-update.jsonl \
+  --dependencies examples/set-lost-update.dependencies.json \
+  --output artifacts/closed.jsonl --report artifacts/closed.report.json \
+  --output-dependencies artifacts/closed.dependencies.json
+python3 -m history_witness verify-reduction examples/set-lost-update.jsonl \
+  artifacts/closed.jsonl artifacts/closed.report.json \
+  --dependencies examples/set-lost-update.dependencies.json
+```
+
+`requires[B]:[A]` means retaining B requires retaining A. Removing A therefore
+removes B and transitive dependents. Cycles form inseparable retention groups.
+No dependency is inferred from equal values, and no new linearization edge is
+added. `dependency_closed_one_minimal` is a distinct local guarantee from the
+original `one_minimal`; neither claims causal replay or a global minimum.
+[Dependency format and guarantees](docs/dependencies.md) cover validation,
+budgets, projected declarations and verification.
+
+The actual V1 set-race recording shrinks to one orphan snapshot in formal mode;
+when the investigator explicitly requires retaining both adds with that snapshot,
+V3 retains all three operations. [Actual CLI comparison](artifacts/v3/demo/comparison.json)
+contains the result of 15 new command executions. Independent truth-table enumeration
+covers **64 directed dependency graphs, 224 closed subsets and 336 closure comparisons**,
+with independent permutation-oracle classifications of every subhistory.
+[Full raw matrix](artifacts/v3/dependency-matrix.json) retains all cases. The current
+[47-test log](artifacts/v3/all-tests.txt) and
+[isolated wheel verification](artifacts/v3/package-verify.json) cover the correction
+and new workflow in version 1.1.0. The 12 packaged Python files match the source.
+
+```bash
+python3 scripts/run_dependency_demo.py
+python3 scripts/verify_dependency_matrix.py
+python3 scripts/verify_package.py
+```
+
+## Preserved V1 evidence
 
 The retained [test log](artifacts/v1-tests.txt) contains 31 passing test methods,
 including 188 histories compared with an independently coded all-permutations
@@ -146,9 +195,10 @@ hard memory-byte limit.
 
 A formal reduced subhistory can lose the producer of an observed value; it is not
 guaranteed to replay as the same implementation bug. Keep the full original trace.
-The real set example exposes this limitation, documented with a concrete V3 proposal
-in [the correctness guide](docs/correctness.md). Reduction returns `incomplete` when
-its trials run out of budget and never claims global shortestness.
+The real set example exposes this limit in formal mode. The new
+[declared-dependency mode](docs/dependencies.md) preserves the supplied retention
+constraints, without claiming they identify true physical causes. Both modes return
+`incomplete` when final trials run out of budget and never claim global shortestness.
 
 Plugins are trusted Python and must correctly expose all finite alternatives; their
 replay reuses plugin semantics. The tool proves a property only of the captured
@@ -160,6 +210,7 @@ clock correctness, crash durability or every possible implementation execution.
 - [Design and frozen verification matrix](docs/design.md)
 - [Format/API contract](docs/format.md) · [Model extension and recorder API](docs/extensions.md)
 - [Correctness and partition argument](docs/correctness.md)
+- [V2/V3 design and checks](docs/v2-v3-design.md) · [Dependency closure semantics](docs/dependencies.md)
 - [Iterations](docs/iterations.md) · [Owner report](docs/owner-report.md)
 - [Independent review status](docs/reviews/README.md)
 - [MIT license](LICENSE)

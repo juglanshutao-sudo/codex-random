@@ -29,7 +29,7 @@ class PlatformWheel(bdist_wheel):
         return 'py3', 'none', platform
 
 
-setup(name='boundary-vault', version='1.0.0',
+setup(name='boundary-vault', version='1.1.0',
       description='Inspectable unencrypted local content-addressed snapshots',
       long_description=Path('README.md').read_text(encoding='utf-8'),
       long_description_content_type='text/markdown',

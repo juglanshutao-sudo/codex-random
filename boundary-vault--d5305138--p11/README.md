@@ -5,7 +5,9 @@
 SHA-256、压缩、持久化与受控恢复。数据存储**未加密、未认证**，这是本地快照与机制
 检查工具，不能称为安全备份系统。
 
-**当前阶段：V1 已实现，独立审查与 V2/V3 尚待完成。** 运行证据见
+**当前版本：1.1.0；V2 路径修正与 V3 `recover` 已实现，等待独立复验。**
+V1 独立评审发现 `verify` 漏查文件完整路径的 4096 字节限制，原结论和失败证据
+保留在 [systems-v1.md](docs/reviews/systems-v1.md)。修正后的作者回归不能代替独立通过。运行证据见
 [evidence](evidence/)，设计与实际阅读的三项主参照见 [docs/design.md](docs/design.md)
 和 [docs/references.md](docs/references.md)。没有浏览器界面或浏览器验收声明。
 
@@ -25,7 +27,8 @@ python3 -m boundary_vault restore /path/to/new-repository latest --into /path/to
 
 仓库和恢复目标必须是**尚不存在**的目录，父目录必须已存在；源目录、仓库和恢复
 目标不相互嵌套。`snapshot` 输出完整快照 ID。可在后续命令使用至少 8 位唯一前缀，
-或 `latest`。所有成功结果为 JSON；错误 JSON 写入 stderr。
+或 `latest`。成功结果为 JSON；一般错误 JSON 写入 stderr。`verify` 和 `recover`
+的完整性报告写入 stdout，即使其中 `ok` 为 false；脚本应同时检查退出码。
 
 编辑源文件后再次 `snapshot`，用两次返回的 ID 比较：
 
@@ -77,6 +80,40 @@ min ≤ target ≤ max。`gear` 保留同样的最小跳过与最大截断，只
 发布目标。已有文件、目录或符号链接均不会被覆盖；普通失败会移除本次临时目录。
 文件系统必须支持这些本地 POSIX 操作；没有验证网络文件系统或物理断电恢复。
 
+## 中断后的残留检查与清理
+
+进程中断可能留下未被任何已发布快照引用的块、目录树或临时文件。1.1.0 新增
+`recover`，默认只检查并输出 JSON 计划：
+
+```bash
+boundary-vault recover /path/to/repository
+boundary-vault recover /path/to/repository --apply --expect-plan PLAN_TOKEN
+```
+
+第二条命令中的 `PLAN_TOKEN` 替换为首条结果里的 `plan_token`。`--apply` 才会删除；
+`--expect-plan` 可选，用于要求仓库仍与已查看的计划完全一致。如果状态改变，命令
+返回 2，重新检查后再使用新计划。省略 token 时仍会在排他锁下重新检查当前状态。
+
+报告包括已发布快照、可达树和块的 ID、逐文件验证结果、每项候选的路径与摘要，
+以及阻止清理的具体原因。清理前会验证全部已发布快照的完整图、计数、路径、块和
+整文件摘要。候选只能是已验证且无引用的对象/树，或严格命名、大小受限的普通
+`.tmp-<32 位小写十六进制>` 文件。已发布快照不会删除，空的对象分片目录会保留。
+损坏的已发布图、损坏的孤立对象、未知条目、符号链接和特殊文件都会阻止清理；
+这些内容保留供检查，不能凭猜测当作垃圾。
+
+dry-run 持共享锁，apply 持排他锁。执行前重新扫描整个命名空间并比较计划；每次
+删除前复核父目录、文件身份与内容，随后 fsync 所在目录。检测到替换会停止。
+清理中断可能只删除了部分无引用项；再次运行会从剩余状态重新规划。成功清理后
+再执行应删除 0 项。这里只承诺遵守 flock 的正常写入者之间的并发行为；无法防御
+同用户恶意进程在最后一次检查和 POSIX unlink 之间强行修改路径。
+
+`candidate_file_bytes` / `unlinked_file_bytes` 是删除名称对应的文件长度总计。
+`estimated_reclaimable_file_bytes` 按 inode 和硬链接数估算：临时名称若仍与一个
+保留对象共用 inode，删除该名称不算释放整个文件。估算不等于磁盘空闲空间变化，
+不含目录、inode、日志或其他文件系统开销。该版本为清理重复扫描和哈希全部仓库，
+大型仓库的时间成本明显；未采用索引或免校验快速路径。详细契约见
+[docs/recovery-design.md](docs/recovery-design.md)。
+
 ## 文件范围与路径规则
 
 - 仅普通文件与目录。源目录、父路径或树内的符号链接、FIFO、socket、设备等
@@ -97,16 +134,20 @@ min ≤ target ≤ max。`gear` 保留同样的最小跳过与最大截断，只
 
 ```bash
 make test
-python3 scripts/failure_probes.py --out evidence/failure-probes.json
-python3 scripts/demo.py --out evidence/demo
-python3 scripts/plot_results.py --input evidence/demo --out evidence/demo
-python3 scripts/package_check.py --out evidence/package-check.json
+python3 scripts/failure_probes.py --out evidence/replayed/failure-probes.json
+python3 scripts/demo.py --out evidence/replayed/demo
+python3 scripts/plot_results.py --input evidence/replayed/demo --out evidence/replayed/demo
+python3 scripts/recovery_probes.py --out evidence/replayed/recovery-probes.json
+python3 scripts/package_check.py --out evidence/replayed/package-check.json
 ```
 
 测试包含独立多项式 oracle、冻结 known-answer、五种缓冲、空/短/周期/零串、
 真实 CLI 重新打开、磁盘损坏、伪造路径、源改写、锁冲突和六个发布中断点。
 `BOUNDARY_VAULT_FAULT=chunk_temp_fsync|chunk_published|tree_temp_fsync|tree_published|snapshot_temp_fsync|snapshot_published`
 是专门的故障探针：在指定位置真实调用 `_exit(86)`。只在临时实验仓库使用。
+清理另有 `recover_before_delete`、`recover_after_unlink`、`recover_after_fsync`
+三个真实退出点。V3 证据保留在 [evidence/v3](evidence/v3/)，包括所有保留快照的
+重新打开、逐字节恢复、dry-run 未改变数据、清理再执行的幂等性和隔离安装结果。
 这些探针证明指定进程中断点的行为，不声称模拟了硬件缓存和物理断电。
 
 比较使用 [examples/protocol.json](examples/protocol.json) 的原创确定性输入历史：
@@ -123,10 +164,10 @@ CLI、测试和数值报告不需要它。
 ## 仍有差距
 
 这是透明、可重现的基础系统项目。尚无远程后端、加密、增量文件缓存、打包索引、
-保留策略或自动回收；块逐个 fsync 会限制小块写入吞吐量。流式文件内容内存有界，
-目录树/块引用元数据仍随数量增长；单棵目录树序列化上限 32 MiB。中断可能遗留
-无引用对象或隐藏临时文件，当前不会主动删除可疑残留。后续 V3 的选项是以可达性
-校验和排他锁提供可审查的恢复/清理能力。
+保留策略或自动回收；`recover --apply` 是显式残留清理，不做快照保留策略。
+块逐个 fsync 会限制小块写入吞吐量。流式文件内容内存有界，目录树/块引用元数据
+仍随数量增长；单棵目录树序列化上限 32 MiB。`recover` 不重建丢失快照、不修复
+损坏内容，也不清理仓库外的初始化或恢复暂存目录；无法验证的残留需要人工诊断。
 
 来源、许可证、实际版本与迭代记录分别见 [docs/references.md](docs/references.md)、
 [LICENSE](LICENSE)、[docs/iterations.md](docs/iterations.md) 与

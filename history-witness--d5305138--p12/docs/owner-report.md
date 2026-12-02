@@ -1,4 +1,111 @@
-# P12 owner report — V1 implemented, independent review pending
+# P12 owner report — V2 correction and V3 implementation ready for recheck
+
+Owner `/root/p12`; current package version **1.1.0**; category **G**;
+status **implemented_pending_review**. Only this project directory was modified;
+no Git operations, sibling/shared-index edits or subagent dispatch occurred.
+The same independent reviewer must close the finding after the root binds a new
+source target. No independent pass or remote-save claim is made by the author.
+
+## V2: actual independent finding corrected
+
+Read `docs/reviews/systems-v1.md`, `.json` and the original mutation probe. The
+review found Important **P12-SYS-001**: mutable initial/argument/result references
+could rewrite completed recorded events and flip a valid execution to an apparent
+failure. Original independent report/probe/evidence files remain untouched.
+
+Fix in `history_witness/history.py` and `record.py`: strict JSON snapshot copies at
+construction/invocation/response boundaries; private event storage; history and
+event-list views copied under the recorder lock. The measured function still runs
+only after invocation capture. Return values retain normal identity outside the
+recorder. Invalid response JSON cannot falsely assert no effect; it records info
+and raises a capture error.
+
+Six targeted regressions were first run against V1 and all failed, then all passed.
+They cover the reviewer's actual request-reuse sequence, nested initial/result
+payloads, mutation inside the function after invocation, separate history/event-view
+isolation and concurrent capture prefixes, plus invalid result data. Evidence:
+`artifacts/v2/recorder-red.txt` and `recorder-green.txt`.
+
+The **original independent probe was run unchanged** to two new directories. Before
+the fix: legal→illegal and changed digest, reproducing the finding. After: identical
+records/digests and legal→legal, original register still 1, nested captured initial
+and response unchanged. Its post-fix exit 1 is the original final assertion expecting
+the now-absent defect; the complete logs and a separate explicit fixed-invariant
+assertion summary explain this without rewriting the probe:
+`artifacts/v2/original-probe-before-fix/`, `original-probe-after-fix/`, and
+`probe-recheck-summary.json`. This is author reproduction, not independent closure.
+
+## V3: substantive dependency closure reduction
+
+Added `history_witness/dependencies.py`, extended `reduce.py`/CLI, original example
+declaration, independent graph tests and reproducible demo/matrix scripts. Explicit
+`requires` declarations bind to the original history SHA. IDs and relations are
+validated; transitive dependents are removed together, cycles form inseparable
+retention groups, and no time/model edge is added. The original formal mode remains.
+
+Reports use separate `one_minimal` and `dependency_closed_one_minimal` labels. They
+retain exact initial state and event subsequence, distinguish unknown/incomplete,
+record final root-closure trials, and export a declaration bound to the reduced
+history. `verify-reduction` checks hashes/subsequence/constraints and actually reruns
+the failed result and all advertised final candidates, including rejection of a
+syntactically valid report with deliberately false minimality verdicts. Output
+collision checks and no-result markers prevent stale files masquerading as a new
+unknown result. Full contract: `docs/dependencies.md`.
+
+### Concrete prior-gap comparison
+
+Used the unchanged V1 real threaded set recording, SHA-256
+`fdae11f88462985a1f5294899e1a9a08d30825d7ba4244c7c23915426ab9cd09`.
+Formal mode still reduces three operations to the orphan `op2` snapshot. An
+investigator-supplied declaration that `op2` requires both adds (`op0`, `op1`)
+keeps all three. Removing either add removes its dependent snapshot; each remaining
+history is legal. Removing the snapshot is legal too. No unique read-from or physical
+causal replay is claimed. Saved projected constraints allow a repeat run with exactly
+the same reduced digest. Evidence: `artifacts/v3/demo/comparison.json` and the saved
+histories/reports/verifications beside it.
+
+## Current validation and exact outputs
+
+| Actual command | Result / retained evidence |
+| --- | --- |
+| `python3 -B -m unittest discover -s tests -v` | **47 tests pass / 5.073s**, `artifacts/v3/all-tests.txt`; includes original 31 methods and the new capture/dependency suite |
+| `python3 -B scripts/run_dependency_demo.py` | **15 real CLI commands**, all expected exit codes; full stdout/stderr and command list in `artifacts/v3/demo/` |
+| `python3 -B scripts/verify_dependency_matrix.py` | **64 directed graphs**, **224 closed subsets**, **336 root-closure comparisons**, all agree; full `artifacts/v3/dependency-matrix.json` |
+| Independent finite oracle within matrix | Expected closures come from exhaustive allowed-subset truth tables, not graph traversal; every operation subset is checked by the separate permutations oracle; all 64 completed reduction reports reverified |
+| `python3 -m pip wheel . --no-deps --no-build-isolation --wheel-dir artifacts/v3/package` | Built version 1.1.0, `artifacts/v3/package-build.txt`; original 1.0.0 wheel retained |
+| `python3 -B scripts/verify_package.py` | Offline isolated installation; capture regression, check/replay and minimize/verify-reduction all pass outside source cwd; 12 packaged source files match current source bytes; `artifacts/v3/package-verify.json` |
+| SVG rasterization and `view_image` | Formal one-row and closed three-row PNGs actually opened; `artifacts/v3/formal.preview.png`, `closed.preview.png`; author observation only |
+
+Current wheel: `artifacts/v3/package/history_witness-1.1.0-py3-none-any.whl`.
+SHA-256: `a417e18afbe23c89d39182632e982f5fa81b433c97598541ca81e210c0d8ed5e`.
+Source manifest: `artifacts/v3/source-manifest.json` (the V1 source manifest remains).
+
+## Limits, next gate and preservation
+
+The declared dependency relation is user-supplied retention knowledge. The tool
+proves conformance to those constraints, not their truth, a causal replay, a global
+minimum or a unique write source. Completed local minimality requires every final
+single-root closure trial to be legal; unknown never authorizes deletion or closure.
+The verifier can separately confirm an incomplete report's failing closed subhistory
+without upgrading its minimality label. Arbitrary trusted plugins retain existing
+specification and direct-API cooperative timing limits; CLI checker/replay calls
+remain process isolated. No distributed-clock, hardware or hard-RSS proof is added.
+Returned histories are detached caller-owned JSON values, not deeply read-only
+objects. Application code must not concurrently mutate a payload during its capture.
+
+All V1 experimental outputs, wheel, original failure trace and independent reviewer
+files were preserved. The bounded local/global probe that found no example in a
+small overlapping-register family is retained without claiming a general minimum.
+The only modified review-directory file is the author's status README, directing
+readers to the unchanged independent report and pending recheck.
+
+Ready for root's new source freeze and `/root/review_systems` independent recheck.
+The author ledger `docs/v2-v3-fixes.md` records **implemented, awaiting recheck** and
+does not self-close P12-SYS-001. The historical V1 report follows for traceability.
+
+---
+
+# Historical V1 owner report — preserved below
 
 Owner `/root/p12`; batch `20261202-d5305138`; project `20261202-d5305138-P12`.
 Only `history-witness--d5305138--p12/` was modified. No Git operation, sibling edit,
