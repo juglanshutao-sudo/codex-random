@@ -1,0 +1,92 @@
+$ python -B strata.py solve lesson.tsv --save lesson.json
+RANKED · strict winners explained
+Level 1   NoCoda | Fill
+Level 2   Parse
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	level 1 · NoCoda
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[pa]@6	[p]@7	W	W	=	level 1 · NoCoda
+/pa/	[pa]@6	[pa.ə]@8	=	=	W	level 1 · Fill
+[exit 0]
+
+$ python -B strata.py oracle lesson.tsv
+RANKED · NoCoda > Fill > Parse
+[exit 0]
+
+$ python -B strata.py revise lesson.tsv --input /pa/ --set '[p]' Parse 0 --set '[pa]' Parse 1 --winner '[p]' --out disputed.tsv
+Saved disputed.tsv
+[exit 0]
+
+$ python -B strata.py solve disputed.tsv --save disputed.json
+CONFLICT · strict ranking impossible
+Partial level 1   Fill
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	unexplained
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[p]@7	[pa]@6	L	W	=	unexplained
+/pa/	[p]@7	[pa.ə]@8	L	=	W	level 1 · Fill
+
+Deletion-minimal core · orders below cover the remaining core pairs only
+  lines 2 vs 3   omit this pair → Parse > Fill > NoCoda
+  lines 7 vs 6   omit this pair → NoCoda > Fill > Parse
+[exit 1]
+
+$ python -B strata.py oracle disputed.tsv
+CONFLICT · no total order
+[exit 1]
+
+$ python -B strata.py replay disputed.json
+Replay verified · source and analysis agree
+CONFLICT · strict ranking impossible
+Partial level 1   Fill
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	unexplained
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[p]@7	[pa]@6	L	W	=	unexplained
+/pa/	[p]@7	[pa.ə]@8	L	=	W	level 1 · Fill
+
+Deletion-minimal core · orders below cover the remaining core pairs only
+  lines 2 vs 3   omit this pair → Parse > Fill > NoCoda
+  lines 7 vs 6   omit this pair → NoCoda > Fill > Parse
+[exit 1]
+
+$ python -B strata.py revise disputed.tsv --input /pa/ --winner '[pa]' --out restored.tsv
+Saved restored.tsv
+[exit 0]
+
+$ python -B strata.py solve restored.tsv --save restored.json
+RANKED · strict winners explained
+Level 1   NoCoda | Fill
+Level 2   Parse
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	level 1 · NoCoda
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[pa]@6	[p]@7	W	L	=	level 1 · NoCoda
+/pa/	[pa]@6	[pa.ə]@8	=	L	W	level 1 · Fill
+[exit 0]
+
+$ python -B strata.py replay restored.json
+Replay verified · source and analysis agree
+RANKED · strict winners explained
+Level 1   NoCoda | Fill
+Level 2   Parse
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	level 1 · NoCoda
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[pa]@6	[p]@7	W	L	=	level 1 · NoCoda
+/pa/	[pa]@6	[pa.ə]@8	=	L	W	level 1 · Fill
+[exit 0]
+
+$ python -B strata.py oracle restored.tsv
+RANKED · NoCoda > Fill > Parse
+[exit 0]
