@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P01",
+  "slot": "P01",
+  "title": "弦模色散尺",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "0b78ee14-845f-426e-994f-d09d2050ea3f",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1756,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "给弹性波有限元学习者一个可量化的网格设计依据：同样数量的一维线性单元，质量矩阵怎样改变固有频率？",
+  "main_user_action": "固定弦长与波速，选网格和模态，扫一致质量占比，对照连续解；再给节点位置加入交替扰动。",
+  "core_mechanism": "直接装配固定两端的 P1 刚度 K、一致质量 M、逐单元行和质量 D，解 Kx=ω²[(1−a)D+aM]x。基线 a=0 与 1；待验 a=1/2 在均匀网格固定低阶模态抵消二阶相对频率误差。用非均匀网格及逼近网格极限的模态找失效边界。",
+  "inputs_outputs": "弦长 m、波速 m/s、单元数、节点、模态序号、混合权重 → Hz、带符号相对误差、跨网格观测阶、残差及原始 CSV。",
+  "distinct_from_related_projects": [
+    "目录 spoke-fork--a83f6b--p04 与 registry/20261202-a83f6b/P04.json 从多阶频率反演简支梁的材料参数；此处材料已知，改变离散质量并测量本征频率偏差。",
+    "目录 projects/heat-compass--a77c75db--p02 研究二维扩散差分的角向时空截断误差；本项目使用广义质量本征方程并扰动网格。"
+  ],
+  "project_path": "string-dispersion--c42c47--p01",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.107850+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 半混合的低频优势在规则交替单元长度 h(1±ε) 上能保持到什么网格扰动、模态和误差量级？"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P02",
+  "slot": "P02",
+  "title": "相干阈线",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "b0b7a1f3-45f0-46f0-92e4-14a678832476",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1757,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "为双通道信号分析者量化把重叠频谱段计作独立重复时，单频 5% 显著性阈值偏移多少。",
+  "main_user_action": "指定记录长、段长、窗、步长与内点频格；切换白噪声、独立有色噪声及共享分量，重跑模拟并读取误报与检出率。",
+  "core_mechanism": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
+  "inputs_outputs": "两列样本或有种子的噪声协议、窗、预选频格 → 单频 MSC、两条阈值、逐试验超限记录、误报及区间、共享分量下检出曲线。",
+  "distinct_from_related_projects": [
+    "目录 windowbench--003c--p02、registry/20261201-003cd6c1/P02.json 研究单通道双音分辨与幅值读数；本项目有两路随机过程、交叉谱和可检验的单频误报概率。",
+    "目录 phase-ballot--c792--p02 拟合单音真实频率；此处主指标是零相干下离散试验的超限数。"
+  ],
+  "project_path": "overlap-coherence--c42c47--p02",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.108274+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 在极小 K 和强自相关过程上，同一个有效段数公式何时越过预先约定的校准容差？"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P15",
+  "slot": "P15",
+  "title": "准备之后 · Prepared Room",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "de0dffa1-231d-4337-9b1d-30a42fe9622b",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1770,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "数据库系统学习者需要判断协调者宕机时每个参与者已经承诺了什么、何时只能等待，以及恢复消息能安全推动哪一步。",
+  "main_user_action": "向一个含两到三个参与者的事务提交投票，在任意持久记录与消息收发之间插入崩溃、延迟、重启或重发，逐步读取节点能从本地日志得知的结论。",
+  "core_mechanism": "确定性两阶段提交状态机：参与方持久化 PREPARED 再投 YES，协调者收齐 YES 后先写最终决定再广播。崩溃清空易失状态；重启回放本地追加日志，已准备节点查询决定；消息含事务身份以支持幂等重传。",
+  "inputs_outputs": "参与者、投票、事件调度脚本 → 各节点持久日志、待投递消息、可见状态、暂不能决定的节点与重放轨迹。",
+  "distinct_from_related_projects": [
+    "20261201-f33702-P15 journal-kiln--f33702--p15 检查单节点事务帧截断恢复；本题分别建模协调者和多个参与者的局部知识、消息与准备阻塞。",
+    "20261201-a9e47c31-P12 quorum-map--a9e47c31--p12 静态枚举法定集合交割；此处采用一致票决提交，输出的是故障执行序列中的持久决策。"
+  ],
+  "project_path": "prepared-room--c42c47--p15",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.110524+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 哪两个终局在某个准备节点的本地历史上完全相同，却只有恢复协调者或接收可靠决定后才能区分？"
+}

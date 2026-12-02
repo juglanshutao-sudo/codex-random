@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P13",
+  "slot": "P13",
+  "title": "墙角那一格 · Corner Sight",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "40fa53de-e1a3-46b0-bcfd-81c121089695",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1768,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "关卡设计者要知道栅格游戏里的两个地板格能否相望，以及改动一块墙后哪个既有视线断言会失效。",
+  "main_user_action": "画墙，标出观察点和目标点，选擦角通行或擦角受阻两种边界约定，运行场景断言并点查首个遮挡格。",
+  "core_mechanism": "地板中心连线穿过格边时用整数交叉乘法比较两个方向上的下一交点；相等时产生同参数的擦角事件。开方格墙只阻断穿过格内的线，闭方格墙还阻断仅碰顶点的线，端点必须是地板。",
+  "inputs_outputs": "ASCII 方格地图、视线点对和预期布尔值 → 每对结果、按精确有理参数排序的穿格/擦角事件、同刻遮挡格集合、视野 SVG 和可供关卡测试的退出码。",
+  "distinct_from_related_projects": [
+    "20261201-33f78d6c-P14 shadow-quorum--33f78d6c--p14 以直线上已占格阻隔棋子投票并结算连通区；本题实现任意斜率中心线的方格边界语义、设计断言和双向复验。",
+    "20261202-8fd9f3ac07-P16 stereofold--8fd9--p16 逐扫描线估计立体图视差约束；这里的输入是作者绘制的单层关卡与两个查询格。"
+  ],
+  "project_path": "corner-sight--c42c47--p13",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.110262+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 在含窄门、斜角、单格窗口的地图中，两种合法边界约定分别改变哪些关卡断言？"
+}

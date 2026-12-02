@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P03",
+  "slot": "P03",
+  "title": "摘句留印",
+  "category": "G",
+  "owner": "/root/p03",
+  "claim_event_id": "6db18ce7-951c-485a-9564-358369a40c83",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1758,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "为文本索引开发者测量，抽取少量局部指纹后最短多长的完全相同文本仍可保证留下定位锚点。",
+  "main_user_action": "粘贴两段文本，注入长度可控的相同片段，选 k 和 w；查看逐窗最小值、两个锚点位置、漏检与存储密度。",
+  "core_mechanism": "将统一分词后的 token 串切成 k-gram，固定哈希次序和最右平局，每 w 个连续哈希选最小；比较等期望密度模阈值抽样与固定位相采样。待验对相同子段长度 t=k+w−1，在两个文档任意偏移均有共享相对位置锚点；随机散列流的近似密度 2/(w+1) 遇重复文本可失效。",
+  "inputs_outputs": "UTF-8 文本、明确 token 化、k/w、注入位置、哈希位数 → 选中位置、验证过的相同 token 片段、短于 t 的漏检实证和每千 token 锚点数。",
+  "distinct_from_related_projects": [
+    "目录 projects/theta-ledger--88bb--p01 与 registry/20261201-88bbedb1/P01.json 做无序集合的 bottom-k/MinHash Jaccard 估计，不保留连续文本片段的位置或检测阈值。",
+    "目录 period-clerk--ece7--p11 的文本指纹标记原文版本并预测句界，本项目检验连续相同片段的采样保证。"
+  ],
+  "project_path": "window-fingerprints--c42c47--p03",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.108504+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 在重复度提高时，实际索引密度和伪候选核验次数何时完全抵消稀疏抽样优势？"
+}

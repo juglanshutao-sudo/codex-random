@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P07",
+  "slot": "P07",
+  "title": "路标说明卡排版台",
+  "category": "D",
+  "owner": "/root/p07",
+  "claim_event_id": "4695553e-0a5b-4670-a454-8ade2edfde17",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1762,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "定向越野赛事设线员从各路线共享的检查点生成选手可携带的符号卡与新手文字卡，审查改线后的多卡一致性。",
+  "main_user_action": "导入 Purple Pen 路线或建立路线，编辑共用检查点的地物、相对位置和旗标位置；预览各组卡、撤销修改、保存工程并按实尺打印。",
+  "core_mechanism": "按实体区分检查点和路线访问，符号数据按 IOF 列及版本筛选；重访独立编号，跨路线共享说明；根据格宽、装订方向和纸张分页，重新排版两种语言/符号视图。",
+  "inputs_outputs": "支持范围内的线性 .ppen、俱乐部词表与预设 → 可保存的路线工程、同序文字/符号卡 PDF、跨组修改差异。",
+  "distinct_from_related_projects": [
+    "control-splits--c792--p07（20261201-c79237b0b4-P07）从赛后打卡序列计算分段，forkleg--6f39c2--p06 分析叉线成绩；本题由设线员在赛前编辑说明和纸卡。"
+  ],
+  "project_path": "flag-description-desk--c42c47--p07",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.109366+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 真实 .ppen 的接力分岔、换图和不同标准字段复杂。V0 先验证 2018 线性路线，明确显示遇到的不支持元素；符号版本必须随工程保存。"
+}

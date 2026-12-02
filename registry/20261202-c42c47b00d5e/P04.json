@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P04",
+  "slot": "P04",
+  "title": "近重根的方向",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "1831283b-551d-494e-9b52-0fcfbe01719b",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1759,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "让数值计算使用者判断，一个小残差是否足以证明某个单独特征方向能复现。",
+  "main_user_action": "设置三维实对称矩阵前两特征值的内间距、外部隔离和不同方向的扰动，查看单向量角和整簇子空间角。",
+  "core_mechanism": "从显式对角谱构造 A，施加跨簇与簇内已知旋转/加性耦合。基线用特征值顺序逐向量比对，经正负号折叠；实验用投影矩阵差的谱范数及最大主角。待验当内间隙远小于扰动而外间隙大时，单方向可大幅变化而整簇保持稳定。",
+  "inputs_outputs": "三个无量纲本征值、对称扰动或旋转、容差 → 内外谱隙、残差、单向量锐角、最大主角、投影误差与控制例。",
+  "distinct_from_related_projects": [
+    "目录 sqrt-observer--d5305138--p02、registry/20261202-d5305138/P02.json 比较 Kalman 协方差的 QR 与 Joseph 更新误差；本研究只关心静态实对称矩阵的谱聚簇可识别性。",
+    "目录 flux-depth--d389ba24--p02 用截断奇异值正则化热流反演，不分析单向量与不变子空间对扰动的分离。",
+    "新增登记 demag-window--2c70a828--p05（registry/20261202-2c70a828/P05.json）用天然剩磁消退向量拟合主方向并评估拟合区间；本课题用可控矩阵扰动区分单向量及整簇可识别性。"
+  ],
+  "project_path": "cluster-subspace--c42c47--p04",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.108751+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 外部隔离逐渐收缩时，哪个扰动方向最先使整簇主角突破给定阈值？"
+}

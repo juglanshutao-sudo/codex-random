@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P14",
+  "slot": "P14",
+  "title": "折在哪里 · Doc Layout",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "fd8b3272-bb14-482c-a4a1-569b039d18b9",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1769,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "语言工具作者在设计嵌套调用和列表的打印规则时，需要知道为什么某个 group 在给定列宽恰好折行，以及宽一点时哪些组会改变选择。",
+  "main_user_action": "编写带标签的文档组合子，把同一份文档按多个宽度渲染，对某个 group 查看布局选择时的当前列、剩余空间和首个溢出标记。",
+  "core_mechanism": "实现 text、concat、line、hardline、nest 和 group 组成的文档代数；group 优先试平铺，fits 扫描当前候选及后续待输出片段直到换行或溢出，不能忽略同一行的组外后缀。平铺模式传播至子组；断行模式让子组重新选择。",
+  "inputs_outputs": "带源标签的文档 DSL 或 JSON 树、列宽列表 → 逐宽度文本、嵌套缩进、每组的模式与首个不适配位置、宽度切换表。",
+  "distinct_from_related_projects": [
+    "20261201-d389ba24-P04 breakwater-type--d389ba24--p04 对编辑后段落词宽求全局代价和断点稳定折中；本项是程序生成器的嵌套分组与强制/软换行语义。",
+    "20261201-891262b57f-P16 line-foundry--891262b57f--p16 分配段落行断；此处用户编写保留原始分组结构的组合子，并逐个查看平铺决策是否偷漏外部后缀。"
+  ],
+  "project_path": "doc-layout--c42c47--p14",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.110396+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 对一段嵌套 formatter 文档，宽度加一的临界点在哪里，哪个同一行后缀促成了那个决策？"
+}

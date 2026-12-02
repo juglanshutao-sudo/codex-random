@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P06",
+  "slot": "P06",
+  "title": "遮挡帧修复台",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "b8b41b7e-21fe-4013-8024-f70af7d734c5",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1761,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "动作捕捉后期人员在光学标记失踪的片段中，判定同体标记能否支持修复，并把估计值及不可信片段交给下游。",
+  "main_user_action": "打开 C3D，圈选目标与三个以上供体标记，选择校准帧；回看遮挡区间、留出误差与拒绝理由，再导出补丁。",
+  "core_mechanism": "用实测残差标志识别缺失；将供体基准构型刚性配准到逐帧观测，禁止镜像，拟合目标相对坐标并预测缺帧；用邻段遮挡留出、供体几何退化与漂移共同决定能否建议填点。",
+  "inputs_outputs": "C3D 轨迹、标记组、校准窗与容差 → 审阅图、逐帧带置信依据的 CSV 补丁、仅选定修复的 TRC 与拒绝清单。",
+  "distinct_from_related_projects": [
+    "pinjoint-score--d5305138--p14（20261202-d5305138-P14）编排二维纸偶约束 IK 和任务空间关键帧。本题从已有光学三维观测恢复遮挡，并在可观测的真值上测误差。"
+  ],
+  "project_path": "marker-occlusion--c42c47--p06",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.109198+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 真实骨盆表面标记随软组织移动，采用刚体条件后可通过的片段比例未知。V0 在完整片段人为删点，按预先选定毫米阈值统计接受比例与误差分位。"
+}

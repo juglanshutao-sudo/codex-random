@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P08",
+  "slot": "P08",
+  "title": "条板正反面工单",
+  "category": "D",
+  "owner": "/root/p08",
+  "claim_event_id": "40374045-72e9-4085-add1-07ab8fd14282",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1763,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "做一两块小型音频原型的制作者，把原理图网络落到连续铜条上，打印正面放件和背面切铜两张实尺工单。",
+  "main_user_action": "放置元件、移动引脚、添加跨线与切口，翻看板底并点选冲突路径；撤销、存读工程并输出带共用定位孔的施工页。",
+  "core_mechanism": "把完整铜条按切孔分成连续导体，用跳线端点合并连通分量，对照设计引脚网络，给出短接路径或断开的岛；用单一孔坐标定义将底面镜像到基准孔。",
+  "inputs_outputs": "孔距和板面、封装/引脚网络及操作 → 可编辑工程、冲突见证、带校准尺的实尺 PDF 正/反模板与切口清单。",
+  "distinct_from_related_projects": [
+    "current-weave--8fd9--p03（20261202-8fd9f3ac07-P03）求理想电阻网络节点分流；ladder-fit--af1d--p08 从库存选分压电阻。本题以物理条板上的切孔/跳线导通及镜像工单校验为成品。"
+  ],
+  "project_path": "stripboard-flipbook--c42c47--p08",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.109516+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 能否让作者仅凭报告定位跨多根跳线的短接？V0 将两处错切与一根错跳线注入同一板，验证每条故障见证都有可复算坐标。"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P16",
+  "slot": "P16",
+  "title": "左右棋值册 · Partizan Desk",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "aed8c7a9-e056-418b-843b-e3b57abd55df",
+  "transaction_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "attempt_id": "ba55ee91-55e3-4254-9e4d-bf10acc3d590",
+  "claim_sequence": 1771,
+  "based_on_coordination_commit": "619778f247d646fb08c3af7fdc4bb10fd325f177",
+  "purpose": "组合棋规则作者希望把多个独立子局组合起来，判断两个仅在单局中胜负相同的有偏局面能否互换。",
+  "main_user_action": "用左右双方不同的合法选项描述有限无环局面，求和、取负、比较两个棋值，再展开每次删去受支配选项或绕过可逆选项的理由。",
+  "core_mechanism": "短有偏常规制游戏的递归偏序；析取和的每一步只动一个分量，取负交换双方。规范化在子局规范化后按偏序删支配选项、旁路可逆选项至不动点；以共同子局作 DAG 记忆化。",
+  "inputs_outputs": "命名局面和 {L|R} 表达式、求和/比较查询 → 确定次序或不可比、规范形、双方先手胜负和逐项化简证据。",
+  "distinct_from_related_projects": [
+    "20261201-423832b170-P10 kayles-stage--423832--p10 通过无偏灯列的 Grundy 异或寻找最优回应；本题允许双方选项不同，给出多局相加时仍成立的偏序和规范形。",
+    "20261202-8fd9f3ac07-P10 faultline-duel--8fd9--p10 提供单一切堆游戏的胜负走法；这里接受作者自拟的有偏局面族，并可比较独立组件。"
+  ],
+  "project_path": "partizan-desk--c42c47--p16",
+  "work_branch": "batch/20261202-c42c47b00d5e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:47.110666+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: 在生成的小局面集合中，是否能找到先后手结果相同、但加上某个小子局后胜负类发生分歧的一对棋值？"
+}
