@@ -6703,6 +6703,21 @@
     "path": "shadowplay-studio"
   },
   {
+    "title": "形档验收台 · ShapeLedger",
+    "summary": "Sequential SHP geometry scan compared with SHX record addresses and physical DBF slots.",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "shapeledger--13021313--p08/project.json",
+    "source_sha256": "61200a96eb3243913bf5fd437ce1800ec0af3454f7c27c8ed96c5ba6187305e7",
+    "project_id": "20261201-13021313-P08",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "data/ne_110m_geographic_lines.shp",
+    "run": "shapeledger.py",
+    "batch_id": "20261201-13021313",
+    "path": "shapeledger--13021313--p08"
+  },
+  {
     "title": "Shard Census",
     "summary": "Compare eager vs lazy paged ordered bottom-k merge including payload and round trips under overlapping shards",
     "category": "G",
@@ -8326,6 +8341,21 @@
     "run": "python umbra.py --latitude 39.9 --out my-dial",
     "batch_id": "20261201-c1d9afb7",
     "path": "umbra-dial--c1d9afb7--p15"
+  },
+  {
+    "title": "伞骨下的四时",
+    "summary": "原创多平面景片、绘制雨遮区、分镜剪辑与同步合成配乐，共用可独立重渲染的镜头谱。",
+    "category": "A",
+    "status": "已完成并通过独立复验",
+    "source": "umbra-film--13021313--p10/project.json",
+    "source_sha256": "d4993beb158f57b1b41ae2f91380ab709b93ae098c475decf3b77da3856ff40c",
+    "project_id": "20261201-13021313-P10",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "film/under-one-red-roof.mp4",
+    "run": "render.py",
+    "batch_id": "20261201-13021313",
+    "path": "umbra-film--13021313--p10"
   },
   {
     "title": "遗漏的分支",
