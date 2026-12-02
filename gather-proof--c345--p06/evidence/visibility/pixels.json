@@ -1,0 +1,107 @@
+[
+  {
+    "case": "screen",
+    "subtype": "FreeText",
+    "flags": 0,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "screen",
+    "subtype": "Widget",
+    "flags": 0,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "print",
+    "subtype": "FreeText",
+    "flags": 4,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "print",
+    "subtype": "Widget",
+    "flags": 4,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "hidden + print",
+    "subtype": "FreeText",
+    "flags": 6,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "hidden + print",
+    "subtype": "Widget",
+    "flags": 6,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "no view + print",
+    "subtype": "FreeText",
+    "flags": 36,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "no view + print",
+    "subtype": "Widget",
+    "flags": 36,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "invisible + print",
+    "subtype": "FreeText",
+    "flags": 5,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "invisible + print",
+    "subtype": "Widget",
+    "flags": 5,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "invisible + no view",
+    "subtype": "FreeText",
+    "flags": 33,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "invisible + no view",
+    "subtype": "Widget",
+    "flags": 33,
+    "should_print": false,
+    "dark_pixels": 0
+  },
+  {
+    "case": "no view + invisible + print",
+    "subtype": "FreeText",
+    "flags": 37,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "no view + invisible + print",
+    "subtype": "Widget",
+    "flags": 37,
+    "should_print": true,
+    "dark_pixels": 76
+  },
+  {
+    "case": "custom invisible + print",
+    "subtype": "CustomMark",
+    "flags": 5,
+    "should_print": false,
+    "dark_pixels": 0
+  }
+]

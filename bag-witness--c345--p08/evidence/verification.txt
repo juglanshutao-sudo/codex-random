@@ -1,0 +1,26 @@
+folio accepted=True findings=0
+incoming accepted=False findings=5
+RFC 4.1 structure, image + OCR, MD5 accepted=True 
+legacy SHA-1 accepted=True 
+physically missing accepted=False file-missing
+payload added accepted=False unlisted-payload
+manifest duplicate accepted=False duplicate-path
+directory reference accepted=False target-not-file,unlisted-payload
+tag coverage accepted=False unlisted-manifest
+tag lists tagmanifest accepted=False manifest-scope,unlisted-manifest
+tag lists payload accepted=False manifest-scope,unlisted-manifest
+payload wrong scope accepted=False manifest-scope,unlisted-payload
+dot segment accepted=False path-unsafe,unlisted-payload
+absolute path accepted=False path-unsafe,unlisted-payload
+escaped slash accepted=False path-escape,unlisted-payload
+bad digest syntax accepted=False manifest-syntax,unlisted-payload
+unknown algorithm accepted=False unsupported-algorithm
+unmaterialized profile accepted=False fetch-outside-profile
+declaration missing accepted=False required-file,unsupported-declaration
+bad metadata accepted=False metadata-syntax
+oxum discrepancy accepted=False oxum-mismatch
+symlinked directory accepted=False nonregular-entry
+named pipe accepted=False nonregular-entry
+tag size budget accepted=False tag-size-limit,unlisted-payload
+three-block payload, encoded CR LF percent, CR-only manifest accepted=True 
+empty materialized bag accepted=True 

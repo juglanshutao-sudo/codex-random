@@ -66,6 +66,10 @@
     "demo": "evidence/join-test.json",
     "run": "python verify.py --real",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "专辑后期",
+      "Album Balance"
+    ],
     "path": "album-balance--7c41--p06"
   },
   {
@@ -81,6 +85,11 @@
     "demo": "evidence/v1/recovery.png",
     "run": "python plan.py examples/history.csv --slots examples/night1.csv --frequencies .22 .78",
     "batch_id": "20261201-e9485e",
+    "keywords": [
+      "aliasing",
+      "active sampling",
+      "experimental design"
+    ],
     "path": "alias-observatory--e9485e--p01"
   },
   {
@@ -149,6 +158,12 @@
     "demo": "evidence/summary.csv",
     "run": "python experiment.py --out reproduced",
     "batch_id": "20261201-d87c50",
+    "keywords": [
+      "partial arc",
+      "coordinate metrology",
+      "circle fitting",
+      "uncertainty"
+    ],
     "path": "arc-calipers--d87c50--p03"
   },
   {
@@ -211,6 +226,26 @@
     "path": "bag-delta--52f415bb--p05"
   },
   {
+    "title": "馆藏封包验收",
+    "summary": "流式验证载荷和标签摘要、列出缺失多余与路径不一致",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "bag-witness--c345--p08/project.json",
+    "source_sha256": "ca3ed5e9d0e3dfe5c22be3d6d1f38374d1874743f6bf5b8f9c55b2bc68625624",
+    "project_id": "20261201-c345d13252-P08",
+    "version": "660d435c864e7f920c32206266752c0169d475ce",
+    "review": "review/README.md",
+    "demo": "evidence/loc-checks.json",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "BagIt",
+      "Oxum",
+      "数字保存"
+    ],
+    "path": "bag-witness--c345--p08"
+  },
+  {
     "title": "抽检风险带 · ballot-belt",
     "summary": "精确有理数超几何与二项式校准并列；枚举缺陷整数与临界值，反演单侧置信界",
     "category": "F",
@@ -251,6 +286,12 @@
     "demo": "evidence/scoring-trails.csv",
     "run": "python basepath.py examples/DET198404100.EVA",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "Retrosheet",
+      "baseball",
+      "play-by-play",
+      "provenance"
+    ],
     "path": "basepath-record--18dc73--p06"
   },
   {
@@ -437,6 +478,11 @@
     "demo": "evidence/fixed.json",
     "run": "python3 -B cofactor.py examples/equality.json > equality-report.json",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "ROBDD",
+      "Shannon分解",
+      "变量顺序"
+    ],
     "path": "boolean-cofactor--7e91ac--p11"
   },
   {
@@ -481,6 +527,12 @@
     "demo": "index.html",
     "run": "index.html",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "dice",
+      "deduction",
+      "bluff",
+      "replay"
+    ],
     "path": "brassbluff--13021313--p09"
   },
   {
@@ -496,6 +548,12 @@
     "demo": "evidence/star-destroyer.csv",
     "run": "python -B brickbill.py examples/10030-1.mpd --catalog examples/10030-parts.txt --trace 4274.dat --trace-limit 3",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "LDraw",
+      "MPD",
+      "BOM",
+      "inventory"
+    ],
     "path": "brickbill--fe49a5ab--p08"
   },
   {
@@ -526,6 +584,11 @@
     "demo": "offline.zip",
     "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "创作",
+      "D",
+      "bridgecut-studio"
+    ],
     "path": "bridgecut-studio--33f78d6c--p10"
   },
   {
@@ -688,6 +751,10 @@
     "demo": "evidence/v3-policy.txt",
     "run": "python3 calendar_fold.py compare examples/autumn.json --fold late",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "calendar",
+      "fold"
+    ],
     "path": "calendar-fold--a93e6c--p06"
   },
   {
@@ -702,6 +769,13 @@
     "review": "../_lab/batches/20261201-b7f31/report.md",
     "demo": "evidence/demo.txt",
     "batch_id": "20261201-b7f31",
+    "keywords": [
+      "podcast",
+      "RSS",
+      "GUID",
+      "enclosure",
+      "feed migration"
+    ],
     "path": "calendar-patch--b7f31--p07"
   },
   {
@@ -717,6 +791,10 @@
     "demo": "results/overview.svg",
     "run": "python run.py --no-plot",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "F",
+      "比较单调和无约束拟合"
+    ],
     "path": "calibration-terraces--1cb6--p01"
   },
   {
@@ -732,6 +810,12 @@
     "demo": "evidence/decomposition.png",
     "run": "python -B calibridge.py run --out results",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "probability calibration",
+      "PAV",
+      "distribution shift",
+      "Brier score"
+    ],
     "path": "calibridge--fe49a5ab--p02"
   },
   {
@@ -850,6 +934,12 @@
     "demo": "evidence/crossings.png",
     "run": "python cable.py --help",
     "batch_id": "20261201-228c491e5f",
+    "keywords": [
+      "catenary",
+      "horizontal tension",
+      "structural mechanics",
+      "uncertainty"
+    ],
     "path": "catenary-bias--228c491e5f--p02"
   },
   {
@@ -865,6 +955,12 @@
     "demo": "evidence/courtyard.json",
     "run": "python3 catalog.py examples/courtyard.pgm --threshold 15",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "cubical complex",
+      "persistence",
+      "grayscale image",
+      "topology"
+    ],
     "path": "cavity-catalog--7e32a9--p15"
   },
   {
@@ -892,6 +988,10 @@
     "demo": "evidence/v3/phase-and-thresholds.png",
     "run": "python3 case.py --thickness 0.18 --period 24 --amplitude 5",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "cellar",
+      "heat"
+    ],
     "path": "cellar-heat--a93e6c--p02"
   },
   {
@@ -907,6 +1007,10 @@
     "demo": "README.md",
     "run": "python3 cf_lens.py audit data/example_2.nc Temperature --point 1 --point 3 --out temperature-report",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "cf",
+      "lens"
+    ],
     "path": "cf-lens--a93e6c--p08"
   },
   {
@@ -975,7 +1079,34 @@
     "demo": "evidence/desktop.png",
     "run": "python3 -m http.server 8090 --bind 127.0.0.1",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "声部连接",
+      "和弦",
+      "有限预算",
+      "共同音",
+      "回合解谜"
+    ],
     "path": "chord-ferry--c1d9afb7--p09"
+  },
+  {
+    "title": "和弦注记员",
+    "summary": "学习音级分布和转移，用序列解码与路径证据定位分歧",
+    "category": "E",
+    "status": "研发与独立复验通过",
+    "source": "chord-notary--c345--p14/project.json",
+    "source_sha256": "e015f06680c519da2463ffe9ebf881ba79f26ad25c4685844c9aa2d15a61e456",
+    "project_id": "20261201-c345d13252-P14",
+    "version": "741ccece7d9bfb327c0e362e237b3c135cd1d47e",
+    "review": "review/README.md",
+    "demo": "evidence/sevenths-audit.tsv",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "Viterbi",
+      "和弦分析",
+      "人工改签"
+    ],
+    "path": "chord-notary--c345--p14"
   },
   {
     "title": "引文核对簿",
@@ -1008,6 +1139,26 @@
     "path": "clause-court--a83f6b--p13"
   },
   {
+    "title": "推导窑",
+    "summary": "正 Datalog 的有限集合不动点和有限推导见证",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "clause-kiln--c345--p12/project.json",
+    "source_sha256": "4921231d2e84e71ad28b15d6d31df3f5d0c392bd70dbe63f281ccc5a7d2ba021",
+    "project_id": "20261201-c345d13252-P12",
+    "version": "eebaa22f72cbcc655e03923363378be8eea86624",
+    "review": "review/README.md",
+    "demo": "evidence/missing.txt",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "Datalog",
+      "递归查询",
+      "缺失诊断"
+    ],
+    "path": "clause-kiln--c345--p12"
+  },
+  {
     "title": "ClickMap · 排练拍带",
     "summary": "以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。",
     "category": "D",
@@ -1035,6 +1186,13 @@
     "demo": "evidence/presumed-zero-study.json",
     "run": "python3 flagbook.py examples/state-college.dly --out report",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "GHCN-Daily",
+      "climate",
+      "quality flags",
+      "provenance",
+      "precipitation"
+    ],
     "path": "climate-flagbook--18dc73--p08"
   },
   {
@@ -1065,6 +1223,11 @@
     "demo": "clock-error.png",
     "run": "python clock_orchard.py fit example.csv --method ts --query-s 35",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "研究",
+      "F",
+      "clock-orchard"
+    ],
     "path": "clock-orchard--33f78d6c--p03"
   },
   {
@@ -1080,6 +1243,10 @@
     "demo": "evidence/v3-residual.txt",
     "run": "python scoresheet.py examples/yyznGmXs.pgn",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "C",
+      "还原有逐手时钟批注的耗时"
+    ],
     "path": "clock-scoresheet--1cb6--p07"
   },
   {
@@ -1095,6 +1262,10 @@
     "demo": "evidence/karaoke/track.vtt",
     "run": "python clock_splice.py examples/tide-clock/index.m3u8 result",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "C",
+      "合并流媒体字幕片段"
+    ],
     "path": "clock-splice--1cb6--p08"
   },
   {
@@ -1140,6 +1311,10 @@
     "demo": "evidence/collision-errors.png",
     "run": "python study.py --width 32 --out replay",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "G",
+      "比较两种频次草图更新策略"
+    ],
     "path": "collision-counter--1cb6--p03"
   },
   {
@@ -1185,6 +1360,13 @@
     "demo": "results/endpoints.csv",
     "run": "python -B check.py",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "组提交",
+      "队列",
+      "WAL",
+      "尾延迟",
+      "离散事件"
+    ],
     "path": "commit-window--18dc73--p03"
   },
   {
@@ -1245,6 +1427,10 @@
     "demo": "examples/ebb-tide/contact-sheet.png",
     "run": "python contact_garden.py --seed ebb-tide --count 3 --out my-edition",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "A",
+      "生成同一组虚构标本的蓝晒印相"
+    ],
     "path": "contact-garden--1cb6--p11"
   },
   {
@@ -1290,6 +1476,13 @@
     "demo": "evidence/example.csv",
     "run": "python ledger.py data/anchors.csv --training data/training.csv --max-per-hour 90",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "累计读数",
+      "守恒",
+      "缺测",
+      "时序分解",
+      "可辨识性"
+    ],
     "path": "countergap-ledger--18dc73--p01"
   },
   {
@@ -1343,6 +1536,10 @@
     "demo": "evidence/blocked-activities.txt",
     "run": "python course_crate.py samples/museum.zip",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "课程发布",
+      "Course Crate"
+    ],
     "path": "course-crate--7c41--p07"
   },
   {
@@ -1470,6 +1667,13 @@
     "demo": "examples/last-ferry.json",
     "run": "cuefade.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "lighting",
+      "DMX",
+      "cue stack",
+      "move fade",
+      "theatre"
+    ],
     "path": "cuefade--13021313--p07"
   },
   {
@@ -1515,6 +1719,12 @@
     "demo": "fixtures/plate-42.svg",
     "run": "python3 -m http.server 4410 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "流线",
+      "向量场",
+      "双笔",
+      "SVG"
+    ],
     "path": "current-etch--4326--p10"
   },
   {
@@ -1560,6 +1770,26 @@
     "run": "python3 -m http.server 3610；访问该目录 index.html",
     "batch_id": "20261201-6e0609a3",
     "path": "cushion-run--6e0609a3--p10"
+  },
+  {
+    "title": "剪辑表帧审计",
+    "summary": "在受支持事件中按帧计算缺口与重叠，保留源行证据",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "cut-audit--c345--p05/project.json",
+    "source_sha256": "e91a2f041a7f6b29639ffce6ee5d5cfeb90908fa85eba00adbf789d563c2ad9a",
+    "project_id": "20261201-c345d13252-P05",
+    "version": "d91e8439156e803479b5562d976b8bf4702db709",
+    "review": "review/README.md",
+    "demo": "evidence/audio-layback.json",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "CMX3600",
+      "EDL",
+      "丢帧时间码"
+    ],
+    "path": "cut-audit--c345--p05"
   },
   {
     "title": "倒片室 · Cutback Room",
@@ -1612,6 +1842,11 @@
     "demo": "coverage.png",
     "run": "python3 -B study.py audit --out evidence",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "排队",
+      "再生周期",
+      "覆盖率"
+    ],
     "path": "cycle-lens--7e91ac--p01"
   },
   {
@@ -1627,6 +1862,10 @@
     "demo": "evidence/review-fp-h13.json",
     "run": "python3 glass.py audit evidence/review-fp-h13.json",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "deadline",
+      "glass"
+    ],
     "path": "deadline-glass--a93e6c--p14"
   },
   {
@@ -1672,6 +1911,10 @@
     "demo": "evidence/comparison.json",
     "run": "python witness.py run examples/settlement.dw",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "算术语言",
+      "Decimal Witness"
+    ],
     "path": "decimal-witness--7c41--p16"
   },
   {
@@ -1770,6 +2013,10 @@
     "demo": "evidence/demo.txt",
     "run": "python orchard.py run examples/partition.orchard --store demo-session.json",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "分布式系统",
+      "Dot Orchard"
+    ],
     "path": "dot-orchard--7c41--p13"
   },
   {
@@ -1788,6 +2035,26 @@
     "path": "double-bastion--7e32a9--p10"
   },
   {
+    "title": "漂移报警实验",
+    "summary": "校准 Page-Hinkley 与窗口基线，按漏检惩罚报告延迟",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "drift-watch--c345--p04/project.json",
+    "source_sha256": "b41d2322faff8659a5c8155cc4a340f4fa2fd17c81a7705f387816f654d83e5a",
+    "project_id": "20261201-c345d13252-P04",
+    "version": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+    "review": "review/README.md",
+    "demo": "evidence/recalibration.csv",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "Page–Hinkley",
+      "漂移检测",
+      "误报预算"
+    ],
+    "path": "drift-watch--c345--p04"
+  },
+  {
     "title": "Drill Register",
     "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
     "category": "C",
@@ -1800,6 +2067,15 @@
     "demo": "evidence/sample.svg",
     "run": "python drill_register.py --pth examples/alignment-PTH.drl --npth examples/alignment-NPTH.drl --out my-check",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "KiCad",
+      "Excellon",
+      "PCB",
+      "drill",
+      "PTH",
+      "NPTH",
+      "SVG"
+    ],
     "path": "drill-register--7e32a9--p06"
   },
   {
@@ -1824,6 +2100,13 @@
     "demo": "evidence/estuary-handoff.json",
     "run": "dwc_link.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "Darwin Core",
+      "biodiversity",
+      "publisher",
+      "foreign key",
+      "CLI"
+    ],
     "path": "dwc-link--13021313--p05"
   },
   {
@@ -1839,6 +2122,14 @@
     "demo": "evidence/workshop.png",
     "run": "python arcbook.py examples/workshop.dxf",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "ASCII DXF",
+      "LWPOLYLINE",
+      "bulge",
+      "OCS",
+      "圆弧有向面积",
+      "来源行号"
+    ],
     "path": "dxf-arcbook--a27f--p08"
   },
   {
@@ -1855,6 +2146,26 @@
     "run": "python -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261201-62de97",
     "path": "echo-courier--62de97--p16"
+  },
+  {
+    "title": "回声锁定实验",
+    "summary": "GCC-PHAT 和普通互相关在有色激励、反射下的配对试验",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "echo-lock--c345--p01/project.json",
+    "source_sha256": "2e2700292c545cb43108bf9cb7637efae1e9e701351ef9b03d23f926812641cc",
+    "project_id": "20261201-c345d13252-P01",
+    "version": "87e4cbcf01621772adff4b678f8338456e015c70",
+    "review": "review/README.md",
+    "demo": "evidence/case.png",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "GCC-PHAT",
+      "时差估计",
+      "互相关"
+    ],
+    "path": "echo-lock--c345--p01"
   },
   {
     "title": "听尺 · Echo Survey",
@@ -1978,6 +2289,12 @@
     "demo": "examples/display.json",
     "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "EXIF",
+      "坐标变换",
+      "COCO",
+      "标注迁移"
+    ],
     "path": "exif-frames--4326--p06"
   },
   {
@@ -2008,6 +2325,11 @@
     "demo": "offline.zip",
     "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "体验",
+      "B",
+      "fault-garden"
+    ],
     "path": "fault-garden--33f78d6c--p09"
   },
   {
@@ -2068,6 +2390,13 @@
     "demo": "evidence/difference.json",
     "run": "python -B finiteglass.py minimize examples/json-number.json",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "DFA",
+      "minimization",
+      "equivalence",
+      "lexer",
+      "counterexample"
+    ],
     "path": "finiteglass--fe49a5ab--p16"
   },
   {
@@ -2098,6 +2427,26 @@
     "run": "python3 fixture_peel.py examples/bench/measured.s2p examples/bench/ind.s2p examples/bench/right.s2p --left-outer 1 --right-outer 1 --out recovered",
     "batch_id": "20261201-f032a235",
     "path": "fixture-peel--f032a235--p08"
+  },
+  {
+    "title": "抛接谱工房",
+    "summary": "按周期置换分解道具轨迹并检测同时着手冲突",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "flight-word--c345--p15/project.json",
+    "source_sha256": "e17b2dfaabf4a4931584c10fc093d7fb0a9fce1843d8b336dec9182c75f45e41",
+    "project_id": "20261201-c345d13252-P15",
+    "version": "de2a176c693f51df7c49ccddc06fac46445f9038",
+    "review": "review/README.md",
+    "demo": "evidence/v3/501-a/paths.svg",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "siteswap",
+      "周期置换",
+      "抛接谱"
+    ],
+    "path": "flight-word--c345--p15"
   },
   {
     "title": "浮墨 · Float Ink",
@@ -2136,6 +2485,13 @@
     "demo": "evidence/fog-window.png",
     "run": "python fog_mixer.py examples/handbook-measured.json --json",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "psychrometrics",
+      "HVAC",
+      "energy balance",
+      "fog",
+      "engineering education"
+    ],
     "path": "fog-mixer--993475da--p15"
   },
   {
@@ -2250,6 +2606,11 @@
     "demo": "evidence/orchard/orchard.pdf",
     "run": "python -B frieze.py motifs/quince.svg /tmp/quince-rules --pitch 18 --length 118",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "饰带群",
+      "矢量印刷",
+      "母题"
+    ],
     "path": "folio-rhythm--7e91ac--p15"
   },
   {
@@ -2264,6 +2625,12 @@
     "demo": "examples/review.json",
     "run": "python3 folio.py --help",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "MARCXML",
+      "cataloging",
+      "ISBN",
+      "identifier audit"
+    ],
     "path": "folio-sort--c1d9afb7--p05"
   },
   {
@@ -2341,6 +2708,11 @@
     "demo": "evidence/demo/review-queue.csv",
     "run": "python3 triage.py examples/accession.xml -o accession-review",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "数字保存",
+      "JHOVE",
+      "格式诊断"
+    ],
     "path": "format-triage--7e91ac--p06"
   },
   {
@@ -2371,6 +2743,12 @@
     "demo": "evidence/endgame.png",
     "run": "python3 -m http.server 4409 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Quarto",
+      "赠子",
+      "共同属性",
+      "残局"
+    ],
     "path": "fourfold-gift--4326--p09"
   },
   {
@@ -2386,6 +2764,10 @@
     "demo": "evidence/plates.pdf",
     "run": "python -m http.server 8100 --bind 127.0.0.1",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "印刷逻辑游戏",
+      "Fox Thread"
+    ],
     "path": "fox-thread--7c41--p09"
   },
   {
@@ -2400,6 +2782,12 @@
     "demo": "evidence/v1/load-path.png",
     "run": "python lattice.py examples/three_joint.json",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "二维桁架",
+      "虚功",
+      "刚度矩阵",
+      "机构"
+    ],
     "path": "frame-lattice--c1d9afb7--p16"
   },
   {
@@ -2506,6 +2894,26 @@
     "path": "gap-thermograph--2791--p04"
   },
   {
+    "title": "书帖校样",
+    "summary": "依帖分配正反面页位，独立套叠回读",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "gather-proof--c345--p06/project.json",
+    "source_sha256": "03caff08b4645ad2610cc3b23cf97dd018c18bb7bbbe84a03ac603f6fd2e31b2",
+    "project_id": "20261201-c345d13252-P06",
+    "version": "792d12be75b5dd96eef92cd0eade4eae505625f0",
+    "review": "review/README.md",
+    "demo": "evidence/press/print.pdf",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "PDF",
+      "书帖",
+      "拼版"
+    ],
+    "path": "gather-proof--c345--p06"
+  },
+  {
     "title": "表计字节账",
     "summary": "有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算",
     "category": "G",
@@ -2532,6 +2940,12 @@
     "review": "../_lab/batches/20261201-b7f31/report.md",
     "demo": "evidence/calendar-round.txt",
     "batch_id": "20261201-b7f31",
+    "keywords": [
+      "历算",
+      "广义中国剩余定理",
+      "日周期",
+      "精确计数"
+    ],
     "path": "gear-almanac--b7f31--p16"
   },
   {
@@ -2576,6 +2990,13 @@
     "demo": "evidence/canonical/bias-atlas.png",
     "run": "python3 study.py sample 0 1 2 4",
     "batch_id": "20261201-6e0609a3",
+    "keywords": [
+      "Gini",
+      "bias",
+      "Pareto",
+      "jackknife",
+      "Monte Carlo"
+    ],
     "path": "gini-lens--6e0609a3--p02"
   },
   {
@@ -2591,6 +3012,13 @@
     "demo": "evidence/v3-comparison.txt",
     "run": "python3 glaze.py examples/studio.json archive replacement --trace",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "陶瓷",
+      "釉方",
+      "UMF",
+      "原料化验",
+      "质量平衡"
+    ],
     "path": "glaze-balance--a93e6c--p05"
   },
   {
@@ -2636,6 +3064,11 @@
     "demo": "evidence/protocol-mismatch.txt",
     "run": "python3 -B gradient_card.py samples/openneuro/run.bval samples/openneuro/run.bvec --volumes 31",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "扩散成像",
+      "梯度表",
+      "壳层"
+    ],
     "path": "gradient-card--7e91ac--p07"
   },
   {
@@ -2650,6 +3083,10 @@
     "demo": "index.html",
     "run": "在项目目录运行 python3 -m http.server，从浏览器打开 index.html。",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "graft",
+      "table"
+    ],
     "path": "graft-table--a93e6c--p16"
   },
   {
@@ -2733,6 +3170,12 @@
     "review": "review.md",
     "run": "OPENBLAS_NUM_THREADS=1 python decay.py --out reproduced",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "signal processing",
+      "matrix pencil",
+      "spectral resolution",
+      "damping"
+    ],
     "path": "hankel-decay--7e32a9--p01"
   },
   {
@@ -2748,6 +3191,11 @@
     "demo": "evidence/quay.txt",
     "run": "python3 -B harp.py examples/quay.json",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "竖琴",
+      "踏板",
+      "等音"
+    ],
     "path": "harp-passage--7e91ac--p12"
   },
   {
@@ -2793,6 +3241,14 @@
     "demo": "evidence/aperture-stamp.fits",
     "run": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "FITS",
+      "Kepler",
+      "HDU",
+      "cutout",
+      "BSCALE",
+      "BLANK"
+    ],
     "path": "hduatlas--fe49a5ab--p07"
   },
   {
@@ -2849,6 +3305,12 @@
     "demo": "evidence/v1-demo.txt",
     "run": "python demo.py",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "Intel HEX",
+      "稀疏地址",
+      "冲突归因",
+      "固件归档"
+    ],
     "path": "hex-strata--a27f--p05"
   },
   {
@@ -2909,6 +3371,11 @@
     "demo": "evidence/curves.png",
     "run": "python3 -B hydrometer.py demo/calibration.csv demo/book.csv > /tmp/beer-curves.csv",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "比重",
+      "折光仪",
+      "仪器校准"
+    ],
     "path": "hydrometer-book--7e91ac--p08"
   },
   {
@@ -2924,6 +3391,10 @@
     "demo": "evidence/workflow.txt",
     "run": "python hyphen_lab.py predict proofreader --explain",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "E",
+      "用标注断词样本训练模型并逐词检查边界"
+    ],
     "path": "hyphen-lab--1cb6--p15"
   },
   {
@@ -2997,6 +3468,14 @@
     "demo": "evidence/headland-proof.png",
     "run": "python plate.py examples/headland-brush.ilbm my-export",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "ILBM",
+      "ByteRun1",
+      "Amiga",
+      "数字档案",
+      "调色板",
+      "遮罩"
+    ],
     "path": "ilbm-plate--a27f--p06"
   },
   {
@@ -3044,6 +3523,26 @@
     "path": "ink-budget--a9f31e--p04"
   },
   {
+    "title": "铅字归盘",
+    "summary": "字模资源排他占用、订单期限与拆版回收",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "ink-census--c345--p10/project.json",
+    "source_sha256": "047c3d9b282de135c4f8a3c8c5795fb788c9834554235a873239a9dab3e61576",
+    "project_id": "20261201-c345d13252-P10",
+    "version": "59b6f9fc025a33a8b2f677c684ffdee7d54aef19",
+    "review": "review/README.md",
+    "demo": "evidence/win.json",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "活字",
+      "机会成本",
+      "状态空间搜索"
+    ],
+    "path": "ink-census--c345--p10"
+  },
+  {
     "title": "Ink Neighbor",
     "summary": "训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验",
     "category": "E",
@@ -3056,6 +3555,10 @@
     "demo": "index.html",
     "run": "在项目目录运行 python3 -m http.server，从浏览器打开 index.html。",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "ink",
+      "neighbor"
+    ],
     "path": "ink-neighbor--a93e6c--p12"
   },
   {
@@ -3085,6 +3588,12 @@
     "review": "ITERATIONS.md",
     "run": "python3 -B inspection.py",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "renewal process",
+      "inspection paradox",
+      "length bias",
+      "censoring"
+    ],
     "path": "inspection-clock--7e32a9--p04"
   },
   {
@@ -3130,6 +3639,12 @@
     "demo": "evidence/weekly-policy.csv",
     "run": "python3 -B desk.py benchmark --out reproduced",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "间歇需求",
+      "Croston",
+      "SBA",
+      "滚动预测"
+    ],
     "path": "intermittent-desk--4326--p03"
   },
   {
@@ -3160,6 +3675,11 @@
     "demo": "examples/relay.ics",
     "run": "python choir.py examples/fall.json --calendar relay:1",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "C",
+      "interval-choir"
+    ],
     "path": "interval-choir--33f78d6c--p12"
   },
   {
@@ -3175,6 +3695,10 @@
     "demo": "README.md",
     "run": "python3 forge.py compare examples/alerts.csv examples/releases.csv",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "interval",
+      "forge"
+    ],
     "path": "interval-forge--a93e6c--p01"
   },
   {
@@ -3204,6 +3728,12 @@
     "demo": "evidence/harbor.sarif",
     "run": "python3 inv_delta.py examples/old.inv examples/new.inv --watch examples/watch.tsv",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Sphinx",
+      "inventory",
+      "兼容性",
+      "文档引用"
+    ],
     "path": "inv-delta--4326--p05"
   },
   {
@@ -3242,6 +3772,13 @@
     "review": "evidence/v2-review.md",
     "run": "python3 join_quota.py --help",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "CSV",
+      "equijoin",
+      "cardinality",
+      "CLI",
+      "quota"
+    ],
     "path": "join-quota--7e32a9--p05"
   },
   {
@@ -3310,6 +3847,13 @@
     "demo": "evidence/v1-audit.txt",
     "run": "python3 keybed.py audit examples/forge-bells.sfz --keys C4..B5",
     "batch_id": "20261201-6e0609a3",
+    "keywords": [
+      "SFZ",
+      "采样器",
+      "力度层",
+      "MIDI",
+      "静态分析"
+    ],
     "path": "keybed-map--6e0609a3--p05"
   },
   {
@@ -3409,6 +3953,12 @@
     "demo": "evidence/desktop.png",
     "run": "python3 -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "Audacity",
+      "Praat",
+      "TextGrid",
+      "annotations"
+    ],
     "path": "label-weave--7e32a9--p07"
   },
   {
@@ -3453,6 +4003,13 @@
     "demo": "evidence/desktop-play.png",
     "run": "python3 -m http.server 8090 --bind 127.0.0.1",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "探索",
+      "洞穴",
+      "资源管理",
+      "种子地图",
+      "回合制"
+    ],
     "path": "lantern-descent--c1d9afb7--p14"
   },
   {
@@ -3498,6 +4055,10 @@
     "demo": "game.zip",
     "run": "python -m http.server 3000",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "B",
+      "依据双色游程线索推演图样"
+    ],
     "path": "lantern-nono--1cb6--p09"
   },
   {
@@ -3513,6 +4074,13 @@
     "demo": "index.html",
     "run": "python -m http.server 3045 --bind 127.0.0.1",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "Lights Out",
+      "GF(2)",
+      "minimal witness",
+      "fixed target",
+      "seeded replay"
+    ],
     "path": "lantern-parity--fe49a5ab--p15"
   },
   {
@@ -3530,6 +4098,26 @@
     "path": "lantern-survival--e903cee0--p03"
   },
   {
+    "title": "末场拍卖",
+    "summary": "公开拍卖、非对称组合计分与对手预算推演",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "last-lot--c345--p09/project.json",
+    "source_sha256": "4668ea813f5cf505285a4b624b3d6022c81bc2f11780196318ab5945a6605fe6",
+    "project_id": "20261201-c345d13252-P09",
+    "version": "741ccece7d9bfb327c0e362e237b3c135cd1d47e",
+    "review": "review/README.md",
+    "demo": "index.html",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "拍卖",
+      "组套",
+      "逐笔回放"
+    ],
+    "path": "last-lot--c345--p09"
+  },
+  {
     "title": "最后一圈",
     "summary": "八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。",
     "category": "B",
@@ -3542,6 +4130,13 @@
     "demo": "index.html",
     "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "Reversi",
+      "黑白棋",
+      "残局",
+      "棋谱",
+      "精确搜索"
+    ],
     "path": "last-rim--18dc73--p09"
   },
   {
@@ -3669,6 +4264,13 @@
     "review": "REVIEW.md",
     "run": "python -B letter_review.py --tsv examples/synthetic.tsv",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "classification",
+      "naive-bayes",
+      "calibration",
+      "attribution",
+      "sms"
+    ],
     "path": "letter-review--7e32a9--p13"
   },
   {
@@ -3796,6 +4398,11 @@
     "demo": "evidence/default/summary.json",
     "run": "python afterimage.py solve example.json",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "mixed precision",
+      "LU",
+      "iterative refinement"
+    ],
     "path": "lu-afterimage--7c41--p01"
   },
   {
@@ -3938,6 +4545,12 @@
     "review": "docs/independent-review/README.md",
     "demo": "examples/study.json",
     "batch_id": "20261201-c7149f02",
+    "keywords": [
+      "finite volume",
+      "heat conduction",
+      "material interface",
+      "reproducible experiment"
+    ],
     "path": "mesh-heat--c714--p04"
   },
   {
@@ -3983,6 +4596,12 @@
     "demo": "evidence/depth-75.json",
     "run": "python study.py depth 75 15",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "spherical Bessel",
+      "Miller recurrence",
+      "tail truncation",
+      "normalization"
+    ],
     "path": "miller-anchor--7c41--p03"
   },
   {
@@ -4013,6 +4632,11 @@
     "demo": "evidence/estuary/edition.png",
     "run": "python3 edition.py examples/estuary.json /tmp/estuary-edition --width 720",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "几何光学",
+      "镜面反射",
+      "印样"
+    ],
     "path": "mirror-chamber--7e91ac--p10"
   },
   {
@@ -4121,6 +4745,13 @@
     "demo": "evidence/v3/comparison.png",
     "run": "打开 index.html",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "展览",
+      "单人游戏",
+      "确定性选牌",
+      "空间安排",
+      "合同期限"
+    ],
     "path": "museum-of-loans--993475da--p09"
   },
   {
@@ -4314,6 +4945,11 @@
     "demo": "comparison.png",
     "run": "python3 experiment.py reproduced",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "节点选择",
+      "插值",
+      "放大因子"
+    ],
     "path": "node-verdict--4326--p01"
   },
   {
@@ -4338,6 +4974,10 @@
     "demo": "evidence/v3.txt",
     "run": "python note_return.py examples/workshop.epub",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "C",
+      "审查书脊文档里的脚注往返"
+    ],
     "path": "note-return--1cb6--p06"
   },
   {
@@ -4414,6 +5054,12 @@
     "demo": "evidence/diamond.txt",
     "run": "python3 court.py verify fixtures/diamond.json evidence/diamond.proof.json",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "临界对",
+      "重写",
+      "正规形",
+      "证书"
+    ],
     "path": "overlap-court--4326--p12"
   },
   {
@@ -4453,6 +5099,12 @@
     "demo": "evidence/demo.json",
     "run": "python demo.py",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "storage engine",
+      "B+ tree",
+      "copy-on-write",
+      "crash recovery"
+    ],
     "path": "page-vault--993475da--p13"
   },
   {
@@ -4569,6 +5221,13 @@
     "demo": "evidence/v3-contradiction.json",
     "run": "python sieve.py examples/no-statistics.parquet --where meter gt 5 --where meter le 5 --verify",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "Parquet",
+      "row group",
+      "predicate pushdown",
+      "statistics",
+      "CLI"
+    ],
     "path": "parquet-sieve--993475da--p08"
   },
   {
@@ -4644,6 +5303,13 @@
     "demo": "demo/listen-A-then-B.wav",
     "run": "python verify.py",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "sound matching",
+      "synthesis",
+      "inverse problem",
+      "ridge regression",
+      "selective prediction"
+    ],
     "path": "patch-by-ear--18dc73--p14"
   },
   {
@@ -4719,6 +5385,14 @@
     "demo": "evidence/boundary.txt",
     "run": "python pedal_ledger.py examples/study.mid",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "MIDI",
+      "SMF",
+      "CC64",
+      "sustain",
+      "tempo map",
+      "note release"
+    ],
     "path": "pedal-ledger--1cb6--p05"
   },
   {
@@ -4779,6 +5453,10 @@
     "demo": "evidence/tideline/audition.wav",
     "run": "python phase.py render examples/tideline.json my-tideline",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "D",
+      "按声部编辑脉冲和周期并渲染"
+    ],
     "path": "phase-score--1cb6--p12"
   },
   {
@@ -4823,6 +5501,11 @@
     "demo": "evidence/held-out.json",
     "run": "python finger.py suggest --hand R --notes \"C4 E4 D4 F4 E4 G4 A4 G4 E4\"",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "指法",
+      "监督学习",
+      "约束解码"
+    ],
     "path": "piano-fingers--7e91ac--p16"
   },
   {
@@ -4838,6 +5521,12 @@
     "demo": "evidence/decade.csv",
     "run": "python3 beat.py examples/decade.net examples/decade.json --expect examples/decade.expect.csv",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "同步电路",
+      "VCD",
+      "沿前采样",
+      "数字逻辑"
+    ],
     "path": "pin-register--4326--p15"
   },
   {
@@ -4868,6 +5557,10 @@
     "demo": "evidence/sensitivity.md",
     "run": "python3 study.py run --out out",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "pitch",
+      "ledger"
+    ],
     "path": "pitch-ledger--a93e6c--p04"
   },
   {
@@ -4898,6 +5591,11 @@
     "demo": "evidence/handoff.csv",
     "run": "python3 plate_key.py demo/contact.csv demo/scans",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "馆藏扫描",
+      "胶片帧号",
+      "交接清单"
+    ],
     "path": "plate-key--7e91ac--p05"
   },
   {
@@ -4913,6 +5611,11 @@
     "demo": "examples/singular-content.po",
     "run": "python plural_press.py examples/git-de.po",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "C",
+      "plural-press"
+    ],
     "path": "plural-press--33f78d6c--p08"
   },
   {
@@ -4943,6 +5646,10 @@
     "demo": "evidence/map.json",
     "run": "python oracle.py",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "基础系统",
+      "Pocket Linker"
+    ],
     "path": "pocket-linker--7c41--p15"
   },
   {
@@ -4958,6 +5665,11 @@
     "demo": "evidence/convergence.png",
     "run": "node bench.mjs suite --format checks",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "泊松方程",
+      "残差",
+      "网格收敛"
+    ],
     "path": "poisson-bench--4326--p02"
   },
   {
@@ -4982,6 +5694,12 @@
     "demo": "evidence/measured/report.md",
     "run": "python3 portpaper.py fixtures/thru-100-excerpt.s2p measurement-sheet --passivity-tol 0.001",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Touchstone",
+      "双口测量",
+      "散射矩阵",
+      "无源性"
+    ],
     "path": "port-paper--4326--p07"
   },
   {
@@ -4997,6 +5715,12 @@
     "demo": "evidence/summary.txt",
     "run": "experiment.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "倒排表",
+      "游程编码",
+      "可复现实验",
+      "范围检索"
+    ],
     "path": "posting-run--13021313--p02"
   },
   {
@@ -5012,6 +5736,12 @@
     "demo": "evidence/audit-costs.csv",
     "run": "python prefix.py audit examples/counts.json --max-bits 4",
     "batch_id": "20261201-d87c50",
+    "keywords": [
+      "package-merge",
+      "length-limited prefix code",
+      "binary format",
+      "canonical Huffman"
+    ],
     "path": "prefix-pottery--d87c50--p12"
   },
   {
@@ -5049,6 +5779,12 @@
     "review": "REVIEW.md",
     "run": "python projection.py solve example.json",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "Dykstra",
+      "convex projection",
+      "active set",
+      "KKT"
+    ],
     "path": "projection-offset--7e32a9--p02"
   },
   {
@@ -5227,6 +5963,15 @@
     "demo": "evidence/v3-desktop.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "印章",
+      "轮盘",
+      "环排列",
+      "通配委托",
+      "有限步数",
+      "最短路",
+      "印单"
+    ],
     "path": "projects/counterseal--88bb--p09"
   },
   {
@@ -5473,6 +6218,13 @@
     "demo": "evidence/press.json",
     "run": "python toll.py examples/press.csv --repairs",
     "batch_id": "20261201-cedar9ac7",
+    "keywords": [
+      "scheduling",
+      "Smith rule",
+      "prediction error",
+      "weighted regret",
+      "Fenwick tree"
+    ],
     "path": "projects/inversion-toll--cedar9ac7--p04"
   },
   {
@@ -5560,6 +6312,13 @@
     "demo": "evidence/cycle-rates.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "Condorcet",
+      "社会选择",
+      "IC",
+      "IAC",
+      "精确计数"
+    ],
     "path": "projects/majority-circuit--88bb--p02"
   },
   {
@@ -5589,6 +6348,12 @@
     "demo": "evidence/order-effects.png",
     "run": "python mass_round.py examples/alternating.json --group A",
     "batch_id": "20261201-cedar9ac7",
+    "keywords": [
+      "rounding",
+      "apportionment",
+      "systematic resampling",
+      "exact probability"
+    ],
     "path": "projects/mass-round--cedar9ac7--p02"
   },
   {
@@ -5604,6 +6369,13 @@
     "demo": "evidence/crossovers.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "中位数",
+      "Harrell–Davis",
+      "稳健统计",
+      "顺序统计量",
+      "污染混合模型"
+    ],
     "path": "projects/median-furnace--88bb--p03"
   },
   {
@@ -5619,6 +6391,13 @@
     "demo": "evidence/reading-strip.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "视觉诗",
+      "毛细作用",
+      "矢量版画",
+      "Jurin 定律",
+      "艺术家书"
+    ],
     "path": "projects/meniscus-alphabet--88bb--p10"
   },
   {
@@ -5634,6 +6413,11 @@
     "demo": "evidence/yr4/tracks.csv",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "MPC",
+      "astrometry",
+      "tracklet"
+    ],
     "path": "projects/minor-planet-desk--88bb--p05"
   },
   {
@@ -5679,6 +6463,12 @@
     "demo": "evidence/frontier.png",
     "run": "python surveyor.py inspect examples/parcel.csv",
     "batch_id": "20261201-7cd83307",
+    "keywords": [
+      "computational geometry",
+      "binary64",
+      "shoelace",
+      "error attribution"
+    ],
     "path": "projects/origin-area--7cd83307--p02"
   },
   {
@@ -5693,6 +6483,12 @@
     "review": "reviews/README.md",
     "demo": "evidence/sensitivity",
     "batch_id": "20261201-7cd83307",
+    "keywords": [
+      "packet scheduling",
+      "DRR",
+      "queueing",
+      "fairness"
+    ],
     "path": "projects/packet-fair--7cd83307--p01"
   },
   {
@@ -5735,6 +6531,12 @@
     "demo": "evidence/inspection.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "piano roll",
+      "optical hole recognition",
+      "MIDI",
+      "digitization"
+    ],
     "path": "projects/perforation-log--88bb--p08"
   },
   {
@@ -5774,6 +6576,13 @@
     "demo": "evidence/quay-waltz.txt",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "双向异音手风琴",
+      "风箱",
+      "指法",
+      "练习谱",
+      "MIDI"
+    ],
     "path": "projects/pleat-score--88bb--p11"
   },
   {
@@ -5856,6 +6665,13 @@
     "demo": "evidence/queue-glass.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "离散事件",
+      "排队论",
+      "时长预测",
+      "公平性",
+      "配对仿真"
+    ],
     "path": "projects/queue-glass--88bb--p04"
   },
   {
@@ -5871,6 +6687,12 @@
     "demo": "evidence/offset.json",
     "run": "python rank.py example.json",
     "batch_id": "20261201-cedar9ac7",
+    "keywords": [
+      "paired comparisons",
+      "simulation",
+      "ranking",
+      "identifiability"
+    ],
     "path": "projects/rank-bracket--cedar9ac7--p01"
   },
   {
@@ -5916,6 +6738,13 @@
     "demo": "evidence/folding-light/performance.wav",
     "run": "python organ.py render examples/folding-light.breath take-01",
     "batch_id": "20261201-7cd83307",
+    "keywords": [
+      "composition",
+      "reed organ",
+      "bellows",
+      "additive synthesis",
+      "pressure ledger"
+    ],
     "path": "projects/reed-organ-roll--7cd83307--p10"
   },
   {
@@ -5931,6 +6760,14 @@
     "demo": "evidence/relation-rings.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "OpenStreetMap",
+      "多边形",
+      "OSM XML",
+      "GeoJSON",
+      "拓扑",
+      "GIS"
+    ],
     "path": "projects/relation-rings--88bb--p06"
   },
   {
@@ -6045,6 +6882,13 @@
     "demo": "evidence/payday.txt",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "QIF",
+      "账本迁移",
+      "拆分交易",
+      "转账对账",
+      "审计追踪"
+    ],
     "path": "projects/split-journal--88bb--p07"
   },
   {
@@ -6115,6 +6959,13 @@
     "demo": "evidence/record-query.txt",
     "run": "python tar_map.py examples/intake.tar --byte 520",
     "batch_id": "20261201-cedar9ac7",
+    "keywords": [
+      "TAR",
+      "PAX",
+      "archive",
+      "offset",
+      "provenance"
+    ],
     "path": "projects/tar-pax-map--cedar9ac7--p06"
   },
   {
@@ -6130,6 +6981,13 @@
     "demo": "evidence/comparison.png",
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "Jaccard",
+      "bottom-k",
+      "MinHash",
+      "有限总体",
+      "sketch"
+    ],
     "path": "projects/theta-ledger--88bb--p01"
   },
   {
@@ -6228,6 +7086,11 @@
     "demo": "examples/half_day_lattice.csv",
     "run": "python pulse.py examples/half_day_lattice.csv",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "研究",
+      "F",
+      "pulse-sieve"
+    ],
     "path": "pulse-sieve--33f78d6c--p01"
   },
   {
@@ -6267,6 +7130,11 @@
     "demo": "evidence/branch-finish.png",
     "run": "python3 -m http.server 8013 --bind 127.0.0.1",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "场地追逐",
+      "轮换",
+      "第三人计时"
+    ],
     "path": "pursuit-line--7e91ac--p13"
   },
   {
@@ -6355,6 +7223,11 @@
     "demo": "examples/events.jsonl",
     "run": "python examples/compare.py --rows 32000",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "系统",
+      "G",
+      "quill-sort"
+    ],
     "path": "quill-sort--33f78d6c--p16"
   },
   {
@@ -6385,6 +7258,10 @@
     "demo": "evidence/first-hits.png",
     "run": "python3 paired.py --looks every",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "quorum",
+      "dice"
+    ],
     "path": "quorum-dice--a93e6c--p03"
   },
   {
@@ -6430,6 +7307,12 @@
     "demo": "study/close-listening.wav",
     "run": "python verify.py",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "声音艺术",
+      "程序化音频",
+      "雨滴",
+      "液位反馈"
+    ],
     "path": "rain-vessels--7c41--p12"
   },
   {
@@ -6505,6 +7388,11 @@
     "demo": "evidence/tail-risk.png",
     "run": "python3 rare_count.py examples/lot.json 1 3 5",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "尾概率",
+      "泊松二项",
+      "可达阈值"
+    ],
     "path": "rare-count--7e91ac--p04"
   },
   {
@@ -6683,6 +7571,12 @@
     "demo": "README.md",
     "run": "python3 experiment.py --output-dir results",
     "batch_id": "20261202-7e32a9",
+    "keywords": [
+      "折射",
+      "费马走时",
+      "Snell",
+      "参数网格"
+    ],
     "path": "refracted-arrival--7e32a9--p03"
   },
   {
@@ -6698,6 +7592,13 @@
     "demo": "examples/supper.pdf",
     "run": "python press.py read examples/supper.json",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "pantoum",
+      "诗歌",
+      "编辑",
+      "生成文本",
+      "创意写作"
+    ],
     "path": "refrain-press--a27f--p10"
   },
   {
@@ -6743,6 +7644,11 @@
     "demo": "evidence/revision-comparison.txt",
     "run": "python -B desk.py new creek.sqlite examples/records.csv bank",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "retrieval",
+      "Rocchio",
+      "screening"
+    ],
     "path": "relevance-desk--fe49a5ab--p13"
   },
   {
@@ -6788,6 +7694,12 @@
     "demo": "evidence/ancestry.txt",
     "run": "python -B replygrove.py examples/field-notes.mbox",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "mbox",
+      "邮件归档",
+      "References",
+      "RFC 5256"
+    ],
     "path": "replygrove--fe49a5ab--p12"
   },
   {
@@ -6847,6 +7759,10 @@
     "demo": "examples/proof/page-001.png",
     "run": "python print_job.py render examples/tide.prn my-proof --paper 4 3",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "G",
+      "回放打印字节并核对击针位置"
+    ],
     "path": "ribbon-carriage--1cb6--p14"
   },
   {
@@ -6862,6 +7778,14 @@
     "demo": "samples/puhoi-track.gpx",
     "run": "ridgeledger.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "GPX",
+      "徒步",
+      "高程",
+      "迟滞",
+      "转折",
+      "CSV"
+    ],
     "path": "ridgeledger--13021313--p06"
   },
   {
@@ -6982,6 +7906,26 @@
     "path": "route-repair--52f415bb--p03"
   },
   {
+    "title": "行预测编码实验",
+    "summary": "对照固定和随行选择对整流 DEFLATE 的影响，建立小图枚举证书",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "row-witness--c345--p03/project.json",
+    "source_sha256": "655f126e8494cfaa77009a75169f5032381e679cb224a90678f2a95b3a1506b2",
+    "project_id": "20261201-c345d13252-P03",
+    "version": "0d8faf039d285a56424d9da4d2992caf691db986",
+    "review": "review/README.md",
+    "demo": "evidence/counterexample-exact.png",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "PNG",
+      "DEFLATE",
+      "行滤波"
+    ],
+    "path": "row-witness--c345--p03"
+  },
+  {
     "title": "段长、合并轮数与写入量",
     "summary": "相同记录槽数下冻结替换选择与固定长度切块，观察跨越归并层数阈值",
     "category": "F",
@@ -6994,6 +7938,12 @@
     "demo": "evidence/thresholds.png",
     "run": "python study.py",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "外部排序",
+      "置换选择",
+      "合并阈值",
+      "文件 I/O"
+    ],
     "path": "run-formation--a27f--p02"
   },
   {
@@ -7039,6 +7989,11 @@
     "demo": "examples/reel.wav",
     "run": "python runfold.py inspect examples/reel.wav",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "C",
+      "runfold"
+    ],
     "path": "runfold--33f78d6c--p05"
   },
   {
@@ -7054,7 +8009,33 @@
     "demo": "fixtures/handkerchief.svg",
     "run": "python3 -m http.server 4411 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Hitomezashi",
+      "刺子绣",
+      "平面格区",
+      "实尺寸印版"
+    ],
     "path": "running-thread--4326--p11"
+  },
+  {
+    "title": "鞍点等高线",
+    "summary": "双线性鞍点判别与共享边标识拼接开线闭环",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "saddle-lines--c345--p16/project.json",
+    "source_sha256": "f815a4f302eadadb8cc6dc8363104b9ec374dd870f91b9f7427b38c3f7da2279",
+    "project_id": "20261201-c345d13252-P16",
+    "version": "c877891b89c8db05ddf6b3efac33a027f1a67d04",
+    "review": "review/README.md",
+    "demo": "evidence/curves/map.svg",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "marching squares",
+      "双线性插值",
+      "GeoJSON"
+    ],
+    "path": "saddle-lines--c345--p16"
   },
   {
     "title": "盐场值班",
@@ -7069,6 +8050,13 @@
     "demo": "index.html",
     "run": "使用现代浏览器打开 index.html。",
     "batch_id": "20261201-68f0cdf3",
+    "keywords": [
+      "骰子",
+      "单人桌游",
+      "资源调度",
+      "精确配方",
+      "游戏回放"
+    ],
     "path": "salt-cairn--68f0cdf3--p11"
   },
   {
@@ -7098,6 +8086,11 @@
     "demo": "evidence/desktop-pledge.png",
     "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "资源管理",
+      "回合制",
+      "策略游戏"
+    ],
     "path": "salt-parliament--7e91ac--p09"
   },
   {
@@ -7108,6 +8101,46 @@
     "source": "sapwood-register/README.md",
     "source_sha256": "da2578a1eecc81fec9477b5a1ccb1a189bf3fcad22f813c777109abf425f767a",
     "path": "sapwood-register"
+  },
+  {
+    "title": "音律排谱器",
+    "summary": "从音分与频率比映射到实际音高，用声部调度或合成保留调律",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "scale-press--c345--p13/project.json",
+    "source_sha256": "1041dad6315dc063b01bc9373401e7db6a210f806793a0cd992904c8dc2a171c",
+    "project_id": "20261201-c345d13252-P13",
+    "version": "bd4029a851a60424a6f5a71254af98b042946c9b",
+    "review": "review/README.md",
+    "demo": "evidence/river-ab.wav",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "Scala SCL",
+      "微分音",
+      "WAV"
+    ],
+    "path": "scale-press--c345--p13"
+  },
+  {
+    "title": "缓存准入实验",
+    "summary": "在缓存预算中计入准入历史并测扫描结束后的恢复",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "scan-gate--c345--p02/project.json",
+    "source_sha256": "21213032e48758f2e0f6ae5a83b9603f9194ee2dfbf2b1c56cdf62c295f270f4",
+    "project_id": "20261201-c345d13252-P02",
+    "version": "e29c1698843e1cfcafe163a2e075a0f2d98367db",
+    "review": "review/README.md",
+    "demo": "evidence/sensitivity.csv",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "LRU",
+      "缓存准入",
+      "扫描污染"
+    ],
+    "path": "scan-gate--c345--p02"
   },
   {
     "title": "Score Tie · 瑞士制同分复核",
@@ -7136,6 +8169,13 @@
     "review": "../_lab/batches/20261201-b7f31/report.md",
     "demo": "examples/headland-proof.png",
     "batch_id": "20261201-b7f31",
+    "keywords": [
+      "版画",
+      "绘图机",
+      "排线",
+      "灰阶",
+      "SVG"
+    ],
     "path": "screen-rake--b7f31--p11"
   },
   {
@@ -7166,6 +8206,12 @@
     "demo": "evidence/kilo/with-bbox.geojson",
     "run": "python3 seam_atlas.py fixtures/kilo.geojson /tmp/kilo-cut",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "GeoJSON",
+      "日界线",
+      "轨迹",
+      "RFC 7946"
+    ],
     "path": "seam-atlas--4326--p08"
   },
   {
@@ -7181,6 +8227,10 @@
     "demo": "evidence/comparison.png",
     "run": "python experiment.py --out replay",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "F",
+      "比较两种切缝代价并检查反例"
+    ],
     "path": "seam-witness--1cb6--p02"
   },
   {
@@ -7220,6 +8270,10 @@
     "demo": "index.html",
     "run": "浏览器打开 index.html，播种并完成八轮。",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "seed",
+      "circuit"
+    ],
     "path": "seed-circuit--a93e6c--p09"
   },
   {
@@ -7235,6 +8289,13 @@
     "demo": "evidence/broken-images.csv",
     "run": "python audit.py examples/official/annotations.json examples/official/masks --inventory",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "COCO",
+      "panoptic",
+      "RGB",
+      "dataset QA",
+      "segment ID"
+    ],
     "path": "segment-delivery--18dc73--p07"
   },
   {
@@ -7280,6 +8341,12 @@
     "demo": "editions/407-night-call.wav",
     "run": "python -m http.server 8100 --bind 127.0.0.1",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "声音艺术",
+      "脉冲拨号",
+      "步进交换机",
+      "离线合成"
+    ],
     "path": "selector-chimes--7c41--p11"
   },
   {
@@ -7343,6 +8410,12 @@
     "demo": "evidence/full-feed.txt",
     "run": "python -B servicefold.py audit examples/hairpin fold",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "GTFS",
+      "shape_dist_traveled",
+      "isotonic regression",
+      "linear referencing"
+    ],
     "path": "servicefold--fe49a5ab--p06"
   },
   {
@@ -7358,6 +8431,11 @@
     "demo": "evidence/phase-summary.csv",
     "run": "python3 -B seams.py infer evidence/example.csv --method gap --width 1800",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "会话划分",
+      "时间窗口",
+      "相位"
+    ],
     "path": "session-seams--7e91ac--p03"
   },
   {
@@ -7373,6 +8451,13 @@
     "demo": "evidence/ten-cents.report.json",
     "run": "python settle.py settle examples/cabin.json --out my-report.json",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "group expenses",
+      "rounding",
+      "refunds",
+      "ledger",
+      "audit"
+    ],
     "path": "settle-sheet--993475da--p06"
   },
   {
@@ -7418,6 +8503,11 @@
     "demo": "offline.zip",
     "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "体验",
+      "B",
+      "shadow-quorum"
+    ],
     "path": "shadow-quorum--33f78d6c--p14"
   },
   {
@@ -7442,6 +8532,13 @@
     "demo": "data/ne_110m_geographic_lines.shp",
     "run": "shapeledger.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "shapefile",
+      "GIS",
+      "SHX",
+      "dBASE",
+      "record audit"
+    ],
     "path": "shapeledger--13021313--p08"
   },
   {
@@ -7472,6 +8569,13 @@
     "demo": "evidence/demo.json",
     "run": "python -B study.py /tmp/shardcut-study && python -B supplement.py /tmp/shardcut-supplement",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "top-k",
+      "ranking",
+      "index",
+      "early termination",
+      "research"
+    ],
     "path": "shard-cutoff--18dc73--p02"
   },
   {
@@ -7487,6 +8591,13 @@
     "demo": "results/locking.png",
     "run": "beam.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "Timoshenko",
+      "shear locking",
+      "finite elements",
+      "quadrature",
+      "cantilever"
+    ],
     "path": "shearlock--13021313--p01"
   },
   {
@@ -7517,6 +8628,11 @@
     "demo": "examples/palmer/observations.zip",
     "run": "python sheet_provenance.py verify examples/palmer/observations.zip",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "C",
+      "sheet-provenance"
+    ],
     "path": "sheet-provenance--33f78d6c--p06"
   },
   {
@@ -7556,6 +8672,12 @@
     "demo": "findings.md",
     "run": "shockband.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "conformal prediction",
+      "variance shifts",
+      "interval score",
+      "simulation"
+    ],
     "path": "shockband--13021313--p03"
   },
   {
@@ -7616,6 +8738,10 @@
     "demo": "index.html",
     "run": "浏览器打开 index.html 后选样表或输入称量。",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "sieve",
+      "passport"
+    ],
     "path": "sieve-passport--a93e6c--p07"
   },
   {
@@ -7661,6 +8787,11 @@
     "demo": "evidence/noise-witness.csv",
     "run": "python skew.py study --out study-results",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "finite differences",
+      "roundoff",
+      "noise amplification"
+    ],
     "path": "skew-stencil--7c41--p02"
   },
   {
@@ -7721,6 +8852,11 @@
     "demo": "evidence/sensitivity.json",
     "run": "python slot_census.py trace --population 128 --seed 17 --method schoute",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "RFID",
+      "ALOHA",
+      "Monte Carlo"
+    ],
     "path": "slot-census--7c41--p04"
   },
   {
@@ -7853,6 +8989,11 @@
     "demo": "examples/childrens-literature.epub",
     "run": "python spine_walk.py examples/childrens-literature.epub --entry 5",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "C",
+      "spine-walk"
+    ],
     "path": "spine-walk--33f78d6c--p07"
   },
   {
@@ -7924,6 +9065,12 @@
     "demo": "evidence/remeasure.txt",
     "run": "python spoke_order.py plan examples/rear.json examples/stock.csv",
     "batch_id": "20261201-228c491e5f",
+    "keywords": [
+      "wheelbuilding",
+      "spokes",
+      "uncertainty",
+      "procurement"
+    ],
     "path": "spoke-order--228c491e5f--p06"
   },
   {
@@ -7939,6 +9086,10 @@
     "demo": "example/compiled/preview.png",
     "run": "python3 quilt.py build example/moth/quilt.json build-01 --extrude",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "sprite",
+      "quilt"
+    ],
     "path": "sprite-quilt--a93e6c--p11"
   },
   {
@@ -7954,6 +9105,11 @@
     "demo": "evidence/partners.json",
     "run": "python3 stable_pair.py partners fixtures/partner-gap.json A --side left",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "偏好表",
+      "稳定匹配",
+      "可达搭档"
+    ],
     "path": "stable-pair--4326--p14"
   },
   {
@@ -7969,6 +9125,12 @@
     "demo": "evidence/v3-study.txt",
     "run": "python stackscope.py examples/carriage.json",
     "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "尺寸链",
+      "非对称公差",
+      "蒙特卡洛",
+      "方差贡献"
+    ],
     "path": "stack-scope--a27f--p12"
   },
   {
@@ -7984,6 +9146,10 @@
     "demo": "evidence/v3-measurements.csv",
     "run": "python stage_ruler.py replay evidence/v3-report.json",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "显微成像计量",
+      "Stage Ruler"
+    ],
     "path": "stage-ruler--7c41--p08"
   },
   {
@@ -8014,6 +9180,10 @@
     "demo": "evidence/divergence.json",
     "run": "python state_lens.py compare examples/locker.json examples/jammed.json",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "自动机系统",
+      "State Lens"
+    ],
     "path": "state-lens--7c41--p14"
   },
   {
@@ -8085,6 +9255,11 @@
     "demo": "evidence/transport.png",
     "run": "python wind.py benchmark --out reproduction",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "研究",
+      "F",
+      "stencil-wind"
+    ],
     "path": "stencil-wind--33f78d6c--p02"
   },
   {
@@ -8130,6 +9305,13 @@
     "demo": "demo/print.html",
     "run": "stitchround.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "crochet",
+      "round notation",
+      "stitch graph",
+      "source map",
+      "print"
+    ],
     "path": "stitchround--13021313--p13"
   },
   {
@@ -8160,6 +9342,13 @@
     "demo": "evidence/tradeoffs.png",
     "run": "python study.py --output OUTPUT --sweep",
     "batch_id": "20261201-2791e7e3",
+    "keywords": [
+      "reservoir",
+      "hydropower",
+      "dynamic programming",
+      "forecast",
+      "mass balance"
+    ],
     "path": "storage-foresight--2791--p02"
   },
   {
@@ -8175,6 +9364,11 @@
     "demo": "docs/binary-risk.md",
     "run": "python check.py evidence/main",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "研究",
+      "F",
+      "strata-draw"
+    ],
     "path": "strata-draw--33f78d6c--p04"
   },
   {
@@ -8205,6 +9399,13 @@
     "demo": "index.html",
     "run": "python -m http.server 3040 --bind 127.0.0.1",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "generative art",
+      "stratigraphy",
+      "vector print",
+      "seed",
+      "event replay"
+    ],
     "path": "strata-press--fe49a5ab--p10"
   },
   {
@@ -8348,6 +9549,12 @@
     "demo": "evidence/v1-reports/first/report.json",
     "run": "python3 swatch.py examples/reference.csv examples/press-retest.csv --tolerance 2 --out report",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "印刷打样",
+      "CIEDE2000",
+      "品质控制",
+      "CIELAB"
+    ],
     "path": "swatch-ledger--c1d9afb7--p07"
   },
   {
@@ -8393,6 +9600,10 @@
     "demo": "figures/switch-hour.png",
     "run": "python experiment.py",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "F",
+      "用解析周期检查离散步长"
+    ],
     "path": "switch-hour--1cb6--p04"
   },
   {
@@ -8423,6 +9634,12 @@
     "demo": "print/cup.pdf",
     "run": "python rehearse.py --order CPT",
     "batch_id": "20261201-228c491e5f",
+    "keywords": [
+      "动作剧",
+      "event score",
+      "分角读谱",
+      "纸本演出"
+    ],
     "path": "table-of-pauses--228c491e5f--p09"
   },
   {
@@ -8438,6 +9655,13 @@
     "demo": "examples/key-stop-comparison.wav",
     "run": "python table_reed.py audit examples/estuary-bank",
     "batch_id": "20261201-993475da",
+    "keywords": [
+      "wavetable",
+      "sound design",
+      "audio DSP",
+      "harmonics",
+      "CLI"
+    ],
     "path": "table-reed--993475da--p12"
   },
   {
@@ -8465,6 +9689,10 @@
     "demo": "game.zip",
     "run": "python -m http.server 3000",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "B",
+      "秘密选帆令再同时结算"
+    ],
     "path": "tack-signals--1cb6--p10"
   },
   {
@@ -8480,6 +9708,11 @@
     "demo": "examples/inbox.jsonl",
     "run": "python tools/demo.py demo-output",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "需求",
+      "E",
+      "tag-loom"
+    ],
     "path": "tag-loom--33f78d6c--p11"
   },
   {
@@ -8536,6 +9769,12 @@
     "demo": "evidence/paths.png",
     "run": "python3 run.py grid --out replay",
     "batch_id": "20261201-68f0cdf3",
+    "keywords": [
+      "DTW",
+      "时间规整",
+      "时钟漂移",
+      "传感器仿真"
+    ],
     "path": "tempo-ribbon--68f0cdf3--p04"
   },
   {
@@ -8623,6 +9862,12 @@
     "demo": "evidence/trim.csv",
     "run": "python -B tickcarry.py study",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "sampling",
+      "rational time",
+      "quantization",
+      "media editing"
+    ],
     "path": "tickcarry--fe49a5ab--p04"
   },
   {
@@ -8638,6 +9883,12 @@
     "demo": "evidence/current/results.md",
     "run": "tickwheel.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "离散事件",
+      "日历队列",
+      "测量",
+      "同刻事件"
+    ],
     "path": "tickwheel--13021313--p04"
   },
   {
@@ -8653,6 +9904,13 @@
     "demo": "index.html",
     "run": "python -m http.server 3039 --bind 127.0.0.1",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "turn-based strategy",
+      "migration",
+      "estuary",
+      "resource management",
+      "seeded replay"
+    ],
     "path": "tidal-council--fe49a5ab--p09"
   },
   {
@@ -8725,6 +9983,11 @@
     "demo": "evidence/count-3x3.json",
     "run": "python3 -B tile.py compare examples/medallion.tile examples/turned.tile > match.json",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "群作用",
+      "环面",
+      "Burnside"
+    ],
     "path": "tile-quotient--7e91ac--p14"
   },
   {
@@ -8755,6 +10018,13 @@
     "demo": "demo.sh",
     "run": "timewitness.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "simple temporal network",
+      "difference constraints",
+      "schedule",
+      "negative cycle",
+      "certificate"
+    ],
     "path": "timewitness--13021313--p16"
   },
   {
@@ -8815,6 +10085,12 @@
     "demo": "evidence/editor-index.md",
     "run": "python3 lantern.py predict evidence/edition/model.json.gz --input fixtures/unseen.jsonl",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "主题索引",
+      "非负矩阵分解",
+      "留出评估",
+      "语料校读"
+    ],
     "path": "topic-lantern--4326--p13"
   },
   {
@@ -8890,6 +10166,13 @@
     "demo": "evidence/stone-stations.png",
     "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out my-stations",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "GPX",
+      "chainage",
+      "great-circle interpolation",
+      "waypoint",
+      "antimeridian"
+    ],
     "path": "trail-stations--1cb6--p16"
   },
   {
@@ -8920,7 +10203,31 @@
     "demo": "evidence/product.svg",
     "run": "python -m desk run evidence/product.fst かん --trace",
     "batch_id": "20261201-1cb6b284",
+    "keywords": [
+      "G",
+      "编译转导规则并串联检查字符串"
+    ],
     "path": "transducer-desk--1cb6--p13"
+  },
+  {
+    "title": "换乘余量账",
+    "summary": "按服务日历和服务日时钟连接计划到发、换乘下限",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "transfer-clock--c345--p07/project.json",
+    "source_sha256": "01b46a3e97620b5cb1312dbde5ff050bf50e74b0e205f31cab2238057fecfb0e",
+    "project_id": "20261201-c345d13252-P07",
+    "version": "d650700e52e3ce33e8e932a53cdd3fb74acb264f",
+    "review": "review/README.md",
+    "demo": "evidence/cairns.csv",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "GTFS",
+      "服务日",
+      "换乘余量"
+    ],
+    "path": "transfer-clock--c345--p07"
   },
   {
     "title": "Traverse Book · 导线平差工作底稿",
@@ -8965,6 +10272,11 @@
     "demo": "evidence/two-bit/conditions.csv",
     "run": "python3 experiment.py replay 2 41 14",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Viterbi",
+      "卷积码",
+      "配对检验"
+    ],
     "path": "trellis-margin--4326--p04"
   },
   {
@@ -8980,6 +10292,12 @@
     "demo": "evidence/cup-labels-preview.png",
     "run": "python examples/demo.py citrus-demo",
     "batch_id": "20261201-228c491e5f",
+    "keywords": [
+      "triangle test",
+      "blind sensory panel",
+      "exact binomial",
+      "randomization"
+    ],
     "path": "triangle-tray--228c491e5f--p08"
   },
   {
@@ -8995,6 +10313,12 @@
     "demo": "evidence/v3-relation-7784241.txt",
     "run": "python turnbook.py examples/york-stoke.osm 270186",
     "batch_id": "20261202-18dc73",
+    "keywords": [
+      "OpenStreetMap",
+      "turn restrictions",
+      "data quality",
+      "directed edges"
+    ],
     "path": "turn-relation-book--18dc73--p05"
   },
   {
@@ -9068,6 +10392,13 @@
     "review": "../_lab/batches/20261201-b7f31/report.md",
     "demo": "examples/iris.svg",
     "batch_id": "20261201-b7f31",
+    "keywords": [
+      "drawing-language",
+      "affine-transforms",
+      "device-path",
+      "trace-replay",
+      "SVG"
+    ],
     "path": "turtle-stack--b7f31--p12"
   },
   {
@@ -9095,6 +10426,10 @@
     "demo": "film/salt-in-the-teeth.mp4",
     "run": "播放 film/salt-in-the-teeth.mp4",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "type",
+      "tide"
+    ],
     "path": "type-tide--a93e6c--p15"
   },
   {
@@ -9139,6 +10474,12 @@
     "demo": "examples/oxford/field-plates.pdf",
     "run": "python umbra.py --latitude 39.9 --out my-dial",
     "batch_id": "20261201-c1d9afb7",
+    "keywords": [
+      "水平日晷",
+      "真太阳时",
+      "裁折纸样",
+      "三维投影"
+    ],
     "path": "umbra-dial--c1d9afb7--p15"
   },
   {
@@ -9154,6 +10495,13 @@
     "demo": "film/under-one-red-roof.mp4",
     "run": "render.py",
     "batch_id": "20261201-13021313",
+    "keywords": [
+      "动画短片",
+      "电影",
+      "多平面视差",
+      "立体声",
+      "分镜谱"
+    ],
     "path": "umbra-film--13021313--p10"
   },
   {
@@ -9199,6 +10547,10 @@
     "demo": "evidence/v3-contract.txt",
     "run": "python3 unit_forge.py examples/acceptance.uf",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "unit",
+      "forge"
+    ],
     "path": "unit-forge--a93e6c--p13"
   },
   {
@@ -9229,6 +10581,11 @@
     "demo": "examples/watch.trace.jsonl",
     "run": "python unspool.py examples/register.us --input 20 --input -7 --script examples/watch.session",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "系统",
+      "G",
+      "unspool-vm"
+    ],
     "path": "unspool-vm--33f78d6c--p13"
   },
   {
@@ -9274,6 +10631,12 @@
     "demo": "evidence/chaucer-comparison.json",
     "run": "python3 variant_folio.py compare examples/chaucer.xml La Hg",
     "batch_id": "20261202-a9f31e",
+    "keywords": [
+      "TEI",
+      "critical apparatus",
+      "witness",
+      "textual criticism"
+    ],
     "path": "variant-folio--a9f31e--p07"
   },
   {
@@ -9289,6 +10652,10 @@
     "demo": "index.html",
     "run": "浏览器打开 index.html，在叶脉上落笔，查看同帧对照。",
     "batch_id": "20261201-a93e6c",
+    "keywords": [
+      "vein",
+      "garden"
+    ],
     "path": "vein-garden--a93e6c--p10"
   },
   {
@@ -9305,6 +10672,26 @@
     "run": "python3 -B vernier.py read examples/lesson.json",
     "batch_id": "20261201-f33702",
     "path": "vernier-paperworks--f33702--p16"
+  },
+  {
+    "title": "回文轨道",
+    "summary": "用带重合音节或字符的约束环构造双向诗路并排印",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "verse-orbit--c345--p11/project.json",
+    "source_sha256": "84ed4bc507d166355aa5b1b4bf68e895e874e64633fbb8141a0cd5084de9355b",
+    "project_id": "20261201-c345d13252-P11",
+    "version": "792d12be75b5dd96eef92cd0eade4eae505625f0",
+    "review": "review/README.md",
+    "demo": "evidence/v3/borrowed-shore.svg",
+    "run": "README.md",
+    "batch_id": "20261201-c345d13252",
+    "keywords": [
+      "双向诗",
+      "SVG",
+      "约束求解"
+    ],
+    "path": "verse-orbit--c345--p11"
   },
   {
     "title": "停渡簿",
@@ -9347,6 +10734,12 @@
     "demo": "evidence/ring.txt",
     "run": "python replay.py examples/on-call.json",
     "batch_id": "20261201-d87c50",
+    "keywords": [
+      "snapshot isolation",
+      "write skew",
+      "MVCC",
+      "transaction simulator"
+    ],
     "path": "version-weir--d87c50--p15"
   },
   {
@@ -9392,6 +10785,10 @@
     "demo": "evidence/v3-packing.txt",
     "run": "python example.py",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "离线归档",
+      "Volume Crate"
+    ],
     "path": "volume-crate--7c41--p05"
   },
   {
@@ -9407,6 +10804,11 @@
     "demo": "evidence/cycles.png",
     "run": "python ledger.py examples/pulse.json",
     "batch_id": "20261201-7e91ac",
+    "keywords": [
+      "有限体积",
+      "质量守恒",
+      "重映射"
+    ],
     "path": "volume-ledger--7e91ac--p02"
   },
   {
@@ -9422,6 +10824,12 @@
     "demo": "performance/voice.wav",
     "run": "python verify.py",
     "batch_id": "20261201-33f78d6c",
+    "keywords": [
+      "元音",
+      "共振峰",
+      "艺术",
+      "作曲"
+    ],
     "path": "vowel-glass--33f78d6c--p15"
   },
   {
@@ -9511,6 +10919,13 @@
     "demo": "evidence/audition.wav",
     "run": "python -B wavecue.py info examples/flute-g6.wav",
     "batch_id": "20261201-fe49a5ab",
+    "keywords": [
+      "sampler",
+      "PCM",
+      "loop editing",
+      "crossfade",
+      "k-d tree"
+    ],
     "path": "wavecue--fe49a5ab--p14"
   },
   {
@@ -9526,6 +10941,12 @@
     "demo": "evidence/solar-proof.svg",
     "run": "python -m http.server 8100 --bind 127.0.0.1",
     "batch_id": "20261201-7c41e938",
+    "keywords": [
+      "wax resist",
+      "pysanky",
+      "inverse masks",
+      "registration proof"
+    ],
     "path": "wax-ova--7c41--p10"
   },
   {
@@ -9595,6 +11016,12 @@
     "demo": "evidence/desktop.png",
     "run": "python3 -m http.server 4416 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
+    "keywords": [
+      "Mastermind",
+      "重复色",
+      "最坏分支",
+      "回放"
+    ],
     "path": "wick-press--4326--p16"
   },
   {
@@ -9625,6 +11052,12 @@
     "demo": "evidence/heather-chart.svg",
     "run": "python3 pooling.py plan examples/heather.json",
     "batch_id": "20261201-c79237b0b4",
+    "keywords": [
+      "knitting",
+      "planned pooling",
+      "variegated yarn",
+      "periodic intervals"
+    ],
     "path": "yarn-grade--c792--p05"
   }
 ]
