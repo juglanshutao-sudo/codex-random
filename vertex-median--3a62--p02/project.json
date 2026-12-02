@@ -8,6 +8,9 @@
   "main_user_action": "在数据点处启动二维加权几何中位求解并比较证书",
   "inputs_outputs": "加权点云、起点、容差→路径、目标、残差、失败见证",
   "title": "落在样点的中位数",
-  "status": "立项",
-  "version": "V0"
+  "status": "awaiting independent review",
+  "version": "V1",
+  "demo": "demo.py",
+  "review": "REVIEW.md",
+  "run": "python -B demo.py --out replay"
 }

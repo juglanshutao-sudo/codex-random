@@ -8,6 +8,9 @@
   "main_user_action": "追踪有限随机位在首次越阈时刻上的影响",
   "inputs_outputs": "脉冲、定点位宽、门限→预算账、首次到达分布和最差轨迹",
   "title": "门限之前的随机位",
-  "status": "立项",
-  "version": "V0"
+  "status": "awaiting independent review",
+  "version": "V1",
+  "demo": "examples/pulses.json",
+  "review": "REVIEW.md",
+  "run": "python -B bitbank.py examples/pulses.json"
 }
