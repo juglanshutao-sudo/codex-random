@@ -39,7 +39,7 @@ function render(){
  $("#game").innerHTML='<section class="hero"><div><div class="kicker">Dry season council</div><h1>Bracken Estuary</h1><p>Steward the salt basin for six weeks. Earn the council’s charter.</p></div><div class="turnBox"><div class="cap">Season calendar</div><strong>'+heading+'</strong><div aria-hidden="true" class="turnStrip">'+Array.from({length:6},(_,i)=>'<i class="'+(i<times?'past':i===times?'now':'')+'"></i>').join("")+'</div><div class="meta">'+(game.ending?'Final ballot held':'of 06 weeks')+'</div></div></section>'+
  (notice?'<p role="alert" class="saveNotice">'+notice+'</p>':'')+
  '<div class="layout"><div class="basinGroup"><section class="plate"><div class="sectionHead"><h2>Basin survey</h2><span class="meta">Seed · '+game.seed+'</span></div><figure class="map"><div class="mapSurface"><img src="art/basin.webp" alt="Engraved panorama of white salt pans, a winding levee and green fields around Bracken Estuary.">'+pins+'</div><figcaption class="mapfoot"><span>Bracken Estuary · lower tidal basin</span><span class="north">N ↗</span></figcaption></figure><div class="reserves">'+stats.map(([k,icon,lab,unit])=>'<div class="stat '+k+'"><div class="row">'+I(icon)+lab+'</div><strong>'+s[k]+'</strong><small>'+unit+'</small><div aria-hidden="true" class="statbar"><i style="width:'+s[k]/12*100+'%"></i></div></div>').join("")+'</div></section>'+
- '<section class="council"><div class="sectionHead"><h2>Council standing</h2><span class="badge">'+s.seals+' / 3 seals</span></div><div class="votegrid">'+votesHtml(E.ballots(s))+'</div><div class="brief">'+(last?'<b>Week '+last.week+' · '+E.works[last.action].name+'.</b> '+last.notes.join(" ")+(last.ballot!==null?' Ballot '+last.ballot+'/3.':''):'Ballots fall in weeks 2, 4 and 6. A majority earns a seal.')+(s.pending?' Next week’s soil change <b>'+signed(s.pending)+'</b>.':'')+'</div></section></div>'+
+ '<section class="council"><div class="sectionHead"><h2>Council standing</h2><span class="badge">'+s.seals+' / 3 seals</span></div><div class="votegrid">'+votesHtml(E.ballots(s))+'</div><div class="brief">'+(last?'<b>Week '+last.week+' · '+E.works[last.action].name+'.</b> '+last.notes.join(" ")+(last.ballot!==null?' Ballot '+last.ballot+'/3.':''):'Ballots fall in weeks 2, 4 and 6. A majority earns a seal.')+(s.pending?' '+(game.ending?'Soil change left by the charter':'Next week’s soil change')+' <b>'+signed(s.pending)+'</b>.':'')+'</div></section></div>'+
  '<section class="orderPane" aria-label="Weekly orders">'+order+'</section></div>';
 }
 function signed(n){return n>0?'+'+n:''+n;}
@@ -48,18 +48,47 @@ function modal(title,html){
  const d=$("#modal");if(!d.open)d.showModal();d.scrollTop=0;
 }
 function guide(){
- modal("Field guide",'<p class="dialogLead">Your charge is to keep Bracken Estuary fed and secure a six-week charter.</p><h3>Earn the charter</h3><p>Finish with at least 1 grain, earn a majority in week 6, and hold two or more seals. Two of three seats make a majority. Votes take place after work, harvest and dues in weeks 2, 4 and 6.</p><h3>Read the basin</h3><ul class="notes"><li>Each week, last week’s salt change reaches the soil first. Your order then takes effect, followed by the weather and harvest.</li><li>Soil salt 0–3 yields 3 grain, 4–6 yields 2, 7–9 yields 1, and 10–12 yields 0. Households eat 2 grain per week. Rain adds 1 to harvest and flushes 1 salt. Dry wind costs 1 harvest.</li><li>A spring tide checks the levee after your order. Below 3 strength, it spoils 2 grain and adds 2 salt. Every spring tide wears 2 levee.</li><li>Drawing earns 3 coin and adds 3 soil salt next week. Irrigation costs 1 coin, adds 2 grain now and flushes 3 salt next week. A levee repair costs 1 coin and raises strength by 3.</li><li>Resources stay between 0 and 12. Ballot weeks pay up to 1 coin in dues. Soil salt queued in week 6 informs the green-inheritance ending.</li></ul><h3>Keep a season</h3><p>Your issued orders save on this browser. Open the season ledger to export, restore or inspect each week. The same seed and orders reproduce the same season.</p>');
+ modal("Field guide",'<p class="dialogLead">Your charge is to keep Bracken Estuary fed and secure a six-week charter.</p><h3>Earn the charter</h3><p>Finish with at least 1 grain, earn a majority in week 6, and hold two or more seals. Two of three seats make a majority. Votes take place after work, harvest and dues in weeks 2, 4 and 6.</p><h3>Read the basin</h3><ul class="notes"><li>Each week, last week’s salt change reaches the soil first. Your order then takes effect, followed by the weather and harvest.</li><li>Soil salt 0–3 yields 3 grain, 4–6 yields 2, 7–9 yields 1, and 10–12 yields 0. Households eat 2 grain per week. Rain adds 1 to harvest and flushes 1 salt. Dry wind costs 1 harvest.</li><li>A spring tide checks the levee after your order. Below 3 strength, it spoils 2 grain and adds 2 salt. Every spring tide wears 2 levee.</li><li>Drawing earns 3 coin and adds 3 soil salt next week. Irrigation costs 1 coin, adds 2 grain now and flushes 3 salt next week. A levee repair costs 1 coin and raises strength by 3.</li><li>Resources stay between 0 and 12. Ballot weeks pay up to 1 coin in dues. Soil salt queued in week 6 informs the green-inheritance ending.</li></ul><h3>Keep a season</h3><p>Your issued orders save on this browser. Open the season ledger to export, restore, inspect each week or compare an alternate public work. The same seed and orders reproduce the same season.</p>');
 }
 function ledger(){
  modal("Season ledger",'<p class="dialogLead">Seed '+game.seed+' · '+game.log.length+' of 6 orders issued · '+game.state.seals+' seals</p>'+
  (!game.log.length?'<p>The ledger opens with the first issued order.</p>':'')+
  game.log.map(r=>'<details class="ledgerRow"><summary><span class="meta">W'+r.week+'</span>'+E.works[r.action].name+' · '+E.weather[r.sky].name+'</summary><p>'+r.notes.join(" ")+'</p><p>'+stats.map(([k,,name])=>name+' '+r.before[k]+' → '+r.after[k]).join(' · ')+'</p><p>Pending soil change '+signed(r.after.pending)+'. '+(r.ballot===null?'No ballot this week.':r.votes.map(v=>v.name+' '+(v.yes?'yes':'no')).join(' · ')+'. Seal '+(r.ballot>=2?'earned':'withheld')+'.')+'</p></details>').join('')+
  (game.ending?'<h3>'+game.ending.title+'</h3><p>'+game.ending.text+'</p>':'')+
- '<div class="actions"><button data-go="export">Export season</button><button data-go="import">Import season</button>'+(game.log.length?'<button data-go="watch">Replay orders</button>':'')+'</div><input type="file" id="file" accept="application/json,.json" hidden><p id="formError" role="alert" class="error"></p>');
+ '<div class="actions"><button data-go="export">Export season</button><button data-go="import">Import season</button>'+(game.log.length?'<button data-go="watch">Replay orders</button><button data-go="compare">Compare an order</button>':'')+'</div><input type="file" id="file" accept="application/json,.json" hidden><p id="formError" role="alert" class="error"></p>');
 }
-let frame=0, imported=null;
+let frame=0, imported=null, compared=null;
 function watch(){
  const r=game.log[frame];modal('Order replay','<p class="meta">Seed '+game.seed+' · Week '+r.week+' / '+game.log.length+'</p><h3>'+E.works[r.action].name+'</h3><p>'+E.weather[r.sky].name+'. '+r.notes.join(" ")+'</p><p>'+stats.map(([k,,name])=>name+' '+r.before[k]+' → '+r.after[k]).join(' · ')+'</p><p>'+ (r.ballot===null?'No ballot this week.':r.ballot+' of 3 voted in favor. '+r.after.seals+' seals held.')+'</p><div class="actions"><button data-go="prev" '+(frame===0?'disabled':'')+'>Previous week</button><button data-go="next" '+(frame===game.log.length-1?'disabled':'')+'>Next week</button><button data-go="ledger">Ledger</button></div>');
+}
+function compare(week,work){
+ const original=game.log[week-1];
+ const eligible=Object.keys(E.works).filter(k=>k!==original.action&&(k==='draw'||original.before.coin>=1));
+ work=eligible.includes(work)?work:eligible[0];
+ const weekOptions=game.log.map(r=>'<option value="'+r.week+'" '+(r.week===week?'selected':'')+'>Week '+r.week+' · '+E.works[r.action].name+'</option>').join('');
+ const workOptions=eligible.map(k=>'<option value="'+k+'" '+(k===work?'selected':'')+'>'+E.works[k].name+'</option>').join('');
+ const form='<div class="compareForm"><label>Change an issued week<select id="compareWeek">'+weekOptions+'</select></label><label>Alternative work<select id="compareWork" '+(!work?'disabled':'')+'>'+workOptions+'</select></label></div>';
+ let body='<p class="dialogLead">Change one order and keep the same forecast and later orders. Your active season stays saved while you compare.</p>'+form;
+ if(!work){
+   compared=null;modal('Compare an order',body+'<p>The treasury was empty at the start of week '+week+'. Drawing salt was the only affordable work.</p><div class="actions"><button data-go="ledger">Back to ledger</button></div>');
+   return;
+ }
+ compared=E.compareOrder(game,week,work);
+ const alt=compared.alternate, block=compared.blocked;
+ const end=alt.log.length;
+ const activeAt=game.log[end-1].after,other=alt.log[end-1].after;
+ const column=(lab,x,y)=>'<tr><th scope="row">'+lab+'</th><td>'+x+'</td><td class="'+(x===y?'':'changed')+'">'+y+'</td></tr>';
+ const status=block?'Stops before week '+block.week:alt.ending?alt.ending.title:'Through week '+end;
+ body+='<div class="comparisonResult"><div class="cap">Alternative outcome</div><h3>'+status+'</h3><p>'+(block?'The original week '+block.week+' order, '+E.works[block.action].name+', needs 1 coin. The alternative has 0. Continue the fork to choose a different work.':alt.ending?'Original ending: '+game.ending.title+'.':'Both paths include all issued orders.')+'</p></div>';
+ body+='<table class="compareTable"><caption>After week '+end+'</caption><thead><tr><th scope="col">Basin</th><th scope="col">Original</th><th scope="col">Alternative</th></tr></thead><tbody>'+stats.map(([k,,lab])=>column(lab,activeAt[k],other[k])).join('')+column('Seals',activeAt.seals,other.seals)+'</tbody></table>';
+ body+='<h3>Week by week</h3>'+alt.log.slice(week-1).map(row=>{
+   const was=game.log[row.week-1];
+   const vote=v=>v.ballot===null?'no ballot':v.ballot+'/3 votes';
+   const voters=was.votes.filter((v,i)=>v.yes!==row.votes[i].yes).map(v=>v.name);
+   return '<details class="ledgerRow"><summary><span class="meta">W'+row.week+'</span>'+E.works[row.action].name+' · '+row.harvest+' grain harvested</summary><p>'+E.weather[row.sky].name+'. Original → alternative: harvest '+was.harvest+' → '+row.harvest+', soil salt '+was.after.soil+' → '+row.after.soil+', pending salt '+signed(was.after.pending)+' → '+signed(row.after.pending)+'.</p><p>Original '+vote(was)+' · alternative '+vote(row)+'. '+(row.ballot!==null&&voters.length?'Changed seats: '+voters.join(', ')+'.':'')+'</p></details>';
+ }).join('');
+ body+='<div class="actions"><button data-go="adopt">Continue this fork</button><button data-go="ledger">Back to ledger</button></div>';
+ modal('Compare an order',body);
 }
 function newSeason(){
  modal("Start a season",'<p class="dialogLead">The seed sets the weather for all six weeks. Starting a season replaces the current one. Export its ledger first to keep a copy.</p><form id="seedForm"><label for="seed">Season seed</label><input id="seed" maxlength="24" value="'+game.seed+'" required><div class="actions"><button type="button" data-go="random">Random seed</button><button type="submit">Start season</button></div><p id="formError" role="alert" class="error"></p></form>');
@@ -71,6 +100,12 @@ function dispatch(action){
  if(action==="new")return newSeason();
  if(action==="retry")return setGame(E.replay(game.seed));
  if(action==="random"){const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);$("#seed").value="MARSH-"+bytes[0].toString(36).toUpperCase();return;}
+ if(action==="compare")return compare(1);
+ if(action==="adopt"&&compared){
+   return modal("Continue this fork",'<p>The active season will be replaced with the alternative '+compared.alternate.actions.length+'-order record for <b>'+game.seed+'</b>. Export the original from the ledger first to keep both paths.</p><div class="actions"><button data-go="acceptFork">Use alternative season</button><button data-go="backFork">Back to comparison</button></div>');
+ }
+ if(action==="backFork"&&compared)return compare(compared.week,compared.action);
+ if(action==="acceptFork"&&compared){setGame(compared.alternate);compared=null;return;}
  if(action==="watch"){frame=0;return watch();}
  if(action==="prev"||action==="next"){frame+=action==="prev"?-1:1;return watch();}
  if(action==="issue"){
@@ -95,6 +130,10 @@ document.addEventListener("click",event=>{
 });
 document.addEventListener('submit',e=>{if(e.target.id!=="seedForm")return;e.preventDefault();try{setGame(E.replay($("#seed").value.trim()));}catch(err){$("#formError").textContent=err.message;}});
 document.addEventListener('change',async e=>{
+ if(e.target.id==="compareWeek"||e.target.id==="compareWork"){
+   const control=e.target.id;compare(Number($("#compareWeek").value),control==="compareWork"?$("#compareWork").value:null);
+   document.getElementById(control).focus({preventScroll:true});return;
+ }
  if(e.target.id!=="file")return;
  try{
    const file=e.target.files[0];if(!file)return;if(file.size>16384)throw new Error("Choose a season file smaller than 16 KB.");
