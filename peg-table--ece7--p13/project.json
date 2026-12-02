@@ -12,10 +12,10 @@
     "四列残局",
     "确定性回放"
   ],
-  "status": "v3_awaiting_recheck",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python3 -m http.server 8013 --bind 127.0.0.1（在本目录运行，然后访问 http://localhost:8013/）",
-  "review": "视觉与功能审查的问题已修正，新增残局反事实推演与实测。等待独立复验。",
+  "review": "REVIEW.md",
   "evidence": [
     "examples/v0.mjs",
     "evidence/v0.json",
@@ -30,5 +30,7 @@
     "evidence/mobile-win.png",
     "evidence/comparison.png",
     "evidence/comparison-mobile.png"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "a60ea197573db8d832d1707e539276f430f7f617"
 }

@@ -304,7 +304,35 @@
       "owner": "/root/p09",
       "research": false,
       "demand": false,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "9a353a396faf85b202c19399f38ceb18ddff2889",
+      "reviews": [
+        {
+          "file": "reviews/play.md",
+          "agent": "/root/review_play",
+          "revision": "9a353a396faf85b202c19399f38ceb18ddff2889"
+        }
+      ],
+      "evidence": [
+        "evidence/process.md",
+        "evidence/v0.ndjson",
+        "evidence/rules.txt",
+        "evidence/browser.txt",
+        "evidence/desktop.png",
+        "evidence/mobile.png",
+        "evidence/win.png",
+        "examples/morning.json",
+        "evidence/contrast.txt",
+        "evidence/paused.png",
+        "evidence/replay.png",
+        "evidence/replay-check.txt",
+        "evidence/exports/oven-tide-shift-2-turn-14.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P10": {
       "title": "狭缝舞谱",
@@ -336,7 +364,35 @@
       "owner": "/root/p13",
       "research": false,
       "demand": false,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "a60ea197573db8d832d1707e539276f430f7f617",
+      "reviews": [
+        {
+          "file": "reviews/play.md",
+          "agent": "/root/review_play",
+          "revision": "a60ea197573db8d832d1707e539276f430f7f617"
+        }
+      ],
+      "evidence": [
+        "examples/v0.mjs",
+        "evidence/v0.json",
+        "evidence/engine.txt",
+        "evidence/browser.json",
+        "evidence/desktop.png",
+        "evidence/mobile.png",
+        "examples/table-0317.json",
+        "examples/end-08.json",
+        "DEVELOPMENT.md",
+        "evidence/blocked.png",
+        "evidence/mobile-win.png",
+        "evidence/comparison.png",
+        "evidence/comparison-mobile.png"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P14": {
       "title": "直带几何",

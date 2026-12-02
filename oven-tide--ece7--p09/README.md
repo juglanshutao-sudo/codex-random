@@ -59,3 +59,5 @@ python3 -B tests/contrast.py
 负责人为 `/root/p09`，目录为 `oven-tide--ece7--p09`。代码、班次设计、窑炉砖纹与面包线稿均为本项目原创。未嵌入第三方游戏素材或字体；使用设备字体。作品的排程规则是游戏抽象。
 
 [方案、参照与阶段记录](evidence/process.md) · [核心搜索原始结果](evidence/v0.ndjson) · [规则与回放实测](evidence/rules.txt) · [浏览器实测](evidence/browser.txt) · [项目状态](project.json)
+
+[独立审查、受审版本与复现记录](REVIEW.md)

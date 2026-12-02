@@ -54,3 +54,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 tests/browser.py
 第一条覆盖顺子、叠加、31、封轮、末张与 100 个种子的复现。第二条枚举八张残局的全部 1,980 条合法完整路径，输出逐张账目。第三条启动临时本地服务器，实玩 52 手和胜负两种残局，检查触摸、键盘、存档恢复、导入导出并生成截图。[核验数据](evidence/browser.json) · [得分测试](evidence/engine.txt) · [残局穷举](evidence/v0.json) · [窄屏实况](evidence/mobile.png)
 
 详见[参照、设计与迭代记录](DEVELOPMENT.md)。项目登记号为 `20261201-ece7f16465-P13`，负责人为 P13 开发席。本目录包含完整可分发的游戏源码和原创夹具。
+
+[独立审查、受审版本与复现记录](REVIEW.md)
