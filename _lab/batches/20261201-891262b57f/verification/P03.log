@@ -1,0 +1,22 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_camera_and_error_controls (test_silhouette.GeometryChecks.test_camera_and_error_controls) ... ok
+test_depth_and_winding_independence_of_mask (test_silhouette.GeometryChecks.test_depth_and_winding_independence_of_mask) ... ok
+test_exact_budget_identity_locked_and_unreachable (test_silhouette.GeometryChecks.test_exact_budget_identity_locked_and_unreachable) ... ok
+test_failure_does_not_replace_destination (test_silhouette.GeometryChecks.test_failure_does_not_replace_destination) ... usage: silhouette [-h] {bench,compare} ...
+silhouette: error: output path exists; choose a new directory
+ok
+test_families_are_closed_and_oriented (test_silhouette.GeometryChecks.test_families_are_closed_and_oriented) ... ok
+test_gain_undefined_when_identity_baseline (test_silhouette.GeometryChecks.test_gain_undefined_when_identity_baseline) ... ok
+test_matched_lock_count_and_distinct_view_priority (test_silhouette.GeometryChecks.test_matched_lock_count_and_distinct_view_priority) ... ok
+test_obj_roundtrip_and_input_validation (test_silhouette.GeometryChecks.test_obj_roundtrip_and_input_validation) ... ok
+test_standalone_seeds_reproduce_benchmark_cases (test_silhouette.GeometryChecks.test_standalone_seeds_reproduce_benchmark_cases) ... ok
+test_surface_exact_plane_edge_and_corner (test_silhouette.GeometryChecks.test_surface_exact_plane_edge_and_corner) ... ok
+test_vertex_link_rejects_bowtie (test_silhouette.GeometryChecks.test_vertex_link_rejects_bowtie) ... ok
+test_cameras_keep_pairs_orthogonal_and_eval_disjoint (test_transfer.TransferChecks.test_cameras_keep_pairs_orthogonal_and_eval_disjoint) ... ok
+test_canonical_transfer_replays_registered_evidence (test_transfer.TransferChecks.test_canonical_transfer_replays_registered_evidence) ... ok
+test_jaccard_set_interpretation (test_transfer.TransferChecks.test_jaccard_set_interpretation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.927s
+
+OK

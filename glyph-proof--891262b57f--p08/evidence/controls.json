@@ -1,0 +1,138 @@
+{
+  "equivalent.ttf": {
+    "exit": 0,
+    "sha256": [
+      "bfb6cd103f06ce060453f0baa47e6b4b68b3fcb5d46138abf34fcd0088d24e2d",
+      "bfb6cd103f06ce060453f0baa47e6b4b68b3fcb5d46138abf34fcd0088d24e2d",
+      "bfb6cd103f06ce060453f0baa47e6b4b68b3fcb5d46138abf34fcd0088d24e2d"
+    ],
+    "blocked": {},
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "6bba042489c80ee29e161feb777165baa20a87f49cec85c8b38fb2fad028d210"
+  },
+  "equivalent.woff": {
+    "exit": 0,
+    "sha256": [
+      "29b43f7558e6ceb7ac87a80d7a03b7f4ce685650add082add4617b6d6e79fa3d",
+      "29b43f7558e6ceb7ac87a80d7a03b7f4ce685650add082add4617b6d6e79fa3d",
+      "29b43f7558e6ceb7ac87a80d7a03b7f4ce685650add082add4617b6d6e79fa3d"
+    ],
+    "blocked": {},
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "38f03a481b6fa346447023b56d58e6062d516ae67c9aaba6437f344c3bc3c8cb"
+  },
+  "lost-liga.ttf": {
+    "exit": 1,
+    "sha256": [
+      "1c5530245a10e9c735bee4fca4eadc04ed126279a3579cd4b6acb37bc4ec6f68",
+      "1c5530245a10e9c735bee4fca4eadc04ed126279a3579cd4b6acb37bc4ec6f68",
+      "1c5530245a10e9c735bee4fca4eadc04ed126279a3579cd4b6acb37bc4ec6f68"
+    ],
+    "blocked": {
+      "fi-on": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "text": "fi",
+          "reasons": [
+            "cluster_layout",
+            "outline",
+            "advance"
+          ]
+        },
+        {
+          "span": [
+            2,
+            4
+          ],
+          "text": "fi",
+          "reasons": [
+            "cluster_layout",
+            "outline",
+            "advance"
+          ]
+        }
+      ]
+    },
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "ca96f455a7574a0b9777a88e71898d1f74e0162c8c30f1080d98aabb32dad37a"
+  },
+  "lost-mark.ttf": {
+    "exit": 1,
+    "sha256": [
+      "e302e84d4d971bb8e12010625cd53735c4b4f61ae1400945fe31983f15c70c5f",
+      "e302e84d4d971bb8e12010625cd53735c4b4f61ae1400945fe31983f15c70c5f",
+      "e302e84d4d971bb8e12010625cd53735c4b4f61ae1400945fe31983f15c70c5f"
+    ],
+    "blocked": {
+      "accent": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "text": "á",
+          "reasons": [
+            "candidate_notdef",
+            "outline",
+            "advance",
+            "offset"
+          ]
+        }
+      ]
+    },
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "c708227fa37425b32539ce1bd0d67a7ecddb5f2bc8b790ff598e1b208988a023"
+  },
+  "lost-anchor.ttf": {
+    "exit": 1,
+    "sha256": [
+      "0798b98b5c3bc3ca001ec4ed13d77c91cccf7f8e9813ed54685818a3fac13a38",
+      "0798b98b5c3bc3ca001ec4ed13d77c91cccf7f8e9813ed54685818a3fac13a38",
+      "0798b98b5c3bc3ca001ec4ed13d77c91cccf7f8e9813ed54685818a3fac13a38"
+    ],
+    "blocked": {
+      "accent": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "text": "á",
+          "reasons": [
+            "offset"
+          ]
+        }
+      ]
+    },
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "1911e8e0edcca60fa5a3eae3f913bb640b2bdb98fbb601fc5dab3bf9e3d54b16"
+  },
+  "lost-init.ttf": {
+    "exit": 1,
+    "sha256": [
+      "e63c763d270eab544d69d567d9edfea81a51cde31a4f98814f34a4e71fe1030c",
+      "e63c763d270eab544d69d567d9edfea81a51cde31a4f98814f34a4e71fe1030c",
+      "e63c763d270eab544d69d567d9edfea81a51cde31a4f98814f34a4e71fe1030c"
+    ],
+    "blocked": {
+      "joining": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "text": "ب",
+          "reasons": [
+            "outline",
+            "advance"
+          ]
+        }
+      ]
+    },
+    "source_sha": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "candidate_sha": "b8894bdb4dc2a0f66d98a0069757ed1450231ea5047b3721635781b4fe083ee7"
+  }
+}

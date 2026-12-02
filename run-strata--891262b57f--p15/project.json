@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P15",
+  "slot": "P15",
+  "title": "有序层实验台",
+  "path": "run-strata--891262b57f--p15",
+  "category": "G",
+  "purpose": "对磁盘键值库写删查并观察合并和恢复",
+  "audience": "存储引擎学习者",
+  "core_mechanism": "带序号的有序运行文件、墓碑、原子版本清单与合并",
+  "inputs_outputs": "键值与操作序列 → 持久数据及合并统计",
+  "owner": "/root/p15",
+  "status": "研发与独立评审通过",
+  "exploration": false,
+  "demand_evidence_required": false,
+  "claim_event_id": "20261201-891262b57f/P15/1",
+  "claim_sequence": 159,
+  "version": "V3",
+  "validated_code": "366c4bb5548791cb9ac1db191b69fff1d8b399ca",
+  "demo": "evidence/v3-index-costs.json",
+  "evidence": "evidence/v3-index-costs.json",
+  "run": "python3 -B strata.py evidence/example.db scan",
+  "outcome": "226 个查询与参考模型一致。在 96 次均匀点查中，解码字节从 1,016,513 降至 56,203。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_systems",
+      "verified_revision": "366c4bb5548791cb9ac1db191b69fff1d8b399ca",
+      "report": "reviews/review_systems.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/366c4bb5548791cb9ac1db191b69fff1d8b399ca/run-strata--891262b57f--p15"
+}

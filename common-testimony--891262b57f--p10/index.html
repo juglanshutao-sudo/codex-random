@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同页异供 · 双人删诗工作台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="brand"><span class="plate" aria-hidden="true"></span>同页异供</div><span class="imprint">双人删诗工作台</span><span class="saved" id="saved" role="status"></span></header>
+<main>
+<div class="heading"><div><p class="eyebrow">母文手稿</p><h1 id="title"></h1></div><button id="edit">编写母文</button></div>
+<div class="folio">
+<section class="manuscript">
+<nav aria-label="写作视图" class="views"><button id="va">甲 · 圈词</button><button id="vb">乙 · 圈词</button><button id="vc">叠合对读</button></nav>
+<div class="paper"><div class="legend"><strong id="what"></strong><span id="count"></span></div>
+<p id="hint"></p>
+<div id="grid" aria-label="母文词格"></div>
+</div>
+</section>
+<aside class="reading"><div class="readhead"><span class="eyebrow" id="readtype"></span><span class="registration" aria-hidden="true">⊕</span></div><div id="readings" aria-live="polite" aria-atomic="true"></div>
+<div class="readfoot"><button id="clear">清空本版</button> <button id="undo" disabled>撤销</button> <button id="redo" disabled>重做</button></div>
+</aside></div>
+<footer><div class="tools" aria-label="作品文件"><button id="save">保存作品</button><button id="load">重开作品</button><input type="file" id="file" accept=".json,application/json" hidden><button id="export">导出对读文本</button><button id="print">打印母文与遮片</button></div>
+<details id="exchange"><summary>异地合写</summary><p>先把同一份空白母文交给两位作者。各自在自己的圈词页写作，完成后交换单人稿。</p>
+<div class="tools"><button id="blank">下载空白母文</button><button id="sendrole"></button><button id="receiverole"></button><input id="rolefile" type="file" accept=".json,application/json" hidden></div>
+<p id="exchangeinfo" role="status"></p></details>
+<p id="message" role="status"></p></footer>
+</main>
+<dialog id="editor"><form id="form"><h2>编写母文</h2><label>作品标题<input id="drafttitle" required maxlength="72"></label><div class="pair"><label>甲的立场<input id="roleA" required maxlength="32"></label><label>乙的立场<input id="roleB" required maxlength="32"></label></div><label>母文词格<textarea id="source" rows="6" required></textarea></label><p>空格分词，回车另起一行。每格最多 8 字，每排 6 格，整版最多 10 排。修改词格会清空两份圈选，可撤销恢复。</p><p id="error" role="alert"></p><div class="dialogbuttons"><button type="button" id="cancel">取消</button><button class="primary">应用母文</button></div></form></dialog>
+<dialog id="mergebox" aria-labelledby="mergetitle"><h2 id="mergetitle"></h2><p id="mergeintro"></p><section class="mergepiece"><h3>本机的伙伴版</h3><p id="beforewords"></p><small id="beforeids"></small></section><section class="mergepiece"><h3>收到的伙伴版</h3><p id="afterwords"></p><small id="afterids"></small></section><div class="dialogbuttons"><button id="dismissmerge">保留现稿</button><button id="applymerge" class="primary">合入这份稿</button></div></dialog>
+<div id="plates" aria-hidden="true"></div>
+<script src="core.js"></script><script src="plates.js"></script><script src="app.js"></script></body></html>

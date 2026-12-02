@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P08",
+  "slot": "P08",
+  "title": "字体子集校样",
+  "path": "glyph-proof--891262b57f--p08",
+  "category": "C",
+  "purpose": "比对原字体与子集在真实排印下的差异",
+  "audience": "多文字字体发行人员",
+  "core_mechanism": "将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异",
+  "inputs_outputs": "字体对、脚本与样文 → 成对校样与逐项差异报告",
+  "owner": "/root/p08",
+  "status": "研发与独立评审通过",
+  "exploration": false,
+  "demand_evidence_required": true,
+  "claim_event_id": "20261201-891262b57f/P08/1",
+  "claim_sequence": 152,
+  "version": "V3",
+  "validated_code": "223113f1463ce02f1ae01c64d6c8a3e77f6997e9",
+  "demo": "evidence/v3/proof.html",
+  "evidence": "evidence/v3/summary.json",
+  "run": "python audit.py examples/source.ttf examples/equivalent.woff examples/phrases.tsv passed-proof",
+  "screenshot": "evidence/v3/screens/desktop.png",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_workflows",
+      "verified_revision": "33fad22de0d88738a9680ad940a7f1a8d974c1bd",
+      "report": "reviews/review_workflows.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": true,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/223113f1463ce02f1ae01c64d6c8a3e77f6997e9/glyph-proof--891262b57f--p08",
+  "outcome": "DejaVu Sans 的 5 种文字、8 条样文全部通过保留功能校样；移除连字与标记定位后，4 条被阻断。"
+}

@@ -1,0 +1,269 @@
+{
+  "status": "登记前公开资料研究，未访问实际用户，未运行原型。验收均为拟定实验，未执行。引用均已打开。",
+  "primary": [
+    {
+      "slug": "spool-queue",
+      "name": "打印队列余料分配单",
+      "user_action": "创客空间值班员录入已称重卷料和已切片作业，一次分配次日多个打印任务。",
+      "evidence": "OctoPrint FilamentManager 已有单项打印超余料警告。Spoolman FAQ 指出密度、直径和计量误差会影响库存。",
+      "evidence_urls": [
+        "https://plugins.octoprint.org/plugins/filamentmanager/",
+        "https://github.com/Donkie/Spoolman/wiki/Frequently-Asked-Questions"
+      ],
+      "inference": "推测多作业提前分配比逐次发现不足更便于排班；没有获得空间值班人员的直接反馈。",
+      "input": "作业耗材克数及材质/颜色表、卷料 ID、可用克数、保留量与优先级。",
+      "mechanism": "从容量扣除用户设定的保留量，对小队列执行确定性整数容量分配；限制一项作业使用一卷兼容料，并按优先级及剩余量输出可复核分配。",
+      "output": "各打印作业对应卷号、预计余量、无法分配原因和需要补料的清单。",
+      "challenges": [
+        "库存测量有误差且密度不一致。",
+        "队列分配组合数增长，首版对小实例求精确解并显式报告超出规模。"
+      ],
+      "uncertainty": "操作者可能优先使用旧卷料或少换卷；目标策略需在实际排队记录上核实。",
+      "acceptance": "PLA 黑色 10g 与 8g 两卷（均已扣除保留量），按顺序排 8g、6g、4g 三项。首次适配若把 8g 塞入 10g 卷将丢掉 4g 项；完整分配应为 8g 卷接 8g，10g 卷接 6g+4g。再测材质不符、余量不确定、恰好用到保留线与无可行解。",
+      "resources": "Python 标准库、人工小型库存与作业 CSV，离线 CPU；无需打印机或真实打印。",
+      "refs": [
+        {
+          "project": "Spoolman",
+          "url": "https://github.com/Donkie/Spoolman",
+          "learn": "库存模型和集成边界。"
+        },
+        {
+          "project": "OctoPrint-FilamentManager",
+          "url": "https://github.com/OllisGit/OctoPrint-FilamentManager",
+          "learn": "参考单作业筛查与用量记录区分。"
+        },
+        {
+          "project": "PrusaSlicer",
+          "url": "https://github.com/prusa3d/PrusaSlicer",
+          "learn": "切片阶段与打印代码的来源；首版只消费显式导出的作业克数。"
+        }
+      ]
+    },
+    {
+      "slug": "camera-track-proof",
+      "name": "外业照片与 GPX 轨段定位复核",
+      "user_action": "调查员把实拍照片的时间、GPX 轨迹和设备时区交给工具，从地图与清单找出有可靠轨段支撑的坐标，复核盲区和多轨冲突后交付 GIS 记录。",
+      "evidence": "digiKam GPS Correlator 手册明示相机时间、GPX、时区和最大插值间隔的操作。ExifTool 的 geotag 文档进一步展示多组同步点做分段线性时钟漂移修正。GPSBabel 轨迹手册举例按时间、距离断开失联区段。",
+      "evidence_urls": [
+        "https://docs.digikam.org/en/geolocation_editor/geoeditor_coordinates.html",
+        "https://github.com/exiftool/exiftool/blob/master/html/geotag.html",
+        "https://www.gpsbabel.org/htmldoc-development/filter_track.html"
+      ],
+      "inference": "推测外业队需要让交付对象看见每个插值结果的轨迹点和限制。已有工具可完成地理标记，本提案的价值取决于这张复核单能否减少现场返工。",
+      "input": "每张照片的相机 ID、文件名和拍摄时间（ExifTool JSON 或约定 CSV）、GPX 轨迹、按相机标明的本地时间与 UTC 对照点。",
+      "mechanism": "按 GPX trk/trkseg 保留独立轨段，按断线阈值再细分。对已按相机换算到 UTC 的拍摄时刻在各段查找前后定位点并插值，跨经线时按短弧；单段内有效时输出位置。零段或多段命中列出原因。时钟偏差可由用户提供，校准仅是导入步骤。",
+      "output": "GeoJSON 定位点、CSV 复核单，含时钟修正秒数、两端轨迹时间和间隔。可输出无底图的本地轨迹 SVG 示意；原照片只读。",
+      "challenges": [
+        "相机本地时间未带时区、夏令时回拨或中途重置可能带来两个相同时间。",
+        "多个设备轨段时间重叠、跨经线或者断线后重现，不能只按时间对所有点排序并插值。"
+      ],
+      "uncertainty": "真值距离取决于采样质量，时间插值间隔无法直接换算成绝对空间精度。每台相机需可用同步点。",
+      "acceptance": "在两段自制 GPX 上手算 0°纬度的 179°至 -179°中点应在 ±180°附近，断开的两段中间及两条同时有效轨迹标为复核；定位项附两端点与时间差。原图及 GPX 不变。",
+      "resources": "两段自制 GPX、时间表、可选本地 ExifTool；离线 CPU 即可，无需地图 API 或真实外业照片。",
+      "refs": [
+        {
+          "project": "digiKam",
+          "url": "https://docs.digikam.org/en/geolocation_editor/geoeditor_coordinates.html",
+          "learn": "相机时区、最长匹配间隔、插值选项和操作反馈。"
+        },
+        {
+          "project": "ExifTool",
+          "url": "https://github.com/exiftool/exiftool/blob/master/html/geotag.html",
+          "learn": "读 Geosync 多锚点修正及拍摄时刻的选取，建立校准测试。"
+        },
+        {
+          "project": "GPSBabel",
+          "url": "https://www.gpsbabel.org/htmldoc-development/filter_track.html",
+          "learn": "参考按时隙、距离分割轨段和多轨合并的语义，为缺失时间点设计边界样例。"
+        }
+      ]
+    },
+    {
+      "slug": "programme-loudness-ledger",
+      "name": "分节目音轨交付响度核对",
+      "user_action": "音频交付人员给每条节目与语言音轨分配目标配置，逐条确认超限原因。",
+      "evidence": "EBU R128 指定节目综合响度、响度范围及真峰值指标；FFmpeg loudnorm 说明线性模式有条件并会退回动态模式。",
+      "evidence_urls": [
+        "https://tech.ebu.ch/publications/r128",
+        "https://ffmpeg.org/ffmpeg-filters.html#loudnorm"
+      ],
+      "inference": "推测交付人员需要看清每条节目与各语言流的独立结果。现有 ffmpeg-normalize 已能批量规范化，差异在节目映射和验收记录。",
+      "input": "媒体目录、节目日期及流索引 CSV、每类节目的响度和峰值容限。",
+      "mechanism": "按节目清单调用 ffprobe 和 EBU R128 测量，对每条约定音轨记录指标与超限原因，缺流与不可测量分开输出。",
+      "output": "按节目的响度账表、失败项及原文件位置，无需改写媒体。",
+      "challenges": [
+        "双单声道与立体声播放语义不同。",
+        "近静音可能返回非有限测量值；容器多个语言流须逐个核对。"
+      ],
+      "uncertainty": "不同交付方目标与容差各异，不能把 R128 的广播目标强加在其他节目上。",
+      "acceptance": "自主生成双音轨、弱音、静音与超峰样例；验证流识别和拒收分类，使用独立 libebur128 核对可比 WAV 的综合响度。",
+      "resources": "本地 FFmpeg/ffprobe、短 WAV 自有样本、普通 CPU。",
+      "refs": [
+        {
+          "project": "FFmpeg",
+          "url": "https://ffmpeg.org/ffmpeg-filters.html",
+          "learn": "测量指标、单双遍和线性模式约束。"
+        },
+        {
+          "project": "ffmpeg-normalize",
+          "url": "https://github.com/slhck/ffmpeg-normalize",
+          "learn": "批量媒体输入与现有规范化功能的边界。"
+        },
+        {
+          "project": "libebur128",
+          "url": "https://github.com/jiixyj/libebur128",
+          "learn": "独立声道加权与真峰值测量实现，用于交叉校验。"
+        }
+      ]
+    },
+    {
+      "slug": "font-subset-proof",
+      "name": "网站字体子集排版校样",
+      "user_action": "字体发布者给原字体、压缩后的交付字体和网站必须正确显示的短语做双列校样，找到子集化引入的排版差异，决定是否发布。",
+      "evidence": "FontTools 的 subset 文档说明可排除 OpenType layout feature，保留功能会影响参与替代的字形集合。Google Fonts glyphsets 说明其字体加入流程用 shaperglot/HarfBuzz 检查标记附着和字符序列。HarfBuzz 文档演示 hb-shape 的字形位置及 hb-view 的排版预览。",
+      "evidence_urls": [
+        "https://fonttools.readthedocs.io/en/latest/subset/",
+        "https://github.com/googlefonts/glyphsets",
+        "https://harfbuzz.github.io/utilities.html"
+      ],
+      "inference": "推测发布者希望用自己产品的必须显示文本做发版前对照。Diffenator2 已可比较字体，独立价值取决于面向子集、客户语料和可重跑的薄界面能否节约复核。",
+      "input": "一对同源、静态 TrueType glyf 字体，UTF-8 TSV 行带必保短语、语言、文字方向、脚本和 feature 开关。",
+      "mechanism": "相同环境与 shaping 参数塑形两版，以同跨度字素簇对齐；比较 .notdef、簇跨度、advance、offset 及映射到字体单位的展开轮廓。无论 glyph ID 是否保留，轮廓和定位相同即可过。",
+      "output": "自包含 HTML 双列校样、标出首个不同簇与跨度的 JSON、阻断规则的退出状态。",
+      "challenges": [
+        "子集会重编号或去掉字形名；复合字形必须展开后才有可比身份。",
+        "连字可把多个字符合成一字形，附加符号可有零前移；不同方向与不同语言选择需显式参与比较。"
+      ],
+      "uncertainty": "样本文本只覆盖指定功能。hinting、彩色、可变轴及不同轮廓技术的视觉差异不在首版范围。",
+      "acceptance": "用自有微字体和同配置测试三次。重编号的等效子集全通过；去掉 fi 的 liga 时，仅启用 liga 的测试行返回差异；删除组合符号映射时指出对应簇和 .notdef。两次同输入产生同顺序的 JSON。",
+      "resources": "本地 HarfBuzz/uharfbuzz 和 FontTools，用 FontBuilder 构造自有 TTF 并派生子集；无需系统字体、远端服务或 GPU。",
+      "refs": [
+        {
+          "project": "FontTools",
+          "url": "https://fonttools.readthedocs.io/en/latest/subset/",
+          "learn": "控制字形 ID、layout feature 和子集生成，构造可复现实验。"
+        },
+        {
+          "project": "HarfBuzz",
+          "url": "https://harfbuzz.github.io/utilities.html",
+          "learn": "用相同脚本、语言和方向导出可比较的簇与定位。"
+        },
+        {
+          "project": "Diffenator2",
+          "url": "https://github.com/googlefonts/diffenator2",
+          "learn": "已有字体差异工具与视觉报告，作为行为和范围对照。"
+        }
+      ]
+    }
+  ],
+  "backup": [
+    {
+      "slug": "readalong-cues",
+      "name": "可导航有声书同步编排",
+      "user_action": "无障碍出版编辑为章节句段标记音频起止时间，将已有文本与录音编成能按章跳转、随读高亮的 EPUB 3 有声读物。",
+      "evidence": "DAISY 知识库用同步媒体示例说明 SMIL 引用文字与音频区段；W3C EPUB 3.3 指定媒体叠加文档、文本关联与播放顺序。",
+      "evidence_urls": [
+        "https://kb.daisy.org/publishing/docs/sync-media/overlays.html",
+        "https://www.w3.org/TR/epub-33/#sec-media-overlays"
+      ],
+      "inference": "推测已有分段标记的团队需要从表格稳定生成可预览的 EPUB；未作读者访谈。",
+      "input": "带固定段落 ID 的 XHTML 章节、用户自有 MP3、章节与段落所属音频及起止毫秒 TSV。",
+      "mechanism": "按章节顺序生成 SMIL seq/par，绑定 XHTML fragment 与音频 clipBegin/clipEnd；构建导航、OPF 关联和 EPUB 容器。",
+      "output": "可打开的 EPUB 3、按章校时清单、重复锚点/越界时间及缺文件的逐行诊断。",
+      "challenges": [
+        "同一录音跨章节时，时间必须保持原录音参考系并按片段累计时长。",
+        "导航层级与段落顺序要和 SMIL 及 OPF 中的实际资源一致。"
+      ],
+      "uncertainty": "不同阅读系统支持程度不同，规范检查无法独自证明随读体验。",
+      "acceptance": "两个章节共四段，共用一段自有录音。用 EPUBCheck 验证结构，再在 Thorium 实测第二章跳转、高亮与声音一致；重复目标和反向时间会阻止出版。",
+      "resources": "XML/ZIP、EPUBCheck、Thorium、短录音，普通本地机器；不做 ASR。",
+      "refs": [
+        {
+          "project": "DAISY Pipeline",
+          "url": "https://daisy.github.io/pipeline/",
+          "learn": "参考无障碍出版输入输出与变换链。"
+        },
+        {
+          "project": "EPUBCheck",
+          "url": "https://github.com/w3c/epubcheck",
+          "learn": "独立 EPUB 结构验收。"
+        },
+        {
+          "project": "Thorium Reader",
+          "url": "https://github.com/edrlab/thorium-reader",
+          "learn": "在桌面阅读系统确认同步与跳转。"
+        }
+      ]
+    },
+    {
+      "slug": "dark-frame-ledger",
+      "name": "天文摄影暗场匹配表",
+      "user_action": "摄影者将一夜的科学曝光与暗场库交给 CLI，逐组决定为哪些温度/曝光组合补拍暗场。",
+      "evidence": "Siril 明确要求暗场尽量接近科学帧的曝光温度；ccdproc 的 subtract_dark 需要曝光时间或头字段并显式选择是否缩放。",
+      "evidence_urls": [
+        "https://siril.readthedocs.io/en/stable/preprocessing/calibration.html",
+        "https://docs.astropy.org/projects/ccdproc/en/latest/api/ccdproc.subtract_dark.html"
+      ],
+      "inference": "推测整理暗场库的用户需要提前得到可追溯的补拍单，未测量真实库中字段缺失和匹配率。",
+      "input": "科学帧、暗场/主暗场 FITS 头、用户指定相机键名映射与温差容限。",
+      "mechanism": "按相机、尺寸、binning、增益及曝光建立相容组，再按温差排序；严格等曝光，缺键或并列均列明，首版不执行像素校正。",
+      "output": "每个科学曝光组对应的暗场候选、温差与缺失证据，以及按参数合并的补拍清单。",
+      "challenges": [
+        "不同相机 FITS 头字段和单位不一致，必须保留来源与缺值。",
+        "温度容差临界、多个传感器模式、相同曝光的并列候选不能折叠成唯一确定项。"
+      ],
+      "uncertainty": "温度阈值来自使用者；头匹配不能保证暗场质量，旧热像素分布会变化。",
+      "acceptance": "用两个传感器、两个曝光档、三种温度及一个缺 gain 的头集合，确认禁止跨设备/跨曝光推荐，阈值边缘候选正确，并列明确，缺配组被汇总。",
+      "resources": "小型自造 FITS 头和空白图像，Astropy、普通 CPU、本地文件。",
+      "refs": [
+        {
+          "project": "Siril",
+          "url": "https://siril.readthedocs.io/en/stable/preprocessing/calibration.html",
+          "learn": "使用暗场的拍摄条件与用途。"
+        },
+        {
+          "project": "ccdproc",
+          "url": "https://docs.astropy.org/projects/ccdproc/en/latest/api/ccdproc.ImageFileCollection.html",
+          "learn": "按 FITS 关键字组织图像组，减少全像素读入。"
+        },
+        {
+          "project": "Astropy FITS",
+          "url": "https://docs.astropy.org/en/stable/io/fits/",
+          "learn": "读取实际 HDU 与标准头字段，构造可复现样本。"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "duplex-booklet-proof",
+      "reason": "与历史 foldroom 折页拼版有交集，已换为 GTFS。",
+      "evidence": "Bookbinder-js 用户报告针对其打印机启用长边翻转后书帖顺序标记消失。",
+      "url": "https://github.com/momijizukamori/bookbinder-js/issues/135"
+    },
+    {
+      "slug": "bag-handoff",
+      "reason": "并发候选已涉及 BagIt 实收校验",
+      "evidence": "Archivematica 1.17 手册记载，送存方可预先打包，系统在接收端依据清单校验和及 payload oxum 验包。RFC 8493 分别定义清单、完整性与对内容重算校验值。此处存在真实的发送与接收核对步骤。",
+      "url": "https://archivematica.org/en/docs/archivematica-1.17/user-manual/transfer/transfer/"
+    },
+    {
+      "slug": "recut-cues",
+      "reason": "caption-splice 已覆盖字幕迁移",
+      "evidence": "EZTitles 帮助文档给出按参考点平移全部或部分字幕及把选中字幕重新对到播放位置的操作。OpenTimelineIO 的 Time Ranges 教程具体区分素材坐标和父轨坐标。二者分别佐证现有人工重对流程和映射所需的输入语义。",
+      "url": "https://dev.eztitles.com/Webhelp/EZTitles/titles_menu.htm"
+    },
+    {
+      "slug": "transfer-window",
+      "reason": "并发候选已涉及 GTFS 换乘检查",
+      "evidence": "GTFS 官方示例逐行区分需留五分钟换乘、车辆等候和同车续乘。规范规定服务日可有 24 时之后的时刻，并允许按站、线路、班次描述换乘。规范格式正确时，某个指定接驳仍可能因时刻调整失去余量，这是可从时间计算推出的结果。",
+      "url": "https://gtfs.org/getting-started/features/base-add-ons/"
+    },
+    {
+      "slug": "gettext-release-proof",
+      "reason": "plural-press 已覆盖 gettext",
+      "evidence": "Debian 打包的 GNU msgfmt 手册给出格式、头和域检查。",
+      "url": "https://manpages.debian.org/bookworm/gettext/msgfmt.1.en.html"
+    }
+  ]
+}

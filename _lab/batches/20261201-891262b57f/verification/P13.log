@@ -1,0 +1,37 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_fuel_boundary (test_diagnostics.ReviewedCases.test_fuel_boundary) ... ok
+test_missing_and_extra_predecessors (test_diagnostics.ReviewedCases.test_missing_and_extra_predecessors) ... ok
+test_single_multiple_and_no_entry_cycles (test_diagnostics.ReviewedCases.test_single_multiple_and_no_entry_cycles) ... ok
+test_wrong_edge_shows_actual_bypass (test_diagnostics.ReviewedCases.test_wrong_edge_shows_actual_bypass) ... ok
+test_diamond (test_forge.Differential.test_diamond) ... ok
+test_edge_simultaneity (test_forge.Differential.test_edge_simultaneity) ... ok
+test_iterated_frontier (test_forge.Differential.test_iterated_frontier) ... ok
+test_loop (test_forge.Differential.test_loop) ... ok
+test_self_loop (test_forge.Differential.test_self_loop) ... ok
+test_swap (test_forge.Differential.test_swap) ... ok
+test_bad_cfg_and_operands (test_forge.Validation.test_bad_cfg_and_operands) ... ok
+test_bad_edge_dominance (test_forge.Validation.test_bad_edge_dominance) ... ok
+test_bad_phi_predecessors (test_forge.Validation.test_bad_phi_predecessors) ... ok
+test_cli_roundtrip (test_forge.Validation.test_cli_roundtrip) ... ok
+test_compilation_is_repeatable_and_preserves_source (test_forge.Validation.test_compilation_is_repeatable_and_preserves_source) ... ok
+test_dead_assignment_needs_no_phi (test_forge.Validation.test_dead_assignment_needs_no_phi) ... ok
+test_duplicate_json_keys (test_forge.Validation.test_duplicate_json_keys) ... ok
+test_undefined_on_one_edge (test_forge.Validation.test_undefined_on_one_edge) ... ok
+test_unreachable_and_bad_entry (test_forge.Validation.test_unreachable_and_bad_entry) ... ok
+test_use_before_definition_and_double_definition (test_forge.Validation.test_use_before_definition_and_double_definition) ... ok
+test_all_four_destination_maps (test_lowering.CopyScheduler.test_all_four_destination_maps) ... ok
+test_register_encoding_distinguishes_names (test_lowering.CopyScheduler.test_register_encoding_distinguishes_names) ... ok
+test_two_cycles_need_two_saves_and_avoid_name_collision (test_lowering.CopyScheduler.test_two_cycles_need_two_saves_and_avoid_name_collision) ... ok
+test_critical_cycle_split_is_edge_local (test_lowering.Destruction.test_critical_cycle_split_is_edge_local) ... ok
+test_irreducible_graph_all_six_critical_edges (test_lowering.Destruction.test_irreducible_graph_all_six_critical_edges) ... ok
+test_public_roundtrip (test_lowering.Destruction.test_public_roundtrip) ... ok
+test_successor_entry_and_noop_copies (test_lowering.Destruction.test_successor_entry_and_noop_copies) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.048s
+
+OK
+diamond: 17 oracle/source/SSA cases
+nested: 25 oracle/source/SSA cases
+triangle: 16 oracle/source/SSA cases
+swap: 250 oracle/source/SSA cases

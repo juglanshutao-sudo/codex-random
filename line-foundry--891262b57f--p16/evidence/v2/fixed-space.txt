@@ -1,0 +1,20 @@
+Source: At dusk the type team set a narrow measure for the back page. A later word can pull an earlier break across the line.
+Width: 18 cells
+
+Fixed-space reference (Python textwrap):
+At dusk the type
+team set a narrow
+measure for the
+back page. A later
+word can pull an
+earlier break
+across the line.
+
+Elastic-space proof (drawn width includes fractional space):
+At dusk the type         source=[0, 17]  space=20/3 quarters
+team set a narrow        source=[17, 35]  space=16/3 quarters
+measure for the          source=[35, 51]  space=8 quarters
+back page. A later       source=[51, 70]  space=4 quarters
+word can pull            source=[70, 84]  space=8 quarters
+an earlier break         source=[84, 101]  space=8 quarters
+across the line.         source=[101, 117]  space=4 quarters

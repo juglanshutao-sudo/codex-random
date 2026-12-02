@@ -1,0 +1,56 @@
+[
+  {
+    "case": "tone",
+    "amplitude": 0.1,
+    "libebur128_lufs": -23.010538863698827,
+    "raw_loudnorm": {
+      "input_i": "-23.05",
+      "input_tp": "-20.00",
+      "input_lra": "0.00",
+      "input_thresh": "-33.05",
+      "output_i": "-24.01",
+      "output_tp": "-20.96",
+      "output_lra": "0.00",
+      "output_thresh": "-34.01",
+      "normalization_type": "dynamic",
+      "target_offset": "0.01"
+    },
+    "agreement_within_0.15_LU": true
+  },
+  {
+    "case": "quiet",
+    "amplitude": 0.01,
+    "libebur128_lufs": -43.010344219200164,
+    "raw_loudnorm": {
+      "input_i": "-43.05",
+      "input_tp": "-39.99",
+      "input_lra": "0.00",
+      "input_thresh": "-53.05",
+      "output_i": "-24.01",
+      "output_tp": "-20.95",
+      "output_lra": "0.00",
+      "output_thresh": "-34.01",
+      "normalization_type": "dynamic",
+      "target_offset": "0.01"
+    },
+    "agreement_within_0.15_LU": true
+  },
+  {
+    "case": "silence",
+    "amplitude": 0,
+    "libebur128_lufs": null,
+    "raw_loudnorm": {
+      "input_i": "-inf",
+      "input_tp": "-inf",
+      "input_lra": "0.00",
+      "input_thresh": "-70.00",
+      "output_i": "-inf",
+      "output_tp": "-inf",
+      "output_lra": "0.00",
+      "output_thresh": "-70.00",
+      "normalization_type": "dynamic",
+      "target_offset": "inf"
+    },
+    "agreement_within_0.15_LU": true
+  }
+]

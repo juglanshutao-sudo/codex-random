@@ -1,0 +1,10 @@
+{
+  "start": "Expr",
+  "rules": [
+    ["Expr", [{"ref":"Expr"}, "+", {"ref":"Product"}]],
+    ["Expr", [{"ref":"Product"}]],
+    ["Product", [{"ref":"Product"}, "*", {"ref":"Atom"}]],
+    ["Product", [{"ref":"Atom"}]],
+    ["Atom", ["id"]]
+  ]
+}

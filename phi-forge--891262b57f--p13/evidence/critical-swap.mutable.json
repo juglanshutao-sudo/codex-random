@@ -1,0 +1,104 @@
+{
+  "kind": "mutable",
+  "params": [
+    "a__0",
+    "b__0",
+    "n__0"
+  ],
+  "entry": "entry",
+  "blocks": {
+    "entry": {
+      "code": [
+        [
+          "a__1",
+          "mov",
+          "a__0"
+        ],
+        [
+          "b__1",
+          "mov",
+          "b__0"
+        ],
+        [
+          "n__1",
+          "mov",
+          "n__0"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "head": {
+      "code": [
+        [
+          "again__0",
+          "lt",
+          0,
+          "n__1"
+        ],
+        [
+          "n__2",
+          "sub",
+          "n__1",
+          1
+        ]
+      ],
+      "term": [
+        "br",
+        "again__0",
+        "edge_head_to_head",
+        "done"
+      ]
+    },
+    "done": {
+      "code": [
+        [
+          "v__0",
+          "mul",
+          "a__1",
+          100
+        ],
+        [
+          "v__1",
+          "add",
+          "v__0",
+          "b__1"
+        ]
+      ],
+      "term": [
+        "ret",
+        "v__1"
+      ]
+    },
+    "edge_head_to_head": {
+      "code": [
+        [
+          "n__1",
+          "mov",
+          "n__2"
+        ],
+        [
+          "__phi_tmp",
+          "mov",
+          "a__1"
+        ],
+        [
+          "a__1",
+          "mov",
+          "b__1"
+        ],
+        [
+          "b__1",
+          "mov",
+          "__phi_tmp"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    }
+  }
+}

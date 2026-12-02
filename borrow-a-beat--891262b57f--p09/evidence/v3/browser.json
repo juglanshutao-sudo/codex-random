@@ -1,0 +1,78 @@
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "audition": [
+    {
+      "channels": 1,
+      "frames": 52920,
+      "peak": 0.27404022216796875,
+      "hashes": [
+        901863356
+      ]
+    },
+    {
+      "channels": 1,
+      "frames": 52920,
+      "peak": 0.48282623291015625,
+      "hashes": [
+        123462378
+      ]
+    },
+    {
+      "channels": 2,
+      "frames": 52920,
+      "peak": 0.27404022216796875,
+      "hashes": [
+        901863356,
+        123462378
+      ]
+    }
+  ],
+  "download": {
+    "entries": [
+      "duet.wav",
+      "part-A.wav",
+      "part-B.wav",
+      "score-A.html",
+      "score-B.html",
+      "composition.json",
+      "cue-sheet.csv"
+    ],
+    "frames": 132300,
+    "channel_mismatches": 0,
+    "events": 40,
+    "crc": "pass"
+  },
+  "relay": {
+    "browser_pcm_hashes": [
+      1445283384,
+      2864981848
+    ],
+    "export_pcm_mismatches": [
+      0,
+      0
+    ],
+    "target": "B",
+    "entry_slot": 13,
+    "zero_guide_interval": [
+      79380,
+      105840
+    ],
+    "events": 36,
+    "pass_updates": 4
+  },
+  "mobile": {
+    "width": 390,
+    "touch_transfer_undo": true,
+    "solo_preview": true,
+    "horizontal_overflow": false
+  },
+  "recovery": [
+    "persisted on reload",
+    "out of range restored",
+    "rejected malformed file",
+    "damaged saved state recovered",
+    "ZIP score imported",
+    "undo import"
+  ]
+}

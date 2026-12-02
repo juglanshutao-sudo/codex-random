@@ -2,6 +2,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[研发批次 891262b57f：16 项作品、运行画面与独立复核](_lab/batches/20261201-891262b57f/report.md)
+
 [旋席剧场、铰链灯笼与同批 16 项作品：演示、运行和独立复验](_lab/batches/20261201-7ef6eccb27/gallery.md)
 
 [本批 16 项作品、实测与独立审查](_lab/batches/20261201-789b5e3a/report.md)

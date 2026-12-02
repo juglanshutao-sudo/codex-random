@@ -1,0 +1,240 @@
+{
+  "source_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "source_bytes": 759720,
+  "source_glyphs": 6253,
+  "source_version": "DejaVu Sans 2.37",
+  "harfbuzz": "10.2.0",
+  "fonttools": "4.61.1",
+  "runs": {
+    "retained": {
+      "exit": 0,
+      "removed": [],
+      "bytes": 9332,
+      "glyphs": 70,
+      "sha256": "7413c5b9d6c3c85f437d1eb59088f0da1f15898ef10c808c3f87a2e7a627f8ce",
+      "blocked": {},
+      "total": 8
+    },
+    "without-liga": {
+      "exit": 1,
+      "removed": [
+        "liga"
+      ],
+      "bytes": 8852,
+      "glyphs": 65,
+      "sha256": "5510e990b98d2a366ccc8acf47d915a9ad1362342f12b9b0e9b4a16962bf06ae",
+      "blocked": {
+        "office-heading": [
+          {
+            "span": [
+              1,
+              4
+            ],
+            "text": "ffi",
+            "reasons": [
+              "cluster_layout",
+              "outline",
+              "advance"
+            ]
+          },
+          {
+            "span": [
+              7,
+              9
+            ],
+            "text": "fi",
+            "reasons": [
+              "cluster_layout",
+              "outline"
+            ]
+          }
+        ]
+      },
+      "total": 8
+    },
+    "without-marks": {
+      "exit": 1,
+      "removed": [
+        "mark",
+        "mkmk"
+      ],
+      "bytes": 8852,
+      "glyphs": 70,
+      "sha256": "0f23e915f9f2f3aaba790ac7a8d80209266663469d0e32aeeee692f9f9796999",
+      "blocked": {
+        "stacked-accent": [
+          {
+            "span": [
+              0,
+              2
+            ],
+            "text": "q́",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ],
+        "arabic-office": [
+          {
+            "span": [
+              0,
+              2
+            ],
+            "text": "مَ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              2,
+              4
+            ],
+            "text": "كْ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              4,
+              6
+            ],
+            "text": "تَ",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ],
+        "hebrew-greeting": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "text": "שָׁ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              4,
+              6
+            ],
+            "text": "וֹ",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ]
+      },
+      "total": 8
+    },
+    "without-liga-marks": {
+      "exit": 1,
+      "removed": [
+        "liga",
+        "mark",
+        "mkmk"
+      ],
+      "bytes": 8388,
+      "glyphs": 65,
+      "sha256": "c374022839f60ad1090088c174e29c6788036872afe553c507bc4cc43842a368",
+      "blocked": {
+        "office-heading": [
+          {
+            "span": [
+              1,
+              4
+            ],
+            "text": "ffi",
+            "reasons": [
+              "cluster_layout",
+              "outline",
+              "advance"
+            ]
+          },
+          {
+            "span": [
+              7,
+              9
+            ],
+            "text": "fi",
+            "reasons": [
+              "cluster_layout",
+              "outline"
+            ]
+          }
+        ],
+        "stacked-accent": [
+          {
+            "span": [
+              0,
+              2
+            ],
+            "text": "q́",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ],
+        "arabic-office": [
+          {
+            "span": [
+              0,
+              2
+            ],
+            "text": "مَ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              2,
+              4
+            ],
+            "text": "كْ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              4,
+              6
+            ],
+            "text": "تَ",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ],
+        "hebrew-greeting": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "text": "שָׁ",
+            "reasons": [
+              "offset"
+            ]
+          },
+          {
+            "span": [
+              4,
+              6
+            ],
+            "text": "וֹ",
+            "reasons": [
+              "offset"
+            ]
+          }
+        ]
+      },
+      "total": 8
+    }
+  }
+}

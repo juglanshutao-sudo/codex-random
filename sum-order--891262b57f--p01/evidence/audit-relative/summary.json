@@ -1,0 +1,154 @@
+{
+  "tiny_rule": "relative-20",
+  "source_sha256": "4f025529de82b2ed3b72a910128e3b6de8393ffbec106e7c1b41442bec9c9524",
+  "primary_cases": 1536,
+  "policies": {
+    "plain": {
+      "both_hit": 527,
+      "merge_lost_hit": 330,
+      "merge_recovered_hit": 70,
+      "both_miss": 609,
+      "actual_hits": 597,
+      "exact_merge_hits": 857,
+      "fraction_identity_checks": 1536,
+      "larger_merge_among_misses": 690,
+      "opposite_sign_among_misses": 370,
+      "nonzero_level_1_among_misses": 795,
+      "nonzero_level_2_among_misses": 767,
+      "nonzero_level_3_among_misses": 687,
+      "nonzero_level_4_among_misses": 532,
+      "nonzero_level_5_among_misses": 197,
+      "larger_local_among_misses": 249
+    },
+    "ratio": {
+      "both_hit": 520,
+      "merge_lost_hit": 345,
+      "merge_recovered_hit": 74,
+      "both_miss": 597,
+      "actual_hits": 594,
+      "exact_merge_hits": 865,
+      "fraction_identity_checks": 1536,
+      "larger_merge_among_misses": 705,
+      "opposite_sign_among_misses": 374,
+      "nonzero_level_1_among_misses": 822,
+      "nonzero_level_2_among_misses": 792,
+      "nonzero_level_3_among_misses": 690,
+      "nonzero_level_4_among_misses": 542,
+      "nonzero_level_5_among_misses": 201,
+      "larger_local_among_misses": 237
+    },
+    "mass": {
+      "both_hit": 533,
+      "merge_lost_hit": 348,
+      "merge_recovered_hit": 60,
+      "both_miss": 595,
+      "actual_hits": 593,
+      "exact_merge_hits": 881,
+      "fraction_identity_checks": 1536,
+      "larger_merge_among_misses": 717,
+      "opposite_sign_among_misses": 341,
+      "nonzero_level_1_among_misses": 803,
+      "nonzero_level_2_among_misses": 763,
+      "nonzero_level_3_among_misses": 685,
+      "nonzero_level_4_among_misses": 534,
+      "nonzero_level_5_among_misses": 204,
+      "larger_local_among_misses": 226
+    },
+    "uniform": {
+      "both_hit": 531,
+      "merge_lost_hit": 353,
+      "merge_recovered_hit": 75,
+      "both_miss": 577,
+      "actual_hits": 606,
+      "exact_merge_hits": 884,
+      "fraction_identity_checks": 1536,
+      "larger_merge_among_misses": 713,
+      "opposite_sign_among_misses": 352,
+      "nonzero_level_1_among_misses": 797,
+      "nonzero_level_2_among_misses": 759,
+      "nonzero_level_3_among_misses": 677,
+      "nonzero_level_4_among_misses": 539,
+      "nonzero_level_5_among_misses": 202,
+      "larger_local_among_misses": 217
+    },
+    "all": {
+      "both_hit": 586,
+      "merge_lost_hit": 425,
+      "merge_recovered_hit": 64,
+      "both_miss": 461,
+      "actual_hits": 650,
+      "exact_merge_hits": 1011,
+      "fraction_identity_checks": 1536,
+      "larger_merge_among_misses": 774,
+      "opposite_sign_among_misses": 318,
+      "nonzero_level_1_among_misses": 781,
+      "nonzero_level_2_among_misses": 740,
+      "nonzero_level_3_among_misses": 629,
+      "nonzero_level_4_among_misses": 524,
+      "nonzero_level_5_among_misses": 174,
+      "larger_local_among_misses": 112
+    }
+  },
+  "ideal_blocks": {
+    "ideal_blocks_tree_hits": 650,
+    "ideal_blocks_exact_merge_hits": 1011
+  },
+  "examples": {
+    "both_hit": {
+      "key": [
+        16,
+        0,
+        "concentrated",
+        "original"
+      ],
+      "policy": "ratio",
+      "actual": "0x1.066513785e8dep+4",
+      "exact_merge": "0x1.066513785e8dep+4",
+      "reference": "0x1.066513785e8dep+4",
+      "local": "-1p-53",
+      "merge": "1p-51"
+    },
+    "merge_lost_hit": {
+      "key": [
+        16,
+        0,
+        "concentrated",
+        "sign"
+      ],
+      "policy": "ratio",
+      "actual": "0x1.066513785e8e0p+4",
+      "exact_merge": "0x1.066513785e8dep+4",
+      "reference": "0x1.066513785e8dep+4",
+      "local": "3p-53",
+      "merge": "1p-47"
+    },
+    "both_miss": {
+      "key": [
+        16,
+        0,
+        "dispersed",
+        "sign"
+      ],
+      "policy": "ratio",
+      "actual": "0x1.066513785e8f0p+4",
+      "exact_merge": "0x1.066513785e8ddp+4",
+      "reference": "0x1.066513785e8dep+4",
+      "local": "-1dp-53",
+      "merge": "13p-48"
+    },
+    "merge_recovered_hit": {
+      "key": [
+        16,
+        6,
+        "concentrated",
+        "shuffled"
+      ],
+      "policy": "ratio",
+      "actual": "-0x1.8a3986d4e36f8p+4",
+      "exact_merge": "-0x1.8a3986d4e36f7p+4",
+      "reference": "-0x1.8a3986d4e36f8p+4",
+      "local": "1p-52",
+      "merge": "-9p-52"
+    }
+  }
+}
