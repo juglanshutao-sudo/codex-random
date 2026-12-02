@@ -1,0 +1,41 @@
+{
+  "retrieved_utc": "2026-12-02",
+  "source": "https://api.waterdata.usgs.gov/ogcapi/v1/openapi?f=json",
+  "info": {
+    "contact": {
+      "name": "US Geological Survey - Water Data for the Nation",
+      "url": "https://waterdata.usgs.gov",
+      "x-ogc-serviceContact": {
+        "addresses": [],
+        "emails": [
+          {
+            "value": "wdfn@usgs.gov"
+          }
+        ],
+        "hoursOfService": "pointOfContact",
+        "links": [
+          {
+            "href": "https://waterdata.usgs.gov/questions-comments/?referrerUrl=https://api.waterdata.usgs.gov",
+            "type": "text/html"
+          }
+        ],
+        "name": "WDFN Support"
+      }
+    },
+    "description": "The United States Geological Survey (USGS) collects water data at monitoring locations across the United States using both automated sensors and manual data collection. These APIs provide access to that data, alongside metadata about data collections and monitoring locations, in standardized machine-readable formats.\n",
+    "license": {
+      "name": "US Government work in the public domain",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "termsOfService": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "USGS Water Data APIs",
+    "version": "1.24.0",
+    "x-keywords": [
+      "geospatial",
+      "data",
+      "api",
+      "hydrology",
+      "USGS"
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Audit USGS continuous observation snapshots. Python 3.10+, IANA tzdata."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+from dataclasses import dataclass
+from datetime import datetime, time, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+UTC = timezone.utc
+IDS = ("monitoring_location_id", "time_series_id", "parameter_code", "statistic_id")
+FIELDS = ("value", "unit_of_measure", "approval_status", "qualifier", "last_modified", "method_category")
+REQUIRED = (*IDS, "time", *FIELDS[:-1])
+STAMP = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)")
+LEDGER = (*IDS, "utc", "local", "fold", *FIELDS, "original_time", "feature_id", "source_row", "source", "sha256")
+SIDES = ("source", "sha256", "source_row", "feature_id", "original_time", *FIELDS)
+
+
+def instant(text):
+    if not isinstance(text, str) or not STAMP.fullmatch(text) or text.endswith("-00:00"):
+        raise ValueError(f"expected offset-bearing timestamp (maximum 6 fractional digits), got {text!r}")
+    return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(UTC)
+
+
+def zulu(dt):
+    return dt.isoformat().replace("+00:00", "Z")
+
+
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def flags(value, is_csv):
+    if value is None or value == "":
+        return ()
+    if is_csv:
+        value = [item.strip() for item in value.split(",")]
+    if not isinstance(value, list) or not all(isinstance(s, str) and s.strip() for s in value):
+        raise ValueError("expected qualifier array (USGS CSV uses comma-separated codes)")
+    return tuple(value)
+
+
+@dataclass(frozen=True)
+class Reading:
+    series: tuple
+    utc: datetime
+    source: str
+    digest: str
+    row: int
+    fid: str
+    original: str
+    value: str | None
+    unit: str
+    approval: str
+    tags: tuple
+    modified: str
+    method: str
+
+    def ledger(self, zone):
+        local = self.utc.astimezone(zone)
+        return dict(zip(IDS, self.series), utc=zulu(self.utc), local=local.isoformat(), fold=local.fold,
+                    value=self.value, unit_of_measure=self.unit, approval_status=self.approval,
+                    qualifier=compact(self.tags), last_modified=self.modified, method_category=self.method,
+                    original_time=self.original, feature_id=self.fid, source_row=self.row,
+                    source=self.source, sha256=self.digest)
+
+
+def extract(text, is_csv):
+    if is_csv:
+        reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+        if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError("missing or duplicate CSV header")
+        missing = set(REQUIRED) - set(reader.fieldnames)
+        if missing:
+            raise ValueError("missing CSV columns: " + ", ".join(sorted(missing)))
+        for row in reader:
+            if None in row or any(v is None for v in row.values()):
+                raise ValueError(f"CSV line {reader.line_num}: wrong field count")
+            yield reader.line_num, row.get("id", ""), row
+        return
+    doc = json.loads(text)
+    if not isinstance(doc, dict) or doc.get("type") != "FeatureCollection" or not isinstance(doc.get("features"), list):
+        raise ValueError("expected GeoJSON FeatureCollection")
+    if any(link.get("rel") == "next" for link in doc.get("links", []) if isinstance(link, dict)):
+        raise ValueError("incomplete paginated snapshot (rel=next); supply a complete query or joined export")
+    if "numberReturned" in doc and doc["numberReturned"] != len(doc["features"]):
+        raise ValueError("numberReturned differs from feature count")
+    for idx, feature in enumerate(doc["features"], 1):
+        if not isinstance(feature, dict) or feature.get("type") != "Feature" or not isinstance(feature.get("properties"), dict):
+            raise ValueError(f"feature {idx}: missing properties")
+        yield idx, feature.get("id", ""), feature["properties"]
+
+
+def load_snapshot(path):
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    result = {}
+    is_csv = path.suffix.lower() == ".csv"
+    for idx, fid, p in extract(raw.decode("utf-8-sig"), is_csv):
+        try:
+            missing = set(REQUIRED) - set(p)
+            if missing:
+                raise ValueError("missing fields: " + ", ".join(sorted(missing)))
+            series = tuple(p[k] for k in IDS)
+            if not all(isinstance(s, str) and s.strip() for s in series):
+                raise ValueError("missing series identity")
+            for field in ("value", "unit_of_measure", "approval_status", "last_modified", "method_category"):
+                if p.get(field) is not None and not isinstance(p[field], str):
+                    raise ValueError(f"{field} must be a string or null")
+            utc = instant(p["time"])
+            if p["last_modified"]:
+                instant(p["last_modified"])
+            key = (series, utc)
+            if key in result:
+                raise ValueError(f"duplicate UTC identity; earlier row {result[key].row}")
+            result[key] = Reading(series, utc, path.name, digest, idx, fid, p["time"], p["value"] or None,
+                                  p["unit_of_measure"] or "", p["approval_status"] or "",
+                                  flags(p["qualifier"], is_csv), p["last_modified"] or "", p.get("method_category") or "")
+        except ValueError as exc:
+            raise ValueError(f"{path.name}:{idx}: {exc}") from exc
+    return result
+
+
+def numeric(text):
+    try:
+        value = Decimal(text)
+        return value if value.is_finite() else None
+    except (TypeError, InvalidOperation):
+        return None
+
+
+def changes(a, b):
+    found = []
+    if a.value != b.value:
+        av, bv = numeric(a.value), numeric(b.value)
+        found.append("precision_text" if av is not None and av == bv else "value")
+    for field, label in [("unit", "unit"), ("approval", "approval"), ("method", "method")]:
+        if getattr(a, field) != getattr(b, field):
+            found.append(label)
+    if set(a.tags) != set(b.tags):
+        found.append("qualifier")
+    if (a.modified and instant(a.modified)) != (b.modified and instant(b.modified)):
+        found.append("refreshed")
+    return found
+
+
+def table(columns, rows):
+    writer = csv.DictWriter(sys.stdout, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+
+
+def difference(before, after, args, zone):
+    columns = (*IDS, "utc", "local", "changes", *(side + "_" + k for side in ("before", "after") for k in SIDES))
+    def rows():
+        for series, utc in sorted(before.keys() | after.keys()):
+            if args.start is not None and not args.start <= utc < args.end:
+                continue
+            a, b = before.get((series, utc)), after.get((series, utc))
+            diff = changes(a, b) if a and b else ["added" if b else "removed"]
+            if diff or args.show_unchanged:
+                row = dict(zip(IDS, series), utc=zulu(utc), local=utc.astimezone(zone).isoformat(),
+                           changes="|".join(diff) or "unchanged")
+                for side, obs in (("before", a), ("after", b)):
+                    if obs:
+                        record = obs.ledger(zone)
+                        row.update({side + "_" + k: record[k] for k in SIDES})
+                yield row
+    table(columns, rows())
+
+
+def day_start(day, zone):
+    return datetime.combine(day, time.min, zone).astimezone(UTC)
+
+
+def coverage(snapshot, args, zone):
+    """Grid slots are absolute instants stepped from each local day's start."""
+    step = timedelta(minutes=args.minutes)
+    phase = timedelta(minutes=args.phase_minutes)
+    by_series = {}
+    for obs in snapshot.values():
+        days = by_series.setdefault(obs.series, {})
+        if args.start <= obs.utc < args.end:
+            days.setdefault(obs.utc.astimezone(zone).date(), {})[obs.utc] = obs
+    first = args.start.astimezone(zone).date()
+    last = (args.end - timedelta(microseconds=1)).astimezone(zone).date()
+    if (last-first).days > 3660:
+        raise ValueError("single coverage run supports at most 3661 local dates")
+    summaries, gaps, off_grid = [], [], []
+    for series, observed in sorted(by_series.items()):
+        day = first
+        while day <= last:
+            start = day_start(day, zone)
+            stop = day_start(day + timedelta(days=1), zone)
+            slots = []
+            cursor = start + phase
+            while cursor < stop:
+                slots.append(cursor)
+                cursor += step
+            expected = [s for s in slots if args.start <= s < args.end]
+            current = observed.get(day, {})
+            extra = sorted(current.keys() - set(expected))
+            missing = [s for s in expected if s not in current]
+            nulls = sum(t in current and current[t].value is None for t in expected)
+            units = sorted({obs.unit for obs in current.values()})
+            base = dict(zip(IDS, series), date=day.isoformat(), zone=zone.key)
+            for t in extra:
+                off_grid.append(current[t].ledger(zone))
+            for t in missing:
+                if gaps and gaps[-1]["_series"] == series and gaps[-1]["date"] == base["date"] and gaps[-1]["_last"] + step == t:
+                    gaps[-1]["last_missing_utc"] = zulu(t)
+                    gaps[-1]["slots"] += 1
+                    gaps[-1]["_last"] = t
+                else:
+                    gaps.append(dict(base, first_missing_utc=zulu(t), last_missing_utc=zulu(t), slots=1, _series=series, _last=t))
+            observed_slots = len(expected) - len(missing)
+            summaries.append(dict(base, day_hours=(stop-start).total_seconds()/3600, day_slots=len(slots),
+                                  window_slots=len(expected), outside_window=len(slots)-len(expected),
+                                  present=observed_slots, missing=len(missing), null_values=nulls,
+                                  off_grid=len(extra), units=compact(units),
+                                  present_pct=round(100*observed_slots/len(expected), 3) if expected else ""))
+            day += timedelta(days=1)
+    if args.report == "gaps":
+        for row in gaps:
+            del row["_series"], row["_last"]
+        table((*IDS, "date", "zone", "first_missing_utc", "last_missing_utc", "slots"), gaps)
+    elif args.report == "off-grid":
+        table(LEDGER, off_grid)
+    else:
+        table((*IDS, "date", "zone", "day_hours", "day_slots", "window_slots", "outside_window",
+               "present", "missing", "null_values", "off_grid", "units", "present_pct"), summaries)
+
+
+def cli():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    obs = sub.add_parser("ledger", help="source-linked readings with local time and fold")
+    obs.add_argument("--approval")
+    obs.add_argument("--qualifier", action="append", default=[], help="require every named code (repeatable)")
+    df = sub.add_parser("diff", help="compare snapshot membership and field revisions")
+    df.add_argument("--show-unchanged", action="store_true")
+    cv = sub.add_parser("coverage", help="audit declared cadence over an explicit [start,end) window")
+    cv.add_argument("--minutes", type=int, required=True)
+    cv.add_argument("--phase-minutes", type=int, default=0, help="offset of first daily slot from local midnight")
+    cv.add_argument("--report", choices=("days", "gaps", "off-grid"), default="days")
+    for p in (obs, df, cv):
+        p.add_argument("--zone", required=True, help="IANA timezone, e.g. America/New_York")
+        p.add_argument("--start", type=instant, required=p is cv, help="inclusive offset-bearing timestamp")
+        p.add_argument("--end", type=instant, required=p is cv, help="exclusive offset-bearing timestamp")
+        p.add_argument("snapshot", type=Path, metavar="before" if p is df else "snapshot")
+    df.add_argument("after", type=Path)
+    args = parser.parse_args()
+    if (args.start is None) != (args.end is None) or (args.start and args.start >= args.end):
+        parser.error("supply both --start and --end with start < end")
+    try:
+        zone = ZoneInfo(args.zone)
+        data = load_snapshot(args.snapshot)
+        if args.command == "ledger":
+            rows = (o.ledger(zone) for _, o in sorted(data.items())
+                    if (args.approval is None or o.approval == args.approval)
+                    and set(args.qualifier) <= set(o.tags)
+                    and (args.start is None or args.start <= o.utc < args.end))
+            table(LEDGER, rows)
+        elif args.command == "diff":
+            difference(data, load_snapshot(args.after), args, zone)
+        else:
+            if not (0 < args.minutes <= 1440 and 0 <= args.phase_minutes < args.minutes):
+                raise ValueError("require 1 <= cadence minutes <= 1440 and 0 <= phase < cadence")
+            if not data:
+                raise ValueError("empty snapshot; cannot infer a series identity for coverage")
+            coverage(data, args, zone)
+    except (OSError, ValueError, ZoneInfoNotFoundError, csv.Error, OverflowError) as err:
+        parser.exit(2, f"gage: {err}\n")
+
+
+if __name__ == "__main__":
+    cli()

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "测站资格簿",
+  "category": "C",
+  "purpose": "水文时序分析员",
+  "main_user_action": "读USGS连续值导出，审计日期边界、修订资格和缺测",
+  "core_mechanism": "对齐两次USGS连续观测快照的UTC瞬间，区分值修订、资格变更和真实缺测，以来源证据重算夏令时当地日覆盖",
+  "inputs_outputs": "USGS真实导出→可追溯观测与资格摘要",
+  "distinct_from_related_projects": [
+    "同批外Gage Columns重塑单份RDB列，本项比较两份连续时序快照的修订轨迹与23/25小时当地日覆盖；无需RDB列解析"
+  ],
+  "project_path": "gage-qualifier--55ca86--p06",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "82981ba95b8d49efb468209ae5777a99",
+  "claim_event_id": "55ca865826-intake-P06",
+  "claim_sequence": 1325,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "V1 implemented and verified",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存",
+  "run": "python3 gage.py --help",
+  "demo": "sh tools/replay.sh",
+  "review": "pending independent review",
+  "version": "1.0.0",
+  "verification": "python3 tools/verify.py"
+}
