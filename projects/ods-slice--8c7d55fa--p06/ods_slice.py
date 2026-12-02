@@ -189,7 +189,7 @@ class SheetWindow:
 ROW_PARENTS = {TABLE + s for s in ("table", "table-row-group", "table-header-rows", "table-rows")}
 
 
-def inspect(path, sheet=None, window=None):
+def load_window(path, sheet=None, window=None):
     names = []
     table = active_row = None
     stack = []
@@ -230,10 +230,15 @@ def inspect(path, sheet=None, window=None):
                         stack[-1].remove(element)
     if not is_spreadsheet:
         raise ValueError("No office:spreadsheet body found")
+    if grid is not None and sheet not in names:
+        raise ValueError(f"Unknown sheet {sheet!r}. Available sheets: {', '.join(names)}")
+    return names, grid
+
+
+def inspect(path, sheet=None, window=None):
+    names, grid = load_window(path, sheet, window)
     if grid is None:
         return {"schema": 1, "sheets": names}
-    if sheet not in names:
-        raise ValueError(f"Unknown sheet {sheet!r}. Available sheets: {', '.join(names)}")
     return {"schema": 1, "sheet": sheet, "range": window.name(), "cells": list(grid.records())}
 
 
@@ -264,12 +269,18 @@ def main(argv=None):
     for name, help_text in (("sheets", "list worksheet names"), ("slice", "extract an inclusive A1 range")):
         cmd = subcommands.add_parser(name, help=help_text)
         cmd.add_argument("workbook", help="local .ods path")
-        cmd.add_argument("--format", choices=("text", "json"), default="text")
+        formats = ("text", "json", "jsonl") if name == "slice" else ("text", "json")
+        cmd.add_argument("--format", choices=formats, default="text")
         if name == "slice":
             cmd.add_argument("--sheet", required=True, help="exact sheet name")
             cmd.add_argument("--range", required=True, dest="selection", help="B3:D6 or B3")
     args = parser.parse_args(argv)
     try:
+        if args.format == "jsonl":
+            _, grid = load_window(args.workbook, args.sheet, Window.parse(args.selection))
+            for cell in grid.records():
+                print(json.dumps({"sheet": args.sheet, **cell}, ensure_ascii=False))
+            return 0
         if args.command == "sheets":
             report = inspect(args.workbook)
         else:

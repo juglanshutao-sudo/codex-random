@@ -39,6 +39,17 @@ class WorkbookTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name) / "test.ods"
 
+    def test_json_lines_reconciles_with_full_report(self):
+        args = ("slice", EXAMPLE, "--sheet", "Shipments", "--range", "B1:F4")
+        full = cli(*args, "--format", "json")
+        lines = cli(*args, "--format", "jsonl")
+        self.assertEqual(lines.returncode, 0, lines.stderr)
+        records = [json.loads(line) for line in lines.stdout.splitlines()]
+        self.assertEqual(len(records), 20)
+        self.assertEqual([r["sheet"] for r in records], ["Shipments"] * 20)
+        self.assertEqual([{k: v for k, v in r.items() if k != "sheet"} for r in records],
+                         json.loads(full.stdout)["cells"])
+
     def test_real_calc_export_and_unchanged_input(self):
         before = hashlib.sha256(EXAMPLE.read_bytes()).digest()
         sheets = cli("sheets", EXAMPLE, "--format", "json")
