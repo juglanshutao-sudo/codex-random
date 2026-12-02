@@ -1,0 +1,9 @@
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  9 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=20550001000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/bad-crc.ms3@10780 -> demo/scenarios/bad-crc.ms3@11319 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/bad-crc.ms3@5390 -> demo/scenarios/bad-crc.ms3@5929 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/bad-crc.ms3@0 -> demo/scenarios/bad-crc.ms3@539 signed_delta_ns=1000
+gap FDSN:GE_WLF__B_H_Z demo/scenarios/bad-crc.ms3@539 -> demo/scenarios/bad-crc.ms3@1617 start_utc=2024-05-01T00:00:22.800001000Z end_utc=2024-05-01T00:00:43.350001000Z duration_ns=20550000000
+excluded demo/scenarios/bad-crc.ms3@1078 crc_mismatch crc=9c8df5e4/57db8e41
