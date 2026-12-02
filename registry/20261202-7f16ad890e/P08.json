@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "连字光标尺",
+  "category": "C",
+  "target_user": "字体工程师检查连字内部插入点",
+  "main_user_action": "字体工程师检查连字内部插入点",
+  "core_mechanism": "读真实OpenType GDEF LigCaretList和GSUB连字来源；定位缺失/歧义并给出字形级证据",
+  "inputs_outputs": "字体 → 带来源的连字光标清单",
+  "distinct_from_related_projects": "普通字距和字形覆盖不测连字内部光标",
+  "project_path": "caret-folio--7f16ad890e--p08",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "64569557-66d3-4875-bc8f-5980d10a6f78",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1388,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.448142+00:00"
+}

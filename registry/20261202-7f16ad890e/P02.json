@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "双发队列",
+  "category": "F",
+  "target_user": "系统研究者判断何时值得复制请求",
+  "main_user_action": "系统研究者判断何时值得复制请求",
+  "core_mechanism": "两台FCFS并行取先完成即取消，共享潜在服务样本和到达，扫描相关性",
+  "inputs_outputs": "到达服务流 → 延迟、工时、稳定边界",
+  "distinct_from_related_projects": "副本一致性与缓存没有先完成取消的排队代价",
+  "project_path": "replica-queue-lab--7f16ad890e--p02",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "2b0556d1-63ef-4ba0-b996-d6546b1a2a0b",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1382,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.446979+00:00"
+}

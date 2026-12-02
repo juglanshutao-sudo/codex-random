@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "站序往返",
+  "category": "C",
+  "target_user": "气象资料归档员转换实时交错的站点记录",
+  "main_user_action": "气象资料归档员转换实时交错的站点记录",
+  "core_mechanism": "CF contiguous/indexed ragged转换，保留逆置换与布局元数据，校验后恢复",
+  "inputs_outputs": "NetCDF时序 → 可逆重排文件和审计",
+  "distinct_from_related_projects": "区别于日历映射及时间覆盖检查，处理真实物理存储顺序",
+  "project_path": "cf-ragged-repack--7f16ad890e--p05",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "3acfb002-8dfa-49a7-a031-7c24f3912fc2",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1385,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.447616+00:00"
+}

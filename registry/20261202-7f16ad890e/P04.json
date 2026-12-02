@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "夜窗寻周期",
+  "category": "F",
+  "target_user": "天文时间序列研究者判断日混叠",
+  "main_user_action": "天文时间序列研究者判断日混叠",
+  "core_mechanism": "限制逐频搜索预算，比较浮动均值与插值周期图的真频回收和日混叠",
+  "inputs_outputs": "夜间数据与注入频率 → 校准阈值、混叠归因",
+  "distinct_from_related_projects": "Alias Observatory主动选下一观测，本项固定观测并校准盲搜",
+  "project_path": "night-window--7f16ad890e--p04",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "45b28aee-f1c5-4713-9de1-3b4171f69628",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1384,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.447373+00:00"
+}

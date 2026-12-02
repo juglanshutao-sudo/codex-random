@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "藏脊诗排字台",
+  "category": "D",
+  "target_user": "约束诗作者用原文写指定藏脊的诗并查词源",
+  "main_user_action": "约束诗作者用原文写指定藏脊的诗并查词源",
+  "core_mechanism": "动态规划选取递增原句词位，支持50/100% mesostic 禁字约束并保留每个字的出处",
+  "inputs_outputs": "原文与脊字 → 诗、溯源及无解位置",
+  "distinct_from_related_projects": "普通首字诗不处理相邻脊字之间的禁字与出处",
+  "project_path": "spine-compositor--7f16ad890e--p16",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "12c1cfe5-638e-4fb2-af18-2ba03c3a59a7",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1396,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.449837+00:00"
+}

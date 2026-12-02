@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "版权段落地图",
+  "category": "C",
+  "target_user": "Debian 打包者核查上游文件匹配的版权段落",
+  "main_user_action": "Debian 打包者核查上游文件匹配的版权段落",
+  "core_mechanism": "解释DEP5 Files模式的顺序覆盖、遗漏和遮蔽，模拟修改的版权归属差异",
+  "inputs_outputs": "源文件树与版权声明 → 路径/段落解释、差异",
+  "distinct_from_related_projects": "普通glob工具不解释DEP5段落优先",
+  "project_path": "dep5-atlas--7f16ad890e--p07",
+  "work_branch": "batch/20261202-7f16ad890e",
+  "claim_event_id": "fd67620b-d5fa-4da7-98f0-7bd72c126ba0",
+  "transaction_id": "e39c5d8a-6a58-484a-acdb-4c5f9d39e3dd",
+  "claim_sequence": 1387,
+  "based_on_coordination_commit": "a644981e7040628dea3c497a4d73b74679e0ac47",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:41:54.447931+00:00"
+}
