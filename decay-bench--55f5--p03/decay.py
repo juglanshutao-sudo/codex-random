@@ -36,7 +36,10 @@ def fit_window(energy, rate, upper=-5.0, lower=-25.0):
     for i, value in enumerate(energy):
         if value <= 0:
             break
-        db = 10 * math.log10(value / energy[0])
+        relative = value / energy[0]
+        # An abrupt finite tail can have a positive subnormal energy ratio rounded to zero.
+        log_ratio = math.log10(relative) if relative else math.log10(value) - math.log10(energy[0])
+        db = 10 * log_ratio
         if first is None and db <= upper:
             first = i
         if first is not None:
@@ -123,7 +126,9 @@ def read_wav(path, channel=1):
         if wav.getcomptype() != "NONE" or width not in (1, 2, 3, 4):
             raise ValueError("expected uncompressed integer PCM WAV, 8/16/24/32 bit")
         frame_bytes = channels * width
-        data = wav.readframes(count)
+        # wave rounds the declared data byte count down to whole frames. Reading
+        # one beyond that count reveals any fractional bytes inside the data chunk.
+        data = wav.readframes(count + 1)
         if len(data) != frame_bytes * count:
             raise ValueError("incomplete WAV frame data")
         samples = []

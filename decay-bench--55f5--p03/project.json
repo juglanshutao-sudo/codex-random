@@ -10,7 +10,27 @@
   "run": "python decay.py evidence/v1/example.wav",
   "owner": "P03",
   "status": "under_review",
-  "version": "V1",
-  "evidence": ["DESIGN.md", "STAGES.md", "evidence/v0.json", "evidence/v1/grid.csv", "evidence/v1/adverse.csv", "evidence/v1/summary.json", "evidence/v1/wav-result.json", "evidence/v1/tests.txt"],
-  "facts": {"language": "Python", "runtime": "stdlib", "fixed_grid_cases": 72, "primary_cases": 48, "adversarial_cases": 4, "primary_candidate_coverage": 1, "hypothesis": "supported within the frozen synthetic experiment"}
+  "version": "V2",
+  "evidence": [
+    "DESIGN.md",
+    "STAGES.md",
+    "evidence/v0.json",
+    "evidence/v1/grid.csv",
+    "evidence/v1/adverse.csv",
+    "evidence/v1/summary.json",
+    "evidence/v1/wav-result.json",
+    "evidence/v1/tests.txt",
+    "evidence/v2/before.txt",
+    "evidence/v2/after.txt",
+    "evidence/v2/reproduction.txt"
+  ],
+  "facts": {
+    "language": "Python",
+    "runtime": "stdlib",
+    "fixed_grid_cases": 72,
+    "primary_cases": 48,
+    "adversarial_cases": 4,
+    "primary_candidate_coverage": 1,
+    "hypothesis": "supported within the frozen synthetic experiment"
+  }
 }

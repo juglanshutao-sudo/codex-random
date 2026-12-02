@@ -1,5 +1,6 @@
 import json
 import math
+import struct
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,29 @@ class DecayTests(unittest.TestCase):
                 estimate(samples, rate)
         result = estimate(measurement(0.7, 42, 101, kind="changing_noise"), RATE)
         self.assertEqual(result["compensated"]["reason"], "nonstationary_tail")
+
+    def test_subnormal_energy(self):
+        result = estimate([1.0, 1.0, 2 ** -537], RATE)
+        self.assertEqual(result["baseline"]["reason"], "too_few_fit_samples")
+        self.assertIsNone(result["compensated"]["t20_s"])
+
+    def test_declared_partial_frame_and_legal_padding(self):
+        cli = Path(__file__).with_name("decay.py")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "frames.wav"
+            for width, channels, data in [(2, 1, bytes(3)), (2, 2, bytes(5)), (1, 1, bytes([127]))]:
+                stride = width * channels
+                fmt = struct.pack("<HHIIHH", 1, channels, RATE, RATE * stride, stride, 8 * width)
+                payload = (b"WAVEfmt " + struct.pack("<I", 16) + fmt
+                           + b"data" + struct.pack("<I", len(data)) + data + bytes(1))
+                path.write_bytes(b"RIFF" + struct.pack("<I", len(payload)) + payload)
+                run = subprocess.run([sys.executable, cli, path], capture_output=True)
+                if len(data) % stride:
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn(b"incomplete WAV frame", run.stderr)
+                else:
+                    self.assertEqual(run.returncode, 0)
+                    self.assertEqual(json.loads(run.stdout)["duration_s"], 1 / RATE)
 
     def test_channels_and_integer_widths(self):
         with tempfile.TemporaryDirectory() as folder:
