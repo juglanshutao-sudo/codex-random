@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P12",
+  "slot": "P12",
+  "title": "非八度键盘铸谱",
+  "category": "D",
+  "owner": "/root/p12",
+  "purpose": "微分音作曲者设计不等分或非八度键盘并交付调律消息",
+  "main_user_action": "导入Scala SCL/KBM，选择参考键及循环，产出MIDI Tuning Standard单音SysEx及反解表",
+  "core_mechanism": "把带跳键的键盘周期映到任意音阶周期，用绝对音高14位小数编码并反解量化误差",
+  "inputs_outputs": "导入Scala SCL/KBM，选择参考键及循环，产出MIDI Tuning Standard单音SysEx及反解表",
+  "distinct_from_related_projects": "相对平均律音高查看，本作交付可回解的逐键调律，含非八度循环与不映射键",
+  "project_path": "keymap-foundry--cc15d0bdd0--p12",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:18.664426+00:00",
+  "claim_sequence": 1529,
+  "claim_event_id": "20261202-cc15d0bdd0-P12-1",
+  "transaction_id": "46598a28731c4aaca5f83a6bee6528ce",
+  "based_on_coordination_commit": "9f1a876f91b39dc81f93b22e9731319ad494e58a",
+  "work_branch": "batch/20261202-cc15d0bdd0"
+}

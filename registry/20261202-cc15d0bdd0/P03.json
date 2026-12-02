@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P03",
+  "slot": "P03",
+  "title": "重项逆流",
+  "category": "F",
+  "owner": "/root/p03",
+  "purpose": "流算法学习者重排同一批键检查近似重频结果",
+  "main_user_action": "给定频数、次序与计数器预算，导出真值对比、误报漏报和可重放排列",
+  "core_mechanism": "固定多重集改变到达顺序，用SpaceSaving、Misra–Gries和精确计数进行等预算对照",
+  "inputs_outputs": "给定频数、次序与计数器预算，导出真值对比、误报漏报和可重放排列",
+  "distinct_from_related_projects": "collision-counter 比较Count-Min更新，未检验最小槽替换与顺序反例",
+  "project_path": "counter-current--cc15d0bdd0--p03",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:18.664426+00:00",
+  "claim_sequence": 1520,
+  "claim_event_id": "20261202-cc15d0bdd0-P03-1",
+  "transaction_id": "46598a28731c4aaca5f83a6bee6528ce",
+  "based_on_coordination_commit": "9f1a876f91b39dc81f93b22e9731319ad494e58a",
+  "work_branch": "batch/20261202-cc15d0bdd0"
+}

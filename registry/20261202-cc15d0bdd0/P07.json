@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P07",
+  "slot": "P07",
+  "title": "晶位合账",
+  "category": "C",
+  "owner": "/root/p07",
+  "purpose": "晶体结构整理者检查无序位点的占据率声明",
+  "main_user_action": "输入小分子CIF的atom_site与指定组分关系，导出对象到来源行的分组核查与不确定项",
+  "core_mechanism": "用assembly/group识别替代构型并检查组内占据一致、替代占据总和；不盲加同组多个原子",
+  "inputs_outputs": "输入小分子CIF的atom_site与指定组分关系，导出对象到来源行的分组核查与不确定项",
+  "distinct_from_related_projects": "star-section-ledger 标记CIF语法和环表，本作检查无序组件的定量关系",
+  "project_path": "disorder-seats--cc15d0bdd0--p07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:18.664426+00:00",
+  "claim_sequence": 1524,
+  "claim_event_id": "20261202-cc15d0bdd0-P07-1",
+  "transaction_id": "46598a28731c4aaca5f83a6bee6528ce",
+  "based_on_coordination_commit": "9f1a876f91b39dc81f93b22e9731319ad494e58a",
+  "work_branch": "batch/20261202-cc15d0bdd0"
+}

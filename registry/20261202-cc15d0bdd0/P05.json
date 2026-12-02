@@ -1,0 +1,22 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P05",
+  "slot": "P05",
+  "title": "同行时标",
+  "category": "C",
+  "owner": "/root/p05",
+  "purpose": "轨迹档案人员将Google Earth带时间轨迹交给GPX读者",
+  "main_user_action": "读取KML gx:Track/MultiTrack，输出分段GPX和各行对齐诊断",
+  "core_mechanism": "按平行when/coord数组的位置保留轨迹段与空槽，明确报告不可配对位置，避免时刻错位",
+  "inputs_outputs": "读取KML gx:Track/MultiTrack，输出分段GPX和各行对齐诊断",
+  "distinct_from_related_projects": "trace-breaks 从GPX内部找断点，本作处理输入格式的并行数组再转换",
+  "project_path": "track-twins--cc15d0bdd0--p05",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:18.664426+00:00",
+  "claim_sequence": 1522,
+  "claim_event_id": "20261202-cc15d0bdd0-P05-1",
+  "transaction_id": "46598a28731c4aaca5f83a6bee6528ce",
+  "based_on_coordination_commit": "9f1a876f91b39dc81f93b22e9731319ad494e58a",
+  "work_branch": "batch/20261202-cc15d0bdd0"
+}
