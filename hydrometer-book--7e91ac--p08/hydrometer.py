@@ -142,7 +142,7 @@ def batches(path):
 
 
 HEADER = ['batch','timestamp_utc','meter','initial_brix','current_brix','wcf','wcf_low','wcf_high',
-          'sg','sg_low','sg_high','hydro_sg','residual','residual_low','residual_high','comparison']
+          'sg','sg_low','sg_high','hydro_sg','residual','residual_low','residual_high','comparison','hydro_low','hydro_high']
 
 
 def report(calibration, log):
@@ -157,13 +157,13 @@ def report(calibration, log):
         wcf = calibration[base.meter]
         for sample in series[1:]:
             sg = corrected(base.brix, sample.brix, wcf)
-            tail = ['', '', '', '', 'unmeasured']
+            tail = ['', '', '', '', 'unmeasured', '', '']
             if sample.reference:
                 h = sample.reference
                 residual = Band(sg.value-h.value, sg.low-h.high, sg.high-h.low)
                 status = 'above' if residual.low > 0 else 'below' if residual.high < 0 else 'overlap'
-                tail = [decimal(h.value), *band_fields(residual), status]
-            rows.append([name, sample.time.strftime('%Y-%m-%dT%H:%M:%SZ'), base.meter,
+                tail = [decimal(h.value), *band_fields(residual), status, decimal(h.low), decimal(h.high)]
+            rows.append([name, sample.time.isoformat().replace('+00:00', 'Z'), base.meter,
                          decimal(base.brix.value), decimal(sample.brix.value), *band_fields(wcf),
                          *band_fields(sg), *tail])
     return rows

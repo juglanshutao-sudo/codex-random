@@ -23,18 +23,32 @@ def plot(curves, dest):
         ax.fill_between(times,*[[float(r[k]) for r in group] for k in ['sg_low','sg_high']],
                         color='#98c8ca',alpha=.65,label='Instrument range')
         ax.plot(times,[float(r['sg']) for r in group],'.-',color='#075e61',lw=1.5,ms=8,label='Corrected SG')
-        refs = [(t,float(r['hydro_sg'])) for t,r in zip(times,group) if r['hydro_sg']]
+        refs = [(t,r) for t,r in zip(times,group) if r['hydro_sg']]
         if refs:
-            ax.scatter(*zip(*refs),marker='x',color='#bb542d',s=44,zorder=3,label='Hydrometer')
+            ref_times = [t for t, _ in refs]
+            values = [float(r['hydro_sg']) for _, r in refs]
+            errors = None
+            if all(r.get('hydro_low') and r.get('hydro_high') for _, r in refs):
+                errors = [[v - float(r['hydro_low']) for v, (_, r) in zip(values, refs)],
+                          [float(r['hydro_high']) - v for v, (_, r) in zip(values, refs)]]
+            ax.errorbar(ref_times, values, yerr=errors, fmt='x', color='#bb542d',
+                        capsize=3, zorder=3, label='Hydrometer')
         ax.set_title(name,loc='left',weight='bold')
         ax.set_ylabel('Specific gravity')
-        ax.xaxis.set_major_locator(dates.AutoDateLocator(minticks=3,maxticks=6))
-        ax.xaxis.set_major_formatter(dates.DateFormatter('%b %d\n%Y'))
+        locator = dates.AutoDateLocator(minticks=3, maxticks=6)
+        ax.xaxis.set_major_locator(locator)
+        ax.xaxis.set_major_formatter(dates.ConciseDateFormatter(locator))
+        ax.set_xlabel('UTC')
         ax.ticklabel_format(axis='y',useOffset=False)
         ax.spines[['top','right']].set_visible(False)
         ax.grid(axis='y',alpha=.20)
-    axes[0,0].legend(frameon=False,ncol=3,fontsize=8,loc='upper right')
-    fig.tight_layout(pad=1.6)
+    handles = {}
+    for ax in axes[:, 0]:
+        artists, labels = ax.get_legend_handles_labels()
+        handles.update(zip(labels, artists))
+    fig.legend(handles.values(), handles.keys(), loc='upper center', ncol=3, frameon=False)
+
+    fig.tight_layout(pad=1.6, rect=(0, 0, 1, 0.94))
     fig.savefig(dest,dpi=130)
     plt.close(fig)
 
