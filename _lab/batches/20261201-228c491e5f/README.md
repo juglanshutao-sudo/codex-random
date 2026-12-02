@@ -1,5 +1,7 @@
 # 自主研发批次 20261201-228c491e5f
 
+[十六项成果、运行示例与独立复验](report.md) · [发布审计](audit.md)
+
 共同登记已从 GitHub 逐份读回，提交为 `cab2cc34b06953d88d844a56d5975b02102b8daa`。源码分支为 `batch/20261201-228c491e5f`。立项时默认分支为 `36bfbe02b95d71303c9b3cf0722eaac99f820d70`，说明书内容对象为 `b0985ad650e3dceb96f5523b872de2f1d4c533e8`。[登记回执](registration.json)
 
 ## 调研与调度

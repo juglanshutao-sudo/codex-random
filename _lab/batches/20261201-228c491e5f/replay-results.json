@@ -1,0 +1,247 @@
+[
+  {
+    "slot": "P01",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -q",
+        "exit": 0,
+        "test_summary": "Ran 10 tests in 0.256s"
+      },
+      {
+        "command": "python -B spheres.py infer evidence/profiles.csv --small 1 --large 2",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -q",
+        "exit": 0,
+        "test_summary": "Ran 6 tests in 0.824s"
+      },
+      {
+        "command": "python -B cable.py infer --span 100 --weight 12 --sag 10 --error 0.1",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -q",
+        "exit": 0,
+        "test_summary": "Ran 3 tests in 0.057s"
+      },
+      {
+        "command": "python -B detour.py route examples/wall.txt --start 2,0 --goal 6,0 --budget 4",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -q",
+        "exit": 0,
+        "test_summary": "Ran 13 tests in 2.099s"
+      },
+      {
+        "command": "python -B relax.py fit examples/hold.csv --strain 0.01 --duration 1.26 --taus 0.3 2",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 10 tests in 0.409s"
+      },
+      {
+        "command": "python -B punch_desk.py card examples/club-night --bib 001",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 19 tests in 1.357s"
+      },
+      {
+        "command": "python -B spoke_order.py remeasure examples/rear.json examples/stock.csv",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 11 tests in 0.010s"
+      },
+      {
+        "command": "python -B wing_preset.py packet examples/dress-3.json --sheet reset -o curtain.html",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 10 tests in 2.328s"
+      },
+      {
+        "command": "python -B examples/demo.py citrus-demo",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "commands": [
+      {
+        "command": "python -B tools/check.py",
+        "exit": 0,
+        "test_summary": ""
+      },
+      {
+        "command": "python -B rehearse.py --order TTT --miss 1:paper,2:both,3:cup",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "commands": [
+      {
+        "command": "node tests/v0.cjs",
+        "exit": 0,
+        "test_summary": ""
+      },
+      {
+        "command": "node tests/engine.cjs",
+        "exit": 0,
+        "test_summary": "10 tests passed"
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 15 tests in 0.898s"
+      },
+      {
+        "command": "python -B play.py replay examples/03-lost-majority.json --coach",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "commands": [
+      {
+        "command": "python -B tools/verify.py",
+        "exit": 0,
+        "test_summary": ""
+      },
+      {
+        "command": "python -B tools/verify_reading.py",
+        "exit": 0,
+        "test_summary": ""
+      },
+      {
+        "command": "python -B tools/calibration.py",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 16 tests in 0.188s"
+      },
+      {
+        "command": "python -B mro_loom.py diff examples/stream.json examples/reordered.json Writer --method write",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 13 tests in 0.641s"
+      },
+      {
+        "command": "python -B roll_inspect.py examples/lot.json examples/defects.csv --contract examples/contract.json --out packet-check",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 19 tests in 0.045s"
+      },
+      {
+        "command": "python -B span_micrometer.py inspect examples/pinion.json examples/diagnostic-readings.csv",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -q",
+        "exit": 0,
+        "test_summary": "Ran 17 tests in 1.618s"
+      },
+      {
+        "command": "python -B bench.py examples/basins.json",
+        "exit": 0,
+        "test_summary": ""
+      }
+    ]
+  }
+]
