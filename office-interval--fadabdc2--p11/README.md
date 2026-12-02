@@ -19,6 +19,7 @@ Tested with Python 3.12.14. In a virtual environment, install the pinned trainin
 ```sh
 python office.py run --out results/baseline
 python office.py predict --model results/baseline/model.json examples/readings.csv
+python office.py diagnose --out results/paired-review
 python office.py run --feedback examples/demo-feedback.csv --out results/feedback-demo
 python -B verify.py
 ```
@@ -28,6 +29,21 @@ Each run requires a fresh destination. It writes a portable JSON model, report w
 Prediction input uses date (YYYY-MM-DD HH:MM:SS in source clock), Temperature (°C), Humidity (%), Light (lux), CO2 (ppm) and HumidityRatio (kg water vapor/kg air) in the exact order shown in [the real sample](examples/readings.csv). Each result includes the occupied probability, decision at 0.5 and five additive contributions to calibrated log odds. Contributions are relative to the historical feature means and reflect fitted associations. Correlated humidity measurements make individual terms particularly difficult to interpret causally.
 
 For 2015-02-13 14:09 the full model estimated 0.49628, predicted vacant and began a 168-observation missed-occupancy episode extending through 16:56. All 168 source labels indicate occupied. In its opening observation light contributed +16.03 log odds while temperature contributed −6.80, against a base of −9.02. See the [two recorded predictions](evidence/example-predictions.jsonl) and [all 67 episodes](evidence/original/episodes.csv). Start/end are point timestamps. Missing observations or gaps longer than 90 seconds break episodes. Empty daily balanced-accuracy fields indicate an absent class.
+
+## Review the 615 disagreements
+
+Of 9,752 future readings, both decisions matched the recorded label on 9,086 and both missed it on 51. Only the light rule was correct on 602 readings. Only the full model was correct on 13. These counts compare the methods at the same timestamps, including all vacant periods. The 615 disagreements fall into 54 contiguous intervals.
+
+Run `python office.py diagnose --out results/paired-review` to replay the bundled original model and threshold. Open `intervals.csv` and sort on `light_correct` or `full_correct` to choose a period to inspect. Its interval number selects the corresponding rows of `disagreements.csv`, where the date links directly to the source row in `datatest2.txt`. An agreement, a direction change, or a gap longer than 90 seconds closes the interval. Each row includes actual sensor values, the independent occupancy label, both decisions, the full-model probability and five model sensitivity checks. [Interval index](evidence/diagnostics/intervals.csv) · [Disagreement readings](evidence/diagnostics/disagreements.csv)
+
+| Interval and first reading | Independent label and recorded light | Frozen decisions | Temperature sensitivity at that reading |
+|---|---|---|---|
+| 15 · Feb 13 14:09 | Occupied, 610 lux | Light occupied, full model vacant (p = 0.4963). Light was correct on all 168 readings. | Substituting 21.18 °C for 23.47 °C moves the model probability to 0.9989. |
+| 22 · Feb 15 11:22 | Vacant, 419 lux | Light occupied, full model vacant (p = 0.0801). Full model was correct on all 3 readings. | The same substitution for 22.20 °C raises the model probability to 0.6420, creating an error. |
+
+Each sensitivity check sets exactly one input to its **fit-period mean**, retains the other four observed values and scores the same weights and calibration. Across the full week, replacing temperature this way changes 530 decisions, removes 510 errors and introduces 20. Replacing light changes 2,154, removes 43 and introduces 2,111. Humidity ratio depends on temperature and humidity, so some constructed rows are physically inconsistent. The counts measure the fitted equation's response to input substitution. A physical change to the room or a retrained classifier would require a separate experiment. The held-out comparison and its original 0.5 threshold remain as preregistered. [Full sensitivity counts and frozen hashes](evidence/diagnostics/comparison.json)
+
+The probability calibration also breaks down in part of this week. Among 224 readings assigned probabilities from 0.1 up to 0.2, **63.4%** were actually occupied, compared with a mean estimate of 14.7%. Read this alongside the recorded confidence of an individual error. [Calibration bins](evidence/original/report.json)
 
 ## What this checks
 

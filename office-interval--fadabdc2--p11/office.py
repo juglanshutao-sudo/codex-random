@@ -251,12 +251,82 @@ def predict(path, model_path):
                          allow_nan=False))
 
 
+def diagnose(dest):
+    """Replay the frozen comparison and perturb the model inputs, without fitting."""
+    frozen = ROOT / "evidence/original"
+    model_file = frozen / "model.json"
+    report_file = frozen / "report.json"
+    model = json.loads(model_file.read_text())
+    report = json.loads(report_file.read_text())
+    rows = corpus()["test"]
+    x, y = arrays(rows)
+    threshold = report["light_threshold_lux"]
+    p, terms, bias = infer(model, x)
+    full = p >= .5
+    light = x[:, FEATURES.index("Light")] >= threshold
+    different = full != light
+    logit = bias + terms.sum(axis=1)
+    # A feature set to the training mean contributes exactly zero standardized log odds.
+    at_mean = expit(logit[:, None] - terms)
+    sensitivity = {}
+    for j, feature in enumerate(FEATURES):
+        new = at_mean[:, j] >= .5
+        sensitivity[feature] = {
+            "fit_mean": model["mean"][j],
+            "changed": int((full != new).sum()),
+            "errors_removed": int(((full != y) & (new == y)).sum()),
+            "errors_added": int(((full == y) & (new != y)).sum()),
+        }
+
+    intervals = []
+    traces = []
+    previous_index = -2
+    previous_time = None
+    for i in np.flatnonzero(different):
+        row = rows[i]
+        timestamp = datetime.strptime(row.date, DATE_FORMAT)
+        if (i != previous_index + 1 or full[i] != full[previous_index]
+                or (timestamp-previous_time).total_seconds() > 90):
+            intervals.append({"interval": len(intervals)+1, "start": row.date, "end": row.date,
+                              "full_occupied": int(full[i]), "light_occupied": int(light[i]),
+                              "observations": 0, "full_correct": 0, "light_correct": 0})
+        segment = intervals[-1]
+        segment["end"] = row.date
+        segment["observations"] += 1
+        segment["full_correct"] += int(full[i] == y[i])
+        segment["light_correct"] += int(light[i] == y[i])
+        traces.append({"interval": segment["interval"], "date": row.date, "label": row.y,
+                       "full_occupied": int(full[i]), "light_occupied": int(light[i]),
+                       "full_p": p[i], **dict(zip(FEATURES, row.x)),
+                       **{f"p_at_mean_{f}": at_mean[i, j] for j, f in enumerate(FEATURES)}})
+        previous_index, previous_time = i, timestamp
+
+    totals = {"both_correct": int(((full == y) & (light == y)).sum()),
+              "light_only_correct": int(((full != y) & (light == y)).sum()),
+              "full_only_correct": int(((full == y) & (light != y)).sum()),
+              "both_wrong": int(((full != y) & (light != y)).sum())}
+    summary = {"source": "occupancy.zip/datatest2.txt", "archive_sha256": DIGEST,
+               "model_sha256": hashlib.sha256(model_file.read_bytes()).hexdigest(),
+               "report_sha256": hashlib.sha256(report_file.read_bytes()).hexdigest(),
+               "n": len(y), "light_threshold_lux": threshold, "paired": totals,
+               "disagreement_rows": len(traces), "intervals": len(intervals),
+               "at_fit_mean": sensitivity}
+    save_json(dest / "comparison.json", summary)
+    write_table(dest / "intervals.csv", ["interval", "start", "end", "full_occupied", "light_occupied",
+                "observations", "full_correct", "light_correct"], intervals)
+    write_table(dest / "disagreements.csv", ["interval", "date", "label", "full_occupied",
+                "light_occupied", "full_p", *FEATURES, *[f"p_at_mean_{f}" for f in FEATURES]], traces)
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     train = commands.add_parser("run", help="fit, calibrate and evaluate the archived time blocks")
     train.add_argument("--out", type=Path, required=True, help="new output directory")
     train.add_argument("--feedback", type=Path, help="verified fit-label patch CSV")
+    diagnostic = commands.add_parser("diagnose", help="compare the frozen decisions and inspect disagreements")
+    diagnostic.add_argument("--out", type=Path, required=True, help="new diagnostic output directory")
     score = commands.add_parser("predict", help="one JSON prediction per CSV sensor row")
     score.add_argument("--model", type=Path, required=True)
     score.add_argument("readings", type=Path)
@@ -270,12 +340,17 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     temp = Path(tempfile.mkdtemp(dir=out.parent))
     try:
-        summary = experiment(temp, args.feedback)
+        if args.command == "diagnose":
+            summary = diagnose(temp)
+            result = {k: summary[k] for k in ("paired", "disagreement_rows", "intervals")}
+        else:
+            summary = experiment(temp, args.feedback)
+            result = {k: summary[k] for k in ("all_sensors", "light_rule", "all_brier", "episode_count")}
         temp.rename(out)
     finally:
         if temp.exists():
             shutil.rmtree(temp)
-    print(json.dumps({k: summary[k] for k in ("all_sensors", "light_rule", "all_brier", "episode_count")}, indent=2))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

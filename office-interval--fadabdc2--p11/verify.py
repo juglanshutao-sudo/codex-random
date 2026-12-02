@@ -10,6 +10,8 @@ import sys
 import tempfile
 import zipfile
 
+from verify_diagnostics import validate
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -97,6 +99,14 @@ def main():
             assert not (temp/"rejected").exists()
         bad.write_text(examples.read_text().replace("21.76", "NaN"))
         assert "nonfinite" in cli("predict", "--model", run/"model.json", bad, expect=1)
+        # Both narrow and wide corrections are refused before publishing the run.
+        malformed.write_text("date,original,replacement\n2015-02-02 14:19:00,1\n")
+        assert "field count" in cli("run", "--out", temp/"short", "--feedback", malformed, expect=1)
+        assert not (temp/"short").exists()
+        diag = temp/"diagnostics"
+        cli("diagnose", "--out", diag)
+        validate(ROOT, diag)
+        validate(ROOT, ROOT/"evidence/diagnostics")
         print(f"PASS {len(dates)} independent row predictions; confusion {counts}; {len(ep)} episodes")
         print("PASS saved model explanations; real example; feedback refit; temporal and invalid-input guards")
 
