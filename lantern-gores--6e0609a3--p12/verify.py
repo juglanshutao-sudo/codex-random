@@ -107,6 +107,13 @@ def verify(folder):
             root = ET.parse(folder/"tiles"/(tile["id"]+".svg")).getroot()
             close(float(root.attrib["width"][:-2]),P[0],0.0001,"SVG page width")
             close(float(root.attrib["height"][:-2]),P[1],0.0001,"SVG page height")
+            trims = [side for side,needed in (("top",tile["row"]>1),("left",tile["column"]>1)) if needed]
+            demand(tile["trim_edges"]==trims, "incorrect trim plan")
+            label = ("TRIM BOTH: TOP + LEFT" if len(trims)==2 else
+                     "TRIM "+trims[0].upper() if trims else "FIRST SHEET  /  KEEP EDGES")
+            demand(label in page.get_text(),"PDF missing trim direction")
+            demand(any(label in (el.text or "") for el in root.iter(SVG+"text")),"SVG missing trim direction")
+            demand(len(paths(root,"trim"))==len(trims),"wrong number of marked trim edges")
             x,y,fw,fh = tile["page_frame_mm"]
             ox,oy = tile["origin_master_mm"]
             boxes.append((ox,oy,fw,fh))

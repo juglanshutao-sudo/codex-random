@@ -15,7 +15,7 @@ GHOST = "#bcc9c9"
 STYLES = {
     "cut": (INK,.44,()), "fold": (RUST,.32,(2.0,1.15)),
     "axis": (MUTED,.21,(3,1,0.6,1)), "notch": (TEAL,.48,()),
-    "cross": (TEAL,.30,()), "frame": (GHOST,.18,()), "ruler": (INK,.32,()),
+    "trim": (TEAL,.26,(1.2,0.9)), "cross": (TEAL,.30,()), "frame": (GHOST,.18,()), "ruler": (INK,.32,()),
 }
 
 
@@ -118,10 +118,10 @@ def cover(pdf, job, tiles, report):
     t(0,67,"01   Join the sheets",5.1,"Helvetica-Bold")
     rows,cols = tiles[-1]["row"],tiles[-1]["column"]
     t(0,74,f"{len(tiles)} {job.paper} tile(s)  /  {cols} across x {rows} down",3.4)
-    t(0,81,"Print at Actual size (100%). Check the rulers.",3.4)
-    t(0,87,f"Leave {job.overlap:g} mm overlap. Trim the incoming",3.4)
-    t(0,93,"sheet along its top or left frame. Overlay the",3.4)
-    t(0,99,"matching crosses and tape the sheets together.",3.4)
+    t(0,81,"Print at 100%. Check the rulers. Lay left to right, row by row.",3.3)
+    t(0,87,"Row 2 onward: trim TOP. Column 2 onward: trim LEFT.",3.3)
+    t(0,93,"At interior tiles trim BOTH edges on the marked frame.",3.3)
+    t(0,99,f"Match the crosses in the {job.overlap:g} mm overlap and tape.",3.3)
     cw = min(21,65/cols)
     ch = min(16,48/rows)
     for tile in tiles:
@@ -170,7 +170,18 @@ def render(out,job,shape,art,tiles,marks,report):
         ox,oy = tile["origin_master_mm"]
         page.text(x,y-7,f"LANTERN GORES   /   {tile['id']}",5,"Helvetica-Bold")
         page.text(x+fw-50,y-7,f"{job.paper}  /  TRACE {job.gores}  /  100%",3.1,"Courier",TEAL)
+        trims = tile["trim_edges"]
+        if trims:
+            action = "TRIM BOTH: TOP + LEFT" if len(trims)==2 else f"TRIM {trims[0].upper()}"
+            action += "  /  FOLLOW DASHED FRAME"
+        else:
+            action = "FIRST SHEET  /  KEEP EDGES"
+        page.text(x,y-1.7,action,2.9,"Courier-Bold",TEAL)
         page.stroke(rect(x,y,fw,fh),"frame")
+        if "top" in trims:
+            page.stroke([(x,y),(x+fw,y)],"trim")
+        if "left" in trims:
+            page.stroke([(x,y),(x,y+fh)],"trim")
         page.clip((x,y,fw,fh))
         for s in shape:
             page.stroke([(px-ox+x,py-oy+y) for px,py in s.points],s.kind)

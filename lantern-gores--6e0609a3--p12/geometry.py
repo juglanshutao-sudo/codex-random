@@ -118,6 +118,7 @@ def layouts(job, art):
     xs = axis_origins(art[0],size[0],job.overlap)
     ys = axis_origins(art[1],size[1],job.overlap)
     tiles = [{"id": f"R{r+1}C{c+1}", "row":r+1, "column":c+1,
+              "trim_edges":[edge for edge, needed in (("top",r>0),("left",c>0)) if needed],
               "origin_master_mm":(x,y), "page_frame_mm":(left,top,*size)}
              for r,y in enumerate(ys) for c,x in enumerate(xs)]
     marks = []
