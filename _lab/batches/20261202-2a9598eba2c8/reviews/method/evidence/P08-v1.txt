@@ -1,0 +1,65 @@
+test_audit_catches_scale_and_table_errors (test_fan_datum.ExportTests.test_audit_catches_scale_and_table_errors) ... ok
+test_export_cases (test_fan_datum.ExportTests.test_export_cases) ... ok
+test_reuse_and_protect_output (test_fan_datum.ExportTests.test_reuse_and_protect_output) ... ok
+test_custom_inputs_and_measured_octaves (test_fan_datum.GeometryTests.test_custom_inputs_and_measured_octaves) ... ok
+test_equal_outer_with_taper (test_fan_datum.GeometryTests.test_equal_outer_with_taper) ... ok
+test_index_limits (test_fan_datum.GeometryTests.test_index_limits) ... ok
+test_invalid_specs (test_fan_datum.GeometryTests.test_invalid_specs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.266s
+
+OK
+{
+  "fan": {
+    "max_residual_mm": 1.1368683772161603e-13,
+    "neutral_dy_dx": 5.772543879089788e-16,
+    "max_abs_dy_dx": 0.40285693413473384,
+    "frets": 24,
+    "strings": 6,
+    "treble_mm": 635.0,
+    "bass_mm": 673.1
+  },
+  "equal_with_taper": {
+    "max_residual_mm": 1.7053025658242404e-13,
+    "neutral_dy_dx": 0.0,
+    "max_abs_dy_dx": 0.0,
+    "frets": 24,
+    "strings": 6,
+    "treble_mm": 648.0,
+    "bass_mm": 648.0
+  },
+  "reversed": {
+    "max_residual_mm": 1.7053025658242404e-13,
+    "neutral_dy_dx": 0.0,
+    "max_abs_dy_dx": 1.5230062811146785,
+    "frets": 24,
+    "strings": 9,
+    "treble_mm": 700.0,
+    "bass_mm": 600.0
+  },
+  "rectangle": {
+    "max_residual_mm": 1.1368683772161603e-13,
+    "neutral_dy_dx": 0.0,
+    "max_abs_dy_dx": 0.0,
+    "frets": 24,
+    "strings": 6,
+    "treble_mm": 648.0,
+    "bass_mm": 648.0
+  }
+}
+{
+  "strings": 6,
+  "frets": 24,
+  "rows": 150,
+  "full_pdf_vectors": 36,
+  "pdf_pages": 4,
+  "svg_csv_max_error_mm": 1.299429783330197e-06,
+  "pdf_svg_max_error_mm": 0.00020935035801774156,
+  "remaining_mm": {
+    "S1/F12": 317.500001,
+    "S1/F24": 158.75,
+    "S6/F12": 336.55,
+    "S6/F24": 168.275001
+  }
+}

@@ -1,0 +1,31 @@
+test_audit_recomputes_laws (test_hydraulics.HydraulicChecks.test_audit_recomputes_laws) ... ok
+test_cli_and_output (test_hydraulics.HydraulicChecks.test_cli_and_output) ... ok
+test_disconnected_status_and_floating_gauge (test_hydraulics.HydraulicChecks.test_disconnected_status_and_floating_gauge) ... ok
+test_independent_manufactured_heads (test_hydraulics.HydraulicChecks.test_independent_manufactured_heads) ... ok
+test_input_errors (test_hydraulics.HydraulicChecks.test_input_errors) ... ok
+test_parallel_edges (test_hydraulics.HydraulicChecks.test_parallel_edges) ... ok
+test_parallel_path_oracle_and_edit (test_hydraulics.HydraulicChecks.test_parallel_path_oracle_and_edit) ... ok
+test_two_reservoirs_with_zero_bridge (test_hydraulics.HydraulicChecks.test_two_reservoirs_with_zero_bridge) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+OK
+route A = 6.000000000000, signed reverse route B = -3.000000000000 L/s
+outlet head = 28.000000000000 m
+analytic absolute flow error = 0 L/s; limit = 1e-10
+闭环水头  |  1 个连通分量
+
+分量 1  绝对水头已求解  [R, A, B, T]
+  节点     水头(m)     取水 / 源供水(L/s)       守恒误差(L/s)
+  R               100     源供水 +9       定水头
+  A                64     取水 +0         0
+  B                64     取水 +0         0
+  T                28     取水 +9         0
+  管段     正向端点      带符号流量(L/s)     压降(m)
+  RA       R → A       +6       +36
+  AT       A → T       +6       +36
+  RB       R → B       +3       +36
+  TB       T → B       -3       -36
+  基本环 1  +TB -RB +RA +AT  ΣΔH = 0 m
+  最大质量残差 0 L/s   最大水头残差 0 m
