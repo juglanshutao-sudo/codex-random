@@ -1,0 +1,6 @@
+{"b":[-1,1],"expected":true,"ok":true,"reduced":[0,0],"potential":[0,-1],"order":[0,1],"moves":[[1,-1]]}
+{"b":[-1,1,0],"expected":false,"ok":false,"reduced":[-1,1,0],"potential":[0,0,0],"order":[0,2,1],"moves":[]}
+{"b":[1,2,-1,0],"expected":false,"ok":false,"reduced":[-1,0,1,2],"potential":[0,0,1,1],"order":[0,1,2,3],"moves":[[0,-1],[1,-1]]}
+{"b":[1,0,0],"rank":0,"next":3,"counter":[0,0,1]}
+{"b":[2,0,0],"rank":1,"next":6,"counter":[0,0,2]}
+{"b":[4,2,0,0],"rank":3,"next":35,"counter":[0,0,1,3]}
