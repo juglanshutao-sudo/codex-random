@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "penney-memory",
+    "title": "硬币具有短期记忆时，哪些模式竞赛会改换最优应对？",
+    "goal": "在平稳正反各半的二元链中，检验重复上一符号的概率 s 从 1/2 变成 1/4 或 3/4 后，是否至少有一个四位先手串的全部公平独立最优应对会损失 5 个百分点以上的胜率。",
+    "mechanism": "固定先手 A，遍历其他等长 B。将 A、B 的所有真前缀组成自动机，额外保留最近符号，使空前缀也能转移。第一次抛掷均匀，此后同符号概率 s。令 (I−Q)h=b 解后手先命中概率，另解平均等待时间。把独立情形最优应对的最佳表现与给定 s 的真正最优应对比较。",
+    "io": "输入模式长度 3 或 4、持续概率序列。输出全量成对胜率、并列最优应对、遗憾值、各 s 的改换数和反例路径。",
+    "difference": "同边际频率、不同一阶依赖下的策略相变。登记库中未发现 Penney、模式竞赛或吸收链同题，与单串文本模式检索的目标也不同。",
+    "difficulties": "回退后可能落于空前缀，若不保留上一符号会把依赖链错误重置。并列最优必须全部保留，停止时间有限性要求 0<s<1。",
+    "uncertainty": "有限枚举精确区分并列。对极慢模式同时报告模拟完成率与等待时间，避开对长尾样本进行硬截断造成的偏差。结论只对所列长度与 s 成立。",
+    "test": "公平独立时 B=THH 对 A=HHT 的胜率应为 3/4。交换 A/B 的概率和应为 1，交换 H/T 不改概率。用独立逐字符模拟及 Wilson 区间复核预先选定的对阵，报告独立策略最大遗憾及是否超过 0.05。",
+    "refs": [
+      {
+        "title": "Optimal Strategy for the First Player in the Penney Ante Game",
+        "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/optimal-strategy-for-the-first-player-in-the-penney-ante-game/A41741E5071FA6E92A5B6734231557BC",
+        "use": "独立硬币中先后手博弈的策略问题"
+      },
+      {
+        "title": "Stopping Probabilities for Patterns in Markov Chains",
+        "url": "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/stopping-probabilities-for-patterns-in-markov-chains/381AEE40DD9B46174019C73A352585D7",
+        "use": "Markov 源中先命中某个模式的概率问题"
+      },
+      {
+        "title": "The Waiting Time Distribution of Competing Patterns in Markov-Dependent Bernoulli Trials",
+        "url": "https://www.mdpi.com/2075-1680/14/3/221",
+        "use": "基于有限链求相互竞争模式的等待时间分布"
+      }
+    ],
+    "decision": "与同期 pattern-race-odds 接近，本次未登记。"
+  },
+  {
+    "slug": "pinlight-nocturne",
+    "title": "针幕夜渡 · Pinlight Nocturne",
+    "category": "A",
+    "goal": "把一段原创渡船夜行刻在连续变化的针幕上，修改推针笔触与斜光，得到可保存重放的逐帧短片。",
+    "mechanism": "在有限二维针阵上用带形状的前/后压印改变每根针的伸出高度。斜向灯把每针投成有宽度的影段，覆盖阴影按并集明暗合成。从上一帧继承浮雕，按时刻重放笔触与灯位，形成三段原创动作。",
+    "io": "可编辑笔触谱、逐帧时间和光角→针高状态、灰阶投影序列、动画和接触印样。离线脚本可重渲染指定镜头。",
+    "difference": "shadow-foundry 从多视图反解实体，carbon-rubbing 累积石墨，shadowplay-studio 移动剪影关节。本作直接修改跨帧继承的针高和侧投暗影。",
+    "difficulties": [
+      "计算重叠针影与受光侧，不把叠盖误作叠加到全黑。",
+      "保持镜头间细小变化的连续性，让动作和灯位变化可分辨。"
+    ],
+    "uncertainty": "低密度针阵在不同导出尺寸的灰阶层次和动作可读性。",
+    "test": "单针投影长度/斜光翻向、两针影并集、后推还原、保存回放逐帧一致；用三段原创起承转镜头与修改后印样检验视觉变化。",
+    "refs": [
+      {
+        "title": "National Film Board of Canada — Animation Techniques: Pinscreen",
+        "url": "https://blog.nfb.ca/blog/2018/07/25/animation-techniques-pinscreen/",
+        "use": "读技术说明，确认针高、侧光和影长决定明暗。"
+      },
+      {
+        "title": "Norman McLaren — Pinscreen",
+        "url": "https://www.nfb.ca/film/pinscreen/",
+        "use": "查阅制作者示范影片的馆方目录和简介，用来设计由笔触改变针阵的工作方法。"
+      },
+      {
+        "title": "Jacques Drouin — Imprints",
+        "url": "https://www.nfb.ca/film/imprints/",
+        "use": "查阅馆方影片简介及其双面针幕实验，作为双向推针与连续画面语言的艺术参照。"
+      }
+    ],
+    "decision": "与先登记的 dusk-pins 核心机制相同。"
+  },
+  {
+    "slug": "platform-strips",
+    "title": "夜站换行书 · Platform Strips",
+    "category": "A",
+    "goal": "读者翻动纸页上的独立横条，把候车室同一夜的不同目击拼成一首原创中文诗，也能按短码准确复现一张读本。",
+    "mechanism": "创作四篇各八行的站台诗；同一行位具有相同叙事职能，整行可与另外三首互换。纸页沿七道线切开但保留装订脊，八条独立选择，提供选行、锁行和编号解码，在纸面与数字读本间往返。",
+    "io": "原创四篇诗、各行位选择与锁行→带可还原编号的混成诗、各行来源、可独立翻动的足尺裁切与装订页。",
+    "difference": "Footfall Press 从词典和格律生成句子；spine-poem 从片段取脊字；本作写就整行，由读者分别翻动同一装订脊上的八条纸页，四篇原诗与混合诗共享物件。",
+    "difficulties": [
+      "32行既在四篇原稿成章，也要在极端跨页组合中保持可读语法、鲜明意象与落点。",
+      "在中文印字与装订安全区间稳定生成等高切线，保证任一数字编号都能对应纸条顺序。"
+    ],
+    "uncertainty": "局部替换是否只产生近义变化，还是足以让旁观者、离开者与等候者读出不同故事。",
+    "test": "遍历4^8种选行校验编号往返、锁行、行源与版面边界；读查四首原诗和至少八个跨页组合，附至少两组逐行只替换一条却改变叙事的读例。",
+    "refs": [
+      {
+        "title": "Oulipo — CMMP",
+        "url": "https://oulipo.net/fr/contraintes/cmmp",
+        "use": "读原团体对逐行位换选的约束解释，在中文原创的四篇八行作品中转用。"
+      },
+      {
+        "title": "Bibliothèque nationale de France — Cent mille milliards de poèmes",
+        "url": "https://data.bnf.fr/fr/ark%3A/12148/cb12457215f.pdf",
+        "use": "查阅书目与十四条独立横向翻页的实物构造描述，作为纸样刀线与装订参照。"
+      },
+      {
+        "title": "Oulipo — Texte, images et manipulations",
+        "url": "https://oulipo.net/fr/texte-images-et-manipulations",
+        "use": "读其对组合文学和读者操作的分辨。以替换后意象与叙事的变化评价成品。"
+      }
+    ],
+    "decision": "street-in-thirds 与 crease-choir 的同期登记均有分带纸页重组。"
+  },
+  {
+    "slug": "descent-thread",
+    "title": "递归下降线 · Descent Thread",
+    "goal": "输入互递归调用中参数的大小关系，找出能保证终止的严格下降线，或定位现有信息无法证明的重复调用环。",
+    "mechanism": "用缺失、非增、严格三种关系表示每个调用点，将可连接的矩形矩阵闭包到稳定，逐个检查幂等自调用矩阵的严格对角元，保留生成它的真实调用点序列。",
+    "io": "输入入口、函数参数和带来源名的调用点关系，输出可达闭包统计、可回放组合、幂等判据及‘已证/未证/超过预算’。",
+    "difference": "exit-witness 计算 CFG 后支配，borrow-lens 对变量求活跃性。本项在参数关系之间复合，寻找沿任意无限调用序列的下降证明。",
+    "difficulties": [
+      "保留同一函数对之间不同调用图，不能按边逐项取并；参数置换时需要跨多步才出现严格对角。",
+      "从矩阵的生成结构重建证据，区分抽象判据失败与程序实际发散。"
+    ],
+    "uncertainty": "闭包可能指数膨胀，因此需标明资源上限并避免截断时误报。",
+    "test": "交换两个参数且其中一条严格下降的自调用在平方后得到严格对角；纯交换自调用平方后无严格对角。用独立的有标签路径枚举核对组合、幂等性、证据回放和不可达坏环。",
+    "conditions": "Python 3 标准库，离线有限调用图，各大小度量取良基集。",
+    "value": "知识价值，将全局终止性充分条件变为可核查证明。",
+    "refs": [
+      [
+        "C. S. Lee 等 · The Size-Change Principle for Program Termination",
+        "https://amirben.bitbucket.io/research/papers.html",
+        "已查阅作者对 POPL 2001 论文的研究说明，沿无限调用路径下降的判据及复杂度。"
+      ],
+      [
+        "Agda.Termination.Termination",
+        "https://agda.github.io/agda/Agda-Termination-Termination.html",
+        "已阅实现 API 的 idempotentEndos、terminationCounterexample 与未能证明的调用路径。"
+      ],
+      [
+        "Arend · Termination Checker",
+        "https://arend-lang.github.io/documentation/language-reference/term-checker.html",
+        "已阅实现文档的调用矩阵及对互递归的判定示例，作为可读性的参照。"
+      ]
+    ],
+    "decision": "descent-seal 已登记相同终止性证书。"
+  },
+  {
+    "slug": "tenth-frame",
+    "title": "第十格 · Tenth Frame",
+    "goal": "让保龄球联赛记分员检查逐球抄录错误，找出哪些格的总分仍待下一球才能确定。",
+    "mechanism": "按瓶架状态和格次解析逐球倒瓶数，分别跟踪全中后两球与补中后一球的奖励债务，最后一格显式处理重摆瓶。",
+    "io": "输入逐球记录或可纠正的符号格记分，输出逐球剩瓶、每格累计分、待定奖励和首个矛盾位置。",
+    "difference": "bearoff-club 按双骰枚举行棋并跨局计分，basepath-record 稽核跑垒事件；本工具处理十格保龄球的跨格奖励和末格补投重摆。",
+    "difficulties": "第十格首球全中后，第二球非全中时第三球共用同一架；未完赛时已打完的格也可能无法结算。",
+    "uncertainty": "把未结算格记成零，或在末格非法重摆，会产生貌似正常的累计分。",
+    "test": "独立按展平球序计加分，核对全中十二球 300、每格 5/ 加 5 为 150；检验第十格 X 7 4 非法和 X 7 / 合法，以及删除末球后的待定状态。",
+    "conditions": "限定标准十瓶个人赛，犯规球按零分并消耗一次球；暂不模拟倒瓶传感器。",
+    "value": "原始逐球记录、格分与最终总分可逐项对照，错误能定位到具体一投。",
+    "decision": "保留备选。"
+  },
+  {
+    "slug": "riffle-distance",
+    "title": "洗几次才够 · Riffle Distance",
+    "goal": "让概率学习者量出交错洗牌与均匀排列的距离，并检查按一个指标判断随机性的误差。",
+    "mechanism": "以独立均匀 a 进制标签稳定排序实现逆向 Gilbert–Shannon–Reeds 洗牌；以排列的上升段和 Eulerian 数计算与均匀分布的精确总变差，叠加种子实验。",
+    "io": "输入牌数、洗牌轮数、种子、观察指标；输出精确距离、上升段直方图、个例牌序和样本误差。",
+    "difference": "coupon-cabinet 对非均匀抽卡的缺卡集合做动态规划；本研究的状态是整副牌的排列，测量混合距离并由组合计数提供精确对照。",
+    "difficulties": "正向与逆向模型的下降数属于互逆排列；大组合数需要整数运算，稀有状态不能仅用模拟验证。",
+    "uncertainty": "若误取下降数所处的排列方向，会获得近似正确的汇总图，却给单条排列错误概率。",
+    "test": "对 n≤5、a=2 枚举所有标签赋值；对每个排列比较方向正确的概率、整数计数和总变差；检查零次为点质量、重复一轮等于 a=4 的分布。",
+    "conditions": "用小牌组穷举作预言机，正常规模使用 Eulerian 递推和组合数；所有经验比例同时说明样本量和种子。",
+    "value": "用户能在少量牌上逐条核实概率，再阅读大牌组混合曲线为何快速下降。",
+    "decision": "保留备选。"
+  }
+]
