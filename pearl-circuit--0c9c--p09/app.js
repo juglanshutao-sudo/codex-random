@@ -48,6 +48,10 @@ function openLevel(index){
   buildTargets();render();save();
 }
 function buildTargets(){
+  const midpoints=g.edges.map(([a,b])=>{
+    const start=where(a),end=where(b);
+    return [(start[0]+end[0])/2,(start[1]+end[1])/2];
+  });
   const size=32+24*(g.n-1);
   const targets=g.edges.map(([a,b,d],i)=>{
     const e=document.createElement('button'),[x,y]=where(a);
@@ -62,17 +66,17 @@ function buildTargets(){
       const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[event.key];
       if(!delta)return;
       event.preventDefault();$('keyHelp').hidden=false;
-      const pos=k=>{const [a,b]=g.edges[k],v=where(a),w=where(b);return [(v[0]+w[0])/2,(v[1]+w[1])/2];};
-      const origin=pos(i);
-      // Move to the nearest edge center in the indicated half-plane.
-      let best=-1,cost=Infinity;
-      for(let k=0;k<g.edges.length;k++){
-        const p=pos(k),dx=p[0]-origin[0],dy=p[1]-origin[1];
-        const along=dx*delta[0]+dy*delta[1],across=Math.abs(dx*delta[1]-dy*delta[0]);
-        if(along<=0||across>along)continue;
-        const distance=along+across*.65;
-        if(distance<cost){cost=distance;best=k;}
-      }
+      const [x,y]=midpoints[i];
+      // Horizontal edges and vertical edges occupy alternating midpoint rows.
+      // Horizontal arrows stay in a row. Vertical arrows visit the nearest point
+      // in the next row, keeping the entire staggered grid reachable.
+      const targetY=y+delta[1]*12, targetX=x+delta[0]*24;
+      let best=-1, nearest=Infinity;
+      midpoints.forEach(([xx,yy],k)=>{
+        if(yy!==targetY||(delta[0]&&xx!==targetX))return;
+        const distance=Math.abs(xx-targetX);
+        if(distance<nearest){best=k;nearest=distance;}
+      });
       if(best>=0)$('targets').children[best].focus();
     });
     return e;
