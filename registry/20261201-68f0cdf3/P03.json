@@ -18,11 +18,14 @@
   ],
   "project_path": "rank-cancellation--68f0cdf3--p03",
   "work_branch": "lab/20261201-68f0cdf3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:48:00.402037+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:15:50.923529+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent reviewers reproduce the frozen implementation",
+  "blocker_or_next_action": "See the main-branch batch report, verified code and individual review records",
   "name": "消去秩册",
   "category": "G",
-  "status_based_on_commit": "8682c5b78cbf9e6dbf2fea6bcfab4950f1f74456"
+  "status_based_on_commit": "5a6fe203d3cd66b9367abefdf9fdf2d0b6cb6adb",
+  "verified_code_commit": "b5222d747eb40535b51b6e9f7437d5d66dc2d5a0",
+  "integrated_main_commit": "8236b63e3a352d5705dd07c00dbac55913360e75",
+  "final_core_mechanism": "二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照"
 }

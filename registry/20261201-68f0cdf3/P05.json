@@ -18,11 +18,14 @@
   ],
   "project_path": "font-rollcall--68f0cdf3--p05",
   "work_branch": "lab/20261201-68f0cdf3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:57:55.557392+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:15:50.924409+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent reviewers reproduce the frozen implementation",
+  "blocker_or_next_action": "See the main-branch batch report, verified code and individual review records",
   "name": "字体点名册",
   "category": "C",
-  "status_based_on_commit": "8ec83632c4ed0c3fc9ef047d10b4178ad920b182"
+  "status_based_on_commit": "5a6fe203d3cd66b9367abefdf9fdf2d0b6cb6adb",
+  "verified_code_commit": "ecfd4bd09c9ac9a0ee2162f711e257feb2d79dc4",
+  "integrated_main_commit": "8236b63e3a352d5705dd07c00dbac55913360e75",
+  "final_core_mechanism": "跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位"
 }

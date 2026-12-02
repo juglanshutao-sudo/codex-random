@@ -18,11 +18,14 @@
   ],
   "project_path": "parse-terrace--68f0cdf3--p13",
   "work_branch": "lab/20261201-68f0cdf3",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:57:55.558525+00:00",
+  "status": "integrated",
+  "last_material_progress_at": "2026-12-02T02:15:50.928337+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Independent reviewers reproduce the frozen implementation",
+  "blocker_or_next_action": "See the main-branch batch report, verified code and individual review records",
   "name": "句法层台",
   "category": "G",
-  "status_based_on_commit": "8ec83632c4ed0c3fc9ef047d10b4178ad920b182"
+  "status_based_on_commit": "5a6fe203d3cd66b9367abefdf9fdf2d0b6cb6adb",
+  "verified_code_commit": "c4610b0e09f1181a5713a59e75762b8e005ddc82",
+  "integrated_main_commit": "8236b63e3a352d5705dd07c00dbac55913360e75",
+  "final_core_mechanism": "CYK 动态规划在共享森林中精确计数，按序号提取不同树"
 }
