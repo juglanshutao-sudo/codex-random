@@ -61,3 +61,5 @@ python -B scribe.py classify my-run/draft evidence/model.json my-run/proposed-re
 ```
 
 On this selected passage, the two zones yielded eight line proposals. Matching them by zone and reading order to the eight PAGE annotations gave mean box intersection-over-union of 0.7171. All eight proposed boxes received the expected role. The selector can clip punctuation, combine touching lines or split tall letters, and requires the operator to define each zone and estimate pitch. This demonstration passage was used to inspect and refine the proposal method. [Box preview](evidence/proposals/draft/boxes.png) · [Line comparison](evidence/proposals/comparison.json) · [Review sheet](evidence/proposals/review/review.csv)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)
