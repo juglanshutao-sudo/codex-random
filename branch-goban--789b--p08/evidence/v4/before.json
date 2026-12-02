@@ -1,0 +1,91 @@
+[
+  {
+    "arguments": [
+      "compare",
+      "fixtures/ko-order.sgf",
+      "--at",
+      "#4",
+      "--with",
+      "#8"
+    ],
+    "returncode": 0,
+    "stdout": {
+      "shared_node": 1,
+      "left": {
+        "node": 4,
+        "line": [
+          2,
+          3,
+          4
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0
+      },
+      "right": {
+        "node": 8,
+        "line": [
+          6,
+          7,
+          8
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0
+      },
+      "changed_points": []
+    },
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "compare",
+      "fixtures/ko-passes.sgf",
+      "--at",
+      "#4",
+      "--with",
+      "#8"
+    ],
+    "returncode": 0,
+    "stdout": {
+      "shared_node": 1,
+      "left": {
+        "node": 4,
+        "line": [
+          2,
+          3,
+          4
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0
+      },
+      "right": {
+        "node": 8,
+        "line": [
+          6,
+          7,
+          8
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0
+      },
+      "changed_points": []
+    },
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "audit",
+      "fixtures/invalid-charset-collection.sgf"
+    ],
+    "returncode": 2,
+    "stdout": null,
+    "stderr": "goban: embedded null character\n"
+  }
+]

@@ -50,6 +50,16 @@ bash verify.sh
 
     python3 goban.py compare fixtures/ko-lesson.sgf --at 1.1 --with 1.2
 
-两条变化从节点 2 分开，回提后各方俘子数一致，盘面在 aa 和 ee 两处不同。JSON 保留共同祖先、两条分支的节点序列、终点轮次及俘子。相同盘面也可有不同的着手历史。查看[实际输出](evidence/variation-diff.json)。
+两条变化从节点 2 分开，回提后各方俘子数一致，盘面在 aa 和 ee 两处不同。JSON 保留共同祖先、两条分支的节点序列、终点轮次及俘子。相同盘面也可有不同的着手历史。[查看逐点差异的实际输出](evidence/v4/variation-diff.json)。
+
+### 盘面相同，还能否立即回提？
+
+```sh
+python3 goban.py compare fixtures/ko-order.sgf --at '#4' --with '#8'
+```
+
+这两个节点都是第 3 手结束，轮白走，黑各提一子。左线刚在 cb 提走白子。右线先在 cb 提子，又交换了两手。两端盘面相同，`changed_points` 为空列表。读 `left.simple_ko_forbidden` 与 `right.simple_ko_forbidden` 可见左线白在 cc 回提会重现前局，右线已经可以回提。字段的值是禁止下一手落子的 SGF 坐标，或者 `null`（当前方没有立即简单劫禁点）。自杀、已有棋子等其他禁着理由仍由落子检查处理。[原始棋谱](fixtures/ko-order.sgf) · [实际比较](evidence/v4/after.json)
+
+注释节点沿用同一历史；单独的 PL 节点按指定颜色计算禁点；停着或重新摆子后，可再用同一命令检查新的终点。导出后重新读取会沿祖先链恢复这些信息。若某盘根节点的字符集名无效，`audit` 的状态为 1，输出中该盘保留 `encoding` 和后代的 `blocked` 记录；同一集合里的其他对局继续出现在报告中。[含 NUL 的双局原始样本](fixtures/invalid-charset-collection.sgf)
 
 [查看独立审查、修订和复验记录](REVIEW.md)

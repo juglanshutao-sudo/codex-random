@@ -117,6 +117,26 @@ class Position:
                        taken_white=self.taken_white + (len(removed) if stone == 2 else 0),
                        **update), [self.label(p) for p in sorted(removed)]
 
+    def simple_ko_forbidden(self):
+        """Return the one point barred by simple ko for next_player, if any."""
+        if self.previous is None or self.previous == self.board:
+            return None
+        # A single move can restore exactly one missing stone of its own color.
+        stone = 1 if self.next_player == "B" else 2
+        candidate = None
+        for p, (before, now) in enumerate(zip(self.previous, self.board)):
+            if before == stone and now == 0:
+                if candidate is not None:
+                    return None
+                candidate = self.label(p)
+        if candidate is not None:
+            try:
+                self.play(self.next_player, candidate)
+            except Fault as err:
+                if err.code == "simple_ko":
+                    return candidate
+        return None
+
     def rows(self):
         return ["".join(".XO"[v] for v in self.board[i:i + self.width])
                 for i in range(0, len(self.board), self.width)]

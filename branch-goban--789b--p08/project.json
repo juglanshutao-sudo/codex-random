@@ -7,7 +7,7 @@
   "purpose": "棋谱编辑选择并核对非主线变化，导出可独立重开的 SGF",
   "owner": "/root/p08",
   "status": "delivered",
-  "version": "V3",
+  "version": "V4",
   "run": "python3 goban.py show fixtures/ko-lesson.sgf --at 1.1",
   "demo": "evidence/recapture.txt",
   "review": "REVIEW.md",
@@ -15,11 +15,32 @@
   "verify": "bash verify.sh",
   "batch_id": "20261201-789b5e3a",
   "core_mechanism": "沿 SGF FF4 变化树重播落子、提子、设置与劫，分支内保留独立棋盘",
-  "verified_source_commit": "1f3d646331212d2241a9a3635c3ea170cacbc0ec",
+  "verified_source_commit": "02bb385332b23fdb4278e20159c4fd5f1aadacf8",
   "initial_reviewers": [
-    "/root/p11"
+    "/root/audit_goban"
   ],
   "final_reviewers": [
-    "/root/p13"
-  ]
+    "/root/audit_goban"
+  ],
+  "previous_release": {
+    "version": "V3",
+    "status": "delivered",
+    "verified_source_commit": "1f3d646331212d2241a9a3635c3ea170cacbc0ec",
+    "initial_reviewers": [
+      "/root/p11"
+    ],
+    "final_reviewers": [
+      "/root/p13"
+    ]
+  },
+  "current_task": "789b-v4-p08-repair r1",
+  "development_baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "dot_review": {
+    "round": "V4 原批次群发 r1",
+    "source_commit": "02bb385332b23fdb4278e20159c4fd5f1aadacf8",
+    "records": [
+      "reviews/dot-v4-r1/P08-before.md",
+      "reviews/dot-v4-r1/P08-final.md"
+    ]
+  }
 }

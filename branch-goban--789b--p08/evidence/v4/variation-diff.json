@@ -1,0 +1,41 @@
+{
+  "shared_node": 2,
+  "left": {
+    "node": 5,
+    "line": [
+      3,
+      4,
+      5
+    ],
+    "next": "B",
+    "moves": 4,
+    "prisoners_by_black": 1,
+    "prisoners_by_white": 1,
+    "simple_ko_forbidden": "cb"
+  },
+  "right": {
+    "node": 8,
+    "line": [
+      6,
+      7,
+      8
+    ],
+    "next": "B",
+    "moves": 4,
+    "prisoners_by_black": 1,
+    "prisoners_by_white": 1,
+    "simple_ko_forbidden": "cb"
+  },
+  "changed_points": [
+    {
+      "point": "aa",
+      "left": ".",
+      "right": "O"
+    },
+    {
+      "point": "ee",
+      "left": "X",
+      "right": "."
+    }
+  ]
+}

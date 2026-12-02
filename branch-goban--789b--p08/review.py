@@ -55,10 +55,13 @@ def replay(nodes):
             continue
         try:
             if parent is None:
+                raw_charset = one(node.values, "CA", b"ISO-8859-1")
                 try:
-                    declared = one(node.values, "CA", b"ISO-8859-1").decode("ascii")
+                    declared = raw_charset.decode("ascii")
+                    if not declared.isprintable():
+                        raise ValueError("control character in charset name")
                     codec = codecs.lookup(declared).name
-                except (LookupError, UnicodeError) as err:
+                except (LookupError, ValueError) as err:
                     raise Fault("encoding", "unrecognized CA encoding") from err
                 if codec not in {"utf-8", "iso8859-1", "ascii"}:
                     raise Fault("encoding", f"unsupported CA[{declared}]")
