@@ -14,12 +14,12 @@
 | P06 | [bead-partition](../../../bead-partition--fd6--p06/README.md) · GROMACS NDX 组集合运算与指定原子全集的覆盖及互斥见证 | C | 完整流程已冻结，审查中 | [8f2089f2](https://github.com/juglanshutao-sudo/codex-random/commit/8f2089f297e7c237d99539b11853d964dc349bdd) |
 | P07 | [anchor-retime](../../../anchor-retime--fd6--p07/README.md) · 分段单调有理时间映射同步转换 cue 边界及行内卡拉 OK 时标 | D | 完整流程已冻结，审查中 | [91d717c6](https://github.com/juglanshutao-sudo/codex-random/commit/91d717c620da68b08ea21956ece2f411a3f29f2f) |
 | P08 | [shelf-return](../../../shelf-return--fd6--p08/README.md) · 解析国会图书馆索书号分类、Cutter 小数与日期，用最长非递减子序列生成保留及搬移见证 | C | 完整流程已冻结，审查中 | [9b64de25](https://github.com/juglanshutao-sudo/codex-random/commit/9b64de2544f4c7398789a20d043edaad870bbb3b) |
-| P09 | [four-corners](../../../four-corners--fd6--p09/DESIGN.md) · 按可动唱名映射四种音头，交错进入的声部从同一谱面编译为分谱、排练音轨和合唱 | A | 已登记 | — |
-| P10 | [facet-ledger](../../../facet-ledger--fd6--p10/DESIGN.md) · 对初始毛坯逐刀按有向半空间截切，追踪面来源与交点 | D | 已登记 | — |
-| P11 | [thunk-ledger](../../../thunk-ledger--fd6--p11/DESIGN.md) · 带共享堆与更新的延迟求值，追踪强制、回用与黑洞 | G | 已登记 | — |
+| P09 | [four-corners](../../../four-corners--fd6--p09/README.md) · 按可动唱名映射四种音头，交错进入的声部从同一谱面编译为分谱、排练音轨和合唱 | A | 完整流程已冻结，审查中 | [c5da8c5a](https://github.com/juglanshutao-sudo/codex-random/commit/c5da8c5acfc8b6a8d8d66cdf8cfaa092f46c87cf) |
+| P10 | [facet-ledger](../../../facet-ledger--fd6--p10/README.md) · 对初始毛坯逐刀按有向半空间截切，追踪面来源与交点 | D | 完整流程已冻结，审查中 | [ddd25297](https://github.com/juglanshutao-sudo/codex-random/commit/ddd2529743122fb72df07341e69d1fe2b4de6b77) |
+| P11 | [thunk-ledger](../../../thunk-ledger--fd6--p11/README.md) · 带共享堆与更新的延迟求值，追踪强制、回用与黑洞 | G | 完整流程已冻结，审查中 | [68f5cd47](https://github.com/juglanshutao-sudo/codex-random/commit/68f5cd470a12cbacaec5e59a547791fc6885ebca) |
 | P12 | [echo-conservatory](../../../echo-conservatory--fd6--p12/DESIGN.md) · 同时更新两类生物的吸引与排斥，重播指令并求解有限关卡 | B | 已登记 | — |
 | P13 | [spectral-still](../../../spectral-still--fd6--p13/DESIGN.md) · 按相邻 STFT 帧估计瞬时频率，以连续相位推进和重叠相加重合成 | D | 已登记 | — |
-| P14 | [label-council](../../../label-council--fd6--p14/DESIGN.md) · 以金标锚定 Dawid–Skene EM 的人员混淆矩阵，按后验熵回审重训 | E | 已登记 | — |
+| P14 | [label-council](../../../label-council--fd6--p14/README.md) · 以金标锚定 Dawid–Skene EM 的人员混淆矩阵，按后验熵回审重训 | E | 完整流程已冻结，审查中 | [709be9df](https://github.com/juglanshutao-sudo/codex-random/commit/709be9dfeb26f10bced79277554ccd71cdf0f05a) |
 | P15 | [night-queue](../../../night-queue--fd6--p15/DESIGN.md) · 保留到达时刻与已耗转角的非支配状态，输出整段曝光的可行证书 | F | 已登记 | — |
 | P16 | [bag-ledger](../../../bag-ledger--fd6--p16/DESIGN.md) · 类型化关系代数递归传播元组重数，解释联结乘积、差和投影累加 | G | 已登记 | — |
 
