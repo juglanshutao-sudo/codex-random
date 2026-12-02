@@ -56,3 +56,7 @@ python3 -B rate.py analyze examples/conflict.json
 - 德州大学 EE382C 的讲义解释了每个 actor 达到配额后的停用条件，可用于手工跟踪本例和检查受限前缀。[EE382C 讲义](https://users.ece.utexas.edu/~bevans/courses/ee382c/lectures/17_sdf/intro_sdf_scheduling.html)
 
 代码、输入图、说明和数据均为此项目原创。论文与手册仅用于核对模型定义，未复制第三方代码、图表或模型。原创内容按 [MIT 许可证](LICENSE) 提供。
+
+### V2 · 证书写入修正
+
+独立评审在 Linux 上观察到 V1 替换目标证书时，临时文件的写入句柄仍然打开。V2 完成写入并关闭句柄后才替换，失败时删除临时文件并保留先前证书。回归用例先在 V1 复现打开句柄，再模拟拒绝替换和正常替换两种结果。用 `python3 -B -m unittest -v test_output` 复现。本次运行平台为 Linux / CPython 3.12.14，Windows 原生文件系统行为未经实机验证。

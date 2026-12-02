@@ -14,15 +14,15 @@ from replay import check_walk, verify
 def write_proof(path, record, source):
     if path.resolve() == source.resolve() or (path.exists() and path.samefile(source)):
         raise ValueError("output would overwrite the graph")
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=path.parent, delete=False) as file:
-        temp = Path(file.name)
-        try:
+    file = tempfile.NamedTemporaryFile(mode="w", encoding="utf8", dir=path.parent, delete=False)
+    temp = Path(file.name)
+    try:
+        with file:
             json.dump(record, file, ensure_ascii=False, indent=2)
             file.write("\n")
-            file.flush()
-            os.replace(temp, path)
-        finally:
-            temp.unlink(missing_ok=True)
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def listing(values):
