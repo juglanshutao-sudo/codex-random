@@ -19,7 +19,14 @@
       "evidence": "results/graded.csv",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p05",
+        "/root/p07",
+        "/root"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "长厚比 100、8 个单元时，完全积分得到理论柔度的 1.96%，中点积分为 99.61%。另以 72 个均匀网格算例和 30 个渐变网格算例核对。"
     },
     "P02": {
       "directory": "posting-run--13021313--p02",
@@ -39,7 +46,14 @@
       "evidence": "evidence/sensitivity.txt",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p01",
+        "/root/p04",
+        "/root/p03"
+      ],
+      "final_reviewer": "/root/p03",
+      "verified_result": "比较游程位图与差分倒排表的空间和查询代价。在每页 1024 个文档的主条件下，五个种子的空间优势在 5/8 与 6/8 两个格点之间换手。换密度或打乱文档编号会改变结果。"
     },
     "P03": {
       "directory": "shockband--13021313--p03",
@@ -59,7 +73,14 @@
       "evidence": "recovery.md",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p04",
+        "/root/p02",
+        "/root"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "波动突然增至三倍时，滚动预测带第一天覆盖率约 42.37%，第 49 天恢复到 90%。另用 524,288 次蒙特卡洛预测核对计算。"
     },
     "P04": {
       "directory": "tickwheel--13021313--p04",
@@ -79,7 +100,14 @@
       "evidence": "evidence/current/transitions.md",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p05",
+        "/root/p01",
+        "/root"
+      ],
+      "final_reviewer": "/root/p15",
+      "verified_result": "复演 24 条输入的稳定出队次序。六组分布切换样例中，自适应队列的探桶数是固定宽度 8 的 27.5%–32.8%。逐阶段对比也显示了自适应队列落后的区间。"
     },
     "P05": {
       "directory": "dwc-link--13021313--p05",
@@ -98,7 +126,12 @@
       "demand_evidence": "docs/design.md",
       "integrated_verified": true,
       "delivery_commit": "0bb06ad36fc06c5de39a7bfa276de47784ace01f",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p08"
+      ],
+      "final_reviewer": "/root/p08",
+      "verified_result": "在真实 Plazi 标本档案中保留 78 条唯一扩展链接，指出 23 个关系问题，可沿物理行查重复和缺失 ID。"
     },
     "P06": {
       "directory": "ridgeledger--13021313--p06",
@@ -117,7 +150,12 @@
       "demand_evidence": "SOURCES.md",
       "integrated_verified": true,
       "delivery_commit": "0bb06ad36fc06c5de39a7bfa276de47784ace01f",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "Te Araroa 的 495 个真实轨迹点逐点相加得 238.43 米爬升；设 5 米阈值后为 215.30 米。两种读数都可追到具体转折。"
     },
     "P07": {
       "directory": "cuefade--13021313--p07",
@@ -136,7 +174,12 @@
       "demand_evidence": "METHOD.md",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p06"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "从稀疏灯光指令重演每个通道。按控台手册设定延迟后，15 个采样的蓝光值全部吻合，共用淡入时长的基线错了 13 个。"
     },
     "P08": {
       "directory": "shapeledger--13021313--p08",
@@ -155,7 +198,12 @@
       "demand_evidence": "docs/design.md",
       "integrated_verified": true,
       "delivery_commit": "900064bb82f0e1b368b78d4f727e2d2d742b963a",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p12"
+      ],
+      "final_reviewer": "/root/p12",
+      "verified_result": "对照 Natural Earth 的六个要素与 GDAL，两个导出各还原全部 24 个边界值，故意改错的三个字段均定位到了字节。"
     },
     "P09": {
       "directory": "brassbluff--13021313--p09",
@@ -173,7 +221,12 @@
       "evidence": "evidence/strategy.csv",
       "integrated_verified": true,
       "delivery_commit": "e7be0cbdfad7bd424a735c5c8629593889ffca04",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p14"
+      ],
+      "final_reviewer": "/root/p14",
+      "verified_result": "对手宣称骰数后，玩家可用有限的印章查证。独立复验的 250 个种子中，一味担保赢 35 场，结合手牌判断赢 180 场。"
     },
     "P10": {
       "directory": "umbra-film--13021313--p10",
@@ -191,7 +244,12 @@
       "evidence": "film/under-one-red-roof.mp4",
       "integrated_verified": true,
       "delivery_commit": "900064bb82f0e1b368b78d4f727e2d2d742b963a",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p11"
+      ],
+      "final_reviewer": "/root/p11",
+      "verified_result": "25.2 秒原创有声短片。灰度复看仍可区别春芽与夏荫，逐帧可见鸟从岸边起飞、落上伞骨并使伞骨弯曲。"
     },
     "P11": {
       "directory": "pairseat--13021313--p11",
@@ -211,7 +269,12 @@
       "demand_evidence": "METHOD.md",
       "integrated_verified": true,
       "delivery_commit": "f6f79be6c2b4cea0c8e4a798208185fe66706ca3",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p16"
+      ],
+      "final_reviewer": "/root/p16",
+      "verified_result": "把成对选择、撤销和排序连在一起。示例前两名分差 0.420，95% 区间跨过零，可沿判断链追到每一次投票。"
     },
     "P12": {
       "directory": "rendeztrace--13021313--p12",
@@ -230,7 +293,12 @@
       "demand_evidence": "docs/design.md",
       "integrated_verified": true,
       "delivery_commit": "f6f79be6c2b4cea0c8e4a798208185fe66706ca3",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p15"
+      ],
+      "final_reviewer": "/root/p15",
+      "verified_result": "找到最早使两个会合选择分别通向死锁和完成的位置，导出两条可单独重放的证书。另用 500 个程序和 4,121 条调度轨迹对照。"
     },
     "P13": {
       "directory": "stitchround--13021313--p13",
@@ -249,7 +317,12 @@
       "demand_evidence": "evidence/design.md",
       "integrated_verified": true,
       "delivery_commit": "9a3d003a904a7ff91bdcd6f66528eee07842952b",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "把环钩简写展开为针目图、逐圈清单和索引。在三页 A4 上，可以从一次减针追到两枚来源针及原文的第三次重复。"
     },
     "P14": {
       "directory": "inkdie--13021313--p14",
@@ -268,7 +341,12 @@
       "evidence": "evidence/v3/mobile-route-check.png",
       "integrated_verified": true,
       "delivery_commit": "6a2436fe3659cc67e4dcae32fb55f8cf10393694",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p06"
+      ],
+      "final_reviewer": "/root/p06",
+      "verified_result": "立方体的六面可分别蘸墨并按顺序盖印。四关最短解分别为 6、10、10、19 步，实玩覆盖失败、撤销和恢复。"
     },
     "P15": {
       "directory": "seamorder--13021313--p15",
@@ -287,7 +365,12 @@
       "demand_evidence": "docs/design.md",
       "integrated_verified": true,
       "delivery_commit": "f6f79be6c2b4cea0c8e4a798208185fe66706ca3",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "final_reviewer": "/root",
+      "verified_result": "将拼块转成可复验的缝合树。64 条布片仍需 63 道缝，重排工序能把依赖深度从 63 降到 6，完整工单为八页 A4。"
     },
     "P16": {
       "directory": "timewitness--13021313--p16",
@@ -306,8 +389,30 @@
       "demand_evidence": "evidence/sources.md",
       "integrated_verified": true,
       "delivery_commit": "e7be0cbdfad7bd424a735c5c8629593889ffca04",
-      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files"
+      "code_vs_delivered": "all project files match reviewed source except project.json and independent review files",
+      "independent_reviewers": [
+        "/root/p07"
+      ],
+      "final_reviewer": "/root/p07",
+      "verified_result": "为有限工期上下界给出带标签的约束路径，为无界端点给出可移动的事件集。独立检查了 267 个有限端点、789 个无界端点和 350 个随机网络。"
     }
   },
-  "integration": {}
+  "integration": {
+    "registry_verification_commit": "fec04ff09f149ded456fe8c79b9714f6261384b6",
+    "project_delivery_commits": [
+      "9a3d003a904a7ff91bdcd6f66528eee07842952b",
+      "0bb06ad36fc06c5de39a7bfa276de47784ace01f",
+      "900064bb82f0e1b368b78d4f727e2d2d742b963a",
+      "e7be0cbdfad7bd424a735c5c8629593889ffca04",
+      "f6f79be6c2b4cea0c8e4a798208185fe66706ca3",
+      "6a2436fe3659cc67e4dcae32fb55f8cf10393694"
+    ],
+    "owners": 16,
+    "initial_independent_review_assignments": 24,
+    "final_retests": 16,
+    "active_agent_limit_including_coordinator": 7,
+    "dedicated_catalog_agent": "/root/catalog",
+    "default_branch": "main",
+    "batch_branch": "batch/20261201-13021313"
+  }
 }

@@ -1,28 +1,41 @@
-# 批次 20261201-13021313
+# 自主研发实验室 · 20261201-13021313
 
-共同登记序号 369–384，首次被远端接纳于 [d2ca1b6](https://github.com/juglanshutao-sudo/codex-random/commit/d2ca1b6fd71a9cfa43d735e849850f03af5fe4b2)。[候选池与逐项取舍](candidates.json) · [执行环境](environment.json) · [交付回执](delivery.json)。
+本批 16/16 个项目已交付到主分支，覆盖七类作品。探索项目 4 个，每项分别接受文献、方法、复现与反例三项审查。有公开工作流程、样本或技术手册支持且经实际运行验证的需求项目共 9 个。
 
-| 槽位 | 作品 | 类别 | 核心体验 | 当前状态与证据 |
-|---|---|---|---|---|
-| P01 | [细梁锁定实验](../../../shearlock--13021313--p01/README.md) | F | 双节点 Timoshenko 梁的完全 vs 选择性减缩积分，以解析剪切与弯曲挠度和离散刚度作对照 | 已交付主分支并核对远端 · [证据](../../../shearlock--13021313--p01/results/graded.csv) |
-| P02 | [倒排表的交叉点](../../../posting-run--13021313--p02/README.md) | G | 比较同页目录的位图游程包与 delta-ULEB128 postings，测量全部序列化字节与查询检查量 | 已交付主分支并核对远端 · [证据](../../../posting-run--13021313--p02/evidence/sensitivity.txt) |
-| P03 | [变点后的预测带](../../../shockband--13021313--p03/README.md) | F | 因果滚动残差分位数与固定 split conformal 区间在异方差冲击时比较覆盖、宽度及区间分数 | 已交付主分支并核对远端 · [证据](../../../shockband--13021313--p03/recovery.md) |
-| P04 | [同刻排队实验](../../../tickwheel--13021313--p04/README.md) | G | 固定或自适应循环日历桶与堆稳定调度，记录扫描、重分桶、时间和出队等价性 | 已交付主分支并核对远端 · [证据](../../../tickwheel--13021313--p04/evidence/current/transitions.md) |
-| P05 | [标本附表对账](../../../dwc-link--13021313--p05/README.md) | C | 依 meta.xml 声明解码 core 和 extension 记录，显式处理核心 ID 重复、扩展外键缺失与字段来源 | 已交付主分支并核对远端 · [证据](../../../dwc-link--13021313--p05/evidence/estuary-handoff.json) |
-| P06 | [爬升账本](../../../ridgeledger--13021313--p06/README.md) | C | 分轨段累计，比较逐点与有阈值迟滞的爬升，输出逐段转折证据，隔离高程缺失与不同轨段 | 已交付主分支并核对远端 · [证据](../../../ridgeledger--13021313--p06/evidence/puhoi-sensitivity.csv) |
-| P07 | [灯光走谱](../../../cuefade--13021313--p07/README.md) | D | 编译稀疏 cue 对通道的继承、淡入淡出与瞬跳，生成定时 DMX 值及逐通道可溯源走谱 | 已交付主分支并核对远端 · [证据](../../../cuefade--13021313--p07/evidence/v3/comparison.txt) |
-| P08 | [形档验收台](../../../shapeledger--13021313--p08/README.md) | C | 按 SHP 记录边界解析并和 SHX 偏移、长度、DBF 记录逐项核对，给出可定位的差异 | 已交付主分支并核对远端 · [证据](../../../shapeledger--13021313--p08/evidence/v3-extents.json) |
-| P09 | [黄铜信使](../../../brassbluff--13021313--p09/README.md) | B | 私有骰池与公开逐步收紧的数目宣称、质疑或亮证消耗和跨轮信誉，通过可重放种子与诚实电脑策略对局 | 已交付主分支并核对远端 · [证据](../../../brassbluff--13021313--p09/evidence/strategy.csv) |
-| P10 | [伞骨下的四时](../../../umbra-film--13021313--p10/README.md) | A | 以多平面视差、绘制遮片与光影遮挡编排连续镜头，生成带声轨的自有短片与帧联系表 | 已交付主分支并核对远端 · [证据](../../../umbra-film--13021313--p10/film/under-one-red-roof.mp4) |
-| P11 | [展件偏好标尺](../../../pairseat--13021313--p11/README.md) | E | 从真实录入的成对偏好拟合正则 Bradley–Terry 模型，按不确定性建议下一比较，解释断连与冲突 | 已交付主分支并核对远端 · [证据](../../../pairseat--13021313--p11/evidence/v3-workflow.txt) |
-| P12 | [会合轨迹机](../../../rendeztrace--13021313--p12/README.md) | G | 通过零缓冲具名通道匹配发送和接收，枚举交错，生成最短死锁见证、完成路径及独立重放 | 已交付主分支并核对远端 · [证据](../../../rendeztrace--13021313--p12/evidence/v3-pressroom.txt) |
-| P13 | [环针谱](../../../stitchround--13021313--p13/README.md) | D | 从单针、加针、减针及重复表达式展开带来源的环状针目图，定位错位与每圈消耗异常 | 已交付主分支并核对远端 · [证据](../../../stitchround--13021313--p13/evidence/visual/tidepool.pdf) |
-| P14 | [六面墨旅](../../../inkdie--13021313--p14/README.md) | B | 滚动保留立方体 24 个朝向，并根据地面印泥改变物理面状态，以有限步完成有先后要求的盖印 | 已交付主分支并核对远端 · [证据](../../../inkdie--13021313--p14/evidence/v3/mobile-route-check.png) |
-| P15 | [拼布落缝序](../../../seamorder--13021313--p15/README.md) | D | 在平面拼块的共有直线边上寻找能贯穿当前面域、不截断任何布片的分割，递归出具切分/缝合树或不可行证据 | 已交付主分支并核对远端 · [证据](../../../seamorder--13021313--p15/evidence/strips-a4.pdf) |
-| P16 | [工期约束证书](../../../timewitness--13021313--p16/README.md) | G | 将差分约束化成简单时序网络，用带边标签的最短路复原负环证书与窗口界限 | 已交付主分支并核对远端 · [证据](../../../timewitness--13021313--p16/evidence/v3-demo.txt) |
+**建议先体验**　先看 P10 的 25.2 秒成片，再玩 P14 第一关，观察一次滚动如何改变着地面。对研究感兴趣可从 P03 的恢复曲线入手，看名义 90% 的预测带如何在冲击后跌到约 42%，又用七周恢复。偏好真实数据处理的读者可以从 P05 的 23 个档案问题入手。
 
-所有者按波次实际派发，评审者及冻结版本逐项登记在交付回执中。工作分支为 `batch/20261201-13021313`，共同登记分支为 `lab/coordination`。
+| 槽位与源码 | 类别 | 核心机制与实测结果 | 交付与核验 |
+|---|---|---|---|
+| P01 [细梁锁定实验](../../../shearlock--13021313--p01/README.md) | F 工程与科研 | 长厚比 100、8 个单元时，完全积分得到理论柔度的 1.96%，中点积分为 99.61%。另以 72 个均匀网格算例和 30 个渐变网格算例核对。 | 已交付 · [演示](../../../shearlock--13021313--p01/results/locking.png) · [证据](../../../shearlock--13021313--p01/results/graded.csv) · [独立复验](../../../shearlock--13021313--p01/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P02 [倒排表的交叉点](../../../posting-run--13021313--p02/README.md) | G 基础系统 | 比较游程位图与差分倒排表的空间和查询代价。在每页 1024 个文档的主条件下，五个种子的空间优势在 5/8 与 6/8 两个格点之间换手。换密度或打乱文档编号会改变结果。 | 已交付 · [演示](../../../posting-run--13021313--p02/evidence/summary.txt) · [证据](../../../posting-run--13021313--p02/evidence/sensitivity.txt) · [独立复验](../../../posting-run--13021313--p02/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P03 [变点后的预测带](../../../shockband--13021313--p03/README.md) | F 工程与科研 | 波动突然增至三倍时，滚动预测带第一天覆盖率约 42.37%，第 49 天恢复到 90%。另用 524,288 次蒙特卡洛预测核对计算。 | 已交付 · [演示](../../../shockband--13021313--p03/findings.md) · [证据](../../../shockband--13021313--p03/recovery.md) · [独立复验](../../../shockband--13021313--p03/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P04 [同刻排队实验](../../../tickwheel--13021313--p04/README.md) | G 基础系统 | 复演 24 条输入的稳定出队次序。六组分布切换样例中，自适应队列的探桶数是固定宽度 8 的 27.5%–32.8%。逐阶段对比也显示了自适应队列落后的区间。 | 已交付 · [演示](../../../tickwheel--13021313--p04/evidence/current/results.md) · [证据](../../../tickwheel--13021313--p04/evidence/current/transitions.md) · [独立复验](../../../tickwheel--13021313--p04/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P05 [标本附表对账](../../../dwc-link--13021313--p05/README.md) | C 实用软件 | 在真实 Plazi 标本档案中保留 78 条唯一扩展链接，指出 23 个关系问题，可沿物理行查重复和缺失 ID。 | 已交付 · [演示](../../../dwc-link--13021313--p05/evidence/estuary-handoff.json) · [证据](../../../dwc-link--13021313--p05/evidence/estuary-handoff.json) · [独立复验](../../../dwc-link--13021313--p05/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/0bb06ad36fc06c5de39a7bfa276de47784ace01f) |
+| P06 [爬升账本](../../../ridgeledger--13021313--p06/README.md) | C 实用软件 | Te Araroa 的 495 个真实轨迹点逐点相加得 238.43 米爬升；设 5 米阈值后为 215.30 米。两种读数都可追到具体转折。 | 已交付 · [演示](../../../ridgeledger--13021313--p06/samples/puhoi-track.gpx) · [证据](../../../ridgeledger--13021313--p06/evidence/puhoi-sensitivity.csv) · [独立复验](../../../ridgeledger--13021313--p06/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/0bb06ad36fc06c5de39a7bfa276de47784ace01f) |
+| P07 [灯光走谱](../../../cuefade--13021313--p07/README.md) | D 创作工具 | 从稀疏灯光指令重演每个通道。按控台手册设定延迟后，15 个采样的蓝光值全部吻合，共用淡入时长的基线错了 13 个。 | 已交付 · [演示](../../../cuefade--13021313--p07/examples/last-ferry.json) · [证据](../../../cuefade--13021313--p07/evidence/v3/comparison.txt) · [独立复验](../../../cuefade--13021313--p07/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P08 [形档验收台](../../../shapeledger--13021313--p08/README.md) | C 实用软件 | 对照 Natural Earth 的六个要素与 GDAL，两个导出各还原全部 24 个边界值，故意改错的三个字段均定位到了字节。 | 已交付 · [演示](../../../shapeledger--13021313--p08/data/ne_110m_geographic_lines.shp) · [证据](../../../shapeledger--13021313--p08/evidence/v3-extents.json) · [独立复验](../../../shapeledger--13021313--p08/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/900064bb82f0e1b368b78d4f727e2d2d742b963a) |
+| P09 [黄铜信使](../../../brassbluff--13021313--p09/README.md) | B 游戏 | 对手宣称骰数后，玩家可用有限的印章查证。独立复验的 250 个种子中，一味担保赢 35 场，结合手牌判断赢 180 场。 | 已交付 · [演示](../../../brassbluff--13021313--p09/index.html) · [证据](../../../brassbluff--13021313--p09/evidence/strategy.csv) · [独立复验](../../../brassbluff--13021313--p09/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/e7be0cbdfad7bd424a735c5c8629593889ffca04) |
+| P10 [伞骨下的四时](../../../umbra-film--13021313--p10/README.md) | A 视觉与交互 | 25.2 秒原创有声短片。灰度复看仍可区别春芽与夏荫，逐帧可见鸟从岸边起飞、落上伞骨并使伞骨弯曲。 | 已交付 · [演示](../../../umbra-film--13021313--p10/film/under-one-red-roof.mp4) · [证据](../../../umbra-film--13021313--p10/film/under-one-red-roof.mp4) · [独立复验](../../../umbra-film--13021313--p10/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/900064bb82f0e1b368b78d4f727e2d2d742b963a) |
+| P11 [展件偏好标尺](../../../pairseat--13021313--p11/README.md) | E AI 工作流 | 把成对选择、撤销和排序连在一起。示例前两名分差 0.420，95% 区间跨过零，可沿判断链追到每一次投票。 | 已交付 · [演示](../../../pairseat--13021313--p11/samples/replay.py) · [证据](../../../pairseat--13021313--p11/evidence/v3-workflow.txt) · [独立复验](../../../pairseat--13021313--p11/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/f6f79be6c2b4cea0c8e4a798208185fe66706ca3) |
+| P12 [会合轨迹机](../../../rendeztrace--13021313--p12/README.md) | G 基础系统 | 找到最早使两个会合选择分别通向死锁和完成的位置，导出两条可单独重放的证书。另用 500 个程序和 4,121 条调度轨迹对照。 | 已交付 · [演示](../../../rendeztrace--13021313--p12/examples/dispatch.rv) · [证据](../../../rendeztrace--13021313--p12/evidence/v3-pressroom.txt) · [独立复验](../../../rendeztrace--13021313--p12/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/f6f79be6c2b4cea0c8e4a798208185fe66706ca3) |
+| P13 [环针谱](../../../stitchround--13021313--p13/README.md) | D 创作工具 | 把环钩简写展开为针目图、逐圈清单和索引。在三页 A4 上，可以从一次减针追到两枚来源针及原文的第三次重复。 | 已交付 · [演示](../../../stitchround--13021313--p13/demo/print.html) · [证据](../../../stitchround--13021313--p13/evidence/visual/tidepool.pdf) · [独立复验](../../../stitchround--13021313--p13/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/9a3d003a904a7ff91bdcd6f66528eee07842952b) |
+| P14 [六面墨旅](../../../inkdie--13021313--p14/README.md) | B 游戏 | 立方体的六面可分别蘸墨并按顺序盖印。四关最短解分别为 6、10、10、19 步，实玩覆盖失败、撤销和恢复。 | 已交付 · [演示](../../../inkdie--13021313--p14/evidence/v3/desktop.png) · [证据](../../../inkdie--13021313--p14/evidence/v3/mobile-route-check.png) · [独立复验](../../../inkdie--13021313--p14/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/6a2436fe3659cc67e4dcae32fb55f8cf10393694) |
+| P15 [拼布落缝序](../../../seamorder--13021313--p15/README.md) | D 创作工具 | 将拼块转成可复验的缝合树。64 条布片仍需 63 道缝，重排工序能把依赖深度从 63 降到 6，完整工单为八页 A4。 | 已交付 · [演示](../../../seamorder--13021313--p15/evidence/signal-flags.svg) · [证据](../../../seamorder--13021313--p15/evidence/strips-a4.pdf) · [独立复验](../../../seamorder--13021313--p15/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/f6f79be6c2b4cea0c8e4a798208185fe66706ca3) |
+| P16 [工期约束证书](../../../timewitness--13021313--p16/README.md) | G 基础系统 | 为有限工期上下界给出带标签的约束路径，为无界端点给出可移动的事件集。独立检查了 267 个有限端点、789 个无界端点和 350 个随机网络。 | 已交付 · [演示](../../../timewitness--13021313--p16/demo.sh) · [证据](../../../timewitness--13021313--p16/evidence/v3-demo.txt) · [独立复验](../../../timewitness--13021313--p16/reviews/final.md) · [主线提交](https://github.com/juglanshutao-sudo/codex-random/commit/e7be0cbdfad7bd424a735c5c8629593889ffca04) |
 
-## 验收统计
+## 组织与证据
 
-远端已整合并通过验收 16/16 项。合格探索项目 4 项。具备已核实需求证据的合格项目 9 项。
+1 名主智能体统筹，16 名项目负责人独立开发，每人一项。宿主同时运行上限为 7，包含主智能体，开发与交叉评审依空位分波运行。P01–P04 各有 3 名不同的独立评审，其他 12 项各有 1 名。初审合计 24 项角色任务，另外逐项目复验最终冻结版本。主智能体参与部分项目的独立复现与边界测试，这些项目的实现由相应负责人完成。公共索引另有一名整合智能体。
+
+需求计数逐项可查。[P05](../../../dwc-link--13021313--p05/docs/design.md)、[P06](../../../ridgeledger--13021313--p06/SOURCES.md)、[P07](../../../cuefade--13021313--p07/METHOD.md)、[P08](../../../shapeledger--13021313--p08/docs/design.md)、[P11](../../../pairseat--13021313--p11/METHOD.md)、[P12](../../../rendeztrace--13021313--p12/docs/design.md)、[P13](../../../stitchround--13021313--p13/evidence/design.md)、[P15](../../../seamorder--13021313--p15/docs/design.md)、[P16](../../../timewitness--13021313--p16/evidence/sources.md)。研究结论限于各自的注册条件、输入或样本。P04 的探桶数与运行时间分开报告。影片通过影像观察、音轨解码和虚拟设备播放，主观听感尚未验证。两个游戏验证了可解性或脚本策略，真人难度和长期平衡尚未测量。灯光与纺织项目在软件与版面上验证，未进行灯具联机、实物钩织或缝制。
+
+## 运行与追溯
+
+从项目名进入 README，可找到依赖、启动方式、样例与适用范围。Linux x86-64 CPU 环境使用 Python 3.12、Node 24、Chromium 156、GDAL 3.10 和 FFmpeg 7。每次整合先取最新主分支，只加入已复验项目，并用当时的公共目录生成器重建索引。远端核对了源码、演示、评审、目录哈希。交付文件逐一与受审版本比对，允许的差异限于交付状态元数据及独立评审材料。
+
+共同登记序号为 369–384。[首次登记](https://github.com/juglanshutao-sudo/codex-random/commit/d2ca1b6fd71a9cfa43d735e849850f03af5fe4b2) · [完成登记](https://github.com/juglanshutao-sudo/codex-random/commit/fec04ff09f149ded456fe8c79b9714f6261384b6) · [统一展示目录](../../catalog/README.md) · [候选与避重记录](candidates.json) · [运行环境](environment.json) · [逐项目版本、作者和独立评审](delivery.json)。
+
+可从主分支取下本批目录与 16 个项目，先运行各项目 README 中的命令，再在仓库根执行下列检查。受审代码另存于[批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/batch/20261201-13021313)。
+
+    python _lab/catalog/build.py --check
+    python _lab/batches/20261201-13021313/catalog-audit/check.py
