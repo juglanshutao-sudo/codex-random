@@ -1,0 +1,38 @@
+{
+  "observed_before": {
+    "numpy": "2.3.5",
+    "blas_pools": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.30",
+        "num_threads": 3,
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "registered_before": false,
+  "observed_during": {
+    "numpy": "2.3.5",
+    "blas_pools": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.30",
+        "num_threads": 1,
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "registered_output": "registered",
+  "observed_after": {
+    "numpy": "2.3.5",
+    "blas_pools": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.30",
+        "num_threads": 3,
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "simulated_numpy_2.3.6_registered": false
+}

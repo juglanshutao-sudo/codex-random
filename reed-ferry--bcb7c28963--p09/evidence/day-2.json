@@ -1,0 +1,103 @@
+{
+  "format": "reed-ferry/1",
+  "day": 1,
+  "actions": [
+    {
+      "type": "cross",
+      "ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        2
+      ]
+    },
+    {
+      "type": "wait"
+    },
+    {
+      "type": "cross",
+      "ids": [
+        4
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        3,
+        5
+      ]
+    }
+  ],
+  "records": [
+    {
+      "tick": 0,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "初落",
+      "water": 7,
+      "draft": 7,
+      "passengers": [
+        "茶娘",
+        "篾匠"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 1,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "下潮",
+      "water": 5,
+      "draft": 5,
+      "passengers": [
+        "沈伯"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 2,
+      "from": "苇西",
+      "to": "苇西",
+      "phase": "低潮",
+      "water": 3,
+      "draft": null,
+      "passengers": [],
+      "action": "等潮"
+    },
+    {
+      "tick": 3,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "初涨",
+      "water": 4,
+      "draft": 3,
+      "passengers": [
+        "药郎"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 4,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "上潮",
+      "water": 6,
+      "draft": 4,
+      "passengers": [
+        "银杏",
+        "青嫂"
+      ],
+      "action": "渡河"
+    }
+  ],
+  "result": {
+    "t": 5,
+    "bank": 0,
+    "mask": 63,
+    "status": "won"
+  }
+}

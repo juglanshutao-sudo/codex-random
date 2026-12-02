@@ -1,0 +1,68 @@
+{
+  "all_class_retention": "146/375",
+  "bounds_by_weight_quarters": {
+    "1": {
+      "abstain": 1440,
+      "correct": 1060
+    },
+    "2": {
+      "abstain": 1700,
+      "correct": 800
+    },
+    "3": {
+      "abstain": 1440,
+      "correct": 1060
+    }
+  },
+  "directional_retention": "73/172",
+  "hypothesis_supported": true,
+  "outcomes": {
+    "available_case": {
+      "abstain": 0,
+      "correct": 5516,
+      "wrong": 1984
+    },
+    "bounds": {
+      "abstain": 4580,
+      "correct": 2920,
+      "wrong": 0
+    },
+    "zero_fill": {
+      "abstain": 0,
+      "correct": 5000,
+      "wrong": 2500
+    }
+  },
+  "trials": 7500,
+  "truth_to_call": {
+    "available_case": {
+      "negative->negative": 2704,
+      "negative->positive": 496,
+      "negative->zero": 216,
+      "positive->negative": 496,
+      "positive->positive": 2704,
+      "positive->zero": 216,
+      "zero->negative": 280,
+      "zero->positive": 280,
+      "zero->zero": 108
+    },
+    "bounds": {
+      "negative->abstain": 1956,
+      "negative->negative": 1460,
+      "positive->abstain": 1956,
+      "positive->positive": 1460,
+      "zero->abstain": 668
+    },
+    "zero_fill": {
+      "negative->negative": 2438,
+      "negative->positive": 730,
+      "negative->zero": 248,
+      "positive->negative": 730,
+      "positive->positive": 2438,
+      "positive->zero": 248,
+      "zero->negative": 272,
+      "zero->positive": 272,
+      "zero->zero": 124
+    }
+  }
+}

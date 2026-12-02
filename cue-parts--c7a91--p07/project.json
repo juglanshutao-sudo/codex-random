@@ -1,0 +1,41 @@
+{
+  "id": "20261202-c7a91-P07",
+  "project_id": "20261202-c7a91-P07",
+  "batch_id": "20261202-c7a91",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "角色排练分本",
+  "category": "C",
+  "description": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
+  "purpose": "戏剧教师与排练助理制作可分发的演员个人本",
+  "main_user_action": "列出演员角色并按所选角色导出分场 HTML、打印版与接词数据",
+  "core_mechanism": "按 TEI 文档顺序构建场内发声、动作事件和归一化尾词索引，合并多人归属，定位接词歧义",
+  "keywords": [
+    "TEI",
+    "戏剧",
+    "排练",
+    "接词",
+    "打印"
+  ],
+  "project_path": "cue-parts--c7a91--p07",
+  "entrypoint": "cueparts.py",
+  "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
+  "version": "3.0.0",
+  "status": "已完成",
+  "demo": "evidence/print/part.pdf",
+  "evidence": [
+    "evidence/v0-observation.json",
+    "evidence/test-v1.txt",
+    "evidence/print-v1.json",
+    "evidence/print/part.pdf",
+    "evidence/stages.md",
+    "evidence/extended/cues.json",
+    "evidence/test-v3.txt"
+  ],
+  "license": "MIT",
+  "stage": "V3",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
+}

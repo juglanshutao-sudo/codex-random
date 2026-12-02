@@ -1,0 +1,16 @@
+Deb Delta | different package bytes
+left: 'examples/left.deb'  'lantern-example' '1.0'  sha256 3983a09ee4dbd81187b7bb9f0955135ac7f286ea3c674278e2e488b3273e17e9
+  MD5 manifest present, 1 declarations, 1 unlisted files
+right: 'examples/right.deb'  'lantern-example' '1.0'  sha256 84011d8bc41271bc67dab832a70532a651788c97410785887ea3f813761ccba8
+  MD5 manifest present, 1 declarations, 1 unlisted files
+  integrity: {"issue": "mismatch", "line": 1, "path": "/usr/share/lantern/message", "source": "md5sums"}
+    '/usr/share/lantern/message': declared 1b4779220502c99482fb3c8042e5523e, computed 27a5a9e09a65f3ed7f7b8d83d96780e4
+First differing package byte: 121 (zero-based)
+introduced-mismatch  '/usr/share/lantern/message'  match (md5sums lines 1) -> mismatch (md5sums lines 1)
+conffile-declaration  'control.tar:/conffiles /etc/old-lantern.conf#1'  {"values": [null, "remove-on-upgrade"]}
+control-content  'control /conffiles#1'  {"fields": {"sha256": ["9ab3fa9a840e16a24edac74c5a08f14fa8a29e1931840c77984b2ce84f90ba71", "1deed2884bde7cb6ab22c9dc13c4eb4de68690f70bbcc45478455f93fc1715e5"], "size": [18, 58]}, "header_offsets": [512, 512]}
+maintainer-script  'control /postinst#1'  {"fields": {"sha256": ["2eccef617151fac8b9e6b75fa14984e6841af9417a1c2ca74ede44ec946f90fb", "598cf918ccc7ce4c9ad02d65e93662664296e0906bee49ec4e101dff63237ae2"], "size": [43, 42]}, "header_offsets": [3584, 3584], "phase": "configuration after unpack"}
+conffile-default  'data /etc/lantern.conf#1'  {"fields": {"sha256": ["356805f65b7fd0de6b594280c483c18a6635f29ba422cceee84e439e35285d23", "26895c59a4128d1332786abaa059e818cf99608ea31890ef3f5e56e01dcc8d93"]}, "header_offsets": [1024, 1024]}
+installed-attributes  'data /usr/share/lantern/current#1'  {"fields": {"target": ["../../..", "message"]}, "header_offsets": [4608, 4608]}
+installed-attributes  'data /usr/share/lantern/message#1'  {"fields": {"mode": [420, 416]}, "header_offsets": [3584, 3584]}
+installed-content  'data /usr/share/lantern/message#1'  {"fields": {"sha256": ["be7ada86bda0a1feaabd2ff46ba5605c4d56d3a314e3e5a0a7955d75dadece94", "5229fbf43512b0dcdb7016aa37757a97d5062f50d5c9284aaecb16122a4523d1"]}, "header_offsets": [3584, 3584]}

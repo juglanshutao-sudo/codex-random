@@ -1,0 +1,8 @@
+profiles 2068 status [((2, 'stable'), 1), ((4, 'impossible'), 49), ((4, 'stable'), 1248), ((6, 'impossible'), 29), ((6, 'stable'), 471), ((8, 'impossible'), 31), ((8, 'stable'), 219), ((10, 'impossible'), 4), ((10, 'stable'), 16)] audit_matchings 6202 rotations [((0, 'impossible'), 102), ((0, 'stable'), 1465), ((1, 'impossible'), 6), ((1, 'stable'), 433), ((2, 'impossible'), 5), ((2, 'stable'), 47), ((3, 'stable'), 8), ((4, 'stable'), 1), ((5, 'stable'), 1)] corpus_sha256 bdb44e643a46c4487019524cfdbff35cec31953fef12d398840eb3105675a5e1
+two-rotations stable 14 2 5 tampered proofs rejected
+no-solution impossible 12 2 5 tampered proofs rejected
+unicode CLI utf-8 0 UTF-8 validated
+unicode CLI ascii 2 RoomRotor \u9519\u8bef\uff1a'ascii' codec can't encode character '\u677e' in position 77: ordinal not in range(128)
+
+unicode CLI cp1252 2 RoomRotor \u9519\u8bef\uff1a'charmap' codec can't decode byte 0x9d in position 3: character maps to <undefined>
+

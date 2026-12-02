@@ -1,0 +1,17 @@
+Priority 40   Finish 2869 s   Slew 51917 arcsec
+Seconds       Activity
+    0–56      slew   (start) -> Alder  (4126 arcsec)
+   56–130     wait   for Alder
+  130–540     expose Alder  [window 0]
+  540–694     slew   Alder -> Bead  (11528 arcsec)
+  694–1044    expose Bead  [window 0]
+ 1044–1103    slew   Bead -> Cairn  (4356 arcsec)
+ 1103–1723    expose Cairn  [window 0]
+ 1723–1964    slew   Cairn -> Drift  (18071 arcsec)
+ 1964–2364    expose Drift  [window 0]
+ 2364–2549    slew   Drift -> Echo  (13836 arcsec)
+ 2549–2869    expose Echo  [window 1]
+ 2869–3000    idle   remainder of night
+Omit Flint: including target reduces best priority (direct arrival 204 s, slew 15268 arcsec, forced priority 32 via Alder / Flint / Echo / Bead)
+Omit Glint: including target reduces best priority (direct arrival 483 s, slew 36151 arcsec, forced priority 13 via Glint)
+Omit Polar-control: no feasible route contains target (direct arrival 2970 s, slew 222692 arcsec)

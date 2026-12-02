@@ -8,3 +8,4 @@ trap 'rm -f "$result"' EXIT
 python3 demo.py > "$result"
 diff -u evidence/demo.json "$result"
 echo "CLI demo matches evidence/demo.json"
+python3 necklace.py window BOOKKEEPER 10740 10745 | diff -u evidence/window.jsonl -

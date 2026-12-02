@@ -1,0 +1,487 @@
+{
+  "format": "facies-tree/1",
+  "features": [
+    "GR",
+    "RHOB",
+    "NPHI",
+    "DTC",
+    "RDEP"
+  ],
+  "medians": [
+    64.812385559,
+    2.145881176,
+    0.41267356275,
+    137.20379639,
+    1.0987683535
+  ],
+  "tree": {
+    "counts": {
+      "Anhydrite": 1,
+      "Chalk": 80,
+      "Coal": 10,
+      "Dolomite": 9,
+      "Limestone": 438,
+      "Marl": 125,
+      "Sandstone": 584,
+      "Sandstone/Shale": 457,
+      "Shale": 2665,
+      "Tuff": 44
+    },
+    "prediction": "Shale",
+    "feature": 0,
+    "threshold": 43.779788971,
+    "left": {
+      "counts": {
+        "Anhydrite": 1,
+        "Chalk": 80,
+        "Coal": 6,
+        "Dolomite": 6,
+        "Limestone": 405,
+        "Marl": 74,
+        "Sandstone": 476,
+        "Sandstone/Shale": 45,
+        "Shale": 55,
+        "Tuff": 23
+      },
+      "prediction": "Sandstone",
+      "feature": 3,
+      "threshold": 82.603176117,
+      "left": {
+        "counts": {
+          "Chalk": 80,
+          "Dolomite": 3,
+          "Limestone": 369,
+          "Marl": 62,
+          "Sandstone": 23,
+          "Sandstone/Shale": 1,
+          "Shale": 1
+        },
+        "prediction": "Limestone",
+        "feature": 0,
+        "threshold": 30.2701416015,
+        "left": {
+          "counts": {
+            "Chalk": 76,
+            "Dolomite": 1,
+            "Limestone": 344,
+            "Marl": 37,
+            "Sandstone": 3,
+            "Sandstone/Shale": 1
+          },
+          "prediction": "Limestone",
+          "feature": 3,
+          "threshold": 64.080211639,
+          "left": {
+            "counts": {
+              "Chalk": 42,
+              "Dolomite": 1,
+              "Limestone": 64,
+              "Marl": 2
+            },
+            "prediction": "Limestone"
+          },
+          "right": {
+            "counts": {
+              "Chalk": 34,
+              "Limestone": 280,
+              "Marl": 35,
+              "Sandstone": 3,
+              "Sandstone/Shale": 1
+            },
+            "prediction": "Limestone",
+            "feature": 3,
+            "threshold": 75.604248047,
+            "left": {
+              "counts": {
+                "Chalk": 32,
+                "Limestone": 241,
+                "Marl": 14,
+                "Sandstone": 1
+              },
+              "prediction": "Limestone"
+            },
+            "right": {
+              "counts": {
+                "Chalk": 2,
+                "Limestone": 39,
+                "Marl": 21,
+                "Sandstone": 2,
+                "Sandstone/Shale": 1
+              },
+              "prediction": "Limestone",
+              "feature": 0,
+              "threshold": 16.6470832825,
+              "left": {
+                "counts": {
+                  "Limestone": 23,
+                  "Marl": 2
+                },
+                "prediction": "Limestone"
+              },
+              "right": {
+                "counts": {
+                  "Chalk": 2,
+                  "Limestone": 16,
+                  "Marl": 19,
+                  "Sandstone": 2,
+                  "Sandstone/Shale": 1
+                },
+                "prediction": "Marl"
+              }
+            }
+          }
+        },
+        "right": {
+          "counts": {
+            "Chalk": 4,
+            "Dolomite": 2,
+            "Limestone": 25,
+            "Marl": 25,
+            "Sandstone": 20,
+            "Shale": 1
+          },
+          "prediction": "Limestone",
+          "feature": 4,
+          "threshold": 1.6314522624,
+          "left": {
+            "counts": {
+              "Chalk": 1,
+              "Limestone": 8,
+              "Marl": 1,
+              "Sandstone": 14,
+              "Shale": 1
+            },
+            "prediction": "Sandstone"
+          },
+          "right": {
+            "counts": {
+              "Chalk": 3,
+              "Dolomite": 2,
+              "Limestone": 17,
+              "Marl": 24,
+              "Sandstone": 6
+            },
+            "prediction": "Marl"
+          }
+        }
+      },
+      "right": {
+        "counts": {
+          "Anhydrite": 1,
+          "Coal": 6,
+          "Dolomite": 3,
+          "Limestone": 36,
+          "Marl": 12,
+          "Sandstone": 453,
+          "Sandstone/Shale": 44,
+          "Shale": 54,
+          "Tuff": 23
+        },
+        "prediction": "Sandstone"
+      }
+    },
+    "right": {
+      "counts": {
+        "Coal": 4,
+        "Dolomite": 3,
+        "Limestone": 33,
+        "Marl": 51,
+        "Sandstone": 108,
+        "Sandstone/Shale": 412,
+        "Shale": 2610,
+        "Tuff": 21
+      },
+      "prediction": "Shale",
+      "feature": 2,
+      "threshold": 0.23898804935,
+      "left": {
+        "counts": {
+          "Coal": 1,
+          "Dolomite": 3,
+          "Limestone": 5,
+          "Marl": 45,
+          "Sandstone": 44,
+          "Sandstone/Shale": 69,
+          "Shale": 42
+        },
+        "prediction": "Sandstone/Shale",
+        "feature": 0,
+        "threshold": 59.9976539615,
+        "left": {
+          "counts": {
+            "Coal": 1,
+            "Dolomite": 3,
+            "Limestone": 5,
+            "Marl": 24,
+            "Sandstone": 39,
+            "Sandstone/Shale": 15,
+            "Shale": 12
+          },
+          "prediction": "Sandstone",
+          "feature": 1,
+          "threshold": 2.5084482431,
+          "left": {
+            "counts": {
+              "Coal": 1,
+              "Marl": 7,
+              "Sandstone": 33,
+              "Sandstone/Shale": 14,
+              "Shale": 5
+            },
+            "prediction": "Sandstone",
+            "feature": 0,
+            "threshold": 49.4249420165,
+            "left": {
+              "counts": {
+                "Marl": 6,
+                "Sandstone": 17,
+                "Sandstone/Shale": 1,
+                "Shale": 1
+              },
+              "prediction": "Sandstone"
+            },
+            "right": {
+              "counts": {
+                "Coal": 1,
+                "Marl": 1,
+                "Sandstone": 16,
+                "Sandstone/Shale": 13,
+                "Shale": 4
+              },
+              "prediction": "Sandstone",
+              "feature": 0,
+              "threshold": 54.098148346,
+              "left": {
+                "counts": {
+                  "Marl": 1,
+                  "Sandstone": 4,
+                  "Sandstone/Shale": 10,
+                  "Shale": 4
+                },
+                "prediction": "Sandstone/Shale"
+              },
+              "right": {
+                "counts": {
+                  "Coal": 1,
+                  "Sandstone": 12,
+                  "Sandstone/Shale": 3
+                },
+                "prediction": "Sandstone"
+              }
+            }
+          },
+          "right": {
+            "counts": {
+              "Dolomite": 3,
+              "Limestone": 5,
+              "Marl": 17,
+              "Sandstone": 6,
+              "Sandstone/Shale": 1,
+              "Shale": 7
+            },
+            "prediction": "Marl"
+          }
+        },
+        "right": {
+          "counts": {
+            "Marl": 21,
+            "Sandstone": 5,
+            "Sandstone/Shale": 54,
+            "Shale": 30
+          },
+          "prediction": "Sandstone/Shale",
+          "feature": 3,
+          "threshold": 95.14177322399999,
+          "left": {
+            "counts": {
+              "Marl": 21,
+              "Sandstone": 5,
+              "Sandstone/Shale": 31,
+              "Shale": 26
+            },
+            "prediction": "Sandstone/Shale",
+            "feature": 0,
+            "threshold": 81.007450104,
+            "left": {
+              "counts": {
+                "Marl": 14,
+                "Sandstone": 5,
+                "Sandstone/Shale": 29,
+                "Shale": 13
+              },
+              "prediction": "Sandstone/Shale"
+            },
+            "right": {
+              "counts": {
+                "Marl": 7,
+                "Sandstone/Shale": 2,
+                "Shale": 13
+              },
+              "prediction": "Shale"
+            }
+          },
+          "right": {
+            "counts": {
+              "Sandstone/Shale": 23,
+              "Shale": 4
+            },
+            "prediction": "Sandstone/Shale"
+          }
+        }
+      },
+      "right": {
+        "counts": {
+          "Coal": 3,
+          "Limestone": 28,
+          "Marl": 6,
+          "Sandstone": 64,
+          "Sandstone/Shale": 343,
+          "Shale": 2568,
+          "Tuff": 21
+        },
+        "prediction": "Shale",
+        "feature": 0,
+        "threshold": 73.9566497805,
+        "left": {
+          "counts": {
+            "Coal": 3,
+            "Limestone": 23,
+            "Marl": 6,
+            "Sandstone": 59,
+            "Sandstone/Shale": 281,
+            "Shale": 1078,
+            "Tuff": 21
+          },
+          "prediction": "Shale",
+          "feature": 0,
+          "threshold": 58.510694504,
+          "left": {
+            "counts": {
+              "Coal": 1,
+              "Limestone": 15,
+              "Marl": 4,
+              "Sandstone": 54,
+              "Sandstone/Shale": 129,
+              "Shale": 346,
+              "Tuff": 17
+            },
+            "prediction": "Shale",
+            "feature": 3,
+            "threshold": 131.1897583,
+            "left": {
+              "counts": {
+                "Coal": 1,
+                "Limestone": 12,
+                "Marl": 4,
+                "Sandstone": 24,
+                "Sandstone/Shale": 50,
+                "Shale": 101,
+                "Tuff": 17
+              },
+              "prediction": "Shale",
+              "feature": 1,
+              "threshold": 2.16240751745,
+              "left": {
+                "counts": {
+                  "Coal": 1,
+                  "Limestone": 6,
+                  "Sandstone": 15,
+                  "Sandstone/Shale": 38,
+                  "Shale": 39,
+                  "Tuff": 7
+                },
+                "prediction": "Shale"
+              },
+              "right": {
+                "counts": {
+                  "Limestone": 6,
+                  "Marl": 4,
+                  "Sandstone": 9,
+                  "Sandstone/Shale": 12,
+                  "Shale": 62,
+                  "Tuff": 10
+                },
+                "prediction": "Shale",
+                "feature": 3,
+                "threshold": 106.04279709,
+                "left": {
+                  "counts": {
+                    "Limestone": 2,
+                    "Marl": 4,
+                    "Sandstone": 7,
+                    "Sandstone/Shale": 5,
+                    "Shale": 7,
+                    "Tuff": 1
+                  },
+                  "prediction": "Sandstone",
+                  "feature": 1,
+                  "threshold": 2.3484280109,
+                  "left": {
+                    "counts": {
+                      "Marl": 2,
+                      "Sandstone": 6,
+                      "Sandstone/Shale": 1,
+                      "Shale": 3
+                    },
+                    "prediction": "Sandstone"
+                  },
+                  "right": {
+                    "counts": {
+                      "Limestone": 2,
+                      "Marl": 2,
+                      "Sandstone": 1,
+                      "Sandstone/Shale": 4,
+                      "Shale": 4,
+                      "Tuff": 1
+                    },
+                    "prediction": "Sandstone/Shale"
+                  }
+                },
+                "right": {
+                  "counts": {
+                    "Limestone": 4,
+                    "Sandstone": 2,
+                    "Sandstone/Shale": 7,
+                    "Shale": 55,
+                    "Tuff": 9
+                  },
+                  "prediction": "Shale"
+                }
+              }
+            },
+            "right": {
+              "counts": {
+                "Limestone": 3,
+                "Sandstone": 30,
+                "Sandstone/Shale": 79,
+                "Shale": 245
+              },
+              "prediction": "Shale"
+            }
+          },
+          "right": {
+            "counts": {
+              "Coal": 2,
+              "Limestone": 8,
+              "Marl": 2,
+              "Sandstone": 5,
+              "Sandstone/Shale": 152,
+              "Shale": 732,
+              "Tuff": 4
+            },
+            "prediction": "Shale"
+          }
+        },
+        "right": {
+          "counts": {
+            "Limestone": 5,
+            "Sandstone": 5,
+            "Sandstone/Shale": 62,
+            "Shale": 1490
+          },
+          "prediction": "Shale"
+        }
+      }
+    }
+  }
+}

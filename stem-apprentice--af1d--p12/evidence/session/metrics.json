@@ -1,0 +1,62 @@
+{
+  "kit": {
+    "separation": {
+      "hat": {
+        "mixture_si_sdr_db": -11.488,
+        "stem_si_sdr_db": 14.526,
+        "improvement_db": 26.013
+      },
+      "kick": {
+        "mixture_si_sdr_db": 6.823,
+        "stem_si_sdr_db": 30.338,
+        "improvement_db": 23.516
+      },
+      "snare": {
+        "mixture_si_sdr_db": -9.303,
+        "stem_si_sdr_db": 16.141,
+        "improvement_db": 25.444
+      }
+    },
+    "export": {
+      "labels": [
+        "hat",
+        "kick",
+        "snare"
+      ],
+      "sample_rate": 16000,
+      "frames": 64000,
+      "channels": 1,
+      "iterations": 60,
+      "common_output_gain": 1.0,
+      "magnitude_fit_relative_error": 0.22739768774865698,
+      "pcm_sum_peak_error": 3.0517578125e-05
+    }
+  },
+  "identical-timbre": {
+    "separation": {
+      "left_drum": {
+        "mixture_si_sdr_db": 2.425,
+        "stem_si_sdr_db": 2.425,
+        "improvement_db": 0.0
+      },
+      "right_drum": {
+        "mixture_si_sdr_db": -2.412,
+        "stem_si_sdr_db": -2.412,
+        "improvement_db": -0.0
+      }
+    },
+    "export": {
+      "labels": [
+        "left_drum",
+        "right_drum"
+      ],
+      "sample_rate": 16000,
+      "frames": 64000,
+      "channels": 1,
+      "iterations": 60,
+      "common_output_gain": 1.0,
+      "magnitude_fit_relative_error": 0.4150162592746244,
+      "pcm_sum_peak_error": 3.0517578125e-05
+    }
+  }
+}

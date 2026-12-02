@@ -1,0 +1,143 @@
+{
+  "query": "shared",
+  "schema": [
+    [
+      "stop",
+      "text"
+    ],
+    [
+      "hour",
+      "int"
+    ]
+  ],
+  "groups": [
+    {
+      "row": [
+        "Mill",
+        8
+      ],
+      "count": 1
+    },
+    {
+      "row": [
+        "Oak",
+        8
+      ],
+      "count": 2
+    }
+  ],
+  "plan": {
+    "path": "shared",
+    "op": "intersect_all",
+    "schema": [
+      [
+        "stop",
+        "text"
+      ],
+      [
+        "hour",
+        "int"
+      ]
+    ],
+    "total": 3,
+    "distinct": 2,
+    "children": [
+      {
+        "path": "shared.left",
+        "op": "scan",
+        "schema": [
+          [
+            "stop",
+            "text"
+          ],
+          [
+            "hour",
+            "int"
+          ]
+        ],
+        "total": 5,
+        "distinct": 3,
+        "children": [],
+        "groups": [
+          {
+            "row": [
+              "Mill",
+              8
+            ],
+            "count": 1
+          },
+          {
+            "row": [
+              "Oak",
+              8
+            ],
+            "count": 3
+          },
+          {
+            "row": [
+              "Oak",
+              9
+            ],
+            "count": 1
+          }
+        ]
+      },
+      {
+        "path": "shared.right",
+        "op": "scan",
+        "schema": [
+          [
+            "stop",
+            "text"
+          ],
+          [
+            "hour",
+            "int"
+          ]
+        ],
+        "total": 5,
+        "distinct": 3,
+        "children": [],
+        "groups": [
+          {
+            "row": [
+              "Mill",
+              8
+            ],
+            "count": 2
+          },
+          {
+            "row": [
+              "Oak",
+              8
+            ],
+            "count": 2
+          },
+          {
+            "row": [
+              "Yard",
+              9
+            ],
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "row": [
+          "Mill",
+          8
+        ],
+        "count": 1
+      },
+      {
+        "row": [
+          "Oak",
+          8
+        ],
+        "count": 2
+      }
+    ]
+  }
+}

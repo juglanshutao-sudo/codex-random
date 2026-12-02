@@ -1,0 +1,6 @@
+PASS one undo restores a 14-cell multi-event drag; keyboard redo restores it exactly.
+PASS three palette edits recolored 1119 indexed cells across 6 nonblank frames; all 8960 indices and seven durations preserved.
+PASS invalid hex blocked, Escape preserved palette, branched redo cleared, frame insertion/deletion, timing and palette edits reversible.
+PASS independent PIL/zipfile decode: (280, 32), indexed transparency 0, 8960 matching indices, holds [180, 90, 80, 373, 145, 95, 110], total 1073 ms.
+PASS reopen, rendered RGB verification per used slot and frame, live playback, mobile recolor/undo/redo; zero uncaught page errors.
+PASS 40-step history bound, dirty replacement safeguard, undo back to saved baseline.

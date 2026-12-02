@@ -11,6 +11,7 @@ const number = n => String(n).padStart(2,"0");
 const roman = ["I","II","III"];
 const key = "lithic-crater-clock-v1";
 const cache = {};
+let comparing = false, marked = false;
 let state, ground, field, paper, pending = 0, dirty = true, aim = {x:0.5,y:0.5};
 function validate(s) {
   if (!s || s.format !== "crater-clock" || s.version !== 1 ||
@@ -56,7 +57,10 @@ function cross(x,y){
 }
 function draw(){
   pending=0;
-  if(dirty){field=T.build(ground,state);dirty=false;}
+  if(dirty){
+    const plate = comparing ? {...state,impacts:state.impacts.slice(0,-1)} : state;
+    field=T.build(ground,plate);dirty=false;
+  }
   const e=T.editions[state.edition];
   ctx.drawImage(paper,0,0);
   ctx.drawImage(rasterCanvas(field,state),disc.x-disc.r,disc.y-disc.r,2*disc.r,2*disc.r);
@@ -77,13 +81,50 @@ function draw(){
   ctx.save();ctx.translate(W*.955,H*.58);ctx.rotate(-Math.PI/2);
   ctx.fillText("AZ "+String(state.azimuth).padStart(3,"0")+"°  /  AGE "+number(state.age),0,0);
   ctx.restore();ctx.letterSpacing="0px";
+  if (!$("plateKey").hidden) drawKey();
+  print.dataset.comparing = String(comparing);
   print.dataset.render = [state.seed,state.age,state.azimuth,state.impacts.length].join("-");
 }
+function drawKey(){
+  const row=Math.floor(N/2), points=[];
+  for(let i=0;i<150;i++){
+    const x=Math.round(i/149*(N-1));
+    points.push((i ? "L" : "M")+(2+i/149*296).toFixed(2)+" "+(23-field.h[row*N+x]*380).toFixed(2));
+  }
+  $("profilePath").setAttribute("d",points.join(" "));
+  $("keyMeta").textContent=T.editions[state.edition].name+" · seed "+state.seed+
+    " · age "+state.age+"% · light "+state.azimuth+"°";
+}
+$("keyButton").addEventListener("click",()=>{
+  const panel=$("plateKey");panel.hidden=!panel.hidden;
+  $("keyButton").setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden && field)drawKey();
+});
 function requestDraw(rebuild=false){
   dirty=dirty||rebuild;
   if(!pending)pending=requestAnimationFrame(draw);
 }
+function placeRing(el,x,y,r){
+  const px=disc.x-disc.r+x*2*disc.r, py=disc.y-disc.r+y*2*disc.r;
+  el.style.left=px/W*100+"%";el.style.top=py/H*100+"%";
+  el.style.width=4*disc.r*r/W*100+"%";el.style.aspectRatio="1";
+}
 function update(){
+  const last=state.impacts.at(-1), marker=$("lastMarker");
+  marker.hidden=!marked || !last;
+  if(last && marked){
+    placeRing(marker,last.x,last.y,last.r);
+    marker.querySelector("span").textContent="#"+state.impacts.length;
+  }
+  const note=$("lastReadout");
+  note.hidden=!marked || !last;
+  $("canvasTip").hidden=!note.hidden;
+  if(last && marked)note.textContent=(comparing?"Before impact ":"Latest impact ")+state.impacts.length+
+    " · "+Math.round(last.r*200)+"% diameter";
+  $("compare").disabled=!last;
+  $("compare").setAttribute("aria-pressed",String(comparing));
+  $("compare").textContent=comparing?"Show impact":"Compare last";
+  marker.classList.toggle("before",comparing);
   $("plateIndex").textContent="PL. "+number(state.edition+1)+"  /  "+state.impacts.length+" impacts";
   $("age").value=state.age;$("ageOut").textContent=state.age+"%";
   $("azimuth").value=state.azimuth;$("lightOut").textContent=String(state.azimuth).padStart(3,"0")+"°";
@@ -95,7 +136,7 @@ function update(){
   document.querySelectorAll("[data-edition]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.edition===state.edition)));
 }
 function activate(s) {
-  state=s;ground=T.makeGround(N,state.seed);paper=makePaper();$("aim").hidden=true;
+  state=s;marked=false;comparing=false;ground=T.makeGround(N,state.seed);paper=makePaper();$("aim").hidden=true;
   aim={x:.5,y:.5};update();requestDraw(true);persist();
 }
 function editionButtons(){
@@ -110,9 +151,7 @@ function editionButtons(){
   });
 }
 function aimAt(x,y){
-  aim={x,y};const px=disc.x-disc.r+x*2*disc.r,py=disc.y-disc.r+y*2*disc.r;
-  const ring=$("aim"), diameter=4*disc.r*radii[state.size]/W*100;
-  ring.style.left=px/W*100+"%";ring.style.top=py/H*100+"%";ring.style.width=diameter+"%";ring.style.aspectRatio="1";ring.hidden=false;
+  aim={x,y};const ring=$("aim");placeRing(ring,x,y,radii[state.size]);ring.hidden=false;
 }
 function point(evt){
   const rect=print.getBoundingClientRect();
@@ -124,31 +163,38 @@ function addImpact(x,y){
   if(state.impacts.length>=400){message("Plate holds 400 impacts. Lift an impact to add another.");return;}
   const salt=Math.round(x*10000)+Math.round(y*10000)*17+state.impacts.length;
   const random=T.rng(state.seed+salt);
+  marked=true;comparing=false;
   state.impacts.push({x,y,r:radii[state.size],age:0,key:Math.floor(random()*100000000)});
   update();requestDraw(true);persist();message("Impact placed · "+state.impacts.length+" in this plate");
 }
 print.addEventListener("pointermove",e=>{const p=point(e);if(p&&e.pointerType!=="touch")aimAt(p.x,p.y);else $("aim").hidden=true;});
 print.addEventListener("pointerleave",()=>{$("aim").hidden=true;});
-print.addEventListener("click",e=>{if(!e.detail)return;const p=point(e);if(p)addImpact(p.x,p.y);else message("Place an impact inside the disc.");});
+print.addEventListener("click",e=>{if(!e.detail){addImpact(aim.x,aim.y);return;}const p=point(e);if(p)addImpact(p.x,p.y);else message("Place an impact inside the disc.");});
 print.addEventListener("keydown",e=>{
+  if(e.key.startsWith("Arrow") || e.key==="Enter" || e.key===" ")$("aimTip").hidden=false;
   if(e.key==="Enter"||e.key===" "){e.preventDefault();addImpact(aim.x,aim.y);aimAt(aim.x,aim.y);return;}
-  const step=e.shiftKey?.06:.02;
+  const step=e.shiftKey ? .06 : .02;
   const moves={ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]};
   const d=moves[e.key];if(!d)return;e.preventDefault();
   let x=aim.x+d[0]-.5,y=aim.y+d[1]-.5;
   const radius=Math.hypot(x,y);if(radius>.49){x*=.49/radius;y*=.49/radius;}aimAt(.5+x,.5+y);
 });
-print.addEventListener("focus",()=>{if(print.matches(":focus-visible"))aimAt(aim.x,aim.y);});
-print.addEventListener("blur",()=>{$("aim").hidden=true;});
+print.addEventListener("focus",()=>{if(print.matches(":focus-visible")){aimAt(aim.x,aim.y);$("aimTip").hidden=false;}});
+print.addEventListener("blur",()=>{$("aim").hidden=true;$("aimTip").hidden=true;});
 $("sizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(!b)return;state.size=+b.dataset.size;update();persist();});
 for(const id of ["age","azimuth"])$(id).addEventListener("input",()=>{state[id]=+$(id).value;update();requestDraw(id==="age");persist();});
-$("undo").addEventListener("click",()=>{if(!state.impacts.length)return;state.impacts.pop();update();requestDraw(true);persist();message("Last impact lifted");});
+$("compare").addEventListener("click",()=>{
+  if(!state.impacts.length)return;
+  comparing=!comparing;marked=true;update();requestDraw(true);
+  message(comparing?"Showing the plate before its last impact":"Latest impact restored to view");
+});
+$("undo").addEventListener("click",()=>{if(!state.impacts.length)return;state.impacts.pop();comparing=false;marked=state.impacts.length>0;update();requestDraw(true);persist();message("Last impact lifted");});
 $("seedForm").addEventListener("submit",e=>{e.preventDefault();const seed=Number($("seed").value);if(!integer(seed,0,99999999))return;
   if(!window.confirm("Rebuild this edition from seed "+seed+"? This replaces its current impacts. Save the current plate first to keep a copy."))return;
   activate(T.makeComposition(state.edition,seed));message("Plate rebuilt from seed "+seed);});
-function download(blob,ext){
+function download(blob,ext,plate=state){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="crater-clock-"+(state.edition+1)+"-"+state.seed+"-"+ext;
+  a.href=url;a.download="crater-clock-"+(plate.edition+1)+"-"+plate.seed+"-"+ext;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
 }
 $("save").addEventListener("click",()=>{download(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"plate.json");message("Editable plate saved");});
@@ -159,10 +205,22 @@ $("file").addEventListener("change",async e=>{
   catch(err){message("Could not open plate · "+(err instanceof SyntaxError?"invalid JSON":err.message));}
   e.target.value="";
 });
+$("exportType").addEventListener("change",()=>{$("outputHint").hidden=$("exportType").value!=="master";});
 $("export").addEventListener("click",()=>{
-  if(pending){cancelAnimationFrame(pending);draw();}
-  const height=$("exportType").value==="height",image=height?rasterCanvas(field,state,true):print;
-  image.toBlob(blob=>{if(!blob){message("PNG export failed");return;}download(blob,height?"height.png":"print.png");message(height?"Height map exported · 680 × 680":"Relief print exported · 1200 × 750");},"image/png");
+  if(comparing){comparing=false;dirty=true;update();}
+  if(pending || dirty){cancelAnimationFrame(pending);draw();}
+  const type=$("exportType").value, plate={edition:state.edition,seed:state.seed};
+  if(type==="master"){
+    download(HeightPNG.encode(field,plate.seed),"terrain-16.png",plate);
+    message("Terrain master exported · 16-bit calibrated heights");
+    return;
+  }
+  const height=type==="height", image=height?rasterCanvas(field,state,true):print;
+  image.toBlob(blob=>{
+    if(!blob){message("PNG export failed");return;}
+    download(blob,height?"height.png":"print.png",plate);
+    message(height?"Height map exported · 680 × 680":"Relief print exported · 1200 × 750");
+  },"image/png");
 });
 editionButtons();
 let active=0;

@@ -1,0 +1,66 @@
+{
+  "format": "trace-breaks/1",
+  "source_sha256": "e401fa196925f51977d9e1ed5dbb6f5a2f24bf07778bb81fb8aae6736af1c3d0",
+  "policy": {
+    "seconds": 300.0,
+    "meters": 500.0,
+    "comparison": "strictly-greater",
+    "earth_radius_m": 6371008.8,
+    "match": "both"
+  },
+  "tracks": [
+    {
+      "name": null,
+      "segments": [
+        {
+          "points": 5,
+          "retain_segment": false
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "candidates": [
+    {
+      "id": "T1.S1.P3",
+      "before": {
+        "lat": ".0001",
+        "lon": "170",
+        "time": "2025-01-01T24:00:00Z"
+      },
+      "after": {
+        "lat": ".02",
+        "lon": "170",
+        "time": "2025-01-02T00:10:00Z"
+      },
+      "distance_m": 2212.782096647305,
+      "elapsed_s": "600",
+      "reasons": [
+        "time-gap",
+        "distance-gap"
+      ],
+      "retain_segment": false,
+      "decision": null
+    },
+    {
+      "id": "T1.S1.P5",
+      "before": {
+        "lat": "1",
+        "lon": "170",
+        "time": "2025-01-02T00:10:01Z"
+      },
+      "after": {
+        "lat": "1",
+        "lon": "170",
+        "time": "2025-01-02T00:09:59Z"
+      },
+      "distance_m": 0.0,
+      "elapsed_s": "-2",
+      "reasons": [
+        "clock-reversed"
+      ],
+      "retain_segment": false,
+      "decision": null
+    }
+  ]
+}

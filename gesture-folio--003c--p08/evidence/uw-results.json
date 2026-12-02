@@ -1,0 +1,153 @@
+{
+  "dataset_sha256": "c5d81282e46571d813fdcab06d67ef96c848c736922deaba5189a9658b1e43f6",
+  "model_sha256": "14398afe022d88e95c91395cbd1cd856ab59b0c3347b0cad32693b64d56544b9",
+  "training": 144,
+  "training_writers": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07"
+  ],
+  "testing": 1920,
+  "test_writers": [
+    "08",
+    "09",
+    "10",
+    "11"
+  ],
+  "known_labels": [
+    "arrow",
+    "caret",
+    "check",
+    "circle",
+    "rectangle",
+    "triangle",
+    "v",
+    "x"
+  ],
+  "methods": {
+    "first_template_forced": {
+      "known_correct": 794,
+      "known_wrong": 166,
+      "known_review": 0,
+      "unknown_accept": 960,
+      "unknown_review": 0
+    },
+    "same_templates_forced": {
+      "known_correct": 927,
+      "known_wrong": 33,
+      "known_review": 0,
+      "unknown_accept": 960,
+      "unknown_review": 0
+    },
+    "folio_with_review": {
+      "known_correct": 780,
+      "known_wrong": 19,
+      "known_review": 161,
+      "unknown_accept": 0,
+      "unknown_review": 960
+    }
+  },
+  "per_writer": {
+    "08": {
+      "known_correct": 196,
+      "known_wrong": 11,
+      "known_review": 33,
+      "unknown_accept": 0,
+      "unknown_review": 240
+    },
+    "09": {
+      "known_correct": 195,
+      "known_wrong": 5,
+      "known_review": 40,
+      "unknown_accept": 0,
+      "unknown_review": 240
+    },
+    "10": {
+      "known_correct": 196,
+      "known_wrong": 1,
+      "known_review": 43,
+      "unknown_accept": 0,
+      "unknown_review": 240
+    },
+    "11": {
+      "known_correct": 193,
+      "known_wrong": 2,
+      "known_review": 45,
+      "unknown_accept": 0,
+      "unknown_review": 240
+    }
+  },
+  "per_true_class": {
+    "arrow": {
+      "known_correct": 62,
+      "known_review": 58
+    },
+    "caret": {
+      "known_correct": 98,
+      "known_review": 22
+    },
+    "check": {
+      "known_correct": 106,
+      "known_review": 14
+    },
+    "circle": {
+      "known_correct": 111,
+      "known_review": 9
+    },
+    "delete_mark": {
+      "unknown_review": 120
+    },
+    "left_curly_brace": {
+      "unknown_review": 120
+    },
+    "left_sq_bracket": {
+      "unknown_review": 120
+    },
+    "pigtail": {
+      "unknown_review": 120
+    },
+    "question_mark": {
+      "unknown_review": 120
+    },
+    "rectangle": {
+      "known_correct": 106,
+      "known_review": 14
+    },
+    "right_curly_brace": {
+      "unknown_review": 120
+    },
+    "right_sq_bracket": {
+      "unknown_review": 120
+    },
+    "star": {
+      "unknown_review": 120
+    },
+    "triangle": {
+      "known_correct": 95,
+      "known_review": 25
+    },
+    "v": {
+      "known_correct": 88,
+      "known_review": 13,
+      "known_wrong": 19
+    },
+    "x": {
+      "known_correct": 114,
+      "known_review": 6
+    }
+  },
+  "unknown_false_accepts": {},
+  "class_limits": {
+    "arrow": 0.130779,
+    "caret": 0.092561,
+    "check": 0.109465,
+    "circle": 0.255225,
+    "rectangle": 0.119625,
+    "triangle": 0.110241,
+    "v": 0.108082,
+    "x": 0.127156
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "status": "unique",
+  "variables": [
+    "time",
+    "position",
+    "mass",
+    "acceleration",
+    "spring",
+    "drag",
+    "force",
+    "impulse"
+  ],
+  "rank": 8,
+  "constraints": [
+    {
+      "id": 1,
+      "line": 2,
+      "column": 5,
+      "reason": "declared dimension",
+      "source": "var time: s",
+      "lhs": {
+        "time": "1"
+      },
+      "rhs": {
+        "s": "1"
+      }
+    },
+    {
+      "id": 2,
+      "line": 3,
+      "column": 5,
+      "reason": "declared dimension",
+      "source": "var position: m",
+      "lhs": {
+        "position": "1"
+      },
+      "rhs": {
+        "m": "1"
+      }
+    },
+    {
+      "id": 3,
+      "line": 4,
+      "column": 5,
+      "reason": "declared dimension",
+      "source": "var mass: kg",
+      "lhs": {
+        "mass": "1"
+      },
+      "rhs": {
+        "kg": "1"
+      }
+    },
+    {
+      "id": 4,
+      "line": 8,
+      "column": 5,
+      "reason": "declared dimension",
+      "source": "var force: N",
+      "lhs": {
+        "force": "1"
+      },
+      "rhs": {
+        "kg": "1",
+        "m": "1",
+        "s": "-2"
+      }
+    },
+    {
+      "id": 5,
+      "line": 10,
+      "column": 14,
+      "reason": "equation",
+      "source": "acceleration = deriv(deriv(position, time), time)",
+      "lhs": {
+        "acceleration": "1",
+        "position": "-1",
+        "time": "2"
+      },
+      "rhs": {}
+    },
+    {
+      "id": 6,
+      "line": 11,
+      "column": 29,
+      "reason": "operands of +",
+      "source": "force = mass * acceleration + drag * deriv(position, time) + spring * position",
+      "lhs": {
+        "mass": "1",
+        "acceleration": "1",
+        "drag": "-1",
+        "position": "-1",
+        "time": "1"
+      },
+      "rhs": {}
+    },
+    {
+      "id": 7,
+      "line": 11,
+      "column": 60,
+      "reason": "operands of +",
+      "source": "force = mass * acceleration + drag * deriv(position, time) + spring * position",
+      "lhs": {
+        "mass": "1",
+        "acceleration": "1",
+        "spring": "-1",
+        "position": "-1"
+      },
+      "rhs": {}
+    },
+    {
+      "id": 8,
+      "line": 11,
+      "column": 7,
+      "reason": "equation",
+      "source": "force = mass * acceleration + drag * deriv(position, time) + spring * position",
+      "lhs": {
+        "force": "1",
+        "mass": "-1",
+        "acceleration": "-1"
+      },
+      "rhs": {}
+    },
+    {
+      "id": 9,
+      "line": 12,
+      "column": 9,
+      "reason": "equation",
+      "source": "impulse = integral(force, time)",
+      "lhs": {
+        "impulse": "1",
+        "force": "-1",
+        "time": "-1"
+      },
+      "rhs": {}
+    }
+  ],
+  "free_dimensions": [],
+  "solution": {
+    "time": {
+      "si": {
+        "s": "1"
+      },
+      "parameters": {},
+      "display": "s"
+    },
+    "position": {
+      "si": {
+        "m": "1"
+      },
+      "parameters": {},
+      "display": "m"
+    },
+    "mass": {
+      "si": {
+        "kg": "1"
+      },
+      "parameters": {},
+      "display": "kg"
+    },
+    "acceleration": {
+      "si": {
+        "s": "-2",
+        "m": "1"
+      },
+      "parameters": {},
+      "display": "m s^(-2)"
+    },
+    "spring": {
+      "si": {
+        "kg": "1",
+        "s": "-2"
+      },
+      "parameters": {},
+      "display": "kg s^(-2)"
+    },
+    "drag": {
+      "si": {
+        "s": "-1",
+        "kg": "1"
+      },
+      "parameters": {},
+      "display": "kg s^(-1)"
+    },
+    "force": {
+      "si": {
+        "kg": "1",
+        "m": "1",
+        "s": "-2"
+      },
+      "parameters": {},
+      "display": "kg m s^(-2)"
+    },
+    "impulse": {
+      "si": {
+        "s": "-1",
+        "kg": "1",
+        "m": "1"
+      },
+      "parameters": {},
+      "display": "kg m s^(-1)"
+    }
+  }
+}

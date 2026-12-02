@@ -1,0 +1,59 @@
+{
+  "id": "20261202-c7a91-P14",
+  "project_id": "20261202-c7a91-P14",
+  "slot": "P14",
+  "name": "同色异谱灯箱 · Metamer Lamp",
+  "category": "D",
+  "description": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+  "core_mechanism": "正交投影到参考光 XYZ 映射的零空间，构造物理有界的对称反射谱，并在第二光源下比较 CIE Lab 色差。",
+  "main_user_action": "在 D65 与 A 间切换同一组样片，测量色差、探查反射率并导出或恢复实验。",
+  "entrypoint": "index.html",
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "test": "node tests/v0.mjs && python tests/independent.py && python tests/browser.py",
+  "project_path": "metamer-lamp--c7a91--p14",
+  "owner": "/root/p14",
+  "version": "3.0.0",
+  "status": "已完成",
+  "type": "offline-browser-workbench",
+  "license": "MIT (source); CC BY-SA 4.0 (CIE data and exported spectral CSV)",
+  "evidence": [
+    "evidence/browser.json",
+    "evidence/default-experiment.json",
+    "evidence/demo-contributions.json",
+    "evidence/demo-reopen.json",
+    "evidence/demo-spectra.csv",
+    "evidence/design.md",
+    "evidence/desktop-contributions.png",
+    "evidence/desktop-match.png",
+    "evidence/desktop.png",
+    "evidence/independent.json",
+    "evidence/mobile-contributions.png",
+    "evidence/mobile-spectrum.png",
+    "evidence/mobile.png",
+    "evidence/tiny-difference.png",
+    "evidence/v0.json",
+    "evidence/v2-regression.json"
+  ],
+  "batch_id": "20261202-c7a91",
+  "stage": "V3",
+  "purpose": "为颜色科学课堂制作、解释并复算跨光源的同色异谱样片。",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-systems.md"
+  ],
+  "review_status": "V1 独立审查已完成，V2/V3 作者复验通过",
+  "demo": "evidence/desktop-contributions.png",
+  "keywords": [
+    "metamerism",
+    "CIE 1931",
+    "spectral reflectance",
+    "tristimulus contribution",
+    "offline light booth"
+  ],
+  "source_sha256": {
+    "index.html": "2382ea348e04ded9ea7203737ecf77511b51e6a6becfdcdb2c5b60e3b250d03b",
+    "style.css": "7425bed7cbc46fd920390f71352f34b282b7c551f30dfef59a2e4f4e220e4922",
+    "src/app.mjs": "f5f87376106e3b4253415913b830ea6c76bd57ce734244797c00bc2f4d47ef15",
+    "src/color.mjs": "4a68fe799893ab531d5fbf6123d41123f0f80f55558f3a5fd4f0bb945402857f"
+  }
+}

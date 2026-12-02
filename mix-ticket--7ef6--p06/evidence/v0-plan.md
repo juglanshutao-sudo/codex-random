@@ -1,0 +1,2 @@
+# V0 falsification contract
+Before the probe, check whether naively rounding each line conserves a five-gram target on a one-gram scale. Three equal lines should expose a mismatch. Floor then distribute the remaining units by descending remainder; ties follow ticket order. Independently check the 1,720 g golden formula with 20% prefermented flour. Stop if the preferment transfer has been counted twice. V0 excludes parsing, malformed inputs, coarse-scale ingredient loss, and nonrepresentable targets.

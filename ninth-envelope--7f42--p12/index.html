@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2d4035" />
+    <title>The Ninth Envelope — Bell House Correspondence</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="story.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#reading">Skip to the letter</a>
+    <div class="book">
+      <aside class="cover">
+        <div class="imprint">
+          <span class="posticon" aria-hidden="true"></span> BELL HOUSE ARCHIVE
+        </div>
+        <h1>The Ninth <br /><em>Envelope</em></h1>
+        <p class="sub">A story in four dispatches<br />and one final filing.</p>
+        <canvas
+          class="house"
+          id="house"
+          width="640"
+          height="328"
+          role="img"
+          aria-label="Ink drawing of Bell House, a narrow supper hall with a clock above its front door."
+        ></canvas>
+        <div class="spine">
+          <div class="shelf-label">CORRESPONDENCE FILE</div>
+          <p id="progress"></p>
+          <div id="marks" aria-hidden="true"></div>
+        </div>
+        <div class="cover-nav">
+          <button id="ledger" type="button">
+            Correspondence <span id="count">0</span></button
+          ><button id="shelf" type="button">
+            File cabinet <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </aside>
+      <main id="reading" class="page" tabindex="-1">
+        <div class="pagehead">
+          <span>Bell House <i>/</i> Returns desk</span><span id="date"></span>
+        </div>
+        <div id="leaf"></div>
+        <div class="folio">
+          <span>BELL HOUSE · MOSS STREET</span><span id="folio"></span>
+        </div>
+      </main>
+    </div>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+      <div class="drawerhead">
+        <h2 id="drawer-title"></h2>
+        <button
+          type="button"
+          id="close"
+          aria-label="Close cabinet or correspondence"
+        >
+          Close ×
+        </button>
+      </div>
+      <div id="drawer-body"></div>
+    </dialog>
+    <noscript
+      >This correspondence requires JavaScript to address a letter.</noscript
+    >
+  </body>
+</html>

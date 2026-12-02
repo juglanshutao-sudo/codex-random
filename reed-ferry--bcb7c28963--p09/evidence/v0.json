@@ -1,0 +1,135 @@
+[
+  {
+    "day": "晓渡",
+    "shortest": 3,
+    "withoutWaiting": 3,
+    "withoutEmptyCrossing": 3,
+    "path": [
+      {
+        "type": "cross",
+        "ids": [
+          0
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "day": "赶集",
+    "shortest": 5,
+    "withoutWaiting": 6,
+    "withoutEmptyCrossing": 5,
+    "path": [
+      {
+        "type": "cross",
+        "ids": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          2
+        ]
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "cross",
+        "ids": [
+          4
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "day": "晚汛",
+    "shortest": 12,
+    "withoutWaiting": null,
+    "withoutEmptyCrossing": null,
+    "path": [
+      {
+        "type": "cross",
+        "ids": [
+          1
+        ]
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "cross",
+        "ids": [
+          3
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          4
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          6
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          0
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": [
+          2
+        ]
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "wait"
+      },
+      {
+        "type": "cross",
+        "ids": [
+          5
+        ]
+      },
+      {
+        "type": "cross",
+        "ids": []
+      },
+      {
+        "type": "cross",
+        "ids": [
+          7
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+$ leafdelta scan intake sender/original.json
+0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+[exit 0]
+$ leafdelta verify received/snapshot.json --root 0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8 --tree intake
+Leaf Delta · verified
+expected_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+snapshot_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+tree_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+[exit 0]
+$ leafdelta verify received/snapshot.json --root 0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8 --tree catalogued
+Leaf Delta · tree_changed
+expected_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+snapshot_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+tree_root  1cf6257ca5f8478613230c1eeeb3205e8c444b2c317da83aba0aef646fdc3576
+added  "借展/授权副本.txt"
+expected  ∅
+observed  file  40 B  sha256=ea6c829d70127d2e3d0bfec5dfc42af2723e574c05c4cb50b178aab0d100dbbd
+[exit 1]
+$ leafdelta scan catalogued received/snapshot.json
+leafdelta: "output already exists: 'received/snapshot.json'; use --replace to update it"
+[exit 2]
+$ leafdelta scan catalogued received/snapshot.json --replace
+1cf6257ca5f8478613230c1eeeb3205e8c444b2c317da83aba0aef646fdc3576
+[exit 0]
+$ leafdelta verify received/snapshot.json --root 0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+Leaf Delta · root_mismatch
+expected_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+snapshot_root  1cf6257ca5f8478613230c1eeeb3205e8c444b2c317da83aba0aef646fdc3576
+[exit 3]
+$ leafdelta verify received/snapshot.json --root 0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+Leaf Delta · invalid_snapshot
+expected_root  0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+"object digest mismatch"
+[exit 4]

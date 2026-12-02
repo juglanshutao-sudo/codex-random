@@ -1,0 +1,14 @@
+test_invalid_mask (test_patchkiln.FilesTest.test_invalid_mask) ... ok
+test_model_schema_checked_before_replacing_output (test_patchkiln.FilesTest.test_model_schema_checked_before_replacing_output) ... ok
+test_restore_reopen_matches_distributed_demo (test_patchkiln.FilesTest.test_restore_reopen_matches_distributed_demo) ... ok
+test_small_training_roundtrip_and_constant_rejection (test_patchkiln.FilesTest.test_small_training_roundtrip_and_constant_rejection) ... ok
+test_affine_sparse_signal_survives_irregular_mask (test_patchkiln.MaskedFitTest.test_affine_sparse_signal_survives_irregular_mask) ... ok
+test_restricted_atom_scale_does_not_change_selection (test_patchkiln.MaskedFitTest.test_restricted_atom_scale_does_not_change_selection) ... ok
+test_empty_and_full_and_constant (test_patchkiln.RestorationTest.test_empty_and_full_and_constant) ... ok
+test_mismatched_mask_and_invalid_dictionary (test_patchkiln.RestorationTest.test_mismatched_mask_and_invalid_dictionary) ... ok
+test_no_target_leakage_and_known_identical (test_patchkiln.RestorationTest.test_no_target_leakage_and_known_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.062s
+
+OK

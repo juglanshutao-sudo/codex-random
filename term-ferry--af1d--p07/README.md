@@ -41,7 +41,7 @@ python3 -B -m unittest discover -s tests -v
 | traces.jsonl | 每个不同输入 ID 一条图证据，含名称、状态、证据边、OBO 行号、有效终点、建议和检测到的回路 |
 | manifest.json | OBO 快照标识、输入文件名与 SHA-256、格式、列名和各类计数。对于 .gz 文件计算压缩文件的哈希 |
 
-一般混合批次成功退出码为 0。加 `--fail-on-review` 后，有待审记录时仍发布完整报告并返回 3。输入或输出错误返回 2。输入应为本地固定快照。输出以独立目录发布。需要再次运行时使用新目录。
+一般混合批次成功退出码为 0。加 `--fail-on-review` 后，有待审记录时仍发布完整报告并返回 3。输入或输出错误返回 2。哈希在读取时计算，绑定实际解析的字节。输出以独立目录发布。需要再次运行时使用新目录。
 
 ## 真实工作流与设计依据
 
@@ -52,4 +52,14 @@ python3 -B -m unittest discover -s tests -v
 
 ## 边界与复现
 
-本工具处理单份本地 OBO 的 Term 迁移标签。导入关系、OWL、同义词推断和完整 GAF 语义验证超出支持范围。跨文件的悬空引用会进入复核。TSV 输出统一为 LF 并根据需要对单元格加引号。GAF 字段和行结束符保留，文件开头的 UTF-8 BOM 会被解码。示例的历史边、观察和实验引用均为教学构造，不能用于真实 GO 注释；nucleus 和 cytosol 名称及编号用于说明。项目源码及教学样例使用 [MIT 许可证](LICENSE)。[冻结的验收约定](ACCEPTANCE.md)记录了 V0 的关键假设和 V1 的工作流。
+本工具处理单份本地 OBO 的 Term 迁移标签。导入关系、OWL、同义词推断和完整 GAF 语义验证超出支持范围。跨文件的悬空引用会进入复核。TSV 输出统一为 LF 并根据需要对单元格加引号。GAF 字段和行结束符保留，文件开头的 UTF-8 BOM 会被解码。示例的历史边、观察和实验引用均为教学构造，不能用于真实 GO 注释；nucleus 和 cytosol 名称及编号用于说明。项目源码及自制教学样例使用 [MIT 许可证](LICENSE)。[冻结的验收约定](ACCEPTANCE.md)记录了 V0 的关键假设和 V1 的工作流。
+
+## 历史发布版复验与工具对照
+
+离线运行 `python3 -B examples/archive/replay.py`，会用 GO 的真实数据核对八个案例。也可传入原版 31 MB OBO 进行同样验证。两个在犬 isoform 发布报告中出现过的对象均保留了来源，四个真实废弃词条保留待审。对于含三个 consider 的 GO:0000067，可直接从复核表的 candidate_details_json 阅读 DNA replication、chromosome segregation、chromosome organization、主号及状态。详情见[来源、许可与完整命令](examples/archive/PROVENANCE.md)。
+
+- GO 的 GORULE:0000020 会修复或过滤含旧号的注释，并覆盖 with/from 与 extension 字段。这里保留待审行供回溯，GAF 的迁移范围限于主术语字段。[GO annotation repair rule](https://github.com/geneontology/go-site/blob/master/metadata/rules/gorule-0000020.md)
+- ROBOT 能更新引用废弃类的本体公理，并将结果写到新文件。这里同样使用单独的输出，但交付物是注释、逐行映射和复核队列。[ROBOT repair](https://robot.obolibrary.org/repair)
+- OAK 的 obsoletes 命令可以展示 replaced_by 和 consider。这里将两种关系、当前候选名称及原始出处带到具体注释行，供策展人直接判断。[OAK obsoletes](https://incatools.github.io/ontology-access-kit/cli.html#obsoletes)
+
+[独立复验](../_lab/batches/20261201-af1d1e5384/reviews/P07-workflow.md) · [本批运行验证](../_lab/batches/20261201-af1d1e5384/verification.md) · [批次交付报告](../_lab/batches/20261201-af1d1e5384/report.md)

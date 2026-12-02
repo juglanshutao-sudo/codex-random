@@ -38,7 +38,8 @@ def synthesize(tokens, seed, *, cents=25, noise=.045):
 
 
 def write_wave(path, signal):
-    with wave.open(str(path), "wb") as out:
+    target = path if hasattr(path, "write") else str(path)
+    with wave.open(target, "wb") as out:
         out.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         out.writeframes(np.rint(np.clip(signal, -1, 1) * 32767).astype("<i2").tobytes())
 

@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/porcelain-hours--b50fa832--p10",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": false,
   "review": "reviews/",
   "version": "V3",
@@ -59,5 +59,12 @@
       "url": "https://docs.generative.fm/docs/introduction",
       "observed": "已有平台区分播放和录制生成乐曲。本案以一首四分钟作品、自己的终止式和同种子复演来建立作品身份。"
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  },
+  "audience_validation": "盲听收到 0/5 份真人答卷，终段主题识别率仍未知。"
 }

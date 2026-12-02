@@ -7,11 +7,12 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import sys
+import tempfile
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "evidence/v1"
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="crater-clock-"))
 out.mkdir(parents=True, exist_ok=True)
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -100,6 +101,7 @@ with sync_playwright() as pw:
       "exportedPrintSHA256":digest(art),"reopenedPrintPixelFileIdentical":True,"heightSHA256":digest(height),"pageErrors":errors}
     (out/"flow.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report))
+    print("Evidence",out)
     browser.close()
 
 server.shutdown()

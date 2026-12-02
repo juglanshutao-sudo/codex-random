@@ -32,6 +32,16 @@ def observation(**changes):
 
 
 class CommandTests(unittest.TestCase):
+    def test_optional_overlap_and_other_filter_warning(self):
+        body = HEADER + "\n" + "\n".join([observation(), observation(), observation(mag="12.0"),
+                                         observation(band="O", notes="custom filter")])
+        status, report = check(body, "--check-overlap", "--warnings-as-errors")
+        self.assertEqual(status, 1)
+        self.assertEqual(report['counts']['accepted'], 4)
+        self.assertEqual([d['code'] for d in report['diagnostics']],
+                         ['repeated-observation', 'overlapping-observation', 'webobs-other-filter'])
+        self.assertIn('-:7', report['diagnostics'][0]['message'])
+
     def test_reference_files(self):
         p = run("--json", EXAMPLES / "night.txt", EXAMPLES / "issues.csv")
         self.assertEqual(p.returncode, 1, p.stderr)

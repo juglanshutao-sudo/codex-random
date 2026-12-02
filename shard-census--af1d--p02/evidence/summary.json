@@ -1,4 +1,31 @@
 {
+  "primary_request_cost_sensitivity": [
+    {
+      "bytes_per_request": 0,
+      "median_saved": 0.8442307692307692,
+      "losing_conditions": 0
+    },
+    {
+      "bytes_per_request": 100,
+      "median_saved": 0.6652217741935484,
+      "losing_conditions": 0
+    },
+    {
+      "bytes_per_request": 512,
+      "median_saved": 0.2936046511627907,
+      "losing_conditions": 8
+    },
+    {
+      "bytes_per_request": 1024,
+      "median_saved": 0.10816062176165803,
+      "losing_conditions": 13
+    },
+    {
+      "bytes_per_request": 2048,
+      "median_saved": -0.04088785046728971,
+      "losing_conditions": 16
+    }
+  ],
   "trials": 288,
   "matches": 288,
   "primary_trials": 32,

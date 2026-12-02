@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5efdf"><title>北岸双驿 · Rival Posthouses</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="headinner"><b class="brand"><span aria-hidden="true" class="envelope">✉</span> 北岸双驿 <small>RIVAL POSTHOUSES</small></b><nav aria-label="工具"><button id="rules">玩法</button><button id="setup">换局 / 读档</button></nav></div></header>
+<main><section class="mast"><div><div class="eyebrow"><span class="stripe"></span> NORTH COAST POSTAL DISTRICT</div><h1>北岸投递赛<span>。</span></h1><p>两家邮局，三条邮路。秘密派出脚力，赢下最多信件。</p></div>
+<div class="score" aria-label="累计送达件数"><div class="house"><span>青燕 <small>你</small></span><strong id="you">00</strong></div><div class="against">送达件数<br><i>vs</i></div><div class="house rival"><span>朱鹭 <small>对手</small></span><strong id="them">00</strong></div></div></section>
+<div class="boardhead"><div><span class="shift" id="round-text"></span><h2 id="stage-title"></h2></div><div id="progress" aria-label="班次进度"></div></div>
+<section id="board" aria-label="三条邮路"></section>
+<section class="dispatch"><div><span class="eyebrow dark" id="meter-title"></span><div id="meter"></div><p id="load-note"></p></div><div class="action"><button class="primary" id="advance"></button><p id="commit-note"></p></div></section>
+<div class="bottomline"><span id="identity"></span><button id="ledger">投递战报 <span aria-hidden="true">↗</span></button></div>
+<p role="status" id="status"></p></main>
+<dialog id="dialog"><div class="modalhead"><h2 id="dlg-title"></h2><button id="close" aria-label="关闭窗口">×</button></div><div id="dlg-body"></div></dialog>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

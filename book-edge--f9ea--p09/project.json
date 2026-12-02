@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-f9ea0616-P09",
+  "batch_id": "20261201-f9ea0616",
+  "slot": "P09",
+  "title": "书口阶梯画 · The Reveal Proof",
+  "category": "D",
+  "directory": "book-edge--f9ea--p09",
+  "owner": "/root/p09",
+  "purpose": "为手工装帧者制备闭合和扇开两态的逐叶书口颜料样条",
+  "main_user_action": "输入两幅图稿、纸厚、叶数和夹具角度，打印色带，再以已测书芯尺寸核查揭示图",
+  "core_mechanism": "将切面与正面分开采色，对导出颜料按实际视角和遮蔽程度进行区段积分",
+  "keywords": [
+    "fore-edge painting",
+    "bookbinding",
+    "separation",
+    "print",
+    "orthographic projection"
+  ],
+  "artifact": "edge.py",
+  "run": "python3 edge.py make samples/gilt.ppm samples/beacon.ppm my-book",
+  "verify": "python3 verify.py",
+  "demo": "demo/workshop.pdf",
+  "evidence": "STAGES.md",
+  "review": "REVIEW.md",
+  "version": "V3",
+  "research": false,
+  "demand": true,
+  "status": "已通过独立复验"
+}

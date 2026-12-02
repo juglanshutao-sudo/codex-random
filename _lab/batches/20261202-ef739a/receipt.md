@@ -1,0 +1,33 @@
+# 批次 20261202-ef739a · GitHub 交付回执
+
+从远端重新获取批次分支和 main，核验了以下版本之间的 Git 祖先关系。
+
+| 节点 | 提交 |
+|---|---|
+| 全批测试所用源码 | [b3cb114f7ca03eb239513ba5947b939d964193ef](https://github.com/juglanshutao-sudo/codex-random/commit/b3cb114f7ca03eb239513ba5947b939d964193ef) |
+| 含验证、独立评审和 16 份发布元数据的批次分支版本 | [2bd6f74e5b3463b3c0fce9cf17cf2413eb27ab8e](https://github.com/juglanshutao-sudo/codex-random/commit/2bd6f74e5b3463b3c0fce9cf17cf2413eb27ab8e) |
+| 首次合入 main | [f6c9ca211660f83cf8214cadb84bf179109fbbf6](https://github.com/juglanshutao-sudo/codex-random/commit/f6c9ca211660f83cf8214cadb84bf179109fbbf6) |
+| 核对时读取到的 main | [138ded06a8b6c9577f0c516fa4e35ae7f86ae3e9](https://github.com/juglanshutao-sudo/codex-random/commit/138ded06a8b6c9577f0c516fa4e35ae7f86ae3e9) |
+
+每一行的项目目录在批次发布版本、首次合入提交、核对时的远端 main 上均有相同的 Git 树对象。另从获取的远端对象逐项读取 README、元数据、程序入口、示例与证据，按字节与本地发布件比较。总目录包含当时的 996 项，其中本批 16 项，索引保存的每条元数据 SHA-256 也与实物一致。main 上的[验证记录](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/_lab/batches/20261202-ef739a/verification.txt)有 16 条 PASS。项目版本、个人评审所测提交及输入输出见[批次汇总](report.md)。
+
+| 槽位 | 作品 | 已保存项目树 | 读取过的程序入口 |
+|---|---|---|---|
+| P01 | [最长公共子序列的性能交叉点](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/scar-front--ef739a--p01) | `d5f4452d7cb3a52824aaa6aafd7cc4b2d20746f6` | [scar.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/scar-front--ef739a--p01/scar.py) |
+| P02 | [反转排列能省下多少投票权样本？](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/pivotal-deal--ef739a--p02) | `5c225414c8f9f9071e2b6f0061474727d7f76c93` | [pivotal.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/pivotal-deal--ef739a--p02/pivotal.py) |
+| P03 | [根的敏感边界](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/root-bracket--ef739a--p03) | `4e965457ad1670426837fd4fab79c61eaa568da8` | [rootlab.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/root-bracket--ef739a--p03/rootlab.py) |
+| P04 | [货架余量](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/shelf-pressure--ef739a--p04) | `a70a97675c71ad3f0e0c542e51de0c1d8e72c5da` | [shelf.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/shelf-pressure--ef739a--p04/shelf.py) |
+| P05 | [回行](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/caption-clock--ef739a--p05) | `3cbb3704fd1f2249531c0da31c77156d208ea0e5` | [rollup.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/caption-clock--ef739a--p05/rollup.py) |
+| P06 | [启动包硬链接清单](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/tar-members--ef739a--p06) | `418b5f9da2a836ab3ddc91e394cbabd07ae8b646` | [inode_ledger.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/tar-members--ef739a--p06/inode_ledger.py) |
+| P07 | [触点制版](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/braille-cells--ef739a--p07) | `90a3d81f6655c274f1e19660c850b92f68fca3eb` | [plot.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/braille-cells--ef739a--p07/plot.py) |
+| P08 | [印页边界](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/folio-dsc--ef739a--p08) | `7f7cacfa3cc76836e5e290dad3203a1b3b120196` | [folio_dsc.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/folio-dsc--ef739a--p08/folio_dsc.py) |
+| P09 | [联系人属性溯源](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/contact-lineage--ef739a--p09) | `d0a2a5c3d0d4c88cea8ffdb460d46a7f3667b45d` | [lineage.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/contact-lineage--ef739a--p09/lineage.py) |
+| P10 | [山坡围虎](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/terrace-herd--ef739a--p10) | `b4508681f2b4de04c2c32831bba8fa4b445ed79b` | [index.html](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/terrace-herd--ef739a--p10/index.html) |
+| P11 | [摩尔纹对版](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/moire-folio--ef739a--p11) | `2c65b3686e0ba6cd2415638bd314be80dc7f2b03` | [index.html](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/moire-folio--ef739a--p11/index.html) |
+| P12 | [距离还原簿](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/turnpike-proof--ef739a--p12) | `9ea3ad37348c61c10819dee0c2f5d6b7db82e175` | [turnpike.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/turnpike-proof--ef739a--p12/turnpike.py) |
+| P13 | [最短缺串](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/missing-ribbon--ef739a--p13) | `758a540909b29c64fd03b7d2288c490cd4f9634d` | [catalog.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/missing-ribbon--ef739a--p13/catalog.py) |
+| P14 | [弦图见证](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/chordless-atlas--ef739a--p14) | `9a054ba07222d5a3382d4bf46ded17c02ef3a792` | [atlas.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/chordless-atlas--ef739a--p14/atlas.py) |
+| P15 | [朗诵拍谱](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/lantern-meter--ef739a--p15) | `2563396f14a10a3f8927c3cc1ebc70092e836d24` | [lantern_meter.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/lantern-meter--ef739a--p15/lantern_meter.py) |
+| P16 | [岩相判读树](https://github.com/juglanshutao-sudo/codex-random/tree/f6c9ca211660f83cf8214cadb84bf179109fbbf6/ice-core-log--ef739a--p16) | `99504e473122e6d8ada4d9743dca5f65e5fe38db` | [facies.py](https://github.com/juglanshutao-sudo/codex-random/blob/f6c9ca211660f83cf8214cadb84bf179109fbbf6/ice-core-log--ef739a--p16/facies.py) |
+
+共享登记保存在 [lab/coordination 的本批记录](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-ef739a)。回执通过后续批次提交归档，不改变表内项目树。

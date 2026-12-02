@@ -1,0 +1,42 @@
+{
+  "tables": {
+    "boardings": {
+      "schema": [["stop", "text"], ["service", "text"], ["paid", "bool"]],
+      "rows": [["Oak", "A1", true], ["Oak", "A1", true], ["Oak", "B7", true], ["Oak", "A1", false], ["Mill", "C2", true], ["Yard", "D4", true]]
+    },
+    "service_tags": {
+      "schema": [["stop", "text"], ["zone", "text"]],
+      "groups": [
+        {"row": ["Oak", "North"], "count": 3},
+        {"row": ["Mill", "East"], "count": 1},
+        {"row": ["Yard", "East"], "count": 2},
+        {"row": ["Depot", "West"], "count": 2}
+      ]
+    },
+    "gate_a": {
+      "schema": [["stop", "text"], ["hour", "int"]],
+      "rows": [["Oak", 8], ["Oak", 8], ["Oak", 8], ["Oak", 9], ["Mill", 8]]
+    },
+    "gate_b": {
+      "schema": [["stop", "text"], ["hour", "int"]],
+      "rows": [["Oak", 8], ["Oak", 8], ["Mill", 8], ["Mill", 8], ["Yard", 9]]
+    }
+  },
+  "queries": {
+    "zone_load": {
+      "op": "project", "columns": [["t.zone", "zone"]],
+      "input": {
+        "op": "join", "on": [["b.stop", "t.stop"]],
+        "left": {
+          "op": "filter", "where": {"left": {"col": "b.paid"}, "cmp": "=", "right": {"lit": true}},
+          "input": {"op": "scan", "table": "boardings", "as": "b"}
+        },
+        "right": {"op": "scan", "table": "service_tags", "as": "t"}
+      }
+    },
+    "unpaired_a": {"op": "except_all", "left": {"op": "scan", "table": "gate_a"}, "right": {"op": "scan", "table": "gate_b"}},
+    "shared": {"op": "intersect_all", "left": {"op": "scan", "table": "gate_a"}, "right": {"op": "scan", "table": "gate_b"}},
+    "combined": {"op": "union_all", "left": {"op": "scan", "table": "gate_a"}, "right": {"op": "scan", "table": "gate_b"}},
+    "count_stations": {"op": "distinct", "input": {"op": "project", "columns": ["stop"], "input": {"op": "union_all", "left": {"op": "scan", "table": "gate_a"}, "right": {"op": "scan", "table": "gate_b"}}}}
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "trace-spectrum-crossover",
+  "title": "When is low-rank deflation worth the matrix-vector budget?",
+  "field": "Randomized numerical linear algebra",
+  "status": "prospective",
+  "question": "At a fixed number of matrix-vector queries, does adaptive low-rank deflation help only above a measurable spike-to-background ratio?",
+  "why": "The trace of an implicit covariance or smoothing operator can be costly to obtain. Knowing the spectra for which deflation spends queries unproductively informs estimator selection.",
+  "hypothesis": "For A=I+s UUᵀ, standard Hutch++ has at least 25% smaller relative RMSE than a Rademacher Hutchinson baseline at s=256 and at least 25% larger relative RMSE at s=0.25, for d=256, rank(U)=4 and 48 vector queries.",
+  "baseline": "Hutchinson uses 48 independent Rademacher probes. Hutch++ uses three 16-column batches for the range sketch, projected trace, and residual trace, with independent Rademacher sketch and residual probes. Count columns as queries for both methods.",
+  "design": "Use 512 independent replicate seeds, splitting each into independent streams for the Gaussian skinny QR basis U and the probes. Reuse matrices and seed blocks across methods. Compute products as X+s U(UᵀX) and truth as d+4s. Evaluate s in {0.25,1,4,16,64,256}; label the intermediates descriptive. Freeze QR convention, NumPy version, BLAS thread count and seeds before running.",
+  "primary_metric": "For each prespecified endpoint compute R=√(mean squared relative error of Hutch++ / mean squared relative error of Hutchinson).",
+  "uncertainty": "Resample complete replicate rows for 5,000 paired bootstrap draws. Use a 97.5% percentile interval at each of the two prespecified endpoints to give at least approximate 95% joint coverage.",
+  "decision": "Support the conjunction if the upper limit at s=256 is below 0.75 and the lower limit at s=0.25 exceeds 1.25. An interval entirely on the other side of either boundary rules out the corresponding quantitative claim. Overlap is inconclusive.",
+  "challenges": "The choice of probe distribution matters. Rademacher probes recover a diagonal matrix's trace exactly. A purely diagonal spike, the identity and a separately coded small dense multiplication serve as three numerical controls. Exclude s=0 from interval ratios because the denominator vanishes. Report absolute errors, runtime and QR overhead separately.",
+  "references": [
+    {
+      "title": "Hutch++: Optimal Stochastic Trace Estimation",
+      "authors": "Meyer, Musco, Musco and Woodruff",
+      "url": "https://arxiv.org/pdf/2010.09649",
+      "review": "Algorithm 1 splits a fixed query budget into a range sketch, projected trace and stochastic residual trace. The positive-semidefinite worst-case bounds motivate a separate finite-budget spectrum comparison."
+    },
+    {
+      "title": "Improved bounds on sample size for implicit matrix trace estimators",
+      "authors": "Roosta-Khorasani and Ascher",
+      "url": "https://arxiv.org/abs/1308.2475",
+      "review": "The authors compare quadratic-form probe distributions and develop matrix-dependent sufficient sample bounds. This supports controlling the probe law and testing diagonal structure."
+    },
+    {
+      "title": "A Modern Analysis of Hutchinson's Trace Estimator",
+      "authors": "Skorski",
+      "url": "https://arxiv.org/abs/2012.12895",
+      "review": "The paper uses concentration tools to derive finite-sample accuracy bounds. Our relative RMSE measures typical performance and is distinct from a high-probability worst-case bound."
+    }
+  ],
+  "implementation_freeze": {
+    "dimension": 256,
+    "rank": 4,
+    "budget": 48,
+    "spikes": [
+      0.25,
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "trials": 512,
+    "bootstrap_draws": 5000,
+    "seed": 20261202,
+    "rng": "NumPy PCG64, SeedSequence([seed, trial, stream]), streams 0=Gaussian basis, 1=sketch S, 2=residual G, 3=extra E. Baseline concatenates S,G,E; spike values reuse them. Bootstrap uses SeedSequence([seed,0xB007]) and resamples the same indices across methods and spike values.",
+    "numerics": "float64, NumPy 2.3.5, single-thread BLAS, reduced QR with nonnegative diagonal. Separate pilot seed 7101."
+  }
+}

@@ -20,3 +20,17 @@
 | P14 | Vintage Ledger | [`ccdc06c520`](https://github.com/juglanshutao-sudo/codex-random/tree/ccdc06c52006641f615717e6a0bdf3ae56200b94/projects/vintage-ledger--b50fa832--p14) | [报告](../../../projects/vintage-ledger--b50fa832--p14/reviews/final.md) |
 | P15 | SeamSheet | [`22c1f5187d`](https://github.com/juglanshutao-sudo/codex-random/tree/22c1f5187d78aaad1bfcbd0a8f42163ca08a1ff6/projects/seam-sheet--b50fa832--p15) | [报告](../../../projects/seam-sheet--b50fa832--p15/reviews/final.md) |
 | P16 | OCR Jury | [`ae4e06cddb`](https://github.com/juglanshutao-sudo/codex-random/tree/ae4e06cddb776710924cc88531f8f09b9e7ee8da/projects/ocr-jury--b50fa832--p16) | [报告](../../../projects/ocr-jury--b50fa832--p16/reviews/final.md) |
+
+## 默认分支及共同登记
+
+工作分支 `lab/20261201-b50fa832` 以 `d75e391d554e2bcea60a782a96f122473d10b320` 保存 16 个定版和独立报告。普通快进推送将整批合入 `main`。随后再次 fetch，确认默认分支提交 `82a19a1860573beff0f834a396bacd0829ef4429` 含有所有被测源码，每个项目完整 Git 目录树及批次报告目录与工作分支逐一相同。公共目录保留合入前的 764 条记录，加入本批 16 项后为 780 条。其他批次会继续更新目录。
+
+[已核验的源码与评审归档](https://github.com/juglanshutao-sudo/codex-random/tree/d75e391d554e2bcea60a782a96f122473d10b320/_lab/batches/20261201-b50fa832) · [首次默认分支回读记录](https://github.com/juglanshutao-sudo/codex-random/commit/82a19a1860573beff0f834a396bacd0829ef4429) · [共同登记的最终保存回执](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-b50fa832)
+
+每个槽位登记保留原事务、递增序号和负责人，并记录最后的合入提交；`project.json` 的 `source_commit` 固定到对应评审所测版本。用完整 Git 检出并 fetch 后，从仓库根目录运行以下命令，可核对 16 个目录树、24 份初审、16 份定版复验、配额及公共索引。
+
+```sh
+git fetch origin main lab/coordination
+python3 _lab/batches/20261201-b50fa832/verify_batch.py --complete --remote-ref origin/main
+python3 _lab/catalog/build.py --check
+```

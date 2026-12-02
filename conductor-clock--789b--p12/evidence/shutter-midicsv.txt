@@ -1,0 +1,16 @@
+0, 0, Header, 1, 3, 480
+1, 0, Marker_t, "Picture in"
+1, 960, Tempo, 750000
+1, 960, Tempo, 625000
+1, 2880, Tempo, 400000
+1, 2880, Marker_t, "Hand off"
+1, 3840, End_track
+2, 0, Cue_point_t, "Gate closes"
+2, 960, Cue_point_t, "Boots, close"
+2, 1268, Cue_point_t, "Key turns"
+2, 1269, Cue_point_t, "Latch opens"
+2, 2880, Cue_point_t, "Breath"
+2, 7680, Cue_point_t, "Door shuts"
+2, 8640, End_track
+3, 2880, Marker_t, "Tail starts"
+3, 8640, End_track

@@ -1,0 +1,15 @@
+{
+  "project_id": "20261201-8c7d55fa-P11",
+  "batch_id": "20261201-8c7d55fa",
+  "title": "转盘密窗",
+  "owner": "/root/p11",
+  "category": "D",
+  "purpose": "纸艺作者把键值对排成可转动查询的纸制轮盘",
+  "core_mechanism": "按角度布置读数扇区、设计遮罩窗口与定位孔，编译成可剪装印件",
+  "path": "projects/volvelle-desk--8c7d55fa--p11",
+  "status": "已通过独立验收",
+  "run": "python volvelle.py build examples/cabinet.json -o my-edition",
+  "demo": "sample/print.pdf",
+  "review": "reviews/README.md",
+  "version": "1.0.0-rc1"
+}

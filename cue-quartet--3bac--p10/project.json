@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P10",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "title": "Cue Quartet · 四人先后",
+  "name": "Cue Quartet",
+  "category": "D",
+  "core_mechanism": "排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。",
+  "purpose": "Dance makers compose a quartet in which movements start from another dancer's cue.",
+  "main_user_action": "Edit performer movement phrases and cue dependencies, replay a spatial score and export it.",
+  "inputs_outputs": "Authored phrases, positions and dependencies to saved choreography, notation and staged playback.",
+  "path": "cue-quartet--3bac--p10",
+  "status": "研发与独立评审通过",
+  "version": "ad6656c66df4ebc5f80b3c5b4a63acfad3428786",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P10/README.md",
+  "reviewers": [
+    "/root/visual"
+  ],
+  "evidence": "实际浏览器完成编排、保存重开、打印表和动画导出；500 组舞谱与独立调度模型对照。",
+  "reference_comparison": "docs/design.md",
+  "exploratory": false,
+  "demand_evidence": "docs/design.md",
+  "verification_commands": [
+    [
+      "node",
+      "tests/score.cjs"
+    ],
+    [
+      "{python}",
+      "-B",
+      "tests/probe.py"
+    ]
+  ]
+}

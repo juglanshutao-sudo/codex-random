@@ -1,0 +1,42 @@
+{
+  "scope": "finite-opaque-srgb",
+  "full_graph_nodes": 8,
+  "assignments_in_domain": 36,
+  "status": "optimal",
+  "cost": 12675,
+  "colors": {
+    "rule": "#949494",
+    "serial": "#ffffff",
+    "stamp": "#767676",
+    "ticket": "#ffffff"
+  },
+  "edges": [
+    {
+      "id": "stamp-on-ticket",
+      "a": "stamp",
+      "b": "ticket",
+      "required": "4.5",
+      "before": "2.32312305350459985991206911040615024970458385",
+      "after": "4.54222495960525412402841323165076591449974683",
+      "pass": true
+    },
+    {
+      "id": "serial-on-stamp",
+      "a": "serial",
+      "b": "stamp",
+      "required": "4.5",
+      "before": "2.32312305350459985991206911040615024970458385",
+      "after": "4.54222495960525412402841323165076591449974683",
+      "pass": true
+    },
+    {
+      "id": "ticket-rule",
+      "a": "rule",
+      "b": "ticket",
+      "required": "3",
+      "before": "1.91979640921671086700164655080024933447176532",
+      "after": "3.03346982573847599382493090297946198971062873",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "title": "Iowa State 2025\u201326 meteorology catalog slice / part-time projection",
+  "completed": [
+    "MATH 1660",
+    "PHYS 2320",
+    "MATH 2660"
+  ],
+  "calendar": [
+    {
+      "name": "Fall even",
+      "credits": 7,
+      "max_courses": 2
+    },
+    {
+      "name": "Spring odd",
+      "credits": 7,
+      "max_courses": 2
+    },
+    {
+      "name": "Fall odd",
+      "credits": 7,
+      "max_courses": 2
+    },
+    {
+      "name": "Spring even",
+      "credits": 7,
+      "max_courses": 2
+    }
+  ],
+  "courses": [
+    {
+      "id": "MTEOR 2060",
+      "credits": 3,
+      "offered": [
+        "Fall even",
+        "Spring odd",
+        "Fall odd",
+        "Spring even"
+      ],
+      "requires": []
+    },
+    {
+      "id": "MTEOR 3010",
+      "credits": 4,
+      "offered": [
+        "Spring odd",
+        "Spring even"
+      ],
+      "requires": [
+        "MATH 1660",
+        "PHYS 2320"
+      ]
+    },
+    {
+      "id": "MTEOR 3110",
+      "credits": 2,
+      "offered": [
+        "Fall even",
+        "Fall odd"
+      ],
+      "requires": [
+        "MTEOR 3010"
+      ]
+    },
+    {
+      "id": "MTEOR 3410",
+      "credits": 3,
+      "offered": [
+        "Fall even",
+        "Fall odd"
+      ],
+      "requires": [
+        "MTEOR 3010",
+        "PHYS 2320",
+        "MATH 2660"
+      ]
+    },
+    {
+      "id": "MTEOR 3420",
+      "credits": 3,
+      "offered": [
+        "Spring odd",
+        "Spring even"
+      ],
+      "requires": [
+        "MTEOR 3410"
+      ]
+    },
+    {
+      "id": "MTEOR 3600",
+      "credits": 3,
+      "offered": [
+        "Spring odd"
+      ],
+      "requires": [
+        "MTEOR 2060"
+      ]
+    },
+    {
+      "id": "MTEOR 4110",
+      "credits": 3,
+      "offered": [
+        "Fall even",
+        "Fall odd"
+      ],
+      "requires": [
+        "MTEOR 3110"
+      ]
+    },
+    {
+      "id": "MTEOR 4430",
+      "credits": 3,
+      "offered": [
+        "Fall even",
+        "Fall odd"
+      ],
+      "requires": [
+        "MTEOR 3410"
+      ]
+    },
+    {
+      "id": "MTEOR 4540",
+      "credits": 3,
+      "offered": [
+        "Spring odd",
+        "Spring even"
+      ],
+      "requires": [
+        "MTEOR 4430"
+      ]
+    },
+    {
+      "id": "MTEOR 4070",
+      "credits": 3,
+      "offered": [
+        "Spring even"
+      ],
+      "requires": [
+        "MTEOR 4430",
+        "MATH 1660"
+      ]
+    },
+    {
+      "id": "MTEOR 4020",
+      "credits": 3,
+      "offered": [
+        "Fall even",
+        "Fall odd"
+      ],
+      "requires": []
+    },
+    {
+      "id": "MTEOR 4320",
+      "credits": 3,
+      "offered": [
+        "Spring odd",
+        "Spring even"
+      ],
+      "requires": []
+    }
+  ]
+}

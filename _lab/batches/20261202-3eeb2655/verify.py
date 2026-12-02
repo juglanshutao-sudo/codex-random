@@ -17,7 +17,7 @@ CHECKS = {
     3: [UNIT, "python -B reviews/replication/check_clock.py . verify-run", "python -B reviews/review_p03.py ."],
     4: [UNIT, "python -B reviews/review_p04.py", "python -B shelf.py fit examples/week.csv --demand-ceiling 12"],
     5: [UNIT, "python -B evidence/check_layout.py", "python -B scene_eighths.py examples/tide.fountain --out verify-work-order"],
-    6: [UNIT, "python -B evidence/check_c.py"],
+    6: [UNIT, "python -B evidence/check_c.py", "python -B plural_witness.py examples/django-pl.po --at 22 --at 111"],
     7: [UNIT], 8: [UNIT, "python -B evidence/readback.py"],
     9: ["node tests/engine.test.js"],
     10: ["python -B -m unittest discover -s tests -q"],
@@ -25,7 +25,10 @@ CHECKS = {
     12: [UNIT, "python -B verify_graph.py", "python -B verify_dst.py"],
     13: [UNIT, "python -B choir.py replay examples/festival.jsonl --base examples/festival.csv --verify"],
     14: ["node tests/graph.js", "node tests/atlas.js"],
-    15: [UNIT], 16: [UNIT, "python -B braid.py verify examples/pure-commutator.json"],
+    15: [UNIT, "python -B ledger.py decode examples/frame-model.json examples/repeat.wav", "python -B evaluate.py",
+         "python -B reviews/independent_audit.py", "python -B probe_scores.py"],
+    16: [UNIT, "python -B braid.py verify examples/pure-commutator.json", "python -B braid.py verify examples/compact.json",
+         "python -B reviews/independent_audit.py ."],
 }
 BROWSER = {9: "python tests/browser.py --stage audit", 10: "python tests/browser.py --stage audit",
            12: "python evidence/browser_check.py audit", 14: "python tests/browser.py"}
@@ -65,6 +68,19 @@ def run(slot, ref, temp, browser):
         if proc.returncode:
             raise RuntimeError(f"{path}: {command}\n{proc.stderr}\n{proc.stdout}")
         lines = (proc.stderr + proc.stdout).strip().splitlines()
+        if slot == 15 and command.endswith(" evaluate.py"):
+            observed = json.loads(proc.stdout)
+            reference = json.loads((directory / "evidence/held-out.json").read_text())
+            if observed != reference:
+                raise ValueError("Frozen CTC evaluation differs from tracked evidence")
+            lines = [f"{label}: {group['exact']}/{group['phrases']} exact"
+                     for label, group in observed['groups'].items()]
+        if slot == 15 and command in {"python -B reviews/independent_audit.py", "python -B probe_scores.py"}:
+            filename = ("reviews/independent_results.json" if "reviews/" in command
+                        else "evidence/v3-scores.json")
+            if json.loads(proc.stdout) != json.loads((directory / filename).read_text()):
+                raise ValueError(f"Reproduced scores differ from {filename}")
+            lines = [f"Reproduced {filename}"]
         results.append(dict(command=command, exit_code=proc.returncode, output_tail=lines[-5:]))
     return dict(slot=meta["slot"], directory=path, tree=git("rev-parse", ref + ":" + path), checks=results)
 

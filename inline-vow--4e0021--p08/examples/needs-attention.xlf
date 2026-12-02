@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="fr">
+  <file id="console">
+    <unit id="missing"><segment id="alarm"><source>Alarm <ph id="n" canDelete="no"/>.</source><target>Alarme.</target></segment></unit>
+    <unit id="copied"><segment id="slot"><source>Slot <ph id="n" canCopy="no"/>.</source><target>Emplacement <ph id="n" canCopy="no"/> ou <ph id="m" copyOf="n"/>.</target></segment></unit>
+    <unit id="sequence"><segment id="reading">
+      <source><ph id="lo" canCopy="no" canDelete="no" canReorder="firstNo"/> to <ph id="hi" canCopy="no" canDelete="no" canReorder="no"/></source>
+      <target><ph id="hi" canCopy="no" canDelete="no" canReorder="no"/> à <ph id="lo" canCopy="no" canDelete="no" canReorder="firstNo"/></target>
+    </segment></unit>
+    <unit id="broken">
+      <segment id="left"><source><sc id="b"/>Do</source><target><sc id="b"/>Veuillez</target></segment>
+      <segment id="right"><source>wait<ec startRef="b"/>.</source><target>patienter<ec startRef="missing"/>.</target></segment>
+    </unit>
+    <unit id="pending"><segment id="not-yet"><source>Return</source></segment></unit>
+  </file>
+</xliff>

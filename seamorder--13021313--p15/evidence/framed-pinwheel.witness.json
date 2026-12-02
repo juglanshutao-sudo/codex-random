@@ -1,0 +1,78 @@
+{
+  "format": "seamorder-1",
+  "block": "0b3b644fa7d5a7c457ad2b857ed59a28bc2b010e4d1e1a8ce94fd991bbeffb86",
+  "kind": "blocked",
+  "region": [
+    "Heart",
+    "Lake",
+    "Moss",
+    "Reed",
+    "Sand"
+  ],
+  "barriers": [
+    {
+      "line": [
+        0,
+        1,
+        -6
+      ],
+      "outside": true
+    },
+    {
+      "line": [
+        0,
+        1,
+        -4
+      ],
+      "crosses": "Moss"
+    },
+    {
+      "line": [
+        0,
+        1,
+        -2
+      ],
+      "crosses": "Reed"
+    },
+    {
+      "line": [
+        0,
+        1,
+        0
+      ],
+      "outside": true
+    },
+    {
+      "line": [
+        1,
+        0,
+        -6
+      ],
+      "outside": true
+    },
+    {
+      "line": [
+        1,
+        0,
+        -4
+      ],
+      "crosses": "Lake"
+    },
+    {
+      "line": [
+        1,
+        0,
+        -2
+      ],
+      "crosses": "Sand"
+    },
+    {
+      "line": [
+        1,
+        0,
+        0
+      ],
+      "outside": true
+    }
+  ]
+}

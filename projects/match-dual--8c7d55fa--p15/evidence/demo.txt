@@ -1,0 +1,25 @@
+$ python3 -B solve.py examples/lab-shift.json | python3 -B verify.py --explain examples/lab-shift.json -
+最优指派已复核。原目标 -10，对偶下界 -10。
+校验浊度仪 → 工位乙  成本 -4  （行势 0，列势 -4）
+校验酸度计 → 工位甲  成本 -5  （行势 2，列势 -7）
+复测电导率 → 工位丙  成本 1  （行势 1，列势 0）
+光度计比色 → 工位丁  成本 -2  （行势 -2，列势 0）
+温度计比对 → 工位戊  成本 0  （行势 0，列势 0）
+闲置资源：备用台
+$ python3 -B solve.py examples/outage.json | python3 -B verify.py --explain examples/outage.json -
+无法覆盖全部任务。2 项任务共用 1 个相容资源，缺额 1。
+受限任务：校验浊度仪、校验酸度计
+全部相容资源：工位甲
+$ python3 -B solve.py examples/ortools-reference.json | python3 -B verify.py --explain examples/ortools-reference.json -
+最优指派已复核。原目标 265，对偶下界 265。
+worker 0 → task 3  成本 70  （行势 70，列势 0）
+worker 1 → task 2  成本 55  （行势 60，列势 -5）
+worker 2 → task 1  成本 95  （行势 95，列势 0）
+worker 3 → task 0  成本 45  （行势 70，列势 -25）
+闲置资源：无
+$ python3 -B solve.py examples/invalid-ragged.json
+求解失败：成本矩阵第 1 行宽度错误
+exit=2
+$ python3 -B verify.py examples/lab-shift.json examples/tampered.proof.json
+复核失败：匹配成本与声明不符
+exit=2

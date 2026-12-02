@@ -1,0 +1,72 @@
+$ python -B hemisphere.py szilassi.obj --require closed-orientable
+7 faces | 14 vertices | 1 components
+All face and vertex IDs below are zero-based.
+OBJ vertex numbers = IDs + 1. OBJ line numbers below are one-based.
+
+Component 0  V=14 E=21 F=7 chi=0
+  faces [0, 1, 2, 3, 4, 5, 6]
+  manifold | orientable | genus 1
+  boundary loops 0
+  reverse face windings []
+exit 0
+[edit copy] remove OBJ face at line 18 from open.obj
+$ python -B hemisphere.py open.obj --require closed-orientable
+6 faces | 14 vertices | 1 components
+All face and vertex IDs below are zero-based.
+OBJ vertex numbers = IDs + 1. OBJ line numbers below are one-based.
+
+Component 0  V=14 E=21 F=6 chi=-1
+  faces [0, 1, 2, 3, 4, 5]
+  manifold | orientable | genus 1
+  boundary loops 1
+    [0, 5, 9, 3, 12, 13, 0]
+  reverse face windings []
+exit 1
+[edit copy] reverse the same face in rewound.obj
+$ python -B hemisphere.py rewound.obj
+7 faces | 14 vertices | 1 components
+All face and vertex IDs below are zero-based.
+OBJ vertex numbers = IDs + 1. OBJ line numbers below are one-based.
+
+Component 0  V=14 E=21 F=7 chi=0
+  faces [0, 1, 2, 3, 4, 5, 6]
+  manifold | orientable | genus 1
+  boundary loops 0
+  reverse face windings [0]
+  (face ID, OBJ line) [(0, 18)]
+exit 0
+$ python -B hemisphere.py mobius.json --require orientable
+5 faces | 10 vertices | 1 components
+All face and vertex IDs below are zero-based.
+
+Component 0  V=10 E=15 F=5 chi=0
+  faces [0, 1, 2, 3, 4]
+  manifold | non-orientable | genus undefined
+  boundary loops 1
+    [0, 2, 4, 6, 8, 1, 3, 5, 7, 9, 0]
+  orientation conflict (required flip XOR around circuit = 1)
+    face 3 -> 4 across [8, 9] xor=0
+    face 4 -> 0 across [0, 1] xor=1
+    face 0 -> 1 across [2, 3] xor=0
+    face 1 -> 2 across [4, 5] xor=0
+    face 2 -> 3 across [6, 7] xor=0
+exit 1
+$ python -B hemisphere.py pinched.obj --require manifold
+2 faces | 7 vertices | 1 components
+All face and vertex IDs below are zero-based.
+OBJ vertex numbers = IDs + 1. OBJ line numbers below are one-based.
+
+Component 0  V=7 E=8 F=2 chi=1
+  faces [0, 1]
+  invalid surface | 2 edge-connected sheets | 8 one-face edges
+  bad vertex 0 | face fans [[0], [1]] | branching (neighbor, degree) []
+  (face ID, OBJ line) [(0, 9), (1, 10)]
+exit 1
+$ python -B hemisphere.py pinched.obj --json -o inspection.json
+
+exit 0
+[reopen JSON] pinched fan face IDs and OBJ lines [[(0, 9)], [(1, 10)]]
+$ python -B hemisphere.py szilassi.obj -o szilassi.obj
+hemisphere: output exists: szilassi.obj (choose a new path)
+exit 2
+[input hash before/after] be9e58781f2fd3f69b7e20b348de0d0bd7c16905726a217a5c38412fc70856c9

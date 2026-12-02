@@ -56,20 +56,40 @@ def prefix_beam(matrix, width=24):
     return sorted(((k, logsum(*v)) for k,v in beams.items()), key=lambda kv: (-kv[1], kv[0]))
 
 
-def forced_path(probabilities, prefix):
-    """Maximum-likelihood frame path constrained to collapse to this prefix."""
-    frame_count = len(probabilities)
+def _lattice(probabilities, prefix):
+    """Blank-interleaved state labels, legal two-state skips and frame log likelihoods."""
     if any(c < 1 or c >= probabilities.shape[1] for c in prefix):
         raise ValueError("invalid forced label")
-    minimum = len(prefix) + sum(a == b for a, b in zip(prefix, prefix[1:]))
-    if minimum > frame_count:
-        raise ValueError("too few frames for the requested sequence")
     labels = np.zeros(2 * len(prefix) + 1, dtype=int)
     labels[1::2] = prefix
     allow_skip = np.zeros(len(labels), dtype=bool)
     allow_skip[2:] = (labels[2:] != 0) & (labels[2:] != labels[:-2])
     with np.errstate(divide="ignore"):
         emission = np.log(probabilities)
+    return labels, allow_skip, emission
+
+
+def sequence_log_mass(probabilities, prefix):
+    """Exact log marginal of one transcript under the frame model, before beam pruning."""
+    if len(prefix) + sum(a == b for a, b in zip(prefix, prefix[1:])) > len(probabilities):
+        return -math.inf
+    labels, allow_skip, emission = _lattice(probabilities, prefix)
+    mass = np.full(len(labels), -np.inf)
+    mass[0] = 0.
+    for row in emission:
+        new = mass.copy()
+        new[1:] = np.logaddexp(new[1:], mass[:-1])
+        new[2:] = np.logaddexp(new[2:], np.where(allow_skip[2:], mass[:-2], -np.inf))
+        mass = new + row[labels]
+    return float(np.logaddexp(mass[-1],mass[-2])) if prefix else float(mass[0])
+
+
+def forced_path(probabilities, prefix):
+    """Maximum-likelihood frame path constrained to collapse to this prefix."""
+    frame_count = len(probabilities)
+    if len(prefix) + sum(a == b for a, b in zip(prefix, prefix[1:])) > frame_count:
+        raise ValueError("too few frames for the requested sequence")
+    labels, allow_skip, emission = _lattice(probabilities, prefix)
     previous = np.full(len(labels), -np.inf)
     previous[0] = 0.
     back = np.empty((frame_count, len(labels)), dtype=np.uint8)

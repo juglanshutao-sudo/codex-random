@@ -1,0 +1,47 @@
+{
+  "frames": 1127850,
+  "seconds": 46.99375,
+  "peak": 0.839996337890625,
+  "channel_dc": [
+    1.8863183321003457e-05,
+    2.1048456756771734e-05
+  ],
+  "side_difference_rms": 0.0347093920668167,
+  "sections": 3,
+  "master_cues": 18,
+  "solo_cues": 9,
+  "solo_checks": [
+    {
+      "section": "The lift motor",
+      "envelope_correlation": 0.9809189088057735,
+      "dry_wet_waveform_correlation": 0.030593841524992248
+    },
+    {
+      "section": "The rain gutter",
+      "envelope_correlation": 0.9602260510388109,
+      "dry_wet_waveform_correlation": 0.014333899636620578
+    },
+    {
+      "section": "The ventilation duct",
+      "envelope_correlation": 0.9637346977397857,
+      "dry_wet_waveform_correlation": 0.03666943362157862
+    }
+  ],
+  "files_sha256": {
+    "captioned.mp4": "9de5d5fa44f6f7da57b53ab15867aa0acd0dc5c081b1b110222b9f7a7aacb819",
+    "captions.vtt": "8c06d3b127786c7dac1c90a3c2cd7a91c161156155ea0bfefca6bf96e4e9c5e3",
+    "comparison.flac": "9d47912d5cb1614d8c2ad9657fd2ff659ef109f04c8c3ce51a7f8c0b5e81c4a4",
+    "comparison.vtt": "f2691f01b92f42bcf6b00900a8315f5139415a86e47d6bfd0776e0e0ffc13e77",
+    "master.flac": "0089515360e36d90a131bbeb811a0f071ca5f9a74863b09a99f5835fe196e3d0",
+    "timing.json": "33165f00ac502a440d1d1c1e173ac7fb7ce55e41f1417f7196a2f017976632ba"
+  },
+  "playback": {
+    "player": "ffplay + SDL disk audio device",
+    "stdout_exit": 0,
+    "driver_message": "CRITICAL: You are using the SDL disk i/o audio driver!",
+    "matched_pcm_bytes": 4511400,
+    "captured_pcm_bytes": 4608000,
+    "leading_device_frames": 1024,
+    "pcm_sha256": "ce3a1f3207f4a27a006384724fe8370e3eb6556ef9fd02b1f2ff25cd2ce9c60d"
+  }
+}

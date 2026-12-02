@@ -1,0 +1,42 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P08",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P08",
+  "title": "Inline Vow",
+  "category": "C",
+  "owner": "/root/playlist",
+  "purpose": "For localization engineers checking translated XLIFF 2 segments before reintegration.",
+  "main_user_action": "Audit inline code identity, pairing, copy/delete/reorder restrictions and translated spanning pairs with per-segment evidence.",
+  "core_mechanism": "Interpret XLIFF inline code constraints within a unit, relate paired and isolated source/target code occurrences, classify permitted edits and produce location-specific diagnostics.",
+  "inputs_outputs": "XLIFF 2 source/target bilingual documents → auditable reintegration-readiness report and edge-case examples.",
+  "project_path": "inline-vow--4e0021--p08",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "XLIFF 2.0",
+    "localization QA",
+    "inline codes",
+    "code lineage"
+  ],
+  "run": "python inline_vow.py examples/handoff.xlf --json",
+  "demo": "evidence/handoff.json",
+  "evidence": [
+    "evidence/v0_probe.py",
+    "evidence/v0.txt",
+    "evidence/handoff.json",
+    "evidence/attention.txt",
+    "evidence/tests.txt",
+    "evidence/v2-replay.json",
+    "evidence/v2-tests.txt",
+    "examples/data-lineage.xlf",
+    "evidence/data-lineage.json",
+    "evidence/v3-tests.txt"
+  ],
+  "review": "reviews/final.md",
+  "name": "Inline Vow",
+  "validated_revision": "e8641826b87883f37a79730f2670745971db40b9",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md"
+  ]
+}

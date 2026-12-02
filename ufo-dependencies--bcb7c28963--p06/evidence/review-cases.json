@@ -1,0 +1,45 @@
+{
+  "valid_handoff": {
+    "verified": {
+      "reopened_glyphs": 5,
+      "reopened_images": 1,
+      "default_layer": "public.default",
+      "point_pen_operations": 28,
+      "images": {
+        "registration.png": {
+          "width": 18,
+          "height": 18,
+          "frames": 1
+        }
+      }
+    },
+    "independent_operation_counts": {
+      "A": 15,
+      "Aacute": 2,
+      "Agrave": 2,
+      "badge": 3,
+      "tick": 6
+    },
+    "pixel_samples": [
+      0,
+      255
+    ]
+  },
+  "bad_idat_with_valid_crc": {
+    "exit": 1,
+    "closed": false,
+    "issues": [
+      {
+        "kind": "image",
+        "path": [
+          "badge",
+          "Aacute",
+          "tick"
+        ],
+        "file": "registration.png",
+        "detail": "cannot decode PNG pixels: broken data stream when reading image file"
+      }
+    ],
+    "destination_created": false
+  }
+}

@@ -1,0 +1,7 @@
+reordered inputs [('control_conflict', 'confirmed'), ('edition_hint', 'dismissed')] retired 0
+  control_conflict 392455c4db3717b521f14415d89ff4982d448efb9900e00d82cb5360fb8e73dd {"status": "confirmed", "note": "Contact vendor about A-104."}
+  edition_hint 6402292195cd158fe952f7fff34e92405bb19d6bd699b19db059d974cd78c8dd {"status": "dismissed", "note": "Training example: keep both source records."}
+edited second vendor title [('control_conflict', 'changed'), ('edition_hint', 'dismissed')] retired 0
+  control_conflict 41e7d17e7cbcba2ff3b77a508822317fe11d0ea091562fdde4259b55f35922b4 {"status": "changed", "note": "", "prior_decision": "confirmed", "prior_note": "Contact vendor about A-104.", "prior_fingerprint": "392455c4db3717b521f14415d89ff4982d448efb9900e00d82cb5360fb8e73dd"}
+  edition_hint 6402292195cd158fe952f7fff34e92405bb19d6bd699b19db059d974cd78c8dd {"status": "dismissed", "note": "Training example: keep both source records."}
+withdrawn vendor batch [] retired 2

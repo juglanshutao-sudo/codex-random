@@ -1,0 +1,74 @@
+{
+  "schema": "inode-ledger/v1",
+  "segments": [
+    {
+      "id": 1,
+      "trailer": true,
+      "members": [
+        {
+          "index": 1,
+          "offset": 0,
+          "name": "bin/rescue-shell",
+          "kind": "file",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "mtime": 0,
+          "inode": 53,
+          "device": [
+            0,
+            0
+          ],
+          "nlink": 2,
+          "stored_size": 0,
+          "logical_size": 16,
+          "source": 2,
+          "sha256": "15b4558cb2eed44ae3d5619fce5c6dc597a7155410d453b843934490520f6515",
+          "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "index": 2,
+          "offset": 128,
+          "name": "bin/sh",
+          "kind": "file",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0,
+          "mtime": 0,
+          "inode": 53,
+          "device": [
+            0,
+            0
+          ],
+          "nlink": 2,
+          "stored_size": 16,
+          "logical_size": 16,
+          "source": 2,
+          "sha256": "15b4558cb2eed44ae3d5619fce5c6dc597a7155410d453b843934490520f6515",
+          "stored_sha256": "15b4558cb2eed44ae3d5619fce5c6dc597a7155410d453b843934490520f6515"
+        }
+      ],
+      "groups": [
+        {
+          "device": [
+            0,
+            0
+          ],
+          "inode": 53,
+          "kind": "file",
+          "declared": [
+            2
+          ],
+          "members": [
+            1,
+            2
+          ],
+          "carriers": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,32 @@
+{
+  "append": 4,
+  "cut": 20,
+  "operation": "publish",
+  "address": 144,
+  "prefix_bytes": 4,
+  "call_bytes": 4,
+  "acknowledged": 3,
+  "before": [
+    [
+      2,
+      "preheat 80C"
+    ],
+    [
+      3,
+      "sample A in"
+    ]
+  ],
+  "after": [
+    [
+      3,
+      "sample A in"
+    ],
+    [
+      4,
+      "hold 12m"
+    ]
+  ],
+  "observed": [],
+  "ok": false,
+  "sha256": "89c8a1858f13e9edf80cecf9b9f4cc379450ab79fdfe9060e01ce4f946d7628b"
+}

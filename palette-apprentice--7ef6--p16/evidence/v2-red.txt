@@ -1,0 +1,66 @@
+test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) ... 
+  test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='nonminimum winner') ... FAIL
+  test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='wrong tied winner') ... FAIL
+  test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='missing restarts') ... FAIL
+  test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='early nonconvergence') ... FAIL
+  test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='locks after free entries') ... FAIL
+
+======================================================================
+FAIL: test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='nonminimum winner')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 170, in test_rejects_false_winner_and_impossible_fit_provenance
+    error = self.run_cli("inspect", path, ok=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 92, in run_cli
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='wrong tied winner')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 170, in test_rejects_false_winner_and_impossible_fit_provenance
+    error = self.run_cli("inspect", path, ok=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 92, in run_cli
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='missing restarts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 170, in test_rejects_false_winner_and_impossible_fit_provenance
+    error = self.run_cli("inspect", path, ok=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 92, in run_cli
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='early nonconvergence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 170, in test_rejects_false_winner_and_impossible_fit_provenance
+    error = self.run_cli("inspect", path, ok=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 92, in run_cli
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_rejects_false_winner_and_impossible_fit_provenance (test_palette.CliTests.test_rejects_false_winner_and_impossible_fit_provenance) (name='locks after free entries')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 170, in test_rejects_false_winner_and_impossible_fit_provenance
+    error = self.run_cli("inspect", path, ok=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-atlas/palette-apprentice--7ef6--p16/test_palette.py", line 92, in run_cli
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.765s
+
+FAILED (failures=5)

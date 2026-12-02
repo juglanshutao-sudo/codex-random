@@ -1,0 +1,6 @@
+48 seeded graphs via solve/verify; independent induced-subset oracle {True: 19, False: 29}
+23-rim wheel with a diamond and an isolate: reverse cycle accepted; chorded forged cycle rejected
+verify: cycle neighbors of '点 1': expected ['点 0', '点 2'], got ['点 0', '点 2', '点 23']
+K128: proof 2460 bytes; explain 87788 bytes; verify CLI 0.052s
+K256: proof 4892 bytes; explain 359779 bytes; verify CLI 0.193s
+K512: proof 9756 bytes; explain 1438558 bytes; verify CLI 2.580s

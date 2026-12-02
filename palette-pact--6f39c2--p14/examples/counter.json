@@ -1,0 +1,13 @@
+{
+  "tokens": {
+    "ticket": {"original": "#ffffff", "locked": true},
+    "stamp": {"original": "#aaaaaa", "candidates": ["#777777", "#767676", "#484848"]},
+    "serial": {"original": "#ffffff", "candidates": ["#161616", "#000000"]},
+    "rule": {"original": "#bbbbbb", "candidates": ["#949494", "#888888"]}
+  },
+  "edges": [
+    {"id": "stamp-on-ticket", "a": "stamp", "b": "ticket", "min": 4.5},
+    {"id": "serial-on-stamp", "a": "serial", "b": "stamp", "min": 4.5},
+    {"id": "ticket-rule", "a": "rule", "b": "ticket", "min": 3}
+  ]
+}

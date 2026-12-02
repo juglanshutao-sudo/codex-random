@@ -1,0 +1,20 @@
+{
+  "error": "unknown-corner",
+  "message": "URF has an impossible color triple UBD.",
+  "witness": {
+    "slot": "URF",
+    "stickers": {
+      "U4": "U",
+      "R1": "B",
+      "F2": "D"
+    }
+  },
+  "reachable": false,
+  "scan_candidates": [
+    {
+      "face": "U",
+      "clockwise_degrees": 270,
+      "facelets": "BUDRBLDRFDLFBLUBLRFUFDUR"
+    }
+  ]
+}

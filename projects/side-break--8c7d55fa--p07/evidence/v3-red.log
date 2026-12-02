@@ -1,0 +1,8 @@
+test_audio_transfer_exact_and_sub_ms (test_handoff.HandoffTests.test_audio_transfer_exact_and_sub_ms) ... FAIL
+test_label_positions_match_sheet_and_utf8 (test_handoff.HandoffTests.test_label_positions_match_sheet_and_utf8) ... ok
+test_structure_status_and_duplicate_keys (test_handoff.HandoffTests.test_structure_status_and_duplicate_keys) ... ok
+FAIL: test_audio_transfer_exact_and_sub_ms (test_handoff.HandoffTests.test_audio_transfer_exact_and_sub_ms)
+    self.assertEqual(check().returncode, 0)
+AssertionError: 2 != 0
+Ran 3 tests in 0.272s
+FAILED (failures=1)

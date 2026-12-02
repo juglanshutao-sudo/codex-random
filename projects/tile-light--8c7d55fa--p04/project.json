@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P04",
+  "title": "一格光量",
+  "category": "F",
+  "core_mechanism": "固定网格和色卡，交叉取平均和匹配所用颜色空间，用逐像素枚举验证线性误差下界，再改变空间滤波尺度观察色差反转。",
+  "path": "projects/tile-light--8c7d55fa--p04",
+  "purpose": "量化缩成固定色格时光量、逐像素色差和边界定位之间的取舍。",
+  "owner": "/root/p04",
+  "status": "已通过独立验收",
+  "version": "0.3.0",
+  "run": "python -B run_study.py --out reproduced",
+  "demo": "evidence/tile-light.png",
+  "review": "reviews/README.md"
+}

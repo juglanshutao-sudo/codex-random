@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const e = require('../engine.js');
+assert.equal(e.expected(0), 0);
+assert.equal(e.expected(1), 5/6);
+assert.equal(e.expected(1 << 8), 8);
+assert.deepEqual(e.choices[511][8].map(n => e.tiles(n).join('+')).sort(), ['1+2+5','1+3+4','1+7','2+6','3+5','8']);
+const initial = e.start('HARBOR-09');
+const s = e.replay(initial);
+assert.equal(s.phase,'choose');
+initial.actions.push(e.choices[s.mask][s.target][0]);
+assert.notEqual(e.replay(initial).mask,e.FULL);
+console.log('Opening expected leftover:', e.expected(511).toFixed(9));
+console.log('Seed HARBOR-09:',s.dice,'target',s.target,'best move', e.tiles(initial.actions[1]));
+console.log('Small-board checks and first seeded closure passed.');

@@ -1,0 +1,7 @@
+f3 b1 rack 2: aligned=True
+f1 b3 rack -2: aligned=True
+f3 b1 rack -2: aligned=False
+f-1 b-2 rack 1: aligned=True
+f0 b0 rack 0.25: aligned=False
+transfer onto held loop then knit: parents=[3,1,2]; held=4
+single-occupancy alternative retains only one parent; expected 3

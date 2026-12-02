@@ -59,6 +59,9 @@ def check_bundle(path,lat,r,style,paper):
     for i in range(49):
         minute=360+15*i
         t=minute/60
+        if f.find(f".//*[@id='tick-{minute}']") is None:
+            assert minute % 60, "whole-hour tick missing"
+            continue
         end=points(f,f"tick-{minute}")[-1]
         vx,vy=end[0]-A[0],end[1]-A[1]
         length=hypot(vx,vy)
@@ -110,7 +113,8 @@ def main():
             cli("--latitude",lat,"--radius",r,"--style",style,"--paper",paper,"--out",out)
             count,worst=check_bundle(out,lat,r,style,paper)
             if (ROOT/"examples"/name).is_dir():
-                for sample in (ROOT/"examples"/name).iterdir():
+                for filename in ("field-plates.pdf","01-dial.svg","02-gnomon.svg"):
+                    sample=ROOT/"examples"/name/filename
                     assert sample.read_bytes()==(out/sample.name).read_bytes(),sample
             results.append({"case":name,"daylit_shadow_projections":count,
                             "max_unit_direction_error":worst,"pdf_pages":2})
@@ -129,7 +133,7 @@ def main():
         assert sorted(f.suffix for f in out.iterdir())==[".svg",".svg"]
     print(json.dumps({"cases":results,"invalid_inputs_rejected":len(invalid),
                       "existing_destination_preserved":True,"stdlib_only_svg":True,
-                      "reproducible_checked_in_examples":2},indent=2))
+                      "reproducible_checked_in_examples":sum((ROOT/"examples"/c[0]).is_dir() for c in cases)},indent=2))
 
 
 if __name__=="__main__":

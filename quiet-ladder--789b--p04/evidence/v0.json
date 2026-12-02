@@ -1,0 +1,45 @@
+{
+  "spike_source_sha256": "eed9e3517ff05df33261f7b1877728d46e4aa15883931cf1e19924bb67e9ef70",
+  "results": {
+    "0": {
+      "code_centre_roundtrips": 256,
+      "zero_reconstruction": 0.00392156862745098,
+      "largest_step": 0.007843137254902044,
+      "smallest_step": 0.007843137254901933,
+      "trials": [
+        {
+          "peak_dbfs": -60,
+          "sqnr_db": -13.378825759029665
+        },
+        {
+          "peak_dbfs": 0,
+          "sqnr_db": 49.98568458063431
+        },
+        {
+          "peak_dbfs": 3,
+          "sqnr_db": 13.492125446199896
+        }
+      ]
+    },
+    "255": {
+      "code_centre_roundtrips": 256,
+      "zero_reconstruction": 8.621159565072103e-05,
+      "largest_step": 0.042726291336404376,
+      "smallest_step": 0.00017242319130144205,
+      "trials": [
+        {
+          "peak_dbfs": -60,
+          "sqnr_db": 21.22096221676889
+        },
+        {
+          "peak_dbfs": 0,
+          "sqnr_db": 38.43341183993989
+        },
+        {
+          "peak_dbfs": 3,
+          "sqnr_db": 13.489554943666782
+        }
+      ]
+    }
+  }
+}

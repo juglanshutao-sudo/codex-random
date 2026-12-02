@@ -13,7 +13,7 @@
   ],
   "project_path": "projects/last-seat--b50fa832--p08",
   "schema_version": "1.0",
-  "status": "verified",
+  "status": "delivered",
   "exploratory": true,
   "review": "reviews/",
   "version": "V3",
@@ -69,5 +69,11 @@
       "observed": "The published order lists Minnesota at priority position 435, New York at 436 and Ohio at 437.",
       "gap": "A ranked table alone does not establish how many transferable whole people are needed or whether the adjacent pair is globally minimal."
     }
-  ]
+  ],
+  "delivery": {
+    "branch": "lab/20261201-b50fa832",
+    "default_branch": "main",
+    "first_verified_main_commit": "82a19a1860573beff0f834a396bacd0829ef4429",
+    "verified_work_branch_commit": "d75e391d554e2bcea60a782a96f122473d10b320"
+  }
 }

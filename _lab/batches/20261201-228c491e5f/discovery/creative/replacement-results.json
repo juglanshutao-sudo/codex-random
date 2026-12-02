@@ -1,0 +1,58 @@
+{
+  "P10": {
+    "simultaneous_crossing": [
+      0.5,
+      0.0
+    ],
+    "same_path_fixed_spacing": [
+      0,
+      1.0
+    ],
+    "one_stationary": [
+      0.5,
+      2.0
+    ]
+  },
+  "P11": {
+    "positions_120Hz": {
+      "-1": [
+        -1.48488,
+        9.83239
+      ],
+      "0": [
+        0.0,
+        10.0
+      ],
+      "1": [
+        1.48488,
+        9.83239
+      ]
+    },
+    "60Hz_right": [
+      1.48487,
+      9.83239
+    ],
+    "1d_collision_cases": 12
+  },
+  "ALT": {
+    "legal_orders": [
+      [
+        "start",
+        "cup",
+        "paper",
+        "chair",
+        "fold",
+        "end"
+      ],
+      [
+        "start",
+        "paper",
+        "cup",
+        "chair",
+        "fold",
+        "end"
+      ]
+    ],
+    "all_end_same": true
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P12",
+  "slot": "P12",
+  "project_path": "board-traveller--bcb7c28963--p12",
+  "category": "C",
+  "core_mechanism": "定约、局况、加倍及墩数推导原始分后逐牌计算含同分的比赛分",
+  "inputs_outputs": "牌桌成绩→双方得分、逐牌旅行表与排名",
+  "owner": "/root/p12",
+  "main_user_action": "在同牌多桌比较中核算合约得分与整场名次并追溯并列得分",
+  "claim_event_id": "86e94839b9ba491ba90c2bbc4bfefe88",
+  "title": "Board Traveller · 复式桥牌成绩旅行表",
+  "run": "python3 -B traveller.py compare examples/movement.csv examples/results.csv examples/corrected.csv",
+  "demo": "evidence/v3-correction.txt",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "ea7956f06c697e5b98751fcfd9c37d0c068eb353",
+  "exploratory": false,
+  "demand_evidence": "https://web2.acbl.org/documentlibrary/marketing/atoz.pdf#page=43",
+  "reviewers": [
+    {
+      "agent": "/root/other_review",
+      "role": "独立命令行验收",
+      "report": "docs/reviews/other.md",
+      "version": "ea7956f06c697e5b98751fcfd9c37d0c068eb353"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "b62207f9a2e39ee1b69ce32023fed889d8d58e86",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/v3-correction.txt",
+      "sha256": "299c0c2fbd2b818b52a0d0e1da4e994672d091675c203123ffec7aa9d196667f"
+    },
+    {
+      "path": "evidence/v3-correction.json",
+      "sha256": "e79ca704a4acd8ffdeac276b1e22ca1eef6e29bfbe90fdb0732303e56b2d8e4c"
+    },
+    {
+      "path": "evidence/v2.txt",
+      "sha256": "f28c21e29ff0d6926e53c2d1eacf8016bd79f715453dfcc4ffd5e44b48038ee6"
+    },
+    {
+      "path": "evidence/v3-tests.txt",
+      "sha256": "70ca800ee7a97c8f349d7a43693d29c0be727284737a3203bb74c7c473eeed2e"
+    },
+    {
+      "path": "docs/reviews/other.md",
+      "sha256": "95a442922b4f5381ac5e277d16978932d9fa6bf2e4d5e521c2bea4f5b820d6ab"
+    }
+  ]
+}

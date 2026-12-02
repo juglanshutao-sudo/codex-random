@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P14",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P14",
+  "name": "RootBox",
+  "category": "G",
+  "purpose": "数值代数使用者",
+  "main_user_action": "复验近似多元根附近存在唯一实根的证书",
+  "core_mechanism": "有理区间雅可比、预条件映射和收缩界的独立精确重放",
+  "inputs_outputs": "多项式与近似点 → 有理箱与证书或未判定",
+  "distinct_from_related_projects": [
+    "与等高线插值不同，验证局部存在唯一性"
+  ],
+  "title": "实根证书 · RootBox",
+  "owner_task": "/root/p14",
+  "path": "root-box--7f42--p14",
+  "technical_form": "Python / 有理区间算术",
+  "status": "研发与独立复验通过",
+  "version": "12a1abeed770",
+  "source_commit": "12a1abeed770ee5eb4c61e29286fd8cd2d101021",
+  "entrypoint": "propose.py",
+  "run": "python propose.py examples/published.json result.json && python replay.py examples/published.json result.json",
+  "demo": "evidence/mixed.combined.replay.json",
+  "evidence": [
+    "evidence/v3/summary.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "区间算术",
+    "多元多项式",
+    "局部根证书"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_systems"
+  ]
+}

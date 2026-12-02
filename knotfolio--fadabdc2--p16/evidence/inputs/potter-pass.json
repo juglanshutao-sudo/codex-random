@@ -1,0 +1,12 @@
+{
+  "title": "Right-hand start",
+  "threads": [
+    {"id": "A", "name": "One", "ink": "#AB483D"},
+    {"id": "B", "name": "Two", "ink": "#BA9243"},
+    {"id": "C", "name": "Three", "ink": "#44797B"},
+    {"id": "D", "name": "Four", "ink": "#484859"},
+    {"id": "E", "name": "Five", "ink": "#657246"}
+  ],
+  "sections": [{"name": "Two outer passes", "word": [-4, 3, 1, -2]}],
+  "expect_end": ["B", "E", "A", "C", "D"]
+}

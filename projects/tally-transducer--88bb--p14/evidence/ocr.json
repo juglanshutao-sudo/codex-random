@@ -1,0 +1,88 @@
+{
+  "status": "match",
+  "input": "rni11",
+  "cost": "0.68",
+  "paths": "one",
+  "outputs": "one",
+  "best": {
+    "output": "mill",
+    "cost": "0.68",
+    "final_state": "line",
+    "final_cost": "0",
+    "steps": [
+      {
+        "id": "rn/m",
+        "src": "line",
+        "dst": "line",
+        "read": "rn",
+        "write": "m",
+        "span": [
+          0,
+          2
+        ],
+        "output_span": [
+          0,
+          1
+        ],
+        "cost": "0.18",
+        "running_cost": "0.18"
+      },
+      {
+        "id": "i",
+        "src": "line",
+        "dst": "line",
+        "read": "i",
+        "write": "i",
+        "span": [
+          2,
+          3
+        ],
+        "output_span": [
+          1,
+          2
+        ],
+        "cost": "0",
+        "running_cost": "0.18"
+      },
+      {
+        "id": "1/l",
+        "src": "line",
+        "dst": "line",
+        "read": "1",
+        "write": "l",
+        "span": [
+          3,
+          4
+        ],
+        "output_span": [
+          2,
+          3
+        ],
+        "cost": "0.25",
+        "running_cost": "0.43"
+      },
+      {
+        "id": "1/l",
+        "src": "line",
+        "dst": "line",
+        "read": "1",
+        "write": "l",
+        "span": [
+          4,
+          5
+        ],
+        "output_span": [
+          3,
+          4
+        ],
+        "cost": "0.25",
+        "running_cost": "0.68"
+      }
+    ]
+  },
+  "alternative": null,
+  "pump": null,
+  "target": "mill",
+  "unconstrained_cost": "0",
+  "extra_cost": "0.68"
+}

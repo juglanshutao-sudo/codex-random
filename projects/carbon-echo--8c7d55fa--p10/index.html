@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ebe7dc"><title>复写纸回声 · Carbon Echo</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="shell"><header class="nav"><div class="brand"><span class="emblem" aria-hidden="true"><i></i><i></i><i></i></span>Carbon Echo</div><div class="filetools"><button id="save">保存画稿 <span aria-hidden="true">↓</span></button><button id="open">打开画稿 <span aria-hidden="true">↗</span></button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main><div class="intro"><div><div class="eyebrow"><i></i> PRESSURE TRANSFER STUDIO</div><h1>复写纸回声<span>.</span></h1></div><p>在纸面拖动留下一笔。<br>轻笔停在浅层，重笔穿过四张纸。</p></div>
+<div class="layout"><section class="work"><div class="sectionhead"><h2>印样工作台</h2><span>PROOF TABLE</span></div>
+<div class="table"><div class="paper"><div class="sheethead"><span id="sheetname">原稿</span><b id="edition">01 / 04</b></div><div class="frame"><canvas id="sheet" width="960" height="560" aria-label="绘图纸，方向键移动，空格开始或结束一笔" tabindex="0"></canvas><i id="cursor" hidden></i><i id="divider" hidden></i></div><div class="sheetfoot"><span id="papertitle">潮褶</span><span>CARBON IMPRESSION</span></div></div></div>
+<div class="playtools"><button id="play"><span aria-hidden="true">▷</span> 重放</button><button id="end" hidden>结束重放</button><button id="undo" aria-label="撤销上一笔">↶ 撤销</button><button id="redo" aria-label="重做上一笔">↷ 重做</button><button id="compare" aria-pressed="false" hidden>原稿对照</button><span id="count"></span></div>
+<div id="comparison" hidden><label for="split">移动对照线</label><input id="split" type="range" min="0" max="100" value="50"><span id="splitname"></span></div>
+<div class="record"><label for="title">纸组名称</label><input id="title" maxlength="70"><button id="fresh">新纸组</button><button id="demo">载入潮褶</button></div><p id="status" role="status" aria-live="polite">准备就绪</p>
+</section>
+<aside><div class="sectionhead"><h2>纸层</h2><span>PLATES</span></div><div class="plates" id="plates" aria-label="检视印版"></div>
+<button id="export" class="primary">导出此层 PNG <b aria-hidden="true">↓</b></button>
+<div class="sectionhead subhead"><h2>落笔设置</h2><span>STYLUS</span></div>
+<label class="control" for="pressure"><span>手动笔压</span><output id="pvalue">72%</output></label><input type="range" min="1" max="100" value="72" id="pressure"><div class="ticks"><span>轻</span><span>重</span></div>
+<div class="fields"><label>落笔纸层<select id="origin"><option value="0">原稿</option><option value="1">第一联</option><option value="2">第二联</option><option value="3">第三联</option></select></label><label>笔尖<select id="width"><option value="2">细 · 2</option><option value="4" selected>中 · 4</option><option value="9">粗 · 9</option></select></label></div>
+<div class="swatchrow"><span>颜料</span><div id="inks" aria-label="颜料"></div></div>
+<details><summary>套准与输入说明</summary><label class="control" for="drift">每层横移 <output id="dvalue"></output></label><input type="range" min="0" max="12" step="0.5" id="drift"><p>有压感时按实际压力。鼠标、普通触屏使用手动笔压。落笔层上方的纸不着色。</p><p>键盘聚焦纸面，方向键移动，空格落笔或收笔，Esc 取消。</p></details>
+</aside></div></main><footer><span>CARBON ECHO</span><span>四层复写纸工作室</span></footer></div>
+<dialog id="replace"><form method="dialog"><h2>替换当前纸组？</h2><p>可先保存画稿，再开始另一组。</p><div><button value="cancel" autofocus>继续当前画稿</button><button class="primary" value="ok">替换纸组</button></div></form></dialog><script type="module" src="studio.mjs"></script></body></html>

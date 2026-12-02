@@ -1,0 +1,32 @@
+{
+  "video": {
+    "codec": "h264",
+    "frames_decoded": 528,
+    "dimensions": [
+      768,
+      432
+    ],
+    "duration": 22.0
+  },
+  "audio_rms": {
+    "call": 0.083809,
+    "assembly": 0.121804,
+    "compression": 0.184653,
+    "rub": 0.061152,
+    "rest": 0.0,
+    "reply": 0.080144
+  },
+  "peak": 0.74048,
+  "dark_fraction": {
+    "call": 0.002692,
+    "assembly": 0.048286,
+    "compression": 0.126359,
+    "erasure": 0.047134,
+    "reply": 0.015215
+  },
+  "fresh_reply_patch_fraction": 0.036524,
+  "seed619_vs_620_dark_mask_intersection_over_union": 0.58936,
+  "same_seed": "five source stills, all 528 decoded frames and entire decoded soundtrack matched",
+  "decoded_video_sha256": "08d6ad2395b6ed71b14631101044f4bbf32533f18242dfe1f3461c812b5516fd",
+  "criteria": "all passed"
+}

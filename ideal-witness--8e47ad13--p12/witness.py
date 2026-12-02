@@ -113,9 +113,35 @@ def complete(inputs):
     return basis, rows
 
 
+def reduced_basis(basis, rows):
+    """Select a minimal leading ideal and reduce all tails, carrying the lifts."""
+    def divides(m, n):
+        return m[0] <= n[0] and m[1] <= n[1]
+
+    minimal = []
+    for i,p in enumerate(basis):
+        if any(divides(q.LM,p.LM) and (q.LM != p.LM or j < i)
+               for j,q in enumerate(basis) if j != i):
+            continue
+        minimal.append(i)
+
+    new_basis, new_rows = [], []
+    for i in sorted(minimal, key=lambda j: basis[j].LM, reverse=True):
+        others = [j for j in minimal if j != i]
+        quotients, rem = normal_div(basis[i], [basis[j] for j in others])
+        # Minimal leading terms are incomparable, so division preserves monicity.
+        vector = list(rows[i])
+        for q,j in zip(quotients,others):
+            if q:
+                vector = [v-q*w for v,w in zip(vector,rows[j])]
+        new_basis.append(rem)
+        new_rows.append(vector)
+    return new_basis, new_rows
+
+
 def prove(data):
     inputs, query = problem(data)
-    basis, rows = complete(inputs)
+    basis, rows = reduced_basis(*complete(inputs))
     quotients, remainder = normal_div(query, basis)
     weights = [combine(quotients, (row[i] for row in rows)) for i in range(len(inputs))]
     return {"format": FORMAT, "order": ORDER,
@@ -184,7 +210,14 @@ def check(data, proof):
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    def unique_keys(pairs):
+        obj = {}
+        for key,value in pairs:
+            require(key not in obj, f"duplicate JSON key: {key!r}")
+            obj[key] = value
+        return obj
+
+    return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
 
 
 def main():

@@ -8,6 +8,12 @@ from model import Scorer, decode, fingerprint_doc, normalize, train
 
 def evaluate(training, held):
     model = train(training)
+    train_authors = set(model["counts"])
+    if len(train_authors) != 2 or {d["author"] for d in held} != train_authors:
+        raise ValueError("paired evaluation requires exactly two matching training and held authors")
+    by_author = [[d for d in held if d["author"] == a] for a in sorted(train_authors)]
+    if len(by_author[0]) != len(by_author[1]):
+        raise ValueError("paired evaluation requires equally many held essays per author")
     all_docs = training+held
     if len({d['id'] for d in all_docs}) != len(all_docs):
         raise ValueError("duplicate document IDs across evaluation")
@@ -24,6 +30,8 @@ def evaluate(training, held):
     layouts = {}
     for x,y in blocks:
         a,b = sources[x],sources[y]
+        if not a or len(a) != len(b):
+            raise ValueError("paired essays must have the same nonzero paragraph count")
         layouts[f"block/{x}+{y}"] = a+b
         layouts[f"alternate/{x}+{y}"] = [item for pair in zip(a,b) for item in pair]
         layouts["single/"+x] = a

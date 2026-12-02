@@ -1,0 +1,28 @@
+P16  Knotfolio
+Git commit 606b8968291ff83cc3f1d1ebee70a71c9a4b1f4a
+
+$ python -B verify.py
+test_craft_source_and_per_cord_trace (__main__.WorkshopTest.test_craft_source_and_per_cord_trace) ... ok
+test_empty_and_repeated_color (__main__.WorkshopTest.test_empty_and_repeated_color) ... ok
+test_inverse_can_be_reopened_and_compiled (__main__.WorkshopTest.test_inverse_can_be_reopened_and_compiled) ... ok
+test_inverse_replay_and_long_page_handoffs (__main__.WorkshopTest.test_inverse_replay_and_long_page_handoffs) ... ok
+test_recover_ambiguous_and_persist_selected_checkpoint (__main__.WorkshopTest.test_recover_ambiguous_and_persist_selected_checkpoint) ... ok
+test_recover_boundaries_and_pure_braid_ambiguity (__main__.WorkshopTest.test_recover_boundaries_and_pure_braid_ambiguity) ... ok
+test_relations_and_nontrivial_pure_braid (__main__.WorkshopTest.test_relations_and_nontrivial_pure_braid) ... ok
+test_unmake_has_forward_print_coordinates (__main__.WorkshopTest.test_unmake_has_forward_print_coordinates) ... ok
+test_validation_and_output_preservation (__main__.WorkshopTest.test_validation_and_output_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.119s
+
+OK
+exit 0
+
+$ python -B verify_print.py
+fresh-make.pdf · 2 A4 leaves · 28 raster crossing centers match top-cord ink
+undertow-make.pdf · 2 A4 leaves · 28 raster crossing centers match top-cord ink
+fresh-unmake.pdf · 2 A4 leaves · 28 raster crossing centers match top-cord ink
+undertow-unmake.pdf · 2 A4 leaves · 28 raster crossing centers match top-cord ink
+fresh-card.pdf · A6 landscape · saved order, both sheet coordinates and last crossing verified
+row-22.pdf · A6 landscape · saved order, both sheet coordinates and last crossing verified
+exit 0

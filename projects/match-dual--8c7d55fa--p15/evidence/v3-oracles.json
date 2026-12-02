@@ -1,0 +1,64 @@
+{
+  "python": "3.12.14",
+  "alphabet": [
+    null,
+    -2,
+    0
+  ],
+  "exhaustive": {
+    "0x0": {
+      "cases": 1,
+      "optimal": 1,
+      "infeasible": 0
+    },
+    "0x3": {
+      "cases": 1,
+      "optimal": 1,
+      "infeasible": 0
+    },
+    "3x0": {
+      "cases": 1,
+      "optimal": 0,
+      "infeasible": 1
+    },
+    "1x2": {
+      "cases": 9,
+      "optimal": 8,
+      "infeasible": 1
+    },
+    "2x2": {
+      "cases": 81,
+      "optimal": 56,
+      "infeasible": 25
+    },
+    "2x3": {
+      "cases": 729,
+      "optimal": 664,
+      "infeasible": 65
+    },
+    "3x2": {
+      "cases": 729,
+      "optimal": 0,
+      "infeasible": 729
+    },
+    "3x3": {
+      "cases": 19683,
+      "optimal": 15632,
+      "infeasible": 4051
+    }
+  },
+  "permutation_and_row_shift_seed_305792": {
+    "cases": 1200,
+    "optimal": 706,
+    "infeasible": 494
+  },
+  "scipy_version": "1.17.0",
+  "numpy_version": "2.3.5",
+  "scipy_seed_529842": {
+    "cases": 120,
+    "optimal": 67,
+    "infeasible": 53
+  },
+  "published_ortools_cost": 265,
+  "seconds": 1.714
+}

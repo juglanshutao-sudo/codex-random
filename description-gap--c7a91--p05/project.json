@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "20261202-c7a91-P05",
+  "project_id": "20261202-c7a91-P05",
+  "batch_id": "20261202-c7a91",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "project_path": "description-gap--c7a91--p05",
+  "name": "口述影像留白排程",
+  "category": "C",
+  "description": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
+  "purpose": "口述影像录制编辑",
+  "main_user_action": "导入对白保护区及候选口述片段并导出录制单",
+  "core_mechanism": "合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。",
+  "inputs_outputs": "WebVTT 与有时长的脚本输出为 TSV 录制单、WebVTT 描述轨、纯文本及 JSON 缺口诊断",
+  "entrypoint": "run.py",
+  "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
+  "version": "3.0.0",
+  "stage": "V3",
+  "status": "已完成",
+  "technology": "Python 3.10+ standard library",
+  "demo": "evidence/demo/session.txt",
+  "evidence": [
+    "evidence/v0-trials.csv",
+    "evidence/v1-scale.csv",
+    "evidence/demo/plan.json",
+    "evidence/voice/map-description.mp3",
+    "evidence/tests-v1.txt",
+    "docs/stages.md",
+    "evidence/tests-v3.txt",
+    "evidence/required/plan.json"
+  ],
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
+}

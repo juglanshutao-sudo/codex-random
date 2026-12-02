@@ -1,0 +1,13 @@
+c Modular instrument build profiles. Variables in order:
+c 1 mains 2 pack 3 charger 4 earth 5 diagnostics 6 radio 7 cable
+c 8 clock 9 spare-channel 10 heater 11 fuse 12 logging
+p cnf 12 9
+1 2 0
+1 3 0
+-1 4 0
+5 -5 0
+6 7 0
+-6 -7 0
+8 0
+8 9 0
+-10 11 0

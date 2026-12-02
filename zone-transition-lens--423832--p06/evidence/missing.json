@@ -1,0 +1,110 @@
+{
+  "zone": "Europe/London",
+  "file_sha256": "c85495070dca42687df6a1c3ee780a27cbcb82f1844750ea6f642833a44d29b4",
+  "tzif_version": "2",
+  "explicit_transitions": 242,
+  "posix_footer": "GMT0BST,M3.5.0/1,M10.5.0",
+  "order": "strict",
+  "status": "multiple",
+  "uncertain_rows": [],
+  "paths": {
+    "count": 3,
+    "exact": true
+  },
+  "fork_rows": [
+    2,
+    3
+  ],
+  "events": [
+    {
+      "row": 1,
+      "event": "last normal reading",
+      "local": "2021-10-31T00:30",
+      "candidates": [
+        {
+          "utc": "2021-10-30T23:30:00Z",
+          "offset_seconds": 3600,
+          "abbr": "BST",
+          "source": "table",
+          "viable": true
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "event": "reading",
+      "local": "2021-10-31T01:00",
+      "candidates": [
+        {
+          "utc": "2021-10-31T00:00:00Z",
+          "offset_seconds": 3600,
+          "abbr": "BST",
+          "source": "table",
+          "viable": true
+        },
+        {
+          "utc": "2021-10-31T01:00:00Z",
+          "offset_seconds": 0,
+          "abbr": "GMT",
+          "source": "table",
+          "viable": true
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "event": "reading",
+      "local": "2021-10-31T01:30",
+      "candidates": [
+        {
+          "utc": "2021-10-31T00:30:00Z",
+          "offset_seconds": 3600,
+          "abbr": "BST",
+          "source": "table",
+          "viable": true
+        },
+        {
+          "utc": "2021-10-31T01:30:00Z",
+          "offset_seconds": 0,
+          "abbr": "GMT",
+          "source": "table",
+          "viable": true
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "event": "logging resumes",
+      "local": "2021-10-31T10:00",
+      "candidates": [
+        {
+          "utc": "2021-10-31T10:00:00Z",
+          "offset_seconds": 0,
+          "abbr": "GMT",
+          "source": "table",
+          "viable": true
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "name": "earliest",
+      "utc": [
+        "2021-10-30T23:30:00Z",
+        "2021-10-31T00:00:00Z",
+        "2021-10-31T00:30:00Z",
+        "2021-10-31T10:00:00Z"
+      ]
+    },
+    {
+      "name": "latest",
+      "utc": [
+        "2021-10-30T23:30:00Z",
+        "2021-10-31T01:00:00Z",
+        "2021-10-31T01:30:00Z",
+        "2021-10-31T10:00:00Z"
+      ]
+    }
+  ]
+}

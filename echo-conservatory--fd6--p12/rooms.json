@@ -1,0 +1,280 @@
+[
+  {
+    "id": "threshold",
+    "name": "First Light",
+    "note": "Try look 1. A single note can carry both creatures home.",
+    "bloom": "Pale seeds lift from the sand. The first bed breathes.",
+    "map": [
+      "1.....2"
+    ],
+    "goals": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "start": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "range": [
+      6,
+      6
+    ],
+    "strikes": 2,
+    "beats": 3
+  },
+  {
+    "id": "silt",
+    "name": "Silt Stair",
+    "note": "A note lingers one beat. Wait to ride its shorter echo.",
+    "bloom": "Water climbs the silt stair, one dark step at a time.",
+    "map": [
+      "1....",
+      ".##..",
+      "...#2"
+    ],
+    "goals": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "start": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "range": [
+      5,
+      4
+    ],
+    "strikes": 2,
+    "beats": 4
+  },
+  {
+    "id": "fan",
+    "name": "Compass Fern",
+    "note": "The moth takes the first equal path: north, east, south, west.",
+    "bloom": "Four compass ferns unfold toward the ceiling.",
+    "map": [
+      "..1..",
+      ".#.#.",
+      ".....",
+      "2#.#3",
+      "....."
+    ],
+    "goals": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "start": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "range": [
+      4,
+      3,
+      3
+    ],
+    "strikes": 3,
+    "beats": 6
+  },
+  {
+    "id": "narrows",
+    "name": "The Narrows",
+    "note": "Try look 2. A creature holding its tile can jam the passage.",
+    "bloom": "A thread of roots draws the two banks together.",
+    "map": [
+      "1..#..2",
+      ".#...#.",
+      "...#...",
+      ".##.##.",
+      "3......"
+    ],
+    "goals": [
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "start": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "range": [
+      5,
+      6,
+      5
+    ],
+    "strikes": 4,
+    "beats": 8
+  },
+  {
+    "id": "gallery",
+    "name": "Rain Gallery",
+    "note": "Let the newt find shelter while the moth crosses the gallery.",
+    "bloom": "Cold drops gather in the empty rain cups.",
+    "map": [
+      "..1#..2",
+      ".#...#.",
+      "...#...",
+      "3#...#.",
+      "...#..4"
+    ],
+    "goals": [
+      [
+        2,
+        6
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "start": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "range": [
+      4,
+      4,
+      5,
+      5
+    ],
+    "strikes": 4,
+    "beats": 8
+  },
+  {
+    "id": "bellmouth",
+    "name": "Bellmouth",
+    "note": "A beacon with a short reach can wake just one creature.",
+    "bloom": "The bell flowers fill with a low, steady hum.",
+    "map": [
+      "1.....#2",
+      ".##.#...",
+      "...3..#.",
+      ".#.##...",
+      "4....#.."
+    ],
+    "goals": [
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "start": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "range": [
+      5,
+      4,
+      3,
+      5
+    ],
+    "strikes": 5,
+    "beats": 9
+  },
+  {
+    "id": "canopy",
+    "name": "Last Canopy",
+    "note": "Five bells share one floor. Thread the moth to the root bed.",
+    "bloom": "A roof of leaves opens over the seven chambers.",
+    "map": [
+      "1..#...2.",
+      ".#...#.#.",
+      "...#.....",
+      ".3...#.#.",
+      ".#.#.4...",
+      "...#.#.#.",
+      "5........"
+    ],
+    "goals": [
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "start": [
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "range": [
+      6,
+      6,
+      4,
+      4,
+      7
+    ],
+    "strikes": 6,
+    "beats": 11
+  }
+]

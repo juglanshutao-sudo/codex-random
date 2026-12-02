@@ -1,0 +1,11 @@
+examples/release.simg: Total of 7 4096-byte output blocks in 4 input chunks.
+            input_bytes      output_blocks
+chunk    offset     number  offset  number
+   1         40       4096       0       1 Raw data           
+   2       4148          4       1       2 Fill with 0x12345678 
+   3       4164          0       3       3 Don't care         
+   4       4176       4096       6       1 Raw data           
+           8272                  7         End
+5a8e0949595a39839af60ee00056442b5349919d8f5e81c83ff1b63f21e25e9c  examples/release.simg
+d1b05e1f87162da6c6c30b1104efe4ed871e109e22814ddee3299982a0aba28c  /tmp/p08-expanded.raw
+d1b05e1f87162da6c6c30b1104efe4ed871e109e22814ddee3299982a0aba28c  /tmp/p08-expected.raw

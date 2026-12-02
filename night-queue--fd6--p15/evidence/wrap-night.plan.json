@@ -1,0 +1,151 @@
+{
+  "format": "night-queue/1",
+  "manifest_sha256": "507aa70deabe0231287d7aa7993b0dfc166a128aeaf0b362d4cb60ac205e142a",
+  "priority": 40,
+  "finish_s": 2869,
+  "slew_arcsec": 51917,
+  "route": [
+    "Alder",
+    "Bead",
+    "Cairn",
+    "Drift",
+    "Echo"
+  ],
+  "timeline": [
+    {
+      "kind": "slew",
+      "start_s": 0,
+      "end_s": 56,
+      "from_id": null,
+      "to_id": "Alder",
+      "arcsec": 4126
+    },
+    {
+      "kind": "wait",
+      "start_s": 56,
+      "end_s": 130,
+      "for_id": "Alder"
+    },
+    {
+      "kind": "expose",
+      "start_s": 130,
+      "end_s": 540,
+      "target": "Alder",
+      "window_index": 0
+    },
+    {
+      "kind": "slew",
+      "start_s": 540,
+      "end_s": 694,
+      "from_id": "Alder",
+      "to_id": "Bead",
+      "arcsec": 11528
+    },
+    {
+      "kind": "expose",
+      "start_s": 694,
+      "end_s": 1044,
+      "target": "Bead",
+      "window_index": 0
+    },
+    {
+      "kind": "slew",
+      "start_s": 1044,
+      "end_s": 1103,
+      "from_id": "Bead",
+      "to_id": "Cairn",
+      "arcsec": 4356
+    },
+    {
+      "kind": "expose",
+      "start_s": 1103,
+      "end_s": 1723,
+      "target": "Cairn",
+      "window_index": 0
+    },
+    {
+      "kind": "slew",
+      "start_s": 1723,
+      "end_s": 1964,
+      "from_id": "Cairn",
+      "to_id": "Drift",
+      "arcsec": 18071
+    },
+    {
+      "kind": "expose",
+      "start_s": 1964,
+      "end_s": 2364,
+      "target": "Drift",
+      "window_index": 0
+    },
+    {
+      "kind": "slew",
+      "start_s": 2364,
+      "end_s": 2549,
+      "from_id": "Drift",
+      "to_id": "Echo",
+      "arcsec": 13836
+    },
+    {
+      "kind": "expose",
+      "start_s": 2549,
+      "end_s": 2869,
+      "target": "Echo",
+      "window_index": 1
+    },
+    {
+      "kind": "idle",
+      "start_s": 2869,
+      "end_s": 3000
+    }
+  ],
+  "omissions": [
+    {
+      "target": "Flint",
+      "direct_arcsec": 15268,
+      "direct_arrival_s": 204,
+      "direct_within_budget": true,
+      "direct_window_index": 0,
+      "reason": "including target reduces best priority",
+      "priority_cost": 8,
+      "best_with_priority": 32,
+      "best_with_finish_s": 2330,
+      "best_with_slew_arcsec": 40594,
+      "best_with_route": [
+        "Alder",
+        "Flint",
+        "Echo",
+        "Bead"
+      ]
+    },
+    {
+      "target": "Glint",
+      "direct_arcsec": 36151,
+      "direct_arrival_s": 483,
+      "direct_within_budget": true,
+      "direct_window_index": 0,
+      "reason": "including target reduces best priority",
+      "priority_cost": 27,
+      "best_with_priority": 13,
+      "best_with_finish_s": 1203,
+      "best_with_slew_arcsec": 36151,
+      "best_with_route": [
+        "Glint"
+      ]
+    },
+    {
+      "target": "Polar-control",
+      "direct_arcsec": 222692,
+      "direct_arrival_s": 2970,
+      "direct_within_budget": false,
+      "direct_window_index": null,
+      "reason": "no feasible route contains target"
+    }
+  ],
+  "search": {
+    "labels_expanded": 78,
+    "labels_admitted": 83,
+    "largest_front": 2,
+    "multistate_keys": 7
+  }
+}

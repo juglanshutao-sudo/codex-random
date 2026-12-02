@@ -1,0 +1,7 @@
+late start wax 2, dice [(2, 5), (3, 3)]
+  first wick 2 best decisions ((2, ''), (3, 'A')) endpoint (wick,wax,net) (5, 5, 1)
+  first wick 5 best decisions ((5, 'A'), (3, 'B')) endpoint (wick,wax,net) (8, 0, 11)
+early start wax 2, dice [(2, 5), (3, 3)]
+  first wick 2 best decisions ((2, 'A'), (3, 'B')) endpoint (wick,wax,net) (5, 0, 11)
+  first wick 5 best decisions ((5, 'B'), (3, '')) endpoint (wick,wax,net) (8, 2, 6)
+Counterfactual proof uses both dice pairs in advance.

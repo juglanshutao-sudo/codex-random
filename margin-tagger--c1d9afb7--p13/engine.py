@@ -1,6 +1,7 @@
 """Sparse, greedily decoded averaged perceptron and paired holdout scoring."""
 import gzip
 import hashlib
+import heapq
 import json
 import random
 import re
@@ -160,7 +161,15 @@ def predict(model, words, explain=False):
         yield row
 
 
-def evaluate(model, samples):
+def margin_rank(gap):
+    # Worksheet precision determines the ordering visible to annotators.
+    return round(float(gap), 8) if gap is not None and gap != "" else float("inf")
+
+
+def evaluate(model, samples, review_budget=None):
+    if review_budget is not None and review_budget < 1:
+        raise ValueError("review budget must be positive")
+    review_candidates = []
     known = set(model["train_fingerprints"])
     visited = set()
     stats = {k: Counter(n=0, model_correct=0, baseline_correct=0) for k in ("overall", "known", "oov")}
@@ -182,6 +191,8 @@ def evaluate(model, samples):
                 stats[name]["n"] += 1
                 stats[name]["model_correct"] += row["tag"] == truth
                 stats[name]["baseline_correct"] += base == truth
+            if review_budget is not None:
+                review_candidates.append((margin_rank(row["margin"]), row["tag"] != truth))
             if row["tag"] != truth:
                 confusion[(truth, row["tag"])] += 1
     if not visited:
@@ -189,6 +200,18 @@ def evaluate(model, samples):
     for row in stats.values():
         for method in ("model", "baseline"):
             row[method+"_accuracy"] = row[method+"_correct"] / row["n"] if row["n"] else None
-    return dict(input_sentences=len(samples), evaluated_sentences=len(visited),
+    result = dict(input_sentences=len(samples), evaluated_sentences=len(visited),
                 excluded_training_overlap=overlap, excluded_holdout_duplicates=duplicate,
                 **stats, top_errors=[dict(gold=a, predicted=b, count=n) for (a,b), n in confusion.most_common(12)])
+    if review_budget is not None:
+        # nsmallest is stable for equal keys. Only gaps participate in selection.
+        selected = heapq.nsmallest(review_budget, review_candidates, key=lambda item: item[0])
+        captured = sum(error for _, error in selected)
+        total_errors = sum(confusion.values())
+        result["review_budget"] = dict(
+            requested_tokens=review_budget, eligible_tokens=len(review_candidates),
+            selected_tokens=len(selected), total_errors=total_errors,
+            errors_captured=captured, errors_missed=total_errors-captured,
+            precision=captured/len(selected), error_recall=captured/total_errors if total_errors else None,
+            uniform_sample_expected_captured=len(selected)*total_errors/len(review_candidates))
+    return result

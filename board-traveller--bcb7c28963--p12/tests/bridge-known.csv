@@ -1,0 +1,13 @@
+level,strain,multiplier,tricks,vulnerable,declarer_score,note
+3,NT,1,9,false,400,first NT trick and nonvulnerable game
+3,NT,1,9,true,600,vulnerable game
+2,H,2,8,false,470,doubling raises contract trick value into game
+2,H,2,7,false,-100,one down nonvulnerable doubled
+4,S,2,6,false,-800,four down nonvulnerable doubled
+4,S,2,6,true,-1100,four down vulnerable doubled
+4,S,4,6,true,-2200,redoubled undertricks
+6,S,4,12,true,2070,redoubled vulnerable small slam
+7,NT,4,13,true,2980,redoubled vulnerable grand slam
+1,C,1,9,false,110,partscore overtricks do not upgrade contract
+5,D,1,11,true,600,vulnerable minor suit game
+2,D,2,9,true,380,80 trick points partscore plus insult and one doubled vulnerable overtrick

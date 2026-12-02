@@ -1,0 +1,42 @@
+{
+  "slot": "P05",
+  "project_id": "20261201-6f39c2-P05",
+  "name": "Score Cues 排练号索引",
+  "project_path": "score-cues--6f39c2--p05",
+  "purpose": "帮助排练助理定位排练号和各分谱休止后重新进入的小节。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "C",
+  "discipline": "乐团排练筹备",
+  "core_mechanism": "解包 MXL，再把各声部按书写小节与分数四分音符坐标对齐；按方向标记切段，识别休止、延音和多声部游标回退，定位每种乐器的新起音。",
+  "main_user_action": "选择一份总谱，以排练号为起点查看每种乐器在下一排练号前的首次新发声位置与可数休止小节，导出表格。",
+  "inputs_outputs": "partwise MusicXML 或 MXL → 含排练段、乐器、排练起点、首次起音小节与小节内位置的 CSV / JSON。",
+  "owner": "/root/p05",
+  "is_research": false,
+  "demand_source": "MuseScore 的排练记号手册说明乐团用这类记号直接定位总谱与分谱中的特定位置，社区提问具体描述需要在乐谱内使用小节号作为排练标记。https://handbook.musescore.org/text/rehearsal-marks https://musescore.org/en/node/57296",
+  "references": [
+    "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/rehearsal/",
+    "https://handbook.musescore.org/text/rehearsal-marks",
+    "https://www.w3.org/2021/06/musicxml40/tutorial/compressed-mxl-files/",
+    "https://musescore.org/en/node/57296"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 score_cues.py examples/duo.musicxml --timing",
+  "demo": "evidence/duo-timing.csv",
+  "evidence": [
+    "evidence/duo-timing.csv",
+    "evidence/public-check.txt",
+    "evidence/prelude-entrances.csv"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "084309317d1273cbc2d8a0890b842594f250b515",
+  "v1_review_commit": "370e8278ff92997f138c33c78c665845073e24c8",
+  "reviewers": [
+    "research_methods"
+  ],
+  "final_reviewers": [
+    "p07"
+  ]
+}

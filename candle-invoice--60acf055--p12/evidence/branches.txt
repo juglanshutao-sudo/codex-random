@@ -1,0 +1,18 @@
+ferry night 1 start State(wick=0, wax=2, sold='') pair [5, 6] full-knowledge net by wick 5 => 31; 6 => 25; 
+ferry night 2 start State(wick=5, wax=3, sold='A') pair [3, 5] full-knowledge net by wick 3 => 31; 5 => 25; 
+ferry night 3 start State(wick=8, wax=4, sold='AB') pair [2, 5] full-knowledge net by wick 2 => 31; 5 => 23; 
+ferry night 4 start State(wick=10, wax=2, sold='ABC') pair [2, 3] full-knowledge net by wick 2 => 23; 3 => 31; 
+ferry night 5 start State(wick=13, wax=0, sold='ABCD') pair [2, 6] full-knowledge net by wick 2 => 31; 6 => 19; 
+ferry night 6 start State(wick=15, wax=5, sold='ABCD') pair [1, 3] full-knowledge net by wick 1 => 31; 3 => 19; 
+theatre night 1 start State(wick=0, wax=3, sold='') pair [6, 6] full-knowledge net by wick 6 => 27; 
+theatre night 2 start State(wick=6, wax=3, sold='B') pair [2, 3] full-knowledge net by wick 2 => 20; 3 => 27; 
+theatre night 3 start State(wick=8, wax=3, sold='BC') pair [1, 6] full-knowledge net by wick 1 => 17; 6 => 14; 
+theatre night 4 start State(wick=9, wax=7, sold='BC') pair [3, 3] full-knowledge net by wick 3 => 17; 
+theatre night 5 start State(wick=12, wax=2, sold='BCD') pair [1, 3] full-knowledge net by wick 1 => 17; 3 => 17; 
+theatre night 6 start State(wick=13, wax=3, sold='BCD') pair [3, 1] full-knowledge net by wick 1 => 17; 3 => 17; 
+archive night 1 start State(wick=0, wax=1, sold='') pair [3, 1] full-knowledge net by wick 1 => 28; 3 => 28; 
+archive night 2 start State(wick=1, wax=4, sold='') pair [5, 4] full-knowledge net by wick 4 => 27; 5 => 28; 
+archive night 3 start State(wick=5, wax=0, sold='B') pair [5, 2] full-knowledge net by wick 2 => 22; 5 => 22; 
+archive night 4 start State(wick=7, wax=5, sold='B') pair [4, 3] full-knowledge net by wick 3 => 22; 4 => 22; 
+archive night 5 start State(wick=10, wax=3, sold='BC') pair [5, 1] full-knowledge net by wick 1 => 22; 5 => 22; 
+archive night 6 start State(wick=11, wax=8, sold='BC') pair [4, 4] full-knowledge net by wick 4 => 22; 

@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "case": "oxford",
+      "usno_upper_transit": "13:07",
+      "model_minutes_from_midnight": 786.828,
+      "absolute_transit_error_min": 0.172,
+      "max_noaa_solar_minutes": 0.736,
+      "max_noaa_altitude_degrees": 0.088
+    },
+    {
+      "case": "cape-town",
+      "usno_upper_transit": "12:44",
+      "model_minutes_from_midnight": 764.341,
+      "absolute_transit_error_min": 0.341,
+      "max_noaa_solar_minutes": 0.211,
+      "max_noaa_altitude_degrees": 0.055
+    },
+    {
+      "case": "jaipur",
+      "usno_upper_transit": "12:39",
+      "model_minutes_from_midnight": 759.253,
+      "absolute_transit_error_min": 0.253,
+      "max_noaa_solar_minutes": 0.812,
+      "max_noaa_altitude_degrees": 0.294
+    },
+    {
+      "case": "polar-night",
+      "usno_upper_transit": null,
+      "model_minutes_from_midnight": 710.039,
+      "absolute_transit_error_min": null,
+      "max_noaa_solar_minutes": 0.306,
+      "max_noaa_altitude_degrees": 0.031
+    },
+    {
+      "case": "new-york",
+      "usno_upper_transit": "13:04",
+      "model_minutes_from_midnight": 784.319,
+      "absolute_transit_error_min": 0.319,
+      "max_noaa_solar_minutes": 1.124,
+      "max_noaa_altitude_degrees": 0.451
+    },
+    {
+      "case": "chatham",
+      "usno_upper_transit": "13:29",
+      "model_minutes_from_midnight": 809.009,
+      "absolute_transit_error_min": 0.009,
+      "max_noaa_solar_minutes": 0.353,
+      "max_noaa_altitude_degrees": 0.051
+    }
+  ],
+  "validated_csv_rows": 42,
+  "invalid_arguments": 10,
+  "effective_dst_hour_verified": true,
+  "dateline_rollover_verified": true,
+  "stdlib_svg_csv": true
+}

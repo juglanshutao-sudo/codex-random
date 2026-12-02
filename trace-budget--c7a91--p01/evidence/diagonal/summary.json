@@ -1,0 +1,109 @@
+{
+  "study": "trace-spectrum-crossover",
+  "protocol": "exploratory",
+  "decision": "descriptive only",
+  "configuration": {
+    "dim": 256,
+    "rank": 4,
+    "budget": 48,
+    "spikes": [
+      0.0,
+      0.25,
+      256.0
+    ],
+    "orientation": "diagonal",
+    "trials": 32,
+    "bootstrap": 300,
+    "seed": 20261202
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "blas_build": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.30",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+    "pc file directory": "/project/.openblas"
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "blas_pools": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.30",
+        "num_threads": 1,
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "calibration": "The theoretical baseline is marginal over Haar subspaces and probes. MSE standard error uses independent replicate squared errors.",
+  "grid_interval": "95% approximate familywise paired percentile intervals; Bonferroni across all sampled amplitudes",
+  "interval": "97.5% paired replicate bootstrap percentile; intermediate levels descriptive",
+  "results": [
+    {
+      "spike": 0.0,
+      "trace": 256.0,
+      "hutch_rrmse": 0.0,
+      "hutchpp_rrmse": 0.005185989569070436,
+      "ratio": null,
+      "ratio_ci": null,
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_rrmse_theory": 0.0,
+      "hutch_rrmse_over_theory": null,
+      "hutch_mse_standard_error": 0.0,
+      "hutch_mse_calibration_z": null,
+      "ratio_grid95_ci": null,
+      "hutch_mae": 0.0,
+      "hutch_median_us": 41.478,
+      "hutchpp_mae": 1.09747179492528,
+      "hutchpp_median_us": 219.5215,
+      "qr_median_us": 130.6465
+    },
+    {
+      "spike": 0.25,
+      "trace": 257.0,
+      "hutch_rrmse": 0.0,
+      "hutchpp_rrmse": 0.005087090629032615,
+      "ratio": null,
+      "ratio_ci": null,
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_rrmse_theory": 0.0,
+      "hutch_rrmse_over_theory": null,
+      "hutch_mse_standard_error": 0.0,
+      "hutch_mse_calibration_z": null,
+      "ratio_grid95_ci": null,
+      "hutch_mae": 0.0,
+      "hutch_median_us": 35.167,
+      "hutchpp_mae": 1.1002460155507388,
+      "hutchpp_median_us": 196.5325,
+      "qr_median_us": 116.4425
+    },
+    {
+      "spike": 256.0,
+      "trace": 1280.0,
+      "hutch_rrmse": 0.0,
+      "hutchpp_rrmse": 0.0008849706732120797,
+      "ratio": null,
+      "ratio_ci": null,
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_rrmse_theory": 0.0,
+      "hutch_rrmse_over_theory": null,
+      "hutch_mse_standard_error": 0.0,
+      "hutch_mse_calibration_z": null,
+      "ratio_grid95_ci": null,
+      "hutch_mae": 0.0,
+      "hutch_median_us": 36.3525,
+      "hutchpp_mae": 0.9184198593287007,
+      "hutchpp_median_us": 205.6095,
+      "qr_median_us": 118.956
+    }
+  ]
+}

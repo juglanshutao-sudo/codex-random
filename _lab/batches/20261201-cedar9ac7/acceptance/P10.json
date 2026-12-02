@@ -1,0 +1,16 @@
+{
+  "project": "20261201-cedar9ac7-P10",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "verify.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"rows\": 337,\n  \"releases\": 30,\n  \"held\": 17,\n  \"end_energy\": 8,\n  \"rms_dbfs_by_act\": [\n    -29.26,\n    -24.15,\n    -21.55,\n    -27.83\n  ],\n  \"rms_channels\": [\n    -24.65,\n    -24.34\n  ],\n  \"peak_sample\": 0.79998779296875,\n  \"tail_rms_dbfs\": -93.76\n}\nPassed: raw PCM, ledger replay, identical rerender, seed isolation, no wind, bad pin, overwrite guard.\n",
+      "stderr": ""
+    }
+  ]
+}

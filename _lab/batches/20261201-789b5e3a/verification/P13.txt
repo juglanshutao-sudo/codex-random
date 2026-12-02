@@ -1,0 +1,21 @@
+counter.py: OK
+dimacs.py: OK
+replay.py: OK
+component_count.py: OK
+validate.py: OK
+benchmark.py: OK
+verify.sh: OK
+unit_study.py: OK
+propagation_test.py: OK
+certificate_io_test.py: OK
+examples/profile.cnf: OK
+evidence/v0_probe.py: OK
+evidence/source.sha256: OK
+evidence/v3/units-before.json: OK
+evidence/v3/units-after.json: OK
+evidence/v3/units-10000.json: OK
+evidence/v3/ambiguity-before.txt: OK
+{"models": "288", "nodes": 17, "report": "/tmp/tmp.jpnIRxQaF4/profile.json"}
+{"models": "288", "verified_nodes": 17, "witness": "checked"}
+Verified 512 exhaustive two-variable formulas, 500 seeded formulas, 13 named boundaries, 10 certificate mutations, CLI recovery and 6 benchmark families/sizes.
+V1 proof reopened, four ambiguous JSON keys and four unjustified propagation traces rejected. Replayed 12 fixed unit workloads through 10000 variables.

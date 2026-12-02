@@ -1,0 +1,30 @@
+[
+  {
+    "order": [
+      "a/b/c/new",
+      "a/.wh..wh..opq"
+    ],
+    "expected": [
+      "a/b/c/new",
+      "ab/sibling"
+    ],
+    "visible": [
+      "a/b/c/new",
+      "ab/sibling"
+    ]
+  },
+  {
+    "order": [
+      "a/.wh..wh..opq",
+      "a/b/c/new"
+    ],
+    "expected": [
+      "a/b/c/new",
+      "ab/sibling"
+    ],
+    "visible": [
+      "a/b/c/new",
+      "ab/sibling"
+    ]
+  }
+]

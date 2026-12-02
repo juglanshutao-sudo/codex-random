@@ -1,0 +1,59 @@
+{
+  "rate": 22050,
+  "frames": 1463601,
+  "codec": {
+    "codec_name": "flac",
+    "sample_rate": "22050",
+    "channels": 2,
+    "bits_per_raw_sample": "16"
+  },
+  "pcm_sha256": "ee2cc84318bb1512146069ecd56fb181eaeed5009ffc4cfe23409a4dadd228f3",
+  "peak": 29163,
+  "opening": 113,
+  "added": 614,
+  "closing": 97,
+  "movements": [
+    {
+      "act": "I",
+      "waves": 120,
+      "seconds": 21.176,
+      "waves_per_second": 5.667,
+      "topplings": 323,
+      "lost": 83,
+      "primary_midi_range": [
+        52,
+        74
+      ],
+      "rms_dbfs": -18.25,
+      "side_dbfs": -31.31
+    },
+    {
+      "act": "II",
+      "waves": 443,
+      "seconds": 19.2,
+      "waves_per_second": 23.073,
+      "topplings": 1786,
+      "lost": 467,
+      "primary_midi_range": [
+        50,
+        75
+      ],
+      "rms_dbfs": -14.58,
+      "side_dbfs": -27.99
+    },
+    {
+      "act": "III",
+      "waves": 91,
+      "seconds": 24.0,
+      "waves_per_second": 3.792,
+      "topplings": 145,
+      "lost": 80,
+      "primary_midi_range": [
+        38,
+        76
+      ],
+      "rms_dbfs": -17.26,
+      "side_dbfs": -26.43
+    }
+  ]
+}

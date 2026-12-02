@@ -1,0 +1,12 @@
+{
+  "tokens": {
+    "a": {"original": "#000000", "candidates": ["#ffffff"]},
+    "b": {"original": "#000000", "candidates": ["#ffffff"]},
+    "c": {"original": "#000000", "candidates": ["#ffffff"]}
+  },
+  "edges": [
+    {"id": "ab", "a": "a", "b": "b", "min": 4.5},
+    {"id": "bc", "a": "b", "b": "c", "min": 4.5},
+    {"id": "ca", "a": "c", "b": "a", "min": 4.5}
+  ]
+}

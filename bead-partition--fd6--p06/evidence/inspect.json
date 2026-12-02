@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "examples/beads.ndx",
+  "source_sha256": "25e2cbc6c03019569bba9ebe166c299262da0e21449ee678cff6bcd93472a8e6",
+  "total": 8,
+  "domain_source": "--total",
+  "command": "inspect",
+  "sample_limit": 12,
+  "groups": [
+    {
+      "index": 0,
+      "name": "A",
+      "header_line": 2,
+      "entries": 4,
+      "unique": 3,
+      "repeated_ids": 1,
+      "duplicate_sample": [
+        {
+          "id": 2,
+          "lines": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "B",
+      "header_line": 5,
+      "entries": 3,
+      "unique": 3,
+      "repeated_ids": 0,
+      "duplicate_sample": []
+    },
+    {
+      "index": 2,
+      "name": "Empty",
+      "header_line": 7,
+      "entries": 0,
+      "unique": 0,
+      "repeated_ids": 0,
+      "duplicate_sample": []
+    },
+    {
+      "index": 3,
+      "name": "edge / fine",
+      "header_line": 8,
+      "entries": 2,
+      "unique": 2,
+      "repeated_ids": 0,
+      "duplicate_sample": []
+    },
+    {
+      "index": 4,
+      "name": "0",
+      "header_line": 10,
+      "entries": 1,
+      "unique": 1,
+      "repeated_ids": 0,
+      "duplicate_sample": []
+    }
+  ]
+}

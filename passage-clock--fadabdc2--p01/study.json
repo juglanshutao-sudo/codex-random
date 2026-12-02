@@ -1,0 +1,16 @@
+{
+  "seed": 20261201,
+  "batches": 64,
+  "paths_per_batch": 64,
+  "cases": [
+    {"name":"fair","width":12,"start":4,"up":"1/2","hold":"0"},
+    {"name":"fair-held","width":12,"start":4,"up":"1/2","hold":"1/2"},
+    {"name":"near-fair","width":12,"start":4,"up":"500001/1000000","hold":"0"},
+    {"name":"favored","width":12,"start":4,"up":"2/3","hold":"0"},
+    {"name":"adverse-short","width":6,"start":1,"up":"1/3","hold":"0"},
+    {"name":"adverse-medium","width":12,"start":1,"up":"1/3","hold":"0"},
+    {"name":"adverse-wide","width":20,"start":1,"up":"1/3","hold":"0"},
+    {"name":"barrier","width":12,"start":4,"up":["1/2","1/2","1/2","1/2","1/2","1/4","1/4","1/4","1/4","2/3","2/3"],"hold":"0"},
+    {"name":"barrier-held","width":12,"start":4,"up":["1/2","1/2","1/2","1/2","1/2","1/4","1/4","1/4","1/4","2/3","2/3"],"hold":"1/2"}
+  ]
+}

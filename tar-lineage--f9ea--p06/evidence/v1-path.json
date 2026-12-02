@@ -1,0 +1,43 @@
+{
+  "at": 3,
+  "layers": [
+    {
+      "layer": 1,
+      "archive": "examples/01-base.tar.gz"
+    },
+    {
+      "layer": 2,
+      "archive": "examples/02-update.tar.gz"
+    },
+    {
+      "layer": 3,
+      "archive": "examples/03-local.tar.gz"
+    }
+  ],
+  "path": "/share/cache/en/list",
+  "entry": null,
+  "history": [
+    {
+      "action": "add",
+      "layer": 1,
+      "cause": "./share/cache/en/list",
+      "entry": {
+        "layer": 1,
+        "member": "./share/cache/en/list",
+        "mode": "0644",
+        "uid": 0,
+        "gid": 0,
+        "implicit": false,
+        "kind": "file",
+        "size": 7,
+        "sha256": "c7e54601e77f2b13b30eebab22718eb8b28352258512f08606b17e9bf687c364"
+      }
+    },
+    {
+      "action": "opaque",
+      "layer": 2,
+      "cause": "share/cache/.wh..wh..opq",
+      "entry": null
+    }
+  ]
+}

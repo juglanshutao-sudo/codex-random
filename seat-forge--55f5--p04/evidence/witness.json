@@ -1,0 +1,68 @@
+{
+  "boston": {
+    "assignment": {
+      "Ada": "North",
+      "Bao": null,
+      "Cleo": "South"
+    },
+    "blocking_pairs": [
+      [
+        "Bao",
+        "South"
+      ]
+    ],
+    "students": 3,
+    "listed_edges": 5,
+    "assigned_rank_counts": [
+      2,
+      0
+    ],
+    "first_choices": 2,
+    "unmatched": 1,
+    "mean_matched_rank": 1.0,
+    "mean_outside_inclusive_rank": 1.6666666666666667,
+    "adjacent": {
+      "tested_reports": 2,
+      "profitable_reports": 1,
+      "eligible_students": 2,
+      "profitable_students": 1,
+      "gains": [
+        {
+          "student": "Bao",
+          "swap_positions": [
+            1,
+            2
+          ],
+          "received": "South",
+          "true_rank_before": 3,
+          "true_rank_after": 2
+        }
+      ]
+    }
+  },
+  "deferred": {
+    "assignment": {
+      "Ada": "North",
+      "Bao": "South",
+      "Cleo": null
+    },
+    "blocking_pairs": [],
+    "students": 3,
+    "listed_edges": 5,
+    "assigned_rank_counts": [
+      1,
+      1
+    ],
+    "first_choices": 1,
+    "unmatched": 1,
+    "mean_matched_rank": 1.5,
+    "mean_outside_inclusive_rank": 1.6666666666666667,
+    "adjacent": {
+      "tested_reports": 2,
+      "profitable_reports": 0,
+      "eligible_students": 2,
+      "profitable_students": 0,
+      "gains": []
+    }
+  }
+}

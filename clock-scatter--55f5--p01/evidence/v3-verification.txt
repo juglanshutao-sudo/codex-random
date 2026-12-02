@@ -1,0 +1,44 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_bad_inputs (test_clockscatter.EstimatorTests.test_bad_inputs) ... ok
+test_gap_preserves_alignment (test_clockscatter.EstimatorTests.test_gap_preserves_alignment) ... ok
+test_hand_computed_both_grids_and_final_start (test_clockscatter.EstimatorTests.test_hand_computed_both_grids_and_final_start) ... ok
+test_linear_drift_and_single_term (test_clockscatter.EstimatorTests.test_linear_drift_and_single_term) ... ok
+test_missing_or_short (test_clockscatter.EstimatorTests.test_missing_or_short) ... ok
+test_phase_oracle (test_clockscatter.EstimatorTests.test_phase_oracle) ... ok
+test_read_trace (test_clockscatter.EstimatorTests.test_read_trace) ... ok
+test_grid_support_and_aggregates (test_evidence.FrozenStudyTests.test_grid_support_and_aggregates) ... ok
+test_cli_boundary (test_numerics.PrecisionTests.test_cli_boundary) ... ok
+test_exact_cancellation (test_numerics.PrecisionTests.test_exact_cancellation) ... ok
+test_large_integer_offset (test_numerics.PrecisionTests.test_large_integer_offset) ... ok
+test_nondyadic_block_and_mixed_dynamic_range (test_numerics.PrecisionTests.test_nondyadic_block_and_mixed_dynamic_range) ... ok
+test_overflow_before_averaging (test_numerics.PrecisionTests.test_overflow_before_averaging) ... ok
+test_underflow_before_averaging (test_numerics.PrecisionTests.test_underflow_before_averaging) ... ok
+test_direct_covariance_oracle (test_theory.TheoryTests.test_direct_covariance_oracle) ... ok
+test_efficiency_reversal (test_theory.TheoryTests.test_efficiency_reversal) ... ok
+test_single_pair_and_missingness (test_theory.TheoryTests.test_single_pair_and_missingness) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.647s
+
+OK
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B clockscatter.py experiment /tmp/clockscatter-final-cvieiofk/study
+Wrote /tmp/clockscatter-final-cvieiofk/study/summary.csv, decisions.json and replicates.csv.gz
+$ diff -r evidence/frozen /tmp/clockscatter-final-cvieiofk/study
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B theory.py /tmp/clockscatter-final-cvieiofk/study/summary.csv
+Analytic table matched in all 56 cells.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B clockscatter.py analyze examples/frequency.csv --period .25 --m 2 8
+method,m,tau_seconds,avar,adev,valid,candidates
+overlap,2,0.5,7.083333333333335e-19,8.416254115301732e-10,3,7
+aligned,2,0.5,1.0000000000000003e-18,1e-09,2,4
+overlap,8,2.0,,,0,0
+aligned,8,2.0,,,0,0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B clockscatter.py theory examples/frequency.csv --period .25 --m 2 8 --model walk
+model,method,m,tau_seconds,valid,candidates,unit_mean_avar,unit_estimator_variance,effective_df
+walk,overlap,2,0.5,3,7,0.75,0.4861111111111111,2.3142857142857145
+walk,aligned,2,0.5,2,4,0.75,0.5625,2.0
+walk,overlap,8,2.0,0,0,,,
+walk,aligned,8,2.0,0,0,,,
+$ sha256sum docs/protocol.md evidence/frozen/replicates.csv.gz evidence/theory.csv
+b0455d383bef620d9a451e3047fbfa7ffbad24826081b553ca1bad12e573ce24  docs/protocol.md
+d4d30e364421396715b14f7439f3c1b5c200f7fbadba1f484123d66027b09638  evidence/frozen/replicates.csv.gz
+3929143f65e8942a3718f2f2dd812a5b7a45bc1a533870a7de351ce124c061d0  evidence/theory.csv

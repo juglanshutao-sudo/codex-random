@@ -1,0 +1,821 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f5f2e9"><title>作品阅览室 · 自主研发实验室</title><style>:root {
+  --paper: #f6f3eb;
+  --ink: #232822;
+  --quiet: #5b6258;
+  --line: #bfc3b6;
+  --deep: #233f32;
+  --red: #a44830;
+  --mint: #dce7da;
+  --serif: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.65 var(--sans);
+}
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #477caa;
+  outline-offset: 3px;
+}
+main {
+  width: min(1230px, calc(100% - 80px));
+  margin: auto;
+}
+.mast,
+footer,
+.intro,
+.caption,
+.cathead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mast {
+  height: 59px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.86rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.brand i {
+  display: block;
+  border: 2px solid var(--deep);
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  background: repeating-linear-gradient(
+    80deg,
+    transparent 0 3px,
+    var(--deep) 3px 5px
+  );
+}
+.mast a span {
+  font-size: 1.2rem;
+  color: var(--red);
+  margin-left: 4px;
+}
+.intro {
+  align-items: flex-end;
+  margin: 23px 0 24px;
+}
+.intro h1 {
+  font: 700 clamp(41px, 5.2vw, 75px) / 1.25 var(--serif);
+  letter-spacing: -0.045em;
+}
+.summary {
+  text-align: right;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+.summary time,
+.mono,
+.count {
+  font-family: var(--mono);
+  letter-spacing: 0.035em;
+}
+.summary time {
+  color: var(--red);
+  font-weight: bold;
+}
+.summary p {
+  margin-top: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(285px, 1fr);
+  grid-template-areas: "exhibit catalog";
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+}
+article,
+#emptyView {
+  grid-area: exhibit;
+  min-width: 0;
+}
+.catalog {
+  grid-area: catalog;
+  min-width: 0;
+  border-top: 3px solid var(--deep);
+}
+.cathead {
+  padding: 12px 0 10px;
+}
+.cathead h2 {
+  font: 700 22px var(--serif);
+}
+.count {
+  color: var(--quiet);
+  font-size: 0.75rem;
+}
+#toggle {
+  display: none;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+  margin: 1px 0 14px;
+}
+.filters label {
+  min-width: 0;
+}
+.filters label span {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.filters input,
+.filters select {
+  width: 100%;
+  height: 39px;
+  min-width: 0;
+  border: 1px solid #a9b0a2;
+  border-radius: 0;
+  background: #fcfaf5;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+.filters input::placeholder {
+  color: #646b60;
+}
+#list {
+  border-top: 1px solid var(--line);
+  overflow-y: auto;
+  max-height: 496px;
+  overscroll-behavior-y: contain;
+  scrollbar-color: #aeb9ae transparent;
+  scrollbar-width: thin;
+}
+.item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  width: 100%;
+  padding: 9px 8px 10px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+.item:hover {
+  background: #ecede3;
+}
+.item[aria-pressed="true"] {
+  border-left-color: var(--deep);
+  background: #dee7d9;
+}
+.item:focus-visible {
+  outline-offset: -3px;
+}
+.item .id {
+  font: 0.74rem/1.3 var(--mono);
+  color: #616b60;
+}
+.item strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+.item small {
+  display: block;
+  font:
+    0.75rem/1.45 Georgia,
+    serif;
+  color: #56604e;
+}
+.item .mark {
+  color: var(--deep);
+  font-weight: bold;
+}
+.plate {
+  border: 1px solid #abb4a8;
+}
+.media {
+  height: clamp(238px, 25vw, 330px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e6eade;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.media[data-kind="art"] {
+  background: #e5e9de;
+}
+.media[data-kind="art"] img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  padding: 9px;
+}
+.media[data-kind="screen"] {
+  background: #d5dbcf;
+}
+.media[data-kind="text"],
+.media[data-kind="audio"] {
+  background: #21372d;
+  color: #e4ebd9;
+  justify-content: flex-start;
+}
+.media pre {
+  font: clamp(12px, 1.12vw, 15px) / 1.6 var(--mono);
+  margin: 0;
+  padding: 20px 24px;
+  white-space: pre-wrap;
+  overflow: auto;
+  width: 100%;
+  height: 100%;
+  tab-size: 2;
+  overflow-wrap: anywhere;
+}
+.caption {
+  border-top: 1px solid #abb4a8;
+  background: #eaf0e4;
+  color: #3e4f3d;
+  font-size: 0.74rem;
+  padding: 5px 10px;
+  gap: 7px;
+}
+.caption .mono {
+  font-size: 0.65rem;
+}
+.detail {
+  padding-top: 17px;
+}
+.facts {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--red);
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+.facts .mono {
+  border-right: 1px solid #aeb8a8;
+  padding-right: 10px;
+}
+.detail h2 {
+  font: 700 clamp(29px, 3.25vw, 45px) / 1.32 var(--serif);
+  letter-spacing: -0.035em;
+  margin-top: 2px;
+}
+#official {
+  font:
+    italic 1.05rem/1.25 Georgia,
+    serif;
+  color: var(--quiet);
+  margin: 2px 0 8px;
+}
+#purpose {
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0 17px;
+}
+.links a {
+  font-size: 0.84rem;
+  border-bottom: 1px solid #9da897;
+  padding: 5px 0;
+  font-weight: 600;
+}
+.links .primary {
+  color: white;
+  background: var(--deep);
+  border: 1px solid var(--deep);
+  padding: 8px 16px;
+}
+.detail dl {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 0.84rem;
+}
+.detail dt,
+.run > span {
+  color: var(--quiet);
+  font-weight: 600;
+}
+.run {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 0.84rem;
+}
+.run small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.run code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #e6e9df;
+  font: 0.82rem/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.sound {
+  width: 100%;
+  padding: 20px 24px;
+}
+.sound h3 {
+  font:
+    italic clamp(24px, 3.4vw, 51px) / 1.1 Georgia,
+    serif;
+  margin: 0;
+  color: #edf3df;
+}
+.sound svg {
+  width: 100%;
+  height: 76px;
+  display: block;
+  margin: 12px 0 14px;
+  color: #cfdaa4;
+}
+.sound audio {
+  display: block;
+  width: 100%;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 0.74rem;
+  padding: 12px 0 25px;
+  margin-top: 24px;
+}
+footer .mono {
+  font-size: 0.67rem;
+}
+#nothing,
+#emptyView {
+  padding: 22px 12px;
+  color: var(--quiet);
+}
+#reset {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 7px 12px;
+  margin: 8px 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 780px) {
+  main {
+    width: calc(100% - 34px);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1.44fr) minmax(243px, 1fr);
+    gap: 15px;
+  }
+  .item {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .filters input,
+  .filters select {
+    font-size: 0.76rem;
+    padding: 4px;
+  }
+  .media {
+    height: 242px;
+  }
+}
+@media (max-width: 640px) {
+  main {
+    width: calc(100% - 28px);
+  }
+  .mast {
+    height: 47px;
+  }
+  .intro {
+    margin: 13px 0 16px;
+  }
+  .intro h1 {
+    font-size: 38px;
+  }
+  .summary {
+    font-size: 0.7rem;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "catalog" "exhibit";
+    gap: 12px;
+  }
+  .catalog {
+    border-block: 1px solid var(--line);
+  }
+  .cathead {
+    padding: 5px 0;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+  .cathead h2 {
+    font-size: 17px;
+  }
+  .cathead .count {
+    display: none;
+  }
+  #toggle {
+    display: block;
+    margin-left: auto;
+    border: 0;
+    color: var(--deep);
+    background: none;
+    padding: 9px 0 9px 14px;
+    min-height: 42px;
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+  #toggle span {
+    margin-left: 5px;
+  }
+  .catalog:not(.open) #picker {
+    display: none;
+  }
+  .filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .filters input,
+  .filters select {
+    font-size: 16px;
+    height: 44px;
+  }
+  .item {
+    min-height: 52px;
+  }
+  .media {
+    height: clamp(190px, 54vw, 280px);
+  }
+  .detail {
+    padding-top: 12px;
+  }
+  .detail h2 {
+    font-size: 32px;
+  }
+  .links {
+    gap: 16px;
+    margin: 10px 0 14px;
+  }
+  .links a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .caption {
+    font-size: 0.72rem;
+  }
+  .run code {
+    font-size: 0.76rem;
+  }
+  #list {
+    max-height: 290px;
+  }
+  .sound {
+    padding: 15px;
+  }
+  .sound svg {
+    height: 54px;
+  }
+  .detail dl {
+    grid-template-columns: 74px 1fr;
+  }
+  .media pre {
+    padding: 12px;
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+#listStatus {
+  display: none;
+}
+@media (max-width: 640px) {
+  #listStatus {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 0.75rem;
+    color: var(--quiet);
+  }
+  .links {
+    gap: 12px;
+  }
+  .links a {
+    min-height: 44px;
+  }
+}
+</style></head>
+<body><main><header class="mast"><div class="brand"><i aria-hidden="true"></i>自主研发实验室</div><a href="../report.md">批次报告 <span aria-hidden="true">›</span></a></header>
+<div class="intro"><h1>作品阅览室</h1><div class="summary"><time datetime="2026-12-01">2026.12.01</time><p id="total"></p></div></div>
+<div class="layout"><aside class="catalog" aria-label="项目目录"><div class="cathead"><h2>项目目录</h2><button id="toggle" aria-expanded="false" aria-controls="picker">选择作品 <span aria-hidden="true">＋</span></button><span class="count" id="found"></span></div>
+<div id="picker"><div class="filters"><label><span>搜索作品</span><input type="search" id="query" placeholder="名称、关键词或编号" autocomplete="off"></label><label><span>类别</span><select id="category"><option value="">全部类别</option></select></label></div>
+<p id="listStatus"></p><div id="list" role="group" aria-label="项目选择"></div><div id="nothing" hidden><p>没有匹配的项目。</p><button id="reset">清除筛选</button></div></div></aside>
+<article id="exhibit" aria-label="所选作品"><div class="plate"><div class="media" id="media"></div><div class="caption"><span id="caption"></span><span id="mediaType" class="mono"></span></div></div>
+<div class="detail"><div class="facts"><span id="slot" class="mono"></span><span id="class"></span></div><h2 id="name" tabindex="-1"></h2><div id="official" lang="en"></div><p id="purpose"></p><div class="links"><a class="primary" id="demo">打开演示</a><a id="readme">项目说明</a><a id="review">评审记录</a><a id="source">核心源码</a></div>
+<dl><dt>核心机制</dt><dd id="mechanism"></dd><dt>输入与输出</dt><dd id="io"></dd></dl><div class="run"><span>运行方式</span><small id="cwd"></small><code id="command"></code></div></div></article>
+<div id="emptyView" hidden>换一个关键词或类别查看作品。</div></div>
+<footer><span>自主研发实验室</span><span class="mono">20261201-423832b170</span></footer>
+<div role="status" id="announce" class="sr"></div></main><script type="application/json" id="records">[{"slot":"P01","title":"Renewal Window","name":"观测窗中的事件间隔","category":"工程与科研","purpose":"研究有限观测窗口怎样扭曲事件间隔分布","mechanism":"对照整段样本、按可见位置逆加权及暴露/事件估计，并检验不可识别尾部","io":"离散间隔与观察窗 → 偏差、方差及同观测反例","run":"python renewal.py detect","demo":"../../../../renewal-window--423832--p01/evidence/discrimination.json","demoName":"evidence/discrimination.json","readme":"../../../../renewal-window--423832--p01/README.md","review":"../../../../renewal-window--423832--p01/REVIEW.md","source":"../../../../renewal-window--423832--p01/renewal.py","directory":"renewal-window--423832--p01","kind":"text","sample":"{\n  \"searched_through\": 20,\n  \"first_distinguishable\": 20,\n  \"evidence\": {\n    \"width\": 20,\n    \"signature_count\": 602,\n    \"probability_mass\": [\n      \"1\",\n      \"1\"\n    ],\n    \"total_variation\": \"1/35\",\n    \"best_equal_prior_accuracy\": \"18/35\",","caption":"evidence/discrimination.json"},{"slot":"P02","title":"Chord Voxel","name":"体素弦长","category":"工程与科研","purpose":"成像算法研究者比较穿过离散体素的射线积分","mechanism":"逐边界累计弦长，对照定步长中点与逐盒独立真值","io":"体密度场及射线 → 路径积分和误差分布","run":"python chord.py trace examples/sheet.json --samples 2","demo":"../../../../chord-voxel--423832--p02/evidence/example.json","demoName":"evidence/example.json","readme":"../../../../chord-voxel--423832--p02/README.md","review":"../../../../chord-voxel--423832--p02/REVIEW.md","source":"../../../../chord-voxel--423832--p02/chord.py","directory":"chord-voxel--423832--p02","kind":"text","sample":"{\n  \"rays\": [\n    {\n      \"id\": \"through-sheet\",\n      \"integral\": 7.0,\n      \"length\": 4.0,\n      \"midpoint\": 14.0,\n      \"samples_used\": 2,\n      \"chords\": [\n        {\n          \"cell\": [\n            0,","caption":"evidence/example.json"},{"slot":"P03","title":"Rental Horizon","name":"租买期限","category":"基础系统","purpose":"算法学生检验未知期限的租买停止规则","mechanism":"离散随机停止分布、极小极大对偶与自适应反例","io":"买入成本与期限 → 精确竞争比和尾风险","run":"python rental.py inspect --buy 4 --horizon 2","demo":"../../../../rental-horizon--423832--p03/evidence/demo.txt","demoName":"evidence/demo.txt","readme":"../../../../rental-horizon--423832--p03/README.md","review":"../../../../rental-horizon--423832--p03/REVIEW.md","source":"../../../../rental-horizon--423832--p03/rental.py","directory":"rental-horizon--423832--p03","kind":"text","sample":"Rent 1/day · buy 16 · season 8 day(s)\nOffline optimum 8 | day-16 policy 8 | randomized mean 12.423790\nFixed season  E[cost]/OPT = 1.552974  P(cost > 2 OPT) = 0.336851\nMatched endpoint experiment  response probability 1\nE[cost]/E[OPT] = 2.523217  E[cost/OPT] = 3.477825\nBreak-even policy on matched marginal = 1.147845  deterministic worst-case benchmark = 1.937500\nBreak-even policy with seasons regenerated on its own purchase = 1.937500\nBenchmark crossover = 0.396319","caption":"evidence/demo.txt"},{"slot":"P04","title":"Coupon Observatory","name":"新类别观测站","category":"工程与科研","purpose":"研究者估计下一次抽到新类别的条件概率","mechanism":"单例概率质量估计与已知支持集基线配对对照","io":"频次与概率向量 → 遗漏质量校准和风险","run":"python observatory.py replay --family head80 --size 32 --rep 0 --symbols","demo":"../../../../coupon-observatory--423832--p04/evidence/risk.png","demoName":"evidence/risk.png","readme":"../../../../coupon-observatory--423832--p04/README.md","review":"../../../../coupon-observatory--423832--p04/REVIEW.md","source":"../../../../coupon-observatory--423832--p04/observatory.py","directory":"coupon-observatory--423832--p04","kind":"image","media":"../../../../coupon-observatory--423832--p04/evidence/risk.png","caption":"risk.png"},{"slot":"P05","title":"Fork Map","name":"资源分叉地图","category":"实用独立软件","purpose":"馆员配对 AppleDouble 伴生文件并审计资源分叉","mechanism":"解码描述符表及条目区间，发现重叠、截断和缺失数据文件并散列","io":"伴生文件目录 → 分叉清单与配对诊断","run":"python forkmap.py scan examples/folio-intake.zip --hash-data","demo":"../../../../fork-map--423832--p05/evidence/intake.json","demoName":"evidence/intake.json","readme":"../../../../fork-map--423832--p05/README.md","review":"../../../../fork-map--423832--p05/REVIEW.md","source":"../../../../fork-map--423832--p05/forkmap.py","directory":"fork-map--423832--p05","kind":"text","sample":"{\n  \"schema\": \"fork-map/1\",\n  \"hash_data\": true,\n  \"sidecar_limit\": 0,\n  \"summary\": {\n    \"paired\": 3,\n    \"orphan\": 1,\n    \"ambiguous\": 2,\n    \"unavailable\": 0,\n    \"sidecars\": 6,\n    \"attention\": 5\n  },","caption":"evidence/intake.json"},{"slot":"P06","title":"Zone Transition Lens","name":"时区转换透镜","category":"实用独立软件","purpose":"导入地方时间日志者按因果次序核对回拨歧义","mechanism":"对每个地方时反解 UTC 候选，依日志顺序传播可行路径，区分唯一、歧义和无解并给见证","io":"当地时间序列、时区和次序约束 → 可行 UTC 年表与歧义分叉","run":"python demo.py","demo":"../../../../zone-transition-lens--423832--p06/evidence/rollback.txt","demoName":"evidence/rollback.txt","readme":"../../../../zone-transition-lens--423832--p06/README.md","review":"../../../../zone-transition-lens--423832--p06/REVIEW.md","source":"../../../../zone-transition-lens--423832--p06/lens.py","directory":"zone-transition-lens--423832--p06","kind":"text","sample":"UNIQUE  |  4 events  |  strict\nZone 'Australia/Lord_Howe'  |  TZif v2  |  115 explicit transitions\nRule after table: '\u003c+1030>-10:30\u003c+11>-11,M10.1.0,M4.1.0'\nAdmissible chronologies: 1\n   1 'start'  2024-04-07T01:25  +2024-04-06T14:25:00Z '+11' (table)\n   2 'pulse A'  2024-04-07T01:55  +2024-04-06T14:55:00Z '+11' (table)  -2024-04-06T15:25:00Z '+1030' (table)\n   3 'pulse B'  2024-04-07T01:35  -2024-04-06T14:35:00Z '+11' (table)  +2024-04-06T15:05:00Z '+1030' (table)\n   4 'finish'  2024-04-07T02:05  +2024-04-06T15:35:00Z '+1030' (table)\n+ survives the full log    - excluded    ? incomplete coverage\nonly chronology: 2024-04-06T14:25:00Z -> 2024-04-06T14:55:00Z -> 2024-04-06T15:05:00Z -> 2024-04-06T15:35:00Z","caption":"evidence/rollback.txt"},{"slot":"P07","title":"JATS Thread","name":"期刊交叉引用","category":"实用独立软件","purpose":"期刊制作人员检查排版前跨引用","mechanism":"以 rid 的 IDREFS 建有向图并核对目标类型、重复 ID 和多目标引用","io":"JATS XML → 定位到文章节点的编辑单","run":"python jats_thread.py examples/galley.xml --links","demo":"../../../../jats-thread--423832--p07/examples/galley.xml","demoName":"examples/galley.xml","readme":"../../../../jats-thread--423832--p07/README.md","review":"../../../../jats-thread--423832--p07/REVIEW.md","source":"../../../../jats-thread--423832--p07/jats_thread.py","directory":"jats-thread--423832--p07","kind":"text","sample":"\u003c?xml version=\"1.0\"?>\n\u003carticle article-type=\"research-article\" xmlns:m=\"http://www.w3.org/1998/Math/MathML\">\n  \u003cfront>\u003carticle-meta>\u003ctitle-group>\u003carticle-title>Counting sunlight on the reading room floor\u003c/article-title>\u003c/title-group>\u003c/article-meta>\u003c/front>\n  \u003cbody>\n    \u003csec id=\"windows\">\u003ctitle>Window observations\u003c/title>\n      \u003cp>Compare \u003cxref ref-type=\"fig\" rid=\"morning noon\">the two plans\u003c/xref> with \u003cxref ref-type=\"table\" rid=\"noon\">the noon counts\u003c/xref>.\u003c/p>\n      \u003cp>The caption cites \u003cxref ref-type=\"bibr\" rid=\"survey missing\">two surveys\u003c/xref>.\u003c/p>\n      \u003cp>Compare \u003cxref ref-type=\"fig\" rid=\"lobby\">the lobby photograph\u003c/xref> with \u003cxref ref-type=\"fig\">the courtyard\u003c/xref>.\u003c/p>\n      \u003cfig id=\"morning\">\u003clabel>Figure 1\u003c/label>\u003ccaption>\u003cp>East window.\u003c/p>\u003c/caption>\u003c/fig>\n      \u003cfig id=\"noon\">\u003clabel>Figure 2\u003c/label>\u003ccaption>\u003cp>South window.\u003c/p>\u003c/caption>\u003c/fig>\n      \u003cfig id=\"lobby\">\u003clabel>Figure 3\u003c/label>\u003c/fig>\n      \u003cfig id=\"lobby\">\u003clabel>Figure 4\u003c/label>\u003c/fig>","caption":"examples/galley.xml"},{"slot":"P08","title":"Sparse Image Map","name":"稀疏镜像地图","category":"实用独立软件","purpose":"镜像发布维护者核对 Android sparse 分块的逻辑布局和校验","mechanism":"流式解释 RAW、FILL、DONT_CARE 与 CRC32 分块，按逻辑块查询来源，明确未定义介质内容","io":"稀疏镜像 → 块区间图、校验诊断、定域读取","run":"python sparsemap.py verify examples/checked.simg --json","demo":"../../../../sparse-image-map--423832--p08/evidence/demo.txt","demoName":"evidence/demo.txt","readme":"../../../../sparse-image-map--423832--p08/README.md","review":"../../../../sparse-image-map--423832--p08/REVIEW.md","source":"../../../../sparse-image-map--423832--p08/sparsemap.py","directory":"sparse-image-map--423832--p08","kind":"text","sample":"$ python3 sparsemap.py map examples/release.simg\nevent=image  version=1.0  block_size=4096  blocks=7  chunks=4  physical_bytes=8272  logical_bytes=28672  file_header_bytes=28  chunk_header_bytes=12\nevent=chunk  chunk=0  kind=RAW  first_block=0  end_block=1  file_header=28  file_payload=40  payload_bytes=4096\nevent=chunk  chunk=1  kind=FILL  first_block=1  end_block=3  file_header=4136  file_payload=4148  payload_bytes=4  pattern_hex=78563412\nevent=chunk  chunk=2  kind=DONT_CARE  first_block=3  end_block=6  file_header=4152  file_payload=4164  payload_bytes=0\nevent=chunk  chunk=3  kind=RAW  first_block=6  end_block=7  file_header=4164  file_payload=4176  payload_bytes=4096\nexit 0\n\n$ python3 sparsemap.py locate examples/release.simg 2 --count 5 --json\n{\"event\":\"chunk\",\"chunk\":1,\"kind\":\"FILL\",\"first_block\":1,\"end_block\":3,\"file_header\":4136,\"file_payload\":4148,\"payload_bytes\":4,\"pattern_hex\":\"78563412\",\"match_\n{\"event\":\"chunk\",\"chunk\":2,\"kind\":\"DONT_CARE\",\"first_block\":3,\"end_block\":6,\"file_header\":4152,\"file_payload\":4164,\"payload_bytes\":0,\"match_first_block\":3,\"matc\n{\"event\":\"chunk\",\"chunk\":3,\"kind\":\"RAW\",\"first_block\":6,\"end_block\":7,\"file_header\":4164,\"file_payload\":4176,\"payload_bytes\":4096,\"match_first_block\":6,\"match_e","caption":"evidence/demo.txt"},{"slot":"P09","title":"Mirror Disk","name":"双曲镜盘","category":"视觉与交互作品","purpose":"访客在双曲圆盘绘制一个纹样并追踪镜像轨道","mechanism":"在测地线反射中传播不对称母题，按双曲群层数剪裁","io":"母题与镜面参数 → 圆盘及矢量版画","run":"在 Chromium 或 Firefox 打开 index.html","demo":"../../../../mirror-disk--423832--p09/index.html","demoName":"index.html","readme":"../../../../mirror-disk--423832--p09/README.md","review":"../../../../mirror-disk--423832--p09/REVIEW.md","source":"../../../../mirror-disk--423832--p09/geometry.js","directory":"mirror-disk--423832--p09","kind":"image","media":"../../../../mirror-disk--423832--p09/demo/indigo-shoal.svg","caption":"靛蓝鱼群 · 双曲反射图"},{"slot":"P10","title":"Kayles Stage","name":"末灯舞台","category":"完整游戏","purpose":"玩家面对若干连续灯列，轮流熄灭相邻一盏或两盏争夺末手","mechanism":"拆列后的 Sprague–Grundy 异或及可回放的最优回应","io":"局面和落子 → 结果、证明及重玩","run":"在现代浏览器打开 index.html","demo":"../../../../kayles-stage--423832--p10/index.html","demoName":"index.html","readme":"../../../../kayles-stage--423832--p10/README.md","review":"../../../../kayles-stage--423832--p10/REVIEW.md","source":"../../../../kayles-stage--423832--p10/engine.js","directory":"kayles-stage--423832--p10","kind":"image","media":"../../../../kayles-stage--423832--p10/evidence/v3-desktop.png","caption":"第一幕 · 舞台灯阵"},{"slot":"P11","title":"Seed Home","name":"归仓播种","category":"完整游戏","purpose":"玩家把播种盘最后一粒送入家仓来解开连走残局","mechanism":"精确播种、停仓与接力规则，状态记忆求解、关卡及重播","io":"盘面与行动 → 通关回放或不可解见证","run":"在现代浏览器打开 index.html","demo":"../../../../seed-home--423832--p11/index.html","demoName":"index.html","readme":"../../../../seed-home--423832--p11/README.md","review":"../../../../seed-home--423832--p11/REVIEW.md","source":"../../../../seed-home--423832--p11/engine.js","directory":"seed-home--423832--p11","kind":"image","media":"../../../../seed-home--423832--p11/evidence/v3-turn-token.png","caption":"第九关 · 逆向播种"},{"slot":"P12","title":"Combinator Lantern","name":"组合子灯笼","category":"基础系统","purpose":"语言学习者逐步检查组合子表达式的归约","mechanism":"SKI 归约路径、最左最外与最左最内策略、预算化轨迹","io":"组合子程序 → 步骤、正规形或明确超限","run":"python lantern.py compare 'K a (S I I (S I I))'","demo":"../../../../combinator-lantern--423832--p12/evidence/demo.txt","demoName":"evidence/demo.txt","readme":"../../../../combinator-lantern--423832--p12/README.md","review":"../../../../combinator-lantern--423832--p12/REVIEW.md","source":"../../../../combinator-lantern--423832--p12/lantern.py","directory":"combinator-lantern--423832--p12","kind":"text","sample":"normal   K a (S I I (S I I))\n  1  K @ root   [K a (S I I (S I I))]   →  a\nnormal-form after 1 step(s) · no reducible subtree\napplicative   K a (S I I (S I I))\n  1  S @ R   [S I I (S I I)]   →  K a (I (S I I) (I (S I I)))\n  2  I @ RL   [I (S I I)]   →  K a (S I I (I (S I I)))\n  3  I @ RR   [I (S I I)]   →  K a (S I I (S I I))\ncycle after 3 step(s) · identical to step 0; this strategy repeats","caption":"evidence/demo.txt"},{"slot":"P13","title":"Burning Graph","name":"沙堆与生成树","category":"基础系统","purpose":"代数学生检验有汇图稳定状态是否常返","mechanism":"无向多重图消稳、Dhar 燃烧判据和小图矩阵树计数交叉验证","io":"图和构型 → 燃烧序列、沙粒守恒与计数验证","run":"python burning.py examples/bridge.json --count","demo":"../../../../burning-graph--423832--p13/evidence/bridge.json","demoName":"evidence/bridge.json","readme":"../../../../burning-graph--423832--p13/README.md","review":"../../../../burning-graph--423832--p13/REVIEW.md","source":"../../../../burning-graph--423832--p13/burning.py","directory":"burning-graph--423832--p13","kind":"text","sample":"{\n  \"stable\": {\n    \"a\": 1,\n    \"b\": 2\n  },\n  \"odometer\": {\n    \"a\": 3,\n    \"b\": 1\n  },\n  \"sink_flux\": 5,\n  \"burn\": {\n    \"recurrent\": true,","caption":"evidence/bridge.json"},{"slot":"P14","title":"Retrograde Room","name":"逆行卡农","category":"创作工具","purpose":"作曲者为短旋律编排可重演的逆行与增值卡农","mechanism":"分数时值、逆序与延迟叠置，导出可试听的多轨 MIDI 和逐事件对位表","io":"音符短谱 → 精确节拍的多声部乐曲","run":"python room.py inspect examples/threading-water.canon","demo":"../../../../retrograde-room--423832--p14/demo/mix.wav","demoName":"demo/mix.wav","readme":"../../../../retrograde-room--423832--p14/README.md","review":"../../../../retrograde-room--423832--p14/REVIEW.md","source":"../../../../retrograde-room--423832--p14/room_score.py","directory":"retrograde-room--423832--p14","kind":"audio","media":"../../../../retrograde-room--423832--p14/demo/mix.wav","caption":"Threading Water · 三声部混音","audio":{"seconds":11.11,"peaks":[0.3,0.1933,0.1255,0.0862,0.0622,0.2984,0.1936,0.2999,0.242,0.1556,0.3426,0.3895,0.3531,0.3909,0.3347,0.4374,0.3442,0.3044,0.2923,0.2592,0.1282,0.1403,0.4247,0.3863,0.3201,0.4237,0.3736,0.299,0.295,0.2697,0.3429,0.3137,0.431,0.4187,0.3376,0.4329,0.3521,0.3075,0.2752,0.2509,0.3481,0.2589,0.3366,0.2953,0.3265,0.4378,0.3431,0.2608,0.2518,0.2339,0.4205,0.3351,0.2867,0.119,0.1173,0.4357,0.3316,0.304,0.264,0.2531,0.331,0.3279,0.3222,0.3354,0.3216,0.3281,0.3051,0.3242,0.3121,0.2843,0.3334,0.3149,0.2835,0.2581,0.2567,0.1348,0.1295,0.1403,0.1398,0.1333,0.1283,0.1244,0.1214,0.1191,0.1172,0.1403,0.1363,0.1306,0.1263,0.0,0.0,0.0,0.1403,0.1396,0.1333,0.1283,0.1244,0.1214,0.1191,0.1172]}},{"slot":"P15","title":"Slit Almanac","name":"时间切片图鉴","category":"视觉与交互作品","purpose":"影像作者改变时间采样方向把帧序列压成静态长曝光图版","mechanism":"二维时间切片映射与空间插值，从原始运动帧生成时空剖面","io":"帧序列与采样曲线 → 合成图及采样时间地图","run":"python almanac.py render examples/veil.json new-edition","demo":"../../../../slit-almanac--423832--p15/evidence/veil/plate.png","demoName":"evidence/veil/plate.png","readme":"../../../../slit-almanac--423832--p15/README.md","review":"../../../../slit-almanac--423832--p15/REVIEW.md","source":"../../../../slit-almanac--423832--p15/almanac.py","directory":"slit-almanac--423832--p15","kind":"image","media":"../../../../slit-almanac--423832--p15/evidence/veil/plate.png","caption":"Veil · 时间切片合成图"},{"slot":"P16","title":"Island After","name":"孤岛残局","category":"完整游戏","purpose":"两人在逐步封闭的棋盘上争夺最后可达的落点","mechanism":"滑行一枚棋子后封锁一格，可达组件分裂形成领地","io":"棋局或种子布局 → 胜负、可重放记录","run":"离线打开 offline.html；也可在目录运行 python -m http.server 3000 后访问 http://localhost:3000","demo":"../../../../island-after--423832--p16/offline.html","demoName":"offline.html","readme":"../../../../island-after--423832--p16/README.md","review":"../../../../island-after--423832--p16/REVIEW.md","source":"../../../../island-after--423832--p16/src/engine.js","directory":"island-after--423832--p16","kind":"image","media":"../../../../island-after--423832--p16/evidence/desktop.png","caption":"实机画面 · 岛屿棋局"}]</script><script>(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const records = JSON.parse(byId("records").textContent);
+  const order = [
+    "视觉与交互作品",
+    "完整游戏",
+    "创作工具",
+    "工程与科研",
+    "实用独立软件",
+    "基础系统",
+    "AI 工作流应用",
+  ];
+  const catalog = records
+    .slice()
+    .sort(
+      (a, b) =>
+        order.indexOf(a.category) - order.indexOf(b.category) ||
+        a.slot.localeCompare(b.slot),
+    );
+  const mobile = matchMedia("(max-width:640px)");
+  const search = byId("query"),
+    categories = byId("category"),
+    list = byId("list");
+  const groups = order.filter((c) => records.some((r) => r.category === c));
+  let current =
+    records.find((r) => "#" + r.slot === location.hash) ||
+    records.find((r) => r.slot === "P09") ||
+    catalog[0];
+  for (const group of groups) categories.add(new Option(group, group));
+  byId("total").textContent =
+    records.length + " 件作品 · " + groups.length + " 个类别";
+  const write = (id, t) => {
+    byId(id).textContent = t;
+  };
+  function element(tag, cls, value) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  }
+  function audioView(row) {
+    const box = element("div", "sound");
+    const title = element("h3", "", "Threading Water");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 400 80");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    const max = Math.max(...row.audio.peaks, 0.01);
+    path.setAttribute(
+      "d",
+      row.audio.peaks
+        .map(
+          (v, i) =>
+            "M" +
+            (i * 4 + 2) +
+            " " +
+            (40 - (v / max) * 36) +
+            "v" +
+            ((2 * v) / max) * 36,
+        )
+        .join(""),
+    );
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2");
+    svg.append(path);
+    const player = element("audio");
+    player.controls = true;
+    player.preload = "metadata";
+    player.src = row.media;
+    player.setAttribute("aria-label", row.caption);
+    box.append(title, svg, player);
+    return box;
+  }
+  function show(row) {
+    current = row;
+    byId("exhibit").hidden = !row;
+    byId("emptyView").hidden = !!row;
+    const media = byId("media");
+    media.querySelector("audio")?.pause();
+    media.replaceChildren();
+    if (!row) return;
+    write("slot", row.slot);
+    write("class", row.category);
+    write("name", row.name);
+    write("official", row.title);
+    write("purpose", row.purpose);
+    write("mechanism", row.mechanism);
+    write("io", row.io);
+    write("cwd", "项目目录  " + row.directory + "/");
+    write("command", row.run);
+    byId("source").href = row.source;
+    byId("readme").href = row.readme;
+    byId("review").href = row.review;
+    byId("demo").href = row.demo;
+    write(
+      "demo",
+      row.demoName.endsWith(".html")
+        ? "打开作品"
+        : row.kind === "audio"
+          ? "打开音频"
+          : "查看演示文件",
+    );
+    write("caption", row.caption);
+    if (row.kind === "image") {
+      const image = element("img");
+      image.src = row.media;
+      image.alt = row.caption;
+      media.dataset.kind = row.slot === "P09" ? "art" : "screen";
+      media.append(image);
+      write("mediaType", row.media.split(".").at(-1).toUpperCase());
+    } else if (row.kind === "audio") {
+      media.dataset.kind = "audio";
+      media.append(audioView(row));
+      write("mediaType", "WAV · " + row.audio.seconds + " s");
+    } else {
+      media.dataset.kind = "text";
+      media.append(element("pre", "", row.sample));
+      write("mediaType", "文件节选");
+    }
+  }
+  function toggle(open) {
+    document.querySelector(".catalog").classList.toggle("open", open);
+    const btn = byId("toggle");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.firstChild.textContent = open ? "收起目录 " : "选择作品 ";
+    btn.lastElementChild.textContent = open ? "−" : "＋";
+  }
+  function select(row, focusDetail = false) {
+    show(row);
+    for (const btn of list.children)
+      btn.setAttribute("aria-pressed", String(btn.dataset.id === row.slot));
+    if (location.hash !== "#" + row.slot) location.hash = row.slot;
+    if (focusDetail && mobile.matches) {
+      toggle(false);
+      byId("name").focus({ preventScroll: true });
+    }
+    write("announce", "已选择 " + row.name);
+  }
+  function filtered() {
+    const words = search.value
+      .trim()
+      .toLocaleLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    return catalog.filter(
+      (r) =>
+        (!categories.value || r.category === categories.value) &&
+        words.every((w) =>
+          [r.slot, r.name, r.title, r.purpose, r.category, r.mechanism]
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(w),
+        ),
+    );
+  }
+  function applyFilters() {
+    const rows = filtered();
+    if (!current || !rows.includes(current)) {
+      show(rows[0] || null);
+      if (current) history.replaceState(null, "", "#" + current.slot);
+    }
+    const items = rows.map((row) => {
+      const b = element("button", "item");
+      b.type = "button";
+      b.dataset.id = row.slot;
+      b.setAttribute("aria-pressed", String(row === current));
+      b.append(element("span", "id", row.slot));
+      const text = element("span");
+      text.append(
+        element("strong", "", row.name),
+        element("small", "", row.title),
+      );
+      b.append(text);
+      const mark = element("span", "mark", "›");
+      mark.setAttribute("aria-hidden", "true");
+      b.append(mark);
+      b.addEventListener("click", () => select(row, true));
+      return b;
+    });
+    list.replaceChildren(...items);
+    byId("nothing").hidden = !!rows.length;
+    write(
+      "listStatus",
+      rows.length +
+        " / " +
+        records.length +
+        " 件" +
+        (rows.length > 4 ? " · 上下滑动目录" : ""),
+    );
+    write(
+      "found",
+      String(rows.length).padStart(2, "0") +
+        " / " +
+        String(records.length).padStart(2, "0"),
+    );
+    write("announce", rows.length + " 件匹配作品");
+  }
+  search.addEventListener("input", applyFilters);
+  categories.addEventListener("change", applyFilters);
+  byId("reset").onclick = () => {
+    search.value = "";
+    categories.value = "";
+    applyFilters();
+    search.focus();
+  };
+  byId("toggle").onclick = () =>
+    toggle(byId("toggle").getAttribute("aria-expanded") !== "true");
+  list.addEventListener("keydown", (e) => {
+    const buttons = Array.from(list.children),
+      index = buttons.indexOf(e.target);
+    if (index < 0) return;
+    const target = {
+      ArrowUp: Math.max(0, index - 1),
+      ArrowDown: Math.min(buttons.length - 1, index + 1),
+      Home: 0,
+      End: buttons.length - 1,
+    }[e.key];
+    if (target !== undefined) {
+      e.preventDefault();
+      buttons[target].focus();
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    const row = records.find((r) => "#" + r.slot === location.hash);
+    if (row && row !== current) {
+      if (!filtered().includes(row)) {
+        search.value = "";
+        categories.value = "";
+      }
+      show(row);
+      applyFilters();
+    }
+  });
+  show(current);
+  applyFilters();
+})();
+</script></body></html>

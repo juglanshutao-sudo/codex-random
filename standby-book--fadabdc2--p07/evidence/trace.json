@@ -1,0 +1,172 @@
+{
+  "cues": [
+    {
+      "id": "S10",
+      "label": "Platform rain",
+      "point": "House dark",
+      "source": "manual GO",
+      "relative_to": null,
+      "trigger_ms": 0,
+      "start_ms": 0,
+      "end_ms": 18000,
+      "pre_ms": 0,
+      "duration_ms": 18000,
+      "post_ms": 2000,
+      "next": "continue",
+      "earliest_trigger_ms": 0,
+      "latest_trigger_ms": 0,
+      "earliest_start_ms": 0,
+      "latest_start_ms": 0,
+      "earliest_end_ms": 18000,
+      "latest_end_ms": 18000
+    },
+    {
+      "id": "LX11",
+      "label": "Window catches light",
+      "point": "",
+      "source": "continue from S10",
+      "relative_to": null,
+      "trigger_ms": 2000,
+      "start_ms": 3250,
+      "end_ms": 6750,
+      "pre_ms": 1250,
+      "duration_ms": 3500,
+      "post_ms": 0,
+      "next": "follow",
+      "earliest_trigger_ms": 2000,
+      "latest_trigger_ms": 2000,
+      "earliest_start_ms": 3250,
+      "latest_start_ms": 3250,
+      "earliest_end_ms": 6750,
+      "latest_end_ms": 6750
+    },
+    {
+      "id": "V12",
+      "label": "Departure board pulses",
+      "point": "",
+      "source": "follow from LX11",
+      "relative_to": null,
+      "trigger_ms": 6750,
+      "start_ms": 6750,
+      "end_ms": 7550,
+      "pre_ms": 0,
+      "duration_ms": 800,
+      "post_ms": 0,
+      "next": "manual",
+      "earliest_trigger_ms": 6750,
+      "latest_trigger_ms": 6750,
+      "earliest_start_ms": 6750,
+      "latest_start_ms": 6750,
+      "earliest_end_ms": 7550,
+      "latest_end_ms": 7550
+    },
+    {
+      "id": "S20",
+      "label": "Latch clicks",
+      "point": "Hand leaves the latch",
+      "source": "manual GO",
+      "relative_to": "S20",
+      "trigger_ms": 0,
+      "start_ms": 0,
+      "end_ms": 200,
+      "pre_ms": 0,
+      "duration_ms": 200,
+      "post_ms": 0,
+      "next": "continue",
+      "earliest_trigger_ms": 0,
+      "latest_trigger_ms": 22000,
+      "earliest_start_ms": 0,
+      "latest_start_ms": 22000,
+      "earliest_end_ms": 200,
+      "latest_end_ms": 22200
+    },
+    {
+      "id": "LX21",
+      "label": "Carriage warms",
+      "point": "",
+      "source": "continue from S20",
+      "relative_to": "S20",
+      "trigger_ms": 0,
+      "start_ms": 750,
+      "end_ms": 3250,
+      "pre_ms": 750,
+      "duration_ms": 2500,
+      "post_ms": 0,
+      "next": "follow",
+      "earliest_trigger_ms": 0,
+      "latest_trigger_ms": 22000,
+      "earliest_start_ms": 750,
+      "latest_start_ms": 22750,
+      "earliest_end_ms": 3250,
+      "latest_end_ms": 25250
+    },
+    {
+      "id": "S22",
+      "label": "Motor recedes",
+      "point": "",
+      "source": "follow from LX21",
+      "relative_to": "S20",
+      "trigger_ms": 3250,
+      "start_ms": 3250,
+      "end_ms": 9250,
+      "pre_ms": 0,
+      "duration_ms": 6000,
+      "post_ms": 0,
+      "next": "manual",
+      "earliest_trigger_ms": 3250,
+      "latest_trigger_ms": 25250,
+      "earliest_start_ms": 3250,
+      "latest_start_ms": 25250,
+      "earliest_end_ms": 9250,
+      "latest_end_ms": 31250
+    },
+    {
+      "id": "LX30",
+      "label": "Platform empties",
+      "point": "Conductor turns away",
+      "source": "manual GO",
+      "relative_to": null,
+      "trigger_ms": 22000,
+      "start_ms": 22500,
+      "end_ms": 26500,
+      "pre_ms": 500,
+      "duration_ms": 4000,
+      "post_ms": 0,
+      "next": "manual",
+      "earliest_trigger_ms": 22000,
+      "latest_trigger_ms": 22000,
+      "earliest_start_ms": 22500,
+      "latest_start_ms": 22500,
+      "earliest_end_ms": 26500,
+      "latest_end_ms": 26500
+    }
+  ],
+  "overlaps": [
+    {
+      "ids": [
+        "S10",
+        "LX11"
+      ],
+      "relative_to": null,
+      "from_ms": 3250,
+      "to_ms": 6750
+    },
+    {
+      "ids": [
+        "S10",
+        "V12"
+      ],
+      "relative_to": null,
+      "from_ms": 6750,
+      "to_ms": 7550
+    }
+  ],
+  "unrecorded_go_windows": {
+    "S20": {
+      "through_go": "LX30",
+      "latest_ms": 22000,
+      "from_go": "S10",
+      "earliest_ms": 0
+    }
+  }
+}

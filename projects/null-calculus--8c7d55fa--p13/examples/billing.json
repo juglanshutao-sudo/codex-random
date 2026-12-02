@@ -1,0 +1,6 @@
+{
+  "title": "对账：去掉合同币种比较后的空值补偿",
+  "domains": {"booked": ["USD", "CNY", null], "invoiced": ["CNY", null, "USD"]},
+  "left": "booked IS DISTINCT FROM invoiced",
+  "right": "booked <> invoiced"
+}

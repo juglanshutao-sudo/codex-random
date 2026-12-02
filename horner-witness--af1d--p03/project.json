@@ -4,16 +4,32 @@
   "project_id": "20261201-af1d1e5384-P03",
   "title": "Horner Witness",
   "category": "F",
-  "core_mechanism": "Compensated Horner with error-free transforms versus ordinary evaluation against exact dyadic oracle and locked condition bands",
-  "purpose": "Audit digits lost near repeated polynomial roots",
+  "core_mechanism": "用无误差变换补偿 Horner 递推，以精确二进有理数对照普通求值、补偿求值及高精度十进制舍入。",
+  "purpose": "核查多项式在重根附近求值损失了多少有效数字。",
   "inputs_outputs": "coefficients, dyadic points → per-case error ratios and rejection decision",
   "owner_task": "/root/p03",
   "project_path": "horner-witness--af1d--p03",
-  "status": "独立评审及改进中",
-  "version": "V1",
+  "status": "已通过独立复验",
+  "version": "V3",
   "research": true,
-  "evidence_commit": "9aeff9f25ea9baa25310fc04d1465ea2cb5446dc",
-  "demo": "README.md",
-  "run": "README.md",
-  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P03-method.md"
+  "evidence_commit": "7f2e761ceb5c4374f61ff414f0aac592e75176e4",
+  "demo": "evidence/cancellation.png",
+  "run": "python3 -B witness.py trace main-n13-plus-m17-k14",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P03-final.md",
+  "summary": "主区间的补偿法在 209 例中有 183 例达到改善门槛；160 位十进制参考在完整主网格中仍有 9 次相邻浮点误判，预登记联合假设被反驳。",
+  "keywords": [
+    "多项式求值",
+    "重根",
+    "消去误差",
+    "补偿Horner",
+    "舍入",
+    "binary64",
+    "精确有理数"
+  ],
+  "reviewers": [
+    "/root/research_theory",
+    "/root/research_method",
+    "/root/research_reproduce",
+    "/root/p12"
+  ]
 }

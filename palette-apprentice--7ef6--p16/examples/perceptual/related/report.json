@@ -1,0 +1,69 @@
+{
+  "budget": 8,
+  "target_size": [
+    192,
+    112
+  ],
+  "target_sha256": "c0d628196b7a7ebb4bdfcfc59bd897b87d5199dd85b40e18ca154ba3ffe764f9",
+  "target_is_reference": false,
+  "assignment": "nearest squared Lab \u0394E76 (fixed-point) distance, first swatch wins ties",
+  "results": {
+    "transfer": {
+      "rgb_sse": 4397635,
+      "rgb_rmse": 8.256374,
+      "delta_e76_mean": 3.542543,
+      "delta_e76_p95": 7.453817,
+      "file": "transfer.png",
+      "codebook_size": 8,
+      "used_colors": 8,
+      "swatches": [
+        "#FFBF67",
+        "#101826",
+        "#C8896D",
+        "#664E61",
+        "#1B2C40",
+        "#9D665E",
+        "#3A3B51",
+        "#805664"
+      ]
+    },
+    "fixed_rgb_grid": {
+      "rgb_sse": 392069396,
+      "rgb_rmse": 77.958095,
+      "delta_e76_mean": 32.307251,
+      "delta_e76_p95": 52.999263,
+      "file": "fixed_rgb_grid.png",
+      "codebook_size": 8,
+      "used_colors": 3,
+      "swatches": [
+        "#000000",
+        "#FFFFFF",
+        "#0000FF",
+        "#00FF00",
+        "#00FFFF",
+        "#FF0000",
+        "#FF00FF",
+        "#FFFF00"
+      ]
+    },
+    "pillow_median_cut": {
+      "rgb_sse": 5707634,
+      "rgb_rmse": 9.406061,
+      "delta_e76_mean": 3.985047,
+      "delta_e76_p95": 8.844731,
+      "file": "pillow_median_cut.png",
+      "codebook_size": 8,
+      "used_colors": 8,
+      "swatches": [
+        "#A77669",
+        "#6F5365",
+        "#5A4555",
+        "#3D4056",
+        "#2B354A",
+        "#202E43",
+        "#172537",
+        "#101A29"
+      ]
+    }
+  }
+}

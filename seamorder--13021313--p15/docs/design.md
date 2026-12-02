@@ -1,0 +1,33 @@
+# Design and scope
+
+## Workshop question
+
+Can a designer work from a finished patch layout to a checkable order before drafting section templates? In Electric Quilt 8's published workflow, an edited block may need manual grouping followed by numbering. Clover's illustrated Pine Tree example completes two separate sections before sewing their common seam. The straight joins between completed units in that workflow are the target here. The practical comparison is the number of joins and damaged plans the program can check from the same drawing. We did not time a human designer or physically sew these samples.
+
+The hard cases are exact collinearity when a long edge touches multiple short edges, and proving a blocked result when several earlier splits were possible. Python integer predicates remove tolerances. The outputs include a witness that a separate algorithm can check. All four example layouts and the diagrams are original. The project uses only Python's standard library and a browser or SVG viewer for printing.
+
+## Geometry and correctness
+
+A counterclockwise convex ring has all its points on the left of every oriented boundary edge. The validator checks these supporting half-planes, rejects repeated vertices and degenerate areas, and checks that its signed area agrees with its convex hull. Once normalized, a hull supplies the same corners regardless of starting vertex, intermediate collinear points or winding. Containment follows from the outline's half-planes. For each pair of convex patches the separating-axis criterion tests whether one polygon edge has the other polygon entirely on its exterior side, allowing contact. With no overlapping interiors and all pieces contained in the outline, equality of summed and outline area proves coverage: the finite union of closed polygons is closed, so a missing point leaves a relatively open gap with positive area.
+
+A full dividing seam contains an open interval of some patch edge, so its line must appear among the finitely many input edge supports. Normalize the integer line equation by the normal's greatest common divisor and sign. Test every patch's vertices against that line. A genuine division leaves nonempty groups on both sides, with no patch straddling the line. The exposed seam's extreme contact vertices give exact integer endpoints.
+
+Choosing the first valid division is complete. Given any slicing tree, restrict every node to one of the candidate line's closed half-planes. No leaf is cut through its interior. Drop nodes empty in area and suppress one-child joins. Every surviving split spans its new convex region because both child regions are intersections of half-planes. This leaves a slicing tree on each chosen side, even if the original tree started with another seam. Applying this argument recursively eliminates the need to backtrack. The same restriction argument applies to any convex subregion tiled by whole patches.
+
+For success the verifier merges hulls bottom-up, requires the reported endpoints to match a complete edge of each child, checks opposite sides, exact area conservation and child precedence, and recovers the entire boundary and piece set. For failure it checks that the claimed subset fills its convex hull, recomputes its edge supports, verifies each exterior support and confirms that the named blocker really straddles every remaining line. A convex unsliceable subset witnesses impossibility for the whole block. The checker shares integer primitives and input validation but does not call the planner.
+
+## References read on 2026-12-01
+
+- Electric Quilt, EQ8 support, “Sectioning, Numbering, and Saving Foundations.” The designer can group patches, assign or change numbers and preview the print layout. We compare against section-order entry and preserve machine-checkable order in JSON. EQ8 additionally provides interactive editing and template placement. [Source](https://support.electricquilt.com/articles/saving-the-foundation-piecing-numbering/)
+- Clover Needlecraft, “Foundation Paper Piecing Tutorial,” 2021-12-09, steps 10–19 and printing instructions. The two multi-patch units are completed separately and then joined. This motivates numbered compound joins, a distinction between face and paper orientation, and a print-scale check. Fabric sizes and seam allowances still require drafting. [Source](https://blog.clover-usa.com/2021/12/09/foundation-paper-piecing-tutorial/)
+- CGAL 6.1.1, 2D Polygon Partitioning Reference Manual, definitions and validity postconditions. The checks distinguish a valid partition from individually valid polygons. We implement the exact convex case with containment, pairwise interior separation and area, then separately decide sewability. CGAL supports broader operations including decomposition of nonconvex inputs. Documentation consulted for comparison. No code or artwork incorporated. [Source](https://doc.cgal.org/6.1.1/Partition_2/group__PkgPartition2Ref.html)
+
+## Exact minimum assembly depth
+
+A leaf has depth zero. Joining two units gives one plus the greater child depth. A depth-d binary tree has at most 2^d leaves, so the first admissible bound is the ceiling of the binary logarithm of the number of patches. The default slicing witness supplies an attainable upper bound. At each intermediate bound the optimizer searches every legal supporting line, excluding splits with a child exceeding its leaf capacity. It caches results by subset and remaining depth. Trying the most even split first affects the enumeration order only. Failure at every smaller admissible bound proves minimal depth of the returned plan. The number of subsets may grow exponentially.
+
+A separate oracle enumerates all rectangular tilings on a 3×3 integer cell grid. Its bottom-up subproblem pairs previously achievable rectangles whenever the selected leaves exactly fill a rectangle. It finds optimal heights by enumeration of unordered bipartitions, without using the planner's line search. It covers all 322 such tilings, including two spirals that remain blocked.
+
+## External geometry
+
+The seven-patch [Tangram input](../examples/tangram.json) transcribes the seven filled paths in Sarang's public-domain geometric work, *Tangram diagram.svg*, Commons file version 2014-03-06 08:57 UTC. The source SVG SHA-256 is de38fffecce8f2f562f0f06c1bf29fd12bd29e7246c810717c0f19e3207385b2. We fetched the published SVG and converted its vertices to lattice coordinates using (x−28)/132 and (556−y)/132. Patch names are ours. Running the standard planner and replay on those seven externally authored polygons checks six joins at minimum depth four. [Source, version and public-domain declaration](https://commons.wikimedia.org/wiki/File:Tangram_diagram.svg)

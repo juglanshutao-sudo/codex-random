@@ -1,0 +1,92 @@
+{
+  "invalid": [
+    {
+      "field": "lat",
+      "message": "请输入南北纬 5° 至 90° 内的有效纬度。"
+    },
+    {
+      "field": "lon",
+      "message": "请输入 −180° 至 +180° 之间的经度。"
+    },
+    {
+      "field": "utc",
+      "message": "请输入 1900 至 2099 年的完整 UTC 日期和时刻。"
+    }
+  ],
+  "sites": [
+    {
+      "labelOnBothPages": "35.680 deg N / 139.690 deg E",
+      "pages": [
+        {
+          "widthMm": 209.88865288628472,
+          "heightMm": 297.01066063774954,
+          "pivotMm": [
+            104.9982421875,
+            136.99964803059893
+          ],
+          "calibrationBarMm": 49.99915929370456
+        },
+        {
+          "widthMm": 209.88865288628472,
+          "heightMm": 297.01066063774954,
+          "pivotMm": [
+            104.9982421875,
+            136.99964803059893
+          ],
+          "calibrationBarMm": 49.99915929370456
+        }
+      ],
+      "pivotOffsetMm": 0.0
+    },
+    {
+      "labelOnBothPages": "33.450 deg S / 70.670 deg W",
+      "pages": [
+        {
+          "widthMm": 209.88865288628472,
+          "heightMm": 297.01066063774954,
+          "pivotMm": [
+            104.9982421875,
+            136.99964803059893
+          ],
+          "calibrationBarMm": 49.99915929370456
+        },
+        {
+          "widthMm": 209.88865288628472,
+          "heightMm": 297.01066063774954,
+          "pivotMm": [
+            104.9982421875,
+            136.99964803059893
+          ],
+          "calibrationBarMm": 49.99915929370456
+        }
+      ],
+      "pivotOffsetMm": 0.0
+    }
+  ],
+  "mobile": [
+    {
+      "site": "north",
+      "case": "upper transit",
+      "name": "参宿四 · Betelgeuse",
+      "position": "高度 +61.7° / 方位 180.0°"
+    },
+    {
+      "site": "north",
+      "case": "rising",
+      "name": "参宿四 · Betelgeuse",
+      "position": "高度 +0.0° / 方位 80.9°"
+    },
+    {
+      "site": "south",
+      "case": "upper transit",
+      "name": "天狼星 · Sirius",
+      "position": "高度 +73.3° / 方位 0.0°"
+    },
+    {
+      "site": "south",
+      "case": "rising",
+      "name": "天狼星 · Sirius",
+      "position": "高度 +0.0° / 方位 110.2°"
+    }
+  ]
+}

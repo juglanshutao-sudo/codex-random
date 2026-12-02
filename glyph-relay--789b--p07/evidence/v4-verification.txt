@@ -1,0 +1,44 @@
+PASS multilingual invitation, per-font reasons, full evidence reopen, tampered replay
+PASS byte/scalar spans, CRLF, bidi, flag, skin modifier, ZWJ, unsupported and lone selectors, empty input
+PASS supplementary selector with nondefault glyph and no nominal base, disjoint font coverage
+PASS invalid UTF-8 and font, overlap, invalid report, previous export retained
+64 clusters / 22 runs / 3 missing
+  F1  "Dispatch.ttf"  708eafe405ed
+  F2  "Archive.ttf"  10e84e4d4e92
+  F3  "NaskhDesk.ttf"  16600c96e2e6
+  F4  "Signals.ttf"  f76a20660c8b
+run  0     0..20   F1  cmap-candidate "Doors open at 18:30."
+run  1    20..21   -   layout         "\n"
+run  2    21..24   F1  cmap-candidate "Caf"
+run  3    24..25   F2  cmap-candidate "é"
+run  4    25..28   F1  cmap-candidate " · "
+run  5    28..35   F2  cmap-candidate "Αίθουσα"
+run  6    35..36   F1  cmap-candidate " "
+run  7    36..37   F2  cmap-candidate "Β"
+run  8    37..40   F1  cmap-candidate " · "
+run  9    40..46   F3  cmap-candidate "القاعة"
+run 10    46..47   F1  cmap-candidate " "
+run 11    47..48   F3  cmap-candidate "ب"
+run 12    48..49   -   layout         "\n"
+run 13    49..53   F1  cmap-candidate "Lab "
+run 14    53..54   F4  cmap-candidate "👩‍🔬"
+run 15    54..56   F1  cmap-candidate "  "
+run 16    56..57   F4  cmap-candidate "♥️"
+run 17    57..59   F1  cmap-candidate "  "
+run 18    59..60   -   missing        "→"
+run 19    60..61   F1  cmap-candidate " "
+run 20    61..63   -   missing        "東京"
+run 21    63..64   -   layout         "\n"
+Replay matches all 64 clusters and 22 runs.
+runs[0].font -> exit 2, glyph-relay: inconsistent report: runs[0].font is unknown
+runs[0].clusters -> exit 2, glyph-relay: inconsistent report: runs[0].clusters range must begin at 0 and end within 64
+runs[0].font -> exit 2, glyph-relay: inconsistent report: runs[0] differs from cluster font or status
+runs[1].clusters -> exit 2, glyph-relay: inconsistent report: runs[1].clusters range must begin at 20 and end within 64
+runs[0].utf8 -> exit 2, glyph-relay: inconsistent report: runs[0].utf8 range
+clusters[1].scalars -> exit 2, glyph-relay: inconsistent report: clusters[1].scalars range
+summary[None].missing -> exit 2, glyph-relay: inconsistent report: summary differs from cluster and run counts
+original report -> exit 0, cluster 24 retains its combining accent
+PASS 16 isolated evidence edits rejected before printing; intact report reopened
+PASS ordinary glyph, gid zero/type, repeated scalars, UVS, standalone selector, ZWJ/layout, missing and duplicate witnesses
+PASS Arabic RTL glyph provenance, UPEM and positions, partial range and wrong font/range rejection
+PASS same cmap / different shaping: [('Signals.ttf', 1), ('Signals-NoGSUB.ttf', 2)]

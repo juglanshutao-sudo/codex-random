@@ -1,0 +1,6 @@
+# VOiCES Room 1 impulse recording
+
+SRI International and Lab41 (In-Q-Tel), *Voices Obscured in Complex Environmental Settings*. The corpus paper describes furnished rooms, microphone placements and a recorded transient for probing room response. The file here is the 8 kHz mono WAV distributed for TorchAudio's room impulse response tutorial. DecayBench renamed the file and retained its bytes. Attribution applies to the audio, independently of the DecayBench source. [Corpus paper and Creative Commons attribution statement](https://www.sri.com/wp-content/uploads/2021/12/voices_obscured_in_complex_environmental_settings_voices_corpus.pdf) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+TorchAudio illustrates extraction of the main impulse between 1.01 and 1.30 seconds. This project uses that window and separately extends it to 1.50 and 2.00 seconds to show how the available tail changes the fitted decay. The accompanying metadata provides no calibrated broadband T20 for this microphone. [TorchAudio use of the source WAV](https://docs.pytorch.org/audio/stable/tutorials/audio_data_augmentation_tutorial.html) · [WAV source](https://download.pytorch.org/torchaudio/tutorial-assets/Lab41-SRI-VOiCES-rm1-impulse-mc01-stu-clo-8000hz.wav)
+fb3b9f78a7861badba4c4a74dc75398bfc8d4cc0c30cacf4381715a28b0bbcf2  examples/voices-room1.wav

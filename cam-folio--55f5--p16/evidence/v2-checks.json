@@ -1,0 +1,21 @@
+{
+  "schedules": 36,
+  "total_kinematic_rows": 22272,
+  "paired_motion_points": 4644,
+  "dwell_rows": 12984,
+  "cycle_residual_maxima": {
+    "mirror_max_abs_sum_deg": 3.552713678800501e-14,
+    "dwell_max_abs_pressure_deg": 0.0,
+    "diff_from_grid128_deg": 0.0,
+    "contact_closure_mm": 8.572527594031473e-15
+  },
+  "near_threshold_dwell": {
+    "base_mm": 1.00000001e-06,
+    "roller_mm": 1000000.0,
+    "v1_factor": 9.999778782798785e-13,
+    "v1_risk_rows": 13,
+    "v2_factor": 1.000000009999e-12,
+    "v2_risk_rows": 0,
+    "sample_rows": 13
+  }
+}

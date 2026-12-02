@@ -1,0 +1,11 @@
+{
+  "start": "scan",
+  "final": {"done": "0.1"},
+  "arcs": [
+    {"id":"catalogue",    "src":"scan",   "dst":"done",   "read":"catalogue", "write":"catalog",   "cost":"0.3"},
+    {"id":"keep-stem",    "src":"scan",   "dst":"suffix", "read":"catalog",   "write":"catalog",   "cost":"0.1"},
+    {"id":"drop-ue",      "src":"suffix", "dst":"done",   "read":"ue",        "write":"",          "cost":"0.2"},
+    {"id":"preserve",     "src":"scan",   "dst":"done",   "read":"catalogue", "write":"catalogue", "cost":"0.3"},
+    {"id":"mark",         "src":"suffix", "dst":"suffix", "read":"",          "write":"*",         "cost":"0.000000001"}
+  ]
+}

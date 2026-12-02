@@ -1,0 +1,12 @@
+OCLC_814388508.xml: exit 0
+{"summary": {"records": 1, "groups": 0, "issues": 0}, "issues": [], "isbn13": ["9789608838765", "9789608838765"]}
+summerland.xml: exit 0
+{"summary": {"records": 1, "groups": 0, "issues": 1}, "issues": [{"record": "1:1", "field": "003", "kind": "missing_003", "raw": []}], "isbn13": ["9780786808779", "9780786816156"]}
+chabon-missing-subfield-code.xml: exit 0
+{"summary": {"records": 1, "groups": 0, "issues": 2}, "issues": [{"record": "1:1", "field": "020[1]/subfield[1]", "kind": "missing_subfield_code", "raw": "0679450041 (acid-free paper)"}, {"record": "1:1", "field": "003", "kind": "missing_003", "raw": []}], "isbn13": []}
+nested001.xml: exit 2
+folio: nested001.xml: 1:1 001[1] control field contains a child element
+qualifier-only.xml: exit 0
+{"summary": {"records": 1, "groups": 0, "issues": 1}, "issues": [{"record": "1:1", "field": "020[1]$q[1]", "kind": "orphan_qualifier", "raw": "paperback"}], "isbn13": []}
+encoding.xml: exit 2
+folio: encoding.xml: multi-byte encodings are not supported

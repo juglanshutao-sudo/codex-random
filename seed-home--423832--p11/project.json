@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "project_path": "seed-home--423832--p11",
+  "title": "Seed Home",
+  "category": "B",
+  "purpose": "玩家把播种盘最后一粒送入家仓来解开连走残局",
+  "main_user_action": "玩家把播种盘最后一粒送入家仓来解开连走残局",
+  "core_mechanism": "精确播种、停仓与接力规则，状态记忆求解、关卡及重播",
+  "inputs_outputs": "盘面与行动 → 通关回放或不可解见证",
+  "exploratory": false,
+  "version": "V3",
+  "status": "研发与独立复验通过",
+  "verified_code_commit": "8c30a53d41bf6e03cc982b61ff99089a814c03e0",
+  "verified_files": {
+    "app.js": "1ceab4b04512d1257789f7797679f7ecf1a9bbcb2b1685629ecd8131ac864408",
+    "campaign.js": "397b2c88378054bc3e6f0370cc9c26107224c3ab10cab39cc48944b2f3a395c3",
+    "demo.js": "6ab4a068566376d8c1303c897789cae6c6f6ad7ee2583a5f2724cf0bdc91bbb3",
+    "engine.js": "f1b1a061a5b49d614dea95c60ae20c624bcb20837801e1e61d4795a4113c735a",
+    "evidence/closed-field.json": "4510cebba8984761bc2aa684bbcaad8a057ec75ffc5a5e9583fae45f2e2461b6",
+    "evidence/demo-journal.json": "833928e3d2f02f95a4b618a904129f43f9d35c7267c7dc643d531401043d57ed",
+    "evidence/v0-probe.json": "05b6d840e7a0560299ad73deb351afc90152ae7db556149df902c275b41783a2",
+    "evidence/v1-desktop.png": "55c05b730161bfc7ac027a13971b97ffeaf581b127ecef6ad92970b956cce3c6",
+    "evidence/v1-mobile.png": "c62f0e761d2ccb550f45676d1f901bb38199a1e9a829762cac876a7710fdbe53",
+    "evidence/v2-desktop.png": "6f01879073b4235748858c34ea19738ae437f7f751f95364829a4b0d4b3edf29",
+    "evidence/v2-mobile.png": "6cabc8f0a7492263baca540e43a120dec75967cfd813b7e2e9e182e071207c29",
+    "evidence/v2-stranded-mobile.png": "9a03aabc2c1340eedaedbf2b07949b577df7e5bfe66a97b531ab317c1216091e",
+    "evidence/v3-browser.txt": "c4546e46562d80ede547440ca987e32663e3c10aaeaa362d667d8c8b686343dd",
+    "evidence/v3-campaign.json": "44e413fa542bdaed124124bff2565d77d7238a58f52f2d2a56d424bf5e4e1a2a",
+    "evidence/v3-desktop.png": "c05bfe55fbaf7846a51177233d8c6e431b2a2e6ec97c1ef6eca45caed05197f1",
+    "evidence/v3-mobile.png": "298321425f1304f4fea0c265c4621089feda188fd019777ac7f976d0cd74918e",
+    "evidence/v3-stranded-mobile.png": "20ec186c965b86c280262643d1d41f5a9e25a0f336b81e203cd912926710b3f4",
+    "evidence/v3-turn-token.png": "3555779c394427efaba1c15c92ba58fb8afc9c48268f441e69377c076253004a",
+    "evidence/winter-solution.json": "1b5fe04537ff39467620532784369f0fbc8bc13847da0eb7cb03d815d5bf0205",
+    "index.html": "dda4fa1fa931fecd906112f8c5c243024874315427c18b436e374ef1103951ee",
+    "journal.js": "7871b38cfc66466b1197dff3bb5cce738b549b46cc6caec27d6346566044f4e9",
+    "proof.js": "4e238249e254511419419fad088297dfd717e533434ac5232d94522a321366c6",
+    "style.css": "7951066700cc0677fc4afd8bd97e3bdaf148e07da498be67bbba8137541c4edf",
+    "tests/browser.py": "dccd572ee3d77832ac896c86bda8177d2d0d4461351cfb55e72f2a19993ce51c",
+    "tests/campaign.js": "cf9f9762397deadfd771687ccc457e6d35a7dffad48461b4bafb0c29302fe75a",
+    "tests/probe.js": "8b7a2451714326f4fbfe2953ff0244545580bc12235f14912c060d6c0a656226"
+  },
+  "demo": "index.html",
+  "run": "在现代浏览器打开 index.html",
+  "review": "REVIEW.md",
+  "test_command": [
+    "bash",
+    "-ec",
+    "node tests/campaign.js && python -B tests/browser.py"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p10",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P11-functional.md"
+    }
+  ],
+  "demand_evidence": null
+}

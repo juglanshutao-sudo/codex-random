@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "input_file": "sesar-1013184.txt",
+  "input_sha256": "c3047800adfe009bdbb4e32458bcd98d73ebcb10cf195a1d3552f45fc6f320ec",
+  "target": "S82 1013184",
+  "basis": "JD",
+  "epoch": "2453640.791375469104",
+  "period_days": "0.614318300907",
+  "after": "2454402.883312",
+  "selected_measurements": 291,
+  "filters": {
+    "SU": {
+      "detections": 53,
+      "fainter_than": 0,
+      "distinct_phases": 53,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.001490524175575",
+          "end_phase": "0.06593049932291",
+          "width_phase": "0.064439975147335",
+          "width_exact": "39586656043/614318300907",
+          "width_days": "0.039586656043",
+          "wraps": false,
+          "start_lines": [
+            73
+          ],
+          "end_lines": [
+            238
+          ],
+          "next_window": {
+            "start": "2454403.16130255097",
+            "available_from": "2454403.16130255097",
+            "end": "2454403.200889207013"
+          }
+        }
+      ]
+    },
+    "SG": {
+      "detections": 60,
+      "fainter_than": 0,
+      "distinct_phases": 60,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.082099997381708",
+          "end_phase": "0.145118247969135",
+          "width_phase": "0.063018250587427",
+          "width_exact": "38713264627/614318300907",
+          "width_days": "0.038713264627",
+          "wraps": false,
+          "start_lines": [
+            92
+          ],
+          "end_lines": [
+            102
+          ],
+          "next_window": {
+            "start": "2454403.210822425587",
+            "available_from": "2454403.210822425587",
+            "end": "2454403.249535690214"
+          }
+        }
+      ]
+    },
+    "SR": {
+      "detections": 60,
+      "fainter_than": 0,
+      "distinct_phases": 60,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.076674471241466",
+          "end_phase": "0.139692721828893",
+          "width_phase": "0.063018250587427",
+          "width_exact": "38713264627/614318300907",
+          "width_days": "0.038713264627",
+          "wraps": false,
+          "start_lines": [
+            93
+          ],
+          "end_lines": [
+            103
+          ],
+          "next_window": {
+            "start": "2454403.207489425587",
+            "available_from": "2454403.207489425587",
+            "end": "2454403.246202690214"
+          }
+        }
+      ]
+    },
+    "SI": {
+      "detections": 60,
+      "fainter_than": 0,
+      "distinct_phases": 60,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.07803044582137",
+          "end_phase": "0.141048696408798",
+          "width_phase": "0.063018250587427",
+          "width_exact": "38713264627/614318300907",
+          "width_days": "0.038713264627",
+          "wraps": false,
+          "start_lines": [
+            94
+          ],
+          "end_lines": [
+            104
+          ],
+          "next_window": {
+            "start": "2454403.208322425587",
+            "available_from": "2454403.208322425587",
+            "end": "2454403.247035690214"
+          }
+        }
+      ]
+    },
+    "SZ": {
+      "detections": 58,
+      "fainter_than": 0,
+      "distinct_phases": 58,
+      "status": "measured",
+      "widest_arcs": [
+        {
+          "start_phase": "0.080744022801804",
+          "end_phase": "0.143762273389231",
+          "width_phase": "0.063018250587427",
+          "width_exact": "38713264627/614318300907",
+          "width_days": "0.038713264627",
+          "wraps": false,
+          "start_lines": [
+            95
+          ],
+          "end_lines": [
+            105
+          ],
+          "next_window": {
+            "start": "2454403.209989425587",
+            "available_from": "2454403.209989425587",
+            "end": "2454403.248702690214"
+          }
+        }
+      ]
+    }
+  }
+}

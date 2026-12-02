@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P15",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "Pixel Opbook · QOI 像素账簿",
+  "name": "Pixel Opbook",
+  "category": "G",
+  "core_mechanism": "逐操作码追踪 QOI 文件中颜色、缓存和游程如何还原像素，并可双向转码。",
+  "purpose": "Image codec students inspect exactly how a QOI file decompresses and which operations cost bytes.",
+  "main_user_action": "Encode a raster, decode each opcode, inspect pixel history and compare a reference reader.",
+  "inputs_outputs": "QOI or portable raw sample to roundtripped pixel stream plus exact opcode byte/pixel ledger.",
+  "path": "pixel-opbook--3bac--p15",
+  "status": "研发与独立评审通过",
+  "version": "9e77cc78d0bcae40484193bbd602d4482a94b8e1",
+  "run": "python3 opbook.py inspect examples/workshop.qoi",
+  "demo": "evidence/workshop.txt",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P15/README.md",
+  "reviewers": [
+    "/root/fieldreview"
+  ],
+  "evidence": "8 对官方示例解码与 PNG 独立一致；四组用例与上游 C 编解码器双向互读。",
+  "reference_comparison": "evidence/references.md",
+  "exploratory": false,
+  "demand_evidence": "evidence/references.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ]
+}

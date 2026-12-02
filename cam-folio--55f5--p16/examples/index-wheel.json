@@ -1,0 +1,10 @@
+{
+  "name": "Index wheel / 18 mm transfer",
+  "base_radius_mm": 32, "roller_radius_mm": 5, "rpm": 48, "pressure_limit_deg": 27,
+  "segments": [
+    {"law": "4567", "span_deg": 100, "end_mm": 18},
+    {"law": "dwell", "span_deg": 55, "end_mm": 18},
+    {"law": "cycloidal", "span_deg": 135, "end_mm": 0},
+    {"law": "dwell", "span_deg": 70, "end_mm": 0}
+  ]
+}

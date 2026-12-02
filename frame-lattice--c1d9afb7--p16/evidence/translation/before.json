@@ -1,0 +1,53 @@
+{
+  "input_units": "m-N-Pa",
+  "free_dofs": 2,
+  "condition_Kff": 3.574329190217506,
+  "warning": null,
+  "cases": {
+    "down": {
+      "displacement_m": {
+        "a": [
+          0.0,
+          0.0
+        ],
+        "b": [
+          0.025,
+          -0.05
+        ],
+        "c": [
+          0.0,
+          0.0
+        ]
+      },
+      "reaction_N": {
+        "a": [
+          0.0,
+          1.0
+        ],
+        "b": [
+          0.0,
+          0.0
+        ],
+        "c": [
+          0.0,
+          0.0
+        ]
+      },
+      "axial_N": {
+        "ab": -1.0,
+        "bc": 0.0
+      },
+      "extension_m": {
+        "ab": -0.05,
+        "bc": 0.0
+      },
+      "strain_energy_J": 0.025,
+      "force_residual_N": [
+        0.0,
+        0.0
+      ],
+      "moment_residual_Nm": 0.0,
+      "free_residual_max_N": 0.0
+    }
+  }
+}

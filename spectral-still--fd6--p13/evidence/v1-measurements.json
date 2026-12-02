@@ -1,0 +1,69 @@
+{
+  "measurements": {
+    "carrier": {
+      "input_hz": 443.2000001894599,
+      "hold_hz": 443.20000654419385,
+      "repeated_frame_hz": 453.1245540556855,
+      "target_hz": 443.2,
+      "raw_hold_peak": 0.43011474609375,
+      "hold_rms_ratio": 0.9999122374292723
+    },
+    "unit_speed": {
+      "excluded_samples_each_edge": 1024,
+      "compared_samples": 29952,
+      "max_error_pcm_lsb": 0.0,
+      "rms_error_pcm_lsb": 0.0
+    },
+    "morph": {
+      "first_311_over_701_db": 122.63167316105836,
+      "final_701_over_311_db": 107.47514894553049,
+      "frames": 31260,
+      "expected_frames": 31260,
+      "joins": [
+        {
+          "sample": 8859,
+          "step": 0.0140380859375,
+          "nearby_p99": 0.036590576171875
+        },
+        {
+          "sample": 23385,
+          "step": 0.037139892578125,
+          "nearby_p99": 0.041259765625
+        }
+      ]
+    },
+    "stretched_single_sample_impulse": [
+      {
+        "fft": 256,
+        "p05_frame": 31872,
+        "p95_frame": 32128,
+        "energy90_ms": 16.0625,
+        "peak": 0.345916748046875
+      },
+      {
+        "fft": 1024,
+        "p05_frame": 31327,
+        "p95_frame": 32389,
+        "energy90_ms": 66.4375,
+        "peak": 0.538421630859375
+      },
+      {
+        "fft": 4096,
+        "p05_frame": 30258,
+        "p95_frame": 34816,
+        "energy90_ms": 284.9375,
+        "peak": 0.496826171875
+      }
+    ]
+  },
+  "checks": {
+    "carrier_within_0.05_hz": true,
+    "repeated_frame_error_exceeds_2_hz": true,
+    "hold_rms_within_10_percent": true,
+    "unit_speed_within_one_lsb": true,
+    "endpoint_separation_exceeds_35_db": true,
+    "cumulative_timing_exact": true,
+    "join_steps_within_1.5x_nearby_p99": true,
+    "longer_fft_spreads_impulse": true
+  }
+}

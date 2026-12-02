@@ -1,0 +1,19 @@
+test_cli_input_and_exit_contract (test_audit.Integrity.test_cli_input_and_exit_contract) ... ok
+test_external_doctype_and_published_jats (test_audit.Integrity.test_external_doctype_and_published_jats) ... ok
+test_malformed_identifiers_do_not_hide_unresolved_edges (test_audit.Integrity.test_malformed_identifiers_do_not_hide_unresolved_edges) ... ok
+test_namespaced_article_and_foreign_name_collisions (test_audit.Integrity.test_namespaced_article_and_foreign_name_collisions) ... ok
+test_normalized_id_targets_and_collisions (test_audit.Integrity.test_normalized_id_targets_and_collisions) ... ok
+test_ordered_edges_and_independent_diagnostics (test_audit.Integrity.test_ordered_edges_and_independent_diagnostics) ... ok
+test_table_footnote_context (test_audit.Integrity.test_table_footnote_context) ... ok
+test_unknown_type_is_visible_without_masking_link_resolution (test_audit.Integrity.test_unknown_type_is_visible_without_masking_link_resolution) ... ok
+test_unreadable_xml_discards_partial (test_audit.Integrity.test_unreadable_xml_discards_partial) ... ok
+test_variants_and_unspecified_type (test_audit.Integrity.test_variants_and_unspecified_type) ... ok
+test_xml_whitespace_and_order (test_audit.Integrity.test_xml_whitespace_and_order) ... ok
+test_multi_target_policy_depends_on_destination (test_profile.DeliveryProfile.test_multi_target_policy_depends_on_destination) ... ok
+test_profile_does_not_hide_broken_edges (test_profile.DeliveryProfile.test_profile_does_not_hide_broken_edges) ... ok
+test_rendered_markup_and_missing_callout_content (test_profile.DeliveryProfile.test_rendered_markup_and_missing_callout_content) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.139s
+
+OK

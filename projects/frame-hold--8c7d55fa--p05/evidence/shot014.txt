@@ -1,0 +1,21 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+sh014_v03.beauty.%04d.png  1001–1008  实有 4 帧
+缺帧：1002–1003, 1005–1006
+8 帧 · 原图 4 · 保持 3 · 指定 1
+已写计划 plan.json
+8 帧 · 原图 4 · 保持 3 · 指定 1
+已导出 handoff
+8 帧 · 原图 4 · 保持 3 · 指定 1
+逐帧摘要一致
+FFmpeg image2 已解码 RGB24 并核实 8 个时间位置
+1001 <- 1001  RGB24 md5=aadc9a8966862056b2e318cb30d401ab
+1002 <- 1001  RGB24 md5=aadc9a8966862056b2e318cb30d401ab
+1003 <- 1004  RGB24 md5=b99a95f634a366c42f0260d0970fb28c
+1004 <- 1004  RGB24 md5=b99a95f634a366c42f0260d0970fb28c
+1005 <- 1004  RGB24 md5=b99a95f634a366c42f0260d0970fb28c
+1006 <- 1004  RGB24 md5=b99a95f634a366c42f0260d0970fb28c
+1007 <- 1007  RGB24 md5=bc554def5cff8aa415eb61405d333a65
+1008 <- 1008  RGB24 md5=721be5ff4aea22d1470abc270d2a2eef
+{"recovered": [[1002, 1002]], "still_missing": [[1003, 1003], [1005, 1006]], "changed_originals": [], "lost_originals": [], "affected_outputs": [[1002, 1002]]}
+原计划已拒绝新增原图，未发布过时交付包

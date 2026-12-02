@@ -1,0 +1,344 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "hashseed": "0",
+  "conditions": "one untimed warmup per case; GC before each repeat; count and proof construction timed; parser, JSON and certificate replay excluded",
+  "workloads": [
+    {
+      "name": "ten disjoint binary ORs",
+      "variables": 20,
+      "clauses": 10,
+      "input_sha256": "7f88e7ddf2cf63b1ab1b5e6ce4191dbfbff978a2a0f1011db7c70f77d0d84b02",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "59049",
+          "nodes": 51,
+          "stats": {
+            "calls": 31,
+            "decisions": 10,
+            "products": 1,
+            "units": 10,
+            "cache_hits": 0,
+            "conflicts": 0,
+            "max_depth": 2
+          },
+          "samples_ms": [
+            0.182,
+            0.167,
+            0.157,
+            0.176,
+            0.161
+          ],
+          "median_ms": 0.167
+        },
+        {
+          "options": {
+            "decompose": true,
+            "cache": false
+          },
+          "count": "59049",
+          "nodes": 51,
+          "stats": {
+            "calls": 31,
+            "decisions": 10,
+            "products": 1,
+            "units": 10,
+            "cache_hits": 0,
+            "conflicts": 0,
+            "max_depth": 2
+          },
+          "samples_ms": [
+            0.159,
+            0.163,
+            0.155,
+            0.156,
+            0.24
+          ],
+          "median_ms": 0.159
+        },
+        {
+          "options": {
+            "decompose": false,
+            "cache": true
+          },
+          "count": "59049",
+          "nodes": 32,
+          "stats": {
+            "calls": 21,
+            "decisions": 10,
+            "products": 0,
+            "units": 10,
+            "cache_hits": 9,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            0.189,
+            0.206,
+            0.198,
+            0.197,
+            0.251
+          ],
+          "median_ms": 0.198
+        },
+        {
+          "options": {
+            "decompose": false,
+            "cache": false
+          },
+          "count": "59049",
+          "nodes": 4093,
+          "stats": {
+            "calls": 2047,
+            "decisions": 1023,
+            "products": 0,
+            "units": 1023,
+            "cache_hits": 0,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            10.258,
+            10.557,
+            10.109,
+            10.357,
+            10.363
+          ],
+          "median_ms": 10.357
+        }
+      ]
+    },
+    {
+      "name": "20-site line, no adjacent selections",
+      "variables": 20,
+      "clauses": 19,
+      "input_sha256": "4023502240baa5bd65e3b24c095fe3ec39b2b650c45fc91e785e1b977833313a",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "17711",
+          "nodes": 59,
+          "stats": {
+            "calls": 37,
+            "decisions": 18,
+            "products": 0,
+            "units": 35,
+            "cache_hits": 14,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            0.613,
+            0.65,
+            0.61,
+            0.619,
+            0.612
+          ],
+          "median_ms": 0.613
+        },
+        {
+          "options": {
+            "decompose": true,
+            "cache": false
+          },
+          "count": "17711",
+          "nodes": 1057,
+          "stats": {
+            "calls": 529,
+            "decisions": 264,
+            "products": 0,
+            "units": 463,
+            "cache_hits": 0,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            4.445,
+            4.381,
+            4.328,
+            4.97,
+            4.589
+          ],
+          "median_ms": 4.445
+        },
+        {
+          "options": {
+            "decompose": false,
+            "cache": true
+          },
+          "count": "17711",
+          "nodes": 59,
+          "stats": {
+            "calls": 37,
+            "decisions": 18,
+            "products": 0,
+            "units": 35,
+            "cache_hits": 14,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            0.488,
+            0.494,
+            0.489,
+            0.465,
+            0.483
+          ],
+          "median_ms": 0.488
+        },
+        {
+          "options": {
+            "decompose": false,
+            "cache": false
+          },
+          "count": "17711",
+          "nodes": 1057,
+          "stats": {
+            "calls": 529,
+            "decisions": 264,
+            "products": 0,
+            "units": 463,
+            "cache_hits": 0,
+            "conflicts": 0,
+            "max_depth": 10
+          },
+          "samples_ms": [
+            3.776,
+            3.88,
+            5.061,
+            3.439,
+            3.604
+          ],
+          "median_ms": 3.776
+        }
+      ]
+    },
+    {
+      "name": "5 queens",
+      "variables": 25,
+      "clauses": 165,
+      "input_sha256": "eb1c10aa5b39d8019b9b023fdef241e0bbad172177ebe6d68eeb5a22b7790746",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "10",
+          "nodes": 65,
+          "stats": {
+            "calls": 41,
+            "decisions": 20,
+            "products": 0,
+            "units": 273,
+            "cache_hits": 0,
+            "conflicts": 11,
+            "max_depth": 15
+          },
+          "samples_ms": [
+            6.165,
+            6.382
+          ],
+          "median_ms": 6.274
+        }
+      ]
+    },
+    {
+      "name": "6 queens",
+      "variables": 36,
+      "clauses": 296,
+      "input_sha256": "ed08291667d97f99f2345a369823d6544108fdba44e77b829e829a8a58018604",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "4",
+          "nodes": 253,
+          "stats": {
+            "calls": 157,
+            "decisions": 78,
+            "products": 0,
+            "units": 888,
+            "cache_hits": 0,
+            "conflicts": 75,
+            "max_depth": 24
+          },
+          "samples_ms": [
+            26.757,
+            25.106
+          ],
+          "median_ms": 25.931
+        }
+      ]
+    },
+    {
+      "name": "7 queens",
+      "variables": 49,
+      "clauses": 483,
+      "input_sha256": "d5853512a22d6a9c2c48cbccf5534a234dead9ef7cb7cf9cbd4824e740fc9f6a",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "40",
+          "nodes": 799,
+          "stats": {
+            "calls": 509,
+            "decisions": 254,
+            "products": 0,
+            "units": 3339,
+            "cache_hits": 0,
+            "conflicts": 215,
+            "max_depth": 36
+          },
+          "samples_ms": [
+            150.633,
+            109.4
+          ],
+          "median_ms": 130.017
+        }
+      ]
+    },
+    {
+      "name": "8 queens",
+      "variables": 64,
+      "clauses": 736,
+      "input_sha256": "51f53ce5ecf8f191d51975388870f7b2a19abd6b60bf7dc2201f227f638e7364",
+      "runs": [
+        {
+          "options": {
+            "decompose": true,
+            "cache": true
+          },
+          "count": "92",
+          "nodes": 3466,
+          "stats": {
+            "calls": 2161,
+            "decisions": 1080,
+            "products": 0,
+            "units": 13576,
+            "cache_hits": 0,
+            "conflicts": 989,
+            "max_depth": 48
+          },
+          "samples_ms": [
+            501.59,
+            512.174
+          ],
+          "median_ms": 506.882
+        }
+      ]
+    }
+  ]
+}

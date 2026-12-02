@@ -1,0 +1,53 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P15",
+  "slot": "P15",
+  "project_path": "orbit-etch--bcb7c28963--p15",
+  "category": "A",
+  "core_mechanism": "带转移约束的仿射迭代、分位密度映色和可重现种子",
+  "inputs_outputs": "矩阵与转移谱→可复刻数字版画和参数档",
+  "owner": "/root/p15",
+  "main_user_action": "用有记忆的随机迭代函数生成分层密度版画",
+  "claim_event_id": "a75955dcf747472eb41b8aba588d95c5",
+  "title": "Orbit Etch · 轨迹版画工坊",
+  "run": "在本目录运行 python3 -m http.server 8000 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:8000/",
+  "demo": "evidence/example-2600.png",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "c221391cc7c2576ad7c3f058ed5466ced2765308",
+  "exploratory": false,
+  "demand_evidence": "",
+  "reviewers": [
+    {
+      "agent": "/root/visual_review",
+      "role": "截图盲评及浏览器实操",
+      "report": "docs/reviews/visual.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "c42f43a36a4b534365309c7d39b08b3a7f06cfcc",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/example-2600.png",
+      "sha256": "ac67c8e0dd682677860b9f78cd3c20fa508c28d73631b19e0aee4ded57263aef"
+    },
+    {
+      "path": "evidence/revision.json",
+      "sha256": "31e93404fe11df18d15e221caad63202352d39ed3e65ca5347fb7e6a946d4291"
+    },
+    {
+      "path": "evidence/two-cycle.png",
+      "sha256": "cb1f51bdbd85c0b19e009cb07d865f7c96bdf2dd67739dd5ad18d49f3ca30b24"
+    },
+    {
+      "path": "evidence/desktop.png",
+      "sha256": "be967912e7e6805bd53965a78401dd2902e05e9e09a517308ed9954c906759e9"
+    },
+    {
+      "path": "docs/reviews/visual.md",
+      "sha256": "45861f4541992b2f503638d0b6ec4cb453c4441b4940e524cd1adadbc4dbed5d"
+    }
+  ]
+}

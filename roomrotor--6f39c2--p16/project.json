@@ -1,0 +1,42 @@
+{
+  "slot": "P16",
+  "project_id": "20261201-6f39c2-P16",
+  "name": "RoomRotor 稳定搭档配对与反证",
+  "project_path": "roomrotor--6f39c2--p16",
+  "purpose": "在同一组人各自给出偏好排序后，找出没有私下换搭档动机的配对，或解释无解过程。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "G",
+  "discipline": "组合算法与匹配",
+  "core_mechanism": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
+  "main_user_action": "录入偶数人各自的完整严格偏好表，执行求解，检查候选配对里的阻塞对或回放消除过程。",
+  "inputs_outputs": "匿名成员编号与完整排序 → 配对或无解消除轨迹；给定配对 → 所有阻塞对。",
+  "owner": "/root/p16",
+  "is_research": false,
+  "demand_source": "格拉斯哥原作者发布了读取偏好表的求解程序；Python matching 也单独提供稳定室友求解接口。",
+  "references": [
+    "https://www.sciencedirect.com/science/article/abs/pii/0196677485900331",
+    "https://www.dcs.gla.ac.uk/research/algorithms/stable/software/Roommates_Ada/READ_ME_Roommates.htm",
+    "https://daffidwilde.github.io/matching/docs/reference/stable_roommates.html"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 roomrotor.py solve examples/two-rotations.json",
+  "demo": "evidence/two-rotations.certificate.json",
+  "evidence": [
+    "evidence/two-rotations.certificate.json",
+    "evidence/oracle.json",
+    "evidence/no-solution.census.json",
+    "evidence/proof-comparison.json"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "d8dc111a63f35a638161e3e213c39d86c5ad3454",
+  "v1_review_commit": "500d0487aa0b85ee4d1c4724e49aa9f6b5d9c5ef",
+  "reviewers": [
+    "catalog"
+  ],
+  "final_reviewers": [
+    "catalog"
+  ]
+}

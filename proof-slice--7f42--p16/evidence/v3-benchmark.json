@@ -1,0 +1,467 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 5,
+  "cases": [
+    {
+      "derivations": 64,
+      "rational_bits": 8,
+      "topology": "sparse",
+      "source_bytes": 3427,
+      "source_sha256": "766f8337e5a5bc9c52c821e89cc79fdf749082276918fbfeb3f273e693677eed",
+      "trials": [
+        {
+          "trial": 1,
+          "mode": "retain",
+          "replay_ns": 10965833,
+          "peak_python_bytes": 105939,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 64,
+          "dependency_plan_ns": [
+            5929,
+            3585,
+            1693,
+            901,
+            821,
+            781,
+            721,
+            771,
+            711,
+            731,
+            621
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 193,
+          "slice_sha256": "ad1bd8e82bfc4c35cd0c105dff2483aaed8ed3d89fcceb029763a4b5ca0f3882"
+        },
+        {
+          "trial": 1,
+          "mode": "release",
+          "replay_ns": 11319777,
+          "peak_python_bytes": 34063,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 1
+        },
+        {
+          "trial": 2,
+          "mode": "release",
+          "replay_ns": 13753676,
+          "peak_python_bytes": 34063,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 1
+        },
+        {
+          "trial": 2,
+          "mode": "retain",
+          "replay_ns": 12608500,
+          "peak_python_bytes": 105939,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 64,
+          "dependency_plan_ns": [
+            6940,
+            3525,
+            1743,
+            931,
+            782,
+            841,
+            762,
+            711,
+            771,
+            802,
+            641
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 193,
+          "slice_sha256": "ad1bd8e82bfc4c35cd0c105dff2483aaed8ed3d89fcceb029763a4b5ca0f3882"
+        },
+        {
+          "trial": 3,
+          "mode": "retain",
+          "replay_ns": 12945507,
+          "peak_python_bytes": 105939,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 64,
+          "dependency_plan_ns": [
+            6400,
+            3486,
+            1763,
+            1052,
+            781,
+            771,
+            701,
+            791,
+            711,
+            691,
+            761
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 193,
+          "slice_sha256": "ad1bd8e82bfc4c35cd0c105dff2483aaed8ed3d89fcceb029763a4b5ca0f3882"
+        },
+        {
+          "trial": 3,
+          "mode": "release",
+          "replay_ns": 10535183,
+          "peak_python_bytes": 34063,
+          "peak_linux_rss_kib": 14592,
+          "max_live_derived_rows": 1
+        }
+      ],
+      "reference": {
+        "source": {
+          "exit": 0,
+          "success": true
+        },
+        "slice": {
+          "exit": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "derivations": 800,
+      "rational_bits": 8,
+      "topology": "sparse",
+      "source_bytes": 43102,
+      "source_sha256": "a1a38c1eee627fda21b4989dc3ba15317b6346d4dd2d3348f95af3713f3be797",
+      "trials": [
+        {
+          "trial": 1,
+          "mode": "retain",
+          "replay_ns": 131327656,
+          "peak_python_bytes": 1109127,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            11407,
+            4717,
+            1743,
+            961,
+            811,
+            851,
+            791,
+            751,
+            751,
+            811,
+            691
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 195,
+          "slice_sha256": "19e126c1e8a7a7df542036d273ede06484fd54a5c3147da424e7789a73414d2b"
+        },
+        {
+          "trial": 1,
+          "mode": "release",
+          "replay_ns": 128760546,
+          "peak_python_bytes": 256559,
+          "peak_linux_rss_kib": 14720,
+          "max_live_derived_rows": 1
+        },
+        {
+          "trial": 2,
+          "mode": "release",
+          "replay_ns": 123393795,
+          "peak_python_bytes": 256559,
+          "peak_linux_rss_kib": 14720,
+          "max_live_derived_rows": 1
+        },
+        {
+          "trial": 2,
+          "mode": "retain",
+          "replay_ns": 137003104,
+          "peak_python_bytes": 1109127,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            16655,
+            4467,
+            1663,
+            1012,
+            801,
+            912,
+            761,
+            812,
+            841,
+            801,
+            741
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 195,
+          "slice_sha256": "19e126c1e8a7a7df542036d273ede06484fd54a5c3147da424e7789a73414d2b"
+        },
+        {
+          "trial": 3,
+          "mode": "retain",
+          "replay_ns": 129927925,
+          "peak_python_bytes": 1109127,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            11928,
+            4397,
+            1693,
+            861,
+            751,
+            891,
+            791,
+            831,
+            701,
+            701,
+            641
+          ],
+          "slice_derivations": 1,
+          "slice_bytes": 195,
+          "slice_sha256": "19e126c1e8a7a7df542036d273ede06484fd54a5c3147da424e7789a73414d2b"
+        },
+        {
+          "trial": 3,
+          "mode": "release",
+          "replay_ns": 127921501,
+          "peak_python_bytes": 256559,
+          "peak_linux_rss_kib": 14720,
+          "max_live_derived_rows": 1
+        }
+      ],
+      "reference": {
+        "source": {
+          "exit": 0,
+          "success": true
+        },
+        "slice": {
+          "exit": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "derivations": 800,
+      "rational_bits": 8,
+      "topology": "chain",
+      "source_bytes": 44596,
+      "source_sha256": "e9d82335a8189023ec0a926d2c53128b09aed8c759ef9aeb991c811b245c1dee",
+      "trials": [
+        {
+          "trial": 1,
+          "mode": "retain",
+          "replay_ns": 134961805,
+          "peak_python_bytes": 1124363,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            619383,
+            199881,
+            180993,
+            176757,
+            240643,
+            198980,
+            207002,
+            180262,
+            176746,
+            177047,
+            175725
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 44621,
+          "slice_sha256": "b6f18c4fe96fe554d34b1515feeacacbd173851a3f5bab3d508878582eec1988"
+        },
+        {
+          "trial": 1,
+          "mode": "release",
+          "replay_ns": 125291547,
+          "peak_python_bytes": 257883,
+          "peak_linux_rss_kib": 16128,
+          "max_live_derived_rows": 2
+        },
+        {
+          "trial": 2,
+          "mode": "release",
+          "replay_ns": 128610901,
+          "peak_python_bytes": 257883,
+          "peak_linux_rss_kib": 16128,
+          "max_live_derived_rows": 2
+        },
+        {
+          "trial": 2,
+          "mode": "retain",
+          "replay_ns": 126492398,
+          "peak_python_bytes": 1124363,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            631963,
+            188955,
+            207222,
+            185600,
+            187413,
+            184318,
+            184949,
+            201523,
+            187253,
+            185469,
+            184599
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 44621,
+          "slice_sha256": "b6f18c4fe96fe554d34b1515feeacacbd173851a3f5bab3d508878582eec1988"
+        },
+        {
+          "trial": 3,
+          "mode": "retain",
+          "replay_ns": 132647898,
+          "peak_python_bytes": 1124363,
+          "peak_linux_rss_kib": 17024,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            687276,
+            203967,
+            185750,
+            180763,
+            180131,
+            178970,
+            178269,
+            194413,
+            180532,
+            246491,
+            181393
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 44621,
+          "slice_sha256": "b6f18c4fe96fe554d34b1515feeacacbd173851a3f5bab3d508878582eec1988"
+        },
+        {
+          "trial": 3,
+          "mode": "release",
+          "replay_ns": 134049411,
+          "peak_python_bytes": 257883,
+          "peak_linux_rss_kib": 16128,
+          "max_live_derived_rows": 2
+        }
+      ],
+      "reference": {
+        "source": {
+          "exit": 0,
+          "success": true
+        },
+        "slice": {
+          "exit": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "derivations": 800,
+      "rational_bits": 160,
+      "topology": "chain",
+      "source_bytes": 118380,
+      "source_sha256": "afef1151811543d85a53e3b2c0245d46f4b8866dbd3ccdce1603680a81f1dbfa",
+      "trials": [
+        {
+          "trial": 1,
+          "mode": "retain",
+          "replay_ns": 138350616,
+          "peak_python_bytes": 1150211,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            734447,
+            259811,
+            182104,
+            180162,
+            179701,
+            212550,
+            226852,
+            179981,
+            178459,
+            177738,
+            177608
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 118405,
+          "slice_sha256": "048e1beb3b5100a55e5e377e9119bc1cdd4228180515e4be9de8631ae0be2384"
+        },
+        {
+          "trial": 1,
+          "mode": "release",
+          "replay_ns": 155245012,
+          "peak_python_bytes": 258195,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 2
+        },
+        {
+          "trial": 2,
+          "mode": "release",
+          "replay_ns": 140844255,
+          "peak_python_bytes": 258195,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 2
+        },
+        {
+          "trial": 2,
+          "mode": "retain",
+          "replay_ns": 165738788,
+          "peak_python_bytes": 1150211,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            687256,
+            185760,
+            180623,
+            179140,
+            179100,
+            178369,
+            195084,
+            179120,
+            179070,
+            177688,
+            201373
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 118405,
+          "slice_sha256": "048e1beb3b5100a55e5e377e9119bc1cdd4228180515e4be9de8631ae0be2384"
+        },
+        {
+          "trial": 3,
+          "mode": "retain",
+          "replay_ns": 144877816,
+          "peak_python_bytes": 1150211,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 800,
+          "dependency_plan_ns": [
+            754878,
+            329117,
+            181184,
+            177968,
+            176946,
+            176016,
+            366472,
+            240984,
+            180662,
+            177107,
+            291129
+          ],
+          "slice_derivations": 800,
+          "slice_bytes": 118405,
+          "slice_sha256": "048e1beb3b5100a55e5e377e9119bc1cdd4228180515e4be9de8631ae0be2384"
+        },
+        {
+          "trial": 3,
+          "mode": "release",
+          "replay_ns": 144252705,
+          "peak_python_bytes": 258195,
+          "peak_linux_rss_kib": 17620,
+          "max_live_derived_rows": 2
+        }
+      ],
+      "reference": {
+        "source": {
+          "exit": 0,
+          "success": true
+        },
+        "slice": {
+          "exit": 0,
+          "success": true
+        }
+      }
+    }
+  ]
+}

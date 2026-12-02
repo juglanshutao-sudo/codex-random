@@ -1,0 +1,15 @@
+Undertow
+Observed order  E D C B A
+2 candidate checkpoints. Different braids can have the same end order.
+After make row 10 · Flood · pass 3 · D over C
+  Continue   make sheet 01, row 11 · A over B
+  Roll back  unmake sheet 02, row 19 · D over C
+After make row 22 · Ebb · pass 2 · B over A
+  Continue   make sheet 02, row 23 · C over B
+  Roll back  unmake sheet 01, row 7 · B over A
+Undertow
+Observed order  E D C B A
+1 candidate checkpoint. Different braids can have the same end order.
+After make row 22 · Ebb · pass 2 · B over A
+  Continue   make sheet 02, row 23 · C over B
+  Roll back  unmake sheet 01, row 7 · B over A

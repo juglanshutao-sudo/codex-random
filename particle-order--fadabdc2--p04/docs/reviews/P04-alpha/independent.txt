@@ -1,0 +1,19 @@
+phase 16 0.25 cool 8 mean 21.0
+phase 16 0.75 cool 0 mean 23.0
+phase 16 0.4999999999999999 cool 1 mean 22.75
+phase 64 0.25 cool 32 mean 21.0
+phase 64 0.75 cool 0 mean 23.0
+phase 64 0.4999999999999999 cool 1 mean 22.9375
+phase 256 0.25 cool 128 mean 21.0
+phase 256 0.75 cool 0 mean 23.0
+phase 256 0.4999999999999999 cool 0 mean 23.0
+uniform stratified [0, 2, 3, 3]
+uniform systematic [0, 2, 3, 3]
+observed phase means 16 alternating {21.0: 1031, 23.0: 1017}
+observed phase means 16 sorted {22.0: 2048}
+observed phase means 64 alternating {21.0: 1022, 23.0: 1026}
+observed phase means 64 sorted {22.0: 2048}
+observed phase means 256 alternating {23.0: 1020, 21.0: 1028}
+observed phase means 256 sorted {22.0: 2048}
+144 path reference max absolute deviation 7.105427357601002e-15
+48 trajectory primary mean & fresh bootstrap -0.001727539946439737 -0.003975279121467986 0.0004636594257862979 lower 30 first-step equal 48

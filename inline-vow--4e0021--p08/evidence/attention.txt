@@ -1,0 +1,11 @@
+violation  console / missing
+  REQUIRED_MISSING  source alarm  n  Required source event absent from target.
+violation  console / copied
+  COPY_FORBIDDEN  target slot  m  Source n prohibits copying.
+violation  console / sequence
+  ORDER_CHANGED  target reading  lo  Source sequence lo → hi is inverted.
+violation  console / broken
+  END_LINK  target right  missing  Closing event has no preceding unclosed start.
+review     console / pending
+  NO_TARGET  target not-yet  —  No explicit translation available for this part.
+0 clear  1 review  4 violation

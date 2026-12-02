@@ -1,0 +1,30 @@
+{
+  "policy": "fractional model year",
+  "variable": "rain",
+  "method": "sum",
+  "source_calendar": "360_day",
+  "target_calendar": "proleptic_gregorian",
+  "variable_units": "mm",
+  "budget_units": "mm",
+  "source_cells": 359,
+  "missing_source_cells": 2,
+  "target_cells": 366,
+  "full": 361,
+  "partial": 3,
+  "empty": 2,
+  "annual": {
+    "2000": {
+      "input": 127.0,
+      "outside": 0.0,
+      "allocated": 127.0,
+      "absolute_input": 127.0,
+      "residual": 0.0
+    }
+  },
+  "export_check": {
+    "expected_inside": 127.0,
+    "measured_from_netcdf": 127.0,
+    "residual": 0.0,
+    "tolerance": 1.2700000000000001e-08
+  }
+}

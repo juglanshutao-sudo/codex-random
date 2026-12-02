@@ -9,15 +9,23 @@
   "project_path": "scribe-split--8e47ad13--p11",
   "inputs_outputs": "已标来源文体样本和混合文稿→分段归属、分数与人工修订",
   "owner": "/root/p11",
-  "status": "独立评审中",
+  "status": "已完成",
   "claim_sequence": 972,
   "exploratory": false,
-  "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+  "version": "c5825f0c929550b9cd81a54ca1be2a78bb587ba8",
   "title": "文稿交接复核台",
   "run": "./verify.sh",
   "demo": "evidence/review.tsv",
   "review": "reviews/p13.md",
   "review_files": [
     "reviews/p13.md"
+  ],
+  "main_user_action": "训练作者模型并检查疑似交接，保存编辑决定",
+  "technical_form": "Python 本地字符语言模型及编辑复核 CLI",
+  "keywords": [
+    "文体计量",
+    "字符模型",
+    "作者归属",
+    "留出评估"
   ]
 }

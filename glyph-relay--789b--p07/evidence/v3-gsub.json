@@ -1,0 +1,111 @@
+{
+  "experiment": "woman scientist ZWJ with and without the GSUB table",
+  "cmap_tables_equal": true,
+  "nominal_candidate_traces_equal": true,
+  "measurements": [
+    {
+      "font": "Signals.ttf",
+      "coverage": {
+        "clusters": 1,
+        "runs": 1,
+        "candidate": 1,
+        "missing": 0,
+        "layout": 0
+      },
+      "measurement": {
+        "schema": "glyph-relay/shape-1",
+        "harfbuzz": "10.2.0",
+        "text_sha256": "378b5ed03db47e695b3a6c7be9532ea1e95d9710926e1f44b2609f5e765ff86b",
+        "font_sha256": "f76a20660c8be6406efa272fb2a05fc24bfa40e6361dba4c31416232c9cd78cb",
+        "font": "F1",
+        "run": 0,
+        "clusters": [
+          0,
+          1
+        ],
+        "utf8": [
+          0,
+          11
+        ],
+        "text": "👩‍🔬",
+        "direction": "ltr",
+        "script": null,
+        "language": "und",
+        "units_per_em": 2048,
+        "glyph_count": 1,
+        "glyphs": [
+          {
+            "gid": 14,
+            "utf8_cluster": 0,
+            "advance": [
+              2550,
+              0
+            ],
+            "offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "font": "Signals-NoGSUB.ttf",
+      "coverage": {
+        "clusters": 1,
+        "runs": 1,
+        "candidate": 1,
+        "missing": 0,
+        "layout": 0
+      },
+      "measurement": {
+        "schema": "glyph-relay/shape-1",
+        "harfbuzz": "10.2.0",
+        "text_sha256": "378b5ed03db47e695b3a6c7be9532ea1e95d9710926e1f44b2609f5e765ff86b",
+        "font_sha256": "064160fddc5fb5eba315a3a42e7d4b5cf94b052e0ba77a189a4e71bdbf8afc9d",
+        "font": "F1",
+        "run": 0,
+        "clusters": [
+          0,
+          1
+        ],
+        "utf8": [
+          0,
+          11
+        ],
+        "text": "👩‍🔬",
+        "direction": "ltr",
+        "script": null,
+        "language": "und",
+        "units_per_em": 2048,
+        "glyph_count": 2,
+        "glyphs": [
+          {
+            "gid": 8,
+            "utf8_cluster": 0,
+            "advance": [
+              2550,
+              0
+            ],
+            "offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "gid": 9,
+            "utf8_cluster": 0,
+            "advance": [
+              2550,
+              0
+            ],
+            "offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

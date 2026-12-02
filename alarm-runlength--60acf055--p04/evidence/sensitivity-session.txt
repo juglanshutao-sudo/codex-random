@@ -1,0 +1,8 @@
+Post-hoc sensitivity; one independent threshold assignment before each shift.
+12 policies, 432 outcome rows, 216 comparisons.
+budget=0.04 deterministic_cap cusum=0.4272193481197081, run=0.3813922723559361, higher=cusum
+budget=0.04 match_budget cusum=0.5240073547571031, run=0.3900086085736804, higher=cusum
+budget=0.04 match_selected_cusum cusum=0.4272193481197081, run=0.2400325336199328, higher=cusum
+budget=0.05 deterministic_cap cusum=0.5539928783288272, run=0.3813922723559361, higher=cusum
+budget=0.05 match_budget cusum=0.5594680890958806, run=0.4040098293528793, higher=cusum
+budget=0.05 match_selected_cusum cusum=0.5539928783288272, run=0.4006666212258431, higher=cusum

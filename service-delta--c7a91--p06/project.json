@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "20261202-c7a91-P06",
+  "project_id": "20261202-c7a91-P06",
+  "batch_id": "20261202-c7a91",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "project_path": "service-delta--c7a91--p06",
+  "name": "公交服务日变动账",
+  "category": "C",
+  "description": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
+  "purpose": "审查节假日和时刻表改点的公交数据编辑",
+  "main_user_action": "选择两版 GTFS 和日期范围，检查路线方向汇总与例外行",
+  "core_mechanism": "应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集",
+  "inputs_outputs": "本地 GTFS 目录或 ZIP、含首尾日期区间，输出 CSV 和 JSON 审计表",
+  "technology": "Python 3.11+ standard library",
+  "keywords": [
+    "static GTFS",
+    "service day",
+    "calendar exceptions",
+    "transit",
+    "multiset"
+  ],
+  "entrypoint": "service_delta.py",
+  "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
+  "version": "3.0.0",
+  "stage": "V3",
+  "status": "已完成",
+  "demo": "evidence/demo/report.json",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/demo/summary.csv",
+    "evidence/demo/changes.csv",
+    "evidence/mbta-audit.json",
+    "evidence/mbta-boundaries/report.json",
+    "evidence/v1-tests.txt",
+    "docs/stages.md",
+    "evidence/v3-tests.txt",
+    "evidence/origin-comparison.jsonl"
+  ],
+  "license": "MIT (original code, fictional GTFS inputs and documentation)",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-tools.md"
+  ]
+}

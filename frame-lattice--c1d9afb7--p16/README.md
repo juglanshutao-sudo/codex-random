@@ -12,6 +12,8 @@
 python lattice.py examples/three_joint.json --case gravity
 python lattice.py examples/three_joint.json > report.json
 python lattice.py examples/four_bar.json
+python lattice.py examples/crossed_panel.json --work east west
+python lattice.py examples/floating_parts.json
 python -m unittest discover -s tests -v
 python benchmark.py > sweep.csv
 ```
@@ -30,12 +32,18 @@ python benchmark.py > sweep.csv
 
 输出统一换算为 SI。每杆 `axial_N` 正为拉、负为压，`extension_m` 正为伸长。节点位移为 m，反力为 N，自由方向的支座反力记零。逐工况还给出应变能 J、自由自由度的最大不平衡力 N、总外力残差 N、绕第一个输入节点的总外力矩残差 N·m。浮点残差可非零。
 
+## 双对角杆与两个荷载
+
+运行 `python lattice.py examples/crossed_panel.json --work east west`，取得左右上节点分别加载时两份结果，并比较 F₁·u₂、F₂·u₁ 和杆力乘另一工况伸长的总和。基准模型三项交叉功均约为 −0.160890 J。将两个工况名设为同一个，可以核对外力位移点积与两倍应变能。九个矩形模型还用去掉一根多余杆后的独立力法核对了全部杆力。[推导、面积扫描与运行结果](docs/crossed-panel.md)
+
 ## 算法与教学范围
 
 每根杆连接 i、j，相容矩阵 C 中的对应四项是 [−c,−s,c,s]，c、s 为方向余弦。伸长为 Cu；对角矩阵 D 存 EA/L；总刚度为 CᵀDC。在自由列上装配刚度、施加节点力后求解位移。杆力 N=DCu，约束处的反力取 CᵀN−F。
 
-先对自由列 C𝒻 作奇异值分解，以最大奇异值乘矩阵最大维数和机器精度确定数值秩。若秩不足，输出缺失自由度数和一个最大分量归一化的运动模态。满秩时检查自由刚度矩阵的特征值比；条件数超过 10⁸ 提示敏感，刚度比低于或等于自由度数乘机器精度时返回 `ill_conditioned`。全部约束时约定条件数为 1，只需恢复反力。小型课堂模型采用稠密矩阵，规模主要受内存及分解时间限制。
+先对自由列 C𝒻 作奇异值分解，以最大奇异值乘矩阵最大维数和机器精度确定数值秩。按杆端连通关系分别检查每个部分，孤立节点各成一组。若浮点数值秩不足，在小分量上用原输入坐标做有理消元；确认存在机构时，顶层保留总秩、缺失自由度数及一个归一化运动模态。报错中的 components 同时列出各部分的节点、杆件、固定方向、秩和各自全部独立的一阶机构（含刚体运动）。modes 中每个 displacement 的最大分量绝对值为 1，max_abs_extension 是用此无量纲形状计算的最大投影残差。符号和基的方向可能因实现而异。精确认定满秩但 SVD 判缺秩时返回病态诊断；超出精确消元预算时返回秩未定。数值满秩时检查自由刚度矩阵的特征值比；条件数超过 10⁸ 提示敏感，刚度比低于或等于自由度数乘机器精度时返回 `ill_conditioned`。全部约束时约定条件数为 1，只需恢复反力。小型课堂模型采用稠密矩阵，规模主要受内存及分解时间限制。
 
 模型假定理想平面铰、节点集中力、线弹性轴向杆和小位移。仅用于教学与数值实验。真实结构的稳定承载力、弯曲、屈曲、连接强度、接触或材料失效均超出模型范围。
 
-[实验协议与结论](docs/protocol.md) · [三个工程参照](docs/references.md) · [阶段与复现记录](docs/stages.md) · [演示原始输出](evidence/v1/three-joint.json)
+[远离原点的平移验证](docs/translation.md) · [极浅双杆的精确秩边界](docs/rank-boundary.md) · [实验协议与结论](docs/protocol.md) · [三个工程参照](docs/references.md) · [阶段与复现记录](docs/stages.md) · [演示原始输出](evidence/v1/three-joint.json)
+
+[独立审查、版本与复验结果](REVIEW.md)

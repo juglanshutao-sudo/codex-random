@@ -79,3 +79,5 @@ python3 -B orbit.py replay --input /tmp/orbit-trace/arrivals.csv --age 48 --out 
 | J. D. C. Little, *A Proof for the Queuing Formula L = λW* (1961)，原文首页与假设 | 将队列人数与单个任务所历时间相联系 | 使用有限且两端清空的样本路径，直接积分队内等候人数验证全部等待。Little 的经典结果讨论平稳性等条件，这里的突发分析不依赖这些条件。[论文](https://doi.org/10.1287/opre.9.3.383) |
 
 批次 20261201-c1d9afb7，槽位 P02，项目负责人为 P02 开发代理。选题针对优先级调度中容易被总平均数掩盖的类别代价。以纯 Python 和伪随机合成输入实现，所有程序与示例数据为本次编写和生成，未复制第三方代码或数据。当前目录未另行授予第三方许可证。作者使用了 Superpowers 的规划、验证工作流及一手资料检索。[阶段记录](stages.md)
+
+[独立审查、版本与复验结果](REVIEW.md)

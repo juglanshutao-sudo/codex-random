@@ -1,0 +1,53 @@
+{
+  "name": "Mirror Folio",
+  "category": "A",
+  "mechanism": "Seeded polygon-edge reflection bundles, held/working diptych and finite same-edge outgoing-state recurrence inspection",
+  "summary": "用同一种子对比两束反射轨迹，检视中心线的单次接触，在指定轮次导出并重开单张或双联 SVG 印本。",
+  "slot": "P12",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P12",
+  "entry": "index.html",
+  "run": "python -m http.server 8012 --bind 127.0.0.1",
+  "evidence": [
+    "evidence/v0-model.json",
+    "evidence/v1-browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "stages.md",
+    "evidence/v2-retest.json",
+    "evidence/v3-editions.json",
+    "evidence/desktop-v3.png",
+    "evidence/mobile-v3.png",
+    "evidence/angle-study.svg"
+  ],
+  "facts": {
+    "rays": 9,
+    "geometries": 3,
+    "ink_fields": 3,
+    "max_contacts_per_ray": 96,
+    "imports": [
+      "SVG metadata",
+      "JSON recipe"
+    ],
+    "reflection_events_tested": 19440,
+    "diptych_ray_count": 18,
+    "diagnostic_tolerance": 1e-08,
+    "held_and_working_frames_independent": true,
+    "max_seed": 4294967295
+  },
+  "project_path": "mirror-folio--55f5--p12",
+  "owner": "/root/p12",
+  "core_mechanism": "冻结一张反射轨迹版画，改变另一张的发射角，将双联画导出并重开",
+  "version": "V3",
+  "status": "已完成",
+  "code_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P12-visualqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P12-visualqa.md"
+  ],
+  "demo": "index.html",
+  "screenshots": [
+    "evidence/desktop-v3.png",
+    "evidence/mobile-v3.png"
+  ]
+}

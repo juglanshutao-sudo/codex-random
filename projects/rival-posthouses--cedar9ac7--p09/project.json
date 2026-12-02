@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P09",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "project_path": "projects/rival-posthouses--cedar9ac7--p09",
+  "purpose": "游玩可重放的纸笔投递竞赛",
+  "main_user_action": "游玩可重放的纸笔投递竞赛",
+  "core_mechanism": "同时秘密分配有限背负点给数条路线，用优势交付、相等延迟与未来疲劳决胜",
+  "category": "B",
+  "title": "北岸双驿 · Rival Posthouses",
+  "inputs_outputs": "出价记录和种子→战报、胜负、回放",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python3 -m http.server 8099 --bind 127.0.0.1",
+  "demo": "north-coast.zip",
+  "review": "reviews/p10.md",
+  "reviews": [
+    "reviews/p10.md"
+  ],
+  "evidence": [
+    "evidence/final-desktop.png",
+    "evidence/final-experiment.png",
+    "evidence/final-mobile.png",
+    "evidence/final-replay.json",
+    "evidence/final-reveal.png",
+    "evidence/v0.txt",
+    "evidence/v1-desktop.png",
+    "evidence/v1-mobile.png",
+    "evidence/v1-replay.json",
+    "evidence/v1-reveal.png",
+    "evidence/v2-desktop.png",
+    "evidence/v2-mobile.png",
+    "evidence/v2-replay.json",
+    "evidence/v2-reveal.png"
+  ],
+  "verified_tree_commit": "b8df48da4e10f40a8d30725d6c9b79e1bd08a42f",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

@@ -1,0 +1,24 @@
+% An integer shift x, a continuous cost y, minimize y.
+VER 1.1
+VAR 2
+shift cost
+INT 1
+0
+OBJ min
+1 1 1
+CON 3 0
+early G 1 2 0 2 1 1
+late G -1 2 0 -2 1 1
+floor G -8 OBJ
+RTP range 1 1
+SOL 1
+witness 1 1 1
+DER 8
+unused G -9 OBJ { lin 1 2 1 } -1
+left L 0 1 0 1 { asm } -1
+right G 1 1 0 1 { asm } -1
+leftcost G 1 OBJ { lin 2 0 1 4 -2 } -1
+unused2 G -10 OBJ { lin 1 3 1 } -1
+rightcost G 1 OBJ { lin 2 1 1 5 2 } -1
+combined G 1 OBJ { uns 6 4 8 5 } -1
+published G 1 OBJ { lin 1 9 1 } -1

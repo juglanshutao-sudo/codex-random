@@ -1,0 +1,8 @@
+{
+  "vertices": ["index", "A", "B", "C", "D", "E", "hub", "K", "L", "M", "N", "quiet desk"],
+  "edges": [
+    ["A","B"], ["B","C"], ["C","D"], ["D","E"], ["E","A"],
+    ["hub","A"], ["hub","B"], ["hub","C"], ["hub","D"], ["hub","E"],
+    ["index","A"], ["K","L"], ["K","M"], ["L","M"], ["L","N"], ["M","N"]
+  ]
+}

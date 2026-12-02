@@ -1,0 +1,45 @@
+{
+  "H1": {
+    "supported": false,
+    "n_meeting_threshold": [
+      5,
+      10
+    ],
+    "required_count": 3,
+    "threshold_probability": 0.01
+  },
+  "H2": {
+    "supported": true,
+    "n_exceeding_threshold": [],
+    "threshold_probability": 0.0025
+  },
+  "H3": {
+    "supported": true,
+    "uniform_p_mean_width": [
+      {
+        "n": 20,
+        "clopper_pearson": 0.3660700974502616,
+        "wilson": 0.3253591773430048,
+        "premium": 0.0407109201072568
+      },
+      {
+        "n": 40,
+        "clopper_pearson": 0.258447368885662,
+        "wilson": 0.23672449025115289,
+        "premium": 0.021722878634509113
+      },
+      {
+        "n": 80,
+        "clopper_pearson": 0.18111164084004605,
+        "wilson": 0.1697797133484804,
+        "premium": 0.011331927491565641
+      },
+      {
+        "n": 160,
+        "clopper_pearson": 0.12672130102417742,
+        "wilson": 0.12088814314998869,
+        "premium": 0.005833157874188727
+      }
+    ]
+  }
+}

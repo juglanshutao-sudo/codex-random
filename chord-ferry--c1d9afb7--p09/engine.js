@@ -43,6 +43,13 @@
         if (checked.path.length === path.length && (key === 'paths' || checked.done)) clean[key][id] = checked.path;
       }
     }
+    // A valid completed checkpoint is itself a witnessed personal record.
+    for (const [id, route] of routes.entries()) {
+      const path = clean.paths[id];
+      if (path?.length !== route.stops.length) continue;
+      const previous = clean.records[id];
+      if (!previous || state(route, path).used < state(route, previous).used) clean.records[id] = path.slice();
+    }
     if (Number.isInteger(input.current) && routes[input.current]) clean.current = input.current;
     return clean;
   }

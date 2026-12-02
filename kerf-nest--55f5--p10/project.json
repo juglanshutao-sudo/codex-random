@@ -1,0 +1,57 @@
+{
+  "name": "KerfNest",
+  "category": "D",
+  "mechanism": "Face-owned 3D shell partition with alternating edge segments, half-kerf contour offsets and dimensioned SVG sheet export",
+  "summary": "从盒体内尺寸与实测板厚生成六块指接板。按给定板材尺寸排版，检查旋转与间距，导出单张 SVG 或多张毫米图纸 ZIP。",
+  "slot": "P10",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P10",
+  "entry": "index.html",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "evidence": [
+    "evidence/v0-plan.md",
+    "evidence/v0-solid.json",
+    "evidence/v1-browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/assembly.png",
+    "STAGES.md",
+    "evidence/v2-browser.json",
+    "evidence/v3-browser.json",
+    "evidence/stock.png",
+    "evidence/mobile-stock.png",
+    "evidence/v3-exact-stock.json"
+  ],
+  "facts": {
+    "panels": 6,
+    "seams": 12,
+    "corner_cells": 8,
+    "layout_spacing_mm": 8,
+    "layout_margin_mm": 5,
+    "svg_units": "mm",
+    "stock_mm_range": [
+      11,
+      5000
+    ],
+    "stock_rotations_degrees": [
+      0,
+      90
+    ],
+    "stock_fixtures": 4
+  },
+  "project_path": "kerf-nest--55f5--p10",
+  "owner": "/root/p10",
+  "core_mechanism": "将六块互锁指接面板分配到给定尺寸板材，保留纹理方向并导出毫米刀路",
+  "version": "V4",
+  "status": "已完成",
+  "code_commit": "0ccb13c2097d0b7d604d3e7c8258545f53a47ecd",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P10-visualqa.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P10-visualqa.md"
+  ],
+  "demo": "index.html",
+  "screenshots": [
+    "evidence/stock.png",
+    "evidence/mobile-stock.png"
+  ]
+}

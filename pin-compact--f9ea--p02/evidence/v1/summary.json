@@ -1,0 +1,49 @@
+{
+  "hypothesis": "supported within registered scope",
+  "primary": {
+    "all": {
+      "cases": 64,
+      "mean_gain": 2.875,
+      "greedy_wins": 62,
+      "ties": 2,
+      "stable_wins": 0,
+      "mean_copied": {
+        "stable": 5.609375,
+        "greedy": 3.9375
+      }
+    },
+    "4": {
+      "cases": 32,
+      "mean_gain": 2.875,
+      "greedy_wins": 31,
+      "ties": 1,
+      "stable_wins": 0,
+      "mean_copied": {
+        "stable": 3.75,
+        "greedy": 3.5
+      }
+    },
+    "8": {
+      "cases": 32,
+      "mean_gain": 2.875,
+      "greedy_wins": 31,
+      "ties": 1,
+      "stable_wins": 0,
+      "mean_copied": {
+        "stable": 7.46875,
+        "greedy": 4.375
+      }
+    }
+  },
+  "small_exact": {
+    "cases": 16,
+    "stable": {
+      "optimal_hole": 4,
+      "also_least_copy": 1
+    },
+    "greedy": {
+      "optimal_hole": 13,
+      "also_least_copy": 12
+    }
+  }
+}

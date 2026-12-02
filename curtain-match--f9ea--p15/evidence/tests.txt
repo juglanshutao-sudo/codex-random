@@ -1,0 +1,8 @@
+PASS published worksheet, optimal reorder and exact roll-end boundary
+PASS exhaustive permutation and tick-scan oracle (192 jobs)
+PASS all roll measurements conserved; folds, quarter and sign revalidated
+PASS real workroom near-whole and near-half examples use different schedules
+PASS empty, malformed and oversized numeric jobs rejected
+PASS single full width; precision of short fractional repeat
+PASS CLI exported schedule and proof round-trip
+PASS chalk proof independently recovers heading, signed mismatch, intersecting cuts and overrun

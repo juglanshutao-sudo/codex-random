@@ -138,7 +138,7 @@ def pairing(white, black):
     return f'{white} bye' if black is None else f'{white} White vs {black} Black'
 
 
-def audit(names, path, cycles, require_final):
+def audit(names, path, cycles, require_final, timeline=False):
     expected = schedule(len(names), cycles)
     rounds = {rnd: {identity(w,b): (w,b) for w,b in boards} for rnd,boards in expected.items()}
     locations = defaultdict(list)
@@ -197,7 +197,18 @@ def audit(names, path, cycles, require_final):
         report.update(status='provisional' if pending else 'final',
                       standings=standings, crosstable=matrix, pending_games=pending)
         if require_final and pending:
-            issue('pending_results', f'{pending} game(s) still need a result.')
+            for (rnd, white, black), result in records.items():
+                if result == '*':
+                    issue('pending_results', f'{pairing(white,black)} still needs a result.',
+                          line=seen[rnd, identity(white, black)], rnd=rnd)
+        if timeline:
+            report['timeline'] = []
+            for rnd in rounds:
+                played = {k: v for k, v in records.items() if k[0] <= rnd}
+                standings_at_round, _, missing = tally(names, played)
+                report['timeline'].append(dict(round=rnd, pending=missing,
+                    standings=[{k: player[k] for k in ('seed', 'rank', 'points')}
+                               for player in standings_at_round]))
     return report
 
 
@@ -215,6 +226,9 @@ def render(report):
     for p in report['standings']:
         print(f"{p['rank']:>4}  {p['seed']:>4}  {p['points']:>6}  {p['wins']:>2} {p['draws']:>2} {p['losses']:>2}"
               f"  {p['forfeits']:>8}  {p['byes']:>4}  {p['name']}")
+    for point in report.get('timeline', []):
+        positions = ', '.join(f"#{p['seed']} {p['points']}" for p in point['standings'])
+        print(f"After round {point['round']} ({point['pending']} pending): {positions}")
     matrix = report['crosstable']
     width = 10 if report['cycles']==2 else 5
     print('\nOpponent by seed (W/B = color, · = pending, +/-/0F = forfeit)')
@@ -233,6 +247,7 @@ def main():
         command.add_argument('roster', help='UTF-8 CSV containing seed,name')
         command.add_argument('--cycles', type=int, choices=(1,2), default=1)
     check.add_argument('rounds', help='UTF-8 round,white,black,result CSV')
+    check.add_argument('--timeline', action='store_true', help='include cumulative standings after each round')
     check.add_argument('--json', action='store_true', help='emit a JSON report')
     check.add_argument('--require-final', action='store_true', help='fail if any game is pending')
     args = parser.parse_args()
@@ -241,7 +256,7 @@ def main():
         if args.command == 'sheet':
             sheet(names, args.cycles)
             return 0
-        report = audit(names, args.rounds, args.cycles, args.require_final)
+        report = audit(names, args.rounds, args.cycles, args.require_final, args.timeline)
     except (ValueError, OSError) as error:
         if getattr(args, 'json', False):
             print(json.dumps(dict(status='input_error', message=str(error)), ensure_ascii=False))
