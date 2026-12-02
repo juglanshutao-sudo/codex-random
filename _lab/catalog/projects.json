@@ -7910,6 +7910,27 @@
     "path": "projects/jump-foundry--a77c75db--p13"
   },
   {
+    "title": "Keyhand Reader",
+    "summary": "从标注的按下与松开时长学习点划和字间停顿分布，以词典约束解码未见节奏并输出置信和人工订正",
+    "category": "E",
+    "status": "研发及独立复验通过",
+    "source": "projects/keyhand-reader--88bb--p12/project.json",
+    "source_sha256": "ac205c978bb90bf52bb5a8ae44ff6667437e9b1ffc645c56c3d08eddf15cedbd",
+    "project_id": "20261201-88bbedb1-P12",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/demo.txt",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "摩尔斯电码",
+      "手键训练",
+      "词典解码",
+      "时长模型"
+    ],
+    "path": "projects/keyhand-reader--88bb--p12"
+  },
+  {
     "title": "灯渡",
     "summary": "两岸光源持续时间、渡船载重与等待动作耦合，可求最短安全路径",
     "category": "B",
@@ -8382,6 +8403,28 @@
     "path": "projects/plural-witness--3eeb--p06"
   },
   {
+    "title": "Pocket Estuary · 河口鱼市",
+    "summary": "开市对手预承诺报价、按种子的登陆量和行情、易腐鱼货的 FIFO 年龄队列和行动重放",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "projects/pocket-estuary--88bb--p16/project.json",
+    "source_sha256": "4e30fd1fcae4faa2c5ab4285b3639a4b67db59c884aacc8cfdd336ca2c709a64",
+    "project_id": "20261201-88bbedb1-P16",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/desktop.png",
+    "run": "index.html",
+    "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "密封同时报价",
+      "先进先出",
+      "易腐库存",
+      "行动重放",
+      "鱼市"
+    ],
+    "path": "projects/pocket-estuary--88bb--p16"
+  },
+  {
     "title": "Porcelain Hours",
     "summary": "Synthesize an original evolving ceramic ensemble with resonator voices, an intentional formal arc and a deterministic score.",
     "category": "A",
@@ -8693,6 +8736,28 @@
     "path": "projects/sf-zone-atlas--cedar9ac7--p05"
   },
   {
+    "title": "Shannon Cabinet",
+    "summary": "归约有序决策图的唯一表与递归 apply，按指定变量顺序计数满足赋值或输出两个式子的具体不等价见证",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/shannon-cabinet--88bb--p13/project.json",
+    "source_sha256": "eb27c019760950c9db8428d5865e65fb062fba4356ba25bb32859fc4bdc1e529",
+    "project_id": "20261201-88bbedb1-P13",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/carry.svg",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "布尔等价",
+      "ROBDD",
+      "模型计数",
+      "反例",
+      "变量顺序"
+    ],
+    "path": "projects/shannon-cabinet--88bb--p13"
+  },
+  {
     "title": "shelf-life-frontier",
     "summary": "逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿",
     "category": "F",
@@ -8833,6 +8898,29 @@
     "path": "projects/street-both-ways--b50fa832--p12"
   },
   {
+    "title": "Tally Transducer",
+    "summary": "用 tropical 半环带权有穷转导器求给定输入的最低代价输出，返回对齐弧迹，检查等代价歧义及 epsilon 循环",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "projects/tally-transducer--88bb--p14/project.json",
+    "source_sha256": "f309821324b98bc81446559b4b081b78b330b150806c065501ce9d6bdce5126a",
+    "project_id": "20261201-88bbedb1-P14",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "docs/demo.md",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "带权有限状态转导器",
+      "热带半环",
+      "最短路径",
+      "epsilon 循环",
+      "输出歧义",
+      "OCR"
+    ],
+    "path": "projects/tally-transducer--88bb--p14"
+  },
+  {
     "title": "Tar Pax Map · 归档块图",
     "summary": "按物理记录扫描、按作用域合并带来源的属性、用半开区间与来源地址反查成员",
     "category": "C",
@@ -8905,6 +8993,28 @@
     "run": "README.md",
     "batch_id": "20261201-3b56c536",
     "path": "projects/typecase-census--3b56c536--p16"
+  },
+  {
+    "title": "Umbrella Type",
+    "summary": "基于六杆伞骨展开或收拢的机械运动给字母排定显隐，输出按帧接触表与动画文件",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "projects/umbrella-type--88bb--p15/project.json",
+    "source_sha256": "b9001338cbcda013c364bca38ed2117ed5be7c05fc0ac6efeb404bc776aed064",
+    "project_id": "20261201-88bbedb1-P15",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/pocket-weather/loop.gif",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "keywords": [
+      "机械字幕",
+      "伞骨",
+      "动图",
+      "透明图层",
+      "接触表"
+    ],
+    "path": "projects/umbrella-type--88bb--p15"
   },
   {
     "title": "下一抽的未知量",

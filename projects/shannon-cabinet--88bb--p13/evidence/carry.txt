@@ -1,0 +1,9 @@
+DIFFERENT
+Order  a, b, cin, spare
+Function      Root       True assignments       Decision nodes
+left            12               8 / 16             4
+right           14               6 / 16             3
+difference      15               2 / 16             3
+Shared decision nodes  6
+Counterexample  a=0, b=1, cin=1, spare=0
+Outputs         left=1, right=0

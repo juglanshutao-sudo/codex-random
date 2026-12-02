@@ -1,0 +1,36 @@
+# 自主研发实验室 · 88bbedb1 批次
+
+本批十六个项目涵盖交互艺术、游戏、实用软件、创作工具、机器学习、工程研究和基础系统。四个探索项目分别检验集合近似、排序投票、小样本稳健性和预测排队。8 个项目附有公开需求依据。十六位负责人分波开发，同时最多运行主智能体和六名子智能体。按项目与评审者去重，本批有 32 个独立审查任务，其中每个探索项目至少有三位独立评审者。执行环境为 Debian 13 x86-64、Python 3.12.14、Node 24.22.3 和 Chromium 156。项目报告记录输入与适用范围。
+
+先玩 [轮印作坊](../../../projects/counterseal--88bb--p09/README.md)，再从 [纸卷音乐的检查图](../../../projects/perforation-log--88bb--p08/evidence/inspection.png) 对照同一段的 MIDI，或翻看 [Meniscus Alphabet 三联版](../../../projects/meniscus-alphabet--88bb--p10/art/edition/reading-strips.pdf)。研究项目中，[Median Furnace](../../../projects/median-furnace--88bb--p03/README.md) 同时提供模拟损失和精确风险，可以直接看见稀有事件如何改变方法选择。
+
+| 槽位 | 作品与运行方法 | 类别 | 状态 | 机制与实测结果 | 证据 |
+| --- | --- | --- | --- | --- | --- |
+| P01 | [Theta Ledger](../../../projects/theta-ledger--88bb--p01/README.md) | F | 已完成 | 同容量草图在并集 96、共享 32、容量 64 时，bottom-k 与 MinHash 的均方根误差比为 0.597。随并集扩大，优势收窄。 | [示例](../../../projects/theta-ledger--88bb--p01/evidence/comparison.png) · [评审](../../../projects/theta-ledger--88bb--p01/reviews/README.md) |
+| P02 | [Majority Circuit · 多数循环](../../../projects/majority-circuit--88bb--p02/README.md) | F | 已完成 | 三名选民的严格多数循环概率在 IC 下为 1/18，IAC 下为 1/28。以有标号选票与匿名票单两种独立计数核查差异。 | [示例](../../../projects/majority-circuit--88bb--p02/evidence/cycle-rates.png) · [评审](../../../projects/majority-circuit--88bb--p02/docs/review.md) |
+| P03 | [Median Furnace · 中位数熔炉](../../../projects/median-furnace--88bb--p03/README.md) | F | 已完成 | 122,880 对估计和 30 个精确风险值说明少量远端离群值能逆转平滑中位数的优势。可重算六处风险交点。 | [示例](../../../projects/median-furnace--88bb--p03/evidence/crossovers.png) · [评审](../../../projects/median-furnace--88bb--p03/docs/review.md) |
+| P04 | [Queue Glass · 队列剖面镜](../../../projects/queue-glass--88bb--p04/README.md) | F | 已完成 | 预测排序在高负载成批到达、对数时长相关系数为 0.5 的模拟中降低均值，从 20.71 到 12.40，同时使第 95 百分位从 43.30 升到 61.60。 | [示例](../../../projects/queue-glass--88bb--p04/evidence/queue-glass.png) · [评审](../../../projects/queue-glass--88bb--p04/REVIEW.md) |
+| P05 | [Minor Planet Desk](../../../projects/minor-planet-desk--88bb--p05/README.md) | C | 已完成 | 从 2024 YR4 原始发现通报归算 17 行天测值、5 条台站轨迹与 12 个相邻区间，并独立核对南北球极。 | [示例](../../../projects/minor-planet-desk--88bb--p05/evidence/yr4/tracks.csv) · [评审](../../../projects/minor-planet-desk--88bb--p05/evidence/validation.md) · [需求](../../../projects/minor-planet-desk--88bb--p05/README.md) |
+| P06 | [Relation Rings · 面边界排查](../../../projects/relation-rings--88bb--p06/README.md) | C | 已完成 | 拼接摩纳哥边界的 14 条成员道路。75 个上游案例中 33 个几何等价、28 个无效关系被拒绝，14 个保守送审。 | [示例](../../../projects/relation-rings--88bb--p06/evidence/relation-rings.png) · [评审](../../../projects/relation-rings--88bb--p06/docs/review.md) · [需求](../../../projects/relation-rings--88bb--p06/docs/research.md) |
+| P07 | [Split Journal · 拆分对账簿](../../../projects/split-journal--88bb--p07/README.md) | C | 已完成 | 查出 QIF 拆分差额，在同额转账存在竞争时保留凭据和人工选择。对照 2,048 条枚举分录。800 万个方向性候选均未产生误配。 | [示例](../../../projects/split-journal--88bb--p07/evidence/payday.txt) · [评审](../../../projects/split-journal--88bb--p07/reviews/independent.md) · [需求](../../../projects/split-journal--88bb--p07/SOURCES.md) |
+| P08 | [Perforation Log](../../../projects/perforation-log--88bb--p08/README.md) | C | 已完成 | 从 1915 年钢琴纸卷的扫描恢复 14 个音符。28 个边界对人工标注平均绝对误差 0.582 像素。可下载 MIDI。 | [示例](../../../projects/perforation-log--88bb--p08/evidence/inspection.png) · [评审](../../../projects/perforation-log--88bb--p08/docs/validation.md) · [需求](../../../projects/perforation-log--88bb--p08/docs/sources.md) |
+| P09 | [Counterseal · 轮印作坊](../../../projects/counterseal--88bb--p09/README.md) | B | 已完成 | 旋转印架并选择订单，完成八关后导出实际印样。最后一关固定订单顺序至少 16 步，自由选择可在 10 步完成。 | [示例](../../../projects/counterseal--88bb--p09/evidence/v3-desktop.png) · [评审](../../../projects/counterseal--88bb--p09/docs/review.md) |
+| P10 | [Meniscus Alphabet](../../../projects/meniscus-alphabet--88bb--p10/README.md) | A | 已完成 | 读两行被毛细液面裁切的诗。九张 A3 印版与三张同尺度三联图可重建。63 项高度与独立 SI 计算一致。 | [示例](../../../projects/meniscus-alphabet--88bb--p10/evidence/reading-strip.png) · [评审](../../../projects/meniscus-alphabet--88bb--p10/notes/review.md) |
+| P11 | [Pleat Score](../../../projects/pleat-score--88bb--p11/README.md) | D | 已完成 | 把原创华尔兹排成 48 拍格、四乐句的推拉谱，任选乐句降速导出 MIDI。500 个短谱与穷举结果一致。 | [示例](../../../projects/pleat-score--88bb--p11/evidence/quay-waltz.txt) · [评审](../../../projects/pleat-score--88bb--p11/docs/review.md) · [需求](../../../projects/pleat-score--88bb--p11/docs/sources.md) |
+| P12 | [Keyhand Reader](../../../projects/keyhand-reader--88bb--p12/README.md) | E | 已完成 | 训练个人手键并逐段解释候选。94 条真人按键留出记录中，学习模型答对 91 条，固定时长比答对 92 条。完整短句的对照另用合成记录。 | [示例](../../../projects/keyhand-reader--88bb--p12/evidence/demo.txt) · [评审](../../../projects/keyhand-reader--88bb--p12/docs/review.md) · [需求](../../../projects/keyhand-reader--88bb--p12/docs/sources.md) |
+| P13 | [Shannon Cabinet](../../../projects/shannon-cabinet--88bb--p13/README.md) | G | 已完成 | 比较两个布尔式并给出反例。八变量等式试了 166 种顺序，共享节点从 45 减到 12，满足赋值仍为 16。 | [示例](../../../projects/shannon-cabinet--88bb--p13/evidence/carry.svg) · [评审](../../../projects/shannon-cabinet--88bb--p13/docs/review.md) · [需求](../../../projects/shannon-cabinet--88bb--p13/docs/sources.md) |
+| P14 | [Tally Transducer](../../../projects/tally-transducer--88bb--p14/README.md) | G | 已完成 | 逐弧解释最低代价的转写，可区分同一输出、多种输出和无限最优输出。两位独立评审分别检验 400 个有环用例与 2,400 项目标查询。 | [示例](../../../projects/tally-transducer--88bb--p14/docs/demo.md) · [评审](../../../projects/tally-transducer--88bb--p14/docs/review.md) |
+| P15 | [Umbrella Type](../../../projects/umbrella-type--88bb--p15/README.md) | D | 已完成 | 六杆伞骨按节奏展开字幕，可逐帧提取透明字层。中英文两部 GIF 各 69、115 帧，25 个校样画格与对应成片吻合。 | [示例](../../../projects/umbrella-type--88bb--p15/evidence/pocket-weather/loop.gif) · [评审](../../../projects/umbrella-type--88bb--p15/docs/review.md) · [需求](../../../projects/umbrella-type--88bb--p15/docs/sources.md) |
+| P16 | [Pocket Estuary · 河口鱼市](../../../projects/pocket-estuary--88bb--p16/README.md) | B | 已完成 | 八天密封竞价，鱼货按箱存放并会腐坏。只读公开信息、以估值的 72% 报价时，在固定的 256 个种子上赢 195 次、平 6 次。可从逐日账本试算另一个报价。 | [示例](../../../projects/pocket-estuary--88bb--p16/evidence/desktop.png) · [评审](../../../projects/pocket-estuary--88bb--p16/docs/review.md) |
+
+A 视觉与交互作品，B 游戏，C 实用软件，D 创作工具，E AI 工作流，F 工程与科研，G 基础系统。两个游戏均提供压缩包。经验证的启动方式是在解压目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，再访问 `http://127.0.0.1:8000/`。受管浏览器禁止直接打开本地 HTML。[轮印作坊 ZIP](../../../projects/counterseal--88bb--p09/counterseal.zip) · [河口鱼市 ZIP](../../../projects/pocket-estuary--88bb--p16/pocket-estuary.zip)
+
+## 验证边界
+
+八项需求依据来自已有工具、规范、档案或公开工作流程。实物印刷、实体手键接入、手风琴演奏、伞骨工程样机以及在手机真机与 Safari 上的表现，均未通过本批实测。P12 的真人数据只记录按下时长，无法检验完整短句的间隔识别。P01–P04 的数值结论限于各自的模型和输入条件。
+
+发布复验发现 P06 证据清单沿用了旧元数据摘要，修正后重新核对 36 项全部吻合。P13 修复了图导出与输入同路径或同一 inode 时覆盖输入的问题。P16 的空舱操作经手机视窗盲看后改为直接收市，已复看有货与无货两种状态。
+
+[十六项源码快照](https://github.com/juglanshutao-sudo/codex-random/commit/711856df8e5e53533c5933c14e73d3cdb16828ed) · [发布前独立复验](release-audit.md) · [登记与候选比较](coordination.md) · [批次选题表](selection.tsv) · [逐项源码提交、目录树指纹与评审者](release.json) · [全仓作品索引](../../catalog/README.md) · [远端共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-88bbedb1)
+
+在完整检出中运行 `python3 _lab/batches/20261201-88bbedb1/verify.py` 可核对批次槽位、规范元数据、各项入口、审查文件摘要及配额。在 Git 检出中还会核对十六棵目录树。逐项目复验命令在各自的 README。共同登记的各槽位含最终 main 提交，可按该提交恢复已验证版本。批次工作分支为 `lab/20261201-88bbedb1`，默认交付分支为 `main`。
