@@ -4,19 +4,13 @@
 
 ## 重放
 
-在仓库执行 `git archive 60ec3c71 interval-bench--f032a235--p04 | tar -x -C "$out"`，进入提取的项目。 `out` 为临时目录，`review` 指本评审所在目录。完整运行记录见 `final_replay.sh`、`final_replay.log` 及独立验算 `final_oracle.py`、`final_oracle.log`。
+在仓库根目录或解压后的仓库根目录运行以下命令。也可从其他工作目录向 Bash 传入脚本的完整路径。
 
 ```bash
-python v0.py
-python bench.py examples/lines.csv
-python checks.py
-OPENBLAS_NUM_THREADS=1 python study.py --out "$out/data"
-python exact_baselines.py "$out/data/cells.csv" "$out/data/exact_baselines.csv"
-python counterexample.py --data "$out/data" --out "$out/data"
-python plot.py "$out/data/cells.csv" "$out/data/coverage.png"
-python "$review/science_m_probe.py"
-python "$review/final_oracle.py" results
+bash interval-bench--f032a235--p04/reviews/final_replay.sh
 ```
+
+脚本从自身路径定位评审探针。完整 Git 克隆会按上文的 V3 提交导出项目；无 Git 历史的发布归档或浅克隆会复制随包项目并核对研究源码、示例和结果的冻结内容摘要。运行输出与临时数据写入新建的临时目录，路径打印在开头。出现 `OUTPUTS_MATCHED` 表示重放、逐文件对照及独立数值核验全部通过。首次终验的原始输出保存在 `final_replay.log` 和 `final_oracle.log`。
 
 12 项检查通过。主实验输出 `verdict refuted cap 16 alpha 0.05`。原始计数 NPZ、宽度块、覆盖图、逐格结果、选择、训练、基线、分臂及数值精度等 12 份再生文件与受审版本逐字节一致。
 

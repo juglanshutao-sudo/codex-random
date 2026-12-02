@@ -9,7 +9,7 @@
   "purpose": "项目计划员比较有限可再生资源下的调度",
   "core_mechanism": "串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较",
   "inputs_outputs": "优先关系 DAG、工期、资源容量 → 可行日程、逐时占用和完工期",
-  "status": "已通过独立终验",
+  "status": "已交付 · 独立终验通过",
   "version": "V3",
   "verified_code_versions": {
     "V1": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee",
@@ -20,5 +20,10 @@
   "review": "reviews/README.md",
   "run": "python3 cli.py plan examples/bench.json --rule tail --out /tmp/bench-plan.json",
   "demo": "results/j30-summary.txt",
-  "research": true
+  "research": true,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "089fb151f05900b75de9b916dd093d4e209dbe8f"
+  }
 }
