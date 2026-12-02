@@ -1,0 +1,42 @@
+{
+  "python": "3.12.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "exhaustive": {
+    "queries": 800,
+    "ok": 359,
+    "seconds": 0.10782
+  },
+  "migration": {
+    "queries": 64,
+    "minimal_masks": [
+      3,
+      4
+    ],
+    "seconds": 0.00283
+  },
+  "dose": {
+    "batch": [
+      "bzip2",
+      "gcc-12-base",
+      "gcc-14-base",
+      "libbz2-1.0",
+      "libc6",
+      "libgcc-s1",
+      "liblzma-dev",
+      "liblzma5",
+      "xz-utils"
+    ],
+    "universes": 512,
+    "queries": 4096,
+    "ok": 1984,
+    "version": "7.0.0 unknown not-available",
+    "seconds": 1.90161
+  },
+  "peak_process_kib_linux": 15360,
+  "peak_child_kib_linux": 15360,
+  "input_hashes": {
+    "bookworm.Packages": "ea7d603cae11e1f81129da2ea12c81526ff0e0904e215124ca687521866876c2",
+    "trixie.Packages": "bdcda1ebaa3f6b7cbc28e2c16b7ca6de9fbcbc6a0735dbf806be08f4e486b005"
+  }
+}

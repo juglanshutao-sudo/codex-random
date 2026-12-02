@@ -1,0 +1,63 @@
+test_annotated_derivations_and_row_comments (test_replay.ExactReplay.test_annotated_derivations_and_row_comments) ... ok
+test_bad_solution (test_replay.ExactReplay.test_bad_solution) ... ok
+test_branch_requires_discharge (test_replay.ExactReplay.test_branch_requires_discharge) ... ok
+test_data_after_derivation_count (test_replay.ExactReplay.test_data_after_derivation_count) ... ok
+test_global_check_includes_tail (test_replay.ExactReplay.test_global_check_includes_tail) ... ok
+test_inconsistent_senses (test_replay.ExactReplay.test_inconsistent_senses) ... ok
+test_invalid_rounding_continuous (test_replay.ExactReplay.test_invalid_rounding_continuous) ... ok
+test_large_forward_reference (test_replay.ExactReplay.test_large_forward_reference) ... ok
+test_mid_header_comment_refused (test_replay.ExactReplay.test_mid_header_comment_refused) ... 
+  test_mid_header_comment_refused (test_replay.ExactReplay.test_mid_header_comment_refused) (release=False) ... FAIL
+test_mid_header_comment_refused (test_replay.ExactReplay.test_mid_header_comment_refused) ... ERROR
+test_misdeclared_expiry_is_caught_after_release (test_replay.ExactReplay.test_misdeclared_expiry_is_caught_after_release) ... ok
+test_open_final_assumption (test_replay.ExactReplay.test_open_final_assumption) ... ok
+test_output_canonicalizes_decimal (test_replay.ExactReplay.test_output_canonicalizes_decimal) ... ok
+test_percent_in_identifiers_survives_export (test_replay.ExactReplay.test_percent_in_identifiers_survives_export) ... ERROR
+test_target_replaces_original_objective (test_replay.ExactReplay.test_target_replaces_original_objective) ... ok
+test_unknown_and_incomplete (test_replay.ExactReplay.test_unknown_and_incomplete) ... ok
+
+======================================================================
+ERROR: test_mid_header_comment_refused (test_replay.ExactReplay.test_mid_header_comment_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/proof-slice--7f42--p16/tests/test_replay.py", line 90, in test_mid_header_comment_refused
+    self.both_refuse(BRANCH.replace('INT 1\n','% arbitrary\nINT 1\n'),'invalid','expected INT')
+  File "/workspace/lab/proof-slice--7f42--p16/tests/test_replay.py", line 19, in both_refuse
+    report = ctx.exception.report
+             ^^^^^^^^^^^^^
+AttributeError: '_AssertRaisesContext' object has no attribute 'exception'
+
+======================================================================
+ERROR: test_percent_in_identifiers_survives_export (test_replay.ExactReplay.test_percent_in_identifiers_survives_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/proof-slice--7f42--p16/tests/test_replay.py", line 81, in test_percent_in_identifiers_survives_export
+    cert = Certificate(io.StringIO(source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/proof-slice--7f42--p16/vipr.py", line 135, in __init__
+    self.derivation(t,i)
+  File "/workspace/lab/proof-slice--7f42--p16/vipr.py", line 184, in derivation
+    row = self.row(t)
+          ^^^^^^^^^^^
+  File "/workspace/lab/proof-slice--7f42--p16/vipr.py", line 155, in row
+    row = Row(name,t.expect('G','L','E'),t.number(),t.vector(len(self.names),self.objective))
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/proof-slice--7f42--p16/vipr.py", line 34, in expect
+    self.fail(f'expected {" or ".join(options)}, read {word!r}')
+  File "/workspace/lab/proof-slice--7f42--p16/vipr.py", line 29, in fail
+    raise Problem(msg, line=self.line, **kw)
+vipr.Problem: expected G or L or E, read 'published'
+
+======================================================================
+FAIL: test_mid_header_comment_refused (test_replay.ExactReplay.test_mid_header_comment_refused) (release=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/proof-slice--7f42--p16/tests/test_replay.py", line 17, in both_refuse
+    with self.subTest(release=release),self.assertRaises(Problem) as ctx:
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Problem not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.007s
+
+FAILED (failures=1, errors=2)

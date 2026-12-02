@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P10",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P10",
+  "name": "Meter Type",
+  "category": "A",
+  "purpose": "展示字体使用者",
+  "main_user_action": "安装字库并沿模板缺口轴调整印字",
+  "core_mechanism": "兼容轮廓母版插值，生成可在排印软件中使用的可变展示字体",
+  "inputs_outputs": "原创字形与轴位置 → 可变字体与样张",
+  "distinct_from_related_projects": [
+    "与字形回退审计及活字经营不同，创作可变字形"
+  ],
+  "title": "开口字样 · Meter Type",
+  "owner_task": "/root/p10",
+  "path": "meter-type--7f42--p10",
+  "technical_form": "OpenType 可变字体 / 网页字样册",
+  "status": "研发与独立复验通过",
+  "version": "12a1abeed770",
+  "source_commit": "12a1abeed770ee5eb4c61e29286fd8cd2d101021",
+  "entrypoint": "index.html",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/v3-font.txt"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "可变字体",
+    "模板字形",
+    "OpenType"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_visual"
+  ]
+}

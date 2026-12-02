@@ -1,0 +1,20 @@
+Frieze Atlas   |   6-gon
+Cyclic labels  ["A", "B", "C", "D", "E", "F"]
+Quiddity      2 1 4 1 2 2
+
+ONE PERIOD    d is the clockwise chord length; rightmost values wrap.
+              Each displayed row starts at the column printed in brackets.
+d=  0 [i=  0]    0  0  0  0  0  0
+d=  1 [i=  0]     1  1  1  1  1  1
+d=  2 [i=  5]    2  2  1  4  1  2
+d=  3 [i=  5]     3  1  3  3  1  3
+d=  4 [i=  4]    4  1  2  2  2  1
+d=  5 [i=  4]     1  1  1  1  1  1
+d=  6 [i=  3]    0  0  0  0  0  0
+
+EAR PROOF     left / removed tip / right  →  exposed diagonal
+  1. A / B / C  →  A — C
+  2. F / A / C  →  F — C
+  3. C / D / E  →  C — E
+Base triangle  C · E · F
+Checked 30 cyclic diamond determinants.

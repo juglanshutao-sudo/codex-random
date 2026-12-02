@@ -1,0 +1,20 @@
+1 tracks / 1 segments / 5 points
+2 candidate edges / 0 timestamp warnings
+T1.S1.P3  2212.78 m  600 s  time-gap, distance-gap  [undecided]
+  before .0001, 170  2025-01-01T24:00:00Z
+  after  .02, 170  2025-01-02T00:10:00Z
+T1.S1.P5  0.00 m  -2 s  clock-reversed  [undecided]
+  before 1, 170  2025-01-02T00:10:01Z
+  after  1, 170  2025-01-02T00:09:59Z
+Review saved to evidence/midnight-scan.json
+Saved evidence/midnight-review.json · 2 cut / 0 keep / 0 undecided
+Exported evidence/midnight-split.gpx · 2 cuts · 1 → 3 segments
+samples/midnight-scopes.gpx [5]
+   17 s:Observation urn:segment Observation
+   18 v:Observation urn:segment Observation
+   19 s:Observation urn:point Observation
+evidence/midnight-split.gpx [2, 2, 1]
+   17 s:Observation urn:segment Observation
+   18 v:Observation urn:segment Observation
+   19 s:Observation urn:point Observation
+Historical Garmin export byte-identical after QName preservation fix.

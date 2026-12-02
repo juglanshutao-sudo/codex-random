@@ -858,12 +858,12 @@
     "path": "bracket-ledger--7ef6--p04"
   },
   {
-    "title": "曝光括号清单 · Bracket Manifest",
+    "title": "曝光包围清单 · Bracket Manifest",
     "summary": "按相机隔离和 EXIF 偏移证据重建包围序列、保留缺帧与同刻歧义",
     "category": "C",
     "status": "研发与独立复验通过",
     "source": "bracket-manifest--7f42--p06/project.json",
-    "source_sha256": "f0d2f05c1f2da3d061ca7142e3cd053b08478f942107b787430d5956722fec24",
+    "source_sha256": "4e9bbbca122c43a77440667b13a7031ee53a319856c65131da95090e171025ab",
     "project_id": "20261201-7f42d6a9-P06",
     "version": "b32d9d84f2f0",
     "review": "reviews/README.md",
@@ -1600,6 +1600,26 @@
     "run": "python -m http.server 4309 --bind 127.0.0.1",
     "batch_id": "20261201-2791e7e3",
     "path": "carousel-shift--2791--p09"
+  },
+  {
+    "title": "楼有一张嘴 · Carrier Letters",
+    "summary": "分析原作朗诵的多频带包络，向原创载波移植节律与发音谱，编排可重放的分节转场",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "carrier-letters--7f42--p11/project.json",
+    "source_sha256": "5f92f3497f59fa55074936ee44f0cb49edded95ac89e6d3bd1c0b1c24efd8743",
+    "project_id": "20261201-7f42d6a9-P11",
+    "version": "9f7aaa2ac31b",
+    "review": "reviews/README.md",
+    "demo": "release/captioned.mp4",
+    "run": "播放 release/captioned.mp4；用 render.py 重建",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "声音诗",
+      "声码器",
+      "频带包络"
+    ],
+    "path": "carrier-letters--7f42--p11"
   },
   {
     "title": "焦散光谱册",
@@ -4616,6 +4636,26 @@
     "path": "fretwalk--fe49a5ab--p11"
   },
   {
+    "title": "整数饰带图册 · Frieze Atlas",
+    "summary": "用耳消去和精确整除建立 Conway–Coxeter 饰带与带标签多边形对角线的双向变换及失败定位",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "frieze-atlas--7f42--p15/project.json",
+    "source_sha256": "91f57880cdbe21c64ad40ce3536848353c54c3c68a4ab5d6c82751dc172947c5",
+    "project_id": "20261201-7f42d6a9-P15",
+    "version": "12a1abeed770",
+    "review": "reviews/README.md",
+    "demo": "examples/decagon-proof.txt",
+    "run": "python atlas.py trace examples/decagon.json F A",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "三角剖分",
+      "整数饰带",
+      "耳消去"
+    ],
+    "path": "frieze-atlas--7f42--p15"
+  },
+  {
     "title": "薄膜余纹 · Fringe Wash",
     "summary": "空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较",
     "category": "F",
@@ -5992,12 +6032,12 @@
     "path": "issue-clock--fadabdc2--p03"
   },
   {
-    "title": "车流的记忆 · Jam Memory",
+    "title": "车流记忆 · Jam Memory",
     "summary": "在周期路上用慢启动和标准同步更新做成对运行，对照相同车数的自由与聚簇初值",
     "category": "F",
     "status": "研发与独立复验通过",
     "source": "jam-memory--7f42--p02/project.json",
-    "source_sha256": "3a55001835fe453b7df1cb3483c6939aa3d041f24ae576daf3374865f6f8ff20",
+    "source_sha256": "d849af21d27456f4046eedd47dc71c3346ce99f15e777961d27973329b0341c1",
     "project_id": "20261201-7f42d6a9-P02",
     "version": "cfbba80aebba",
     "review": "reviews/README.md",
@@ -7016,6 +7056,26 @@
     "path": "log-stride--55f5--p05"
   },
   {
+    "title": "经纬提综单 · Loom Lift",
+    "summary": "解析穿综、绑脚与踏盘，展开升降梭口并定位经纬浮长",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "loom-lift--7f42--p08/project.json",
+    "source_sha256": "17574e6c8ffdf99b9373be5b32a7878e13de2bcb74df0a587f86ea4453972e93",
+    "project_id": "20261201-7f42d6a9-P08",
+    "version": "99d903715785",
+    "review": "reviews/README.md",
+    "demo": "examples/packet/pick-sheet.pdf",
+    "run": "python loom_lift.py examples/point-sampler.wif --out packet --mode repeat --limit 2",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "WIF",
+      "提综",
+      "浮长"
+    ],
+    "path": "loom-lift--7f42--p08"
+  },
+  {
     "title": "失位字",
     "summary": "从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。",
     "category": "G",
@@ -7334,6 +7394,26 @@
     "run": "python mesh.py full --out my-full",
     "batch_id": "20261201-deda2bae",
     "path": "mesh-order-budget--deda--p03"
+  },
+  {
+    "title": "开口字样 · Meter Type",
+    "summary": "兼容轮廓母版插值，生成可在排印软件中使用的可变展示字体",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "meter-type--7f42--p10/project.json",
+    "source_sha256": "a1de9ea93157b5e8c1ddda83c5a99913b4110cc91331ff42e4e43c710447ecc5",
+    "project_id": "20261201-7f42d6a9-P10",
+    "version": "12a1abeed770",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "可变字体",
+      "模板字形",
+      "OpenType"
+    ],
+    "path": "meter-type--7f42--p10"
   },
   {
     "title": "MeterWalk",
@@ -7884,6 +7964,26 @@
     "run": "Open index.html or serve the directory over local HTTP",
     "batch_id": "20261201-d87c50",
     "path": "ninefold-dice--d87c50--p13"
+  },
+  {
+    "title": "第九只信封 · The Ninth Envelope",
+    "summary": "物证路由改变各角色掌握的事实、证词与结局",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "ninth-envelope--7f42--p12/project.json",
+    "source_sha256": "6e5164c2acae7f7b587df3e06f7828762bdefad322d71dba2a16da4d5b31c073",
+    "project_id": "20261201-7f42d6a9-P12",
+    "version": "c8f4f4393a2a",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "书信",
+      "证物路由",
+      "分支叙事"
+    ],
+    "path": "ninth-envelope--7f42--p12"
   },
   {
     "title": "航迹对钟簿",
@@ -11112,6 +11212,26 @@
     "path": "proof-of-weights--fadabdc2--p15"
   },
   {
+    "title": "证明切片 · ProofSlice",
+    "summary": "在声明支持的 VIPR 证书规则内进行有理推导重放、依赖切片和编号重写",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "proof-slice--7f42--p16/project.json",
+    "source_sha256": "40e50600a2d0d9eb0fc1b4a4ee1bc5e2f01036ee4cd3532c75da4ea5b7f263fc",
+    "project_id": "20261201-7f42d6a9-P16",
+    "version": "589eeac91c6a",
+    "review": "reviews/README.md",
+    "demo": "evidence/combined.vipr",
+    "run": "python proofslice.py slice examples/two-shifts.vipr combined -o combined.vipr",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "VIPR",
+      "有理重放",
+      "证书切片"
+    ],
+    "path": "proof-slice--7f42--p16"
+  },
+  {
     "title": "Pulse Sieve",
     "summary": "比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别",
     "category": "F",
@@ -12177,6 +12297,26 @@
     "source": "roomtone-lab/README.md",
     "source_sha256": "fbf4dedc55504998f8d871e414e87edea40d01efc85fe7069a066bfec0e0363e",
     "path": "roomtone-lab"
+  },
+  {
+    "title": "实根证书 · RootBox",
+    "summary": "有理区间雅可比、预条件映射和收缩界的独立精确重放",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "root-box--7f42--p14/project.json",
+    "source_sha256": "9e4ace356b8063c2ee336b5681911e50b8b6d840a10c67a1bc0b1620f1db960a",
+    "project_id": "20261201-7f42d6a9-P14",
+    "version": "12a1abeed770",
+    "review": "reviews/README.md",
+    "demo": "evidence/mixed.combined.replay.json",
+    "run": "python propose.py examples/published.json result.json && python replay.py examples/published.json result.json",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "区间算术",
+      "多元多项式",
+      "局部根证书"
+    ],
+    "path": "root-box--7f42--p14"
   },
   {
     "title": "根的敏感边界",
@@ -14341,6 +14481,26 @@
     "path": "stereofold--8fd9--p16"
   },
   {
+    "title": "静水泊地 · Stillwater Moorings",
+    "summary": "交替潮汐驱移与系泊动作，离散状态求解器验证可达性和解长",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "stillwater-moorings--7f42--p09/project.json",
+    "source_sha256": "7b00958968723de6f3ed7ad0bcfeb5e780e95064b3b10aab6425e3e3afa5aa4b",
+    "project_id": "20261201-7f42d6a9-P09",
+    "version": "5f4fe1b19bac",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "潮汐",
+      "航行",
+      "回合解谜"
+    ],
+    "path": "stillwater-moorings--7f42--p09"
+  },
+  {
     "title": "绣框内的每一针 · Stitch Envelope",
     "summary": "Tajima 三字节带符号平衡编码累积坐标及逐段绣框几何",
     "category": "C",
@@ -14558,6 +14718,26 @@
     "run": "python -B weft.py replay examples/fado.json evidence/fado-proof.json",
     "batch_id": "20261202-52f415bb",
     "path": "suffix-weft--52f415bb--p16"
+  },
+  {
+    "title": "迁移见证 · SuiteShift",
+    "summary": "处理声明范围内的 Debian 依赖、冲突和版本排序，以穷举小迁移集给出子集极小失败见证",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "suite-shift--7f42--p13/project.json",
+    "source_sha256": "55e0b8fe974e731b4f6edb0c738a4a264ea70a445183f579659edc474fb66737",
+    "project_id": "20261201-7f42d6a9-P13",
+    "version": "d534252be46b",
+    "review": "reviews/README.md",
+    "demo": "evidence/paired-libraries.json",
+    "run": "python suite_shift.py compare examples/real/bookworm.Packages examples/real/trixie.Packages liblzma-dev --batch liblzma5 liblzma-dev",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "Debian",
+      "可安装性",
+      "迁移回归"
+    ],
+    "path": "suite-shift--7f42--p13"
   },
   {
     "title": "总点数推断 · Sum Die Studio",
@@ -15548,6 +15728,26 @@
     "run": "python3 trace_align.py align examples/invoice.json examples/invoices.csv -o invoice-alignment.json",
     "batch_id": "20261201-f032a235",
     "path": "trace-alignment--f032a235--p13"
+  },
+  {
+    "title": "断迹簿 · Trace Breaks",
+    "summary": "对 GPX 轨迹段做时间和球面距离连续性检查，保留扩展和非轨迹对象",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "trace-breaks--7f42--p07/project.json",
+    "source_sha256": "f448f337d2b4fe7935dfb51e52133c63e83d5a88306a1fa4d233dcdac57bc9e9",
+    "project_id": "20261201-7f42d6a9-P07",
+    "version": "c43c2a211d6e",
+    "review": "reviews/README.md",
+    "demo": "evidence/drive-both.json",
+    "run": "python trace_breaks.py scan samples/field-log.gpx --seconds 300 --meters 500 -o scan.json",
+    "batch_id": "20261201-7f42d6a9",
+    "keywords": [
+      "GPX",
+      "轨迹连续性",
+      "分段"
+    ],
+    "path": "trace-breaks--7f42--p07"
   },
   {
     "title": "Trace Lantern",
