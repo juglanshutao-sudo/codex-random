@@ -135,3 +135,18 @@ class Planes(unittest.TestCase):
         records,e=load(p)
         self.assertFalse(e)
         self.assertEqual([(r[0],r[4]) for r in records],[("Image:0","page_conflict"),("Image:1","page_conflict")])
+
+    def test_global_claim_limit_suppresses_csv(self):
+        p = self.file("limit.tif", [{"IFD": 0}, {"IFD": 0, "PlaneCount": 500000}], z=500000)
+        result = subprocess.run([sys.executable, BASE/"plane_docket.py", p, "--plane", "0", "0", "0"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("mapping claim limit", result.stderr)
+
+    def test_local_bad_declaration_keeps_inspectable_rows(self):
+        p = self.file("bad.tif", [{"FirstZ": "-1"}, {"IFD": 0}])
+        result = subprocess.run([sys.executable, BASE/"plane_docket.py", p], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("FirstZ", result.stderr)
+        self.assertEqual([r["status"] for r in csv.DictReader(io.StringIO(result.stdout))], ["mapped"])

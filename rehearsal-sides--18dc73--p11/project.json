@@ -8,9 +8,11 @@
   "run": "python3 sides.py inspect examples/last-ferry.fountain",
   "demo": "demo/sides.pdf",
   "test": "python3 -m unittest discover -s tests -v",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "source_evidence": "research.md",
   "claim_sequence": 924,
-  "registration_commit": "f316340"
+  "registration_commit": "f316340",
+  "review": "docs/review.md",
+  "print_evidence": "evidence/v3/audit.json"
 }

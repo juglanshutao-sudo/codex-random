@@ -13,7 +13,7 @@ python3 sides.py inspect examples/last-ferry.fountain
 python3 sides.py export examples/last-ferry.fountain --role Lin --scenes 12,12A --out my-sides
 ```
 
-打开 `my-sides/sides.html` 即可阅读。在浏览器按 Ctrl+P 或 ⌘P，选择 A4 和默认缩放，关闭浏览器页眉页脚。要发给演员，可保存为 PDF。交付的 HTML 是独立文件。CLI 输出中的解析告警写到标准错误，供场记在发稿前检查。每次导出使用一个新目录，防止覆盖已发的版本。
+打开 `my-sides/sides.html` 即可阅读。需生成带续页身份的纸本时，使用支持 CSS 命名页和页边距框的 Chromium 浏览器。在浏览器按 Ctrl+P 或 ⌘P，选择 A4 和默认缩放，关闭浏览器页眉页脚。要发给演员，可保存为 PDF。交付的 HTML 是独立文件。CLI 输出中的解析告警写到标准错误，供场记在发稿前检查。每次导出使用一个新目录，防止覆盖已发的版本。
 
 省略 `--scenes` 时，导出该角色有台词的所有场次。逗号分隔的场号按原稿顺序排列；没有显式场号时使用从 1 开始的场景序号。未识别角色、未知场号、重复场号、所选场次没有该角色台词、坏编码和已有的输出目录都会以状态 2 退出。
 
@@ -25,7 +25,13 @@ python3 sides.py export examples/last-ferry.fountain --role Lin --scenes 12,12A 
 | 12A，机舱 | Lin 以画外音独白起场。随后等 PORTER 问 “This one?”，两人一起说 “On three.”。 | 独白在 L29–30。提示是 L34。自己的 L37 和对手的 L40 在同一发言组。 |
 | 17，东码头 | Lin 没有台词。 | HTML、PDF 和演员索引均跳过这一场。 |
 
-页脚有源文件字节 SHA-256 的前八位。JSON 索引保留完整指纹、场标题行、角色声明行以及每一行实际显示的文字和原始行号。排练单里的 L 范围指正文，范围不含说话人声明。换版后可用 `shasum -a 256 draft.fountain` 或 `sha256sum draft.fountain` 核对。
+每张纸的上边缘标明角色、场号以及整份抽页的物理页次，下边缘印有源文件字节 SHA-256 的前八位。JSON 索引保留完整指纹、场标题行、角色声明行以及每一行实际显示的文字和原始行号。排练单里的 L 范围指正文，范围不含说话人声明。换版后可用 `shasum -a 256 draft.fountain` 或 `sha256sum draft.fountain` 核对。
+
+## 长场和跨页合说
+
+当天的 40 组提示和接词分布在六张 A4 上。拿起第二页，可以从上边缘找到 Lin、23A 场和 Page 2 / 6，再从下边缘找到与原稿匹配的指纹。[长场排练单](evidence/v3/long.pdf) · [第二页](evidence/v3/long-page-2.png)
+
+特别长的同时发言按正文长度分段，每段重印双方身份与源行。一方先说完，其声部会标记 “Voice finished”。“Speak together · continued” 表示同一组双声部的后续排版，行间位置由段落长度决定，具体节奏由演员约定。单行太长时标出可见文本的字符区间，按从 1 开始的 Unicode 码点计数，含空格。源行索引仍保存原来的完整可见行。[长双声部排练单](evidence/v3/dual.pdf) · [续页局部](evidence/v3/dual-page-2.png)
 
 ## 语法和提示策略
 
@@ -44,9 +50,15 @@ python3 -m unittest discover -s tests -v
 python3 sides.py inspect examples/ambiguities.fountain
 ```
 
-标准库回归覆盖八组场景，包括逐行真值、角色位于合说左右两侧、承接两路提示、跨动作与跨场隔离、备注抑制、异常输入、转义、输出重复生成和覆盖保护。[实测日志](evidence/test-run.txt) · [歧义探查原始输出](evidence/risk-probe.txt)
+标准库回归覆盖十组场景，包括逐行真值、角色位于合说左右两侧、承接两路提示、跨动作与跨场隔离、备注抑制、异常输入、转义、输出重复生成和覆盖保护。[实测日志](evidence/test-run.txt) · [歧义探查原始输出](evidence/risk-probe.txt)
 
 演示使用 Chromium 156 在 Linux 上实际渲染。生成同款 PDF 和桌面、窄屏图可运行 `python3 evidence/render_demo.py`，额外需要 Playwright 1.62 和 Chromium。普通导出、打开现有 PDF 无须这两项依赖。[双页渲染图](evidence/printed.png) · [实际印出文本](evidence/printed.txt) · [桌面](evidence/desktop.png) · [窄屏](evidence/phone.png)
+
+复验长场印件需要 Playwright、Chromium 及 PyMuPDF（验证版本 1.26.6）。运行以下命令可重新生成压力样本的 PDF、续页截图和逐页审核数据。脚本检查连续页码、每页身份、40 组起句完整性、字符区间拼回原文，以及双声部的实际纸面边界。可在支持这些打印特性的 Chromium 中复验；其他排版引擎的页数可能不同。[逐页数据](evidence/v3/audit.json)
+
+```sh
+python3 evidence/verify_print.py reproduced-print
+```
 
 ## 设计依据与进展
 

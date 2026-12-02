@@ -1,5 +1,7 @@
 """Self-contained paper and screen edition. User text is escaped at each insertion."""
 from html import escape as h
+from itertools import zip_longest
+from unicodedata import east_asian_width
 
 
 CSS = """
@@ -25,6 +27,8 @@ h2 { margin:0; font:700 18px/1.3 Arial,"Noto Sans CJK SC",sans-serif; letter-spa
 .voice { border-left:3px solid var(--ink); padding:1px 0 2px 14px; min-width:0 }
 .cue { margin:0 0 12px; border-left:1px dashed #979789; color:#45463e }
 .together { border-left:3px double #6c6e60 }
+.empty { font:italic 13px Georgia,serif; color:var(--label) }
+.loc { display:block; color:var(--label); font:11px/1.4 Arial,sans-serif; margin:4px 0 2px; white-space:normal }
 .caption { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 10px; font:600 13px/1.3 Arial,"Noto Sans CJK SC",sans-serif }
 .label { color:var(--mark); letter-spacing:.06em }
 .cue .label,.together .label,.range { color:var(--label) }
@@ -41,7 +45,12 @@ footer { border-top:2px solid var(--ink); padding-top:10px; margin-top:18px; fon
  .pair { grid-template-columns:1fr; gap:9px }
  .line { font-size:18px } header { flex-wrap:wrap } .source { text-align:left }
 }
-@page { size:A4; margin:17mm 16mm }
+@page {
+ size:A4; margin:19mm 16mm 17mm;
+ @top-left { font: bold 9pt Arial, sans-serif; vertical-align:middle }
+ @top-right { content:"Page " counter(page) " / " counter(pages); font:9pt Arial,sans-serif }
+ @bottom-left { font:9pt Arial,sans-serif }
+}
 @media print {
  body { background:white; font-size:11pt }
  .sheet { border:0; min-height:0; max-width:none; margin:0; padding:0; background:white; break-after:page }
@@ -50,7 +59,7 @@ footer { border-top:2px solid var(--ink); padding-top:10px; margin-top:18px; fon
  h1 { font-size:36pt } .identity { margin:6mm 0 }
  .pair { display:grid; grid-template-columns:1fr 1fr }
  .line { font-size:13pt } .cue .line,.direction { font-size:11pt }
- footer { break-inside:avoid }
+ footer { display:none }
 }
 """
 
@@ -66,36 +75,121 @@ def voice_view(v):
     label = {"cue": "Cue", "role": "Your line", "together": "Other voice"}[purpose]
     # Cue bodies may omit text between the speaker declaration and the actual prompt.
     rows = v["lines"]
-    citation = span([line["line"] for line in rows])
+    citation = span([line["line"] for line in rows]) if rows else ""
     output = [f'<div class="voice {purpose}"><div class="caption"><span class="label">{label}</span>',
               f'<strong>{h(v["speaker"])}</strong><span class="range">{citation}</span></div>']
+    if not rows:
+        output.append('<p class="empty">Voice finished</p>')
     for row in rows:
-        output.append(f'<p class="line {row["kind"]}" data-line="{row["line"]}">{h(row["text"])}</p>')
+        locator = ""
+        if "start" in row:
+            locator = (f'<small class="loc">L{row["line"]} · '
+                       f'chars {row["start"]}–{row["end"]}</small>')
+        output.append(f'<p class="line {row["kind"]}" data-line="{row["line"]}">'
+                      f'{locator}<span class="verbatim">{h(row["text"])}</span></p>')
     return "".join(output) + "</div>"
 
 
+def row_fragments(row, columns, budget=8):
+    """Break only overlong source rows. Bounds index the original visible string."""
+    text = row["text"]
+    max_units = columns * budget
+    start = 0
+    while start < len(text):
+        units = 0
+        last_space = None
+        end = start
+        while end < len(text):
+            char = text[end]
+            width = 2 if east_asian_width(char) in ("F", "W") else 1
+            if units + width > max_units:
+                break
+            units += width
+            end += 1
+            if char.isspace():
+                last_space = end
+        if end < len(text) and last_space and last_space - start >= (end - start) // 2:
+            end = last_space
+        fragment = dict(row, text=text[start:end])
+        if end < len(text) or start:
+            fragment.update(start=start + 1, end=end)
+        # Conservatively budget a full slice when a partial source row is emitted.
+        cost = budget if "start" in fragment else max(1, (units + columns - 1) // columns)
+        yield fragment, cost
+        start = end
+
+
+def voice_parts(voice, columns):
+    rows = []
+    cost = 0
+    for row in voice["lines"]:
+        for fragment, weight in row_fragments(row, columns):
+            if cost + weight > 8 and rows:
+                yield dict(voice, lines=rows)
+                rows, cost = [], 0
+            rows.append(fragment)
+            cost += weight
+    if rows:
+        yield dict(voice, lines=rows)
+
+
+def group_parts(voices):
+    if not voices:
+        return []
+    columns = 26 if len(voices) == 2 else 56
+    parts = [voice_parts(v, columns) for v in voices]
+    return [[part if part else dict(v, lines=[]) for v, part in zip(voices, row)]
+            for row in zip_longest(*parts)]
+
+
+def voice_group(voices, is_cue, is_continued):
+    if not voices:
+        return ""
+    if len(voices) == 1:
+        group_label = "Cue continued" if is_cue else "Speech continued"
+        label = f'<p class="key sync">{group_label}</p>' if is_continued else ""
+        return label + voice_view(voices[0])
+    label = "Simultaneous cue" if is_cue else "Speak together"
+    if is_continued:
+        label += " · continued"
+    return (f'<p class="key sync">{label}</p><div class="pair">'
+            + "".join(voice_view(v) for v in voices) + "</div>")
+
+
 def beat_view(beat):
-    cues, voices = beat["cues"], beat["voices"]
-    output = ['<div class="beat">']
-    if len(cues) == 2:
-        output.append('<p class="key sync">Simultaneous cue</p><div class="pair">')
-    output.extend(voice_view(v) for v in cues)
-    if len(cues) == 2:
-        output.append('</div>')
-    if len(voices) == 2:
-        output.append('<p class="key sync">Speak together</p><div class="pair">')
-    output.extend(voice_view(v) for v in voices)
-    if len(voices) == 2:
-        output.append('</div>')
-    return "".join(output) + '</div>'
+    cues = group_parts(beat["cues"])
+    voices = group_parts(beat["voices"])
+    sections = []
+    for i, part in enumerate(cues[:-1]):
+        sections.append(voice_group(part, True, i > 0))
+    for i, part in enumerate(voices):
+        # Keep the final cue and first actor response together whenever possible.
+        prefix = voice_group(cues[-1], True, len(cues) > 1) if i == 0 and cues else ""
+        sections.append(prefix + voice_group(part, False, i > 0))
+    return "".join(f'<div class="beat">{section}</div>' for section in sections)
+
+
+def css_string(text):
+    # Escaping each code point also keeps arbitrary script text out of the style tag.
+    return '"' + "".join(f"\\{ord(char):x} " for char in text) + '"'
+
+
+def print_page_rule(i, role, scene, fingerprint):
+    top = css_string(f"{role}  |  Scene {scene}")
+    bottom = css_string(f"Draft {fingerprint[:8]}  |  L = source line")
+    return (f"@page side{i} {{ @top-left {{ content:{top} }} "
+            f"@bottom-left {{ content:{bottom} }} }} "
+            f"@media print {{ .scene-{i} {{ page:side{i} }} }}")
 
 
 def render(index):
     role = h(index["role"])
     source = h(index["source"])
     sections = []
+    rules = []
     for i, page in enumerate(index["pages"], 1):
-        sections.append(f"""<article class="sheet" aria-label="Scene {h(page['scene'])}">
+        rules.append(print_page_rule(i, index["role"], page["scene"], index["sha256"]))
+        sections.append(f"""<article class="sheet scene-{i}" aria-label="Scene {h(page['scene'])}">
 <header><b>REHEARSAL SIDES</b><span class="source">{source}</span></header>
 <div class="identity"><p class="heading">Actor’s copy</p><h1>{role}</h1></div>
 <div class="scenehead"><div class="key"><span>Scene {h(page['scene'])}</span>
@@ -105,5 +199,5 @@ def render(index):
 <span>Scene sheet {i} / {len(index['pages'])}</span></footer></article>""")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{role} — Rehearsal sides</title><style>{CSS}</style></head><body><main>{''.join(sections)}</main></body></html>
+<title>{role} — Rehearsal sides</title><style>{CSS}{"".join(rules)}</style></head><body><main>{''.join(sections)}</main></body></html>
 """

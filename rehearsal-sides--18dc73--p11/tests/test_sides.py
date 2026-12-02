@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sheet import render
+from sheet import group_parts, print_page_rule, render
 from sides import inventory, packet, parse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +87,28 @@ class SidesCheck(unittest.TestCase):
         self.assertIn("&lt;script&gt;test&lt;/script&gt;", html)
         self.assertIn("安宁 (V.O.)", html)
         self.assertIn(" 好。", html)
+
+    def test_long_voice_round_trip_including_space_and_unbroken_unicode(self):
+        for text in ["word  " * 310, "聲" * 777, "z" * 733, "i\t" * 509]:
+            pair = [dict(speaker="A", lines=[dict(line=20, text=text, kind="spoken")]),
+                    dict(speaker="B", lines=[dict(line=23,text="Same.",kind="spoken")])]
+            parts = group_parts(pair)
+            rows = [row for p in parts for row in p[0]["lines"]]
+            self.assertEqual("".join(r["text"] for r in rows), text)
+            self.assertEqual(rows[0]["start"], 1)
+            self.assertEqual(rows[-1]["end"], len(text))
+            for prev, nxt in zip(rows, rows[1:]):
+                self.assertEqual(prev["end"] + 1, nxt["start"])
+            for row in rows:
+                self.assertEqual(row["text"],text[row["start"]-1:row["end"]])
+            self.assertTrue(all(p[1]["lines"] == [] for p in parts[1:]))
+
+    def test_named_physical_page_rule_cannot_embed_input_markup(self):
+        style = print_page_rule(3, 'Lin </style><script>', '23A', 'ab'*32)
+        self.assertIn("@page side3", style)
+        self.assertIn(".scene-3", style)
+        self.assertNotIn("<script>", style)
+        self.assertNotIn("</style>", style)
 
     def test_all_stored_output_and_idempotent_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

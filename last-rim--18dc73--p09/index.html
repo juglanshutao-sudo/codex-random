@@ -9,8 +9,8 @@
 <div class="frame"><div class="cols" aria-hidden="true"></div><div class="rows" aria-hidden="true"></div><div id="board" role="group" aria-label="选择落点"></div></div>
 <div class="scoreboard"><div><i class="stone black"></i><span id="blackRole"></span><b id="blackScore"></b></div><span class="divider">/</span><div><i class="stone white"></i><span id="whiteRole"></span><b id="whiteScore"></b></div></div></section>
 <aside><section class="analysis"><div class="strip"><span>决策台</span><span>MOVE DESK</span></div>
-<div id="desk" aria-live="polite"></div><div class="pad" id="pad" aria-label="勾选预测翻子方向"></div><button class="primary" id="commit"></button><p class="feedback" id="feedback" aria-live="polite"></p></section>
+<p id="storageNotice" role="status"></p><div id="desk" aria-live="polite"></div><div class="pad" id="pad" aria-label="勾选预测翻子方向"></div><button class="primary" id="commit"></button><p class="feedback" id="feedback" aria-live="polite"></p></section>
 <section class="log"><div class="strip"><span>棋谱</span><span id="logN">MOVE LOG</span></div><div id="history"></div><button class="thin" id="restart">↺　重开本章</button></section></aside></div>
 <footer><span><i class="key"></i> 合法落点</span><span><i class="key latest"></i> 最新落子</span><span class="folio">LAST RIM <em> / </em> REVERSI</span></footer>
 </main><dialog id="dialog"><section><div class="modal-top"><span class="eyebrow">LAST RIM</span><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></section></dialog>
-<script src="engine.js"></script><script src="chapters.js"></script><script src="app.js"></script></body></html>
+<script src="engine.js"></script><script src="chapters.js"></script><script src="app.js"></script><script src="comparison.js"></script></body></html>

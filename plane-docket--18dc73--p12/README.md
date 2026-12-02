@@ -39,3 +39,22 @@ python plane_docket.py examples/conflict.ome.tif
 ```
 
 最后一条预期退出 1，显示 Z0 的两条竞争声明和缺失的 Z1。每个生成样本的像素值为物理 IFD 序号，便于在普通 TIFF 阅读器中复查。V0 的独立探查可选用 Pillow 运行 `python evidence/v0_probe.py`。[阶段记录](docs/iterations.md) · [冲突实例](evidence/conflict.csv) · [测试记录](evidence/v1-tests.txt)
+
+## 真实时间序列与 Z 栈
+
+OME 官方 Tubhiswt 3D 有 2 个通道、20 个时间点、每个通道一个文件；IFD 序号沿时间递增。Tubhiswt 4D 将 2 个通道和 43 个时间点拆成 86 个文件，每个文件的 10 个 IFD 对应 10 个 Z 层。跨两个入口文件重复导出，并用 Pillow 独立遍历全部主 IFD，核对了 40 和 860 个地址。暂时取走 4D 末成员后，报告准确定位到 C1、T42 的全部 10 个缺位。
+
+| 数据集 | 文件数 | 检查层数 | 完整结果 |
+|---|---:|---:|---|
+| Tubhiswt 3D | 2 | 40 | [逐层 CSV](evidence/tubhiswt-3D.csv) · [验证记录](evidence/tubhiswt-3D.txt) |
+| Tubhiswt 4D | 86 | 860 | [逐层 CSV](evidence/tubhiswt-4D.csv) · [验证记录](evidence/tubhiswt-4D.txt) |
+
+原始压缩包约 4.6 MB 与 108.5 MB，可从[样本来源](examples/SOURCES.md)下载。本项验证额外使用 Pillow，实测版本 13.0.0。命令先验证原包 SHA-256，在临时目录解包后交叉检查坐标、目标页宽高、样本数、根 UUID 和查询往返。可用 `--csv 新文件.csv` 保存结果。
+
+```sh
+python -m pip install Pillow
+curl -fLO https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-3D.zip
+curl -fLO https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-4D.zip
+python tools/verify_series.py 3D tubhiswt-3D.zip
+python tools/verify_series.py 4D tubhiswt-4D.zip
+```

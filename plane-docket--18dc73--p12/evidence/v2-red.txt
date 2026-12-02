@@ -1,0 +1,15 @@
+F
+======================================================================
+FAIL: test_global_claim_limit_suppresses_csv (test_docket.Planes.test_global_claim_limit_suppresses_csv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/plane-docket--18dc73--p12/tests/test_docket.py", line 143, in test_global_claim_limit_suppresses_csv
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 1 != 2 : issue Image:0/TiffData[2]: mapping claim limit exceeded
+all rows {'mapped': 1, 'missing': 499999} selected 1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.703s
+
+FAILED (failures=1)

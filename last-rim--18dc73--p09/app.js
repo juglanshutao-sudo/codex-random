@@ -4,6 +4,7 @@ const dirNames=['北','东北','东','东南','南','西南','西','西北'], ar
 const signed=n=>n>0?'+'+n:String(n).replace('-','−');
 const name=p=>p==='B'?'黑':'白', fmt=n=>String(n).padStart(2,'0');
 let chapter=0, history=[], selected=null, prediction=new Set(), review=null, timer, flash=[], notice='';
+let reviewAfter=false;
 let book={chapter:0,lines:{}};
 const storageKey='last-rim.study.v1';
 const C=()=>Chapters[chapter];
@@ -50,13 +51,13 @@ function advance(){
   },500);
 }
 function openReview(index){
-  clearTimeout(timer);review=index;selected=null;prediction.clear();flash=[];render();
+  clearTimeout(timer);reviewAfter=false;review=index;selected=null;prediction.clear();flash=[];render();
 }
 function resume(){
   review=null;flash=[];render();advance();
 }
 function pick(at){
-  selected=at;prediction.clear();flash=[];render();
+  notice='';selected=at;prediction.clear();flash=[];render();
   $('board').querySelector('[data-at="'+at+'"]').focus({preventScroll:true});
 }
 function humanPlay(){
@@ -95,23 +96,52 @@ function button(text,enabled){
   $('commit').innerHTML='<span>'+text+'</span><span aria-hidden="true">⟶</span>';$('commit').disabled=!enabled;
 }
 function desk(title,description){$('desk').innerHTML='<h2>'+title+'</h2><p>'+description+'</p>';}
-function actual(h){return h.dirs.map(i=>arrows[i]+dirNames[i]).join('、');}
+function directionList(dirs){return dirs.length ? dirs.map(i=>dirNames[i]).join('、') : '无';}
+function actual(h){return directionList(h.dirs);}
+function markMove(event){
+  if(event.at===null)return;
+  for(const i of event.flips){
+    const cell=$('board').querySelector('[data-at="'+i+'"]');
+    cell.classList.add('review-flip');
+    cell.setAttribute('aria-label',cell.getAttribute('aria-label')+'，本手翻子');
+  }
+  const origin=$('board').querySelector('[data-at="'+event.at+'"]');
+  origin.classList.add('review-origin');
+  origin.setAttribute('aria-label',origin.getAttribute('aria-label')+'，本手落点');
+}
+function reviewPrediction(h){
+  if(h.at===null)return;
+  const missing=h.dirs.filter(i=>!h.guess.includes(i)),extra=h.guess.filter(i=>!h.dirs.includes(i));
+  const summary=!h.computer?'<dt>当时勾选</dt><dd data-guess>'+directionList(h.guess)+'</dd>':'';
+  const mismatch=!h.computer?'<dt>漏勾 / 多勾</dt><dd data-errors>'+directionList(missing)+' / '+directionList(extra)+'</dd>':'';
+  $('desk').insertAdjacentHTML('beforeend','<dl class="prediction-detail">'+summary+'<dt>实际翻向</dt><dd data-actual>'+actual(h)+'</dd>'+mismatch+
+    '<dt>圈内翻子</dt><dd data-flipped>'+h.flips.map(E.coord).join(' · ')+'</dd></dl>'+
+    '<div class="board-switch"><button id="showBefore" aria-pressed="'+(!reviewAfter)+'">落子前</button><button id="showAfter" aria-pressed="'+reviewAfter+'">落子后</button></div>');
+  for(const [id,after] of [['showBefore',false],['showAfter',true]]){
+    $(id).onclick=()=>{reviewAfter=after;render();$(id).focus({preventScroll:true});};
+  }
+}
 function render(){
-  const ch=C(), r=review===null?null:history[review], board=r?r.before:current(), end=finished(), human=turn()===ch.side;
+  const ch=C(), r=review===null?null:history[review], board=r?(reviewAfter?r.after:r.before):current(), end=finished(), human=turn()===ch.side;
   const legal= !r&&!end&&human?E.moves(board,turn()):[];
   const shownHistory=r?history.slice(0,review):history, last=shownHistory.filter(h=>h.at!==null).at(-1);
   $('title').textContent=ch.title;$('theme').textContent=ch.note;$('study').textContent='STUDY '+fmt(chapter+1)+'  /  '+ch.en.toUpperCase();
-  $('stamp').textContent=fmt(chapter+1);$('boardTag').textContent=r?'落子前的棋盘':end?'终局棋盘':'实战棋盘';
+  $('stamp').textContent=fmt(chapter+1);$('boardTag').textContent=r?(reviewAfter?'回看 · 落子后':'回看 · 落子前'):end?'终局棋盘':'实战棋盘';
   $('empty').textContent=E.count(board,'.')+' 空位  /  8 × 8';
   for(const [label,side] of [['black','B'],['white','W']]){$(label+'Score').textContent=fmt(E.count(board,side));$(label+'Role').textContent=name(side)+'棋 · '+(side===ch.side?'你':'电脑');}
   drawBoard(board,legal,last?.at);
-  $('feedback').textContent=notice;
+  $('storageNotice').textContent=notice;
+  $('feedback').textContent='';
   directionPad(selected!==null&&human&&!end&&!r);
   if(r){
     $('pad').style.display='none';
     const details=r.at===null?'当时没有合法落点，轮到对方。':'翻 '+r.flips.length+' 枚 · '+actual(r)+'。该手终局净差 '+signed(r.score)+'。';
     desk('第 '+(review+1)+' 手 · '+name(r.side)+(r.at===null?'方跳过':' '+E.coord(r.at)),details);
-    if(r.at!==null){$('board').querySelector('[data-at="'+r.at+'"]').innerHTML='<span class="hint" style="border-style:solid;background:var(--sour)"></span>';}
+    markMove(r);reviewPrediction(r);
+    if(r.loss>0){
+      $('desk').insertAdjacentHTML('beforeend','<button id="compare" class="compare-link">对照本手与最佳着　↗</button>');
+      $('compare').onclick=()=>openComparison(r);
+    }
     const msg=r.at!==null?'最佳 '+E.coord(r.best.at)+'，净差 '+signed(r.best.score)+'。'+(r.loss?'本手少 '+r.loss+' 子。':'本手达到最佳净差。'):'';
     $('feedback').textContent=msg;
     $('desk').insertAdjacentHTML('beforeend','<div class="review-controls"><button id="prev">← 上一手</button><button id="next">下一手 →</button><button id="back">回到实战</button></div>');
@@ -126,7 +156,7 @@ function render(){
     desk(human?(selected===null?'轮到你执'+name(ch.side):'预测 '+E.coord(selected)+' 的翻向'):'电脑正在读盘',human?(selected===null?'点选棋盘上的虚线圆，再判断会翻动哪些方向。':'以落点为中心，勾选所有夹住对方棋子的方向。'):'对手正在计算至终局的最佳应手。');
     button(selected===null?'先选择落点':prediction.size?'确认落子 '+E.coord(selected):'先勾选翻子方向',selected!==null&&prediction.size&&human);
     const prior=history.filter(h=>!h.computer&&h.at!==null).at(-1);
-    if(prior&&!notice)$('feedback').textContent='上手 '+E.coord(prior.at)+' · '+(prior.guess.join()===prior.dirs.join()?'预测命中':'实际 '+actual(prior))+' · 翻 '+prior.flips.length+' 枚';
+    if(prior)$('feedback').textContent='上手 '+E.coord(prior.at)+' · '+(prior.guess.join()===prior.dirs.join()?'预测命中':'实际 '+actual(prior))+' · 翻 '+prior.flips.length+' 枚';
   }
   const log=$('history');log.replaceChildren();$('logN').textContent='MOVE LOG  /  '+fmt(history.length);
   if(!history.length)log.innerHTML='<p class="logempty">你的第一手将记在这里。</p>';

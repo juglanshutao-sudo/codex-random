@@ -23,6 +23,8 @@ h2 { margin:0; font:700 18px/1.3 Arial,"Noto Sans CJK SC",sans-serif; letter-spa
 .voice { border-left:3px solid var(--ink); padding:1px 0 2px 14px; min-width:0 }
 .cue { margin:0 0 12px; border-left:1px dashed #979789; color:#45463e }
 .together { border-left:3px double #6c6e60 }
+.empty { font:italic 13px Georgia,serif; color:var(--label) }
+.loc { display:block; color:var(--label); font:11px/1.4 Arial,sans-serif; margin:4px 0 2px; white-space:normal }
 .caption { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 10px; font:600 13px/1.3 Arial,"Noto Sans CJK SC",sans-serif }
 .label { color:var(--mark); letter-spacing:.06em }
 .cue .label,.together .label,.range { color:var(--label) }
@@ -39,7 +41,12 @@ footer { border-top:2px solid var(--ink); padding-top:10px; margin-top:18px; fon
  .pair { grid-template-columns:1fr; gap:9px }
  .line { font-size:18px } header { flex-wrap:wrap } .source { text-align:left }
 }
-@page { size:A4; margin:17mm 16mm }
+@page {
+ size:A4; margin:19mm 16mm 17mm;
+ @top-left { font: bold 9pt Arial, sans-serif; vertical-align:middle }
+ @top-right { content:"Page " counter(page) " / " counter(pages); font:9pt Arial,sans-serif }
+ @bottom-left { font:9pt Arial,sans-serif }
+}
 @media print {
  body { background:white; font-size:11pt }
  .sheet { border:0; min-height:0; max-width:none; margin:0; padding:0; background:white; break-after:page }
@@ -48,20 +55,20 @@ footer { border-top:2px solid var(--ink); padding-top:10px; margin-top:18px; fon
  h1 { font-size:36pt } .identity { margin:6mm 0 }
  .pair { display:grid; grid-template-columns:1fr 1fr }
  .line { font-size:13pt } .cue .line,.direction { font-size:11pt }
- footer { break-inside:avoid }
+ footer { display:none }
 }
-</style></head><body><main><article class="sheet" aria-label="Scene 12">
+@page side1 { @top-left { content:"\4c \69 \6e \20 \20 \7c \20 \20 \53 \63 \65 \6e \65 \20 \31 \32 " } @bottom-left { content:"\44 \72 \61 \66 \74 \20 \36 \31 \33 \63 \33 \61 \39 \39 \20 \20 \7c \20 \20 \4c \20 \3d \20 \73 \6f \75 \72 \63 \65 \20 \6c \69 \6e \65 " } } @media print { .scene-1 { page:side1 } }@page side2 { @top-left { content:"\4c \69 \6e \20 \20 \7c \20 \20 \53 \63 \65 \6e \65 \20 \31 \32 \41 " } @bottom-left { content:"\44 \72 \61 \66 \74 \20 \36 \31 \33 \63 \33 \61 \39 \39 \20 \20 \7c \20 \20 \4c \20 \3d \20 \73 \6f \75 \72 \63 \65 \20 \6c \69 \6e \65 " } } @media print { .scene-2 { page:side2 } }</style></head><body><main><article class="sheet scene-1" aria-label="Scene 12">
 <header><b>REHEARSAL SIDES</b><span class="source">last-ferry.fountain</span></header>
 <div class="identity"><p class="heading">Actor’s copy</p><h1>Lin</h1></div>
 <div class="scenehead"><div class="key"><span>Scene 12</span>
 <span class="range">Heading · L4</span></div><h2>INT. FERRY TERMINAL - DUSK</h2></div>
-<section aria-label="Rehearsal dialogue"><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>DISPATCHER</strong><span class="range">L11</span></div><p class="line spoken" data-line="11">Which clock are you using?</p></div><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin (O.S.)</strong><span class="range">L14–15</span></div><p class="line direction" data-line="14">(listening at the glass)</p><p class="line spoken" data-line="15">The one that stopped on a Tuesday.</p></div></div><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>DISPATCHER</strong><span class="range">L18</span></div><p class="line spoken" data-line="18">Then give me a minute.</p></div><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin</strong><span class="range">L21</span></div><p class="line spoken" data-line="21">I&#x27;ll give you the whole crossing.</p></div></div></section>
+<section aria-label="Rehearsal dialogue"><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>DISPATCHER</strong><span class="range">L11</span></div><p class="line spoken" data-line="11"><span class="verbatim">Which clock are you using?</span></p></div><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin (O.S.)</strong><span class="range">L14–15</span></div><p class="line direction" data-line="14"><span class="verbatim">(listening at the glass)</span></p><p class="line spoken" data-line="15"><span class="verbatim">The one that stopped on a Tuesday.</span></p></div></div><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>DISPATCHER</strong><span class="range">L18</span></div><p class="line spoken" data-line="18"><span class="verbatim">Then give me a minute.</span></p></div><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin</strong><span class="range">L21</span></div><p class="line spoken" data-line="21"><span class="verbatim">I&#x27;ll give you the whole crossing.</span></p></div></div></section>
 <footer><span>L = source line · Draft 613c3a99</span>
-<span>Scene sheet 1 / 2</span></footer></article><article class="sheet" aria-label="Scene 12A">
+<span>Scene sheet 1 / 2</span></footer></article><article class="sheet scene-2" aria-label="Scene 12A">
 <header><b>REHEARSAL SIDES</b><span class="source">last-ferry.fountain</span></header>
 <div class="identity"><p class="heading">Actor’s copy</p><h1>Lin</h1></div>
 <div class="scenehead"><div class="key"><span>Scene 12A</span>
 <span class="range">Heading · L26</span></div><h2>ENGINE ROOM - NIGHT</h2></div>
-<section aria-label="Rehearsal dialogue"><div class="beat"><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin (V.O.)</strong><span class="range">L29–30</span></div><p class="line spoken" data-line="29">If the wheel sticks, count to four.</p><p class="line spoken" data-line="30">Leave the light where I can see it.</p></div></div><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>PORTER</strong><span class="range">L34</span></div><p class="line spoken" data-line="34">This one?</p></div><p class="key sync">Speak together</p><div class="pair"><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin</strong><span class="range">L37</span></div><p class="line spoken" data-line="37">On three.</p></div><div class="voice together"><div class="caption"><span class="label">Other voice</span><strong>PORTER</strong><span class="range">L40</span></div><p class="line spoken" data-line="40">On three.</p></div></div></div></section>
+<section aria-label="Rehearsal dialogue"><div class="beat"><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin (V.O.)</strong><span class="range">L29–30</span></div><p class="line spoken" data-line="29"><span class="verbatim">If the wheel sticks, count to four.</span></p><p class="line spoken" data-line="30"><span class="verbatim">Leave the light where I can see it.</span></p></div></div><div class="beat"><div class="voice cue"><div class="caption"><span class="label">Cue</span><strong>PORTER</strong><span class="range">L34</span></div><p class="line spoken" data-line="34"><span class="verbatim">This one?</span></p></div><p class="key sync">Speak together</p><div class="pair"><div class="voice role"><div class="caption"><span class="label">Your line</span><strong>Lin</strong><span class="range">L37</span></div><p class="line spoken" data-line="37"><span class="verbatim">On three.</span></p></div><div class="voice together"><div class="caption"><span class="label">Other voice</span><strong>PORTER</strong><span class="range">L40</span></div><p class="line spoken" data-line="40"><span class="verbatim">On three.</span></p></div></div></div></section>
 <footer><span>L = source line · Draft 613c3a99</span>
 <span>Scene sheet 2 / 2</span></footer></article></main></body></html>

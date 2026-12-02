@@ -2,7 +2,7 @@
 
 三个五至七空的黑白棋残局，一局几分钟。先选落点，预测会翻哪些方向，再与算至终局的电脑对弈。棋谱保留每手的翻子、最佳着和错失净差；可以回到自己的任意一手重试。
 
-![实际对局界面](evidence/desktop.png)
+![实际对局界面](evidence/v3/desktop.png)
 
 ## 开始对弈
 
@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - 点击虚线圆，再勾选从该格出发会夹住异色棋的方向，按「确认落子」。预测错误也会按真实规则翻子，棋盘提示上手结果。
 - 有步必走，无步自动跳过，两色均无合法步则按实际盘面子数判胜负，包括仍有空格的终局。每一手都以该回合执棋者的最终净胜子数计分。
-- 点击任意棋谱行可回看落子前棋盘。点「从这手重试」会回到自己的这一步，后续棋谱重新记录。章节目录可随时切换，各章分别保存。浏览器键盘 Tab 切换可操作元素，Enter 或空格确认，Esc 关闭对话框。
+- 点击棋谱行，可核对当时勾选、实际翻向、漏勾及多勾。盘上的圈标出受翻棋子，可切换落子前后。错手可打开「对照本手与最佳着」，逐手查看两条路线上的应手、强制跳过与终局。点「从这手重试」会回到自己的这一步，后续棋谱重新记录。章节目录可随时切换，各章分别保存。浏览器键盘 Tab 切换可操作元素，Enter 或空格确认，Esc 关闭对话框。
 
 ## 三道题的分歧
 
@@ -47,9 +47,11 @@ python3 tools/check.py
 ```sh
 python3 -m pip install playwright==1.62.0
 python3 tools/playtest.py --out /tmp/last-rim-playtest
+python3 -B tools/reviewtest.py --out /tmp/last-rim-review
+python3 -B tools/strategytest.py --out /tmp/last-rim-strategy
 ```
 
-[桌面落子](evidence/desktop.png) · [触屏落子](evidence/mobile.png) · [错失净差回放](evidence/replay.png) · [终局](evidence/terminal.png) · [浏览器报告](evidence/playtest.json) · [1,495 个局面交叉验证](evidence/cross-check.json)
+[桌面落子](evidence/v3/desktop.png) · [触屏落子](evidence/v3/mobile.png) · [错猜回放](evidence/v3/desktop-review.png) · [两线比较](evidence/v3/compare-390x844.png) · [终局](evidence/v3/terminal.png) · [浏览器报告](evidence/v3/strategy-playtest.json) · [1,495 个局面交叉验证](evidence/cross-check.json)
 
 ## 实现边界和过程
 

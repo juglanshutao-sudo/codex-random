@@ -159,27 +159,28 @@ def inventory(path):
                 start = grid.start(tag)
                 ifd = number(tag, "IFD", 0)
                 count = number(tag, "PlaneCount", 1 if "IFD" in tag.attrib else len(member.pages))
-                if start + count > grid.total and ("PlaneCount" in tag.attrib or "IFD" in tag.attrib):
-                    errors.append(f"{source}: run exceeds logical dimensions")
-                length = min(count, grid.total - start)
-                claim_count += length
-                if claim_count > LIMIT:
-                    raise FormatError("mapping claim limit exceeded")
-                for k in range(length):
-                    page = ifd + k
-                    problem = ""
-                    if page >= len(member.pages):
-                        problem = "absent_ifd"
-                    elif member.pages[page][2] != 1:
-                        problem = "multisample_ifd"
-                    elif member.pages[page][:2] != (grid.sizes["X"], grid.sizes["Y"]):
-                        problem = "size_mismatch"
-                    filename = files.relative(member.path)
-                    claim = Claim(filename, page, member.uuid or "", source, problem)
-                    grid.claims[start + k].append(claim)
-                    pages[(filename, page)] += 1
             except (FormatError, OSError) as err:
                 errors.append(f"{source}: {err}")
+                continue
+            if start + count > grid.total and ("PlaneCount" in tag.attrib or "IFD" in tag.attrib):
+                errors.append(f"{source}: run exceeds logical dimensions")
+            length = min(count, grid.total - start)
+            claim_count += length
+            if claim_count > LIMIT:
+                raise FormatError(f"{source}: mapping claim limit {LIMIT} exceeded")
+            for k in range(length):
+                page = ifd + k
+                problem = ""
+                if page >= len(member.pages):
+                    problem = "absent_ifd"
+                elif member.pages[page][2] != 1:
+                    problem = "multisample_ifd"
+                elif member.pages[page][:2] != (grid.sizes["X"], grid.sizes["Y"]):
+                    problem = "size_mismatch"
+                filename = files.relative(member.path)
+                claim = Claim(filename, page, member.uuid or "", source, problem)
+                grid.claims[start + k].append(claim)
+                pages[(filename, page)] += 1
     if not identities:
         raise FormatError("no Image elements (companion-only headers unsupported)")
     return grids, pages, errors

@@ -22,12 +22,12 @@
   ],
   "project_path": "plane-docket--18dc73--p12",
   "work_branch": "lab/20261202-18dc73",
-  "status": "implemented_awaiting_review",
-  "last_material_progress_at": "2026-12-01T18:40:12.818847+00:00",
+  "status": "awaiting_independent_retest",
+  "last_material_progress_at": "2026-12-01T19:02:31.517281+00:00",
   "title": "显微图层映射簿",
-  "version": "V1",
+  "version": "V3",
   "run": "python plane_docket.py examples/official/tubhiswt_C0.ome.tif",
-  "demo": "evidence/official.csv",
+  "demo": "evidence/tubhiswt-4D.csv",
   "tests": "python -m unittest discover -s tests -v",
   "references": "docs/design.md",
   "iterations": "docs/iterations.md",
@@ -35,5 +35,6 @@
   "technology": [
     "Python 3.10+ standard library"
   ],
-  "progress_evidence": "evidence/v1-run.txt"
+  "progress_evidence": "evidence/tubhiswt-4D.txt",
+  "review": "docs/review.md"
 }

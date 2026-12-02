@@ -10,3 +10,10 @@ c17cb626103d9a8b3f77b0d49fbff67ced2a6da83f6b2ae8beae183fb1a2a51f  tubhiswt_C1.om
 ```
 
 其余五个 1×1 TIFF 由本项目的 make_cases.py 生成。四个合成文件的映射起点、维度、长度和顺序取自 OME-TIFF 规范的四个公开示例，像素及 TIFF 封装自行生成。另一个文件验证两个 IFD 争用单一 Z 坐标。[规范示例](https://docs.openmicroscopy.org/ome-model/6.1.1/ome-tiff/specification.html)
+
+V3 再次使用 OME Consortium 的 Tubhiswt 3D 与 Tubhiswt 4D 数据，采集者 Josh Bembenek。数据目录包含 OME Consortium 版权声明及 CC BY 4.0 许可，已另收录[上游声明](official/UPSTREAM.txt)及[许可全文](official/COPYING.txt)。2026-12-01 实际下载原包并逐页核验，仓库内保存映射结果及复现脚本。[3D 原包](https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-3D.zip) · [4D 原包](https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-4D.zip) · [4D 数据许可](https://downloads.openmicroscopy.org/images/OME-TIFF/2016-06/tubhiswt-4D/readme.txt)
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| tubhiswt-3D.zip | 4597983 | fb29e6606b0881d8ca8f55866cd25338f9f4969ff63189e4dc0ffd4db38beb24 |
+| tubhiswt-4D.zip | 108469270 | 5302ba69f9ab99743b92b2338f9e46743b71ba3c33a65efc55efc25e1414073c |

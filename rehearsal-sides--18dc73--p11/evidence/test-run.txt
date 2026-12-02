@@ -3,11 +3,13 @@ test_bad_scene_boundaries_and_duplicate_ids (test_sides.SidesCheck.test_bad_scen
 test_consecutive_target_and_action_boundaries (test_sides.SidesCheck.test_consecutive_target_and_action_boundaries) ... ok
 test_escape_html_and_unicode (test_sides.SidesCheck.test_escape_html_and_unicode) ... ok
 test_exact_source_line_oracle (test_sides.SidesCheck.test_exact_source_line_oracle) ... ok
+test_long_voice_round_trip_including_space_and_unbroken_unicode (test_sides.SidesCheck.test_long_voice_round_trip_including_space_and_unbroken_unicode) ... ok
+test_named_physical_page_rule_cannot_embed_input_markup (test_sides.SidesCheck.test_named_physical_page_rule_cannot_embed_input_markup) ... ok
 test_notes_warnings_and_privacy (test_sides.SidesCheck.test_notes_warnings_and_privacy) ... ok
 test_second_voice_and_two_cues (test_sides.SidesCheck.test_second_voice_and_two_cues) ... ok
 test_unknown_ids_and_roles_and_empty_scenes (test_sides.SidesCheck.test_unknown_ids_and_roles_and_empty_scenes) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.159s
+Ran 10 tests in 0.123s
 
 OK

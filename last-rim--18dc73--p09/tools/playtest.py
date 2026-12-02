@@ -64,7 +64,7 @@ def run(out):
         page.locator('#restart').click();page.locator('#confirmReset').click()
         assert page.locator('.move').count()==0
         page.evaluate("localStorage.setItem('last-rim.study.v1','broken')");page.reload()
-        assert '无法读取' in page.locator('#feedback').inner_text()
+        assert '无法读取' in page.locator('#storageNotice').inner_text()
         mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
         phone=mobile.new_page();phone.on('pageerror',lambda e:errors.append(str(e)))
         phone.goto(url);phone.locator('#chapBtn').tap();phone.locator('[data-ch="1"]').tap()
