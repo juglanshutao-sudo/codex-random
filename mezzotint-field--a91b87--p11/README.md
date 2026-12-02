@@ -63,3 +63,5 @@ python -m unittest -v
 - Bridson 定义了最小点距，用候选环带和活动列表实现连续空间采样。本作采用可实测的欧氏排斥距离，使用有限像素格上的并行局部筛选；采样速度和频谱没有对照复现论文。[Robert Bridson, Fast Poisson Disk Sampling in Arbitrary Dimensions](https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf)
 
 作者编写全部绘图、渲染、排版和测试代码，未打包外部图像、示例代码、字体或训练素材。NumPy 与 SciPy 使用 BSD-3-Clause，Pillow 使用 MIT-CMU，ReportLab Toolkit 使用 BSD 许可证。联系表优先调用系统 DejaVu 字体，缺字库时采用 Pillow 默认字形，字体变化可改变联系表字节。PDF 选用标准 Times 与 Courier 字体。项目没有另授软件许可证。
+
+[独立评审与最终复验](reviews/README.md)

@@ -13,7 +13,7 @@
   "claim_event_id": "20261201-a91b87-P08-1",
   "schema_version": 1,
   "version": "V3",
-  "status": "独立审查与改进中",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "朗读时钟簿",
@@ -21,8 +21,13 @@
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P08.json",
   "review": "reviews/README.md",
-  "delivery_gate": "in_review",
+  "delivery_gate": "accepted",
   "verified_revision": "32036b258f3796a5025bd8b05865cc3bafd6f4bb",
   "demo": "evidence/excerpt.json",
-  "run": "python3 -B smil_clock.py ledger examples/01.smil examples/part-two/02.smil"
+  "run": "python3 -B smil_clock.py excerpt 1.5 3.5 examples/01.smil examples/part-two/02.smil",
+  "reviewers": [
+    "/root/p14"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "两秒书内区间映射到三个源片段；多次使用同一录音时保留每次出现的位置。"
 }

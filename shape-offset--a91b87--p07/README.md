@@ -55,3 +55,5 @@ python3 -B -m unittest discover -vs tests
 | [QGIS 3.12 Repair Shapefile](https://changelog.qgis.org/en/entry/1359) | 项目已有实际修复工作流。本工具提供可预检、定位并单独发布候选的脚本入口 | 未开发 QGIS 插件，未做原位自动替换 |
 
 代码、测试和合成样例均为本批次原创，示例无真实位置或个人属性。基础命令仅用 Python 标准库（PSF License），演示调用系统安装的 GDAL 与 Python 绑定（GDAL 核心 MIT/X；驱动及依赖按各自许可）。未随项目再分发第三方代码、白皮书或地理数据。
+
+[独立评审与最终复验](reviews/README.md)

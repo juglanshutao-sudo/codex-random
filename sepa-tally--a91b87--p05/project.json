@@ -13,7 +13,7 @@
   "claim_event_id": "20261201-a91b87-P05-1",
   "schema_version": 1,
   "version": "V3",
-  "status": "研发验证通过",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "转账批次对账簿",
@@ -25,5 +25,10 @@
   "review": "reviews/README.md",
   "delivery_gate": "accepted",
   "verified_revision": "468a83b24d2f290460c704a4481aefd77eadd926",
-  "run": "python3 -B demo.py"
+  "run": "python3 -B demo.py",
+  "reviewers": [
+    "/root/p07"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "文件总额相符时仍能定位两个方向相反的分币差错，也能指出计量不完整的具体交易。"
 }

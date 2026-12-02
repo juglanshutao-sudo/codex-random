@@ -13,7 +13,7 @@
   "claim_event_id": "20261201-a91b87-P09-1",
   "schema_version": 1,
   "version": "V3",
-  "status": "研发验证通过",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "山脊邮差",
@@ -24,5 +24,10 @@
   "delivery_gate": "accepted",
   "verified_revision": "b90808580de921fd83393e23f5385e73009daa24",
   "demo": "evidence/comparison.png",
-  "run": "python3 -m http.server 3000 --bind 127.0.0.1"
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "reviewers": [
+    "/root"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "按风向、体能和携重走邮路。相同种子的三条路线获 379、374、380 分，可重开比较。"
 }

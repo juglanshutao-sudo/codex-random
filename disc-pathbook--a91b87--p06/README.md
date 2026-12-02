@@ -78,3 +78,5 @@ python3 demo/archive_oracle.py create /tmp/other-wide-disc.iso --wide
 python3 disc_pathbook.py /tmp/other-wide-disc.iso --json
 python3 -B -m unittest discover -s tests -v
 ```
+
+[独立评审与最终复验](reviews/README.md)

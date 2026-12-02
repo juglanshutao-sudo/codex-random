@@ -12,8 +12,8 @@
   "project_path": "weak-key-heap--a91b87--p14",
   "claim_event_id": "20261201-a91b87-P14-2",
   "schema_version": 1,
-  "version": "V1",
-  "status": "独立审查与改进中",
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "弱键堆实验机",
@@ -21,8 +21,13 @@
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P14.json",
   "review": "reviews/README.md",
-  "delivery_gate": "in_review",
-  "verified_revision": "3248532890268715a5a969f86f4c9ff949996aba",
+  "delivery_gate": "accepted",
+  "verified_revision": "d3055409ae57775d5cf7fe592283abd151122b77",
   "demo": "evidence/demo.txt",
-  "run": "python3 -B workbench.py examples/compiler.heap"
+  "run": "python3 -B workbench.py examples/compiler.heap",
+  "reviewers": [
+    "/root/p16"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "可逐轮解释弱键表为何保住或清除对象。600 个小堆与独立模型比对，深链和自支撑环另行复验。"
 }

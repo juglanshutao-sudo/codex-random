@@ -12,12 +12,22 @@
   "project_path": "lacuna-type--a91b87--p15",
   "claim_event_id": "20261201-a91b87-P15-1",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "缺文补字台",
     "E"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P15.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P15.json",
+  "delivery_gate": "accepted",
+  "verified_revision": "7446c77e32bc7086c18953ed9ffd187ce34b2bfb",
+  "demo": "evidence/triage-policy.json",
+  "run": "python3 -B lacuna.py --help",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p02"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "用自有语料训练双向补字模型。普通留出集筛出的 8 个首选全部正确，困难集 5 个推荐有 3 个错误。"
 }

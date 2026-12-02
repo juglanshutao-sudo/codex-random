@@ -575,6 +575,21 @@
     "path": "cadence-ribbon--a83f6b--p12"
   },
   {
+    "title": "山脊邮差",
+    "summary": "天气预告、体能与携重约束、岔路投递和种子重放",
+    "category": "B",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "cairn-courier--a91b87--p09/project.json",
+    "source_sha256": "d4b123e1fc996dd11d0dde972de239e53ae25b60c47d3e840258ce0a04ed12a0",
+    "project_id": "20261201-a91b87-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/comparison.png",
+    "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261201-a91b87",
+    "path": "cairn-courier--a91b87--p09"
+  },
+  {
     "title": "双岸播棋",
     "summary": "在双岸播棋中连续行棋、吃子和收官，与搜索对手竞技",
     "category": "B",
@@ -1525,6 +1540,21 @@
     "path": "dice-foundry--f33702--p08"
   },
   {
+    "title": "光盘路径双账",
+    "summary": "按逻辑块与父序号解码大小端路径表并交叉核对目录项",
+    "category": "C",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "disc-pathbook--a91b87--p06/project.json",
+    "source_sha256": "bd8f121fa33935922e68376887a7ccd98e95120d8c759a051ed2f4f36dec9b53",
+    "project_id": "20261201-a91b87-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/session.txt",
+    "run": "python3 -B demo/replay.py",
+    "batch_id": "20261201-a91b87",
+    "path": "disc-pathbook--a91b87--p06"
+  },
+  {
     "title": "分水岭图志 · Divide Atlas",
     "summary": "在同一个地方落两次雨。第一次，水从垭口西侧流进青岚溪。削低垭口，再落一次，蓝线转向东边的赤石河。两次之间移动的只有地形，连落点也留在原处。",
     "category": "历史",
@@ -1640,6 +1670,21 @@
     "source": "echo-survey/README.md",
     "source_sha256": "9bd7eda5baf544f305c41a457177b7eba2316ce512f35e7709f1a398493a54e8",
     "path": "echo-survey"
+  },
+  {
+    "title": "回声地砖",
+    "summary": "回声给出各方向到墙距离，观察更新候选位置并向出口行动",
+    "category": "B",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "echo-tiles--a91b87--p10/project.json",
+    "source_sha256": "6bacdbc93f5126d94aa50ef506c19930aaa619b1627c31b9fb282332ba44f48e",
+    "project_id": "20261201-a91b87-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/debrief-win.png",
+    "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261201-a91b87",
+    "path": "echo-tiles--a91b87--p10"
   },
   {
     "title": "边色图块工坊 · Edge Quilt",
@@ -2970,6 +3015,36 @@
     "path": "label-weave--7e32a9--p07"
   },
   {
+    "title": "缺文补字台",
+    "summary": "平滑字符 n-gram 与受约束的双向候选评分，提供候选来源与相对分数",
+    "category": "E",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "lacuna-type--a91b87--p15/project.json",
+    "source_sha256": "c35591ab911b228bc4e6ac7f3093cc3994209d3d7ccbeb4edafb2db22beb4778",
+    "project_id": "20261201-a91b87-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/triage-policy.json",
+    "run": "python3 -B lacuna.py --help",
+    "batch_id": "20261201-a91b87",
+    "path": "lacuna-type--a91b87--p15"
+  },
+  {
+    "title": "词梯排题室",
+    "summary": "词图按位置索引、最短路径数与歧义见证",
+    "category": "D",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "ladder-atelier--a91b87--p12/project.json",
+    "source_sha256": "6fa35fe1b1da3a45cf5c0dd98eafb43fc24409e6464399642f5cb20c585c38cb",
+    "project_id": "20261201-a91b87-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/suggestions.json",
+    "run": "python3 -B ladder.py check evidence/demo/lakeside.json",
+    "batch_id": "20261201-a91b87",
+    "path": "ladder-atelier--a91b87--p12"
+  },
+  {
     "title": "Ladder Fit",
     "summary": "Choose resistor pairs from available stock, rank loaded outputs and bound extremes over component tolerances",
     "category": "C",
@@ -3282,6 +3357,21 @@
     "path": "litho-lamp--18dc73--p15"
   },
   {
+    "title": "寄存器着色工作台",
+    "summary": "活跃变量不动点、干涉图和显式溢出分配",
+    "category": "G",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "live-range--a91b87--p13/project.json",
+    "source_sha256": "b1b230ed3c42744de4fb3ff25330342e38d8b16fc4c7ba6a09ba4b6972460be1",
+    "project_id": "20261201-a91b87-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sweep.txt",
+    "run": "python3 -B workbench.py run examples/loop.ir -k 2 --args 11",
+    "batch_id": "20261201-a91b87",
+    "path": "live-range--a91b87--p13"
+  },
+  {
     "title": "六季粮仓 · loam-lottery",
     "summary": "共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局",
     "category": "B",
@@ -3475,6 +3565,21 @@
     "run": "python3 mesh_hem.py examples/collar.obj --allow-boundary",
     "batch_id": "20261201-68f0cdf3",
     "path": "mesh-hem--68f0cdf3--p09"
+  },
+  {
+    "title": "黑地摇版",
+    "summary": "空间排斥排布、按色调逐层削点形成减法铜版图像",
+    "category": "A",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "mezzotint-field--a91b87--p11/project.json",
+    "source_sha256": "f921e4e3d0341d988d7f4c572fe975b57af0c015449d085b36db7c78fdf46144",
+    "project_id": "20261201-a91b87-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "edition/edition.pdf",
+    "run": "python3 atelier.py --help",
+    "batch_id": "20261201-a91b87",
+    "path": "mezzotint-field--a91b87--p11"
   },
   {
     "title": "Mileage Intervals",
@@ -5454,6 +5559,21 @@
     "path": "radiant-rest--a9f31e--p01"
   },
   {
+    "title": "玻璃雨记",
+    "summary": "液滴沉积、碰并守恒、重力脱钉与残留水迹场驱动分镜",
+    "category": "A",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "rain-on-glass--a91b87--p16/project.json",
+    "source_sha256": "c6c3e7d30a14debb45c7441d90b089f2370c2818918e52e2660c2f6dec555a50",
+    "project_id": "20261201-a91b87-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "output/the-last-crossing.mp4",
+    "run": "python3 -B verify.py",
+    "batch_id": "20261201-a91b87",
+    "path": "rain-on-glass--a91b87--p16"
+  },
+  {
     "title": "雨峰的先后 · Rain Order",
     "summary": "Green–Ampt 单湿润锋模型：分段求积水阈值，再对供水边界和积水入渗积分，与恒定入渗容量比较。",
     "category": "F",
@@ -5920,6 +6040,21 @@
     "path": "roll-inspect--228c491e5f--p14"
   },
   {
+    "title": "回卷水表反演",
+    "summary": "模约束与物理速率上界枚举可行增量，比较默认单回卷解的可辨识区间",
+    "category": "F",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "rollover-gauge--a91b87--p02/project.json",
+    "source_sha256": "534b855e8275d72e7dcbec0720ac36ef17fe72d829bcde7e93bd7f471470b1b1",
+    "project_id": "20261201-a91b87-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/checkpoints-demo.json",
+    "run": "python3 -B gauge.py examples/checkpoints.json",
+    "batch_id": "20261201-a91b87",
+    "path": "rollover-gauge--a91b87--p02"
+  },
+  {
     "title": "Roomtone · 回声测绘室",
     "summary": "在房间里拍一下手，哪面墙会最先把声音送回听者？拖动声源和听者，看声路在墙面折返，再用同一段合成声音试听。三个房间、三种墙面和三种发声方式可以自由组合。",
     "category": "历史",
@@ -6281,6 +6416,21 @@
     "path": "selvedge-repair"
   },
   {
+    "title": "转账批次对账簿",
+    "summary": "分层精确十进制核对笔数、币种与控制和",
+    "category": "C",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "sepa-tally--a91b87--p05/project.json",
+    "source_sha256": "0bc135bb54e53f1c3abf27a6afac9b62a01f8366d7352105a5a3ca3ddadddff8",
+    "project_id": "20261201-a91b87-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 -B demo.py",
+    "batch_id": "20261201-a91b87",
+    "path": "sepa-tally--a91b87--p05"
+  },
+  {
     "title": "编号尽头",
     "summary": "有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例",
     "category": "F",
@@ -6393,6 +6543,21 @@
     "source": "shadowplay-studio/README.md",
     "source_sha256": "797cc867e4ac14cdb4c8dd681d228ddb6739a6d02137335f091ba8a5d88759c5",
     "path": "shadowplay-studio"
+  },
+  {
+    "title": "地物索引修复台",
+    "summary": "以大端 16 位字偏移走查记录、核对 100 字节混合端序首部",
+    "category": "C",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "shape-offset--a91b87--p07/project.json",
+    "source_sha256": "e7e3db604fbf5ea8a8ad916d8beed0fcd361bc83f786278c4fd0bd71ec71a134",
+    "project_id": "20261201-a91b87-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/swapped.json",
+    "run": "python3 -B shape_offset.py audit examples/stations.shp --index examples/reference.shx",
+    "batch_id": "20261201-a91b87",
+    "path": "shape-offset--a91b87--p07"
   },
   {
     "title": "Shard Census",
@@ -6633,6 +6798,21 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "sluice-season--33bd978d--p09"
+  },
+  {
+    "title": "朗读时钟簿",
+    "summary": "解析顺序 SMIL 音频片段、源时间到书内播放时间双向映射",
+    "category": "C",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "smil-clock--a91b87--p08/project.json",
+    "source_sha256": "d79bba945ca12e5f3fac1452196bd12f96e5a297bfca7eee3bc546e1dfd8257d",
+    "project_id": "20261201-a91b87-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/excerpt.json",
+    "run": "python3 -B smil_clock.py excerpt 1.5 3.5 examples/01.smil examples/part-two/02.smil",
+    "batch_id": "20261201-a91b87",
+    "path": "smil-clock--a91b87--p08"
   },
   {
     "title": "日迹底片",
@@ -6928,6 +7108,21 @@
     "run": "python wind.py benchmark --out reproduction",
     "batch_id": "20261201-33f78d6c",
     "path": "stencil-wind--33f78d6c--p02"
+  },
+  {
+    "title": "负荷曲线分段实验",
+    "summary": "固定段数的连续最小二乘分割与穷举预言机",
+    "category": "F",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "step-budget--a91b87--p03/project.json",
+    "source_sha256": "b809720f688a9fffbfe3e8cccf97a48e2e3510510200d21654171598c447c62a",
+    "project_id": "20261201-a91b87-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/comparison.png",
+    "run": "python3 -B step_budget.py evidence/ramp.json -k 3 --method refine",
+    "batch_id": "20261201-a91b87",
+    "path": "step-budget--a91b87--p03"
   },
   {
     "title": "交替步长稳定带 · Step Pair",
@@ -7397,6 +7592,21 @@
     "path": "tether-depot--7e32a9--p11"
   },
   {
+    "title": "热波测深实验",
+    "summary": "复正弦投影及截距拟合反演半无限体热波，两种估计与已知真值对照",
+    "category": "F",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "thermal-lockin--a91b87--p01/project.json",
+    "source_sha256": "93c5e1bae5bbfa81907a649d8f2a770cc97bf31fb52b3ea0acd65c3fd5d4a189",
+    "project_id": "20261201-a91b87-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/spacing.png",
+    "run": "python3 -B study.py run",
+    "batch_id": "20261201-a91b87",
+    "path": "thermal-lockin--a91b87--p01"
+  },
+  {
     "title": "热双模采样台",
     "summary": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
     "category": "F",
@@ -7512,6 +7722,21 @@
     "run": "python3 -B tie_ledger.py examples/33k-Tie-Types.xml",
     "batch_id": "20261201-f33702",
     "path": "tie-ledger--f33702--p05"
+  },
+  {
+    "title": "冷热页迁移实验",
+    "summary": "差额阈值迟滞、双向计费和损益平衡点",
+    "category": "F",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "tier-turn--a91b87--p04/project.json",
+    "source_sha256": "5a1b239c29b26e3c35a21b0ad23b28cb235b0897064f8fb880e8113cd7a5468e",
+    "project_id": "20261201-a91b87-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sensitivity.csv",
+    "run": "python3 -B tierturn.py replay demo.csv --capacity 1",
+    "batch_id": "20261201-a91b87",
+    "path": "tier-turn--a91b87--p04"
   },
   {
     "title": "TilePatch",
@@ -8212,6 +8437,21 @@
     "run": "python -B wavecue.py info examples/flute-g6.wav",
     "batch_id": "20261201-fe49a5ab",
     "path": "wavecue--fe49a5ab--p14"
+  },
+  {
+    "title": "弱键堆实验机",
+    "summary": "强边闭包与 ephemeron 键可达条件的最小不动点，区分弱引用和自支撑环",
+    "category": "G",
+    "status": "V3 验证通过 · 批次分支",
+    "source": "weak-key-heap--a91b87--p14/project.json",
+    "source_sha256": "57219fe66c78de5e08e28367af2f2cab448e544b11a7e2e50002e87e4cdc8714",
+    "project_id": "20261201-a91b87-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 -B workbench.py examples/compiler.heap",
+    "batch_id": "20261201-a91b87",
+    "path": "weak-key-heap--a91b87--p14"
   },
   {
     "title": "感光楔账本",

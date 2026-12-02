@@ -83,3 +83,5 @@ q=1 时，深探头时钟晚一小时会让记录中的相位差减少 π/12。�
 3. Ioannidis 与 Bakas 的第 2.1 节从复温度解导出振幅与相位方法，随后将模型扩展到分层和对流。本实验采用均匀纯导热的特例，未验证分层或水分通量估计。[An Analytical Solution for the Heat Conduction–Convection Equation in Non-homogeneous Soil](https://doi.org/10.1007/s10546-022-00753-2)
 
 实现、图表和数据均为此项目生成，未复制外部数据或源代码。NumPy 采用 BSD-3-Clause 许可证，Matplotlib 采用 Matplotlib 许可证，均作为运行依赖使用。文献版权归原作者或出版者。项目未附加单独的软件许可证。
+
+[独立评审与最终复验](reviews/README.md)

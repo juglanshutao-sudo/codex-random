@@ -12,8 +12,8 @@
   "project_path": "ladder-atelier--a91b87--p12",
   "claim_event_id": "20261201-a91b87-P12-1",
   "schema_version": 1,
-  "version": "V1",
-  "status": "独立审查与改进中",
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "词梯排题室",
@@ -21,8 +21,13 @@
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P12.json",
   "review": "reviews/README.md",
-  "delivery_gate": "in_review",
-  "verified_revision": "767845ea3533fb9e0dfe4a16ee37d7ec0e436534",
-  "demo": "README.md",
-  "run": "python3 -B ladder.py --help"
+  "delivery_gate": "accepted",
+  "verified_revision": "00daf51ca8b6fa70bff066c3733345ca1d1cf12a",
+  "demo": "evidence/demo/suggestions.json",
+  "run": "python3 -B ladder.py check evidence/demo/lakeside.json",
+  "reviewers": [
+    "/root/p06"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "制谜者可以验证唯一最短解；示例中屏蔽 LIKE 或 MIKE 各自形成唯一解，还能打印独立答案页。"
 }

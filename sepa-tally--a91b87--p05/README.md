@@ -56,3 +56,5 @@ python3 -B -m unittest discover -vs tests
 V2 修正数值词法。对账只裁去 XML 的空格、制表符和换行，不换行空格包围的金额会定位到该笔 InstdAmt。独立评审最先在 V1 复现了误接收，修正以同一 CLI 输入和合法 XML 空白作对照。
 
 V3 对含无法计量交易的批次另外报告可计量笔数及已知 EUR 小计。示例 unmeasurable.xml 中 5 笔有 3 笔可计量，已知 30.35 欧元，文件全额和差额仍显示 unknown。操作员能够先核对可计量部分，再处理余下两笔；只有各笔都有合法 EUR 金额时才给出完整差额。JSON 的 measurable_count 和 known_eur 在文件头和各批次使用相同语义。
+
+[独立评审与最终复验](reviews/README.md)

@@ -84,3 +84,5 @@ V0 在带回边和汇合的循环上验证核心不动点与 K 值扫描。V1 �
 - regalloc2 的 checker 追踪寄存器及栈槽中的符号值，检验插入的移动和重载。这里依靠全程固定的位置映射逐条符号检查，无需处理其并行移动、块参数或固定物理寄存器约束。[regalloc2 checker](https://docs.rs/regalloc2/latest/regalloc2/checker/index.html)
 
 实现、IR 示例、测试和导出记录均为本项目原创。Python 运行环境采用 PSF License。项目未嵌入第三方源码、图像或二进制，未指定独立项目许可证。
+
+[独立评审与最终复验](reviews/README.md)

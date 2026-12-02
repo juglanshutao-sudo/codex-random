@@ -64,3 +64,5 @@ UI 方向由负责人自行选择。四个候选在信息组织上有实际区�
 | Black Salt Games 的 [DREDGE](https://www.dredge.game/) 描述有限货舱与聚落任务。 | 货物重量随投递变化，路线成本即时更新。 | 货舱用公斤数表示，没有空间拼放、市场和升级。 |
 
 游戏代码、地形、风序列、站点、邮戳图形与截图在本目录原创。无嵌入字体、第三方素材或运行时包。浏览器使用系统字体和原生 Canvas 2D。运行工具 Python 使用 PSF 许可，Node.js 使用 MIT 及随附第三方许可。验收工具 Playwright 使用 Apache-2.0，Chromium 使用 BSD 风格及随附第三方许可。项目未附独立开源许可。
+
+[独立评审与最终复验](reviews/README.md)

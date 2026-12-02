@@ -57,3 +57,5 @@ python -B verify.py /tmp/crossing.mp4 --seed 6819
 3. Lucas Bebber 的 RainEffect 着色器分别读取水层方向、厚度与前景纹理，以偏移取样绘制折射。本片使用 CPU 上的局部椭圆透镜、原始风景取样和独立水迹边光。折射属于图像近似，未求解多次光路。[RainEffect 片元着色器](https://github.com/codrops/RainEffect/blob/master/src/shaders/water.frag)
 
 以上页面及源码于 2026-12-01 查阅。本项目的场景、列车、玻璃、雨滴计算、声音、程序及分镜编排均为原创。全片使用程序绘景和声音合成，无外采图像、素材片段或录音。分镜表的字来自 Pillow 自带的 Aileron Regular 子集。运行环境使用 NumPy（BSD-3-Clause）、Pillow（MIT-CMU）、Python（PSF）和系统 FFmpeg（此构建设备启用 GPL / libx264）。仓库仅分发源码及其媒体输出，依赖由运行者安装。[Pillow 字体说明](https://pillow.readthedocs.io/en/stable/reference/ImageFont.html#PIL.ImageFont.load_default) · [FFmpeg 许可证说明](https://ffmpeg.org/legal.html)
+
+[独立评审与最终复验](reviews/README.md)

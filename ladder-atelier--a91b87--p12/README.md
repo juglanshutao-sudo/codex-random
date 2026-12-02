@@ -57,3 +57,5 @@ python3 -B -m unittest -v
 3. Stanford CS106B 的题目以 BFS 找到任意一条最短梯，要求验证词库、端点和大小写，并指出多个同长解都可能正确。制题人还需知道是否有第二解，因此这里记录同深度前驱，计数后再选出见证。核读 Program Description、Example Logs、Implementation Details。[Word Ladder](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1186/assn/wordladder.html)
 
 代码、示例词表的选词组合、版式、测试与导出物为本项目编写。参考网页仅供研究，未复制其中的代码、词表或题页。运行时仅需 Python 标准库（PSF License）。作者排版核验使用 Chromium、Playwright、Poppler；这些工具不随项目分发。项目未单独声明软件许可证。
+
+[独立评审与最终复验](reviews/README.md)

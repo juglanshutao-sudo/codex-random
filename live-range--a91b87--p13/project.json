@@ -12,16 +12,22 @@
   "project_path": "live-range--a91b87--p13",
   "claim_event_id": "20261201-a91b87-P13-1",
   "schema_version": 1,
-  "version": "V1",
-  "status": "独立审查与改进中",
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "寄存器着色工作台",
     "G"
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P13.json",
-  "delivery_gate": "in_review",
-  "verified_revision": "431d66433aa30d574629d76d7648dc7a4f45ec62",
-  "demo": "evidence/loop-k2.txt",
-  "run": "python3 -B workbench.py --help"
+  "delivery_gate": "accepted",
+  "verified_revision": "24520d3d33c7d6e425519b6c088e4c8bfeddae68",
+  "demo": "evidence/sweep.txt",
+  "run": "python3 -B workbench.py run examples/loop.ir -k 2 --args 11",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p01"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "循环程序 K=2 时，匹配的训练输入把访存从 134 次降到 90 次，失配输入则升到 150 次。"
 }

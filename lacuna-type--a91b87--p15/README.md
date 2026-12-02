@@ -86,3 +86,5 @@ python -B lacuna.py edit run/triage-session.json run/triage-edition --answers de
 查看 [阈值选择曲线及24条原始校准记录](evidence/triage-policy.json)、[普通留出逐例结果](evidence/triage-evaluation.json)、[压力样本逐例错误](evidence/triage-challenge.json) 和 [带训练接续证据的编辑记录](evidence/triage-edition/decisions.json)。旧版会话仍能打开，未指定策略的训练、候选与导出格式继续兼容。
 
 **复核记录**　V1 的 [独立评审](reviews/p02.md) 以三个拉丁字母训练行试验了未知字符、CRLF 和人工补入「🪐月」。V2 将该例固化为回归测试。V3 加入按独立开发集估计门槛的编辑流程并在两组留出材料上实测。作者在 Python 3.12.14 运行全部十项测试。
+
+[独立评审与最终复验](reviews/README.md)

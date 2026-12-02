@@ -71,3 +71,5 @@ python3 -B explain.py /tmp/compiler-trace.json 1 Stats
 第一条查询从根列到 IR，分别展开表 Memo 与键 Token 的保活前提，两者共有的 AST 只列一次。第二条查询从 ClosedFile 的所有潜在保活来源向回追，Notes 需要 ClosedFile 才能被标记，而 ClosedFile 又依赖 Notes，输出给出首个闭环。弱观察者和弱键位置都单独列出。第三条查询说明独立可达的 File 不能使死亡表 Orphan 生效。死亡解释覆盖这次标记结束时所有传入强边和所有以该对象为值的表项；若图中含多个环，只展示其中一个环作例证。[存活证明](evidence/why-live.txt) · [自支撑环](evidence/why-cycle.txt) · [死亡表](evidence/why-owner.txt)
 
 对象在该次回收前尚未分配或已经回收时，命令以退出码 2 说明其缺席。旧版 JSON 可以直接查存活对象；死亡解释需要新版导出增加的 `dead_incoming`，否则命令提示从原场景重新导出。[查询测试](test_explain.py)
+
+[独立评审与最终复验](reviews/README.md)

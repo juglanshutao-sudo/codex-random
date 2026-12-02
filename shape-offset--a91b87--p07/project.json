@@ -13,7 +13,7 @@
   "claim_event_id": "20261201-a91b87-P07-1",
   "schema_version": 1,
   "version": "V3",
-  "status": "研发验证通过",
+  "status": "V3 验证通过 · 批次分支",
   "research": false,
   "keywords": [
     "地物索引修复台",
@@ -24,5 +24,10 @@
   "delivery_gate": "accepted",
   "verified_revision": "339cee38a9e64def896f76132471d079b956bc79",
   "demo": "evidence/swapped.json",
-  "run": "python3 -B v0_probe.py"
+  "run": "python3 -B shape_offset.py audit examples/stations.shp --index examples/reference.shx",
+  "reviewers": [
+    "/root"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "重建的 SHX 通过 GDAL 的 1,024 条随机顺序读取，纠正了属性 A 与错误地物坐标 30 的静默错配。"
 }

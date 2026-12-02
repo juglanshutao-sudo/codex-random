@@ -57,3 +57,5 @@ diff evidence/checkpoints-summary.csv /tmp/rollover-checkpoints/checkpoints-summ
 示例中四段的表盘都从 0 回到 0，局部候选均为 0 或 10。第 10 分钟累计 10、第 30 分钟累计 20，因此第一段必为 10，第二与第三段合计 10，第四段的候选均保留。可将 `"total_ticks": 20` 加入顶层对象，此时末段必为 0，中间两段仍各有两种可能。分块状态由 `checkpoint_blocks` 给出，`joint_status` 标记是否存在兼容全部观测的整条轨迹。一块被判矛盾时，所有全局 `anchored` 边际均为空，局部及各块结果帮助定位矛盾。
 
 八段配对试验中，间歇需求的唯一恢复率从仅期末总量的 27.34% 升至每两段一次总量的 71.09%。同一安排在均匀需求中仍为 0%。[报告及完整对照](REPORT.md#内部检查点的价值) · [示例输出](evidence/checkpoints-demo.json) · [逐种子原始计数](evidence/checkpoints-seeds.csv)
+
+[独立评审与最终复验](reviews/README.md)
