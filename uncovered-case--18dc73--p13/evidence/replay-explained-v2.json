@@ -1,0 +1,47 @@
+{
+  "value": [
+    "()",
+    "Off",
+    "None"
+  ],
+  "first_arm": null,
+  "label": null,
+  "rows": [
+    {
+      "arm": 1,
+      "label": "hot path",
+      "matches": false,
+      "mismatch": {
+        "path": [
+          1
+        ],
+        "expected": "On",
+        "actual": "Off"
+      }
+    },
+    {
+      "arm": 2,
+      "label": "payload",
+      "matches": false,
+      "mismatch": {
+        "path": [
+          2
+        ],
+        "expected": "Some",
+        "actual": "None"
+      }
+    },
+    {
+      "arm": 3,
+      "label": "old special case",
+      "matches": false,
+      "mismatch": {
+        "path": [
+          1
+        ],
+        "expected": "On",
+        "actual": "Off"
+      }
+    }
+  ]
+}

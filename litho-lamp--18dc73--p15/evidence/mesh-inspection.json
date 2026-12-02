@@ -1,0 +1,48 @@
+{
+  "panel": {
+    "reader": "VTK 9.3.1",
+    "file": "panel.stl",
+    "triangles": 30156,
+    "unique_edges": 45234,
+    "edges_without_two_faces": 0,
+    "edges_with_inconsistent_winding": 0,
+    "degenerate_faces": 0,
+    "connected_shells": 1,
+    "signed_volume_mm3": 17093.08,
+    "bounds_mm": [
+      0.0,
+      78.0,
+      0.0,
+      103.5,
+      0.0,
+      3.2
+    ],
+    "euler_characteristic": 2
+  },
+  "staircase": {
+    "reader": "VTK 9.3.1",
+    "file": "staircase.stl",
+    "triangles": 60,
+    "unique_edges": 90,
+    "edges_without_two_faces": 0,
+    "edges_with_inconsistent_winding": 0,
+    "degenerate_faces": 0,
+    "connected_shells": 1,
+    "signed_volume_mm3": 1959.99,
+    "bounds_mm": [
+      0.0,
+      70.0,
+      0.0,
+      14.0,
+      0.0,
+      3.2
+    ],
+    "euler_characteristic": 2
+  },
+  "readback": {
+    "top_vertices": 14595,
+    "min_surface_mm": 0.8,
+    "max_surface_mm": 3.2,
+    "max_difference_vs_exported_prediction_8bit": 0
+  }
+}

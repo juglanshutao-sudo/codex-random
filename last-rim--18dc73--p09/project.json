@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-18dc73-P09",
+  "batch_id": "20261202-18dc73",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "path": "last-rim--18dc73--p09",
+  "title": "最后一圈",
+  "category": "B",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
+  "purpose": "为喜欢短局策略的棋手提供可复盘、可核查的原创残局。",
+  "main_user_action": "选落点，预测翻转方向，走完残局，再从失误回合重试。",
+  "core_mechanism": "八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "test": "python3 tools/check.py",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/replay.png",
+    "evidence/terminal.png",
+    "evidence/strategies.json",
+    "evidence/cross-check.json",
+    "evidence/playtest.json",
+    "evidence/stages.md",
+    "evidence/v2/review-feedback.json",
+    "evidence/v3/strategy-playtest.json",
+    "evidence/v3/desktop-review.png",
+    "evidence/v3/compare-390x844.png",
+    "evidence/v3/source-sha256.txt"
+  ],
+  "technology": "Vanilla JS / HTML / CSS",
+  "keywords": [
+    "Reversi",
+    "黑白棋",
+    "残局",
+    "棋谱",
+    "精确搜索"
+  ],
+  "review": "docs/retest.md",
+  "project_path": "last-rim--18dc73--p09",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+}

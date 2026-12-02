@@ -1,0 +1,32 @@
+{
+  "title": "梳齿纸雕剧场 / Sliceform Theatre",
+  "category": "A",
+  "core_mechanism": "以正交截片切分三种解析实体，在公共交线上生成相向半槽，并以带纸厚的截面扫掠检查连续垂直滑入行程。",
+  "run": "python theatre.py pear my-pear --pdf",
+  "demo": "evidence/three-portraits.png",
+  "version": "V3",
+  "status": "已完成 · 独立复验通过",
+  "project_id": "20261202-18dc73-P10",
+  "batch_id": "20261202-18dc73",
+  "formats": [
+    "A4 SVG",
+    "A4 PDF",
+    "CSV",
+    "PNG",
+    "JSON"
+  ],
+  "slot": "P10",
+  "owner": "/root/p10",
+  "path": "sliceform-theatre--18dc73--p10",
+  "technology": "Python / NumPy / Pillow / Inkscape / Poppler",
+  "placement_guide": "examples/pear/placement.svg",
+  "print_validation": "evidence/layout.txt",
+  "revision_evidence": "evidence/research.md",
+  "independent_retest": "docs/retest.md",
+  "project_path": "sliceform-theatre--18dc73--p10",
+  "review": "docs/retest.md",
+  "initial_reviews": [
+    "docs/review.md"
+  ],
+  "verified_commit": "3dddacea59eec359a9f0da2efa09f333642c896e"
+}
