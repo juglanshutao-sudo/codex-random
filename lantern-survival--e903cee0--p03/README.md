@@ -19,6 +19,9 @@ python -m unittest -v
 python experiment.py --out /tmp/lantern-results
 diff evidence/trials.csv /tmp/lantern-results/trials.csv
 diff evidence/summary.csv /tmp/lantern-results/summary.csv
+diff evidence/paired.csv /tmp/lantern-results/paired.csv
+diff evidence/population.csv /tmp/lantern-results/population.csv
+diff evidence/identification.csv /tmp/lantern-results/identification.csv
 ```
 
 Use a path or `-` for stdin. CSV headers are `time,event`, followed by nonnegative integer days and 1 (failure observed) or 0 (right censoring). Time is elapsed since entry. The CLI returns JSON with estimated days and each tied risk set. At day 2 of the example, four devices were at risk, one failed and one left observation. Survival just after day 2 is 3/4. After day 4 it is 3/8. Integration to day 5 gives 2 + 2×3/4 + 3/8 = **3.875 days**. If the last observation precedes the horizon with a positive surviving fraction, the KM estimate is JSON null. If there are zero observed failures, the observed-failures-only estimate is null. [Example output](evidence/tied.json)
@@ -56,3 +59,15 @@ At the start of day d, a class with daily failure probability p contributes risk
 | Durable early | −0.766 days | −0.750 days | 0.024 days |
 
 The oracle confirms persistence in the specified population. “Small” independent bias in the finite sweep is a descriptive observation. The Monte Carlo uncertainty in a shift uses the 64 within-seed differences. [Population calculation](evidence/population.csv) · [Paired comparisons](evidence/paired.csv)
+
+## How much of this cohort's mean can the CSV determine?
+
+```sh
+python identification.py examples/tied.csv --horizon 5
+```
+
+The same four observed records admit complete cohorts with restricted means of **3.5 and 4.0 days**. For the device censored on day 2, failure might first occur on day 3 or might occur on day 5 or later. The day-6 censor has already operated through the entire horizon. Both reconstructions give exactly the original event indicators and recorded days when observed again. The usual analysis also emits these endpoints in `cohort_bounds`. [Two complete witnesses](evidence/completions.json)
+
+An observed failure contributes its known restricted duration. For a censor at c, the earliest possible failure is c+1 under the study's integer-day, events-before-withdrawal convention. Its minimum restricted duration is min(c+1,τ) and its maximum is τ. Each extreme is attained by a compatible set of latent lifetimes. Interior cohort totals advance in whole days, so attainable cohort means advance in steps of 1/n. These endpoints bound this **realized cohort's** full-data mean under the observation rules, including cases where pooled KM has an unsupported tail. They carry no population sampling coverage guarantee.
+
+Across the 64 cohorts of size 360 at horizon 12, the mean width was 0 days under full observation or the common day-12 deadline, 2.182 under independent deadlines, 1.514 under early withdrawal of fragile devices, and 2.876 under early withdrawal of durable devices. More durable devices remain active long enough to be censored early. All 1,920 latent cohort means fell inside their exact integer-total endpoints. [Per-cohort endpoints and hidden truth](evidence/identification.csv)
