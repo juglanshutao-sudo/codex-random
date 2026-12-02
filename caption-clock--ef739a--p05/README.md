@@ -45,10 +45,23 @@ python3 rollup.py examples/radio.vtt --decisions examples/radio-decisions.json -
 
 第二条命令直接复现随附的示范裁决。窗口 2 是持续停留，窗口 5 虽短却是又一次发言。示例导出 ZIP 中的一句 *Stand by.* 与两句 *Copy.* 各有对应的来源和开始时间。工作表用错源文件、重复填写窗口、填入无效裁决都会以退出码 2 报错，输出路径保持可重试。所有演示内容为作者构造，真实现场样本另见下节。[裁决与导出的实际结果](evidence/editor-run.json)
 
+### 多个裁决互相影响时
+
+工作表中的 `generated_with` 记录生成它时已应用的裁决，编辑时只改各行的 `decision`。例如连续三帧都显示 *Go*，首帧标 Aya、第二帧未标人、第三帧标 Bo。若把第二帧判为停留，它就继承 Aya 的身份；此时第三帧已可确认为新发言。之前给第三帧填的 `repeat` 仍然有效，留空也可按不同说话人自动处理。若先前填了 `hold`，程序会指出帧号，应听辨后改为 `repeat` 或 `null`，或修改上游裁决。
+
+另一种情况是前一项裁决产生了新的待核窗口。严格导出会报告其帧号。用当前工作表刷新一份新表，填写新增记录，再严格导出。原稿和已有决定可以继续核对。
+
+```sh
+python3 rollup.py examples/radio.vtt --decisions worksheet.json -f review -o worksheet-next.json
+python3 rollup.py examples/radio.vtt --decisions worksheet-next.json --require-reviewed -f bundle -o final.zip
+```
+
+两种情况的三帧实测与退出码见[相依裁决记录](evidence/dependent-decisions.json)。
+
 WebVTT 的说话人作用域可覆盖同一个 cue 的多行。在下一帧重新出现的旧行未标说话人时，合并已有归属；同词却明确标了不同说话人的行各自保留。SRT 输出转义文本中的尖括号和字符实体，重新打开后可得到原文字面内容。
 
 ## 依据与验证
 
-[立项与参照](EVIDENCE.md) · [V0 可执行试探](evidence/probe.py) · [真实滚动字幕片段验证](evidence/field-sample.json) · [迭代记录](ITERATIONS.md)。实际样本来自 yt-dlp 维护者展示的三幅画面，含逐字标签与 10 毫秒过渡帧，测试所得 2 条输出对应 2 次新增发言。样本的原文、时间与来源可在讨论中核查，仓库记录指纹和行号。[原始片段](https://github.com/yt-dlp/yt-dlp/issues/1734#issuecomment-2942559270)
+[立项与参照](EVIDENCE.md) · [独立评审与复验](../_lab/batches/20261202-ef739a/reviews/P05/) · [V0 可执行试探](evidence/probe.py) · [真实滚动字幕片段验证](evidence/field-sample.json) · [迭代记录](ITERATIONS.md)。实际样本来自 yt-dlp 维护者展示的三幅画面，含逐字标签与 10 毫秒过渡帧，测试所得 2 条输出对应 2 次新增发言。样本的原文、时间与来源可在讨论中核查，仓库记录指纹和行号。[原始片段](https://github.com/yt-dlp/yt-dlp/issues/1734#issuecomment-2942559270)
 
 示例 harbor 的文本和时标、程序与测试均为本项目原创。第三方资料用于考察和验证，权利归各自作者，仓库不含影片和网络讨论原稿。只使用 Python 标准库、shell、公开文档和实际 CLI 调用。本批次保留目录名 caption-clock；交付能力是滚动字幕复原。

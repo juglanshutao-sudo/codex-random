@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,14 @@ def run(slot, original, temp, browser):
     for cmd in commands:
         print(f"{slot} {dest.name} $ {' '.join(cmd)}", flush=True)
         subprocess.run(cmd, check=True, cwd=dest, env=env)
+    if slot not in {"P10", "P11"}:
+        example = shlex.split(json.loads((dest / "project.json").read_text())["run"])
+        if example[0] != "python3" or not (dest / example[1]).is_file():
+            raise ValueError(f"{slot}: unavailable Python example entry point")
+        print(f"{slot} sample $ {shlex.join(example)}", flush=True)
+        output = subprocess.run([PYTHON, "-B", *example[1:]], check=True, cwd=dest,
+                                env=env, stdout=subprocess.PIPE).stdout
+        print(f"{slot} sample output {len(output)} bytes  sha256={hashlib.sha256(output).hexdigest()}", flush=True)
     # Bind the verified programs to file contents independently of mutable branches.
     h = hashlib.sha256()
     paths = [p for p in original.rglob("*") if p.is_file() and p.suffix in {".py",".js",".cjs",".css",".html"}

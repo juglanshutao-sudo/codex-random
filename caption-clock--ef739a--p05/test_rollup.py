@@ -115,6 +115,45 @@ class Restoration(unittest.TestCase):
             self.assertEqual(stale.returncode, 2)
             self.assertIn("SHA-256", stale.stderr)
 
+    def test_dependent_speaker_decisions_remain_replayable(self):
+        source = vtt((0, 1000, "<v Aya>Go</v>"), (1000, 2000, "Go"),
+                     (2000, 3000, "<v Bo>Go</v>"))
+        sheet = rollup.worksheet(rollup.reconstruct(source))
+        self.assertEqual([w["window"] for w in sheet["windows"]], [2, 3])
+        for row, answer in zip(sheet["windows"], ["hold", "repeat"]):
+            row["decision"] = answer
+        fixed = rollup.reconstruct(source, sheet=sheet)
+        self.assertEqual([r["text"] for r in fixed["lines"]], ["Aya: Go", "Bo: Go"])
+        self.assertIn("different speakers", fixed["windows"][2]["review"])
+        self.assertEqual(fixed, rollup.reconstruct(source, sheet=rollup.worksheet(fixed)))
+        sheet["windows"][1]["decision"] = None
+        valid = rollup.reconstruct(source, sheet=sheet)
+        self.assertEqual([w["window"] for w in rollup.worksheet(valid)["windows"]], [2])
+        sheet["windows"][1]["decision"] = "hold"
+        with self.assertRaisesRegex(ValueError, "window 3.*different speakers"):
+            rollup.reconstruct(source, sheet=sheet)
+
+    def test_newly_ambiguous_rows_require_a_refreshed_worksheet(self):
+        source = vtt((0, 1000, "<v Aya>Go</v>"), (1000, 1010, "Go"),
+                     (1010, 2000, "<v Bo>Go</v>"))
+        sheet = rollup.worksheet(rollup.reconstruct(source))
+        self.assertEqual([w["window"] for w in sheet["windows"]], [2])
+        sheet["windows"][0]["decision"] = "repeat"
+        with self.assertRaisesRegex(ValueError, "non-ambiguous or absent"):
+            rollup.reconstruct(source, sheet=dict(sheet, windows=[
+                *sheet["windows"], {"window": 3, "decision": "repeat"}]))
+        revised = rollup.worksheet(rollup.reconstruct(source, sheet=sheet))
+        self.assertEqual([(w["window"], w["decision"]) for w in revised["windows"]],
+                         [(2, "repeat"), (3, None)])
+        revised["windows"][1]["decision"] = "hold"
+        fixed = rollup.reconstruct(source, sheet=revised)
+        self.assertEqual([r["text"] for r in fixed["lines"]], ["Aya: Go", "Bo: Go"])
+        self.assertEqual(fixed["windows"][2]["carried"], 1)
+        self.assertEqual(fixed, rollup.reconstruct(source, sheet=rollup.worksheet(fixed)))
+        legacy = dict(revised)
+        del legacy["generated_with"]
+        self.assertEqual(fixed, rollup.reconstruct(source, sheet=legacy))
+
     def test_invalid_or_unrelated_review_decisions(self):
         src = vtt((0, 900, "Go"), (900, 1900, "Go"))
         sheet = rollup.worksheet(rollup.reconstruct(src))

@@ -165,10 +165,14 @@ def load_decisions(sheet, digest, gap, bridge):
     if any(type(sheet.get(key)) is not int or sheet[key] != value
            for key, value in [("gap_ms", gap), ("bridge_ms", bridge)]):
         raise ValueError("worksheet gap_ms or bridge_ms differs from run")
-    if not isinstance(sheet.get("windows"), list):
-        raise ValueError("worksheet windows must be a list")
+    return parse_entries(sheet.get("windows"))
+
+
+def parse_entries(entries):
+    if not isinstance(entries, list):
+        raise ValueError("worksheet windows and generated_with must be lists")
     decisions = {}
-    for row in sheet["windows"]:
+    for row in entries:
         if not isinstance(row, dict) or type(row.get("window")) is not int:
             raise ValueError("worksheet requires integer window numbers")
         number = row["window"]
@@ -184,6 +188,28 @@ def reconstruct(raw, gap=0, bridge=50, sheet=None):
     digest = hashlib.sha256(raw).hexdigest()
     choices = load_decisions(sheet, digest, gap, bridge)
     windows = read_windows(raw)
+    if sheet is not None:
+        # Regenerate the worksheet's original context before applying the editor's changes.
+        # A decision can change speaker attribution, hence the set of later ambiguous rows.
+        basis = parse_entries(sheet.get("generated_with", []))
+        if any(value is None for value in basis.values()):
+            raise ValueError("generated_with may contain only applied decisions")
+        prior = recover(windows, gap, bridge, basis)
+        offered = {w["window"] for w in prior["windows"] if w["suggested"] or w["decision"]}
+    report = recover(windows, gap, bridge, choices)
+    if sheet is not None:
+        # Older worksheets stored no generation context. They can also contain windows
+        # exposed by their own preceding edits when they were refreshed in the old CLI.
+        if "generated_with" not in sheet:
+            offered.update(w["window"] for w in report["windows"] if w["suggested"])
+        unrelated = choices.keys() - offered
+        if unrelated:
+            raise ValueError(f"worksheet references non-ambiguous or absent windows: {sorted(unrelated)}")
+    return dict(source_sha256=digest, gap_ms=gap, bridge_ms=bridge, **report)
+
+
+def recover(windows, gap, bridge, choices):
+    choices = choices.copy()
     lines, groups, decisions = [], [], []
     previous_text, previous_ids, previous = [], [], None
     for number, win in enumerate(windows, 1):
@@ -203,6 +229,20 @@ def reconstruct(raw, gap=0, bridge=50, sheet=None):
             if decision is not None:
                 note = f"editor selected {decision}; duration rule suggested {suggested}"
             if (decision or suggested) == "repeat":
+                n = 0
+        elif number in choices:
+            # The row was offered before an earlier edit disambiguated the speakers.
+            # Check original, unpropagated speaker marks before accepting that context.
+            last_rows = [row for _, row in previous.lines] if previous else []
+            if not (close and words and len(last_rows) == len(words)
+                    and all(a.matches(b) for a, b in zip(last_rows, words))):
+                raise ValueError(f"window {number}: worksheet entry does not match source windows")
+            decision = choices.pop(number)
+            if decision == "hold":
+                raise ValueError(f"window {number}: earlier decisions establish different speakers; "
+                                 "set decision to repeat or null, or revise the earlier decision")
+            note = "earlier decisions establish different speakers; a full display hold is incompatible"
+            if decision == "repeat":
                 n = 0
         ids = list(previous_ids[-n:]) if n else []
         for pos, (source_line, content) in enumerate(win.lines):
@@ -225,18 +265,19 @@ def reconstruct(raw, gap=0, bridge=50, sheet=None):
         previous_text, previous_ids, previous = words, ids, win
     if choices:
         raise ValueError(f"worksheet references non-ambiguous or absent windows: {sorted(choices)}")
-    return dict(source_sha256=digest,
-                gap_ms=gap, bridge_ms=bridge, windows=decisions, lines=lines, cues=groups)
+    return dict(windows=decisions, lines=lines, cues=groups)
 
 
 def worksheet(report):
     entries = []
     for win in report["windows"]:
-        if win["suggested"]:
+        if win["suggested"] or win["decision"]:
             entries.append(dict(window=win["window"], start_ms=win["start_ms"], end_ms=win["end_ms"],
                                 rows=[report["lines"][i-1]["text"] for i in win["line_ids"]],
                                 suggested=win["suggested"], decision=win["decision"]))
-    return dict(format=REVIEW_FORMAT, source_sha256=report["source_sha256"],
+    basis = [dict(window=win["window"], decision=win["decision"])
+             for win in report["windows"] if win["decision"]]
+    return dict(format=REVIEW_FORMAT, source_sha256=report["source_sha256"], generated_with=basis,
                 bridge_ms=report["bridge_ms"], gap_ms=report["gap_ms"], windows=entries)
 
 

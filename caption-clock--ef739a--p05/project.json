@@ -12,7 +12,30 @@
   "claim_event_id": "20261202-ef739a/P05/1",
   "claim_sequence": 485,
   "title": "滚动字幕复原 · Caption Clock",
-  "status": "独立审查中",
-  "version": "V1",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "review_pending",
+  "version": "V4",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Caption Clock",
+  "form": "Python CLI",
+  "keywords": [
+    "滚动字幕",
+    "重复发言",
+    "来源追踪",
+    "字幕审核"
+  ],
+  "entrypoint": "rollup.py",
+  "run": "python3 rollup.py examples/harbor.vtt",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "EVIDENCE.md",
+    "ITERATIONS.md",
+    "evidence/probe.txt",
+    "evidence/field-sample.json",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/editor-run.json",
+    "evidence/dependent-decisions.json",
+    "evidence/v4-tests.txt"
+  ]
 }
