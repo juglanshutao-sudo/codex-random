@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P15",
+  "title": "配对凭证机",
+  "category": "G",
+  "core_mechanism": "求二分指派及对偶势，输出匹配与互补松弛证明，不可行时导出 Hall 缺集",
+  "purpose": "为受禁配对的任务分配实例求最低总成本并检查其最优性或不可行性",
+  "owner": "/root/p15",
+  "path": "projects/match-dual--8c7d55fa--p15",
+  "status": "ready_for_review",
+  "version": "1.0.0",
+  "run": "python3 -B solve.py examples/lab-shift.json",
+  "demo": "evidence/demo.txt",
+  "review": null
+}

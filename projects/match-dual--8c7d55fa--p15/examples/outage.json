@@ -1,0 +1,10 @@
+{
+  "tasks": ["校验浊度仪", "校验酸度计", "复测电导率", "光度计比色"],
+  "resources": ["工位甲", "工位乙", "工位丙", "工位丁", "备用台"],
+  "costs": [
+    [-7, null, null, null, null],
+    [-5, null, null, null, null],
+    [null, -3, 1, null, 40],
+    [null, null, null, -2, 11]
+  ]
+}
