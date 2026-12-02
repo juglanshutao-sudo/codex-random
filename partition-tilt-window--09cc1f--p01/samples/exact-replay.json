@@ -1,0 +1,219 @@
+{
+  "samples": [
+    [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      4
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      3,
+      5
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      4,
+      5
+    ],
+    [
+      1,
+      1,
+      1,
+      4,
+      5
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ]
+  ],
+  "attempts": 15,
+  "accepted": 8,
+  "rejected": {
+    "overshoot": 1,
+    "weight": 6
+  },
+  "trace": [
+    {
+      "attempt": 1,
+      "residual_at_stop": 12,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 2,
+      "residual_at_stop": 8,
+      "outcome": "accept",
+      "large_parts": [
+        4
+      ],
+      "conditional_gate_probability": 0.3901844231062338
+    },
+    {
+      "attempt": 3,
+      "residual_at_stop": 12,
+      "outcome": "accept",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 4,
+      "residual_at_stop": 7,
+      "outcome": "accept",
+      "large_parts": [
+        5
+      ],
+      "conditional_gate_probability": 0.46822130772748055
+    },
+    {
+      "attempt": 5,
+      "residual_at_stop": -5,
+      "outcome": "overshoot",
+      "large_parts_seen_before_overshoot": [
+        6
+      ],
+      "conditional_gate_probability": 0.0,
+      "crossing_group_sum": 11
+    },
+    {
+      "attempt": 6,
+      "residual_at_stop": 12,
+      "outcome": "accept",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 7,
+      "residual_at_stop": 12,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 8,
+      "residual_at_stop": 12,
+      "outcome": "accept",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 9,
+      "residual_at_stop": 7,
+      "outcome": "weight",
+      "large_parts": [
+        5
+      ],
+      "conditional_gate_probability": 0.46822130772748055
+    },
+    {
+      "attempt": 10,
+      "residual_at_stop": 3,
+      "outcome": "accept",
+      "large_parts": [
+        4,
+        5
+      ],
+      "conditional_gate_probability": 0.8888888888888888
+    },
+    {
+      "attempt": 11,
+      "residual_at_stop": 12,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 12,
+      "residual_at_stop": 7,
+      "outcome": "weight",
+      "large_parts": [
+        5
+      ],
+      "conditional_gate_probability": 0.46822130772748055
+    },
+    {
+      "attempt": 13,
+      "residual_at_stop": 3,
+      "outcome": "accept",
+      "large_parts": [
+        4,
+        5
+      ],
+      "conditional_gate_probability": 0.8888888888888888
+    },
+    {
+      "attempt": 14,
+      "residual_at_stop": 12,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    },
+    {
+      "attempt": 15,
+      "residual_at_stop": 12,
+      "outcome": "accept",
+      "large_parts": [],
+      "conditional_gate_probability": 0.14643958595591985
+    }
+  ],
+  "input": {
+    "n": 12,
+    "k": 3,
+    "q": "2/3",
+    "method": "window",
+    "mode": "exact",
+    "seed": 17,
+    "batch": 8,
+    "trace": 24,
+    "limit": 2000000
+  },
+  "effective_k": 3,
+  "requested_bits": 3307,
+  "retained_bytes_estimate": 3666,
+  "theoretical_acceptance": 0.32037792644446983,
+  "theoretical_acceptance_fraction": "3835729588514153290831724798072128000000/11972515182562019788602740026717047105681"
+}

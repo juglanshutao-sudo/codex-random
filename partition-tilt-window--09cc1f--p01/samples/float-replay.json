@@ -1,0 +1,161 @@
+{
+  "samples": [
+    [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      7
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      4,
+      7,
+      8
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      5,
+      5,
+      6,
+      8
+    ],
+    [
+      1,
+      2,
+      3,
+      3,
+      7,
+      16
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      6,
+      7,
+      9
+    ]
+  ],
+  "attempts": 15,
+  "accepted": 5,
+  "rejected": {
+    "overshoot": 1,
+    "weight": 9
+  },
+  "trace": [
+    {
+      "attempt": 1,
+      "residual_at_stop": 32,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.1105033756991497
+    },
+    {
+      "attempt": 2,
+      "residual_at_stop": 25,
+      "outcome": "accept",
+      "large_parts": [
+        7
+      ],
+      "conditional_gate_probability": 0.27772197702118057
+    },
+    {
+      "attempt": 3,
+      "residual_at_stop": 17,
+      "outcome": "weight",
+      "large_parts": [
+        5,
+        10
+      ],
+      "conditional_gate_probability": 0.6442450944
+    },
+    {
+      "attempt": 4,
+      "residual_at_stop": 32,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.1105033756991497
+    },
+    {
+      "attempt": 5,
+      "residual_at_stop": 3,
+      "outcome": "weight",
+      "large_parts": [
+        5,
+        11,
+        13
+      ],
+      "conditional_gate_probability": 0.6103515625
+    },
+    {
+      "attempt": 6,
+      "residual_at_stop": 5,
+      "outcome": "weight",
+      "large_parts": [
+        6,
+        6,
+        6,
+        9
+      ],
+      "conditional_gate_probability": 0.78125
+    },
+    {
+      "attempt": 7,
+      "residual_at_stop": 17,
+      "outcome": "accept",
+      "large_parts": [
+        7,
+        8
+      ],
+      "conditional_gate_probability": 0.6442450944
+    },
+    {
+      "attempt": 8,
+      "residual_at_stop": 32,
+      "outcome": "weight",
+      "large_parts": [],
+      "conditional_gate_probability": 0.1105033756991497
+    }
+  ],
+  "input": {
+    "n": 32,
+    "k": 4,
+    "q": "4/5",
+    "method": "window",
+    "mode": "float",
+    "seed": 9102,
+    "batch": 5,
+    "trace": 8,
+    "limit": 2000000
+  },
+  "effective_k": 4,
+  "requested_bits": 4242,
+  "retained_bytes_estimate": 6536,
+  "theoretical_acceptance": 0.4281082888941617,
+  "theoretical_acceptance_fraction": "14868460076040361318808673882960478005442994277463590212198560826712622799312373840784660258743762441515914946803023985516423183972417393075816870769884709528444458205354599344242274350887603011174786717184082418113902320829635502155848532984059054363893456806370701274189394680493326393963299850986033004429942108171958104074700731046838608018390726331210425962233882662485884928/34730605460704335678792397097977501514258196272889184273181102858885556389904200588055769402535761722184306025765073026779167019274203584811120130259506798775313705170148896879959870475653723175364763263450301786723612888066975898668317528548665450617194006681746571396185113388749382592020573154685243739965225836851163805245048793915560621237137439720754628069698810577392578125"
+}

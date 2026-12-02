@@ -1,0 +1,76 @@
+{
+  "method": "all",
+  "stats": {
+    "queries": 4,
+    "hits": 3,
+    "warm_flows": 1,
+    "initial_flows": 3,
+    "cold_flows": 4,
+    "warm_ns": 514907,
+    "initial_ns": 1495269,
+    "cold_ns": 2010176
+  },
+  "answers": [
+    {
+      "query": [
+        0,
+        3
+      ],
+      "value": 2,
+      "source": "old-witness",
+      "side": [
+        2,
+        3
+      ],
+      "tree_edge": [
+        1,
+        2
+      ],
+      "old_value": 2
+    },
+    {
+      "query": [
+        0,
+        1
+      ],
+      "value": 3,
+      "source": "flow",
+      "side": [
+        0
+      ]
+    },
+    {
+      "query": [
+        2,
+        3
+      ],
+      "value": 2,
+      "source": "old-witness",
+      "side": [
+        3
+      ],
+      "tree_edge": [
+        2,
+        3
+      ],
+      "old_value": 2
+    },
+    {
+      "query": [
+        3,
+        0
+      ],
+      "value": 2,
+      "source": "old-witness",
+      "side": [
+        3
+      ],
+      "tree_edge": [
+        3,
+        2
+      ],
+      "old_value": 2
+    }
+  ],
+  "verified_by": "exhaustive"
+}

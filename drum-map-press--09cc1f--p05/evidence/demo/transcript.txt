@@ -1,0 +1,33 @@
+$ python3 -B drum_map.py inspect samples/adjacent.mid
+exit 0
+SMF 1 · 480 ticks/quarter · 2 tracks
+Track 1 'Guide' · end tick 1920
+  Channel 1 · key × attacks: 60×2, 62×1, 64×1, 65×1, 67×2, 69×1
+Track 2 'Studio' · end tick 1920
+  Channel 10 · key × attacks: 24×4, 26×5, 42×15, 44×1
+$ python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map samples/merged.csv --output OUT/adjacent.mid --report OUT/adjacent.json
+exit 0
+adjacent: ready, 25 pairs; issues=[]
+$ java checks/Readback.java samples/adjacent.mid OUT/adjacent.mid samples/merged.csv
+exit 0
+Java Sound readback: 2 tracks, 75 events, 50 selected note messages, 20 keys changed, all matched.
+$ python3 -B drum_map.py convert samples/overlap.mid --track 2 --channel 10 --map samples/merged.csv --output OUT/overlap.mid --report OUT/overlap.json
+exit 2
+overlap: blocked, 25 pairs; issues=[('overlap', 92, '1:1+92')]
+$ python3 -B drum_map.py convert samples/retrigger.mid --track 2 --channel 10 --map samples/merged.csv --output OUT/retrigger.mid --report OUT/retrigger.json
+exit 2
+retrigger: blocked, 25 pairs; issues=[('overlap', 120, '1:1+120')]
+$ python3 -B drum_map.py convert samples/overlap.mid --track 2 --channel 10 --map samples/separate.csv --output OUT/recovered.mid --report OUT/recovered.json
+exit 0
+recovered: ready, 25 pairs; issues=[]
+$ java checks/Readback.java samples/overlap.mid OUT/recovered.mid samples/separate.csv
+exit 0
+Java Sound readback: 2 tracks, 75 events, 50 selected note messages, 18 keys changed, all matched.
+$ python3 -B checks/render.py OUT/recovered.mid OUT/recovered.ogg
+exit 0
+$ ffmpeg -loglevel error -i OUT/recovered.ogg -ac 1 -ar 8000 /tmp/tmp05raog3r/out.wav
+exit 0
+Decoded GM recording: 8 kHz mono check, 25600 frames, peak 2490/32768.
+$ ffplay -nodisp -autoexit -loglevel error OUT/recovered.ogg
+exit 0
+Playback sink: dummy

@@ -1,0 +1,52 @@
+{
+  "pair": [
+    0,
+    3
+  ],
+  "update": [
+    0,
+    1,
+    3
+  ],
+  "old": 2,
+  "exhaustive_new": 2,
+  "partitions": 4,
+  "witnesses": [
+    {
+      "tree_edge": [
+        0,
+        1
+      ],
+      "side": [
+        0
+      ],
+      "separates_update": true,
+      "new_capacity": 3
+    },
+    {
+      "tree_edge": [
+        1,
+        2
+      ],
+      "side": [
+        0,
+        1
+      ],
+      "separates_update": false,
+      "new_capacity": 2
+    },
+    {
+      "tree_edge": [
+        2,
+        3
+      ],
+      "side": [
+        0,
+        1,
+        2
+      ],
+      "separates_update": false,
+      "new_capacity": 2
+    }
+  ]
+}

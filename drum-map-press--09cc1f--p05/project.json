@@ -1,0 +1,74 @@
+{
+  "slug": "drum-map-press",
+  "title": "鼓轨换谱器",
+  "slot": "P05",
+  "category": "C",
+  "user": "需要把合作方提供的鼓轨送入另一款鼓音源或节奏踏板的编曲者。",
+  "action": "选中 SMF 的轨和通道，逐音高确认用途，查看目标音高碰撞，保存可直接导入的新 MIDI。",
+  "mechanism": "按绝对 tick 扫描选中声部的 Note On、Note Off、零力度 Note On，按显式映射成对重写键号；逐目标键推演活跃区间，定位合流后重叠、未映射音和所涉小节。",
+  "io": "SMF 0/1、源→目标 CSV、轨/通道选择 → 新 SMF、逐键转换计数和带 tick 的冲突清单。",
+  "delta": "pedal-ledger（20261201-1cb6b284-P05）重建踏板延音；punch-tape 面向机械纸带音域。本项目保留原曲时序，将实际音色位置映射到另一鼓组并阻止潜在误释放。",
+  "code_directory": "drum-map-press--09cc1f--p05",
+  "batch": "20261202-09cc1fc359",
+  "owner": "/root/p05",
+  "status": "V1 待独立评审",
+  "version": "V1",
+  "technology": "Python 3.10+ 标准库 CLI，SMF 0/1 PPQN，CSV，JSON",
+  "keywords": [
+    "打击乐映射",
+    "鼓轨",
+    "鼓图",
+    "MIDI",
+    "drum map",
+    "note remapping",
+    "pedal-ledger",
+    "punch-tape"
+  ],
+  "entrypoint": "python3 drum_map.py --help",
+  "sources": [
+    {
+      "url": "https://github.com/markheath/midifilemapper",
+      "observation": "已读 README 的采样器间乐句转换及映射导入说明，作为转换流程基线。"
+    },
+    {
+      "url": "https://mido.readthedocs.io/en/stable/messages/index.html",
+      "observation": "已读消息 time 的 SMF 语义，轨内是非负整数 delta ticks，用于验证时序。"
+    },
+    {
+      "url": "https://www.steinberg.help/r/cubase-artist/15.0/en/cubase_nuendo/topics/midi_editors/midi_editors_drum_editor_drum_map_setup_dialog_r.html",
+      "observation": "已读 Cubase 鼓图界面的 I-Note、O-Note、通道三项释义；选择器显式区分输入键与输出键。"
+    }
+  ],
+  "demand": {
+    "url": "https://forum.singularsound.com/t/import-midi-file-from-toontrack/41674",
+    "date": "2026-01-14 至 01-16 发帖；2026-12-02 查阅",
+    "observation": "BeatBuddy 使用者询问能否直接导入 Toontrack 的鼓谱，回复列出映射不兼容范围并建议先转换。项目推断为用文件级转换将一次校正复用到同套鼓谱。"
+  },
+  "demo": "evidence/demo/recovered.mid",
+  "preview": "evidence/demo/recovered.ogg",
+  "versions": {
+    "V0": {
+      "implementation": [
+        "checks/v0.py"
+      ],
+      "evidence": [
+        "evidence/v0.txt"
+      ]
+    },
+    "V1": {
+      "implementation": [
+        "smf.py",
+        "audit.py",
+        "drum_map.py"
+      ],
+      "evidence": [
+        "evidence/demo/transcript.txt",
+        "evidence/demo/overlap.json",
+        "evidence/demo/recovered.mid",
+        "evidence/demo/recovered.ogg",
+        "evidence/tests.txt",
+        "evidence/stages.md"
+      ]
+    }
+  }
+}

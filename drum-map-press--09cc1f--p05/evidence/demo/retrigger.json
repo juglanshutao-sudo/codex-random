@@ -1,0 +1,80 @@
+{
+  "track": 2,
+  "channel": 10,
+  "ppqn": 480,
+  "keys": [
+    {
+      "source": 24,
+      "target": 36,
+      "on": 4,
+      "off": 0,
+      "zero_velocity_on": 4,
+      "pairs": 4,
+      "first_tick": 0,
+      "source_name": "Vendor low kick (demo)",
+      "target_name": "Bass Drum 1"
+    },
+    {
+      "source": 26,
+      "target": 38,
+      "on": 5,
+      "off": 1,
+      "zero_velocity_on": 4,
+      "pairs": 5,
+      "first_tick": 240,
+      "source_name": "Vendor dry snare (demo)",
+      "target_name": "Acoustic Snare"
+    },
+    {
+      "source": 42,
+      "target": 42,
+      "on": 15,
+      "off": 0,
+      "zero_velocity_on": 15,
+      "pairs": 15,
+      "first_tick": 0,
+      "source_name": "Stick hat closed",
+      "target_name": "Closed Hi-Hat"
+    },
+    {
+      "source": 44,
+      "target": 42,
+      "on": 1,
+      "off": 0,
+      "zero_velocity_on": 1,
+      "pairs": 1,
+      "first_tick": 120,
+      "source_name": "Foot hat tight",
+      "target_name": "Closed Hi-Hat"
+    }
+  ],
+  "status": "blocked",
+  "issues": [
+    {
+      "kind": "overlap",
+      "tick": 120,
+      "position": "1:1+120",
+      "port": 0,
+      "target": 42,
+      "hits": [
+        {
+          "track": 2,
+          "source": 42,
+          "on_tick": 0,
+          "on_event": 4,
+          "off_tick": 120,
+          "off_event": 7
+        },
+        {
+          "track": 2,
+          "source": 44,
+          "on_tick": 120,
+          "on_event": 6,
+          "off_tick": 180,
+          "off_event": 8
+        }
+      ]
+    }
+  ],
+  "format": 1
+}

@@ -1,0 +1,74 @@
+{
+  "slot": "P01",
+  "slug": "partition-tilt-window",
+  "title": "整数分拆均匀抽样的余量窗口",
+  "category": "F",
+  "code_directory": "partition-tilt-window--09cc1f--p01",
+  "user": "需要批量、均匀地产生固定总和组合样本的算法实验者",
+  "action": "设定总和、批量与可缓存的小部件种数，寻找预计算成本可以摊销的区间，并查看被拒绝的抽样与理论概率。",
+  "mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+  "delta": "历史 bead-partition（20261201-fd6c785e3e-P06）检查既有 NDX 成员集合。本题产生整数分拆，比较条件采样、拒绝率和均匀性。",
+  "refs": [
+    {
+      "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/probabilistic-divideandconquer-a-new-exact-simulation-method-with-integer-partitions-as-an-example/85C6175903F96D32609D1BF6820A4664",
+      "observation": "Arratia 与 DeSalvo 用整数分拆展示概率分治改善拒绝成本。本题单独测有限窗口大小、可重用预计算和实际批量的交叉点。"
+    },
+    {
+      "url": "https://arxiv.org/abs/0909.2331",
+      "observation": "Kelleher 与 O’Sullivan 比较升、降序编码的枚举算法；升序枚举可独立核对小 n 的完备性和各分拆频率。"
+    },
+    {
+      "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html#sage.combinat.partition.Partitions_n.random_element_uniform",
+      "observation": "Sage 区分默认均匀测度和 Plancherel 测度，公开 random_element_uniform；据此固定验收的目标分布。"
+    }
+  ],
+  "batch": "20261202-09cc1fc359",
+  "owner": "/root/p01",
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "form": "Python 3 标准库 CLI 与可复现实验",
+  "keywords": [
+    "integer partitions",
+    "Boltzmann",
+    "probabilistic divide-and-conquer",
+    "rejection sampling",
+    "unranking"
+  ],
+  "entrypoint": "python -B run.py",
+  "reproduce": [
+    "python -B verify.py",
+    "python -B experiment.py --output rerun",
+    "python -B analyze.py --input rerun"
+  ],
+  "versions": {
+    "V0": {
+      "code": [
+        "partitions.py",
+        "certify.py"
+      ],
+      "evidence": [
+        "DESIGN.md",
+        "evidence/v0-certificate.json"
+      ]
+    },
+    "V1": {
+      "code": [
+        "sampler.py",
+        "run.py",
+        "verify.py",
+        "experiment.py",
+        "analyze.py"
+      ],
+      "evidence": [
+        "samples/exact-replay.json",
+        "samples/float-replay.json",
+        "evidence/v1-tests.json",
+        "evidence/raw.csv",
+        "evidence/paired.csv",
+        "evidence/costs.csv",
+        "evidence/summary.json",
+        "evidence/environment.json"
+      ]
+    }
+  }
+}
