@@ -1,0 +1,748 @@
+{
+  "study_source_sha256": "6de9d4afb5c324ac2f7799a5df2ad83278835e84e5246ec0f019bc7c77e4bb3e",
+  "notation": "Points 0–24 span A5 to E1 in row-major order. Each move is [from, to]. A placement uses -1 as its origin. T = tiger, G = goat, . = empty.",
+  "studies": {
+    "lock": {
+      "prefix_plies": 40,
+      "position": {
+        "turn": "goats",
+        "phase": "movement",
+        "goats_placed": 20,
+        "goats_captured": 2,
+        "tigers": [
+          "E4",
+          "D3",
+          "A1",
+          "E1"
+        ],
+        "goats": [
+          "A5",
+          "C5",
+          "D5",
+          "E5",
+          "B4",
+          "C4",
+          "D4",
+          "A3",
+          "B3",
+          "C3",
+          "E3",
+          "A2",
+          "C2",
+          "D2",
+          "E2",
+          "B1",
+          "C1",
+          "D1"
+        ],
+        "rows_5_to_1": [
+          "G.GGG",
+          ".GGGT",
+          "GGGTG",
+          "G.GGG",
+          "TGGGT"
+        ]
+      },
+      "legal_first_moves": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "winning_first_moves_by_ply_limit": {
+        "1": [
+          [
+            17,
+            16
+          ]
+        ]
+      },
+      "minimum_winning_plies": 1,
+      "winning_first_moves": [
+        [
+          17,
+          16
+        ]
+      ]
+    },
+    "leap": {
+      "prefix_plies": 61,
+      "position": {
+        "turn": "tigers",
+        "phase": "movement",
+        "goats_placed": 20,
+        "goats_captured": 4,
+        "tigers": [
+          "D5",
+          "E4",
+          "B3",
+          "A2"
+        ],
+        "goats": [
+          "B5",
+          "C5",
+          "E5",
+          "B4",
+          "C4",
+          "D4",
+          "A3",
+          "C3",
+          "D3",
+          "B2",
+          "C2",
+          "D2",
+          "E2",
+          "B1",
+          "D1",
+          "E1"
+        ],
+        "rows_5_to_1": [
+          ".GGTG",
+          ".GGGT",
+          "GTGG.",
+          "TGGGG",
+          ".G.GG"
+        ]
+      },
+      "legal_first_moves": [
+        [
+          9,
+          14
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "winning_first_moves_by_ply_limit": {
+        "1": [
+          [
+            15,
+            5
+          ]
+        ]
+      },
+      "minimum_winning_plies": 1,
+      "winning_first_moves": [
+        [
+          15,
+          5
+        ]
+      ]
+    },
+    "fork": {
+      "prefix_plies": 83,
+      "position": {
+        "turn": "tigers",
+        "phase": "movement",
+        "goats_placed": 20,
+        "goats_captured": 4,
+        "tigers": [
+          "D5",
+          "E4",
+          "B3",
+          "A1"
+        ],
+        "goats": [
+          "B5",
+          "C5",
+          "E5",
+          "B4",
+          "C4",
+          "D4",
+          "A3",
+          "C3",
+          "D3",
+          "E3",
+          "B2",
+          "D2",
+          "E2",
+          "B1",
+          "C1",
+          "E1"
+        ],
+        "rows_5_to_1": [
+          ".GGTG",
+          ".GGGT",
+          "GTGGG",
+          ".G.GG",
+          "TGG.G"
+        ]
+      },
+      "legal_first_moves": [
+        [
+          20,
+          15
+        ]
+      ],
+      "winning_first_moves_by_ply_limit": {
+        "1": [],
+        "2": [],
+        "3": [
+          [
+            20,
+            15
+          ]
+        ]
+      },
+      "minimum_winning_plies": 3,
+      "winning_first_moves": [
+        [
+          20,
+          15
+        ]
+      ],
+      "defenses": [
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            1,
+            0
+          ],
+          "winning_replies": [
+            [
+              3,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            6,
+            0
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            6,
+            5
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            10,
+            5
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            12,
+            17
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            16,
+            17
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            16,
+            20
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            18,
+            17
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            18,
+            23
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            21,
+            20
+          ],
+          "winning_replies": [
+            [
+              11,
+              21
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            22,
+            17
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            22,
+            23
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            20,
+            15
+          ],
+          "defense": [
+            24,
+            23
+          ],
+          "winning_replies": [
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    "branch": {
+      "prefix_plies": 53,
+      "position": {
+        "turn": "tigers",
+        "phase": "movement",
+        "goats_placed": 20,
+        "goats_captured": 4,
+        "tigers": [
+          "B3",
+          "A2",
+          "C2",
+          "B1"
+        ],
+        "goats": [
+          "A5",
+          "B5",
+          "C5",
+          "D5",
+          "E5",
+          "A4",
+          "B4",
+          "D4",
+          "E4",
+          "A3",
+          "D3",
+          "E3",
+          "B2",
+          "E2",
+          "A1",
+          "E1"
+        ],
+        "rows_5_to_1": [
+          "GGGGG",
+          "GG.GG",
+          "GT.GG",
+          "TGT.G",
+          "GT..G"
+        ]
+      },
+      "legal_first_moves": [
+        [
+          11,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          21,
+          22
+        ]
+      ],
+      "winning_first_moves_by_ply_limit": {
+        "1": [],
+        "2": [],
+        "3": [
+          [
+            17,
+            12
+          ]
+        ]
+      },
+      "minimum_winning_plies": 3,
+      "winning_first_moves": [
+        [
+          17,
+          12
+        ]
+      ],
+      "defenses": [
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            2,
+            7
+          ],
+          "winning_replies": [
+            [
+              12,
+              2
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            6,
+            7
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            8,
+            7
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            13,
+            18
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            14,
+            18
+          ],
+          "winning_replies": [
+            [
+              12,
+              14
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            16,
+            17
+          ],
+          "winning_replies": [
+            [
+              12,
+              22
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            16,
+            22
+          ],
+          "winning_replies": [
+            [
+              21,
+              23
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            19,
+            18
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            24,
+            18
+          ],
+          "winning_replies": [
+            [
+              12,
+              24
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "first_move": [
+            17,
+            12
+          ],
+          "defense": [
+            24,
+            23
+          ],
+          "winning_replies": [
+            [
+              15,
+              17
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

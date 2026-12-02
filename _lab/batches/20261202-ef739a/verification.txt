@@ -1,0 +1,449 @@
+P01 scar-front--ef739a--p01 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_duplicate_occurrences (test_scar.LcsTests.test_duplicate_occurrences) ... ok
+test_exhaustive (test_scar.LcsTests.test_exhaustive) ... ok
+test_fixed_density (test_scar.LcsTests.test_fixed_density) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.038s
+
+OK
+P01 sample $ python3 scar.py compare BANANA ATANA
+P01 sample output 166 bytes  sha256=0bed0f5bdd0d53b6ff1c840eda86ac3a014d4451b1cacfe7caacc9c161d894fb
+P01 PASS  source_sha256=e4c8196ac08776109a9baebe7d32285b3e3ad6c031f327e4a14721436f408559  files=6
+P02 pivotal-deal--ef739a--p02 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_exhaustive_oracle (test_power.VotingTest.test_exhaustive_oracle) ... ok
+test_individual_and_total_effect (test_power.VotingTest.test_individual_and_total_effect) ... ok
+test_invalid_inputs (test_power.VotingTest.test_invalid_inputs) ... ok
+test_large_symmetric_and_scaled_games (test_power.VotingTest.test_large_symmetric_and_scaled_games) ... ok
+test_profile_agrees_at_all_quotas (test_power.VotingTest.test_profile_agrees_at_all_quotas) ... ok
+test_profile_limits (test_power.VotingTest.test_profile_limits) ... ok
+test_protocol (test_power.VotingTest.test_protocol) ... ok
+test_samples (test_power.VotingTest.test_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.046s
+
+OK
+P02 sample $ python3 pivotal.py compare --weights 5,3,2,1,1 --quota 7 --budget 128 --seed 0
+P02 sample output 625 bytes  sha256=d4ca72e9b68cb5658f89c00cc675456464e4988946f29d7285e4d161fbd0889b
+P02 PASS  source_sha256=9fba01d4340bef0e1dbe4fe39bcb6ff3349c2e05968745f6454db5f34c65c13b  files=5
+P03 root-bracket--ef739a--p03 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_bounds_survive_serialization (test_rootlab.ConditionTests.test_bounds_survive_serialization) ... ok
+test_close_events_at_path_boundaries (test_rootlab.ConditionTests.test_close_events_at_path_boundaries) ... ok
+test_complex_middle_with_real_endpoints (test_rootlab.ConditionTests.test_complex_middle_with_real_endpoints) ... ok
+test_exact_input (test_rootlab.ConditionTests.test_exact_input) ... ok
+test_exact_merger (test_rootlab.ConditionTests.test_exact_merger) ... ok
+test_exchange_with_even_event (test_rootlab.ConditionTests.test_exchange_with_even_event) ... ok
+test_model_not_defined_at_multiple_root (test_rootlab.ConditionTests.test_model_not_defined_at_multiple_root) ... ok
+test_motion_bounds_and_prediction (test_rootlab.ConditionTests.test_motion_bounds_and_prediction) ... ok
+test_nearby_events_have_a_strictly_interior_witness (test_rootlab.ConditionTests.test_nearby_events_have_a_strictly_interior_witness) ... ok
+test_persistent_and_endpoint_events (test_rootlab.ConditionTests.test_persistent_and_endpoint_events) ... ok
+test_real_to_complex (test_rootlab.ConditionTests.test_real_to_complex) ... ok
+test_safe_continuation (test_rootlab.ConditionTests.test_safe_continuation) ... ok
+test_stationary_root (test_rootlab.ConditionTests.test_stationary_root) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.135s
+
+OK
+P03 sample $ python3 rootlab.py case examples/nearby-events.json
+P03 sample output 3530 bytes  sha256=98ab4fcb12bd2b6faf477130d3473c664e7a8535b0de3828763eb619486a6314
+P03 PASS  source_sha256=98ce120e87621f7de60c504ee97129b3ee7937654d4f1d076fa00790711481fb  files=5
+P04 shelf-pressure--ef739a--p04 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_exact_and_definite_miss (test_followup.FollowupTests.test_exact_and_definite_miss) ... ok
+test_large_capacity_fallback (test_followup.FollowupTests.test_large_capacity_fallback) ... ok
+test_pruning_and_ablation (test_followup.FollowupTests.test_pruning_and_ablation) ... ok
+test_uncertainty_is_not_a_hit (test_followup.FollowupTests.test_uncertainty_is_not_a_hit) ... ok
+test_control_and_invariance (test_shelf.SolverTests.test_control_and_invariance) ... ok
+test_dp_crosscheck (test_shelf.SolverTests.test_dp_crosscheck) ... ok
+test_empty (test_shelf.SolverTests.test_empty) ... ok
+test_invalid (test_shelf.SolverTests.test_invalid) ... ok
+test_volume_witness_and_cutoff (test_shelf.SolverTests.test_volume_witness_and_cutoff) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.156s
+
+OK
+P04 sample $ python3 shelf.py examples/ffd_wins.json
+P04 sample output 1308 bytes  sha256=800c5275b72e5a04970e5d54677623e16a9471ed528e0f0ed0c1b423ee43df45
+P04 PASS  source_sha256=34e31f893b330fb062d6d0ec3e2811b0fd73775bbf82be3bd6b6435f40a922ac  files=6
+P05 caption-clock--ef739a--p05 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_ambiguous_repeat_preserved (test_rollup.Restoration.test_ambiguous_repeat_preserved) ... ok
+test_bundle_reopens_no_clobber (test_rollup.Restoration.test_bundle_reopens_no_clobber) ... ok
+test_conflicting_voice_after_unlabelled_observation (test_rollup.Restoration.test_conflicting_voice_after_unlabelled_observation) ... ok
+test_dependent_speaker_decisions_remain_replayable (test_rollup.Restoration.test_dependent_speaker_decisions_remain_replayable) ... ok
+test_different_occurrences_same_text (test_rollup.Restoration.test_different_occurrences_same_text) ... ok
+test_inline_voice_and_literal_srt_roundtrip (test_rollup.Restoration.test_inline_voice_and_literal_srt_roundtrip) ... ok
+test_invalid_or_unrelated_review_decisions (test_rollup.Restoration.test_invalid_or_unrelated_review_decisions) ... ok
+test_multiline_voice_and_unlabelled_carry (test_rollup.Restoration.test_multiline_voice_and_unlabelled_carry) ... ok
+test_native_region_and_overlaps_rejected (test_rollup.Restoration.test_native_region_and_overlaps_rejected) ... ok
+test_newly_ambiguous_rows_require_a_refreshed_worksheet (test_rollup.Restoration.test_newly_ambiguous_rows_require_a_refreshed_worksheet) ... ok
+test_reset_with_gap_and_empty (test_rollup.Restoration.test_reset_with_gap_and_empty) ... ok
+test_review_workflow (test_rollup.Restoration.test_review_workflow) ... ok
+test_srt_bom_crlf_and_markup (test_rollup.Restoration.test_srt_bom_crlf_and_markup) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.379s
+
+OK
+P05 sample $ python3 rollup.py examples/harbor.vtt
+6 snapshot(s), 5 recovered row(s), 1 review note(s), 1 unresolved
+P05 sample output 78 bytes  sha256=77c121f80105b9ece99392accd09332d7a6f427c68deff2a699ad34723ee4c3e
+P05 PASS  source_sha256=c040faa17a1b0e45598a0c5aed6798cc0f0475e6dcb8b352a8057c37a70a666d  files=4
+P06 tar-members--ef739a--p06 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) ... ok
+test_crc_symlink_and_directory (test_ledger.LedgerTest.test_crc_symlink_and_directory) ... ok
+test_device_numbers_identify_the_same_linked_device (test_ledger.LedgerTest.test_device_numbers_identify_the_same_linked_device) ... ok
+test_empty_and_unknown (test_ledger.LedgerTest.test_empty_and_unknown) ... ok
+test_real_writer_last_carrier (test_ledger.LedgerTest.test_real_writer_last_carrier) ... ok
+test_replacement_and_strict_exit (test_ledger.LedgerTest.test_replacement_and_strict_exit) ... ok
+test_streamed_segments_match_full_manifest_and_signal_completion (test_ledger.LedgerTest.test_streamed_segments_match_full_manifest_and_signal_completion) ... ok
+test_symlink_target_cannot_contain_nul (test_ledger.LedgerTest.test_symlink_target_cannot_contain_nul) ... ok
+test_trailer_and_device_partition (test_ledger.LedgerTest.test_trailer_and_device_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.528s
+
+OK
+P06 sample $ python3 inode_ledger.py evidence/libarchive-rescue.cpio --segments-jsonl
+P06 sample output 1000 bytes  sha256=8e36ba3e434bdd4e21b76151546ac6a4c2eb0c9ff019c1b10e841b3ee3debee6
+P06 PASS  source_sha256=1a35df6bee4d559a6f6617d6fc9c735f16d8581cb3c8a814a2201e30aedb42a3  files=5
+P07 braille-cells--ef739a--p07 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_assembly_cells_keep_page_membership_and_padding (test_plot.PlotTest.test_assembly_cells_keep_page_membership_and_padding) ... ok
+test_edge_partial_and_blank_tiles (test_plot.PlotTest.test_edge_partial_and_blank_tiles) ... ok
+test_existing_export_preserved (test_plot.PlotTest.test_existing_export_preserved) ... ok
+test_imported_proof_mismatch_and_page_overflow (test_plot.PlotTest.test_imported_proof_mismatch_and_page_overflow) ... ok
+test_missing_or_invalid_input (test_plot.PlotTest.test_missing_or_invalid_input) ... ok
+test_reversed_line (test_plot.PlotTest.test_reversed_line) ... ok
+test_ring_and_paths (test_plot.PlotTest.test_ring_and_paths) ... ok
+test_unexpected_sheet_children_are_not_skipped (test_plot.PlotTest.test_unexpected_sheet_children_are_not_skipped) ... ok
+test_unicode_orientations_with_singletons (test_plot.PlotTest.test_unicode_orientations_with_singletons) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.193s
+
+OK
+P07 sample $ python3 plot.py examples/confluence.plot new-sheets
+P07 sample output 71 bytes  sha256=296aac330f21aa9bcb10c4dc882a2a1664fae49457c828776d23d1ea66162921
+P07 PASS  source_sha256=444dc06bd687cb822bce91227287bcbdd95267095161324e219ec44cd7108920  files=5
+P08 folio-dsc--ef739a--p08 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_deferred_count_ordinals_and_eof (test_folio.IndexTest.test_deferred_count_ordinals_and_eof) ... ok
+test_eol_label_and_exact_offsets (test_folio.IndexTest.test_eol_label_and_exact_offsets) ... ok
+test_header_scope_and_malformed_page (test_folio.IndexTest.test_header_scope_and_malformed_page) ... ok
+test_invalid_file_and_zero_page_job (test_folio.IndexTest.test_invalid_file_and_zero_page_job) ... ok
+test_nested_stray_closers_have_offsets (test_folio.IndexTest.test_nested_stray_closers_have_offsets) ... ok
+test_opaque_binary_and_nested_closers (test_folio.IndexTest.test_opaque_binary_and_nested_closers) ... ok
+test_partial_and_impossible_blocks (test_folio.IndexTest.test_partial_and_impossible_blocks) ... ok
+test_shipped_pages_and_mutated_fixture (test_folio.IndexTest.test_shipped_pages_and_mutated_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.632s
+
+OK
+P08 sample $ python3 folio_dsc.py examples/marked.ps --fingerprint
+P08 sample output 475 bytes  sha256=268850c32493b306f3896469fd128af3773b266f2b4bbaa608b6126cdf649821
+P08 PASS  source_sha256=36422998f6c98f3e83e844121975522ca58f669d78538bb09dc2c0dd3f27c75b  files=4
+P09 contact-lineage--ef739a--p09 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_bad_input (test_lineage.LineageTests.test_bad_input) ... ok
+test_branch_conflict (test_lineage.LineageTests.test_branch_conflict) ... ok
+test_cli_json_and_strict (test_lineage.LineageTests.test_cli_json_and_strict) ... ok
+test_duplicate_alias_and_unmapped (test_lineage.LineageTests.test_duplicate_alias_and_unmapped) ... ok
+test_duplicate_uid_fails (test_lineage.LineageTests.test_duplicate_uid_fails) ... ok
+test_folding_before_utf8 (test_lineage.LineageTests.test_folding_before_utf8) ... ok
+test_number_collision_does_not_match (test_lineage.LineageTests.test_number_collision_does_not_match) ... ok
+test_parameter_change (test_lineage.LineageTests.test_parameter_change) ... ok
+test_partial_pid_with_repeated_params (test_lineage.LineageTests.test_partial_pid_with_repeated_params) ... ok
+test_pid_requires_unquoted_decimal_components (test_lineage.LineageTests.test_pid_requires_unquoted_decimal_components) ... ok
+test_rfc_multisource (test_lineage.LineageTests.test_rfc_multisource) ... ok
+test_transitive_ambiguity_has_direct_line_witnesses (test_lineage.LineageTests.test_transitive_ambiguity_has_direct_line_witnesses) ... ok
+test_uid_scope (test_lineage.LineageTests.test_uid_scope) ... ok
+test_uris (test_lineage.LineageTests.test_uris) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.041s
+
+OK
+P09 sample $ python3 lineage.py examples/sync-left.vcf examples/collision.vcf
+P09 sample output 791 bytes  sha256=7fc63f22ccde52b4751ae6e7b3b89cff6fff291b844fb7d43e0fe70a7d624a10
+P09 PASS  source_sha256=d2548c39a40eb596a2c8bc4d06d8849a595f7d678caf618c98cb72dd93cea00f  files=3
+P10 terrace-herd--ef739a--p10 $ node tests/engine.cjs
+✔ 25 intersections, 56 undirected edges, reciprocal straight jumps only (4.749445ms)
+✔ opening, optional straight single capture, no hopping a tiger (0.555349ms)
+✔ placement transitions only after twentieth goat regardless of captures (0.163507ms)
+✔ terminal tests include side to move for repetition (0.222316ms)
+✔ serial replay and malformed moves (0.56249ms)
+✔ reachable study, tactical computer and exact defence certificate: lock (2.54829ms)
+✔ reachable study, tactical computer and exact defence certificate: leap (0.505845ms)
+✔ reachable study, tactical computer and exact defence certificate: fork (1.561078ms)
+✔ reachable study, tactical computer and exact defence certificate: branch (2.249067ms)
+✔ study explorer matches independent Python oracle: lock (0.837576ms)
+✔ study explorer matches independent Python oracle: leap (0.347394ms)
+✔ study explorer matches independent Python oracle: fork (0.694129ms)
+✔ study explorer matches independent Python oracle: branch (0.954362ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23.297516
+P10 terrace-herd--ef739a--p10 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/browser.py
+Standard opening via keyboard and computer tiger reply passed
+Computer goat opens when player chooses tigers
+Forty-one human moves, transition, trap, replay first/previous and reload passed
+All three original studies solved through the board, next-study navigation passed
+Fourth study: 5 candidate first moves, bad branch and saving defence, 10 responses to the winning line, winning preview, live state unchanged, played to win
+Reachable computer win after deliberately exposed goats
+390px touch placement, opponent response, rules dialog; no horizontal overflow or desktop page errors
+P10 PASS  source_sha256=28d26737ec9c3fd5374f235226003aac8af880a00ab6fb5688891ac8e6ddec91  files=13
+P11 moire-folio--ef739a--p11 $ node evidence/sampling.cjs
+{
+  "method": "normal separation over each pair of adjacent contours at one-degree steps; 360 px wide, DPR 1",
+  "rows": [
+    {
+      "study": "relay",
+      "density": 15,
+      "minimum_pitch_at_360px": 4.58,
+      "default": false
+    },
+    {
+      "study": "relay",
+      "density": 23,
+      "minimum_pitch_at_360px": 2.99,
+      "default": true
+    },
+    {
+      "study": "relay",
+      "density": 28,
+      "minimum_pitch_at_360px": 2.46,
+      "default": false
+    },
+    {
+      "study": "relay",
+      "density": 56,
+      "minimum_pitch_at_360px": 1.23,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 15,
+      "minimum_pitch_at_360px": 3.06,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 21,
+      "minimum_pitch_at_360px": 2.18,
+      "default": true
+    },
+    {
+      "study": "shoal",
+      "density": 23,
+      "minimum_pitch_at_360px": 1.99,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 28,
+      "minimum_pitch_at_360px": 1.64,
+      "default": false
+    },
+    {
+      "study": "shoal",
+      "density": 56,
+      "minimum_pitch_at_360px": 0.82,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 15,
+      "minimum_pitch_at_360px": 3.58,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 20,
+      "minimum_pitch_at_360px": 2.68,
+      "default": true
+    },
+    {
+      "study": "eddy",
+      "density": 23,
+      "minimum_pitch_at_360px": 2.33,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 28,
+      "minimum_pitch_at_360px": 1.91,
+      "default": false
+    },
+    {
+      "study": "eddy",
+      "density": 56,
+      "minimum_pitch_at_360px": 0.96,
+      "default": false
+    }
+  ],
+  "sampled_grating": [
+    {
+      "pitch_px": 2.8,
+      "source_cycles_per_pixel": 0.357,
+      "sampled_cycles_per_pixel": 0.357
+    },
+    {
+      "pitch_px": 2,
+      "source_cycles_per_pixel": 0.5,
+      "sampled_cycles_per_pixel": 0.499
+    },
+    {
+      "pitch_px": 1.5,
+      "source_cycles_per_pixel": 0.667,
+      "sampled_cycles_per_pixel": 0.333
+    }
+  ]
+}
+P11 moire-folio--ef739a--p11 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B evidence/check_workflow.py
+{
+  "browser": "156.0.8078.79",
+  "pause_and_reduced_motion": true,
+  "direct_drag_keyboard_sliders_and_plate_isolation": true,
+  "whitespace_name_rejected_then_corrected": true,
+  "export": {
+    "filename": "lunar-relay.zip",
+    "size": 62853,
+    "crc": true,
+    "path_data_and_transforms_equal_live": true,
+    "same_registration": true,
+    "recipe": {
+      "study": "relay",
+      "density": 24,
+      "angle": -12,
+      "phase": 64.77565632458234,
+      "travel": 33
+    }
+  },
+  "local_reopen": true,
+  "mobile_touch_no_overflow": true,
+  "mobile_detail_doubles_scale": true,
+  "invalid_imports_preserved_art": [
+    "syntax.json",
+    "version.json",
+    "settings.json",
+    "bounds.json",
+    "paper.json",
+    "partial.zip",
+    "altered.zip"
+  ],
+  "separate_browser_process_import_zip_and_legacy_JSON": [
+    {
+      "phase": 64.77565632458234,
+      "sha256": {
+        "plate-a.svg": "1634212599c50be2aadba40f86b69a0905117a5974453af6427f4cd742def9a3",
+        "plate-b.svg": "0145d8d4659c0f294428d0ef151a6d55ebae79d951bf48a4e9fc480f2c6b22fd"
+      }
+    },
+    {
+      "phase": 64.77565632458231,
+      "sha256": {
+        "plate-a.svg": "1634212599c50be2aadba40f86b69a0905117a5974453af6427f4cd742def9a3",
+        "plate-b.svg": "0145d8d4659c0f294428d0ef151a6d55ebae79d951bf48a4e9fc480f2c6b22fd"
+      }
+    }
+  ],
+  "page_errors": []
+}
+P11 PASS  source_sha256=89d598f7f47514a5c9a6186ee7b3f1f8c64f8b769515ecc187204014d0ec0704  files=7
+P12 turnpike-proof--ef739a--p12 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_all_integer_rulers_up_to_width_ten (test_turnpike.RulerTests.test_all_integer_rulers_up_to_width_ten) ... ok
+test_boundaries (test_turnpike.RulerTests.test_boundaries) ... ok
+test_homometric_and_tampering (test_turnpike.RulerTests.test_homometric_and_tampering) ... ok
+test_including_impossible_bags (test_turnpike.RulerTests.test_including_impossible_bags) ... ok
+test_cli_exit_and_report (test_work.BudgetTests.test_cli_exit_and_report) ... ok
+test_every_frontier_cut (test_work.BudgetTests.test_every_frontier_cut) ... ok
+test_simple_proof_vs_unexplored (test_work.BudgetTests.test_simple_proof_vs_unexplored) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.489s
+
+OK
+P12 sample $ python3 turnpike.py solve examples/homometric.json
+P12 sample output 2070 bytes  sha256=780c50de97b199b67a3ee8947f48ddfe8a96a46d95895467f62663041a3a8256
+P12 PASS  source_sha256=d65a0b0075fae9d04b5059d1aed461feb9e403c5b3f8116d21cc10dcf1fe52ae  files=5
+P13 missing-ribbon--ef739a--p13 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_all_ranks_both_directions (test_catalog.CatalogTests.test_all_ranks_both_directions) ... ok
+test_invalid_selection (test_catalog.CatalogTests.test_invalid_selection) ... ok
+test_unary_and_big_integers (test_catalog.CatalogTests.test_unary_and_big_integers) ... ok
+test_word_tokens (test_catalog.CatalogTests.test_word_tokens) ... ok
+test_every_small_order (test_ordered.OrderedTests.test_every_small_order) ... ok
+test_explicit_token_order (test_ordered.OrderedTests.test_explicit_token_order) ... ok
+test_empty_and_unary (test_ribbon.RibbonTests.test_empty_and_unary) ... ok
+test_exhaustive (test_ribbon.RibbonTests.test_exhaustive) ... ok
+test_false_certificates (test_ribbon.RibbonTests.test_false_certificates) ... ok
+test_invalid_data (test_ribbon.RibbonTests.test_invalid_data) ... ok
+test_other_shortest_witness (test_ribbon.RibbonTests.test_other_shortest_witness) ... ok
+test_tokens_and_missing_symbol (test_ribbon.RibbonTests.test_tokens_and_missing_symbol) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.025s
+
+OK
+P13 sample $ python3 catalog.py examples/ordered.json --rank 2
+P13 sample output 95 bytes  sha256=41ec48a8d36e9a451b6576880df3255c3dada60a76ae7490086243c1ce9b743b
+P13 PASS  source_sha256=d808ccff4b2d47d8a6e3e2cc11f868bc6910db47fbf8a3ee6cb06af904e4f383  files=9
+P14 chordless-atlas--ef739a--p14 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_all_four_vertex_orderings (test_atlas.TestCertificates.test_all_four_vertex_orderings) ... ok
+test_dense_and_sparse_ties (test_atlas.TestCertificates.test_dense_and_sparse_ties) ... ok
+test_exhaustive (test_atlas.TestCertificates.test_exhaustive) ... ok
+test_flexible_certificate (test_atlas.TestCertificates.test_flexible_certificate) ... ok
+test_input_and_cli (test_atlas.TestCertificates.test_input_and_cli) ... ok
+test_mcs_each_choice (test_atlas.TestCertificates.test_mcs_each_choice) ... ok
+test_summary (test_atlas.TestCertificates.test_summary) ... ok
+test_tampering (test_atlas.TestCertificates.test_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.333s
+
+OK
+Exhaustive (graphs, nonchordal): [(1, 0), (1, 0), (2, 0), (8, 0), (64, 3), (1024, 202), (32768, 14614)]
+P14 sample $ python3 atlas.py summary examples/reading-room.json
+P14 sample output 591 bytes  sha256=d3dcde069de6717992c611271bdd68a0d0dda29e75f8f3950723bdfb2f173e5e
+P14 PASS  source_sha256=2f751834e0d9710a04e91d3d22d84218c1ff0edd66e22528488f3fd2d2d6dc12  files=6
+P15 lantern-meter--ef739a--p15 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_bad_source_does_not_publish (test_meter.Rehearsal.test_bad_source_does_not_publish) ... ok
+test_conflicting_output (test_meter.Rehearsal.test_conflicting_output) ... ok
+test_excerpt_with_count_in_after_tempo_change (test_meter.Rehearsal.test_excerpt_with_count_in_after_tempo_change) ... ok
+test_impossible_excerpt_preserves_existing_output (test_meter.Rehearsal.test_impossible_excerpt_preserves_existing_output) ... ok
+test_optional_bom_on_utf8_source_and_stdin (test_meter.Rehearsal.test_optional_bom_on_utf8_source_and_stdin) ... ok
+test_shift_and_caesura (test_meter.Rehearsal.test_shift_and_caesura) ... ok
+test_subdivision_and_offbeat_stress (test_meter.Rehearsal.test_subdivision_and_offbeat_stress) ... ok
+test_wave_frames_pauses_peaks_and_line_change (test_meter.Rehearsal.test_wave_frames_pauses_peaks_and_line_change) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.069s
+
+OK
+P15 sample $ python3 lantern_meter.py examples/rain-listener.lm --lines 3-4 --count-in 3
+P15 sample output 519 bytes  sha256=72ac6e0c0f2bbc22c7acb518e95876a3ff277102eed7ffab97a4d30071030c16
+P15 PASS  source_sha256=c1912903839b65a7bb3b82c2532c73205d1f51f45b31f319b72d44f67bea1437  files=5
+P16 ice-core-log--ef739a--p16 $ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+test_crosscheck_outer_wells_never_fit_their_own_model (test_facies.TreeTests.test_crosscheck_outer_wells_never_fit_their_own_model) ... ok
+test_frozen_benchmark (test_facies.TreeTests.test_frozen_benchmark) ... ok
+test_full_workflow_and_leakage (test_facies.TreeTests.test_full_workflow_and_leakage) ... ok
+test_gain_and_paths (test_facies.TreeTests.test_gain_and_paths) ... ok
+test_group_isolation (test_facies.TreeTests.test_group_isolation) ... ok
+test_input_validation (test_facies.TreeTests.test_input_validation) ... ok
+test_metrics_absent_predictions_and_abstention (test_facies.TreeTests.test_metrics_absent_predictions_and_abstention) ... ok
+test_missing_and_train_only (test_facies.TreeTests.test_missing_and_train_only) ... ok
+test_reduced_error_tie_and_supported_split (test_facies.TreeTests.test_reduced_error_tie_and_supported_split) ... ok
+test_reject_incompatible_models (test_facies.TreeTests.test_reject_incompatible_models) ... ok
+test_training_header_required_even_if_other_logs_available (test_facies.TreeTests.test_training_header_required_even_if_other_logs_available) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.636s
+
+OK
+P16 sample $ python3 facies.py predict evidence/force-run/model.json examples/interval.csv
+P16 sample output 2092 bytes  sha256=ba295dab065e372a64acb2b65d9d8da034f46f39c9747607843178e9eb9778c2
+P16 PASS  source_sha256=cbd2bb846ca9892230392ddde9cee306352c7dfbfff3a950e9a6be608d1482e3  files=6

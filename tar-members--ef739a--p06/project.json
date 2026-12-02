@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P06",
+  "slot": "P06",
+  "name": "Inode Ledger",
+  "title": "启动包硬链接清单",
+  "category": "C",
+  "owner": "/root/p06",
+  "project_path": "tar-members--ef739a--p06",
+  "purpose": "为启动包维护者还原未压缩 newc/CRC 中硬链接名的逻辑载荷和来源",
+  "main_user_action": "读取单个归档，查看或导出有分段及成员位置的清单",
+  "core_mechanism": "在未压缩的newc CPIO启动归档分段内按设备与inode聚合硬链接，回填延后出现的载荷并验证组一致性",
+  "form": "Python CLI",
+  "keywords": [
+    "CPIO",
+    "initramfs",
+    "hard links",
+    "Linux",
+    "manifest"
+  ],
+  "status": "研发验收通过",
+  "version": "V3",
+  "entrypoint": "inode_ledger.py",
+  "run": "python3 inode_ledger.py evidence/libarchive-rescue.cpio --segments-jsonl",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "evidence/v3-memory.txt",
+    "RESEARCH.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/demo.json",
+    "evidence/demo.txt"
+  ],
+  "claim_event_id": "20261202-ef739a/P06/1",
+  "claim_sequence": 486,
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "summary": "从零字节的硬链接条目追到后出现的载荷，还能逐段处理拼接的启动包。",
+  "demo": "evidence/demo.txt",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P06/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/v3-memory.txt",
+  "independent_reviewers": [
+    "p08",
+    "p10"
+  ]
+}

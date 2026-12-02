@@ -1,0 +1,11 @@
+test_exhaustive (test_atlas.TestCertificates.test_exhaustive) ... ok
+test_flexible_certificate (test_atlas.TestCertificates.test_flexible_certificate) ... ok
+test_input_and_cli (test_atlas.TestCertificates.test_input_and_cli) ... ok
+test_mcs_each_choice (test_atlas.TestCertificates.test_mcs_each_choice) ... ok
+test_tampering (test_atlas.TestCertificates.test_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.416s
+
+OK
+Exhaustive (graphs, nonchordal): [(1, 0), (1, 0), (2, 0), (8, 0), (64, 3), (1024, 202), (32768, 14614)]

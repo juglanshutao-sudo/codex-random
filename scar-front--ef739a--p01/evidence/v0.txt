@@ -1,0 +1,2 @@
+LCS V0, Python 3.12.14. A single-row feasibility probe used left = "a", right = "aaaa". The independent optimum is 1 by exhaustion of the left string's subsequences. Feeding equal right positions upwards to bisect_left produced endpoints [0, 1, 2, 3], an impossible length 4. Feeding them downwards produced endpoints [0] and length 1. This counterexample motivated an explicit regression check and the order of candidate traversal.
+Protocol SHA-256: 4c4472d6cc1b9e64f82412c22877727b9a0ac2f58933dee67bd5417ac2e8356e

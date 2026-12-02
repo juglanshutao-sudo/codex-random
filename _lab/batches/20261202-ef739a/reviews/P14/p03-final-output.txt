@@ -1,0 +1,12 @@
+all 5-vertex graph and order pairs: 122880 accepted: 38880 mismatches: 0
+K512 verifier CLI median of 3: 0.348 seconds
+K512 summary bytes: 271
+512 vertices, 130816 edges; chordal=true
+
+Component '点 0' | 512 vertices | peo
+  Maximum clique size 512, witnessed when removing '点 99'.
+  Elimination order runs from '点 99' to '点 0'.
+
+Use solve for the complete certificate or explain for each elimination step.
+K512 minus one edge: alternate PEO accepted; first step with missing neighbor edge rejected
+verify: removing '点 511' leaves nonadjacent neighbors '点 0', '点 1'
