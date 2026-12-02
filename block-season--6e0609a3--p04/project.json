@@ -10,16 +10,23 @@
   "inputs_outputs": "相关参数、种子 → 覆盖率、跨度、不确定性",
   "project_path": "block-season--6e0609a3--p04",
   "title": "块长与覆盖率 · Block Season",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": true,
   "v1_commit": "522b56f55c4fc267b8c75e5ce89da8688bcbc607",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_methods",
+    "/root/review_studies",
+    "/root/review_repro"
+  ],
   "run": "python3 block_season.py fixtures/edge.csv --method moving --length 2",
   "demo": "evidence/coverage.png",
   "evidence": [
     "evidence/default/paired.csv",
-    "evidence/audit-v1.txt"
-  ]
+    "evidence/audit-v1.txt",
+    "evidence/calibration.csv"
+  ],
+  "reviewed_commit": "96bf4506440aef4d4d4c1ea7622da53f4339496f",
+  "review": "docs/reviews/README.md"
 }

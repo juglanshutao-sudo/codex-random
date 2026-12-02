@@ -83,3 +83,5 @@ python plot_results.py reproduced/summary.csv reproduced/coverage.png
 执行 `python3 calibrate.py evidence/default/trials.csv.gz` 可复算 [132 个条件的校准表](evidence/calibration.csv)。每一行将 600 个条件标准误的均方根与模型下的解析值比较，再除以时间序列均值的真实标准误。解析值来自块均值方差减去块池中心方差，除以每次重抽的块数；块池中心对原始观测的权重保留了两端的影响。
 
 在 n=128、ρ=0.7 时，IID 为 0.4154（模拟 0.4143），固定块长 8 为 0.7931（模拟 0.7879），移动块长 8 为 0.7913（模拟 0.7841）。这个核查直接量化估计的尺度，可以区分标准误偏小与区间端点的其他误差。它不提供覆盖率的新证明。
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

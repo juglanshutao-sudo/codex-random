@@ -82,3 +82,5 @@ CSV 必须包含 `time,value` 两列。时间采用同一单位的有限数值�
 - Moritz 与 Bartz-Beielstein（2017）展示了将缺失段长度等统计与填补方法一起分析的做法。原工具针对等距序列，此处增加实际时间跨度并配平每对掩码的删点数。[The R Journal](https://journal.r-project.org/articles/RJ-2017-009/index.html)
 
 源码、输入示例、合成数据和结果图均为本项目生成。没有外部数据集。NumPy、SciPy 使用 BSD-3-Clause，绘图工具 Matplotlib 使用其项目许可证；项目未复制这些库的源码。开发使用 Python、unittest、独立文献查证与预设验证判据。批次 20261201-6e0609a3，项目 P01。
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

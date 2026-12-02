@@ -10,16 +10,22 @@
   "inputs_outputs": "Ogg 容器 → 分页诊断、包索引与原始包提取",
   "project_path": "ogg-stitch--6e0609a3--p07",
   "title": "Ogg Stitch",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": false,
   "v1_commit": "3a9b92b13d809a0f8f86fb83d585fda0d9ce782f",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_tools"
+  ],
   "run": "python3 ogg_stitch.py inspect examples/interleaved.ogg",
   "demo": "evidence/intact.txt",
   "evidence": [
     "evidence/v1.txt",
-    "examples/two-tones.opus"
-  ]
+    "examples/two-tones.opus",
+    "evidence/versions.md"
+  ],
+  "reviewed_commit": "d8cabc48761fb01a08365e666ea8f3fed94f45bc",
+  "review": "docs/reviews/README.md",
+  "demand_evidence": "https://manpages.debian.org/testing/oggz-tools/oggz-validate.1.en.html"
 }

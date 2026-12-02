@@ -56,3 +56,5 @@ CSV 每行是一个闭区间矩形。按照 `key_min,key_max,velocity_min,veloci
 ## 追溯多文件乐器
 
 从总谱运行 `python3 keybed.py probe examples/modular/bells.sfz C4 63`。输出分别定位总谱中的 key、分层文件中的 hivel 与嵌套文件中的 sample。改成力度 64 后，音符选择另一份分层文件。每行可放一个 `#include "相对路径"`，以当前声明文件为起点。引入前后的 SFZ 层级连续。循环、缺失文件和超过 64 层的嵌套会显示引入位置。仅载入可信本地映射，可引用上级目录。[多文件实测](evidence/v3-include.txt)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

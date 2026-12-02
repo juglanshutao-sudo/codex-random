@@ -10,16 +10,23 @@
   "inputs_outputs": "时间、信号、缺失掩码 → 分层误差和区间",
   "project_path": "gap-atlas--6e0609a3--p01",
   "title": "Gap Atlas · 不等间隔采样的缺测重建",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": true,
   "v1_commit": "51a850e7e1a0a906618bdd695485a61ea0de480d",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_methods",
+    "/root/review_studies",
+    "/root/review_repro"
+  ],
   "run": "python3 gap_atlas.py fill examples/input.csv result.csv",
   "demo": "evidence/effects.png",
   "evidence": [
     "evidence/default/summary.json",
-    "evidence/v0.json"
-  ]
+    "evidence/v0.json",
+    "evidence/noise-sweep/summary.json"
+  ],
+  "reviewed_commit": "9d62cb26ab8435147324ce91bf822187bc4dbd65",
+  "review": "docs/reviews/README.md"
 }

@@ -60,3 +60,5 @@ sha256sum /tmp/night-rebuilt.fits examples/night.fits
 当前可验证的数据限于常规 HDU。最后一个 HDU 后的完整非 XTENSION 记录可能属于 FITS 标准 §3.5 的特殊记录，此工具会在其开始处报告当前解析器无法确认的头。不能凭此判断该记录是否获得标准批准。截断的常规 HDU 仍按截断报错。
 
 V4 独立复测发现写满设备在解释器退出时会重试刷新，把已处理的错误码 2 覆盖为 120。现在将输出刷新错误统一处理，在 Linux 的 /dev/full 上以文本、JSON 两条路径重新测试，均返回 2。[故障回归](tests/test_output.py)
+
+[独立初审、修正及冻结版本复验](docs/reviews/README.md)

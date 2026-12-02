@@ -10,16 +10,23 @@
   "inputs_outputs": "格长、预算、种子 → 阈值、曲线、配对误差与成本",
   "project_path": "crossing-curve--6e0609a3--p03",
   "title": "穿越曲线 · Crossing Curve",
-  "version": "V1",
-  "status": "V1 已冻结，独立审查中",
-  "accepted": false,
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
   "exploratory": true,
   "v1_commit": "dd17269ebcb8c5a1a83532358913e0339c4cbaf5",
-  "independent_reviewers": [],
+  "independent_reviewers": [
+    "/root/review_methods",
+    "/root/review_studies",
+    "/root/review_repro"
+  ],
   "run": "python3 crossing.py analyze evidence/raw.json",
   "demo": "evidence/crossing.png",
   "evidence": [
     "evidence/v1-tests.txt",
-    "evidence/raw.json"
-  ]
+    "evidence/raw.json",
+    "evidence/variance-budget.json"
+  ],
+  "reviewed_commit": "de74f5b86e8c06cfaa73f5b63f0ad86267f64905",
+  "review": "docs/reviews/README.md"
 }
