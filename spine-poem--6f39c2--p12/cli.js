@@ -2,11 +2,11 @@
 const fs = require("node:fs");
 const { parseArgs } = require("node:util");
 const { prepare, compose, plain } = require("./engine");
-const help = 'node cli.js SOURCE.txt SPINE [--rule 50|100|both] [--wings 0|1|2] [--json]\nUse - for standard input. Exit 1 for an incomplete poem, 2 for invalid input.';
+const help = 'node cli.js SOURCE.txt SPINE [--rule 50|100|both] [--wings 0|1|2] [--anchor LINE:WORD:CHAR] [--json]\nUse - for standard input. Exit 1 for an incomplete poem, 2 for invalid input.';
 function main(){
   const {values,positionals}=parseArgs({allowPositionals:true,options:{
     rule:{type:"string",default:"both"},wings:{type:"string",default:"1"},
-    json:{type:"boolean"}, help:{type:"boolean",short:"h"}
+    anchor:{type:"string"},json:{type:"boolean"}, help:{type:"boolean",short:"h"}
   }});
   if(values.help){ console.log(help); return; }
   if(positionals.length!==2) throw Error(help);
@@ -15,7 +15,13 @@ function main(){
   const [file,name]=positionals;
   const input=prepare(fs.readFileSync(file==="-"?0:file,"utf8"),name);
   const rules=values.rule==="both"?[50,100]:[Number(values.rule)];
-  const poems=rules.map(r=>compose(input,r,Number(values.wings)));
+  let pin=null;
+  if(values.anchor!==undefined){
+    if(!/^[1-9]\d*:[1-9]\d*:[1-9]\d*$/.test(values.anchor)) throw Error("Use --anchor LINE:WORD:CHAR, counting each from 1.");
+    const [line,word,character]=values.anchor.split(":").map(Number);
+    pin={line,word,character};
+  }
+  const poems=rules.map(r=>compose(input,r,Number(values.wings),pin));
   if(values.json) console.log(JSON.stringify({source:input.source,words:input.words,poems},null,2));
   else console.log(poems.map(p=>p.name+"  /  "+p.rule+"%\n\n"+plain(p)).join("\n\n"));
   if(poems.some(p=>!p.lines)) process.exitCode=1;

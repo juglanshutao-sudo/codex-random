@@ -69,6 +69,24 @@ class ProofTests(unittest.TestCase):
         for poem in json.loads(p.stdout)["poems"]:
             self.assertEqual((poem["failedAt"], poem["letter"]), (1, "Z"))
 
+    def test_anchor_choices(self):
+        from anchor_oracle import verify
+        result=verify()
+        self.assertEqual(result["cases"],5184)
+        self.assertEqual(sum(i["extra_choices"] for i in result["by_rule"].values()),948)
+        self.assertGreater(result["rejected"],0)
+
+    def test_cli_anchor(self):
+        for pin in ("3:3:1","1:0:0","1:1:2","0",":"):
+            p=run(["cli.js","-","AB","--anchor",pin],input="a a b")
+            self.assertEqual(p.returncode,2)
+        p=run(["cli.js","-","AB","--anchor","1:2:1","--json"],input="a a b")
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertEqual(json.loads(p.stdout)["poems"][0]["lines"][0]["word"],2)
+        bad=run(["cli.js","-","AB","--anchor","1:3:1"],input="a b a")
+        self.assertEqual(bad.returncode,1)
+        self.assertIn("With the selected anchor",bad.stdout)
+
     def test_fixture_and_two_names(self):
         demo = run(["cli.js", "examples/low-water.txt", "NIGHTFALL", "--wings", "2"])
         self.assertEqual(demo.returncode, 0)

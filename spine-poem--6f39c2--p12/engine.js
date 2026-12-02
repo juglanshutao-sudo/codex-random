@@ -21,7 +21,9 @@ const Spine = (() => {
 
   // A candidate's prefix depends only on itself. Keep the earliest earlier
   // reachable anchor with a legal suffix while advancing through source words.
-  function route(words, name, rule) {
+  function route(words, name, rule, {pin=null, frontier=false, reverse=false}={}) {
+    // In reverse order the 50% rule still excludes the original next letter.
+    const blocked=(text,prior,here)=>reverse ? banned(text,here,prior,rule) : banned(text,prior,here,rule);
     let previous = [];
     for (let layer=0; layer<name.length; layer++) {
       const next = [], letter = name[layer], preceding = name[layer-1];
@@ -29,12 +31,13 @@ const Spine = (() => {
       for (let i=0; i<words.length; i++) {
         while (seek<previous.length && previous[seek].i < i) {
           const p=previous[seek++];
-          if (!predecessor && !banned(words[p.i].text.slice(p.j+1), preceding, letter, rule)) predecessor=p;
+          if (!predecessor && !blocked(words[p.i].text.slice(p.j+1), preceding, letter)) predecessor=p;
         }
         if (layer && !predecessor) continue;
         const word=words[i].text;
         for (let j=word.indexOf(letter); j!==-1; j=word.indexOf(letter,j+1)) {
-          if (!layer || !banned(word.slice(0,j), preceding, letter, rule)) {
+          if (pin && layer===pin.line-1 && (i!==pin.word-1 || j!==pin.character-1)) continue;
+          if (!layer || !blocked(word.slice(0,j), preceding, letter)) {
             next.push({i,j,prev:predecessor});
           }
         }
@@ -42,6 +45,7 @@ const Spine = (() => {
       if (!next.length) return {failedAt:layer, letter:letter.toUpperCase()};
       previous=next;
     }
+    if (frontier) return {states:previous};
     const path=[];
     for (let p=previous[0];p;p=p.prev) path.push({i:p.i,j:p.j});
     return {path:path.reverse()};
@@ -71,13 +75,35 @@ const Spine = (() => {
     });
   }
 
-  function compose(input, rule=100, wings=1) {
+  function choices(input,rule,line) {
+    if (![50,100].includes(rule) || !Number.isInteger(line) || line<1 || line>input.name.length) throw Error("Invalid rule or line.");
+    const name=lower(input.name), rev=s=>s.split("").reverse().join("");
+    const forward=route(input.words,name.slice(0,line),rule,{frontier:true}).states || [];
+    const backwards=input.words.map(w=>({text:rev(w.text)})).reverse();
+    const reverse=route(backwards,rev(name.slice(line-1)),rule,{frontier:true,reverse:true}).states || [];
+    const possible=new Set(reverse.map(p=>{
+      const w=input.words[input.words.length-1-p.i];
+      return w.start+w.text.length-1-p.j;
+    }));
+    return forward.filter(p=>possible.has(input.words[p.i].start+p.j))
+      .map(p=>({line,word:p.i+1,character:p.j+1}));
+  }
+
+  function compose(input, rule=100, wings=1, pin=null) {
     if (![50,100].includes(rule)) throw Error("The rule must be 50 or 100.");
     if (![0,1,2].includes(wings)) throw Error("Use 0, 1 or 2 wing words per side.");
-    const result=route(input.words,lower(input.name),rule);
-    if (!result.path) return {rule,name:input.name,...result};
+    if(pin){
+      const {line,word,character}=pin;
+      if(![line,word,character].every(Number.isInteger) ||
+        line<1 || line>input.name.length || word<1 || word>input.words.length ||
+        character<1 || input.words[word-1].text[character-1]!==lower(input.name[line-1])){
+        throw Error("The anchor must identify the required spine letter at a real source word and character.");
+      }
+    }
+    const result=route(input.words,lower(input.name),rule,{pin});
+    if (!result.path) return {rule,name:input.name,...result,...(pin?{pin}:{})};
     const lines=arrange(input.words,result.path,rule,wings);
-    return {rule,name:input.name,lines};
+    return {rule,name:input.name,lines,...(pin?{pin}:{})};
   }
 
   function plain(poem) {
@@ -87,8 +113,8 @@ const Spine = (() => {
   }
 
   function failure(poem) {
-    return "No path to "+poem.letter+" at line "+(poem.failedAt+1)+" of "+poem.name.length+".";
+    return (poem.pin?"With the selected anchor: ":"")+"No path to "+poem.letter+" at line "+(poem.failedAt+1)+" of "+poem.name.length+".";
   }
-  return {prepare, compose, plain, failure};
+  return {prepare, compose, choices, plain, failure};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports=Spine;
