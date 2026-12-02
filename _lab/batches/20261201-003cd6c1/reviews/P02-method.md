@@ -105,3 +105,9 @@ analytic decision mismatches 0 of 1944 first []
 half-step offset perturbation changes 24 of 1944 first [('rect', 1.5, -12.0, 0, 0.0), ('rect', 1.5, -12.0, 180, 0.0), ('rect', 8.0, -30.0, 270, 0.0), ('rect', 1.5, -12.0, 0, 0.25), ('rect', 1.5, -12.0, 180, 0.25)]
 phase hann 2 0.625 0.5027777777777778
 ```
+
+## Corrigendum after independent V3 retest
+
+The preliminary count of **24/1,944** half-step decision changes above was erroneous. I used strict comparisons against both neighbors, so a two-sample central plateau in the analytic rectangular-window single-tone control could disappear. That changed the matched-null gate. The registered-grid agreement and the original phase count were unaffected.
+
+The independently corrected half-step result is **9/1,944, all Hann**. A plateau-aware analytic oracle finds the same decisions at 1/32 native bin and on both sides displaced by 10⁻⁷ native bins. The FFT reader gives the same nine changes on both sides. On the equal-amplitude, 2-bin Hann case the independently verified result remains **5/8 versus 181/360**. The post-review noise study passes an independent direct-DFT audit on all 3,456 rows. The V1 code and raw stdout above remain part of the original review record. The [V3 final methods report](P02-final.md) contains the replacement oracle, exact revision, commands and raw results. Correction by the original reviewer, `/root/review_method`.

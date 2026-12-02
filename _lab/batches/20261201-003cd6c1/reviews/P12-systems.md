@@ -118,4 +118,4 @@ for n in range(len(fixture)*2):
         else:
             counts['valid field' if 3<=i%12<6 or 8<=i%12<11 else 'opaque gap']+=1
 print('all single nibble changes',dict(counts))
- ```
+```
