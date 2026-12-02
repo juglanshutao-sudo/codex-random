@@ -6,6 +6,7 @@ from . import __version__
 from .chunker import DEFAULT, build_native
 from .errors import VaultError
 from .repository import Repository, initialize
+from .recovery import recover
 from .restore import restore
 from .snapshots import capture, diff, list_snapshots, load_tree, verify
 
@@ -43,6 +44,10 @@ def parser():
     show.add_argument('repo')
     show.add_argument('snapshot')
     show.add_argument('--path')
+    recovery = sub.add_parser('recover', help='inspect interruption residue; --apply explicitly cleans verified unreachable entries')
+    recovery.add_argument('repo')
+    recovery.add_argument('--apply', action='store_true', help='remove the freshly validated unreferenced entries under an exclusive lock')
+    recovery.add_argument('--expect-plan', help='require the exact token from a previous dry-run')
     return p
 
 
@@ -53,7 +58,8 @@ def run(args):
         params = dict(DEFAULT)
         params.update({key: getattr(args, key) for key in ('mode', 'min', 'avg', 'max', 'normalization')})
         return initialize(args.repo, params), 0
-    with Repository(args.repo, write=args.command == 'snapshot') as repo:
+    with Repository(args.repo, write=args.command == 'snapshot' or
+                    (args.command == 'recover' and args.apply)) as repo:
         if args.command == 'snapshot':
             return capture(repo, args.source, args.label, args.read_buffer), 0
         if args.command == 'list':
@@ -67,6 +73,9 @@ def run(args):
             return report, 0 if report['ok'] else 3
         if args.command == 'restore':
             return restore(repo, args.snapshot, args.into), 0
+        if args.command == 'recover':
+            report = recover(repo, args.apply, args.expect_plan)
+            return report, 0 if report['ok'] else 3
         if args.command == 'inspect':
             sid = repo.resolve(args.snapshot)
             snapshot, entries = load_tree(repo, sid)

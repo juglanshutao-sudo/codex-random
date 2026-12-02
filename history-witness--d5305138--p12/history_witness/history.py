@@ -54,6 +54,19 @@ def _json(value, depth=0):
     raise HistoryError("values must be JSON data with string object keys")
 
 
+def snapshot_json(value):
+    """Validate and detach a JSON value; no caller-owned containers survive.
+
+    A serialization round trip deliberately avoids arbitrary __deepcopy__ hooks
+    and rejects non-JSON values instead of silently changing their types.
+    """
+    try:
+        _json(value)
+        return loads(canonical(value))
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise HistoryError(f"cannot snapshot JSON value: {exc}") from exc
+
+
 def _fields(record, required, optional=()):
     if not isinstance(record, dict):
         raise HistoryError("each record must be a JSON object")

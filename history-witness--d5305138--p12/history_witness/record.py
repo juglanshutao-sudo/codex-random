@@ -1,7 +1,7 @@
 """Real threaded workloads and a reusable one-process monotonic recorder."""
 import threading
 from time import monotonic_ns
-from .history import parse_records
+from .history import parse_records, snapshot_json, HistoryError
 
 
 class KnownNoEffect(Exception):
@@ -11,15 +11,22 @@ class KnownNoEffect(Exception):
 class Recorder:
     def __init__(self, model, initial):
         self.lock = threading.Lock()
-        self.events = [{"type": "meta", "format": "history-witness/v1", "model": model,
-                        "initial": initial, "clock": "monotonic_ns"}]
+        self._events = [snapshot_json({"type": "meta", "format": "history-witness/v1", "model": model,
+                        "initial": initial, "clock": "monotonic_ns"})]
         self.next_id = 0
         self.epoch = monotonic_ns()
 
     def _event(self, kind, oid, client, **fields):
         with self.lock:
-            self.events.append({"type": kind, "id": oid, "client": client,
-                                "time": monotonic_ns() - self.epoch, **fields})
+            event = snapshot_json({"type": kind, "id": oid, "client": client,
+                                   "time": monotonic_ns() - self.epoch, **fields})
+            self._events.append(event)
+
+    @property
+    def events(self):
+        """A detached event-list view; mutation cannot edit recorder storage."""
+        with self.lock:
+            return snapshot_json(self._events)
 
     def call(self, client, name, args, function):
         with self.lock:
@@ -35,11 +42,21 @@ class Recorder:
             # Generic exception does NOT prove absence of side effects.
             self._event("info", oid, client, reason=f"{type(exc).__name__}: {exc}")
             raise
-        self._event("ok", oid, client, result=value)
+        try:
+            self._event("ok", oid, client, result=value)
+        except HistoryError:
+            # The function already ran. An unrecordable result cannot prove that
+            # the operation had no effect, so retain it as explicitly uncertain.
+            self._event("info", oid, client, reason="response was not valid JSON data")
+            raise
         return value
 
     def history(self):
-        return parse_records(self.events)
+        # Copy under the same lock that appends events. Parsing after detachment
+        # avoids holding the capture lock while validating the entire prefix.
+        with self.lock:
+            records = snapshot_json(self._events)
+        return parse_records(records)
 
 
 def record_demo(kind="cas", implementation="locked"):

@@ -62,6 +62,7 @@ class Repository:
             self.root = self._keep(open_dir(path))
             lockfd = self._keep(os.open('.lock', os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK,
                                        dir_fd=self.root))
+            self.lock_fd = lockfd
             if not stat.S_ISREG(os.fstat(lockfd).st_mode):
                 raise IntegrityError('repository lock is not a regular file')
             lock(lockfd, write)
@@ -113,6 +114,11 @@ class Repository:
             raw = read_regular(fd, identifier, self.config['chunker']['max'] + 13)
         finally:
             os.close(fd)
+        return self.decode_object(raw, identifier, expected_size)
+
+    def decode_object(self, raw, identifier, expected_size=None):
+        """Validate an already bounded object buffer, also used by recovery inventory."""
+        valid_hash(identifier)
         if len(raw) < 13 or raw[:4] != b'BV01':
             raise IntegrityError('invalid chunk header: ' + identifier)
         codec, size = raw[4], struct.unpack('>Q', raw[5:13])[0]

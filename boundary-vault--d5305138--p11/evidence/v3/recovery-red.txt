@@ -1,0 +1,23 @@
+test_partial_repository_before_first_snapshot_can_be_cleaned (test_recovery.RecoveryContract.test_partial_repository_before_first_snapshot_can_be_cleaned) ... FAIL
+
+======================================================================
+FAIL: test_partial_repository_before_first_snapshot_can_be_cleaned (test_recovery.RecoveryContract.test_partial_repository_before_first_snapshot_can_be_cleaned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_recovery.py", line 299, in test_partial_repository_before_first_snapshot_can_be_cleaned
+    plan = self.cli('recover', repo)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_recovery.py", line 53, in cli
+    self.assertEqual(p.returncode, code, p.stdout + p.stderr)
+AssertionError: 2 != 0 : usage: boundary-vault [-h] [--version]
+                      {build,init,snapshot,list,diff,verify,restore,inspect}
+                      ...
+boundary-vault: error: argument command: invalid choice: 'recover' (choose from build, init, snapshot, list, diff, verify, restore, inspect)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.341s
+
+FAILED (failures=1)
+
+exit=1

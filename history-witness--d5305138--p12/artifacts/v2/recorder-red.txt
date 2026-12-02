@@ -1,0 +1,77 @@
+test_completed_request_reuse_cannot_change_history_or_verdict (test_record_snapshot.RecorderSnapshots.test_completed_request_reuse_cannot_change_history_or_verdict) ... FAIL
+test_concurrent_prefixes_are_well_formed_and_stable (test_record_snapshot.RecorderSnapshots.test_concurrent_prefixes_are_well_formed_and_stable) ... FAIL
+test_invocation_is_captured_before_function_reuses_nested_request (test_record_snapshot.RecorderSnapshots.test_invocation_is_captured_before_function_reuses_nested_request) ... FAIL
+test_nested_initial_and_result_are_frozen (test_record_snapshot.RecorderSnapshots.test_nested_initial_and_result_are_frozen) ... FAIL
+test_non_json_capture_cannot_fabricate_no_effect (test_record_snapshot.RecorderSnapshots.test_non_json_capture_cannot_fabricate_no_effect) ... FAIL
+test_returned_histories_and_event_views_are_detached (test_record_snapshot.RecorderSnapshots.test_returned_histories_and_event_views_are_detached) ... FAIL
+
+======================================================================
+FAIL: test_completed_request_reuse_cannot_change_history_or_verdict (test_record_snapshot.RecorderSnapshots.test_completed_request_reuse_cannot_change_history_or_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 23, in test_completed_request_reuse_cannot_change_history_or_verdict
+    self.assertEqual(1, captured.records[1]["args"]["value"])
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_concurrent_prefixes_are_well_formed_and_stable (test_record_snapshot.RecorderSnapshots.test_concurrent_prefixes_are_well_formed_and_stable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 94, in test_concurrent_prefixes_are_well_formed_and_stable
+    self.assertEqual("linearizable", check(final)["status"])
+AssertionError: 'linearizable' != 'nonlinearizable'
+- linearizable
++ nonlinearizable
+? +++
+
+
+======================================================================
+FAIL: test_invocation_is_captured_before_function_reuses_nested_request (test_record_snapshot.RecorderSnapshots.test_invocation_is_captured_before_function_reuses_nested_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 50, in test_invocation_is_captured_before_function_reuses_nested_request
+    self.assertEqual({"nested": [1]}, recorder.history().operations[0].args["value"])
+AssertionError: {'nested': [1]} != {'nested': [1, 2]}
+- {'nested': [1]}
++ {'nested': [1, 2]}
+?              +++
+
+
+======================================================================
+FAIL: test_nested_initial_and_result_are_frozen (test_record_snapshot.RecorderSnapshots.test_nested_initial_and_result_are_frozen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 38, in test_nested_initial_and_result_are_frozen
+    self.assertEqual(expected, h.meta["initial"])
+AssertionError: {'data': [{'items': [1, {'flag': True}]}]} != {'data': [{'items': [1, {'flag': False}]}]}
+- {'data': [{'items': [1, {'flag': True}]}]}
+?                                  ^^^
+
++ {'data': [{'items': [1, {'flag': False}]}]}
+?                                  ^^^^
+
+
+======================================================================
+FAIL: test_non_json_capture_cannot_fabricate_no_effect (test_record_snapshot.RecorderSnapshots.test_non_json_capture_cannot_fabricate_no_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 103, in test_non_json_capture_cannot_fabricate_no_effect
+    with self.assertRaises(HistoryError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: HistoryError not raised
+
+======================================================================
+FAIL: test_returned_histories_and_event_views_are_detached (test_record_snapshot.RecorderSnapshots.test_returned_histories_and_event_views_are_detached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_record_snapshot.py", line 61, in test_returned_histories_and_event_views_are_detached
+    self.assertEqual(digest, second.digest)
+AssertionError: 'd0102875b06dc949e038dc60e0707501511213819f33320020215726ec04d57f' != '32dbb338c247d41e47ba2e83560978d4330ba5372707e243d89e0d2a97371606'
+- d0102875b06dc949e038dc60e0707501511213819f33320020215726ec04d57f
++ 32dbb338c247d41e47ba2e83560978d4330ba5372707e243d89e0d2a97371606
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.017s
+
+FAILED (failures=6)
