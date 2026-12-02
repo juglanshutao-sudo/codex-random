@@ -1,4 +1,5 @@
 import {nearest,trace,portName,tileName} from './engine.js';
+import {openTraceLog} from './inspector.js';
 import {charts,openChart,restore} from './charts.js';
 import {drawBoard,icon} from './drawing.js';
 const $=id=>document.getElementById(id), dialog=$('dialog'), prefix='channel-works:loops:v1:';
@@ -46,7 +47,11 @@ function render(){
   $('restart').innerHTML=icon('reset')+(replaying?'Exit replay':'Restart');
   message(feedback);
 }
-function show(html){$('dialog-body').innerHTML=html;if(!dialog.open)dialog.showModal();}
+function show(html){
+  $('dialog-body').innerHTML=html;
+  $('dialog-body').querySelector('h2').id='dialog-title';
+  if(!dialog.open)dialog.showModal();
+}
 function dismiss(){if(dialog.open)dialog.close();}
 $('dismiss').onclick=dismiss;
 dialog.onclick=e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dismiss();};
@@ -100,7 +105,8 @@ function catalog(){
   $('variation').onclick=()=>{const id=level.index,seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;dismiss();load(id,seed);message('New starting layout. Share this chart to replay it.');};
 }
 $('catalog').onclick=catalog;
-$('manual').onclick=()=>show('<h2>How to play</h2><ol><li><b>Flip a tile.</b> Each square holds two bends. Click or tap to switch both bends. A lock marks a fixed tile.</li><li><b>Trace the ports.</b> Choose a letter or a required pair. The bright track shows its current connection. A dashed port marks the intended destination.</li><li><b>Count the loops.</b> A copper path that never reaches a port is a closed loop. Match its target count and every pair to clear the chart.</li></ol><p>Par is the minimum number of flips from the starting layout. Hints find a shortest route from your current position.</p><p><b>Keyboard</b> · Tab to a tile or port. Enter or Space activates it. Arrow keys move between unlocked tiles. Escape closes this sheet.</p>');
+$('inspect').onclick=()=>openTraceLog($('dialog-body'),show,level,trace(level.b,displayMask()),selected);
+$('manual').onclick=()=>show('<h2>How to play</h2><ol><li><b>Flip a tile.</b> Each square holds two bends. Click or tap to switch both bends. A lock marks a fixed tile.</li><li><b>Trace the ports.</b> Choose a letter or a required pair. The bright track shows its current connection. A dashed port marks the intended destination. Open Trace log below the diagram to follow every bend in either direction or inspect a closed loop.</li><li><b>Count the loops.</b> A copper path that never reaches a port is a closed loop. Match its target count and every pair to clear the chart.</li></ol><p>Par is the minimum number of flips from the starting layout. Hints find a shortest route from your current position.</p><p><b>Keyboard</b> · Tab to a tile or port. Enter or Space activates it. Arrow keys move between unlocked tiles. Escape closes this sheet.</p>');
 $('share').onclick=()=>{
   const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('chart',level.index+1);url.searchParams.set('seed',level.seed);
   show('<h2>Share this chart</h2><p>This link opens the same starting layout and routing orders. Your moves stay in this browser.</p><input class="share-url" id="share-url" aria-label="Shareable chart link" readonly><div class="dialog-actions"><button id="copy" class="dialog-cta">Copy link</button></div><p id="copy-status" role="status"></p>');

@@ -1,4 +1,4 @@
-import {portName, tileName} from './engine.js';
+import {bendDescription, portName, tileName} from './engine.js';
 const point = [[.5,0],[1,.5],[.5,1],[0,.5]], inward = [[0,1],[-1,0],[0,-1],[1,0]];
 const lock = '<path d="M-3.3 -.7v-2.2a3.3 3.3 0 0 1 6.6 0v2.2m-7 0h7.4v6.2h-7.4z" fill="none" stroke="#c2c7a2" stroke-width="1.45" stroke-linejoin="round"/>';
 const iconPaths = {
@@ -14,8 +14,8 @@ const iconPaths = {
   close:'m5 5 14 14 M19 5 5 19',check:'m3 12 6 6L21 5',next:'m8 4 8 8-8 8'
 };
 export const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+iconPaths[name]+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-export function drawBoard(svg, level, state, selected, hint, disabled) {
-  const n=level.n, unit=315/n, base=42.5;
+export function chartGeometry(n) {
+  const unit=315/n, base=42.5;
   const cell = id => [base+(id%n)*unit,base+Math.floor(id/n)*unit];
   function joint(id, side) {
     const [x,y]=cell(id);
@@ -26,10 +26,14 @@ export function drawBoard(svg, level, state, selected, hint, disabled) {
     const control=(p,s)=>p.map((v,i)=>v+.2761424*unit*inward[s][i]);
     return 'M'+a+'C'+control(a,from)+' '+control(b,to)+' '+b;
   }
+  return {unit,cell,joint,arc};
+}
+export function drawBoard(svg, level, state, selected, hint, disabled) {
+  const n=level.n, {unit,cell,joint,arc}=chartGeometry(n);
   const tiles = Array.from({length:n*n},(_,i)=>{
     const [x,y]=cell(i),fixed=level.fixed.includes(i);
     const mark = fixed ? lock : '<circle r="2.1" fill="none" stroke="#779183" stroke-width=".9"/>';
-    return '<g class="tile '+(fixed?'fixed ':'')+(i===hint?'hinted':'')+'" role="button" aria-disabled="'+(fixed||disabled)+'" tabindex="'+(fixed||disabled?-1:0)+'" data-tile="'+i+'" aria-label="'+(fixed?'Fixed':'Flip')+' tile '+tileName(i,n)+'"><rect class="tile-face" x="'+x+'" y="'+y+'" width="'+unit+'" height="'+unit+'"/><g transform="translate('+(x+unit/2)+' '+(y+unit/2)+')">'+mark+'</g></g>';
+    return '<g class="tile '+(fixed?'fixed ':'')+(i===hint?'hinted':'')+'" role="button" aria-disabled="'+(fixed||disabled)+'" tabindex="'+(fixed||disabled?-1:0)+'" data-tile="'+i+'" aria-label="'+(fixed?'Fixed':'Flip')+' tile '+tileName(i,n)+', '+bendDescription(state.mask,i)+'"><rect class="tile-face" x="'+x+'" y="'+y+'" width="'+unit+'" height="'+unit+'"/><g transform="translate('+(x+unit/2)+' '+(y+unit/2)+')">'+mark+'</g></g>';
   }).join('');
   const current=state.paths.find(p=>p.start===selected||p.end===selected);
   const goal = level.pairs.find(p=>p.includes(selected)).find(p=>p!==selected);

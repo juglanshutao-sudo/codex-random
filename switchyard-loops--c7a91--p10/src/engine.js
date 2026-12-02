@@ -44,7 +44,16 @@ export function trace(b, mask) {
   for (let h = 0; h < visited.length; h++) {
     if (!visited[h]) loops.push(walk(h).arcs);
   }
-  return {paths, loops, pairs, key: signature(pairs, loops.length)};
+  return {mask, paths, loops, pairs, key: signature(pairs, loops.length)};
+}
+export const sides = ['north','east','south','west'];
+export function bendDescription(mask, tile) {
+  const wiring = exits[(mask >> tile) & 1];
+  return wiring.flatMap((to, from) => from < to ? [sides[from]+' to '+sides[to]] : []).join(' and ');
+}
+export function itinerary(arcs, reversed) {
+  if (!reversed) return arcs;
+  return Array.from(arcs, ([tile,entry,exit])=>[tile,exit,entry]).reverse();
 }
 export const signature = (pairs, rings) => pairs.map(p => p.join('-')).join(',') + '/' + rings;
 export const activeTiles = level => Array.from({length: level.n ** 2}, (_, i) => i).filter(i => !level.fixed.includes(i));

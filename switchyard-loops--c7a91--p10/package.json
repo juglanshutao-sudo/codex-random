@@ -1,1 +1,11 @@
-{"name":"switchyard-loops","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/core.test.mjs","spike":"node tests/spike.mjs","start":"python3 -m http.server 8080 --bind 127.0.0.1"}}
+{
+  "name": "switchyard-loops",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "spike": "node tests/spike.mjs",
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1"
+  }
+}

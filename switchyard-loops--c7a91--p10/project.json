@@ -5,7 +5,7 @@
   "slot": "P10",
   "name": "端口回环 · Switchyard Loops",
   "category": "B",
-  "description": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。",
+  "description": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。可逐弯正向或反向查验航线与孤环。",
   "purpose": "喜欢徒手追踪线路和探索等价解的空间逻辑玩家",
   "main_user_action": "翻动未锁板块，选端口追线路，以全局配对和孤环计数判赢；重放通关步骤或分享种子。",
   "core_mechanism": "两种片内半边配对与邻格端口连接，分解成边界路径和闭环，枚举合法布局求最近等价解。",
@@ -23,7 +23,7 @@
   "run": "python3 -m http.server 8080 --bind 127.0.0.1",
   "url": "http://127.0.0.1:8080/",
   "test": "node tests/spike.mjs && node tests/core.test.mjs && node tests/demo.mjs && python3 tests/browser.py",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "status": "review",
   "owner": "/root/p10",
   "evidence": [
@@ -35,7 +35,18 @@
     "evidence/v1-desktop.png",
     "evidence/v1-mobile.png",
     "evidence/v1-complete.png",
-    "STAGES.md"
+    "STAGES.md",
+    "reviews/review_games.md",
+    "evidence/v2-accessible.json",
+    "evidence/v2-browser.json",
+    "evidence/v3-accessible.json",
+    "evidence/v3-browser.json",
+    "evidence/v3-core.txt",
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png",
+    "evidence/v3-trace-log.png",
+    "evidence/v3-mobile-trace.png"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "review": "reviews/review_games.md"
 }
