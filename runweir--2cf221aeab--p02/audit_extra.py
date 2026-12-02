@@ -24,6 +24,20 @@ def check_payload():
             assert row["value"] == json.loads(payload, parse_float=Decimal), name
 
 
+def check_deep_payload():
+    with tempfile.TemporaryDirectory() as folder:
+        for depth in (600, 20000):
+            nested = "[" * depth + "123.000" + "]" * depth
+            source = '{"time":1,"arrival":1,"value":' + nested + '}'
+            target = Path(folder) / str(depth)
+            run = subprocess.run([sys.executable, "runweir.py", "replay", "-", str(target)],
+                                 input=source, text=True, capture_output=True)
+            if depth == 600:
+                assert run.returncode == 0 and nested in (target / "main.jsonl").read_text()
+            else:
+                assert run.returncode == 2 and "line 1" in run.stderr and not target.exists()
+
+
 def check_rank():
     rng = random.Random(271)
     noise = [rng.randrange(33) for _ in range(2000)]
@@ -43,5 +57,6 @@ def check_rank():
 
 if __name__ == "__main__":
     check_payload()
+    check_deep_payload()
     print("Both output streams preserved nested high-precision and extreme-exponent JSON numbers.")
     check_rank()

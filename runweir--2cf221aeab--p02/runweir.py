@@ -17,13 +17,32 @@ class NumberToken(str):
 
 
 def encode(value):
-    if isinstance(value, NumberToken):
-        return str(value)
-    if isinstance(value, dict):
-        return "{" + ",".join(json.dumps(k) + ":" + encode(v) for k, v in value.items()) + "}"
-    if isinstance(value, list):
-        return "[" + ",".join(encode(v) for v in value) + "]"
-    return json.dumps(value, ensure_ascii=True, allow_nan=False)
+    # An explicit stack handles every nesting depth accepted by the decoder.
+    # Raw fragments are emitted only for syntax and validated number tokens.
+    parts = []
+    pending = [(False, value)]
+    while pending:
+        raw, item = pending.pop()
+        if raw or isinstance(item, NumberToken):
+            parts.append(str(item))
+        elif isinstance(item, dict):
+            parts.append("{")
+            pending.append((True, "}"))
+            for i, (key, child) in reversed(list(enumerate(item.items()))):
+                pending.append((False, child))
+                pending.append((True, json.dumps(key) + ":"))
+                if i:
+                    pending.append((True, ","))
+        elif isinstance(item, list):
+            parts.append("[")
+            pending.append((True, "]"))
+            for i in range(len(item) - 1, -1, -1):
+                pending.append((False, item[i]))
+                if i:
+                    pending.append((True, ","))
+        else:
+            parts.append(json.dumps(item, ensure_ascii=True, allow_nan=False))
+    return "".join(parts)
 
 
 def write_row(handle, value):
@@ -55,7 +74,7 @@ def read_events(f):
             if not isinstance(item, dict) or set(item) - {"time", "arrival", "value"}:
                 raise ValueError("expected object with time, arrival and optional value")
             yield Event(item["time"], item["arrival"], item.get("value"))
-        except (KeyError, ValueError) as error:
+        except (KeyError, ValueError, RecursionError) as error:
             raise ValueError(f"line {number}: {error}") from error
 
 
