@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-fd6c785e3e-P14",
+  "batch_id": "20261201-fd6c785e3e",
+  "title": "Label Council",
+  "category": "AI workflow",
+  "core_mechanism": "Infer latent multiclass labels and individual worker confusion matrices by smoothed EM on incomplete vote overlap, explain disagreements and refit after binding editorial corrections.",
+  "keywords": ["Dawid-Skene", "annotation", "EM", "adjudication", "uncertainty"],
+  "version": "1.0.0",
+  "run": "python3 council.py --help",
+  "demo": "python3 council.py explain demo/base.json A12",
+  "status": "in_review"
+}
