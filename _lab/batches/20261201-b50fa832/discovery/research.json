@@ -1,0 +1,175 @@
+[
+  {
+    "slug": "raster-filter-crossover",
+    "name": "Raster Filter Crossover Atlas",
+    "domain": "Lossless image compression / algorithm engineering",
+    "question": "When do row-filter proxies disagree with the actual compressed byte count of a grayscale PNG?",
+    "hypothesis": "On held-out 128×128 grayscale rasters whose correlation direction switches at four-row boundaries, a four-row lookahead saves at least 1% median IDAT bytes against row-wise minimum signed absolute residual, at pinned DEFLATE level 6. Reject the claim if the paired median is below 1%.",
+    "method": "Copy the current zlib stream for each of five candidate filters applied to the next band. Finish a disposable copy to score the compressed prefix, then carry the selected unfinished branch onward. Compare with all five single fixed filters, the best fixed filter chosen after encoding, and adaptive absolute residual. For tiny inputs exhaust all legal row schedules.",
+    "matrix": "Uniform, white noise, gradients, periodic tiles and changing horizontal/vertical texture; 8/32/128-byte widths; band heights 1/4/8; levels 1/6/9. Freeze generators, reserve seeds 100–199 as test cases, and report per-family differences.",
+    "inputs_outputs": "8-bit grayscale PGM or seeded generators → valid PNG, per-row decisions, reconstructed pixels, bytes and CPU time per raster, tiny-oracle regret, CSV/HTML crossover plot.",
+    "hard_parts": "Modulo residual bytes and Paeth tie order, raw-vs-filtered previous row, filter marker bytes, identical container overhead and zlib options, and carrying compressor state without accidentally inserting intermediate flushes.",
+    "uncertainty": "Pair by raster and bootstrap whole independent images within families. Pin zlib versions and use repeated randomized-order CPU timings. Distinguish extra lookahead CPU from gains in bytes.",
+    "counterexamples": "On tiny or random images, wrapper overhead may dominate and filtering may add work without saving bytes. A candidate that compresses a prefix best can spoil matches in later rows. A single repeating global filter can win.",
+    "conditions": "Noninterlaced 8-bit grayscale with fixed dimensions and codec configuration. No claim for indexed, 16-bit, photographic, or variable-alpha corpora without testing.",
+    "sources": [
+      {
+        "title": "W3C Portable Network Graphics, Third Edition",
+        "url": "https://www.w3.org/TR/png/",
+        "observed": "Section 9 specifies five reversible byte filters and per-row application.",
+        "gap": "The format admits many schedules and does not determine the smallest DEFLATE stream for a specified image."
+      },
+      {
+        "title": "RFC 1951, DEFLATE Compressed Data Format",
+        "url": "https://www.rfc-editor.org/rfc/rfc1951",
+        "observed": "DEFLATE combines LZ77 backward matches and Huffman blocks, so the residual magnitude alone does not determine size.",
+        "gap": "The coding format does not score PNG filter sequences."
+      },
+      {
+        "title": "Oxipng maintainer documentation",
+        "url": "https://github.com/oxipng/oxipng",
+        "observed": "This lossless optimizer implements refiltering/recompression and documents that its search is not exhaustive and larger presets need not win.",
+        "gap": "Its reported optimization level is not a controlled experiment isolating filter decisions on known textures."
+      }
+    ]
+  },
+  {
+    "slug": "quadrat-richness",
+    "name": "Quadrat Richness Under Clustering",
+    "domain": "Numerical ecology / survey sampling",
+    "question": "Given the same number of surveyed plots, when is spreading them across a landscape more valuable than correcting the observed count for unseen species?",
+    "hypothesis": "At 16 plots on a 32×32 landscape with patches of radius 3–5 cells, the mean absolute error reduction from replacing contiguous sampling with stratified dispersed placement exceeds the reduction from replacing observed richness with Chao2 under contiguous sampling. Test both differences on each landscape. Allow sign reversal.",
+    "method": "Generate maps with the same per-species occupied cell totals but varying clustering. Compare contiguous nearest-plot, uniform without replacement, and one random plot per equal-area stratum. Apply raw richness, first-order incidence jackknife and finite-sample Chao2 with its zero-duplicate branch to each design. Truth is the number of species present on the full map.",
+    "matrix": "Independent placement, compact patches of radii 1/3/5, alternating habitat bands, common vs heavy-tailed occupancies, and 4/16/64 plots. Use a toroidal grid for the primary model and inspect fixed boundaries separately.",
+    "inputs_outputs": "Seed plus occupancy counts or a full coordinate-by-species incidence CSV → realized true richness, sampled plots, Q1/Q2, each estimator, paired absolute/relative error and per-regime design × estimator tables.",
+    "hard_parts": "Preserve per-species incidence totals while clustering, construct equal-area strata, prevent duplicate quadrats, and distinguish finite-landscape target richness from unbounded extrapolation.",
+    "uncertainty": "Bootstrap independent maps, averaging survey replicates within map first. Report footprint and travel distance separately because equal plot count assumes equal per-plot effort only.",
+    "counterexamples": "Independent placements should erase a geometry advantage in expectation. Habitat stripes aligned with a regular design can defeat a deterministic grid. Few or zero duplicates can make richness corrections unstable; heterogeneity can retain strong underestimation.",
+    "conditions": "Complete detection, fixed finite landscapes and equal plot counts. Does not identify detection probabilities or guarantee that these layouts minimize field costs.",
+    "sources": [
+      {
+        "title": "Chiu et al., Sample coverage estimation, rarefaction, and extrapolation based on sample-based abundance data",
+        "url": "https://doi.org/10.1002/ecy.4099",
+        "observed": "The paper distinguishes individual draws from randomly and independently sampled quadrats and treats spatial aggregation in plot counts.",
+        "gap": "A contiguous walk changes the sampling design and requires a separate known-truth evaluation."
+      },
+      {
+        "title": "Chao and Colwell, Thirty years of progeny from Chao’s inequality",
+        "url": "https://ddd.uab.cat/pub/sort/sort_a2017m1-6v41n1/sort_a2017m1-6v41n1p3.pdf",
+        "observed": "The paper derives incidence Chao2 from rare incidence frequencies and handles the no-duplicate case.",
+        "gap": "The lower-bound derivation is not a guarantee that a particular survey geometry has small estimation error."
+      },
+      {
+        "title": "mobr rarefaction documentation, McGlinn and Xiao",
+        "url": "https://search.r-project.org/CRAN/refmans/mobr/html/rarefaction.html",
+        "observed": "mobr documents random accumulation and explicitly spatial nearest-neighbour and nearest-centroid accumulation.",
+        "gap": "Its accumulation curves supply a baseline distinct from the paired decomposition of estimator and geometry error on controlled maps."
+      }
+    ]
+  },
+  {
+    "slug": "rain-tip-bounds",
+    "name": "Where Did the Rain Fall?",
+    "domain": "Environmental sensing / inverse problems",
+    "question": "How much one-minute rainfall is identified by bucket tip times when rainfall intensity is bounded?",
+    "hypothesis": "On complete intervals of an ideal straight-through gauge with a valid known rate cap, the calculated one-bin envelope contains every true bin volume. Its midpoint minimizes worst-case absolute error for that single bin. A single simulated in-model exception disproves the implementation or assumptions.",
+    "method": "In a complete interval of duration D, depth q and bin overlap u, bound its contribution by max(0,q−R(D−u)) and min(q,Ru), where q≤R·D. Sum over intervals. Validate interval closure with exhaustive integer-grid allocations on tiny fixtures and explicit witness traces. Compare terminal-tip counts and uniform inter-tip division on the same retrospective tip records.",
+    "matrix": "Depths 0.1/0.2/0.5 mm, bins 1/5/15 minutes, box pulses and intermittent drizzle, phase relative to bin edge, R at true peak/1.5×/3×. Inject underestimated caps, timestamp rounding and missing tips solely as out-of-model stress tests.",
+    "inputs_outputs": "Timestamped tips, bucket depth, declared rate cap, bin grid → CSV of lower/upper bin depths and both point estimates, equal-tip witness pair, coverage, mean width and worst observed point error by regime.",
+    "hard_parts": "Units, complete intervals only, infeasible observed q>R·D, partial buckets at record boundaries, intervals straddling multiple bins, and first-passage timing. Limiting bounds at which the bucket would have tipped early can be suprema rather than attainable endpoints.",
+    "uncertainty": "The envelopes are deterministic marginal identification bounds, not simultaneous trajectories or confidence intervals. Resample entire synthetic storms for paired point-estimator uncertainty. Loose R can produce almost uninformative envelopes.",
+    "counterexamples": "Two nonnegative traces can yield identical tips while moving most of a bucket across a bin boundary; a preceding dry interval invalidates uniform spreading. Siphon cycling and mechanical delay can violate the ideal timing model.",
+    "conditions": "Retrospective complete inter-tip intervals, ideal no-leak/no-delay straight-through gauge, known valid R. Marginal midpoints need not jointly conserve a storm's mass.",
+    "sources": [
+      {
+        "title": "Stagnaro et al., Performance of post-processing algorithms for rainfall intensity",
+        "url": "https://amt.copernicus.org/articles/9/5699/2016/",
+        "observed": "Eight events with a reference drop counter compare time-of-tip postprocessing and bucket counts; the authors distinguish sampling and mechanical error regimes.",
+        "gap": "Empirical reconstruction error is different from bounds on every physically feasible bin volume conditioned on the same tips."
+      },
+      {
+        "title": "Effect of the Resolution of Tipping-Bucket Rain Gauge and Calculation Method on Rainfall Intensities in an Andean Mountain Gradient",
+        "url": "https://www.mdpi.com/2073-4441/8/11/534",
+        "observed": "Tests instrument resolution, aggregation and intensity calculation against a reference disdrometer and discusses cumulative-curve interpolation.",
+        "gap": "Its interpolation outputs provide point-estimate baselines for the proposed identified intervals."
+      },
+      {
+        "title": "Dunkerley, Judging Rainfall Intensity from Inter-Tip Times",
+        "url": "https://www.mdpi.com/2073-4441/16/7/998",
+        "observed": "Co-located gauge measurements and controlled tests show timing perturbations from syphon cycling.",
+        "gap": "Sets a concrete boundary beyond which an ideal-bucket envelope should not be interpreted as a physical guarantee."
+      }
+    ]
+  },
+  {
+    "slug": "last-seat-margin",
+    "name": "The Last Seat",
+    "domain": "Discrete optimization / public statistics",
+    "question": "Does checking only the last awarded and first excluded priority always find the smallest population transfer that changes an equal-proportions allocation?",
+    "hypothesis": "A minimum over all ordered last-award/next-award state pairs agrees exactly with exhaustive integer transfers on every small test. The shortcut testing only the boundary pair fails for at least one synthetic allocation. If no witness is found, report search extent without asserting failure.",
+    "method": "For each eligible donor's last non-guaranteed seat and recipient's next seat, binary-search the smallest direct integer transfer that crosses their priorities, using squared exact rational comparisons and a fixed tie rule. Take the minimum; verify that t flips the allocation and t−1 fails for every pair. Compare with full reapportionment for each integer amount and ordered pair on tiny cases.",
+    "matrix": "All triples with populations 2–18 for house sizes 4–9; seeded 4–10-state cases (equal, skewed, near equal); exact artificial ties; official 2020 50-state, 435-seat case. Keep one-sided population additions separate from population-conserving transfers.",
+    "inputs_outputs": "Population CSV, seat budget and deterministic tie policy → original seats, minimal-transfer witness, before/after priorities, t−1 certificate, exact-oracle agreement and shortcut failure rate.",
+    "hard_parts": "Exclude guaranteed first seats and self-transfers. Compare p²/[n(n+1)] via integer cross-products. A transfer can change the ordering of unrelated boundaries, so rerun the full allocation on witnesses.",
+    "uncertainty": "The radius is exact for a given table and tie policy. Synthetic shortcut failure rates describe the sampling generator. They are not probabilities of census error or seat changes.",
+    "counterexamples": "Similar priority gaps can yield different transfer counts because states have different priority slopes. Exact ties can change minima by one. With one seat guaranteed for every state and no extra seat, a flip is impossible.",
+    "conditions": "Positive integral populations, explicit tie order and one donor–one recipient transfer conserving total population. Check boundary donor minimum admissible population and permit an infinite radius if no legal transfer exists.",
+    "sources": [
+      {
+        "title": "US Census Bureau, How Apportionment is Calculated",
+        "url": "https://www.census.gov/newsroom/blogs/random-samplings/2021/04/how-apportionment-is-calculated.html",
+        "observed": "The Bureau defines population divided by the geometric mean of current and next seat numbers and ranks the priorities after guaranteed seats.",
+        "gap": "The published allocation rule does not itself calculate a minimal transfer certificate."
+      },
+      {
+        "title": "US Census Bureau, 2020 Census Apportionment Results",
+        "url": "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+        "observed": "Offers official apportionment populations, state seats and priority values as reproducible input and validation.",
+        "gap": "The released allocation is a single unperturbed input/output example."
+      },
+      {
+        "title": "US Census Bureau, Priority Values for 2020 Census Apportionment",
+        "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/2020PriorityValues.pdf",
+        "observed": "The published order lists Minnesota at priority position 435, New York at 436 and Ohio at 437.",
+        "gap": "A ranked table alone does not establish how many transferable whole people are needed or whether the adjacent pair is globally minimal."
+      }
+    ]
+  },
+  {
+    "slug": "hidden-peak-quadrature",
+    "name": "Hidden Peak Quadrature",
+    "domain": "Numerical integration / reliability",
+    "question": "For features with exactly known integral and unknown location, when does a small embedded quadrature error indicator give a false success, and how much does distributing the initial nodes reduce this risk?",
+    "hypothesis": "At B=129 calls and absolute tolerance 0.001, eight equal initial panels reduce the unconditional false-success rate by at least 15 percentage points relative to one initial panel, separately at widths 1/128 and 1/64. Use 1,000 common independent interior locations per width, and report both thresholds even if one fails. This is a prospective effect-size target.",
+    "method": "For each initial panel, compute Simpson S1 and two-half Simpson S2 using five shared abscissas; corrected estimate is S2+(S2−S1)/15, indicator e=|S2−S1|/15. Repeatedly split the largest e (ties by largest width, then left edge) with four new abscissas per split. Stop when sum(e)≤atol or budget prevents splitting; tie convention: check convergence first. One panel costs 5 initial calls, eight equal panels 33. Include eight jittered panels with boundary k/8+U[−1/32,1/32] (k=1…7) as an ablation. Use nonoverlapping panels, with shared boundary values cached by construction.",
+    "matrix": "Primary tents have f(x)=2/w·max(0,1−2|x−c|/w), center uniform on [w/2,1−w/2], exact area 1. Stress widths 1/1024,1/128,1/64,1/16 and budgets 33/65/129/257, smooth cubic background with exact integral, box and two-pulse shapes with known areas; include midpoint-aligned, near-edge and deterministic between-node counterexamples. Add a smooth polynomial-only negative control.",
+    "inputs_outputs": "Analytic fixture family, seed, pulse width/center, tolerance and budget → per-case center and seed, queried abscissas, estimated integral, estimated error (if defined), exact integral, achieved error, status, calls and a per-width miss-rate/evaluation-cost plot. Reproduce the deterministic witness with a single fixture, then regenerate the seeded study.",
+    "hard_parts": "Count shared abscissas once, avoid injecting oracle feature locations, keep evaluation grids identical for matched controls, and distinguish legitimate small residuals from flat sampled data. Use S1/S2 equality only as an empirical indicator. Certifying the existence of blind intervals is separate from estimating their frequency under a location distribution.",
+    "uncertainty": "Bootstrap whole paired locations for differences in unconditional false-success rates and absolute errors; Wilson intervals for individual proportions. Freeze seeds and report per-width counts. Keep accuracy and abstention counts separate. Smooth control should give the expected integral to floating-point tolerance.",
+    "counterexamples": "For the all-zero path of any deterministic finite sampler, place a compact tent entirely inside a gap between adjacent queried nodes. All answers along the path stay zero, yet its integral is one. Periodic peaks phase-locked to a regular panel grid can also be missed. Smooth polynomials favor ordinary Simpson and make scouting wasteful.",
+    "conditions": "Finite 1-D value-only numerical integration with no breakpoint hints and fixed stated distribution of feature locations. The false-success proportion is a result about that corpus; deterministic finite sampling has no blanket guarantee for arbitrarily narrow unsampled features.",
+    "sources": [
+      {
+        "title": "Driscoll and Braun, Fundamentals of Numerical Computation §5.7, adaptive integration",
+        "url": "https://fncbook.com/python/adaptive/",
+        "observed": "The authors derive the 1/15 Richardson estimate and implement adaptive Simpson with five function values per first panel and node reuse.",
+        "gap": "Its local stopping example leaves the controlled tradeoff between initial panel coverage, early false confidence and evaluation cost to the proposed experiment."
+      },
+      {
+        "title": "SciPy integrate.quad documentation",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html",
+        "observed": "The QUADPACK example shows a narrow step returning 0 with reported error 0 after widening the interval.",
+        "gap": "The example establishes a failure mechanism but does not quantify it across phase, support width and a matched function-call budget."
+      },
+      {
+        "title": "Gonnet, Increasing the Reliability of Adaptive Quadrature Using Explicit Interpolants",
+        "url": "https://arxiv.org/abs/1006.3962",
+        "observed": "The author develops interpolant-driven quadrature and compares routines on evaluation counts and reported success/failure in controlled tests.",
+        "gap": "Different estimators change multiple aspects of a solver. The proposed controlled comparison keeps Simpson's local estimator fixed and varies only initial spatial coverage."
+      }
+    ],
+    "role": "Selected primary P05, replacing the overlapping raster topic",
+    "analytic_oracle": "For N equally spaced initial nodes with spacing greater than w and c uniform on [w/2,1−w/2], the intervals of centers producing a nonzero initial sample are disjoint. Exactly N−2 interior nodes each cover length w. Thus the probability of all initial samples being zero is 1−(N−2)w/(1−w). Such runs necessarily return 0 with estimated error 0 for a unit-area tent. Initial miss-rate reductions from N=5 to N=33 equal 28/127 and 28/63 at widths 1/128 and 1/64. These are reductions in initial misses; they do not establish the same reductions in overall false returns.",
+    "baselines": "Budget-ceiling comparison retains original stopping rules and reports number of calls, correct returns, false successes, and budget exhaustions (broken down by true accuracy). Equal-cost comparison forces both adaptive methods to spend exactly B calls, then scores actual error against B-midpoint and B-stratified-uniform estimators. Midpoint and unreplicated stratified methods do not emit error certificates. Same integrand, tolerance and allowed information for all. Knowing the pulse location is reserved for truth calculation."
+  }
+]

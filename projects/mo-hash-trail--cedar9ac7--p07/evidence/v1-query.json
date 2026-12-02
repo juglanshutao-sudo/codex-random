@@ -1,0 +1,79 @@
+{
+  "header": {
+    "revision": "0.0",
+    "endian": "little",
+    "entries": 8,
+    "original_table": 28,
+    "translation_table": 92,
+    "hash_table": 156,
+    "slots": 13,
+    "charset": "UTF-8"
+  },
+  "key": "Quit",
+  "key_hex": "51756974",
+  "hash": {
+    "hash": 363524,
+    "start": 5,
+    "step": 8,
+    "period": 13,
+    "status": "hit",
+    "index": 5,
+    "path": [
+      {
+        "slot": 5,
+        "offset": 176,
+        "word": 4
+      },
+      {
+        "slot": 0,
+        "offset": 156,
+        "word": 1
+      },
+      {
+        "slot": 8,
+        "offset": 188,
+        "word": 6
+      }
+    ]
+  },
+  "binary": {
+    "status": "hit",
+    "index": 5,
+    "path": [
+      {
+        "index": 4,
+        "descriptor_offset": 60
+      },
+      {
+        "index": 6,
+        "descriptor_offset": 76
+      },
+      {
+        "index": 5,
+        "descriptor_offset": 68
+      }
+    ]
+  },
+  "agree": true,
+  "selected_method": "hash",
+  "status": "hit",
+  "records": [
+    {
+      "index": 5,
+      "original_descriptor": 68,
+      "translation_descriptor": 132,
+      "original_offset": 233,
+      "original_length": 4,
+      "translation_offset": 373,
+      "translation_length": 7,
+      "original_hex": "51756974",
+      "translation_hex": "51756974746572",
+      "original": [
+        "Quit"
+      ],
+      "forms": [
+        "Quitter"
+      ]
+    }
+  ]
+}

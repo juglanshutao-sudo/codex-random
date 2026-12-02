@@ -1,0 +1,19 @@
+
+scan | seed=7 | modeled budget=8192 B
+phase        requests     LRU     matched     gate      Δpp
+warm              512     480         480      410   -13.67
+scan              192       0           0        0    +0.00
+recovery           32       0           0       32  +100.00
+later             128     128         128      128    +0.00
+LRU / matched / gate 均为命中次数。Δpp 为 gate 相对等预算 LRU 的百分点差。
+
+burst | seed=7 | modeled budget=8192 B
+phase        requests     LRU     matched     gate      Δpp
+pairs             512     256         256        0   -50.00
+LRU / matched / gate 均为命中次数。Δpp 为 gate 相对等预算 LRU 的百分点差。
+
+cliff | seed=7 | modeled budget=8192 B
+phase        requests     LRU     matched     gate      Δpp
+warm             1024     960           0      280   -66.41
+cycle             256     256           0       80   -68.75
+LRU / matched / gate 均为命中次数。Δpp 为 gate 相对等预算 LRU 的百分点差。

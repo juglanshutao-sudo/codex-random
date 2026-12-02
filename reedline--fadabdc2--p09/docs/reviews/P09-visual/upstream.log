@@ -1,0 +1,24 @@
+Printed capture diagrams, strong/weak grid, opening, compulsory capture, quiet turn, history restrictions, voluntary stopping and AI immediate win passed.
+Counterplay fixture: greedy captures 3 and concedes 3; Basalt captures 2 and concedes at most 1.
+The fork | A takes f3,g3 / W takes c3 | 6 legal turns | sole one-turn clear: d3–e3A e3–d4W d4–e5W
+Crosscurrent | A takes f3,g3 / W takes c3 | 13 legal turns | sole one-turn clear: d3–e3W e3–f4W f4–f5W f5–g5A g5–g4A
+The fork · unique one-turn clear · d3–e3A e3–d4W d4–e5W
+Crosscurrent · unique one-turn clear · d3–e3W e3–f4W f4–f5W f5–g5A g5–g4A
+Traceback (most recent call last):
+  File "/tmp/p09-visual-f1/reedline--fadabdc2--p09/browser_check.py", line 93, in <module>
+    run(ROOT/'evidence' if parser.parse_args().capture else None)
+  File "/tmp/p09-visual-f1/reedline--fadabdc2--p09/browser_check.py", line 22, in run
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietFiles,directory=str(ROOT))) as server, sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "/tmp/p09-visual-f1/reedline--fadabdc2--p09/verify.py", line 9, in <module>
+    subprocess.run(command,cwd=root,check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', 'browser_check.py']' returned non-zero exit status 1.

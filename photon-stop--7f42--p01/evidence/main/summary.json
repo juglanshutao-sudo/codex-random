@@ -1,0 +1,88 @@
+{
+  "mode": "periodic",
+  "shape": [
+    48,
+    48
+  ],
+  "ndev_per_family_light": 12,
+  "ntest_per_family_light": 32,
+  "iterations": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "tuned_by_exposure": {
+    "0.5": 1,
+    "2.0": 3,
+    "8.0": 8
+  },
+  "factors": [
+    {
+      "factor": 0.8,
+      "n": 288,
+      "relative_change_percent": 3.1761423353474427,
+      "ci95": [
+        1.5899052413481713,
+        4.810837177103604
+      ],
+      "criterion_percent": 10.0,
+      "decision": "supported",
+      "means": {
+        "raw_nmse": 0.5969141701909341,
+        "fixed10_nmse": 0.39588690788979325,
+        "tuned_nmse": 0.16483119493396844,
+        "selected_nmse": 0.1700664682981253,
+        "oracle_nmse": 0.14624842034648514,
+        "oracle_gap": 0.02381804795164018
+      }
+    },
+    {
+      "factor": 1.0,
+      "n": 288,
+      "relative_change_percent": 0.6295921380814251,
+      "ci95": [
+        -2.188563664103432,
+        4.034011147112447
+      ],
+      "criterion_percent": -5.0,
+      "decision": "refuted",
+      "means": {
+        "raw_nmse": 0.5969141701909341,
+        "fixed10_nmse": 0.2718860466902384,
+        "tuned_nmse": 0.15107556428265526,
+        "selected_nmse": 0.1520267241579412,
+        "oracle_nmse": 0.12277432360720547,
+        "oracle_gap": 0.02925240055073573
+      }
+    },
+    {
+      "factor": 1.2,
+      "n": 288,
+      "relative_change_percent": -3.899023479905961,
+      "ci95": [
+        -11.197682711690728,
+        7.0108622602005095
+      ],
+      "criterion_percent": 10.0,
+      "decision": "supported",
+      "means": {
+        "raw_nmse": 0.5969141701909341,
+        "fixed10_nmse": 0.21075862621819186,
+        "tuned_nmse": 0.15157939208229043,
+        "selected_nmse": 0.14566927599430318,
+        "oracle_nmse": 0.11040872445809155,
+        "oracle_gap": 0.035260551536211625
+      }
+    }
+  ]
+}

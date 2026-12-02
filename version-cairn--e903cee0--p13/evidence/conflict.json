@@ -4,6 +4,42 @@
     1,
     2
   ],
+  "diagnosis": {
+    "clash": {
+      "package": "reader",
+      "via": [
+        {
+          "edge": 0,
+          "step": 0
+        },
+        {
+          "edge": 0,
+          "step": 1
+        }
+      ]
+    },
+    "mode": "forced",
+    "steps": [
+      {
+        "label": "winter",
+        "package": "transfer-desk",
+        "via": [
+          {
+            "root": 1
+          }
+        ]
+      },
+      {
+        "label": "wide",
+        "package": "bridge",
+        "via": [
+          {
+            "root": 2
+          }
+        ]
+      }
+    ]
+  },
   "kind": "conflict",
   "relaxations": [
     {

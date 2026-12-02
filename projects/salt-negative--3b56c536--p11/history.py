@@ -3,7 +3,9 @@ import gzip
 import json
 from pathlib import Path
 
-MAX_UNCOMPRESSED = 1_000_000
+from growth import seed_cells
+
+MAX_UNCOMPRESSED = 4_000_000
 
 
 def validate(r):
@@ -32,6 +34,8 @@ def validate(r):
             px,py=row[2:]
             check((px,py) in cells and abs(x-px)+abs(y-py)==1, f"invalid parent at row {i}")
         cells.add((x,y))
+    check({tuple(cell) for cell in r["seeds"]} == set(seed_cells(r["mask"])),
+          "seed geometry differs from named mask")
     fates=r["fates"]
     check(isinstance(fates,dict) and set(fates)=={"attached","escaped","timed_out"} and
           all(integer(n) for n in fates.values()),"invalid walker fates")
@@ -42,6 +46,25 @@ def validate(r):
     check((n == target and r["status"] == "complete") or
           (n < target and r["status"] == "partial" and r["attempts"] == r["budget"]),
           "inconsistent completion status")
+    if "launches" in r:
+        launches = r["launches"]
+        check(isinstance(launches,list) and len(launches)==r["attempts"], "launch ledger length mismatch")
+        counts, total_steps = [0,0,0], 0
+        for i,row in enumerate(launches):
+            check(isinstance(row,list) and len(row)==4 and all(type(v) is int for v in row),
+                  f"malformed launch {i}")
+            fate, steps, x, y = row
+            check(fate in (0,1,2) and 0 <= steps <= r["step_cap"] and -15 <= x <= 164
+                  and -15 <= y <= 194, f"invalid launch ending {i}")
+            if fate == 0:
+                event = counts[0]
+                check(event < n and r["events"][event][:2] == [x,y], f"launch attachment mismatch at {i}")
+            if fate == 2:
+                check(steps == r["step_cap"], f"early timeout at launch {i}")
+            counts[fate] += 1
+            total_steps += steps
+        check(counts == [fates[k] for k in ("attached","escaped","timed_out")] and
+              total_steps == r["walk_steps"], "launch ledger totals mismatch")
     return len(cells)
 
 
@@ -57,7 +80,7 @@ def read(path):
     with gzip.open(path,"rb") as archive:
         payload = archive.read(MAX_UNCOMPRESSED + 1)
     if len(payload) > MAX_UNCOMPRESSED:
-        raise ValueError("growth record exceeds 1 MB limit")
+        raise ValueError("growth record exceeds 4 MB limit")
     r = json.loads(payload)
     validate(r)
     return r

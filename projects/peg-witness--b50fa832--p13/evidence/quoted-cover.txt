@@ -1,0 +1,20 @@
+Header quoted-field example, Python 3.12.14
+Covered 69810262081 concrete inputs through length 6 with 1093 representatives in 3 classes.
+added          11784   shortest '"\\""', concrete rank 417858
+removed       250110   shortest '"\\"', concrete rank 6530
+tree          738360   shortest '"\\0"', concrete rank 417922
+Verified 1093 representatives covering 69810262081 concrete inputs.
+10 symbols, length 0..4, one wall-clock sample including CLI startup
+  ordinary enumeration 0.384s; character classes 0.089s
+Expanded all 11111 concrete inputs and matched counts and shortest witnesses.
+Verified 121 representatives covering 11111 concrete inputs.
+One weighted level count altered, expected exit 1
+FAIL certificate field levels disagrees with recomputation
+Length-two bound
+Covered 4161 concrete inputs through length 2 with 13 representatives in 3 classes.
+added              0   no witness
+removed            0   no witness
+tree               0   no witness
+Tree inspection, escaped a
+tree
+First differing public node at public roots[0]/Field[0]: Text [1,2) → Esc [1,3)

@@ -1,0 +1,5 @@
+# A display and a worker listen on the same broadcast-sounding name.
+# Each job actually goes to only one waiting process.
+Dispatch: !job ?ready !job
+Worker:   ?job !ready
+Display:  ?job

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "slot": "P03",
+  "project_id": "20261201-fadabdc2-P03",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Issue Clock",
+  "path": "issue-clock--fadabdc2--p03",
+  "category": "G",
+  "owner": "/root/p03",
+  "audience": "编译器调度研究者",
+  "main_user_action": "在同一依赖图改变延迟与资源配置，比较关键路径优先和压力感知列表调度及最优值",
+  "core_mechanism": "在多周期单发射模型上计算依赖就绪与操作延时，精确小图调度及逐周期重放校验",
+  "inputs_outputs": "DAG指令及寄存器预算→合法调度、峰值活跃数、工期和反例",
+  "version": "V3",
+  "status": "已完成",
+  "research": true,
+  "demand_driven": false,
+  "code_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4",
+  "run": "python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json",
+  "verify_command": "python3 -B verify.py",
+  "demo": "docs/hard-budget.md",
+  "evidence": "evidence/penalties.csv",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P03-alpha.md",
+      "record": "docs/reviews/P03-alpha-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    },
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P03-beta.md",
+      "record": "docs/reviews/P03-beta-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    },
+    {
+      "reviewer": "/root/audit_gamma",
+      "initial_record": "docs/reviews/P03-gamma.md",
+      "record": "docs/reviews/P03-gamma-final.md",
+      "source_commit": "51d43c25b2156080aaaa1fe728c2146bf7c5f3f4"
+    }
+  ],
+  "result": "7 个权衡样例中，11 个额外周期可分为 9 个必要周期和 2 个可避免周期。",
+  "limitation": "硬预算精确查询上限为 8 条指令，周期模型不等价于实机。",
+  "research_outcome": "在声明范围内获得支持"
+}

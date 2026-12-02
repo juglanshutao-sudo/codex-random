@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "image": "/tmp/apcard-m67.fits",
+  "hdu": 0,
+  "extension": "PRIMARY",
+  "shape_yx": [
+    1059,
+    1059
+  ],
+  "bunit": null,
+  "mask_hdu": null,
+  "input_origin": 0,
+  "reported_origin": 0,
+  "sigma": 3,
+  "iterations": 5,
+  "min_sky": 8,
+  "sources": [
+    {
+      "id": "M67-A",
+      "x": 225.25,
+      "y": 254.125,
+      "radius": 4.3,
+      "sky_inner": 8.0,
+      "sky_outer": 12.0,
+      "aperture_area": {
+        "nominal": 58.08804816487527,
+        "on_image": 58.088048164875275,
+        "usable": 58.088048164875275,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_area": {
+        "nominal": 251.32741228718345,
+        "on_image": 251.32741228718345,
+        "usable": 251.32741228718345,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_centers": 253,
+      "sky_invalid": 0,
+      "sky_used": 216,
+      "sky_rejected": 37,
+      "sky_median": 3800.0,
+      "sky_mad_sigma": 269.83360376801954,
+      "sky_direction": {
+        "sector_counts": [
+          29,
+          32,
+          31,
+          30,
+          35,
+          15,
+          11,
+          33
+        ],
+        "sector_medians": [
+          3913.0,
+          3732.0,
+          3800.0,
+          3618.0,
+          3800.0,
+          4163.0,
+          4390.0,
+          4049.0
+        ],
+        "status": "gradient",
+        "dx": 13.312573740718506,
+        "dy": -26.504217459939714,
+        "center_sky": 3932.068422792367,
+        "ring_diameter_rise": 711.8329451164258,
+        "direction_degrees": 296.6695244399132,
+        "residual_mad_sigma": 161.52773340633084,
+        "plane_minus_median_background": 7671.938777796127
+      },
+      "raw_sum": 442525.23768543196,
+      "background_sum": 220734.58302652603,
+      "net_flux": 221790.65465890593,
+      "flags": [
+        "SKY_CLIPPED",
+        "SKY_GRADIENT"
+      ]
+    },
+    {
+      "id": "M67-B",
+      "x": 680.0,
+      "y": 939.0,
+      "radius": 4.3,
+      "sky_inner": 9.0,
+      "sky_outer": 14.0,
+      "aperture_area": {
+        "nominal": 58.08804816487527,
+        "on_image": 58.088048164875275,
+        "usable": 58.088048164875275,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_area": {
+        "nominal": 361.28315516282623,
+        "on_image": 361.28315516282623,
+        "usable": 361.28315516282623,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_centers": 360,
+      "sky_invalid": 0,
+      "sky_used": 344,
+      "sky_rejected": 16,
+      "sky_median": 3688.0,
+      "sky_mad_sigma": 134.91680188400977,
+      "sky_direction": {
+        "sector_counts": [
+          43,
+          44,
+          44,
+          41,
+          45,
+          40,
+          46,
+          41
+        ],
+        "sector_medians": [
+          3597.0,
+          3744.0,
+          3778.0,
+          3688.0,
+          3688.0,
+          3688.0,
+          3733.0,
+          3642.0
+        ],
+        "status": "measured",
+        "dx": -1.4164919015024497,
+        "dy": 2.2225312765841414,
+        "center_sky": 3710.495072147772,
+        "ring_diameter_rise": 73.79524478321581,
+        "direction_degrees": 122.51069521320778,
+        "residual_mad_sigma": 139.24562133328814,
+        "plane_minus_median_background": 1306.6948343921224
+      },
+      "raw_sum": 425808.0595444399,
+      "background_sum": 214228.72163206,
+      "net_flux": 211579.33791237988,
+      "flags": [
+        "SKY_CLIPPED"
+      ]
+    },
+    {
+      "id": "M67-C",
+      "x": 903.0,
+      "y": 502.0,
+      "radius": 4.3,
+      "sky_inner": 9.0,
+      "sky_outer": 14.0,
+      "aperture_area": {
+        "nominal": 58.08804816487527,
+        "on_image": 58.088048164875275,
+        "usable": 58.088048164875275,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_area": {
+        "nominal": 361.28315516282623,
+        "on_image": 361.28315516282623,
+        "usable": 361.28315516282623,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_centers": 360,
+      "sky_invalid": 0,
+      "sky_used": 359,
+      "sky_rejected": 1,
+      "sky_median": 3800.0,
+      "sky_mad_sigma": 201.63390171676187,
+      "sky_direction": {
+        "sector_counts": [
+          46,
+          43,
+          46,
+          44,
+          46,
+          44,
+          46,
+          44
+        ],
+        "sector_medians": [
+          3686.0,
+          3800.0,
+          3754.0,
+          3831.0,
+          3820.0,
+          3822.0,
+          3596.0,
+          3573.0
+        ],
+        "status": "measured",
+        "dx": -8.310431461613687,
+        "dy": 2.49726088150148,
+        "center_sky": 3776.6240154446673,
+        "ring_diameter_rise": 242.97093048953332,
+        "direction_degrees": 163.2746272418268,
+        "residual_mad_sigma": 182.3842699146019,
+        "plane_minus_median_background": -1357.8653167515592
+      },
+      "raw_sum": 417456.7425055703,
+      "background_sum": 220734.58302652603,
+      "net_flux": 196722.15947904426,
+      "flags": [
+        "SKY_CLIPPED"
+      ]
+    }
+  ]
+}

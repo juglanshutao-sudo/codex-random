@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>河口鱼市 · Pocket Estuary</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap head"><div class="brand"><span class="flag" aria-hidden="true"></span>ESTUARY <i>Trading Co.</i></div><nav><button id="rules">玩法</button><button id="journal">航次账本</button><button id="manage">存档 / 新局</button></nav></div></header>
+<main class="wrap"><div class="mast"><div><div class="kicker"><b></b> POCKET ESTUARY</div><h1>河口鱼市</h1><p>八日密封拍卖。买下整批鱼货，在变质前卖出，争取比对岸商行赚得更多。</p></div><div class="day"><small>交易日 / DAY</small><strong><span id="daynum"></span><em> / 08</em></strong></div></div>
+<div class="grid"><div class="plate"><div class="platehead"><span>今日靠岸 <i>/ LANDING</i></span><span id="lotcode"></span></div><div class="species"><div><h2 id="species"></h2><i id="latin"></i></div><span class="stamp" id="qty"></span></div><div class="art"><div class="ruler"></div><img id="fish" alt=""><div class="rulebottom"></div></div><div class="spec"><div><small>鲜货售价</small><b id="fresh"></b></div><div><small>今日每家买单</small><b id="demand"></b></div><div><small>保鲜期限</small><b id="life"></b></div></div></div>
+<section class="ticket" aria-labelledby="actiontitle"><div class="tickethead">交易票据 <i>/ MARKET SLIP</i></div><div id="trade" aria-live="polite"></div></section></div>
+<section class="store"><div class="storehead"><div><span class="kicker">COLD STORAGE</span><h2>我的冷藏舱</h2></div><span id="slots"></span></div><div id="crates"></div><p id="last" aria-live="polite"></p></section>
+<footer><span>POCKET ESTUARY</span><span id="seeddisplay"></span></footer></main>
+<dialog id="modal"><div class="modalhead"><h2 id="modalname"></h2><button id="dismiss" aria-label="关闭">×</button></div><div id="content"></div></dialog><script src="engine.js"></script><script src="app.js"></script></body></html>

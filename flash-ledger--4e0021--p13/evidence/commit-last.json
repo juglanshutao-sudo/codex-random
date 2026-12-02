@@ -1,0 +1,25 @@
+{
+  "adapter": "commit-last",
+  "geometry": {
+    "sectors": 2,
+    "slots": 3,
+    "retain": 2,
+    "unit": 4
+  },
+  "events": 8,
+  "rows": 748,
+  "violations": 0,
+  "by_operation": {
+    "begin": 8,
+    "header-body": 64,
+    "append-body": 256,
+    "append-commit": 32,
+    "publish": 16,
+    "ack": 8,
+    "copy-body": 96,
+    "copy-commit": 12,
+    "erase": 256
+  },
+  "violations_by_operation": {},
+  "first_failure": null
+}

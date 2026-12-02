@@ -1,0 +1,42 @@
+{
+  "adapter": "publish-first",
+  "replacement": "after reboot",
+  "first_append": "all",
+  "first_cuts": 748,
+  "invalid_first_cuts": 216,
+  "first_images": 434,
+  "second_cuts": 81552,
+  "invalid_second_cuts": 26136,
+  "first_second_violation": {
+    "first_append": 2,
+    "first_cut": 1,
+    "first_image": "0b95bda3dd3cccf107587d6aea4828c7b137e87b83dd856ddc3275857c79e20e",
+    "first_window": "prior",
+    "equivalent_first_cuts": 1,
+    "operation": "publish",
+    "address": 144,
+    "prefix_bytes": 4,
+    "call_bytes": 4,
+    "acknowledged": 1,
+    "before": [
+      [
+        1,
+        "boot 07:00"
+      ]
+    ],
+    "after": [
+      [
+        1,
+        "boot 07:00"
+      ],
+      [
+        2,
+        "after reboot"
+      ]
+    ],
+    "observed": [],
+    "ok": false,
+    "second_append": 2,
+    "second_cut": 20
+  }
+}

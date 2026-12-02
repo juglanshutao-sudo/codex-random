@@ -1,0 +1,123 @@
+{
+  "by_fee": {
+    "zero": {
+      "percent_savings": -2.427536231884058,
+      "paired_ci95": [
+        -5.072463768115942,
+        -0.4966300106420717
+      ],
+      "policies": {
+        "none": {
+          "total": 5338,
+          "mean_gap": 41.015625,
+          "no_ship": 64,
+          "optimal_hits": 0
+        },
+        "unit": {
+          "total": 2760,
+          "mean_gap": 0.734375,
+          "no_ship": 0,
+          "optimal_hits": 51
+        },
+        "batch": {
+          "total": 2827,
+          "mean_gap": 1.78125,
+          "no_ship": 0,
+          "optimal_hits": 40
+        },
+        "exact": {
+          "total": 2713,
+          "mean_gap": 0.0,
+          "no_ship": 0,
+          "optimal_hits": 64
+        }
+      }
+    },
+    "low": {
+      "percent_savings": 3.045822102425876,
+      "paired_ci95": [
+        1.6671077004498545,
+        4.571135079609656
+      ],
+      "policies": {
+        "none": {
+          "total": 5338,
+          "mean_gap": 28.21875,
+          "no_ship": 64,
+          "optimal_hits": 0
+        },
+        "unit": {
+          "total": 3710,
+          "mean_gap": 2.78125,
+          "no_ship": 1,
+          "optimal_hits": 32
+        },
+        "batch": {
+          "total": 3597,
+          "mean_gap": 1.015625,
+          "no_ship": 0,
+          "optimal_hits": 51
+        },
+        "exact": {
+          "total": 3532,
+          "mean_gap": 0.0,
+          "no_ship": 0,
+          "optimal_hits": 64
+        }
+      }
+    },
+    "high": {
+      "percent_savings": 10.748218527315915,
+      "paired_ci95": [
+        7.990216061964941,
+        13.461187214611872
+      ],
+      "policies": {
+        "none": {
+          "total": 5338,
+          "mean_gap": 13.140625,
+          "no_ship": 64,
+          "optimal_hits": 12
+        },
+        "unit": {
+          "total": 5052,
+          "mean_gap": 8.671875,
+          "no_ship": 38,
+          "optimal_hits": 19
+        },
+        "batch": {
+          "total": 4509,
+          "mean_gap": 0.1875,
+          "no_ship": 12,
+          "optimal_hits": 60
+        },
+        "exact": {
+          "total": 4497,
+          "mean_gap": 0.0,
+          "no_ship": 12,
+          "optimal_hits": 64
+        }
+      }
+    }
+  },
+  "high_minus_zero_pp": 13.175754759199974,
+  "high_fee_hypothesis_met": true,
+  "worst_batch_absolute_gap": {
+    "id": "s13-d2-zero",
+    "seed": 13,
+    "donors": 2,
+    "fee": "zero",
+    "policy": "batch",
+    "total": 65,
+    "optimal": 41,
+    "gap": 24,
+    "gap_pct": 58.5366,
+    "fixed": 0,
+    "variable": 10,
+    "shortage": 55,
+    "fill_rate": 0.5,
+    "open_routes": 2
+  },
+  "cases": 192,
+  "policy_runs": 768
+}

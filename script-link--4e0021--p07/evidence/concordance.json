@@ -1,0 +1,606 @@
+{
+  "format": "script-link/1",
+  "xpath_namespaces": {
+    "m": "http://www.loc.gov/MARC21/slim"
+  },
+  "summary": {
+    "records": 3,
+    "participating_fields": 15,
+    "paired_groups": 2,
+    "intentional_00": 2,
+    "diagnostics": 6
+  },
+  "records": [
+    {
+      "path": "/m:collection/m:record[1]",
+      "control_numbers": [
+        "SL-DEMO-01"
+      ],
+      "datafield_count": 5,
+      "fields": [
+        {
+          "path": "/m:collection/m:record[1]/m:datafield[1]",
+          "tag": "245",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-01"
+            },
+            {
+              "code": "a",
+              "value": "Qiáo biān."
+            },
+            {
+              "code": "p",
+              "value": "Fēng."
+            },
+            {
+              "code": "p",
+              "value": "Yǔ."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[1]/m:datafield[1]/m:subfield[1]",
+              "raw": "880-01",
+              "target": "880",
+              "occurrence": "01",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "paired"
+        },
+        {
+          "path": "/m:collection/m:record[1]/m:datafield[2]",
+          "tag": "880",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "245-01/Hans"
+            },
+            {
+              "code": "a",
+              "value": "桥边."
+            },
+            {
+              "code": "p",
+              "value": "风."
+            },
+            {
+              "code": "p",
+              "value": "雨."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[1]/m:datafield[2]/m:subfield[1]",
+              "raw": "245-01/Hans",
+              "target": "245",
+              "occurrence": "01",
+              "script": "Hans",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "paired"
+        },
+        {
+          "path": "/m:collection/m:record[1]/m:datafield[3]",
+          "tag": "880",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "245-01/Hant"
+            },
+            {
+              "code": "a",
+              "value": "橋邊."
+            },
+            {
+              "code": "p",
+              "value": "風."
+            },
+            {
+              "code": "p",
+              "value": "雨."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[1]/m:datafield[3]/m:subfield[1]",
+              "raw": "245-01/Hant",
+              "target": "245",
+              "occurrence": "01",
+              "script": "Hant",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "paired"
+        },
+        {
+          "path": "/m:collection/m:record[1]/m:datafield[4]",
+          "tag": "880",
+          "indicators": [
+            " ",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "500-00/$1"
+            },
+            {
+              "code": "a",
+              "value": "附手绘桥梁索引。"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[1]/m:datafield[4]/m:subfield[1]",
+              "raw": "500-00/$1",
+              "target": "500",
+              "occurrence": "00",
+              "script": "$1",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "intentional-00"
+        },
+        {
+          "path": "/m:collection/m:record[1]/m:datafield[5]",
+          "tag": "880",
+          "indicators": [
+            " ",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "500-00/$1"
+            },
+            {
+              "code": "a",
+              "value": "书后附勘误表。"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[1]/m:datafield[5]/m:subfield[1]",
+              "raw": "500-00/$1",
+              "target": "500",
+              "occurrence": "00",
+              "script": "$1",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "intentional-00"
+        }
+      ],
+      "groups": [
+        {
+          "occurrence": "01",
+          "regular": [
+            "/m:collection/m:record[1]/m:datafield[1]"
+          ],
+          "alternates": [
+            "/m:collection/m:record[1]/m:datafield[2]",
+            "/m:collection/m:record[1]/m:datafield[3]"
+          ],
+          "status": "paired"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "path": "/m:collection/m:record[2]",
+      "control_numbers": [
+        "SL-DEMO-02"
+      ],
+      "datafield_count": 3,
+      "fields": [
+        {
+          "path": "/m:collection/m:record[2]/m:datafield[1]",
+          "tag": "880",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "245-01/(3/r"
+            },
+            {
+              "code": "a",
+              "value": "باب القمر"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[2]/m:datafield[1]/m:subfield[1]",
+              "raw": "245-01/(3/r",
+              "target": "245",
+              "occurrence": "01",
+              "script": "(3",
+              "orientation": "rtl"
+            }
+          ],
+          "status": "paired"
+        },
+        {
+          "path": "/m:collection/m:record[2]/m:datafield[2]",
+          "tag": "245",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-01"
+            },
+            {
+              "code": "a",
+              "value": "Bāb al-qamar"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[2]/m:datafield[2]/m:subfield[1]",
+              "raw": "880-01",
+              "target": "880",
+              "occurrence": "01",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "paired"
+        }
+      ],
+      "groups": [
+        {
+          "occurrence": "01",
+          "regular": [
+            "/m:collection/m:record[2]/m:datafield[2]"
+          ],
+          "alternates": [
+            "/m:collection/m:record[2]/m:datafield[1]"
+          ],
+          "status": "paired"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "path": "/m:collection/m:record[3]",
+      "control_numbers": [
+        "SL-REVIEW"
+      ],
+      "datafield_count": 8,
+      "fields": [
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[1]",
+          "tag": "245",
+          "indicators": [
+            "0",
+            "0"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-07"
+            },
+            {
+              "code": "a",
+              "value": "Kīroku"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[1]/m:subfield[1]",
+              "raw": "880-07",
+              "target": "880",
+              "occurrence": "07",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "tag-conflict"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[2]",
+          "tag": "880",
+          "indicators": [
+            "1",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "100-07/$1"
+            },
+            {
+              "code": "a",
+              "value": "佐野, 夏."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[2]/m:subfield[1]",
+              "raw": "100-07/$1",
+              "target": "100",
+              "occurrence": "07",
+              "script": "$1",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "tag-conflict"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[3]",
+          "tag": "700",
+          "indicators": [
+            "1",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-08"
+            },
+            {
+              "code": "a",
+              "value": "Lu, Ning."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[3]/m:subfield[1]",
+              "raw": "880-08",
+              "target": "880",
+              "occurrence": "08",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "ambiguous-base"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[4]",
+          "tag": "700",
+          "indicators": [
+            "1",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-08"
+            },
+            {
+              "code": "a",
+              "value": "Lu, Ming."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[4]/m:subfield[1]",
+              "raw": "880-08",
+              "target": "880",
+              "occurrence": "08",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "ambiguous-base"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[5]",
+          "tag": "880",
+          "indicators": [
+            "1",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "700-08/$1"
+            },
+            {
+              "code": "a",
+              "value": "陆宁."
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[5]/m:subfield[1]",
+              "raw": "700-08/$1",
+              "target": "700",
+              "occurrence": "08",
+              "script": "$1",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "ambiguous-base"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[6]",
+          "tag": "264",
+          "indicators": [
+            " ",
+            "1"
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "880-04"
+            },
+            {
+              "code": "b",
+              "value": "Hé'àn"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[6]/m:subfield[1]",
+              "raw": "880-04",
+              "target": "880",
+              "occurrence": "04",
+              "script": null,
+              "orientation": null
+            }
+          ],
+          "status": "missing-alternate"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[7]",
+          "tag": "880",
+          "indicators": [
+            " ",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "6",
+              "value": "500-03/$1"
+            },
+            {
+              "code": "a",
+              "value": "附图。"
+            }
+          ],
+          "links": [
+            {
+              "path": "/m:collection/m:record[3]/m:datafield[7]/m:subfield[1]",
+              "raw": "500-03/$1",
+              "target": "500",
+              "occurrence": "03",
+              "script": "$1",
+              "orientation": "ltr"
+            }
+          ],
+          "status": "missing-base"
+        },
+        {
+          "path": "/m:collection/m:record[3]/m:datafield[8]",
+          "tag": "880",
+          "indicators": [
+            " ",
+            " "
+          ],
+          "subfields": [
+            {
+              "code": "a",
+              "value": "缺少关联声明。"
+            }
+          ],
+          "links": [],
+          "status": "invalid-link"
+        }
+      ],
+      "groups": [
+        {
+          "occurrence": "07",
+          "regular": [
+            "/m:collection/m:record[3]/m:datafield[1]"
+          ],
+          "alternates": [
+            "/m:collection/m:record[3]/m:datafield[2]"
+          ],
+          "status": "tag-conflict"
+        },
+        {
+          "occurrence": "08",
+          "regular": [
+            "/m:collection/m:record[3]/m:datafield[3]",
+            "/m:collection/m:record[3]/m:datafield[4]"
+          ],
+          "alternates": [
+            "/m:collection/m:record[3]/m:datafield[5]"
+          ],
+          "status": "ambiguous-base"
+        },
+        {
+          "occurrence": "04",
+          "regular": [
+            "/m:collection/m:record[3]/m:datafield[6]"
+          ],
+          "alternates": [],
+          "status": "missing-alternate"
+        },
+        {
+          "occurrence": "03",
+          "regular": [],
+          "alternates": [
+            "/m:collection/m:record[3]/m:datafield[7]"
+          ],
+          "status": "missing-base"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "missing-link",
+          "path": "/m:collection/m:record[3]/m:datafield[8]",
+          "related_paths": [],
+          "en": "880 lacks $6.",
+          "zh": "880 缺少 $6。"
+        },
+        {
+          "code": "tag-conflict",
+          "path": "/m:collection/m:record[3]/m:datafield[2]/m:subfield[1]",
+          "related_paths": [
+            "/m:collection/m:record[3]/m:datafield[1]"
+          ],
+          "en": "The declared regular tags disagree within this occurrence.",
+          "zh": "同一编号中的常规字段标签不一致。"
+        },
+        {
+          "code": "ambiguous-base",
+          "path": "/m:collection/m:record[3]/m:datafield[3]/m:subfield[1]",
+          "related_paths": [
+            "/m:collection/m:record[3]/m:datafield[4]",
+            "/m:collection/m:record[3]/m:datafield[5]"
+          ],
+          "en": "Several regular fields claim this number.",
+          "zh": "多个常规字段使用了同一编号。"
+        },
+        {
+          "code": "ambiguous-base",
+          "path": "/m:collection/m:record[3]/m:datafield[4]/m:subfield[1]",
+          "related_paths": [
+            "/m:collection/m:record[3]/m:datafield[3]",
+            "/m:collection/m:record[3]/m:datafield[5]"
+          ],
+          "en": "Several regular fields claim this number.",
+          "zh": "多个常规字段使用了同一编号。"
+        },
+        {
+          "code": "missing-alternate",
+          "path": "/m:collection/m:record[3]/m:datafield[6]/m:subfield[1]",
+          "related_paths": [],
+          "en": "No 880 declares this occurrence.",
+          "zh": "缺少声明此编号的 880。"
+        },
+        {
+          "code": "missing-base",
+          "path": "/m:collection/m:record[3]/m:datafield[7]/m:subfield[1]",
+          "related_paths": [],
+          "en": "No regular field declares this occurrence.",
+          "zh": "缺少声明此编号的常规字段。"
+        }
+      ]
+    }
+  ]
+}

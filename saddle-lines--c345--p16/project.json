@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P16",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P16",
+  "title": "鞍点等高线",
+  "category": "G",
+  "purpose": "等值线算法学习者",
+  "core_mechanism": "双线性鞍点判别与共享边标识拼接开线闭环",
+  "main_user_action": "把标量格网切为可追溯的等值线",
+  "inputs_outputs": "格网和阈值→GeoJSON 路径和格证据",
+  "path": "saddle-lines--c345--p16",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "marching squares",
+    "双线性插值",
+    "GeoJSON"
+  ],
+  "version": "c877891b89c8db05ddf6b3efac33a027f1a67d04",
+  "verified_snapshot": "c877891b89c8db05ddf6b3efac33a027f1a67d04",
+  "owner": "/root/p16",
+  "research": false,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_algos"
+  ],
+  "reverified_by": [
+    "/root/resume_algos"
+  ],
+  "demo": "evidence/curves/map.svg",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

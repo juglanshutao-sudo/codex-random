@@ -1,0 +1,20 @@
+p01 alias-toll--a9e47c31--p01
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -v
+test_complete_grid_in_any_order (test_report.ReportIntegrityTests.test_complete_grid_in_any_order) ... ok
+test_duplicate_endpoint_forgery (test_report.ReportIntegrityTests.test_duplicate_endpoint_forgery) ... ok
+test_invalid_values (test_report.ReportIntegrityTests.test_invalid_values) ... ok
+test_missing_observation (test_report.ReportIntegrityTests.test_missing_observation) ... ok
+test_corruption (test_sampling.SamplerTests.test_corruption) ... ok
+test_enumerate_all_tickets (test_sampling.SamplerTests.test_enumerate_all_tickets) ... ok
+test_invalid_weights (test_sampling.SamplerTests.test_invalid_weights) ... ok
+test_operation_oracle (test_sampling.SamplerTests.test_operation_oracle) ... ok
+test_wide_and_single_live (test_sampling.SamplerTests.test_wide_and_single_live) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+OK
+
+exit 0

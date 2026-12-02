@@ -37,6 +37,10 @@ class Score:
     pulse: F
     bpm: int
     bars: list[list[Note]]
+    pickup_shift: F = F(0)
+    first_bar: int = 1
+    passes: int = 1
+    practice: bool = False
 
 
 NATURAL = dict(zip("CDEFGAB", (60, 62, 64, 65, 67, 69, 71)))
@@ -203,4 +207,4 @@ def parse_score(text):
     for i,(bar,actual) in enumerate(zip(bars,lengths)):
         if actual!=bar_length and not (pickup and i in (0,len(bars)-1)):
             stop(bar[0].location, f"bar {i+1} has {actual} whole notes; expected {bar_length}")
-    return Score(title,key_name,meter_pair,pulse,bpm,bars)
+    return Score(title,key_name,meter_pair,pulse,bpm,bars,bar_length-lengths[0] if pickup else F(0))

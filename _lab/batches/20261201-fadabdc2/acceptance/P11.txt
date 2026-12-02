@@ -1,0 +1,9 @@
+P11  Office Interval
+Git commit deaa9eebdffbe2f32984edba07958270bc9a9bd0
+
+$ python -B verify.py
+PASS scalar replay of 615 disagreement rows, 54 intervals, and 48,760 one-channel substitutions
+PASS scalar replay of 615 disagreement rows, 54 intervals, and 48,760 one-channel substitutions
+PASS 9752 independent row predictions; confusion [7433, 270, 383, 1666]; 67 episodes
+PASS saved model explanations; real example; feedback refit; temporal and invalid-input guards
+exit 0

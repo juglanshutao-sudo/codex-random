@@ -1,0 +1,58 @@
+{
+  "policy": "gnu-unlink-first/empty-posix",
+  "requested": [
+    "edition/master",
+    "edition/review"
+  ],
+  "members": [
+    {
+      "number": 2,
+      "kind": "file",
+      "name": "edition/master",
+      "target": null,
+      "source": null,
+      "origin": 2,
+      "header_offset": 512,
+      "span_bytes": 1024
+    },
+    {
+      "number": 3,
+      "kind": "link",
+      "name": "edition/proof",
+      "target": "edition/master",
+      "source": 2,
+      "origin": 2,
+      "header_offset": 1536,
+      "span_bytes": 512
+    },
+    {
+      "number": 4,
+      "kind": "file",
+      "name": "edition/master",
+      "target": null,
+      "source": null,
+      "origin": 4,
+      "header_offset": 2048,
+      "span_bytes": 1024
+    },
+    {
+      "number": 5,
+      "kind": "link",
+      "name": "edition/review",
+      "target": "edition/proof",
+      "source": 3,
+      "origin": 2,
+      "header_offset": 3072,
+      "span_bytes": 512
+    }
+  ],
+  "resulting_bindings": {
+    "edition/master": 4,
+    "edition/proof": 2,
+    "edition/review": 2
+  },
+  "extra_file_names": [
+    "edition/proof"
+  ],
+  "payload_bytes": 13
+}

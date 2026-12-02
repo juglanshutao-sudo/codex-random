@@ -1,0 +1,11 @@
+p13 ink-subsets--a9e47c31--p13
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ node tests/math.cjs
+V0 · 8 subsets, linear transmission, paper/transparency, ties, independent shifts and clipping passed.
+
+exit 0
+$ python3 -B tests/browser.py --stage clean --output /tmp/a9-proof-studio
+Browser passed: import, plate masks, offset, proof/master PNGs, reopened project, invalid-file preservation, downsample, offline folio, 4×4 input at 170 mm, PDF dimensions, print command and mobile width.
+
+exit 0

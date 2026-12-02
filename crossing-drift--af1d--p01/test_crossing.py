@@ -58,6 +58,18 @@ class TrajectoryTests(unittest.TestCase):
             total = sum(s*k for s, k in zip(slopes, (1, 2, 2, 1)))
             self.assertAlmostEqual(value, initial + h*total/6)
 
+    def test_neighbouring_levels_at_rising_start(self):
+        for j in range(cd.PHASES):
+            phase = math.tau * (j + 0.5) / cd.PHASES
+            if math.cos(phase) <= 0:
+                continue
+            q = math.sin(phase)
+            for level in (math.nextafter(q, -math.inf), q, math.nextafter(q, math.inf)):
+                rows = cd.observe('boundary', 'exact', j, level, 1/16)
+                self.assertTrue(all(r.status == 'matched' for r in rows))
+                self.assertEqual(len(rows), 16)
+                self.assertEqual(rows[0].reference < 1e-12, level > q)
+
     def test_positive_clock_and_crossing_direction(self):
         self.assertEqual(cd.analytic_clock(0, 0, 2), [math.tau, 2*math.tau])
         for j in range(cd.PHASES):

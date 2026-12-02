@@ -1,0 +1,144 @@
+{
+  "python": "3.12.14",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "locale": "fr_FR.UTF-8",
+  "catalogs": [
+    {
+      "domain": "p07-little",
+      "sha256": "a780b95e04edf611941ef5fc286a8a8a3c4cdfa841e821045a289d7b61f1d138",
+      "header": {
+        "revision": "0.0",
+        "endian": "little",
+        "entries": 8,
+        "original_table": 28,
+        "translation_table": 92,
+        "hash_table": 156,
+        "slots": 13,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 6,
+        "plural_queries": 4,
+        "context_keys": 1
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "p07-big",
+      "sha256": "b7938a4af89d88c186a7e2ec415a9a8c456a02270d3509e2c30647daa4fbfaad",
+      "header": {
+        "revision": "0.0",
+        "endian": "big",
+        "entries": 8,
+        "original_table": 28,
+        "translation_table": 92,
+        "hash_table": 156,
+        "slots": 13,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 6,
+        "plural_queries": 4,
+        "context_keys": 1
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "p07-hashless",
+      "sha256": "16eb4b7fa610957c5f30ceb596d8fa554e33dde72cc839b4057928a339b1beba",
+      "header": {
+        "revision": "0.0",
+        "endian": "big",
+        "entries": 8,
+        "original_table": 28,
+        "translation_table": 92,
+        "hash_table": 156,
+        "slots": 0,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 6,
+        "plural_queries": 4,
+        "context_keys": 1
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "libsecret",
+      "sha256": "2a7a9be18384a72f3bf70653085b5e6e4be09f77ccfb8313383db019c81acea7",
+      "header": {
+        "revision": "0.0",
+        "endian": "little",
+        "entries": 11,
+        "original_table": 28,
+        "translation_table": 116,
+        "hash_table": 204,
+        "slots": 17,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 10
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "gst-plugins-base-1.0",
+      "sha256": "f59dbd75d3e37dd24051b4fd430258faa8b02d4ee95f3433f6dba9f54c2236fb",
+      "header": {
+        "revision": "0.0",
+        "endian": "little",
+        "entries": 215,
+        "original_table": 28,
+        "translation_table": 1748,
+        "hash_table": 3468,
+        "slots": 293,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 214
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "vte-2.91",
+      "sha256": "9ccd688e996bf66becd43012154e80f896ff2eb17d6a499419db012fbcf686e8",
+      "header": {
+        "revision": "0.0",
+        "endian": "little",
+        "entries": 10,
+        "original_table": 28,
+        "translation_table": 108,
+        "hash_table": 188,
+        "slots": 13,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 9
+      },
+      "miss_queries": 1
+    },
+    {
+      "domain": "gtk30",
+      "sha256": "b1881e469f668fc735151417b5859ca6174a600e753771033323873307bf9d7b",
+      "header": {
+        "revision": "0.0",
+        "endian": "little",
+        "entries": 1697,
+        "original_table": 28,
+        "translation_table": 13604,
+        "hash_table": 27180,
+        "slots": 2267,
+        "charset": "UTF-8"
+      },
+      "checks": {
+        "singular_queries": 1694,
+        "plural_queries": 8,
+        "context_keys": 822
+      },
+      "miss_queries": 1
+    }
+  ]
+}

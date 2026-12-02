@@ -1,0 +1,6 @@
+epochweave: record rate_hz differs from waveform or requested ordinal
+changed rate exit=2
+usage: epochweave.py audit [-h] --output OUTPUT [--rate-ppm RATE_PPM]
+                           inventory waveforms [waveforms ...]
+epochweave.py audit: error: argument --rate-ppm: rate tolerance must be a finite nonnegative number with a nonzero denominator
+invalid tolerance exit=2

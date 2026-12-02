@@ -1,8 +1,9 @@
 """Read the exported paths back and check millimetre scale, tool layers and mating dimensions."""
 import json
+from cutbands import material_clearance
 from xml.etree import ElementTree as ET
 from drawing import S, coupon, pair
-from record import finite, lot_id, q, require, slot_series
+from record import checked_beam, finite, lot_id, q, require, slot_series
 
 
 def shape(node):
@@ -30,7 +31,9 @@ def inspect(r, root):
     require(info["lot"] == lot_id(r), "sheet belongs to another coupon series")
     kind = info["kind"]
     require(kind in ("coupon","pair"), "unknown sheet type")
-    expected = coupon(r) if kind == "coupon" else pair(r, finite(info["nominal_tab_mm"]))
+    layout = info.get("layout", 1)
+    require(layout in (1,2), "unknown sheet layout version")
+    expected = coupon(r,layout) if kind == "coupon" else pair(r, finite(info["nominal_tab_mm"]),layout)
     require(shape(root) == shape(expected), "sheet geometry, engraving or tool layers differ from record")
     cut = root.find(f"{S}g[@id='cut']")
     contours = [points(p) for p in cut]
@@ -41,17 +44,33 @@ def inspect(r, root):
     widths = [q(right-left) for left,right in gaps]
     webs = [q(right[0]-left[1]) for left,right in zip(gaps,gaps[1:])]
     webs += [q(gaps[0][0]-comb[0][0]),q(comb[-2][0]-gaps[-1][1])]
-    require(min(webs) > r["kerf_mm"] if kind=="coupon" else min(webs)>r["selection"]["full_kerf_mm"],
-            "kerf consumes web between slots or side margins")
-    result.update(slot_paths_mm=widths, minimum_web_mm=min(webs))
+    k = r["selection"]["full_kerf_mm"] if r["selection"] is not None else r["kerf_mm"]
+    widest_beam = checked_beam(r)
+    require(min(webs)>widest_beam, "beam consumes the web between slots or side margins")
+    result.update(slot_paths_mm=widths, full_kerf_mm=k, minimum_web_mm=min(webs),
+                  checked_beam_width_mm=widest_beam, remaining_web_mm=q(min(webs)-widest_beam))
+    result.update(material_clearance(contours,root.find(f"{S}g[@id='engrave']"),dims,widest_beam))
     if kind == "coupon":
         require(widths == slot_series(r), "slot series mismatch")
     else:
         tongue = contours[1]
         tab_width = q(tongue[3][0]-tongue[2][0])
         k = r["selection"]["full_kerf_mm"]
+        require(tab_width>widest_beam, "widest observed beam consumes the finished tab")
         finished_gap = q(widths[0] + k - (tab_width-k))
         require(abs(finished_gap-r["selection"]["finished_clearance_mm"]) < .000003,
                 "exported clearance differs from selected fit")
         result.update(tab_path_mm=tab_width, finished_clearance_mm=finished_gap)
+    chosen = r["selection"]
+    if chosen and "kerf_range_mm" in chosen:
+        lo,hi = chosen["kerf_range_mm"]
+        spread = {"full_kerf_mm":[lo,hi], "stock_fit_clearance_mm":[
+            q(chosen["stock_slot_path_mm"]+beam-r["stock_mm"]) for beam in (lo,hi)]}
+        if kind == "pair":
+            clearances = [q(widths[0]-tab_width+2*beam) for beam in (lo,hi)]
+            spread.update(finished_tab_mm=[q(tab_width-hi),q(tab_width-lo)],
+                          finished_slot_mm=[q(widths[0]+lo),q(widths[0]+hi)],
+                          pair_clearance_mm=clearances,
+                          pair_crosses_zero=clearances[0]<0<clearances[1])
+        result["observed_variation"] = spread
     return result

@@ -11,8 +11,12 @@ assert.equal(R.solve(order).minimum,3);
 assert.throws(()=>R.replay(order,["E","E","W","WAIT"]),/turn 4/);
 assert.throws(()=>R.replay(order,["__proto__"]),/turn 1/);
 for (const [i,l] of levels.entries()){
-  const proof=R.solve(l);assert.equal(proof.minimum,[7,8,15,14,26][i]);
+  const proof=R.solve(l);assert.equal(proof.minimum,[7,8,15,14,26,17][i]);
   assert(R.done(l,R.replay(l,proof.witness)));assert.equal(proof.exhaustedLayers.length,proof.minimum);
   console.log(l.id,proof.minimum,proof.exhaustedLayers.reduce((a,b)=>a+b,0),"states exhausted before goal depth");
 }
 console.log("Passed forced wait, impassable gate, pre-collection drop, post-completion and illegal input checks.");
+const last=levels.at(-1), approach=["SE","SE","WAIT","WAIT","WAIT","E"];
+assert(R.solve(last,R.replay(last,approach)));
+assert.equal(R.solve(last,R.replay(last,[...approach,"E"])),null);
+console.log("Last Post Strait: returning from the first shoal is possible; the next step strands uncollected mail.");

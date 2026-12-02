@@ -1,0 +1,15 @@
+pinch: injected once after first two replacements
+graphite-pulse.wav fixed intervals 112 independent minimum -9.77923584 witness (118777, 126777, 'included_start', 0.8472222222222222) bound -14.91937255859375
+graphite-pulse.wav adaptive intervals 112 independent minimum 17.14013672 witness (118777, 126777, 'included_start', 0.8472222222222222) bound 12.0
+source0.wav fixed intervals 12 independent minimum 18.47912598 witness (5, 46, 'included_start', 0.12222222222222222) bound 18.4791259765625
+source0.wav adaptive intervals 12 independent minimum 83.0680542 witness (5, 46, 'included_start', 0.12222222222222222) bound 83.06805419921875
+source1.wav fixed intervals 13 independent minimum 1.89758301 witness (12, 53, 'included_start', 0.2929951690821256) bound 1.8975830078125
+source1.wav adaptive intervals 13 independent minimum 59.78214583 witness (12, 53, 'included_start', 0.2929951690821256) bound 59.752092633928584
+source2.wav fixed intervals 13 independent minimum 4.98095703 witness (58, 99, 'included_start', 0.42857142857142855) bound 4.98095703125
+source2.wav adaptive intervals 13 independent minimum 68.2575422 witness (58, 99, 'included_start', 0.42857142857142855) bound 68.25754220145089
+parallel writes 0 coherent final four-file generation 1
+parallel writes 1 coherent final four-file generation 2
+parallel writes 2 coherent final four-file generation 2
+parallel writes 3 coherent final four-file generation 0
+failed third destination after earlier replacements ['proof.svg', 'report.json', 'sectors.csv'] restored all old hashes including unrelated file
+preflight failure left remaining files byte-identical pinch: output report.json must be a regular file

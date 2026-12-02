@@ -1,0 +1,106 @@
+{
+  "format": "rational-lantern/next-1",
+  "interval": "[1256637/400000,6283187/2000000)",
+  "minimum": {
+    "format": "rational-lantern/1",
+    "interval": "[1256637/400000,6283187/2000000)",
+    "runs": [
+      [
+        "upper",
+        "6"
+      ],
+      [
+        "lower",
+        "15"
+      ]
+    ],
+    "result": {
+      "witness": "355/113",
+      "denominator": "113",
+      "numerators": [
+        "355",
+        "355"
+      ]
+    },
+    "proof": {
+      "kind": "farey",
+      "lower": "333/106",
+      "upper": "22/7"
+    }
+  },
+  "result": {
+    "denominator": "15375",
+    "first": "48302",
+    "last": "48302",
+    "step": "1"
+  },
+  "proof": {
+    "kind": "split",
+    "left": {
+      "format": "rational-lantern/1",
+      "interval": "[1256637/400000,355/113)",
+      "runs": [
+        [
+          "upper",
+          "6"
+        ],
+        [
+          "lower",
+          "15"
+        ],
+        [
+          "upper",
+          "1"
+        ],
+        [
+          "lower",
+          "185"
+        ]
+      ],
+      "result": {
+        "witness": "66363/21124",
+        "denominator": "21124",
+        "numerators": [
+          "66363",
+          "66363"
+        ]
+      },
+      "proof": {
+        "kind": "farey",
+        "lower": "66008/21011",
+        "upper": "355/113"
+      }
+    },
+    "right": {
+      "format": "rational-lantern/1",
+      "interval": "(355/113,6283187/2000000)",
+      "runs": [
+        [
+          "upper",
+          "6"
+        ],
+        [
+          "lower",
+          "16"
+        ],
+        [
+          "upper",
+          "135"
+        ]
+      ],
+      "result": {
+        "witness": "48302/15375",
+        "denominator": "15375",
+        "numerators": [
+          "48302",
+          "48302"
+        ]
+      },
+      "proof": {
+        "kind": "farey",
+        "lower": "355/113",
+        "upper": "47947/15262"
+      }
+    }
+  }
+}

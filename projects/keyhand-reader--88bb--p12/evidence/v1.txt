@@ -1,0 +1,16 @@
+test_dictionary_can_be_confident_but_trace_unlikely (test_keyhand.TimingTests.test_dictionary_can_be_confident_but_trace_unlikely) ... ok
+test_invalid_durations_rejected (test_keyhand.TimingTests.test_invalid_durations_rejected) ... ok
+test_reports_probability_over_all_complete_paths_and_segment_attribution (test_keyhand.TimingTests.test_reports_probability_over_all_complete_paths_and_segment_attribution) ... ok
+test_training_changes_ranking_for_short_dashes (test_keyhand.TimingTests.test_training_changes_ranking_for_short_dashes) ... ok
+test_transcription_aligns_every_press_and_release (test_keyhand.TimingTests.test_transcription_aligns_every_press_and_release) ... ok
+test_validates_training_and_missing_emission_classes (test_keyhand.TimingTests.test_validates_training_and_missing_emission_classes) ... ok
+test_word_segmentation_includes_branches_and_empty_result (test_keyhand.TimingTests.test_word_segmentation_includes_branches_and_empty_result) ... ok
+test_capture_correct_train_decode_and_protect_inputs (test_workflow.WorkflowTests.test_capture_correct_train_decode_and_protect_inputs) ... ok
+test_correct_rejects_reused_id_with_changed_timings (test_workflow.WorkflowTests.test_correct_rejects_reused_id_with_changed_timings) ... ok
+test_holdout_does_not_train_on_test_text_or_read_test_dictionary (test_workflow.WorkflowTests.test_holdout_does_not_train_on_test_text_or_read_test_dictionary) ... ok
+test_split_detects_renamed_and_numeric_reformatted_duplicate (test_workflow.WorkflowTests.test_split_detects_renamed_and_numeric_reformatted_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.225s
+
+OK

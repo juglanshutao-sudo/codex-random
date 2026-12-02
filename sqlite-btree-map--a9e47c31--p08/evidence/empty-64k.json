@@ -1,0 +1,80 @@
+{
+  "allocation": {
+    "freelist_trunk": 0,
+    "freelist_leaf": 0,
+    "pointer_map": 0,
+    "lock_byte": 0
+  },
+  "page_size": 65536,
+  "file_pages": 2,
+  "file_bytes": 131072,
+  "tree_pages": 2,
+  "freelist_header": 0,
+  "reserved_per_page": 0,
+  "dbstat": {
+    "sqlite": "3.53.1",
+    "matched_pages": 1,
+    "oracle_exceptions": [
+      {
+        "page": 2,
+        "field": "unused",
+        "raw": -8,
+        "normalized": 65528,
+        "reason": "65536-byte empty page sentinel"
+      }
+    ]
+  },
+  "trees": [
+    {
+      "tree": "empty",
+      "type": "table",
+      "root": 2,
+      "pages": 1,
+      "bytes": 65536,
+      "max_payload": 0,
+      "internal": 0,
+      "leaf": 1,
+      "overflow": 0,
+      "payload": 0,
+      "unused": 65528,
+      "structure": 8,
+      "reserved": 0
+    },
+    {
+      "tree": "sqlite_schema",
+      "type": "table",
+      "root": 1,
+      "pages": 1,
+      "bytes": 65536,
+      "max_payload": 43,
+      "internal": 0,
+      "leaf": 1,
+      "overflow": 0,
+      "payload": 43,
+      "unused": 65381,
+      "structure": 112,
+      "reserved": 0
+    }
+  ],
+  "inspection": {
+    "tree": "empty",
+    "path": "/",
+    "page": 2,
+    "family": "table",
+    "kind": "leaf",
+    "cells": 0,
+    "max_payload": 0,
+    "payload": 0,
+    "unused": 65528,
+    "structure": 8,
+    "reserved": 0,
+    "file_header": 0,
+    "btree_header": 8,
+    "pointers": 0,
+    "cell_framing": 0,
+    "gap": 65528,
+    "freeblocks": 0,
+    "fragments": 0,
+    "cell_detail": []
+  }
+}

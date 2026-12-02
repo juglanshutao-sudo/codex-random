@@ -1,0 +1,34 @@
+$ splice bulletin.folio init --file examples/night-platform.txt
+main	r1
+$ splice bulletin.folio branch weekend
+weekend	r1
+$ splice bulletin.folio splice weekend 9 14 --text 23:45 --expect r1
+weekend	r2
+$ splice bulletin.folio splice main 15 18 --text 东候船室 --expect r1
+main	r3
+$ splice bulletin.folio graft main 9 14 weekend 9 14 --expect r3
+main	r4
+$ splice bulletin.folio branches
+branch	head	code_points
+main	r4	23
+weekend	r2	22
+$ splice bulletin.folio log
+revision	parent	birth_branch	operation	code_points	change
+r4	r3	main	graft	23	[9,14) <- r2[9,14)
+r3	r1	main	splice	23	[15,18) <- 4 code points
+r2	r1	weekend	splice	22	[9,14) <- 5 code points
+r1	-	main	init	22	
+$ splice bulletin.folio spans main
+{"revision": "r4", "start": 0, "end": 9, "origin": "r1", "source_start": 0, "source_end": 9, "text": "渡口 🌉\n末班船 "}
+{"revision": "r4", "start": 9, "end": 14, "origin": "r2", "source_start": 0, "source_end": 5, "text": "23:45"}
+{"revision": "r4", "start": 14, "end": 15, "origin": "r1", "source_start": 14, "source_end": 15, "text": "\n"}
+{"revision": "r4", "start": 15, "end": 19, "origin": "r3", "source_start": 0, "source_end": 4, "text": "东候船室"}
+{"revision": "r4", "start": 19, "end": 23, "origin": "r1", "source_start": 18, "source_end": 22, "text": "开放。\n"}
+$ splice bulletin.folio locate main 9
+{"revision": "r4", "offset": 9, "character": "2", "unicode": "U+0032", "origin": "r2", "source_offset": 0}
+$ splice bulletin.folio stats
+{"revisions": 4, "chunks": 3, "pieces": 12, "stored_code_points": 31, "logical_code_points_across_revisions": 90}
+published.txt
+渡口 🌉
+末班船 23:45
+东候船室开放。

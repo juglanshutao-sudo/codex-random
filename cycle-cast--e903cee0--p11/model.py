@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from datetime import datetime
 import json
+import os
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 import numpy as np
 from series import HOUR, parse_hour
@@ -53,12 +55,24 @@ class Model:
         data = dict(schema=SCHEMA, last=self.last.isoformat(), intercept=self.intercept,
                     weights=self.weights.tolist(), history=self.history.tolist(),
                     fit_rows=self.fit_rows)
-        Path(path).write_text(json.dumps(data, indent=2, allow_nan=False)+"\n")
+        payload = json.dumps(data, indent=2, allow_nan=False)+"\n"
+        target = Path(path)
+        temp = NamedTemporaryFile("w", encoding="utf-8", dir=target.parent, delete=False)
+        try:
+            with temp:
+                temp.write(payload)
+            os.replace(temp.name, target)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
 
     @classmethod
     def load(cls, path):
         obj = json.loads(Path(path).read_text())
         try:
+            if not isinstance(obj, dict):
+                raise ValueError("model JSON must contain an object")
+            if type(obj.get("fit_rows")) is not int:
+                raise ValueError("model fit_rows must be an integer")
             if obj["schema"] != SCHEMA:
                 raise ValueError("unknown model schema")
             model = cls(parse_hour(obj["last"]), float(obj["intercept"]),

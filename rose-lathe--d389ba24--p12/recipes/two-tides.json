@@ -1,0 +1,99 @@
+{
+  "title": "两潮",
+  "paper": [
+    180,
+    120
+  ],
+  "ground": "#F6EEE0",
+  "tolerance": 0.035,
+  "groups": [
+    {
+      "center": [
+        56,
+        60
+      ],
+      "radius": 27,
+      "cuts": 15,
+      "feed": 0.78,
+      "ink": "#3A526B",
+      "tip": 0.21,
+      "cams": [
+        {
+          "gear": "13/3",
+          "lift": 12,
+          "phase": 0,
+          "index": 6
+        },
+        {
+          "gear": "2",
+          "lift": 4,
+          "phase": 0,
+          "index": 4
+        }
+      ]
+    },
+    {
+      "center": [
+        124,
+        60
+      ],
+      "radius": 32,
+      "cuts": 16,
+      "feed": 0.55,
+      "ink": "#A44832",
+      "tip": 0.2,
+      "cams": [
+        {
+          "gear": "7/2",
+          "lift": 10,
+          "phase": 0,
+          "index": -10
+        },
+        {
+          "gear": "3",
+          "lift": 5,
+          "phase": 70,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        56,
+        60
+      ],
+      "radius": 13,
+      "cuts": 6,
+      "feed": 0.45,
+      "ink": "#A44832",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "4",
+          "lift": 3,
+          "phase": 0,
+          "index": 7
+        }
+      ]
+    },
+    {
+      "center": [
+        124,
+        60
+      ],
+      "radius": 14,
+      "cuts": 7,
+      "feed": 0.47,
+      "ink": "#334C56",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "3",
+          "lift": 4,
+          "phase": 0,
+          "index": -7
+        }
+      ]
+    }
+  ]
+}

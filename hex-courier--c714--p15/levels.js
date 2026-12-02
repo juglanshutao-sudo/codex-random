@@ -30,6 +30,13 @@
       note:"Three dispatches circle the bay. Every parcel has its own pickup and landing station.",
       map:[" ...1.. ",".. 2 ..."," ..31.. ","..1 2.. "," ..3 ...","  ..1.. "],start:[1,2],flood:{"1":[1,2,3],"2":[3,4,5],"3":[0,1,5]},
       mail:[{name:"Weather slip",from:[1,0],to:[6,5],origin:"Tern head",dest:"South light"},{name:"Ferry tickets",from:[1,4],to:[7,1],origin:"Old harbour",dest:"Ferry steps"},{name:"Survey notes",from:[6,3],to:[0,1],origin:"Outer bank",dest:"Survey pier"}]
+    },
+    {
+      id:"lastpost",name:"Last Post Strait",region:"The tidal race",difficulty:"Master",period:6,
+      note:"Four shoals open in an eastbound wave. The crossing is one-way. Collect every west-bank letter before you commit.",
+      map:["..      ..",".       ..","..1234....","..      .."],start:[0,0],
+      flood:{"1":[1,2,3,4,5],"2":[0,2,3,4,5],"3":[0,1,3,4,5],"4":[0,1,2,4,5]},
+      mail:[{name:"Departure list",from:[1,3],to:[9,0],origin:"West stairs",dest:"Packet quay"},{name:"Final telegram",from:[0,2],to:[9,3],origin:"Cable hut",dest:"East tower"}]
     }
   ];
   if (typeof module !== "undefined") module.exports = levels; else root.Levels = levels;

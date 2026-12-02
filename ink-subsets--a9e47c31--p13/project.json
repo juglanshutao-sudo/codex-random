@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-a9e47c31-P13",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "D",
+  "purpose": "为凸版印刷创作者生成可叠套的多色橡皮章分色版",
+  "main_user_action": "为凸版印刷创作者生成可叠套的多色橡皮章分色版",
+  "core_mechanism": "以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样",
+  "inputs_outputs": "原图和油墨透射率→配准雕版与合成样",
+  "project_path": "ink-subsets--a9e47c31--p13",
+  "title": "套印工房 · Pullproof",
+  "claim_event_id": "5b99fa3c-6c40-4114-a441-e0c5a273fd06",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 -m http.server 4113 --bind 127.0.0.1",
+  "demo": "evidence/tidal-heron-folio.pdf",
+  "value_evidence": "docs/design.md",
+  "format": "浏览器凸版分色及 A4 印版导出",
+  "review_baseline": "1d25b63",
+  "summary": "从原图生成带十字套准标记的逐色镜像雕版，预演印版偏移并保存可重开的制作文件。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256",
+  "review": "docs/review-p14.md",
+  "reviews": [
+    "docs/review-p14.md"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "left": "(a & b) | ((a ^ b) & cin)",
+  "right": "(a & b) | (a & cin)",
+  "order": ["a", "b", "cin", "spare"]
+}

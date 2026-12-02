@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P08",
+  "slot": "P08",
+  "project_path": "memo-fieldbook--bcb7c28963--p08",
+  "category": "C",
+  "core_mechanism": "dBASE III DBF 软删除标记、DBT 指针、块终止与逐单元格来源追踪",
+  "inputs_outputs": "DBF、DBT 与字符集→逐行可追溯导出、失效引用与删除标记",
+  "owner": "/root/p08",
+  "main_user_action": "把旧式表格的逻辑行与外置备忘录块对应并导出保存副本",
+  "claim_event_id": "f8026a8606474c83802e0811a9b9089c",
+  "title": "Memo Fieldbook · 旧调查表的备注交接簿",
+  "run": "python3 fieldbook.py --help",
+  "demo": "evidence/survey-export/manifest.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "eb25479d35eeccd1f919598d2a1ac2f9861e9c76",
+  "exploratory": false,
+  "demand_evidence": "https://dbfread.readthedocs.io/en/latest/introduction.html",
+  "reviewers": []
+}

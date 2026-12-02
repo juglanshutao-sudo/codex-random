@@ -1,0 +1,36 @@
+3.12.14
+Release V3. Commands run from project root with Python -B.
+train data/train.json -> identical to examples/model.json
+align examples/model.json examples/review.en examples/review.fr -> identical to examples/alignment.json
+align examples/model.json examples/review.en examples/review.fr --locks examples/locks.json -> identical to examples/corrected.json
+score examples/alignment.json data/dev.json 1SA-1 -> identical to evidence/before.json
+score examples/corrected.json data/dev.json 1SA-1 -> identical to evidence/after.json
+evaluate examples/model.json data/test.json -> identical to evidence/holdout.json
+export examples/corrected.json --source-lang en --target-lang fr -> identical to examples/review.tmx
+evidence/diagnose.py -> identical to evidence/diagnostics.json
+test_fitted_parameters_reflect_observations (test_core.Core.test_fitted_parameters_reflect_observations) ... ok
+test_gap_only_has_single_path (test_core.Core.test_gap_only_has_single_path) ... ok
+test_infers_split_and_supplies_second_path (test_core.Core.test_infers_split_and_supplies_second_path) ... ok
+test_review_anchor_forces_decision (test_core.Core.test_review_anchor_forces_decision) ... ok
+test_locked_only_and_threshold (test_export.Export.test_locked_only_and_threshold) ... ok
+test_tmx_escapes_and_omits_empty_units (test_export.Export.test_tmx_escapes_and_omits_empty_units) ... ok
+test_train_align_inspect_correct_score (test_flow.Workflow.test_train_align_inspect_correct_score) ... ok
+test_brute_force_scores_and_edge_probabilities (test_paths.Paths.test_brute_force_scores_and_edge_probabilities) ... ok
+test_renamed_training_document_is_rejected (test_review.SavedReview.test_renamed_training_document_is_rejected) ... ok
+test_score_rejects_bad_order_and_forged_segment (test_review.SavedReview.test_score_rejects_bad_order_and_forged_segment) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.135s
+
+OK
+
+SHA-256
+64ea433d3dafa43dafc6113b7e58287cf0c42a8b5a2c4108196a1f76982a9501  needle.py
+eb291f612ec724e289cf80fd589dbc595c6c806e21761dc3b59f7689ff7d14bd  cli.py
+e92b49a40e9235608df55ed38d7fd6143ca1593b603e99896b657888b1cc141d  data/train.json
+dfc808f00ca559836aed2e99978b730c088abf37953b6d130c73bdf392876bb7  data/dev.json
+124dc4744c2d2e182b53db33a4377f122f58064a44fb094f9cff0d2cfc6f018f  data/test.json
+07a281cc3db0e68dc289aca1d2a029e71d4cfa6fe2a9e8c58afb6d7af4cb26df  examples/model.json
+de32f7675cc7e4145b92f51cad608d5917ec209340d1ddd21e2b28fc68813abf  examples/review.tmx
+49544b8ab926c80094801746e60c7c5a69a43eb1ad7711926310ad5435fc5ccb  evidence/holdout.json
+56312b0847a83bd3ca51346291d4984a646b50fd170468dc7a992da7f7aade11  evidence/diagnostics.json

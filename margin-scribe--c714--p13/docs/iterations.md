@@ -34,3 +34,7 @@ Opened the final overlaid page to check boundary placement. Compared eight propo
 
 
 The independent V1 reviewer discovered a failure when reversing the training and evaluation volumes. Added a reproducible post-hoc three-fold transfer audit. Command: `python -B evaluate_volumes.py sample evidence/transfer`. Macro-F1 learned/width was 1.000000/1.000000 on Alberti, 0.463456/0.985554 on Arnold and 0.982592/0.982592 on Estor. Arnold had 151 false margin predictions, including 35 above the review priority threshold. These values reproduced the independent results; every score and source line is retained in the [transfer table](../evidence/transfer/predictions.csv). The main README records this failure separately from the original predeclared Estor comparison. Added dated primary workflow reports from Kraken and LAYPA and replaced the license file with the exact pinned corpus copy.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `2ac5829fb7622cf39a49289da0880d2fc437a2b9`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

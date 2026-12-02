@@ -1,0 +1,30 @@
+{
+  "verdict": "refuted_within_scope",
+  "one_sided_alpha_per_length": 0.025,
+  "comparisons": [
+    {
+      "length": 128,
+      "density": "1/8",
+      "horizon": 4096,
+      "width": 64,
+      "seeds": 48,
+      "effect": -1.7801920572916668e-05,
+      "lower": -4.0690104166666664e-05,
+      "upper": 0.0,
+      "threshold": 0.05,
+      "pass_lower": false
+    },
+    {
+      "length": 256,
+      "density": "1/8",
+      "horizon": 4096,
+      "width": 64,
+      "seeds": 48,
+      "effect": -3.4332275390625e-05,
+      "lower": -9.031295776367185e-05,
+      "upper": 2.6702880859375e-05,
+      "threshold": 0.05,
+      "pass_lower": false
+    }
+  ]
+}

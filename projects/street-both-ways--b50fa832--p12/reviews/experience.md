@@ -1,0 +1,19 @@
+# The Street Reads Both Ways · independent experience review
+
+Independent reviewer `/root/r_visual`, task `experience`. The blind inspection preceded the source handoff. I opened the actual screenshot files with the image viewer, then copied the specified snapshot into a scratch directory for the commands below. Review period 2026-12-01, with command checks at 18:25 UTC and 18:54 UTC. Debian 13, Python 3.12.14, Node 24.22.3 and Chromium 156.0.8078.79.
+
+Task `20261201-b50fa832-P12`. Source SHA `4db616c78cfa3a4106e6a765dacec682ea48bf4d`. Exact input `/workspace/scratch/review/4db616c78cfa3a4106e6a765dacec682ea48bf4d/street-both-ways--b50fa832--p12`.
+
+**Blind inspection.** I opened the four supplied desktop/phone cover and receipt WebPs. Both cover buttons distinguish street and ferry starts. The receipt gives me a specific location, a voice, an onward destination and a way to turn. Desktop puts year, character and purpose in a side panel. Mobile prioritizes the prose by retaining only character/date in the narrow band. The folded receipt and the revealed text are visually distinct. All nine dots fit, although their two-character phone labels are hard to scan. These look like progress markers, consistent with their actual role. The orange marginal sentence is lighter than the main prose. No visible horizontal clipping. Keeping more orientation on mobile is an editorial preference.
+
+**Routes, memory, saved history, endings and invalid input — PASS at engine level.** `node src/test-engine.js` reported `48 direction × object-selection × postage journeys end and round-trip exactly`. `python src/spike.py` exercised four approach/object combinations. I separately played the daughter path through the public JS engine, using actions `D,walk,look,walk,walk,walk`. At place 4 the continuation mentioned the third key bearing her name. I added `turn,look`, wrote the packed actions to disk, reopened with `Street.parse` then `Street.replay`. Output included `restored 4 m true` and the mother's reading `我的笔迹隔了这么多年，倒比我先认出她。` Replaying step 2 from that same file returned `[] revealed? false`. Four walks, post, and `send-blue` ended the mother's letter. A separate `M,walk,walk,look,walk,walk` approach made the seamstress's receipt evoke the photograph, `记得拍照时要往左挪半步。` Invalid `M,post` was rejected with `脚印顺序与街道不符。` The reviewed single-file `index.html` SHA-256 is `4b0c30a862f336e2c1276104ecb5276cbdd255760f364aba9a2986b9d8c69b7a`.
+
+**Independent action sample.** From the directory below, the essence of the turning and ending experiment can be repeated with:
+
+```sh
+node -e "const e=require('./src/engine'); const a=['D','walk','look','walk','walk','walk','turn','look']; const s=e.replay(e.parse(e.pack(a))); console.log(e.echo(s)); ['walk','walk','walk','walk','post','send-blue'].forEach(x=>e.apply(s,x)); console.log(s.stage,s.ending,e.voice(s))"
+```
+
+**Reading controls — UNVERIFIED independently.** DOM source connects actual direction-key and button handlers to the engine and provides native disclosure elements for script-free reading. Native focus, touch reach, reload, rendering of the ending and file-picker behavior remain unverified by this reviewer. No independently reproduced narrative failure.
+
+**Independent live browser check — BLOCKED.** Python Playwright attempted a local-file-only run under the default sandbox. Chromium exited before opening a page with `setsockopt: Operation not permitted`; disabling crash reporting produced `sandbox_host_linux.cc:41 ... shutdown: Operation not permitted`. Automatic review rejected the additional network permission because the approval service's usage limit had been reached. The managed browser separately blocked the local-file protocol. No independent touch, keyboard or focus outcome is attributed to those attempts. The screenshot observations and independent non-browser checks below stand on their own.

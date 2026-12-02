@@ -1,0 +1,7 @@
+[
+  {"source":"λx.λx.x","initial_db":"(λ (λ #0))","steps":0,"status":"normal","final_db":"(λ (λ #0))","paths":[]},
+  {"source":"(λx.λy.x y) y","initial_db":"((λ (λ (#1 #0))) $y)","steps":1,"status":"normal","final_db":"(λ ($y #0))","paths":["root"]},
+  {"source":"λz.(λx.λy.x) z","initial_db":"(λ ((λ (λ #1)) #0))","steps":1,"status":"normal","final_db":"(λ (λ #1))","paths":["root.body"]},
+  {"source":"f ((λx.x) a) ((λx.x) b)","initial_db":"(($f ((λ #0) $a)) ((λ #0) $b))","steps":2,"status":"normal","final_db":"(($f $a) $b)","paths":["root.fn.arg","root.arg"]},
+  {"source":"(λx.x x) (λx.x x)","initial_db":"((λ (#0 #0)) (λ (#0 #0)))","steps":2,"status":"budget","final_db":"((λ (#0 #0)) (λ (#0 #0)))","paths":["root","root"]}
+]

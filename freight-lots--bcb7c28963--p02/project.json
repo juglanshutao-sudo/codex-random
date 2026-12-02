@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P02",
+  "slot": "P02",
+  "project_path": "freight-lots--bcb7c28963--p02",
+  "category": "F",
+  "core_mechanism": "固定费用流分配的供应站状态动态规划及贪心配对实验",
+  "inputs_outputs": "库存、需求与成本→调运单、成本与最优差距",
+  "owner": "/root/p02",
+  "main_user_action": "比较有启运费的整批与逐件调拨并核对小例最优",
+  "claim_event_id": "f6bcbb78d05c485cb972e8b3c5215479",
+  "title": "Freight Lots · 库存转运实验台",
+  "run": "python3 -B freight.py examples/conflict.json --policy exact",
+  "demo": "examples/conflict.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "b4322588241932fd6b03c4b9f7d08beb135ef933",
+  "exploratory": true,
+  "demand_evidence": "",
+  "reviewers": []
+}

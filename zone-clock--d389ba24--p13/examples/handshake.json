@@ -1,0 +1,17 @@
+{
+  "horizon": 8,
+  "clocks": ["age","ack"],
+  "initial": "idle",
+  "locations": {
+    "idle": [["age","0","<",3]],
+    "waiting": [["ack","0","<=",2]],
+    "accepted": [],
+    "too_late": []
+  },
+  "edges": [
+    {"id":"send","from":"idle","to":"waiting","guard":[["0","age","<",-1]],"reset":["ack"]},
+    {"id":"receive","from":"waiting","to":"accepted","guard":[["0","ack","<",-1],["age","ack","<",2]]},
+    {"id":"retry","from":"waiting","to":"idle","guard":[["0","ack","<=",-2]],"reset":["age","ack"]},
+    {"id":"miss","from":"waiting","to":"too_late","guard":[["0","ack","<",-2]]}
+  ]
+}
