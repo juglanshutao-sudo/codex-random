@@ -1,0 +1,9 @@
+{
+ "task_id":"dot-v4-7e32a9-p01-safe-reproduce","revision":1,"mode":"dot_coordinate",
+ "project_id":"20261202-7e32a9-P01","baseline":"dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+ "dispatch":{"channel":"original in-thread P01 author follow-up","receipt":"p01-ack-r1.json","status":"received and finished","historical_cross_session_delivery":"not exercised"},
+ "development":{"status":"implemented","candidate":"68a4273c08f0a51386f35c43c665b0d3988baaf1","scope":"Protect experiment artifacts and expose documented independent-seed and same-bound comparison."},
+ "review":{"status":"independently reverified","reviewers":["/root/dot_p01_prior","/root/dot_p01_method","/root/dot_p01_repro"],"record":"hankel-decay--7e32a9--p01/review.md","checks":"12 tests, concurrent CLI publication, all three historical outputs byte identical, independent 32-seed comparison"},
+ "storage":{"status":"integrated and checked","ref":"main","commit":"abd80ab3a1d67ae71c59b75522767fde233e58b2"},
+ "remaining":{"scope":"No release-blocking finding. Method reviewer identified weak secondary modes as a worthwhile future stress test; the current result remains scoped to the existing grid.","catalog":"The existing example-pointer work is published in basics-r1.json for the shared Dot catalog owner.","background":"No background task started."}
+}
