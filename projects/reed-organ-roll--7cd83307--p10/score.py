@@ -19,6 +19,7 @@ class Score:
     beats: float
     initial: float
     frames: int
+    wind: str = "reservoir"
     notes: list = field(default_factory=list)
     pumps: list = field(default_factory=list)
     stops: list = field(default_factory=list)
@@ -54,7 +55,7 @@ def load(path):
         if not words or words[0].startswith("//"):
             continue
         kind, *args = words
-        if kind in ("title", "tempo", "length", "initial"):
+        if kind in ("title", "tempo", "length", "initial", "wind"):
             if kind in headers or not args or (kind != "title" and len(args) != 1):
                 raise ValueError(f"line {ln}: invalid or duplicate {kind}")
             headers[kind] = " ".join(args)
@@ -69,6 +70,11 @@ def load(path):
     if seconds > 360:
         raise ValueError("score exceeds 360 seconds")
     score = Score(headers["title"], tempo, beats, num(headers["initial"], 0, 1), round(seconds*RATE))
+    score.wind = headers.get("wind", "reservoir")
+    if score.wind not in ("reservoir", "direct"):
+        raise ValueError("wind must be reservoir or direct")
+    if score.wind == "direct" and score.initial != 0:
+        raise ValueError("direct wind bypasses storage; set initial to 0")
     if len(events) > 4096:
         raise ValueError("score exceeds 4096 events")
     for ln, kind, args in events:

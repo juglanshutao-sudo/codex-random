@@ -33,8 +33,8 @@ def registration(score, grid, pressure, dry):
            '<style>text{font-family:serif;fill:#201d1c}.small{font:11px monospace}.label{font:13px sans-serif}</style>',
            '<rect width="100%" height="100%" fill="#fff9ec"/>',
            f'<text x="38" y="43" font-size="32">{escape(score.title)}</text>',
-           f'<text x="40" y="70" class="label">BREATH REGISTER   /   {score.tempo:g} BPM   /   pitch rises ↑   ·   copper = pumping   ·   red = empty under load</text>',
-           '<text x="40" y="87" class="small">F foundation   /   C clarion   /   8 octave</text>']
+           f'<text x="40" y="70" class="label">BREATH REGISTER   /   {score.tempo:g} BPM   /   pitch rises ↑   ·   copper = pumping   ·   red = unpowered under load</text>',
+           f'<text x="40" y="87" class="small">F foundation   /   C clarion   /   8 octave   ·   {score.wind} wind</text>']
     stops = score.stops + [(score.frames, ())]
     for k in range(bars):
         first, last = k*8, min(k*8+8, score.beats)
@@ -91,10 +91,11 @@ def render(source, dest):
             for row in ledger:
                 writer.writerow(list(row[:5])+[f"{v:.9f}" for v in row[5:]])
         (tmp/"registration.svg").write_text(registration(score,grid,pressure,dry), encoding="utf-8")
-        summary = {"title":score.title, "score_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
+        summary = {"wind":score.wind, "title":score.title, "score_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
                    "rate_hz":RATE, "frames":len(pcm), "pcm_sha256":hashlib.sha256(pcm.tobytes()).hexdigest(),
                    "peak_dbfs":round(20*np.log10(np.max(np.abs(pcm.astype(float)))/32768),3) if np.any(pcm) else None,
-                   "cue_frames":cues, "empty_under_load_frames":dry,
+                   "cue_frames":cues, "unpowered_under_load_frames":dry,
+                   "empty_under_load_frames":dry if score.wind=="reservoir" else [],
                    "final_reserve":round(ledger[-1][-2],9),
                    "total_pumped":round(sum(r[5] for r in ledger),9),
                    "total_spent":round(sum(r[7] for r in ledger),9),
@@ -104,7 +105,7 @@ def render(source, dest):
         tmp.rename(dest)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    print(f"{score.title} | {len(pcm)/RATE:.3f} s | {len(dry)} empty spans | {dest}")
+    print(f"{score.title} | {len(pcm)/RATE:.3f} s | {len(dry)} unpowered spans | {dest}")
 
 
 def clip(folder, name, target):
@@ -115,10 +116,13 @@ def clip(folder, name, target):
     with wave.open(str(folder/"performance.wav"),"rb") as w:
         if w.getparams()[:4] != (1,2,RATE,manifest["frames"]) or not 0 <= a < b <= w.getnframes():
             raise ValueError("manifest and WAV format or duration disagree")
-        w.setpos(a)
-        raw = w.readframes(b-a)
-        if len(raw) != 2*(b-a):
+        # Verify and slice the same in-memory snapshot, including samples outside the cue.
+        pcm = w.readframes(w.getnframes())
+        if len(pcm) != 2 * manifest["frames"]:
             raise ValueError("performance has truncated samples")
+        if hashlib.sha256(pcm).hexdigest() != manifest.get("pcm_sha256"):
+            raise ValueError("PCM checksum disagrees with the manifest; render the score to a fresh directory")
+        raw = pcm[2*a:2*b]
     with target.open("xb") as output:
         with wave.open(output,"wb") as w:
             w.setparams((1,2,RATE,b-a,"NONE","not compressed"))

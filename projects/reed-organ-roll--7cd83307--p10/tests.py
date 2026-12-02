@@ -57,6 +57,47 @@ class Instrument(unittest.TestCase):
             dominant = np.argmax(abs(np.fft.rfft(w*np.hanning(len(w))))) * RATE/len(w)
             self.assertAlmostEqual(dominant,target, delta=4)
 
+    def test_feeder_bypass_and_rest(self):
+        body = "keys 0 3 A4\npump 0 .8 .8\npump 2 .8 .8"
+        base = BASE.replace("initial 0.5", "initial 0")
+        for mode in ("direct", "reservoir"):
+            s = self.score(body, base + f"wind {mode}\n")
+            grid,p,rows,dry = simulate(s)
+            pcm = synthesize(s,grid,p)
+            self.assertTrue(np.any(pcm[RATE//4:RATE//2]))
+            if mode == "direct":
+                self.assertTrue(np.all(pcm[RATE:2*RATE] == 0))
+                self.assertTrue(all(r[9] == r[10] == 0 for r in rows))
+                self.assertIn([int(.8*RATE),2*RATE],dry)
+            else:
+                self.assertTrue(np.any(pcm[RATE:2*RATE]))
+            for row in rows:
+                self.assertAlmostEqual(row[9]+row[5],row[10]+row[7]+row[8])
+        s = self.score("keys 0 3 A4\npump 1 .002 .6", base + "wind direct\n")
+        grid, pressure, _, _ = simulate(s)
+        self.assertTrue(np.any(synthesize(s, grid, pressure)[RATE:RATE+48]))
+        with self.assertRaisesRegex(ValueError, "set initial"):
+            self.score(body, BASE + "wind direct\n")
+        with self.assertRaisesRegex(ValueError, "wind must"):
+            self.score(body, base + "wind invented\n")
+
+    def test_clip_refuses_replaced_pcm_outside_cue(self):
+        self.score("keys 0 2 A4\ncue 0 first\ncue 1 last")
+        bundle = self.path.parent / "bundle"
+        render(self.path, bundle)
+        audio = bundle / "performance.wav"
+        with wave.open(str(audio)) as source:
+            params = source.getparams()
+            samples = bytearray(source.readframes(source.getnframes()))
+        samples[42] ^= 1
+        with wave.open(str(audio), "wb") as dest:
+            dest.setparams(params)
+            dest.writeframes(samples)
+        target = bundle / "last.wav"
+        with self.assertRaisesRegex(ValueError, "PCM checksum"):
+            clip(bundle, "last", target)
+        self.assertFalse(target.exists())
+
     def test_export_conservation_and_bit_exact_clip(self):
         self.score("keys 0 2.3 F#4 A4\npump 0 1 1\ncue 0 one\ncue 1 two")
         out = self.path.parent / "bundle"

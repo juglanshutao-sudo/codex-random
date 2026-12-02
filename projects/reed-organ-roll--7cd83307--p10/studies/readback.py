@@ -31,13 +31,13 @@ def inspect(folder):
         rms = float(np.mean((pcm[a:b]/32768)**2))**.5
         cue_db[cue] = round(20*math.log10(rms),2) if rms else None
     dry = []
-    for a,b in manifest["empty_under_load_frames"]:
+    for a,b in manifest.get("unpowered_under_load_frames", manifest["empty_under_load_frames"]):
         maximum = int(np.max(np.abs(pcm[a:b])))
         assert maximum == 0
         dry.append({"start_s":round(a/rate,4),"end_s":round(b/rate,4),"max_abs_pcm":maximum})
     return {"rate_hz":rate,"frames":frames,"seconds":frames/rate,
             "peak_abs_int16":int(np.max(np.abs(pcm))),"cue_rms_dbfs":cue_db,
-            "empty_under_load":dry,"largest_row_balance_error":balance}
+            "unpowered_under_load":dry,"largest_row_balance_error":balance}
 
 
 if __name__=="__main__":

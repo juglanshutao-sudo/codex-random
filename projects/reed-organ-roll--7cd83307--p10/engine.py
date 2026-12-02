@@ -20,6 +20,8 @@ def simulate(score):
         at(b)["off"].append(p)
     for a, b, amount in score.pumps:
         at(a)["stroke"] = (a, b, amount)
+        if score.wind == "direct":
+            at((a+b)//2)  # Preserve the crest of strokes shorter than one grid interval.
         at(b)
     for a, ranks in score.stops:
         at(a)["ranks"] = ranks
@@ -40,17 +42,27 @@ def simulate(score):
         if pump and pump[1] <= a:
             pump = None
         supply = 0
+        inlet_rate_at_end = 0.0
         if pump:
             x, y, amount = pump
             supply = amount * (stroke_fraction((b-x)/(y-x)) - stroke_fraction((a-x)/(y-x)))
+            if b < y:
+                inlet_rate_at_end = .5 * amount * math.pi * RATE/(y-x) * math.sin(math.pi*(b-x)/(y-x))
         dt = (b-a)/RATE
         demand = (LEAK + len(keys) * sum(RANKS[r][1] for r in ranks)) * dt
-        spent = min(demand, reserve + supply)
-        spill = max(0., reserve + supply - spent - 1.)
-        new = min(1., max(0., reserve + supply - spent))
-        pressure.append(math.sqrt(new))
-        # The marked interval starts at the first actually empty boundary with open reeds.
-        if keys and ranks and reserve == 0 and new == 0:
+        if score.wind == "direct":
+            # Flow through the open feeder valve is available only during the stroke.
+            spent = min(demand, supply)
+            spill, new = supply - spent, 0.
+            next_pressure = math.sqrt(min(1., inlet_rate_at_end / (demand/dt)))
+        else:
+            spent = min(demand, reserve + supply)
+            spill = max(0., reserve + supply - spent - 1.)
+            new = min(1., max(0., reserve + supply - spent))
+            next_pressure = math.sqrt(new)
+        unpowered = pressure[-1] == 0 and next_pressure == 0
+        pressure.append(next_pressure)
+        if keys and ranks and unpowered:
             if dry_start is None:
                 dry_start = a
         elif dry_start is not None:
