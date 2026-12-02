@@ -35,3 +35,5 @@ V0 先由 Ghostscript 10.05.1 写三页 PDF，pdfinfo 独立确认页数，再�
 V1 用真实 CLI 测定原文偏移、嵌套及数据边界、三种换行、后置页数、截断、未闭合和零页输入。七项测试全部通过。[测试输出](evidence/v1-tests.txt) · [完整示例 JSON](evidence/demo.json)
 
 装有 gs、pdfinfo 和 pdftops 时，可运行 `python3 evidence/probe.py` 从原始三页图形重新生成两个实例。日常查看随附实例仅需 Python。
+
+V2 复现了独立评审提交的嵌套文档反例。遇到没有配对开标记的 EndData 或 EndBinary 时，现在先检查块结构，再跳过内层页面信息。回归测试核对两种错误的准确字节偏移，复查原有嵌套合法数据块。[评审记录](../_lab/batches/20261202-ef739a/reviews/P08/p15.md) · [测试](evidence/v2-tests.txt)

@@ -45,6 +45,12 @@ class IndexTest(unittest.TestCase):
         self.assertEqual(raw[block['payload_start']:block['payload_end']], payload)
         self.assertEqual([p['label'] for p in report['pages']], ['real'])
 
+    def test_nested_stray_closers_have_offsets(self):
+        for closer in (b'%%EndData', b'%%EndBinary'):
+            raw = HEADER + b'%%Pages: 0\n%%BeginDocument: embedded\n' + closer + b'\n%%EndDocument\n%%EOF\n'
+            issue = run(raw, 2)['diagnostics'][0]
+            self.assertEqual((issue['code'], issue['offset']), ('unexpected-data-end', raw.index(closer)))
+
     def test_partial_and_impossible_blocks(self):
         base = HEADER + b'%%Pages: 1\n%%Page: real 1\n'
         for broken, code in [(b'%%BeginData: 42 ASCII Lines\nfoo\n', 'truncated-data'),

@@ -132,10 +132,10 @@ def scan(data):
                 if not scopes or key != scopes[-1][0]:
                     raise StructureError('scope-mismatch', start, 'unexpected ' + key.decode())
                 scopes.pop()
-            elif scopes:
-                continue
             elif key in (b'EndData', b'EndBinary'):
                 raise StructureError('unexpected-data-end', start, 'missing corresponding Begin marker')
+            elif scopes:
+                continue
             elif key == b'Page' and colon:
                 in_header = False
                 if trailer is not None:
