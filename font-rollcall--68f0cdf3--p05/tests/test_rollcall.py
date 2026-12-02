@@ -32,11 +32,77 @@ class Delivery(unittest.TestCase):
         self.assertEqual([x["slot"] for x in report["faces"]], ["Bold", "Regular"])
         self.assertEqual(report["faces"][0]["names"]["6"], "NotoSansThai-Bold")
 
-    def test_distinct_files_collide_even_after_renaming(self):
+    def test_identical_bytes_classified_as_duplicate_file(self):
         shutil.copy(REGULAR, self.tmp / "alternate.ttf")
         code, report = check(self.tmp, REGULAR)
+        self.assertEqual(code, 0)
+        self.assertEqual({i["code"] for i in report["findings"]}, {"file.duplicate"})
+        self.assertEqual(len(report["faces"]), 1)
+        self.assertEqual(len(report["files"][0]["paths"]), 2)
+        self.assertEqual(check("--strict", self.tmp, REGULAR)[0], 1)
+
+    def test_different_content_with_same_names_still_collides(self):
+        path = self.tmp / "revision.ttf"
+        with TTFont(REGULAR) as font:
+            font["head"].fontRevision = 11.25
+            font.save(path)
+        code, report = check(path, REGULAR)
         self.assertEqual(code, 1)
         self.assertEqual({i["code"] for i in report["findings"]}, {"slot.overlap", "ps.collision"})
+
+    def localized(self, filename, ps, french_or_chinese):
+        path = self.tmp / filename
+        with TTFont(REGULAR) as font:
+            for name_id in (1, 6):
+                font["name"].removeNames(nameID=name_id)
+                font["name"].setName(ps, name_id, 3, 1, 0x409)
+            language, local = french_or_chinese
+            font["name"].setName(local, 1, 3, 1, language)
+            font.save(path)
+        return path
+
+    def test_same_chinese_id1_in_distinct_english_families(self):
+        a = self.localized("a.ttf", "Alpha", (0x804, "本地家族"))
+        b = self.localized("b.ttf", "Beta", (0x804, "本地家族"))
+        code, report = check(a, b)
+        self.assertEqual(code, 1)
+        self.assertEqual([i["code"] for i in report["findings"]], ["slot.overlap"])
+        self.assertIn("0x0804", report["findings"][0]["detail"])
+
+    def test_unrelated_locales_never_share_a_slot(self):
+        a = self.localized("a.ttf", "Alpha", (0x804, "Alias"))
+        b = self.localized("b.ttf", "Beta", (0x40c, "Alias"))
+        self.assertEqual(check(a, b)[0], 0)
+
+
+    def test_locale_views_compare_ttc_and_loose_file_without_guessing(self):
+        zh = self.localized("zh.ttf", "Alpha", (0x804, "共同"))
+        peer = self.localized("peer.ttf", "Beta", (0x804, "共同"))
+        other = self.localized("fr.ttf", "Gamma", (0x40c, "Nom"))
+        coll = self.tmp / "collection.ttc"
+        with TTFont(zh) as a, TTFont(other) as b:
+            group = TTCollection()
+            group.fonts = [a, b]
+            group.save(coll)
+        code, report = check("--locale", "3:0x804", "--locale", "3:0x409", coll, peer)
+        self.assertEqual(code, 1)
+        chinese, english = report["locale_views"]
+        self.assertEqual(chinese["families"], [dict(family="共同", slots={"Regular": [f"{coll}#0", f"{peer}#0"]})])
+        self.assertEqual([u["face"] for u in chinese["unresolved"]], [f"{coll}#1"])
+        self.assertEqual(chinese["unresolved"][0]["available"], ["3:0x0409", "3:0x040c"])
+        self.assertEqual(len(english["families"]), 3)
+        self.assertEqual(english["unresolved"], [])
+
+    def test_ambiguous_encodings_have_no_single_family_owner(self):
+        path = self.localized("ambiguous.ttf", "Alpha", (0x804, "甲"))
+        with TTFont(path) as font:
+            font["name"].setName("乙", 1, 3, 10, 0x804)
+            revised = self.tmp / "variants.ttf"
+            font.save(revised)
+        _, report = check("--locale", "3:0x804", revised)
+        view = report["locale_views"][0]
+        self.assertEqual(view["families"], [])
+        self.assertEqual(set(view["unresolved"][0]["families"]), {"甲", "乙"})
 
     def test_collection_indices_and_real_face_count(self):
         path = self.tmp / "kit.ttc"

@@ -1,4 +1,4 @@
-# 字库点名册 · Font Rollcall
+# 字体点名册 · Font Rollcall
 
 交付一套字体给排版同事前，检查哪些文件会争用同一个安装名称或同一个粗斜体按钮。输入字体文件或目录，输出可读清单与 CI 可保存的 JSON。无需安装待测字体。
 
@@ -8,6 +8,7 @@
 
 ```sh
 python rollcall.py samples
+python rollcall.py --locale 3:0x0409 --locale 3:0x0804 samples
 python demo.py
 python rollcall.py --strict --json samples > report.json
 python -m json.tool report.json
@@ -22,6 +23,7 @@ python -m unittest discover -s tests -v
 
 | 发现 | 复核位置与下一步 |
 | --- | --- |
+| `file.duplicate` | 多个文件的整文件 SHA-256 相同。清单保留全部路径，只检测一次；默认警告，严格模式阻止重复打包。 |
 | `ps.collision` | 两个字面至少有一条 name ID 6 完全相同。检查是否误打包旧版或重复导出，在字体源工程核对 PostScript 名。 |
 | `slot.overlap` | 两个字面的兼容名称 ID 1 和 OS/2 粗斜槽相同。检查是否应拆为两个兼容家族，并用 ID 16 建立排印家族。 |
 | `style.bold` / `style.italic` | 核对 OS/2.fsSelection 的 bit 5/0 与 head.macStyle 的 bit 0/1。 |
@@ -29,9 +31,15 @@ python -m unittest discover -s tests -v
 | `ps.invalid` / `ps.variants` | 前者指名称含非法字符或超过 63 个字符，后者警告各语言或平台的 PS 记录不同。 |
 | `name.missing` / `name.decode` | 核对必要名称 ID 1、2、6 和原始编码。 |
 
-每个字面保留 ID 1/2/6/16/17 的解码记录及平台、编码、语言编号。简表依次优先 Windows 美国英语、Mac 英语、Unicode 平台以及其他记录。排印名称缺省时回退至兼容名称。ID 16/17 可跨宽度和字重分组；四式槽只读 ID 1 和 fsSelection bit 0/5。OBLIQUE 可与 ITALIC 独立设置，单看 OBLIQUE 不改动四式槽。两个路径指向同一解析路径时只检查一次，另存的两个独立文件会作为两个交付项比较。
+每个字面保留 ID 1/2/6/16/17 的解码记录及平台、编码、语言编号。简表依次优先 Windows 美国英语、Mac 英语、Unicode 平台以及其他记录。排印名称缺省时回退至兼容名称。ID 16/17 可跨宽度和字重分组；四式槽只读 ID 1 和 fsSelection bit 0/5。OBLIQUE 可与 ITALIC 独立设置，单看 OBLIQUE 不改动四式槽。同一解析路径只扫描一次。不同路径如整文件 SHA-256 相同，会合并为一组副本。内容不同的字体继续比较，集合内每个字面使用独立索引；重新打包并修改过文件元数据的版本也会参与比较。
 
-JSON 含 schema、faces、findings 和 input_errors。退出码 0 表示已读字面无触发门禁的发现，1 表示错误级发现或严格模式下的警告，2 表示输入不完整或 CLI 用法错误。每条发现列出涉及的完整路径和集合索引，机器应按 code 聚合。可在 CI 保留 JSON 后按进程状态终止发布。
+JSON schema 2 含 faces、files、findings、locale_views 和 input_errors。files 记录 SHA-256、路径和集合字面索引。退出码 0 表示已读字面无触发门禁的发现，1 表示错误级发现或严格模式下的警告，2 表示输入不完整或 CLI 用法错误。每条发现列出涉及的完整路径和集合索引，机器应按 code 聚合。可在 CI 保留 JSON 后按进程状态终止发布。
+
+## 对照两个地区的样式归属
+
+`--locale 3:0x0804 --locale 3:0x0411` 分别展开 Windows 简体中文、日语名称。每个地区列出 ID 1 家族、已占用的 Regular / Italic / Bold / Bold Italic 槽，以及相应的文件路径和集合编号。同一槽若出现多个内容不同的字面，可查 `slot.overlap` 的地区和完整成员。主审计始终覆盖全部可比较地区。
+
+当该语言缺 ID 1、同地区多个编码给出不同家族或样式位矛盾时，地区视图给出无法确定的原因，并列出可核对的已有平台语言编号。缺少某地区名称本身不触发安装冲突。在系统 Noto Sans CJK 的 Regular 与 Bold 两个真实集合上，日语视图可确定 JP 及 Mono JP 共四个字面，简中视图可确定 SC 及 Mono SC 共四个字面。[20 字面实际报告](evidence/cjk-regions.txt)
 
 ## 需求、参照与范围
 
@@ -43,7 +51,7 @@ Adobe 记录过不同显示名共享内部 PostScript 名导致字体添加失�
 | 阅读 Apple TrueType Reference Manual 与 CoreText 注册文档 | 以所有 ID 6 记录作跨文件比对，输出证据；未模拟平台缓存、激活顺序、按进程注册。[CoreText](https://developer.apple.com/documentation/coretext/ctfontmanagerregistergraphicsfont(_:_:)) |
 | 实际运行 Fontconfig 2.15 的 fc-query 并与 fontTools 读数交叉检查 | 单文件名称与系统工具输出相符；本工具增加跨文件槽位冲突，系统实际的字体匹配策略仍由排版平台决定。[原始结果](evidence/v0.txt) · [Fontconfig](https://www.freedesktop.org/wiki/Software/fontconfig/) |
 
-范围为静态 OpenType 命名及样式链接；遇到可变字体记录默认字面并在 JSON 标示 variable，命名实例、轮廓、字体渲染与安装行为需另行验证。当前 V1 的兼容家族取首选显示名称，跨地区同名的覆盖是后续独审的重点。单文件名只作定位，未用文件名推断字重。输入是本地发行包，不触碰操作系统字体设置。
+范围为静态 OpenType 命名及样式链接；遇到可变字体记录默认字面并在 JSON 标示 variable，命名实例、轮廓、字体渲染与安装行为需另行验证。每条可比较的 ID 1 都按平台、语言、规范等价名称（NFC）及四式槽核对。当前匹配平台 0、1、3 的标准语言编号；大于等于 0x8000 的文件内语言标签索引只在原始记录列出。跨平台本地化别名、实际系统回退顺序，仍需在目标排版系统核对。单文件名只作定位，未用文件名推断字重。输入是本地发行包，不触碰操作系统字体设置。
 
 ## 立项与证据
 
