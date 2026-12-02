@@ -1,6 +1,6 @@
 # 批次 20261201-a9e47c31
 
-项目负责人按 P01–P16 分工。研究、实现与复验状态均取自各项目的 project.json 和独立评审记录。已通过本地研发评审 14/16，其中探索 4 项，有文档需求依据的实用工具 4 项。
+项目负责人按 P01–P16 分工。研究、实现与复验状态均取自各项目的 project.json 和独立评审记录。已通过本地研发评审 15/16，其中探索 4 项，有文档需求依据的实用工具 4 项。
 
 登记序号 866–881。[远端登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3) · [备选比较和运行环境](discovery.md) · [批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-a9e47c31)
 
@@ -20,7 +20,7 @@
 | P10 | [晚祷窗花 · Disk Vespers](../../../disk-vespers--a9e47c31--p10/) | A | 沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘 | 已通过独立评审与复验 | [体验或数据](../../../disk-vespers--a9e47c31--p10/evidence/folio.webp) · [需求或价值](../../../disk-vespers--a9e47c31--p10/docs/design.md) | [p09](../../../disk-vespers--a9e47c31--p10/docs/review-p09.md) |
 | P11 | [Needle Align · 双语句段对齐](../../../needle-align--a9e47c31--p11/) | E | 用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义 | 已通过独立评审与复验 | [体验或数据](../../../needle-align--a9e47c31--p11/examples/review.tmx) · [需求或价值](../../../needle-align--a9e47c31--p11/README.md) | [p12](../../../needle-align--a9e47c31--p11/docs/review-p12.md) |
 | P12 | [Quorum Map · 法定集合检查器](../../../quorum-map--a9e47c31--p12/) | G | 对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集 | 已通过独立评审与复验 | [体验或数据](../../../quorum-map--a9e47c31--p12/evidence/shared.certificate.json) · [需求或价值](../../../quorum-map--a9e47c31--p12/README.md) | [p11](../../../quorum-map--a9e47c31--p12/docs/review-p11.md) |
-| P13 | [ink-subsets](../../../ink-subsets--a9e47c31--p13/) | D | 以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样 | 已登记 | 见目录 | [p14](../../../ink-subsets--a9e47c31--p13/docs/review-p14.md) |
+| P13 | [套印工房 · Pullproof](../../../ink-subsets--a9e47c31--p13/) | D | 以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样 | 已通过独立评审与复验 | [体验或数据](../../../ink-subsets--a9e47c31--p13/evidence/tidal-heron-folio.pdf) · [需求或价值](../../../ink-subsets--a9e47c31--p13/docs/design.md) | [p14](../../../ink-subsets--a9e47c31--p13/docs/review-p14.md) |
 | P14 | [Glacier Core · 粒雪柱年代剖面](../../../glacier-core--a9e47c31--p14/) | F | 随年积累与保质量的密度演化把层水当量映射成深度和年代区间 | 已通过独立评审与复验 | [体验或数据](../../../glacier-core--a9e47c31--p14/examples/drift-ridge/profile.svg) · [需求或价值](../../../glacier-core--a9e47c31--p14/docs/references.md) | [p13](../../../glacier-core--a9e47c31--p14/docs/review-p13.md) |
 | P15 | [split-pot](../../../split-pot--a9e47c31--p15/) | B | 一人将异质物品划成三包、对手以有限行动先取或延后，连续轮资源延续 | 已登记 | 见目录 | 尚待评审 |
 | P16 | [De Bruijn Lock · 绑定与归约见证](../../../debruijn-lock--a9e47c31--p16/) | G | 把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获 | 已通过独立评审与复验 | [体验或数据](../../../debruijn-lock--a9e47c31--p16/evidence/successor.json) · [需求或价值](../../../debruijn-lock--a9e47c31--p16/docs/design.md) | [review16](../../../debruijn-lock--a9e47c31--p16/docs/review-review16.md) |
