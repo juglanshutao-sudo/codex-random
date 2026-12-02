@@ -8,7 +8,7 @@ import re
 import sys
 import tempfile
 
-from graph import solve
+from graph import solve, suggest_single_block
 from sheets import render
 
 
@@ -117,6 +117,7 @@ def arguments():
     modes = parser.add_subparsers(dest="mode", required=True)
     for mode, help_text in [("new", "create a project"), ("edit", "change a saved project"),
                             ("check", "print shortest-route diagnostics as JSON"),
+                            ("suggest", "find every one-word block that yields a unique shortest route"),
                             ("export", "publish the puzzle and answer HTML")]:
         sub = modes.add_parser(mode, help=help_text)
         sub.add_argument("project", type=Path)
@@ -130,6 +131,9 @@ def arguments():
             sub.add_argument("--block", action="append", default=[], metavar="WORD")
             if not creating:
                 sub.add_argument("--allow", action="append", default=[], metavar="WORD")
+        if mode == "suggest":
+            sub.add_argument("--max-checks", type=int, default=200,
+                             help="maximum number of candidate deletions to check (default: 200)")
         if mode == "export":
             sub.add_argument("output", type=Path, help="new output directory")
             sub.add_argument("--unique-only", action="store_true")
@@ -165,6 +169,11 @@ def main():
                 save(args.project, project, new=False)
         elif args.mode == "check":
             print(json.dumps(analyze(load(args.project)), indent=2))
+        elif args.mode == "suggest":
+            project = load(args.project)
+            result = suggest_single_block(project["words"], project["start"], project["end"],
+                                          project["blocked"], args.max_checks)
+            print(json.dumps(result, indent=2))
         else:
             export(load(args.project), args.output, args.unique_only)
     except (ValueError, OSError) as error:

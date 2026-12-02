@@ -116,7 +116,21 @@ def soundtrack(pane,path):
         w.writeframes(pcm.astype('<i2').tobytes())
 
 
+def require_distinct(first, second):
+    a, b = first.resolve(), second.resolve()
+    if (a == b or a in b.parents or b in a.parents
+            or (a.exists() and b.exists() and a.samefile(b))):
+        raise ValueError("outputs and input must name distinct files")
+
+
 def make_movie(seed,path,ledger):
+    if ledger is not None:
+        require_distinct(path, ledger)
+        if ledger.is_dir():
+            raise ValueError("ledger path names a directory")
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_dir():
+        raise ValueError("movie path names a directory")
     path.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         temp=Path(tmp)
@@ -140,13 +154,16 @@ def make_movie(seed,path,ledger):
         subprocess.run(['ffmpeg','-v','error','-y','-i',str(temp/'video.mp4'),'-i',str(temp/'audio.wav'),
                         '-c:v','copy','-c:a','aac','-b:a','112k','-movflags','+faststart',
                         str(temp/'film.mp4')],check=True)
+        if ledger is not None:
+            with tempfile.TemporaryDirectory(dir=ledger.parent) as staging:
+                report = Path(staging)/'report.json'
+                report.write_text(json.dumps(dict(seed=seed,fps=FPS,frames=rows),indent=1)+'\n')
+                report.replace(ledger)
         (temp/'film.mp4').replace(path)
-    if ledger is not None:
-        ledger.parent.mkdir(parents=True,exist_ok=True)
-        ledger.write_text(json.dumps(dict(seed=seed,fps=FPS,frames=rows),indent=1)+'\n')
 
 
 def board(path, output):
+    require_distinct(path, output)
     # The sheet deliberately uses the finished, decoded H.264 video.
     tile_w,tile_h=400,180
     sheet=Image.new('RGB',(3*tile_w+32,2*(tile_h+28)+46),(22,34,39))
@@ -174,9 +191,15 @@ def main():
     contact=commands.add_parser('board'); contact.add_argument('path',type=Path); contact.add_argument('output',type=Path)
     args=parser.parse_args()
     if args.action=='movie':
-        make_movie(args.seed,args.path,args.ledger)
+        try:
+            make_movie(args.seed,args.path,args.ledger)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     elif args.action=='board':
-        board(args.path,args.output)
+        try:
+            board(args.path,args.output)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     else:
         if not 0<=args.number<COUNT: parser.error(f'frame must be between 0 and {COUNT-1}')
         pane=Pane(args.seed)

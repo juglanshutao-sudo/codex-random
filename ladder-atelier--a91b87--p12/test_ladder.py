@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from graph import solve
+from graph import solve, suggest_single_block
 
 
 class SolverTests(unittest.TestCase):
@@ -53,6 +53,44 @@ class SolverTests(unittest.TestCase):
             observed = set(map(tuple, actual["witnesses"]))
             self.assertEqual(len(observed), min(2, len(optimal)))
             self.assertTrue(observed <= optimal)
+
+
+class SuggestTests(unittest.TestCase):
+    def test_longer_route_and_unsolvable_removals(self):
+        words = "CAC ABB BCB BBB AAA ACC ACB CBA ACA CCB BAC BAA BCC ABC".split()
+        result = suggest_single_block(words, "CAC", "ABB")
+        self.assertEqual((result["original"]["steps"], result["original"]["count"]), (5, 4))
+        self.assertEqual(result["fixes"], [dict(block="BCC", steps=6,
+                               witness="CAC BAC BAA AAA ACA ACB ABB".split())])
+        cube = ["".join(w) for w in itertools.product("ab", repeat=3)]
+        self.assertEqual(suggest_single_block(cube, "aaa", "bbb")["status"], "no_single_block")
+        self.assertEqual(suggest_single_block(cube, "aaa", "aab")["minimum_blocks"], 0)
+        self.assertEqual(suggest_single_block(["aa", "bb"], "aa", "bb")["status"], "unreachable")
+
+    def test_compare_all_deletions_against_simple_routes(self):
+        rng = random.Random(119)
+        for _ in range(50):
+            words = ["".join(w) for w in itertools.product("ab", repeat=3) if rng.random() > .15]
+            start, end = rng.sample(words, 2)
+            def winners(block):
+                remaining = set(words) - {block}
+                frontier = [(start,)]
+                while frontier:
+                    finished = [p for p in frontier if p[-1] == end]
+                    if finished:
+                        return finished
+                    frontier = [p + (w,) for p in frontier for w in remaining
+                                if w not in p and sum(a != b for a,b in zip(w,p[-1])) == 1]
+                return []
+            if len(winners(None)) < 2:
+                continue
+            expected = {}
+            for word in set(words) - {start, end}:
+                paths = winners(word)
+                if len(paths) == 1:
+                    expected[word] = paths[0]
+            actual = suggest_single_block(words,start,end)["fixes"]
+            self.assertEqual({fix["block"]: tuple(fix["witness"]) for fix in actual}, expected)
 
 
 class CliTests(unittest.TestCase):
@@ -118,6 +156,25 @@ class CliTests(unittest.TestCase):
         self.assertIn("in use", self.cli("edit",self.project,"--title","new",status=2))
         self.assertTrue(marker.exists())
         self.assertEqual(self.project.read_bytes(), before)
+
+    def test_suggestions_are_read_only_and_guarded(self):
+        before = self.project.read_bytes()
+        self.assertIn("candidate checks",self.cli("suggest",self.project,"--max-checks","1",status=2))
+        result = json.loads(self.cli("suggest",self.project))
+        self.assertEqual(result["minimum_blocks"], 1)
+        self.assertEqual({f["block"] for f in result["fixes"]}, {"MIKE", "LIKE"})
+        self.assertEqual(before,self.project.read_bytes())
+        fix = result["fixes"][0]
+        self.cli("edit",self.project,"--block",fix["block"])
+        self.assertEqual(self.result()["witnesses"], [fix["witness"]])
+
+    def test_direct_edge_export_singular_move(self):
+        self.cli("edit",self.project,"--end","LIKE")
+        folder = self.root / "one-move"
+        self.cli("export",self.project,folder,"--unique-only")
+        self.assertIn("in 1 move.",(folder / "puzzle.html").read_text())
+        self.assertIn("Shortest length: 1 move.",(folder / "answer.html").read_text())
+        self.assertEqual((folder / "puzzle.html").read_text().count('class="rung"'), 2)
 
     def test_reject_invalid_project_schema(self):
         data = json.loads(self.project.read_text())

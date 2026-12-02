@@ -9,6 +9,7 @@
 ```sh
 python3 -B ladder.py new lake.json --dict examples/lakeside.txt --start LAKE --end MIST --title "Mist on the lake"
 python3 -B ladder.py check lake.json
+python3 -B ladder.py suggest lake.json
 python3 -B ladder.py edit lake.json --block MIKE
 python3 -B ladder.py check lake.json
 python3 -B ladder.py export lake.json handouts --unique-only
@@ -30,6 +31,14 @@ python3 -B ladder.py check lake.json
 
 `check` 以 JSON 返回 `status`、最短换字次数 `steps`、精确路径总数 `count` 和最多两条不同的完整路径 `witnesses`。无解为 `unreachable/null/0/[]`；语法、工程、输入与导出约束错误返回进程码 2。最短路径的唯一性仅对这个词库和当前禁词成立。
 
+## 让多解题只留一解
+
+运行 `python3 -B ladder.py suggest lake.json` 可查看所有**只添一个屏蔽词**即可得到唯一最短解的改法。结果按修改后的最短步数、再按词的字母顺序排列。示例的三个原始解中，禁用 LIKE 或 MIKE 均能留下五步唯一解。每个建议给出修改后的步数与完整见证。挑选合适的词，用 `edit --block WORD` 应用，再用 `check` 复核。建议命令只读取工程。
+
+判定先取两条原始最短路径。若所禁词在这两条路径中都没有出现，两条最短路径一定仍然存在。因此只须逐个试禁两条见证中出现的中间词，重新计算可达性和最短解数，就能找全所有单词改法。禁用两条共有的词可能使新最短解变长，建议列表也包含这种结果。若原长度为 D 步，最多需做 2(D−1) 次额外求解。默认上限为 200 次；超限会在枚举前报告需要的实际次数。可用 `--max-checks N` 显式调整。
+
+`already_unique` 表示无需修改；`single_block_available` 表示至少一种单词改法；`no_single_block` 表示已穷尽单词改法；`unreachable` 表示原本无解。后两种状态不搜索多词组合。输出里的 `minimum_blocks` 仅在已证实零次或一次足够时有数值。[示例建议](evidence/demo/suggestions.json)
+
 ## 算法与证据
 
 每个词按字母位置建立通配模式索引。广度优先搜索逐层推进；对于同层中继续通向同一邻词的不同前驱，累加它们各自的最短路径数。初次找到终点后仍遍历其全部前驱所在的层。每个路径按倒数第二个词分组，利用组的路径数可取出第零和第一条见证，无须枚举全部答案。遍历顺序固定。对于 N 个可用词、长度 L，建立 N×L 项索引，Python 字符串切片使构建的字符工作量为 O(NL²)。每个桶最多 26 个词，搜索仅维护所访词的距离、路径计数与最短前驱。
@@ -39,7 +48,7 @@ sh demo.sh /tmp/lake-first-run
 python3 -B -m unittest -v
 ```
 
-请选择新的输出目录。作者使用 Python 3.12.14 验证七项测试，含 90 个固定种子小图与独立逐路径穷举比较、7 维二元词图的 5,040 解、从命令行重开编辑、错误输入回滚、无解及分离导出。示例两份 HTML 已经 Chromium 排版并以 A4 打印到 PDF，每份一页；抽取文字核对得到题页四个中间空位及答案页五次换字。[可重开工程](evidence/demo/lakeside.json) · [多解诊断](evidence/demo/ambiguous.json) · [唯一解诊断](evidence/demo/unique.json) · [谜页](evidence/demo/worksheets/puzzle.html) · [答案](evidence/demo/worksheets/answer.html) · [作者测试](evidence/demo/tests.txt)
+请选择新的输出目录。作者使用 Python 3.12.14 验证十一项测试，含 90 个固定种子小图与独立逐路径穷举比较、7 维二元词图的 5,040 解、从命令行重开编辑、错误输入回滚、无解、一步题的单数措辞及分离导出。增补测试枚举小图中的每个可禁词与每条简单路径，另用一例四条并列五步解的词图验证：禁去共有词后，唯一剩余路线长达六步。示例两份 HTML 已经 Chromium 排版并以 A4 打印到 PDF，每份一页；抽取文字核对得到题页四个中间空位及答案页五次换字。[可重开工程](evidence/demo/lakeside.json) · [多解诊断](evidence/demo/ambiguous.json) · [唯一解诊断](evidence/demo/unique.json) · [谜页](evidence/demo/worksheets/puzzle.html) · [答案](evidence/demo/worksheets/answer.html) · [作者测试](evidence/demo/tests.txt)
 
 ## 需求和参考
 

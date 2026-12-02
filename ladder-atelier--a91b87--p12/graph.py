@@ -50,3 +50,37 @@ def solve(words, start, end, blocked=()):
     return {"status": "unreachable" if total == 0 else "unique" if total == 1 else "ambiguous",
             "steps": distance.get(end), "count": total,
             "witnesses": [witness(n) for n in range(min(total, 2))]}
+
+
+def suggest_single_block(words, start, end, blocked=(), max_checks=200):
+    """List every one-word deletion that leaves a unique shortest route."""
+    if max_checks < 0:
+        raise ValueError("--max-checks must be nonnegative")
+    original = solve(words, start, end, blocked)
+    result = {"original": original, "status": None, "minimum_blocks": None,
+              "checked": 0, "fixes": []}
+    if original["count"] == 0:
+        result["status"] = "unreachable"
+        return result
+    if original["count"] == 1:
+        result.update(status="already_unique", minimum_blocks=0)
+        return result
+
+    # A deletion outside both witnesses leaves both original shortest routes.
+    candidates = sorted({word for path in original["witnesses"] for word in path[1:-1]})
+    if len(candidates) > max_checks:
+        raise ValueError(f"need {len(candidates)} candidate checks; "
+                         f"rerun with --max-checks {len(candidates)} or higher")
+    existing = set(blocked)
+    for word in candidates:
+        after = solve(words, start, end, existing | {word})
+        if after["count"] == 1:
+            result["fixes"].append({"block": word, "steps": after["steps"],
+                                    "witness": after["witnesses"][0]})
+    result["checked"] = len(candidates)
+    result["fixes"].sort(key=lambda fix: (fix["steps"], fix["block"]))
+    if result["fixes"]:
+        result.update(status="single_block_available", minimum_blocks=1)
+    else:
+        result["status"] = "no_single_block"
+    return result

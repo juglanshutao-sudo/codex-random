@@ -25,12 +25,14 @@ li { padding: .22rem .65rem; break-inside: avoid }
 def render(project, result, answer):
     title = escape(project["title"])
     label = "Answer key" if answer else "Puzzle sheet"
+    steps = result["steps"]
+    moves = f"{steps} move" if steps == 1 else f"{steps} moves"
     if answer:
         routes = []
         for index, route in enumerate(result["witnesses"], 1):
             routes.append(f'<h2>Route {index}</h2><p class="route">' +
                           " → ".join(map(escape, route)) + "</p>")
-        body = (f'<p>Shortest length: {result["steps"]} moves. '
+        body = (f'<p>Shortest length: {moves}. '
                 f'Number of shortest routes in this word bank: {result["count"]}.</p>' +
                 "".join(routes))
         if result["count"] > 2:
@@ -39,11 +41,10 @@ def render(project, result, answer):
         blocked = set(project["blocked"])
         bank = sorted(w for w in project["words"]
                       if len(w) == len(project["start"]) and w not in blocked)
-        steps = result["steps"]
         rungs = [project["start"]] + [""] * (steps - 1) + [project["end"]]
         lines = "".join(f'<li><span class="rung">{escape(word)}</span></li>' for word in rungs)
         body = (f"<p>Change exactly one letter per move. Use words from the bank below. "
-                f"Reach {escape(project['end'])} in {steps} moves.</p>"
+                f"Reach {escape(project['end'])} in {moves}.</p>"
                 f"<ol>{lines}</ol><h2>Word bank</h2>"
                 f'<p class="bank">{" · ".join(map(escape, bank))}</p>')
     return (f'<!doctype html>\n<html lang="en"><meta charset="utf-8">'
