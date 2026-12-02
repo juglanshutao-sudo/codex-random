@@ -1,0 +1,462 @@
+{
+  "schema": "branch-goban/1",
+  "policy": "simple-ko/no-suicide",
+  "source_sha256": "428371e952dbff74341a5f89ecacffdf27b983dbada7a1884205564bfed292ed",
+  "games": [
+    [
+      {
+        "id": 1,
+        "parent": null,
+        "children": [
+          2,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16
+        ],
+        "line": 1,
+        "byte": 1,
+        "action": "setup",
+        "properties": {
+          "FF": [
+            "4"
+          ],
+          "GM": [
+            "1"
+          ],
+          "CA": [
+            "UTF-8"
+          ],
+          "SZ": [
+            "5"
+          ],
+          "GN": [
+            "记录与规则诊断"
+          ],
+          "AB": [
+            "bc",
+            "dc",
+            "cd"
+          ],
+          "AW": [
+            "bb",
+            "db",
+            "ca",
+            "cc"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 0,
+        "capture": [],
+        "by_black": 0,
+        "by_white": 0,
+        "next": "B",
+        "board": [
+          "..O..",
+          ".O.O.",
+          ".XOX.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "children": [
+          3,
+          6
+        ],
+        "line": 3,
+        "byte": 86,
+        "action": "B cb",
+        "properties": {
+          "B": [
+            "cb"
+          ],
+          "N": [
+            "黑提子"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 1,
+        "capture": [
+          "cc"
+        ],
+        "by_black": 1,
+        "by_white": 0,
+        "next": "W",
+        "board": [
+          "..O..",
+          ".OXO.",
+          ".X.X.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "children": [
+          4
+        ],
+        "line": 4,
+        "byte": 109,
+        "action": "annotation",
+        "properties": {
+          "C": [
+            "注释不解除简单劫"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 1,
+        "capture": [],
+        "by_black": 1,
+        "by_white": 0,
+        "next": "W",
+        "board": [
+          "..O..",
+          ".OXO.",
+          ".X.X.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 4,
+        "parent": 3,
+        "children": [
+          5
+        ],
+        "line": 4,
+        "byte": 137,
+        "action": "W cc",
+        "properties": {
+          "W": [
+            "cc"
+          ],
+          "KO": [
+            ""
+          ],
+          "N": [
+            "立即回提"
+          ]
+        },
+        "warnings": [],
+        "status": "simple_ko",
+        "detail": "W[cc] repeats the position before the preceding move",
+        "cause": 4
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "children": [],
+        "line": 4,
+        "byte": 162,
+        "action": "annotation",
+        "properties": {},
+        "warnings": [],
+        "status": "blocked",
+        "detail": "ancestor #4 failed",
+        "cause": 4
+      },
+      {
+        "id": 6,
+        "parent": 2,
+        "children": [
+          7
+        ],
+        "line": 5,
+        "byte": 198,
+        "action": "W pass",
+        "properties": {
+          "W": [
+            ""
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 2,
+        "capture": [],
+        "by_black": 1,
+        "by_white": 0,
+        "next": "B",
+        "board": [
+          "..O..",
+          ".OXO.",
+          ".X.X.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 7,
+        "parent": 6,
+        "children": [
+          8
+        ],
+        "line": 5,
+        "byte": 202,
+        "action": "B ee",
+        "properties": {
+          "B": [
+            "ee"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 3,
+        "capture": [],
+        "by_black": 1,
+        "by_white": 0,
+        "next": "W",
+        "board": [
+          "..O..",
+          ".OXO.",
+          ".X.X.",
+          "..X..",
+          "....X"
+        ]
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "children": [],
+        "line": 5,
+        "byte": 208,
+        "action": "W cc",
+        "properties": {
+          "W": [
+            "cc"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 4,
+        "capture": [
+          "cb"
+        ],
+        "by_black": 1,
+        "by_white": 1,
+        "next": "B",
+        "board": [
+          "..O..",
+          ".O.O.",
+          ".XOX.",
+          "..X..",
+          "....X"
+        ]
+      },
+      {
+        "id": 9,
+        "parent": 1,
+        "children": [],
+        "line": 6,
+        "byte": 218,
+        "action": "B cc",
+        "properties": {
+          "B": [
+            "cc"
+          ],
+          "N": [
+            "占用点"
+          ]
+        },
+        "warnings": [],
+        "status": "occupied",
+        "detail": "cc already occupied",
+        "cause": 9
+      },
+      {
+        "id": 10,
+        "parent": 1,
+        "children": [
+          11
+        ],
+        "line": 7,
+        "byte": 239,
+        "action": "B aa",
+        "properties": {
+          "B": [
+            "aa"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 1,
+        "capture": [],
+        "by_black": 0,
+        "by_white": 0,
+        "next": "W",
+        "board": [
+          "X.O..",
+          ".O.O.",
+          ".XOX.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 11,
+        "parent": 10,
+        "children": [],
+        "line": 7,
+        "byte": 245,
+        "action": "setup",
+        "properties": {
+          "AW": [
+            "ab"
+          ],
+          "AE": [
+            "ab"
+          ],
+          "N": [
+            "相互冲突的设置"
+          ]
+        },
+        "warnings": [],
+        "status": "setup_overlap",
+        "detail": "setup point ab listed twice",
+        "cause": 11
+      },
+      {
+        "id": 12,
+        "parent": 1,
+        "children": [],
+        "line": 8,
+        "byte": 285,
+        "action": "annotation",
+        "properties": {
+          "B": [
+            "ee"
+          ],
+          "AW": [
+            "aa"
+          ],
+          "N": [
+            "混合节点"
+          ]
+        },
+        "warnings": [],
+        "status": "mixed_node",
+        "detail": "cannot mix moves or move and setup",
+        "cause": 12
+      },
+      {
+        "id": 13,
+        "parent": 1,
+        "children": [],
+        "line": 9,
+        "byte": 315,
+        "action": "W zz",
+        "properties": {
+          "W": [
+            "zz"
+          ],
+          "N": [
+            "越界"
+          ]
+        },
+        "warnings": [
+          "expected B; SGF explicitly plays W"
+        ],
+        "status": "coordinate",
+        "detail": "'zz' outside 5×5",
+        "cause": 13
+      },
+      {
+        "id": 14,
+        "parent": 1,
+        "children": [
+          15
+        ],
+        "line": 10,
+        "byte": 333,
+        "action": "setup",
+        "properties": {
+          "AE": [
+            "bb",
+            "ca"
+          ],
+          "AB": [
+            "ba",
+            "ab"
+          ],
+          "N": [
+            "封角"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 0,
+        "capture": [],
+        "by_black": 0,
+        "by_white": 0,
+        "next": "B",
+        "board": [
+          ".X...",
+          "X..O.",
+          ".XOX.",
+          "..X..",
+          "....."
+        ]
+      },
+      {
+        "id": 15,
+        "parent": 14,
+        "children": [],
+        "line": 10,
+        "byte": 363,
+        "action": "W aa",
+        "properties": {
+          "W": [
+            "aa"
+          ],
+          "N": [
+            "禁自杀"
+          ]
+        },
+        "warnings": [
+          "expected B; SGF explicitly plays W"
+        ],
+        "status": "suicide",
+        "detail": "W[aa] leaves its group without a liberty",
+        "cause": 15
+      },
+      {
+        "id": 16,
+        "parent": 1,
+        "children": [],
+        "line": 11,
+        "byte": 384,
+        "action": "B dd",
+        "properties": {
+          "B": [
+            "dd"
+          ],
+          "N": [
+            "完好的兄弟变化"
+          ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "moves": 1,
+        "capture": [],
+        "by_black": 0,
+        "by_white": 0,
+        "next": "W",
+        "board": [
+          "..O..",
+          ".O.O.",
+          ".XOX.",
+          "..XX.",
+          "....."
+        ]
+      }
+    ]
+  ]
+}

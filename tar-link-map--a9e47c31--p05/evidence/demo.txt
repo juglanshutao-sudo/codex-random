@@ -1,0 +1,13 @@
+Restore policy  gnu-unlink-first/empty-posix
+Member history
+  #1 directory "edition"
+  #2 file      "edition/master"
+  #3 link      "edition/proof" -> "edition/master" (record #2)
+  #4 file      "edition/master"  replaces #2
+  #5 link      "edition/review" -> "edition/proof" (record #3)
+  #6 file      "cover"
+Live inode cohorts
+  origin #2  6 bytes  "edition/proof", "edition/review"
+  origin #4  7 bytes  "edition/master"
+  origin #6  6 bytes  "cover"
+4 file names / 3 live inodes / 19 live payload bytes

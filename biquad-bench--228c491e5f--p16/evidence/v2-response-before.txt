@@ -1,0 +1,52 @@
+test_dc_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_dc_retains_small_residual_next_to_a_quantized_pole) ... FAIL
+test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) ... 
+  test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) (taps=[0.1, -0.3, 0.2]) ... FAIL
+  test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) (taps=[0.1, 0.3, 0.2]) ... FAIL
+test_near_unresolved_denominator_keeps_null (test_response.CardinalResponseTests.test_near_unresolved_denominator_keeps_null) ... ok
+test_nyquist_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_nyquist_retains_small_residual_next_to_a_quantized_pole) ... FAIL
+test_quarter_rate_retains_difference_of_two_decimal_taps (test_response.CardinalResponseTests.test_quarter_rate_retains_difference_of_two_decimal_taps) ... FAIL
+
+======================================================================
+FAIL: test_dc_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_dc_retains_small_residual_next_to_a_quantized_pole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_response.py", line 14, in test_dc_retains_small_residual_next_to_a_quantized_pole
+    self.assertEqual(row["ideal_gain"], 0.001)
+AssertionError: 0.0 != 0.001
+
+======================================================================
+FAIL: test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) (taps=[0.1, -0.3, 0.2])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_response.py", line 31, in test_exact_zero_numerator_on_a_resolved_denominator
+    self.assertEqual(self.response(taps+[1,0,0],index)["ideal_gain"], 0)
+AssertionError: 5.551115123125783e-17 != 0
+
+======================================================================
+FAIL: test_exact_zero_numerator_on_a_resolved_denominator (test_response.CardinalResponseTests.test_exact_zero_numerator_on_a_resolved_denominator) (taps=[0.1, 0.3, 0.2])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_response.py", line 31, in test_exact_zero_numerator_on_a_resolved_denominator
+    self.assertEqual(self.response(taps+[1,0,0],index)["ideal_gain"], 0)
+AssertionError: 5.551115123125783e-17 != 0
+
+======================================================================
+FAIL: test_nyquist_retains_small_residual_next_to_a_quantized_pole (test_response.CardinalResponseTests.test_nyquist_retains_small_residual_next_to_a_quantized_pole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_response.py", line 20, in test_nyquist_retains_small_residual_next_to_a_quantized_pole
+    self.assertEqual(row["ideal_gain"], 0.001)
+AssertionError: 0.0 != 0.001
+
+======================================================================
+FAIL: test_quarter_rate_retains_difference_of_two_decimal_taps (test_response.CardinalResponseTests.test_quarter_rate_retains_difference_of_two_decimal_taps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/biquad-bench--228c491e5f--p16/tests/test_response.py", line 25, in test_quarter_rate_retains_difference_of_two_decimal_taps
+    self.assertEqual(row["ideal_gain"], 0.001)
+AssertionError: 0.0011098779134295228 != 0.001
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.304s
+
+FAILED (failures=5)

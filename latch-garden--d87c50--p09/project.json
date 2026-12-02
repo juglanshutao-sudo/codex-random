@@ -10,12 +10,16 @@
   "core_mechanism": "步入踏板改变闸门连通性，在六座温室中规划路线并撤回试探。",
   "purpose": "Puzzle players steer a keeper through chambers whose gates remember prior steps",
   "inputs_outputs": "Player moves and level → state history, solution and clear results",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "515fdc0af6f3ed919cc02c9011fef272585cbf94",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
   "exploratory": false,
   "demand_evidence": false,
   "run": "python -m http.server 3000 --bind 127.0.0.1",
-  "demo": "evidence/desktop.png",
-  "review": "REVIEW.md"
+  "demo": "evidence/final/desktop.png",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/blind",
+    "/root"
+  ]
 }

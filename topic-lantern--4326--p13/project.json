@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P13",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P13",
+  "category": "E",
+  "owner": "/root/p13",
+  "project_path": "topic-lantern--4326--p13",
+  "purpose": "整理文字选集的编者",
+  "main_user_action": "从自己的文集拟合潜在主题，查看代表段落、词权重与新段落归属",
+  "core_mechanism": "文本非负矩阵分解，在词袋上学习主题因子并将新文本投影，输出可审阅证据和留出指标",
+  "title": "主题灯片",
+  "keywords": [
+    "主题索引",
+    "非负矩阵分解",
+    "留出评估",
+    "语料校读"
+  ],
+  "run": "python3 lantern.py predict evidence/edition/model.json.gz --input fixtures/unseen.jsonl",
+  "demand_evidence": "https://www.archives.gov/nhprc/announcement/publishing.html",
+  "demo": "evidence/editor-index.md",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "8bec75ed9d544044e60ca5c4558371622f4916e5",
+  "evidence": [
+    "evidence/stability.json",
+    "evidence/edition/metrics.json",
+    "docs/references.md",
+    "docs/corpus.md"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P13-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P13-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P13-final.md",
+  "status": "已完成 · 已整合验证"
+}

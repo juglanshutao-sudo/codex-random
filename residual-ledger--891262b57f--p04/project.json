@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P04",
+  "slot": "P04",
+  "title": "残差重启实验",
+  "path": "residual-ledger--891262b57f--p04",
+  "category": "F",
+  "purpose": "比较递推残差和真实残差失配导致的过早收敛",
+  "audience": "线性求解器研究者",
+  "core_mechanism": "为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算",
+  "inputs_outputs": "受控条件数正定矩阵 → 同预算轨迹与错误成功判定",
+  "owner": "/root/p04",
+  "status": "研发与独立评审通过",
+  "exploration": true,
+  "demand_evidence_required": false,
+  "claim_event_id": "20261201-891262b57f/P04/1",
+  "claim_sequence": 148,
+  "version": "V3",
+  "validated_code": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+  "demo": "evidence/overview.png",
+  "evidence": "sensitivity/budgets.csv",
+  "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_literature",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_literature.md"
+    },
+    {
+      "reviewer": "/root/review_methods",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "reviewer": "/root/review_reproduction",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_reproduction.md"
+    }
+  ],
+  "research_qualified": true,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/efcdd596e4351cc03fce1030203e28e9b51252a7/residual-ledger--891262b57f--p04",
+  "outcome": "256 个新系统、5 种计算预算共 5,120 次求解；500 次预算下提前复算少成功 7.81 个百分点。"
+}

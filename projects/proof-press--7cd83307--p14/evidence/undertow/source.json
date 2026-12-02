@@ -1,0 +1,19 @@
+{
+  "title": "Undertow",
+  "edition": "Eight-bell plain hunt",
+  "paper": "#f7f1df",
+  "tiles": [
+    {"glyph": "1", "ink": "#143e45", "turn": 0, "bands": 4},
+    {"glyph": "2", "ink": "#ad3c26", "turn": 1, "bands": 3},
+    {"glyph": "3", "ink": "#244f81", "turn": 1, "bands": 5},
+    {"glyph": "4", "ink": "#143e45", "turn": 1, "bands": 2},
+    {"glyph": "5", "ink": "#ad3c26", "turn": 0, "bands": 5},
+    {"glyph": "6", "ink": "#244f81", "turn": 0, "bands": 3},
+    {"glyph": "7", "ink": "#143e45", "turn": 1, "bands": 4},
+    {"glyph": "8", "ink": "#ad3c26", "turn": 0, "bands": 2}
+  ],
+  "score": [
+    {"mark": "X", "move": "[(1 2) > (3 4) > (5 6) > flip(7:8)]^-1"},
+    {"mark": "I", "move": "(2 3) > (4 5) > (6 7)"}
+  ]
+}

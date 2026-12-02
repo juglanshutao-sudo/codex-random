@@ -7,8 +7,8 @@
   "category": "C",
   "mechanism": "Full-interval pose exclusion and dynamic programming with simultaneous cue occupancy",
   "summary": "Export a spatially repositioned subtitle track and exact conflict windows for editor-marked graphics.",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "clearance.py",
   "evidence": "evidence/studio/measurements.json",
   "screenshot": "evidence/studio/native-01.png",
@@ -16,6 +16,14 @@
     "python",
     "-B",
     "tests/check.py"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_tools/report.md",
+    "reviews/review_tools/retest-ee2827f4.md"
+  ],
+  "demo": "evidence/wrapping/comparison.json",
+  "run": "README.md",
+  "core_mechanism": "按时间和受保护区域排布 WebVTT，并可用原生播放器测量实际绘制范围。"
 }
-

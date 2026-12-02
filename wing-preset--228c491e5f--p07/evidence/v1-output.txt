@@ -1,0 +1,33 @@
+$ python3 wing_preset.py audit examples/dress-1.json
+The Glass Cottage · dress-1 | 2 copies | 4 moves
+All planned handoffs reconcile.
+exit 0
+
+$ python3 wing_preset.py audit examples/dress-2.json
+The Glass Cottage · dress-2 | 2 copies | 4 moves
+mismatch Q4/1 K1 · again-1: expected SR, replay position SL, last confirmed drop-1
+Hold for physical check: K1
+exit 2
+
+$ python3 wing_preset.py audit examples/dress-3.json
+The Glass Cottage · dress-3 | 2 copies | 5 moves
+All planned handoffs reconcile.
+exit 0
+
+$ python3 -m unittest discover -s tests -v
+test_baseline_and_misplaced_copy (test_ledger.Rehearsal.test_baseline_and_misplaced_copy) ... ok
+test_cli (test_ledger.Rehearsal.test_cli) ... ok
+test_conditional_remains_unverified (test_ledger.Rehearsal.test_conditional_remains_unverified) ... ok
+test_html_escaping_and_duplicate_fields (test_ledger.Rehearsal.test_html_escaping_and_duplicate_fields) ... ok
+test_input_failures (test_ledger.Rehearsal.test_input_failures) ... ok
+test_removed_cue_and_preset (test_ledger.Rehearsal.test_removed_cue_and_preset) ... ok
+test_revision_ripple_and_repair (test_ledger.Rehearsal.test_revision_ripple_and_repair) ... ok
+test_same_beat_requires_order (test_ledger.Rehearsal.test_same_beat_requires_order) ... ok
+test_same_title_distinct_ids_and_unmoved_copy (test_ledger.Rehearsal.test_same_title_distinct_ids_and_unmoved_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK
+exit 0
+

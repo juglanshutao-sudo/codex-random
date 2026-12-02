@@ -1,0 +1,25 @@
+test_diamond (__main__.Differential.test_diamond) ... ok
+test_edge_simultaneity (__main__.Differential.test_edge_simultaneity) ... ok
+test_iterated_frontier (__main__.Differential.test_iterated_frontier) ... ok
+test_loop (__main__.Differential.test_loop) ... ok
+test_self_loop (__main__.Differential.test_self_loop) ... ok
+test_swap (__main__.Differential.test_swap) ... ok
+test_bad_cfg_and_operands (__main__.Validation.test_bad_cfg_and_operands) ... ok
+test_bad_edge_dominance (__main__.Validation.test_bad_edge_dominance) ... ok
+test_bad_phi_predecessors (__main__.Validation.test_bad_phi_predecessors) ... ok
+test_cli_roundtrip (__main__.Validation.test_cli_roundtrip) ... ok
+test_compilation_is_repeatable_and_preserves_source (__main__.Validation.test_compilation_is_repeatable_and_preserves_source) ... ok
+test_dead_assignment_needs_no_phi (__main__.Validation.test_dead_assignment_needs_no_phi) ... ok
+test_duplicate_json_keys (__main__.Validation.test_duplicate_json_keys) ... ok
+test_undefined_on_one_edge (__main__.Validation.test_undefined_on_one_edge) ... ok
+test_unreachable_and_bad_entry (__main__.Validation.test_unreachable_and_bad_entry) ... ok
+test_use_before_definition_and_double_definition (__main__.Validation.test_use_before_definition_and_double_definition) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.018s
+
+OK
+diamond: 17 oracle/source/SSA cases
+nested: 25 oracle/source/SSA cases
+triangle: 16 oracle/source/SSA cases
+swap: 250 oracle/source/SSA cases

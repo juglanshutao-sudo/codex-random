@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "source": "source.ufo",
+  "layer": "Pencil",
+  "layer_directory": "glyphs.pencil",
+  "roots": [
+    "badge",
+    "loopA"
+  ],
+  "closed": false,
+  "glyph_count": 6,
+  "component_occurrences": 9,
+  "issues": [
+    {
+      "kind": "missing-glyph",
+      "path": [
+        "badge",
+        "Aacute",
+        "tick"
+      ]
+    },
+    {
+      "kind": "cycle",
+      "path": [
+        "loopA",
+        "loopB",
+        "loopA"
+      ],
+      "cycle": [
+        "loopA",
+        "loopB",
+        "loopA"
+      ]
+    }
+  ],
+  "images": {},
+  "glyphs": {
+    "A": {
+      "file": "drawing01.glif",
+      "sha256": "dec2977311fba4950b65614f697b813242bc95f29e2278e5e9e83651aaf31454",
+      "components": [],
+      "image": null,
+      "incoming_occurrences": 2,
+      "via": "Aacute"
+    },
+    "Aacute": {
+      "file": "drawing02.glif",
+      "sha256": "afbda9eaab47fc46234900ff8b2f05a465374dc920fdc71a56abcad51056b091",
+      "components": [
+        {
+          "base": "A",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "base": "tick",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            312,
+            705
+          ]
+        }
+      ],
+      "image": null,
+      "incoming_occurrences": 2,
+      "via": "badge"
+    },
+    "Agrave": {
+      "file": "drawing03.glif",
+      "sha256": "0f248ed7ea1d3c7e82f7ac8990b30849854df57260c1305cca420cad4e719ff8",
+      "components": [
+        {
+          "base": "A",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "base": "tick",
+          "transform": [
+            -1,
+            0,
+            0,
+            1,
+            352,
+            705
+          ]
+        }
+      ],
+      "image": null,
+      "incoming_occurrences": 1,
+      "via": "badge"
+    },
+    "badge": {
+      "file": "drawing04.glif",
+      "sha256": "41a694a42e95dab7eb9389940b7e714c75961ebaf0876f0d283510e9c1667fb2",
+      "components": [
+        {
+          "base": "Aacute",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "base": "Agrave",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            640,
+            0
+          ]
+        },
+        {
+          "base": "Aacute",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            1280,
+            0
+          ]
+        }
+      ],
+      "image": null,
+      "incoming_occurrences": 0,
+      "via": null
+    },
+    "loopA": {
+      "file": "drawing06.glif",
+      "sha256": "d0c03cc0c800f9eb5d7f7c2b1b21e68e284d58e1fae8f72a0371a0cf6885a253",
+      "components": [
+        {
+          "base": "loopB",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "image": null,
+      "incoming_occurrences": 1,
+      "via": null
+    },
+    "loopB": {
+      "file": "drawing07.glif",
+      "sha256": "ba438d2e7459328afd8c72fe3ae8728899047f8f0a6651da5349e58e306e9894",
+      "components": [
+        {
+          "base": "loopA",
+          "transform": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "image": null,
+      "incoming_occurrences": 1,
+      "via": "loopA"
+    }
+  }
+}

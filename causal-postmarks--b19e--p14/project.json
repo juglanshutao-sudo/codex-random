@@ -1,0 +1,39 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P14",
+  "slot": "P14",
+  "title": "Causal Postmarks",
+  "category": "G",
+  "project_path": "causal-postmarks--b19e--p14",
+  "owner": "/root/p14",
+  "purpose": "分布式系统学习者重建事件并发关系",
+  "main_user_action": "读取多个进程的发送接收及本地日志，查询两事件的先后或并发",
+  "core_mechanism": "按消息匹配与进程内次序传播向量时钟，输出因果证明或并发证书",
+  "inputs_outputs": "进程事件和消息标识→逻辑时钟、并发集、先发生链与输入矛盾",
+  "distinct_from_related_projects": "已有系统研究同步会合死锁，本项从既有异步日志重建因果偏序",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "fb92a0c19fd14ed3c38b5af7be1c8092951428a7",
+  "research": false,
+  "demo": "evidence/compare-edit-read.json",
+  "review": "reviews/README.md",
+  "run": "python postmarks.py audit examples/desk.jsonl examples/editor.jsonl examples/press.jsonl",
+  "iterations": "NOTES.md",
+  "verified_source_commit": "ab16593b3be57fdf4dc46e5ccae05d2497f9a47f",
+  "verified_files": {
+    "postmarks.py": "1ae127fea22ccccc38265aba08a9be15fc712b5d95e5b2ac2c7010bf1f5caae4",
+    "tests/test_postmarks.py": "ddef1d45378dd0c308e7372848a4c45d01918f3acaebb7eec5cc28af929e50a4"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p13",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/snapshot.json",
+    "evidence/compare-edit-read.json"
+  ],
+  "demand_evidence": null,
+  "release_summary": "从异步日志重建因果先后及并发关系，检查快照切口并找出在途消息或孤立接收。"
+}

@@ -1,0 +1,92 @@
+{
+  "keyboard": {
+    "choices": [
+      [
+        "Approach \u00b7 2 stones\nRemove f3, g3",
+        [
+          "c3",
+          "f3",
+          "g3"
+        ]
+      ],
+      [
+        "Withdraw \u00b7 1 stone\nRemove c3",
+        [
+          "c3",
+          "f3",
+          "g3"
+        ]
+      ]
+    ],
+    "afterApproach_ArrowUp_Tab_ShiftTab": [
+      [
+        "BODY",
+        "\n\n  Reedline\n  ? Playing rules"
+      ],
+      [
+        "BODY",
+        "\n\n  Reedline\n  ? Playing rules"
+      ],
+      [
+        "BUTTON",
+        "stop"
+      ],
+      [
+        "BUTTON",
+        "e3"
+      ]
+    ]
+  },
+  "desktopStudy": {
+    "initialDark": [
+      "b2",
+      "c3",
+      "f2",
+      "f3",
+      "g3"
+    ],
+    "replayEditIgnored": true,
+    "withdrawEarlyStop": "Study incomplete"
+  },
+  "desktopGame": {
+    "result": "Basalt wins",
+    "controlActions": 29,
+    "verifiedLedgerSteps": 39,
+    "finalBoard": ".B....................BB.....B...............",
+    "last": "Basalt \u00b7 c3\u2013c2A \u00b7 Approach \u00b7 took c1"
+  },
+  "touchStudy": {
+    "afterE3Boxes": {
+      "#board": {
+        "x": 13.59375,
+        "y": 282.21875,
+        "width": 332.796875,
+        "height": 188.578125
+      },
+      ".move-choice:first-child": {
+        "x": 12.59375,
+        "y": 636.046875,
+        "width": 334.796875,
+        "height": 54.5
+      },
+      ".move-choice:last-child": {
+        "x": 12.59375,
+        "y": 697.546875,
+        "width": 334.796875,
+        "height": 54.5
+      }
+    },
+    "result": "Study solved",
+    "last": "Ivory \u00b7 g5\u2013g4A \u00b7 Approach \u00b7 took g3, g2"
+  },
+  "touchGame": {
+    "result": "Basalt wins",
+    "controlActions": 29,
+    "verifiedLedgerSteps": 39,
+    "finalBoard": ".B....................BB.....B...............",
+    "last": "Basalt \u00b7 c3\u2013c2A \u00b7 Approach \u00b7 took c1"
+  },
+  "resetDuringReply": "Step 0 / 0",
+  "pageErrors": [],
+  "externalRequests": []
+}

@@ -1,0 +1,44 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P10",
+  "slot": "P10",
+  "title": "Ripple Plate",
+  "category": "A",
+  "project_path": "ripple-plate--b19e--p10",
+  "owner": "/root/p10",
+  "purpose": "观众编排二维波源得到叠加的静态与动态版画",
+  "main_user_action": "布置源、调整相位、冻结波纹并导出构图",
+  "core_mechanism": "对点源的距离、波长和相位求相干叠加并映射双色等值墨面",
+  "inputs_outputs": "源阵列和相位→干涉版画、可重开配方",
+  "distinct_from_related_projects": "与 Chladni 矩形板特征模态及撒砂不同，使用可移相点源的相干叠加",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "3436e01e808e6a592e88b649656aee7be1e332bf",
+  "research": false,
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "run": "python -m http.server 3000",
+  "iterations": "docs/iterations.md",
+  "verified_source_commit": "58f66335b3107caeb0aa9d9f078d44024f893eab",
+  "verified_files": {
+    "engine.js": "d50a89207043e136f8749b7f0119e052b25b679f9e1870de5e68b2c0f7c8adab",
+    "films.js": "95e9209391d351aa149d81aebd37db9d869539bf4923be7ed6e865b4bbc5910a",
+    "index.html": "3219fb09120d36a19e4024958f426d76731137fe87c075e3d19c4ead1438b463",
+    "studio.js": "2aa82eeee2a068a87b0a2050b33c38e711699463b6f6d048836a40bc08257338",
+    "style.css": "5293466fbd96413fd9a429e23c7ccf50af496c4d74a349d5d55d241b62c4bc13",
+    "tests/browser.py": "19ac29b5ccea2aaf792b2b0d095ce60e8b024dd0219385251547d6b2782e0175",
+    "tests/core.cjs": "a319bfed2f155a617a3029722a510c652895d3b13fcedc4502667ca5fa364251"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p09",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/registered-films.zip",
+    "index.html"
+  ],
+  "demand_evidence": null,
+  "release_summary": "调整相干波源相位，导出两张套准分色片。216 万像素重新合成与原图的最大通道误差为 1。"
+}

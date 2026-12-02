@@ -1,0 +1,103 @@
+{
+  "modulus": 10,
+  "intervals": [
+    {
+      "from_minute": 0,
+      "to_minute": 10,
+      "upper_ticks": 10,
+      "local": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      },
+      "anchored": {
+        "status": "unique",
+        "first": 10,
+        "last": 10,
+        "stride": 10,
+        "count": 1
+      }
+    },
+    {
+      "from_minute": 10,
+      "to_minute": 20,
+      "upper_ticks": 10,
+      "local": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      },
+      "anchored": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      }
+    },
+    {
+      "from_minute": 20,
+      "to_minute": 30,
+      "upper_ticks": 10,
+      "local": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      },
+      "anchored": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      }
+    },
+    {
+      "from_minute": 30,
+      "to_minute": 40,
+      "upper_ticks": 10,
+      "local": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      },
+      "anchored": {
+        "status": "ambiguous",
+        "first": 0,
+        "last": 10,
+        "stride": 10,
+        "count": 2
+      }
+    }
+  ],
+  "joint_status": "ambiguous",
+  "checkpoint_blocks": [
+    {
+      "from_minute": 0,
+      "to_minute": 10,
+      "block_ticks": 10,
+      "status": "unique"
+    },
+    {
+      "from_minute": 10,
+      "to_minute": 30,
+      "block_ticks": 10,
+      "status": "ambiguous"
+    },
+    {
+      "from_minute": 30,
+      "to_minute": 40,
+      "block_ticks": null,
+      "status": "ambiguous"
+    }
+  ],
+  "joint_constraint": "In each block with block_ticks, selected interval values must sum to that count."
+}

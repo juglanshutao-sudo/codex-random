@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-evidence = root / "evidence"
+evidence = root / "evidence" / "v3"
 log = {"viewports": [], "moves": [], "assertions": []}
 
 def status(page):
@@ -33,9 +33,9 @@ with sync_playwright() as pw:
         page.on("dialog",lambda dialog: dialog.accept())
         page.goto(f"http://127.0.0.1:{local.server_port}/index.html")
         page.locator("#rules").click()
-        assert page.locator("dialog").is_visible()
+        assert page.locator("#manual").is_visible()
         page.keyboard.press("Escape")
-        assert not page.locator("dialog").is_visible()
+        assert not page.locator("#manual").is_visible()
         # Try a southward extension, then turn back toward the center.
         # A blocked preferred square falls back to a visible legal alternative.
         # Cells are A1..E5 in row order, seed 1601.
@@ -45,6 +45,9 @@ with sync_playwright() as pw:
             (2,0,21), (3,0,7), (4,2,2), (6,3,3)
         ]
         for step,(face,rot,pos) in enumerate(moves,1):
+            if step in (1,4,7,10):
+                pick=1 if step in (1,7) else 0
+                activate(page.locator(f'[data-contract="{pick}"]'))
             activate(page.locator(f'.die[data-face="{face}"]'))
             for _ in range(rot):
                 page.locator("#rotate").click()
@@ -59,10 +62,12 @@ with sync_playwright() as pw:
                 else: tile=page.locator("#rest")
             element=tile.get_attribute("data-pos")
             activate(tile)
+            page.wait_for_function("n=>JSON.parse(localStorage.getItem('orchard.graft-table.v3'))?.log.length===n",arg=step)
             if not touch: log["moves"].append({"step":step,"die":face,"actual_cell":element})
             if step==9:
                 before=status(page)
                 page.reload()
+                page.wait_for_function("document.documentElement.dataset.ready==='true'")
                 assert before==status(page)
                 for f in page.locator(".die").all():
                     activate(f)
@@ -78,13 +83,15 @@ with sync_playwright() as pw:
         assert page.locator("#end").is_visible()
         assert page.locator(".picking").is_hidden()
         end=status(page)
-        actual=page.evaluate("JSON.parse(localStorage.getItem('orchard.graft-table.v1'))")
+        actual=page.evaluate("JSON.parse(localStorage.getItem('orchard.graft-table.v3'))")
+        del actual["revision"]
         assert len(actual["log"])==12
         if not touch:
             log["replay"]=actual
         else:
             assert log["replay"]==actual
         page.reload()
+        page.wait_for_function("document.documentElement.dataset.ready==='true'")
         assert status(page)==end
         if not touch:
             page.screenshot(path=str(evidence/"harvest.png"),full_page=True)
@@ -101,10 +108,10 @@ with sync_playwright() as pw:
         page.locator("#resume").click()
         assert status(page)==end
         page.locator("#restart").click()
-        assert page.locator("#score").inner_text()=="0"
+        page.wait_for_function("document.getElementById('score').textContent==='0'")
         assert page.locator("#seed").inner_text()==end[3]
         page.locator("#new").click()
-        assert page.locator("#seed").inner_text()!=end[3]
+        page.wait_for_function("prior=>document.getElementById('seed').textContent!==prior",arg=end[3])
         assert not errors,errors
         log["viewports"].append({"width":width,"height":height,"touch":touch,"end":end,"errors":errors})
         ctx.close()

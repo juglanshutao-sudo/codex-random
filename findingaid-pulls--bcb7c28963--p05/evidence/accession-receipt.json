@@ -1,0 +1,103 @@
+{
+  "schema": "findingaid-pulls/1",
+  "collection": {
+    "recordid": "",
+    "unitid": "F0266",
+    "title": "bill bissett fonds",
+    "repository": "Clara Thomas Archives & Special Collections"
+  },
+  "selections": [
+    "air6"
+  ],
+  "ready": true,
+  "pulls": [
+    {
+      "type": "box",
+      "indicator": "007",
+      "physical_id": "",
+      "identity_basis": "declaration",
+      "locations": [
+        {
+          "component": "@1.1",
+          "id": "air6",
+          "title": "air 6",
+          "unitid": "218",
+          "description_path": "bill bissett fonds / Professional papers / air 6",
+          "selected_by": [
+            "air6"
+          ],
+          "source_path": [
+            {
+              "component": "@0",
+              "id": "",
+              "level": "fonds",
+              "otherlevel": "",
+              "title": "bill bissett fonds",
+              "unitids": [
+                {
+                  "value": "F0266"
+                }
+              ]
+            },
+            {
+              "component": "@1",
+              "id": "papers",
+              "level": "series",
+              "otherlevel": "",
+              "title": "Professional papers",
+              "unitids": [
+                {
+                  "value": "1976-002",
+                  "localtype": "accession"
+                },
+                {
+                  "value": "PP",
+                  "localtype": "series"
+                }
+              ]
+            },
+            {
+              "component": "@1.1",
+              "id": "air6",
+              "level": "file",
+              "otherlevel": "",
+              "title": "air 6",
+              "unitids": [
+                {
+                  "value": "218"
+                }
+              ]
+            }
+          ],
+          "access_notes": [],
+          "containers": [
+            {
+              "type": "box",
+              "indicator": "007",
+              "physical_id": "",
+              "declaration": "acc1976-box007",
+              "owner": "@1.1"
+            },
+            {
+              "type": "folder",
+              "indicator": "218",
+              "physical_id": "",
+              "declaration": "",
+              "owner": "@1.1"
+            }
+          ],
+          "links": [
+            "idref"
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "receipt": {
+    "version": 1,
+    "xml_sha256": "265ccc7ff1cf3111f8c0ded058c41f69cd4439309b5ca3b414ebf42167f42f2e",
+    "exact": false,
+    "trust_series_labels": false
+  }
+}

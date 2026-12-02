@@ -1,0 +1,11 @@
+condition,seed,method,width,error,user,id_before,id_after,t_before,t_after,true_before,true_after,pred_before,pred_after
+separated,0,clock,1800,split,0,1,2,3585,3735,0,0,1,2
+slow_read,0,gap,1800,split,0,14,15,13235,15443,2,2,2,3
+slow_read,0,clock,1800,split,0,1,2,3585,3735,0,0,1,2
+rapid_switch,0,gap,1800,merge,0,5,6,4141,4219,0,1,0,0
+rapid_switch,0,clock,1800,split,0,1,2,3585,3735,0,0,1,2
+rapid_switch,0,clock,1800,merge,0,5,6,4141,4219,0,1,2,2
+both,0,gap,1800,merge,0,5,6,4141,4219,0,1,0,0
+both,0,gap,1800,split,0,14,15,5369,7577,2,2,0,1
+both,0,clock,1800,split,0,1,2,3585,3735,0,0,1,2
+both,0,clock,1800,merge,0,5,6,4141,4219,0,1,2,2

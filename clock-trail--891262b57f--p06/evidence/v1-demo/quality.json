@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "inputs": {
+    "photos": {
+      "basename": "photos.csv",
+      "sha256": "20f8c47bbcb4ed2b2c08b264af5200492b76c6749110f045f0170809732bed14"
+    },
+    "anchors": {
+      "basename": "anchors.csv",
+      "sha256": "3e9ebe3933a97ffcd4bce92a420ddd4efd1d24f42981c17c8e7e8a634db0e7bd"
+    },
+    "gpx1": {
+      "basename": "transect.gpx",
+      "sha256": "94d431aed4b617eb85a1ed9e57d79d61567ed281c2991f1a24c358ed34994b5d"
+    }
+  },
+  "photos": 9,
+  "located": 3,
+  "status_counts": {
+    "clock_window_crosses_edge": 1,
+    "located": 3,
+    "no_track_support": 2,
+    "multiple_tracks": 1,
+    "outside_clock_support": 1,
+    "no_clock": 1
+  },
+  "split_counts": {
+    "max_gap": 1
+  },
+  "settings": {
+    "max_gap_s": 60,
+    "single_max_age_s": 21600,
+    "single_drift_ppm": 100
+  },
+  "uncertainty": "Conditional clock-time bounds only. No spatial accuracy estimate.",
+  "clocks": [
+    {
+      "camera": "deck",
+      "session": "day-1",
+      "zone": "+12:00",
+      "anchors": [
+        {
+          "nominal_utc": "2025-07-10T00:00:01Z",
+          "reference_utc": "2025-07-10T00:00:00Z",
+          "bound_s": 0.2
+        },
+        {
+          "nominal_utc": "2025-07-10T00:10:01Z",
+          "reference_utc": "2025-07-10T00:10:00.120000Z",
+          "bound_s": 0.4
+        }
+      ]
+    },
+    {
+      "camera": "shore",
+      "session": "am",
+      "zone": "+09:00",
+      "anchors": [
+        {
+          "nominal_utc": "2025-07-10T00:03:01Z",
+          "reference_utc": "2025-07-10T00:03:00.036000Z",
+          "bound_s": 0.3
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "gpx1/t1/s1/r1",
+      "name": "Survey skiff",
+      "points": 2,
+      "start": "2025-07-10T00:00:00Z",
+      "end": "2025-07-10T00:00:40.008000Z"
+    },
+    {
+      "id": "gpx1/t1/s1/r2",
+      "name": "Survey skiff",
+      "points": 2,
+      "start": "2025-07-10T00:03:00.036000Z",
+      "end": "2025-07-10T00:03:40.044000Z"
+    },
+    {
+      "id": "gpx1/t1/s2/r1",
+      "name": "Survey skiff",
+      "points": 2,
+      "start": "2025-07-10T00:04:00.048000Z",
+      "end": "2025-07-10T00:04:40.056000Z"
+    },
+    {
+      "id": "gpx1/t2/s1/r1",
+      "name": "Shore recorder",
+      "points": 2,
+      "start": "2025-07-10T00:04:15Z",
+      "end": "2025-07-10T00:04:35Z"
+    }
+  ]
+}

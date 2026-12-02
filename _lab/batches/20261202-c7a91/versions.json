@@ -1,0 +1,1001 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261202-c7a91",
+  "project_tree_list_sha256": "7da1a00fe81c0a3ee9a137dbc7da9b49330493485c23591b4ae309ccdb97ba72",
+  "payload_comparison": "Git modes and object IDs for all files except project.json, README.md and reviews/",
+  "projects": [
+    {
+      "slot": "P01",
+      "project_id": "20261202-c7a91-P01",
+      "path": "trace-budget--c7a91--p01",
+      "title": "迹估计的预算账本",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p01",
+      "reviewed_contributors": [
+        "/root/p01"
+      ],
+      "implementation_commit": "4bfde9b4b669d70f1fe79694a29b23e7591e2863",
+      "project_commit": "8a5c2a01b66cb63c1d85ac73a0fd460695e33a7b",
+      "project_tree": "dbc666244851e52696b5316c8fbc1cfc0c0a80a6",
+      "entrypoint": "run.py",
+      "run": "python run.py --out reproduced",
+      "demo": "evidence/crossover-grid/crossover.png",
+      "metadata_blob": "7f32d5adbb490384c338cc3193d338ff6fda5354",
+      "evidence_files": {
+        "docs/grid-plan.json": "9493680b178bcb227748933232e370ed901480ad",
+        "docs/preregistration.json": "b6200b968bfd54c0840debc7b44c9396ab176ecb",
+        "docs/stages.md": "0454ac629f05fcf9845bb22ddbd5bb488425697a",
+        "evidence/crossover-grid/comparison.json": "2f647aaa4c2893d2a5a1986e8c7b7a0d70f29e66",
+        "evidence/crossover-grid/crossover.png": "e7461c0adaf913abdc55e8b4934163e9af60b8c8",
+        "evidence/crossover-grid/trials.csv": "02cb8996d9d82eb805e96ca1cd753110677dcc2f",
+        "evidence/main/crossover.png": "f9b2b42612a2b41a984fb3d2b43dd8b07f0631e3",
+        "evidence/main/summary.json": "97ce0ff24d26066c9a65527c6b9e35f71c0d049a",
+        "evidence/main/trials.csv": "c0033de25bfbef9b008a5ed7ce62f96122f2a216",
+        "evidence/replay-v3.txt": "8976964d40725d26a0e1b5bdb3806f8f3ed3bc5f",
+        "evidence/tests-v1.txt": "400120ab2281006ab84609f8725d506aa513e565",
+        "evidence/tests-v3.txt": "e2188a310ee303a891eed3cf1cdcbe13614e4e26",
+        "evidence/v0-controls.json": "44d0696a548d8959225bd617ed0ae713a267516a",
+        "evidence/v2-runtime.json": "7d9f12d03107fc8228f5e7f9b797c54c6113b394",
+        "evidence/v2-v1-comparison.txt": "bb792385ef70cb01f7c8fe9b0a0084630a2855b4",
+        "evidence/v3-sha256.txt": "5a1938f38b54b6cad9cec1ebb000a172bb8ec66b"
+      },
+      "review_files": {
+        "reviews/README.md": "bcc099539f6d4d8803b9548553917c88a94c85a7",
+        "reviews/final-literature.md": "7a20c52b9678c7394b44ad415026e9c8c5fa918e",
+        "reviews/final-method.md": "b507a01914d8d6249a1fea6364582a664697d57b",
+        "reviews/final-replay.md": "b874fc58b8e0283d24c4ba7c7ea29af76c7654b1",
+        "reviews/review_literature.md": "d39a450ee6ebf522955449c40acc7ee2115b01f2",
+        "reviews/review_method.md": "51a837a5b0c2cf1b8257f564eb6b7db80b8c2bcf",
+        "reviews/review_replay.md": "6a66dac6d0c15b4f42aaef2ebf0e442be045bd80"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-literature.md",
+          "git_blob": "7a20c52b9678c7394b44ad415026e9c8c5fa918e",
+          "reviewer": "/root/review_literature",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "5ad04aa78f27e5a7dbba1a974467bd881609d588",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-method.md",
+          "git_blob": "b507a01914d8d6249a1fea6364582a664697d57b",
+          "reviewer": "/root/review_method",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "5ad04aa78f27e5a7dbba1a974467bd881609d588",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-replay.md",
+          "git_blob": "b874fc58b8e0283d24c4ba7c7ea29af76c7654b1",
+          "reviewer": "/root/review_replay",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "5ad04aa78f27e5a7dbba1a974467bd881609d588",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261202-c7a91-P02",
+      "path": "coverage-shift--c7a91--p02",
+      "title": "迁移分布的覆盖率",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p02",
+      "reviewed_contributors": [
+        "/root/p02"
+      ],
+      "implementation_commit": "6fc34e308467174fe1ca4ba228facff5c620bb5e",
+      "project_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "project_tree": "e39b4b62b5b6f69f835d80299e07b183f7210309",
+      "entrypoint": "study.py",
+      "run": "python study.py run --out my-study",
+      "demo": "evidence/reference/coverage.png",
+      "metadata_blob": "6a74bbafb0ec8d2a5acf647f2bdf7935b0d1f21c",
+      "evidence_files": {
+        "evidence/demo/targets.csv": "41052a402ebb6c2c91e4ee7643a96ee9035cbb50",
+        "evidence/reference-design.json": "0b47167ef988cd530e7d03ba66c48e21d2958ee3",
+        "evidence/reference/blocks.csv": "edf5a4a48c271a4dc0a89b12e2578a3f9b4e42ae",
+        "evidence/reference/coverage.png": "f8b0690a68ec965c978abb14171fb0312d901335",
+        "evidence/reference/report.json": "3b8514bd3828c90c385a961238f988de808a18e9",
+        "evidence/study/blocks.csv": "d0ac7377586a8c99f28f3fb71e1e449f41298844",
+        "evidence/study/coverage.png": "f78046ac0fe156dca3d481af6351e9af702cad35",
+        "evidence/study/report.json": "1a45fe5a8029b6b7f6534f8dae49b44db40634fd",
+        "evidence/tests-v2.txt": "ee476a31d0e2d396c6632b7511467fa86344ee7c",
+        "evidence/tests-v3.txt": "6093844565a39e0dd7ad2f4fed5bad1ca259b162",
+        "evidence/tests.txt": "78995b86874ede9225ab319a6873bb0d4df0be40",
+        "evidence/v0_quantiles.csv": "df54d87d9ab8cba9e7d0639618d085371e419a61",
+        "evidence/v3-reproduction.txt": "e1c7c0ac7c0ce0dd2941647dff4da84d97544e1d",
+        "protocol.json": "a87f51e4f12ecdb94d54ea97137ac76a45282467"
+      },
+      "review_files": {
+        "reviews/README.md": "bcc099539f6d4d8803b9548553917c88a94c85a7",
+        "reviews/final-literature.md": "8bf2cba6c7c764bcf90acda85aea7248e6b2808b",
+        "reviews/final-method.md": "5ec5376f4e25afd69d85c47a41c433b5782f8fcc",
+        "reviews/final-replay.md": "0a777779afa1a10fd5376a44ec8c6272e7b3b6a7",
+        "reviews/review_literature.md": "c16be566d49bb87159e95fcf91b70bc53805f80c",
+        "reviews/review_method.md": "efebe7a94aac7ea4183e35668969fb30f26c24ad",
+        "reviews/review_replay.md": "0d69a2132b4ae5cc9a765cc27e489fea26347147"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-literature.md",
+          "git_blob": "8bf2cba6c7c764bcf90acda85aea7248e6b2808b",
+          "reviewer": "/root/review_literature",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "51ac84d2be21e457374413aedaf7eda0b41122a3",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-method.md",
+          "git_blob": "5ec5376f4e25afd69d85c47a41c433b5782f8fcc",
+          "reviewer": "/root/review_method",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "51ac84d2be21e457374413aedaf7eda0b41122a3",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-replay.md",
+          "git_blob": "0a777779afa1a10fd5376a44ec8c6272e7b3b6a7",
+          "reviewer": "/root/review_replay",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "51ac84d2be21e457374413aedaf7eda0b41122a3",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261202-c7a91-P03",
+      "path": "asian-control--c7a91--p03",
+      "title": "路径平均的控制变量",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p03",
+      "reviewed_contributors": [
+        "/root/p03"
+      ],
+      "implementation_commit": "997e420b8401b487a00bf02c2027c4b679e36ba4",
+      "project_commit": "9d2d886181dafac0763031f9bf6c413eb320ca5d",
+      "project_tree": "ac3da99ea2d8704e3b39c8c8ed563536c652fe7d",
+      "entrypoint": "bounded_study.py",
+      "run": "python -B bounded_study.py --out my-bounded",
+      "demo": "evidence/bounded/diagnostic.png",
+      "metadata_blob": "7970c8fbaa4501519fe3a0710d70d0f337909e21",
+      "evidence_files": {
+        "evidence/bounded/diagnostic.png": "68ed36eb2191948860e4fd4e1e35d55ff35fcfe3",
+        "evidence/bounded/reachable-stress.csv": "766d84526bc00dd600fab14452f01449396ac937",
+        "evidence/bounded/reference.csv": "4eb3027e844f38eeb0a8c449e0cf52af38b78c41",
+        "evidence/bounded/summary.json": "281684915535642acee5a5f6a8120c63f0db1f58",
+        "evidence/bounded/trials.csv": "1f275289ef28b7103d203fbf8b39d79d92872a1e",
+        "evidence/replay.json": "8442c0f4c27f8a6db0f44a1b47bbf0c249a108e7",
+        "evidence/study/diagnostic.png": "0f5abe5538c7ff9005d48cd8f271007e4a1bde22",
+        "evidence/study/reference.csv": "bee52c283c256987ebf99156ccfde647d3722537",
+        "evidence/study/summary.json": "41dc061b3671d60e46f52c9a9a952701f85ed607",
+        "evidence/study/trials.csv": "9701f63fb089d93c9210e95eea5b0cce1745b512",
+        "evidence/tests.txt": "d46401bd05a5860e2e151c5cde3b91cb8f9b8d76",
+        "evidence/v0-batches.csv": "629e4d5bb8d01b1da4db43b10227a2918c094d5c"
+      },
+      "review_files": {
+        "reviews/README.md": "bcc099539f6d4d8803b9548553917c88a94c85a7",
+        "reviews/final-literature.md": "9ca6fa46bf6fed1fa65cf9d4ae9e0569bc046f71",
+        "reviews/final-method.md": "1f6ef0041772ab24e47134e8ecd98a85a57d0541",
+        "reviews/final-replay.md": "93deed46cd4cdef2aa8e1d96fdf73e34934fe480",
+        "reviews/review_literature.md": "a70359afd03c250e028bb8ce2c3e3ae8ffc4e7cd",
+        "reviews/review_method.md": "dcbf634e07afd05b0fe534ed540fbf98683064db",
+        "reviews/review_replay.md": "ecab2e6115470219c8c26d2a308332e372afaf28"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-literature.md",
+          "git_blob": "9ca6fa46bf6fed1fa65cf9d4ae9e0569bc046f71",
+          "reviewer": "/root/review_literature",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "f96efc93c0cb64a4d37b702c440a24444002583b",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-method.md",
+          "git_blob": "1f6ef0041772ab24e47134e8ecd98a85a57d0541",
+          "reviewer": "/root/review_method",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "f96efc93c0cb64a4d37b702c440a24444002583b",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-replay.md",
+          "git_blob": "93deed46cd4cdef2aa8e1d96fdf73e34934fe480",
+          "reviewer": "/root/review_replay",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "f96efc93c0cb64a4d37b702c440a24444002583b",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261202-c7a91-P04",
+      "path": "digit-order--c7a91--p04",
+      "title": "拟随机积分的坐标次序",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p04",
+      "reviewed_contributors": [
+        "/root/p04"
+      ],
+      "implementation_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+      "project_commit": "cd3336735b25745c44eebd4819d6990ca818093b",
+      "project_tree": "b5808bf029e92213c68d7566a68ee039b60d1156",
+      "entrypoint": "study.py",
+      "run": "python study.py run --out reproduction",
+      "demo": "evidence/permutations/permutations.png",
+      "metadata_blob": "8dcce7f5ecc34da706adb330e34aa07a46b82c3d",
+      "evidence_files": {
+        "docs/permutation-protocol.json": "b582d58b0295dcd8e8a2358489b6c8d8e9ad8f5c",
+        "docs/preregistration.json": "4b31a0919f9507b31b789a8eabd1c51dc1a326a0",
+        "docs/stages.md": "a4387762d4d4eb5238db66944e35bfcb9e067c0a",
+        "evidence/main/manifest.json": "8ddb6a75f4bd2227902c40e4b4db3c379311df7f",
+        "evidence/main/primary.json": "1a48cc4cdec6b58a2fe9ac1aebc1c87a0c6813c8",
+        "evidence/main/report.md": "72e669705c97213d60a004552cab73e5d0d32994",
+        "evidence/main/trials.csv": "fd2968af29c1c9bd21765772e83d12348ece8e0e",
+        "evidence/permutations/manifest.json": "a1a2a95761683898c322d1960335f3911264e013",
+        "evidence/permutations/profiles.csv": "d1f3515719fd45510d1f9939e14614081361a8ad",
+        "evidence/permutations/report.md": "b5745170b3f5f1b91a3a4453a48b99dfd80f8dc0",
+        "evidence/permutations/trials.csv": "bcb90c9c77becd91af380dd965d54be59386afc4",
+        "evidence/pilot.csv": "4f2d20993fd1702979f84ecf0749ef81ecc9d693",
+        "evidence/revision-validation.txt": "6c40365fc8a5d4d10945e82affcad64774560aee"
+      },
+      "review_files": {
+        "reviews/README.md": "bcc099539f6d4d8803b9548553917c88a94c85a7",
+        "reviews/final-literature.md": "1378bd072f726da6cb8f34b561d4823cd0156235",
+        "reviews/final-method.md": "02b591195f2d4041f2bb50d7739e4037ca2bfa3b",
+        "reviews/final-replay.md": "3803cae236fc9bba9a108d239f09d9d076e68d2e",
+        "reviews/review_literature.md": "2f2fcffc506dc18bee0bb3f85498ddc319f17033",
+        "reviews/review_method.md": "193ff8789b50f267115d33e056325f015141e46d",
+        "reviews/review_replay.md": "44273334c23ec0e3361e34a35dd95b2d7398a465"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-literature.md",
+          "git_blob": "1378bd072f726da6cb8f34b561d4823cd0156235",
+          "reviewer": "/root/review_literature",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "32f9f2ae7378089b2975150348b1d838d3a0c763",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-method.md",
+          "git_blob": "02b591195f2d4041f2bb50d7739e4037ca2bfa3b",
+          "reviewer": "/root/review_method",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "32f9f2ae7378089b2975150348b1d838d3a0c763",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        },
+        {
+          "path": "reviews/final-replay.md",
+          "git_blob": "3803cae236fc9bba9a108d239f09d9d076e68d2e",
+          "reviewer": "/root/review_replay",
+          "reviewed_commit": "9f7e528ae025ca710cda368110aab334dd8a01bf",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "32f9f2ae7378089b2975150348b1d838d3a0c763",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261202-c7a91-P05",
+      "path": "description-gap--c7a91--p05",
+      "title": "口述影像留白排程",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p05",
+      "reviewed_contributors": [
+        "/root/p05",
+        "/root"
+      ],
+      "implementation_commit": "25462ad4d46a4fa82558639500d8b642765ce73b",
+      "project_commit": "c066e21d4dde59dbc7973570f79befc3019404e4",
+      "project_tree": "beda3fd36aa62ea7e133821272f5e092a7c964ee",
+      "entrypoint": "run.py",
+      "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
+      "demo": "evidence/demo/session.txt",
+      "metadata_blob": "8a376cddfc708163e65ec4db65a6e792c9f51319",
+      "evidence_files": {
+        "docs/stages.md": "376020a6701a5482ece8df1a6bc806599dc2fa49",
+        "evidence/demo/plan.json": "a872a475eed08526dc46024ce127e40269a0e4be",
+        "evidence/required/plan.json": "cca83b4e0e241ac89bf87552220cd6eaaa93f4c9",
+        "evidence/tests-v1.txt": "a8acd44c81d1a213b127387a997216da3e287632",
+        "evidence/tests-v3.txt": "197dfabff7b67fa57865caadacd5ce38c3a633a7",
+        "evidence/v0-trials.csv": "adb0f0582084792e8ea60ce8b88d9f434ca5a5bf",
+        "evidence/v1-scale.csv": "229bebd37e132a8aba77b2ca7bf07168a9746950",
+        "evidence/voice/map-description.mp3": "32e340d46c96a14e6884a756d170b7d10a4f7429"
+      },
+      "review_files": {
+        "reviews/README.md": "ff24ee9adcaba008fd256ffce05ff1fc0b7cb8b3",
+        "reviews/final-tools.md": "beee77e778ad2f08a29ab21b703d1b2910688400",
+        "reviews/review_tools.md": "0a7b937b4f2051417527fc337047a6ba764b3813"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-tools.md",
+          "git_blob": "beee77e778ad2f08a29ab21b703d1b2910688400",
+          "reviewer": "/root/review_tools",
+          "reviewed_commit": "c2500fc91488c38dd4bb2838606e8d0f884b344c",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "ad7b92abf8a10aa6c6714dd3d4eedaeed6f15d9e",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261202-c7a91-P06",
+      "path": "service-delta--c7a91--p06",
+      "title": "公交服务日变动账",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p06",
+      "reviewed_contributors": [
+        "/root/p06",
+        "/root"
+      ],
+      "implementation_commit": "c2500fc91488c38dd4bb2838606e8d0f884b344c",
+      "project_commit": "5dbe3e406ab090688580fe78a3562c93a7259873",
+      "project_tree": "57fe0e0166fbc98cd219b622c699847b03be6e03",
+      "entrypoint": "service_delta.py",
+      "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
+      "demo": "evidence/demo/report.json",
+      "metadata_blob": "97df9b509776c058b7d7166125b0fe3433e52edd",
+      "evidence_files": {
+        "docs/stages.md": "074bd2a5945963238c707b8ab16a7b864fa74722",
+        "evidence/demo/changes.csv": "7afe6c8e765bf5dc675dc2034b9a91628ba6424a",
+        "evidence/demo/summary.csv": "2e8b0cd9f1d60b3d8b61490811694354a07e2c13",
+        "evidence/mbta-audit.json": "b313a72016c243daadcc473a78bdd82a644260cb",
+        "evidence/mbta-boundaries/report.json": "63fee3ef1b4f114e63c7c17d3ffd70737c4252ff",
+        "evidence/origin-comparison.jsonl": "707c8db3c708a1afdd94ba9958adde4a320d642c",
+        "evidence/v0.json": "ea178b5725bc8f01af292d745860289c52849f68",
+        "evidence/v1-tests.txt": "1203a364112b0f36b1f7cad4b2963df482a164b7",
+        "evidence/v3-tests.txt": "84679f35623780b4c41e2d3e7155d86f5520aae7"
+      },
+      "review_files": {
+        "reviews/README.md": "ff24ee9adcaba008fd256ffce05ff1fc0b7cb8b3",
+        "reviews/final-tools.md": "1bb944f9f3231991accf260b97cc05154e0abda5",
+        "reviews/review_tools.md": "7d63cefa1be75dda43b8bc172917ec7b991cdbcc"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-tools.md",
+          "git_blob": "1bb944f9f3231991accf260b97cc05154e0abda5",
+          "reviewer": "/root/review_tools",
+          "reviewed_commit": "c2500fc91488c38dd4bb2838606e8d0f884b344c",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "3e5db82b7add8f925ed2d9475d5b195353945de9",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261202-c7a91-P07",
+      "path": "cue-parts--c7a91--p07",
+      "title": "角色排练分本",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p07",
+      "reviewed_contributors": [
+        "/root/p07",
+        "/root"
+      ],
+      "implementation_commit": "3d427030c4e5ae589c6c7ad13ea70f6570b06006",
+      "project_commit": "8b9e58e84896599e5bd7939da56c1deaafe1a6d2",
+      "project_tree": "eefe96292ea5d67ca16ba99841ca26cb90ebcc4b",
+      "entrypoint": "cueparts.py",
+      "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
+      "demo": "evidence/print/part.pdf",
+      "metadata_blob": "d0ae953cb263a9c5d372f63948ac6909c4aaff22",
+      "evidence_files": {
+        "evidence/extended/cues.json": "f67e23a2c8c73568854571757eda29fcd58b1e1b",
+        "evidence/print-v1.json": "25f8e3fa48dba1c56a19a4a5db6f06d3e08f35e7",
+        "evidence/print/part.pdf": "c111a57e2fd655488b1c23f7ad40b56e8d69ab42",
+        "evidence/stages.md": "2efcaa194ab348ffbeb2b531951d3823c1b34acc",
+        "evidence/test-v1.txt": "c3cc0b6d909410283f82ed50e990735f7b8d8fc5",
+        "evidence/test-v3.txt": "e77fa1c295aa5b441fea43b09264396518c456f9",
+        "evidence/v0-observation.json": "a9e0505cc91dcf912db00664e64899ada8cba71d"
+      },
+      "review_files": {
+        "reviews/README.md": "ff24ee9adcaba008fd256ffce05ff1fc0b7cb8b3",
+        "reviews/final-tools.md": "4e17ee96ff17fc02528feddf7c2c2855c45ddb6d",
+        "reviews/review_tools.md": "9084feba5b8031af88ee3edad1a001749781ea5c"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-tools.md",
+          "git_blob": "4e17ee96ff17fc02528feddf7c2c2855c45ddb6d",
+          "reviewer": "/root/review_tools",
+          "reviewed_commit": "c2500fc91488c38dd4bb2838606e8d0f884b344c",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "150ae78d74543c41f5b125476ec3cdf67b62a944",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261202-c7a91-P08",
+      "path": "phase-watch--c7a91--p08",
+      "title": "变星观测空档图",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p08",
+      "reviewed_contributors": [
+        "/root/p08",
+        "/root"
+      ],
+      "implementation_commit": "5c4a2797d06dd72e3d29dca5848195681fa02a39",
+      "project_commit": "800d0b81e9710b72baf5bd9f6432c820fb886574",
+      "project_tree": "aae3c214bf3af7099ecbf3761200f98d68ae515d",
+      "entrypoint": "phase_watch.py",
+      "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
+      "demo": "evidence/stripe82/phase.svg",
+      "metadata_blob": "906da0b7a47ed47c6fb4f02f6af85fe14fb5fbeb",
+      "evidence_files": {
+        "STAGES.md": "1805579ab14c158a15508d3a1ee6b7a3bb7d3d5b",
+        "evidence/boundaries/coverage.json": "c3de5f478d3467eb566754ae840893c4b605094d",
+        "evidence/one-visit.json": "42949af56c009c75d52bd4ddc1b7804b331cb960",
+        "evidence/stripe82/coverage.json": "d9b02f67236fef148c4935571d56f24a6a78a5fc",
+        "evidence/stripe82/phase.svg": "ee7dc6a6f8284f207c737594783add95349e07fd",
+        "evidence/tests-v3.txt": "53bbb0c225dcfc2b24c2e93d1b2c3552cdc15de3",
+        "evidence/v0-circle.json": "25fd3f5fd7a1edca9519b0703b3956736ddfe33d"
+      },
+      "review_files": {
+        "reviews/README.md": "ff24ee9adcaba008fd256ffce05ff1fc0b7cb8b3",
+        "reviews/final-tools.md": "48c8076127fb93f95bb514db6a8feb82bdc6b89f",
+        "reviews/review_tools.md": "0af2239f894900fc817e1380b5b52fc39364aebd"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-tools.md",
+          "git_blob": "48c8076127fb93f95bb514db6a8feb82bdc6b89f",
+          "reviewer": "/root/review_tools",
+          "reviewed_commit": "5c4a2797d06dd72e3d29dca5848195681fa02a39",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "c68285ffba4d2df5e70b298e2ec671d05ed05b3a",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261202-c7a91-P09",
+      "path": "signal-tricks--c7a91--p09",
+      "title": "信号墩 · Signal Tricks",
+      "version": "1.2.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p09",
+      "reviewed_contributors": [
+        "/root/p09"
+      ],
+      "implementation_commit": "89aa3b4747255503388ae8864d7fe71e9c6debae",
+      "project_commit": "3a5624c6250d025a9fb63fc78813187b9bdfb96c",
+      "project_tree": "996d4ad6a1e8071778b4a45b0b50389d983ac5fc",
+      "entrypoint": "index.html",
+      "run": "python -m http.server 8090 --bind 127.0.0.1",
+      "demo": "evidence/desktop.png",
+      "metadata_blob": "9fb542e6a9cda1e18095735200f86976f2fbc683",
+      "evidence_files": {
+        "evidence/browser.json": "8f5f32dbd3b488073afb1ff40a3decd3cebbbaea",
+        "evidence/composer.png": "5334fa6eae18308a05e4a2b951a768c4ba85fc75",
+        "evidence/desktop.png": "e4d8590bd62c555aeb144953ce70b3b75fd01435",
+        "evidence/discovery.jsonl": "6186fe5df5bdf4b3494f12f6fe9630a311fa29fe",
+        "evidence/exchange-exhaustive.json": "37b009c70ad6fab7c73dcae3f618009513008f2f",
+        "evidence/mobile-composer.png": "d3363a7bf677ad2d0aec75cc423e2bdf821de762",
+        "evidence/mobile.png": "7713f913593f53a09ebeb9a2da0c48234a434ce8",
+        "evidence/received-mobile.png": "203ea222de607c8bf267aa82829a4764bc2846e5",
+        "evidence/sample-answer.json": "3d6ceb5deafab3c66647adc0701fb2dc9b92c8b1",
+        "evidence/share.png": "a368d6395849b7307569650f0695430740aa0e97",
+        "evidence/v0-enumeration.json": "66bfeb85a22933f6959ddd20f13b6d871726a64d",
+        "evidence/visual-retest.json": "04d9651e4cacda3dac4e61bb2aec0f5c1a74c373",
+        "evidence/witness.png": "b5615c34a45a6bedaefa932369b321e04cee476c"
+      },
+      "review_files": {
+        "reviews/README.md": "456c0f53835c34273342679d554dca80dba9ec79",
+        "reviews/final-games.md": "a2df14c875279cc063a0d8921c7849cdf771963b",
+        "reviews/review_games.md": "f7c50acdf8f2a20ecbb16f1a4fa056ad674660f4"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-games.md",
+          "git_blob": "a2df14c875279cc063a0d8921c7849cdf771963b",
+          "reviewer": "/root/review_games",
+          "reviewed_commit": "5b3a2226a6ad03403df8b2d93c23939aacc9410d",
+          "reviewed_project_version": "1.2.0",
+          "reviewed_tree": "bf5ddc7c79732600aaad4a256d084fdf744ac5b9",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261202-c7a91-P10",
+      "path": "switchyard-loops--c7a91--p10",
+      "title": "端口回环 · Switchyard Loops",
+      "version": "1.2.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p10",
+      "reviewed_contributors": [
+        "/root/p10"
+      ],
+      "implementation_commit": "8dfd8be9d13cc066f0c879cb7365a8cd76d15d18",
+      "project_commit": "dccd06187251b1ef0e26717680dfb4cf2ae9010f",
+      "project_tree": "d417d6a4a881192a100ed0d909e35f2fca1ddec3",
+      "entrypoint": "index.html",
+      "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+      "demo": "evidence/v3-desktop.png",
+      "metadata_blob": "28eec23dbaeb6b58771a780b2290ab3641daabba",
+      "evidence_files": {
+        "STAGES.md": "bd0194b050d86f11eb3477036fe81c4ccbe02a80",
+        "evidence/demo.json": "cc1983aa4a48e0fe90fd8f6e44b5b58dd57376e8",
+        "evidence/v0-states.csv.gz": "74cf0dd311006e639639145e1676a24dc7d39892",
+        "evidence/v0-summary.json": "fdca055fa78f9e56727b897b0768d80de28f93d7",
+        "evidence/v1-browser.json": "c1001a2d42e1f1f1baf8107020ce7c9d014b1e04",
+        "evidence/v1-complete.png": "e0649712a6784238f599172b6072ea9683c87f8d",
+        "evidence/v1-core.txt": "0abff66d7ce5829ec9099a7b12489a894c6a055e",
+        "evidence/v1-desktop.png": "3de7422ef7c1bd61a5c549586f1060e2104eac11",
+        "evidence/v1-mobile.png": "ea0b3501afae985cf5c33a757faffd56f2a60e0a",
+        "evidence/v2-accessible.json": "9f2e3e6f800c33273157bb15f3302389b84508fc",
+        "evidence/v2-browser.json": "fbeb40aa8b8257889eefd19b60cb98839abf7e18",
+        "evidence/v3-accessible.json": "9f2e3e6f800c33273157bb15f3302389b84508fc",
+        "evidence/v3-browser.json": "52573c9a6a03cfe55642abe80947fd13dd7057eb",
+        "evidence/v3-core.txt": "03a3f0e0e9482ac637c4bbc77a783770bdf318a7",
+        "evidence/v3-desktop.png": "134a3386a6fbccfac367a7ff484249553580af63",
+        "evidence/v3-mobile-trace.png": "16c533d7b0b4c2e9448d78c9955fb60e85e0bdb2",
+        "evidence/v3-mobile.png": "a053d70879eb48b0b24345639bbba67b98476462",
+        "evidence/v3-trace-log.png": "7942be6dd2ea84350acc47f8edf102079cb576cb",
+        "reviews/review_games.md": "40c26cc1278dedc1fac61553b849ef8bbfb8cff8"
+      },
+      "review_files": {
+        "reviews/README.md": "456c0f53835c34273342679d554dca80dba9ec79",
+        "reviews/final-games.md": "fede57db0c6b65da2a3949fffbb4be19da7fd883",
+        "reviews/review_games.md": "40c26cc1278dedc1fac61553b849ef8bbfb8cff8"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-games.md",
+          "git_blob": "fede57db0c6b65da2a3949fffbb4be19da7fd883",
+          "reviewer": "/root/review_games",
+          "reviewed_commit": "5b3a2226a6ad03403df8b2d93c23939aacc9410d",
+          "reviewed_project_version": "1.2.0",
+          "reviewed_tree": "7af67e34197eb8c842a0ae57ddf6fd018e34f528",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261202-c7a91-P11",
+      "path": "reverse-rule-atlas--c7a91--p11",
+      "title": "逆生图谱 · Reverse Rule Atlas",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p11",
+      "reviewed_contributors": [
+        "/root/p11"
+      ],
+      "implementation_commit": "f1d800805c7ff1197b69f761c7eadf6246de701b",
+      "project_commit": "163ffd7b68ed005f4da75a4980f224b0c6df74e9",
+      "project_tree": "d2a1993c5704a8771aa1e216c0d41402b9d8fbb0",
+      "entrypoint": "index.html",
+      "run": "python -m http.server 8000 --bind 127.0.0.1",
+      "demo": "evidence/echo-lattice.svg",
+      "metadata_blob": "f00307e0db8f30f4f5b2c6036fe4731dc8164a23",
+      "evidence_files": {
+        "docs/V0-plan.md": "06c2176d7be80a899947317a6c8d296869bf1a4c",
+        "docs/stages.md": "62eb02522dbd0415c61e5b6e321f7f2e04704324",
+        "evidence/browser.json": "e52b0f553352d33c71f76ac11f8299872f7cad8e",
+        "evidence/desktop.png": "16c2996635eb03cc55f3f2ca8e051b4ccdfd70b9",
+        "evidence/endpoint.json": "041ec67e05235037a0635f12b0b2e00de66f2547",
+        "evidence/example-atlas.json": "8a4773965ad440571840431dbf598dfb20f76ca8",
+        "evidence/final/browser.json": "fa09965e57c6baeb32266898edc95cda4f2e6585",
+        "evidence/final/cli-replay.json": "6dfba4361aea83f91bc6ca9f7f36bc662e66e858",
+        "evidence/final/desktop.png": "b10e0e416f1bb4ddd0d5a623255eb936938a4281",
+        "evidence/final/fork-desktop.png": "63f820864b26085e91aaebd5f49dcf010b41c8a4",
+        "evidence/final/mismatch-witness.json": "8ec8d81afd91e56d7bd2d4111366a84682fc0252",
+        "evidence/final/mobile.png": "7fe2311459f18015cda817254fa8754bbd431537",
+        "evidence/final/recovery-desktop.png": "1c7f9c1bdc5a6dd8641cff4e63f99bb53fa482a7",
+        "evidence/final/recovery-witness.json": "72ea27ad4ccfa1d99cdbacd15a11ca38d8b24c8e",
+        "evidence/final/v2-browser.json": "b896996bb9a5e070822692378e03900edf812b91",
+        "evidence/fork-desktop.png": "38fd1b337a50140bb8692d712cf388e04d4862ed",
+        "evidence/fork-difference.svg": "95ce9558d1544f70ac7fc7f951e073bec97078f0",
+        "evidence/mobile.png": "f94cc2ebe2ee64167d8c4c9d16433bb2f4806754",
+        "evidence/model.txt": "526eb1d56a47085500b95a2b51526e86ba0feb2d",
+        "evidence/v0.json": "87b92f3640c79f290b5fa50031b796bd910df7c7",
+        "evidence/v2-browser.json": "fe80a41e83771c0dba4035b957f7b17ac48a0627",
+        "evidence/v2-subjects.json": "f1ab3d2709bca98a9842d23bdc08aee8a44d6c6a"
+      },
+      "review_files": {
+        "reviews/README.md": "456c0f53835c34273342679d554dca80dba9ec79",
+        "reviews/final-games.md": "31aa1e0aaef10465eede7ee16ad94f9e4bae8948",
+        "reviews/review_games.md": "8965266e49ad9cae47fd7d7da48e147788dd91c8"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-games.md",
+          "git_blob": "31aa1e0aaef10465eede7ee16ad94f9e4bae8948",
+          "reviewer": "/root/review_games",
+          "reviewed_commit": "5b3a2226a6ad03403df8b2d93c23939aacc9410d",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "2ceabe573054fb37eaf257735266b86d496f5ed0",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261202-c7a91-P12",
+      "path": "notch-cabinet--c7a91--p12",
+      "title": "格签收藏柜 · Notch Cabinet",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p12",
+      "reviewed_contributors": [
+        "/root/p12"
+      ],
+      "implementation_commit": "5b3a2226a6ad03403df8b2d93c23939aacc9410d",
+      "project_commit": "a627b7d12aad04dbab9d4fecafe786c44a583e2f",
+      "project_tree": "827454371004f9c392c39480097d732a212fdce3",
+      "entrypoint": "index.html",
+      "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+      "demo": "evidence/v3-desktop.png",
+      "metadata_blob": "dbcfab68783a8ea449698538212daa375ac7f023",
+      "evidence_files": {
+        "STAGES.md": "4aab4492a13620c8a532b32c37696c14aab2d144",
+        "evidence/V0-plan.md": "2445fa0f4f48533ed0a43143305ad73e0a17d139",
+        "evidence/browser-run.json": "a9890779a2b462fa1425be2154fd8a1ae00d2947",
+        "evidence/demo-plate.svg": "44c41c57d1ca11ac053eaabf7e00286ce2e1fdf7",
+        "evidence/demo.notch.json": "4c83abf28d8164675faf2887033bc7acb05f5dde",
+        "evidence/desktop.png": "09679916a35bf43dd18d456b3fb13307e079ccb4",
+        "evidence/inspector.png": "442ba7cc0234f4a03bf23e718b0ba3cfe0b8648c",
+        "evidence/mobile-editor.png": "39a250319313d24eec74234dc30eef151c270fd0",
+        "evidence/mobile.png": "b98736ab69960598b6fb9406325e0d2b1120831b",
+        "evidence/v0-trials.csv": "08f4ba523281a60238dda97188493e5c30bb9f89",
+        "evidence/v0-witness.json": "3520c49e5d016b6c5ed4f9c6edca5083873e861b",
+        "evidence/v2-after.json": "ad74d103785cdbccf8b187bf585d2d4926d71d7d",
+        "evidence/v2-before.json": "00ec38383f7694dda99b02f202f4a07fd99c7996",
+        "evidence/v2-max-label-plate.svg": "daab6785c41d31b65676c654a2be998ca78a4132",
+        "evidence/v2-mobile-wide.png": "a8b5af3f78708f0a57bd9a65991c551993fff6be",
+        "evidence/v3-audit-check.json": "2f7c26276f7dc99af8ef0bb3fec01b9c60da5835",
+        "evidence/v3-audit-desktop.png": "3bd55931c4d95808fa87e0ee1d17a894048039bc",
+        "evidence/v3-audit-mobile.png": "a0ff0418cacda7940f5ae91a120eed80208f9f11",
+        "evidence/v3-browser-regression.json": "a9890779a2b462fa1425be2154fd8a1ae00d2947",
+        "evidence/v3-desktop.png": "e176e018e6b17bc07f29d9dd7d1aad8c6dde4fdd",
+        "evidence/v3-edited.scale-audit.json": "ec781b242e80081a82bd5e852f4888e9d2cf22f3",
+        "evidence/v3-mobile.png": "2247f6157657b239a4d6cb8c15d1618288da44e2",
+        "evidence/v3-orbit.scale-audit.json": "78beb4818fe9e731df5b0bb8b95617031df0b2ec",
+        "reviews/review_games.md": "8bf75060747320f5e27267a696b01a8c29826319"
+      },
+      "review_files": {
+        "reviews/README.md": "456c0f53835c34273342679d554dca80dba9ec79",
+        "reviews/final-games.md": "ad886582f719ef6d7e6f2a23e3430255d123f94c",
+        "reviews/review_games.md": "8bf75060747320f5e27267a696b01a8c29826319"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-games.md",
+          "git_blob": "ad886582f719ef6d7e6f2a23e3430255d123f94c",
+          "reviewer": "/root/review_games",
+          "reviewed_commit": "5b3a2226a6ad03403df8b2d93c23939aacc9410d",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "acf8e90f74dc77194ffa4d6d56d93c4a790eec4b",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261202-c7a91-P13",
+      "path": "sidereal-wheel--c7a91--p13",
+      "title": "恒星转盘",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p13",
+      "reviewed_contributors": [
+        "/root/p13"
+      ],
+      "implementation_commit": "de48738240896dca163525d5cc8b01d9f0588886",
+      "project_commit": "4b7f10cbd06c88db9f87903a9f57d679c29930e0",
+      "project_tree": "3cf961cb0f1b49e01fd7d654e4d724d6943d1ea0",
+      "entrypoint": "index.html",
+      "run": "python -m http.server 8013 --bind 127.0.0.1",
+      "demo": "evidence/v3/cape-print.pdf",
+      "metadata_blob": "bc96d1408563ac01a37b17171a631ddeddaa6dc5",
+      "evidence_files": {
+        "STAGES.md": "376203b1f42f50c21b9f9bf922466209efae3ddc",
+        "evidence/v0/geometry.json": "fbe5c1f0c51f9d19cf94cf0750451b476ac1fe16",
+        "evidence/v0/protocol.md": "0eeede905530b65bbab49fc8b7707bd138210360",
+        "evidence/v1/browser.json": "3d7046ac6f101ebbdf359e1e3676b2f3d3227a9e",
+        "evidence/v1/cape-print.html": "f87d007312b560af10cc2d2fef0ae054b8f8dcd6",
+        "evidence/v1/cape-print.pdf": "b86dd70af6559aa2d696d5cc8a28e06bbef5146b",
+        "evidence/v1/desktop.png": "bf2d1773010d73b991f967680a1137e34fbc00d3",
+        "evidence/v1/environment.txt": "bc865b60e049b38d91b955628e03273aaf69fd9c",
+        "evidence/v1/mobile-controls.png": "f68fbaa8eafa1e693790e9becb75ce7370111ec2",
+        "evidence/v1/mobile.png": "d3e2a011911ab08428f91633af02215baaa43462",
+        "evidence/v1/source-sha256.txt": "795a694db07efeff8b67b0117cd2fb74132fa1d7",
+        "evidence/v1/usno.json": "4c02c3913987e4f27c2331c1589fc4ad3e595632",
+        "evidence/v2/review-regressions.json": "c9c85b69517430a5d34bc90ab8b9376fa3f92961",
+        "evidence/v2/source-sha256.txt": "04caff59cb5a2e5d0d9da017fb4823fc78fccd2d",
+        "evidence/v3/browser.json": "e7ac41b695f08261ec12e8b17602d7cd6175460e",
+        "evidence/v3/calendar.png": "5fb9dabbe1039eb565394e804dc8b02f10540872",
+        "evidence/v3/cape-print.html": "76e908a6f7f533b91b6562cc5e5bf966f34a3ef3",
+        "evidence/v3/cape-print.pdf": "4db387d18e0a9e4c32ea40845d3259506017a4fb",
+        "evidence/v3/desktop.png": "cbcf05d96bfb50336e7ca39a889b832ea15bb7df",
+        "evidence/v3/geometry.json": "fbe5c1f0c51f9d19cf94cf0750451b476ac1fe16",
+        "evidence/v3/mobile.png": "cd6a0385b91e2c5e45792926e078f1c9be04f6c1",
+        "evidence/v3/north-horizon-mobile.png": "d2b40b285fb888d755fb56add2e55af5ddc5b329",
+        "evidence/v3/paper-card.png": "03989ee80aba695f225e9af92e64e1cbac910cb2",
+        "evidence/v3/review-regressions.json": "d039a13ef73aeea778b3bbaef5859c98bc7c3ae3",
+        "evidence/v3/source-sha256.txt": "712dbfbf5e52ac5154c42f572f883ba6e14caac1",
+        "evidence/v3/south-horizon-mobile.png": "26376dc9c620d10fca10914d3d4663760579fef0",
+        "evidence/v3/usno.json": "4c02c3913987e4f27c2331c1589fc4ad3e595632",
+        "evidence/v3/year-card.json": "ae1b86076a11d6f7c13f27b0b09a71b4a786b641",
+        "reviews/review_systems.md": "e22cf8b60f46fc1b82928da9cd6cac60018dca7c"
+      },
+      "review_files": {
+        "reviews/README.md": "a167d5daad7189bdbb0656ba7d8fe1b2f437b368",
+        "reviews/final-systems.md": "f3ae41a943438cd4a555aab60142568a0483ad65",
+        "reviews/review_systems.md": "e22cf8b60f46fc1b82928da9cd6cac60018dca7c"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-systems.md",
+          "git_blob": "f3ae41a943438cd4a555aab60142568a0483ad65",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "de48738240896dca163525d5cc8b01d9f0588886",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "c28d6e3560f1d025267f6eb6576bce740c339f43",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261202-c7a91-P14",
+      "path": "metamer-lamp--c7a91--p14",
+      "title": "同色异谱灯箱 · Metamer Lamp",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p14",
+      "reviewed_contributors": [
+        "/root/p14"
+      ],
+      "implementation_commit": "f3248d960c4f85b6a6eed1b3bc99d11b4db25a8b",
+      "project_commit": "dbd930b4e2706c151cbab10fe85303dd42f6e2d4",
+      "project_tree": "105ec3918ba63f99f0fe7b1ba7fef7bdb5c98b68",
+      "entrypoint": "index.html",
+      "run": "python -m http.server 8014 --bind 127.0.0.1",
+      "demo": "evidence/desktop-contributions.png",
+      "metadata_blob": "f595e4cff8b849f60470526abf570a8ebccffe39",
+      "evidence_files": {
+        "evidence/browser.json": "bee7a54c83d362fdf5e79c149167d733836cbf2d",
+        "evidence/default-experiment.json": "114dc6506b71a16c047a38bfb9c7c67706685d18",
+        "evidence/demo-contributions.json": "fed7bd49c8ec088fca7fd5698e1a0c36bdba63e6",
+        "evidence/demo-reopen.json": "b7c403873adb0800291e707f86a05dabf9dd4a80",
+        "evidence/demo-spectra.csv": "5cef88f0c304f29b978193e0090d0933a6bdbda0",
+        "evidence/design.md": "e27dee51bb314d96c7d5c45452f2b0ffcc28ce0d",
+        "evidence/desktop-contributions.png": "592a7598c0803beff6c196539bfc2fd7d5c67371",
+        "evidence/desktop-match.png": "43475decb3007ab77e2b4e817a2a41347623f7aa",
+        "evidence/desktop.png": "aeb983092e70d161ba4d5820098447b50c1a954a",
+        "evidence/independent.json": "5e476acae0af56703c4045d51408c058c0b57d95",
+        "evidence/mobile-contributions.png": "529b68a1fafe3f984340602b574b82076693af55",
+        "evidence/mobile-spectrum.png": "8cfff5b5dd3855a0f84ce733456fe94d78fcdc55",
+        "evidence/mobile.png": "79d7e69ea9e982c0eb24f42f5059b3fcdfb552c3",
+        "evidence/tiny-difference.png": "4f6e0ff339095c92520e55364e191dd0645abffc",
+        "evidence/v0.json": "25961ef3ca4f43e3bc6b3e68704a6072fe4dbb9b",
+        "evidence/v2-regression.json": "3dbc97c91c872956fdf4703c0ef0269f29a10cfb"
+      },
+      "review_files": {
+        "reviews/README.md": "a167d5daad7189bdbb0656ba7d8fe1b2f437b368",
+        "reviews/final-systems.md": "8fca2054d344c79485502588ef928c0d37607c03",
+        "reviews/review_systems.md": "b2b8a34b92b11399886aef9e98746a5e0401e487"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-systems.md",
+          "git_blob": "8fca2054d344c79485502588ef928c0d37607c03",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "f3248d960c4f85b6a6eed1b3bc99d11b4db25a8b",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "eb1edc9eb83af0d1472c623ff521115963b1f9ea",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261202-c7a91-P15",
+      "path": "cross-slot--c7a91--p15",
+      "title": "填字交叉审计",
+      "version": "3.0.0",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p15",
+      "reviewed_contributors": [
+        "/root/p15",
+        "/root"
+      ],
+      "implementation_commit": "d7f62489f30ddb2b74a2c4826a108c7d57aaa2c8",
+      "project_commit": "d237694fb0f7bab6bf753e6789d2160e56d654e3",
+      "project_tree": "4573bf283bc56bf759829d084a0cb9a49addb695",
+      "entrypoint": "cross_slot.py",
+      "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
+      "demo": "evidence/session.txt",
+      "metadata_blob": "200af735664eb8cf348265bc451f22d4668536ee",
+      "evidence_files": {
+        "evidence/edge-support.json": "1b27b1974d102a5a74fd38560c61b1a0520d31b1",
+        "evidence/session-report.json": "10249bf4119b4f7855c642582135a899995e7c25",
+        "evidence/session.txt": "d5b1c8046994180060221741064c5234af0fe4d3",
+        "evidence/two-bays.json": "3891e285421666e80db8766117459b03fe4d2a89",
+        "evidence/v0-matching.json": "7a0fcc404bdb8c3e7431dd29d695d782fb32b299",
+        "evidence/v1-oracle.json": "42d9d4821421abd8acdad3472b76be83a47b5f73",
+        "evidence/v1-tests.txt": "ba0b4adf0131f8f158b76cf7667ec3c2b57f6a75"
+      },
+      "review_files": {
+        "reviews/README.md": "a167d5daad7189bdbb0656ba7d8fe1b2f437b368",
+        "reviews/final-systems.md": "db0693897bb163b1a03e4136cb7676fc260e20c5",
+        "reviews/review_systems.md": "80c15d7be82b10d41d464eefeb9f68afd7615d3f"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-systems.md",
+          "git_blob": "db0693897bb163b1a03e4136cb7676fc260e20c5",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "d7f62489f30ddb2b74a2c4826a108c7d57aaa2c8",
+          "reviewed_project_version": "3.0.0",
+          "reviewed_tree": "07673a28526147ea5b81cf3047ef56d1ec140ea7",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261202-c7a91-P16",
+      "path": "braid-ferry--c7a91--p16",
+      "title": "辫渡 · Braid Ferry",
+      "version": "1.2.1",
+      "declared_stage": "V3",
+      "declared_status": "已完成",
+      "owner": "/root/p16",
+      "reviewed_contributors": [
+        "/root/p16"
+      ],
+      "implementation_commit": "bfd709ceadf40e886892fb42a412f6f4c94c520a",
+      "project_commit": "c2a148064a4ded3c02833f7509e57a9a76747eed",
+      "project_tree": "9779553473cf71e1a8ddecb747ae25ab24538692",
+      "entrypoint": "index.html",
+      "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+      "demo": "evidence/desktop.png",
+      "metadata_blob": "b4b1e52bfa735fea9b22727a0166abd47bbd836a",
+      "evidence_files": {
+        "STAGES.md": "ba8fe96aee096184c8a649f1cfc5cf7425a98d23",
+        "evidence/browser-results.json": "fa6242f9c2441774dce1c6f5587cebf656c25196",
+        "evidence/campaign-search.json": "076f3449a47583e13e62c5d8dc7c06e1d755b323",
+        "evidence/desktop.png": "d6e8a175c2eac2826f970ccf06b7f8106d908cb6",
+        "evidence/mobile-options.png": "bdb2cc9eefe86cc8ad162d8cc680af8d81bca696",
+        "evidence/mobile.png": "d483dd09f12dd57a7e77a9f54b5c4a54fc2eb271",
+        "evidence/one-move.png": "b36bf3b851978583da73874b5e2fddb17a8b9b51",
+        "evidence/practice-checks.json": "be1839fecc4abbf1d67a0091f57f4cab814f0599",
+        "evidence/practice-oracle.json": "10b41537848564555384f0f4467b792505700547",
+        "evidence/practice-proof.json": "f752370f443686e4eca8d7657bce1c3bcd315d74",
+        "evidence/practice-studio.png": "8a622ffc02f950da16c0f2c6562e69e5153f4100",
+        "evidence/practice-verified.png": "1fcf8fa51aa8fd2f828a29d0cdbc62aca269097f",
+        "evidence/replay-diff.png": "959fdb9ddb2bb11ae54e227a66d7762051c1d2c8",
+        "evidence/replay.png": "5befe4e562794ea22efa3f8a4837fdadd1059197",
+        "evidence/revision-browser.json": "e506faaad12a3bbb3cf930e5685e032b63f33678",
+        "evidence/tidal-lock.json": "bcfeea684ce2885d6da60260bf808eb93b200cb8",
+        "evidence/v0-enumeration.json": "9a414794cc4e30b88dccbd41cfa6a7119b89cf7b",
+        "evidence/v0-words.csv.gz": "fdd4b57fa22c627bcab23d79d25a3821368d0970",
+        "evidence/window-focus.png": "4e89c96dbd56f9d9b357d6474bc28adda8861038",
+        "reviews/review_systems.md": "ed5d4b327c29f6ed503c81992e222018e9a6a292"
+      },
+      "review_files": {
+        "reviews/README.md": "a167d5daad7189bdbb0656ba7d8fe1b2f437b368",
+        "reviews/final-systems.md": "afe93f2ef74865431ac6f60a737b12a0073fe5da",
+        "reviews/review_systems.md": "ed5d4b327c29f6ed503c81992e222018e9a6a292"
+      },
+      "final_reviews": [
+        {
+          "path": "reviews/final-systems.md",
+          "git_blob": "afe93f2ef74865431ac6f60a737b12a0073fe5da",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "bfd709ceadf40e886892fb42a412f6f4c94c520a",
+          "reviewed_project_version": "1.2.1",
+          "reviewed_tree": "1ad7bc95e2ab486c41fdd2a1c2128d6f31105eb7",
+          "matching_delivered_payload": true,
+          "different_payload_paths": []
+        }
+      ],
+      "accepted": true,
+      "pending": []
+    }
+  ]
+}

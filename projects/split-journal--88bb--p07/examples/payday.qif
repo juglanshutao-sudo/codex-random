@@ -1,0 +1,64 @@
+!Option:AutoSwitch
+!Account
+NChecking
+TBank
+^
+!Type:Bank
+D10/01/2025
+T1,908.60
+PNorth Quay payroll
+MOctober first pay period
+LSplit
+SIncome:Gross/Studio
+EGross pay
+$2,500.00
+STax:Withholding
+EFederal and state
+$-411.40
+S[Reserve]/Studio
+ERegular savings
+$-180.00
+^
+D10/04/2025
+T-43.15
+PRiver Market
+SGroceries
+$-40.00
+SHousehold
+$-3.14
+^
+D10/07/2025
+T-60.00
+PCard payment A
+L[Travel Card]
+^
+D10/07/2025
+T-60.00
+PCard payment B
+L[Travel Card]
+^
+D10/08/2025
+T-22.00
+PReimburse lunch
+L[Petty Cash]
+^
+!Account
+NReserve
+TBank
+^
+!Type:Bank
+D10/02/2025
+T180.00
+PPayroll transfer
+L[Checking]
+^
+!Account
+NTravel Card
+TCCard
+^
+!Type:CCard
+D10/07/2025
+T60.00
+POnline payment
+L[Checking]
+^

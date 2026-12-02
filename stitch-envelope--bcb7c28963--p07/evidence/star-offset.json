@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "file": "Star.DST",
+  "sha256": "2a25d008514fa47b2fe435deacb3c8baee2ea021a3115a112cee6d7ccb912421",
+  "header": {
+    "LA": [
+      "Star.DST"
+    ],
+    "ST": [
+      "2567"
+    ],
+    "CO": [
+      "1"
+    ],
+    "+X": [
+      "296"
+    ],
+    "-X": [
+      "295"
+    ],
+    "+Y": [
+      "311"
+    ],
+    "-Y": [
+      "312"
+    ],
+    "AX": [
+      "+  295"
+    ],
+    "AY": [
+      "+  311"
+    ],
+    "MX": [
+      "+    0"
+    ],
+    "MY": [
+      "+    0"
+    ],
+    "PD": [
+      "******"
+    ]
+  },
+  "notes": [],
+  "tail_bytes": 0,
+  "coordinate_frame": "hoop centre (0,0), +X right +Y up, mm; closed rectangle",
+  "hoop_size_mm": [
+    65.0,
+    65.0
+  ],
+  "placement_mm": [
+    4.0,
+    2.0
+  ],
+  "margin_mm": 1.0,
+  "anchor": "origin",
+  "anchor_target_mm": [
+    4.0,
+    2.0
+  ],
+  "design_bounds_center_mm": [
+    0.05,
+    -0.05
+  ],
+  "placement_comparison": {
+    "origin": {
+      "origin_mm": [
+        4.0,
+        2.0
+      ],
+      "placed_box_mm": [
+        -25.5,
+        -29.2,
+        33.6,
+        33.1
+      ],
+      "edge_clearance_mm": {
+        "left": 6.0,
+        "bottom": 2.3,
+        "right": -2.1,
+        "top": -1.6
+      },
+      "min_clearance_mm": -2.1,
+      "geometry_status": "outside"
+    },
+    "bounds-center": {
+      "origin_mm": [
+        3.95,
+        2.05
+      ],
+      "placed_box_mm": [
+        -25.55,
+        -29.15,
+        33.55,
+        33.15
+      ],
+      "edge_clearance_mm": {
+        "left": 5.95,
+        "bottom": 2.35,
+        "right": -2.05,
+        "top": -1.65
+      },
+      "min_clearance_mm": -2.05,
+      "geometry_status": "outside"
+    }
+  },
+  "working_box_mm": [
+    -31.5,
+    -31.5,
+    31.5,
+    31.5
+  ],
+  "design_box_mm": [
+    -29.5,
+    -31.2,
+    29.6,
+    31.1
+  ],
+  "placed_box_mm": [
+    -25.5,
+    -29.2,
+    33.6,
+    33.1
+  ],
+  "record_count": 2567,
+  "counts": {
+    "jump": 15,
+    "stitch": 2550,
+    "color_change": 1,
+    "end": 1
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "first_record": 1,
+      "counts": {
+        "jump": 5,
+        "stitch": 1456,
+        "color_change": 1
+      },
+      "sewn_mm": 4530.078,
+      "jump_mm": 15.102,
+      "last_record": 1462
+    },
+    {
+      "block": 2,
+      "first_record": 1463,
+      "counts": {
+        "jump": 10,
+        "stitch": 1094,
+        "end": 1
+      },
+      "sewn_mm": 2079.143,
+      "jump_mm": 15.103,
+      "last_record": 2567
+    }
+  ],
+  "geometry_status": "outside",
+  "outside_record_count": 41,
+  "excursions": [
+    {
+      "first_record": 2010,
+      "first_byte": 6539,
+      "first_command": "stitch",
+      "first_block": 2,
+      "from_mm": [
+        3.6,
+        31.4
+      ],
+      "to_mm": [
+        4.3,
+        31.6
+      ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        3.95,
+        31.5
+      ],
+      "first_outside_endpoint_mm": [
+        4.3,
+        31.6
+      ],
+      "max_excess_mm": 1.6,
+      "sides": [
+        "top"
+      ],
+      "last_record": 2026,
+      "last_t": "3/4",
+      "last_position_mm": [
+        4.2,
+        31.5
+      ],
+      "peak_record": 2017,
+      "peak_position_mm": [
+        4.1,
+        33.1
+      ]
+    },
+    {
+      "first_record": 2223,
+      "first_byte": 7178,
+      "first_command": "stitch",
+      "first_block": 2,
+      "from_mm": [
+        31.4,
+        8.2
+      ],
+      "to_mm": [
+        31.6,
+        9.2
+      ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        31.5,
+        8.7
+      ],
+      "first_outside_endpoint_mm": [
+        31.6,
+        9.2
+      ],
+      "max_excess_mm": 2.1,
+      "sides": [
+        "right"
+      ],
+      "last_record": 2244,
+      "last_t": "3/4",
+      "last_position_mm": [
+        31.5,
+        8.375
+      ],
+      "peak_record": 2232,
+      "peak_position_mm": [
+        33.6,
+        9.2
+      ]
+    },
+    {
+      "first_record": 2245,
+      "first_byte": 7244,
+      "first_command": "stitch",
+      "first_block": 2,
+      "from_mm": [
+        31.3,
+        8.5
+      ],
+      "to_mm": [
+        31.7,
+        7.7
+      ],
+      "first_t": "1/2",
+      "first_position_mm": [
+        31.5,
+        8.1
+      ],
+      "first_outside_endpoint_mm": [
+        31.7,
+        7.7
+      ],
+      "max_excess_mm": 0.2,
+      "sides": [
+        "right"
+      ],
+      "last_record": 2246,
+      "last_t": "1/4",
+      "last_position_mm": [
+        31.5,
+        7.875
+      ],
+      "peak_record": 2245,
+      "peak_position_mm": [
+        31.7,
+        7.7
+      ]
+    }
+  ]
+}

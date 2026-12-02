@@ -1,0 +1,125 @@
+{
+  "production": "glass-cottage",
+  "title": "The Glass Cottage",
+  "revision": "dress-2",
+  "places": [
+    {
+      "id": "SL",
+      "name": "Prompt table",
+      "kind": "station",
+      "wing": "left"
+    },
+    {
+      "id": "SR",
+      "name": "Arch table",
+      "kind": "station",
+      "wing": "right"
+    },
+    {
+      "id": "Ana",
+      "name": "Ana Vale",
+      "kind": "person",
+      "wing": "none"
+    },
+    {
+      "id": "Bo",
+      "name": "Bo Ellis",
+      "kind": "person",
+      "wing": "none"
+    },
+    {
+      "id": "Kit",
+      "name": "Kit Bell",
+      "kind": "person",
+      "wing": "left"
+    },
+    {
+      "id": "Sol",
+      "name": "Sol Reed",
+      "kind": "person",
+      "wing": "right"
+    }
+  ],
+  "props": [
+    {
+      "id": "K1",
+      "name": "Brass key",
+      "preset": "SL",
+      "home": "SL",
+      "preset_by": "Kit",
+      "reset_by": "Kit"
+    },
+    {
+      "id": "K2",
+      "name": "Brass key",
+      "preset": "SR",
+      "home": "SR",
+      "preset_by": "Sol",
+      "reset_by": "Sol"
+    }
+  ],
+  "cues": [
+    {
+      "id": "Q1",
+      "order": 10,
+      "name": "Door opens",
+      "scene": "I \u00b7 Vestibule"
+    },
+    {
+      "id": "Q2",
+      "order": 20,
+      "name": "Letter falls",
+      "scene": "I \u00b7 Vestibule"
+    },
+    {
+      "id": "Q3",
+      "order": 30,
+      "name": "Second bell",
+      "scene": "II \u00b7 Gallery"
+    },
+    {
+      "id": "Q4",
+      "order": 40,
+      "name": "Lantern out",
+      "scene": "II \u00b7 Gallery"
+    }
+  ],
+  "moves": [
+    {
+      "id": "get-1",
+      "cue": "Q1",
+      "prop": "K1",
+      "step": 1,
+      "operator": "Kit",
+      "from": "SL",
+      "to": "Ana"
+    },
+    {
+      "id": "drop-1",
+      "cue": "Q2",
+      "prop": "K1",
+      "step": 1,
+      "operator": "Ana",
+      "from": "Ana",
+      "to": "SL"
+    },
+    {
+      "id": "get-2",
+      "cue": "Q3",
+      "prop": "K2",
+      "step": 1,
+      "operator": "Sol",
+      "from": "SR",
+      "to": "Bo"
+    },
+    {
+      "id": "again-1",
+      "cue": "Q4",
+      "prop": "K1",
+      "step": 1,
+      "operator": "Ana",
+      "from": "SR",
+      "to": "Ana"
+    }
+  ]
+}

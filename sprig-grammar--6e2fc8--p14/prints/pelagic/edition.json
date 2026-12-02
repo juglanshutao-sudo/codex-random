@@ -1,0 +1,55 @@
+{
+  "format": "sprig-1",
+  "title": "Pelagic Transit",
+  "depth": 32,
+  "budget": 30000,
+  "source_sha256": "757d8b88941c942bb1a9cc822d4b80568fb2441ce93dd53b57b09bb74832881b",
+  "plates": [
+    {
+      "seed": 23,
+      "file": "seed-23.svg",
+      "sha256": "662c8542035195b9fa768abbae8460774bacf4105ecdaa7d2d37614447dbec0b",
+      "marks": 101,
+      "expanded": 60,
+      "pruned": 7,
+      "actions": 168,
+      "max_depth": 10,
+      "page_fit": {
+        "counts": {
+          "inside": 101,
+          "possible_bleed": 0,
+          "outside": 0
+        },
+        "examples": []
+      },
+      "rules": {
+        "deep": 32,
+        "ocean": 1,
+        "ribbon": 27
+      }
+    },
+    {
+      "seed": 41,
+      "file": "seed-41.svg",
+      "sha256": "50a524c5e8ce1443a91f4b06e35e5bf695cdafd5307915213dcbf7419cd1c486",
+      "marks": 102,
+      "expanded": 60,
+      "pruned": 7,
+      "actions": 169,
+      "max_depth": 10,
+      "page_fit": {
+        "counts": {
+          "inside": 102,
+          "possible_bleed": 0,
+          "outside": 0
+        },
+        "examples": []
+      },
+      "rules": {
+        "deep": 32,
+        "ocean": 1,
+        "ribbon": 27
+      }
+    }
+  ]
+}

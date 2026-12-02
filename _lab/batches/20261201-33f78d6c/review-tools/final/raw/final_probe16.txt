@@ -1,0 +1,11 @@
+NOFILE 16 inherited 0 budget () effective 12 peak inputs 12 logical head peak bytes 1316 passes 2
+NOFILE 16 inherited 4 budget () effective 8 peak inputs 8 logical head peak bytes 893 passes 2
+NOFILE 6 inherited 0 budget () effective 2 peak inputs 2 logical head peak bytes 253 passes 5
+failure 5 () quill-sort: only 1 input descriptors free with the output open; two input runs are needed for merging, one for a single run
+NOFILE 24 inherited 0 budget ['--fan-in', '8'] effective 8 peak inputs 8 logical head peak bytes 893 passes 2
+largest 277
+NOFILE 16 inherited 0 budget ['--merge-bytes', '554'] effective 2 peak inputs 2 logical head peak bytes 554 passes 7
+NOFILE 16 inherited 0 budget ['--merge-bytes', '831'] effective 3 peak inputs 3 logical head peak bytes 830 passes 4
+NOFILE 16 inherited 0 budget ['--merge-bytes', '1662'] effective 6 peak inputs 6 logical head peak bytes 1312 passes 3
+NOFILE 16 inherited 0 budget ['--merge-bytes', '2770'] effective 10 peak inputs 10 logical head peak bytes 1770 passes 2
+failure 16 ['--merge-bytes', '553'] quill-sort: merge-bytes requires at least 554 for the observed largest record (277 bytes) and 2 input(s)

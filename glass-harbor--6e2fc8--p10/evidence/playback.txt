@@ -1,0 +1,14 @@
+Glass Harbor / 2026-12-01 / FFmpeg, FFprobe and FFplay 7.1.5
+PCM s16le, rate 24000, two channels. Three complete releases opened independently.
+For each WAV ran:
+  ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,duration -of json release/TRACK.wav
+  ffmpeg -hide_banner -i release/TRACK.wav -af ebur128=peak=true -f null -
+  SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=/tmp/p10-play-TRACK.raw ffplay -nostats -loglevel warning -nodisp -autoexit release/TRACK.wav
+Realtime FFplay exit codes 0, 0, 0. Compared stereo PCM after SDL's initial two silent 2048-byte blocks.
+track             sec   integrated   loudness range   true peak   sink result
+01-soundings       38    -11.9 LUFS   6.3 LU           -2.4 dBFS   all 3648000 PCM bytes matched
+02-chain-ferry     39    -11.7 LUFS   5.6 LU           -1.1 dBFS   all 3744000 PCM bytes matched
+03-afterimage      40    -11.6 LUFS   3.1 LU           -3.1 dBFS   first 3837952 PCM bytes matched; final 2048 zero bytes omitted by sink.
+Direct PulseAudio playback lacked a configured device. An encoded excerpt from each track was also
+submitted as a three-section audio attachment. The author model endpoint reported unsupported audio
+input. These checks establish playback, signal integrity and level, without a subjective hearing claim.

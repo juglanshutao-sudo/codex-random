@@ -1,0 +1,8 @@
+[
+  {"trees":["((a,b),(c,d),e);","(e,(d,c),(b,a));"],"rf":0,"conflicts":false,"purpose":"permuted children and unoriented splits"},
+  {"trees":["((a,b),(c,(d,e)));","((e,d),c,(a,b));"],"rf":0,"conflicts":false,"purpose":"different root degree with identical unrooted tree"},
+  {"trees":["(a,b,c,d,e);","((a,b),(c,d),e);"],"rf":2,"conflicts":false,"purpose":"strict refinement need not imply an incompatible quartet"},
+  {"trees":["((a,b),c,d);","((a,c),b,d);"],"rf":2,"conflicts":true,"purpose":"four leaves witness ab|cd versus ac|bd"},
+  {"trees":["((a,b),(c,d),e);","((a,b),(c,e),d);"],"rf":2,"conflicts":true,"purpose":"one shared internal split, one pair of incompatible splits"},
+  {"trees":["(('O''Brien','a,b'),(c,d));","((d,c),('a,b','O''Brien'));"],"rf":0,"conflicts":false,"purpose":"labels contain apostrophe and comma"}
+]

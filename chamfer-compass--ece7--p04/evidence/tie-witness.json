@@ -1,0 +1,242 @@
+[
+  {
+    "geometry": "custom",
+    "width": 8,
+    "height": 6,
+    "sources": 2,
+    "mask": "L1",
+    "axis_divisor": 1,
+    "neighbors": 4,
+    "edge_checks": 164,
+    "non_sources": 46,
+    "min_rel": 0.0,
+    "max_rel": 0.41421356237309515,
+    "max_abs_rel": 0.41421356237309515,
+    "mean_rel": 0.18981841825006304,
+    "mean_abs_rel": 0.18981841825006304,
+    "max_abs_px": 2.1690481051546993,
+    "worst_point": {
+      "x": 2,
+      "y": 2,
+      "euclid_sq": 18,
+      "ticks": 6
+    },
+    "minimax_multiplier": 0.8284271247461902,
+    "minimax_axis_bias": -0.17157287525380982,
+    "minimax_max_abs_rel": 0.17157287525381015,
+    "path_mismatches": 0,
+    "bound_violations": 0,
+    "threshold_flips": 5,
+    "unique_with_competitor": 44,
+    "certified": 27,
+    "switches": 2,
+    "added_ties": 6,
+    "certified_errors": 0,
+    "euclidean_ties": 4,
+    "preserved_ties": 2,
+    "narrowed_ties": 2,
+    "expanded_ties": 0,
+    "changed_ties": 0,
+    "assignment_witness": {
+      "narrowed-tie": {
+        "x": 0,
+        "y": 0,
+        "oracle": [
+          0,
+          1
+        ],
+        "mask": [
+          0
+        ]
+      },
+      "switch": {
+        "x": 0,
+        "y": 1,
+        "oracle": [
+          1
+        ],
+        "mask": [
+          0
+        ]
+      },
+      "added-tie": {
+        "x": 0,
+        "y": 2,
+        "oracle": [
+          1
+        ],
+        "mask": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "geometry": "custom",
+    "width": 8,
+    "height": 6,
+    "sources": 2,
+    "mask": "3-4",
+    "axis_divisor": 3,
+    "neighbors": 8,
+    "edge_checks": 304,
+    "non_sources": 46,
+    "min_rel": -0.057190958417936755,
+    "max_rel": 0.05409255338945984,
+    "max_abs_rel": 0.057190958417936755,
+    "mean_rel": 0.007577814551282674,
+    "mean_abs_rel": 0.027944213480948842,
+    "max_abs_px": 0.40440114519880854,
+    "worst_point": {
+      "x": 6,
+      "y": 0,
+      "euclid_sq": 2,
+      "ticks": 4
+    },
+    "minimax_multiplier": 1.0015516062665677,
+    "minimax_axis_bias": 0.0015516062665676955,
+    "minimax_max_abs_rel": 0.055728090000841335,
+    "path_mismatches": 0,
+    "bound_violations": 0,
+    "threshold_flips": 2,
+    "unique_with_competitor": 44,
+    "certified": 40,
+    "switches": 0,
+    "added_ties": 1,
+    "certified_errors": 0,
+    "euclidean_ties": 4,
+    "preserved_ties": 3,
+    "narrowed_ties": 1,
+    "expanded_ties": 0,
+    "changed_ties": 0,
+    "assignment_witness": {
+      "narrowed-tie": {
+        "x": 0,
+        "y": 0,
+        "oracle": [
+          0,
+          1
+        ],
+        "mask": [
+          1
+        ]
+      },
+      "added-tie": {
+        "x": 1,
+        "y": 0,
+        "oracle": [
+          0
+        ],
+        "mask": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "geometry": "custom",
+    "width": 8,
+    "height": 6,
+    "sources": 2,
+    "mask": "5-7",
+    "axis_divisor": 5,
+    "neighbors": 8,
+    "edge_checks": 304,
+    "non_sources": 46,
+    "min_rel": -0.010050506338833642,
+    "max_rel": 0.07703296142690075,
+    "max_abs_rel": 0.07703296142690075,
+    "mean_rel": 0.02786436106647611,
+    "mean_abs_rel": 0.03136018935824431,
+    "max_abs_px": 0.4148351928654961,
+    "worst_point": {
+      "x": 0,
+      "y": 3,
+      "euclid_sq": 29,
+      "ticks": 29
+    },
+    "minimax_multiplier": 0.9675940862859365,
+    "minimax_axis_bias": -0.03240591371406354,
+    "minimax_max_abs_rel": 0.04213072421169839,
+    "path_mismatches": 0,
+    "bound_violations": 0,
+    "threshold_flips": 3,
+    "unique_with_competitor": 44,
+    "certified": 42,
+    "switches": 0,
+    "added_ties": 0,
+    "certified_errors": 0,
+    "euclidean_ties": 4,
+    "preserved_ties": 2,
+    "narrowed_ties": 2,
+    "expanded_ties": 0,
+    "changed_ties": 0,
+    "assignment_witness": {
+      "narrowed-tie": {
+        "x": 0,
+        "y": 0,
+        "oracle": [
+          0,
+          1
+        ],
+        "mask": [
+          1
+        ]
+      }
+    }
+  },
+  {
+    "geometry": "custom",
+    "width": 8,
+    "height": 6,
+    "sources": 2,
+    "mask": "5-7-11",
+    "axis_divisor": 5,
+    "neighbors": 16,
+    "edge_checks": 536,
+    "non_sources": 46,
+    "min_rel": -0.01613008990009246,
+    "max_rel": 0.01980390271855703,
+    "max_abs_rel": 0.01980390271855703,
+    "mean_rel": -0.0014666944942089229,
+    "mean_abs_rel": 0.007324179579132854,
+    "max_abs_px": 0.11723746970178084,
+    "worst_point": {
+      "x": 2,
+      "y": 0,
+      "euclid_sq": 26,
+      "ticks": 26
+    },
+    "minimax_multiplier": 0.9981664616291527,
+    "minimax_axis_bias": -0.0018335383708473207,
+    "minimax_max_abs_rel": 0.01793405313218277,
+    "path_mismatches": 0,
+    "bound_violations": 0,
+    "threshold_flips": 2,
+    "unique_with_competitor": 44,
+    "certified": 44,
+    "switches": 0,
+    "added_ties": 0,
+    "certified_errors": 0,
+    "euclidean_ties": 4,
+    "preserved_ties": 3,
+    "narrowed_ties": 1,
+    "expanded_ties": 0,
+    "changed_ties": 0,
+    "assignment_witness": {
+      "narrowed-tie": {
+        "x": 0,
+        "y": 0,
+        "oracle": [
+          0,
+          1
+        ],
+        "mask": [
+          1
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "model_sha256": "22ec46ff0b322e458a4150f468570a50a7e2164ab793f8bfd70bcf65c2fdc117",
+  "holdout_sha256": "88c9e20ac2f82e6b218e3cb9f2ec347db8105f4f5fa9d4a4354044d87c8585a4",
+  "input_sentences": 586,
+  "evaluated_sentences": 586,
+  "excluded_training_overlap": 0,
+  "excluded_holdout_duplicates": 0,
+  "overall": {
+    "n": 6580,
+    "model_correct": 6510,
+    "baseline_correct": 6315,
+    "model_accuracy": 0.9893617021276596,
+    "baseline_accuracy": 0.959726443768997
+  },
+  "known": {
+    "n": 6537,
+    "model_correct": 6473,
+    "baseline_correct": 6303,
+    "model_accuracy": 0.9902095762582225,
+    "baseline_accuracy": 0.9642037631941257
+  },
+  "oov": {
+    "n": 43,
+    "model_correct": 37,
+    "baseline_correct": 12,
+    "model_accuracy": 0.8604651162790697,
+    "baseline_accuracy": 0.27906976744186046
+  },
+  "top_errors": [
+    {
+      "gold": "ADV",
+      "predicted": "ADJ",
+      "count": 15
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "PROPN",
+      "count": 8
+    },
+    {
+      "gold": "ADV",
+      "predicted": "PROPN",
+      "count": 4
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "ADV",
+      "count": 4
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "ADJ",
+      "count": 3
+    },
+    {
+      "gold": "AUX",
+      "predicted": "VERB",
+      "count": 3
+    },
+    {
+      "gold": "VERB",
+      "predicted": "NOUN",
+      "count": 3
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "NOUN",
+      "count": 2
+    },
+    {
+      "gold": "DET",
+      "predicted": "PRON",
+      "count": 2
+    },
+    {
+      "gold": "PART",
+      "predicted": "ADP",
+      "count": 2
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "PROPN",
+      "count": 2
+    },
+    {
+      "gold": "VERB",
+      "predicted": "AUX",
+      "count": 2
+    }
+  ],
+  "review_budget": {
+    "requested_tokens": 100,
+    "eligible_tokens": 6580,
+    "selected_tokens": 100,
+    "total_errors": 70,
+    "errors_captured": 38,
+    "errors_missed": 32,
+    "precision": 0.38,
+    "error_recall": 0.5428571428571428,
+    "uniform_sample_expected_captured": 1.0638297872340425
+  }
+}

@@ -1,0 +1,21 @@
+履约日报：把分配时效条件用于 WHERE 和导出字段
+已检查声明域全部 4 行
+表达式：有差异（1 行差异）
+  最小区分行 #1 {"dispatch_hours": null}
+  左式 / 滤除
+    dispatch_hours <= 24 → UNKNOWN
+      dispatch_hours → null
+      24 → 24
+  右式 / 滤除
+    dispatch_hours IS NOT NULL AND dispatch_hours <= 24 → FALSE
+      dispatch_hours IS NOT NULL → FALSE
+        dispatch_hours → null
+      dispatch_hours <= 24 → UNKNOWN
+        dispatch_hours → null
+        24 → 24
+WHERE 选行：等价（0 行差异）
+真值组合计数（左 → 右）
+  FALSE → FALSE：1
+  UNKNOWN → FALSE：1
+  TRUE → TRUE：2
+SQLite 3.53.1 已核对 4 行的表达式及实际 WHERE 选行

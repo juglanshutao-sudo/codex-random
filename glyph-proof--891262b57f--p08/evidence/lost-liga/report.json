@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "harfbuzz": "10.2.0",
+  "fonttools": "4.61.1",
+  "source": {
+    "filename": "source.ttf",
+    "sha256": "f05770e4ebc9b96afc6503b6baf3716466c9c456828368e0fc76f7b728b9f241",
+    "units_per_em": 1000,
+    "glyphs": 11
+  },
+  "candidate": {
+    "filename": "lost-liga.ttf",
+    "sha256": "ca96f455a7574a0b9777a88e71898d1f74e0162c8c30f1080d98aabb32dad37a",
+    "units_per_em": 1000,
+    "glyphs": 9
+  },
+  "corpus_sha256": "af5c913cb79c67f3965c05ec19de43eeffc9410c02147ec40a625b519cf2f0fb",
+  "summary": {
+    "total": 5,
+    "blocked": 1
+  },
+  "rows": [
+    {
+      "id": "fi-on",
+      "text": "fifi",
+      "script": "Latn",
+      "language": "en",
+      "direction": "ltr",
+      "features": {
+        "liga": 1
+      },
+      "source": [
+        {
+          "gid": 10,
+          "cluster": 0,
+          "outline": "b8a9d33a2403a3074cc696419005845883aa2159e1c2e9b21c8df7750c17b1eb",
+          "pos_em": [
+            "23/50",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 10,
+          "cluster": 2,
+          "outline": "b8a9d33a2403a3074cc696419005845883aa2159e1c2e9b21c8df7750c17b1eb",
+          "pos_em": [
+            "23/50",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "gid": 2,
+          "cluster": 0,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 1,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 2,
+          "cluster": 2,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 3,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "differences": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "text": "fi",
+          "reasons": [
+            "cluster_layout",
+            "outline",
+            "advance"
+          ]
+        },
+        {
+          "span": [
+            2,
+            4
+          ],
+          "text": "fi",
+          "reasons": [
+            "cluster_layout",
+            "outline",
+            "advance"
+          ]
+        }
+      ],
+      "first_difference": {
+        "span": [
+          0,
+          2
+        ],
+        "text": "fi",
+        "reasons": [
+          "cluster_layout",
+          "outline",
+          "advance"
+        ]
+      }
+    },
+    {
+      "id": "fi-off",
+      "text": "fifi",
+      "script": "Latn",
+      "language": "en",
+      "direction": "ltr",
+      "features": {
+        "liga": 0
+      },
+      "source": [
+        {
+          "gid": 3,
+          "cluster": 0,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 4,
+          "cluster": 1,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 2,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 4,
+          "cluster": 3,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "gid": 2,
+          "cluster": 0,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 1,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 2,
+          "cluster": 2,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 3,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "differences": [],
+      "first_difference": null
+    },
+    {
+      "id": "accent",
+      "text": "á",
+      "script": "Latn",
+      "language": "fr",
+      "direction": "ltr",
+      "features": {
+        "mark": 1
+      },
+      "source": [
+        {
+          "gid": 5,
+          "cluster": 0,
+          "outline": "5c345f57889920d481e79506c3252df4fbbba98f8abf8719171142fa6183c0cf",
+          "pos_em": [
+            "83/200",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 6,
+          "cluster": 0,
+          "outline": "4677e1d8eaae1596d4713b375d7c143441e2d7df26929855a9037a385292f625",
+          "pos_em": [
+            "0",
+            "0",
+            "-237/1000",
+            "103/200"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "gid": 4,
+          "cluster": 0,
+          "outline": "5c345f57889920d481e79506c3252df4fbbba98f8abf8719171142fa6183c0cf",
+          "pos_em": [
+            "83/200",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 5,
+          "cluster": 0,
+          "outline": "4677e1d8eaae1596d4713b375d7c143441e2d7df26929855a9037a385292f625",
+          "pos_em": [
+            "0",
+            "0",
+            "-237/1000",
+            "103/200"
+          ]
+        }
+      ],
+      "differences": [],
+      "first_difference": null
+    },
+    {
+      "id": "joining",
+      "text": "بب",
+      "script": "Arab",
+      "language": "ar",
+      "direction": "rtl",
+      "features": {},
+      "source": [
+        {
+          "gid": 9,
+          "cluster": 1,
+          "outline": "0fc419329eb92507b7201f382507d53cdb647bcaec1149e55805c6b63d427e12",
+          "pos_em": [
+            "61/100",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 8,
+          "cluster": 0,
+          "outline": "6e56449ebf95eea55e2eb1a8951a0e438c4abf19077c2315fbc03ccf613f429f",
+          "pos_em": [
+            "21/100",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "gid": 8,
+          "cluster": 1,
+          "outline": "0fc419329eb92507b7201f382507d53cdb647bcaec1149e55805c6b63d427e12",
+          "pos_em": [
+            "61/100",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 7,
+          "cluster": 0,
+          "outline": "6e56449ebf95eea55e2eb1a8951a0e438c4abf19077c2315fbc03ccf613f429f",
+          "pos_em": [
+            "21/100",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "differences": [],
+      "first_difference": null
+    },
+    {
+      "id": "spaces",
+      "text": "f i",
+      "script": "Latn",
+      "language": "en",
+      "direction": "ltr",
+      "features": {},
+      "source": [
+        {
+          "gid": 3,
+          "cluster": 0,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 2,
+          "cluster": 1,
+          "outline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pos_em": [
+            "11/40",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 4,
+          "cluster": 2,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "gid": 2,
+          "cluster": 0,
+          "outline": "e140fea535a0da237fedf24ec7fb652a97a7b9f18e53104764398b6a8669eafd",
+          "pos_em": [
+            "7/20",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 1,
+          "cluster": 1,
+          "outline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pos_em": [
+            "11/40",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gid": 3,
+          "cluster": 2,
+          "outline": "a504ed721bfc4978ef0ebd848bd19804f0793baacc57b60af93db9037f91bfd1",
+          "pos_em": [
+            "43/200",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "differences": [],
+      "first_difference": null
+    }
+  ]
+}

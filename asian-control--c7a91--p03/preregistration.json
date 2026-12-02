@@ -1,0 +1,41 @@
+{
+  "id": "asian-control",
+  "title": "When does an independent geometric control pay back its pilot-path cost?",
+  "field": "Monte Carlo simulation",
+  "status": "prospective",
+  "question": "For a discretely monitored arithmetic-average Asian call, can an analytically priced geometric-average control reduce sampling variance after charging the pilot against the same path budget?",
+  "why": "Path-dependent averages often require simulation. A correlated payoff with an exact expectation permits a practical test of the trade-off between pilot cost and variance reduction.",
+  "hypothesis": "For the at-the-money primary contract and 2,048 paths per replicate, the independent-pilot control estimator has at most one quarter the variance of ordinary Monte Carlo; its expected price agrees with an independent arithmetic-payoff reference to within 0.05 currency units.",
+  "baseline": "Plain Monte Carlo takes the mean discounted arithmetic payoff over all 2,048 paths. Use the same path draws for the paired control estimate: fit beta=sample cov(A,G)/sample var(G) on the first 128 paths, then average A−beta(G−g) on the remaining 1,920. The two disjoint groups are independent. Both methods consume the same number of simulated paths and normal draws. Record elapsed costs separately. Use beta=0 when pilot variance is zero, retaining and reporting such replicates.",
+  "design": "Use exact risk-neutral GBM log increments. Fix S0=K=100, r=0.03, zero dividend yield, sigma=0.25, T=1, and 12 equal observations at t_j=jT/12 for j=1,...,12, excluding the initial price. A and G are the discounted positive parts of the arithmetic and geometric average less K. Use 256 paired independent replicate seeds. For general m, mean log geometric average mu=log(S0)+(r−sigma²/2)T(m+1)/(2m); variance v=sigma² T(m+1)(2m+1)/(6m²). The exact discounted geometric call is g=exp(−rT)[exp(mu+v/2) Phi((mu+v−log K)/sqrt(v))−K Phi((mu−log K)/sqrt(v))]. At v=0 evaluate the deterministic payoff. Run K=90,110 and sigma=0.10,0.50 one at a time as descriptive sensitivity.",
+  "primary_metric": "Ratio of across-replicate sample variances var(control)/var(naive). Also measure the mean controlled price minus an independent plain-Monte-Carlo arithmetic benchmark. The exact geometric call supplies the control center; the arithmetic benchmark estimates the arithmetic option's expectation.",
+  "uncertainty": "Bootstrap 256 paired replicate rows 5,000 times for the variance ratio. Generate a separate reference from 64 independent batches of 32,768 fresh direct arithmetic-payoff paths per batch, using a disjoint seeded stream and no geometric control. Independently resample the 64 reference batches and the 256 evaluation rows to propagate error in the mean-price difference. Report each Monte Carlo standard error. Use two-sided 97.5% percentile intervals for the two primary outputs.",
+  "decision": "Support if the upper variance-ratio bound is below 0.25 and the entire price-difference interval lies within (−0.05,0.05). A lower ratio bound above 0.25 or a price-difference interval wholly beyond either tolerance contradicts the corresponding component. Remaining cases are inconclusive.",
+  "challenges": "At a single observation the geometric and arithmetic payoffs coincide; check the analytic lognormal value. Check pathwise A≥G, sigma=0 deterministic payoff, and the sample mean of discounted geometric payoffs versus its exact price with its Monte Carlo uncertainty. Release the reference mean and its uncertainty alongside the performance table. Comparisons describe this synthetic model, finite monitoring grid and fixed budgets.",
+  "displaced_alternative": {
+    "id": "pendulum-energy-crossover",
+    "title": "At what horizon does a symplectic integrator earn its force evaluations?",
+    "status": "displaced_before_implementation",
+    "reason": "A fresh shared-registry check found an existing long-horizon pendulum study. The finite-budget Asian control-variate study replaces that candidate for P03."
+  },
+  "references": [
+    {
+      "title": "A pricing method for options based on average asset values",
+      "authors": "Kemna and Vorst",
+      "url": "https://doi.org/10.1016/0378-4266(90)90039-5",
+      "review": "The paper uses a tractable geometric-average call as a control for an arithmetic-average payoff. Our control expectation is derived from the chosen finite grid of 12 GBM observations."
+    },
+    {
+      "title": "Some New Perspectives on the Method of Control Variates",
+      "authors": "Glynn and Szechtman",
+      "url": "https://web.stanford.edu/~glynn/papers/2002/GSzechtman02.pdf",
+      "review": "The introduction derives the centered control and its minimum-variance coefficient from covariance and variance. Independent pilot and production draws make the fitted coefficient conditionally fixed in the proposed evaluation."
+    },
+    {
+      "title": "Valuing Asian and Portfolio Options by Conditioning on the Geometric Mean Price",
+      "authors": "Curran",
+      "url": "https://doi.org/10.1287/mnsc.40.12.1705",
+      "review": "Curran exploits the relation between an arithmetic-average payoff and the geometric mean through conditioning. Our benchmark instead evaluates an independent direct arithmetic-payoff simulation and reports its sampling error."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+test_empty_start_certificate (test_certificates.Certificates.test_empty_start_certificate) ... ok
+test_induction_and_tampering (test_certificates.Certificates.test_induction_and_tampering) ... ok
+test_values_and_clock_set (test_certificates.Certificates.test_values_and_clock_set) ... ok
+test_exhausted_budget_is_unknown (test_zoneclock.Reachability.test_exhausted_budget_is_unknown) ... ok
+test_rational_witness (test_zoneclock.Reachability.test_rational_witness) ... ok
+test_reset_entry (test_zoneclock.Reachability.test_reset_entry) ... ok
+test_simultaneous_reset_and_horizon (test_zoneclock.Reachability.test_simultaneous_reset_and_horizon) ... ok
+test_start_invariant (test_zoneclock.Reachability.test_start_invariant) ... ok
+test_strict_cycle (test_zoneclock.Reachability.test_strict_cycle) ... ok
+test_zero_time_and_validation (test_zoneclock.Reachability.test_zero_time_and_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK

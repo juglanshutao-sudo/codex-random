@@ -9,8 +9,24 @@
   "project_path": "paula-map--8e47ad13--p08",
   "inputs_outputs": "四声道MOD→逐图样使用清册和样本范围",
   "owner": "/root/p08",
-  "status": "开发中",
+  "status": "已完成",
   "claim_sequence": 969,
   "exploratory": false,
-  "version": "立项"
+  "version": "588a787dea6b9555637d00eef174bb16fc52a462",
+  "run": "./verify.sh",
+  "demo": "evidence/slot1.json",
+  "title": "ProTracker 采样档案",
+  "review": "reviews/p10.md",
+  "review_files": [
+    "reviews/p10.md"
+  ],
+  "demand_evidence": "README.md",
+  "main_user_action": "选择 MOD 乐器槽，查找采样、循环与显式引用",
+  "technical_form": "Python ProTracker 命令行工具",
+  "keywords": [
+    "MOD",
+    "ProTracker",
+    "采样循环",
+    "音乐档案"
+  ]
 }

@@ -1,0 +1,241 @@
+{
+  "root": {
+    "id": "@R@",
+    "name": "小舟 /林/"
+  },
+  "depth": 4,
+  "policy": "birth-or-unspecified",
+  "generations": [
+    {
+      "generation": 1,
+      "known_slots": 2,
+      "unique_people": 2,
+      "extra_slots": 0
+    },
+    {
+      "generation": 2,
+      "known_slots": 4,
+      "unique_people": 3,
+      "extra_slots": 1
+    },
+    {
+      "generation": 3,
+      "known_slots": 1,
+      "unique_people": 1,
+      "extra_slots": 0
+    },
+    {
+      "generation": 4,
+      "known_slots": 0,
+      "unique_people": 0,
+      "extra_slots": 0
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "@C@",
+      "name": "云帆 /方/",
+      "slots": 2,
+      "by_generation": [
+        {
+          "generation": 2,
+          "slots": 2
+        }
+      ],
+      "paths": [
+        [
+          {
+            "child": "@R@",
+            "family": "@FR@",
+            "role": "HUSB",
+            "parent": "@A@",
+            "pedigree": "BIRTH",
+            "status": "PROVEN",
+            "famc_line": 7,
+            "role_line": 44
+          },
+          {
+            "child": "@A@",
+            "family": "@FA@",
+            "role": "HUSB",
+            "parent": "@C@",
+            "pedigree": "BIRTH",
+            "status": "UNSPECIFIED",
+            "famc_line": 18,
+            "role_line": 48
+          }
+        ],
+        [
+          {
+            "child": "@R@",
+            "family": "@FR@",
+            "role": "WIFE",
+            "parent": "@B@",
+            "pedigree": "BIRTH",
+            "status": "PROVEN",
+            "famc_line": 7,
+            "role_line": 45
+          },
+          {
+            "child": "@B@",
+            "family": "@FB@",
+            "role": "WIFE",
+            "parent": "@C@",
+            "pedigree": "UNSPECIFIED",
+            "status": "UNSPECIFIED",
+            "famc_line": 23,
+            "role_line": 53
+          }
+        ]
+      ]
+    },
+    {
+      "id": "@E@",
+      "name": "岸平 /沈/",
+      "slots": 2,
+      "by_generation": [
+        {
+          "generation": 2,
+          "slots": 1
+        },
+        {
+          "generation": 3,
+          "slots": 1
+        }
+      ],
+      "paths": [
+        [
+          {
+            "child": "@R@",
+            "family": "@FR@",
+            "role": "WIFE",
+            "parent": "@B@",
+            "pedigree": "BIRTH",
+            "status": "PROVEN",
+            "famc_line": 7,
+            "role_line": 45
+          },
+          {
+            "child": "@B@",
+            "family": "@FB@",
+            "role": "HUSB",
+            "parent": "@E@",
+            "pedigree": "UNSPECIFIED",
+            "status": "UNSPECIFIED",
+            "famc_line": 23,
+            "role_line": 52
+          }
+        ],
+        [
+          {
+            "child": "@R@",
+            "family": "@FR@",
+            "role": "HUSB",
+            "parent": "@A@",
+            "pedigree": "BIRTH",
+            "status": "PROVEN",
+            "famc_line": 7,
+            "role_line": 44
+          },
+          {
+            "child": "@A@",
+            "family": "@FA@",
+            "role": "WIFE",
+            "parent": "@D@",
+            "pedigree": "BIRTH",
+            "status": "UNSPECIFIED",
+            "famc_line": 18,
+            "role_line": 49
+          },
+          {
+            "child": "@D@",
+            "family": "@FD@",
+            "role": "HUSB",
+            "parent": "@E@",
+            "pedigree": "BIRTH",
+            "status": "UNSPECIFIED",
+            "famc_line": 31,
+            "role_line": 56
+          }
+        ]
+      ]
+    }
+  ],
+  "family_links": [
+    {
+      "child": "@R@",
+      "family": "@FR@",
+      "line": 7,
+      "pedigree": "BIRTH",
+      "status": "PROVEN",
+      "phrase": "",
+      "adoption_roles": [],
+      "included_roles": [
+        "HUSB",
+        "WIFE"
+      ],
+      "excluded_reason": "",
+      "notes": []
+    },
+    {
+      "child": "@R@",
+      "family": "@FS@",
+      "line": 10,
+      "pedigree": "ADOPTED",
+      "status": "UNSPECIFIED",
+      "phrase": "",
+      "adoption_roles": [
+        "WIFE"
+      ],
+      "included_roles": [],
+      "excluded_reason": "家庭类型或收养事件不在选择范围",
+      "notes": []
+    },
+    {
+      "child": "@A@",
+      "family": "@FA@",
+      "line": 18,
+      "pedigree": "BIRTH",
+      "status": "UNSPECIFIED",
+      "phrase": "",
+      "adoption_roles": [],
+      "included_roles": [
+        "HUSB",
+        "WIFE"
+      ],
+      "excluded_reason": "",
+      "notes": []
+    },
+    {
+      "child": "@B@",
+      "family": "@FB@",
+      "line": 23,
+      "pedigree": "UNSPECIFIED",
+      "status": "UNSPECIFIED",
+      "phrase": "",
+      "adoption_roles": [],
+      "included_roles": [
+        "HUSB",
+        "WIFE"
+      ],
+      "excluded_reason": "",
+      "notes": []
+    },
+    {
+      "child": "@D@",
+      "family": "@FD@",
+      "line": 31,
+      "pedigree": "BIRTH",
+      "status": "UNSPECIFIED",
+      "phrase": "",
+      "adoption_roles": [],
+      "included_roles": [
+        "HUSB"
+      ],
+      "excluded_reason": "",
+      "notes": []
+    }
+  ],
+  "gedcom_version": "7.0",
+  "source_sha256": "4ebe9294f44bc77607a82f049d7c73fdee113e183a39f1d5a93da5b853805816"
+}

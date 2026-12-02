@@ -1,0 +1,18 @@
+P01 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree 0b811c4557f67d670c90cea9633faa91d58137e0
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python -B verify.py
+test_cli_roundtrip (test_orbits.Dynamics.test_cli_roundtrip) ... ok
+test_full_support (test_orbits.Dynamics.test_full_support) ... ok
+test_hand_trace (test_orbits.Dynamics.test_hand_trace) ... ok
+test_invalid_setups (test_orbits.Dynamics.test_invalid_setups) ... ok
+test_modular_not_integer_automorphism (test_orbits.Dynamics.test_modular_not_integer_automorphism) ... ok
+test_published_landmarks (test_orbits.Dynamics.test_published_landmarks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.119s
+
+OK
+study: all output files match
+demo: all output files match
+
+exit 0

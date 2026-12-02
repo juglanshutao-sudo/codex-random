@@ -1,0 +1,65 @@
+{
+  "seeds": 256,
+  "range": "SURVEY-0 .. SURVEY-255",
+  "connected": 256,
+  "distinctWeightedTopologies": 256,
+  "oracleWalkingWins": 256,
+  "shortestWalkingMoves": {
+    "min": 4,
+    "max": 9,
+    "mean": 6.03515625
+  },
+  "blindPolicies": {
+    "walk": {
+      "win": 136,
+      "lost": 0,
+      "short": 120
+    },
+    "winch": {
+      "win": 203,
+      "lost": 1,
+      "short": 52
+    }
+  },
+  "walkScouts": 532,
+  "demo": {
+    "seed": "LIMESTONE",
+    "walk": [
+      1,
+      4,
+      5,
+      2,
+      0,
+      "surface"
+    ],
+    "winch": [
+      1,
+      4,
+      5,
+      8,
+      "winch"
+    ],
+    "early": [
+      1,
+      0,
+      "surface"
+    ],
+    "loss": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  }
+}

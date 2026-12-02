@@ -1,0 +1,10 @@
+$timescale 1ns $end
+$scope module chip $end
+$var wire 2 ! bus [1:0] $end
+$var wire 1 @ bus [0] $end
+$upscope $end
+$enddefinitions $end
+#0
+b00 !
+1@
+#8

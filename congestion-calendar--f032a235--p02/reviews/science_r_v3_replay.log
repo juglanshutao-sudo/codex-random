@@ -1,0 +1,83 @@
+Python 3.12.14
+test_all_rules_and_half_open_handoff (test_core.Checks.test_all_rules_and_half_open_handoff) ... ok
+test_budget_and_threshold (test_core.Checks.test_budget_and_threshold) ... ok
+test_cli_round_trip_and_failure (test_core.Checks.test_cli_round_trip_and_failure) ... ok
+test_exact_vs_independent_start_time_product (test_core.Checks.test_exact_vs_independent_start_time_product) ... ok
+test_input_validation (test_core.Checks.test_input_validation) ... ok
+test_integer_pressure_at_rounding_boundary (test_core.Checks.test_integer_pressure_at_rounding_boundary) ... ok
+test_successor_diamond (test_core.Checks.test_successor_diamond) ... ok
+test_tampered_schedule (test_core.Checks.test_tampered_schedule) ... ok
+test_unconstrained_zero_demand (test_core.Checks.test_unconstrained_zero_demand) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.148s
+
+OK
+{
+  "unique_horizon_8": [
+    {
+      "calibrate": 0,
+      "prepare": 0,
+      "measure": 3,
+      "signoff": 6
+    }
+  ],
+  "insertion": [
+    [
+      "prepare",
+      0
+    ],
+    [
+      "measure",
+      3
+    ],
+    [
+      "calibrate",
+      0
+    ],
+    [
+      "signoff",
+      6
+    ]
+  ],
+  "bound": 8
+}
+{
+  "test_projects": 288,
+  "audited_test_schedules": 5760,
+  "fixed": "tail",
+  "threshold": 4,
+  "mean_gain_percent": 0.44552316115711155,
+  "ci95": [
+    0.21295277146966407,
+    0.692957580150598
+  ],
+  "supported": false,
+  "wins": 60,
+  "ties": 197,
+  "losses": 31,
+  "mean_percent_above_bound": {
+    "tail": 19.187550078255676,
+    "successors": 21.072420875564458,
+    "scarce": 23.721167466939765,
+    "switch": 18.619981319337157,
+    "random": 29.129201189021703,
+    "tail4": 17.902438559176765,
+    "successors4": 18.735119516238218,
+    "scarce4": 23.13146391863204,
+    "switch4": 17.952226945555182,
+    "random4": 23.858406075449974
+  },
+  "exact_projects": 16,
+  "certified": 16,
+  "switch_optimal": 14
+}
+acd65524b95108a7ba08c1e512ffc6d028e9ba86a2a898b4462f71953e0f8467  /workspace/scratch/f032-psplib/j30.zip
+9036456d909d5d2102975c13dd6fe36fe503b3ed1df5b91fa652aa7dc9648ee3  /workspace/scratch/f032-psplib/j30opt.txt
+fixed: 246/480 optimal, mean gap 4.9213%
+switch: 246/480 optimal, mean gap 4.9115%
+fixed_best4: 254/480 optimal, mean gap 4.4432%
+switch_best4: 254/480 optimal, mean gap 4.4371%
+switch vs fixed: 0.0085% gain, 1 wins, 479 ties, 0 losses
+switch vs fixed_best4: 0.0053% gain, 1 wins, 479 ties, 0 losses
+ALL_OUTPUTS_MATCH

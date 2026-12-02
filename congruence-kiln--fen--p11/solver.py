@@ -66,6 +66,27 @@ class Closure:
                 prefix = self.record(a, end, ["trans", prefix, step])
         return prefix
 
+    def membership_proofs(self, classes):
+        # Root each proof tree at its public representative. A child's proof
+        # extends its parent's shared proof by exactly one edge.
+        members = [None] * len(classes)
+        for root, representative in enumerate(classes):
+            if root != representative:
+                continue
+            members[root] = self.record(root, root, ["refl", root])
+            pending = [root]
+            while pending:
+                parent = pending.pop()
+                for child, edge, reversed_edge in self.forest[parent]:
+                    if members[child] is not None:
+                        continue
+                    if not reversed_edge:
+                        edge = self.record(child, parent, ["sym", edge])
+                    members[child] = edge if parent == root else self.record(
+                        child, root, ["trans", edge, members[parent]])
+                    pending.append(child)
+        return members
+
     def close(self):
         for index, (a, b) in enumerate(self.problem.givens):
             self.union(a, b, ["given", index])
@@ -88,6 +109,6 @@ def solve(problem):
     canonical = {}
     classes = [canonical.setdefault(cc.find(i), i) for i in range(len(problem.nodes))]
     roots = [cc.explain(a, b) if classes[a] == classes[b] else None for a, b in problem.queries]
-    members = [cc.explain(i, c) for i, c in enumerate(classes)]
+    members = cc.membership_proofs(classes)
     return {"format": "kiln/1", "steps": cc.steps, "classes": classes,
             "members": members, "roots": roots, "verdicts": [r is not None for r in roots]}

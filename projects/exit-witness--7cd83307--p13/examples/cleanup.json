@@ -1,0 +1,12 @@
+{
+  "entry": "dispatch",
+  "blocks": {
+    "dispatch": ["panic", "poll", "write"],
+    "poll": ["poll", "write"],
+    "write": ["cleanup"],
+    "cleanup": ["return"],
+    "return": [],
+    "panic": [],
+    "unused": ["unused"]
+  }
+}

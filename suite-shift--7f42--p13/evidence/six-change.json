@@ -1,0 +1,433 @@
+{
+  "schema": "suiteshift/1",
+  "target": "workbench",
+  "architecture": "amd64",
+  "essential": "ignore",
+  "input_sha256": [
+    "57c4fbec2237e3e9a99e769d4d1de9fe46e0fd6fa83c714160ddc87e3cf7a635",
+    "a0f0214a4f571cbe90e05b21e4dd8934da8ae3ed1a783943a9f34a493d98c0b4"
+  ],
+  "status": "regression",
+  "batch": [
+    "engine-one",
+    "engine-two",
+    "sw-a",
+    "sw-b",
+    "sw-c",
+    "unrelated"
+  ],
+  "before": {
+    "ok": true,
+    "plan": {
+      "engine-one": "1",
+      "old-path": "1",
+      "sw-a": "1",
+      "workbench": "1"
+    },
+    "states": 6
+  },
+  "after_batch": {
+    "ok": false,
+    "reason_samples": [
+      "workbench requires service; no candidate"
+    ],
+    "states": 1
+  },
+  "minimal_failures": [
+    {
+      "mask": 4,
+      "apply": [
+        "sw-a"
+      ],
+      "proper_subsets_installable": 1,
+      "reason_samples": [
+        "mixed-left requires sw-b (= 2); no candidate",
+        "mixed-right requires sw-c (= 2); no candidate",
+        "old-path requires sw-a (= 1); no candidate"
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "old-path",
+          "requires": [
+            "sw-a (= 1)"
+          ],
+          "baseline_satisfiers": {
+            "sw-a": "1"
+          },
+          "current_offers": [
+            {
+              "name": "sw-a",
+              "package": "sw-a",
+              "version": "2"
+            }
+          ]
+        }
+      ],
+      "minimal_forward_repairs": [
+        {
+          "extra_mask": 8,
+          "apply_additional": [
+            "sw-b"
+          ],
+          "restored_mask": 12
+        },
+        {
+          "extra_mask": 16,
+          "apply_additional": [
+            "sw-c"
+          ],
+          "restored_mask": 20
+        }
+      ]
+    },
+    {
+      "mask": 3,
+      "apply": [
+        "engine-one",
+        "engine-two"
+      ],
+      "proper_subsets_installable": 3,
+      "reason_samples": [
+        "workbench requires service; no candidate"
+      ],
+      "baseline_witness_issues": [
+        {
+          "kind": "dependency",
+          "package": "workbench",
+          "requires": [
+            "service"
+          ],
+          "baseline_satisfiers": {
+            "engine-one": "1"
+          },
+          "current_offers": []
+        }
+      ],
+      "minimal_forward_repairs": []
+    }
+  ],
+  "queries": 64,
+  "subsets": [
+    {
+      "mask": 0,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 1,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 2,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 3,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 4,
+      "ok": false,
+      "states": 9
+    },
+    {
+      "mask": 5,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 6,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 7,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 8,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 9,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 10,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 11,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 12,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 13,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 14,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 15,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 16,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 17,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 18,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 19,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 20,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 21,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 22,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 23,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 24,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 25,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 26,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 27,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 28,
+      "ok": false,
+      "states": 9
+    },
+    {
+      "mask": 29,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 30,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 31,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 32,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 33,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 34,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 35,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 36,
+      "ok": false,
+      "states": 9
+    },
+    {
+      "mask": 37,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 38,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 39,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 40,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 41,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 42,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 43,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 44,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 45,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 46,
+      "ok": true,
+      "states": 5
+    },
+    {
+      "mask": 47,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 48,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 49,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 50,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 51,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 52,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 53,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 54,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 55,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 56,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 57,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 58,
+      "ok": true,
+      "states": 6
+    },
+    {
+      "mask": 59,
+      "ok": false,
+      "states": 1
+    },
+    {
+      "mask": 60,
+      "ok": false,
+      "states": 9
+    },
+    {
+      "mask": 61,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 62,
+      "ok": false,
+      "states": 5
+    },
+    {
+      "mask": 63,
+      "ok": false,
+      "states": 1
+    }
+  ]
+}

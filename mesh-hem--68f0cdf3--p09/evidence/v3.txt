@@ -1,0 +1,25 @@
+test_all_numeric_pools_reject_non_obj_floats_and_keep_slots (test_audit.AuditTests.test_all_numeric_pools_reject_non_obj_floats_and_keep_slots) ... ok
+test_each_face_requires_one_corner_format (test_audit.AuditTests.test_each_face_requires_one_corner_format) ... ok
+test_input_output_alias_and_decoding_fail_without_clobber (test_audit.AuditTests.test_input_output_alias_and_decoding_fail_without_clobber) ... ok
+test_invalid_records_reserve_ordinals_and_do_not_leak_partial_face (test_audit.AuditTests.test_invalid_records_reserve_ordinals_and_do_not_leak_partial_face) ... ok
+test_mobius_cycle_in_json_and_terminal (test_audit.AuditTests.test_mobius_cycle_in_json_and_terminal) ... ok
+test_no_faces_is_incomplete (test_audit.AuditTests.test_no_faces_is_incomplete) ... ok
+test_real_export_repaired_from_reopened_report (test_audit.AuditTests.test_real_export_repaired_from_reopened_report) ... ok
+test_relative_indices_at_face_time_own_attribute_pools_and_continuation (test_audit.AuditTests.test_relative_indices_at_face_time_own_attribute_pools_and_continuation) ... ok
+test_status_and_readable_locations (test_audit.AuditTests.test_status_and_readable_locations) ... ok
+test_syntax_zero_attribute_bounds_and_empty_geometry (test_audit.AuditTests.test_syntax_zero_attribute_bounds_and_empty_geometry) ... ok
+test_uniform_valid_corner_forms_can_change_between_faces (test_audit.AuditTests.test_uniform_valid_corner_forms_can_change_between_faces) ... ok
+test_conflict_witness_closes_and_has_odd_parity_on_original_faces (test_orientation.OrientationTests.test_conflict_witness_closes_and_has_odd_parity_on_original_faces) ... ok
+test_open_edges_nonmanifold_edge_and_disjoint_components (test_orientation.OrientationTests.test_open_edges_nonmanifold_edge_and_disjoint_components) ... ok
+test_tetra_minimum_flips_against_exhaustive_sign_choices (test_orientation.OrientationTests.test_tetra_minimum_flips_against_exhaustive_sign_choices) ... ok
+test_book_spine_has_three_faces_and_three_boundary_paths (test_topology.TopologyTests.test_book_spine_has_three_faces_and_three_boundary_paths) ... ok
+test_closed_tetrahedron (test_topology.TopologyTests.test_closed_tetrahedron) ... ok
+test_reverse_and_rotated_duplicates_preserve_original_ids (test_topology.TopologyTests.test_reverse_and_rotated_duplicates_preserve_original_ids) ... ok
+test_same_direction_retains_the_two_original_uses (test_topology.TopologyTests.test_same_direction_retains_the_two_original_uses) ... ok
+test_shells_touching_only_at_vertex (test_topology.TopologyTests.test_shells_touching_only_at_vertex) ... ok
+test_single_quad_retains_four_sides (test_topology.TopologyTests.test_single_quad_retains_four_sides) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.087s
+
+OK

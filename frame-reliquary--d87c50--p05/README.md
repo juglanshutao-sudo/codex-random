@@ -48,3 +48,7 @@ python3 -m unittest -v
 Install FFmpeg for the independent decoder comparison. The three bundled APNGs are original inputs and can be regenerated offline; the `operations` pair has a manually calculated RGBA oracle. [Workflow, targets and inspected references](DESIGN.md) · [Development evidence](ROUNDS.md)
 
 Batch `20261201-d87c50`, P05 · project owner `/root/p05`.
+
+## Source and license provenance
+
+The project authors wrote the extractor, archive auditor and fixture generator. `make_samples.py` draws the lighthouse artwork and assembles the two operations fixtures from pixel values and frame controls. The seven archived stills derive from that artwork. The separately installed Pillow 13.0.0 distribution declares MIT-CMU. The optional Debian FFmpeg 7.1.5 auditor dependency reports GPL-2.0-or-later via `ffmpeg -L`. This project and the repository root contain no separate license grant for the project-authored code or artwork. [Pillow license](https://pillow.readthedocs.io/en/stable/about.html#license) · [FFmpeg licensing and build options](https://ffmpeg.org/legal.html)

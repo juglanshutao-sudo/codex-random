@@ -1,0 +1,55 @@
+test_concave_polygon_accepts_collinear_and_explicit_closing_vertex (test_umbra.InputTests.test_concave_polygon_accepts_collinear_and_explicit_closing_vertex) ... FAIL
+test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) ... 
+  test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 4], [0, 4], [4, 0]]) ... FAIL
+  test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [6, 0], [6, 4], [3, 0], [0, 4]]) ... FAIL
+  test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 0], [2, 0], [4, 4], [0, 4]]) ... FAIL
+  test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 0], [5, 4], [0, 0], [0, 4]]) ... FAIL
+
+======================================================================
+FAIL: test_concave_polygon_accepts_collinear_and_explicit_closing_vertex (test_umbra.InputTests.test_concave_polygon_accepts_collinear_and_explicit_closing_vertex)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 129, in test_concave_polygon_accepts_collinear_and_explicit_closing_vertex
+    self.assertEqual(len(item.points), 5)
+AssertionError: 6 != 5
+
+======================================================================
+FAIL: test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 4], [0, 4], [4, 0]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 122, in test_self_intersections_and_retraces_report_a_polygon_edge
+    with self.assertRaisesRegex(ScoreError, r"occluders\[0\]\.points.*(edges|vertex)"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+======================================================================
+FAIL: test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [6, 0], [6, 4], [3, 0], [0, 4]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 122, in test_self_intersections_and_retraces_report_a_polygon_edge
+    with self.assertRaisesRegex(ScoreError, r"occluders\[0\]\.points.*(edges|vertex)"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+======================================================================
+FAIL: test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 0], [2, 0], [4, 4], [0, 4]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 122, in test_self_intersections_and_retraces_report_a_polygon_edge
+    with self.assertRaisesRegex(ScoreError, r"occluders\[0\]\.points.*(edges|vertex)"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+======================================================================
+FAIL: test_self_intersections_and_retraces_report_a_polygon_edge (test_umbra.InputTests.test_self_intersections_and_retraces_report_a_polygon_edge) (points=[[0, 0], [5, 0], [5, 4], [0, 0], [0, 4]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-atlas/umbra-score--7ef6--p15/tests/test_umbra.py", line 122, in test_self_intersections_and_retraces_report_a_polygon_edge
+    with self.assertRaisesRegex(ScoreError, r"occluders\[0\]\.points.*(edges|vertex)"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=5)

@@ -1,12 +1,32 @@
 # codex-random
 
+[按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
+
 [第 5abd1a 批交付报告与 16 项体验入口](_lab/batches/20261201-5abd1a/report.md)
 
-[按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
+[研发批次 891262b57f：16 项作品、运行画面与独立复核](_lab/batches/20261201-891262b57f/report.md)
+
+[旋席剧场、铰链灯笼与同批 16 项作品：演示、运行和独立复验](_lab/batches/20261201-7ef6eccb27/gallery.md)
+
+[本批 16 项作品、实测与独立审查](_lab/batches/20261201-789b5e3a/report.md)
+
+[批次 20261201-c1d9afb7 · 16 项作品、运行入口和独立复验](_lab/batches/20261201-c1d9afb7/report.md)
+
+[Heliograph 的 16 项交付、演示与独立复验](_lab/batches/20261201-heliograph-4e0021/report.md)
+
+[潮间盐田、晚祷窗花与同批 16 项作品](_lab/batches/20261201-a9e47c31/report.md)
+
+[批次 20261201-7e91ac 的 16 项成品、运行方法与验证记录](_lab/batches/20261201-7e91ac/report.md)
 
 [批次 20261201-fe49a5ab 的 16 项作品、运行示例和独立复验](_lab/batches/20261201-fe49a5ab/report.md)
 
 [本批 16 项的进度、运行入口与评审依据](_lab/batches/20261201-f33702/gallery.md)
+
+[批次 20261201-62de97：16 项成品、四项实验结果与独立复验](_lab/batches/20261201-62de97/report.md)
+
+[批次 7c41 · 三色缆结、雨落器皿与另外 14 项作品](_lab/batches/20261201-7c41e938/report.md)
+
+[震相校历、最后一席与瓷时等 16 项作品的运行入口和独立复验](_lab/batches/20261201-b50fa832/report.md)
 
 ## 主智能体启动入口
 
@@ -59,6 +79,8 @@
 启动命令是入口，完整说明书是执行依据。续做已有批次时，应提供原批次号并恢复进度，不再创建新的 16 个项目。
 
 </details>
+
+[批次 20261201-55f5acddbf 的 16 项成品与逐项验收](_lab/batches/20261201-55f5acddbf/report.md)
 
 ---
 
@@ -117,3 +139,7 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [封钉续绕台 · 弦像](threadform/) — 钉线画绕到半途，五枚钉位封闭。保住已绕的线和原工单的步次，逐处核对替代落钉，导出修订谱。
 
 [同岁线 · Ring Register](sapwood-register/) — 点选木材截面上的窄轮，移动参照年表，为三份模拟木样找出生长年代，并导出附逐年毫米读数的 SVG 观测记录。下载项目内的 `index.html` 即可离线使用。
+
+[本批 16 个项目的实测结果、源码与独立评审（20261201-c345d13252）](_lab/batches/20261201-c345d13252/report.md)
+
+[20261201-3bac1db6 · 16 个项目与复现入口](_lab/batches/20261201-3bac1db6/README.md)

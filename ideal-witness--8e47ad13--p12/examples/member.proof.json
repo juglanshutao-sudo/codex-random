@@ -1,0 +1,26 @@
+{
+  "format": "ideal-witness/1",
+  "order": "lex:x>y",
+  "basis": [
+    {
+      "polynomial": "x - y**2",
+      "multipliers": [
+        "0",
+        "1/3"
+      ]
+    },
+    {
+      "polynomial": "y**3 - 1",
+      "multipliers": [
+        "1/2",
+        "-1/3*y"
+      ]
+    }
+  ],
+  "member": true,
+  "remainder": "0",
+  "multipliers": [
+    "1/2",
+    "-1/3*y"
+  ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic reconciliation extract. Settlement and account data deliberately omitted. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>SYNTHETIC-CYCLE</MsgId>
+      <NbOfTxs>5</NbOfTxs>
+      <CtrlSum>33.81</CtrlSum>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>DEMO-A</PmtInfId>
+      <NbOfTxs>3</NbOfTxs>
+      <CtrlSum>10.30</CtrlSum>
+      <CdtTrfTxInf><Amt><InstdAmt Ccy="EUR">0.105</InstdAmt></Amt></CdtTrfTxInf>
+      <CdtTrfTxInf><Amt><InstdAmt Ccy="EUR">0.20</InstdAmt></Amt></CdtTrfTxInf>
+      <CdtTrfTxInf><Amt><InstdAmt Ccy="EUR">10</InstdAmt></Amt></CdtTrfTxInf>
+    </PmtInf>
+    <PmtInf>
+      <PmtInfId>DEMO-B</PmtInfId>
+      <NbOfTxs>2</NbOfTxs>
+      <CtrlSum>23.51</CtrlSum>
+      <CdtTrfTxInf><Amt><InstdAmt Ccy="EUR">20.15</InstdAmt></Amt></CdtTrfTxInf>
+      <CdtTrfTxInf><Amt><InstdAmt Ccy="USD">3.36</InstdAmt></Amt></CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

@@ -1,0 +1,13 @@
+test_dense_and_sparse_profile (test_layout.LayoutTest.test_dense_and_sparse_profile) ... ok
+test_dp_matches_exhaustive_partitions (test_layout.LayoutTest.test_dp_matches_exhaustive_partitions) ... ok
+test_measure_width_exact_and_onset_clearance (test_layout.LayoutTest.test_measure_width_exact_and_onset_clearance) ... ok
+test_oversized_bar_is_rejected (test_layout.LayoutTest.test_oversized_bar_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+width 100 mm | greedy [(0, 3), (3, 5), (5, 6), (6, 8)] cost  135.96 | DP [(0, 2), (2, 4), (4, 5), (5, 6), (6, 8)] cost  108.61
+width 125 mm | greedy [(0, 4), (4, 5), (5, 7), (7, 8)] cost  397.56 | DP [(0, 2), (2, 5), (5, 6), (6, 8)] cost   75.23
+width 150 mm | greedy [(0, 4), (4, 6), (6, 8)] cost   97.46 | DP [(0, 2), (2, 5), (5, 8)] cost   85.86
+width 177 mm | greedy [(0, 5), (5, 8)] cost   97.44 | DP [(0, 4), (4, 6), (6, 8)] cost   80.95

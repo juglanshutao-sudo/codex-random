@@ -1,0 +1,31 @@
+SNAPSHOT REPLAY
+Initial invariant   x=1, y=0 → sum 1, required ≥ 1 (holds)
+  1  up         begin at snapshot v0
+  2  up         buffer y=1
+  3  up         commit v1 with y=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+  4  down       begin at snapshot v1
+  5  down       buffer x=0
+  6  down       commit v2 with x=0 | x=0, y=1 → sum 1, required ≥ 1 (holds)
+
+COMMITTED VERSIONS
+x: 1@v0(initial store) → 0@v2(down)
+y: 0@v0(initial store) → 1@v1(up)
+
+VERSION ORDER
+2/2 serial orders preserve the observed source writers and per-key version order.
+
+SERIAL REPLAYS OF COMMITTED PROGRAMS
+down → up: x=0, y=1 | final invariant True | match True
+  initial   x=1, y=0 → sum 1, required ≥ 1 (holds)
+  down: write x=0
+    commit v1 (step 3) with x=0 | x=0, y=0 → sum 0, required ≥ 1 (violated)
+  up: write y=1
+    commit v2 (step 6) with y=1 | x=0, y=1 → sum 1, required ≥ 1 (holds)
+up → down: x=0, y=1 | final invariant True | match True
+  initial   x=1, y=0 → sum 1, required ≥ 1 (holds)
+  up: write y=1
+    commit v1 (step 3) with y=1 | x=1, y=1 → sum 2, required ≥ 1 (holds)
+  down: write x=0
+    commit v2 (step 6) with x=0 | x=0, y=1 → sum 1, required ≥ 1 (holds)
+
+2/2 orders match committed read values, write decisions and final cells.

@@ -1,0 +1,457 @@
+[
+  {
+    "shelf": "Ochre Garden",
+    "start": [
+      3,
+      6,
+      0,
+      2,
+      4,
+      4,
+      1,
+      0,
+      2
+    ],
+    "terminalDistances": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "minimum": 3,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 2
+      },
+      {
+        "cell": "B2",
+        "action": "flip",
+        "remaining": 1
+      },
+      {
+        "cell": "B3",
+        "action": "flip",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      0,
+      6,
+      0,
+      2,
+      0,
+      4,
+      1,
+      4,
+      2
+    ]
+  },
+  {
+    "shelf": "Reed Water",
+    "start": [
+      5,
+      2,
+      6,
+      0,
+      3,
+      0,
+      1,
+      5,
+      1
+    ],
+    "terminalDistances": [
+      5,
+      5,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "minimum": 5,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "flip",
+        "remaining": 4
+      },
+      {
+        "cell": "C1",
+        "action": "turn",
+        "remaining": 3
+      },
+      {
+        "cell": "C1",
+        "action": "flip",
+        "remaining": 2
+      },
+      {
+        "cell": "C2",
+        "action": "flip",
+        "remaining": 1
+      },
+      {
+        "cell": "A3",
+        "action": "turn",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      3,
+      2,
+      1,
+      0,
+      3,
+      4,
+      2,
+      5,
+      1
+    ]
+  },
+  {
+    "shelf": "Seed Vessel",
+    "start": [
+      6,
+      1,
+      4,
+      7,
+      5,
+      5,
+      3,
+      5,
+      3
+    ],
+    "terminalDistances": [
+      9,
+      11,
+      11,
+      13
+    ],
+    "minimum": 9,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 8
+      },
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 7
+      },
+      {
+        "cell": "A1",
+        "action": "flip",
+        "remaining": 6
+      },
+      {
+        "cell": "B1",
+        "action": "turn",
+        "remaining": 5
+      },
+      {
+        "cell": "B2",
+        "action": "turn",
+        "remaining": 4
+      },
+      {
+        "cell": "B2",
+        "action": "turn",
+        "remaining": 3
+      },
+      {
+        "cell": "B2",
+        "action": "flip",
+        "remaining": 2
+      },
+      {
+        "cell": "C2",
+        "action": "turn",
+        "remaining": 1
+      },
+      {
+        "cell": "C3",
+        "action": "turn",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      0,
+      2,
+      4,
+      7,
+      1,
+      6,
+      3,
+      5,
+      0
+    ]
+  },
+  {
+    "shelf": "Tidal Glaze",
+    "start": [
+      1,
+      7,
+      2,
+      4,
+      3,
+      0,
+      2,
+      3,
+      6
+    ],
+    "terminalDistances": [
+      6,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "minimum": 6,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 5
+      },
+      {
+        "cell": "B1",
+        "action": "flip",
+        "remaining": 4
+      },
+      {
+        "cell": "C1",
+        "action": "turn",
+        "remaining": 3
+      },
+      {
+        "cell": "A2",
+        "action": "flip",
+        "remaining": 2
+      },
+      {
+        "cell": "B3",
+        "action": "turn",
+        "remaining": 1
+      },
+      {
+        "cell": "B3",
+        "action": "flip",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      2,
+      1,
+      3,
+      0,
+      3,
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "shelf": "Night Orchard",
+    "start": [
+      0,
+      7,
+      1,
+      4,
+      4,
+      1,
+      6,
+      4,
+      2
+    ],
+    "terminalDistances": [
+      11,
+      13
+    ],
+    "minimum": 11,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 10
+      },
+      {
+        "cell": "B1",
+        "action": "turn",
+        "remaining": 9
+      },
+      {
+        "cell": "B1",
+        "action": "turn",
+        "remaining": 8
+      },
+      {
+        "cell": "B1",
+        "action": "flip",
+        "remaining": 7
+      },
+      {
+        "cell": "C1",
+        "action": "turn",
+        "remaining": 6
+      },
+      {
+        "cell": "A2",
+        "action": "turn",
+        "remaining": 5
+      },
+      {
+        "cell": "B2",
+        "action": "flip",
+        "remaining": 4
+      },
+      {
+        "cell": "C2",
+        "action": "turn",
+        "remaining": 3
+      },
+      {
+        "cell": "B3",
+        "action": "flip",
+        "remaining": 2
+      },
+      {
+        "cell": "C3",
+        "action": "flip",
+        "remaining": 1
+      },
+      {
+        "cell": "C3",
+        "action": "turn",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      1,
+      3,
+      2,
+      5,
+      0,
+      2,
+      6,
+      0,
+      7
+    ]
+  },
+  {
+    "shelf": "Cinder Crown",
+    "start": [
+      6,
+      1,
+      1,
+      3,
+      2,
+      6,
+      7,
+      0,
+      4
+    ],
+    "terminalDistances": [
+      14
+    ],
+    "minimum": 14,
+    "steps": [
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 13
+      },
+      {
+        "cell": "A1",
+        "action": "turn",
+        "remaining": 12
+      },
+      {
+        "cell": "A1",
+        "action": "flip",
+        "remaining": 11
+      },
+      {
+        "cell": "B1",
+        "action": "flip",
+        "remaining": 10
+      },
+      {
+        "cell": "C1",
+        "action": "turn",
+        "remaining": 9
+      },
+      {
+        "cell": "C1",
+        "action": "turn",
+        "remaining": 8
+      },
+      {
+        "cell": "A2",
+        "action": "turn",
+        "remaining": 7
+      },
+      {
+        "cell": "A2",
+        "action": "flip",
+        "remaining": 6
+      },
+      {
+        "cell": "B2",
+        "action": "flip",
+        "remaining": 5
+      },
+      {
+        "cell": "C2",
+        "action": "flip",
+        "remaining": 4
+      },
+      {
+        "cell": "A3",
+        "action": "turn",
+        "remaining": 3
+      },
+      {
+        "cell": "A3",
+        "action": "turn",
+        "remaining": 2
+      },
+      {
+        "cell": "B3",
+        "action": "turn",
+        "remaining": 1
+      },
+      {
+        "cell": "C3",
+        "action": "flip",
+        "remaining": 0
+      }
+    ],
+    "final": [
+      0,
+      7,
+      3,
+      4,
+      6,
+      2,
+      5,
+      1,
+      0
+    ]
+  }
+]

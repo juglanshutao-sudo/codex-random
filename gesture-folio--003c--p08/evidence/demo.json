@@ -1,0 +1,80 @@
+{
+  "imported": 9,
+  "initial_model": "8d2bcb6ec4511331aa2f6a1683ec7f46e0d955f881108ddd4729363d0774b551",
+  "ordinary_turn": {
+    "decision": "accept",
+    "label": "turn",
+    "nearest": "turn",
+    "distance": 0.014822,
+    "limit": 0.045,
+    "reasons": []
+  },
+  "wide_turn_before_correction": {
+    "decision": "review",
+    "label": null,
+    "nearest": "turn",
+    "distance": 0.20277,
+    "limit": 0.045,
+    "reasons": [
+      "outside-class-radius"
+    ]
+  },
+  "foldback_before_review": {
+    "decision": "review",
+    "label": null,
+    "nearest": "turn",
+    "distance": 0.395695,
+    "limit": 0.045,
+    "reasons": [
+      "outside-class-radius"
+    ]
+  },
+  "initial_queue": [
+    {
+      "event": 2,
+      "decision": "review",
+      "nearest": "turn",
+      "resolution": null,
+      "label": null
+    },
+    {
+      "event": 3,
+      "decision": "review",
+      "nearest": "turn",
+      "resolution": null,
+      "label": null
+    }
+  ],
+  "original_points_recovered": true,
+  "corrected_model": "437f7bbd0aa2bcfb6a136a4901d64533c0cf7dcd2e6a1ebee54ebd499f579a62",
+  "new_training_size": 10,
+  "independent_wide_turn_before": {
+    "decision": "review",
+    "label": null,
+    "nearest": "turn",
+    "distance": 0.191871,
+    "limit": 0.045,
+    "reasons": [
+      "outside-class-radius"
+    ]
+  },
+  "independent_wide_turn_after": {
+    "decision": "accept",
+    "label": "turn",
+    "nearest": "turn",
+    "distance": 0.018563,
+    "limit": 0.233186,
+    "reasons": []
+  },
+  "foldback_after": {
+    "decision": "review",
+    "label": null,
+    "nearest": "turn",
+    "distance": 0.395695,
+    "limit": 0.233186,
+    "reasons": [
+      "outside-class-radius"
+    ]
+  },
+  "remaining_queue": []
+}

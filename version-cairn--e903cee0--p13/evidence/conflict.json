@@ -1,0 +1,63 @@
+{
+  "catalog_sha256": "dedcc67846af8ef7e9368225633a68d6e20453a8a9d4536f41542587320af80c",
+  "core": [
+    1,
+    2
+  ],
+  "diagnosis": {
+    "clash": {
+      "package": "reader",
+      "via": [
+        {
+          "edge": 0,
+          "step": 0
+        },
+        {
+          "edge": 0,
+          "step": 1
+        }
+      ]
+    },
+    "mode": "forced",
+    "steps": [
+      {
+        "label": "winter",
+        "package": "transfer-desk",
+        "via": [
+          {
+            "root": 1
+          }
+        ]
+      },
+      {
+        "label": "wide",
+        "package": "bridge",
+        "via": [
+          {
+            "root": 2
+          }
+        ]
+      }
+    ]
+  },
+  "kind": "conflict",
+  "relaxations": [
+    {
+      "drop": 1,
+      "selection": {
+        "bridge": "wide",
+        "reader": "surround"
+      }
+    },
+    {
+      "drop": 2,
+      "selection": {
+        "bridge": "narrow",
+        "reader": "stereo",
+        "transfer-desk": "winter"
+      }
+    }
+  ],
+  "roots_sha256": "78369e537e40f10e56d0828be12e0408bc791c1b9d72708e9a75c687c9407ba0",
+  "schema": "version-cairn/1"
+}

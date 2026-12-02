@@ -1,0 +1,113 @@
+{
+  "format_version": 1,
+  "title": "Fathom steps",
+  "seed": 83,
+  "palette": "ink",
+  "depth_sha256": "ea0e84fb92be1e622330fb59bb195316c004831591f5908e892234c5556b5ef1",
+  "dimensions_px": [
+    720,
+    288
+  ],
+  "geometry": {
+    "dpi": 101.6,
+    "eye_mm": 60.0,
+    "view_mm": 300.0,
+    "near_mm": 150.0,
+    "far_mm": 300.0
+  },
+  "print": {
+    "art_mm": [
+      180.0,
+      72.0
+    ],
+    "page_mm": [
+      210,
+      148
+    ],
+    "page": "A5 landscape",
+    "dpi": 101.6,
+    "guide_separation_mm": 30.0,
+    "far_shift_px": 120,
+    "near_shift_px": 80,
+    "calibration_ruler_mm": 25
+  },
+  "diagnostics": {
+    "visible_pairs": 165920,
+    "hidden_centers": 6880,
+    "clipped_centers": 34560,
+    "matching_pairs": 165920,
+    "control_matches": 83031,
+    "control_pairs": 165632,
+    "actual_shifts_px": [
+      80,
+      100,
+      120
+    ],
+    "agreement": 1.0,
+    "control_agreement": 0.501298,
+    "passed": true,
+    "status": "consistent",
+    "rival_tests": [
+      {
+        "shift_px": 80,
+        "alternative_px": 77,
+        "matches": 7954,
+        "samples": 15743,
+        "agreement": 0.50524,
+        "tested_shifts_px": [
+          16,
+          40,
+          77,
+          78,
+          79,
+          81,
+          82,
+          83,
+          100,
+          120
+        ]
+      },
+      {
+        "shift_px": 100,
+        "alternative_px": 101,
+        "matches": 14497,
+        "samples": 28929,
+        "agreement": 0.501123,
+        "tested_shifts_px": [
+          20,
+          50,
+          80,
+          97,
+          98,
+          99,
+          101,
+          102,
+          103,
+          120
+        ]
+      },
+      {
+        "shift_px": 120,
+        "alternative_px": 117,
+        "matches": 19480,
+        "samples": 38288,
+        "agreement": 0.508776,
+        "tested_shifts_px": [
+          24,
+          40,
+          60,
+          80,
+          100,
+          117,
+          118,
+          119,
+          121,
+          122,
+          123
+        ]
+      }
+    ],
+    "ambiguous_shifts_px": [],
+    "untested_shifts_px": []
+  }
+}

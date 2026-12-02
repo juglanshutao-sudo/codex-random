@@ -1,0 +1,14 @@
+test_both_sides_and_invalid_transaction (test_choir.Checks.test_both_sides_and_invalid_transaction) ... ok
+test_explanation_and_plan_selection (test_choir.Checks.test_explanation_and_plan_selection) ... ok
+test_invalid_csv_and_snapshot (test_choir.Checks.test_invalid_csv_and_snapshot) ... ok
+test_live_pipe_emits_each_transaction_before_eof (test_choir.Checks.test_live_pipe_emits_each_transaction_before_eof) ... ok
+test_noop_order_and_unbounded_weights (test_choir.Checks.test_noop_order_and_unbounded_weights) ... ok
+test_oracle_detects_wrong_emitted_delta (test_choir.Checks.test_oracle_detects_wrong_emitted_delta) ... ok
+test_random_transactions_against_expanded_rows (test_choir.Checks.test_random_transactions_against_expanded_rows) ... ok
+test_reject_surrogates_before_committing_other_rows (test_choir.Checks.test_reject_surrogates_before_committing_other_rows) ... ok
+test_replay_stop_restore_and_cli_errors (test_choir.Checks.test_replay_stop_restore_and_cli_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.638s
+
+OK

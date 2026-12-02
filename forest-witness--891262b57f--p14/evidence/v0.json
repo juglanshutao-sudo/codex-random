@@ -1,0 +1,57 @@
+[
+  {
+    "tokens": [
+      "x"
+    ],
+    "count": 1,
+    "trees": [
+      "x"
+    ]
+  },
+  {
+    "tokens": [
+      "x",
+      "x"
+    ],
+    "count": 1,
+    "trees": [
+      "(x x)"
+    ]
+  },
+  {
+    "tokens": [
+      "x",
+      "x",
+      "x"
+    ],
+    "count": 2,
+    "trees": [
+      "(x (x x))",
+      "((x x) x)"
+    ]
+  },
+  {
+    "tokens": [
+      "x",
+      "x",
+      "x",
+      "x"
+    ],
+    "count": 5,
+    "trees": [
+      "(x (x (x x)))",
+      "(x ((x x) x))",
+      "((x x) (x x))",
+      "((x (x x)) x)",
+      "(((x x) x) x)"
+    ]
+  },
+  {
+    "tokens": [
+      "x",
+      "y"
+    ],
+    "count": 0,
+    "trees": []
+  }
+]

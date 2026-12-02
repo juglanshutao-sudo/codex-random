@@ -1,0 +1,18 @@
+P05 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree 6e5b651b521a37a6e77c092ebaf82a5c2c5c9739
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -m unittest -v
+test_all_release_axes (test_tariff.ArchiveTests.test_all_release_axes) ... ok
+test_cli_and_gnu_tar_demo (test_tariff.ArchiveTests.test_cli_and_gnu_tar_demo) ... ok
+test_empty_and_compressed_archives (test_tariff.ArchiveTests.test_empty_and_compressed_archives) ... ok
+test_failure_has_no_partial_json_or_traceback (test_tariff.ArchiveTests.test_failure_has_no_partial_json_or_traceback) ... ok
+test_insertion_does_not_move_survivors (test_tariff.ArchiveTests.test_insertion_does_not_move_survivors) ... ok
+test_link_targets_and_fractional_pax (test_tariff.ArchiveTests.test_link_targets_and_fractional_pax) ... ok
+test_permutations_agree_with_exhaustive_move_oracle (test_tariff.ArchiveTests.test_permutations_agree_with_exhaustive_move_oracle) ... ok
+test_repeated_versions_can_move_and_be_inserted (test_tariff.ArchiveTests.test_repeated_versions_can_move_and_be_inserted) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.432s
+
+OK
+
+exit 0

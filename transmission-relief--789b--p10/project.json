@@ -1,0 +1,24 @@
+{
+  "title": "Transmission Relief · 港灯透光浮雕",
+  "project_id": "20261201-789b5e3a-P10",
+  "slot": "P10",
+  "category": "D",
+  "mechanism": "基于阶梯片实测透射比的分段光密度反演，重开闭合 STL 量厚并前向成像",
+  "purpose": "透光浮雕制作者按自己的材料和光源把灰度图制成毫米薄板",
+  "status": "delivered",
+  "version": "V3",
+  "run": "bash verify.sh",
+  "demo": "examples/harbor/contrast.png",
+  "review": "REVIEW.md",
+  "evidence": "evidence/v1-run.txt",
+  "owner": "/root/p10",
+  "batch_id": "20261201-789b5e3a",
+  "core_mechanism": "按透射衰减反演厚度、生成有界 watertight STL、照明前向重建核对",
+  "verified_source_commit": "2b62cf219ec7f1b59d38092902c9a205e20b1a97",
+  "initial_reviewers": [
+    "/root/p12"
+  ],
+  "final_reviewers": [
+    "/root/p12"
+  ]
+}

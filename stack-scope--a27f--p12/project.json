@@ -1,0 +1,40 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P12",
+  "slot": "P12",
+  "title": "Stack Scope · 尺寸链公差研究台",
+  "path": "stack-scope--a27f--p12",
+  "category": "F",
+  "owner": "/root/p12",
+  "purpose": "机械设计者在公差链中查找极限组合与贡献",
+  "main_user_action": "输入尺寸链，核对极限间隙、良率与首要方差来源",
+  "core_mechanism": "带符号尺寸链、确定性极值见证与独立分布采样",
+  "keywords": [
+    "尺寸链",
+    "非对称公差",
+    "蒙特卡洛",
+    "方差贡献"
+  ],
+  "entrypoint": "python3 -B stackscope.py --help",
+  "run": "python stackscope.py examples/carriage.json",
+  "preview": "evidence/carriage.json",
+  "demo": "evidence/v3-study.txt",
+  "version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/carriage.json",
+    "evidence/carriage.csv",
+    "evidence/v1-tests.txt",
+    "docs/stages.md",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-study.txt",
+    "evidence/v3.sha256"
+  ],
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
+}

@@ -13,12 +13,24 @@ COMMITTED VERSIONS
 ada: 1@v0(initial store) → 0@v1(Ada)
 ben: 1@v0(initial store) → 0@v2(Ben)
 
+VERSION ORDER
+0/2 serial orders preserve the observed source writers and per-key version order.
+A cycle of required precedences:
+  Ada → Ben on ben: read v0 at step 3, next version v2 committed at step 8
+  Ben → Ada on ada: read v0 at step 4, next version v1 committed at step 7
+
 SERIAL REPLAYS OF COMMITTED PROGRAMS
-Ada → Ben: ada=0, ben=1 | invariant True | match False
+Ada → Ben: ada=0, ben=1 | final invariant True | match False
+  initial   ada=1, ben=1 → sum 2, required ≥ 1 (holds)
   Ada: read ben=1, write ada=0
+    commit v1 (step 4) with ada=0 | ada=0, ben=1 → sum 1, required ≥ 1 (holds)
   Ben: read ada=0, skip ben
-Ben → Ada: ada=1, ben=0 | invariant True | match False
+    commit v2 (step 8) with (empty) | ada=0, ben=1 → sum 1, required ≥ 1 (holds)
+Ben → Ada: ada=1, ben=0 | final invariant True | match False
+  initial   ada=1, ben=1 → sum 2, required ≥ 1 (holds)
   Ben: read ada=1, write ben=0
+    commit v1 (step 4) with ben=0 | ada=1, ben=0 → sum 1, required ≥ 1 (holds)
   Ada: read ben=0, skip ada
+    commit v2 (step 8) with (empty) | ada=1, ben=0 → sum 1, required ≥ 1 (holds)
 
 0/2 orders match committed read values, write decisions and final cells.

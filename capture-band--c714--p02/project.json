@@ -1,0 +1,39 @@
+{
+  "name": "Capture Band · 自助区间实验",
+  "project_id": "20261201-c7149f02-P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "mechanisms": [
+    "integer binomial enumeration",
+    "conditional order statistics",
+    "stratified Monte Carlo",
+    "Wilson score inversion"
+  ],
+  "entrypoint": "capture.py",
+  "status": "研发及独立复验通过",
+  "purpose": "Identify when small-sample Bernoulli percentile intervals miss and separate finite resample effects from simulation error.",
+  "demo": "evidence/coverage.png",
+  "evidence": [
+    "docs/protocol.md",
+    "docs/results.md",
+    "evidence/main",
+    "evidence/test-v1.txt",
+    "docs/iterations.md",
+    "docs/tie-protocol.md",
+    "docs/ties.md",
+    "evidence/tie",
+    "evidence/control",
+    "evidence/audit.txt",
+    "evidence/test-v3.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "在可枚举二项分布下精确计算百分位自助区间与 Wilson 区间的覆盖和宽度，并分离蒙特卡洛离散误差",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "1df8ae1d9e72b810c78f87cd899eea21fc7981ed",
+  "reviewers": [
+    "/root/discovery",
+    "/root/methods",
+    "/root/history"
+  ],
+  "version": "3.0"
+}

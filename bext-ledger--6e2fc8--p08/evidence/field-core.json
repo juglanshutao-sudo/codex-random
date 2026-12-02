@@ -1,0 +1,158 @@
+{
+  "tool": "BWF MetaEdit 26.08.1",
+  "source_sha256": "6c22a568e9de54b662fbc31c48745d13745fa3401bcda7c10ce0372516e92a20",
+  "observed_pcm_sha256": "52119d6ccbe2a0e2c81a511ee0fafeed738e7f5e1002d97851b7d359f61b29c1",
+  "unmodified_core_export": {
+    "schema": "bext-ledger/audit-1",
+    "catalog_assets": 1,
+    "unresolved_candidates": [],
+    "readable_files": 1,
+    "read_errors": [],
+    "finding_counts": {
+      "renamed": 1
+    },
+    "assets": [
+      {
+        "reference": "DEMO-ACCESSION-FADGI-0003",
+        "catalog_paths": [
+          "2020_FADGI_CUE_SAMPLE_0003.wav"
+        ],
+        "observed_paths": [
+          "renamed.wav"
+        ],
+        "differences": {
+          "path": {
+            "expected": "2020_FADGI_CUE_SAMPLE_0003.wav",
+            "observed": "renamed.wav"
+          }
+        },
+        "core": {
+          "file_name": "deposit/2020_FADGI_CUE_SAMPLE_0003.wav",
+          "differences": {}
+        },
+        "findings": [
+          "renamed"
+        ]
+      }
+    ],
+    "core_catalog": {
+      "checked_columns": [
+        "Description",
+        "Originator",
+        "OriginationDate",
+        "OriginationTime",
+        "TimeReference",
+        "BextVersion",
+        "UMID",
+        "LoudnessValue",
+        "LoudnessRange",
+        "MaxTruePeakLevel",
+        "MaxMomentaryLoudness",
+        "MaxShortTermLoudness",
+        "CodingHistory"
+      ],
+      "unchecked_columns": [
+        "TimeReference (translated)",
+        "IARL",
+        "IART",
+        "ICMS",
+        "ICMT",
+        "ICOP",
+        "ICRD",
+        "IDIT",
+        "IENG",
+        "IGNR",
+        "IKEY",
+        "IMED",
+        "INAM",
+        "IPRD",
+        "ISBJ",
+        "ISFT",
+        "ISRC",
+        "ISRF",
+        "ITCH"
+      ],
+      "rows": 1
+    }
+  },
+  "after_editing_only_external_description": {
+    "schema": "bext-ledger/audit-1",
+    "catalog_assets": 1,
+    "unresolved_candidates": [],
+    "readable_files": 1,
+    "read_errors": [],
+    "finding_counts": {
+      "core_disagrees": 1,
+      "renamed": 1
+    },
+    "assets": [
+      {
+        "reference": "DEMO-ACCESSION-FADGI-0003",
+        "catalog_paths": [
+          "2020_FADGI_CUE_SAMPLE_0003.wav"
+        ],
+        "observed_paths": [
+          "renamed.wav"
+        ],
+        "differences": {
+          "path": {
+            "expected": "2020_FADGI_CUE_SAMPLE_0003.wav",
+            "observed": "renamed.wav"
+          }
+        },
+        "core": {
+          "file_name": "deposit/2020_FADGI_CUE_SAMPLE_0003.wav",
+          "differences": {
+            "Description": {
+              "expected": "New authority title, accession review",
+              "observed": "FADGI Cue Sample 0003: Tascam DR-100MKIII"
+            }
+          }
+        },
+        "findings": [
+          "renamed",
+          "core_disagrees"
+        ]
+      }
+    ],
+    "core_catalog": {
+      "checked_columns": [
+        "Description",
+        "Originator",
+        "OriginationDate",
+        "OriginationTime",
+        "TimeReference",
+        "BextVersion",
+        "UMID",
+        "LoudnessValue",
+        "LoudnessRange",
+        "MaxTruePeakLevel",
+        "MaxMomentaryLoudness",
+        "MaxShortTermLoudness",
+        "CodingHistory"
+      ],
+      "unchecked_columns": [
+        "TimeReference (translated)",
+        "IARL",
+        "IART",
+        "ICMS",
+        "ICMT",
+        "ICOP",
+        "ICRD",
+        "IDIT",
+        "IENG",
+        "IGNR",
+        "IKEY",
+        "IMED",
+        "INAM",
+        "IPRD",
+        "ISBJ",
+        "ISFT",
+        "ISRC",
+        "ISRF",
+        "ITCH"
+      ],
+      "rows": 1
+    }
+  }
+}

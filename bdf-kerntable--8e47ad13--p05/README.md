@@ -31,6 +31,12 @@ python3 tfmpairs.py pairs samples/cmr10.tfm > pairs.csv
 
 ## 文件与授权
 
-`tfmpairs.py` 为入口和解析器，`tests/` 含功能与控制流测试，`evidence/` 保存示例与实测输出。[迭代记录](STAGES.md) 说明各阶段及复核状态。此项目由 P05 负责人独立实施，登记目录名沿用 bdf-kerntable，输入格式为 TFM。编写和验证使用 Python、TeX Live、fontTools，以及测试先行和交付前核验技能。
+`tfmpairs.py` 为入口和解析器，`tests/` 含功能与控制流测试，`evidence/` 保存示例与实测输出。登记目录名沿用 bdf-kerntable，输入格式为 TFM。编写和验证使用 Python、TeX Live、fontTools，以及测试先行和交付前核验技能。
+
+P05 负责人完成 V0 的实排探针和 V1 的字偶追踪、整表导出。P07 独立初审发现损坏的字距值会被当作有效结果。主智能体在 V2 修正度量校验，并在 V3 实现改版前后的有效字偶比较。P09 独立复验了损坏字体的错误定位、指令重排和联字增删，确认初审问题已解决。[迭代记录](STAGES.md) · [P07 初审](reviews/p07.md) · [P09 复验](reviews/p09-retest.md)
 
 `samples/cmr10.tfm` 是 TeX Live 自带的 Donald E. Knuth 原版字体度量，原名、字节保持不变。Knuth License 允许原样复制和分发，修改再分发须更名。源码、合成测试和示例说明由本项目编写。样本校验值和工具版本见[探查记录](evidence/v0.txt)。[cm-tfm 软件包](https://ctan.org/pkg/cm-tfm) · [Knuth License](https://ctan.org/license/knuth)
+
+## 同编码字体的改版核对
+
+运行 `python3 compare_pairs.py old.tfm new.tfm` 可输出增加、删除或变更的有效字偶及两版指令的字节位置。字距按设计尺寸的 2⁻²⁰ 单位比较；操作码及替换槽决定联字。字表搬家、等值字距索引变更、没有执行的重复规则都不应造成语义差异。对不同编码，应先取得两个字体间正确的字槽对应关系。本演示把样本 kern[7] 的 32 位整数增加 1024，再列出所有受影响字偶。[改动清单](evidence/changed-kern7.csv)

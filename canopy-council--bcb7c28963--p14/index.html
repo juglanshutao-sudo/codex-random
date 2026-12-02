@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林冠议会 · Canopy Council</title>
+<link rel="icon" href="assets/tree-0-2.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><div class="wordmark"><span lang="en">Canopy Council</span><h1>林冠议会</h1></div><nav aria-label="对局工具"><button id="guide">玩法</button><button id="archive">棋谱</button><button id="new">新对局</button></nav></div></header>
+<main>
+<div class="titlebar"><div><span class="kicker">WOODLAND RESERVE</span><h2>演替林地</h2></div><div class="season" id="season"></div></div>
+<div class="tableau">
+<section class="map" aria-label="林地棋盘">
+<div class="frame"><div class="columns" aria-hidden="true"> <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="rows" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="board" id="board"></div></div>
+<div class="legend"><span id="legendSeed"><i class="seed-icon"></i><span>青杉可播</span></span><span><i class="shade-icon"></i>双荫封闭</span><span><i class="nursery-icon">⌑</i>固定苗圃</span></div>
+<div class="age-strip"><strong>树龄</strong><span>Ⅰ 新苗</span>→<span>Ⅱ 幼树</span>→<span>Ⅲ 成冠</span>→<span>Ⅳ 老冠</span>→<span>空地</span></div>
+</section>
+<aside>
+<div class="scoreboard"><div class="section-line"><h3>结籽积分</h3><span id="mode"></span></div><div class="teams" id="teams"></div></div>
+<div class="playpanel"><div class="turnline"><span class="lamp"></span><strong id="turn"></strong><span id="tick"></span></div>
+<div id="selection"></div><div id="actions"></div>
+<div class="playfoot"><button id="rest" class="textbtn">休整一手</button><span id="saved"></span></div></div>
+<div id="account" class="account"></div>
+</aside>
+</div>
+<section id="replay" hidden><div class="section-line"><h3>逐手回放</h3><button class="textbtn" id="exitReplay">返回对局</button></div><p id="replayResult" hidden></p><div class="seek"><button id="prev" aria-label="上一手">←</button><input aria-label="回放进度" type="range" min="0" value="0" id="slider"><button id="next" aria-label="下一手">→</button></div><div id="rLabel"></div>
+<div id="seasonLinks" class="season-links"></div>
+<div id="variation"></div></section>
+<div class="notice" id="notice" role="status"></div>
+</main>
+<dialog id="dialog"><header><h2 id="dlgTitle"></h2><button type="button" id="closeDialog" aria-label="关闭">×</button></header><div id="dlgContent"></div></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

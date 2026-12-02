@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "sampling": {
+    "per_status": 1,
+    "requested": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1459,
+        12,
+        26
+      ],
+      [
+        2919,
+        24,
+        52
+      ]
+    ]
+  },
+  "tool_version": "3.0.0",
+  "sha256": "c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b",
+  "variable": "air",
+  "dimensions": [
+    "time",
+    "lat",
+    "lon"
+  ],
+  "shape": [
+    2920,
+    25,
+    53
+  ],
+  "dtype": ">i2",
+  "attributes": {
+    "long_name": "4xDaily Air temperature at sigma level 995",
+    "units": "degK",
+    "scale_factor": 0.01
+  },
+  "rule": {
+    "fill": -32767,
+    "fill_source": "default",
+    "missing": [],
+    "effective_min": -32766,
+    "effective_max": null,
+    "range_source": "inferred from fill",
+    "unsigned": false,
+    "scale": 0.01,
+    "offset": 0.0,
+    "warnings": []
+  },
+  "total": 3869000,
+  "counts": {
+    "valid": 3869000,
+    "fill": 0,
+    "missing": 0,
+    "nonfinite": 0,
+    "below": 0,
+    "above": 0,
+    "overflow": 0
+  },
+  "physical_range": [
+    221.0,
+    317.40000000000003
+  ],
+  "sample_rows": 3,
+  "source_name": "air_temperature.nc",
+  "size_bytes": 7751328
+}

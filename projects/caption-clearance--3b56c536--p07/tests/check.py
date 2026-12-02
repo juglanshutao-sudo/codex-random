@@ -56,12 +56,12 @@ class Check(unittest.TestCase):
     def test_preserve(self):
         source = "\ufeffWEBVTT title\r\n\r\nNOTE article\r\nline\r\n\r\ncue one\r\n00:00.000\t-->  00:04.000\r\n<v A>“Hello”</v>"
         output, report = plan(source, EMPTY)
-        self.assertEqual(output.replace(" line:78% position:50%,center size:80% align:center", ""), source)
+        self.assertEqual(output.replace(" line:-1 position:50%,center size:100% align:center", ""), source)
         self.assertEqual(report["review_count"], 0)
         self.assertEqual(plan(output, EMPTY)[0], output)
 
     def test_unsupported(self):
-        for change in [" vertical:rl", " region:a", " line:-1", " position:0%,line-left", " align:end", " align:center align:start"]:
+        for change in [" vertical:rl", " region:a", " line:-3", " position:0%,line-left", " align:end", " align:center align:start"]:
             src = f"WEBVTT\n\n00:00.000 --> 00:04.000{change}\nHello"
             self.assertEqual(plan(src, EMPTY)[1]["review_count"], 1)
             self.assertEqual(plan(src, EMPTY)[0], src)
@@ -73,7 +73,7 @@ class Check(unittest.TestCase):
         output, report = plan(source, {"regions": [], "cue_overrides": {"1": {"locked_rect": [0,.2,.2,.6]}}})
         self.assertIn("vertical:rl", output)
         self.assertEqual([x["status"] for x in report["cues"]], ["locked", "placed"])
-        touching = {"regions": [{"start_ms":0,"end_ms":4000,"label":"touch","rect":[0,.85,1,.9]}]}
+        touching = {"regions": [{"start_ms":0,"end_ms":4000,"label":"touch","rect":[0,.86,1,.93]}]}
         cue = "WEBVTT\n\n00:00.000 --> 00:04.000\nx"
         self.assertEqual(plan(cue, touching)[1]["cues"][0]["pose"], "lower")
 
@@ -128,6 +128,39 @@ class Check(unittest.TestCase):
                     self.assertEqual(record["paint_intersects"], [])
                     p, r = record["observed_paint_px"], record["predicted_envelope_px"]
                     self.assertTrue(r[0] <= p[0] < p[2] <= r[2] and r[1] <= p[1] < p[3] <= r[3])
+
+    def test_complete_wrapping(self):
+        src, marks = example("wrapping")
+        upper, report = plan(src, marks)
+        self.assertEqual([c["pose"] for c in report["cues"]], ["upper", "upper"])
+        self.assertEqual(upper.count("line:1 position:50%,center size:100%"), 2)
+        self.assertEqual(plan(src, EMPTY)[0].count("line:-1 position:50%,center size:100%"), 2)
+        for x in json.loads((ROOT/"evidence/wrapping/comparison.json").read_text())["records"]:
+            self.assertNotEqual(x["v1"]["rgb_sha256"], x["source"]["rgb_sha256"])
+            self.assertEqual(x["current"]["rgb_sha256"], x["source"]["rgb_sha256"])
+            self.assertEqual(x["current-lower"]["rgb_sha256"], x["source"]["rgb_sha256"])
+
+    def test_lock_uncertainty(self):
+        src = "WEBVTT\n\nx\n00:00.000 --> 00:01.000 line:78% size:80%\n" + ("watch " * 16)
+        output, report = plan(src, EMPTY)
+        self.assertEqual(output, src)
+        self.assertIn("percentage line may clip", report["cues"][0]["reason"])
+        src = src.replace(" line:78% size:80%", "").replace("watch " * 16, "W" * 90)
+        self.assertIn("unbroken token", plan(src, EMPTY)[1]["cues"][0]["reason"])
+
+    def test_calibrated_margin_and_fail_closed(self):
+        source = (ROOT/"evidence/v0/input.vtt").read_text()
+        marks = json.loads((ROOT/"examples/margin.json").read_text())
+        profile = json.loads((ROOT/"examples/measured-margin/native-profile.json").read_text())
+        self.assertEqual(plan(source, marks)[1]["review_count"], 1)
+        output, report = plan(source, marks, profile)
+        self.assertEqual(output, source)
+        self.assertEqual(report["review_count"], 0)
+        selected = report["cues"][1]["candidates"][0]
+        self.assertGreater(selected["rect"][0], .4)
+        self.assertLess(selected["layout_rect"][0], .1)
+        profile["cues"]["2"]["locked"]["complete"] = False
+        self.assertEqual(plan(source, EMPTY, profile)[1]["review_count"], 1)
 
 
 if __name__ == "__main__":

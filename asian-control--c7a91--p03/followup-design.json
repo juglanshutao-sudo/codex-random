@@ -1,0 +1,14 @@
+{
+  "status": "post-review exploratory design, recorded before followup simulation",
+  "seed": 781903,
+  "paths_per_estimator": 2048,
+  "pilot": 128,
+  "replicates": 256,
+  "reference_batches": 64,
+  "reference_paths": 32768,
+  "bootstrap": 5000,
+  "methods": ["direct arithmetic over all paths", "independent-pilot centered control, fitted slope projected onto [0, 2], zero on constant pilot", "fixed slope 1 with all paths in production"],
+  "conditions": ["ATM", "K90", "K110", "vol10", "vol50", "K145", "K170", "ATM with 2047 pilot paths for the bounded estimator"],
+  "analysis": "Each evaluation group uses paired draws. Use distinct reference streams for each condition and independent bootstrap reference resampling. Hold a ratio interval unavailable when any resample has zero denominator. Report path counts, standalone elapsed time, each clipping direction, zero variance pilots, and sample variance ratios. ATM intervals and thresholds for the two new methods are descriptive. No new confirmatory claim or market inference.",
+  "stress": "Invert 12 GBM log increments for 127 zero-payoff pilot paths and one path with alternating (100+epsilon)*exp(+/-0.1) prices, then 1920 constant-120 production paths. Compare unrestricted and bounded coefficients for epsilon 1e-3 to 1e-9."
+}

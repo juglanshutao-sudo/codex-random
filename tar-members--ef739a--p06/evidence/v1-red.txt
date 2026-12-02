@@ -1,0 +1,112 @@
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=116)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=240)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=119)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_corrupt_or_truncated_input (test_ledger.LedgerTest.test_corrupt_or_truncated_input) (length=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 89, in test_corrupt_or_truncated_input
+    self.assertIn('offset', result.stderr)
+AssertionError: 'offset' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_crc_symlink_and_directory (test_ledger.LedgerTest.test_crc_symlink_and_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 76, in test_crc_symlink_and_directory
+    report = self.report(raw)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 35, in report
+    self.assertEqual(result.returncode, exit_code, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_empty_and_unknown (test_ledger.LedgerTest.test_empty_and_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 68, in test_empty_and_unknown
+    rows = self.report(raw)['segments'][0]['members']
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 35, in report
+    self.assertEqual(result.returncode, exit_code, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_real_writer_last_carrier (test_ledger.LedgerTest.test_real_writer_last_carrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 39, in test_real_writer_last_carrier
+    result = self.report(SAMPLE)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 35, in report
+    self.assertEqual(result.returncode, exit_code, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_replacement_and_strict_exit (test_ledger.LedgerTest.test_replacement_and_strict_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 61, in test_replacement_and_strict_exit
+    report = self.report(raw, '--strict', exit_code=1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 35, in report
+    self.assertEqual(result.returncode, exit_code, result.stderr)
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_trailer_and_device_partition (test_ledger.LedgerTest.test_trailer_and_device_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 51, in test_trailer_and_device_partition
+    report = self.report(SAMPLE + extra)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/tar-members--ef739a--p06/test_ledger.py", line 35, in report
+    self.assertEqual(result.returncode, exit_code, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/tar-members--ef739a--p06/inode_ledger.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.166s
+
+FAILED (failures=11)

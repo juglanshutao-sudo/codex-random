@@ -1,0 +1,71 @@
+{
+  "archive_sha256": "18d108d1d85387dcc5835e94d8559367c560007a9db7b36f579669c5a7f9fd23",
+  "edges": [
+    {
+      "from": "<urn:uuid:00000000-0000-4000-8000-000000000002>",
+      "method": "record-id",
+      "to": "<urn:uuid:00000000-0000-4000-8000-000000000001>"
+    },
+    {
+      "from": "<urn:uuid:00000000-0000-4000-8000-000000000003>",
+      "method": "record-id",
+      "to": "<urn:uuid:00000000-0000-4000-8000-000000000002>"
+    }
+  ],
+  "errors": [],
+  "records": [
+    {
+      "bytes": 386,
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "member_bytes": 285,
+      "member_offset": 0,
+      "offset": 0,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "f562e53037ad6138a41fb421036d9454cc07ba4bb814fe066060c1feb188c619",
+      "role": "dependency",
+      "source": "a-original.warc@7e145b37768f57d982d98787ba9bf431b0dffe4050c0eb342398eaf9a4625c39",
+      "type": "response"
+    },
+    {
+      "bytes": 520,
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000002>",
+      "member_bytes": 334,
+      "member_offset": 285,
+      "offset": 0,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "c4686a7c9cf528147194cabf5108cab7f9362047b2f8327058ed004d596fadd4",
+      "role": "dependency",
+      "source": "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af",
+      "type": "revisit"
+    },
+    {
+      "bytes": 520,
+      "id": "<urn:uuid:00000000-0000-4000-8000-000000000003>",
+      "member_bytes": 334,
+      "member_offset": 619,
+      "offset": 520,
+      "origin": "<urn:uuid:00000000-0000-4000-8000-000000000001>",
+      "record_sha256": "006150d2fb9daa71427ecd21392b7e8c254a190034ba91928140cb4b72c95fc2",
+      "role": "seed",
+      "source": "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af",
+      "type": "revisit"
+    }
+  ],
+  "schema": "revisitcarry/1",
+  "seeds": [
+    "<urn:uuid:00000000-0000-4000-8000-000000000003>"
+  ],
+  "sources": {
+    "a-original.warc@7e145b37768f57d982d98787ba9bf431b0dffe4050c0eb342398eaf9a4625c39": {
+      "file": "a-original.warc",
+      "records": 2,
+      "sha256": "7e145b37768f57d982d98787ba9bf431b0dffe4050c0eb342398eaf9a4625c39"
+    },
+    "b-revisits.warc.gz@d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af": {
+      "file": "b-revisits.warc.gz",
+      "records": 2,
+      "sha256": "d76a2d0edf2d65a7eed65184ffe31fd5d165a915500df8f222badd4f4183f9af"
+    }
+  },
+  "status": "ready"
+}

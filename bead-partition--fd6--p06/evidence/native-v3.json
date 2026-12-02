@@ -1,0 +1,46 @@
+{
+  "gromacs": "2025.2-Debian_2025.2_1",
+  "cases": [
+    {
+      "name": "Unassigned",
+      "expression": "~(A | B)",
+      "members": 3,
+      "sha256": "3b94311d99ff35edbaa6f1ed97d1b243c9813f4bec54172b3f4a477e5bf8d745",
+      "make_ndx_name_and_ids": "match",
+      "select_name_and_ids": "match",
+      "select_sha256": "5474dd7d78563477d89793cbf423454414a956c5a4063447f4d1bf7f2acf614f"
+    },
+    {
+      "name": "Empty",
+      "expression": "A - A",
+      "members": 0,
+      "sha256": "83046b17a8b864f23544b53115e9a20fbfd8102730506a34bc1394b191be3b85",
+      "make_ndx_name_and_ids": "match",
+      "select_exit": 1,
+      "select_diagnostic": "Selection 'group 0' never matches any atoms."
+    },
+    {
+      "name": "Difference",
+      "expression": "Left ^ Right",
+      "members": 273,
+      "sha256": "c0cf0dff152c21f6c242137af13a8bc183e61e232f8af44f74a03ead8c71f9be",
+      "make_ndx_name_and_ids": "match",
+      "select_name_and_ids": "match",
+      "select_sha256": "e4a7e07030eeb228805412b9202440e6b3b9c6d13bc506f43e0a9e36a6e93d91"
+    },
+    {
+      "name": "Gap",
+      "expression": "~(Left | Right)",
+      "members": 126,
+      "sha256": "9174578943a2d6fcffc32ce073a6a71b28619534a25b24bedb583886c18d3a3d",
+      "make_ndx_name_and_ids": "match",
+      "select_name_and_ids": "match",
+      "select_sha256": "107ab5c453c8bbe400cc2b5b630422be8a4704088272f3d2cd390709e68e0983"
+    }
+  ],
+  "whitespace_name_control": {
+    "exit": 2,
+    "diagnostic": "beads: native make_ndx changed group name 'Left band' to 'Left'; choose a single-token name",
+    "destination_created": false
+  }
+}

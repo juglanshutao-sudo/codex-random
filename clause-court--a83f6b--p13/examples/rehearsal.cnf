@@ -1,0 +1,17 @@
+c Original classroom exercise: check a rehearsal call sheet.
+c Variables: 1 evening rehearsal, 2 staffed stage, 3 room booked, 4 piano delivered.
+c ID 1: The evening rehearsal is confirmed.
+c ID 2: An evening rehearsal requires a staffed stage.
+c ID 3: The stage crew has been released.
+c ID 4: An evening rehearsal requires a room booking.
+c ID 5: No room has been booked.
+c ID 6: The piano delivery is confirmed.
+c ID 7: The supplier says the piano will not be delivered.
+p cnf 4 7
+1 0
+-1 2 0
+-2 0
+-1 3 0
+-3 0
+4 0
+-4 0

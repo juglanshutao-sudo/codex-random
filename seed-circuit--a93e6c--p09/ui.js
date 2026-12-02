@@ -42,6 +42,8 @@
     const board=anim?.board??pending?.board??game.board;
     $('round').textContent=String(Math.min(8,Math.floor(game.turn/2)+1)).padStart(2,'0');
     $('turnTag').textContent=done?'本季结束':human?'你的回合':'园丁的回合';
+    $('study').disabled=(!human&&!done)||running;
+    $('study').textContent=done?'复盘棋局':'推演这手';
     $('lot').textContent='LOT '+String(game.seed).padStart(3,'0');
     document.querySelectorAll('.pit').forEach((el,i)=>{
       el.disabled=!picking||board[i]===0;
@@ -82,7 +84,7 @@
       set('② 交货或留仓',income+'。'+(ready.length>1?'可点合约交货。':'库存尚不足以交货。'),'留仓过手');
     }else if(!human||running){set('园丁回合','园丁正在选择苗床与合约。','请稍候');}
     else if(preview){
-      set('① 选苗床 · 预览落点',E.label(selected)+' → '+E.label(preview.end)+'，'+preview.path.length+' 粒沿环播种，'+(preview.take?'可收 '+preview.take+' '+E.crops[preview.crop]:'本手无收成')+'。','确认播种');
+      set('① 选苗床 · 预览落点',E.label(selected)+' → '+E.label(preview.end)+'，末坑落成 '+preview.count+' 粒，'+(preview.take?'留 1 收 '+preview.take+' '+E.crops[preview.crop]:'不在 2–4 粒内，无收成')+'。','确认播种');
     }
     if(liveMessage){$('hint').textContent+=' '+liveMessage;liveMessage='';}
     $('logToggle').hidden=game.log.length<=2;$('logToggle').textContent=expanded?'收起记录':'展开全部';$('logToggle').setAttribute('aria-expanded',String(expanded));
@@ -112,14 +114,25 @@
     const m=E.bot(game), a=E.sow(game,m.pit);
     await animate(a,token);if(epoch!==token)return;
     game=E.finish(game,a,m.slot);running=false;selected=E.pits(game)[0];save();draw();
-    if(!$('modal').open) (game.turn===16?$('act'):document.querySelector('.pit.sel')).focus({preventScroll:true});
+    if(!$('modal').open){
+      returnToBoard();
+      (game.turn===16?$('act'):document.querySelector('.pit.sel')).focus({preventScroll:true});
+    }
+  }
+  function returnToBoard(){
+    if(!matchMedia('(max-width:760px)').matches)return;
+    const play=document.querySelector('.play');
+    const top=play.getBoundingClientRect().top, bottom=$('act').getBoundingClientRect().bottom;
+    if(top<0||bottom>innerHeight)play.scrollIntoView({block:'start'});
   }
   function deliver(slot){
     if(!pending||running)return;
+    if(slot>=0)returnToBoard();
     game=E.finish(game,pending,slot);pending=null;selected=null;save();draw();gardener();
   }
   function modal(html){
     $('modalBody').innerHTML=html;
+    $('modalBody').querySelector('h2').id='modalTitle';
     if(!$('modal').open)$('modal').showModal();
   }
   function restart(seed){
@@ -130,6 +143,49 @@
     modal('<h2>开启播种季</h2><p>同一块地保留开局与订单顺序。换地会重排种子与合约。开始后将替换当前棋谱。</p><div class="dialog-actions"><button id="same" class="secondary">重玩同一块地</button><button id="next" class="primary">换一块地</button></div>');
     $('same').onclick=()=>restart(game.seed);$('next').onclick=()=>restart(game.seed===0xffffffff?1:game.seed+1);
   }
+  function openStudy(){
+    const finished=game.turn===16, positionLog=game.log.map(m=>[m.pit,m.slot]);
+    let at=finished?14:game.turn, pit=finished?game.log[at].pit:pending?.pit??selected;
+    modal('<h2>'+(finished?'棋局复盘':'田边推演')+'</h2><div class="study-controls">'+
+      (finished?'<label>你的回合<select id="studyTurn"></select></label>':'')+
+      '<label>试算苗床<select id="studyPit"></select></label></div><div id="studyResult" aria-live="polite"></div>'+
+      '<p class="study-note">试算只使用公开合约。可能回应按园丁眼前的得分与凑单距离估计，未翻出的补牌暂为空位。</p>');
+    const turnMenu=$('studyTurn');
+    if(turnMenu){
+      for(let t=0;t<16;t+=2)turnMenu.add(new Option('第 '+(t/2+1)+' 轮',t));
+      turnMenu.value=String(at);
+      turnMenu.onchange=()=>{at=Number(turnMenu.value);pit=game.log[at].pit;updateChoices();};
+    }
+    function state(){return finished?E.replay(game.seed,positionLog.slice(0,at)):game;}
+    function updateChoices(){
+      const st=state(), menu=$('studyPit');menu.replaceChildren();
+      for(const i of E.pits(st))menu.add(new Option(E.label(i)+' · '+E.crops[i%2]+' · '+st.board[i]+' 粒',i));
+      menu.value=String(pit);menu.onchange=()=>{pit=Number(menu.value);renderStudy();};
+      renderStudy();
+    }
+    function renderStudy(){
+      const st=state(), a=E.sow(st,pit), rows=E.study(st,pit), actual=finished?game.log[at]:null;
+      const paid=id=>id===null?'留仓':'交「'+E.orders[id].name+'」';
+      const result=$('studyResult');
+      const prior=actual?'<p class="actual">实战从 '+E.label(actual.pit)+' 起手，'+paid(actual.id)+'。现在可试其他走法。</p>':'';
+      const path=[pit,...a.path].map(E.label).join(' → ');
+      result.innerHTML=prior+'<p class="trace"><b>'+path+'</b><br>末坑落成 '+a.count+' 粒，'+
+        (a.take?'留 1 粒，收 '+a.take+' '+E.crops[a.crop]:'不在 2–4 粒内，本手无收成')+'。</p>'+
+        '<h3>收成后的选择</h3>'+rows.map(r=>{
+          const o=r.id===null?null:E.orders[r.id], reply=r.response;
+          const cost=o?'付 '+o.cost.reduce((sum,n)=>sum+n,0)+' 粒换 '+o.vp+' 分，净增 '+r.net+' 分':'保留全部库存';
+          const replyText=reply?'可能回应 · '+E.label(reply.pit)+' → '+E.label(reply.end)+'，'+
+            (reply.take?'收 '+reply.take+' '+E.crops[reply.crop]:'无收成')+'，'+paid(reply.order)+'。':'本季在此结算。';
+          return '<section class="study-option"><div><b>'+paid(r.id)+'</b><strong>总分 '+r.afterScore+'</strong></div>'+
+            '<p>'+cost+'。余 '+r.stock[0]+' 青豆、'+r.stock[1]+' 金粟。</p><small>'+replyText+'</small></section>';
+        }).join('')+
+        (!finished&&!pending?'<button class="secondary" id="usePit">选用 '+E.label(pit)+' 苗床</button>':'');
+      const use=$('usePit');
+      if(use)use.onclick=()=>{selected=pit;$('modal').close();draw();document.querySelector('.pit.sel').focus({preventScroll:true});};
+    }
+    updateChoices();
+  }
+  $('study').onclick=openStudy;
   $('season').onclick=season;$('rules').onclick=()=>modal('<h2>玩法手册</h2><ol><li><b>选地播种。</b>双方共享八块苗床。取走一坑全部种子，顺时针依次各落一粒。点击苗床预览，再确认播种。</li><li><b>末粒收成。</b>最后的苗床落成 2、3 或 4 粒时，留 1 粒，其余按该地的作物入仓。其他数量不收。</li><li><b>交货或留仓。</b>用库存支付一张公用合约的标价，得到合约分并补牌；也可留仓过手。每手限一单。</li><li><b>本季结算。</b>你与园丁各走八手。合约分加未交库存（每粒 1 分），高分获胜，同分平局。剩余盘面不计分。</li></ol><p>Tab 移动焦点，方向键选地，Enter 或空格执行。浏览器自动保存已确认的进度。</p>');
   $('jump').onclick=()=>{
     const first=document.querySelector('.order.ready');

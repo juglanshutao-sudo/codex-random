@@ -16,17 +16,41 @@
     "SBA",
     "滚动预测"
   ],
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
   "run": "python3 -B desk.py benchmark --out reproduced",
-  "demo": "README.md",
-  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "demo": "evidence/weekly-policy.csv",
+  "verified_code": "d42e64dfdd9bc8b62b88cbca402bbea6ec32cac4",
   "evidence": [
     "PROTOCOL.md",
     "reference/hypotheses.json",
-    "reference/seeds.csv"
+    "reference/seeds.csv",
+    "reference/summary.csv",
+    "evidence/weekly-policy.csv"
   ],
   "exploration": true,
   "demand_evidence": null,
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "role": "literature",
+      "reviewer": "/root/p01",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-literature.md"
+    },
+    {
+      "role": "method",
+      "reviewer": "/root/p06",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-method.md"
+    },
+    {
+      "role": "reproduce",
+      "reviewer": "/root/p04",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-reproduce.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P03-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P03-final.md"
 }

@@ -1,0 +1,15 @@
+outstanding  |  result multiplicities
+       3 × ["Alder", "produce"]
+       2 × ["Birch", "produce"]
+
+Logical plan
+outstanding  project  |  5 copies / 2 groups  |  (depot text, crate text)
+  outstanding.input  except_all  |  5 copies / 2 groups  |  (day text, depot text, crate text)
+    outstanding.input.left  scan  |  50 copies / 4 groups  |  (day text, depot text, crate text)
+    outstanding.input.right  scan  |  46 copies / 4 groups  |  (day text, depot text, crate text)
+
+Tuple explanation
+outstanding ["Alder", "produce"] × 3  sum of input groups projecting here
+  outstanding.input ["2026-11-19", "Alder", "produce"] × 3  subtract and clamp at zero
+    outstanding.input.left ["2026-11-19", "Alder", "produce"] × 14  requested
+    outstanding.input.right ["2026-11-19", "Alder", "produce"] × 11  received

@@ -1,0 +1,53 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P04",
+  "slot": "P04",
+  "title": "Delay Ladder",
+  "category": "F",
+  "project_path": "delay-ladder--b19e--p04",
+  "owner": "/root/p04",
+  "purpose": "评估芯片互连教学中使用一阶矩估算门限延迟的条件",
+  "main_user_action": "改变无源 RC 梯形网络电阻电容，比较瞬态半幅时刻",
+  "core_mechanism": "Elmore 一阶矩传播与阶跃半幅过零时间对照并分析极点分布",
+  "inputs_outputs": "电阻、电容→节点延迟、基线误差与条件扫描",
+  "distinct_from_related_projects": "current-weave 比较稳态电流，本项按瞬态阈值定义延迟",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "f008c93d58c271018547e4f63fbf8e570e899c83",
+  "research": true,
+  "demo": "evidence/v1/result.png",
+  "review": "reviews/README.md",
+  "run": "python ladder.py study --out run",
+  "iterations": "ITERATIONS.md",
+  "verified_source_commit": "1524b6acb868e6d32a06f8474fafa12e473507dc",
+  "verified_files": {
+    "check_custom.py": "e92efe66f8e9d1ebd2e4412e102e5da13141d0de56e81d8816e852b00fc34adf",
+    "ladder.py": "58d5c189e6ed6e37916ef1175ea4cab3f5bdf497faf05974b16f367bf0fb3f58",
+    "model.py": "66d24e4d3184296f613f68e18fa554149d8a2ec9b079d48d19f5f22814f112b7",
+    "moments.py": "e9eb6f0c81274158cdbadb8f52508da891ce9779feca2e34427cdb7f22d63836",
+    "plot_results.py": "436c8dcb44869f4fe4a1f53f39f938a675683aae40e1286b1f6dca536ac4151e",
+    "requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    "study.py": "d7c0505e7edfea701318d6948d53ca4af45d6cea3ad50ba921411b2b74fdf749",
+    "test_ladder.py": "f8f4b4012a7fc011e62dc92c221ecd389e3578bef4f335e2dcc157ce292a6d1c"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p11",
+      "path": "reviews/literature-final.md"
+    },
+    {
+      "reviewer": "/root/methods",
+      "path": "reviews/method-final.md"
+    },
+    {
+      "reviewer": "/root/reproduce",
+      "path": "reviews/reproduction-final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/v3/comparison.json",
+    "evidence/v1/result.png"
+  ],
+  "demand_evidence": null,
+  "release_summary": "在原 36 个无源 RC 梯形电路设置上，双矩预测将最大绝对相对误差从 24.91% 降至 3.89%。"
+}

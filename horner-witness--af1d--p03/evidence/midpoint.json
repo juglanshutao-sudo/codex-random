@@ -1,0 +1,137 @@
+{
+  "row": {
+    "case": "main-n13-plus-m17-k14",
+    "family": "main",
+    "multiplicity": 13,
+    "degree": 13,
+    "x_hex": "0x1.0044000000000p+0",
+    "coefficients_desc": "1 -13 78 -286 715 -1287 1716 -1716 1287 -715 286 -78 13 -1",
+    "truth": "9904578032905937/6129982163463555433433388108601236734474956488734408704",
+    "kappa_exact": "50556551651116805125506743066700093820571031079781494140625/9904578032905937",
+    "kappa": 5.1043619913087654e+42,
+    "band": "severe",
+    "in_primary": false,
+    "ordinary": -5.839773109528323e-14,
+    "compensated": 0.0,
+    "decimal160": "1.615759682294028694737328889423893812170464919756567761358382370562414573102972485890384255642158447619297079178579679141E-39",
+    "correct_hex": "0x1.19814a3a69768p-129",
+    "decimal_hex": "0x1.19814a3a69769p-129",
+    "decimal_matches": false,
+    "mismatch_at_midpoint": true,
+    "equal_errors": false,
+    "plain_abs_error": 5.839773109528323e-14,
+    "comp_abs_error": 1.6157596822940285e-39,
+    "plain_rel_error": 3.614258465242251e+25,
+    "comp_rel_error": 1.0,
+    "plain_sign_failure": true,
+    "comp_sign_failure": true,
+    "ordinary_exact": false,
+    "qualifies": false
+  },
+  "steps": [
+    {
+      "coefficient": -13,
+      "product": 1.00103759765625,
+      "product_error": 0.0,
+      "rounded_sum": -11.99896240234375,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": 78,
+      "product": -12.011412497609854,
+      "product_error": 0.0,
+      "rounded_sum": 65.98858750239015,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": -286,
+      "product": 66.05705710612187,
+      "product_error": -0.0,
+      "rounded_sum": -219.94294289387813,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": 715,
+      "product": -220.17115517593354,
+      "product_error": -6.203371150093062e-15,
+      "rounded_sum": 494.82884482406644,
+      "sum_error": 2.842170943040401e-14,
+      "correction": 2.2218338280310945e-14
+    },
+    {
+      "coefficient": -1287,
+      "product": 495.3422780737008,
+      "product_error": -2.8255175976710234e-14,
+      "rounded_sum": -791.6577219262992,
+      "sum_error": 5.684341886080802e-14,
+      "correction": 5.0829634860134146e-14
+    },
+    {
+      "coefficient": 1716,
+      "product": -792.4791441231222,
+      "product_error": -5.620504062164855e-15,
+      "rounded_sum": 923.5208558768778,
+      "sum_error": 0.0,
+      "correction": 4.526187150796821e-14
+    },
+    {
+      "coefficient": -1716,
+      "product": 924.4790989524337,
+      "product_error": -1.3732071035832405e-14,
+      "rounded_sum": -791.5209010475663,
+      "sum_error": 0.0,
+      "correction": 3.157676408392996e-14
+    },
+    {
+      "coefficient": 1287,
+      "product": -792.3421812793662,
+      "product_error": 3.670674875166924e-15,
+      "rounded_sum": 494.6578187206338,
+      "sum_error": 0.0,
+      "correction": 3.5280202935502326e-14
+    },
+    {
+      "coefficient": -715,
+      "product": 495.1710745139841,
+      "product_error": 1.3079815008865125e-14,
+      "rounded_sum": -219.82892548601592,
+      "sum_error": 0.0,
+      "correction": 4.839662460024535e-14
+    },
+    {
+      "coefficient": 286,
+      "product": -220.05701946387617,
+      "product_error": 8.416878305439468e-15,
+      "rounded_sum": 65.94298053612383,
+      "sum_error": 0.0,
+      "correction": 5.686371912994045e-14
+    },
+    {
+      "coefficient": -78,
+      "product": 66.01140281817425,
+      "product_error": 1.115427195053087e-15,
+      "rounded_sum": -11.988597181825753,
+      "sum_error": 0.0,
+      "correction": 5.803814798668842e-14
+    },
+    {
+      "coefficient": 13,
+      "product": -12.001036522163341,
+      "product_error": 2.220446049250313e-16,
+      "rounded_sum": 0.998963477836659,
+      "sum_error": 0.0,
+      "correction": 5.832041283793753e-14
+    },
+    {
+      "coefficient": -1,
+      "product": 0.9999999999999416,
+      "product_error": 1.680513367352532e-17,
+      "rounded_sum": -5.839773109528323e-14,
+      "sum_error": 0.0,
+      "correction": 5.839773109528323e-14
+    }
+  ]
+}

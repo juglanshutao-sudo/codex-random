@@ -7,9 +7,33 @@
   "category": "C",
   "mechanism": "Profile-driven FITS primary-header extraction, three-state predicates, type-specific ranking and grouped nominal master requirements",
   "summary": "Audit calibration coverage before reduction. The included two-night session goes from one of three lights covered to three of three after replacing a warm dark and an incomplete flat.",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "README.md",
-  "evidence": ["evidence/v0.json", "evidence/gaps.json", "evidence/gaps.txt", "evidence/repaired.txt", "evidence/ties.txt", "evidence/input-sha256.json", "evidence/fits-reader.json", "evidence/v1-tests.txt", "ITERATIONS.md"],
-  "verify_argv": ["python", "-B", "tests/verify.py"]
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/gaps.json",
+    "evidence/gaps.txt",
+    "evidence/repaired.txt",
+    "evidence/ties.txt",
+    "evidence/input-sha256.json",
+    "evidence/fits-reader.json",
+    "evidence/v1-tests.txt",
+    "ITERATIONS.md",
+    "evidence/windowed.json"
+  ],
+  "verify_argv": [
+    "python",
+    "-B",
+    "tests/verify.py"
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_tools/report.md",
+    "reviews/review_tools/retest-ee2827f4.md"
+  ],
+  "demo": "evidence/windowed.json",
+  "run": "README.md",
+  "core_mechanism": "从 FITS 头与采集配置判断能否配对，逐项解释缺失和冲突。"
 }

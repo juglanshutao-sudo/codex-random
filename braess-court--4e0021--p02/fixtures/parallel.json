@@ -1,0 +1,7 @@
+{
+  "source":"S", "sink":"T", "demand":"1", "shortcut":"bypass",
+  "edges":[
+    {"id":"shared","from":"S","to":"T","base":0,"slope":1},
+    {"id":"bypass","from":"S","to":"T","base":1,"slope":0}
+  ]
+}

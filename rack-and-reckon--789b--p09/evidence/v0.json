@@ -1,0 +1,155 @@
+{
+  "stage": 0,
+  "nodes": 19249,
+  "wrapExample": {
+    "cells": [
+      0,
+      10,
+      8
+    ],
+    "points": 18
+  },
+  "cases": {
+    "四手已落": {
+      "moves": [
+        {
+          "start": 0,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 3,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 6,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 9,
+          "pitch": 1,
+          "dir": 1
+        }
+      ],
+      "scores": [
+        31,
+        41
+      ],
+      "distances": [
+        8,
+        2
+      ]
+    },
+    "齿路锁死": {
+      "moves": [
+        {
+          "start": 0,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 3,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 7,
+          "pitch": 1,
+          "dir": 1
+        }
+      ],
+      "scores": [
+        40,
+        26
+      ],
+      "distances": [
+        1,
+        13
+      ]
+    },
+    "draw": {
+      "moves": [
+        {
+          "start": 0,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 3,
+          "pitch": 1,
+          "dir": 1
+        },
+        {
+          "start": 8,
+          "pitch": 1,
+          "dir": -1
+        },
+        {
+          "start": 11,
+          "pitch": 1,
+          "dir": -1
+        }
+      ],
+      "scores": [
+        35,
+        43
+      ],
+      "distances": [
+        4,
+        4
+      ]
+    }
+  },
+  "tactical": {
+    "start": [
+      {
+        "start": 0,
+        "pitch": 1,
+        "dir": -1
+      },
+      {
+        "start": 4,
+        "pitch": 2,
+        "dir": 1
+      }
+    ],
+    "initialScores": [
+      17,
+      14
+    ],
+    "greedy": {
+      "move": {
+        "start": 5,
+        "pitch": 2,
+        "dir": 1
+      },
+      "now": 1,
+      "reply": {
+        "start": 3,
+        "pitch": 1,
+        "dir": -1
+      },
+      "final": [
+        40,
+        39
+      ],
+      "margin": -1
+    },
+    "strategic": {
+      "move": {
+        "start": 5,
+        "pitch": 2,
+        "dir": -1
+      },
+      "now": 5,
+      "reply": null,
+      "final": [
+        44,
+        14
+      ],
+      "margin": 20
+    }
+  }
+}

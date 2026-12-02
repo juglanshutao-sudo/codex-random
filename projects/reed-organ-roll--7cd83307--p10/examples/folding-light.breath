@@ -1,0 +1,57 @@
+// Original étude in four phrases. Beats start at zero. Durations are in beats.
+title Folding Light
+tempo 88
+length 32
+initial 0.58
+
+cue 0 intake
+cue 8 gallery
+cue 16 unpowered
+cue 24 return
+
+// Foundation first, then a close chord with reeds in thirds, then octave lights.
+stops 0 foundation
+stops 8 foundation clarion
+stops 16 foundation clarion octave
+stops 24 foundation
+stops 28 foundation octave
+pump 0 1.5 0.38
+pump 4 2 0.50
+pump 8 2 0.72
+pump 10.02 1.42 0.83
+pump 11.5 1.75 0.88
+pump 13.27 .7 .56
+pump 14 1.97 0.99
+pump 23.5 2 0.74
+pump 26.5 1.5 0.65
+pump 29 2 0.82
+
+keys 0.25 2.5 D3 A3
+keys 0.75 .7 F4
+keys 1.5 .45 A4
+keys 2 .8 E4
+keys 3 1 D4
+keys 4 2.75 G3 Bb3
+keys 4.5 .6 F4
+keys 5.25 .45 A4
+keys 6 .8 G4
+keys 7 .8 E4
+keys 8 2.75 C3 G3
+keys 8.25 .8 E4
+keys 9.25 .45 G4
+keys 10 .8 B4
+keys 11 .65 A4
+keys 12 3.5 A2 E3
+keys 12 .7 D4
+keys 13 .7 F4
+keys 14 1.5 E4
+keys 16 7.5 D3 A3 F4
+keys 24 2 D3
+keys 24.5 .7 F4
+keys 25.25 .45 A4
+keys 26 1.25 C5
+keys 27.5 .45 A4
+keys 28 3.5 D3 A3
+keys 28 .8 G4
+keys 29 .8 E4
+keys 30 1.5 D4

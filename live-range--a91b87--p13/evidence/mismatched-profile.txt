@@ -1,0 +1,5 @@
+Profile args=[0] (9 steps); evaluated args=[17] return 64 in 136 steps
+Sampled load/store cost per spilled name: i=2, more=2, n=2, one=1, parity=1, sum=2
+ K  strategy  peak   static L/S   executed L/S   spilled variables
+ 2  degree       6          6/5          96/38   i, more, n, one
+ 2  profile      6          6/7          95/55   i, more, one, parity

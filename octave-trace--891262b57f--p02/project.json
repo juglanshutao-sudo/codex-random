@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P02",
+  "slot": "P02",
+  "title": "八度误判谱",
+  "path": "octave-trace--891262b57f--p02",
+  "category": "F",
+  "purpose": "学习提示既有音高估计发生八度错误的风险",
+  "audience": "音乐信号研究者",
+  "core_mechanism": "冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数",
+  "inputs_outputs": "含噪合成音和真值 → 逐帧估计、八度错误和分层结果",
+  "owner": "/root/p02",
+  "status": "研发与独立评审通过",
+  "exploration": true,
+  "demand_evidence_required": false,
+  "claim_event_id": "20261201-891262b57f/P02/1",
+  "claim_sequence": 146,
+  "version": "V3",
+  "validated_code": "ef87181d7715b4c6b208eeb09dd7f73a74107aa8",
+  "demo": "evidence/octave-example.wav",
+  "evidence": "evidence/followup-rebuild.sha256",
+  "run": "OPENBLAS_NUM_THREADS=1 python experiment.py --out results",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_literature",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_literature.md"
+    },
+    {
+      "reviewer": "/root/review_methods",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "reviewer": "/root/review_reproduction",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_reproduction.md"
+    }
+  ],
+  "research_qualified": true,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/ef87181d7715b4c6b208eeb09dd7f73a74107aa8/octave-trace--891262b57f--p02",
+  "outcome": "1,920 个片段的留族试验否定了预设改善幅度。用冻结模型另测 2,304 个新片段。"
+}

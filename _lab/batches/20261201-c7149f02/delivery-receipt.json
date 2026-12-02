@@ -1,0 +1,624 @@
+{
+  "repository": "juglanshutao-sudo/codex-random",
+  "batch_id": "20261201-c7149f02",
+  "batch_source_commit": "a405eddb2d2ca33bf9a02e32827e9e97c40bccf5",
+  "verified_main_commit": "6c359ba85178e798ff329c3f2c63b303a99493fb",
+  "fetched_main_containing_commit": "6c359ba85178e798ff329c3f2c63b303a99493fb",
+  "claim_commit": "514a6f3731474ca18984354c981268bf8e47bc20",
+  "verified_blobs": 558,
+  "blob_scope": "All sixteen project directories, the batch directory and _lab/catalog/projects.json",
+  "source_binding": "Each reviewed commit is an ancestor. Every file difference since review is listed. Project program and data blobs are identical to the reviewed versions.",
+  "suite_commands_passed": 22,
+  "projects": [
+    {
+      "slot": "P01",
+      "project_path": "gap-estuary--c714--p01",
+      "reviewed_source_commit": "dfade51b4e39f39bedca5b20d7120dd0455e4e65",
+      "reviewers": [
+        "/root/discovery",
+        "/root/methods",
+        "/root/history"
+      ],
+      "checked_post_review_changes": [
+        "gap-estuary--c714--p01/README.md",
+        "gap-estuary--c714--p01/docs/independent-review/README.md",
+        "gap-estuary--c714--p01/docs/independent-review/discovery.md",
+        "gap-estuary--c714--p01/docs/independent-review/history.md",
+        "gap-estuary--c714--p01/docs/independent-review/methods-probe.py",
+        "gap-estuary--c714--p01/docs/independent-review/methods.md",
+        "gap-estuary--c714--p01/docs/iterations.md",
+        "gap-estuary--c714--p01/project.json"
+      ],
+      "source_tree": "83effe29240c6290166fde6c71537f536b38df4e",
+      "tests": [
+        {
+          "slot": "P01",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 10 tests in 0.461s"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "project_path": "capture-band--c714--p02",
+      "reviewed_source_commit": "1df8ae1d9e72b810c78f87cd899eea21fc7981ed",
+      "reviewers": [
+        "/root/discovery",
+        "/root/methods",
+        "/root/history"
+      ],
+      "checked_post_review_changes": [
+        "capture-band--c714--p02/README.md",
+        "capture-band--c714--p02/docs/independent-review/README.md",
+        "capture-band--c714--p02/docs/independent-review/discovery.md",
+        "capture-band--c714--p02/docs/independent-review/history.md",
+        "capture-band--c714--p02/docs/independent-review/methods-probe.py",
+        "capture-band--c714--p02/docs/independent-review/methods.md",
+        "capture-band--c714--p02/docs/iterations.md",
+        "capture-band--c714--p02/project.json"
+      ],
+      "source_tree": "134066dba200d74b38c50fc25981e9d8777917cb",
+      "tests": [
+        {
+          "slot": "P02",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "exit": 0,
+          "result": "Ran 6 tests in 0.693s"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "project_path": "queue-lens--c714--p03",
+      "reviewed_source_commit": "13d1100e8a522287194d8f56bbc999cf70bf6903",
+      "reviewers": [
+        "/root/discovery",
+        "/root/methods",
+        "/root/history"
+      ],
+      "checked_post_review_changes": [
+        "queue-lens--c714--p03/README.md",
+        "queue-lens--c714--p03/docs/independent-review/README.md",
+        "queue-lens--c714--p03/docs/independent-review/discovery.md",
+        "queue-lens--c714--p03/docs/independent-review/history.md",
+        "queue-lens--c714--p03/docs/independent-review/methods-probe.py",
+        "queue-lens--c714--p03/docs/independent-review/methods.md",
+        "queue-lens--c714--p03/docs/iterations.md",
+        "queue-lens--c714--p03/project.json"
+      ],
+      "source_tree": "f54fb4e772a271ba3df07f2516b4078b9c80c617",
+      "tests": [
+        {
+          "slot": "P03",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "exit": 0,
+          "result": "Ran 9 tests in 0.005s"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "project_path": "mesh-heat--c714--p04",
+      "reviewed_source_commit": "d2d9362df91333a090d0d2f58391395441927cc5",
+      "reviewers": [
+        "/root/discovery",
+        "/root/methods",
+        "/root/history"
+      ],
+      "checked_post_review_changes": [
+        "mesh-heat--c714--p04/README.md",
+        "mesh-heat--c714--p04/docs/independent-review/README.md",
+        "mesh-heat--c714--p04/docs/independent-review/discovery.md",
+        "mesh-heat--c714--p04/docs/independent-review/history.md",
+        "mesh-heat--c714--p04/docs/independent-review/methods-probe.py",
+        "mesh-heat--c714--p04/docs/independent-review/methods.md",
+        "mesh-heat--c714--p04/docs/iterations.md",
+        "mesh-heat--c714--p04/project.json"
+      ],
+      "source_tree": "211a1f8458e64a9ab55c660427e30abbbcd1c30b",
+      "tests": [
+        {
+          "slot": "P04",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "exit": 0,
+          "result": "Ran 10 tests in 0.182s"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "project_path": "ical-alarm--c714--p05",
+      "reviewed_source_commit": "a22611eb5fd95aad64856a67b5bacd15ec22e0e9",
+      "reviewers": [
+        "/root/practical_review"
+      ],
+      "checked_post_review_changes": [
+        "ical-alarm--c714--p05/README.md",
+        "ical-alarm--c714--p05/docs/independent-review/README.md",
+        "ical-alarm--c714--p05/docs/independent-review/practical_review.md",
+        "ical-alarm--c714--p05/docs/iterations.md",
+        "ical-alarm--c714--p05/project.json"
+      ],
+      "source_tree": "137f238e7a67d400a991b5c5638c9e80d4e7268c",
+      "tests": [
+        {
+          "slot": "P05",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 13 tests in 0.679s"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "project_path": "vtt-chapters--c714--p06",
+      "reviewed_source_commit": "01a90097f82fe6f1405c98de6826d7439b270058",
+      "reviewers": [
+        "/root/practical_review"
+      ],
+      "checked_post_review_changes": [
+        "vtt-chapters--c714--p06/README.md",
+        "vtt-chapters--c714--p06/docs/independent-review/README.md",
+        "vtt-chapters--c714--p06/docs/independent-review/practical_review.md",
+        "vtt-chapters--c714--p06/docs/iterations.md",
+        "vtt-chapters--c714--p06/project.json"
+      ],
+      "source_tree": "6965cd6325286c722b17ee29ee8254cbd67ff555",
+      "tests": [
+        {
+          "slot": "P06",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 11 tests in 1.416s"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "project_path": "orcid-roll--c714--p07",
+      "reviewed_source_commit": "bfe69c4fc51f351c90dc133af4354ba13185859b",
+      "reviewers": [
+        "/root/practical_review"
+      ],
+      "checked_post_review_changes": [
+        "orcid-roll--c714--p07/README.md",
+        "orcid-roll--c714--p07/docs/independent-review/README.md",
+        "orcid-roll--c714--p07/docs/independent-review/practical_review.md",
+        "orcid-roll--c714--p07/docs/iterations.md",
+        "orcid-roll--c714--p07/project.json"
+      ],
+      "source_tree": "8cb46939a2a8c02775f8686df1fa447352e4ab33",
+      "tests": [
+        {
+          "slot": "P07",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 7 tests in 0.269s"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "project_path": "rds-typesetter--c714--p08",
+      "reviewed_source_commit": "01a90097f82fe6f1405c98de6826d7439b270058",
+      "reviewers": [
+        "/root/practical_review"
+      ],
+      "checked_post_review_changes": [
+        "rds-typesetter--c714--p08/README.md",
+        "rds-typesetter--c714--p08/docs/independent-review/README.md",
+        "rds-typesetter--c714--p08/docs/independent-review/practical_review.md",
+        "rds-typesetter--c714--p08/docs/iterations.md",
+        "rds-typesetter--c714--p08/project.json"
+      ],
+      "source_tree": "1fea4f114f404dcc0ffa71da35cce4e398df8a5d",
+      "tests": [
+        {
+          "slot": "P08",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 16 tests in 0.969s"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "project_path": "salt-council--c714--p09",
+      "reviewed_source_commit": "7c0bdecb5e096a6a5f9719673299e6365385ebcb",
+      "reviewers": [
+        "/root/visual_release"
+      ],
+      "checked_post_review_changes": [
+        "salt-council--c714--p09/README.md",
+        "salt-council--c714--p09/docs/independent-review/README.md",
+        "salt-council--c714--p09/docs/independent-review/visual_release.md",
+        "salt-council--c714--p09/docs/iterations.md",
+        "salt-council--c714--p09/project.json"
+      ],
+      "source_tree": "0224d827577a173761357ba35fac773f0086bf56",
+      "tests": [
+        {
+          "slot": "P09",
+          "command": [
+            "node",
+            "tests/engine.test.js"
+          ],
+          "exit": 0,
+          "result": "ℹ tests 10"
+        },
+        {
+          "slot": "P09",
+          "command": [
+            "node",
+            "tests/balance.js"
+          ],
+          "exit": 0,
+          "result": "{\"seed\":\"SALT-7\",\"counts\":{\"The empty granary\":28,\"A broken charter\":78,\"The salt accord\":96,\"A green inheritance\":235,\"Keepers of the shore\":148},\"examples\":{\"The empty granary\":[\"draw\",\"draw\",\"draw\",\"draw\",\"draw\",\"draw\"],\"A broken charter\":[\"draw\",\"draw\",\"draw\",\"draw\",\"draw\",\"flush\"],\"The salt accord\":[\"draw\",\"draw\",\"draw\",\"draw\",\"mend\",\"flush\"],\"A green inheritance\":[\"draw\",\"draw\",\"draw\",\"flush\",\"flush\",\"flush\"],\"Keepers of the shore\":[\"draw\",\"draw\",\"draw\",\"mend\",\"flush\",\"mend\"]}}"
+        },
+        {
+          "slot": "P09",
+          "command": [
+            "python",
+            "-B",
+            "tests/browser.py"
+          ],
+          "exit": 0,
+          "result": {
+            "browser": "156.0.8078.79",
+            "desktop": "1440x980",
+            "mobile": "390x844",
+            "map_selection": true,
+            "guide_escape": true,
+            "order_preview": true,
+            "winning_sequence": "A green inheritance",
+            "losing_sequence": "The empty granary",
+            "download_restore": true,
+            "replay_step": 2,
+            "mobile_reload_week": 2,
+            "horizontal_overflow": false,
+            "page_errors": []
+          }
+        },
+        {
+          "slot": "P09",
+          "command": [
+            "python",
+            "-B",
+            "tests/forks.py"
+          ],
+          "exit": 0,
+          "result": {
+            "browser": "156.0.8078.79",
+            "desktop": "1440x980",
+            "mobile": "360x780",
+            "keyboard_selected_alternative": true,
+            "focus_after_select": true,
+            "named_dialog": true,
+            "divergent_ending": "A broken charter",
+            "changed_final_seat": "Salt guild",
+            "preview_preserves_original": true,
+            "adopted_ending_after_reload": "A broken charter",
+            "blocked_prior_order_week": 4,
+            "continued_fork_saved_week": 5,
+            "single_affordable_order_handled": true,
+            "horizontal_overflow": false,
+            "browser_errors": []
+          }
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "project_path": "proof-loom--c714--p10",
+      "reviewed_source_commit": "06f8895454092867bd5727865f6c036fc39e8b77",
+      "reviewers": [
+        "/root/practical_review"
+      ],
+      "checked_post_review_changes": [
+        "proof-loom--c714--p10/README.md",
+        "proof-loom--c714--p10/docs/independent-review/README.md",
+        "proof-loom--c714--p10/docs/independent-review/practical_review.md",
+        "proof-loom--c714--p10/docs/iterations.md",
+        "proof-loom--c714--p10/project.json"
+      ],
+      "source_tree": "bc7996001244b4706d6646c9fb21493c9562badd",
+      "tests": [
+        {
+          "slot": "P10",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "exit": 0,
+          "result": "Ran 6 tests in 0.047s"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "project_path": "carbon-rosette--c714--p11",
+      "reviewed_source_commit": "0da87be38e7495130b42a6cb8e27ce3ba0ae632b",
+      "reviewers": [
+        "/root/visual_release"
+      ],
+      "checked_post_review_changes": [
+        "carbon-rosette--c714--p11/README.md",
+        "carbon-rosette--c714--p11/docs/independent-review/README.md",
+        "carbon-rosette--c714--p11/docs/independent-review/visual_release.md",
+        "carbon-rosette--c714--p11/docs/iterations.md",
+        "carbon-rosette--c714--p11/project.json"
+      ],
+      "source_tree": "bed81edfed6e467f6ceaa931de2addf473455a3d",
+      "tests": [
+        {
+          "slot": "P11",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 8 tests in 0.497s"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "project_path": "bead-rung--c714--p12",
+      "reviewed_source_commit": "f516e8c8783e6d4b057a3b8935e26328b037efce",
+      "reviewers": [
+        "/root/edition_review"
+      ],
+      "checked_post_review_changes": [
+        "bead-rung--c714--p12/README.md",
+        "bead-rung--c714--p12/docs/independent-review/README.md",
+        "bead-rung--c714--p12/docs/independent-review/edition_review.md",
+        "bead-rung--c714--p12/docs/iterations.md",
+        "bead-rung--c714--p12/project.json"
+      ],
+      "source_tree": "e9d0ce24f2983d931a146744873edcbb56cfe2b7",
+      "tests": [
+        {
+          "slot": "P12",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 14 tests in 0.692s"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "project_path": "margin-scribe--c714--p13",
+      "reviewed_source_commit": "2ac5829fb7622cf39a49289da0880d2fc437a2b9",
+      "reviewers": [
+        "/root/layout_review"
+      ],
+      "checked_post_review_changes": [
+        "margin-scribe--c714--p13/README.md",
+        "margin-scribe--c714--p13/docs/independent-review/README.md",
+        "margin-scribe--c714--p13/docs/independent-review/layout_review.md",
+        "margin-scribe--c714--p13/docs/iterations.md",
+        "margin-scribe--c714--p13/project.json"
+      ],
+      "source_tree": "3a0a62995d45af5092190bdd4637846fce7b558a",
+      "tests": [
+        {
+          "slot": "P13",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 8 tests in 0.586s"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "project_path": "braille-musicbox--c714--p14",
+      "reviewed_source_commit": "39676b8525a95add84ea56b17d8dea4ed75ed1c2",
+      "reviewers": [
+        "/root/edition_review"
+      ],
+      "checked_post_review_changes": [
+        "braille-musicbox--c714--p14/README.md",
+        "braille-musicbox--c714--p14/docs/independent-review/README.md",
+        "braille-musicbox--c714--p14/docs/independent-review/edition_review.md",
+        "braille-musicbox--c714--p14/docs/iterations.md",
+        "braille-musicbox--c714--p14/project.json"
+      ],
+      "source_tree": "05032e841643bdff622b5190a9834ebd66d25ce1",
+      "tests": [
+        {
+          "slot": "P14",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "exit": 0,
+          "result": "Ran 5 tests in 0.004s"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "project_path": "hex-courier--c714--p15",
+      "reviewed_source_commit": "dc18af6fdaba062ec0ce28e42252c3b4bff23cfa",
+      "reviewers": [
+        "/root/courier_review"
+      ],
+      "checked_post_review_changes": [
+        "hex-courier--c714--p15/README.md",
+        "hex-courier--c714--p15/docs/independent-review/README.md",
+        "hex-courier--c714--p15/docs/independent-review/courier_review.md",
+        "hex-courier--c714--p15/docs/iterations.md",
+        "hex-courier--c714--p15/project.json"
+      ],
+      "source_tree": "58f55f63d3dade40b8e29625612c810e39ad140e",
+      "tests": [
+        {
+          "slot": "P15",
+          "command": [
+            "node",
+            "tests/rules.js"
+          ],
+          "exit": 0,
+          "result": "Last Post Strait: returning from the first shoal is possible; the next step strands uncollected mail."
+        },
+        {
+          "slot": "P15",
+          "command": [
+            "python",
+            "-B",
+            "tests/checker.py"
+          ],
+          "exit": 0,
+          "result": "Accepted mathematically integral JSON number 7.0."
+        },
+        {
+          "slot": "P15",
+          "command": [
+            "python",
+            "-B",
+            "verify.py",
+            "demo/saltmere.json"
+          ],
+          "exit": 0,
+          "result": "{\"chart\": \"saltmere\", \"playedTurns\": 7, \"delivered\": true, \"minimum\": 7, \"exhaustedBeforeGoal\": 81}"
+        },
+        {
+          "slot": "P15",
+          "command": [
+            "python",
+            "-B",
+            "tests/browser.py"
+          ],
+          "exit": 0,
+          "result": "Chromium 156.0.8078.79 desktop 1280x900, mobile 390x844. Route completed, persisted, exported and reopened. Illegal click, keyboard, touch, undo and help verified. Stepped and scrubbed witness, rejected a forged import, recovered a stranded route, completed six charts and opened the final index."
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "project_path": "delta-vellum--c714--p16",
+      "reviewed_source_commit": "f6130fd710bc9f822ce0a40ddfa2e24e3f0d99ff",
+      "reviewers": [
+        "/root/history"
+      ],
+      "checked_post_review_changes": [
+        "delta-vellum--c714--p16/README.md",
+        "delta-vellum--c714--p16/docs/independent-review/README.md",
+        "delta-vellum--c714--p16/docs/independent-review/history.md",
+        "delta-vellum--c714--p16/docs/iterations.md",
+        "delta-vellum--c714--p16/project.json"
+      ],
+      "source_tree": "7796219439be4261061f2e2cad99579febcbaa13",
+      "tests": [
+        {
+          "slot": "P16",
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "exit": 0,
+          "result": "Ran 16 tests in 0.370s"
+        }
+      ]
+    }
+  ],
+  "delivered_registration_commit": "d95462448d7dab7e0672adf5cffe9bff0ff7d497",
+  "environment": {
+    "os": "Linux x86_64",
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+  },
+  "publication": "All project source trees, the independent review files and the generated shared catalog were fetched from main and verified. This receipt was subsequently added without modifying the project trees."
+}

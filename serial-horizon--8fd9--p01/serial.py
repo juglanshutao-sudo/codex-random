@@ -7,6 +7,7 @@ from pathlib import Path
 from audit import audit
 from experiment import study, write_rows
 from horizon import infer
+from sequence import monitor, joint_counts, stopping_replays
 
 
 def main():
@@ -15,6 +16,12 @@ def main():
     fit = commands.add_parser("estimate", help="infer endpoint from unique positive labels")
     fit.add_argument("labels", type=int, nargs="+")
     fit.add_argument("--confidence", default="0.95", help="decimal or rational, e.g. 19/20")
+    watch = commands.add_parser("monitor", help="replay ordered labels using a planned maximum number of looks")
+    watch.add_argument("labels", type=int, nargs="+")
+    watch.add_argument("--horizon", type=int, required=True, help="maximum looks chosen before sampling")
+    watch.add_argument("--confidence", default="0.95")
+    seq = commands.add_parser("sequential-study", help="exact simultaneous coverage and stopping-policy study")
+    seq.add_argument("--out", type=Path, required=True)
     check = commands.add_parser("audit", help="enumerate all subsets for N=1..12")
     check.add_argument("--csv", type=Path, help="write every verification cell as CSV")
     run = commands.add_parser("study", help="compare exact probabilities and seeded simulations")
@@ -25,6 +32,18 @@ def main():
     try:
         if args.action == "estimate":
             result = infer(args.labels, Fraction(args.confidence))
+        elif args.action == "monitor":
+            result = monitor(args.labels, args.horizon, Fraction(args.confidence))
+        elif args.action == "sequential-study":
+            args.out.mkdir(parents=True, exist_ok=True)
+            rows = []
+            for n, horizon, confidence in ((20, 2, Fraction(4, 5)), (100, 10, Fraction(19, 20))):
+                for method in ("per_look", "equal_spend"):
+                    rows.extend(joint_counts(n, horizon, confidence, method))
+            replays = stopping_replays()
+            write_rows(args.out / "sequential.csv", rows)
+            write_rows(args.out / "stopping.csv", replays)
+            result = dict(coverage_rows=len(rows), stopping_replays=len(replays), output=str(args.out))
         elif args.action == "audit":
             rows = audit()
             if args.csv:

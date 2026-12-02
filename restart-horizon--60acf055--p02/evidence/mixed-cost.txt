@@ -1,0 +1,9 @@
+mixed_cost   deadline=6   restart cost=1
+best fixed: 3/4
+best varying: 7/9
+absolute gain: 1/36
+optimal caps if still running: 1 1 2
+try  start  work  cost_if_failed  P(first_hit)  P(still_out)
+1  0  1  1  1/3  2/3
+2  2  1  1  2/9  4/9
+3  4  2  0  2/9  2/9

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ebda"><title>Bitter Rectangle — Chomp</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 28 28"><path d="M3 3h22v8h-8v7h-7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11h14M3 18h7M10 3v15M17 3v8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="pod" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.1" transform="rotate(37 16 16)"><path d="M16 3C4 7 6 22 16 29C26 22 28 7 16 3ZM16 3C10 9 11 21 16 29C21 21 22 9 16 3ZM16 3v26"/></g></symbol>
+<symbol id="skull" viewBox="0 0 32 32"><path d="M8 22c-3-2-4-4-4-8C4 7 9 3 16 3s12 4 12 11c0 4-1 6-5 8l-1 6h-3v-4h-2v4h-3v-4h-2v4H9z" fill="currentColor"/><g fill="#702c30"><circle cx="11" cy="15" r="3"/><circle cx="21" cy="15" r="3"/><path d="m16 17-3 5h6z"/></g></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c1 6 3 9 9 10-6 1-8 4-9 10-1-6-3-9-9-10 6-1 8-4 9-10Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="rewind" viewBox="0 0 24 24"><path d="m3 8 5-5m-5 5 5 5M4 8h9a6 6 0 1 1 0 12h-2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+<header><div class="top inner"><div class="wordmark"><svg><use href="#mark"/></svg><span>CHOMP <i>/</i> STRATEGY GAME</span></div><nav aria-label="Game menu"><button id="campaign">Campaign</button><button id="free">Free play</button><button id="rules">Rules <svg class="link-arrow" aria-hidden="true"><use href="#arrow"/></svg></button></nav></div></header>
+<main class="inner">
+<section class="hero"><div><h1>Bitter <em>Rectangle</em></h1><p>Bite a square and take everything below and to its right. Leave the poisoned corner for the chocolatier.</p></div><img src="./assets/cacao.svg" alt="" width="295" height="138"></section>
+<div class="table">
+<section class="wrapper" aria-labelledby="batch-title">
+<div class="wrapper-frame">
+<div class="wrap-head"><div><div class="micro" id="mode-label"></div><h2 id="batch-title"></h2></div><button id="change" class="wrapper-btn">Change bar <svg class="link-arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div class="tray"><div id="grid" role="group" aria-label="Chocolate bar. Use arrow keys to explore squares and Enter to bite."></div></div>
+<div class="wrap-foot"><span><svg><use href="#skull"/></svg> Poisoned corner</span><span id="board-size"></span></div>
+</div></section>
+<aside class="slip" aria-label="Game controls"><div class="slip-head"><span class="micro" id="slip-label">TURN SLIP</span><span class="micro" id="turn-no"></span></div><div id="turn-area" role="status" aria-live="polite"><h2 id="turn-title"></h2><p id="turn-note"></p></div>
+<div class="numbers"><div><strong id="safe-count"></strong><span>Safe squares</span></div><div><strong id="bite-count"></strong><span>Bites taken</span></div></div>
+<div class="actions"><button id="hint" class="primary"><svg><use href="#spark"/></svg><span>Ask for a hint</span></button><button id="restart" class="outline"><svg><use href="#rewind"/></svg>Start over</button></div>
+<div id="solver-recovery" hidden><div class="row-actions"><button class="outline" id="retry-solver">Retry solver</button><button class="outline" id="local-solver">Use local solver</button></div></div>
+<div id="hint-box" hidden></div></aside></div>
+<section class="record" aria-label="Move record"><div class="record-top"><div><span class="micro">SCORECARD</span><h2>Move record</h2></div><button id="replay" class="outline">View replay <span aria-hidden="true">→</span></button></div><div id="history"></div></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="micro" id="dialog-kicker"></span><button id="close" aria-label="Close dialog">×</button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
+<script type="module" src="./app.mjs"></script></body></html>

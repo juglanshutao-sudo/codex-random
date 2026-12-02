@@ -1,0 +1,6 @@
+# Final verification
+
+- Ran the ten rule and analysis tests. Every legal first turn in The Hinge produced a legal witness line whose true terminal winner and distance matched the exact solver. The suite checks source/beyond-source seals, blocking, imported histories, no-move termination, two-player separation, seeds, all three unique-win studies, and postgame alternatives.
+- Ran tests/browser.py in Chromium. It played from the keyboard and by touch, reloaded pending and historical positions, saved and reopened a JSON file, and rejected an invalid import. The Hinge's exact table listed one winning turn among 13. Playing a losing alternative to its endpoint showed the correct trapped beacon. Returning to Live restored the three-turn original. The 22-turn Narrows fixture linked to the turn-15 geographic split and the pre-turn-21 missed win.
+- Ran tests/navigator.js on 32 fixed-seed games across four board types, divided evenly by the navigator's colour. See navigator.txt. The comparison player chooses uniformly from all legal slide/seal pairs. The result describes this sample.
+- Desktop captures use a 1280 × 900 viewport. The 390 × 844 touch test also uses reduced motion. The standalone build needed zero supplementary HTTP requests while playing the first two turns in Chromium.

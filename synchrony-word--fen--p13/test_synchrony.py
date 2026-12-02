@@ -10,7 +10,7 @@ import unittest
 
 from machine import Machine, read_json, unique_keys
 from solve import solve
-from verify import verify
+from verify import inverse_distance, verify
 
 HERE = Path(__file__).resolve().parent
 
@@ -70,6 +70,17 @@ class SynchronyTests(unittest.TestCase):
         self.assertEqual(bounded["status"], "limited")
         self.assertTrue(bounded["synchronizing"])
         self.assertFalse(verify(machine, exact, 1)["verified"])
+
+    def test_reject_initial_layer_before_allocation(self):
+        class TooManyStates:
+            def __len__(self):
+                return 50000
+
+            def __iter__(self):
+                raise AssertionError("over-budget initial layer should never be traversed")
+
+        machine = Machine(TooManyStates(), ("a",), {})
+        self.assertIsNone(inverse_distance(machine, 1))
 
     def test_empty_alphabet(self):
         for labels, status in [(["q"], "shortest"), (["q","r"], "impossible")]:

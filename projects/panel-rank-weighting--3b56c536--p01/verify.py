@@ -26,6 +26,7 @@ def brute(profile, mode):
     votes = [(encode(b["order"]), Fraction(1, sizes[b["group"]] if mode == "group" else 1))
              for b in profile["ballots"]]
     first, best, witness = {}, None, None
+    counts = Counter()
     for candidate_order in permutations(labels):
         encoded = encode(candidate_order)
         score = sum((encoded ^ vote).bit_count() * w for vote, w in votes)
@@ -33,8 +34,23 @@ def brute(profile, mode):
         first[head] = min(score, first.get(head, score))
         if best is None or score < best:
             best, witness = score, candidate_order
-    return {"objective": str(best), "loss_by_first": {x: str(v) for x, v in first.items()},
+            counts.clear()
+        if score == best:
+            counts[head] += 1
+    return {"optimal_orders": sum(counts.values()), "optimal_orders_by_first": {x:counts[x] for x in labels},
+            "objective": str(best), "loss_by_first": {x: str(v) for x, v in first.items()},
             "winners": sorted(x for x in first if first[x] == best), "witness": list(witness)}
+
+
+def check_optimal_family():
+    # Equal and reversed strict ballots make every permutation optimal.
+    labels = list("ABCD")
+    p = {"candidates":labels,"truth":labels,"ballots":[
+        {"group":"a","order":labels},{"group":"b","order":labels[::-1]}]}
+    for r in analyze(p).values():
+        assert r.get("optimal_truth_distance_range") == [0,6], "missing range across 24 tied orders"
+        assert r.get("optimal_orders") == 24
+        assert r.get("optimal_orders_by_first") == {label:6 for label in labels}
 
 
 def check_oracle():
@@ -92,6 +108,7 @@ def check_edges():
 
 
 if __name__ == "__main__":
+    check_optimal_family()
     check_oracle()
     check_edges()
     with TemporaryDirectory() as directory:

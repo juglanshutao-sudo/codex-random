@@ -1,0 +1,38 @@
+test_accession_hierarchy_in_both_formats (test_pulls.PullFlow.test_accession_hierarchy_in_both_formats) ... ok
+test_accession_numbers_bound_label_merges (test_pulls.PullFlow.test_accession_numbers_bound_label_merges) ... ok
+test_barcode_conflict_even_with_unselected_sibling (test_pulls.PullFlow.test_barcode_conflict_even_with_unselected_sibling) ... ok
+test_container_and_description_have_different_owners (test_pulls.PullFlow.test_container_and_description_have_different_owners) ... ok
+test_duplicate_targets_and_unknown_selectors (test_pulls.PullFlow.test_duplicate_targets_and_unknown_selectors) ... ok
+test_exact_and_discovery (test_pulls.PullFlow.test_exact_and_discovery) ... ok
+test_label_merge_requires_explicit_scope (test_pulls.PullFlow.test_label_merge_requires_explicit_scope) ... ok
+test_namespace_and_doctype (test_pulls.PullFlow.test_namespace_and_doctype) ... ok
+test_output_paths (test_pulls.PullFlow.test_output_paths) ... ok
+test_overlap_and_forward_links (test_pulls.PullFlow.test_overlap_and_forward_links) ... ok
+test_real_guide_example_numbered (test_pulls.PullFlow.test_real_guide_example_numbered) ... ok
+test_review_batches (test_pulls.PullFlow.test_review_batches) ... ok
+test_same_indicator_two_boxes (test_pulls.PullFlow.test_same_indicator_two_boxes) ... ok
+test_split_coverage_within_one_component (test_pulls.PullFlow.test_split_coverage_within_one_component) ... ok
+test_container_lookup_crosses_reference_and_filters_source (test_receipt.WorksheetReplay.test_container_lookup_crosses_reference_and_filters_source) ... ok
+test_container_lookup_explicit_partial_result (test_receipt.WorksheetReplay.test_container_lookup_explicit_partial_result) ... ok
+test_modified_worksheet_stable_xml (test_receipt.WorksheetReplay.test_modified_worksheet_stable_xml) ... ok
+test_partial_replays_preserve_staff_review (test_receipt.WorksheetReplay.test_partial_replays_preserve_staff_review) ... ok
+test_policy_malformed_and_prior_version (test_receipt.WorksheetReplay.test_policy_malformed_and_prior_version) ... ok
+test_replay_and_changed_xml (test_receipt.WorksheetReplay.test_replay_and_changed_xml) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.766s
+
+OK
+path	xml_id	level	unitid	containers	description	references
+@1.3	proofs	file	I/3	3	Harbor Print Cooperative papers / Print workshop / Progressive colour proofs	@0 collection [unitid=MS 042]  /  @1 series [unitid=MS 042-I]  /  @1.3 file [unitid=I/3]
+ARCHIVAL PULL SHEET
+Clara Thomas Archives & Special Collections  F0266  bill bissett fonds
+Finding aid: (no recordid)
+Selected: air6
+Status: READY FOR STAFF REVIEW
+Physical pulls: 1 | Unresolved: 0
+
+1. box 007  [declaration]
+   folder 218
+     @1.1  1976-002 / 007 / 218  bill bissett fonds / Professional papers / air 6
+       References: @0 fonds [unitid=F0266]  /  @1.1 file [unitid=1976-002 / 007 / 218]

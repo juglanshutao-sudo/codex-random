@@ -1,0 +1,12 @@
+PERFORMER "Avalanche Score"
+TITLE "沙落成章"
+FILE "album.flac" WAVE
+  TRACK 01 AUDIO
+    TITLE "叩土"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE "决口"
+    INDEX 01 00:21:13
+  TRACK 03 AUDIO
+    TITLE "潮线"
+    INDEX 01 00:40:28

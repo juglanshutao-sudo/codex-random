@@ -11,8 +11,8 @@
   "project_path": "ink-neighbor--a93e6c--p12",
   "title": "Ink Neighbor",
   "summary": "手写字符研究学习者审查离线模型的置信与形变敏感性。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验。",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P12-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
@@ -21,8 +21,38 @@
     "neighbor"
   ],
   "v1_commit": "808ab295aa9fe7de3199819996c549fce6f5d6dd",
-  "evidence": "evidence/metrics.json",
+  "evidence": "evidence/v3/paired-metrics.json",
   "demo": "index.html",
-  "verification": "python3 verify.py",
-  "review": "docs/reviews/independent-v1.md"
+  "verification": "python3 -B train.py --spike && python3 -B train.py && python3 -B verify.py",
+  "review": "docs/reviews/README.md",
+  "code_version": "3767496048182aa7f4aa88e3e286e2ca3dd2beb7",
+  "v3_commit": "3767496048182aa7f4aa88e3e286e2ca3dd2beb7",
+  "run": "在项目目录运行 python3 -m http.server，从浏览器打开 index.html。",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "train.py",
+      "--spike"
+    ],
+    [
+      "python3",
+      "-B",
+      "train.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "demand_sources": [],
+  "reviewers": [
+    {
+      "agent": "/root/visual_b",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "3767496048182aa7f4aa88e3e286e2ca3dd2beb7"
+    }
+  ]
 }

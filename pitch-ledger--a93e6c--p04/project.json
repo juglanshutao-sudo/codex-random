@@ -12,7 +12,7 @@
   "title": "Pitch Ledger",
   "summary": "音频研究者辨别估计器八度错误条件。逐例对照YIN与自相关的谐波与噪声试验。",
   "version": "V3",
-  "status": "独立评审中",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P04-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": true,
@@ -22,7 +22,45 @@
   ],
   "v1_commit": "dbd1075a47c018a44fc1eedb6c4b11be0fff8b51",
   "demo": "evidence/sensitivity.md",
-  "evidence": "docs/iterations.md",
-  "review": "docs/reviews/sources-v1.md",
-  "v3_commit": "7873ac902a6914818489aa81cd0b91e7ac5ab6be"
+  "evidence": "evidence/sensitivity.md",
+  "review": "docs/reviews/README.md",
+  "v3_commit": "7873ac902a6914818489aa81cd0b91e7ac5ab6be",
+  "code_version": "7873ac902a6914818489aa81cd0b91e7ac5ab6be",
+  "run": "python3 study.py run --out out",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B -m unittest -v && python3 -B verify.py",
+  "demand_sources": [],
+  "reviewers": [
+    {
+      "agent": "/root/research_sources",
+      "role": "sources",
+      "report": "docs/reviews/sources-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "methods",
+      "report": "docs/reviews/methods-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    },
+    {
+      "agent": "/root/research_repro",
+      "role": "reproduction",
+      "report": "docs/reviews/reproduction-final.md",
+      "reviewed_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+    }
+  ]
 }

@@ -1,0 +1,74 @@
+{
+  "status": "decoded",
+  "compatible_phrases": 26,
+  "share_scope": "Conditional on supplied vocabulary, press count, model and pace.",
+  "choices": [
+    {
+      "text": "AT",
+      "log_likelihood": -20.321093244952202,
+      "share": 0.9999056289903944
+    },
+    {
+      "text": "ME",
+      "log_likelihood": -30.14265836078693,
+      "share": 5.42634596972867e-05
+    },
+    {
+      "text": "IT",
+      "log_likelihood": -30.4449448357292,
+      "share": 4.010754983285184e-05
+    },
+    {
+      "text": "A T",
+      "log_likelihood": -50.50782627518209,
+      "share": 7.762961486302876e-14
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "state": "down",
+      "ms": 89.53,
+      "class": "dot",
+      "z": 0.44000591562768,
+      "log_density": -3.390051364544323
+    },
+    {
+      "index": 1,
+      "state": "up",
+      "ms": 83.74,
+      "class": "inner",
+      "z": -0.22201623086584021,
+      "log_density": -3.2510373609795162
+    },
+    {
+      "index": 2,
+      "state": "down",
+      "ms": 148.04,
+      "class": "dash",
+      "z": 1.0943691123399177,
+      "log_density": -4.394979381544367
+    },
+    {
+      "index": 3,
+      "state": "up",
+      "ms": 264.67,
+      "class": "letter",
+      "z": -1.5686673614780045,
+      "log_density": -5.607517409445919
+    },
+    {
+      "index": 4,
+      "state": "down",
+      "ms": 124.94,
+      "class": "dash",
+      "z": -0.3193715997645101,
+      "log_density": -3.677507728438077
+    }
+  ],
+  "other_share": 0,
+  "warnings": [],
+  "recording": "practice-01",
+  "timing_sha256": "be2fe0066703b51e7d8024be21f23495933d65c1910ab4a1343b89176abc6a8f",
+  "scale": 1.0
+}

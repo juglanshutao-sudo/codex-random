@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P11",
+  "slot": "P11",
+  "title": "柱镜画室",
+  "path": "mirror-annulus--891262b57f--p11",
+  "category": "D",
+  "purpose": "在镜像画面作画，导出围绕实物圆柱镜铺放的等大畸变画纸",
+  "audience": "光学绘画创作者",
+  "core_mechanism": "按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域",
+  "inputs_outputs": "镜像图、柱尺寸与眼点 → 环形画纸、校准标与数字复原",
+  "owner": "/root/p11",
+  "status": "研发与独立评审通过",
+  "exploration": false,
+  "demand_evidence_required": true,
+  "claim_event_id": "20261201-891262b57f/P11/1",
+  "claim_sequence": 155,
+  "version": "V3",
+  "validated_code": "6258f543084fd5d4c0d26023273ec94ec5420c79",
+  "demo": "index.html",
+  "evidence": "evidence/v3/views.json",
+  "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+  "screenshot": "evidence/v3/operated-proof.png",
+  "outcome": "四个眼位的 9,600 个格中心与独立正向计算一致；实际签名画纸在眼位移动时保持相同。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_creative",
+      "verified_revision": "a34fa312abd21229daaba0559dbf862e4724a48f",
+      "report": "reviews/review_creative.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/6258f543084fd5d4c0d26023273ec94ec5420c79/mirror-annulus--891262b57f--p11"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "reachable",
+  "goal": "accepted",
+  "explored": 3,
+  "trace": [
+    {
+      "edge": "send",
+      "time": "5/4"
+    },
+    {
+      "edge": "receive",
+      "time": "5/2"
+    }
+  ],
+  "final_clocks": {
+    "@time": "5/2",
+    "age": "5/2",
+    "ack": "5/4"
+  }
+}

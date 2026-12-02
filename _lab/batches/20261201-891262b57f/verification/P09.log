@@ -1,0 +1,431 @@
+$ node tests/audio.js
+{"bpm":45,"voices":["wood","rim"],"bars":4,"events":36,"frames":588000,"unequalSamples":0}
+{"bpm":45,"voices":["wood","rim"],"bars":1,"events":9,"frames":235200,"unequalSamples":0}
+{"bpm":45,"voices":["palm","tap"],"bars":4,"events":36,"frames":588000,"unequalSamples":0}
+{"bpm":45,"voices":["palm","tap"],"bars":1,"events":9,"frames":235200,"unequalSamples":0}
+{"bpm":90,"voices":["wood","rim"],"bars":4,"events":36,"frames":294000,"unequalSamples":0}
+{"bpm":90,"voices":["wood","rim"],"bars":1,"events":9,"frames":117600,"unequalSamples":0}
+{"bpm":90,"voices":["palm","tap"],"bars":4,"events":36,"frames":294000,"unequalSamples":0}
+{"bpm":90,"voices":["palm","tap"],"bars":1,"events":9,"frames":117600,"unequalSamples":0}
+{"bpm":113,"voices":["wood","rim"],"bars":4,"events":36,"frames":234159,"unequalSamples":0}
+{"bpm":113,"voices":["wood","rim"],"bars":1,"events":9,"frames":93664,"unequalSamples":0}
+{"bpm":113,"voices":["palm","tap"],"bars":4,"events":36,"frames":234159,"unequalSamples":0}
+{"bpm":113,"voices":["palm","tap"],"bars":1,"events":9,"frames":93664,"unequalSamples":0}
+{"bpm":200,"voices":["wood","rim"],"bars":4,"events":36,"frames":132300,"unequalSamples":0}
+{"bpm":200,"voices":["wood","rim"],"bars":1,"events":9,"frames":52920,"unequalSamples":0}
+{"bpm":200,"voices":["palm","tap"],"bars":4,"events":36,"frames":132300,"unequalSamples":0}
+{"bpm":200,"voices":["palm","tap"],"bars":1,"events":9,"frames":52920,"unequalSamples":0}
+$ node tests/relay.js
+{"bpm":45,"kind":"default","voice":"A","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[117600,235200,352800,470400]}
+{"bpm":45,"kind":"default","voice":"B","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[205800,323400,441000,558600]}
+{"bpm":45,"kind":"last subdivision","voice":"A","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[227850,345450,463050,580650]}
+{"bpm":45,"kind":"last subdivision","voice":"B","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":45,"kind":"all on partner","voice":"A","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":45,"kind":"all on partner","voice":"B","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[117600,235200,352800,470400]}
+{"bpm":45,"kind":"dense","voice":"A","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[117600,235200,352800,470400]}
+{"bpm":45,"kind":"dense","voice":"B","frames":588000,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[124950,242550,360150,477750]}
+{"bpm":113,"kind":"default","voice":"A","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[46832,93664,140496,187327]}
+{"bpm":113,"kind":"default","voice":"B","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[81956,128788,175619,222451]}
+{"bpm":113,"kind":"last subdivision","voice":"A","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[90737,137569,184400,231232]}
+{"bpm":113,"kind":"last subdivision","voice":"B","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":113,"kind":"all on partner","voice":"A","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":113,"kind":"all on partner","voice":"B","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[46832,93664,140496,187327]}
+{"bpm":113,"kind":"dense","voice":"A","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[46832,93664,140496,187327]}
+{"bpm":113,"kind":"dense","voice":"B","frames":234159,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[49759,96591,143423,190254]}
+{"bpm":173,"kind":"default","voice":"A","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[30590,61179,91769,122358]}
+{"bpm":173,"kind":"default","voice":"B","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[53532,84121,114711,145301]}
+{"bpm":173,"kind":"last subdivision","voice":"A","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[59267,89857,120447,151036]}
+{"bpm":173,"kind":"last subdivision","voice":"B","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":173,"kind":"all on partner","voice":"A","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":173,"kind":"all on partner","voice":"B","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[30590,61179,91769,122358]}
+{"bpm":173,"kind":"dense","voice":"A","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[30590,61179,91769,122358]}
+{"bpm":173,"kind":"dense","voice":"B","frames":152948,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[32501,63091,93681,124270]}
+{"bpm":200,"kind":"default","voice":"A","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[26460,52920,79380,105840]}
+{"bpm":200,"kind":"default","voice":"B","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[46305,72765,99225,125685]}
+{"bpm":200,"kind":"last subdivision","voice":"A","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[51266,77726,104186,130646]}
+{"bpm":200,"kind":"last subdivision","voice":"B","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":200,"kind":"all on partner","voice":"A","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[null,null,null,null]}
+{"bpm":200,"kind":"all on partner","voice":"B","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[26460,52920,79380,105840]}
+{"bpm":200,"kind":"dense","voice":"A","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[26460,52920,79380,105840]}
+{"bpm":200,"kind":"dense","voice":"B","frames":132300,"mutedPassPeak":0,"partnerMismatches":0,"entrySamples":[28114,54574,81034,107494]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/browser.py --evidence /tmp/lab-verify-9fq80hrh/P09
+{
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "audition": [
+    {
+      "channels": 1,
+      "frames": 52920,
+      "peak": 0.27404022216796875,
+      "hashes": [
+        901863356
+      ]
+    },
+    {
+      "channels": 1,
+      "frames": 52920,
+      "peak": 0.48282623291015625,
+      "hashes": [
+        123462378
+      ]
+    },
+    {
+      "channels": 2,
+      "frames": 52920,
+      "peak": 0.27404022216796875,
+      "hashes": [
+        901863356,
+        123462378
+      ]
+    }
+  ],
+  "download": {
+    "entries": [
+      "duet.wav",
+      "part-A.wav",
+      "part-B.wav",
+      "score-A.html",
+      "score-B.html",
+      "composition.json",
+      "cue-sheet.csv"
+    ],
+    "frames": 132300,
+    "channel_mismatches": 0,
+    "events": 40,
+    "crc": "pass"
+  },
+  "relay": {
+    "browser_pcm_hashes": [
+      1445283384,
+      2864981848
+    ],
+    "export_pcm_mismatches": [
+      0,
+      0
+    ],
+    "target": "B",
+    "entry_slot": 13,
+    "zero_guide_interval": [
+      79380,
+      105840
+    ],
+    "events": 36,
+    "pass_updates": 4
+  },
+  "mobile": {
+    "width": 390,
+    "touch_transfer_undo": true,
+    "solo_preview": true,
+    "horizontal_overflow": false
+  },
+  "recovery": [
+    "persisted on reload",
+    "out of range restored",
+    "rejected malformed file",
+    "damaged saved state recovered",
+    "ZIP score imported",
+    "undo import"
+  ]
+}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/layout.py --evidence /tmp/lab-verify-9fq80hrh/P09-recheck
+[
+  {
+    "width": 320,
+    "cell": 57.75,
+    "height": 44,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        87,
+        87,
+        71
+      ],
+      "aPath": [
+        193,
+        102,
+        71
+      ]
+    }
+  },
+  {
+    "width": 360,
+    "cell": 65.25,
+    "height": 44,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        87,
+        87,
+        71
+      ],
+      "aPath": [
+        193,
+        102,
+        71
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "cell": 72.75,
+    "height": 44,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        87,
+        87,
+        71
+      ],
+      "aPath": [
+        193,
+        102,
+        71
+      ]
+    }
+  },
+  {
+    "width": 460,
+    "cell": 48.375,
+    "height": 45,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        87,
+        87,
+        71
+      ],
+      "aPath": [
+        193,
+        102,
+        71
+      ]
+    }
+  },
+  {
+    "width": 660,
+    "cell": 73.375,
+    "height": 45,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        87,
+        87,
+        71
+      ],
+      "aPath": [
+        193,
+        102,
+        71
+      ]
+    }
+  },
+  {
+    "width": 661,
+    "cell": 69.625,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 768,
+    "cell": 83,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 900,
+    "cell": 96.75,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 901,
+    "cell": 96.875,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 930,
+    "cell": 100.5,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 931,
+    "cell": 45.6875,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "cell": 51.5,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  },
+  {
+    "width": 1280,
+    "cell": 64,
+    "height": 58,
+    "label": "15px",
+    "colors": {
+      "inside": [
+        40,
+        42,
+        41
+      ],
+      "bPath": [
+        226,
+        223,
+        165
+      ],
+      "aPath": [
+        244,
+        123,
+        81
+      ]
+    }
+  }
+]

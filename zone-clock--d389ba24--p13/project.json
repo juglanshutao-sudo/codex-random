@@ -1,0 +1,49 @@
+{
+  "project_id": "20261201-d389ba24-P13",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "path": "zone-clock--d389ba24--p13",
+  "title": "钟区演算盘",
+  "category": "G",
+  "purpose": "核验时间窗内双时钟握手等过程的可达性",
+  "main_user_action": "对定时状态图求可达路径与约束见证",
+  "core_mechanism": "用差分界矩阵处理时钟的守卫、归零和时间推进。可达时还原分数时刻，不可达时导出归纳覆盖。",
+  "inputs_outputs": "时钟模型→可达区、不可达原因",
+  "technology": "Python 标准库、稠密时间 DBM、有理数回放",
+  "keywords": [
+    "时间自动机",
+    "差分界矩阵",
+    "可达性"
+  ],
+  "run": "python zoneclock.py examples/handshake.json too_late --replay evidence/cover.json",
+  "demo": "evidence/accepted.json",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/B.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "完成",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "示例可在 5/4、5/2 两个时刻完成握手。另一目标在截止 8 之前无法达到，随附检查覆盖了 8 个时钟区。",
+    "evidence": []
+  },
+  "evidence": [
+    "evidence/accepted.json",
+    "evidence/cover.json",
+    "evidence/rejected.json",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v3.txt",
+    "evidence/v0.txt",
+    "evidence/v2-tamper.txt",
+    "evidence/v3-verify.json",
+    "examples/handshake.json"
+  ],
+  "limitations": "适用于有界时间窗内的单自动机。证书检查与搜索共享矩阵运算。",
+  "audience": "时序模型作者"
+}

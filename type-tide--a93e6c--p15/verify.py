@@ -48,7 +48,7 @@ def main():
             n=s+q;x=8+j*161;y=30+i*113
             sheet.paste(thumbs[n].resize((156,88),Image.Resampling.LANCZOS),(x,y))
             d.text((x,y+89),str(n),font=font(13),fill="#183138",anchor="lt")
-    sheet.save(ROOT/"evidence/joins.jpg",quality=90,subsampling=0)
+    sheet.save(ROOT/"evidence/v3/joins.jpg",quality=90,subsampling=0)
     delta={str(f):round(mad[f],3) for f in SEAMS}
     # In a range of 0–255, no terminal cut should produce more than 4 levels of
     # mean change after the moving wipe has reached the top of the image.

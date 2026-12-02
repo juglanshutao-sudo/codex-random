@@ -1,0 +1,102 @@
+{
+  "seed": 4021,
+  "manifest_bytes": 1267,
+  "workloads": {
+    "uniform_point": {
+      "queries": 96,
+      "answer_sha256": "2808e645b8ff63f56b8fac02117ce9ada9c5cee2986e04f0b972e2075849be56",
+      "linear": {
+        "lookup_probes": 146,
+        "scan_probes": 0,
+        "records_read": 20865,
+        "query_bytes": 1016513,
+        "offset_seeks": 0
+      },
+      "indexed": {
+        "lookup_probes": 146,
+        "scan_probes": 0,
+        "records_read": 1217,
+        "query_bytes": 56203,
+        "offset_seeks": 140
+      }
+    },
+    "tail_point": {
+      "queries": 24,
+      "answer_sha256": "49b0c7c80e43ddcbecd1c6eef2a676bd6012ea675a8ef877b1079f7617d563cc",
+      "linear": {
+        "lookup_probes": 35,
+        "scan_probes": 0,
+        "records_read": 11779,
+        "query_bytes": 578354,
+        "offset_seeks": 0
+      },
+      "indexed": {
+        "lookup_probes": 35,
+        "scan_probes": 0,
+        "records_read": 371,
+        "query_bytes": 16298,
+        "offset_seeks": 35
+      }
+    },
+    "inside_miss": {
+      "queries": 48,
+      "answer_sha256": "a937ec1435ace19872374232a8da9b7fe321b7ae90bae2ecbc926a886e091167",
+      "linear": {
+        "lookup_probes": 96,
+        "scan_probes": 0,
+        "records_read": 18681,
+        "query_bytes": 937179,
+        "offset_seeks": 0
+      },
+      "indexed": {
+        "lookup_probes": 96,
+        "scan_probes": 0,
+        "records_read": 905,
+        "query_bytes": 44687,
+        "offset_seeks": 91
+      }
+    },
+    "narrow_scan": {
+      "queries": 57,
+      "answer_sha256": "f41986b550761d553287d4027fbc2b48f3d44cd4ce0eb4d2144ca2e1d4554d94",
+      "linear": {
+        "lookup_probes": 0,
+        "scan_probes": 114,
+        "records_read": 22272,
+        "query_bytes": 1115888,
+        "offset_seeks": 0
+      },
+      "indexed": {
+        "lookup_probes": 0,
+        "scan_probes": 114,
+        "records_read": 1328,
+        "query_bytes": 64551,
+        "offset_seeks": 108
+      }
+    },
+    "full_scan_control": {
+      "queries": 1,
+      "answer_sha256": "744fe5cdb731e13c718583d07d02ff0b7b7879910fcc2a3b205bca66ae91d8ac",
+      "linear": {
+        "lookup_probes": 0,
+        "scan_probes": 2,
+        "records_read": 768,
+        "query_bytes": 38797,
+        "offset_seeks": 0
+      },
+      "indexed": {
+        "lookup_probes": 0,
+        "scan_probes": 2,
+        "records_read": 768,
+        "query_bytes": 38797,
+        "offset_seeks": 0
+      }
+    }
+  },
+  "run_sha256": [
+    "680a1bccd6e9314639332c2f9725a1a5fe29e53cc8ffe30a270a6a98f512b097",
+    "1372a944674b08f0ea302cc0b622064945a45e4830d65eedb14a36d5d71cbc0d"
+  ],
+  "anchor_count": 48,
+  "anchor_field_bytes": 758
+}

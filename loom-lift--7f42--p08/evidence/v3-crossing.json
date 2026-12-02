@@ -1,0 +1,40 @@
+{
+  "input": "point-sampler.wif",
+  "input_sha256": "496a62206a822a09544ddc38a92cea21176956a8afe3d95fef87aa5bc2a080d1",
+  "pick": 1,
+  "end": 12,
+  "shaft": 2,
+  "front": "warp",
+  "source_shed": "rising",
+  "raised_shafts": [
+    1,
+    2
+  ],
+  "encoding": "dual-verified",
+  "records": [
+    {
+      "section": "THREADING",
+      "key": 12,
+      "line": 39,
+      "value": "2"
+    },
+    {
+      "section": "LIFTPLAN",
+      "key": 1,
+      "line": 71,
+      "value": "1,2"
+    },
+    {
+      "section": "TREADLING",
+      "key": 1,
+      "line": 48,
+      "value": "1"
+    },
+    {
+      "section": "TIEUP",
+      "key": 1,
+      "line": 42,
+      "value": "1,2"
+    }
+  ]
+}

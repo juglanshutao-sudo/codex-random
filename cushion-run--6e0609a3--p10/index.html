@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e3"><title>Cushion Run · 库边连线</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="wrap">
+<header class="topbar"><div class="club"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M2 25 16 2l14 23z" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="16" cy="13" r="2.8"/><circle cx="12" cy="20" r="2.8"/><circle cx="20" cy="20" r="2.8"/></g></svg>折线球社<span class="club-en">CAROM CLUB</span></div><nav><button id="guide">玩法手册 <b>?</b></button></nav></header>
+<section class="mast"><div><h1>Cushion Run<span>.</span></h1><p>库边连线 <span>/</span> 在有限杆数内，依次点亮球靶。</p></div><div class="mast-art" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M3 64 76 13l74 50M12 64h136" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="10" cy="60" r="8" fill="currentColor"/><circle cx="77" cy="13" r="7" fill="#c65737"/><circle cx="149" cy="61" r="8" stroke="currentColor" stroke-width="2" fill="none"/></svg></div></section>
+<div class="layout"><section class="table-section" aria-labelledby="level-name"><div class="tablehead"><div class="level-heading"><span class="level-count" id="level-count"></span><h2 id="level-name"></h2></div><span class="mono par" id="par"></span></div>
+<div class="table-shell" id="shell"><svg id="table" tabindex="0" role="application" aria-label="球桌。点击或拖动瞄准，方向键调整，空格击球。" viewBox="-28 -28 856 476">
+<defs>
+<radialGradient id="felt" cx="41%" cy="35%" r="83%"><stop stop-color="#267459"/><stop offset=".66" stop-color="#226449"/><stop offset="1" stop-color="#194937"/></radialGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#785143"/><stop offset=".35" stop-color="#503a32"/><stop offset="1" stop-color="#332722"/></linearGradient>
+<radialGradient id="cue" cx="30%" cy="20%" r="80%"><stop stop-color="#fffef9"/><stop offset=".42" stop-color="#fff9df"/><stop offset=".8" stop-color="#e8d8ad"/><stop offset="1" stop-color="#968c6e"/></radialGradient>
+<radialGradient id="post" cx=".32" cy=".24" r=".85"><stop stop-color="#c18453"/><stop offset=".57" stop-color="#966343"/><stop offset="1" stop-color="#684632"/></radialGradient>
+<pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0l4 4 M-2 2l4 4 M2 -2l4 4" stroke="#e0f4c2" opacity=".085" stroke-width=".6"/></pattern>
+<pattern id="grain" width="33" height="7" patternUnits="userSpaceOnUse"><path d="M0 4q7 -2 16 0t17 0" stroke="#edd1a2" stroke-width=".65" opacity=".15" fill="none"/></pattern>
+<pattern id="holeStripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="6" height="6" fill="#592e23"/><rect width="2.7" height="6" fill="#f2af78"/></pattern>
+</defs>
+<g id="surface"></g><g id="furniture"></g><g id="targets"></g><g id="aim"></g><g id="ball"></g><g id="contact-pin" aria-hidden="true"></g>
+</svg><div class="board-result" id="board-result" hidden><div><small id="result-kicker"></small><strong id="result-title"></strong></div><button id="result-action"></button></div></div>
+<div class="legend"><span><i class="ball-key"></i>白球</span><span><i class="target-key"></i>当前靶</span><span><i class="future-key" aria-hidden="true">2</i>待命中靶</span><span><i class="post-key"></i>挡柱</span><span><i class="hole-key"></i>陷阱</span></div>
+<p class="level-note" id="note"></p>
+</section>
+<aside class="scorecard"><div class="cardhead"><span class="eyebrow">SHOT CARD</span><button id="reset" aria-label="重新开始本关">↻ 重开</button></div>
+<div class="cardtop"><div><span class="key">剩余杆数</span><div class="count"><strong id="remaining"></strong><small id="total"></small></div></div><div class="order"><span class="key">目标顺序</span><div id="sequence"></div></div></div>
+<div class="control"><label for="angle">瞄准角度</label><output id="angle-out" for="angle"></output><input type="range" id="angle" min="0" max="359" value="18"></div>
+<div class="control"><label for="power">击球力度</label><output id="power-out" for="power"></output><input type="range" id="power" min="1" max="100" value="53"></div>
+<button id="shoot" class="shoot"><span>击球</span><span aria-hidden="true">⟶</span></button>
+<div id="live" role="status" aria-live="polite"></div><button class="inspect-link" id="inspect" hidden>逐点复盘 ↗</button>
+<section id="inspector" aria-label="逐点复盘" hidden>
+<div class="cardhead"><span class="eyebrow">SHOT TRACE</span><button id="leave-inspect">返回球局 ↗</button></div>
+<h3>逐点复盘</h3><p id="trace-stroke"></p>
+<div class="trace-focus" aria-live="polite"><small id="trace-ordinal"></small><strong id="trace-event"></strong></div>
+<p id="trace-counts"></p><label for="trace-range">时间线 <output id="trace-index"></output></label><input id="trace-range" type="range" min="0" value="0" step="1">
+<div class="trace-nav"><button id="trace-prev">← 上一处</button><button id="trace-next">下一处 →</button></div>
+</section>
+</aside></div>
+<section class="courses"><header><h2>球台目录</h2><span class="mono" id="tally"></span></header><div class="course-list" id="course-list"></div></section>
+<details id="record"><summary>击球记录与回放</summary><div class="record-inner"><p id="record-empty"></p><ol id="log"></ol><div class="tools"><button id="replay">回放本局</button><button id="inspect-log">逐点复盘</button><button id="export">导出杆谱</button><button id="import">读入杆谱</button><input type="file" accept=".json,application/json" id="file" hidden></div><p id="file-status" role="status"></p></div></details>
+<dialog id="rules"><h2>玩法手册</h2><ul><li>点击或拖动台面瞄准。调整力度后按「击球」。角度从右方逆时针计量。</li><li>白球依次穿过编号靶。提前碰到的靶，要离开再回来触碰。</li><li>碰到木柱、木挡板和库边会反弹。带 ◆ 的靶需要本杆先碰一次外框，碰到条纹陷阱即结束。</li><li>聚焦球桌后，← / → 微调角度，↑ / ↓ 调力度。按住 Shift 每次调 5 格。空格击球。</li><li>杆数用完可以重开。当前局和各关最佳成绩自动保存在本机。下方可导出或读入杆谱。</li></ul><form method="dialog"><button class="shoot">回到球桌</button></form></dialog>
+</main><script type="module" src="app.mjs"></script></body></html>

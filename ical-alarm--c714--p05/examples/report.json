@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "floating_zones": {
+    "before": null,
+    "after": null
+  },
+  "totals": {
+    "events_compared": 4,
+    "events_changed": 4,
+    "events_excluded": 0,
+    "kept": 2,
+    "lost": 5,
+    "added": 1
+  },
+  "events": [
+    {
+      "uid": "cutover@example.invalid",
+      "state": "changed",
+      "before": {
+        "summary": "Spring cutover",
+        "start_utc": "2025-03-09T13:00:00Z",
+        "explicit_end_utc": "2025-03-09T14:00:00Z",
+        "status": null
+      },
+      "after": {
+        "summary": "Spring cutover",
+        "start_utc": "2025-03-09T13:00:00Z",
+        "explicit_end_utc": "2025-03-09T14:00:00Z",
+        "status": null
+      },
+      "kept": [
+        {
+          "utc": "2025-03-09T13:55:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ],
+      "lost": [
+        {
+          "utc": "2025-03-08T14:00:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        },
+        {
+          "utc": "2025-03-09T13:57:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        },
+        {
+          "utc": "2025-03-09T13:59:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ],
+      "added": [
+        {
+          "utc": "2025-03-08T13:00:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "uid": "desk@example.invalid",
+      "state": "changed",
+      "before": {
+        "summary": "Desk handoff",
+        "start_utc": "2025-05-20T09:30:00Z",
+        "explicit_end_utc": null,
+        "status": null
+      },
+      "after": {
+        "summary": "Desk handoff",
+        "start_utc": "2025-05-20T09:30:00Z",
+        "explicit_end_utc": null,
+        "status": null
+      },
+      "kept": [
+        {
+          "utc": "2025-05-20T09:00:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ],
+      "lost": [
+        {
+          "utc": "2025-05-20T09:00:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ],
+      "added": []
+    },
+    {
+      "uid": "new@example.invalid",
+      "state": "event-added",
+      "before": null,
+      "after": {
+        "summary": "New calendar item",
+        "start_utc": "2025-04-10T11:00:00Z",
+        "explicit_end_utc": null,
+        "status": null
+      },
+      "kept": [],
+      "lost": [],
+      "added": []
+    },
+    {
+      "uid": "pickup@example.invalid",
+      "state": "event-removed",
+      "before": {
+        "summary": "Sample pickup",
+        "start_utc": "2025-04-02T14:00:00Z",
+        "explicit_end_utc": null,
+        "status": null
+      },
+      "after": null,
+      "kept": [],
+      "lost": [
+        {
+          "utc": "2025-04-02T13:50:00Z",
+          "action": "DISPLAY",
+          "count": 1
+        }
+      ],
+      "added": []
+    }
+  ],
+  "exclusions": []
+}

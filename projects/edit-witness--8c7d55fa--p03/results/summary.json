@@ -1,0 +1,55 @@
+{
+  "words": 40,
+  "ordered_pairs": 1600,
+  "oracle_mismatches": 0,
+  "osa_dl_disagreements": 12,
+  "single_edits": 651,
+  "single_edit_failures": 0,
+  "finite_rank_pairs": 29640,
+  "finite_rank_counts": {
+    "same_preference": 17718,
+    "same_tie": 11616,
+    "tie_created": 270,
+    "tie_broken": 36,
+    "strict_reversal": 0
+  },
+  "supported_H1": true,
+  "motifs": 6,
+  "supported_H2": true,
+  "supported_H3": true,
+  "panels": {
+    "uniform": {
+      "panels": 100,
+      "top_set_changed": 3,
+      "counts": {
+        "same_preference": 1894,
+        "same_tie": 854,
+        "tie_created": 28,
+        "tie_broken": 24,
+        "strict_reversal": 0
+      },
+      "pairs": 2800
+    },
+    "compound": {
+      "panels": 100,
+      "top_set_changed": 0,
+      "counts": {
+        "same_preference": 1655,
+        "same_tie": 686,
+        "tie_created": 135,
+        "tie_broken": 324,
+        "strict_reversal": 0
+      },
+      "pairs": 2800
+    }
+  },
+  "separator_sensitivity": {
+    "0": "tie_broken",
+    "1": "strict_reversal",
+    "2": "strict_reversal",
+    "3": "strict_reversal",
+    "4": "strict_reversal",
+    "5": "strict_reversal",
+    "6": "strict_reversal"
+  }
+}

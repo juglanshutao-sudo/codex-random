@@ -1,0 +1,23 @@
+P07 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -B -m unittest discover -s tests -v
+test_assigned_numbers_on_absent_leaves_remain_searchable (test_catalogue.CataloguePractice.test_assigned_numbers_on_absent_leaves_remain_searchable) ... ok
+test_attested_cannot_override_a_competing_proposal_silently (test_catalogue.CataloguePractice.test_attested_cannot_override_a_competing_proposal_silently) ... ok
+test_duplicate_labels_are_all_retrievable (test_catalogue.CataloguePractice.test_duplicate_labels_are_all_retrievable) ... ok
+test_multiple_banks_and_cross_page_arrows (test_catalogue.CataloguePractice.test_multiple_banks_and_cross_page_arrows) ... ok
+test_original_number_is_distinct_from_its_replacement (test_catalogue.CataloguePractice.test_original_number_is_distinct_from_its_replacement) ... ok
+test_bad_input_leaves_no_packet (test_export.ExportTests.test_bad_input_leaves_no_packet) ... ok
+test_locate_replacement_and_original (test_export.ExportTests.test_locate_replacement_and_original) ... ok
+test_paper_and_spreads_reopen (test_export.ExportTests.test_paper_and_spreads_reopen) ... ok
+test_wide_labels_are_bounded_and_full_values_survive_export (test_export.ExportTests.test_wide_labels_are_bounded_and_full_values_survive_export) ... ok
+test_shipped_packets_rebuild_byte_for_byte_from_their_inputs (test_saved.SavedPackets.test_shipped_packets_rebuild_byte_for_byte_from_their_inputs) ... ok
+test_catalogue_preserves_absence_and_unstated_pairs (test_witness.MaterialGraph.test_catalogue_preserves_absence_and_unstated_pairs) ... ok
+test_conflicting_attested_relation_rejected (test_witness.MaterialGraph.test_conflicting_attested_relation_rejected) ... ok
+test_exercise_oracle (test_witness.MaterialGraph.test_exercise_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.985s
+
+OK
+
+exit 0

@@ -1,0 +1,15 @@
+Cross Slot | Three berths, two trees
+3 slots / 0 crossings / 2 unique words (1 duplicates removed)
+Local checks = inconsistent   Distinct assignment = 2/3
+Hall shortage 1: {1A, 2A, 3A} needs 3 distinct words, neighborhood = {ELM, OAK}
+Style = fully-checked   Diagnostics = 3
+  unchecked-letters 1A @ r1c1, r1c2, r1c3
+  unchecked-letters 2A @ r1c5, r1c6, r1c7
+  unchecked-letters 3A @ r1c9, r1c10, r1c11
+Exact search = inconsistent   Nodes = 0/0
+2A  ...  r1c5–r1c7
+Unchecked cells = r1c5, r1c6, r1c7
+Initial = ELM, OAK
+Surviving = ELM, OAK
+  Hall witness member: 1A, 2A, 3A share ELM, OAK
+Wrote evidence/three-berths.json

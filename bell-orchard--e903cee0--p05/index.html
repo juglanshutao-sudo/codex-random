@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e8"><link rel="icon" href="assets/mark.svg">
+<title>Bell Orchard — Echo score puzzles</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap mast"><a class="brand" href="./"><img src="assets/mark.svg" alt="">Bell Orchard</a><nav><button class="link" id="guide"><span aria-hidden="true">?</span> Field guide</button><button class="link" id="groves"><span aria-hidden="true">▦</span> Groves</button></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow" id="chapter"></div><h1 id="title"></h1></div><p>Choose a bell, then place its strike on a beat. <br>Fill the target notes with strikes and echoes.</p></section>
+<section class="plate" aria-label="Choose a bell"><div class="bells" id="bells"></div></section>
+<div id="bell-detail" class="bell-detail"></div>
+<section class="sheet" aria-label="Score editor"><div class="sheet-head"><div><div class="eyebrow">ECHO SCORE</div><h2>Score sheet</h2></div><div class="legend"><span><i class="dot target"></i>Target</span><span><i class="dot matched"></i>Matched</span><span><i class="dot extra"></i>Extra</span></div></div>
+<div id="score-progress" class="score-progress"></div>
+<div class="score-scroll"><div id="grid"></div></div>
+<div class="action-row"><div class="actions"><button id="play" class="primary"><span class="play-icon" aria-hidden="true"></span> Play score</button><button id="sound" aria-pressed="false">Sound off</button></div><div class="actions"><button id="undo">Undo</button><button id="hint">Hint</button></div></div>
+<div class="feedback" aria-live="polite" role="status" id="message"></div><div id="continue"></div></section>
+<footer><span id="tally"></span><span id="saved">Saved on this device</span></footer>
+</main>
+<dialog id="panel"><div class="dialog-top"><div class="eyebrow" id="dialog-label"></div><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-content"></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>

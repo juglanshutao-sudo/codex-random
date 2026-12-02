@@ -88,6 +88,33 @@ class Contract(unittest.TestCase):
         self.assertEqual([candidates[k]["score"] for k in ("D0","D1","D2")], ["2","3/4",None])
         self.assertEqual([Path(p).stem for p in r["best"]], ["D1"])
 
+    def test_windowed_readout(self):
+        from windowed_demo import make
+        import subprocess
+        r = self.root/"demo"
+        make(r)
+        args = [sys.executable,"-B",str(ROOT/"calframe.py"),"--lights",str(r/"lights"),"--masters",str(r/"masters"),
+                "--profile",str(ROOT/"examples/windowed-profile.json"),"--format","json"]
+        out=json.loads(subprocess.check_output(args,text=True))
+        dark=out["lights"][0]["masters"]["dark"]
+        self.assertEqual([Path(v).stem for v in dark["best"]],["dark-ok"])
+        reasons={Path(v["master"]).stem:{(x["field"],x["test"]) for x in v["reasons"]} for v in dark["candidates"]}
+        self.assertIn(("roi_x","mismatch"),reasons["same-size-shifted"])
+        self.assertIn(("roi_x","unknown"),reasons["no-origin"])
+        self.assertIn(("readout_mode","mismatch"),reasons["fast"])
+        args[args.index("--profile")+1]=str(ROOT/"sample/profile.json")
+        legacy=json.loads(subprocess.check_output(args,text=True))
+        self.assertEqual(len(legacy["lights"][0]["masters"]["dark"]["best"]),4)
+
+    def test_nonvalue_simple_isolated(self):
+        path = self.root/"masters/common/malformed.fit"
+        raw = bytearray((self.root/"masters/common/M002.fits").read_bytes())
+        raw[8:10] = b"  "
+        path.write_bytes(raw)
+        r = cli(self.root, ["common","repaired"], 1)
+        self.assertEqual(r["summary"]["covered"],3)
+        self.assertEqual([Path(x["path"]).name for x in r["input_problems"]],["malformed.fit"])
+
     def test_malformed_files_and_classification(self):
         lib = self.root / "masters/common"
         (lib / "short.fit").write_bytes(b" " * 75)

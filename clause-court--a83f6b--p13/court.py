@@ -40,6 +40,11 @@ def main(argv=None):
     checking = commands.add_parser("verify", help="check a certificate against its exact input bytes")
     checking.add_argument("formula", type=Path)
     checking.add_argument("certificate", type=Path)
+    options = commands.add_parser("alternatives", help="enumerate multiple independently verifiable conflicts")
+    options.add_argument("formula", type=Path)
+    options.add_argument("-o", "--output", type=Path, required=True, help="new bundle directory")
+    options.add_argument("--max-results", type=int, default=8, help="maximum certificates, 1..32 (default: 8)")
+    options.add_argument("--max-subsets", type=int, default=4096, help="candidate budget, 1..65536 (default: 4096)")
     args = parser.parse_args(argv)
     try:
         formula = parse(read_bytes(args.formula))
@@ -54,6 +59,16 @@ def main(argv=None):
                 if args.output.exists() and args.output.samefile(args.formula):
                     raise ValueError("output would overwrite the input formula")
                 save(args.output, data)
+        elif args.command == "alternatives":
+            from alternatives import write_bundle
+            report = write_bundle(formula, args.output, args.max_results, args.max_subsets)
+            state = "complete" if report["complete"] else "partial"
+            print(f"{report['status']}: {len(report['cores'])} core(s), {state} ({report['stop_reason']}).")
+            for item in report["cores"]:
+                print(f"{item['certificate']}: clauses {', '.join(map(str, item['ids']))}")
+            if report["status"] == "SAT":
+                print(f"Model: {report['sat_certificate']}")
+            print(f"Manifest: {args.output / 'manifest.json'}")
         else:
             from checker import check
             cert = json.loads(read_bytes(args.certificate).decode("utf-8"),

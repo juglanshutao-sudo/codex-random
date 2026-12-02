@@ -1,0 +1,75 @@
+{
+  "covered": {
+    "lines": 10,
+    "branches": 6,
+    "functions": 2
+  },
+  "shards": [
+    {
+      "input": 1,
+      "path": "evidence/impact-capture/negative.info",
+      "hit": {
+        "lines": 7,
+        "branches": 3,
+        "functions": 2
+      },
+      "unique": {
+        "lines": [
+          {
+            "source": "examples/grade.c",
+            "line": 6
+          }
+        ],
+        "branches": [
+          {
+            "source": "examples/grade.c",
+            "line": 5,
+            "block": "2",
+            "branch": "0"
+          }
+        ],
+        "functions": []
+      }
+    },
+    {
+      "input": 2,
+      "path": "evidence/impact-capture/range.info",
+      "hit": {
+        "lines": 9,
+        "branches": 5,
+        "functions": 2
+      },
+      "unique": {
+        "lines": [
+          {
+            "source": "examples/grade.c",
+            "line": 11
+          }
+        ],
+        "branches": [
+          {
+            "source": "examples/grade.c",
+            "line": 8,
+            "block": "4",
+            "branch": "1"
+          }
+        ],
+        "functions": []
+      }
+    },
+    {
+      "input": 3,
+      "path": "evidence/impact-capture/repeat.info",
+      "hit": {
+        "lines": 8,
+        "branches": 4,
+        "functions": 2
+      },
+      "unique": {
+        "lines": [],
+        "branches": [],
+        "functions": []
+      }
+    }
+  ]
+}

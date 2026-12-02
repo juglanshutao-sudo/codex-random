@@ -1,0 +1,75 @@
++ review=/workspace/scratch/f032-reviews/P03
+++ mktemp -d /tmp/f032-SFINAL-P03.XXXXXX
++ out=/tmp/f032-SFINAL-P03.7StqvG
++ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TMPDIR=/tmp/f032-SFINAL-P03.7StqvG
++ PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ TMPDIR=/tmp/f032-SFINAL-P03.7StqvG
++ git -C /workspace/codex-random rev-parse 58d5e9f8
+58d5e9f8171f93b1639471bc679d4bb57b8f3e17
++ git -C /workspace/codex-random archive 58d5e9f8 run-heat--f032a235--p03
++ tar -x -C /tmp/f032-SFINAL-P03.7StqvG
++ cd /tmp/f032-SFINAL-P03.7StqvG/run-heat--f032a235--p03
++ date -u +%FT%TZ
+2026-12-02T02:10:40Z
++ uname -smr
+Linux 6.18.64 x86_64
++ python -VV
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
++ sh -x verify.sh
++ set -eu
++ dirname verify.sh
++ cd .
++ mktemp -d
++ out=/tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz
++ trap rm -rf "$out" EXIT
++ python -B -m unittest discover -s tests -v
+test_paired_negative_control_and_common_state_witness (test_ablation.Ablation.test_paired_negative_control_and_common_state_witness) ... ok
+test_no_member_rejected_in_partially_full_files (test_bloom.FilterTests.test_no_member_rejected_in_partially_full_files) ... ok
+test_replay_output_and_accounting (test_bloom.FilterTests.test_replay_output_and_accounting) ... ok
+test_tombstone_is_present_and_every_get_matches_unfiltered (test_bloom.FilterTests.test_tombstone_is_present_and_every_get_matches_unfiltered) ... ok
+test_bottom_tombstone_survives_out_of_order_promotion (test_engine.VersionVisibility.test_bottom_tombstone_survives_out_of_order_promotion) ... ok
+test_heat_and_uniform_ablation_have_different_choices (test_engine.VersionVisibility.test_heat_and_uniform_ablation_have_different_choices) ... ok
+test_paid_online_and_canonical_final_state (test_engine.VersionVisibility.test_paid_online_and_canonical_final_state) ... ok
+test_empty_file_and_zero_online_budget_have_defined_results (test_replay.ReplayCLI.test_empty_file_and_zero_online_budget_have_defined_results) ... ok
+test_generate_replay_and_audit (test_replay.ReplayCLI.test_generate_replay_and_audit) ... ok
+test_malformed_event_reports_position (test_replay.ReplayCLI.test_malformed_event_reports_position) ... ok
+test_report_exposes_primary_paired_verdict_and_all_controls (test_report.Report.test_report_exposes_primary_paired_verdict_and_all_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.218s
+
+OK
++ python -B run_heat.py generate drift --seed 6 --events 384 --out /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/example.csv
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/example.csv examples/drift.csv
++ python -B run_heat.py replay /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/example.csv --rows 4 --audit /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/audit.jsonl
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/audit.jsonl examples/drift.audit.jsonl
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/result.json examples/drift.result.json
++ python -B run_heat.py experiment --jobs 3 --out /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/grid.csv
+240 paired runs saved to /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/grid.csv
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/grid.csv results/grid.csv
++ python -B report.py /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/grid.csv
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/summary.md results/summary.md
++ python -B ablation.py /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/grid.csv /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/ablation.csv results/ablation.csv
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/ablation.md results/ablation.md
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/decision.json results/decision.json
++ echo Verified all 240 paired runs, summary, example input, query/merge log and final state.
+Verified all 240 paired runs, summary, example input, query/merge log and final state.
++ python -B bloom_study.py --jobs 3 --out /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz
+216 checked paired replays, 18 synthetic traces
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/bloom.csv results/bloom.csv
++ cmp /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz/bloom.md results/bloom.md
++ echo Verified all 216 filter-budget replays and paired sensitivity summary.
+Verified all 216 filter-budget replays and paired sensitivity summary.
++ rm -rf /tmp/f032-SFINAL-P03.7StqvG/tmp.rm2gC0nrAz
++ PYTHONPATH=.
++ python /workspace/scratch/f032-reviews/P03/lead_m_probe.py
+independent random histories, grants and caps matched 120
+heat vs overlap wa 3.7074 % 1 strict wins / 20
+heat vs overlap miss_p95 -42.9762 % 20 strict wins / 20
+heat vs cold wa -0.3615 % 9 strict wins / 20
+heat vs cold miss_p95 12.0833 % 1 strict wins / 20
++ echo OUTPUTS_MATCHED
+OUTPUTS_MATCHED

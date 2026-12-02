@@ -22,11 +22,13 @@ ffplay -nodisp -autoexit takes/short-undertow/audio.wav
 
 `--seconds` 决定从开头到最后同拍的秒数，范围为 12–60。乐章会再留出 2.0、2.7 或 3.7 秒余响。较短的版本会让拨弦、蓄音互相覆盖。可用种子 0–4294967295 调整每一下的力度、声像和明亮度。音高和拍序由乐谱确定。输出目录要用新名字，便于保留不同演奏。
 
-每个演奏目录有三件东西：
+每个演奏目录包含音频、乐谱、参数与校验收据。
 
 - **audio.wav** 为 44,100 Hz 双声道 16-bit PCM 母带。
 - **beats.csv** 按起音顺序记录声部、音高（MIDI 60 为中央 C）、声部自己的拍号、最大相位偏移、力度、泛音明亮度与左右位置。首列 `frame` 从零计，为该音包络起点。一次摇铃开启包络后，能量峰值会稍晚出现。行内的 `gain` 是总线归一化前的增益。
 - **score.json** 存放种子、声部设置、整体增益、实际帧数和 PCM 数据的 SHA-256。哈希针对 WAV 音频数据。MP3 给即时试听使用，播放器在定位或显示片长时可能受编码延迟影响，样本级核对用 WAV。
+
+- **receipt.json** 记录 WAV 文件、CSV 与参数清单各自的 SHA-256。长期保留演奏时，把收据另存一份，可以复核文件交接。
 
 ## 拍子怎样错开
 
@@ -62,3 +64,44 @@ python tests/audit.py reference/bobbin reference/undertow reference/afterlight
 播放实验使用 Chromium 156 的原生媒体元素与 Web Audio。对三份 WAV 与三份 MP3 分别真实播放、暂停、从中点继续、跳到终止拍前并播放至结束，在三个位置读取非零信号。当前机器没有物理音频设备，实验不评估房间听音或人的听觉偏好。如果本机有 Playwright 与 Chromium，可以运行 `python tests/playback.py reference --chromium /path/to/chromium`。渲染已经在 Python 3.12.14、NumPy 2.3.5 下核对；其他数学库版本可能改变末位取整。[六次播放记录](evidence/v1-player.json)
 
 代码、原创曲谱和生成音频均按 [CC0 1.0](LICENSE) 提供。没有外部音源；NumPy、FFmpeg、Chromium 与 Playwright 保留各自许可。
+
+
+### V2 · 校验一次交接
+
+独立复听核对了三份母带、MP3 和终止拍，并用播放器磁盘音频设备回读到波形。评审记录保留了声音输出设备与尾部截断的具体限制。[独立复听](docs/reviews/P12-media.md)
+
+`verify.py` 只需 Python 标准库。先核对三份文件的完整字节，再读取 WAV 容器、实际 PCM、参数清单和逐拍表，逐行投影拍号的半采样边界。行数、声部、乐器、终止拍、时间、音高和增益均有交叉检查。若三份文件和旁边的收据一同被换掉，本地一致性检查只能确认新的文件组。与独立保留的原始收据比对可以识别这样的替换。下面的示例使用本仓库留存的种子 17 默认演奏收据，适用于本次记录的 Python/NumPy 环境；自选渲染应保留它自己的收据。
+
+```sh
+python cadence.py render bobbin --out receipt-demo
+python -O verify.py receipt-demo --receipt evidence/receipts/bobbin.json
+python -m unittest discover -s tests -p test_receipt.py -v
+```
+
+三个默认演奏均通过。修改 WAV、CSV 或清单中的一个字节均被拒绝。把一个事件平移六帧，更新行内秒数并重写本地收据，独立算法仍能发现其拍号与采样点不符。另一个对照修改了种子标签并重写本地收据，外存原始收据正确报出清单被换。V1 的音频和试听文件沿用原始字节。[三份读回报告](evidence/v2-verification.json)
+
+### V3 · 同一组音，听两种时间
+
+先播放《线轴》的两份无损录音，各听前四下，再把两份都定位到 12 秒，听到 16 秒。等速版里两根木条的敲击大多叠在一起；相位版里右边的音先钻出来，落在左边的空隙里。再听 28–31 秒，两份演奏都在第 29 秒汇入同一组八度音。
+
+| 全长无损试听，两份都是 31 秒 | 第 32 拍的右手 | 左手与音板 |
+|---|---:|---:|
+| [连续漂移版](listen/study/bobbin-phase.flac) | 13.7883 秒 | 14.5000 秒 |
+| [等速参照版](listen/study/bobbin-straight.flac) | 14.5000 秒 | 14.5000 秒 |
+
+两份录音共享每一次敲击的音高、种子、力度、声像、音色、余响和总线增益。只有起音时刻随时钟变化。[两种时间的逐音对照表](listen/study/bobbin-cues.csv)
+
+任何乐章都能导出完整对照版和三个独立立体声声部。下面用第二首做练习，在音频工作站里从 0 秒对齐两个版本，轮流独奏同一段。要单听最明显的提前量，请打开 `stems/wake.wav`，将它与 `stems/breath.wav` 叠加，再加入 `stems/keel.wav`。第 24 拍分别在约 15.499、17.000、17.921 秒，最终都在第 34 秒落下。
+
+```sh
+python cadence.py render undertow --out undertow-take
+python practice.py undertow-take --receipt evidence/receipts/undertow.json --out undertow-practice
+python tests/compare.py undertow-practice
+ffplay -nodisp -autoexit undertow-practice/straight.wav
+```
+
+输出有 `phase.wav`、`straight.wav`、三个等长的 `stems/*.wav`、`cues.csv` 与 `edition.json`。所有文件共用同一采样零点和 44,100 Hz 双声道格式，可以原样叠加。程序先验证来源收据，再按原始乐谱重新合成并与原 PCM 的哈希逐字节核对。最后按五份音频中所需的最小安全增益等比例缩放，保留房间反射。导出 60 秒版本需要约 270 MB 临时磁盘空间，完成后自动清理中间声场。
+
+三个默认乐章的头 100 毫秒和终止拍后 0.90–1.05 秒，两份合奏逐样本相同。中点前后各半秒，差值的 RMS 分别为 2948、6206、4431 个 16-bit 量化单位。三个单独量化的声部相加，与同增益合奏最多相差一个量化单位。默认演奏的逐音位移和三个时间窗口都可从独立读回记录检查。[逐乐章测量](evidence/v3-comparison.json)
+
+用 FFmpeg 解码两份公开 FLAC，得到的 1,367,100 帧均与各自练习版 WAV 逐字节一致。另用 ffplay 按正常速度播放两份 FLAC，并回读 SDL 磁盘音频输出；扣去设备启动的 2048 帧后，两次都逐帧匹配到源文件最后 1084 帧之前。剩余样本全为零，两个播放器均正常退出。[真实软件播放记录](evidence/v3-player.json)

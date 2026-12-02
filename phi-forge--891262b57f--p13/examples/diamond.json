@@ -1,0 +1,59 @@
+{
+  "kind": "mutable",
+  "entry": "entry",
+  "params": [
+    "x"
+  ],
+  "blocks": {
+    "entry": {
+      "code": [
+        [
+          "neg",
+          "lt",
+          "x",
+          0
+        ]
+      ],
+      "term": [
+        "br",
+        "neg",
+        "negative",
+        "positive"
+      ]
+    },
+    "negative": {
+      "code": [
+        [
+          "y",
+          "sub",
+          0,
+          "x"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "done"
+      ]
+    },
+    "positive": {
+      "code": [
+        [
+          "y",
+          "mov",
+          "x"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "done"
+      ]
+    },
+    "done": {
+      "code": [],
+      "term": [
+        "ret",
+        "y"
+      ]
+    }
+  }
+}

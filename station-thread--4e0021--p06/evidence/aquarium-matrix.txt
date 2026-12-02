@@ -1,0 +1,21 @@
+Aquarium [place-aqucl] | 138 pathway records | 16 directed pairs
+Closed pathways: aqucl-000, aqucl-001
+Step-free policy: {"allow_moving": false, "max_slope": 0.083, "min_width_m": 0.8}
+door-aqucl-atlantic -> 70043  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+door-aqucl-atlantic -> 70044  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+door-aqucl-atlanticelev -> 70043  unrestricted modeled→no_route (lost)  step_free conditional→no_route (lost)  
+door-aqucl-atlanticelev -> 70044  unrestricted modeled→no_route (lost)  step_free conditional→no_route (lost)  
+door-aqucl-mcknorth -> 70043  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+door-aqucl-mcknorth -> 70044  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+door-aqucl-mcksouth -> 70043  unrestricted modeled→modeled (unchanged)  step_free conditional→conditional (unchanged)  
+door-aqucl-mcksouth -> 70044  unrestricted modeled→modeled (unchanged)  step_free conditional→conditional (unchanged)  
+70043 -> door-aqucl-atlantic  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+70044 -> door-aqucl-atlantic  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+70043 -> door-aqucl-atlanticelev  unrestricted modeled→no_route (lost)  step_free conditional→no_route (lost)  
+70044 -> door-aqucl-atlanticelev  unrestricted modeled→no_route (lost)  step_free conditional→no_route (lost)  
+70043 -> door-aqucl-mcknorth  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+70044 -> door-aqucl-mcknorth  unrestricted modeled→modeled (unchanged)  step_free no_route→no_route (unchanged)  
+70043 -> door-aqucl-mcksouth  unrestricted modeled→modeled (unchanged)  step_free conditional→conditional (unchanged)  
+70044 -> door-aqucl-mcksouth  unrestricted modeled→modeled (unchanged)  step_free conditional→conditional (unchanged)  
+unrestricted lost=4 gained=0 downgraded=0 upgraded=0 rerouted=0
+step_free lost=4 gained=0 downgraded=0 upgraded=0 rerouted=0

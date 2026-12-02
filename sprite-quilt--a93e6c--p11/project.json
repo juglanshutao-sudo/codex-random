@@ -12,7 +12,7 @@
   "title": "Sprite Quilt",
   "summary": "像素动画作者把修改过的帧编成可逆的游戏素材。透明边界裁剪、消除重复帧、装箱和带偏移还原。",
   "version": "V3",
-  "status": "独立评审中",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P11-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
@@ -21,9 +21,34 @@
     "quilt"
   ],
   "v1_commit": "0a4adfbb4153a2ca20b6f33bc91729edb84bf5f5",
-  "evidence": "evidence/acceptance-v1.json",
+  "evidence": "evidence/v3-edges.txt",
   "demo": "example/compiled/preview.png",
-  "verification": "python3 tests/acceptance.py",
-  "review": "docs/reviews/independent-v1.md",
-  "v3_commit": "2f17d6db3852e349772438cf938545712cd26be5"
+  "verification": "python3 -B tests/acceptance.py && python3 -B tests/render_edges.py",
+  "review": "docs/reviews/README.md",
+  "v3_commit": "2f17d6db3852e349772438cf938545712cd26be5",
+  "code_version": "2f17d6db3852e349772438cf938545712cd26be5",
+  "run": "python3 quilt.py build example/moth/quilt.json build-01 --extrude",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "tests/acceptance.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "tests/render_edges.py"
+    ]
+  ],
+  "demand_sources": [
+    "https://github.com/aigengame/aseprite-automation/issues/48"
+  ],
+  "reviewers": [
+    {
+      "agent": "/root/review_runtime",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "e85730127f3029986a3fda0f5f3e0ec0fadcfea2"
+    }
+  ]
 }

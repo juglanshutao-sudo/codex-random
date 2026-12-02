@@ -1,0 +1,5 @@
+case,seed,rate_hz,n,generating_rt_s,initial_snr_db,baseline_s,baseline_status,baseline_r2,baseline_relative_error,compensated_s,compensated_status,compensated_r2,compensated_relative_error
+silence,,8000,8000,,,,zero_energy,,,,zero_energy,,
+short_capture,101,8000,672,0.7,42,0.1555472970462699,ok,0.8907723321761201,0.7777895756481858,,too_short_for_floor,,
+changing_noise,101,8000,10080,0.7,42,7.763986016861143,ok,0.5031441687059305,10.091408595515919,,nonstationary_tail,,
+two_slope,101,8000,10080,,42,1.7027836466420405,ok,0.993011855633241,,1.5687570003313125,ok,0.9953374111043479,

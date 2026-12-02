@@ -1,0 +1,33 @@
+{
+  "project_id": "20261201-c1d9afb7-P07",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P07",
+  "title": "色差账本 · Swatch Ledger",
+  "category": "C",
+  "owner": "/root/p07",
+  "directory": "swatch-ledger--c1d9afb7--p07",
+  "purpose": "印刷打样人员比较参考色卡与测量色卡并查找超差色块",
+  "core_mechanism": "按色块 ID 对齐 CIELAB 测量值，按 CIEDE2000 色差和用户容差核对",
+  "inputs_outputs": "参考/测量 CSV 或 Fogra 样式 CGATS 与容差 → 含测量条件的 JSON 和逐色块 CSV",
+  "keywords": [
+    "印刷打样",
+    "CIEDE2000",
+    "品质控制",
+    "CIELAB"
+  ],
+  "implementation": "Python 标准库 CLI",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python3 swatch.py examples/FOGRA39-seven.txt examples/press-retest-conditions.csv --tolerance 2 --out report",
+  "demo": "evidence/v3-first-proof/report.json",
+  "evidence": "evidence/stages.md",
+  "exploratory": false,
+  "reviewed_candidate": "ecff95ff9a65cadb41aaeafbd61e27dea33edfa5",
+  "reviewed_v1": "e2dc3c342dcb7cfc7f7be3fe36723da2596a9c8d",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/p03"
+  ],
+  "demand_evidence": "README.md"
+}

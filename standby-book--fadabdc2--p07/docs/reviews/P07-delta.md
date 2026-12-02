@@ -1,0 +1,17 @@
+# P07 independent review, delta
+
+**Verdict — findings to resolve.** Timing and overlap arithmetic reproduced. The revision comparison misses a change in the order in which the operator calls whole sequences.
+
+I extracted only `standby-book--fadabdc2--p07` with `git -C /workspace/lab-dec01 archive 5d7978e5681575eb18c6e79187935361328f5378 -- standby-book--fadabdc2--p07`, into /tmp/fad-delta-p07. I read the charter, README, reference notes, standby.py and verify.py. Linux x86-64, CPython 3.12.14, standard library. SHA-256 of standby.py is `5caff3e03dc7f2dff6a3399ae72e548e8a9814ae6a9020c66f21e994aef9ec86`. I reviewed offline scheduling and file exports. I did not operate a live QLab workspace.
+
+## Reproduction
+
+- `python3 -B verify.py` passed the two official sequences, 200 seeded event replays with overlap and partial-clock checks, revision cases and input errors. `python3 -B evidence/spike.py` reproduced the overtaking B trigger at 1000 ms before A's 3000 ms action.
+- `python3 -B standby.py run examples/qlab-sequences.csv --go 1=0 --go 21=10 --format json` returned trigger times 0, 3000, 4000, 10000, 10000 and 15000 ms. My independent calculation for cue 22 was 10000 + 3000 = 13000 action start, then +2000 = 15000 end and cue 23 trigger. Pair 21/22 overlaps on [13000,15000), while cues 22/23 touch and generate no overlap. The two published sequences establish this trigger behavior. The workspace guide separates pre-wait and duration and describes post-wait from the request to start. The UAF handbook §8.5 distinguishes standby from the performance GO and makes call order and call point meaningful. [QLab sequences](https://qlab.app/docs/v5/fundamentals/cue-sequences/) · [QLab workspace](https://qlab.app/docs/v5/fundamentals/workspace/) · [UAF handbook](https://www.uaf.edu/theatrefilm/stage-managers-handbook.php)
+- `python3 -B standby.py run examples/platform.csv --go S10=0 --go S20=14.6 --go LX30=22 --format csv` produced seven calling rows in /tmp/fad-delta-p07/platform.csv. S22 triggered at 14600 + 750 + 2500 = 17850 ms. Omitting the S20 recording yielded an export byte-identical to evidence/calling-sheet.csv (SHA-256 `3cc03e3b87ee5b273f8adb9769c1c638a006333ecee34e1ef7e4ab3ffd730651`). Comparing the same sheet with `--before-go S10=0 --after-go S10=0 --after-duration LX11=5 --format json` reproduced evidence/retime.json exactly and moved V12 by +1500 ms. A backwards recorded GO returned exit 2 with the appropriate cue ID.
+
+## Medium — a manual sequence reorder disappears
+
+Using the original example as the before sheet, move the entire three-row S20/LX21/S22 sequence above the three-row S10/LX11/V12 sequence, retaining LX30 last. Both sheets are valid. No GOs are recorded. `python3 -B standby.py compare /tmp/fad-delta-p07/old-pocket.csv /tmp/fad-delta-p07/new-pocket.csv` returned exit 0 and `No changes.`; JSON returned `[]`. I independently read each run's manual heads as S10, S20, LX30 before and S20, S10, LX30 after. An operator following the new sheet must call the first two sequences in the opposite order. The per-ID timing fields and source labels stay identical, which explains the omission in compare().
+
+Report changes in the relative ordering of existing manual heads, or compare cue sequence order explicitly, with a regression test for moving an entire sequence and one for identical sheets. The current arithmetic can stand. A worthwhile further check would be a desk dry-run with a stage manager comparing independently marked revisions.

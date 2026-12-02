@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "source": "../examples/night-shift/edit.otio",
+  "media_root": "../examples/night-shift/media",
+  "source_sha256": "f9143995b71a6d371491898270342ac369c4fa5183f3d39a4ce0893c37735433",
+  "groups": [
+    {
+      "url": "file:///offline/CARD-A/C0001.mov",
+      "slot": "original",
+      "basename": "C0001.mov",
+      "uses": [
+        {
+          "location": "tracks/0/0",
+          "clip": "Door opens",
+          "reel": "A",
+          "start": "86400",
+          "end": "86406",
+          "rate": "24000/1001",
+          "origin": "86400"
+        },
+        {
+          "location": "tracks/0/1/0/0",
+          "clip": "Same roll, later cut",
+          "reel": "A",
+          "start": "86442",
+          "end": "86448",
+          "rate": "24000/1001",
+          "origin": "86400"
+        }
+      ],
+      "id": "G001",
+      "candidates": [
+        {
+          "path": "CARD-A/C0001.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 48,
+            "timecode": "01:00:00:00",
+            "timecode_frame": 86400,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "224e4d42e7bfb987169d902002cc36fac6257d8b45afc014c977c9404b2a2d2c"
+          },
+          "suffix_components": 2,
+          "reasons": []
+        },
+        {
+          "path": "CARD-B/C0001.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 48,
+            "timecode": "01:00:00:00",
+            "timecode_frame": 86400,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "1c764b449c31638a54801172e27b55f00996a61136d0160e71178cd93d34df65"
+          },
+          "suffix_components": 1,
+          "reasons": []
+        },
+        {
+          "path": "NO-TC/C0001.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 48,
+            "timecode": null,
+            "timecode_frame": null,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "6c66a0d82810d93b83c8b4a7f5ce4bb9319114001d2f655e2fe8f8ef1c0cd961"
+          },
+          "suffix_components": 1,
+          "reasons": [
+            "tracks/0/0: cannot establish source time origin",
+            "tracks/0/1/0/0: cannot establish source time origin"
+          ]
+        },
+        {
+          "path": "SHORT/C0001.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 47,
+            "timecode": "01:00:00:00",
+            "timecode_frame": 86400,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "8833e862e0e89275761fe7ac2d843c846b3376d42090bc18c2399ef9e844837d"
+          },
+          "suffix_components": 1,
+          "reasons": [
+            "tracks/0/1/0/0: required range outside candidate frames"
+          ]
+        },
+        {
+          "path": "WRONG-TC/C0001.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 48,
+            "timecode": "00:00:00:01",
+            "timecode_frame": 1,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "145ecaedab158cacaec9c28e77752366c68fdc75eca9e1589f0d1b22ff96d736"
+          },
+          "suffix_components": 1,
+          "reasons": [
+            "tracks/0/0: timecode disagrees with source origin",
+            "tracks/0/1/0/0: timecode disagrees with source origin"
+          ]
+        }
+      ],
+      "status": "ambiguous"
+    },
+    {
+      "url": "file:///offline/CARD-A/Slate%20%2520.mov",
+      "slot": "DEFAULT_MEDIA",
+      "basename": "Slate %20.mov",
+      "uses": [
+        {
+          "location": "tracks/0/2",
+          "clip": "Sign",
+          "reel": "A",
+          "start": "86402",
+          "end": "86404",
+          "rate": "24000/1001",
+          "origin": "86400"
+        }
+      ],
+      "id": "G002",
+      "candidates": [
+        {
+          "path": "CARD-A/Slate %20.mov",
+          "info": {
+            "fps": "24000/1001",
+            "frames": 48,
+            "timecode": "01:00:00:00",
+            "timecode_frame": 86400,
+            "reel": null,
+            "width": 64,
+            "height": 48,
+            "sha256": "a243e440ab05f4a7fd6bd48201aa09081b4ca1fea9c8fdcf9d06ee0f08d582c6"
+          },
+          "suffix_components": 2,
+          "reasons": []
+        }
+      ],
+      "status": "one-compatible"
+    },
+    {
+      "url": "file:///offline/CARD-A/missing.mov",
+      "slot": "DEFAULT_MEDIA",
+      "basename": "missing.mov",
+      "uses": [
+        {
+          "location": "tracks/0/3",
+          "clip": "Lost insert",
+          "reel": "A",
+          "start": "86410",
+          "end": "86413",
+          "rate": "24000/1001",
+          "origin": "86400"
+        }
+      ],
+      "id": "G003",
+      "candidates": [],
+      "status": "missing"
+    }
+  ],
+  "skipped": [
+    {
+      "location": "tracks/0/0",
+      "slot": "proxy",
+      "why": "inactive reference"
+    },
+    {
+      "location": "tracks/0/4",
+      "slot": "DEFAULT_MEDIA",
+      "why": "GeneratorReference"
+    }
+  ],
+  "scan_issues": []
+}

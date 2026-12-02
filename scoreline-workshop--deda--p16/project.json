@@ -1,0 +1,31 @@
+{
+  "id": "20261201-deda2bae-P16",
+  "slot": "P16",
+  "batch_id": "20261201-deda2bae",
+  "name": "双泊松赛果台",
+  "category": "E",
+  "owner": "20261201-deda2bae:/root/p16",
+  "user_action": "导入已有赛果，训练并预测对阵，回填或更正比分，复核比赛评分",
+  "mechanism": "按日期冻结双泊松攻防参数，L2 收缩，冷队回退，全点差概率与逐场对照",
+  "entry": "scoreline.py",
+  "run": "python scoreline.py run --data data/matches.csv --out my-run",
+  "demo": "evidence/online/report.json",
+  "evidence": [
+    "evidence/demo/predictions.csv",
+    "evidence/corrected.json",
+    "evidence/verify.txt",
+    "evidence/v0.json",
+    "evidence/v2-tail.txt",
+    "evidence/online/predictions.csv",
+    "evidence/online/report.json",
+    "evidence/verify-updates.txt"
+  ],
+  "status": "已通过独立复验",
+  "project_id": "20261201-deda2bae-P16",
+  "purpose": "帮助业余赛事记录者用已有比分估计下一场得分分布",
+  "core_mechanism": "按日期冻结双泊松攻防参数，L2 收缩，冷队回退，全点差概率与逐场对照",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P16/",
+  "verified_code_commit": "a8e66a99d5364151070d20038b0e9c86c8776183",
+  "verified_tree": "7b1995488f52c7e84570546335bd4492f6984347"
+}

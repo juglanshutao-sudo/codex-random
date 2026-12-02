@@ -1,0 +1,948 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "36bfbe02b95d71303c9b3cf0722eaac99f820d70",
+  "projects": [
+    {
+      "path": "afterimage-darkroom",
+      "title": "余像暗房 · Afterimage",
+      "category": "负片暗房",
+      "summary": "纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。",
+      "mechanism": "在曝光试条上选定曝光、调整相纸反差、局部遮光或加光，导出黑白印相。",
+      "source": {
+        "path": "afterimage-darkroom/README.md",
+        "blob_sha": "b62c5e762d1ff070227383c5b367cd98ca8face2",
+        "tree_sha": "76d6ebfde82dd878d2b139beeabcbde3a90a401a"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "afterimage-darkroom/index.html",
+      "preview": "afterimage-darkroom/preview.webp"
+    },
+    {
+      "path": "apex-line",
+      "title": "弯心 · 雁岭能量赛",
+      "category": "赛车策略",
+      "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 400 kJ，圈时才能计入合格成绩。",
+      "mechanism": "为八段赛道分配电助力，比较满足终点电量约束的圈速与穷举最优解。",
+      "source": {
+        "path": "apex-line/README.md",
+        "blob_sha": "254f3f19f9587c300793527382bcfd106bdf277e",
+        "tree_sha": "fa415240fb2c3e8c9abcc354ee50a5a3125c5faf"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "apex-line/index.html",
+      "preview": "apex-line/evidence/desktop.png"
+    },
+    {
+      "path": "chladni-sand-lab",
+      "title": "鸣砂实验台",
+      "category": "振动模拟",
+      "summary": "在虚拟金属板上撒一把砂，改变驱动频率，看 18,500 颗砂粒聚成克拉尼图形。整个实验都装在一个 HTML 文件里。",
+      "mechanism": "改变驱动频率和振幅，观察模拟砂粒聚合成不同驻波节点纹样。",
+      "source": {
+        "path": "chladni-sand-lab/README.md",
+        "blob_sha": "90f3807bb16b41fa3ca3e565428d5690a7eec3f5",
+        "tree_sha": "80425ea27d1e48a719dd82b2abbc18fe0eb80bd7"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "chladni-sand-lab/index.html",
+      "preview": "chladni-sand-lab/preview.webp"
+    },
+    {
+      "path": "counterpoise",
+      "title": "悬衡 · Counterpoise",
+      "category": "静力平衡",
+      "summary": "一个可以亲手调平的悬挂雕塑工作台。把悬点往较低的一端挪，看横杆逐渐回到水平。把一枚重吊片换到另一根杆上，看影响一路传到哪些悬点。三件原创习作分别有两根、三根和四根横杆。",
+      "mechanism": "移动多级悬挂雕塑的悬点或交换吊片，观察各横杆平衡，输出矢量图版。",
+      "source": {
+        "path": "counterpoise/README.md",
+        "blob_sha": "d142cdf5082be26943b33b6908d86b9d27a20543",
+        "tree_sha": "e3e92c7f264974fdec99e7e6efd1c6ee13e15dea"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "counterpoise/index.html",
+      "preview": "counterpoise/evidence/workbench.webp"
+    },
+    {
+      "path": "crossing-lines",
+      "title": "交会线 · Crossing Lines",
+      "category": "铁路排图",
+      "summary": "06:09，K101 和 K102 同时进入石门与岚桥之间的单线区间。你可以让其中一班车在站里多等几分钟。哪班等，在哪站等，才能赶上 06:22 的收车时限？",
+      "mechanism": "在时距图上延长停站以消除单线会车冲突，并满足收车时限。",
+      "source": {
+        "path": "crossing-lines/README.md",
+        "blob_sha": "10d2a9bf6bbb7536d51d32f7b77723ecfd9e5e13",
+        "tree_sha": "260c681aaf376e02ab97a66b48d31a11ae079e41"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "crossing-lines/index.html",
+      "preview": "crossing-lines/morning-shift.webp"
+    },
+    {
+      "path": "cutback-room",
+      "title": "倒片室 · Cutback Room",
+      "category": "视听推理",
+      "summary": "五格底片散了，两段录音也掉了标签。你坐在剪辑台前，手边只有三条场记。把动作接回去，再听一遍它们发生的声音。",
+      "mechanism": "依据场记为五个镜头排序、给录音配画面，播放剪辑并输出接触印样。",
+      "source": {
+        "path": "cutback-room/README.md",
+        "blob_sha": "529b7e0be1af488d0b6923e1df94706d48bdbd78",
+        "tree_sha": "e541c9031b103b02f47218aae610b681685b6ca7"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "cutback-room/index.html",
+      "preview": "cutback-room/assets/preview.webp"
+    },
+    {
+      "path": "divide-atlas",
+      "title": "分水岭图志 · Divide Atlas",
+      "category": "地形水文",
+      "summary": "在同一个地方落两次雨。第一次，水从垭口西侧流进青岚溪。削低垭口，再落一次，蓝线转向东边的赤石河。两次之间移动的只有地形，连落点也留在原处。",
+      "mechanism": "反复从同一坐标投下雨滴，编辑山口标高以改变水流所归流域。",
+      "source": {
+        "path": "divide-atlas/README.md",
+        "blob_sha": "532c9eabdc0689dd178745ab86a80d8728456dcf",
+        "tree_sha": "9a5671375e726e165fde7ef9656d8d1c1ba91df6"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "divide-atlas/index.html",
+      "preview": "divide-atlas/evidence/capture.webp"
+    },
+    {
+      "path": "drop-score",
+      "title": "落音 · Drop Score",
+      "category": "生成音乐",
+      "summary": "移动一根音条，小球下一次撞到哪里，整段乐句就跟着变。《落音》是一件可在浏览器里演奏的重力乐器。默认的《折返阶梯》有五根音条，第三根会被敲响两次。",
+      "mechanism": "在重力场中移动斜置音条，通过小球碰撞时刻生成音序并导出 WAV。",
+      "source": {
+        "path": "drop-score/README.md",
+        "blob_sha": "0d5c691342d175f8b845bd97566b3e593272003f",
+        "tree_sha": "0e82eff507dbc0f59d1c7892987c757652faec3f"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "drop-score/index.html",
+      "preview": "drop-score/evidence/desktop.webp"
+    },
+    {
+      "path": "echo-survey",
+      "title": "听尺 · Echo Survey",
+      "category": "声学反演",
+      "summary": "一间看不见平面图的阅览室，四束没有墙名的回声。仪器向东移动一米，有两束回声仍在原来的时刻抵达。它们来自哪两面墙？《听尺》让你从少量观测中复原一间房，最后带走一张有尺寸、测点和原始读数的 SVG 图纸。",
+      "mechanism": "对照多个测点的匿名反射峰，推断墙壁位置及房间尺寸并生成 SVG 图纸。",
+      "source": {
+        "path": "echo-survey/README.md",
+        "blob_sha": "929e18d8fb93adba3e6ecd73feea08d1ad2d7881",
+        "tree_sha": "f8b118db9f048323614b491650231083502f3144"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "echo-survey/index.html",
+      "preview": "echo-survey/evidence/desktop.webp"
+    },
+    {
+      "path": "float-ink",
+      "title": "浮墨 · Float Ink",
+      "category": "数字水拓",
+      "summary": "在同一个落点先滴朱砂，再滴米白，看第一滴退成一圈红边。用针从环心向外拉，红边会跟着伸出尖端；换成七齿梳，一笔就能同时拉出七束纹路。最后揭起一张 1800 × 1200 的 PNG，可当书籍环衬、拼贴素材或桌面背景。",
+      "mechanism": "滴入不同颜色，再用针和梳具牵引色带，将实际纹样导出为 PNG。",
+      "source": {
+        "path": "float-ink/README.md",
+        "blob_sha": "cbfd937981548d2727dd0e630265b76ee649b421",
+        "tree_sha": "e57e8f05370cb909042d09124d1e6aa97bddd5dc"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "float-ink/index.html",
+      "preview": "float-ink/evidence/desktop.png"
+    },
+    {
+      "path": "foldroom",
+      "title": "褶页 Foldroom",
+      "category": "纸张拼版",
+      "summary": "一张 A4 纸可以装下八页故事。褶页是一座小型口袋书编辑台，打开就是原创图文小志《夜蛾来信》。你可以读它、改写它，再把自己的版本印成一张纸，只剪一刀就能折成册。",
+      "mechanism": "编辑八页文字插画，将页面拼成 A4 单张，并以一刀剪折成口袋书。",
+      "source": {
+        "path": "foldroom/README.md",
+        "blob_sha": "df941a0387cc3f3c2c8e0df23042ee30e1a3e53b",
+        "tree_sha": "11529f84f1e6678827b1ef014c7501836f75c061"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "foldroom/index.html",
+      "preview": "foldroom/evidence/desktop.webp"
+    },
+    {
+      "path": "forkbook",
+      "title": "岔页 · Forkbook",
+      "category": "分支叙事",
+      "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
+      "mechanism": "编排带选择的故事页，试玩结局、检查走不出的路线并生成纸上跳页小书。",
+      "source": {
+        "path": "forkbook/README.md",
+        "blob_sha": "96070df60a163b9f2959cf00a9e20dff7f519375",
+        "tree_sha": "0c5bf7495389d145b9cd7f278bbd2c475864fded"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "forkbook/index.html",
+      "preview": "forkbook/evidence/reader.webp"
+    },
+    {
+      "path": "forkleaf-key",
+      "title": "枝问 · Forkleaf",
+      "category": "对抗性检索",
+      "summary": "你负责提问，馆员负责给出最难应付的回答。开局时八幅植物图版都有效，馆员每次从「有」和「无」中保留更难分辨的一组，并且必须遵守此前的所有回答。试着用三问把它逼到只能认领一张图版。",
+      "mechanism": "玩家提出二值特征问题，系统保留最难区分的候选组，构成有对手的识别游戏。",
+      "source": {
+        "path": "forkleaf-key/README.md",
+        "blob_sha": "bac0ff17a282ffaccbfb72145271f02965c286c5",
+        "tree_sha": "381ebb76b42dcc29f2575d7234b7461603397284"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "forkleaf-key/index.html",
+      "preview": "forkleaf-key/evidence/desktop.png"
+    },
+    {
+      "path": "gravity-post",
+      "title": "借星 · Flyby",
+      "category": "轨道力学",
+      "summary": "一颗向前运动的行星，既能把探测器甩得更快，也能让它慢下来。在《借星》中，把入射线移到行星另一侧，再切换参考系，就能看见同一次转弯为什么带来了不同的出站速度。",
+      "mechanism": "调整引力飞越的入射偏距与余速，切换参考系，回放轨迹并导出 CSV。",
+      "source": {
+        "path": "gravity-post/README.md",
+        "blob_sha": "0578ff96a6b8963782b89a79940f1c8b7b71e4b1",
+        "tree_sha": "05088bde8c87250504e427c9a4c6291c9e4adb47"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "gravity-post/index.html",
+      "preview": "gravity-post/evidence/desktop.webp"
+    },
+    {
+      "path": "inverse-weave-lab",
+      "title": "梭间 · 纹样反推工作台",
+      "category": "反向织谱",
+      "summary": "先画想要的布面，再算怎样把它织出来。梭间能把经纬交织图反推成穿综、绑综和踏序，也能告诉你一块图案为什么超出四综织机的能力。屏幕上的纱线按织谱逐点绘制。",
+      "mechanism": "将目标经纬交织图反推为穿综、绑综和踏序，报告四综织机能否实现。",
+      "source": {
+        "path": "inverse-weave-lab/README.md",
+        "blob_sha": "519be1ea0211131246c04c5e98c2a8d68c3aadef",
+        "tree_sha": "165fc805b4b397ac76cfcf46e8f57846d0de1012"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "inverse-weave-lab/index.html",
+      "preview": "inverse-weave-lab/preview.webp"
+    },
+    {
+      "path": "kepler-18-observatory",
+      "title": "Kepler-18 · 恒星的三种节拍",
+      "category": "天文测光",
+      "summary": "用开普勒太空望远镜 Q0–Q17 的长采样测光记录复现三颗已知行星，并测量外侧两颗行星的凌星计时变化。双击 `kepler-18.html` 可以离线打开完整中文交互报告。",
+      "mechanism": "利用开普勒观测光变序列折叠凌星曲线，比对三颗已知行星及凌星时间变化。",
+      "source": {
+        "path": "kepler-18-observatory/README.md",
+        "blob_sha": "c3f05fb10d9e171f3cfb8bd52dc77774088849bc",
+        "tree_sha": "3bd544203c5f76c49317037be64a0b5c023b8021"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "kepler-18-observatory/kepler-18.html"
+    },
+    {
+      "path": "kiln-profile",
+      "title": "旋坯 · Kiln Profile",
+      "category": "器物设计",
+      "summary": "把丰肩罐的中腹向外拉，同样的 500 mL 水就会落到更低的位置。换成长颈瓶，这杯水会漫过瓶口。旋坯让你亲手修出轮廓，量出里面装得下多少水，再带走一张可以沿线裁切的等大截面图。",
+      "mechanism": "编辑旋转器皿的轮廓，计算给定液量的水位，输出等大截面纸样。",
+      "source": {
+        "path": "kiln-profile/README.md",
+        "blob_sha": "f67521ed224be8a4ae21f3ae53db3f8d7b6aeac8",
+        "tree_sha": "ddf1f379844b5a4c7444548f6bfdcf1618cd6670"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "kiln-profile/index.html",
+      "preview": "kiln-profile/evidence/desktop.webp"
+    },
+    {
+      "path": "last-switch",
+      "title": "末班调度 · Last Switch",
+      "category": "铁路道岔",
+      "summary": "22:40，西口发出 K101，终点是北港。线路图上的亮线通向灯塔。列车还有十五秒到达二号道岔，你来接班。",
+      "mechanism": "按时间为不同入口列车切换道岔，通过到站记录和首次错岔回放分析调度。",
+      "source": {
+        "path": "last-switch/README.md",
+        "blob_sha": "df99e384d09b2fc0ee2e3681353a680b283bb18f",
+        "tree_sha": "b575ed232aeca6396d94e5daba9b43ca0b9d3d42"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "last-switch/index.html",
+      "preview": "last-switch/preview.webp"
+    },
+    {
+      "path": "last-train",
+      "title": "末班调度 · Last Train",
+      "category": "铁路调度",
+      "summary": "两列末班车迎面驶向同一段轨道。你可以在发车前扳动道岔，也可以让其中一列在车站多等一拍。一旦推进，所有列车同时移动。",
+      "mechanism": "设置道岔或让列车等待，以同步推进的离散步避免迎面共轨。",
+      "source": {
+        "path": "last-train/README.md",
+        "blob_sha": "efa2dcb17b7a07623718b4ff188063230f4764bc",
+        "tree_sha": "9334b79a11db86dee2428ae39db6da77b94f1297"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "last-train/index.html",
+      "preview": "last-train/preview.webp"
+    },
+    {
+      "path": "late-apex",
+      "title": "晚刹 · Late Apex",
+      "category": "赛车走线",
+      "summary": "在盐湾码头的 04「潮沟」，把走线从横杆最左移到最右。一圈短了 10.4 米，却慢了 0.504 秒。这两组数来自同一个圈速模型。你可以复现这一弯，或保留自己的走线，让两辆车在同一张地图上比一圈。",
+      "mechanism": "拖动弯道走线控制点，用同一圈速模型比较线路长度、圈速及回放。",
+      "source": {
+        "path": "late-apex/README.md",
+        "blob_sha": "d6171c4b2f564d4690778e7eee9676166d1014b1",
+        "tree_sha": "c628b2474114f3e42a3bd3137fa5b2c116733f47"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "late-apex/index.html",
+      "preview": "late-apex/evidence/desktop.webp"
+    },
+    {
+      "path": "light-post",
+      "title": "折光邮局 · Light Post",
+      "category": "光路谜题",
+      "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。",
+      "mechanism": "转动镜片，用反射、分光和滤色将光送入同色窗口，收集邮票与最少旋转记录。",
+      "source": {
+        "path": "light-post/README.md",
+        "blob_sha": "b8fb516d85b8cab666d39c7f2fb25b23fe5a2f2f",
+        "tree_sha": "20d7debb1daa3db92463e110cb4fa8d7bc88d92e"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "light-post/index.html",
+      "preview": "light-post/route.webp"
+    },
+    {
+      "path": "mispick",
+      "title": "错综 · Mispick",
+      "category": "织物诊断",
+      "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
+      "mechanism": "对照样片、次品及织机记录，找出经线或织造操作中的故障。",
+      "source": {
+        "path": "mispick/README.md",
+        "blob_sha": "73d0236147707812136827e96cc3c5a61173dd36",
+        "tree_sha": "adf96163ea2d31834cbcbe222d571811484f862c"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "mispick/index.html",
+      "preview": "mispick/preview.webp"
+    },
+    {
+      "path": "moth-census",
+      "title": "虫灯夜班 · Moth Census",
+      "category": "种群估计",
+      "summary": "面对一只飞蛾，你能从昨夜的六份档案里认出它吗？完成五次登记，这张观察台就会用你的重访数估算种群大小，并揭开模拟真值。即使每只都认对，两次抽样也可能低估或高估整群。",
+      "mechanism": "凭翅纹识别重访个体，以标记重捕估算种群，与模拟真值比较。",
+      "source": {
+        "path": "moth-census/README.md",
+        "blob_sha": "14f9e65b9eb5cbea9e48bf72e249997ea4b7c4d1",
+        "tree_sha": "c25b82fa455c93828df2bb2e176e07fc54e05c6f"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "moth-census/index.html",
+      "preview": "moth-census/evidence/desktop.png"
+    },
+    {
+      "path": "narrowframe",
+      "title": "窄幅 · Narrowframe",
+      "category": "图像重构",
+      "summary": "把一张横幅照片收窄，原本靠边的主体还能留下多少？在《窄幅》里，可以看见算法准备拿走的像素，亲手给主体画保护区，再用相同尺寸的中心裁切作对照。",
+      "mechanism": "为图中主体涂保护区，沿低能量像素切缝收窄照片，与中心裁切对照。",
+      "source": {
+        "path": "narrowframe/README.md",
+        "blob_sha": "a30bf72c1fcff74af0aed6e3e395cb191a8d0ebe",
+        "tree_sha": "d1fd3e73b64711c2883c2ef8f8d5917daa4c9890"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "narrowframe/index.html",
+      "preview": "narrowframe/evidence/desktop.webp"
+    },
+    {
+      "path": "night-shift-yard",
+      "title": "夜班调度室 · Night Shift",
+      "category": "铁路道岔",
+      "summary": "一款可以回拨时钟的铁路调度解谜游戏。第一班 K31 在 22:40 从白榆站西口进场，最后一班夜车要在黎明前通过落星场。五张线路图、27 趟列车，全程由你控制道岔。",
+      "mechanism": "按分钟切换线路，使列车按时进入指定站台，利用回拨时钟重排调度。",
+      "source": {
+        "path": "night-shift-yard/README.md",
+        "blob_sha": "0fafcf097f51a7a7424f267826630712b83edff2",
+        "tree_sha": "8127eb2fbc1128f08e00e5c59fbccb8eadbd068a"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "night-shift-yard/index.html",
+      "preview": "night-shift-yard/preview.webp"
+    },
+    {
+      "path": "night-switch",
+      "title": "夜班道岔 · Night Switch",
+      "category": "铁路道岔",
+      "summary": "你接手了西场和西库的夜班调度台。头班车 K61 要去北岭，两分钟后，同一条线上又来了去中街的 K73。两列车经过同一把道岔时，扳手要在不同的位置。",
+      "mechanism": "逐分钟切换道岔满足每车到站时限，用可回读的 SVG 行车票复盘。",
+      "source": {
+        "path": "night-switch/README.md",
+        "blob_sha": "eec59629c6c61e4219e6d50d15ec0e6f7f0ad04c",
+        "tree_sha": "695e43e1f816dc4a5da4267ca67329d0b3897cf8"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "night-switch/index.html",
+      "preview": "night-switch/preview.webp"
+    },
+    {
+      "path": "night-switchyard",
+      "title": "夜班调车场 · Night Switchyard",
+      "category": "车辆编组",
+      "summary": "傍晚的西编组场有三条股道、一台调车机和一张货单。把货车按指定顺序排到 A 道，就能签发这一班的发车单。前两节可以一把牵走，第六班则要在八节车之间反复腾位。发车后可以逐步回看自己走过的路线，也可以把整个调车过程导出成 GIF。",
+      "mechanism": "按牵引容量将货车转移至目标股道并排序，导出实际调车路线的 GIF。",
+      "source": {
+        "path": "night-switchyard/README.md",
+        "blob_sha": "6ad0bacc99a39332f7b388bcbf4832cb7bed0945",
+        "tree_sha": "3a5c1168c6609e01d9d760392dab068d2cc4f837"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "night-switchyard/index.html",
+      "preview": "night-switchyard/preview.webp"
+    },
+    {
+      "path": "night-yard",
+      "title": "编组夜班 · Night Yard",
+      "category": "车辆编组",
+      "summary": "一款可以离线玩的铁路调车谜题。你值守一座只有三条股道的小站。今晚松灯站的运单要求把 05、01、02 排到发车线左端。第一班最快两步就能发车。",
+      "mechanism": "在三条容量有限的股道间换位，令目标车厢按发车清单顺序排列。",
+      "source": {
+        "path": "night-yard/README.md",
+        "blob_sha": "8382cbd6f006cddd27a8d886fbe7481bbd8e9b68",
+        "tree_sha": "3334a7ca02ce36ae83b0a8250674249a5af17f13"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "night-yard/index.html",
+      "preview": "night-yard/assets/preview.webp"
+    },
+    {
+      "path": "north-siding",
+      "title": "北岔调车场 · North Siding",
+      "category": "车辆编组",
+      "summary": "一台机车，三条尽头线，八节货车。你值守北岔站的六个货运班次，要用有限的线长，把每班要发的车厢排进 A 道。玩法取材于经典的 Inglenook Sidings 调车谜题。",
+      "mechanism": "执行 Inglenook 尽头线调车任务，用有限线长将目标货车送往 A 道。",
+      "source": {
+        "path": "north-siding/README.md",
+        "blob_sha": "765a2ffab6adc6fe321cc6a672eeb4c8ded4c6e9",
+        "tree_sha": "33d3d6701dbfca10ee62668ad01c0a56f7331ac0"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "north-siding/index.html",
+      "preview": "north-siding/preview.webp"
+    },
+    {
+      "path": "oddmark-inquest",
+      "title": "异重印局 · Oddmark",
+      "category": "称重推理",
+      "summary": "十二枚铜印里，只有一枚偏重或偏轻。你能决定每一次往两只秤盘里放什么。天平只给出三个答案：左盘下沉、两盘等重、右盘下沉。从 24 种可能走到一份有依据的判定，最多可以称三次。",
+      "mechanism": "自选三次称量的左右盘分配，从十二枚铜印的二十四种轻重情况辨出异印。",
+      "source": {
+        "path": "oddmark-inquest/README.md",
+        "blob_sha": "0fbb005d1c2f58f735fc14a298b33fc414b51f39",
+        "tree_sha": "3e632ef2b0a8340bb0db61a825bbbbc203b7ae7e"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "oddmark-inquest/index.html",
+      "preview": "oddmark-inquest/evidence/desktop.png"
+    },
+    {
+      "path": "oddweight-archive",
+      "title": "缺行谱 · Lacuna",
+      "category": "纠错称量",
+      "summary": "一枚铸片可能偏重，也可能偏轻。你设计四次称量的分盘安排，交给另一位检验员。如果他丢了其中一行读数，还能认出是哪一枚、偏向哪一侧吗？ 《缺行谱》是一张可以编辑、找反例和导出译码表的称量工作台。",
+      "mechanism": "编辑四次称量的分盘方案，检验丢失任一读数后能否解码，导出译码表。",
+      "source": {
+        "path": "oddweight-archive/README.md",
+        "blob_sha": "585caef2e695b4fe97f2683797463d053941d5d6",
+        "tree_sha": "8a94c130608507c033d00fcc0e8e91b9cf821423"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "oddweight-archive/index.html",
+      "preview": "oddweight-archive/evidence/desktop.webp"
+    },
+    {
+      "path": "overprint-studio",
+      "title": "叠色印务 · Overprint Studio",
+      "category": "图像套印",
+      "summary": "一间可以离线使用的三色套印工作室。把锦鲤的朱红色版向右移六格，鱼鳞边缘会露出底下的金墨。关掉靛蓝版，还能看到哪些轮廓是靠叠色印出来的。",
+      "mechanism": "平移、显隐三块独立色版，调整油墨与颗粒，观察不同墨版的套印。",
+      "source": {
+        "path": "overprint-studio/README.md",
+        "blob_sha": "aa51102314233393f69369c44763afda7ae6a218",
+        "tree_sha": "750a4971a491bdd2a14586f8532399d4742f7d7a"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "overprint-studio/index.html",
+      "preview": "overprint-studio/preview.webp"
+    },
+    {
+      "path": "paimon-star-cruise",
+      "title": "派蒙的星海巡航 · 七元素重建版",
+      "category": "元素射击",
+      "summary": "操控三航路角色，以七种元素触发不同反应。README 将 Windows 官方编辑器加载与实机试玩列为待验。",
+      "mechanism": "控制三航路角色切换七元素并射击，根据元素附着顺序触发战斗反应。",
+      "source": {
+        "path": "paimon-star-cruise/README.md",
+        "blob_sha": "d78ca190aa904319dab69436f27cc5874e3336c3",
+        "tree_sha": "42672a1945a8468f1bf08dbe3ec46df443be776c"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "paimon-star-cruise/downloads/paimon-star-cruise.zip",
+      "preview": "paimon-star-cruise/evidence/simulator-overload.png"
+    },
+    {
+      "path": "paper-chime",
+      "title": "回针 · 残谱修复室",
+      "category": "听辨修谱",
+      "summary": "修伞人寄来一张八音盒纸带。补丁把两个音孔盖住了，但她还记得那串雨滴落下的声音。听一遍原段，再听同一小节的残谱，把两枚音符找回来。",
+      "mechanism": "试听原声和受损八音盒纸带，恢复错漏音孔并逐小节校验。",
+      "source": {
+        "path": "paper-chime/README.md",
+        "blob_sha": "b6ffd1d8c0ab3d86a6cbd05bf17e97cb64e9b020",
+        "tree_sha": "e8df6557ec1b7cf0f3123ca71f6c46d5e5f8932d"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "paper-chime/index.html",
+      "preview": "paper-chime/preview.webp"
+    },
+    {
+      "path": "paper-pianola",
+      "title": "孔谱工房 · 纸带音乐盒",
+      "category": "纸带作曲",
+      "summary": "一张纸带有 15 行、32 格。每行是一根音簧，每格走半拍。点一格打孔，把几个孔排在同一列，就能听见和弦。",
+      "mechanism": "在十五行、三十二格纸带上打孔、试听和弦，编排机械音乐盒曲目。",
+      "source": {
+        "path": "paper-pianola/README.md",
+        "blob_sha": "21958198e895f793a651c255f1c60636ddf51c66",
+        "tree_sha": "cbe147660eaaf4884a95e83728ce914d51cd6727"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "paper-pianola/index.html",
+      "preview": "paper-pianola/preview.webp"
+    },
+    {
+      "path": "polar-room",
+      "title": "偏光室 · Polar Room",
+      "category": "偏振光学",
+      "summary": "透明胶带夹在两张偏振片之间，转动其中一张，原先看不见的颜色就会浮出来。偏光室把这个桌面实验做成了可以编辑的三幅薄膜拼贴。晶簇、银杏和蝶翼的每一块颜色，都来自光穿过当前位置各层薄膜后的计算结果。",
+      "mechanism": "叠放双折射薄膜并旋转检偏片，计算各位置的干涉色并输出图版。",
+      "source": {
+        "path": "polar-room/README.md",
+        "blob_sha": "fcee1d78077a43776b4f2adfec48504d55aa45e0",
+        "tree_sha": "1160550627ba3ae2bba1c92ccaa1fec0c03190eb"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "polar-room/index.html",
+      "preview": "polar-room/evidence/desktop.png"
+    },
+    {
+      "path": "prism-post",
+      "title": "折光邮局 · Prism Post",
+      "category": "光路谜题",
+      "summary": "第一封红件在光学台上拐了两个弯，却从邮筒上方飞了出去。点一下镜片，把它送进 G5。等午夜总分拣开工，你得把三色光拆成六路，配齐三份不同颜色的邮件。",
+      "mechanism": "旋转反射和分光镜，使 RGB 光束在收件口组成指定颜色，可制作关卡。",
+      "source": {
+        "path": "prism-post/README.md",
+        "blob_sha": "29c1da88ce2d30e499c2d90ffd9fac6b39655574",
+        "tree_sha": "7d1518150a0ab1a633cf9200194a38d052d866e9"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "prism-post/index.html",
+      "preview": "prism-post/preview.webp"
+    },
+    {
+      "path": "punch-tape",
+      "title": "孔谱 · Punch Tape",
+      "category": "纸带编曲",
+      "summary": "把 MIDI 改编成能打孔的十五音纸带。",
+      "mechanism": "将 MIDI 改编为十五音纸带，再编辑音孔、试听并导出音符与纸样。",
+      "source": {
+        "path": "punch-tape/README.md",
+        "blob_sha": "bf74d0ec1ab171c6178b0b853511aa7ea1c1754e",
+        "tree_sha": "f303bebcb66772249d18e6d421d62208128bda82"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "punch-tape/index.html",
+      "preview": "punch-tape/assets/studio-preview.webp"
+    },
+    {
+      "path": "ridgeline-records",
+      "title": "山脊唱片 · Ridgeline Records",
+      "category": "地形声化",
+      "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。",
+      "mechanism": "拖动地形剖面的端点，将沿途高低映射到音阶，并可更换速度与音阶。",
+      "source": {
+        "path": "ridgeline-records/README.md",
+        "blob_sha": "e4cdbff650ae49a5953072cd51d873eb982d0795",
+        "tree_sha": "373a48041c410aa8010629bfa29acb1c4b9ce099"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "ridgeline-records/index.html",
+      "preview": "ridgeline-records/preview.webp"
+    },
+    {
+      "path": "roomtone-lab",
+      "title": "Roomtone · 回声测绘室",
+      "category": "房间声学",
+      "summary": "在房间里拍一下手，哪面墙会最先把声音送回听者？拖动声源和听者，看声路在墙面折返，再用同一段合成声音试听。三个房间、三种墙面和三种发声方式可以自由组合。",
+      "mechanism": "拖动矩形房间中的声源与听者，比较声路、墙面材料和合成回声。",
+      "source": {
+        "path": "roomtone-lab/README.md",
+        "blob_sha": "4f4395b3961693daa52c4bb7d4dd9abbf6750db4",
+        "tree_sha": "ab7ca76cae64985eec56996f07c6c758af539c94"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "roomtone-lab/index.html",
+      "preview": "roomtone-lab/evidence/desktop.png"
+    },
+    {
+      "path": "roulette-press",
+      "title": "回线印务所 · Roulette Press",
+      "category": "曲线版画",
+      "summary": "一间可以带走的滚圆制版工坊。选一张样版，挪动一个齿轮或笔孔，就能看到整张纹样如何改变。每次走线各占一个版层，最后可把一至四层套印为独立 SVG。",
+      "mechanism": "选择齿轮和笔孔生成闭合滚轮轨迹，用一至四个版层套印为 SVG。",
+      "source": {
+        "path": "roulette-press/README.md",
+        "blob_sha": "06a96fb536b303959f8bc24816b13bc20d28a267",
+        "tree_sha": "d11ff9f5c796c017b8c6c09b46ea7e0d76be2deb"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "roulette-press/index.html",
+      "preview": "roulette-press/evidence/workbench.png"
+    },
+    {
+      "path": "sapwood-register",
+      "title": "同岁线 · Ring Register",
+      "category": "年轮定年",
+      "summary": "两棵树长在同一片林子里，木头粗细可以不同，遇到生长不利的年份却可能一起留下窄轮。《同岁线》给你三块失去年份标签的模拟木样，以及各自林地有年份的参照年表。找出每块木样最里侧的年轮生于哪一年，给它补上标签。",
+      "mechanism": "点选模拟木样窄轮、滑动参考年表，在对齐年轮后导出带毫米读数的观测记录。",
+      "source": {
+        "path": "sapwood-register/README.md",
+        "blob_sha": "fc1815c8fb1d89808ba355d8390409fc9751603c",
+        "tree_sha": "e15901eb84040fa927eeffd878636b8993881e10"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "sapwood-register/index.html",
+      "preview": "sapwood-register/evidence/desktop.webp"
+    },
+    {
+      "path": "section-room",
+      "title": "透物室 · Section Room",
+      "category": "计算成像",
+      "summary": "从一个方向照过鹦鹉螺，能量在每条射线上累积，你得到的是一条曲线。把探测器转一个角度再测，曲线会变。透物室把你采到的曲线逐条反投影，让螺壳隔壁、玛瑙条带和莲蓬籽室逐渐显现。",
+      "mechanism": "从多个角度采集模拟标本的投影并逐条反投影，重建截面结构。",
+      "source": {
+        "path": "section-room/README.md",
+        "blob_sha": "9abd3a2d139186167518f1dd27a984ba32c8246a",
+        "tree_sha": "85d4da09799c0ee36a3869524e05ec37411a9af3"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "section-room/index.html",
+      "preview": "section-room/evidence/workbench.webp"
+    },
+    {
+      "path": "selvedge-loom",
+      "title": "Selvedge 织样室 · 织谱反推台",
+      "category": "反向织谱",
+      "summary": "一块四综织机能织出的犬牙纹，只改一个经纬交点，还能织出来吗？ 在 Selvedge 里画出目标布面，它会算出至少需要几片综框、几块踏板。四综四踏能做到时，可以生成织谱、查看织物正反面，把织谱带走。",
+      "mechanism": "编辑目标布面，推算所需最少综框和踏板，为可行样式生成织谱与 WIF。",
+      "source": {
+        "path": "selvedge-loom/README.md",
+        "blob_sha": "22ed95a0a286151ab554efa1e754f3a01e49683f",
+        "tree_sha": "8f9ddff42c46afb5c05a9ca4430e24693cdfd5d7"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "selvedge-loom/index.html",
+      "preview": "selvedge-loom/preview.webp"
+    },
+    {
+      "path": "selvedge-repair",
+      "title": "梭间织样修复所 · Selvedge Repair",
+      "category": "织物诊断",
+      "summary": "一块旧围巾留了下来，织谱却抄错了。你接手时，靛蓝色山脊在布面上反复断开。八根经线中，哪一根穿错了综框？",
+      "mechanism": "从目标与现有布样的经纬差异定位织谱问题，修改至两者交错完全相同。",
+      "source": {
+        "path": "selvedge-repair/README.md",
+        "blob_sha": "e4cec3436dfbf3bd4a92294100604b72300e64e6",
+        "tree_sha": "e937b248b26b44e14ddd6479370fd7b40e8ac360"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "selvedge-repair/index.html",
+      "preview": "selvedge-repair/preview.webp"
+    },
+    {
+      "path": "shadowplay-studio",
+      "title": "幕间 · 皮影排演室",
+      "category": "关键帧动画",
+      "summary": "把《西游记》借芭蕉扇的故事摆进一方灯幕。选定一个时刻，挪一挪悟空的脚，转一转公主执扇的手，再按空格看看这一招的分量。",
+      "mechanism": "在时间线上调整皮影角色位置及肩肘等关节，内插两帧并播演。",
+      "source": {
+        "path": "shadowplay-studio/README.md",
+        "blob_sha": "20a3bbeea7503f490d5d7748c85213a76cb58c70",
+        "tree_sha": "ce40d5121ebabfb15f04dd3dac833980e6dce862"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shadowplay-studio/index.html",
+      "preview": "shadowplay-studio/gale.gif"
+    },
+    {
+      "path": "sherd-room",
+      "title": "合器 · The Sherd Room",
+      "category": "拼合修复",
+      "summary": "一间可以带走的陶器修复室。先看完整器形，再把散落的陶片放回修复台。鹿角的一笔黑彩、莲瓣的一道刻线、鱼身的一排细鳞，都是寻找相邻断口的线索。",
+      "mechanism": "辨认陶片的断边与纹饰，将碎片放回相邻位置以重组器形。",
+      "source": {
+        "path": "sherd-room/README.md",
+        "blob_sha": "b14384be5ce1b44d3d9c98ea93d352c90099b9d8",
+        "tree_sha": "bed6ba469c7a59d61880f9eb648605d896f1ee6b"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "sherd-room/index.html",
+      "preview": "sherd-room/preview.webp"
+    },
+    {
+      "path": "shunt-yard",
+      "title": "折返货场 · Shunt Yard",
+      "category": "车辆编组",
+      "summary": "八节货车，三条股道，一张可以寄给朋友的编组单。你可以当调车员，用尽量少的步数把五节货车按顺序送入 A 道。也可以当出题人，把刚刚调出的局面封成一张离线货票。第一班「清晨编组」只需三步。",
+      "mechanism": "按牵引和轨道容量重排八节车，亦可把局面制成可交换离线运单。",
+      "source": {
+        "path": "shunt-yard/README.md",
+        "blob_sha": "7b43a07285234edba857cd42fef9fe05ac6d9645",
+        "tree_sha": "3312f46085763590805f7af52464d109065e02f3"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shunt-yard/index.html",
+      "preview": "shunt-yard/preview.webp"
+    },
+    {
+      "path": "shunting-puzzle-press",
+      "title": "夜班调车场 · Night Shift Yard",
+      "category": "车辆编组",
+      "summary": "北场夜班，六节货车散在三条股道上。发车单要的是指定车号和顺序，可机车身后的牵出线一次只能停三节。先把挡路的车寄放在哪条线上，决定了这一班要往返几趟。还可以在「出题台」亲手排车，把自己设计的班次变成一串可交换的题码。",
+      "mechanism": "借三股道和有容量上限的牵出线编组，或编辑初始局面并交换题码。",
+      "source": {
+        "path": "shunting-puzzle-press/README.md",
+        "blob_sha": "62c0540cf15551b649f81fa17cfa705de98b1b35",
+        "tree_sha": "b0f7147a4ed7eedf87cec1d7d279e0a6a83f22f6"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shunting-puzzle-press/index.html",
+      "preview": "shunting-puzzle-press/preview.png"
+    },
+    {
+      "path": "shuttle-atlas",
+      "title": "梭谱 · Shuttle Atlas",
+      "category": "织物打样",
+      "summary": "一间可以带走的四综织物打样室。在方格里改一根经纱，就能看到整块布的花纹如何变化。",
+      "mechanism": "在四综织谱中改动经线的穿综等参数，比较组织图和布面。",
+      "source": {
+        "path": "shuttle-atlas/README.md",
+        "blob_sha": "2fabe3c220a1562926bfaa6a307859a9942835e8",
+        "tree_sha": "a11ff3657731e5d446dfb8ae0d5c6b81a68ab76e"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shuttle-atlas/index.html",
+      "preview": "shuttle-atlas/preview.webp"
+    },
+    {
+      "path": "shuttle-loom",
+      "title": "梭间 · 织物验布室",
+      "category": "织物诊断",
+      "summary": "师傅留下一块签样，织机却送来一块看似相同的布。是经纱穿错了综框，还是某一梭踩错了踏板？在八份验布委托里，把手上的两块样布作比较，找出那一处错误，亲手改回织造图纸。",
+      "mechanism": "比较签样与实际布面，在多份委托中诊断错误的穿综或踏板并修复织造图。",
+      "source": {
+        "path": "shuttle-loom/README.md",
+        "blob_sha": "a94b29ea7e53fffe964ddd54eebc7bd4670a2b8b",
+        "tree_sha": "6b4526541310c8bacf9ddaabe4c738e2088fe982"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shuttle-loom/index.html",
+      "preview": "shuttle-loom/preview.webp"
+    },
+    {
+      "path": "shuttle-score",
+      "title": "梭间 · Shuttle Score",
+      "category": "织谱声化",
+      "summary": "一台用织谱演奏的离线乐器。翻动一个格子，看它怎样改变布上的经纬，再听这一针落在哪个音上。",
+      "mechanism": "翻转经纬交点，按行将织谱同时渲染为布面和音序，导出 WAV、图像或 JSON。",
+      "source": {
+        "path": "shuttle-score/README.md",
+        "blob_sha": "bed0056ec88714c7279c4a6af241a0e7a8bf659e",
+        "tree_sha": "40179e87bc2dedc7db8993e064881d3a12002c6e"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "shuttle-score/index.html",
+      "preview": "shuttle-score/preview.webp"
+    },
+    {
+      "path": "slowpost",
+      "title": "慢波邮局 · Slowpost",
+      "category": "音频编码",
+      "summary": "把一张照片变成一段约 115 秒的声音。收件人打开 WAV，便能从音调里还原那张照片。图像、声音和解码都留在浏览器里。",
+      "mechanism": "将图像逐行编码成 WAV 音调，读取音频恢复像素并保存 PNG。",
+      "source": {
+        "path": "slowpost/README.md",
+        "blob_sha": "c86787114ea607a0827824c05f5a6fad1cb30439",
+        "tree_sha": "0d31b4fa16674620908331083155feefe7b58ab1"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "slowpost/index.html",
+      "preview": "slowpost/preview.webp"
+    },
+    {
+      "path": "sounding-isles",
+      "title": "盲听群岛 · The Sounding Isles",
+      "category": "海图定位",
+      "summary": "一款靠声音寻找灯塔的离线航海游戏。海雾遮住了三座灯塔，你要听辨各自的雾号，从两个船位记录方位，在海图的交点标出灯塔。每找到一座塔，就能读到一封守塔人的信。",
+      "mechanism": "从两个船位听辨雾号、记录方位，利用两条方位线的交点定位灯塔。",
+      "source": {
+        "path": "sounding-isles/README.md",
+        "blob_sha": "1e733d5e3a8d4ba59b87ac79fc6b3f33f344e872",
+        "tree_sha": "8f5a544d58e5a940d3c4e9b0d0daaeeb5b9c4b80"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "sounding-isles/dist/index.html"
+    },
+    {
+      "path": "spindle-atlas",
+      "title": "转瞬印社 · Spindle Atlas",
+      "category": "视觉暂留",
+      "summary": "一间可以把动画带到纸上的诡盘工坊。把月神蛾、海月水母或野兔的十二个姿态排在圆盘上。纸盘始终沿同一方向旋转，镜中的动物却可以顺行、倒放、连续动两轮，甚至完全静止。",
+      "mechanism": "排列十二幅姿态并调转动画播放，生成可打印的纸质诡盘。",
+      "source": {
+        "path": "spindle-atlas/README.md",
+        "blob_sha": "ea4ed3a4f1804adc686d3c63d27a0b3cd0b2b31d",
+        "tree_sha": "1508438b05674babb12640db713f6fb2c2c9d99a"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "spindle-atlas/index.html",
+      "preview": "spindle-atlas/evidence/workbench.png"
+    },
+    {
+      "path": "sunset-chaser",
+      "title": "暮航 · 追着日落飞",
+      "category": "天文模拟",
+      "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。",
+      "mechanism": "改变城市、起飞时间、方向和速度，对照飞行者与地面观察者的太阳高度曲线。",
+      "source": {
+        "path": "sunset-chaser/README.md",
+        "blob_sha": "b3be2c7d45cec67aa48d9f9cc0afca3fa4ae0821",
+        "tree_sha": "aa46762c0647071f884df9ad943851eabba4d264"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "sunset-chaser/dusk-air.html"
+    },
+    {
+      "path": "tessera-ledger",
+      "title": "嵌色账簿 · Tessera Ledger",
+      "category": "马赛克配色",
+      "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。",
+      "mechanism": "依据实际色砖库存重算图像的配色，输出每格铺设坐标、用量与施工图。",
+      "source": {
+        "path": "tessera-ledger/README.md",
+        "blob_sha": "6785cf3d97d822e0aa964784e89514970cd380bb",
+        "tree_sha": "d4cf77c156fa9aa7e2c19e8cccd54fa80f5d9931"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "tessera-ledger/index.html",
+      "preview": "tessera-ledger/evidence/workshop.webp"
+    },
+    {
+      "path": "threadform",
+      "title": "封钉续绕台 · 弦像",
+      "category": "绕线续作",
+      "summary": "《戴珍珠耳环的少女》已经绕完 877 段。原谱的第 878 段要从 017 号钉牵到 045 号，偏偏板边的 043–047 号钉都封住了。你可以保住手里绕好的半幅肖像，把这一段改绕到 042，再把余下每个受影响的落钉逐一核对。",
+      "mechanism": "保留进行中钉线肖像的已绕线段，为被封钉位重排受影响步次并输出工单。",
+      "source": {
+        "path": "threadform/README.md",
+        "blob_sha": "9966d241b00d09868af87ce5865321c6bbe709f9",
+        "tree_sha": "8353eb0d24f4a97e9b7d02d231a431bfb5892936"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "threadform/index.html",
+      "preview": "threadform/evidence/repair.webp"
+    },
+    {
+      "path": "threadprint",
+      "title": "引线 · Threadprint",
+      "category": "钉线生成",
+      "summary": "从正上方的 001 号钉出发，依次绕到 083、010、084……看一只月神蛾的双翼如何在直线交叠处显现。默认底稿在 144 枚圆钉间走出 781 段连续弦线，钉心之间的净线长为 135.95 米。你也可以换一片银杏叶、一枚鹦鹉螺，或导入自己的图片。",
+      "mechanism": "将底图拟合为一条连续钉线，回放叠线过程并输出等大钉位图和绕线谱。",
+      "source": {
+        "path": "threadprint/README.md",
+        "blob_sha": "739d585e5123b0595098c48ab9ce3278c8da171c",
+        "tree_sha": "5c032d4e98b20575627b2848f5206c5c63b1e77a"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "threadprint/index.html",
+      "preview": "threadprint/evidence/desktop.webp"
+    },
+    {
+      "path": "tide-press",
+      "title": "潮汐版画室 · Tide Press",
+      "category": "生成版画",
+      "summary": "一间可以带走的数字木刻工坊。选一块母版，在纸上按住太阳往下拖，看近处的浪头怎样压低。把套色从海青换成赭石，再把这一刻印成一张有留白、有墨标的版画。",
+      "mechanism": "通过参数曲线、分层刻线和种子控制浪形与版纹，调色后输出高分辨率图像。",
+      "source": {
+        "path": "tide-press/README.md",
+        "blob_sha": "d811d67cefcd35d3be1f8634afe1c27d60a24b84",
+        "tree_sha": "b9ec61dc18ed1652aaeefcb9935b562875201f74"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "tide-press/index.html",
+      "preview": "tide-press/preview.webp"
+    },
+    {
+      "path": "tidepool-key",
+      "title": "潮间检索簿 · Intertidal Key",
+      "category": "二歧检索",
+      "summary": "看一幅潮池版画，回答一连串「是／否」，找出画的是哪一种生物。也可以动手改检索表：如果只能看出轮廓像一顶帽子，笠贝和水母还分得开吗？",
+      "mechanism": "按图版可见特征逐项回答是非，编辑特征后重新生成可打印的分类检索表。",
+      "source": {
+        "path": "tidepool-key/README.md",
+        "blob_sha": "c65bb6fa8c79d92de8f4d7fd0d4c8842ce921d05",
+        "tree_sha": "a404ef0b35698f052c51e837cdc12465b39261c4"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "tidepool-key/index.html",
+      "preview": "tidepool-key/evidence/desktop.webp"
+    },
+    {
+      "path": "tidepost",
+      "title": "潮汐邮局 · Tidepost",
+      "category": "时变寻路",
+      "summary": "首航时，船上装着两封信。一封要送去苔顶灯塔，一封要送去鲸骨港。海图上有七座岛，四班潮换一轮。同一条近路，去时走得通，回时可能已经封航。",
+      "mechanism": "在按潮位轮换开放的岛间航线上行动或等待，按最短航程投递并签收信件。",
+      "source": {
+        "path": "tidepost/README.md",
+        "blob_sha": "ee3d44f18a23513907d34cf9f7c9cc3280ead85c",
+        "tree_sha": "8b19284cae58ea7500f7aa653b2b5d5398e3203f"
+      },
+      "listed_in_readme": false,
+      "entrypoint": "tidepost/index.html",
+      "preview": "tidepost/preview.jpg"
+    },
+    {
+      "path": "whale-lift",
+      "title": "鲸跃机 · Whale Lift",
+      "category": "机械设计",
+      "summary": "给纸鲸编一段浮沉，让一枚凸轮把它托出海面。动作谱是你想要的高度，海里的鲸鱼跟随转盘实际能顶出的高度。两者相差多少，可以从图上读出，也可以在纸样上量。",
+      "mechanism": "编辑升程曲线，比较凸轮从动件实际位移，导出可打印的等大凸轮纸样。",
+      "source": {
+        "path": "whale-lift/README.md",
+        "blob_sha": "fa463cd17c1aee1d46a4bfb485bd239eccbba311",
+        "tree_sha": "03528f8284f4d2af898aad8a651cc65845d4f64d"
+      },
+      "listed_in_readme": true,
+      "entrypoint": "whale-lift/index.html",
+      "preview": "whale-lift/evidence/desktop.png"
+    }
+  ]
+}

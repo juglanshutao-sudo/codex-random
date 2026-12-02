@@ -1,0 +1,73 @@
+{"id": "b77-test-40", "text": "Why won't my card show up on the app?", "label": "card_linking", "source": "banking_data/test.csv:42"}
+{"id": "b77-test-80", "text": "I need to know your exchange rates.", "label": "exchange_rate", "source": "banking_data/test.csv:82"}
+{"id": "b77-test-120", "text": "I purchased something in a foreign currency but the rate applied is wrong", "label": "card_payment_wrong_exchange_rate", "source": "banking_data/test.csv:122"}
+{"id": "b77-test-160", "text": "My statement has a dollar I have been charged showing up on it.", "label": "extra_charge_on_statement", "source": "banking_data/test.csv:162"}
+{"id": "b77-test-200", "text": "My withdrawl is still pending.  Why?", "label": "pending_cash_withdrawal", "source": "banking_data/test.csv:202"}
+{"id": "b77-test-240", "text": "If I request that my funds be held, what currencies do you use?", "label": "fiat_currency_support", "source": "banking_data/test.csv:242"}
+{"id": "b77-test-280", "text": "I need my card now!", "label": "card_delivery_estimate", "source": "banking_data/test.csv:282"}
+{"id": "b77-test-320", "text": "When traveling, can I auto top-up my card at certain times?", "label": "automatic_top_up", "source": "banking_data/test.csv:322"}
+{"id": "b77-test-360", "text": "I've tried my card a bunch of times and it never worked.", "label": "card_not_working", "source": "banking_data/test.csv:362"}
+{"id": "b77-test-400", "text": "May I exchange currencies with this?", "label": "exchange_via_app", "source": "banking_data/test.csv:402"}
+{"id": "b77-test-440", "text": "My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?", "label": "lost_or_stolen_card", "source": "banking_data/test.csv:442"}
+{"id": "b77-test-480", "text": "how old do i need to be to get an account for myself", "label": "age_limit", "source": "banking_data/test.csv:482"}
+{"id": "b77-test-520", "text": "How do I get my PIN unlocked?", "label": "pin_blocked", "source": "banking_data/test.csv:522"}
+{"id": "b77-test-560", "text": "Are contactless payments enabled on my new card?", "label": "contactless_not_working", "source": "banking_data/test.csv:562"}
+{"id": "b77-test-600", "text": "how much do you charge to accept transfers", "label": "top_up_by_bank_transfer_charge", "source": "banking_data/test.csv:602"}
+{"id": "b77-test-640", "text": "new customer and filling gas today, it's not working, the thing shows pending half an hour!", "label": "pending_top_up", "source": "banking_data/test.csv:642"}
+{"id": "b77-test-680", "text": "I made a transaction this morning and would like to revert it.", "label": "cancel_transfer", "source": "banking_data/test.csv:682"}
+{"id": "b77-test-720", "text": "can you limit my top up?", "label": "top_up_limits", "source": "banking_data/test.csv:722"}
+{"id": "b77-test-760", "text": "I don't know if this is an issue with the ATM or my account, but I just tried withdrawing 30 pounds from the ATM I'm at now and it only gave me 10. Is this a glitch or what exactly is going on?", "label": "wrong_amount_of_cash_received", "source": "banking_data/test.csv:762"}
+{"id": "b77-test-840", "text": "I completed an in country transfer a few days ago and was sure to check the account information several times since the transaction was completed, but the funds are still not available. What is the problem?", "label": "transfer_not_received_by_recipient", "source": "banking_data/test.csv:842"}
+{"id": "b77-test-880", "text": "To add money to my account, what currencies can I use?", "label": "supported_cards_and_currencies", "source": "banking_data/test.csv:882"}
+{"id": "b77-test-920", "text": "Where can I obtain my virtual card?", "label": "getting_virtual_card", "source": "banking_data/test.csv:922"}
+{"id": "b77-test-960", "text": "Will my card be accepted all over the world?", "label": "card_acceptance", "source": "banking_data/test.csv:962"}
+{"id": "b77-test-1000", "text": "My top-up was cancelled; will I receive a refund?", "label": "top_up_reverted", "source": "banking_data/test.csv:1002"}
+{"id": "b77-test-1040", "text": "I tried making an update to my balance using cheque just yesterday but it doesn't appear to have worked. Should this not be a faster process? I need you to please check over my account because something has went wrong.", "label": "balance_not_updated_after_cheque_or_cash_deposit", "source": "banking_data/test.csv:1042"}
+{"id": "b77-test-1080", "text": "I have a strange payment in my statement", "label": "card_payment_not_recognised", "source": "banking_data/test.csv:1082"}
+{"id": "b77-test-1120", "text": "I no longer live at my address on file, how do I change it?", "label": "edit_personal_details", "source": "banking_data/test.csv:1122"}
+{"id": "b77-test-1160", "text": "Why do you require so many details about my identity?", "label": "why_verify_identity", "source": "banking_data/test.csv:1162"}
+{"id": "b77-test-1200", "text": "I cannot verify my identity", "label": "unable_to_verify_identity", "source": "banking_data/test.csv:1202"}
+{"id": "b77-test-1240", "text": "What do I do with my card PIN?", "label": "get_physical_card", "source": "banking_data/test.csv:1242"}
+{"id": "b77-test-1280", "text": "I like to Mastercard rather than Visa.", "label": "visa_or_mastercard", "source": "banking_data/test.csv:1282"}
+{"id": "b77-test-1320", "text": "How can I top up my account with a card?", "label": "topping_up_by_card", "source": "banking_data/test.csv:1322"}
+{"id": "b77-test-1360", "text": "How can i get multiple disposble cards.", "label": "disposable_card_limits", "source": "banking_data/test.csv:1362"}
+{"id": "b77-test-1400", "text": "I think someone is using my card to make transactions I don't remember.", "label": "compromised_card", "source": "banking_data/test.csv:1402"}
+{"id": "b77-test-1440", "text": "Do all ATMs take this card?", "label": "atm_support", "source": "banking_data/test.csv:1442"}
+{"id": "b77-test-1480", "text": "Help me.  There is a Direct Debit that I didn't make.", "label": "direct_debit_payment_not_recognised", "source": "banking_data/test.csv:1482"}
+{"id": "b77-test-1520", "text": "What do I do if I forget my passcode?  Because I did.", "label": "passcode_forgotten", "source": "banking_data/test.csv:1522"}
+{"id": "b77-test-1560", "text": "Can you tell me why you won't let me get my own money out of the money machine? I know I used the right PIN.", "label": "declined_cash_withdrawal", "source": "banking_data/test.csv:1562"}
+{"id": "b77-test-1600", "text": "My card payment is still on hold, why is it so?", "label": "pending_card_payment", "source": "banking_data/test.csv:1602"}
+{"id": "b77-test-1640", "text": "My phone was stolen", "label": "lost_or_stolen_phone", "source": "banking_data/test.csv:1642"}
+{"id": "b77-test-1680", "text": "Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?", "label": "request_refund", "source": "banking_data/test.csv:1682"}
+{"id": "b77-test-1720", "text": "I tried to make a transfer and it was declined. Why?", "label": "declined_transfer", "source": "banking_data/test.csv:1722"}
+{"id": "b77-test-1760", "text": "The refund isn't showing up on my account.", "label": "Refund_not_showing_up", "source": "banking_data/test.csv:1762"}
+{"id": "b77-test-1800", "text": "My credit card was declined.", "label": "declined_card_payment", "source": "banking_data/test.csv:1802"}
+{"id": "b77-test-1840", "text": "I did transfer, why is it pending", "label": "pending_transfer", "source": "banking_data/test.csv:1842"}
+{"id": "b77-test-1880", "text": "Can you remove my account please?", "label": "terminate_account", "source": "banking_data/test.csv:1882"}
+{"id": "b77-test-1920", "text": "What do I do if an ATM \"stole\" my card?", "label": "card_swallowed", "source": "banking_data/test.csv:1922"}
+{"id": "b77-test-1960", "text": "I got double charged for a payment so how do I fix that?", "label": "transaction_charged_twice", "source": "banking_data/test.csv:1962"}
+{"id": "b77-test-2000", "text": "Can I verify the source of my funds?", "label": "verify_source_of_funds", "source": "banking_data/test.csv:2002"}
+{"id": "b77-test-2040", "text": "What is the number of days I have to wait for my Europe transfer?", "label": "transfer_timing", "source": "banking_data/test.csv:2042"}
+{"id": "b77-test-2080", "text": "I think my card payment has been stopped", "label": "reverted_card_payment?", "source": "banking_data/test.csv:2082"}
+{"id": "b77-test-2120", "text": "What kind of cash machines would allow me to change my PIN?", "label": "change_pin", "source": "banking_data/test.csv:2122"}
+{"id": "b77-test-2160", "text": "I've tried numerous times to submit a transfer of funds. Why isn't it going through?", "label": "beneficiary_not_allowed", "source": "banking_data/test.csv:2162"}
+{"id": "b77-test-2200", "text": "When I made a transfer, there was a fee.  Why?", "label": "transfer_fee_charged", "source": "banking_data/test.csv:2202"}
+{"id": "b77-test-2240", "text": "Will salary be received through this?", "label": "receiving_money", "source": "banking_data/test.csv:2242"}
+{"id": "b77-test-2280", "text": "dont understand why transfer failed", "label": "failed_transfer", "source": "banking_data/test.csv:2282"}
+{"id": "b77-test-2320", "text": "Can I do a bank transfer to put additional money in my account because I am out of money?", "label": "transfer_into_account", "source": "banking_data/test.csv:2322"}
+{"id": "b77-test-2360", "text": "What all is needed to verify the top-up card?", "label": "verify_top_up", "source": "banking_data/test.csv:2362"}
+{"id": "b77-test-2400", "text": "Would it be possible to get another card?", "label": "getting_spare_card", "source": "banking_data/test.csv:2402"}
+{"id": "b77-test-2440", "text": "Can I top up by cheque?", "label": "top_up_by_cash_or_cheque", "source": "banking_data/test.csv:2442"}
+{"id": "b77-test-2480", "text": "How do I receive my physical card", "label": "order_physical_card", "source": "banking_data/test.csv:2482"}
+{"id": "b77-test-2520", "text": "Why is my disposable virtual card being denied?", "label": "virtual_card_not_working", "source": "banking_data/test.csv:2522"}
+{"id": "b77-test-2560", "text": "I did not get the right amount of money when I used a different country's currency.", "label": "wrong_exchange_rate_for_cash_withdrawal", "source": "banking_data/test.csv:2562"}
+{"id": "b77-test-2600", "text": "can i get a description of how to use a disposable virtual card", "label": "get_disposable_virtual_card", "source": "banking_data/test.csv:2602"}
+{"id": "b77-test-2640", "text": "The app denied my topped up.", "label": "top_up_failed", "source": "banking_data/test.csv:2642"}
+{"id": "b77-test-2680", "text": "I made a transfer a few hours ago from a UK banking account.  I do not yet see the transfer.  Please check on this for me.", "label": "balance_not_updated_after_bank_transfer", "source": "banking_data/test.csv:2682"}
+{"id": "b77-test-2760", "text": "Is there an exchange fee?", "label": "exchange_charge", "source": "banking_data/test.csv:2762"}
+{"id": "b77-test-2800", "text": "Is there a fee for using a European bank card to top up?", "label": "top_up_by_card_charge", "source": "banking_data/test.csv:2802"}
+{"id": "b77-test-2840", "text": "Could you please activate my card", "label": "activate_my_card", "source": "banking_data/test.csv:2842"}
+{"id": "b77-test-2920", "text": "Am I able to order a new card and have it sent to me in China?", "label": "card_about_to_expire", "source": "banking_data/test.csv:2922"}
+{"id": "b77-test-2960", "text": "Is the top up feature available on the Apple Watch?", "label": "apple_pay_or_google_pay", "source": "banking_data/test.csv:2962"}
+{"id": "b77-test-3000", "text": "What can I use to verify my identify?", "label": "verify_my_identity", "source": "banking_data/test.csv:3002"}
+{"id": "b77-test-3040", "text": "I live in the US but want to get a card", "label": "country_support", "source": "banking_data/test.csv:3042"}

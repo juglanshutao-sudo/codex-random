@@ -1,0 +1,16 @@
+test_cli (test_bearings.CompassTests.test_cli) ... ok
+test_invalid_input (test_bearings.CompassTests.test_invalid_input) ... ok
+test_mixture_and_cutoff (test_bearings.CompassTests.test_mixture_and_cutoff) ... ok
+test_rotation_duplication_period_and_units (test_bearings.CompassTests.test_rotation_duplication_period_and_units) ... ok
+test_seam (test_bearings.CompassTests.test_seam) ... ok
+test_binomial_and_interval_oracles (test_review.ReviewRegression.test_binomial_and_interval_oracles) ... ok
+test_boundary_rotations_and_neighboring_directions (test_review.ReviewRegression.test_boundary_rotations_and_neighboring_directions) ... ok
+test_exact_degree_integers_and_targets (test_review.ReviewRegression.test_exact_degree_integers_and_targets) ... ok
+test_extreme_radians_with_independent_constants (test_review.ReviewRegression.test_extreme_radians_with_independent_constants) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.971s
+
+OK
+48,000 post-review fixed and IID trials matched the archived data.
+400 paired V0/V1 trials agree; 124 coverage/error grid cells reproduced; all 4 gates pass.

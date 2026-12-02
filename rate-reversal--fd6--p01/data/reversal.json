@@ -1,0 +1,48 @@
+{
+  "crude": {
+    "a": "39/110",
+    "b": "41/55",
+    "difference": "-43/110"
+  },
+  "estimand": "standardized binary-rate difference, A minus B",
+  "kitagawa": {
+    "composition": "-27/55",
+    "within": "1/10"
+  },
+  "standardized": {
+    "attaining_missing_rates": {
+      "lower": [],
+      "upper": []
+    },
+    "lower": "1/10",
+    "sign": "positive",
+    "upper": "1/10"
+  },
+  "strata": [
+    {
+      "a_rate": "9/10",
+      "a_sample_share": "1/11",
+      "b_rate": "4/5",
+      "b_sample_share": "10/11",
+      "composition_effect": "-153/220",
+      "lower_contribution": "1/20",
+      "rate_effect": "1/20",
+      "stratum": "easy",
+      "target_share": "1/2",
+      "upper_contribution": "1/20"
+    },
+    {
+      "a_rate": "3/10",
+      "a_sample_share": "10/11",
+      "b_rate": "1/5",
+      "b_sample_share": "1/11",
+      "composition_effect": "9/44",
+      "lower_contribution": "1/20",
+      "rate_effect": "1/20",
+      "stratum": "hard",
+      "target_share": "1/2",
+      "upper_contribution": "1/20"
+    }
+  ],
+  "strict_simpson_reversal": true
+}

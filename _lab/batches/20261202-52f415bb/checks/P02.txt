@@ -1,0 +1,16 @@
+Git archive 5b44a857599d8a78ab72e3e7a239d98417bef6cf expiry-ledger--52f415bb--p02
+$ python -B -m unittest -v
+test_action_and_targets_invariant_under_change_of_unit (test_currency.CostUnits.test_action_and_targets_invariant_under_change_of_unit) ... ok
+test_fraction_tree (test_ledger.Checks.test_fraction_tree) ... ok
+test_full_fifo_kernel (test_ledger.Checks.test_full_fifo_kernel) ... ok
+test_invalid (test_ledger.Checks.test_invalid) ... ok
+test_one_day (test_ledger.Checks.test_one_day) ... ok
+test_order_arrives_tomorrow (test_ledger.Checks.test_order_arrives_tomorrow) ... ok
+test_physical_units_agree_on_deterministic_case (test_ledger.Checks.test_physical_units_agree_on_deterministic_case) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+OK
+
+Exit 0

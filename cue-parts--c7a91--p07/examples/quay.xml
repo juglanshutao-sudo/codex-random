@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+ <teiHeader><fileDesc><titleStmt><title>The Last Ferry</title></titleStmt><publicationStmt><p>Original rehearsal edition</p></publicationStmt><sourceDesc><p>Written for this demonstration.</p></sourceDesc></fileDesc>
+ <profileDesc><particDesc><listPerson>
+  <person xml:id="ines"><persName>Inès Vale</persName></person>
+  <person xml:id="jean-luc"><persName>Jean-Luc Bell</persName></person>
+  <person xml:id="watch"><persName>The Watch</persName></person>
+ </listPerson></particDesc></profileDesc></teiHeader>
+ <text><body>
+  <div type="act" n="I"><head>Low water</head>
+   <div type="scene" n="1"><head>The west quay</head>
+    <stage>Before dawn. A brass key rests on the winch.</stage>
+    <sp xml:id="q01" who="#ines"><speaker>INÈS</speaker><lg><l>The tide is writing on the wall.</l><l>Who taught the river how to spell?</l></lg></sp>
+    <sp xml:id="q02" who="#watch"><speaker>WATCH</speaker><p>I have one order. Hold the light! <stage>Raises a shutter.</stage></p></sp>
+    <sp xml:id="q03" who="#jean-luc"><speaker>JEAN-LUC</speaker><p>Two boats. One crossing.</p></sp>
+    <sp xml:id="q04" who="#watch"><speaker>WATCH</speaker><p>For the ones offshore, hold <hi>the</hi> light. <note>A copyist underlined this word.</note></p></sp>
+    <sp xml:id="q05" who="#jean-luc"><speaker>JEAN-LUC</speaker><stage>Slides the key across the stones.</stage></sp>
+    <stage>The bell rope snaps taut.</stage>
+    <sp xml:id="q06" who="#ines #jean-luc"><speaker>TOGETHER</speaker><lg><l>Give us the wick. <stage>They cup the flame.</stage></l><l>Give us one more minute.</l></lg></sp>
+    <sp xml:id="q07" who="#watch"><speaker>WATCH</speaker><p>Write &lt;west&gt; &amp; wait.</p></sp>
+    <sp xml:id="q08" who="#ines"><speaker>INÈS</speaker><p>I can read it from here.</p></sp>
+   </div>
+   <div type="scene" n="2"><head>The lantern room</head>
+    <stage>A match scratches in the dark.</stage>
+    <sp xml:id="r01" who="#ines"><speaker>INÈS</speaker><p>The last ferry has no name.</p></sp>
+    <sp xml:id="r02" who="#jean-luc"><speaker>JEAN-LUC</speaker><p>Then write your own.</p></sp>
+    <sp xml:id="r03" who="#ines"><speaker>INÈS</speaker><p>Inès. <stage>She writes.</stage> Home by water.</p></sp>
+   </div>
+  </div>
+  <div type="act" n="II"><head>First sailing</head><div type="scene" n="1"><head>The far bank</head>
+   <sp xml:id="b01" who="#ines"><speaker>INÈS</speaker><p>Someone has left a lamp for us.</p></sp>
+  </div></div>
+ </body></text></TEI>

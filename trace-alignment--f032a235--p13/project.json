@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P13",
+  "slot": "P13",
+  "title": "事件轨迹对齐 · Trace Alignment",
+  "category": "G",
+  "path": "trace-alignment--f032a235--p13",
+  "purpose": "流程分析人员定位事件日志偏离流程模型的最小见证",
+  "core_mechanism": "在工作流网标识与日志游标的乘积上搜索同步、模型和日志移动",
+  "inputs_outputs": "Petri 网与事件轨迹 → 带代价的对齐及可重放偏差证书",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532",
+    "V2": "3cd2a7621280c0d4748f38fb4b288ac31d5ca38e",
+    "V3": "c7a2166059cb923950ca6099c47e547d1a29a765"
+  },
+  "owner": "/root/p13",
+  "review": "reviews/README.md",
+  "run": "python3 trace_align.py align examples/invoice.json examples/invoices.csv -o invoice-alignment.json",
+  "demo": "evidence/tie-alternative.json",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "a63155e1be4f9d0349d74a0a4896847547197be4"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P09",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P09",
+  "name": "断层花园 · Fault Garden",
+  "category": "B",
+  "project_path": "fault-garden--33f78d6c--p09",
+  "summary": "玩家规划岩层开裂路径完成不同关卡。沿六角地块定向释放裂隙并在有限操作内触及目标、保全保护区。",
+  "purpose": "玩家规划岩层开裂路径完成不同关卡",
+  "core_mechanism": "沿六角地块定向释放裂隙并在有限操作内触及目标、保全保护区",
+  "inputs_outputs": "关卡与动作→胜负、撤销和重玩",
+  "conditions": "浏览器",
+  "owner": "/root/p09",
+  "research": false,
+  "keywords": [
+    "体验",
+    "B",
+    "fault-garden"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "a085c52246931b864da352a28fde03c51f542ba7",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/browser-v3.txt",
+  "demo": "offline.zip",
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
+  "references": [
+    "https://www.redblobgames.com/grids/hexagons/",
+    "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/net.html",
+    "https://store.steampowered.com/app/590380/Into_the_Breach/"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "engine.js": "9cea2953ff0a328666fd0fafd5a36e5b7e657825055d612f6a087cc66721b02a",
+    "game.js": "4473fbb16bfc2e14573583e1d0dcc87e76c075f3c76607b866de3d20e0164e62",
+    "index.html": "5dc087f9207c5c3fe9a0268e6fc21d6f39d6c246866ff901610e57c7f6d0b361",
+    "style.css": "8501c06d2a1ebcbb286722e0fb8c8a53ad17b419f88fba173a2d0721246e2c39",
+    "terrain.js": "f1b716a4e2c069a4721816f16c0fa5549bbcc19b186210ac553f7f98f510258d",
+    "tests/browser.py": "69f7b73d82e6d870ca39b91c56911b3f1491ee888a0e40acddf5c0ff80c041cf",
+    "tests/engine.test.cjs": "c3e29d9f099a9089053d7a34284fff0e58751bf60656d8dc1e2f6767590756bb"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

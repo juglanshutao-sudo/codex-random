@@ -1,0 +1,341 @@
+{
+  "profile": "xliff-2.0-source-anchored/v3",
+  "units": [
+    {
+      "file": "shipping",
+      "unit": "permitted",
+      "streams": {
+        "source": [
+          {
+            "role": "open",
+            "id": "weight",
+            "segment": "caption",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": "x",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "weight",
+            "segment": "caption",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": "y",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          }
+        ],
+        "target": [
+          {
+            "role": "open",
+            "id": "weight",
+            "segment": "caption",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": "x",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "weight",
+            "segment": "caption",
+            "xml": "pc",
+            "copy_of": null,
+            "data_ref": "y",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "open",
+            "id": "w2",
+            "segment": "caption",
+            "xml": "sc",
+            "copy_of": null,
+            "data_ref": "x",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "close",
+            "id": "w2",
+            "segment": "caption",
+            "xml": "ec",
+            "copy_of": null,
+            "data_ref": "y",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "no"
+          },
+          {
+            "role": "placeholder",
+            "id": "status",
+            "segment": "caption",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "icon",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "open",
+          "id": "weight",
+          "source": "caption",
+          "target": "caption"
+        },
+        {
+          "action": "retained",
+          "role": "close",
+          "id": "weight",
+          "source": "caption",
+          "target": "caption"
+        },
+        {
+          "action": "permitted-data-reuse",
+          "role": "open",
+          "id": "w2",
+          "target": "caption",
+          "data_ref": "x",
+          "base": "weight",
+          "source": "caption"
+        },
+        {
+          "action": "permitted-data-reuse",
+          "role": "close",
+          "id": "w2",
+          "target": "caption",
+          "data_ref": "y",
+          "base": "weight",
+          "source": "caption"
+        },
+        {
+          "action": "new-data",
+          "role": "placeholder",
+          "id": "status",
+          "target": "caption",
+          "data_ref": "icon"
+        }
+      ],
+      "diagnostics": [],
+      "status": "clear"
+    },
+    {
+      "file": "shipping",
+      "unit": "restricted",
+      "streams": {
+        "source": [
+          {
+            "role": "placeholder",
+            "id": "crate",
+            "segment": "code",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "no",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ],
+        "target": [
+          {
+            "role": "placeholder",
+            "id": "crate",
+            "segment": "code",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "no",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "extra",
+            "segment": "code",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "crate",
+          "source": "code",
+          "target": "code"
+        }
+      ],
+      "diagnostics": [
+        {
+          "level": "review",
+          "rule": "DATA_REUSE_RESTRICTED",
+          "segment": "code",
+          "side": "target",
+          "code": "extra",
+          "detail": "Sole matching source code forbids copying. Candidates: crate (canCopy=no)",
+          "data_refs": [
+            "var"
+          ],
+          "candidates": [
+            {
+              "id": "crate",
+              "can_copy": "no",
+              "segments": [
+                "code"
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "file": "shipping",
+      "unit": "shared",
+      "streams": {
+        "source": [
+          {
+            "role": "placeholder",
+            "id": "from",
+            "segment": "route",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "no",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "to",
+            "segment": "route",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ],
+        "target": [
+          {
+            "role": "placeholder",
+            "id": "from",
+            "segment": "route",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "no",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "to",
+            "segment": "route",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          },
+          {
+            "role": "placeholder",
+            "id": "repeat",
+            "segment": "route",
+            "xml": "ph",
+            "copy_of": null,
+            "data_ref": "var",
+            "can_copy": "yes",
+            "can_delete": "yes",
+            "reorder": "yes",
+            "overlap": "yes"
+          }
+        ]
+      },
+      "lineage": [
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "from",
+          "source": "route",
+          "target": "route"
+        },
+        {
+          "action": "retained",
+          "role": "placeholder",
+          "id": "to",
+          "source": "route",
+          "target": "route"
+        }
+      ],
+      "diagnostics": [
+        {
+          "level": "review",
+          "rule": "DATA_REUSE_AMBIGUOUS",
+          "segment": "route",
+          "side": "target",
+          "code": "repeat",
+          "detail": "Several source codes have this exact role/reference sequence. Candidates: from (canCopy=no), to (canCopy=yes)",
+          "data_refs": [
+            "var"
+          ],
+          "candidates": [
+            {
+              "id": "from",
+              "can_copy": "no",
+              "segments": [
+                "route"
+              ]
+            },
+            {
+              "id": "to",
+              "can_copy": "yes",
+              "segments": [
+                "route"
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "review"
+    }
+  ],
+  "summary": {
+    "clear": 1,
+    "review": 2,
+    "violation": 0
+  }
+}

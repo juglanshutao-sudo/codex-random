@@ -1,0 +1,176 @@
+{
+  "schema": "fork-map/1",
+  "hash_data": true,
+  "sidecar_limit": 0,
+  "summary": {
+    "paired": 3,
+    "orphan": 1,
+    "ambiguous": 2,
+    "unavailable": 0,
+    "sidecars": 6,
+    "attention": 5
+  },
+  "input_issues": [],
+  "sidecars": [
+    {
+      "sidecar": "Folio/._Cliff.txt",
+      "occurrence": 1,
+      "target": "Folio/Cliff.txt",
+      "pairing": "paired",
+      "size": 56,
+      "issues": [
+        "descriptor-fault"
+      ],
+      "entries": [
+        {
+          "index": 1,
+          "id": 2,
+          "type": "Resource fork",
+          "start": 50,
+          "end": 56,
+          "length": 6,
+          "issues": [
+            "overlap"
+          ],
+          "overlap_group": 1
+        },
+        {
+          "index": 2,
+          "id": 4,
+          "type": "Comment",
+          "start": 54,
+          "end": 56,
+          "length": 2,
+          "issues": [
+            "overlap"
+          ],
+          "overlap_group": 1
+        }
+      ],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 2,
+      "table_end": 50,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "sidecar_sha256": "924ab5b00ea79b894b791c9b0bf6ff56ee265cca518814fc3c02b1f208f79d72",
+      "target_kind": "file",
+      "data_size": 15,
+      "data_sha256": "3aec68376377d0d222726aedae60d9c52f1e95cc61cabb250cfbb5a30fe2e462"
+    },
+    {
+      "sidecar": "Folio/._Harbor",
+      "occurrence": 1,
+      "target": "Folio/Harbor",
+      "pairing": "ambiguous",
+      "size": 26,
+      "issues": [],
+      "entries": [],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 0,
+      "table_end": 26,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "sidecar_sha256": "17c88df6b56c6e2b4ddd1bc6c576159af8197e8ada88bd97105f55e21213a763"
+    },
+    {
+      "sidecar": "Folio/._Inlet.txt",
+      "occurrence": 1,
+      "target": "Folio/Inlet.txt",
+      "pairing": "orphan",
+      "size": 42,
+      "issues": [],
+      "entries": [
+        {
+          "index": 1,
+          "id": 2,
+          "type": "Resource fork",
+          "start": 38,
+          "end": 42,
+          "length": 4,
+          "issues": [],
+          "sha256": "8a28929ac7f9a17e97a421ac2cd63ac73568ebe87bc0cee641a193d91c761577"
+        }
+      ],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 1,
+      "table_end": 38,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "sidecar_sha256": "da3420dc01ad695874eb29cdf4c0502864401b4532bd91e419c4744370ebd865"
+    },
+    {
+      "sidecar": "Folio/._Tides",
+      "occurrence": 1,
+      "target": "Folio/Tides",
+      "pairing": "paired",
+      "size": 32,
+      "issues": [
+        "truncated-descriptors"
+      ],
+      "entries": [],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 1,
+      "table_end": 38,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "complete_descriptors": 0,
+      "sidecar_sha256": "39d24ff9ea69b5f2fa74f6c6a430b4b8f4e747856326a1953cfcc482c96021e4",
+      "target_kind": "file",
+      "data_size": 6,
+      "data_sha256": "aaa7f79797722fb54fff2448334f8c4195b20842d402d5204a17f68045fe40d3"
+    },
+    {
+      "sidecar": "__MACOSX/Folio/._Coast.txt",
+      "occurrence": 1,
+      "target": "Folio/Coast.txt",
+      "pairing": "paired",
+      "size": 87,
+      "issues": [],
+      "entries": [
+        {
+          "index": 1,
+          "id": 9,
+          "type": "Finder info",
+          "start": 50,
+          "end": 82,
+          "length": 32,
+          "issues": []
+        },
+        {
+          "index": 2,
+          "id": 2,
+          "type": "Resource fork",
+          "start": 82,
+          "end": 87,
+          "length": 5,
+          "issues": [],
+          "sha256": "93e1026f60d8bcd6e0ec32ab1954db883d21c06b3fe4ba29b1f35c21a21b0712"
+        }
+      ],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 2,
+      "table_end": 50,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "sidecar_sha256": "663c7c6f8630c83502129e783a95dec5f7562586c3bd351a6c458c1af058e588",
+      "target_kind": "file",
+      "data_size": 24,
+      "data_sha256": "85351a7447825ad33b8e189d2204c3d52b52c17fb56a7a000a83c0e1424a4f40"
+    },
+    {
+      "sidecar": "__MACOSX/Folio/._Harbor",
+      "occurrence": 1,
+      "target": "Folio/Harbor",
+      "pairing": "ambiguous",
+      "size": 26,
+      "issues": [],
+      "entries": [],
+      "magic": "00051607",
+      "version": "00020000",
+      "declared_entries": 0,
+      "table_end": 26,
+      "platform_hex": "4d6163204f5320582020202020202020",
+      "sidecar_sha256": "17c88df6b56c6e2b4ddd1bc6c576159af8197e8ada88bd97105f55e21213a763"
+    }
+  ]
+}

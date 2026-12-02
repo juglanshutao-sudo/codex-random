@@ -1,0 +1,111 @@
+{
+  "schema": 3,
+  "inputs": {
+    "photos": {
+      "basename": "photos.csv",
+      "sha256": "e105e623d9760de54447b00d76fed9eecd8622448783a877a14f19def1f5490a"
+    },
+    "anchors": {
+      "basename": "anchors.csv",
+      "sha256": "17a64ca61b53ee150c7ea14818cc9501af1ee07deab92918f7503d75a6d1dc60"
+    },
+    "gpx1": {
+      "basename": "support.gpx",
+      "sha256": "c220354f89271f9a405e54d244f99db51ac784d59a49aefb104387f318b324ab"
+    },
+    "clock_checks": {
+      "basename": "checks-contradiction.csv",
+      "sha256": "b7b1cb122eb80ff4b3eb98383979db9e8676f417dc271e58a4b7a33c91a18803"
+    }
+  },
+  "clock_checks": [
+    {
+      "check_id": "check-first",
+      "camera": "demo",
+      "session": "lap",
+      "local": "2002-04-21T10:37:03",
+      "utc": "2002-04-21T14:37:01.020Z",
+      "bound_s": "0.05",
+      "state": "consistent",
+      "predicted_utc": "2002-04-21T14:37:01Z",
+      "utc_remainder_us": "0",
+      "mode": "bracket",
+      "residual_s": -0.02,
+      "combined_bound_s": 0.2,
+      "interval_nominal_utc": [
+        "2002-04-21T14:36:48Z",
+        "2002-04-21T14:38:08Z"
+      ]
+    },
+    {
+      "check_id": "check-second",
+      "camera": "demo",
+      "session": "lap",
+      "local": "2002-04-21T10:38:34",
+      "utc": "2002-04-21T14:38:35.100Z",
+      "bound_s": "0.05",
+      "state": "contradicted",
+      "predicted_utc": "2002-04-21T14:38:32Z",
+      "utc_remainder_us": "0",
+      "mode": "bracket",
+      "residual_s": -3.1,
+      "combined_bound_s": 0.2,
+      "interval_nominal_utc": [
+        "2002-04-21T14:38:08Z",
+        "2002-04-21T14:39:28Z"
+      ]
+    }
+  ],
+  "photo_metadata_columns": {
+    "source_point": "source_point"
+  },
+  "photos": 8,
+  "located": 4,
+  "status_counts": {
+    "located": 4,
+    "clock_contradicted": 4
+  },
+  "split_counts": {},
+  "settings": {
+    "max_gap_s": 60,
+    "single_max_age_s": 21600,
+    "single_drift_ppm": 100
+  },
+  "uncertainty": "Conditional clock-time bounds only. No spatial accuracy estimate.",
+  "clocks": [
+    {
+      "camera": "demo",
+      "session": "lap",
+      "zone": "-04:00",
+      "anchors": [
+        {
+          "nominal_utc": "2002-04-21T14:36:48Z",
+          "reference_utc": "2002-04-21T14:36:46Z",
+          "bound_s": 0.15,
+          "metadata": {}
+        },
+        {
+          "nominal_utc": "2002-04-21T14:38:08Z",
+          "reference_utc": "2002-04-21T14:38:06Z",
+          "bound_s": 0.15,
+          "metadata": {}
+        },
+        {
+          "nominal_utc": "2002-04-21T14:39:28Z",
+          "reference_utc": "2002-04-21T14:39:26Z",
+          "bound_s": 0.15,
+          "metadata": {}
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "gpx1/t1/s1/r1",
+      "name": "",
+      "points": 9,
+      "start": "2002-04-21T14:36:46Z",
+      "end": "2002-04-21T14:39:26Z"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "peak_hold_negative_control": {
+    "window_start_s": 2.2,
+    "held_amplitude": 0.999,
+    "window_db": -19.999943
+  },
+  "identity_experiment": {
+    "same_manifest_path": "delivery.mka",
+    "issued_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+    "repeat": "unchanged",
+    "redelivered_sha256": "e22e40c7c0f9edb06ee72d9201919b09b5ce26c574bb7c73482902f95bdd37d2",
+    "redelivery_decision": [
+      "SOURCE_REPLACED",
+      "TRUE_PEAK_HIGH"
+    ]
+  },
+  "timing_experiment": {
+    "generated_windows_s": [
+      [
+        0.34,
+        0.36
+      ],
+      [
+        0.73,
+        0.75
+      ],
+      [
+        1.01,
+        1.03
+      ]
+    ],
+    "channel_with_signal": 2,
+    "duration_s": 1.037,
+    "sample_peak_dbfs": -3.27474,
+    "global_dbtp": -0.26,
+    "peak_trace": {
+      "state": "located",
+      "method": "192 kHz resampling; 100 ms channel peak windows; decoded stream time",
+      "windows_scanned": 11,
+      "local_max_dbtp": -0.260265,
+      "events": [
+        {
+          "start_s": 0.3,
+          "end_s": 0.4,
+          "channels": [
+            2
+          ],
+          "local_peak_dbtp": -0.260265,
+          "worst_window_start_s": 0.3
+        },
+        {
+          "start_s": 0.7,
+          "end_s": 0.8,
+          "channels": [
+            2
+          ],
+          "local_peak_dbtp": -0.260265,
+          "worst_window_start_s": 0.7
+        },
+        {
+          "start_s": 1.0,
+          "end_s": 1.037,
+          "channels": [
+            2
+          ],
+          "local_peak_dbtp": -0.260265,
+          "worst_window_start_s": 1.0
+        }
+      ],
+      "local_minus_global_db": -0.000265
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "bext-ledger/audit-1",
+  "catalog_assets": 5,
+  "unresolved_candidates": [],
+  "readable_files": 5,
+  "read_errors": [],
+  "finding_counts": {
+    "verified": 5
+  },
+  "assets": [
+    {
+      "reference": "REEL-001",
+      "catalog_paths": [
+        "bell.wav"
+      ],
+      "observed_paths": [
+        "bell.wav"
+      ],
+      "differences": {},
+      "core": {
+        "file_name": "examples/pier/deposit/bell.wav",
+        "differences": {}
+      },
+      "findings": [
+        "verified"
+      ]
+    },
+    {
+      "reference": "REEL-002",
+      "catalog_paths": [
+        "gate.wav"
+      ],
+      "observed_paths": [
+        "gate.wav"
+      ],
+      "differences": {},
+      "core": {
+        "file_name": "examples/pier/deposit/gate.wav",
+        "differences": {}
+      },
+      "findings": [
+        "verified"
+      ]
+    },
+    {
+      "reference": "REEL-003",
+      "catalog_paths": [
+        "rope.wav"
+      ],
+      "observed_paths": [
+        "rope.wav"
+      ],
+      "differences": {},
+      "core": {
+        "file_name": "examples/pier/deposit/rope.wav",
+        "differences": {}
+      },
+      "findings": [
+        "verified"
+      ]
+    },
+    {
+      "reference": "REEL-004",
+      "catalog_paths": [
+        "radio.wav"
+      ],
+      "observed_paths": [
+        "radio.wav"
+      ],
+      "differences": {},
+      "core": {
+        "file_name": "examples/pier/deposit/radio.wav",
+        "differences": {}
+      },
+      "findings": [
+        "verified"
+      ]
+    },
+    {
+      "reference": "REEL-005",
+      "catalog_paths": [
+        "horn.wav"
+      ],
+      "observed_paths": [
+        "horn.wav"
+      ],
+      "differences": {},
+      "core": {
+        "file_name": "examples/pier/deposit/horn.wav",
+        "differences": {}
+      },
+      "findings": [
+        "verified"
+      ]
+    }
+  ],
+  "core_catalog": {
+    "checked_columns": [
+      "Description",
+      "Originator",
+      "OriginationDate",
+      "OriginationTime",
+      "TimeReference",
+      "BextVersion",
+      "UMID",
+      "LoudnessValue",
+      "LoudnessRange",
+      "MaxTruePeakLevel",
+      "MaxMomentaryLoudness",
+      "MaxShortTermLoudness",
+      "CodingHistory"
+    ],
+    "unchecked_columns": [
+      "TimeReference (translated)",
+      "IARL",
+      "IART",
+      "ICMS",
+      "ICMT",
+      "ICOP",
+      "ICRD",
+      "IDIT",
+      "IENG",
+      "IGNR",
+      "IKEY",
+      "IMED",
+      "INAM",
+      "IPRD",
+      "ISBJ",
+      "ISFT",
+      "ISRC",
+      "ISRF",
+      "ITCH"
+    ],
+    "rows": 5
+  }
+}

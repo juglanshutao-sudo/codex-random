@@ -1,0 +1,13 @@
+{
+  "quorum": 2,
+  "min_minutes": 45,
+  "display_zone": "America/New_York",
+  "availability": [
+    {"person":"Ana","zone":"America/New_York","start":"2026-11-01T00:30","end":"2026-11-01T01:15","end_fold":0},
+    {"person":"Ana","zone":"America/New_York","start":"2026-11-01T01:00","start_fold":0,"end":"2026-11-01T01:30","end_fold":0},
+    {"person":"Ana","zone":"America/New_York","start":"2026-11-01T01:30","start_fold":0,"end":"2026-11-01T01:45","end_fold":1},
+    {"person":"Bea","zone":"Europe/London","start":"2026-11-01T04:30","end":"2026-11-01T05:45"},
+    {"person":"Chen","zone":"America/Los_Angeles","start":"2026-10-31T22:30","end":"2026-11-01T00:00"},
+    {"person":"Dee","zone":"Asia/Tokyo","start":"2026-11-01T15:45","end":"2026-11-01T16:30"}
+  ]
+}

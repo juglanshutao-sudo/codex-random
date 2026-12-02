@@ -1,0 +1,6 @@
+Command: python porcelain.py render output-alias.wav --score own-score.csv --rate 24000 --solo Cobalt
+Exit: 2 
+stderr: porcelain: input and output refer to the same file
+Score SHA-256 before: ff9c650ad7cbd91cd756e8afd2ca2c896c9fa7a8cafa0356e032327abf9c3964 
+Score SHA-256 after:  ff9c650ad7cbd91cd756e8afd2ca2c896c9fa7a8cafa0356e032327abf9c3964
+Both names still identify the original score inode.

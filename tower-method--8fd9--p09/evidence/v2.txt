@@ -1,0 +1,27 @@
+test_cli_bad_json_and_open_exit (test_composer.Composition.test_cli_bad_json_and_open_exit) ... ok
+test_cli_roundtrip (test_composer.Composition.test_cli_roundtrip) ... ok
+test_collision_away_from_rounds (test_composer.Composition.test_collision_away_from_rounds) ... ok
+test_input_rejections (test_composer.Composition.test_input_rejections) ... ok
+test_internal_rounds (test_composer.Composition.test_internal_rounds) ... ok
+test_open_splice (test_composer.Composition.test_open_splice) ... ok
+test_sbs (test_composer.Composition.test_sbs) ... ok
+test_art_classroom_warning_and_effect (test_rehearsal.Announcements.test_art_classroom_warning_and_effect) ... ok
+test_bad_announcement (test_rehearsal.Announcements.test_bad_announcement) ... ok
+test_no_assumed_warning (test_rehearsal.Announcements.test_no_assumed_warning) ... ok
+test_all_legal_explicit_patterns (test_rules.Rules.test_all_legal_explicit_patterns) ... ok
+test_external_places_and_internal_gap (test_rules.Rules.test_external_places_and_internal_gap) ... ok
+test_full_equivalence_and_malformed (test_rules.Rules.test_full_equivalence_and_malformed) ... ok
+test_plain_bob_minor_reference (test_rules.Rules.test_plain_bob_minor_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.208s
+
+OK
+SMF 0 / 480 PPQ / 90 BPM / Tubular Bells / 222 on-off pairs; all pitches and ticks match 37 rows. Cues single/bob/single at 7920, 17280, 26640 ticks.
+Hunt Major, 16 changes, 17 rows, 136 note pairs, all pitches/ticks/velocities match, final off 17250
+SBS change 10 B 315264 ''
+SBS change 12 B 132564 'single'
+SBS change 22 B 216345 ''
+SBS change 24 B 132645 'bob'
+SBS change 34 B 214356 ''
+SBS change 36 B 123456 'single'

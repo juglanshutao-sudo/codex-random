@@ -1,0 +1,15 @@
+{
+  "start": "S",
+  "rules": [
+    {"lhs":"S",  "pair":["NP","VP"]},
+    {"lhs":"VP", "pair":["V","NP"]},
+    {"lhs":"VP", "pair":["VP","PP"]},
+    {"lhs":"NP", "pair":["NP","PP"]},
+    {"lhs":"PP", "pair":["P","NP"]},
+    {"lhs":"NP", "token":"I"},
+    {"lhs":"NP", "token":"foxes"},
+    {"lhs":"NP", "token":"binoculars"},
+    {"lhs":"V",  "token":"saw"},
+    {"lhs":"P",  "token":"with"}
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "status": "feasible",
+  "counts": {
+    "assembled": 33,
+    "feasible": 1,
+    "voltage_only": 22,
+    "current_only": 0,
+    "both": 10,
+    "power_only": 0,
+    "voltage_power": 0,
+    "current_power": 0,
+    "voltage_current_power": 0
+  },
+  "limits": {
+    "target_v": 1.87,
+    "max_error_v": 0.04,
+    "max_source_ma": 0.2
+  },
+  "pairs": [
+    {
+      "top": "P18K",
+      "bottom": "P12K",
+      "top_ohm": 18000.0,
+      "bottom_ohm": 12000.0,
+      "low_v": 1.83116103174679,
+      "high_v": 1.8981567671980126,
+      "nom_v": 1.8656716417910448,
+      "open_nom_v": 2.0,
+      "worst_error_v": 0.03883896825321002,
+      "peak_source_ma": 0.17681520817555585,
+      "nom_source_ma": 0.17412935323383086,
+      "nom_bottom_ma": 0.15547263681592038,
+      "nom_load_ma": 0.018656716417910446,
+      "nominal_power": {
+        "top_mw": 0.5457785698373803,
+        "bottom_mw": 0.29006088958194104
+      },
+      "power_rating_check": "unspecified",
+      "power": {
+        "top": {
+          "peak_mw": 0.5621823760378138,
+          "max_mw": null,
+          "headroom_mw": null,
+          "witness": {
+            "vin_v": 5.05,
+            "top_ohm": 17982.0,
+            "bottom_ohm": 11988.0,
+            "load_ohm": 90000.0
+          }
+        },
+        "bottom": {
+          "peak_mw": 0.29994997609553864,
+          "max_mw": null,
+          "headroom_mw": null,
+          "witness": {
+            "vin_v": 5.05,
+            "top_ohm": 17982.0,
+            "bottom_ohm": 12012.0,
+            "load_ohm": 110000.0
+          }
+        }
+      },
+      "over_voltage_allowance_v": 0,
+      "over_budget_ma": 0,
+      "corners": {
+        "low_v": {
+          "vin_v": 4.95,
+          "top_ohm": 18018.0,
+          "bottom_ohm": 11988.0,
+          "load_ohm": 90000.0
+        },
+        "high_v": {
+          "vin_v": 5.05,
+          "top_ohm": 17982.0,
+          "bottom_ohm": 12012.0,
+          "load_ohm": 110000.0
+        },
+        "peak_source_ma": {
+          "vin_v": 5.05,
+          "top_ohm": 17982.0,
+          "bottom_ohm": 11988.0,
+          "load_ohm": 90000.0
+        }
+      }
+    }
+  ],
+  "diagnostics": {}
+}

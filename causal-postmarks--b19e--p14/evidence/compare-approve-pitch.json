@@ -1,0 +1,46 @@
+{
+  "left": "approve",
+  "right": "pitch",
+  "relation": "after",
+  "columns": [
+    "desk",
+    "editor",
+    "press"
+  ],
+  "left_clock": [
+    3,
+    1,
+    3
+  ],
+  "right_clock": [
+    0,
+    1,
+    0
+  ],
+  "chain": [
+    {
+      "start": "pitch",
+      "end": "read",
+      "kind": "message",
+      "label": "pitch#71"
+    },
+    {
+      "start": "read",
+      "end": "ink",
+      "kind": "local",
+      "label": "press"
+    },
+    {
+      "start": "ink",
+      "end": "proof",
+      "kind": "message",
+      "label": "proof#71"
+    },
+    {
+      "start": "proof",
+      "end": "approve",
+      "kind": "local",
+      "label": "desk"
+    }
+  ]
+}

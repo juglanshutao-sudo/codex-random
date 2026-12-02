@@ -1,0 +1,5 @@
+examples/cart.csv 3 -> 0, moved [{'barcode': 'D-032', 'before': 'D-150'}, {'barcode': 'D-102', 'before': 'D-088'}, {'barcode': 'D-023', 'before': 'D-014'}]
+examples/scanner.csv 3 -> 0, moved [{'barcode': 'D-032', 'before': 'D-150'}, {'barcode': 'D-102', 'before': 'D-088'}, {'barcode': 'D-023', 'before': 'D-014'}]
+N=42, rational filing oracle, retained 18 moved 24 replay 0; embedded CRLF labels and piped input identical
+invalid UTF-8 unused catalog record file exit 2 stdout bytes 0 stderr shelf: 'utf-8' codec can't decode byte 0xff in position 241: invalid start byte
+invalid UTF-8 unused catalog record pipe exit 2 stdout bytes 0 stderr shelf: 'utf-8' codec can't decode byte 0xff in position 241: invalid start byte

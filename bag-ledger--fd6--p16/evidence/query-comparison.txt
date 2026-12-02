@@ -1,0 +1,20 @@
+premature_projection against correct_by_depot  |  different on this workbook
+Differing groups 1  |  extra copies 0  |  missing copies 1
+["Alder"]  actual 2  expected 3  delta -1
+
+Actual explanation
+premature_projection ["Alder"] × 2  subtract and clamp at zero
+  premature_projection.left ["Alder"] × 38  sum of input groups projecting here
+    premature_projection.left.input ["2026-11-19", "Alder", "dry"] × 9  requested
+    premature_projection.left.input ["2026-11-19", "Alder", "produce"] × 14  requested
+    premature_projection.left.input ["2026-11-20", "Alder", "produce"] × 15  requested
+  premature_projection.right ["Alder"] × 36  sum of input groups projecting here
+    premature_projection.right.input ["2026-11-19", "Alder", "dry"] × 10  received
+    premature_projection.right.input ["2026-11-19", "Alder", "produce"] × 11  received
+    premature_projection.right.input ["2026-11-20", "Alder", "produce"] × 15  received
+
+Expected explanation
+correct_by_depot ["Alder"] × 3  sum of input groups projecting here
+  correct_by_depot.input ["2026-11-19", "Alder", "produce"] × 3  subtract and clamp at zero
+    correct_by_depot.input.left ["2026-11-19", "Alder", "produce"] × 14  requested
+    correct_by_depot.input.right ["2026-11-19", "Alder", "produce"] × 11  received

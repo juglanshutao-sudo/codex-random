@@ -17,12 +17,21 @@ COMMITTED VERSIONS
 x: 2@v0(initial store) → 4@v1(writer)
 copy: 0@v0(initial store) → 2@v2(reader)
 
+VERSION ORDER
+1/2 serial orders preserve the observed source writers and per-key version order.
+
 SERIAL REPLAYS OF COMMITTED PROGRAMS
-reader → writer: x=4, copy=2 | invariant True | match True
+reader → writer: x=4, copy=2 | final invariant True | match True
+  initial   copy=0 → sum 0, required ≥ 0 (holds)
   reader: read x=2, read x=2, write copy=2
+    commit v1 (step 5) with copy=2 | copy=2 → sum 2, required ≥ 0 (holds)
   writer: write x=4, read x=4
-writer → reader: x=4, copy=4 | invariant True | match False
+    commit v2 (step 9) with x=4 | copy=2 → sum 2, required ≥ 0 (holds)
+writer → reader: x=4, copy=4 | final invariant True | match False
+  initial   copy=0 → sum 0, required ≥ 0 (holds)
   writer: write x=4, read x=4
+    commit v1 (step 4) with x=4 | copy=0 → sum 0, required ≥ 0 (holds)
   reader: read x=4, read x=4, write copy=4
+    commit v2 (step 9) with copy=4 | copy=4 → sum 4, required ≥ 0 (holds)
 
 1/2 orders match committed read values, write decisions and final cells.

@@ -1,0 +1,245 @@
+{
+  "log": [
+    {
+      "at": 0,
+      "kind": "enter",
+      "request": 0,
+      "section": "platform"
+    },
+    {
+      "at": "1",
+      "kind": "request",
+      "request": 1,
+      "target": "depart"
+    },
+    {
+      "at": "1",
+      "kind": "plan",
+      "request": 1,
+      "source": "platform",
+      "target": "depart",
+      "start": "15/2",
+      "enter": "8",
+      "latency": "7",
+      "gate": "0"
+    },
+    {
+      "at": "3/2",
+      "kind": "request",
+      "request": 2,
+      "target": "approach"
+    },
+    {
+      "at": "3/2",
+      "kind": "cancelled",
+      "request": 1,
+      "by": 2
+    },
+    {
+      "at": "3/2",
+      "kind": "plan",
+      "request": 2,
+      "source": "platform",
+      "target": "approach",
+      "start": "5/2",
+      "enter": "4",
+      "latency": "5/2",
+      "gate": "4"
+    },
+    {
+      "at": "5/2",
+      "kind": "lock",
+      "request": 2,
+      "target": "approach"
+    },
+    {
+      "at": "11/4",
+      "kind": "request",
+      "request": 3,
+      "target": "depart"
+    },
+    {
+      "at": "11/4",
+      "kind": "deferred",
+      "request": 3,
+      "target": "depart",
+      "after": 2
+    },
+    {
+      "at": "3",
+      "kind": "request",
+      "request": 4,
+      "target": "platform"
+    },
+    {
+      "at": "3",
+      "kind": "superseded_deferred",
+      "request": 3,
+      "by": 4
+    },
+    {
+      "at": "3",
+      "kind": "deferred",
+      "request": 4,
+      "target": "platform",
+      "after": 2
+    },
+    {
+      "at": "13/4",
+      "kind": "request",
+      "request": 5,
+      "target": "approach"
+    },
+    {
+      "at": "13/4",
+      "kind": "superseded_deferred",
+      "request": 4,
+      "by": 5
+    },
+    {
+      "at": "13/4",
+      "kind": "deferred",
+      "request": 5,
+      "target": "approach",
+      "after": 2
+    },
+    {
+      "at": "4",
+      "kind": "enter",
+      "request": 2,
+      "section": "approach"
+    },
+    {
+      "at": "4",
+      "kind": "resume",
+      "request": 5,
+      "target": "approach"
+    },
+    {
+      "at": "4",
+      "kind": "current",
+      "request": 5,
+      "section": "approach"
+    },
+    {
+      "at": "7",
+      "kind": "request",
+      "request": 6,
+      "target": "platform"
+    },
+    {
+      "at": "7",
+      "kind": "plan",
+      "request": 6,
+      "source": "approach",
+      "target": "platform",
+      "start": "9",
+      "enter": "9",
+      "latency": "2",
+      "gate": "0"
+    },
+    {
+      "at": "29/4",
+      "kind": "request",
+      "request": 7,
+      "target": "depart"
+    },
+    {
+      "at": "29/4",
+      "kind": "cancelled",
+      "request": 6,
+      "by": 7
+    },
+    {
+      "at": "29/4",
+      "kind": "plan",
+      "request": 7,
+      "source": "approach",
+      "target": "depart",
+      "start": "15/2",
+      "enter": "8",
+      "latency": "3/4",
+      "gate": "4"
+    },
+    {
+      "at": "15/2",
+      "kind": "lock",
+      "request": 7,
+      "target": "depart"
+    },
+    {
+      "at": "8",
+      "kind": "enter",
+      "request": 7,
+      "section": "depart"
+    },
+    {
+      "at": "9",
+      "kind": "request",
+      "request": 8,
+      "target": "approach"
+    },
+    {
+      "at": "9",
+      "kind": "no_route",
+      "request": 8,
+      "source": "depart",
+      "target": "approach"
+    },
+    {
+      "at": "10",
+      "kind": "request",
+      "request": 9,
+      "target": "platform"
+    },
+    {
+      "at": "10",
+      "kind": "plan",
+      "request": 9,
+      "source": "depart",
+      "target": "platform",
+      "start": "12",
+      "enter": "12",
+      "latency": "2",
+      "gate": "0"
+    },
+    {
+      "at": "12",
+      "kind": "lock",
+      "request": 9,
+      "target": "platform"
+    },
+    {
+      "at": "12",
+      "kind": "enter",
+      "request": 9,
+      "section": "platform"
+    },
+    {
+      "at": "35/2",
+      "kind": "request",
+      "request": 10,
+      "target": "approach"
+    },
+    {
+      "at": "35/2",
+      "kind": "plan",
+      "request": 10,
+      "source": "platform",
+      "target": "approach",
+      "start": "37/2",
+      "enter": "20",
+      "latency": "5/2",
+      "gate": "0"
+    }
+  ],
+  "pending": {
+    "target": "approach",
+    "request": 10,
+    "start": "37/2",
+    "enter": "20",
+    "phase": "waiting"
+  },
+  "deferred": null,
+  "end": "18"
+}

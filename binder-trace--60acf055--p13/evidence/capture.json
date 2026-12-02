@@ -1,0 +1,31 @@
+{
+  "format": "binder-trace/1",
+  "source": "(λx.λy.x) y\n",
+  "strategy": "outer",
+  "budget": 1,
+  "frames": [
+    {
+      "step": 0,
+      "term": "(λv0.λv1.v0) y",
+      "indices": "(λ.λ.#1) 'y",
+      "free": [
+        "y"
+      ],
+      "selected": "root",
+      "focus": "⟦(λv0.λv1.v0) y⟧",
+      "action": "reduce"
+    },
+    {
+      "step": 1,
+      "term": "λv0.y",
+      "indices": "λ.'y",
+      "free": [
+        "y"
+      ],
+      "selected": null,
+      "focus": null,
+      "action": "normal_form"
+    }
+  ],
+  "status": "normal_form"
+}

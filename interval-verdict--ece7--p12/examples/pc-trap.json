@@ -1,0 +1,64 @@
+{
+  "intervals": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "constraints": [
+    {
+      "id": "c01",
+      "left": "A",
+      "right": "B",
+      "allow": [
+        "overlaps",
+        "started_by"
+      ]
+    },
+    {
+      "id": "c02",
+      "left": "A",
+      "right": "C",
+      "allow": [
+        "overlaps",
+        "started_by"
+      ]
+    },
+    {
+      "id": "c03",
+      "left": "A",
+      "right": "D",
+      "allow": [
+        "overlapped_by",
+        "started_by"
+      ]
+    },
+    {
+      "id": "c12",
+      "left": "B",
+      "right": "C",
+      "allow": [
+        "meets",
+        "overlapped_by"
+      ]
+    },
+    {
+      "id": "c13",
+      "left": "B",
+      "right": "D",
+      "allow": [
+        "during",
+        "met_by"
+      ]
+    },
+    {
+      "id": "c23",
+      "left": "C",
+      "right": "D",
+      "allow": [
+        "after",
+        "starts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "frozen_v1": {
+    "inverse": [
+      {
+        "target_lstar": "50.0",
+        "status": "plateau",
+        "k_low": "0.0",
+        "k_high": "100.0",
+        "k_mid": "50.0"
+      },
+      {
+        "target_lstar": "49.999999999975",
+        "status": "plateau",
+        "k_low": "0.0",
+        "k_high": "100.0",
+        "k_mid": "50.0"
+      },
+      {
+        "target_lstar": "50.00000000001",
+        "status": "plateau",
+        "k_low": "0.0",
+        "k_high": "100.0",
+        "k_mid": "50.0"
+      }
+    ],
+    "malformed_exit": 1,
+    "malformed_last_line": "OverflowError: int too large to convert to float"
+  },
+  "v2": {
+    "inverse": [
+      {
+        "target_lstar": "50.0",
+        "status": "unique",
+        "k_low": "0.0",
+        "k_high": "0.0",
+        "k_mid": "0.0"
+      },
+      {
+        "target_lstar": "49.999999999975",
+        "status": "unique",
+        "k_low": "49.99289469944579",
+        "k_high": "49.99289469944579",
+        "k_mid": "49.99289469944579"
+      },
+      {
+        "target_lstar": "50.00000000001",
+        "status": "unreachable",
+        "k_low": "",
+        "k_high": "",
+        "k_mid": ""
+      }
+    ],
+    "malformed_exit": 2,
+    "malformed_last_line": "tint: L* must be finite and between 0 and 100"
+  }
+}

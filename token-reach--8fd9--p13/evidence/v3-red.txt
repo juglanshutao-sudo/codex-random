@@ -1,0 +1,25 @@
+test_cli_trace_and_tamper (test_basin.Basins.test_cli_trace_and_tamper) ... FAIL
+test_finite_oracle_and_partial_closure (test_basin.Basins.test_finite_oracle_and_partial_closure) ... FAIL
+
+======================================================================
+FAIL: test_cli_trace_and_tamper (test_basin.Basins.test_cli_trace_and_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/token-reach--8fd9--p13/tests/test_basin.py", line 54, in test_cli_trace_and_tamper
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: tokenreach [-h] {explore,step,replay,restore} ...
+tokenreach: error: argument command: invalid choice: 'basin' (choose from explore, step, replay, restore)
+
+
+======================================================================
+FAIL: test_finite_oracle_and_partial_closure (test_basin.Basins.test_finite_oracle_and_partial_closure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/token-reach--8fd9--p13/tests/test_basin.py", line 37, in test_finite_oracle_and_partial_closure
+    self.assertIsNotNone(build_basin)
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.045s
+
+FAILED (failures=2)

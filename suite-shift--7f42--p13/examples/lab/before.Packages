@@ -1,0 +1,52 @@
+Package: workbench
+Version: 1
+Architecture: all
+Depends: old-path | mixed-left | mixed-right, service
+
+Package: old-path
+Version: 1
+Architecture: all
+Depends: sw-a (= 1)
+
+Package: mixed-left
+Version: 1
+Architecture: all
+Depends: sw-b (= 2), sw-c (= 1)
+
+Package: mixed-right
+Version: 1
+Architecture: all
+Depends: sw-b (= 1), sw-c (= 2)
+
+Package: sw-a
+Version: 1
+Architecture: all
+
+Package: sw-b
+Version: 1
+Architecture: all
+
+Package: sw-c
+Version: 1
+Architecture: all
+
+Package: unrelated
+Version: 1
+Architecture: all
+
+Package: engine-one
+Version: 1
+Architecture: all
+Provides: service (= 1)
+Conflicts: service
+
+Package: engine-two
+Version: 1
+Architecture: all
+Provides: service (= 1)
+Conflicts: service
+
+Package: old-bug
+Version: 1
+Architecture: all
+Depends: missing

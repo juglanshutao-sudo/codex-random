@@ -1,0 +1,31 @@
+{
+  "project_id": "20261201-88bbedb1-P06",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "Relation Rings · 面边界排查",
+  "category": "C",
+  "category_code": "C",
+  "project_path": "projects/relation-rings--88bb--p06",
+  "purpose": "帮助制图者从本地 OpenStreetMap 摘录追查面关系的缺口、内外角色错配与孔洞归属",
+  "main_user_action": "导入 OSM XML，选择关系，打开成功面、问题点与带源节点和 way 编号的诊断报告",
+  "core_mechanism": "按角色追踪无向节点图的独立环，以完整几何分配孔洞、校核节点身份并处理共边内环",
+  "inputs_outputs": "OSM XML 0.6 快照及关系号 → WGS84 MultiPolygon、端点证据 GeoJSON 和逐关系 JSON",
+  "technical_form": "Python CLI、GDAL/OGR 与 GEOS 离线矢量拓扑",
+  "keywords": [
+    "OpenStreetMap",
+    "多边形",
+    "OSM XML",
+    "GeoJSON",
+    "拓扑",
+    "GIS"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "README.md",
+  "demo": "evidence/relation-rings.png",
+  "review": "docs/review.md",
+  "research": false,
+  "demand_driven": true,
+  "evidence": "evidence/version.sha256"
+}

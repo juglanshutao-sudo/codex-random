@@ -1,0 +1,34 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P06",
+  "slot": "P06",
+  "title": "光盘路径双账",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "归档人员核对 ISO 9660 文件系统的目录可达性",
+  "main_user_action": "交叉读取主卷路径表和根目录记录并按层级定位分歧",
+  "core_mechanism": "按逻辑块与父序号解码大小端路径表并交叉核对目录项",
+  "inputs_outputs": "只读 ISO 镜像 → 目录树、交叉核对和定位报告",
+  "project_path": "disc-pathbook--a91b87--p06",
+  "claim_event_id": "20261201-a91b87-P06-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "光盘路径双账",
+    "C"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P06.json",
+  "reviewed_input": "e342fc420e40cb70d3f9c64287fca0528e453a91",
+  "demo": "evidence/session.txt",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "24520d3d33c7d6e425519b6c088e4c8bfeddae68",
+  "run": "python3 -B demo/replay.py",
+  "reviewers": [
+    "/root"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "把光盘路径表里的目录指针追溯到真实目录字节，能指出大小端两张表写成同一错误次序。"
+}

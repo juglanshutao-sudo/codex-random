@@ -27,6 +27,14 @@ def utf8(text, limit, label):
     return data
 
 
+def sync_directory(path):
+    directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
 def create(path):
     """Publish a fully initialized inode without overwriting an existing database."""
     path = Path(path)
@@ -36,11 +44,7 @@ def create(path):
         write_at(fd, root_image(0, 0, 0), 0)
         os.fsync(fd)
         os.link(tmp.name, path)
-        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+        sync_directory(path.parent)
 
 
 class Vault:
@@ -137,6 +141,9 @@ class Vault:
 
     def scan(self, start=None, stop=None):
         """Yield UTF-8 ordered rows in the half-open interval [start, stop)."""
+        yield from self._scan_root(self.root, start, stop)
+
+    def _scan_root(self, root, start=None, stop=None):
         low = None if start is None else utf8(start, KEY_LIMIT, "bound")
         high = None if stop is None else utf8(stop, KEY_LIMIT, "bound")
 
@@ -154,8 +161,8 @@ class Vault:
             for _, child in node.items[begin:end]:
                 yield from visit(child)
 
-        if self.root and (low is None or high is None or low < high):
-            yield from visit(self.root)
+        if root and (low is None or high is None or low < high):
+            yield from visit(root)
 
     def _edit(self, ref, key, value):
         """Return replacement (minimum, reference) entries plus the key-count delta."""

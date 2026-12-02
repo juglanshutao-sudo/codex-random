@@ -1,0 +1,115 @@
+{
+  "case_id": "uci-1183",
+  "revision": 2,
+  "measurements": {
+    "X_Minimum": 1065.0,
+    "X_Maximum": 1078.0,
+    "Y_Minimum": 1955642.0,
+    "Y_Maximum": 1955655.0,
+    "Pixels_Areas": 121.0,
+    "X_Perimeter": 18.0,
+    "Y_Perimeter": 14.0,
+    "Sum_of_Luminosity": 12705.0,
+    "Minimum_of_Luminosity": 65.0,
+    "Maximum_of_Luminosity": 150.0,
+    "Length_of_Conveyer": 1688.0,
+    "TypeOfSteel_A300": 1.0,
+    "TypeOfSteel_A400": 0.0,
+    "Steel_Plate_Thickness": 70.0,
+    "Edges_Index": 0.7228,
+    "Empty_Index": 0.284,
+    "Square_Index": 1.0,
+    "Outside_X_Index": 0.0077,
+    "Edges_X_Index": 0.7222,
+    "Edges_Y_Index": 0.9286,
+    "Outside_Global_Index": 0.5,
+    "LogOfAreas": 2.0828,
+    "Log_X_Index": 1.1139,
+    "Log_Y_Index": 1.1139,
+    "Orientation_Index": 0.0,
+    "Luminosity_Index": -0.1797,
+    "SigmoidOfAreas": 0.2914
+  },
+  "prediction": {
+    "action": "suggest",
+    "contributions": {
+      "Edges_Index": 0.10519267927620395,
+      "Edges_X_Index": -0.12102859158005938,
+      "Edges_Y_Index": 0.3367802324966234,
+      "Empty_Index": 0.12775238683381163,
+      "Length_of_Conveyer": -0.20638914632313582,
+      "LogOfAreas": -0.18400791473450245,
+      "Log_X_Index": -0.16611427645192403,
+      "Log_Y_Index": 0.0260392747288686,
+      "Luminosity_Index": 0.1262846329008422,
+      "Maximum_of_Luminosity": 0.45311789068958125,
+      "Minimum_of_Luminosity": -0.08570295476897784,
+      "Orientation_Index": 0.037669259254205355,
+      "Outside_Global_Index": -0.027609734779782298,
+      "Outside_X_Index": 0.29169885594119255,
+      "Pixels_Areas": 0.4643294044099953,
+      "SigmoidOfAreas": 0.08453373909135936,
+      "Square_Index": 0.6119684036497944,
+      "Steel_Plate_Thickness": 0.05605718860244027,
+      "Sum_of_Luminosity": 0.14911586741265842,
+      "TypeOfSteel_A300": 0.2288663847117069,
+      "TypeOfSteel_A400": 0.2288663847117069,
+      "X_Maximum": 0.005629766133138596,
+      "X_Minimum": 0.07583786191326604,
+      "X_Perimeter": -0.5512019250261037,
+      "Y_Maximum": 0.01788185170752425,
+      "Y_Minimum": 0.01791531877594995,
+      "Y_Perimeter": 0.2956733181437563
+    },
+    "cutoff": 0.5698190832375369,
+    "intercept_margin": -1.1495831868350355,
+    "logit_margin": 1.2495729708851049,
+    "model_id": "21edf41926c14e08637bf16909f6f2cfea577d8a09177d89d7888da129a87563",
+    "outside_training_range": [],
+    "ranking": [
+      [
+        "Bumps",
+        0.7506786286799648
+      ],
+      [
+        "Other_Faults",
+        0.21516489007452197
+      ],
+      [
+        "Pastry",
+        0.031561880784503595
+      ],
+      [
+        "K_Scatch",
+        0.0012341155794016398
+      ],
+      [
+        "Dirtiness",
+        0.0008944453602246882
+      ],
+      [
+        "Stains",
+        0.0003985999720035326
+      ],
+      [
+        "Z_Scratch",
+        6.743954937988952e-05
+      ]
+    ],
+    "reasons": []
+  },
+  "review_history": [
+    {
+      "revision": 1,
+      "label": "Other_Faults",
+      "note": "Scripted example: reassigned to runner-up.",
+      "recorded_at": "2026-12-01T18:28:42.829Z"
+    },
+    {
+      "revision": 2,
+      "label": "Bumps",
+      "note": "Scripted example: second review restores first choice.",
+      "recorded_at": "2026-12-01T18:28:44.452Z"
+    }
+  ]
+}

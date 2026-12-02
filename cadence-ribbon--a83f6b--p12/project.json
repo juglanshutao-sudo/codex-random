@@ -11,15 +11,26 @@
   "path": "cadence-ribbon--a83f6b--p12",
   "owner": "/root/p12",
   "exploratory": false,
-  "status": "V1 待独立审查",
-  "acceptance": "pending",
+  "status": "已交付",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "fafad8bb-343e-4ae9-a579-ba052c8958c1",
   "versions": {
-    "v1": "4a3829d0c318f7e08ac4cbaa3a3594746696b965"
+    "v1": "4a3829d0c318f7e08ac4cbaa3a3594746696b965",
+    "final": "4fe9ff84801cda0991c820164bb22e09619cfa72"
   },
-  "version": "4a3829d0c318f7e08ac4cbaa3a3594746696b965",
-  "demo": "listen/undertow.mp3",
+  "version": "4fe9ff84801cda0991c820164bb22e09619cfa72",
+  "demo": "listen/study/bobbin-phase.flac",
   "source": "README.md",
-  "run": "python cadence.py render undertow --out takes/undertow"
+  "run": "python cadence.py render bobbin --out takes/bobbin",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/media",
+      "role": "media",
+      "revision": "4fe9ff84801cda0991c820164bb22e09619cfa72",
+      "verdict": "pass",
+      "report": "docs/reviews/P12-media-final.md"
+    }
+  ]
 }

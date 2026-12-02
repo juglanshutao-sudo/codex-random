@@ -1,0 +1,74 @@
+{
+  "trials": [
+    {
+      "format": "salt-negative/1",
+      "edition": 73,
+      "mask": "fault",
+      "size": [
+        150,
+        180
+      ],
+      "target": 900,
+      "budget": 36000,
+      "step_cap": 1200,
+      "attempts": 4563,
+      "walk_steps": 2621300,
+      "fates": {
+        "attached": 900,
+        "escaped": 2260,
+        "timed_out": 1403
+      },
+      "status": "complete",
+      "violations": 0,
+      "identical": true,
+      "history_sha256": "d17a0b5d70fe4759c8ef6ec3af88188364205a1ca864a4e165c795ec2d9c10c1"
+    },
+    {
+      "format": "salt-negative/1",
+      "edition": 73,
+      "mask": "caldera",
+      "size": [
+        150,
+        180
+      ],
+      "target": 900,
+      "budget": 36000,
+      "step_cap": 1200,
+      "attempts": 2205,
+      "walk_steps": 1497484,
+      "fates": {
+        "attached": 900,
+        "escaped": 647,
+        "timed_out": 658
+      },
+      "status": "complete",
+      "violations": 0,
+      "identical": true,
+      "history_sha256": "dafe5d7ebb32ae7a4b9eb84e777a3e49ab9c7194f622ac853310292408194e85"
+    },
+    {
+      "format": "salt-negative/1",
+      "edition": 73,
+      "mask": "shoals",
+      "size": [
+        150,
+        180
+      ],
+      "target": 900,
+      "budget": 36000,
+      "step_cap": 1200,
+      "attempts": 3660,
+      "walk_steps": 2403826,
+      "fates": {
+        "attached": 900,
+        "escaped": 1615,
+        "timed_out": 1145
+      },
+      "status": "complete",
+      "violations": 0,
+      "identical": true,
+      "history_sha256": "71410451bd954aaeb306d0c01f1cad07a72cccb2a1cd208bcfcd05393a1325a3"
+    }
+  ],
+  "fault_caldera_jaccard": 0.021940516821062895
+}

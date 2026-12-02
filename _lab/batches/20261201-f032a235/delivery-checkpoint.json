@@ -1,0 +1,177 @@
+{
+  "batch_id": "20261201-f032a235",
+  "source_branch_checkpoint": "f4f02d9df477a9d565ec02ce88e5e69edce47bd8",
+  "main_delivery_commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+  "coordination_checkpoint": "3047d356ce97eb3b07378c4813301b03cfbf1ffe",
+  "catalog_projects_at_delivery": 711,
+  "catalog_nested_projects_at_delivery": 81,
+  "registration_events": [
+    529,
+    544
+  ],
+  "projects_accepted": 16,
+  "completed_research": 4,
+  "documented_demand": 6,
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "step-pair--f032a235--p01",
+      "audited_code": "c7a2166059cb923950ca6099c47e547d1a29a765",
+      "project_tree_at_delivery": "6ed5f40e59b857ad6f061fb5704883dcb700c920",
+      "claim_sequence": 529,
+      "acceptance": "accepted",
+      "entry_result": "0 {",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P02",
+      "path": "congestion-calendar--f032a235--p02",
+      "audited_code": "ca1dcb54376c2ec7041da14b9ad388ece1169529",
+      "project_tree_at_delivery": "089fb151f05900b75de9b916dd093d4e209dbe8f",
+      "claim_sequence": 530,
+      "acceptance": "accepted",
+      "entry_result": "0 makespan 8  |  lower bound 8  |  feasible",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P03",
+      "path": "run-heat--f032a235--p03",
+      "audited_code": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17",
+      "project_tree_at_delivery": "af8089809d30c683a1ac9567981caca664d6dadc",
+      "claim_sequence": 531,
+      "acceptance": "accepted",
+      "entry_result": "0 {",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P04",
+      "path": "interval-bench--f032a235--p04",
+      "audited_code": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797",
+      "project_tree_at_delivery": "62d8d294fcf7631bddf45a3acaafbb34cf36f914",
+      "claim_sequence": 532,
+      "acceptance": "accepted",
+      "entry_result": "0 line,method,nominal,observed,estimate,lower,upper,shift,prior_n0,prior_n1",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P05",
+      "path": "pass-splice--f032a235--p05",
+      "audited_code": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec",
+      "project_tree_at_delivery": "7cefb7618b06c29e1d7d797e2118d0a5abfa537b",
+      "claim_sequence": 533,
+      "acceptance": "accepted",
+      "entry_result": "0 12 depths [M] · 3 channels · {'conflict': 18, 'fallback': 2, 'no_source': 12}",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P06",
+      "path": "board-route--f032a235--p06",
+      "audited_code": "949b9c99dbb738254f275341362df27b73e0512c",
+      "project_tree_at_delivery": "71860b3f4d661d63d026dca3be768b14de717b31",
+      "claim_sequence": 534,
+      "acceptance": "accepted",
+      "entry_result": "0 4 张可达板 / 5 张源板 · 17 个可见键 · 7 条诊断",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P07",
+      "path": "decade-strip--f032a235--p07",
+      "audited_code": "c16aa898a3554ab4c99e877b7297912625253283",
+      "project_tree_at_delivery": "e00b29b3e02ffdc40a43666dd060b72040202ac3",
+      "claim_sequence": 535,
+      "acceptance": "accepted",
+      "entry_result": "0 unpacked 2 series, 164 annual rows, 0 missing",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P08",
+      "path": "fixture-peel--f032a235--p08",
+      "audited_code": "62390447a2de5d5b5135c5eebf6f709385af9798",
+      "project_tree_at_delivery": "dee8574b7865d6e86083bc56ee972640dd62b10b",
+      "claim_sequence": 536,
+      "acceptance": "accepted",
+      "entry_result": "0 10/10 points recovered; 0 failed; recovered",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P09",
+      "path": "whisper-table--f032a235--p09",
+      "audited_code": "57c7803955753927d5998ab9e3ae8e2bd9ffc8f0",
+      "project_tree_at_delivery": "90f4d7253e485b4f8aabf1fc1dafe2e799b20ee5",
+      "claim_sequence": 537,
+      "acceptance": "accepted",
+      "entry_result": "HTTP 200 Whisper Table · A seating puzzle",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P10",
+      "path": "block-tide--f032a235--p10",
+      "audited_code": "8031ec363b24006e2928bf385e6c8bdfccf7b016",
+      "project_tree_at_delivery": "b9f1c855b175009b77d8567bae47c7fb56ce8d02",
+      "claim_sequence": 538,
+      "acceptance": "accepted",
+      "entry_result": "HTTP 200 Block Tide — Reversible print studio",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P11",
+      "path": "universe-patch--f032a235--p11",
+      "audited_code": "96cff2f52680e29b3d13c6e51a27ec041b6eeade",
+      "project_tree_at_delivery": "a29c3dad31582fb58e97ae9e4fb4f848a428dad9",
+      "claim_sequence": 539,
+      "acceptance": "accepted",
+      "entry_result": "HTTP 200 Universe Patch — offline DMX planner",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P12",
+      "path": "typecase-proof--f032a235--p12",
+      "audited_code": "de190c2b190d1a62eedeeb370f060a996fab0f32",
+      "project_tree_at_delivery": "79277859bc53f8a2331b6fbb3fb2820402fdc5b6",
+      "claim_sequence": 540,
+      "acceptance": "accepted",
+      "entry_result": "0 6 specimens | DejaVu Serif | HarfBuzz 10.2.0",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P13",
+      "path": "trace-alignment--f032a235--p13",
+      "audited_code": "c7a2166059cb923950ca6099c47e547d1a29a765",
+      "project_tree_at_delivery": "a63155e1be4f9d0349d74a0a4896847547197be4",
+      "claim_sequence": 541,
+      "acceptance": "accepted",
+      "entry_result": "0",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P14",
+      "path": "sum-die-studio--f032a235--p14",
+      "audited_code": "6c17cf2d8da425e40624913cee5b333021c71c23",
+      "project_tree_at_delivery": "dc7afeda61346ab758237910c2aa6c135ae0f854",
+      "claim_sequence": 542,
+      "acceptance": "accepted",
+      "entry_result": "0 {",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P15",
+      "path": "pi-forge--f032a235--p15",
+      "audited_code": "873894791abd994ef0ae6b597f827f41ae821836",
+      "project_tree_at_delivery": "aed51d8aa2a1ca1ebcd026311ef78b98717c7b99",
+      "claim_sequence": 543,
+      "acceptance": "accepted",
+      "entry_result": "0 {",
+      "relative_links_and_v0_evidence_checked": true
+    },
+    {
+      "slot": "P16",
+      "path": "replica-folio--f032a235--p16",
+      "audited_code": "b6645160714b146a0bc6de90d511b6265c4242a5",
+      "project_tree_at_delivery": "1295f680a30cfc0f79840a33662948941e8d3928",
+      "claim_sequence": 544,
+      "acceptance": "accepted",
+      "entry_result": "0 before seed: 2 pending operations; version {}",
+      "relative_links_and_v0_evidence_checked": true
+    }
+  ]
+}

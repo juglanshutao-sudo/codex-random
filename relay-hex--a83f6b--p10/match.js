@@ -36,6 +36,18 @@ const RelayMatch = (() => {
     }
     return 999;
   }
+  function winningCells(board,n,color,empty,limit) {
+    const results=[];
+    for(const i of empty) {
+      if(board[i])continue;
+      board[i]=color;
+      const win=path(board,n,color).length>0;
+      board[i]=0;
+      if(win)results.push(i);
+      if(results.length===limit)break;
+    }
+    return results;
+  }
   function choose(s) {
     if (s.winner) throw new Error('The match is finished.');
     const n=s.n,center=(n-1)/2,side=s.turn,opp=3-side;
@@ -47,11 +59,17 @@ const RelayMatch = (() => {
     if(s.ply===1 && gap(s.board.indexOf(1))<=1) return 'swap';
     const empty=s.board.flatMap((v,i)=>v?[]:[i]),board=s.board.slice();
     for(const color of [side,opp]) {
+      const [urgent]=winningCells(board,n,color,empty,1);
+      if(urgent!==undefined)return urgent;
+    }
+    // The opponent cannot already finish. Two distinct next-turn wins survive
+    // every single reply. A two-move finish needs exactly two remaining gaps.
+    if(distance(board,n,side)===2) {
       for(const i of empty) {
-        board[i]=color;
-        const win=path(board,n,color).length>0;
+        board[i]=side;
+        const threats=winningCells(board,n,side,empty,2);
         board[i]=0;
-        if(win) return i;
+        if(threats.length===2)return i;
       }
     }
     let choice=empty[0], best=-Infinity;

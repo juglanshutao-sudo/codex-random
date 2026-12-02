@@ -1,0 +1,36 @@
+FFF
+======================================================================
+FAIL: test_ambiguous_json_keys_diagnosed_at_input (test_ledger.WorksheetTests.test_ambiguous_json_keys_diagnosed_at_input) (field='signature')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 77, in test_ambiguous_json_keys_diagnosed_at_input
+    self.assertEqual(proc.returncode,2,proc.stdout)
+AssertionError: 0 != 2 : signature [-1]
+a = e1
+
+
+======================================================================
+FAIL: test_ambiguous_json_keys_diagnosed_at_input (test_ledger.WorksheetTests.test_ambiguous_json_keys_diagnosed_at_input) (field='value')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 77, in test_ambiguous_json_keys_diagnosed_at_input
+    self.assertEqual(proc.returncode,2,proc.stdout)
+AssertionError: 0 != 2 : signature [1]
+a = 2
+
+
+======================================================================
+FAIL: test_ambiguous_json_keys_diagnosed_at_input (test_ledger.WorksheetTests.test_ambiguous_json_keys_diagnosed_at_input) (field='args')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/blade-ledger--a27f--p13/test_ledger.py", line 77, in test_ambiguous_json_keys_diagnosed_at_input
+    self.assertEqual(proc.returncode,2,proc.stdout)
+AssertionError: 0 != 2 : signature [1]
+a = e1
+b = 1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+FAILED (failures=3)

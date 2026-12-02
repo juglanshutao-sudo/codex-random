@@ -1,0 +1,1725 @@
+{
+  "development_original_test": {
+    "errors_after": [
+      {
+        "candidate": true,
+        "end": 43,
+        "gold": 1,
+        "id": "GUM_court_insanity",
+        "left": "f Justice, may it please the Court:",
+        "right": " In September 1975 the Petitioner w"
+      },
+      {
+        "candidate": true,
+        "end": 931,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "left": "is basis alone, the Petitier was --",
+        "right": " Petitioner was ordered committed i"
+      },
+      {
+        "candidate": true,
+        "end": 4390,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "left": "States Court of Appeals in the D.C.",
+        "right": " Circuit, said there's no rational "
+      },
+      {
+        "candidate": true,
+        "end": 4662,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "left": "st the United States and in Wade v.",
+        "right": " Jacobs, in both of those cases the"
+      },
+      {
+        "candidate": true,
+        "end": 5193,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "left": "se me. Well, it is true in Lynch v.",
+        "right": " Overholser this Court suggested ce"
+      },
+      {
+        "candidate": false,
+        "end": 3278,
+        "gold": 1,
+        "id": "GUM_news_nasa",
+        "left": " Charles Bolden, NASA Administrator",
+        "right": " File image of Space Shuttle Atlant"
+      },
+      {
+        "candidate": false,
+        "end": 4365,
+        "gold": 1,
+        "id": "GUM_news_nasa",
+        "left": "ministration's misguided decision.“",
+        "right": " However, the JSC will recieve pilo"
+      },
+      {
+        "candidate": false,
+        "end": 5968,
+        "gold": 1,
+        "id": "GUM_news_nasa",
+        "left": "John Cornyn, U.S. Senator (R-Texas)",
+        "right": " Other items include various shuttl"
+      },
+      {
+        "candidate": false,
+        "end": 2962,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "he Hells Angels biker gang. Sources",
+        "right": " \"Sensitive government document fou"
+      },
+      {
+        "candidate": true,
+        "end": 3099,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "left": "d on street not secret, say feds\" —",
+        "right": " The Canadian Press, August 15, 200"
+      },
+      {
+        "candidate": true,
+        "end": 3190,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "left": " security report found on street\" —",
+        "right": " Toronto Star, August 15, 2008 Pete"
+      },
+      {
+        "candidate": true,
+        "end": 3284,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "left": "r probe into misplaced documents\" —",
+        "right": " Edmonton Sun, August 16, 2008 Cate"
+      },
+      {
+        "candidate": true,
+        "end": 3326,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "on Sun, August 16, 2008 Categories:",
+        "right": " August 15, 2008 Canada Published N"
+      },
+      {
+        "candidate": false,
+        "end": 3349,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": " Categories: August 15, 2008 Canada",
+        "right": " Published North America Politics a"
+      },
+      {
+        "candidate": false,
+        "end": 3359,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "s: August 15, 2008 Canada Published",
+        "right": " North America Politics and conflic"
+      },
+      {
+        "candidate": false,
+        "end": 3373,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "2008 Canada Published North America",
+        "right": " Politics and conflicts Environment"
+      },
+      {
+        "candidate": false,
+        "end": 3396,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "orth America Politics and conflicts",
+        "right": " Environment Canada Archived"
+      },
+      {
+        "candidate": false,
+        "end": 3415,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "left": "cs and conflicts Environment Canada",
+        "right": " Archived"
+      },
+      {
+        "candidate": true,
+        "end": 2316,
+        "gold": 0,
+        "id": "GUM_speech_newzealand",
+        "left": " 3 February and for Iran since last",
+        "right": " Friday. These restrictions have pl"
+      }
+    ],
+    "expanded": {
+      "model": {
+        "f1": 0.9580573951434879,
+        "fn": 11,
+        "fp": 8,
+        "precision": 0.9644444444444444,
+        "recall": 0.9517543859649122,
+        "tn": 48,
+        "tp": 217
+      },
+      "space_upper": {
+        "f1": 0.9282511210762332,
+        "fn": 21,
+        "fp": 11,
+        "precision": 0.9495412844036697,
+        "recall": 0.9078947368421053,
+        "tn": 10,
+        "tp": 207
+      },
+      "split_all": {
+        "f1": 0.9078947368421053,
+        "fn": 21,
+        "fp": 21,
+        "precision": 0.9078947368421053,
+        "recall": 0.9078947368421053,
+        "tn": 0,
+        "tp": 207
+      }
+    },
+    "expanded_document_scores": [
+      {
+        "id": "GUM_court_insanity",
+        "model": {
+          "f1": 0.9367088607594937,
+          "fn": 1,
+          "fp": 4,
+          "precision": 0.9024390243902439,
+          "recall": 0.9736842105263158,
+          "tn": 10,
+          "tp": 37
+        },
+        "space_upper": {
+          "f1": 0.9,
+          "fn": 2,
+          "fp": 6,
+          "precision": 0.8571428571428571,
+          "recall": 0.9473684210526315,
+          "tn": 1,
+          "tp": 36
+        },
+        "split_all": {
+          "f1": 0.8888888888888888,
+          "fn": 2,
+          "fp": 7,
+          "precision": 0.8372093023255814,
+          "recall": 0.9473684210526315,
+          "tn": 0,
+          "tp": 36
+        }
+      },
+      {
+        "id": "GUM_court_mitigation",
+        "model": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 4,
+          "tp": 32
+        },
+        "space_upper": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 32
+        },
+        "split_all": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 32
+        }
+      },
+      {
+        "id": "GUM_news_nasa",
+        "model": {
+          "f1": 0.968421052631579,
+          "fn": 3,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9387755102040817,
+          "tn": 24,
+          "tp": 46
+        },
+        "space_upper": {
+          "f1": 0.8979591836734694,
+          "fn": 5,
+          "fp": 5,
+          "precision": 0.8979591836734694,
+          "recall": 0.8979591836734694,
+          "tn": 7,
+          "tp": 44
+        },
+        "split_all": {
+          "f1": 0.8380952380952381,
+          "fn": 5,
+          "fp": 12,
+          "precision": 0.7857142857142857,
+          "recall": 0.8979591836734694,
+          "tn": 0,
+          "tp": 44
+        }
+      },
+      {
+        "id": "GUM_news_sensitive",
+        "model": {
+          "f1": 0.84375,
+          "fn": 7,
+          "fp": 3,
+          "precision": 0.9,
+          "recall": 0.7941176470588235,
+          "tn": 3,
+          "tp": 27
+        },
+        "space_upper": {
+          "f1": 0.7407407407407407,
+          "fn": 14,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5882352941176471,
+          "tn": 1,
+          "tp": 20
+        },
+        "split_all": {
+          "f1": 0.7272727272727273,
+          "fn": 14,
+          "fp": 1,
+          "precision": 0.9523809523809523,
+          "recall": 0.5882352941176471,
+          "tn": 0,
+          "tp": 20
+        }
+      },
+      {
+        "id": "GUM_speech_austria",
+        "model": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 43
+        },
+        "space_upper": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 43
+        },
+        "split_all": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 43
+        }
+      },
+      {
+        "id": "GUM_speech_newzealand",
+        "model": {
+          "f1": 0.9846153846153847,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.9696969696969697,
+          "recall": 1.0,
+          "tn": 4,
+          "tp": 32
+        },
+        "space_upper": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 1,
+          "tp": 32
+        },
+        "split_all": {
+          "f1": 0.9846153846153847,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.9696969696969697,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 32
+        }
+      }
+    ],
+    "new_anchors": [
+      {
+        "end": 43,
+        "gold": 1,
+        "id": "GUM_court_insanity",
+        "kind": "colon",
+        "left": "ustice, may it please the Court:",
+        "outcome": "fn",
+        "p": 0.06955356984457493,
+        "right": " In September 1975 the Petitione"
+      },
+      {
+        "end": 931,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "basis alone, the Petitier was --",
+        "outcome": "fp",
+        "p": 0.782626659236094,
+        "right": " Petitioner was ordered committe"
+      },
+      {
+        "end": 2047,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "ging, as I understand it, the --",
+        "outcome": "tn",
+        "p": 0.007224043017327278,
+        "right": " the initial commitment. The onl"
+      },
+      {
+        "end": 2897,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "ere are that might have init- --",
+        "outcome": "tn",
+        "p": 0.015068674605905425,
+        "right": " have vali- -- have justified hi"
+      },
+      {
+        "end": 2911,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "ight have init- -- have vali- --",
+        "outcome": "tn",
+        "p": 0.015068674605905425,
+        "right": " have justified his initial comm"
+      },
+      {
+        "end": 3143,
+        "gold": 1,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": " incarcerated upon conviction --",
+        "outcome": "tp",
+        "p": 0.7811227816060627,
+        "right": " If his initial commitment is no"
+      },
+      {
+        "end": 3504,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "unitive rationale. And so, to --",
+        "outcome": "tn",
+        "p": 0.016508384199428613,
+        "right": " for us to agree with your posit"
+      },
+      {
+        "end": 3915,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": " turn on the fact that he, it --",
+        "outcome": "tn",
+        "p": 0.03335574398933179,
+        "right": " was found to have committed a c"
+      },
+      {
+        "end": 5599,
+        "gold": 0,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "left": "ich evaporate once the accou- --",
+        "outcome": "tn",
+        "p": 0.011623609033659256,
+        "right": " once the insanity acquittee has"
+      },
+      {
+        "end": 2250,
+        "gold": 0,
+        "id": "GUM_court_mitigation",
+        "kind": "dash",
+        "left": " didn't request that the jury --",
+        "outcome": "tn",
+        "p": 0.014232820116146063,
+        "right": " or concede to permit the jury t"
+      },
+      {
+        "end": 3388,
+        "gold": 0,
+        "id": "GUM_court_mitigation",
+        "kind": "dash",
+        "left": "hese arguments be made at the --",
+        "outcome": "tn",
+        "p": 0.00954586574217202,
+        "right": " at the trial court, given the f"
+      },
+      {
+        "end": 4100,
+        "gold": 0,
+        "id": "GUM_court_mitigation",
+        "kind": "dash",
+        "left": "gated by the findings for the --",
+        "outcome": "tn",
+        "p": 0.007224043017327278,
+        "right": " the mitigators, we believe that"
+      },
+      {
+        "end": 4392,
+        "gold": 0,
+        "id": "GUM_court_mitigation",
+        "kind": "dash",
+        "left": "roble-, uh, excuse me, the uh --",
+        "outcome": "tn",
+        "p": 0.012967529572944595,
+        "right": " the self defense issues uh we b"
+      },
+      {
+        "end": 98,
+        "gold": 1,
+        "id": "GUM_news_nasa",
+        "kind": "weekday",
+        "left": "s new homes for retired shuttles",
+        "outcome": "tp",
+        "p": 0.5859698191251995,
+        "right": " Wednesday, April 13, 2011 NASA "
+      },
+      {
+        "end": 124,
+        "gold": 1,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "uttles Wednesday, April 13, 2011",
+        "outcome": "tp",
+        "p": 0.9822257904054981,
+        "right": " NASA Administrator Charles Bold"
+      },
+      {
+        "end": 375,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "shuttle launch on April 12, 2011",
+        "outcome": "tn",
+        "p": 0.014604743101422265,
+        "right": ". Image: NASA Bill Ingalls. NASA"
+      },
+      {
+        "end": 383,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "colon",
+        "left": "launch on April 12, 2011. Image:",
+        "outcome": "tn",
+        "p": 0.01284896916179617,
+        "right": " NASA Bill Ingalls. NASA celebra"
+      },
+      {
+        "end": 456,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "weekday",
+        "left": "aunch of the first space shuttle",
+        "outcome": "tn",
+        "p": 0.4570578834329125,
+        "right": " Tuesday at an event at the Kenn"
+      },
+      {
+        "end": 556,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "eral, Florida. On April 12, 1981",
+        "outcome": "tn",
+        "p": 0.3781243981939114,
+        "right": ", Space Shuttle Columbia lifted "
+      },
+      {
+        "end": 1667,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "colon",
+        "left": " from the orbiter. Looking back:",
+        "outcome": "tn",
+        "p": 0.4557599864362921,
+        "right": " Space Shuttle Columbia lifts of"
+      },
+      {
+        "end": 1775,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "y Space Center on April 12, 1981",
+        "outcome": "tn",
+        "p": 0.014604743101422265,
+        "right": ". Image: NASA. Space Shuttle End"
+      },
+      {
+        "end": 1783,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "colon",
+        "left": "Center on April 12, 1981. Image:",
+        "outcome": "tn",
+        "p": 0.01284896916179617,
+        "right": " NASA. Space Shuttle Endeavour, "
+      },
+      {
+        "end": 2174,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "gically back on February 1, 2003",
+        "outcome": "tn",
+        "p": 0.08992559839029568,
+        "right": " when it disintegrated during re"
+      },
+      {
+        "end": 2350,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "left": "liftoff back on January 28, 1986",
+        "outcome": "tn",
+        "p": 0.09057345476221669,
+        "right": " killing all six aboard. \"We wan"
+      },
+      {
+        "end": 3388,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "colon",
+        "left": "ission before retirement. Image:",
+        "outcome": "tn",
+        "p": 0.01284896916179617,
+        "right": " NASA. Not all were pleased with"
+      },
+      {
+        "end": 4090,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "dash",
+        "left": "l home for one of the orbiters —",
+        "outcome": "tn",
+        "p": 0.04270367424627339,
+        "right": " even Administrator Bolden state"
+      },
+      {
+        "end": 5114,
+        "gold": 0,
+        "id": "GUM_news_nasa",
+        "kind": "colon",
+        "left": "ir respective launchpads. Image:",
+        "outcome": "tn",
+        "p": 0.01284896916179617,
+        "right": " NASA. \"However, the full fusela"
+      },
+      {
+        "end": 50,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "weekday",
+        "left": " document found on rainy streets",
+        "outcome": "tp",
+        "p": 0.6978972850826621,
+        "right": " Friday, August 15, 2008 A sensi"
+      },
+      {
+        "end": 74,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": " streets Friday, August 15, 2008",
+        "outcome": "tp",
+        "p": 0.9453650820676447,
+        "right": " A sensitive Environment Canada "
+      },
+      {
+        "end": 1542,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "kind": "colon",
+        "left": "he street. \"I'm told two things:",
+        "outcome": "tn",
+        "p": 0.032742505262171255,
+        "right": " that it's neither classified no"
+      },
+      {
+        "end": 3025,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "kind": "dash",
+        "left": " found on rainy Ottawa street\" —",
+        "outcome": "tn",
+        "p": 0.17072622770808488,
+        "right": " CBC.ca, August 15, 2008 \"Docume"
+      },
+      {
+        "end": 3049,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": "treet\" — CBC.ca, August 15, 2008",
+        "outcome": "tp",
+        "p": 0.7473485613188939,
+        "right": " \"Document found on street not s"
+      },
+      {
+        "end": 3099,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "kind": "dash",
+        "left": "n street not secret, say feds\" —",
+        "outcome": "fp",
+        "p": 0.8370714007760356,
+        "right": " The Canadian Press, August 15, "
+      },
+      {
+        "end": 3135,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": " Canadian Press, August 15, 2008",
+        "outcome": "tp",
+        "p": 0.9894850369747741,
+        "right": " \"Environment Canada security re"
+      },
+      {
+        "end": 3190,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "kind": "dash",
+        "left": "curity report found on street\" —",
+        "outcome": "fp",
+        "p": 0.8980047453797311,
+        "right": " Toronto Star, August 15, 2008 P"
+      },
+      {
+        "end": 3220,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": " — Toronto Star, August 15, 2008",
+        "outcome": "tp",
+        "p": 0.9894850369747741,
+        "right": " Peter Zimonjic. \"MP calls for p"
+      },
+      {
+        "end": 3284,
+        "gold": 0,
+        "id": "GUM_news_sensitive",
+        "kind": "dash",
+        "left": "robe into misplaced documents\" —",
+        "outcome": "fp",
+        "p": 0.8980047453797311,
+        "right": " Edmonton Sun, August 16, 2008 C"
+      },
+      {
+        "end": 3314,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": " — Edmonton Sun, August 16, 2008",
+        "outcome": "tp",
+        "p": 0.9894850369747741,
+        "right": " Categories: August 15, 2008 Can"
+      },
+      {
+        "end": 3326,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "colon",
+        "left": "Sun, August 16, 2008 Categories:",
+        "outcome": "fn",
+        "p": 0.012676253820848036,
+        "right": " August 15, 2008 Canada Publishe"
+      },
+      {
+        "end": 3342,
+        "gold": 1,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "left": "2008 Categories: August 15, 2008",
+        "outcome": "tp",
+        "p": 0.9894850369747741,
+        "right": " Canada Published North America "
+      },
+      {
+        "end": 2409,
+        "gold": 0,
+        "id": "GUM_speech_austria",
+        "kind": "dash",
+        "left": "k here at the General Assembly —",
+        "outcome": "tn",
+        "p": 0.004146000699816422,
+        "right": " and rightly so. We must build t"
+      },
+      {
+        "end": 2557,
+        "gold": 0,
+        "id": "GUM_speech_austria",
+        "kind": "dash",
+        "left": "ted settlement can be achieved —",
+        "outcome": "tn",
+        "p": 0.012477504901197433,
+        "right": " a sustainable solution based on"
+      },
+      {
+        "end": 4399,
+        "gold": 0,
+        "id": "GUM_speech_austria",
+        "kind": "weekday",
+        "left": "ched by the Secretary-General on",
+        "outcome": "tn",
+        "p": 0.11627622358638934,
+        "right": " Monday to achieve universal acc"
+      },
+      {
+        "end": 100,
+        "gold": 0,
+        "id": "GUM_speech_newzealand",
+        "kind": "weekday",
+        "left": "e of COVID-19 in New Zealand. On",
+        "outcome": "tn",
+        "p": 0.007939834340456284,
+        "right": " Friday, 28 February, New Zealan"
+      },
+      {
+        "end": 1859,
+        "gold": 0,
+        "id": "GUM_speech_newzealand",
+        "kind": "colon",
+        "left": " taking, using three main tools:",
+        "outcome": "tn",
+        "p": 0.040793905336568584,
+        "right": " border controls; self-isolation"
+      },
+      {
+        "end": 2316,
+        "gold": 0,
+        "id": "GUM_speech_newzealand",
+        "kind": "weekday",
+        "left": "February and for Iran since last",
+        "outcome": "fp",
+        "p": 0.5696403805954812,
+        "right": " Friday. These restrictions have"
+      },
+      {
+        "end": 3474,
+        "gold": 0,
+        "id": "GUM_speech_newzealand",
+        "kind": "weekday",
+        "left": "s a result of decisions taken on",
+        "outcome": "tn",
+        "p": 0.03765813621022894,
+        "right": " Friday, health staff are meetin"
+      }
+    ],
+    "original": {
+      "model": {
+        "f1": 0.9452054794520548,
+        "fn": 21,
+        "fp": 3,
+        "precision": 0.9857142857142858,
+        "recall": 0.9078947368421053,
+        "tn": 18,
+        "tp": 207
+      },
+      "space_upper": {
+        "f1": 0.9282511210762332,
+        "fn": 21,
+        "fp": 11,
+        "precision": 0.9495412844036697,
+        "recall": 0.9078947368421053,
+        "tn": 10,
+        "tp": 207
+      },
+      "split_all": {
+        "f1": 0.9078947368421053,
+        "fn": 21,
+        "fp": 21,
+        "precision": 0.9078947368421053,
+        "recall": 0.9078947368421053,
+        "tn": 0,
+        "tp": 207
+      }
+    },
+    "original_missing_boundaries": [
+      {
+        "end": 43,
+        "id": "GUM_court_insanity",
+        "kind": "colon",
+        "status": "available_for_review"
+      },
+      {
+        "end": 3143,
+        "id": "GUM_court_insanity",
+        "kind": "dash",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 98,
+        "id": "GUM_news_nasa",
+        "kind": "weekday",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 124,
+        "id": "GUM_news_nasa",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3278,
+        "id": "GUM_news_nasa",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 4365,
+        "id": "GUM_news_nasa",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 5968,
+        "id": "GUM_news_nasa",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 50,
+        "id": "GUM_news_sensitive",
+        "kind": "weekday",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 74,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 2962,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 3049,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3135,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3220,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3314,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3326,
+        "id": "GUM_news_sensitive",
+        "kind": "colon",
+        "status": "available_for_review"
+      },
+      {
+        "end": 3342,
+        "id": "GUM_news_sensitive",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 3349,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 3359,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 3373,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 3396,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 3415,
+        "id": "GUM_news_sensitive",
+        "kind": null,
+        "status": "outside_queue"
+      }
+    ],
+    "per_document_workload": [
+      {
+        "fn": 1,
+        "fp": 1,
+        "id": "GUM_court_insanity",
+        "original_queue": 43,
+        "tn": 6,
+        "tp": 1,
+        "v3_queue": 52
+      },
+      {
+        "id": "GUM_court_mitigation",
+        "original_queue": 32,
+        "tn": 4,
+        "v3_queue": 36
+      },
+      {
+        "id": "GUM_news_nasa",
+        "original_queue": 56,
+        "tn": 12,
+        "tp": 2,
+        "v3_queue": 70
+      },
+      {
+        "fn": 1,
+        "fp": 3,
+        "id": "GUM_news_sensitive",
+        "original_queue": 21,
+        "tn": 2,
+        "tp": 7,
+        "v3_queue": 34
+      },
+      {
+        "id": "GUM_speech_austria",
+        "original_queue": 43,
+        "tn": 3,
+        "v3_queue": 46
+      },
+      {
+        "fp": 1,
+        "id": "GUM_speech_newzealand",
+        "original_queue": 33,
+        "tn": 3,
+        "v3_queue": 37
+      }
+    ],
+    "workload": {
+      "fn": 2,
+      "fp": 5,
+      "original_queue": 228,
+      "tn": 30,
+      "tp": 10,
+      "v3_queue": 275
+    }
+  },
+  "independent_official_dev": {
+    "errors_after": [
+      {
+        "candidate": true,
+        "end": 117,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "left": "ral Prelogar. ORAL ARGUMENT OF GEN.",
+        "right": " ELIZABETH B. PRELOGAR ON BEHALF OF"
+      },
+      {
+        "candidate": false,
+        "end": 168,
+        "gold": 1,
+        "id": "GUM_court_loan",
+        "left": "ELOGAR ON BEHALF OF THE PETITIONERS",
+        "right": " Mr. Chief Justice, and may it plea"
+      },
+      {
+        "candidate": true,
+        "end": 4654,
+        "gold": 1,
+        "id": "GUM_court_negligence",
+        "left": "iplock and Browning and War Office:",
+        "right": " \"A person who acts without reasona"
+      },
+      {
+        "candidate": true,
+        "end": 4054,
+        "gold": 1,
+        "id": "GUM_speech_impeachment",
+        "left": "his chapter in our history and ask:",
+        "right": " Who stood up for the Constitution "
+      },
+      {
+        "candidate": true,
+        "end": 169,
+        "gold": 1,
+        "id": "GUM_speech_inauguration",
+        "left": "end Moomaw, and my fellow citizens:",
+        "right": " To a few of us here today this is "
+      }
+    ],
+    "expanded": {
+      "model": {
+        "f1": 0.9896907216494846,
+        "fn": 4,
+        "fp": 1,
+        "precision": 0.995850622406639,
+        "recall": 0.9836065573770492,
+        "tn": 37,
+        "tp": 240
+      },
+      "space_upper": {
+        "f1": 0.9591836734693877,
+        "fn": 9,
+        "fp": 11,
+        "precision": 0.9552845528455285,
+        "recall": 0.9631147540983607,
+        "tn": 7,
+        "tp": 235
+      },
+      "split_all": {
+        "f1": 0.9456740442655935,
+        "fn": 9,
+        "fp": 18,
+        "precision": 0.9288537549407114,
+        "recall": 0.9631147540983607,
+        "tn": 0,
+        "tp": 235
+      }
+    },
+    "expanded_document_scores": [
+      {
+        "id": "GUM_court_loan",
+        "model": {
+          "f1": 0.9767441860465116,
+          "fn": 1,
+          "fp": 1,
+          "precision": 0.9767441860465116,
+          "recall": 0.9767441860465116,
+          "tn": 8,
+          "tp": 42
+        },
+        "space_upper": {
+          "f1": 0.9425287356321839,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.9318181818181818,
+          "recall": 0.9534883720930233,
+          "tn": 0,
+          "tp": 41
+        },
+        "split_all": {
+          "f1": 0.9425287356321839,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.9318181818181818,
+          "recall": 0.9534883720930233,
+          "tn": 0,
+          "tp": 41
+        }
+      },
+      {
+        "id": "GUM_court_negligence",
+        "model": {
+          "f1": 0.9902912621359223,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9807692307692307,
+          "tn": 17,
+          "tp": 51
+        },
+        "space_upper": {
+          "f1": 0.9532710280373832,
+          "fn": 1,
+          "fp": 4,
+          "precision": 0.9272727272727272,
+          "recall": 0.9807692307692307,
+          "tn": 6,
+          "tp": 51
+        },
+        "split_all": {
+          "f1": 0.9026548672566371,
+          "fn": 1,
+          "fp": 10,
+          "precision": 0.8360655737704918,
+          "recall": 0.9807692307692307,
+          "tn": 0,
+          "tp": 51
+        }
+      },
+      {
+        "id": "GUM_news_homeopathic",
+        "model": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2,
+          "tp": 22
+        },
+        "space_upper": {
+          "f1": 0.9302325581395349,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9523809523809523,
+          "recall": 0.9090909090909091,
+          "tn": 0,
+          "tp": 20
+        },
+        "split_all": {
+          "f1": 0.9302325581395349,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9523809523809523,
+          "recall": 0.9090909090909091,
+          "tn": 0,
+          "tp": 20
+        }
+      },
+      {
+        "id": "GUM_news_iodine",
+        "model": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2,
+          "tp": 40
+        },
+        "space_upper": {
+          "f1": 0.9743589743589743,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.95,
+          "tn": 1,
+          "tp": 38
+        },
+        "split_all": {
+          "f1": 0.9620253164556962,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9743589743589743,
+          "recall": 0.95,
+          "tn": 0,
+          "tp": 38
+        }
+      },
+      {
+        "id": "GUM_speech_impeachment",
+        "model": {
+          "f1": 0.98989898989899,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.98,
+          "tn": 3,
+          "tp": 49
+        },
+        "space_upper": {
+          "f1": 0.98989898989899,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.98,
+          "tn": 0,
+          "tp": 49
+        },
+        "split_all": {
+          "f1": 0.98989898989899,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.98,
+          "tn": 0,
+          "tp": 49
+        }
+      },
+      {
+        "id": "GUM_speech_inauguration",
+        "model": {
+          "f1": 0.9863013698630136,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.972972972972973,
+          "tn": 5,
+          "tp": 36
+        },
+        "space_upper": {
+          "f1": 0.9473684210526315,
+          "fn": 1,
+          "fp": 3,
+          "precision": 0.9230769230769231,
+          "recall": 0.972972972972973,
+          "tn": 0,
+          "tp": 36
+        },
+        "split_all": {
+          "f1": 0.9473684210526315,
+          "fn": 1,
+          "fp": 3,
+          "precision": 0.9230769230769231,
+          "recall": 0.972972972972973,
+          "tn": 0,
+          "tp": 36
+        }
+      }
+    ],
+    "new_anchors": [
+      {
+        "end": 216,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "colon",
+        "left": "ce, and may it please the Court:",
+        "outcome": "tn",
+        "p": 0.005653586626997677,
+        "right": " COVID-19 is the most devastatin"
+      },
+      {
+        "end": 2756,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": " Well, could you explain then --",
+        "outcome": "tn",
+        "p": 0.013098547540981002,
+        "right": " in -- in -- in other provisions"
+      },
+      {
+        "end": 2762,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": " could you explain then -- in --",
+        "outcome": "tn",
+        "p": 0.01263412404521523,
+        "right": " in -- in other provisions, ther"
+      },
+      {
+        "end": 2768,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": " you explain then -- in -- in --",
+        "outcome": "tn",
+        "p": 0.014078104286087701,
+        "right": " in other provisions, there is e"
+      },
+      {
+        "end": 2959,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": "ification amounts to a waiver --",
+        "outcome": "tn",
+        "p": 0.014107867337757252,
+        "right": " to a cancellation? Of course. S"
+      },
+      {
+        "end": 5834,
+        "gold": 1,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": "n. So I think that that is the –",
+        "outcome": "tp",
+        "p": 0.6742288337091532,
+        "right": " It doesn't say waive -- modify "
+      },
+      {
+        "end": 5858,
+        "gold": 0,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "left": "is the – It doesn't say waive --",
+        "outcome": "tn",
+        "p": 0.015068674605905425,
+        "right": " modify or waive loan balances."
+      },
+      {
+        "end": 165,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "colon",
+        "left": "antic Lottery Corporation, Inc.:",
+        "outcome": "tn",
+        "p": 0.07492731996506787,
+        "right": " Julie Rosenthal, Mike Eizenga, "
+      },
+      {
+        "end": 309,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "colon",
+        "left": "sh Columbia Lottery Corporation:",
+        "outcome": "tn",
+        "p": 0.036260209819913666,
+        "right": " K. Michael Stevens, Shannon Ram"
+      },
+      {
+        "end": 410,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "colon",
+        "left": "ndents, Douglas Babstock et al.:",
+        "outcome": "tn",
+        "p": 0.234563876635833,
+        "right": " Kirk M. Bart and Celeste Polloc"
+      },
+      {
+        "end": 1376,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "dash",
+        "left": "brador Court of Appeal did is --",
+        "outcome": "tn",
+        "p": 0.013599210787115009,
+        "right": " is nothing out of the ordinary."
+      },
+      {
+        "end": 2520,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "dash",
+        "left": "to decide today is the second --",
+        "outcome": "tn",
+        "p": 0.013944766147424724,
+        "right": " relates to the second, and what"
+      },
+      {
+        "end": 3318,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "dash",
+        "left": "trike. Correct. And so I have --",
+        "outcome": "tn",
+        "p": 0.012502151671478078,
+        "right": " there are really two main reaso"
+      },
+      {
+        "end": 3770,
+        "gold": 0,
+        "id": "GUM_court_negligence",
+        "kind": "dash",
+        "left": "have opposed it. It would put --",
+        "outcome": "tn",
+        "p": 0.015068674605905425,
+        "right": " no other common law jurisdictio"
+      },
+      {
+        "end": 4654,
+        "gold": 1,
+        "id": "GUM_court_negligence",
+        "kind": "colon",
+        "left": "ock and Browning and War Office:",
+        "outcome": "fn",
+        "p": 0.010096520646064559,
+        "right": " \"A person who acts without reas"
+      },
+      {
+        "end": 72,
+        "gold": 1,
+        "id": "GUM_news_homeopathic",
+        "kind": "weekday",
+        "left": "atment leads to daughter's death",
+        "outcome": "tp",
+        "p": 0.7309065359680063,
+        "right": " Friday, May 8, 2009 Thomas Sam,"
+      },
+      {
+        "end": 92,
+        "gold": 1,
+        "id": "GUM_news_homeopathic",
+        "kind": "date",
+        "left": "hter's death Friday, May 8, 2009",
+        "outcome": "tp",
+        "p": 0.991954200889403,
+        "right": " Thomas Sam, 42, and his wife Ma"
+      },
+      {
+        "end": 638,
+        "gold": 0,
+        "id": "GUM_news_homeopathic",
+        "kind": "colon",
+        "left": "example of severe eczema. Image:",
+        "outcome": "tn",
+        "p": 0.027256912359482247,
+        "right": " Jambula. Gloria developed sever"
+      },
+      {
+        "end": 52,
+        "gold": 1,
+        "id": "GUM_news_iodine",
+        "kind": "weekday",
+        "left": "suffering from iodine deficiency",
+        "outcome": "tp",
+        "p": 0.71442850030717,
+        "right": " Thursday, February 23, 2006 Alm"
+      },
+      {
+        "end": 80,
+        "gold": 1,
+        "id": "GUM_news_iodine",
+        "kind": "date",
+        "left": "ency Thursday, February 23, 2006",
+        "outcome": "tp",
+        "p": 0.9736921606009081,
+        "right": " Almost half of all Australian p"
+      },
+      {
+        "end": 935,
+        "gold": 0,
+        "id": "GUM_news_iodine",
+        "kind": "dash",
+        "left": "of 1709 schoolchildren - aged 8–",
+        "outcome": "tn",
+        "p": 0.0005099147180291602,
+        "right": "10 years, from 88 schools - was "
+      },
+      {
+        "end": 542,
+        "gold": 0,
+        "id": "GUM_speech_impeachment",
+        "kind": "colon",
+        "left": "r derives from its common sense:",
+        "outcome": "tn",
+        "p": 0.03568875806140647,
+        "right": " that a juror must always be imp"
+      },
+      {
+        "end": 2230,
+        "gold": 0,
+        "id": "GUM_speech_impeachment",
+        "kind": "colon",
+        "left": "quences of her actions, writing:",
+        "outcome": "tn",
+        "p": 0.0951005920498293,
+        "right": " \"I have come to the conclusion "
+      },
+      {
+        "end": 2347,
+        "gold": 0,
+        "id": "GUM_speech_impeachment",
+        "kind": "colon",
+        "left": "ree with that. She further said:",
+        "outcome": "tn",
+        "p": 0.27175828456817347,
+        "right": " \"It is sad for me today to admi"
+      },
+      {
+        "end": 4054,
+        "gold": 1,
+        "id": "GUM_speech_impeachment",
+        "kind": "colon",
+        "left": " chapter in our history and ask:",
+        "outcome": "fn",
+        "p": 0.21561217708076835,
+        "right": " Who stood up for the Constituti"
+      },
+      {
+        "end": 169,
+        "gold": 1,
+        "id": "GUM_speech_inauguration",
+        "kind": "colon",
+        "left": " Moomaw, and my fellow citizens:",
+        "outcome": "fn",
+        "p": 0.21351387176401934,
+        "right": " To a few of us here today this "
+      },
+      {
+        "end": 2325,
+        "gold": 0,
+        "id": "GUM_speech_inauguration",
+        "kind": "colon",
+        "left": "et there be no misunderstanding:",
+        "outcome": "tn",
+        "p": 0.39995620252369535,
+        "right": " We are going to begin to act, b"
+      },
+      {
+        "end": 3666,
+        "gold": 0,
+        "id": "GUM_speech_inauguration",
+        "kind": "dash",
+        "left": "s, and heal us when we're sick —",
+        "outcome": "tn",
+        "p": 0.015068674605905425,
+        "right": " professionals, industrialists, "
+      }
+    ],
+    "original": {
+      "model": {
+        "f1": 0.9791666666666666,
+        "fn": 9,
+        "fp": 1,
+        "precision": 0.9957627118644068,
+        "recall": 0.9631147540983607,
+        "tn": 17,
+        "tp": 235
+      },
+      "space_upper": {
+        "f1": 0.9591836734693877,
+        "fn": 9,
+        "fp": 11,
+        "precision": 0.9552845528455285,
+        "recall": 0.9631147540983607,
+        "tn": 7,
+        "tp": 235
+      },
+      "split_all": {
+        "f1": 0.9456740442655935,
+        "fn": 9,
+        "fp": 18,
+        "precision": 0.9288537549407114,
+        "recall": 0.9631147540983607,
+        "tn": 0,
+        "tp": 235
+      }
+    },
+    "original_missing_boundaries": [
+      {
+        "end": 168,
+        "id": "GUM_court_loan",
+        "kind": null,
+        "status": "outside_queue"
+      },
+      {
+        "end": 5834,
+        "id": "GUM_court_loan",
+        "kind": "dash",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 4654,
+        "id": "GUM_court_negligence",
+        "kind": "colon",
+        "status": "available_for_review"
+      },
+      {
+        "end": 72,
+        "id": "GUM_news_homeopathic",
+        "kind": "weekday",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 92,
+        "id": "GUM_news_homeopathic",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 52,
+        "id": "GUM_news_iodine",
+        "kind": "weekday",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 80,
+        "id": "GUM_news_iodine",
+        "kind": "date",
+        "status": "auto_recovered"
+      },
+      {
+        "end": 4054,
+        "id": "GUM_speech_impeachment",
+        "kind": "colon",
+        "status": "available_for_review"
+      },
+      {
+        "end": 169,
+        "id": "GUM_speech_inauguration",
+        "kind": "colon",
+        "status": "available_for_review"
+      }
+    ],
+    "per_document_workload": [
+      {
+        "id": "GUM_court_loan",
+        "original_queue": 44,
+        "tn": 6,
+        "tp": 1,
+        "v3_queue": 51
+      },
+      {
+        "fn": 1,
+        "id": "GUM_court_negligence",
+        "original_queue": 61,
+        "tn": 7,
+        "v3_queue": 69
+      },
+      {
+        "id": "GUM_news_homeopathic",
+        "original_queue": 21,
+        "tn": 1,
+        "tp": 2,
+        "v3_queue": 24
+      },
+      {
+        "id": "GUM_news_iodine",
+        "original_queue": 39,
+        "tn": 1,
+        "tp": 2,
+        "v3_queue": 42
+      },
+      {
+        "fn": 1,
+        "id": "GUM_speech_impeachment",
+        "original_queue": 49,
+        "tn": 3,
+        "v3_queue": 53
+      },
+      {
+        "fn": 1,
+        "id": "GUM_speech_inauguration",
+        "original_queue": 39,
+        "tn": 2,
+        "v3_queue": 42
+      }
+    ],
+    "workload": {
+      "fn": 3,
+      "original_queue": 253,
+      "tn": 20,
+      "tp": 5,
+      "v3_queue": 281
+    }
+  }
+}

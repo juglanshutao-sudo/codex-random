@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title desc"><title id="title">Finite-lot inspection workload</title><desc id="desc">Four plans compared across every defect count for N=40, n=15, c=2.</desc><rect width="800" height="440" fill="white"/><g font-family="sans-serif" fill="#16293a">
+<text x="66" y="37" font-size="24" font-weight="bold">Inspection workload by lot quality</text>
+<text x="66" y="63" font-size="15">N = 40 · sample cap = 15 · accept up to 2 defectives</text>
+<text x="70" y="92" font-size="13">Mean items inspected</text>
+<path d="M70 348.0h680" stroke="#dce0e2"/>
+<text x="58" y="352.0" text-anchor="end">0</text>
+<path d="M70 300.0h680" stroke="#dce0e2"/>
+<text x="58" y="304.0" text-anchor="end">3</text>
+<path d="M70 252.0h680" stroke="#dce0e2"/>
+<text x="58" y="256.0" text-anchor="end">6</text>
+<path d="M70 204.0h680" stroke="#dce0e2"/>
+<text x="58" y="208.0" text-anchor="end">9</text>
+<path d="M70 156.0h680" stroke="#dce0e2"/>
+<text x="58" y="160.0" text-anchor="end">12</text>
+<path d="M70 108.0h680" stroke="#dce0e2"/>
+<text x="58" y="112.0" text-anchor="end">15</text>
+<text x="70" y="370" text-anchor="middle">0</text>
+<text x="155" y="370" text-anchor="middle">5</text>
+<text x="240" y="370" text-anchor="middle">10</text>
+<text x="325" y="370" text-anchor="middle">15</text>
+<text x="410" y="370" text-anchor="middle">20</text>
+<text x="495" y="370" text-anchor="middle">25</text>
+<text x="580" y="370" text-anchor="middle">30</text>
+<text x="665" y="370" text-anchor="middle">35</text>
+<text x="750" y="370" text-anchor="middle">40</text>
+<text x="410" y="391" text-anchor="middle">Defective items in lot (D)</text>
+<polyline points="70,108.0000 87,108.0000 104,108.0000 121,108.0000 138,108.0000 155,108.0000 172,108.0000 189,108.0000 206,108.0000 223,108.0000 240,108.0000 257,108.0000 274,108.0000 291,108.0000 308,108.0000 325,108.0000 342,108.0000 359,108.0000 376,108.0000 393,108.0000 410,108.0000 427,108.0000 444,108.0000 461,108.0000 478,108.0000 495,108.0000 512,108.0000 529,108.0000 546,108.0000 563,108.0000 580,108.0000 597,108.0000 614,108.0000 631,108.0000 648,108.0000 665,108.0000 682,108.0000 699,108.0000 716,108.0000 733,108.0000 750,108.0000" fill="none" stroke="#5a6270" stroke-width="3" stroke-dasharray="8 4"/>
+<path d="M79 416h26" stroke="#5a6270" stroke-width="3" stroke-dasharray="8 4"/><text x="112" y="421" font-size="15">fixed</text>
+<polyline points="70,108.0000 87,108.0000 104,108.0000 121,110.2105 138,115.2649 155,122.9493 172,132.6649 189,143.7045 206,155.4042 223,167.2159 240,178.7289 257,189.6648 274,199.8578 291,209.2303 308,217.7687 325,225.5019 342,232.4848 359,238.7850 376,244.4742 393,249.6225 410,254.2946 427,258.5486 444,262.4358 461,266.0003 478,269.2801 495,272.3077 512,275.1111 529,277.7143 546,280.1379 563,282.4000 580,284.5161 597,286.5000 614,288.3636 631,290.1176 648,291.7714 665,293.3333 682,294.8108 699,296.2105 716,297.5385 733,298.8000 750,300.0000" fill="none" stroke="#aa4700" stroke-width="3"/>
+<path d="M249 416h26" stroke="#aa4700" stroke-width="3"/><text x="282" y="421" font-size="15">reject-only</text>
+<polyline points="70,140.0000 87,134.8000 104,129.3333 121,124.3158 138,120.0626 155,116.6518 172,114.0324 189,112.0928 206,110.7029 223,109.7369 240,109.0852 257,108.6584 274,108.3872 291,108.2203 308,108.1209 325,108.0638 342,108.0322 359,108.0155 376,108.0071 393,108.0030 410,108.0012 427,108.0004 444,108.0001 461,108.0000 478,108.0000 495,108.0000 512,108.0000 529,108.0000 546,108.0000 563,108.0000 580,108.0000 597,108.0000 614,108.0000 631,108.0000 648,108.0000 665,108.0000 682,108.0000 699,108.0000 716,108.0000 733,108.0000 750,108.0000" fill="none" stroke="#006a88" stroke-width="3" stroke-dasharray="3 4"/>
+<path d="M419 416h26" stroke="#006a88" stroke-width="3" stroke-dasharray="3 4"/><text x="452" y="421" font-size="15">accept-only</text>
+<polyline points="70,140.0000 87,134.8000 104,129.3333 121,126.5263 138,127.3275 155,131.6011 172,138.6973 189,147.7973 206,158.1071 223,168.9528 240,179.8141 257,190.3232 274,200.2450 291,209.4506 308,217.8895 325,225.5657 342,232.5170 359,238.8005 376,244.4813 393,249.6255 410,254.2958 427,258.5491 444,262.4360 461,266.0003 478,269.2801 495,272.3077 512,275.1111 529,277.7143 546,280.1379 563,282.4000 580,284.5161 597,286.5000 614,288.3636 631,290.1176 648,291.7714 665,293.3333 682,294.8108 699,296.2105 716,297.5385 733,298.8000 750,300.0000" fill="none" stroke="#5840a0" stroke-width="3"/>
+<path d="M589 416h26" stroke="#5840a0" stroke-width="3"/><text x="622" y="421" font-size="15">both</text>
+</g></svg>

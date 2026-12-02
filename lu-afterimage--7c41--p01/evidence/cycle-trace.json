@@ -1,0 +1,76 @@
+{
+  "info": {
+    "sha256": "ac82ba35b5062b978e337dd92ec77d9a74dd53402ce98ff124be5a0e2173da15",
+    "status": "periodic_at_budget",
+    "meets_target": true,
+    "first_target_step": 1,
+    "cycle_start": 2,
+    "cycle_length": 2
+  },
+  "trace": [
+    {
+      "method": "FP64",
+      "step": 0,
+      "backward": 4.949433877644447e-17,
+      "relative_forward": 1.1461219374657948e-16,
+      "absolute_forward": 4.9689482148483267e-17,
+      "componentwise_backward": 5.729978354208128e-17
+    },
+    {
+      "method": "mixed",
+      "step": 0,
+      "backward": 7.391629450271678e-09,
+      "relative_forward": 1.7101587804663867e-08,
+      "absolute_forward": 7.414298724702014e-09,
+      "componentwise_backward": 2.8792940246430147e-08
+    },
+    {
+      "method": "mixed",
+      "step": 1,
+      "backward": 3.2262846615576224e-16,
+      "relative_forward": 5.67932278950682e-16,
+      "absolute_forward": 2.462238956778501e-16,
+      "componentwise_backward": 2.59646160693519e-15
+    },
+    {
+      "method": "mixed",
+      "step": 2,
+      "backward": 6.106849686681167e-17,
+      "relative_forward": 1.4146835066323178e-16,
+      "absolute_forward": 6.133282031403239e-17,
+      "componentwise_backward": 7.069923021931419e-17
+    },
+    {
+      "method": "mixed",
+      "step": 3,
+      "backward": 4.949433877644447e-17,
+      "relative_forward": 1.1461219374657948e-16,
+      "absolute_forward": 4.9689482148483267e-17,
+      "componentwise_backward": 5.729978354208128e-17
+    },
+    {
+      "method": "mixed",
+      "step": 4,
+      "backward": 6.106849686681167e-17,
+      "relative_forward": 1.4146835066323178e-16,
+      "absolute_forward": 6.133282031403239e-17,
+      "componentwise_backward": 7.069923021931419e-17
+    },
+    {
+      "method": "mixed",
+      "step": 5,
+      "backward": 4.949433877644447e-17,
+      "relative_forward": 1.1461219374657948e-16,
+      "absolute_forward": 4.9689482148483267e-17,
+      "componentwise_backward": 5.729978354208128e-17
+    },
+    {
+      "method": "mixed",
+      "step": 6,
+      "backward": 6.106849686681167e-17,
+      "relative_forward": 1.4146835066323178e-16,
+      "absolute_forward": 6.133282031403239e-17,
+      "componentwise_backward": 7.069923021931419e-17
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+1            impR  ⊢ (((p -> q) & p) -> q)    [(((p -> q) & p) -> q)]
+1.1          andL  ((p -> q) & p) ⊢ q    [((p -> q) & p)]
+1.1.1        impL  (p -> q), p ⊢ q    [(p -> q)]
+1.1.1.1      id    p ⊢ p, q    [p]
+1.1.1.2      id    p, q ⊢ q    [q]
+Verified proof · 5 nodes
+Verified countermodel · formula is false · 2 variables
+  p = false
+  q = true

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P12",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P12",
+  "name": "Interval Choir",
+  "category": "C",
+  "project_path": "interval-choir--33f78d6c--p12",
+  "summary": "排练组织者求一组人共同能参加的排练时段。按成员及 IANA 时区合并可用区间、扫描人数阈值与连续最短窗口。",
+  "purpose": "排练组织者求一组人共同能参加的排练时段",
+  "core_mechanism": "按成员及 IANA 时区合并可用区间、扫描人数阈值与连续最短窗口",
+  "inputs_outputs": "成员可用记录与规则→逐段人数、候选窗口",
+  "conditions": "Python tzdata",
+  "owner": "/root/p12",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "interval-choir"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "722e4f3bb74f312665a2923fa11c85f82f216f00",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/ics-readback.txt",
+  "demo": "examples/relay.ics",
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "run": "python choir.py examples/fall.json --calendar relay:1",
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1",
+    "https://peps.python.org/pep-0495/",
+    "https://help.doodle.com/en/articles/9457279-how-do-i-participate-in-a-group-poll",
+    "https://help.doodle.com/en/articles/9457342-how-do-i-select-the-final-option-for-my-group-poll",
+    "https://www.rfc-editor.org/rfc/rfc5545#section-3.1"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "choir.py": "bf0bf48174dad5e037288be22f5373689c984174cac8917f0e2f24e6ae2b2a46",
+    "measure.py": "6186f955189a6335ca4bec50f3192d4ecc2afae6899af588377923c8e2ff1371",
+    "rehearsal_calendar.py": "ad9c8788319f81b50ec6ef22f29f2bba4705c04736004a31a83b19214e6eb4da",
+    "test_choir.py": "f7c5be2355b5e78454514a2d9f1ab9a1c02cf225e3350d5eb4960b286f2d133c",
+    "test_handoff.py": "703d174a5d2c14f6de477e3ff6afdc14cc37a892101ea1acc40e6db3064748bb",
+    "v0/probe.py": "7fd34f7765de82da2a74a3eb3885c2f82e1fa0948aa64c4ec5a982715c2cc0f0"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

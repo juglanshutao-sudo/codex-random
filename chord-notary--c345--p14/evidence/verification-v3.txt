@@ -1,0 +1,16 @@
+留出整句 3 首 / 16 格：局部 13，序列 14。逐格与阶段存档一致。
+216 条路径穷举验证最优路径及每格六个后验；跨格延音、静音重启通过。
+从新进程训练、载入、改签、重开、导出一致；旧标签冲突、非法输入及新词表训练通过。
+test_batch_actions_are_atomic_traceable_and_resumable (__main__.ReviewCLI.test_batch_actions_are_atomic_traceable_and_resumable) ... ok
+test_boundaries_for_stale_duplicate_and_foreign_inputs (__main__.ReviewCLI.test_boundaries_for_stale_duplicate_and_foreign_inputs) ... ok
+test_frozen_v1_timeline_can_open_a_review_sheet (__main__.ReviewCLI.test_frozen_v1_timeline_can_open_a_review_sheet) ... ok
+test_full_length_seventh_witness_and_ornament_controls (__main__.ReviewCLI.test_full_length_seventh_witness_and_ornament_controls) ... ok
+test_invalid_label_is_rejected_during_training (__main__.ReviewCLI.test_invalid_label_is_rejected_during_training) ... ok
+test_published_review_sheet_recreates_archived_audit (__main__.ReviewCLI.test_published_review_sheet_recreates_archived_audit) ... ok
+test_racing_batch_and_individual_edit_preserve_exactly_one_winner (__main__.ReviewCLI.test_racing_batch_and_individual_edit_preserve_exactly_one_winner) ... ok
+test_visible_unicode_roundtrips_and_invalid_saved_model_fails (__main__.ReviewCLI.test_visible_unicode_roundtrips_and_invalid_saved_model_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.291s
+
+OK

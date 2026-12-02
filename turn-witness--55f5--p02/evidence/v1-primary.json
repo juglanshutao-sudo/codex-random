@@ -1,0 +1,508 @@
+{
+  "H1_supported_on_this_run": true,
+  "H2_supported_on_this_run": true,
+  "cases_per_family": 512,
+  "corpus_sha256": "35e1dab9dc9e2af9c93442ca2e97ced236fb84086a861909d37294473e9c79d0",
+  "families": {
+    "near-collinear": {
+      "fallback_rate": 1.0,
+      "filter_paths": {
+        "exact-cancellation": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 512
+      },
+      "first_disagreement": {
+        "decisions": {
+          "exact": {
+            "path": "integer",
+            "sign": -1
+          },
+          "filtered": {
+            "path": "exact-cancellation",
+            "sign": -1
+          },
+          "plain": {
+            "path": "float",
+            "sign": 0
+          }
+        },
+        "hex": [
+          "0x0.0p+0",
+          "0x0.0p+0",
+          "0x1.d91f568000000p+27",
+          "0x1.d91f56a000000p+27",
+          "0x1.d91f56a000000p+27",
+          "0x1.d91f56c000000p+27"
+        ],
+        "index": 0,
+        "oracle": -1
+      },
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 2256.5625,
+        "filtered": 3187.52734375,
+        "plain": 487.94140625
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          2412.619140625,
+          2256.5625,
+          2124.28515625,
+          2201.806640625,
+          2090.986328125,
+          2308.4453125,
+          3094.626953125
+        ],
+        "filtered": [
+          3328.91796875,
+          3187.52734375,
+          3292.103515625,
+          2929.48046875,
+          3032.927734375,
+          3346.50390625,
+          3061.736328125
+        ],
+        "plain": [
+          454.982421875,
+          686.91015625,
+          585.15234375,
+          453.63671875,
+          487.94140625,
+          522.60546875,
+          451.599609375
+        ]
+      },
+      "reference_signs": {
+        "-1": 256,
+        "1": 256
+      }
+    },
+    "ordinary": {
+      "fallback_rate": 0.0,
+      "filter_paths": {
+        "filter": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "first_disagreement": null,
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 3867.892578125,
+        "filtered": 1153.5390625,
+        "plain": 453.05859375
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          4014.107421875,
+          3856.16796875,
+          4000.732421875,
+          3792.3359375,
+          3845.8203125,
+          3867.892578125,
+          3872.203125
+        ],
+        "filtered": [
+          1058.771484375,
+          1043.484375,
+          1055.486328125,
+          1153.5390625,
+          1306.216796875,
+          1184.29296875,
+          1283.41015625
+        ],
+        "plain": [
+          449.6015625,
+          447.70703125,
+          450.6171875,
+          616.599609375,
+          455.11328125,
+          506.69140625,
+          453.05859375
+        ]
+      },
+      "reference_signs": {
+        "-1": 227,
+        "1": 285
+      }
+    },
+    "scale+440": {
+      "fallback_rate": 0.0,
+      "filter_paths": {
+        "filter": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "first_disagreement": null,
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 4440.623046875,
+        "filtered": 1078.2265625,
+        "plain": 456.13671875
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          9089.671875,
+          3960.837890625,
+          3849.984375,
+          6859.431640625,
+          4340.158203125,
+          4440.623046875,
+          4670.1953125
+        ],
+        "filtered": [
+          1139.189453125,
+          1062.423828125,
+          3600.10546875,
+          1067.66015625,
+          1491.1796875,
+          1078.2265625,
+          1036.14453125
+        ],
+        "plain": [
+          458.224609375,
+          452.375,
+          451.853515625,
+          458.76171875,
+          456.13671875,
+          759.197265625,
+          454.048828125
+        ]
+      },
+      "reference_signs": {
+        "-1": 227,
+        "1": 285
+      }
+    },
+    "scale+600": {
+      "fallback_rate": 1.0,
+      "filter_paths": {
+        "exact-range": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "first_disagreement": {
+        "decisions": {
+          "exact": {
+            "path": "integer",
+            "sign": 1
+          },
+          "filtered": {
+            "path": "exact-range",
+            "sign": 1
+          },
+          "plain": {
+            "path": "nonfinite",
+            "sign": null
+          }
+        },
+        "hex": [
+          "-0x1.8f856544bce16p+599",
+          "-0x1.6fe8829c24480p+599",
+          "-0x1.c358f5024630cp+598",
+          "-0x1.b46ac476608b0p+599",
+          "-0x1.1a15e644f13c4p+598",
+          "-0x1.0b51c02fd6030p+597"
+        ],
+        "index": 0,
+        "oracle": 1
+      },
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 512
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 4715.375,
+        "filtered": 5122.34765625,
+        "plain": 327.255859375
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          4850.26953125,
+          4675.515625,
+          4796.431640625,
+          4715.375,
+          4812.630859375,
+          4714.138671875,
+          4477.955078125
+        ],
+        "filtered": [
+          6361.337890625,
+          5358.29296875,
+          5122.34765625,
+          5388.890625,
+          5002.39453125,
+          4960.61328125,
+          5007.890625
+        ],
+        "plain": [
+          324.91015625,
+          359.58203125,
+          353.548828125,
+          323.984375,
+          327.255859375,
+          327.931640625,
+          318.73046875
+        ]
+      },
+      "reference_signs": {
+        "-1": 227,
+        "1": 285
+      }
+    },
+    "scale-440": {
+      "fallback_rate": 0.001953125,
+      "filter_paths": {
+        "exact-range": 1,
+        "filter": 511
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "first_disagreement": null,
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 4762.63671875,
+        "filtered": 1155.056640625,
+        "plain": 539.498046875
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          6954.275390625,
+          5380.052734375,
+          4476.6875,
+          4242.59375,
+          4115.380859375,
+          4992.5859375,
+          4762.63671875
+        ],
+        "filtered": [
+          1992.708984375,
+          1868.84765625,
+          1095.0234375,
+          1169.13671875,
+          1020.845703125,
+          1155.056640625,
+          1034.427734375
+        ],
+        "plain": [
+          982.9453125,
+          937.017578125,
+          460.4453125,
+          455.140625,
+          539.498046875,
+          584.453125,
+          496.814453125
+        ]
+      },
+      "reference_signs": {
+        "-1": 227,
+        "1": 285
+      }
+    },
+    "scale-600": {
+      "fallback_rate": 1.0,
+      "filter_paths": {
+        "exact-range": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 512
+      },
+      "first_disagreement": {
+        "decisions": {
+          "exact": {
+            "path": "integer",
+            "sign": 1
+          },
+          "filtered": {
+            "path": "exact-range",
+            "sign": 1
+          },
+          "plain": {
+            "path": "float",
+            "sign": 0
+          }
+        },
+        "hex": [
+          "-0x1.8f856544bce16p-601",
+          "-0x1.6fe8829c24480p-601",
+          "-0x1.c358f5024630cp-602",
+          "-0x1.b46ac476608b0p-601",
+          "-0x1.1a15e644f13c4p-602",
+          "-0x1.0b51c02fd6030p-603"
+        ],
+        "index": 0,
+        "oracle": 1
+      },
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 4642.26171875,
+        "filtered": 5264.275390625,
+        "plain": 491.509765625
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          4318.990234375,
+          5301.87109375,
+          4642.26171875,
+          4401.3125,
+          7840.431640625,
+          4488.548828125,
+          4734.6875
+        ],
+        "filtered": [
+          5092.06640625,
+          5202.244140625,
+          5278.619140625,
+          5264.275390625,
+          6470.837890625,
+          5130.08984375,
+          6492.51171875
+        ],
+        "plain": [
+          450.12890625,
+          446.470703125,
+          453.953125,
+          491.509765625,
+          2159.689453125,
+          564.759765625,
+          603.30078125
+        ]
+      },
+      "reference_signs": {
+        "-1": 227,
+        "1": 285
+      }
+    },
+    "subnormal": {
+      "fallback_rate": 1.0,
+      "filter_paths": {
+        "exact-range": 512
+      },
+      "finite_mismatches": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 509
+      },
+      "first_disagreement": {
+        "decisions": {
+          "exact": {
+            "path": "integer",
+            "sign": -1
+          },
+          "filtered": {
+            "path": "exact-range",
+            "sign": -1
+          },
+          "plain": {
+            "path": "float",
+            "sign": 0
+          }
+        },
+        "hex": [
+          "0x0.000000000001fp-1022",
+          "-0x0.0000000000015p-1022",
+          "0x0.000000000000ep-1022",
+          "-0x0.0000000000010p-1022",
+          "0x0.0p+0",
+          "0x0.000000000001fp-1022"
+        ],
+        "index": 0,
+        "oracle": -1
+      },
+      "indeterminate": {
+        "exact": 0,
+        "filtered": 0,
+        "plain": 0
+      },
+      "n": 512,
+      "ns_per_call_median": {
+        "exact": 4825.34765625,
+        "filtered": 5396.1796875,
+        "plain": 459.552734375
+      },
+      "ns_per_call_raw": {
+        "exact": [
+          5186.765625,
+          4825.34765625,
+          4967.291015625,
+          4531.568359375,
+          5377.9609375,
+          4470.197265625,
+          4411.91796875
+        ],
+        "filtered": [
+          6562.171875,
+          8468.40625,
+          5396.1796875,
+          5398.375,
+          5125.744140625,
+          4946.908203125,
+          5075.28125
+        ],
+        "plain": [
+          457.837890625,
+          1585.013671875,
+          501.10546875,
+          459.552734375,
+          453.052734375,
+          509.365234375,
+          452.896484375
+        ]
+      },
+      "reference_signs": {
+        "-1": 261,
+        "0": 3,
+        "1": 248
+      }
+    }
+  },
+  "generator_version": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "seed": 550502,
+  "timed_passes": 7,
+  "timing_scope": "validated six-float tuple through _evaluate, warm pass excluded"
+}

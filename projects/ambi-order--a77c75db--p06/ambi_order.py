@@ -61,6 +61,8 @@ def inspect_wave(stream):
             if len(fmt) >= 18 and 18 + struct.unpack_from("<H", fmt, 16)[0] > size:
                 raise ValueError("fmt extension exceeds chunk")
         elif tag == b"data":
+            if fmt is None:
+                raise ValueError("data chunk precedes its format description")
             if data is not None:
                 raise ValueError("multiple data chunks")
             data = offset, size

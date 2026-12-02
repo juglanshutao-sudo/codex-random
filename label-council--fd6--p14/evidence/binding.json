@@ -1,0 +1,29 @@
+{
+  "item": "A12",
+  "binding_label": "brief",
+  "votes": {
+    "snipe": "brief",
+    "tern": "letter"
+  },
+  "posterior": {
+    "brief": 1.0,
+    "letter": 0.0,
+    "memo": 0.0
+  },
+  "vote_only_posterior_under_fitted_parameters": {
+    "brief": 0.5477228259602057,
+    "letter": 0.3567361935063987,
+    "memo": 0.09554098053339559
+  },
+  "comparison": [
+    "brief",
+    "letter"
+  ],
+  "prior_log_odds": 0.07064464172249074,
+  "worker_log_odds": {
+    "snipe": 1.1820771459173751,
+    "tern": -0.8239489755463546
+  },
+  "total_log_odds": 0.4287728120935115,
+  "near_tie": false
+}

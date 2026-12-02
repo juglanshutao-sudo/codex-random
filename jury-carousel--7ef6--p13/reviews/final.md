@@ -1,0 +1,11 @@
+# Jury Carousel release review
+
+Reviewer `/root/visual_review`. Snapshot `c80984bf1ba439701f9f4e634b186be7629beab6`. I opened the release desktop and phone captures and the phone Read ahead dialog, reran the project's verification from the frozen export, then used my own Chromium phone interaction script (`final-visual/release_probe.py`).
+
+The revised phone layout gives each forecast chip a juror name and a written vote. The ring and inspector still identify the selected juror and show taste, neighbour and memory. The 390 × 844 ballot button now occupies y=761.7–805.7. It previously began at y=1007.8. A player can see the forecast and commit decision together. The chips remain compact, and a shorter 360 × 640 screen still needs a scroll (button bottom y=801.0). The documented first-screen claim specifies 390 × 844.
+
+My phone test rehearsed the wraparound Ada/Etta exchange in Read ahead, saw zero winning endings out of one legal ending, adopted it, saw the forecast rise to three yes and confirmed the URL still represented the uncommitted game. Undo restored the live rehearsal. Switching away from Opening Night and back now preserved its pending “spend 1” trade. Late and early exchanges in JC1.2.001 and JC1.2.010 again produced two and four yes votes with the same final seating. The phone comparison table separates the current ballot from the next act held fixed, and the ending count exposes the longer-term cost.
+
+Verification exited 0. It reproduced the 648-history survey, 774 forecast/commit comparisons, three winning witnesses, eight rejected replays, and 424 counterfactual branches against the independent vote oracle. Six ordinary desktop/phone campaigns completed with matching ballots and zero page errors. The browser suite also checked closing a counterfactual without adopting, archive/reload, and win/loss outcomes. Rehearsals survive an in-page programme switch. Persistence across reload uses the last sealed ballot. Human first-play comprehension, physical phones and assistive devices remain untested.
+
+Release verdict: the reported vote attribution and draft-loss issues are resolved. The reveal action fits the documented phone viewport. Shorter phones retain a scroll cost.

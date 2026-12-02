@@ -1,0 +1,48 @@
+Python 3.12.14
+test_ablation_pairing_and_refinement (__main__.Checks.test_ablation_pairing_and_refinement) ... ok
+test_bad_csv (__main__.Checks.test_bad_csv) ... ok
+test_bound_endpoints (__main__.Checks.test_bound_endpoints) ... ok
+test_exact_strength_boundaries_do_not_use_target (__main__.Checks.test_exact_strength_boundaries_do_not_use_target) ... ok
+test_export_shape_and_conservation (__main__.Checks.test_export_shape_and_conservation) ... ok
+test_extremes_one_line_and_single_peer_observation (__main__.Checks.test_extremes_one_line_and_single_peer_observation) ... ok
+test_integer_and_unequal_sizes_against_fraction_reference (__main__.Checks.test_integer_and_unequal_sizes_against_fraction_reference) ... ok
+test_known_newcombe (__main__.Checks.test_known_newcombe) ... ok
+test_leave_one_out (__main__.Checks.test_leave_one_out) ... ok
+test_raw_replay (__main__.Checks.test_raw_replay) ... ok
+test_separate_baselines_on_all_count_pairs (__main__.Checks.test_separate_baselines_on_all_count_pairs) ... ok
+test_swap_groups_mirrors_intervals (__main__.Checks.test_swap_groups_mirrors_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.153s
+
+OK
+1/28 n10-b0.02-same
+2/28 n10-b0.02-spread
+3/28 n10-b0.02-reversal
+4/28 n10-b0.20-same
+5/28 n10-b0.20-spread
+6/28 n10-b0.20-reversal
+7/28 n10-b0.50-same
+8/28 n10-b0.50-spread
+9/28 n10-b0.50-reversal
+10/28 n25-b0.02-same
+11/28 n25-b0.02-spread
+12/28 n25-b0.02-reversal
+13/28 n25-b0.20-same
+14/28 n25-b0.20-spread
+15/28 n25-b0.20-reversal
+16/28 n25-b0.50-same
+17/28 n25-b0.50-spread
+18/28 n25-b0.50-reversal
+19/28 n80-b0.02-same
+20/28 n80-b0.02-spread
+21/28 n80-b0.02-reversal
+22/28 n80-b0.20-same
+23/28 n80-b0.20-spread
+24/28 n80-b0.20-reversal
+25/28 n80-b0.50-same
+26/28 n80-b0.50-spread
+27/28 n80-b0.50-reversal
+28/28 extreme
+verdict refuted cap 16 alpha 0.05
+ALL_OUTPUTS_MATCH

@@ -29,8 +29,8 @@ def replay(spec):
         truth = dijkstra(grid)
         validate_path(grid, truth)
         previous_edges = {tuple(sorted(pair)) for pair in zip(previous_path, previous_path[1:])}
-        affected = sum(tuple(sorted((a,b))) in previous_edges for a,b,_ in event['set'])
-        row = dict(step=step, event=event['name'], edits=len(event['set']),
+        affected = len(grid.changed_edges & previous_edges)
+        row = dict(step=step, event=event['name'], edits=len(grid.changed_edges), requested_edits=len(event['set']),
                    touched_prior_path=affected, cost=truth.cost)
         path = None
         for name, callback, setup_ns in (

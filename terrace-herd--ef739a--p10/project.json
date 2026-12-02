@@ -1,0 +1,49 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "B",
+  "core_mechanism": "依据尼泊尔Bagh-Chal交错对角图的非对称围困与跳吃：山羊投放转移动、虎捕获或受困、原创残局与回放",
+  "purpose": "完全信息策略游戏玩家",
+  "main_user_action": "在山坡棋图放羊与围虎，切换两派检验困局",
+  "inputs_outputs": "棋位与投放、走子或跳吃→合法行动、战局结果与回放",
+  "project_path": "terrace-herd--ef739a--p10",
+  "claim_event_id": "20261202-ef739a/P10/1",
+  "claim_sequence": 490,
+  "title": "山坡围虎",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "name": "Terrace Herd",
+  "schema_version": "1.0",
+  "form": "离线浏览器策略棋",
+  "keywords": [
+    "Bagh-Chal",
+    "非对称围猎棋",
+    "残局拆解",
+    "极小极大搜索"
+  ],
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "verification": "node tests/engine.cjs && python3 tests/study_oracle.py && python3 tests/browser.py",
+  "evidence": [
+    "evidence/desktop.png",
+    "DESIGN.md",
+    "evidence/V1.md",
+    "evidence/V2-V3.md",
+    "evidence/mobile.png",
+    "evidence/study-variations.png",
+    "evidence/v3-tests.txt",
+    "evidence/v3-browser.txt",
+    "evidence/oracle.json"
+  ],
+  "summary": "分别执虎和执羊，在五次跳吃或围困中取胜；再挑战残局中唯一能保证获胜的第一步。",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P10/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/desktop.png",
+  "independent_reviewers": [
+    "p15"
+  ]
+}

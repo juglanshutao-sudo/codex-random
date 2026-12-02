@@ -1,0 +1,13 @@
+# Independent reviewer p16's nested-table and unreachable-table case.
+alloc T K U Q V X Y Dead
+root T K
+entry U Q V
+entry T K U
+strong U Q
+entry Dead K X
+entry T X Y
+strong Y X
+weak T Y
+gc first
+unroot K
+gc second

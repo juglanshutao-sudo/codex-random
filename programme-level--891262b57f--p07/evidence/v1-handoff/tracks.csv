@@ -1,0 +1,8 @@
+﻿programme,date,track,file,audio_index,language,profile,stream_index,tag_language,channels,sample_rate,decoded_seconds,integrated_lufs,delta_lu,true_peak_dbtp,lra_lu,status,issues,detail
+HARBOR,2026-12-01,English master,media/harbor-ident.mka,0,eng,broadcast,0,eng,1,24000,8.0,-23.01,-0.01,-10.66,10.3,PASS,,
+HARBOR,2026-12-01,Music & effects,media/harbor-ident.mka,1,zxx,broadcast,1,zxx,1,24000,8.0,-43.48,-20.48,-32.69,0.0,HOLD,LUFS_LOW,
+HARBOR,2026-12-01,Promised commentary,media/harbor-ident.mka,2,,broadcast,,,,,,,,,,HOLD,MISSING_STREAM,requested audio ordinal 2; file has 2 audio streams
+CAL,2026-12-01,Digital zero,media/silence.flac,0,,broadcast,0,,1,48000,4.0,,,,0.0,HOLD,DIGITAL_SILENCE,
+CAL,2026-12-01,Below gate,media/below-gate.flac,0,,broadcast,0,,1,48000,4.0,,,-79.99,0.0,HOLD,BELOW_GATE_OR_SHORT,
+CAL,2026-12-01,Transient overshoot,media/peak.flac,0,,broadcast,0,,1,48000,4.0,-22.79,0.21,-0.01,0.3,HOLD,TRUE_PEAK_HIGH,
+HARBOR,2026-12-01,Stereo playback,media/harbor-ident.mka,0,eng,dual-playback,0,eng,1,24000,8.0,-19.99,0.01,-10.66,10.3,PASS,,

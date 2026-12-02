@@ -1,0 +1,73 @@
+{
+  "shape": [
+    4,
+    4
+  ],
+  "canonical": [
+    "AABC",
+    "ABCA",
+    "BCAA",
+    "CAAB"
+  ],
+  "to_canonical": {
+    "op": "flip-y",
+    "dx": 0,
+    "dy": 0
+  },
+  "orientations": [
+    "id",
+    "r180",
+    "flip-x",
+    "flip-y",
+    "r90",
+    "r270",
+    "diag",
+    "anti"
+  ],
+  "formal_motion_count": 128,
+  "group_order": 128,
+  "orbit_size": 16,
+  "stabilizer_order": 8,
+  "stabilizer": [
+    {
+      "op": "id",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "op": "id",
+      "dx": 1,
+      "dy": 1
+    },
+    {
+      "op": "id",
+      "dx": 2,
+      "dy": 2
+    },
+    {
+      "op": "id",
+      "dx": 3,
+      "dy": 3
+    },
+    {
+      "op": "anti",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "op": "anti",
+      "dx": 1,
+      "dy": 1
+    },
+    {
+      "op": "anti",
+      "dx": 2,
+      "dy": 2
+    },
+    {
+      "op": "anti",
+      "dx": 3,
+      "dy": 3
+    }
+  ]
+}

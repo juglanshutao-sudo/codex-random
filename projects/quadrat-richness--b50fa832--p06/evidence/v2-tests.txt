@@ -1,0 +1,20 @@
+test_duplicate_uniform_and_mixed_seed (test_manifest.ManifestTests.test_duplicate_uniform_and_mixed_seed) ... ok
+test_paired_rows_missing_from_one_map (test_manifest.ManifestTests.test_paired_rows_missing_from_one_map) ... ok
+test_classic_chao_branches (test_quadrat.EstimationTests.test_classic_chao_branches) ... ok
+test_empty_community_defined_point_estimates_and_undefined_coverage (test_quadrat.EstimationTests.test_empty_community_defined_point_estimates_and_undefined_coverage) ... ok
+test_exhaustive_sampling_compares_with_closed_form_and_delete_one_jackknife (test_quadrat.EstimationTests.test_exhaustive_sampling_compares_with_closed_form_and_delete_one_jackknife) ... ok
+test_actual_cli_survey_and_error (test_quadrat.InputTests.test_actual_cli_survey_and_error) ... ok
+test_complete_grid_and_absent_columns (test_quadrat.InputTests.test_complete_grid_and_absent_columns) ... ok
+test_reject_ragged_duplicate_missing_and_invalid_records (test_quadrat.InputTests.test_reject_ragged_duplicate_missing_and_invalid_records) ... ok
+test_design_constraints_and_nearest_order (test_quadrat.LandscapeTests.test_design_constraints_and_nearest_order) ... ok
+test_heavy_and_homogeneous_have_equal_incidence_budgets (test_quadrat.LandscapeTests.test_heavy_and_homogeneous_have_equal_incidence_budgets) ... ok
+test_margin_invariance_including_zero_and_high_density (test_quadrat.LandscapeTests.test_margin_invariance_including_zero_and_high_density) ... ok
+test_reject_invalid_inputs (test_quadrat.LandscapeTests.test_reject_invalid_inputs) ... ok
+test_wrapped_effort (test_quadrat.LandscapeTests.test_wrapped_effort) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.726s
+
+OK
+378 design-by-estimator summaries, 1344 map contrasts
+Pooled toroidal patch-3/5 contrast, 16 plots: {'gain_layout': np.float64(20.310546875), 'gain_chao2': np.float64(1.4506988525390625), 'difference': np.float64(18.859848022460938), 'lo95': 18.420729064941405, 'hi95': 19.281531524658202}

@@ -9,8 +9,23 @@
   "project_path": "necklace-rank--8e47ad13--p13",
   "inputs_outputs": "符号袋、排列与序号→互逆索引及区间",
   "owner": "/root/p13",
-  "status": "已登记，待开发",
+  "status": "已完成",
   "claim_sequence": 974,
   "exploratory": false,
-  "version": "立项"
+  "version": "3ac21d95884d8fc63fe2d2a58f4bb122aff9231f",
+  "title": "词袋排列的精确索引",
+  "run": "./verify.sh",
+  "demo": "evidence/demo.json",
+  "review": "reviews/p15.md",
+  "review_files": [
+    "reviews/p15.md"
+  ],
+  "main_user_action": "输入符号袋，按序号、前缀或窗口取回排列",
+  "technical_form": "Python 任意精度命令行与流式窗口",
+  "keywords": [
+    "多重集排列",
+    "字典序",
+    "Fenwick 树",
+    "组合计数"
+  ]
 }

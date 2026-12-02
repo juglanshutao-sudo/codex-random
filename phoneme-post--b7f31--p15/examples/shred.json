@@ -1,0 +1,136 @@
+{
+  "accepted": [
+    "SH",
+    "R",
+    "EH",
+    "D"
+  ],
+  "beam": 24,
+  "candidate_rank": 3,
+  "format": "phoneme-post/correction-1",
+  "note": "Selected SH onset for shred.",
+  "observed": {
+    "candidates": [
+      {
+        "alignment": [
+          [
+            "s",
+            [
+              "S"
+            ]
+          ],
+          [
+            "h",
+            [
+              "HH"
+            ]
+          ],
+          [
+            "r",
+            [
+              "R"
+            ]
+          ],
+          [
+            "e",
+            [
+              "EH"
+            ]
+          ],
+          [
+            "d",
+            [
+              "D"
+            ]
+          ]
+        ],
+        "phones": [
+          "S",
+          "HH",
+          "R",
+          "EH",
+          "D"
+        ],
+        "probability": 0.09936731276260635
+      },
+      {
+        "alignment": [
+          [
+            "s",
+            [
+              "S"
+            ]
+          ],
+          [
+            "h",
+            [
+              "HH"
+            ]
+          ],
+          [
+            "re",
+            [
+              "R"
+            ]
+          ],
+          [
+            "d",
+            [
+              "D"
+            ]
+          ]
+        ],
+        "phones": [
+          "S",
+          "HH",
+          "R",
+          "D"
+        ],
+        "probability": 0.08747085814147919
+      },
+      {
+        "alignment": [
+          [
+            "sh",
+            [
+              "SH"
+            ]
+          ],
+          [
+            "r",
+            [
+              "R"
+            ]
+          ],
+          [
+            "e",
+            [
+              "EH"
+            ]
+          ],
+          [
+            "d",
+            [
+              "D"
+            ]
+          ]
+        ],
+        "phones": [
+          "SH",
+          "R",
+          "EH",
+          "D"
+        ],
+        "probability": 0.05451855585464502
+      }
+    ],
+    "other_mass": 0.7586432732412695,
+    "unknown_letters": [],
+    "word": "shred"
+  },
+  "policy": "add",
+  "source_corpus": "365f68b337686ef4312f00ecf5321da3d02dc997b15b84b18c003b8fe0974d39",
+  "source_model": "58f5b3466afa4364e155eca06cddfb6c86bd51a3ff99441928fe9ebb2f0f841a",
+  "top": 3,
+  "word": "shred"
+}

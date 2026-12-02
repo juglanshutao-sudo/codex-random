@@ -1,0 +1,576 @@
+{
+  "byte_baseline": 129,
+  "learned_tokens": 82,
+  "documents": [
+    {
+      "id": "dock-log",
+      "language": "en",
+      "bytes": 20,
+      "tokens": 12,
+      "tokens_saved": 8,
+      "roundtrip": true
+    },
+    {
+      "id": "tide-card",
+      "language": "es",
+      "bytes": 21,
+      "tokens": 16,
+      "tokens_saved": 5,
+      "roundtrip": true
+    },
+    {
+      "id": "chalk-sign",
+      "language": "fr",
+      "bytes": 20,
+      "tokens": 11,
+      "tokens_saved": 9,
+      "roundtrip": true
+    },
+    {
+      "id": "bay-note",
+      "language": "ja",
+      "bytes": 18,
+      "tokens": 9,
+      "tokens_saved": 9,
+      "roundtrip": true
+    },
+    {
+      "id": "night-shift",
+      "language": "ar",
+      "bytes": 26,
+      "tokens": 14,
+      "tokens_saved": 12,
+      "roundtrip": true
+    },
+    {
+      "id": "field-label",
+      "language": "mul",
+      "bytes": 16,
+      "tokens": 12,
+      "tokens_saved": 4,
+      "roundtrip": true
+    },
+    {
+      "id": "new-script",
+      "language": "el",
+      "bytes": 8,
+      "tokens": 8,
+      "tokens_saved": 0,
+      "roundtrip": true
+    }
+  ],
+  "prefix_curve": [
+    {
+      "merges": 1,
+      "rank": 0,
+      "hex": "6d61",
+      "training_replacements": 16,
+      "heldout_replacements": 3,
+      "heldout_tokens": 126
+    },
+    {
+      "merges": 2,
+      "rank": 1,
+      "hex": "6d6170",
+      "training_replacements": 11,
+      "heldout_replacements": 2,
+      "heldout_tokens": 124
+    },
+    {
+      "merges": 3,
+      "rank": 2,
+      "hex": "6572",
+      "training_replacements": 10,
+      "heldout_replacements": 1,
+      "heldout_tokens": 123
+    },
+    {
+      "merges": 4,
+      "rank": 3,
+      "hex": "6f72",
+      "training_replacements": 10,
+      "heldout_replacements": 0,
+      "heldout_tokens": 123
+    },
+    {
+      "merges": 5,
+      "rank": 4,
+      "hex": "9bb3",
+      "training_replacements": 9,
+      "heldout_replacements": 1,
+      "heldout_tokens": 122
+    },
+    {
+      "merges": 6,
+      "rank": 5,
+      "hex": "d985",
+      "training_replacements": 9,
+      "heldout_replacements": 2,
+      "heldout_tokens": 120
+    },
+    {
+      "merges": 7,
+      "rank": 6,
+      "hex": "e59bb3",
+      "training_replacements": 9,
+      "heldout_replacements": 1,
+      "heldout_tokens": 119
+    },
+    {
+      "merges": 8,
+      "rank": 7,
+      "hex": "6172",
+      "training_replacements": 7,
+      "heldout_replacements": 0,
+      "heldout_tokens": 119
+    },
+    {
+      "merges": 9,
+      "rank": 8,
+      "hex": "6174",
+      "training_replacements": 7,
+      "heldout_replacements": 0,
+      "heldout_tokens": 119
+    },
+    {
+      "merges": 10,
+      "rank": 9,
+      "hex": "d985d9",
+      "training_replacements": 7,
+      "heldout_replacements": 2,
+      "heldout_tokens": 117
+    },
+    {
+      "merges": 11,
+      "rank": 10,
+      "hex": "626f72",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 117
+    },
+    {
+      "merges": 12,
+      "rank": 11,
+      "hex": "686172",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 117
+    },
+    {
+      "merges": 13,
+      "rank": 12,
+      "hex": "9cb0",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 117
+    },
+    {
+      "merges": 14,
+      "rank": 13,
+      "hex": "b8af",
+      "training_replacements": 6,
+      "heldout_replacements": 2,
+      "heldout_tokens": 115
+    },
+    {
+      "merges": 15,
+      "rank": 14,
+      "hex": "d8a7",
+      "training_replacements": 6,
+      "heldout_replacements": 1,
+      "heldout_tokens": 114
+    },
+    {
+      "merges": 16,
+      "rank": 15,
+      "hex": "e59cb0",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 114
+    },
+    {
+      "merges": 17,
+      "rank": 16,
+      "hex": "e6b8af",
+      "training_replacements": 6,
+      "heldout_replacements": 2,
+      "heldout_tokens": 112
+    },
+    {
+      "merges": 18,
+      "rank": 17,
+      "hex": "686172626f72",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 112
+    },
+    {
+      "merges": 19,
+      "rank": 18,
+      "hex": "e59cb0e59bb3",
+      "training_replacements": 6,
+      "heldout_replacements": 0,
+      "heldout_tokens": 112
+    },
+    {
+      "merges": 20,
+      "rank": 19,
+      "hex": "656174",
+      "training_replacements": 5,
+      "heldout_replacements": 0,
+      "heldout_tokens": 112
+    },
+    {
+      "merges": 21,
+      "rank": 20,
+      "hex": "686572",
+      "training_replacements": 5,
+      "heldout_replacements": 0,
+      "heldout_tokens": 112
+    },
+    {
+      "merges": 22,
+      "rank": 21,
+      "hex": "696f",
+      "training_replacements": 5,
+      "heldout_replacements": 1,
+      "heldout_tokens": 111
+    },
+    {
+      "merges": 23,
+      "rank": 22,
+      "hex": "77656174",
+      "training_replacements": 5,
+      "heldout_replacements": 0,
+      "heldout_tokens": 111
+    },
+    {
+      "merges": 24,
+      "rank": 23,
+      "hex": "c3a9",
+      "training_replacements": 5,
+      "heldout_replacements": 2,
+      "heldout_tokens": 109
+    },
+    {
+      "merges": 25,
+      "rank": 24,
+      "hex": "d8b1",
+      "training_replacements": 5,
+      "heldout_replacements": 0,
+      "heldout_tokens": 109
+    },
+    {
+      "merges": 26,
+      "rank": 25,
+      "hex": "77656174686572",
+      "training_replacements": 5,
+      "heldout_replacements": 0,
+      "heldout_tokens": 109
+    },
+    {
+      "merges": 27,
+      "rank": 26,
+      "hex": "6166",
+      "training_replacements": 4,
+      "heldout_replacements": 2,
+      "heldout_tokens": 107
+    },
+    {
+      "merges": 28,
+      "rank": 27,
+      "hex": "6169",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 106
+    },
+    {
+      "merges": 29,
+      "rank": 28,
+      "hex": "636166",
+      "training_replacements": 4,
+      "heldout_replacements": 2,
+      "heldout_tokens": 104
+    },
+    {
+      "merges": 30,
+      "rank": 29,
+      "hex": "706f72",
+      "training_replacements": 4,
+      "heldout_replacements": 0,
+      "heldout_tokens": 104
+    },
+    {
+      "merges": 31,
+      "rank": 30,
+      "hex": "7175",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 103
+    },
+    {
+      "merges": 32,
+      "rank": 31,
+      "hex": "7265",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 102
+    },
+    {
+      "merges": 33,
+      "rank": 32,
+      "hex": "81ae",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 101
+    },
+    {
+      "merges": 34,
+      "rank": 33,
+      "hex": "88d8",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 100
+    },
+    {
+      "merges": 35,
+      "rank": 34,
+      "hex": "b5b7",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 99
+    },
+    {
+      "merges": 36,
+      "rank": 35,
+      "hex": "e381ae",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 98
+    },
+    {
+      "merges": 37,
+      "rank": 36,
+      "hex": "e6b5b7",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 97
+    },
+    {
+      "merges": 38,
+      "rank": 37,
+      "hex": "6d617061",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 96
+    },
+    {
+      "merges": 39,
+      "rank": 38,
+      "hex": "d985d988d8",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 95
+    },
+    {
+      "merges": 40,
+      "rank": 39,
+      "hex": "636166c3a9",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 94
+    },
+    {
+      "merges": 41,
+      "rank": 40,
+      "hex": "706f7274",
+      "training_replacements": 4,
+      "heldout_replacements": 0,
+      "heldout_tokens": 94
+    },
+    {
+      "merges": 42,
+      "rank": 41,
+      "hex": "71756169",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 93
+    },
+    {
+      "merges": 43,
+      "rank": 42,
+      "hex": "e381aee59cb0e59bb3",
+      "training_replacements": 4,
+      "heldout_replacements": 0,
+      "heldout_tokens": 93
+    },
+    {
+      "merges": 44,
+      "rank": 43,
+      "hex": "d985d988d8ac",
+      "training_replacements": 4,
+      "heldout_replacements": 1,
+      "heldout_tokens": 92
+    },
+    {
+      "merges": 45,
+      "rank": 44,
+      "hex": "6164",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 91
+    },
+    {
+      "merges": 46,
+      "rank": 45,
+      "hex": "636b",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 90
+    },
+    {
+      "merges": 47,
+      "rank": 46,
+      "hex": "646f",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 89
+    },
+    {
+      "merges": 48,
+      "rank": 47,
+      "hex": "7075",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 89
+    },
+    {
+      "merges": 49,
+      "rank": 48,
+      "hex": "726164",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 88
+    },
+    {
+      "merges": 50,
+      "rank": 49,
+      "hex": "746f",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 88
+    },
+    {
+      "merges": 51,
+      "rank": 50,
+      "hex": "84d8",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 88
+    },
+    {
+      "merges": 52,
+      "rank": 51,
+      "hex": "86d8a7",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 87
+    },
+    {
+      "merges": 53,
+      "rank": 52,
+      "hex": "8ad9",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 86
+    },
+    {
+      "merges": 54,
+      "rank": 53,
+      "hex": "a8d8",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 86
+    },
+    {
+      "merges": 55,
+      "rank": 54,
+      "hex": "add8b1",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 86
+    },
+    {
+      "merges": 56,
+      "rank": 55,
+      "hex": "d8a1",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 85
+    },
+    {
+      "merges": 57,
+      "rank": 56,
+      "hex": "d984d8",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 85
+    },
+    {
+      "merges": 58,
+      "rank": 57,
+      "hex": "6572746f",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 85
+    },
+    {
+      "merges": 59,
+      "rank": 58,
+      "hex": "d985d98ad9",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 84
+    },
+    {
+      "merges": 60,
+      "rank": 59,
+      "hex": "d8a7d984d8",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 84
+    },
+    {
+      "merges": 61,
+      "rank": 60,
+      "hex": "e6b8afe381aee59cb0e59bb3",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 84
+    },
+    {
+      "merges": 62,
+      "rank": 61,
+      "hex": "e6b5b7e59bb3",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 83
+    },
+    {
+      "merges": 63,
+      "rank": 62,
+      "hex": "646f636b",
+      "training_replacements": 3,
+      "heldout_replacements": 1,
+      "heldout_tokens": 82
+    },
+    {
+      "merges": 64,
+      "rank": 63,
+      "hex": "70756572746f",
+      "training_replacements": 3,
+      "heldout_replacements": 0,
+      "heldout_tokens": 82
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P05",
+  "slot": "P05",
+  "title": "转账批次对账簿",
+  "owner": "/root/p05",
+  "category": "C",
+  "purpose": "付款文件制作者在提交前核对汇总",
+  "main_user_action": "读取合成及自有 pain.001 批次并定位不符分组",
+  "core_mechanism": "分层精确十进制核对笔数、币种与控制和",
+  "inputs_outputs": "转账 XML → 有路径的差异和可机读报告",
+  "project_path": "sepa-tally--a91b87--p05",
+  "claim_event_id": "20261201-a91b87-P05-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "转账批次对账簿",
+    "C"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P05.json",
+  "reviewed_input": "7ee77fa51404edfbbbd3bd3b1ae17b9fc1832d43",
+  "demo": "evidence/demo.txt",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "468a83b24d2f290460c704a4481aefd77eadd926",
+  "run": "python3 -B demo.py",
+  "reviewers": [
+    "/root/p07"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "文件总额相符时仍能定位两个方向相反的分币差错，也能指出计量不完整的具体交易。"
+}

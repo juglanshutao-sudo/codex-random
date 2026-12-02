@@ -1,0 +1,126 @@
+{
+  "verdict": "refuted on declared grid",
+  "primary": {
+    "rows": 209,
+    "qualifying": 183,
+    "ties": 26,
+    "ordinary_exact": 26,
+    "plain_sign_failures": 55,
+    "comp_sign_failures": 0,
+    "decimal_mismatches": 0
+  },
+  "main_rows": 480,
+  "main_decimal_mismatches": 9,
+  "primary_by_degree": {
+    "4": {
+      "rows": 98,
+      "qualifying": 72,
+      "ties": 26,
+      "ordinary_exact": 26,
+      "plain_sign_failures": 24,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "7": {
+      "rows": 60,
+      "qualifying": 60,
+      "ties": 0,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 13,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "10": {
+      "rows": 32,
+      "qualifying": 32,
+      "ties": 0,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 11,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "13": {
+      "rows": 19,
+      "qualifying": 19,
+      "ties": 0,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 7,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    }
+  },
+  "by_family_and_condition": {
+    "main | low": {
+      "rows": 22,
+      "qualifying": 0,
+      "ties": 22,
+      "ordinary_exact": 22,
+      "plain_sign_failures": 0,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "main | primary range": {
+      "rows": 209,
+      "qualifying": 183,
+      "ties": 26,
+      "ordinary_exact": 26,
+      "plain_sign_failures": 55,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "main | severe": {
+      "rows": 249,
+      "qualifying": 29,
+      "ties": 1,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 128,
+      "comp_sign_failures": 126,
+      "decimal_mismatches": 9
+    },
+    "positive | low": {
+      "rows": 480,
+      "qualifying": 5,
+      "ties": 307,
+      "ordinary_exact": 40,
+      "plain_sign_failures": 0,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "root | undefined": {
+      "rows": 4,
+      "qualifying": 0,
+      "ties": 4,
+      "ordinary_exact": 4,
+      "plain_sign_failures": 0,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "shifted | low": {
+      "rows": 16,
+      "qualifying": 0,
+      "ties": 16,
+      "ordinary_exact": 16,
+      "plain_sign_failures": 0,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "shifted | primary range": {
+      "rows": 198,
+      "qualifying": 198,
+      "ties": 0,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 57,
+      "comp_sign_failures": 0,
+      "decimal_mismatches": 0
+    },
+    "shifted | severe": {
+      "rows": 266,
+      "qualifying": 24,
+      "ties": 1,
+      "ordinary_exact": 0,
+      "plain_sign_failures": 133,
+      "comp_sign_failures": 141,
+      "decimal_mismatches": 2
+    }
+  }
+}

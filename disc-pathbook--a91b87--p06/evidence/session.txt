@@ -1,0 +1,22 @@
+
+verified archive  [exit 0]
+Disc Pathbook  |  consistent  |  CDROM
+Tables L=4  M=4
+       23 LBA  /
+       24 LBA  /MAPS
+       25 LBA  /MAPS/NORTH
+       26 LBA  /NOTES
+4 directories, 2 file records, 0 findings
+
+divergent MAPS extent  [exit 1]
+Disc Pathbook  |  inconsistent  |  CDROM
+Tables L=4  M=4
+       23 LBA  /
+       24 LBA  /MAPS
+       25 LBA  /MAPS/NORTH
+       26 LBA  /NOTES
+4 directories, 2 file records, 2 findings
+table.mirror  M  byte 43020 (sector 21)  /MAPS  row 2 extent differs from L (offset 38924)
+    ↳ L extent at byte 38924 (sector 19)  /MAPS
+table.extent  M  byte 43020 (sector 21)  /MAPS  table LBA 25; directory LBA 24 at byte 47174
+    ↳ directory extent LBA at byte 47174 (sector 23)  /MAPS

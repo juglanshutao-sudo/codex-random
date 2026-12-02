@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P16",
+  "title": "Tableau Post",
+  "category": "G",
+  "core_mechanism": "用 RSK 半标准行插入构造插入表 P 和记录表 Q，逆向顶替恢复词，并验证插入路径、形状及子序列证书。",
+  "purpose": "帮助组合数学学习者把可重复符号的词编码为两张杨表并验证逆变换。",
+  "inputs_outputs": "word or tableau pair → inverse word or step-by-step shape certificate",
+  "owner_task": "/root/p16",
+  "project_path": "tableau-post--af1d--p16",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "可逐步对照手算顶替过程，检查持久化表对，观察两个词只有相同 P 时为何仍需 Q 才能还原次序。",
+  "keywords": [
+    "组合数学",
+    "RSK",
+    "半标准杨表",
+    "行插入",
+    "逆向顶替",
+    "最长弱递增子序列",
+    "算法证书"
+  ],
+  "run": "python3 -B post.py inspect examples/mailroom.pair.json --step 7",
+  "demo": "examples/replay.txt",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P16-final.md",
+  "reviewers": [
+    "/root"
+  ],
+  "evidence_commit": "fd1fa12198ce384a0ae55958c6d4ac43906fe7eb"
+}

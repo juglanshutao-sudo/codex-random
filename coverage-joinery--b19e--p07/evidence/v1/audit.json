@@ -1,0 +1,435 @@
+{
+  "format": 1,
+  "status": "merged",
+  "maps": [],
+  "inputs": [
+    {
+      "id": 1,
+      "path": "examples/negative.info",
+      "sha256": "290ea5fbea2a8891853a95f68bf8959e873fbb326fb9c571dfb504bdede05fa1"
+    },
+    {
+      "id": 2,
+      "path": "examples/range.info",
+      "sha256": "927c6114c0849fc7ca3acc3f84605b1836f04bff3cfdacd49640e38948fdfe57"
+    }
+  ],
+  "records": {
+    "1.1": {
+      "input": 1,
+      "at": 2,
+      "test": "negative",
+      "original_source": "examples/grade.c",
+      "source": "examples/grade.c",
+      "version": null
+    },
+    "2.1": {
+      "input": 2,
+      "at": 2,
+      "test": "range",
+      "original_source": "examples/grade.c",
+      "source": "examples/grade.c",
+      "version": "48afabeefeb3ca908c5f219b598103d5"
+    }
+  },
+  "issues": [],
+  "sources": [
+    {
+      "source": "examples/grade.c",
+      "records": [
+        "1.1",
+        "2.1"
+      ],
+      "version": null,
+      "warnings": [
+        {
+          "code": "missing-version",
+          "records": [
+            "1.1"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line": 4,
+          "count": 3,
+          "checksum": "e8bb40a1e3815d9770f35509c7a262b8",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 17,
+              "count": 1,
+              "checksum": "e8bb40a1e3815d9770f35509c7a262b8"
+            },
+            {
+              "record": "2.1",
+              "at": 18,
+              "count": 2,
+              "checksum": "e8bb40a1e3815d9770f35509c7a262b8"
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "count": 3,
+          "checksum": "4da304a40825eb8680992006cdbefae7",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 18,
+              "count": 1,
+              "checksum": "4da304a40825eb8680992006cdbefae7"
+            },
+            {
+              "record": "2.1",
+              "at": 19,
+              "count": 2,
+              "checksum": "4da304a40825eb8680992006cdbefae7"
+            }
+          ]
+        },
+        {
+          "line": 6,
+          "count": 1,
+          "checksum": "fee8c7b214afa9ec99fe076561b2025c",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 19,
+              "count": 1,
+              "checksum": "fee8c7b214afa9ec99fe076561b2025c"
+            },
+            {
+              "record": "2.1",
+              "at": 20,
+              "count": 0,
+              "checksum": "fee8c7b214afa9ec99fe076561b2025c"
+            }
+          ]
+        },
+        {
+          "line": 8,
+          "count": 2,
+          "checksum": "3f114554f0f0c2491c2c9bfe58a62b9a",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 20,
+              "count": 0,
+              "checksum": "3f114554f0f0c2491c2c9bfe58a62b9a"
+            },
+            {
+              "record": "2.1",
+              "at": 21,
+              "count": 2,
+              "checksum": "3f114554f0f0c2491c2c9bfe58a62b9a"
+            }
+          ]
+        },
+        {
+          "line": 9,
+          "count": 1,
+          "checksum": "430d88bc33efb4bea3225d844dfe292a",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 21,
+              "count": 0,
+              "checksum": "430d88bc33efb4bea3225d844dfe292a"
+            },
+            {
+              "record": "2.1",
+              "at": 22,
+              "count": 1,
+              "checksum": "430d88bc33efb4bea3225d844dfe292a"
+            }
+          ]
+        },
+        {
+          "line": 11,
+          "count": 1,
+          "checksum": "30947b981b8563f1d1a6690c87ba3db6",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 22,
+              "count": 0,
+              "checksum": "30947b981b8563f1d1a6690c87ba3db6"
+            },
+            {
+              "record": "2.1",
+              "at": 23,
+              "count": 1,
+              "checksum": "30947b981b8563f1d1a6690c87ba3db6"
+            }
+          ]
+        },
+        {
+          "line": 14,
+          "count": 2,
+          "checksum": "853b69efca6192aad15b1a4363e38a64",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 23,
+              "count": 1,
+              "checksum": "853b69efca6192aad15b1a4363e38a64"
+            },
+            {
+              "record": "2.1",
+              "at": 24,
+              "count": 1,
+              "checksum": "853b69efca6192aad15b1a4363e38a64"
+            }
+          ]
+        },
+        {
+          "line": 15,
+          "count": 5,
+          "checksum": "804e30fc6d0fc20df9b459fd57b3677f",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 24,
+              "count": 2,
+              "checksum": "804e30fc6d0fc20df9b459fd57b3677f"
+            },
+            {
+              "record": "2.1",
+              "at": 25,
+              "count": 3,
+              "checksum": "804e30fc6d0fc20df9b459fd57b3677f"
+            }
+          ]
+        },
+        {
+          "line": 16,
+          "count": 3,
+          "checksum": "051c122ae8f48dba70dec2cf052a6bca",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 25,
+              "count": 1,
+              "checksum": "051c122ae8f48dba70dec2cf052a6bca"
+            },
+            {
+              "record": "2.1",
+              "at": 26,
+              "count": 2,
+              "checksum": "051c122ae8f48dba70dec2cf052a6bca"
+            }
+          ]
+        },
+        {
+          "line": 18,
+          "count": 2,
+          "checksum": "02abc18c3b46fbd7cfee6bbcd0986b79",
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 26,
+              "count": 1,
+              "checksum": "02abc18c3b46fbd7cfee6bbcd0986b79"
+            },
+            {
+              "record": "2.1",
+              "at": 27,
+              "count": 1,
+              "checksum": "02abc18c3b46fbd7cfee6bbcd0986b79"
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "line": 5,
+          "block": "2",
+          "branch": "0",
+          "count": 1,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 9,
+              "count": 1
+            },
+            {
+              "record": "2.1",
+              "at": 10,
+              "count": null
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "block": "2",
+          "branch": "1",
+          "count": 2,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 10,
+              "count": null
+            },
+            {
+              "record": "2.1",
+              "at": 11,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "line": 8,
+          "block": "4",
+          "branch": "0",
+          "count": 1,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 11,
+              "count": null
+            },
+            {
+              "record": "2.1",
+              "at": 12,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "line": 8,
+          "block": "4",
+          "branch": "1",
+          "count": 1,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 12,
+              "count": null
+            },
+            {
+              "record": "2.1",
+              "at": 13,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "line": 15,
+          "block": "6",
+          "branch": "0",
+          "count": 3,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 13,
+              "count": 1
+            },
+            {
+              "record": "2.1",
+              "at": 14,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "line": 15,
+          "block": "6",
+          "branch": "1",
+          "count": 2,
+          "observations": [
+            {
+              "record": "1.1",
+              "at": 14,
+              "count": 1
+            },
+            {
+              "record": "2.1",
+              "at": 15,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "start": 4,
+          "end": null,
+          "definitions": [
+            {
+              "record": "1.1",
+              "end": null,
+              "at": 3
+            },
+            {
+              "record": "2.1",
+              "end": null,
+              "at": 4
+            }
+          ],
+          "aliases": [
+            {
+              "name": "grade",
+              "count": 3,
+              "observations": [
+                {
+                  "record": "1.1",
+                  "count": 1,
+                  "at": 4
+                },
+                {
+                  "record": "2.1",
+                  "count": 2,
+                  "at": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": 14,
+          "end": null,
+          "definitions": [
+            {
+              "record": "1.1",
+              "end": null,
+              "at": 5
+            },
+            {
+              "record": "2.1",
+              "end": null,
+              "at": 6
+            }
+          ],
+          "aliases": [
+            {
+              "name": "main",
+              "count": 2,
+              "observations": [
+                {
+                  "record": "1.1",
+                  "count": 1,
+                  "at": 6
+                },
+                {
+                  "record": "2.1",
+                  "count": 1,
+                  "at": 7
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "LF": 10,
+        "LH": 10,
+        "BRF": 6,
+        "BRH": 6,
+        "FNF": 2,
+        "FNH": 2
+      }
+    }
+  ],
+  "output_sha256": "4de0bbe82fd2507f75fd320dacbeb7bddd2a1bfc4400eafe98dd44accbf106fb"
+}

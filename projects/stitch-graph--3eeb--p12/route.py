@@ -25,12 +25,10 @@ def open_postman(component):
     source = odd[0] if odd else min(component)
     if len(odd) > 2:
         aux = nx.Graph()
-        lengths = {}
         paths = {}
         for i, u in enumerate(odd):
             dist, route = nx.single_source_dijkstra(component, u, weight="weight")
             for v in odd[i+1:]:
-                lengths[u, v] = dist[v]
                 paths[u, v] = route[v]
                 aux.add_edge(i, odd.index(v), weight=dist[v])
         dummy = len(odd)
@@ -53,3 +51,43 @@ def open_postman(component):
         data = augmented[u][v][k]
         path.append((u, v, data["id"], bool(data.get("repeated")), data["weight"]))
     return path
+
+
+def orient_sequence(trails):
+    """Minimize total air travel for a fixed sequence of already-solved trails.
+
+    An open trail can reverse. An Euler circuit can start at any of its vertices.
+    The last step has no return-to-origin requirement. Keep a predecessor for
+    each possible end state so the chosen global orientations can be replayed.
+    """
+    previous_ends = [(0, 0)]
+    previous_costs = [0.0]
+    layers = []
+    for trail in trails:
+        if trail[0][0] == trail[-1][1]:
+            starts = {}
+            for j, step in enumerate(trail):
+                starts.setdefault(step[0], j)
+            variants = [(start, start, rotation, False) for start, rotation in starts.items()]
+        else:
+            a, b = trail[0][0], trail[-1][1]
+            variants = [(a, b, 0, False), (b, a, 0, True)]
+        costs, back = [], []
+        for start, end, rotation, reverse in variants:
+            cost, predecessor = min((p + math.dist(prev, start), i)
+                                    for i, (p, prev) in enumerate(zip(previous_costs, previous_ends)))
+            costs.append(cost)
+            back.append(predecessor)
+        layers.append((variants, back))
+        previous_ends = [variant[1] for variant in variants]
+        previous_costs = costs
+    best = min(range(len(previous_costs)), key=previous_costs.__getitem__)
+    result = []
+    for trail, (variants, back) in zip(reversed(trails), reversed(layers)):
+        _, _, offset, reverse = variants[best]
+        if reverse:
+            result.append([(b, a, edge, repeat, w) for a, b, edge, repeat, w in reversed(trail)])
+        else:
+            result.append(trail[offset:] + trail[:offset])
+        best = back[best]
+    return list(reversed(result))

@@ -1,0 +1,6 @@
+{
+  "title": "履约日报：把分配时效条件用于 WHERE 和导出字段",
+  "domains": {"dispatch_hours": [48, null, 12, 24]},
+  "left": "dispatch_hours <= 24",
+  "right": "dispatch_hours IS NOT NULL AND dispatch_hours <= 24"
+}

@@ -13,9 +13,20 @@
   "validation": "合成音频回读逐字节核对",
   "name": "环点账簿",
   "description": "采样制作者检查或改写WAVE乐器循环标记",
-  "status": "独立评审中",
-  "version": "3054272",
+  "status": "研发验收通过",
+  "version": "0eb0268",
   "exploratory": false,
-  "demand_evidence": [],
-  "reviewers": []
+  "demand_evidence": [
+    "https://mbsi.org/plaintextjournal/volume-69-no-1-january-february-2023/",
+    "https://storage.korg.com/korgms/support/Sample_Builder/Sample_Builder_OM_E.pdf"
+  ],
+  "reviewers": [
+    "p07"
+  ],
+  "run": "python loop_ledger.py inspect examples/instrument.wav",
+  "demo": "examples/audition.wav",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p07.md"
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "rows": 337,
+  "releases": 30,
+  "held": 17,
+  "end_energy": 8,
+  "rms_dbfs_by_act": [
+    -28.58,
+    -23.96,
+    -20.87,
+    -26.14
+  ],
+  "rms_channels": [
+    -24.41,
+    -23.55
+  ],
+  "peak_sample": 0.79998779296875,
+  "tail_rms_dbfs": -200.0
+}
+Passed: raw PCM, ledger replay, identical rerender, seed isolation, no wind, bad pin, overwrite guard.

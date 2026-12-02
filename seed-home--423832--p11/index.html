@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eceadd" />
+    <title>Seed Home · Relay solitaire</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="maker" aria-hidden="true"></span> Seed Home
+      </div>
+      <button id="campaign">Campaign <span aria-hidden="true">☷</span></button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Relay solitaire</p>
+          <h1 id="level-name"></h1>
+        </div>
+        <p class="plate" id="plate"></p>
+      </div>
+      <div class="game">
+        <section class="boardcard" aria-label="Sowing board">
+          <div class="boardtop">
+            <span id="direction">↻ Clockwise</span
+            ><span id="board-count"></span>
+          </div>
+          <div id="board">
+            <svg
+              id="engraving"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 400 320"
+              aria-hidden="true"
+            ></svg>
+            <div id="pits"></div>
+            <div class="centerlabel">
+              <span id="middle-title">SEEDS HOME</span
+              ><strong id="tally"></strong>
+            </div>
+          </div>
+          <div class="boardfoot"><i></i><span id="goal"></span><i></i></div>
+        </section>
+        <section class="card" aria-label="Turn controls">
+          <p class="eyebrow red" id="turn-label"></p>
+          <h2 id="status" aria-live="polite"></h2>
+          <p id="message"></p>
+          <div id="token-row"></div>
+          <div id="primary"></div>
+          <div class="tools">
+            <button id="undo">↶ Undo</button
+            ><button id="journal">Move log</button
+            ><button id="hint">Hint</button>
+          </div>
+          <details id="rules" open>
+            <summary>How to sow</summary>
+            <ol>
+              <li>
+                Lift a filled pit. Drop one seed in each next space, including
+                Home.
+              </li>
+              <li>
+                Last seed in a filled pit? Lift that whole pit and keep sowing.
+              </li>
+              <li>
+                Land in Home to choose again. Land in an empty pit and the
+                attempt ends.
+              </li>
+            </ol>
+          </details>
+        </section>
+      </div>
+      <div class="footer">
+        <span id="storage-status"></span
+        ><button id="save">Export journal</button
+        ><button id="load">Import journal</button
+        ><input id="file" type="file" accept="application/json,.json" hidden />
+      </div>
+    </main>
+    <dialog id="overlay">
+      <div class="dlghead">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="campaign.js"></script>
+    <script src="journal.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

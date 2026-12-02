@@ -1,0 +1,32 @@
+{
+  "left": "edit",
+  "right": "read",
+  "relation": "concurrent",
+  "columns": [
+    "desk",
+    "editor",
+    "press"
+  ],
+  "left_clock": [
+    0,
+    2,
+    0
+  ],
+  "right_clock": [
+    0,
+    1,
+    2
+  ],
+  "opposing_components": [
+    {
+      "process": "editor",
+      "left": 2,
+      "right": 1
+    },
+    {
+      "process": "press",
+      "left": 0,
+      "right": 2
+    }
+  ]
+}

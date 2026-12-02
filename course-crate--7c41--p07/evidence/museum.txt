@@ -1,0 +1,16 @@
+Course Crate  |  museum  |  SCORM 2004 4th Edition
+
+博物馆 · 参观路线 [visitors]  [default]
+  展厅 [hall]  container  container
+    光与色 [item-light]  ready  sco
+      course/modules/light/%E5%85%89.html?mode=1#red  |  resources: light, common, credit
+    投影 [item-shadow]  ready  sco
+      course/modules/shadow/start.html  |  resources: shadow, common, credit
+
+讲解员 [guides]
+  复习光与色 [repeat]  ready  sco
+    course/modules/light/%E5%85%89.html?mode=1#red  |  resources: light, common, credit
+  博物馆在线入口 [remote]  external  asset
+    https://example.org/museum  |  resources: web
+
+5 activities · 5 resources · 0 errors

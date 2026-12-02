@@ -1,0 +1,103 @@
+{
+  "format": "memo-fieldbook/1",
+  "sources": [
+    {
+      "name": "SITES.DBF",
+      "member": "source.dbf",
+      "bytes": 498,
+      "sha256": "8df81784afd810f05fce7c6d1f6bc238b7a47dda61b160a78016ce1f04c0e1a8"
+    },
+    {
+      "name": "SITES.dbt",
+      "member": "source.dbt",
+      "bytes": 3584,
+      "sha256": "39d10faf286a701a3cc5749325eca4b4150972759db01b127d02088845cccbd6"
+    }
+  ],
+  "table": {
+    "version": "0x83",
+    "declared_rows": 8,
+    "header_bytes": 193,
+    "record_bytes": 38,
+    "date_bytes_hex": "5b060e",
+    "language_driver_byte": 0,
+    "fields": [
+      {
+        "ordinal": 1,
+        "name": "SITE",
+        "name_hex": "53495445",
+        "type": "C",
+        "width": 12,
+        "decimals": 0,
+        "offset": 1
+      },
+      {
+        "ordinal": 2,
+        "name": "DEPTH_CM",
+        "name_hex": "44455054485f434d",
+        "type": "N",
+        "width": 6,
+        "decimals": 1,
+        "offset": 13
+      },
+      {
+        "ordinal": 3,
+        "name": "VISITED",
+        "name_hex": "56495349544544",
+        "type": "D",
+        "width": 8,
+        "decimals": 0,
+        "offset": 19
+      },
+      {
+        "ordinal": 4,
+        "name": "WET",
+        "name_hex": "574554",
+        "type": "L",
+        "width": 1,
+        "decimals": 0,
+        "offset": 27
+      },
+      {
+        "ordinal": 5,
+        "name": "REMARKS",
+        "name_hex": "52454d41524b53",
+        "type": "M",
+        "width": 10,
+        "decimals": 0,
+        "offset": 28
+      }
+    ]
+  },
+  "sidecar_selection": "same_stem",
+  "encoding": "cp850",
+  "memo_payload_limit": 1048576,
+  "dbt_layout": {
+    "block_bytes": 512,
+    "terminator_hex": "1a1a",
+    "bytes": 3584,
+    "trailing_bytes_after_whole_blocks": 0,
+    "tail": "block_aligned"
+  },
+  "summary": {
+    "rows": {
+      "active": 6,
+      "deleted": 2
+    },
+    "memo_blocks": {
+      "terminated": 3,
+      "unterminated": 1,
+      "outside_file": 1
+    },
+    "issues": {
+      "invalid_pointer": 1,
+      "unterminated": 1,
+      "outside_file": 1
+    }
+  },
+  "generated_sha256": {
+    "issues.jsonl": "00ec3be42454b0f1dc2589659db80b633ddd67f9a5d37d1fe107a259ec78f94f",
+    "rows.jsonl": "95201607603bd1a2b51ef21322c089c625bc40ccfdcf4af3d0b2fab4bc2c7d6e",
+    "memos.jsonl": "f339bf401bc29209a4dd72a1079bb66941b370a8ef4738557bafe3ee70b4bf97"
+  }
+}

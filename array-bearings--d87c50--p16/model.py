@@ -36,7 +36,15 @@ def scan(pressure, positions, angles, speed, fs, integer=False):
     freq = frequencies[active]
     offsets = arrival_offsets(positions, angles, speed)
     if integer:
-        offsets = np.rint(offsets * fs) / fs
+        # Anchor to a microphone before quantizing. A map-origin translation
+        # contributes only a common phase and cannot change measured beam power.
+        baseline = np.asarray(positions) - np.asarray(positions)[0]
+        delay_samples = arrival_offsets(baseline, angles, speed) * fs
+        # Stabilize exact half-sample ties against metre-coordinate roundoff.
+        twice = 2 * delay_samples
+        nearest = np.rint(twice)
+        delay_samples = np.where(abs(twice - nearest) < 1e-12, nearest / 2, delay_samples)
+        offsets = np.rint(delay_samples) / fs
     power = np.empty(len(angles))
     for start in range(0, len(angles), 16):
         taus = offsets[start:start + 16]

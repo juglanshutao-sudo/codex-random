@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P09",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P09",
+  "category": "B",
+  "owner": "/root/p09",
+  "project_path": "fourfold-gift--4326--p09",
+  "purpose": "喜欢双人抽象对局的玩家",
+  "main_user_action": "选择下一枚对手必须摆放的四色性状棋子，破坏或形成共同属性线",
+  "core_mechanism": "赠子与落位交替、属性位集判定、限深对手与可回放残局",
+  "title": "赠子成列",
+  "keywords": [
+    "Quarto",
+    "赠子",
+    "共同属性",
+    "残局"
+  ],
+  "run": "python3 -m http.server 4409 --bind 127.0.0.1",
+  "demand_evidence": null,
+  "demo": "evidence/endgame.png",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "9fedff994926a452534d42a3e49074c7ffc986de",
+  "evidence": [
+    "evidence/mobile.png",
+    "evidence/browser.txt",
+    "evidence/endgames.txt"
+  ],
+  "independent_reviews": [
+    {
+      "role": "visual",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P09-visual.md"
+    },
+    {
+      "role": "review",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P09-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p10",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P09-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P09-final.md",
+  "status": "已完成 · 已整合验证"
+}

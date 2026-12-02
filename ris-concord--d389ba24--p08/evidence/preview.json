@@ -1,0 +1,420 @@
+{
+  "source_count": 2,
+  "output_count": 1,
+  "merges": [
+    {
+      "members": [
+        "L1",
+        "R1"
+      ],
+      "direct_merges": [
+        {
+          "members": [
+            "L1",
+            "R1"
+          ],
+          "evidence": [
+            "DOI",
+            "title-author-year"
+          ]
+        }
+      ],
+      "indirect_pair_count": 0,
+      "field_differences": {
+        "DO": [
+          {
+            "origin": [
+              "L1",
+              2
+            ],
+            "tag": "DO",
+            "value": "10.1136/bmj.n71",
+            "selected": true
+          },
+          {
+            "origin": [
+              "R1",
+              5
+            ],
+            "tag": "DO",
+            "value": "https://doi.org/10.1136/BMJ.N71",
+            "selected": false
+          }
+        ],
+        "UR": [
+          {
+            "origin": [
+              "L1",
+              3
+            ],
+            "tag": "UR",
+            "value": "http://dx.doi.org/10.1136/bmj.n71",
+            "selected": true
+          }
+        ],
+        "TI": [
+          {
+            "origin": [
+              "L1",
+              4
+            ],
+            "tag": "TI",
+            "value": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+            "selected": false
+          },
+          {
+            "origin": [
+              "R1",
+              2
+            ],
+            "tag": "T1",
+            "value": "The PRISMA 2020 Statement: An Updated Guideline for Reporting Systematic Reviews",
+            "selected": true
+          }
+        ],
+        "T2": [
+          {
+            "origin": [
+              "L1",
+              5
+            ],
+            "tag": "T2",
+            "value": "BMJ",
+            "selected": true
+          }
+        ],
+        "AU": [
+          {
+            "origin": [
+              "L1",
+              6
+            ],
+            "tag": "AU",
+            "value": "Page, Matthew J",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              7
+            ],
+            "tag": "AU",
+            "value": "McKenzie, Joanne E",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              8
+            ],
+            "tag": "AU",
+            "value": "Bossuyt, Patrick M",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              9
+            ],
+            "tag": "AU",
+            "value": "Boutron, Isabelle",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              10
+            ],
+            "tag": "AU",
+            "value": "Hoffmann, Tammy C",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              11
+            ],
+            "tag": "AU",
+            "value": "Mulrow, Cynthia D",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              12
+            ],
+            "tag": "AU",
+            "value": "Shamseer, Larissa",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              13
+            ],
+            "tag": "AU",
+            "value": "Tetzlaff, Jennifer M",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              14
+            ],
+            "tag": "AU",
+            "value": "Akl, Elie A",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              15
+            ],
+            "tag": "AU",
+            "value": "Brennan, Sue E",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              16
+            ],
+            "tag": "AU",
+            "value": "Chou, Roger",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              17
+            ],
+            "tag": "AU",
+            "value": "Glanville, Julie",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              18
+            ],
+            "tag": "AU",
+            "value": "Grimshaw, Jeremy M",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              19
+            ],
+            "tag": "AU",
+            "value": "Hróbjartsson, Asbjørn",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              20
+            ],
+            "tag": "AU",
+            "value": "Lalu, Manoj M",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              21
+            ],
+            "tag": "AU",
+            "value": "Li, Tianjing",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              22
+            ],
+            "tag": "AU",
+            "value": "Loder, Elizabeth W",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              23
+            ],
+            "tag": "AU",
+            "value": "Mayo-Wilson, Evan",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              24
+            ],
+            "tag": "AU",
+            "value": "McDonald, Steve",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              25
+            ],
+            "tag": "AU",
+            "value": "McGuinness, Luke A",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              26
+            ],
+            "tag": "AU",
+            "value": "Stewart, Lesley A",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              27
+            ],
+            "tag": "AU",
+            "value": "Thomas, James",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              28
+            ],
+            "tag": "AU",
+            "value": "Tricco, Andrea C",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              29
+            ],
+            "tag": "AU",
+            "value": "Welch, Vivian A",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              30
+            ],
+            "tag": "AU",
+            "value": "Whiting, Penny",
+            "selected": true
+          },
+          {
+            "origin": [
+              "L1",
+              31
+            ],
+            "tag": "AU",
+            "value": "Moher, David",
+            "selected": true
+          },
+          {
+            "origin": [
+              "R1",
+              3
+            ],
+            "tag": "A1",
+            "value": "Page, M. J.",
+            "selected": false
+          }
+        ],
+        "PY": [
+          {
+            "origin": [
+              "L1",
+              32
+            ],
+            "tag": "PY",
+            "value": "2021",
+            "selected": true
+          },
+          {
+            "origin": [
+              "R1",
+              4
+            ],
+            "tag": "Y1",
+            "value": "2021",
+            "selected": false
+          }
+        ],
+        "DA": [
+          {
+            "origin": [
+              "L1",
+              33
+            ],
+            "tag": "DA",
+            "value": "2021/03/29",
+            "selected": true
+          }
+        ],
+        "PB": [
+          {
+            "origin": [
+              "L1",
+              34
+            ],
+            "tag": "PB",
+            "value": "BMJ",
+            "selected": true
+          }
+        ],
+        "SP": [
+          {
+            "origin": [
+              "L1",
+              35
+            ],
+            "tag": "SP",
+            "value": "n71",
+            "selected": true
+          }
+        ],
+        "SN": [
+          {
+            "origin": [
+              "L1",
+              36
+            ],
+            "tag": "SN",
+            "value": "1756-1833",
+            "selected": true
+          }
+        ],
+        "KW": [
+          {
+            "origin": [
+              "R1",
+              6
+            ],
+            "tag": "KW",
+            "value": "systematic reviews",
+            "selected": true
+          }
+        ],
+        "N1": [
+          {
+            "origin": [
+              "R1",
+              7
+            ],
+            "tag": "N1",
+            "value": "Local annotation, created for this demonstration.",
+            "selected": true
+          }
+        ]
+      }
+    }
+  ]
+}

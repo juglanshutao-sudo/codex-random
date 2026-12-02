@@ -1,0 +1,95 @@
+{
+  "count": 4096,
+  "blocks": 32,
+  "budget": 4,
+  "order": "shuffled",
+  "shuffle_seed": 1600048,
+  "uniform_seed": 16000049,
+  "reference": "0x1.066512479f30cp+4",
+  "policies": {
+    "ratio": {
+      "value": "0x1.066512479f30bp+4",
+      "selected": [
+        11,
+        22,
+        29,
+        31
+      ],
+      "correct": false,
+      "ulp_steps": 1
+    },
+    "mass": {
+      "value": "0x1.066512479f30cp+4",
+      "selected": [
+        3,
+        7,
+        12,
+        29
+      ],
+      "correct": true,
+      "ulp_steps": 0
+    },
+    "uniform": {
+      "value": "0x1.066512479f30bp+4",
+      "selected": [
+        3,
+        9,
+        15,
+        26
+      ],
+      "correct": false,
+      "ulp_steps": 1
+    },
+    "plain": {
+      "value": "0x1.066512479f30bp+4",
+      "selected": [],
+      "correct": false,
+      "ulp_steps": 1
+    },
+    "all": {
+      "value": "0x1.066512479f30cp+4",
+      "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "correct": true,
+      "ulp_steps": 0
+    },
+    "fsum": {
+      "value": "0x1.066512479f30cp+4",
+      "selected": [],
+      "correct": true,
+      "ulp_steps": 0
+    }
+  }
+}

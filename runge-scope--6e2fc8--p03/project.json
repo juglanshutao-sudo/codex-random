@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P03",
+  "slot": "P03",
+  "category": "F",
+  "owner": "/root/p03",
+  "purpose": "数值分析学习者",
+  "main_user_action": "比较节点密度与扰动如何改变边界重建",
+  "core_mechanism": "Floater–Hormann 有理重心插值与全局多项式、线性基线",
+  "inputs_outputs": "采样节点/函数/噪声 → 边缘误差、放大率、反例",
+  "project_path": "runge-scope--6e2fc8--p03",
+  "claim_event_id": "20261201-atlas-6e2fc8-P03-1",
+  "claim_sequence": 817,
+  "title": "端点勘测",
+  "research": true,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 runge_scope.py --out replay",
+  "demo": "preview.png",
+  "demand_evidence": null,
+  "review": "REVIEW.md",
+  "verified_commit": "af17e8d3b890dcde0efc2c86eedc883d633fd102",
+  "reviewers": [
+    "/root/research_sources",
+    "/root/research_methods",
+    "/root/research_reproduce",
+    "/root/sources_final",
+    "/root/methods_final",
+    "/root/repro_final"
+  ],
+  "evidence": [
+    "evidence/benchmark/run.json",
+    "evidence/benchmark/refinement.csv",
+    "evidence/review-cases.json"
+  ]
+}

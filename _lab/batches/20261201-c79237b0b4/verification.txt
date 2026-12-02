@@ -1,0 +1,87 @@
+cairn-pass--c792--p15 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 15 tests in 1.145s
+
+OK
+citation-hop--c792--p06 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 13 tests in 1.186s
+
+OK
+control-splits--c792--p07 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 23 tests in 0.495s
+
+OK
+icehouse-draft--c792--p09 node --test tests/engine.test.mjs tests/endgame.test.mjs
+✔ tests/endgame.test.mjs (73.225735ms)
+✔ tests/engine.test.mjs (230.852905ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.422489
+knot-margin--c792--p11 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 8 tests in 1.315s
+
+OK
+lens-contact--c792--p16 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 11 tests in 0.194s
+
+OK
+lineage-type--c792--p12 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 16 tests in 0.130s
+
+OK
+phase-ballot--c792--p02 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 12 tests in 0.935s
+
+OK
+raking-bench--c792--p01 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 13 tests in 0.041s
+
+OK
+range-reel--c792--p08 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 20 tests in 0.340s
+
+OK
+reed-lattice--c792--p14 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 9 tests in 0.140s
+
+OK
+sundial-choir--c792--p10 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 7 tests in 1.451s
+
+OK
+turnstile-bench--c792--p04 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 15 tests in 0.065s
+
+OK
+urn-coupling--c792--p03 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 21 tests in 0.704s
+
+OK
+vessel-divvy--c792--p13 python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 13 tests in 1.801s
+
+OK
+yarn-grade--c792--p05 python -B -m unittest discover -q
+----------------------------------------------------------------------
+Ran 9 tests in 0.890s
+
+OK
+16 project manifests checked.

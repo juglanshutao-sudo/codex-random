@@ -1,0 +1,11 @@
+{
+  "kind": "mutable", "entry": "entry", "params": ["gate", "n"],
+  "blocks": {
+    "entry": {"code": [["v", "mov", 1]], "term": ["br", "gate", "A", "B"]},
+    "A": {"code": [["v", "add", "v", 2], ["n", "sub", "n", 1], ["again", "lt", 0, "n"]],
+          "term": ["br", "again", "B", "done"]},
+    "B": {"code": [["v", "mul", "v", 3], ["n", "sub", "n", 1], ["again", "lt", 0, "n"]],
+          "term": ["br", "again", "A", "done"]},
+    "done": {"code": [], "term": ["ret", "v"]}
+  }
+}

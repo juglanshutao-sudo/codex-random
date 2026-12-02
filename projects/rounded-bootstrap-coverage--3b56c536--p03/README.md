@@ -40,3 +40,11 @@ The width column is in original measurement units. Phase is a fraction of width.
 - NumPy documents discontinuous inverted-CDF and default linear percentiles. Its inverted-CDF rule motivates our use of the first attained value whose cumulative probability reaches the requested percentile. The exhaustive checks exercise ties and the step-function boundary. [NumPy percentile](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html)
 
 The study code, generated normal samples, results, documentation and figure were created for this project and are distributed under the [MIT license](LICENSE). The referenced documentation remains the work of its authors. No source code or data from those packages is bundled.
+
+## Population coverage
+
+Run `python -B population.py evidence/main/config.json my-population.csv` to calculate the finite-sample model probabilities for all three interval constructions and both median targets. On the primary shifted grid the normal-model coverage is **0.081132** for the latent median, alongside 81 hits in 1,000 simulated samples. Across the 84 published method–target cells the largest absolute difference between theory and simulation is 0.01177. [Population results](evidence/population.csv)
+
+The trial CSV carries exact rational endpoints and targets in `lo_exact`, `hi_exact`, `latent_exact` and `rounded_exact`. Use these columns to audit close comparisons when the location dwarfs the variation.
+
+An independent extreme-scale check exposed overflow in the population oracle before a normal tail was evaluated. Standardized rational values beyond ±40 now use their binary64 limiting probabilities. Theory tables publish after generation completes and preserve an existing destination. A separate review found cancellation in the original complement formula. The oracle now sums nonnegative multinomial masses with reflected normal tails. At width 8 and phase 0.01 the n=51 percentile coverage is about 9.16 × 10⁻⁷⁰. The main-grid interpretation is unchanged; the regenerated table retains small rounding differences.

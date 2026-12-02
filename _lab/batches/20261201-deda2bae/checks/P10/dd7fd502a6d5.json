@@ -1,0 +1,16 @@
+{
+  "slot": "P10",
+  "stage": "V1",
+  "commit": "dd7fd502a6d5d2ff0e555eae71d499cc428ffad8",
+  "tree": "437c516ab653b9fd664ccf18f90938d2f70d32f2",
+  "executor": "/root",
+  "working_directory": "prefix-parlor--deda--p10",
+  "command": [
+    "python",
+    "-B",
+    "test_parlor.py"
+  ],
+  "exit_code": 0,
+  "output": "test_bluff_only_resolves_after_challenge (__main__.Rules.test_bluff_only_resolves_after_challenge) ... ok\ntest_branch_value (__main__.Rules.test_branch_value) ... ok\ntest_cap_and_alphabet (__main__.Rules.test_cap_and_alphabet) ... ok\ntest_complete_match_and_receipt (__main__.Rules.test_complete_match_and_receipt) ... ok\ntest_empty_and_invalid (__main__.Rules.test_empty_and_invalid) ... ok\ntest_limited_memory (__main__.Rules.test_limited_memory) ... ok\ntest_proof_success_and_failure (__main__.Rules.test_proof_success_and_failure) ... ok\ntest_terminal_priority_and_floor (__main__.Rules.test_terminal_priority_and_floor) ... ok\ntest_unfinished_proof_reload (__main__.Rules.test_unfinished_proof_reload) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.028s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:51:23.232093+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P02",
+  "slot": "P02",
+  "title": "回卷水表反演",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "计量研究者判断累计读数间是否可能跨过多个表盘回卷",
+  "main_user_action": "改变采样间隔、表盘模数与最大流量，核验全部可能的用量",
+  "core_mechanism": "模约束与物理速率上界枚举可行增量，比较默认单回卷解的可辨识区间",
+  "inputs_outputs": "带缺口的模读数与流量上限 → 可行集合和点估计失败率",
+  "project_path": "rollover-gauge--a91b87--p02",
+  "claim_event_id": "20261201-a91b87-P02-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": true,
+  "keywords": [
+    "回卷水表反演",
+    "F"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P02.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "b554b5132cce8eec523c7c5679b1a3b793a74415",
+  "demo": "evidence/checkpoints-demo.json",
+  "run": "python3 -B gauge.py examples/checkpoints.json",
+  "reviewers": [
+    "/root/p11",
+    "/root/p12",
+    "/root/p13"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "间歇用水试验中，增加检查点把唯一恢复率从 27.34% 提至 71.09%；均匀需求组仍为 0%。"
+}

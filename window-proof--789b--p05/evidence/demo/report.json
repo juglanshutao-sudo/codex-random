@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "input_sha256": "c718f49f9de20cf3b14174772941b4e3a70556ba5461ca38989e0b2b8db38747",
+  "transfer_syntax": "1.2.840.10008.1.2.1",
+  "shape": [
+    96,
+    256
+  ],
+  "allocated": 16,
+  "stored_bits": 12,
+  "signed": true,
+  "rescale": [
+    0.5,
+    -32.0
+  ],
+  "photometric": "MONOCHROME2",
+  "center": 0.0,
+  "width": 1024.0,
+  "function": "LINEAR",
+  "window_source": "preset[0]",
+  "presets": [
+    [
+      0.0,
+      1024.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      64.0,
+      128.5
+    ]
+  ],
+  "has_alternative_voi_lut": false,
+  "pad_bounds": null,
+  "quantization": "floor(255 * post-polarity unit + 0.5)",
+  "gray_range": [
+    0,
+    255
+  ],
+  "files": {
+    "image.png": "efdd969a4ed1cd7323a429d667d0bed9d5ac7838fad345ae56c75da15e20cf2f",
+    "ramp.csv": "ce2482dcb1edb85cb3b9db2ba839beb1dc2d08d5e4f0a9875bd71a9fde66b7dc",
+    "ramp.png": "32904908cefad84e5c151b02b3e249e5466be68c2c7321973a29c7ee4c7c8887",
+    "trace.csv": "6f13c2d643c77821fa792fbf106cb603e0b5b0bd3e588e4cf07522686cf4ec12"
+  }
+}

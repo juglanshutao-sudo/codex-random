@@ -1,0 +1,54 @@
+{
+  "bag": [
+    2,
+    2,
+    5,
+    0
+  ],
+  "conditionalFault": [
+    "1/4",
+    "1/3 after a +2"
+  ],
+  "rows": [
+    {
+      "load": 2,
+      "canBank": 2,
+      "nextBankOutcomes": [
+        4,
+        4,
+        7,
+        0
+      ],
+      "expected": 3.75
+    },
+    {
+      "load": 9,
+      "canBank": 9,
+      "nextBankOutcomes": [
+        11,
+        11,
+        14,
+        0
+      ],
+      "expected": 9
+    },
+    {
+      "load": 12,
+      "canBank": 12,
+      "nextBankOutcomes": [
+        14,
+        14,
+        17,
+        0
+      ],
+      "expected": 11.25
+    }
+  ],
+  "protectedAfterTwo": [
+    14,
+    17,
+    12
+  ],
+  "criterion": "continue at 2; indifferent at 9; bank at 12",
+  "passed": true
+}

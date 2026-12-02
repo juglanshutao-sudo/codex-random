@@ -1,0 +1,35 @@
+D10 < 0.5 mm; D35 = 0.707106781187 mm; D50 = [1,2] mm; D90 > 4 mm
+✔ Memphis §2.8 seven printed values and three independently read diameters (8.168079ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (1.354186ms)
+✔ exact thresholds, both censored tails and nonunique inverse (2.893724ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (0.942203ms)
+✔ invalid inputs never generate a report; single sieve supported (0.758579ms)
+✔ file round trip reanalyses input, ignores stale conclusions (1.118687ms)
+✔ all committed reports reproduce directly from current implementation (4.015594ms)
+✔ V2 accepts earlier oversized exports, normalizes digits and preserves foreign metadata (26.538449ms)
+✔ 128 weighed sieves with near-budget UTF-8 extensions survive edits and a full round trip (78.581745ms)
+✔ V3 exact tare arithmetic, rejection of negative or conflicting measurements (1.087886ms)
+✔ V3.1 top-level metadata round trips independently of the regenerated report fields (1.687664ms)
+✔ V3.1 report-level and input-level metadata share the 1 MiB cap (37.733725ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.536542
+memphis-617 source_g 617 recovered_g 617
+max published passing difference, percentage points: 0.011183
+D10: computed 0.144139 mm; source graph 0.14 mm
+D30: computed 0.271982 mm; source graph 0.27 mm
+D60: computed 0.424184 mm; source graph 0.42 mm
+memphis-450 source_g 450 recovered_g 450.0
+max published passing difference, percentage points: 0.002222
+D50: below 0.075 mm; source pan share rounds to 62.00%
+Reference: 7 sieve rows rendered; D50 = 0.3658 mm
+Plateau and censoring, QA withholding, add/delete, invalidation, JSON download and reload: verified
+Legacy 150434 bytes, 151000 leading zeros, invalid drafts: retained balance and D35; reopened 150269 bytes, metadata preserved
+128 sieves + tare/gross pairs + 349500 UTF-8 metadata characters: reopened 1071631 bytes
+V3.1: LAB-712, nested routing, __proto__ and constructor survived download/reopen; stale result recomputed; 1 MiB combined limit protected active sheet; no metadata carried into new sample
+V3: gross/tare sieve and pan round trip; manual change clears evidence; bracket jump returns exact focused row; protected new sheet; 390px has no overflow or page exceptions

@@ -1,0 +1,720 @@
+{
+  "selected": [
+    {
+      "slug": "spin-window",
+      "purpose": "量化有限一维伊辛环上，能量读数与有符号磁化读数分别要多久才接近平衡。",
+      "action": "指定自旋数、温度、初态与观测时长，比较随机单点 Metropolis 和热浴链的逐步收敛。",
+      "mechanism": "枚举 2^L 个状态及玻尔兹曼权重，以稀疏单点转移算子传播整个分布。按相同单点提案预算评估有符号磁化、单位能量和分布总变差。",
+      "io": "L、βJ、初态、步数 → 两种核的精确有限步概率传播表、误差曲线及跨温度汇总 CSV。",
+      "difference": "仓库的重启求解器与热传导均不传播自旋构型概率。此处比较局域采样器在不同可观测量上的偏差消退。",
+      "challenges": [
+        "周期边界上正确计数相邻键和拒绝时留在原态的质量。",
+        "磁化的平衡期望为零，不能用相对百分比定义松弛。保留总变差作为完整状态分布的对照。"
+      ],
+      "uncertainty": "全同初态、低温下，能量进入绝对误差 0.05 的时刻是否会系统性早于有符号单位磁化。无限温的非懒化 Metropolis 具有奇偶周期，作为反例单列。",
+      "validation": "枚举校验归一化、详细平衡与平稳性；三自旋手算能量；β=0 验证热浴的磁化期望 (1−1/L)^t。L=4、6、8 与多个温度按等提案预算运行，将超时标作截尾，保存任何反转。",
+      "conditions": "Python 3 标准库；有限周期环、零外场。精确枚举按机器浮点传播，限制 L 与步数以控制指数开销。",
+      "value": "在有解析平稳分布的系统中，直接看见只读能量可能会缩短对热化时间的判断。",
+      "refs": [
+        "https://alps.comp-phys.org/documentation/models/ising/",
+        "https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf",
+        "https://courses.physics.illinois.edu/phys498cmp/sp2022/Ising/IsingModel.html"
+      ],
+      "slot": "P01",
+      "project_path": "spin-window--60acf055--p01",
+      "owner": "/root/p01",
+      "category": "F"
+    },
+    {
+      "slug": "restart-horizon",
+      "purpose": "找出具有固定重启代价的随机任务在给定期限内，通用重启序列、恒定截断和持续执行的完成概率交叉点。",
+      "action": "输入有限离散运行时间概率表、截止时刻和重启代价，对照从不重启、固定截断、Luby 截断。",
+      "mechanism": "独立重抽运行时间。按每次可用计算段精确乘生存概率，把截止时被打断的尾段和每次失败后的开销计入墙钟时间。",
+      "io": "时间/概率 PMF、期限、开销、序列尺度 → 逐次尝试账单、成功概率、固定截断最优值、开销交叉表。",
+      "difference": "共轭梯度的数值重启和混杂热控事件定位不涉及重新抽取任务运行时长。这项研究考察有限硬期限，Luby 期望时间保证只作背景。",
+      "challenges": [
+        "在恰好达到截断时应计为成功，末尾不足一次重启仍可完成。",
+        "将枚举过所有截断的先知标清，并且按相同计算+开销时间给全部策略计费。"
+      ],
+      "uncertainty": "双峰运行时在低开销区能否从预先指定的 Luby 尺度获益，以及该收益在何种开销和期限下消失。",
+      "validation": "用 Fraction 枚举短期限小例与逐段生存积核对。扫描双峰、确定时长及截断几何对照，输出输赢及并列，分别列出固定策略的先知上界。",
+      "conditions": "Python 3 标准库；独立、同分布的全新尝试，整数时间与非负重启开销，初始启动不收费。",
+      "value": "可以复核重启策略在硬截止时间和有价重启条件下何时改变选择。",
+      "refs": [
+        "https://www.cs.utexas.edu/~diz/pubs/speedup.pdf",
+        "https://arxiv.org/abs/2004.09289",
+        "https://arxiv.org/abs/2102.13154"
+      ],
+      "slot": "P02",
+      "project_path": "restart-horizon--60acf055--p02",
+      "owner": "/root/p02",
+      "category": "F"
+    },
+    {
+      "slug": "crofton-gauge",
+      "purpose": "测量同一理想轮廓旋转、平移并栅格化后，各种栅格周长估计的偏差。",
+      "action": "选圆、椭圆或矩形，设像素尺寸、角度和网格相位，对比逐边计数与二向、四向 Crofton。",
+      "mechanism": "以像素中心判据产生实体掩模；沿完整水平、垂直、两条对角方向统计前景/背景交叉，依据线距与角权积分。以原始连续几何作真值。",
+      "io": "轮廓、尺度、角度、二维偏移 → 各方向计数、真值、绝对与相对误差、按相位和方向汇总的 CSV。",
+      "difference": "既有切缝和三维地形改变图像或地形本身。此处固定几何对象，量化测量值随采样格相位和方向而改变。",
+      "challenges": [
+        "显式补零边界并使用对角线族的垂距 1/√2。",
+        "每个角度都从连续形状重新采样；椭圆真值通过误差受控的独立弧长积分计算。"
+      ],
+      "uncertainty": "四向 Crofton 对中等分辨率长椭圆是否同时减少平均相对误差和最大相位误差；低分辨率与矩形尖角可能给出反例。",
+      "validation": "单像素及长方形手数四方向交叉，转动 90°、轴交换及平移整像素不变性；圆、旋转矩形与至少三种长宽比椭圆做多尺度相位扫描，报告最坏误差与角度。",
+      "conditions": "Python 3 标准库，二值网格像素为等宽正方形，形状与边界之间至少隔一层背景。",
+      "value": "使读者能复核离散几何测量的方向误差和子像素误差。",
+      "refs": [
+        "https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_perimeters.html",
+        "https://imagej.net/plugins/morpholibj",
+        "https://developer.imageviz.com/refmans/2025-1/ImageDev/html/DataObjects_AnalysisMeasurements_NativeMeasurements_Geometry.html"
+      ],
+      "slot": "P03",
+      "project_path": "crofton-gauge--60acf055--p03",
+      "owner": "/root/p03",
+      "category": "F"
+    },
+    {
+      "slug": "alarm-runlength",
+      "purpose": "比较同一假警报预算下，具有不同持续时间的二元质量变化会触发哪些控制图。",
+      "action": "设基线缺陷率、变化幅值、持续长度、阈值，查看积累分数和连续异常规则在期限内报警的概率。",
+      "mechanism": "用整数增减分数的一侧反射 CUSUM 与连续 k 次异常的状态机作为两种策略；在有限截止内精确传播未报警概率。",
+      "io": "两种 Bernoulli 概率、监视期、变化窗口与阈值 → 逐时报警分布、无条件与条件检出率、等假警区间。",
+      "difference": "未见二元控制图正反例的有限时状态传播。此处的竞争对象是有相同误报约束的序贯检测规则。",
+      "challenges": [
+        "离散阈值未必能精确匹配误报，输出达到相同预算的 Pareto 前沿。",
+        "从变化前仍未误报的分布出发，分别报告漏报、及早误报及变化期条件检出率。"
+      ],
+      "uncertainty": "在相同误报上限内，中等持续的变化是否让累计量优于连续异常，而高幅短突变可能翻转排序。",
+      "validation": "小期限枚举全部 2^T 串核对状态传播；模拟无变化、必异常与长度 1 的情况；对脉冲长度和概率扫描并保留负结果。",
+      "conditions": "Python 3 标准库；独立 Bernoulli 合成序列、离散时间。",
+      "value": "在样本有限且阈值离散的条件下说明检测率和误报匹配的实际权衡。",
+      "refs": [
+        "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm",
+        "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3231.htm",
+        "https://www.stat.cmu.edu/technometrics/80-89/VOL-29-04/v2904393.pdf"
+      ],
+      "slot": "P04",
+      "project_path": "alarm-runlength--60acf055--p04",
+      "owner": "/root/p04",
+      "category": "F"
+    },
+    {
+      "slug": "epoch-ribbon",
+      "purpose": "GNSS 测站资料员在送交解算前检查 RINEX 3 观测文件，定位停测、重采和重复历元。",
+      "action": "输入观测文件、名义采样周期及可选计划窗口，导出逐段观测覆盖和缺测区间。",
+      "mechanism": "解析观测历元标志并跳过特殊事件记录，把实际观测时刻映射到带容差的名义格点，区分离格、重复、连续停测和完全未覆盖的首尾。",
+      "io": "RINEX 3.x OBS 文件、采样间隔与时间窗口 → 覆盖率摘要、缺口 CSV、离格与重复记录清单。",
+      "difference": "历史记录里的轨迹制图处理已定位的经纬度，本项目直接检查原始测站采样的历元与记录标志。共享登记 c3bb378 未检出 RINEX 或同机制项目。",
+      "challenges": [
+        "区分正常观测、断电后的观测和特殊事件，不能把事件记录数当作卫星数。",
+        "以精确小数处理亚秒数据，对边界、抖动和两个观测占同一格进行可审计计数。"
+      ],
+      "uncertainty": "仅凭文件中出现的时刻无法判断观测首尾本应延伸多远，必须区分实际跨度和用户指定的计划跨度。",
+      "validation": "构造含特殊事件、重复历元、单个与多格缺口的规范样本，手算每个覆盖窗口；用公开 RINEX 示例核对首尾与周期，若可用再与 GFZRNX 的头部统计对照。",
+      "conditions": "本机 Python，具备准确观测时标的 RINEX 3 文件。报告采用文件声明的时标；压缩、跨时标换算与 RINEX 版本需在发布时界定。",
+      "value": "实用，减少档案人员在大文件中查找缺口所需的逐行核对。",
+      "refs": [
+        "https://files.igs.org/pub/data/format/rinex305.pdf",
+        "https://gnss.git-pages.gfz-potsdam.de/gfzrnx/tasks/tasks_check_and_repair/",
+        "https://gnutsoftware.com/gnss-and-data-quality"
+      ],
+      "ref_notes": [
+        "阅读 RINEX 3.05 格式文档，参照普通与特殊事件历元的区别。",
+        "阅读 GFZRNX 文件核查说明，参照 INTERVAL 与观测头部检查。",
+        "阅读 G-Nut 对定量质量控制的划界，参照可直接计数的中断，不推断多路径或定位精度。"
+      ],
+      "demand": "2026-12-01 查阅 https://gnutsoftware.com/gnss-and-data-quality ，其工作流明确将观测存档前的数量核查、数据断档和信号缺测列入检查。推断可改善的步骤是把总量指标定位到具体缺测窗口。",
+      "slot": "P05",
+      "project_path": "epoch-ribbon--60acf055--p05",
+      "owner": "/root/p05",
+      "category": "C"
+    },
+    {
+      "slug": "wellhead-compass",
+      "purpose": "野外水位监测人员合并独立记录的绝对水压和现场大气压，得到可追溯的传感器上方水柱高度。",
+      "action": "为两份 CSV 指定时间和压力列、原始单位、最大可插值间隔及水密度，导出补偿后的水柱及缺测理由。",
+      "mechanism": "将同一压力基准的绝对读数换算至 Pa，匹配同时刻或执行受限的双侧线性内插，按 (水下绝对压−现场气压)/(密度×重力) 计算水柱并保留匹配来源。",
+      "io": "两份带时区的绝对压力 CSV、密度/间隔 → 原始读数、两侧气压采样、质量标志、米水柱与汇总。",
+      "difference": "历史水文类项目模拟潮汐与分水岭，此工具从测井仪器压力时序求补偿实测值；共享登记 c3bb378 未见非通气式传感器气压补偿。",
+      "challenges": [
+        "防止混用海平面修正气压、仪器私有归零基准和现场绝对压；明确所接受的数据契约。",
+        "时间偏移、重复冲突、采样间隔不同和站外断档需要逐行保留可核对的拒绝理由。"
+      ],
+      "uncertainty": "没有仪器基准和现场校准证据时只能报告按给定密度得到的传感器上方水柱，不能推断井口以下的静水深度。",
+      "validation": "在恒定已知水柱上叠加同一变化气压，比较恢复误差；对不同单位和时区做等价测试；断档、外推和矛盾重复记录必须可见。",
+      "conditions": "Python、可识别单位和压力基准的两份 CSV，同地气压站及明确水密度；可用合成读数演示，无需真实井位隐私数据。",
+      "value": "实用，使人工电子表格气压匹配遗漏可见，并可复算每个有效测点。",
+      "refs": [
+        "https://www.solinst.com/products/dataloggers-and-telemetry/3001-levelogger-series/operating-instructions/user-guide/8-data-compensation/8-2-manual-barometric-compensation.php",
+        "https://groundwater.usu.edu/assets/pdf/How_to_Levelogger.pdf",
+        "https://github.com/utah-geological-survey/loggerloader/wiki/Single-Well-Process"
+      ],
+      "ref_notes": [
+        "阅读 Solinst 手工补偿要求，参照记录时间覆盖、采样间隔和测站位置。",
+        "阅读 Utah State 校准说明，参照水柱换算及电子表格人工校正。",
+        "阅读 Utah Geological Survey LoggerLoader 单井工作流，比较其仪器文件导入、气压合并及后续手测修正的范围。"
+      ],
+      "demand": "2026-12-01 查阅 https://groundwater.usu.edu/assets/pdf/How_to_Levelogger.pdf ，该野外教学手册要求把气压从水下传感器总压中扣除，并列出 Excel 或外部程序供人工校准。查阅 LoggerLoader 工作流还发现特定厂商 CSV 的限制。可观察改善为同基准的通用 CSV 每行输出配对证据及缺测理由。",
+      "slot": "P06",
+      "project_path": "wellhead-compass--60acf055--p06",
+      "owner": "/root/p06",
+      "category": "C"
+    },
+    {
+      "slug": "catchcan-ledger",
+      "purpose": "草坪和苗圃灌溉审计员用实测接水罐确定干区和平均施水速度。",
+      "action": "按分区导入接水罐编号、容积、罐口面积与试灌时间，查看最低四分之一或最低一半样本，比较分区及预设水深所需运行时间。",
+      "mechanism": "把每罐毫升除以受水面积换算毫米，按深度排序后核算干区均值与全区均值之比，再由分钟数计算平均和干区施水率。以同分处理与排除理由保留完整样本贡献。",
+      "io": "分区接水 CSV、罐口面积和运行分钟、可选目标水深 → 逐罐水深/最低组标志、DU、mm/h、运行时间及质量说明。",
+      "difference": "c704164 登记中 c7149f02/P09 的灌溉是集体决策游戏。此处按现场接水体积评估喷头覆盖，逐罐可复算。",
+      "challenges": [
+        "零值是未接到水的有效观察；空值、无效面积、倾倒的罐需另计，不能混入最低组。",
+        "非整四倍样本数和边界同值会改变低组成员，应公开截取策略及权重；完全无水时 DU 无定义。"
+      ],
+      "uncertainty": "单次样本能否代表整区与布点、风和地形有关；可计算收水率和已有目标的运行时间，不能仅此推出植物需水。",
+      "validation": "复算 NMSU Circular 660 的 24 罐示例；对等深、局部零值、边界同值、非四倍数量和全零输入做封闭式手算，核对不同容器口径及单位换算。",
+      "conditions": "本机 Python 与实测或教学 CSV；按普通等面积布点喷灌区使用，不能套用于绕枢轴的径向加权布点。",
+      "value": "真实需求，减少手工分组和面积换算，保留审计员可复核的每一个干区读数。",
+      "refs": [
+        "https://pubs.nmsu.edu/_circulars/CR660/",
+        "https://pubs.nmsu.edu/_h/H510/index.html",
+        "https://content.ces.ncsu.edu/landscape-irrigation-auditing-made-simple"
+      ],
+      "ref_notes": [
+        "NMSU Circular 660 给出 24 罐的具体验算、施水率和两种干区均匀度。",
+        "NMSU H510 现场流程示范用低半组均值除总均值，明确与低四分位区分。",
+        "NC State 介绍分区摆放容器、计时和换算覆盖的实地审计流程。"
+      ],
+      "demand": "2026-12-01 查阅 https://pubs.nmsu.edu/_h/H510/index.html ，指导人员逐罐采集、求总平均和低半平均，所举数字 29.8/42.9 得到约 70%。Circular 660 还讲解低四分位。推断可观察改善是还原每个分组的成员和单位，避免把两种统计混用。",
+      "slot": "P07",
+      "project_path": "catchcan-ledger--60acf055--p07",
+      "owner": "/root/p07",
+      "category": "C"
+    },
+    {
+      "slug": "strata-witness",
+      "purpose": "考古资料员在归档 Harris 地层关系矩阵前检查实地记录中的互斥先后关系和不必要的传递边。",
+      "action": "读取层位编号及带出处的早于、晚于、明确等同记录，定位矛盾并在可靠部分导出简化矩阵和证据链。",
+      "mechanism": "用并查集合并明确等同层位，在有向图上找自环与强连通分量；对无环图计算传递约简，逐条给出替代路径及原记录行。",
+      "io": "关系 CSV 与现场表编号 → 等同组、矛盾闭环、冗余关系的替代证据、DOT 与 JSON。",
+      "difference": "历史 sherd-room 拼接断片；fe49a5ab/P10 生成地质剖面。本项目校核考古人员录入的相对时序与等同信息。c704164 未检出 Harris 矩阵项目。",
+      "challenges": [
+        "保留全部原始证据并回溯合并等同层位造成的矛盾；不同现场描述指向同一语义亦需识别。",
+        "只在明确无环的部分生成传递约简，并区分互不相连的层位与已知等同或同一时期。"
+      ],
+      "uncertainty": "先后关系不能独立证成绝对年代，也不能自动判定两个互斥来源哪一个正确。",
+      "validation": "手算菱形、冗余跨层边、两种等同导致的自环、独立层组；验证无环约简前后的可达集合相等及每条争议路径可追回原行。",
+      "conditions": "Python、本地现场关系 CSV，DOT 可留作兼容输出；示例使用虚构发掘区。",
+      "value": "真实需求，提供可交回现场记录者核对的矛盾证据链。",
+      "refs": [
+        "https://archgoodpractice.com/check-stratigraphic-relationships-correlations/",
+        "https://intarch.ac.uk/journal/issue55/8/full-text.html",
+        "https://harrismatrix.com/"
+      ],
+      "ref_notes": [
+        "阅读考古实务指南中发掘与后续记录校核流程。",
+        "阅读 Internet Archaeology 关于地层关系、资料结构与之后归档复用的研究。",
+        "阅读 Harris Matrix 作者站的相对时序图定义。"
+      ],
+      "demand": "2026-12-01 查阅 https://archgoodpractice.com/check-stratigraphic-relationships-correlations/ ，其明确提出从原始记录和现场初稿复核地层关系、构建矩阵。推断有原记录行号的最短冲突证据有助于编辑复核。",
+      "slot": "P08",
+      "project_path": "strata-witness--60acf055--p08",
+      "owner": "/root/p08",
+      "category": "C"
+    },
+    {
+      "slug": "carbon-escrow",
+      "purpose": "《押色》原创双人纸牌游戏。两位印刷师在六轮闭标中争取版材，落槌后决定是否用刚到手的一版赌下一轮。",
+      "action": "每轮看公开版单，各自暗选一张未用的竞价牌，同时翻开。胜者可收下版值，或把这版放上晒架，预测下一轮赢家以赚取倍值，也可能把版送给对手。",
+      "mechanism": "两人各有一套 1–6 号一次性出价。两张下轮预告和已耗手牌都是公共信息。平价有独立结算规则；晒架上的版下一轮必结，末轮只能入库。亮牌结算和预测决定可用公开记录复演。",
+      "io": "原创版单、双套竞价牌、晒架、平局与结算牌 → 可直接打印的 PDF 牌组和规则、三份局例、可输双方决策并核算的离线记分器",
+      "difference": "既有末场拍卖是公开递增出价与剩余预算推演。本作采用同时暗投、一次性面额和胜后押下一轮结果，纸牌本身可独立游玩。",
+      "challenges": [
+        "平价、当轮获版和上一轮挂版易重复结算，需公布配平的逐轮资产账。",
+        "比较同一版序中立即入库与挂版两种合理路线，找出能诱导互相读牌又不会让挂版恒优的分值。"
+      ],
+      "uncertainty": "预告深度与奖励倍率可能使玩家总是挂版或从不挂版。",
+      "validation": "两个人可按印制规则从开局走到清算。负责人另用逐步输入走完两套对局，覆盖平价、押中、押错、末轮及重放；用独立小局枚举对账，比较固定策略交叉对局与角色交换。",
+      "conditions": "双方公开已消耗牌，只隐藏当前选择。必须把模拟对局与真正双人测试明确区分。保留动作、双方分数、尚未结清的版与牌序。",
+      "value": "一套可带上桌的短局，玩家可以通过同一版序复盘，指出在哪一手值得冒险。",
+      "refs": [
+        "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/goofspiel-the-game-of-pure-strategy/CB85A022644C516D0D59BFAEF91B69AE",
+        "https://store.asmodee.com/products/high-society",
+        "https://dorra-spiele.de/for-sale/"
+      ],
+      "slot": "P09",
+      "project_path": "carbon-escrow--60acf055--p09",
+      "owner": "/root/p09",
+      "category": "B"
+    },
+    {
+      "slug": "slit-orchestra",
+      "purpose": "《缝光乐团》是一首三乐章手绘光学声轨作品：售票窗的齿轮、夜场的长廊、末班散场。观众可以用眼辨认产生一段声音的墨迹。",
+      "action": "听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。",
+      "mechanism": "以时轴方向的像素行和横向黑白/灰度面积表示曝光，读片器直接打开成品图像，积分每行透光量，再以有限狭缝宽度进行纵向平均，去直流并输出 PCM。谱中梳齿、收束波带、锯口和留白以变长、叠合、疏密和回返构成三幕。",
+      "io": "带原创几何笔画和时间刻度的三幕图谱，或经用户编辑的声轨光栅 → 可听 WAV，实际参与解码的无损 PNG/PGM 条带，独立查看用的分镜印张与段落时码",
+      "difference": "剪纸打孔乐器把离散孔位映到音高，波表台插值周期音色，本作连续积分同一幅图像的透光面积，几何重复本身构成声波，可从仅有的光栅文件重新听到整部作品。",
+      "challenges": [
+        "限制画带尺寸和有效带宽，同时保留可查看的局部像素与准确的时轴标尺；明确接片的重叠或无缝顺序。",
+        "狭缝由窄变宽应使细纹对应的高频衰减；曝光增减引入的直流漂移、拼接突变、幅度量化需可听可测。"
+      ],
+      "uncertainty": "高频墨纹在印刷缩略图中可能产生误导，原始条带需要附精确可读的局部放大和轨速说明。",
+      "validation": "用恒宽透明、已知周期黑白条、单个亮缝验证静音、频率与脉冲响应。删除一个时间区间的图样并从文件重新解码，确认目标区间受影响；实际导出并读回 WAV 与三幕条带，核查长度、峰值、带宽与成品版面。",
+      "conditions": "公开条带方向、像素速率、透光极性和狭缝尺寸。成品音频必须来自已写出的图像文件；明确印刷海报缩略与可解码的原始无损轨道之别。",
+      "value": "一首可播放的完整声音作品，以及一份能独立演奏、编辑和复读的原作图像总谱。",
+      "refs": [
+        "https://www.nfb.ca/film/pen_point_percussion/",
+        "https://www.daphneoram.org/oramicsmachine/",
+        "https://www.bfi.org.uk/features/all-about-film-sound-how-we-restore-it"
+      ],
+      "slot": "P10",
+      "project_path": "slit-orchestra--60acf055--p10",
+      "owner": "/root/p10",
+      "category": "A"
+    },
+    {
+      "slug": "two-mouths-at-closing",
+      "purpose": "《打烊之前的两张嘴》是一部双人朗读的微型诗剧。关店的人与迟来的顾客各自叙述一晚，两人在写明的会合词上说出同一句。",
+      "action": "两名读者可读自己的分谱，依靠听得见的提示会合；也可按总谱依次读左栏、右栏或按时间读整场，选择一处预写的节奏变奏。",
+      "mechanism": "两条有序原创诗句轨各有文字、节拍、呼吸和公开的会合标记。在相邻会合点之间对短轨补入明确休止，同一条共读句只发声一次/双方齐读。统一事件表生成双栏总谱、各自分谱与交错阅读文本。",
+      "io": "原作三场、两声部、会合词和节拍变奏 → 可打印总谱 PDF、可独立手持的两份分谱、并列/交错纯文本及逐拍排练提示",
+      "difference": "与回文轨道、同页异供及合唱分谱分别区别：本作以两个独立原创叙事和可听会合词组织同场表演，作品的意思取决于每方先开口或等候的时机。",
+      "challenges": [
+        "保证两份分谱分别成立，交错阅读又揭示第三层情节，不能只靠形式说明。",
+        "同步点错序、共读文字冲突或一方缺少排练提示时，需定位到场次与行，并确保印刷的分页不会把提示和共读拆开。"
+      ],
+      "uncertainty": "机器节拍与自然朗读呼吸存在偏差，必须让印刷稿也能通过文字提示自行恢复同步。",
+      "validation": "按 A、B、合读三条路径读回整部原文；核查每个锚点前两方累计拍长相同、共读句与两分谱一致、坏锚点明确报错。渲染 PDF 逐页查看，记录一次按节拍走完三场的读谱过程。",
+      "conditions": "以原创中文文本、离线排练和纸本作品为主要体验。机器走谱与真人对读分别标注。作者可故意在同一拍安排不同台词，排版须明确区分交叠和齐读。",
+      "value": "读者单独持一张纸也能参与，作品的三种读法有不同但相互照应的叙事。",
+      "refs": [
+        "https://poets.org/glossary/contrapuntal",
+        "https://www.ala.org/winner/joyful-noise-poems-two-voices",
+        "https://www.getty.edu/publications/scores/02/"
+      ],
+      "slot": "P11",
+      "project_path": "two-mouths-at-closing--60acf055--p11",
+      "owner": "/root/p11",
+      "category": "A"
+    },
+    {
+      "slug": "candle-invoice",
+      "purpose": "《灯芯账》单人掷骰纸笔游戏。玩家在六夜里经营一间蜡烛铺，必须在账页进度和现有库存同一时间到达时才能交货。",
+      "action": "每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。",
+      "mechanism": "共用的一对骰交换角色，形成不可分开的进度与库存双代价；有时间窗的订单可交付一次，夜间熔损令多存的材料不总有利。六夜之后按交货与错过订单计分。",
+      "io": "骰串或两枚实骰、原创订单、印刷店面账页 → 一张带可复核结算的游戏记录、三店情景和有限步说明谱",
+      "difference": "与仓库炉班的共享炉温排队与原果园嫁接骰不同，核心为一掷两骰互换角色，按燃线到时才可消费会熔损的蜡库。",
+      "challenges": [
+        "同点两骰应只有一种分配；单夜进入或跨过窗口、交付与熔损须有唯一结算顺序。",
+        "避免一手总是拿小点推进，设计出至少两种骰位互换会对中期订单产生相反影响的局面。"
+      ],
+      "uncertainty": "窗口长度、蜡损量和订单奖励共同决定是否存在支配策略。",
+      "validation": "分别完成三个固定骰串，举出一手择大和一手择小的理由；独立穷举小局验证最优分，另用随机局报告分数分布。检查纸账与数码回放逐夜相符。",
+      "conditions": "明确显示给玩家的预告信息；有全局骰串的事后上界与只看当夜两骰的实际策略分别报告。",
+      "value": "只用两枚普通骰和一张纸即可重玩，每一次风险都能从已填写账页中复盘。",
+      "refs": [
+        "https://www.eagle-gryphon.com/products/cant-stop-1",
+        "https://www.schmidtspiele.de/details/produkt/ganz-schon-clever.html",
+        "https://floodgate.games/products/sagrada"
+      ],
+      "slot": "P12",
+      "project_path": "candle-invoice--60acf055--p12",
+      "owner": "/root/p12",
+      "category": "B"
+    },
+    {
+      "slug": "binder-trace",
+      "purpose": "让编程语言学习者看到自由变量如何在逐步约简中保住身份。",
+      "action": "输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。",
+      "mechanism": "命名语法转为局部无名表示，自由名显式保留，绑定变量用 de Bruijn 索引。移位与替换实现捕获规避；步迹保留红式位置。",
+      "io": "命名 λ 项、策略、步限 → 带红式路径的规约序列、停在正规形或耗尽预算的状态、可重读的命名形式。",
+      "difference": "既有可逆字节码登记还原栈机状态，既有合一登记求一阶项代换。本项目对带词法绑定的 λ 项作 α 判断和 β 约简，输入可含自由变量。",
+      "challenges": [
+        "跨越多个同名绑定器时正确移位并打印新鲜名字",
+        "两种全规约策略都进入抽象体，耗尽预算须区别于已证发散，最后一步恰抵正规形要识别"
+      ],
+      "uncertainty": "用命名形式回放嵌套遮蔽时，读者能否明确辨认原自由变量。",
+      "validation": "以独立的命名替换小预言机核对有界项和两个策略；(λx.λy.x) y 应产生与 λz.y 等价的项；对 Ω 和被忽略的 Ω 参数展示不同预算结果；α 重命名不改变回读。",
+      "conditions": "Python 3 标准库；受控的项规模与步数；固定语法、括号和变量名规范。",
+      "value": "语言语义教学与可核查的替换过程。",
+      "refs": [
+        "https://cs.uwaterloo.ca/~plragde/747/notes/DeBruijn.html",
+        "https://theory.stanford.edu/~blynn/lambda/",
+        "https://www3.cs.stonybrook.edu/~cram/cse526/Spring20/Lectures/untyped-lambda-handout.pdf"
+      ],
+      "ref_notes": [
+        "Waterloo 课程的无名索引与移位替换",
+        "Stanford 交互解释器的命名项求值体验",
+        "Stony Brook 课程的 α、β 和约简策略定义"
+      ],
+      "need": "以上两份课程材料和可交互解释器直接证明教学任务存在，不能据此估计用户数。",
+      "slot": "P13",
+      "project_path": "binder-trace--60acf055--p13",
+      "owner": "/root/p13",
+      "category": "G"
+    },
+    {
+      "slug": "shannon-ledger",
+      "purpose": "让符号逻辑学习者比较布尔公式、观察变量次序的成本并复核精确模型数。",
+      "action": "给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。",
+      "mechanism": "共用管理器中的有序约化二叉决策图，唯一表和 Apply 缓存进行 Shannon 分解；按层级跨度计数并提取异或差异赋值。",
+      "io": "公式、变量全集及排列 → 规范根、可达结点表、两边模型计数、等价结果或可代回两式的完整反例。",
+      "difference": "已有电路登记比较事件时间、已有自动机最小化以输入词区分机器。本项目比较同一全集上的命题函数，输出规范图、精确模型数与静态赋值。",
+      "challenges": [
+        "规范化归并时保证变量次序并消除相同的低高边",
+        "模型计数须处理根和终端两侧跳过的变量及显式全集中的无关变量"
+      ],
+      "uncertainty": "变量次序变化可能令中间图爆增，应可显式报告资源上限，避免把中断解释为不等价。",
+      "validation": "对小变量全集穷举各式、各排列的真值，检查结点有序与唯一；验证恒真、恒假、无关变量、德摩根律和交错/分组位对等式的图尺寸差异。",
+      "conditions": "Python 3 标准库；固定布尔运算语法；有限变量集和可声明的节点预算。",
+      "value": "展示规范表示、变量顺序、精确计数三者的可验证关联。",
+      "refs": [
+        "https://www.cs.tufts.edu/~nr/cs257/archive/randall-bryant/bdds.pdf",
+        "https://github.com/tulip-control/dd",
+        "https://www.cs.uleth.ca/~rice/cudd_docs/"
+      ],
+      "ref_notes": [
+        "Bryant 的有序约化图规范性与 Apply 算法",
+        "dd 的表达式、赋值计数与见证接口",
+        "CUDD 的共享管理器及变量次序"
+      ],
+      "need": "dd 和 CUDD 文档呈现了建图、计数和变量排序的现有工作流。",
+      "slot": "P14",
+      "project_path": "shannon-ledger--60acf055--p14",
+      "owner": "/root/p14",
+      "category": "G"
+    },
+    {
+      "slug": "lift-pyramid",
+      "purpose": "让图像编码学习者从整数图像重建每个尺度，检验无损多分辨率表示。",
+      "action": "分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。",
+      "mechanism": "可逆整数 5/3 提升的预测与更新两步，可分离地处理行列；明确镜像边界、取整、子带打包次序与层级形状。",
+      "io": "整数灰度图、尺度数以及可选保留的子带 → 有形状元数据的系数金字塔、重建图、精确残差与能量统计。",
+      "difference": "已登记 wavelet matrix 是序列值域查询索引；本项目处理二维整数信号的多尺度子带编码，验证逐像素可逆性。",
+      "challenges": [
+        "奇长轴和单样本轴需要明确的边界与对称延拓约定",
+        "取负数时须按向下取整语义，逆序精确撤销各层行列提升"
+      ],
+      "uncertainty": "不同资料的相位和边界约定会产生不同系数，需要公开一组手算核对向量。",
+      "validation": "枚举短整数向量做正反向及已知系数校验；含负数、奇偶、单行列、冲激和常量的小图逐像素相等；故意移除细节子带后独立重算残差。",
+      "conditions": "Python 3 标准库；PGM 或 JSON 矩阵；有限有符号整数。",
+      "value": "图像编码系统教学与逐步可验的无损变换。",
+      "refs": [
+        "https://jpeg.org/jpeg2000/",
+        "https://github.com/uclouvain/openjpeg/blob/master/src/lib/openjp2/dwt.c",
+        "https://www.loc.gov/preservation/digital/formats/fdd/fdd000140.shtml"
+      ],
+      "ref_notes": [
+        "JPEG 委员会的多分辨率编码背景",
+        "OpenJPEG 的整数 DWT 与边界处理实现",
+        "美国国会图书馆有关可逆 5/3 与不可逆 9/7 的格式说明"
+      ],
+      "slot": "P15",
+      "project_path": "lift-pyramid--60acf055--p15",
+      "owner": "/root/p15",
+      "category": "G"
+    },
+    {
+      "slug": "hemisphere-topology",
+      "purpose": "为网格处理学习者判断输入面片能否组成可定向曲面，并定位坏边、夹点及边界。",
+      "action": "读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。",
+      "mechanism": "构造面半边和无向边关联，遍历顶点 link 识别不连通扇；通过邻面的翻转奇偶约束判定可定向性，追踪合法边界圈，并由 χ 与边界数计算可定向曲面亏格。",
+      "io": "有序顶点索引构成的面、顶点或 OBJ 子集 → 面连通分量、边界圈、流形与定向证据、χ、满足前提时的亏格。",
+      "difference": "历史折叠雕塑与同期多面体铰链展开操纵几何姿态，其有效输入预设网格。本项目从任意索引面片审计曲面的组合拓扑；同一顶点集改变连面可改变结果。",
+      "challenges": [
+        "仅用边关联会漏报共顶点的两张互不连通面扇；顶点 link 必须是路径或环",
+        "邻面绕序相同可以修复，奇偶环冲突才说明不可定向；无效分量不能产生误导性亏格"
+      ],
+      "uncertainty": "用户提供的面片可能包含孤立顶点、相同位置的不同索引和重复面，需要固定组合拓扑语义。",
+      "validation": "磁盘、圆柱、四面体、环面及 Möbius 带作为已知拓扑；三面共边和蝴蝶结顶点验证异常；任意重排顶点、面或翻转面绕序后重验拓扑不变量。",
+      "conditions": "Python 3 标准库；面必须是由至少三个不同顶点组成的简单索引环；分析组合拓扑，无需几何相交判定。",
+      "value": "可独立复核的离散几何与网格诊断。",
+      "refs": [
+        "https://geometry-central.net/surface/surface_mesh/boundaries/",
+        "https://doc.cgal.org/latest/PMP_Mesh_repair/",
+        "https://libigl.github.io/tutorial/"
+      ],
+      "ref_notes": [
+        "Geometry Central 区别外侧半边与边界环",
+        "CGAL 网格修复手册的非流形顶点与 polygon soup 定向问题",
+        "libigl 教程中的邻接与几何处理工作流"
+      ],
+      "need": "CGAL 修复手册明确记录了输入 polygon soup 的定向和非流形处理任务。",
+      "slot": "P16",
+      "project_path": "hemisphere-topology--60acf055--p16",
+      "owner": "/root/p16",
+      "category": "G"
+    }
+  ],
+  "alternates": [
+    {
+      "slug": "torus-cubature",
+      "purpose": "检验积分函数的活跃维度挪到较大的 Halton 质数底后，随机平移点集相对独立随机采样的精度是否下降。",
+      "action": "指定预算、维数、活跃坐标及种子，比较独立均匀采样和整体随机平移的 Halton 点列。",
+      "mechanism": "生成不同质数底的逆根序列，按重复试验独立作模一平移；以相同样本数估计已知积分的连续乘积和斜边指示函数。",
+      "io": "维数、点数、维度置换、重复次数 → 逐重复误差、RMSE 比、偏差和跨预算趋势 CSV。",
+      "difference": "现有工程项目比较栅格、编码或缓存；此项识别积分点投影及坐标次序对数值积分的影响。文献的数字扰动与这里的随机平移需分别命名。",
+      "challenges": [
+        "区分独立重复的数字平移、普通模一平移与逐点加噪，明确这里使用普通模一平移。",
+        "坐标置换不得改变积分真值或采样预算，误差区间用独立的重复试验形成。"
+      ],
+      "uncertainty": "若两坐标具有全部变化，将它们从最初两维移至较大质数底维时，有限预算下平移 Halton 的 RMSE 优势可能逆转；差异须按点数和函数分别判断。",
+      "validation": "固定频率或多项式的解析积分与三角区域面积 1/2 作真值；手查基 2/3 首项；报告至少 32 次独立重复、多个预算和对照方法的不确定性。",
+      "conditions": "Python 3 标准库、同等函数调用次数、封闭形式可积函数。模一平移不具有 Owen 扰乱的保证。",
+      "value": "在完全可复现且真值已知的小实验中揭示坐标顺序与样本预算的有限维效应。",
+      "refs": [
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Halton.html",
+        "https://artowen.su.domains/reports/rhalton.pdf",
+        "https://epubs.siam.org/doi/10.1137/0713071"
+      ]
+    },
+    {
+      "slug": "unseen-ink",
+      "purpose": "研究相关抽样何时让 Good–Turing 单现符号估计低估独立下一次抽取的未见概率质量。",
+      "action": "给定有限合成字母表、频率形状、样本规模及复制概率，比较原始计数、稀疏抽样和零估计。",
+      "mechanism": "马尔可夫生成器每步以 ρ 复制上一符号，否则从固定字典重抽。用完整已知概率表逐次计算未见质量真值，考察 F1/n 和固定步长稀疏版本。",
+      "io": "分布、样本数、复制率及重复数 → 真值、估计、偏差、RMSE 与跨种子汇总。",
+      "difference": "字典完全合成。仓库计数摘要估计已见频率，本实验估计尚未出现字符的总概率质量。",
+      "challenges": [
+        "独立下一抽的未见质量与链本身下一步发现新符号的概率相差 (1−ρ)；必须标明目标。",
+        "稀疏样本估计完整观测集的未见质量可能形成系统性目标错位，需分别计算完整集与子集真值。"
+      ],
+      "uncertainty": "强持续性将压低单现数；简单下采样能否在相同观测预算下恢复对完整未见质量的准确性。",
+      "validation": "独立抽样时可从有限概率表精确计算平均未见质量 Σp(1−p)^n；短序列精确枚举以核对复制模型；扫均匀、幂律、头重尾轻分布和相关强度。",
+      "conditions": "Python 3 标准库，有限离散字典。所有曲线来自合成已知分布，固定并列明采样种子。",
+      "value": "将估计对象与抽样相关性分开，可再现单现计数在重复符号流中的偏差。",
+      "refs": [
+        "https://web.mit.edu/~dahleh/www/pubs/Ohannessian.MTNS.2010.Dirstibution.pdf",
+        "https://arxiv.org/abs/2102.01938",
+        "https://www.jmlr.org/papers/v23/21-1528.html"
+      ]
+    },
+    {
+      "slug": "service-day-sheet",
+      "purpose": "公交分析人员核对某站在一个民用日期内的实际静态计划班次，解释节假日和跨零点来源。",
+      "action": "输入 GTFS ZIP、车站 ID 和日期，导出站点发车表并显示每行服务日期、原始大时钟及例外原因。",
+      "mechanism": "枚举可能覆盖该日期的服务日，合并 calendar 与 calendar_dates 的增删，再按大于 24 的原服务时钟投影到民用日期，并区分按频率和确切班次。",
+      "io": "GTFS 静态时刻表、车站、日期 → 班次或频率区间、来源服务日、例外记录及 CSV。",
+      "difference": "共享登记 c345d13252/P07 连接到发和换乘下限，本项目解释单站发车和例外来源；fe49a5ab/P06 将停站配准线路形状，不处理日期。",
+      "challenges": [
+        "并行处理只有 calendar_dates 的 feed、节日增删和凌晨落在前一服务日的发车。",
+        "区分精确频率和仅有班距的服务，并声明在夏令时切换日的服务日时间解释。"
+      ],
+      "uncertainty": "频率制的服务通常无法给出确切的民用时钟发车，必须保留原班距窗口。",
+      "validation": "用标准例表和合成的跨午夜、节假日、小于 24 和大于 24 的同车站班次，核对每行来源。同时对照 gtfstools 和 tidytransit 的单服务日结果。",
+      "conditions": "Python、GTFS Schedule ZIP、可识别的 agency 时区；仅静态服务。",
+      "value": "实用，减少手工拼接日期例外与跨夜计划的追查。",
+      "refs": [
+        "https://gtfs.org/documentation/schedule/reference/",
+        "https://r-transit.github.io/tidytransit/articles/timetable.html",
+        "https://ipea.github.io/gtfstools/reference/get_stop_timetable.html"
+      ],
+      "ref_notes": [
+        "阅读 GTFS 官方参考，参照服务日、例外与大时钟。",
+        "阅读 tidytransit 的站点发车表实作，包括整理终到方向。",
+        "阅读 gtfstools 为日期、站点生成逐次停车结果的输出契约。"
+      ],
+      "demand": "2026-12-01 查阅 https://r-transit.github.io/tidytransit/articles/timetable.html ，示范为单一站点拼接方向、日期和时刻，回答何时获得哪种服务。推断跨日覆盖和逐行日期理由能简化核对。"
+    },
+    {
+      "slug": "frame-afterimage",
+      "purpose": "动图制作者和资产维护者拆解优化过的 APNG，检查某帧的局部补丁为何留下残影或擦掉背景。",
+      "action": "加载一个 APNG，导出指定帧的原补丁、合成后画布和处置后画布，并生成逐帧控制块清单。",
+      "mechanism": "逐块读取 fcTL/IDAT/fdAT；复原局部 PNG 补丁并以 SOURCE/OVER 向画布合成，留存局部恢复副本，再按 NONE/BACKGROUND/PREVIOUS 执行处置。",
+      "io": "APNG 字节流与帧选择 → 控制块、时间和矩形 JSON、原补丁及显示/处置后 PNG 序列。",
+      "difference": "历史转瞬印社把动作编为实体诡盘；本项目解码动画文件中的局部更新与画布处置。共享登记 c3bb378 未见 APNG 控制块重放机制。",
+      "challenges": [
+        "区分不属于动画的默认图、首帧 PREVIOUS 的特殊行为、序列号与编码分片。",
+        "支持局部透明覆盖及背景擦除；导出可独立校验的实际屏幕画布及下一帧前的内存画布。"
+      ],
+      "uncertainty": "不同解码器的部分透明像素整数舍入可能有一通道单位差，应以数学上可判定的固定样本和明确容差核验。",
+      "validation": "小尺寸像素矩阵覆盖三种处置和两种混合操作、有无独立默认图及零延时分母；与 Pillow 的整帧导出或 apngdis 交叉比较，并核对逐帧来源矩形。",
+      "conditions": "可重构 PNG 补丁和 alpha 合成的本地运行时，建议 Python 与 Pillow；对支持的位深和色型明确说明。演示可用自制色块。",
+      "value": "实用创作工具，使优化后补丁、呈现帧及下一帧初值三者可并排核对。",
+      "refs": [
+        "https://www.w3.org/TR/png-3/",
+        "https://apngdis.sourceforge.net/",
+        "https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#apng-sequences"
+      ],
+      "ref_notes": [
+        "阅读 W3C PNG 第三版 APNG 控制块和处置规范。",
+        "阅读 apngdis 拆帧流程，其在处置与混合后给出整幅 RGBA 帧。",
+        "阅读 Pillow APNG 帧索引和默认图说明，参照一个成熟独立解码器的整帧结果。"
+      ],
+      "demand": "2026-12-01 查阅 https://apngdis.sourceforge.net/ ，维护者说明实际拆帧要处理混合和处置才能得到完整 RGBA 帧。推断动画编辑者在诊断残影时需要看到合成前后中间态，是否能减少排错时间尚待用户检验。"
+    },
+    {
+      "slug": "class-acreage",
+      "purpose": "土地覆盖制图者汇总两个年份的类别变化及其面积，区分真正的类别转换与任一期缺测。",
+      "action": "提供两张同网格分类栅格，选择经纬度网格或已知等面积米制网格，生成有向类别转移表及各年的面积边际和。",
+      "mechanism": "逐行读取配准分类栅格，按类别对交叉统计；对规则经纬网积分纬度带面积，在同网格上分别累计像元数、实际面积和两期缺测。",
+      "io": "两份 ESRI ASCII grids、坐标说明和可选类别映射 → 转移矩阵、有效面积、缺测分解和保守性检查 CSV/JSON。",
+      "difference": "历史分水岭图志在高程模型上追踪水流，本项目在两个分类栅格上按地表面积核算地类转换。共享登记 c3bb378 未见同类面积矩阵。",
+      "challenges": [
+        "北向首行与角点/中心原点的规范化；纬度行面积差异、极区和几何错位不能混为相同像元。",
+        "在两期重叠域做转移，另记仅一期、两期均缺测，确保行列总和可重建。"
+      ],
+      "uncertainty": "源分类体系或测量口径可能变更，单靠像元码无法判定真实土地变化，因此需要可审查的类别映射及明确有效域。",
+      "validation": "用可手算的微型栅格、等角度不同纬度带和缺测格，核对行列守恒、同类对角和面积公式；与 GRASS 的交叉分类计数及 terra 的逐像元面积比较并注明地球模型。",
+      "conditions": "本地 Python；明确同网格和 CRS，若采用球面面积须声明半径和相对椭球面积的差异。",
+      "value": "实用地理分析，避免把不同纬度的像元计数直接误当面积。",
+      "refs": [
+        "https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm",
+        "https://grass.osgeo.org/grass-stable/manuals/r.stats.html",
+        "https://rspatial.github.io/terra/reference/cellSize.html"
+      ],
+      "ref_notes": [
+        "阅读 ArcGIS 分类变化向导，参照跨年月类别和持久类别的配置。",
+        "阅读 GRASS r.stats，参照多栅格类别组合与面积统计。",
+        "阅读 terra 按像元计算面积的说明，参照经纬网格纬度效应及投影坐标的限制。"
+      ],
+      "demand": "2026-12-01 查阅 https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm ，该作业处理不同时期的分类栅格并核对哪些类别转为何种类别。terra 文档说明非等面积格的每格面积并不相等。推断单次生成计数、面积和缺测账目能减少手工换算。"
+    },
+    {
+      "slug": "vcd-dwell",
+      "purpose": "数字逻辑验证工程师从长仿真轨迹查看选定窗口内信号驻留、未知时间及确定翻转。",
+      "action": "给出 VCD、信号路径和时间范围，导出逐位零/一/X/Z 驻留时间与确定翻转计数。",
+      "mechanism": "流式读四态值变化；按上一有效值将相邻时间戳区间与查询窗口求交；以标识符共享别名状态，并区分已知二值翻转和涉及 X/Z 的状态变化。",
+      "io": "VCD 标量/位向量、层级信号选择及半开窗口 → 四态占时、已知翻转、未知转换、可用覆盖和别名表。",
+      "difference": "共享登记 43268cd3/P15 与 a9f31e/P14 模拟电路及门延迟。本项目读取外部仿真器已经产生的 VCD，统计可追溯的四态驻留，不模拟门电路。",
+      "challenges": [
+        "在窗口前恢复信号状态、处理重复同刻更新与向量缩写，避免凭空制造脉宽。",
+        "按唯一信号标识而非层级别名重复计量，长期轨迹内存占用不随事件数线性增长。"
+      ],
+      "uncertainty": "未初始化以及 $dumpoff 区段的解释会左右占空比，结果必须给出未知/停采及分母语义。",
+      "validation": "对手算方波、含 X/Z 的总线、别名和恰在边界处的事件逐位核对；与朴素离线积分器做随机差分，分别测固定信号数下不同长度的峰值内存。",
+      "conditions": "Python 可流式读取 VCD；演示可使用手写或本地 Verilog 模拟的 VCD。结果是轨迹统计，不估算芯片功耗。",
+      "value": "实用工程工具，让用户核查仿真激励在特定窗口的信号覆盖和活动。",
+      "refs": [
+        "https://github.com/parallaxsw/OpenSTA/issues/158",
+        "https://pyvcd.readthedocs.io/en/latest/vcd.reader.html",
+        "https://gtkwave.github.io/gtkwave/"
+      ],
+      "ref_notes": [
+        "阅读 OpenSTA 实际长轨迹内存反馈，参照在线聚合需求；此 issue 记录历史请求，不代表当前软件仍有此问题。",
+        "阅读 PyVCD 的流式 token 阅读接口，参照向量值和多种变更记录。",
+        "阅读 GTKWave 文档索引和波形查看流程；GUI 可逐事件人工核对，作为查样对照。"
+      ],
+      "demand": "2026-12-01 查阅 https://github.com/parallaxsw/OpenSTA/issues/158 ，用户报告对 6 GB 的缩减轨迹执行读入与功耗报告时峰值约 60 GB，明确提出边读边统计每个引脚转换的需求；数字属该用户的特定历史案例。推断独立的窗口四态审计能在设计评审前核对激励。"
+    },
+    {
+      "slug": "floorless-stairwell",
+      "purpose": "《楼梯没有楼层》是一首为耳机或双声道音箱创作的三乐章声音作品。上行声与下行声在中段相遇，最后听者回到起点。",
+      "action": "聆听完整 WAV，在两处转折检查可循环片段；可改写一处走向或双声部交会时刻，重新渲染乐段与可读总谱。",
+      "mechanism": "以对数频率驱动相隔八度的多层振荡器，用固定音域的包络交替淡入淡出，并积分瞬时频率保持声相连续。三个独立写作的段落有各自的速度曲线、方向、声像与留白。",
+      "io": "原创时间谱（乐段、移调方向、速率、声像与包络）→ 已渲染双声道 WAV、带绝对时间的听赏图和可拆出的循环片段",
+      "difference": "现有落音、Bell Orchard 以打击时点和离散音符构成乐句；本作以音类循环、听觉音高持续漂移与乐段叙事形成可完整聆听的电声作品。",
+      "challenges": [
+        "使倍频层越界时无突发点击，交会与回返处保持方向清晰、动态有余量。",
+        "用可核查的时间谱和局部频谱展示八度交接，同时允许不同听者对上行错觉有不同感受。"
+      ],
+      "uncertainty": "层数、频带及起始相位会影响循环接点与主观的连续感。",
+      "validation": "导出并读回 WAV，核查声道数、峰值、长度、有限样本与首尾接缝；对已知时间的局部频谱比对目标音类。实际试听整首与两次接续，另保留对照示例及诚实的主观观察。",
+      "conditions": "只生成低于 Nyquist 并留出安全带宽的音层。将连续错觉和文件无缝循环分别检验，提供无音频设备可读的听赏谱。",
+      "value": "交付可以独立收听和收藏的一首作品，以及能让作曲者改写声部走向的谱源。",
+      "refs": [
+        "https://deutsch.ucsd.edu/psychology/pages.php?i=213",
+        "https://brahms.ircam.fr/en/work/little-boy",
+        "https://www.cs.ubc.ca/labs/imager/contributions/flinn/Illusions/ST/st.html"
+      ]
+    },
+    {
+      "slug": "salt-printer",
+      "purpose": "《盐印者》是一组三联生成版画。艺术家在三个原作中途施加一次定形干预，在母版、受干预版与差异版之间保留可重演的轨迹。",
+      "action": "从一个版谱选择原始种点、模板与施加时刻，改变一次擦除、添墨或限定驱动区域的动作，导出并排印张。",
+      "mechanism": "在二维网格上离散积分 Gray–Scott 双场，用同一初态与时钟分叉为母版和干预版，保留每次写入的模板形状和步号。以同一调色曲线映射最终场，另按有符号差分制出第三块印版。",
+      "io": "种子、网格、双场参数、分叉时刻、原创模板与色谱 → 三份可收藏的已渲染图版、单张打印三联、可复演版谱与逐幅参数账",
+      "difference": "仓库的浮墨拖拽颜料、日迹累积曝光、线雕版追踪曲线；本作由局部自催化与扩散生成纹理，并用配对分叉记录干预在版面上的传播。",
+      "challenges": [
+        "保持两个分支在干预之前逐格一致，处理边界、时间步与显式求解的稳定范围。",
+        "从美术上使母版、干预版与差异版都有可辨识的构图，避免把连续噪声当作品。"
+      ],
+      "uncertainty": "模板位置和时机可能使图案很快消失或过度饱和，需筛选形态不同的三组版谱。",
+      "validation": "在常量场、单脉冲、无干预和错时干预上检验数值性质。核对同谱同图、零干预差分全零、干预后信号跨过初始模板；实际查看三张最终输出和缩放后的印刷版。",
+      "conditions": "固定公开边界规则、色谱、归一化范围、重放步数和尺度。此项目作为生成艺术作品，不作材料或生物过程的物理预测。",
+      "value": "观众可以带走一套有前因后果的版画，也能修改某个清晰的艺术决定后得到自己的版本。",
+      "refs": [
+        "https://www.karlsims.com/rd.html",
+        "https://arxiv.org/abs/patt-sol/9304003",
+        "https://groups.csail.mit.edu/mac/projects/amorphous/GrayScott/"
+      ]
+    },
+    {
+      "slug": "after-the-avalanche",
+      "purpose": "《崩落以后的四种颜色》让观众在同一整数沙堆上刻出排水孔、撒入几次沙，再将最终静态地貌与累计崩落量做成一对版画。",
+      "action": "选择原作地形或移动漏口，加入定量颗粒，稳定后对照四级余粒与累计顶落印版。",
+      "mechanism": "带吸收边界及内置汇点的方格阿贝尔沙堆，整数批量顶落与每点计数，按局部守恒验证终态；余粒图及对数顶落图分别映射颜色。",
+      "io": "有限格、排水孔和每处投料 → 成对 PNG 印版、原配方、逐格顶落次数与总流失量",
+      "difference": "与 Gray–Scott 的连续时间双场分叉不同，本作研究一个离散的顺序无关终态，并让排水孔成为画面中的版印留白。",
+      "challenges": [
+        "正确处理落在漏口上的初始投料与外缘流失。",
+        "让稀疏和密集顶落都有可辨识的版面层次，同时保持整数守恒可验。"
+      ],
+      "uncertainty": "初始底砂密度和漏口边界可能淹没两个面板的视觉差异。",
+      "validation": "同一输入用队列与独立逐粒同步方法核对终态及顶落次数，检验总投料、留存和流失守恒；实际生成并查看三组成对版画。",
+      "conditions": "使用有限、连通到吸收汇的格子，明确边缘与漏口行为；保留原始整数数组。",
+      "value": "一对具有不同可读层次的原创图版，并附能逐点核算的形成记录。",
+      "refs": [
+        "https://arxiv.org/abs/cond-mat/9808047",
+        "https://www.math.cmu.edu/~wes/sandgallery.php",
+        "https://www.qc.cuny.edu/academics/math/made-gallery/"
+      ]
+    },
+    {
+      "slug": "clockbound-proof",
+      "purpose": "给需要对齐演出提示点的技术人员一个精确可复核的时间约束求解器。",
+      "action": "写下事件 B 相对 A 的最小或最大偏移，求一组可行时间；查询任意两点的最紧时差，或重放冲突记录。",
+      "mechanism": "整数简单时间网络，将每条有编号的双边约束拆成差分上界边。最短路闭包给紧上界，反向给下界；负环返回带来源编号和有向边权的证书。",
+      "io": "命名事件及固定或单侧开放的整数时差界 → 见证日程、指定点对的紧界（可无穷），或总权为负的闭合原始约束链。",
+      "difference": "现有 Allen 区间代数处理十三种定性关系并作关系传播，族谱登记从日期元数据推界。本项目解用户声明的定量点差系统，证明可行性并回答任意两点的最紧界。",
+      "challenges": [
+        "无连接分量保留无界关系，生成统一基准下真实可行的整数解",
+        "平行约束、零权自环、矛盾下界都须回溯到正确输入编号和方向"
+      ],
+      "uncertainty": "紧界和一份见证日程容易被误读为同一承诺，输出须带可核对的数值例子。",
+      "validation": "封闭小域枚举所有赋值核对可行、不可行和点差极值；独立验证每条日程约束以及负环起终点、方向、权重之和；增加非连通、平行边、单侧无界案例。",
+      "conditions": "Python 3 标准库；整数时间单位；约束表达式仅允许单一连续时差区间；保留固定零点语义。",
+      "value": "数值约束语义与可验证的时序依据。",
+      "refs": [
+        "https://www.sciencedirect.com/science/article/pii/0004370291900066",
+        "https://unified-planning.readthedocs.io/en/latest/api/plans/STNPlan.html",
+        "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.find_negative_cycle.html"
+      ],
+      "ref_notes": [
+        "Dechter、Meiri 与 Pearl 的简单时间网络定义",
+        "Unified Planning 以 STNPlan 表达动作间上下界，提供真实工作流参照",
+        "NetworkX 的负环返回约定与路径首尾检验"
+      ],
+      "need": "Unified Planning 已公开使用 STNPlan 表达计划中的时间弹性；演出提示点是拟采用的演示场景，尚无该行业访谈。"
+    },
+    {
+      "slug": "intent-lattice",
+      "purpose": "让档案学习者从对象与标记的二元表推导概念及严格蕴涵关系。",
+      "action": "加载二元表，从属性集合查询闭包；枚举概念和覆盖关系，查看一条候选蕴涵的反例对象。",
+      "mechanism": "对象—属性 Galois 对偶派生算子、NextClosure 字典序枚举意图，并按集合包含建立 Hasse 覆盖边。",
+      "io": "对象、属性和布尔关系 → 每个概念的外延/内涵、覆盖关系、蕴涵证明或具名反例。",
+      "difference": "数据库登记根据函数依赖求候选键和无损分解，本项目从观测到的二元关系生成实际的形式概念格和反例对象。",
+      "challenges": [
+        "空对象或空外延仍有数学定义，不能丢弃顶和底",
+        "枚举须避免重复并控制概念爆炸，输出预算到达时标记不完整"
+      ],
+      "uncertainty": "格的覆盖边数量可能妨碍手工审读，须保留按属性查询的路径。",
+      "validation": "独立枚举小属性集的幂集计算闭包，比较全部概念；逐条检查覆盖中间无概念；验证空关系、满关系和反链。",
+      "conditions": "Python 3 标准库；有限二元表；显式概念预算。",
+      "value": "离散数学与可审计知识发现。",
+      "refs": [
+        "https://github.com/tomhanika/conexp-clj/blob/master/doc/Concept-Lattices.org",
+        "https://concepts.readthedocs.io/en/stable/",
+        "https://cloud.r-project.org/web/packages/fcaR/vignettes/concept_lattice.html"
+      ],
+      "ref_notes": [
+        "conexp-clj 的 NextClosure 枚举",
+        "concepts 的形式上下文与格遍历",
+        "fcaR 的格及蕴涵数据结构"
+      ]
+    }
+  ],
+  "coordination_base": "fc81f43bc280a67e5d27916558af1ee2b95f6edd"
+}

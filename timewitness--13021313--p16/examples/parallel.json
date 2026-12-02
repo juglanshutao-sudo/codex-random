@@ -1,0 +1,7 @@
+{"events":["dock","proof","press","archive","shore"],"origin":"dock","constraints":[
+ {"id":"arrival","from":"dock","to":"press","min":5,"max":12},
+ {"id":"backup-slot","from":"dock","to":"press","min":null,"max":20},
+ {"id":"plate","from":"proof","to":"press","min":3,"max":6},
+ {"id":"loose-plate","from":"proof","to":"press","min":1,"max":10},
+ {"id":"archive-after","from":"press","to":"archive","min":2,"max":null}
+]}

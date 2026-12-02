@@ -1,0 +1,10 @@
+case k P(S>=k) arm   theory_RSE  observed_bias/P  zero_batch_rate  SD/theory_SE
+almost-certain 1 1.000 plain 1.414e-64 2.000e-64 0 0
+almost-certain 1 1.000 half 1.414e-64 2.000e-64 0 0
+almost-certain 1 1.000 matched 1.414e-64 2.000e-64 0 0
+almost-certain 1 1.000 double 1.414e-64 2.000e-64 0 0
+out-of-range-tail 1 1.000 plain 1.279e-50 -1.000e-63 0 0
+out-of-range-tail 1 1.000 half 1.279e-50 -1.000e-63 0 0
+out-of-range-tail 1 1.000 matched 1.279e-50 -1.000e-63 0 0
+out-of-range-tail 1 1.000 double 1.279e-50 -1.000e-63 0 0
+matched/plain theoretical SE ≤ 1/4 in 0/0 in-band conditions

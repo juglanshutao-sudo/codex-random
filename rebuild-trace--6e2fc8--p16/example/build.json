@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "default": ["reader-kit.zip"],
+  "rules": {
+    "reader.txt": {
+      "inputs": ["file:source/check-in.txt", "file:source/closing.txt"],
+      "action": {"op": "concat", "separator": "\n"}
+    },
+    "station.json": {
+      "inputs": ["file:source/station.json"],
+      "action": {"op": "json"}
+    },
+    "SHA256SUMS": {
+      "inputs": ["target:reader.txt", "target:station.json"],
+      "action": {"op": "checksums", "names": ["reader.txt", "station.json"]}
+    },
+    "reader-kit.zip": {
+      "inputs": ["target:SHA256SUMS", "target:station.json", "target:reader.txt"],
+      "action": {"op": "zip", "names": ["SHA256SUMS", "station.json", "reader.txt"]}
+    }
+  }
+}

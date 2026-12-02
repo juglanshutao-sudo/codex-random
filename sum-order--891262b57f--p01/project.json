@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P01",
+  "slot": "P01",
+  "title": "消去与求和",
+  "path": "sum-order--891262b57f--p01",
+  "category": "F",
+  "purpose": "在置换和大指数跨度下测量求和误差",
+  "audience": "数值算法研究者",
+  "core_mechanism": "在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率",
+  "inputs_outputs": "浮点序列与排列种子 → 正确舍入结果、逐序列误差与反例",
+  "owner": "/root/p01",
+  "status": "研发与独立评审通过",
+  "exploration": true,
+  "demand_evidence_required": false,
+  "claim_event_id": "20261201-891262b57f/P01/1",
+  "claim_sequence": 145,
+  "version": "V3",
+  "validated_code": "809742ffd971bdd50c1fec4df2ef5b1fd6ae0a6b",
+  "demo": "README.md",
+  "evidence": "evidence/v3-archive-check.json",
+  "run": "python3 -B experiment.py study --out study-results",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_literature",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_literature.md"
+    },
+    {
+      "reviewer": "/root/review_methods",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "reviewer": "/root/review_reproduction",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_reproduction.md"
+    }
+  ],
+  "research_qualified": true,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/809742ffd971bdd50c1fec4df2ef5b1fd6ae0a6b/sum-order--891262b57f--p01",
+  "outcome": "两种指数解释均未达到 5 个百分点改善门槛。精确复核 15,360 条误差分解记录。"
+}

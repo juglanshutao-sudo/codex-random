@@ -1,0 +1,50 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P09",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P09",
+  "title": "Prefix Post",
+  "category": "B",
+  "owner": "/root/research_art",
+  "purpose": "For players competing to operate a telegraph dispatch office.",
+  "main_user_action": "Allocate or extend a binary routing tree, price scarce code depth and fulfill changing dispatch orders through a finite campaign.",
+  "core_mechanism": "Prefix-free code-tree capacity is both the shared play surface and the routing resource; shorter routes earn more but remove capacity for later dispatches.",
+  "inputs_outputs": "Player actions, rival and seeded dispatch deck → playable campaign, result and replay.",
+  "project_path": "prefix-post--4e0021--p09",
+  "status": "completed",
+  "version": "V3",
+  "keywords": [
+    "strategy game",
+    "prefix code",
+    "turn-based",
+    "alpha-beta",
+    "offline replay"
+  ],
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "evidence": [
+    "charter.md",
+    "evidence/v0.txt",
+    "evidence/model.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/desktop-replay.png",
+    "evidence/mobile-replay.png",
+    "evidence/v1-review-reproduction.txt",
+    "evidence/v2-review-retest.txt",
+    "evidence/forecast.txt",
+    "evidence/seat-pairs.csv",
+    "evidence/seat-study.txt",
+    "evidence/desktop-forecast.png",
+    "evidence/mobile-forecast.png"
+  ],
+  "review": "reviews/final.md",
+  "entry": "index.html",
+  "name": "Prefix Post",
+  "validated_revision": "01bfe6cac63964937a99f0b4deb35ef11174d8bb",
+  "independent_reviews": [
+    "reviews/final.md",
+    "reviews/independent.md",
+    "reviews/integration.md"
+  ]
+}

@@ -9,7 +9,8 @@ from fractions import Fraction
 from pathlib import Path
 
 from las_data import InputError, display, factor
-from splice import snap, write_report
+from grid_quality import grid_fit
+from splice import diagnose, snap, write_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,6 +147,44 @@ class SpliceCase(unittest.TestCase):
         for v in ("0.005","-0.005","0.2","-120","1e-40","1e60","1250/381"):
             self.assertEqual(Fraction(display(Fraction(v))),Fraction(v))
         self.assertEqual(factor("mm","in")*factor("in","mm"),1)
+
+    def test_grid_preflight_keeps_all_blockers(self):
+        cmd = [sys.executable,"-B",str(ROOT/"splice.py"),"grid-check",str(ROOT/"examples/grid/plan.json"),str(self.out)]
+        self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,3)
+        report = self.rows("grid.csv")
+        self.assertEqual([r["status"] for r in report],["collision","collision","ambiguous","shifted","exact"])
+        self.assertEqual(report[2]["second_distance"],"0.51")
+        self.assertEqual([report[2][k] for k in ("candidate_count","first_candidate","last_candidate")],["2","0","1"])
+        self.assertEqual([r["records_on_mark"] for r in report[:2]],["2","2"])
+        self.assertFalse(json.loads((self.out/"summary.json").read_text())["mergeable"])
+
+    def test_grid_preflight_success_and_offgrid(self):
+        self.cfg["grid"] = {"origin":"0","step":"0.3048","tolerance":"0.0001"}
+        self.plan.write_text(json.dumps(self.cfg))
+        summary = diagnose(self.plan,self.out)
+        self.assertTrue(summary["mergeable"])
+        self.assertEqual(summary["sources"]["down"]["states"],{"exact":3})
+        self.edit("down.las","STEP.M 0.3048","STEP.M 0")
+        self.edit("down.las","30.1752 200","30.18 200")
+        summary = diagnose(self.plan,self.work/"dq")
+        self.assertFalse(summary["mergeable"])
+        self.assertEqual(summary["sources"]["down"]["states"],{"exact":2,"off_grid":1})
+        with self.assertRaisesRegex(InputError,"off grid"):
+            write_report(self.plan,self.work/"no-merge")
+
+    def test_grid_candidates_against_enumeration(self):
+        origin, step = Fraction(-3,10), Fraction(7,10)
+        marks = [origin+i*step for i in range(-20,21)]
+        for depth in (Fraction(k,20) for k in range(-60,61)):
+            for tol in (Fraction(0),step/2,step,Fraction(19,10)):
+                with self.subTest(depth=depth,tolerance=tol):
+                    fit = grid_fit(depth,(origin,step,tol))
+                    valid = [m for m in marks if abs(m-depth) <= tol]
+                    self.assertEqual(fit.count,len(valid))
+                    if valid:
+                        self.assertEqual((fit.first,fit.last),(valid[0],valid[-1]))
+                    self.assertEqual(sorted([abs(fit.nearest-depth),abs(fit.other-depth)]),
+                                     sorted(abs(m-depth) for m in marks)[:2])
 
     def test_forge_committed_artifacts(self):
         manifest = write_report(ROOT/"examples/forge/plan.json",self.out)

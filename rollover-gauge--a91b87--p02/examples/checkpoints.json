@@ -1,0 +1,15 @@
+{
+  "modulus": 10,
+  "max_ticks_per_minute": 1,
+  "readings": [
+    {"minute": 0, "reading": 0},
+    {"minute": 10, "reading": 0},
+    {"minute": 20, "reading": 0},
+    {"minute": 30, "reading": 0},
+    {"minute": 40, "reading": 0}
+  ],
+  "checkpoints": [
+    {"minute": 10, "total_since_start": 10},
+    {"minute": 30, "total_since_start": 20}
+  ]
+}

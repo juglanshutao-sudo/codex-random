@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "title": "夜班交接",
+  "rate": "30000/1001",
+  "mode": "df",
+  "cuts": [
+    {
+      "line": 3,
+      "event": "001",
+      "reel": "R01",
+      "track": "V",
+      "clip": "站台, 全景",
+      "black": false,
+      "source_in": "00:00:59;29",
+      "source_out": "00:01:00;04",
+      "record_in": "01:00:00;00",
+      "record_out": "01:00:00;03",
+      "source_start": 1799,
+      "source_end": 1802,
+      "record_start": 107892,
+      "record_end": 107895,
+      "source_duration": 3,
+      "record_duration": 3,
+      "raw": "001 R01 V C 00:00:59;29 00:01:00;04 01:00:00;00 01:00:00;03"
+    },
+    {
+      "line": 6,
+      "event": "003",
+      "reel": "R03",
+      "track": "V",
+      "clip": "",
+      "black": false,
+      "source_in": "00:00:00;00",
+      "source_out": "00:00:00;04",
+      "record_in": "01:00:00;04",
+      "record_out": "01:00:00;08",
+      "source_start": 0,
+      "source_end": 4,
+      "record_start": 107896,
+      "record_end": 107900,
+      "source_duration": 4,
+      "record_duration": 4,
+      "raw": "003 R03 V C 00:00:00;00 00:00:00;04 01:00:00;04 01:00:00;08"
+    },
+    {
+      "line": 7,
+      "event": "004",
+      "reel": "R04",
+      "track": "V",
+      "clip": "",
+      "black": false,
+      "source_in": "00:00:00;00",
+      "source_out": "00:00:00;05",
+      "record_in": "01:00:00;07",
+      "record_out": "01:00:00;11",
+      "source_start": 0,
+      "source_end": 5,
+      "record_start": 107899,
+      "record_end": 107903,
+      "source_duration": 5,
+      "record_duration": 4,
+      "raw": "004 R04 V C 00:00:00;00 00:00:00;05 01:00:00;07 01:00:00;11"
+    },
+    {
+      "line": 10,
+      "event": "006",
+      "reel": "BL",
+      "track": "V",
+      "clip": "",
+      "black": true,
+      "source_in": "00:00:00;00",
+      "source_out": "00:00:00;04",
+      "record_in": "01:00:01;00",
+      "record_out": "01:00:01;04",
+      "source_start": 0,
+      "source_end": 4,
+      "record_start": 107922,
+      "record_end": 107926,
+      "source_duration": 4,
+      "record_duration": 4,
+      "raw": "006 BL V C 00:00:00;00 00:00:00;04 01:00:01;00 01:00:01;04"
+    }
+  ],
+  "issues": [
+    {
+      "code": "GAP",
+      "line": 6,
+      "message": "成片区间未被画面覆盖",
+      "related_line": 3,
+      "start": 107895,
+      "end": 107896,
+      "frames": 1
+    },
+    {
+      "code": "DURATION_MISMATCH",
+      "line": 7,
+      "message": "源时长与成片时长不等",
+      "source": 5,
+      "record": 4
+    },
+    {
+      "code": "OVERLAP",
+      "line": 7,
+      "message": "画面区间与前面覆盖重复",
+      "related_line": 6,
+      "start": 107899,
+      "end": 107900,
+      "frames": 1
+    },
+    {
+      "code": "UNSUPPORTED_EVENT",
+      "line": 8,
+      "message": "成组转场、重复事件或变速须回原单检查",
+      "event": "005",
+      "evidence": [
+        {
+          "line": 8,
+          "raw": "005 R04 V C 00:00:00;05 00:00:00;05 01:00:00;11 01:00:00;11"
+        },
+        {
+          "line": 9,
+          "raw": "005 R05 V D 008 00:00:00;00 00:00:00;10 01:00:00;11 01:00:00;21"
+        }
+      ]
+    }
+  ],
+  "audio_events": 1,
+  "audio_annotations": [],
+  "segments": [
+    {
+      "first_line": 3,
+      "last_line": 7,
+      "start": 107892,
+      "end": 107903,
+      "covered": 10,
+      "gap_frames": 1,
+      "extra_layers": 1
+    },
+    {
+      "first_line": 10,
+      "last_line": 10,
+      "start": 107922,
+      "end": 107926,
+      "covered": 4,
+      "gap_frames": 0,
+      "extra_layers": 0
+    }
+  ],
+  "barriers": 1
+}

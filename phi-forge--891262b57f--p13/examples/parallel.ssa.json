@@ -1,0 +1,85 @@
+{
+  "kind": "ssa",
+  "params": [
+    "a.0",
+    "b.0",
+    "n.0"
+  ],
+  "entry": "entry",
+  "blocks": {
+    "entry": {
+      "phi": {},
+      "code": [],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "head": {
+      "phi": {
+        "a.1": {
+          "entry": "a.0",
+          "step": "b.1"
+        },
+        "b.1": {
+          "entry": "b.0",
+          "step": "a.1"
+        },
+        "n.1": {
+          "entry": "n.0",
+          "step": "n.2"
+        }
+      },
+      "code": [
+        [
+          "more.0",
+          "lt",
+          0,
+          "n.1"
+        ]
+      ],
+      "term": [
+        "br",
+        "more.0",
+        "step",
+        "done"
+      ]
+    },
+    "step": {
+      "phi": {},
+      "code": [
+        [
+          "n.2",
+          "sub",
+          "n.1",
+          1
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "done": {
+      "phi": {},
+      "code": [
+        [
+          "out.0",
+          "mul",
+          "a.1",
+          100
+        ],
+        [
+          "out.1",
+          "add",
+          "out.0",
+          "b.1"
+        ]
+      ],
+      "term": [
+        "ret",
+        "out.1"
+      ]
+    }
+  }
+}

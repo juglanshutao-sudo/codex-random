@@ -2,7 +2,7 @@
 """图幅落界：从中心坐标形式的 world file 检查栅格定位。"""
 import argparse
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 from fractions import Fraction
 import json
 import math
@@ -21,17 +21,30 @@ class InputError(ValueError):
     pass
 
 
-def number(token):
+def number(token, *, map_coordinate=False):
     token = token.strip()
-    if len(token) > 100 or not NUMBER.fullmatch(token):
+    if len(token) > (1024 if map_coordinate else 512) or not NUMBER.fullmatch(token):
         raise InputError(f"需要有限十进制数，收到 {token[:100]!r}")
     try:
         dec = Decimal(token)
     except InvalidOperation as exc:
         raise InputError("无法解析十进制数") from exc
-    if abs(dec.as_tuple().exponent) > 200 or abs(dec.adjusted()) > 100:
-        raise InputError("输入指数超出支持范围（有效量级 10^-100 至 10^100）")
+    limit = 400 if map_coordinate else 100
+    if abs(dec.as_tuple().exponent) > 2 * limit or abs(dec.adjusted()) > limit:
+        raise InputError(f"输入指数超出支持范围（有效量级 10^-{limit} 至 10^{limit}）")
     return Fraction(dec)
+
+
+def decimal_pair(point):
+    """Emit finite decimal map coordinates without binary64 boundary rounding."""
+    result = []
+    for value in point:
+        with localcontext() as context:
+            # Inputs are finite decimals; this bounds both integer and fractional digits.
+            context.prec = len(str(abs(value.numerator))) + value.denominator.bit_length() + 2
+            decimal = Decimal(value.numerator) / Decimal(value.denominator)
+            result.append(format(decimal, "f"))
+    return result
 
 
 def gdal_json(image):
@@ -82,7 +95,10 @@ class Grid:
         lines = data.strip().splitlines()
         if len(data) > 8192 or len(lines) != 6:
             raise InputError("world file 应按 A D B E C F 写六行，每行一个数")
-        obj = cls(*size, *(number(line) for line in lines))
+        # C and F are map coordinates. A crop can legitimately translate them
+        # beyond the magnitude of any single linear coefficient.
+        obj = cls(*size, *(number(line, map_coordinate=i >= 4)
+                           for i, line in enumerate(lines)))
         if obj.det == 0:
             raise InputError("仿射矩阵奇异，行、列方向无法区分")
         if obj.condition > 10**12:
@@ -177,6 +193,8 @@ def cli(argv=None):
         # argparse's built-in recognizer misses negative scientific notation.
         q._negative_number_matcher = NUMBER
         q.add_argument("point", nargs=2, metavar="坐标", help="，".join(labels))
+    window = sub.add_parser("window", help="为整数像元窗口输出六行 world file")
+    window.add_argument("window", type=int, nargs=4, metavar="整数", help="起始列 起始行 窗宽 窗高")
     sub.add_parser("geojson", help="导出 WGS84 图幅外缘")
     args = p.parse_args(argv)
     try:
@@ -190,8 +208,17 @@ def cli(argv=None):
             size, world = args.size, args.world
         grid = Grid.load(world, size)
         crs = (args.crs or "未指定").upper()
+        if args.action == "window":
+            col, row, width, height = args.window
+            if min(col, row) < 0 or min(width, height) <= 0 or col + width > grid.width or row + height > grid.height:
+                raise InputError("窗口必须完整位于源图像内，宽高须为正数")
+            origin = grid.xy(col, row)
+            for pair in ((grid.a, grid.d), (grid.b, grid.e), origin):
+                print(*decimal_pair(pair), sep="\n")
+            return 0
         if args.action == "inspect":
             result = grid.inspect()
+            result["outer_corners_xy_decimal"] = {k: decimal_pair(v) for k, v in result["outer_corners_xy"].items()}
             result.update({"crs": crs, "axis_order": "x,y", "world_file": str(world)})
             if args.image and "geoTransform" in metadata:
                 reference = metadata["geoTransform"]
@@ -205,12 +232,12 @@ def cli(argv=None):
         elif args.action == "geojson":
             result = grid.geojson(crs)
         else:
-            point = tuple(number(v) for v in args.point)
+            point = tuple(number(v, map_coordinate=args.action == "locate") for v in args.point)
             if args.action == "pixel":
                 colrow, xy = point, grid.xy(*point)
             else:
                 colrow, xy = grid.locate(*point), point
-            result = dict(crs=crs, xy=xy, **grid.hit(*colrow))
+            result = dict(crs=crs, xy=xy, xy_decimal=decimal_pair(xy), **grid.hit(*colrow))
         print(json.dumps(result, default=json_number, allow_nan=False, indent=2, ensure_ascii=False))
     except (InputError, OSError, UnicodeError, subprocess.TimeoutExpired, OverflowError) as exc:
         print(f"图幅落界：{exc}", file=sys.stderr)

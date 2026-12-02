@@ -1,0 +1,16 @@
+# P08 Concert Page · preflight · 2026-12-01
+
+A score editor receives exported written parts and needs to check the pitches a rehearsal leader will call against the instrument, staff, and measure that produced them. An unmarked transposition is ambiguous; emit "undeclared (assumed unison)" alongside its numeric result. Preserve every explicit zero declaration and its location. The tool accepts partwise MusicXML and exports one structured row per notated pitched event with exact quarter-note onset, written and concert spellings, semitone coordinate, voice, staff, and declaration provenance. Part names alone never choose an interval.
+
+Observed need: LilyPond's notation reference §1.3.4 explains the wrong-pitch consequences of incorrect transposition for MIDI and cues. W3C MusicXML 4.0 attributes § specifies score-time order across voices; its transpose § specifies global vs numbered scope. LilyPond's published regression collection checks eleven instrumental parts and an actual instrument change in 72b and 72c. MakeMusic's Finale v27 MusicXML sample set explicitly identifies Mozart's Trio as a transposition case. Downloaded the actual Trio (94,916 bytes, SHA256 8d491c8db4d19c886ec157e2c26fdda91ee8faa801e24b31aaf8cf092d73c63f), found five instrumental parts, 186 pitched events and one clarinet in A declaration of −3 semitones. Also examined Lee Actor's Prelude to a Tragedy sample (22 parts, 1,951 pitches; SHA256 555d6d74718dcb4efb2faf7ef43a9691acdd7799be280f48b4ee9af1a85b8b2f) including piccolo +12, bass clarinet −14 and English horn −7. These copyrighted editions are independently downloadable. Ship only aggregate check evidence for those. LilyPond MusicXML regression fixtures have a separate MIT license and can ship with original notice.
+
+Acceptance targets: (1) compare the independent 72b fixture sonic invariant across its concert-unison parts, 72c before/after the E-flat to B-flat switch, and spot-check real orchestral event coordinates against hand reading. (2) A two-staff, two-voice example places an attribute late in XML but early in score time, a concurrent chord, grace event, forward, fractional beats, inherited per-staff values, later part-wide reset, explicit zero, and absence in a separate part; independently hand-derive expected events incl. interval provenance. (3) Enforce an actionable error for unsupported cases instead of silently fabricating pitches. Prefer additive chromatic + octave and diatonic spelling when supplied, stable fallback for chromatic-only values. (4) Test reader failure behavior, stdout/stderr, repeatability, CSV copy into typical score-editor tools, and independent reopening of saved output. No score audio synthesis, playback, or modification.
+
+Primary references inspected:
+- https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/transpose/
+- https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/attributes/
+- https://lilypond.org/doc/v2.26/Documentation/notation/displaying-pitches
+- https://lilypond.org/doc/v2.27/input/regression/musicxml/collated-files.html
+- https://www.musicxml.com/music-in-musicxml/example-set/
+
+Downloaded files are under /tmp/p08-concert. No project implementation or Git writes at preflight.

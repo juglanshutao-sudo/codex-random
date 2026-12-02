@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P16",
+  "slot": "P16",
+  "name": "Parcel Divide",
+  "summary": "切分果园并让对手先挑一块。",
+  "category": "B",
+  "purpose": "Players negotiating a shared orchard with unequal tastes",
+  "main_user_action": "Choose a straight cut and let the opponent pick a piece or choose from their cut",
+  "core_mechanism": "Alternating guillotine cut-and-choose with asymmetric private valuations, exact endgame/minimax and campaign objectives",
+  "inputs_outputs": "Parcel value grid and cuts to two allocations, replay and score",
+  "path": "parcel-divide--e903cee0--p16",
+  "owner": "/root/p16",
+  "status": "研发及独立复验通过",
+  "research": false,
+  "claim_sequence": 224,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "30e8e044829dea7e4be65509a4d8cd5b64ad17c7",
+  "final_code_commit": "0ae2205444d150af53ffbd7421af26e0fa6a1d75",
+  "demo": "index.html",
+  "evidence": "evidence/study.png",
+  "iterations": "docs/iterations",
+  "run": "python -m http.server 8766 --bind 127.0.0.1",
+  "checks": [
+    "node tests/oracle.cjs",
+    "node tests/study-oracle.cjs",
+    "python tests/browser.py"
+  ],
+  "review": "REVIEW.md",
+  "version": "V3",
+  "review_files": [
+    "reviews/P16-final.md",
+    "reviews/P16-independent.md"
+  ]
+}

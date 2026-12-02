@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "path": "examples/lower.s19",
+      "sha256": "063a207996a4b8cf3a0ced21fb2aade55982dfa66c85fb468902a41d51d76428",
+      "data_records": 1,
+      "count_present": true,
+      "termination_present": true
+    },
+    {
+      "path": "examples/disagree.s19",
+      "sha256": "b5c340d970068ece0caa579317672f2fcbaf648cbb00e716e69e60b442e51393",
+      "data_records": 1,
+      "count_present": true,
+      "termination_present": true
+    }
+  ],
+  "ranges": [
+    [
+      65534,
+      65536
+    ]
+  ],
+  "populated_bytes": 2,
+  "identical_overlap_bytes": 0,
+  "conflicts": [
+    {
+      "address": 65535,
+      "variants": [
+        {
+          "byte": 52,
+          "source_lines": [
+            [
+              "examples/lower.s19",
+              1
+            ]
+          ]
+        },
+        {
+          "byte": 171,
+          "source_lines": [
+            [
+              "examples/disagree.s19",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "start": 65534,
+      "end": 65535,
+      "source_lines": [
+        [
+          "examples/lower.s19",
+          1
+        ]
+      ]
+    },
+    {
+      "start": 65535,
+      "end": 65536,
+      "source_lines": [
+        [
+          "examples/disagree.s19",
+          1
+        ],
+        [
+          "examples/lower.s19",
+          1
+        ]
+      ]
+    }
+  ],
+  "entry_claims": [
+    [
+      4096,
+      "examples/lower.s19",
+      3
+    ],
+    [
+      4096,
+      "examples/disagree.s19",
+      3
+    ]
+  ],
+  "entry_conflict": false,
+  "selected_entry": 4096,
+  "entry_override": false,
+  "mergeable": false
+}

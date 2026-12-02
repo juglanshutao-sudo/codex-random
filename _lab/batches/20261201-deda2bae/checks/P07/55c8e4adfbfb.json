@@ -1,0 +1,21 @@
+{
+  "slot": "P07",
+  "stage": "V1",
+  "commit": "55c8e4adfbfb8352b5f230dff97cefd574aca023",
+  "tree": "bd7034c78194352168854018df812d8cda40bd36",
+  "executor": "/root",
+  "working_directory": "style-descent--deda--p07",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "output": "test_add_remove (test_cli.Reader.test_add_remove) ... ok\ntest_cycle_and_missing_parent (test_cli.Reader.test_cycle_and_missing_parent) ... ok\ntest_diff_and_export (test_cli.Reader.test_diff_and_export) ... ok\ntest_duplicate_style (test_cli.Reader.test_duplicate_style) ... ok\ntest_family_and_scope (test_cli.Reader.test_family_and_scope) ... ok\ntest_full_trace (test_cli.Reader.test_full_trace) ... ok\ntest_list_default_heading_and_space (test_cli.Reader.test_list_default_heading_and_space) ... ok\ntest_package_and_selection_errors (test_cli.Reader.test_package_and_selection_errors) ... ok\ntest_reordered_and_shadowed (test_cli.Reader.test_reordered_and_shadowed) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.930s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:36:38.161052+00:00"
+}

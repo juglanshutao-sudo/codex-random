@@ -1,0 +1,62 @@
+{
+  "verified": true,
+  "size": 34,
+  "sha256": "741dfbcae79e6932490ac81562d9ed31fbea4f93d41b7cc9f2d4a2d898d93eae",
+  "byte": {
+    "address": 289,
+    "image_offset": 32,
+    "byte": "22",
+    "object": "fallback",
+    "section": ".data",
+    "kind": "relocation",
+    "section_offset": 1,
+    "input_byte": "d2",
+    "field_byte": 0,
+    "patch": {
+      "object": "fallback",
+      "section": ".data",
+      "offset": 1,
+      "type": "ABS16",
+      "symbol": "cell",
+      "bound_object": "fallback",
+      "S": 290,
+      "A": 0,
+      "P": 289,
+      "value": 290,
+      "before": "d2d3",
+      "written": "2201"
+    },
+    "candidates": [
+      {
+        "object": "driver",
+        "name": "cell",
+        "binding": "local",
+        "section": ".rodata",
+        "offset": 1,
+        "address": 285,
+        "selected": true,
+        "decision": "private to another object"
+      },
+      {
+        "object": "fallback",
+        "name": "cell",
+        "binding": "local",
+        "section": ".data",
+        "offset": 2,
+        "address": 290,
+        "selected": true,
+        "decision": "bound"
+      },
+      {
+        "object": "override",
+        "name": "cell",
+        "binding": "local",
+        "section": ".text",
+        "offset": 3,
+        "address": 283,
+        "selected": true,
+        "decision": "private to another object"
+      }
+    ]
+  }
+}

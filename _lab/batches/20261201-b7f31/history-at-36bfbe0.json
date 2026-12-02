@@ -1,0 +1,569 @@
+[
+  {
+    "path": "afterimage-darkroom",
+    "source": "afterimage-darkroom/README.md",
+    "source_blob": "b62c5e762d1ff070227383c5b367cd98ca8face2",
+    "title": "余像暗房 · Afterimage",
+    "summary": "数码暗房与黑白印相",
+    "use": "用曝光试条、遮光和加光笔刷制作照片印样",
+    "mechanism": "全局曝光及相纸反差曲线叠加局部光量蒙版"
+  },
+  {
+    "path": "apex-line",
+    "source": "apex-line/README.md",
+    "source_blob": "254f3f19f9587c300793527382bcfd106bdf277e",
+    "title": "弯心 · 雁岭能量赛",
+    "summary": "赛车分段电量策略模拟",
+    "use": "在八个赛段分配助力，满足完赛电量并尽量缩短圈时",
+    "mechanism": "曲率和制动约束下模拟能耗及回收，穷举 3⁸ 种策略"
+  },
+  {
+    "path": "chladni-sand-lab",
+    "source": "chladni-sand-lab/README.md",
+    "source_blob": "90f3807bb16b41fa3ca3e565428d5690a7eec3f5",
+    "title": "鸣砂实验台",
+    "summary": "方板振动与克拉尼砂纹实验",
+    "use": "调频并重新撒砂，观察相邻共振峰和振幅如何改变图案",
+    "mechanism": "正弦模态叠加生成振幅场，将粒子迁移到节线附近"
+  },
+  {
+    "path": "counterpoise",
+    "source": "counterpoise/README.md",
+    "source_blob": "d142cdf5082be26943b33b6908d86b9d27a20543",
+    "title": "悬衡 · Counterpoise",
+    "summary": "悬挂雕塑平衡工作台",
+    "use": "移动悬点和交换吊片，调平多杆雕塑并导出 SVG",
+    "mechanism": "依据子杆和吊片载荷逐级计算力矩平衡"
+  },
+  {
+    "path": "crossing-lines",
+    "source": "crossing-lines/README.md",
+    "source_blob": "10d2a9bf6bbb7536d51d32f7b77723ecfd9e5e13",
+    "title": "交会线 · Crossing Lines",
+    "summary": "单线铁路运行图调度谜题",
+    "use": "调整会车站停时，让列车在收车时限内避开区间冲突",
+    "mechanism": "用时空运行图表示线路占用和会车，重算停站后的列车时刻"
+  },
+  {
+    "path": "cutback-room",
+    "source": "cutback-room/README.md",
+    "source_blob": "529b7e0be1af488d0b6923e1df94706d48bdbd78",
+    "title": "倒片室 · Cutback Room",
+    "summary": "镜头排序与现场录音配对谜题",
+    "use": "根据场记、动作和音响线索剪出完整片段",
+    "mechanism": "核对相邻镜头的接点和录音所属镜头，回放成片"
+  },
+  {
+    "path": "divide-atlas",
+    "source": "divide-atlas/README.md",
+    "source_blob": "532c9eabdc0689dd178745ab86a80d8728456dcf",
+    "title": "分水岭图志 · Divide Atlas",
+    "summary": "虚拟地形的分水岭改道实验",
+    "use": "固定落雨点、下切山口，观察出口与集水面积变化",
+    "mechanism": "Priority-Flood 填洼配合 D8 八邻格排水及累积汇流"
+  },
+  {
+    "path": "drop-score",
+    "source": "drop-score/README.md",
+    "source_blob": "0d5c691342d175f8b845bd97566b3e593272003f",
+    "title": "落音 · Drop Score",
+    "summary": "重力碰撞音乐工作台",
+    "use": "挪动音条并释放小球，回放及导出碰撞乐句",
+    "mechanism": "连续碰撞检测追踪弹跳，以接触的音条和时刻驱动声音"
+  },
+  {
+    "path": "echo-survey",
+    "source": "echo-survey/README.md",
+    "source_blob": "929e18d8fb93adba3e6ecd73feea08d1ad2d7881",
+    "title": "听尺 · Echo Survey",
+    "summary": "从匿名回声反推房间平面",
+    "use": "比较测点平移前后的回声峰，辨认墙面并导出带尺寸图纸",
+    "mechanism": "用已知测点位移匹配回波，按声程推断各墙距离"
+  },
+  {
+    "path": "float-ink",
+    "source": "float-ink/README.md",
+    "source_blob": "cbfd937981548d2727dd0e630265b76ee649b421",
+    "title": "浮墨 · Float Ink",
+    "summary": "数字浮墨环衬纸创作",
+    "use": "滴色、拖针或梳纹，输出高分辨率颜料图",
+    "mechanism": "新颜料排开旧色，沿针梳轨迹逆向取样位移场"
+  },
+  {
+    "path": "foldroom",
+    "source": "foldroom/README.md",
+    "source_blob": "df941a0387cc3f3c2c8e0df23042ee30e1a3e53b",
+    "title": "褶页 Foldroom",
+    "summary": "八页口袋书编辑器",
+    "use": "编辑八格小志并在一张 A4 纸上打印、剪折成册",
+    "mechanism": "依单切口折页结构排列页面次序与朝向"
+  },
+  {
+    "path": "forkbook",
+    "source": "forkbook/README.md",
+    "source_blob": "96070df60a163b9f2959cf00a9e20dff7f519375",
+    "title": "岔页 · Forkbook",
+    "summary": "可印刷的分支叙事编辑器",
+    "use": "改写选项与去向，试读多结局故事并打印页码导航",
+    "mechanism": "有向故事图检查结局可达性、循环与孤页，再映射纸页"
+  },
+  {
+    "path": "forkleaf-key",
+    "source": "forkleaf-key/README.md",
+    "source_blob": "bac0ff17a282ffaccbfb72145271f02965c286c5",
+    "title": "枝问 · Forkleaf",
+    "summary": "二元特征鉴定问答博弈",
+    "use": "选特征提问，在最不利回答下尽量少问几轮锁定植物",
+    "mechanism": "对候选子集用记忆化极小极大搜索计算最坏问题深度"
+  },
+  {
+    "path": "gravity-post",
+    "source": "gravity-post/README.md",
+    "source_blob": "0578ff96a6b8963782b89a79940f1c8b7b71e4b1",
+    "title": "借星 · Flyby",
+    "summary": "行星引力飞越交互演示",
+    "use": "调整入射偏距、余速，对照参考系中的飞越并导出轨迹",
+    "mechanism": "在行星系求双曲线散射轨迹并变换至日心参考系"
+  },
+  {
+    "path": "inverse-weave-lab",
+    "source": "inverse-weave-lab/README.md",
+    "source_blob": "519be1ea0211131246c04c5e98c2a8d68c3aadef",
+    "title": "梭间 · 纹样反推工作台",
+    "summary": "由目标布面反推四综织谱",
+    "use": "绘出目标经纬，检查所需综数和踏板，输出织谱或不可织依据",
+    "mechanism": "将相同列和行分别归类以求最少综框与踏板"
+  },
+  {
+    "path": "kepler-18-observatory",
+    "source": "kepler-18-observatory/README.md",
+    "source_blob": "c3f05fb10d9e171f3cfb8bd52dc77774088849bc",
+    "title": "Kepler-18 · 恒星的三种节拍",
+    "summary": "Kepler-18 已知行星测光复现",
+    "use": "浏览真实长采样测光并重算三颗行星的周期和凌星计时变化",
+    "mechanism": "时序测光的盒形最小二乘搜索、相位折叠、单次凌星计时"
+  },
+  {
+    "path": "kiln-profile",
+    "source": "kiln-profile/README.md",
+    "source_blob": "f67521ed224be8a4ae21f3ae53db3f8d7b6aeac8",
+    "title": "旋坯 · Kiln Profile",
+    "summary": "陶器轮廓和容量打样",
+    "use": "改变陶坯截面，比较固定水量的深度并导出等大纸样",
+    "mechanism": "旋转对称截面体积积分及液面反求"
+  },
+  {
+    "path": "last-switch",
+    "source": "last-switch/README.md",
+    "source_blob": "df99e384d09b2fc0ee2e3681353a680b283bb18f",
+    "title": "末班调度 · Last Switch",
+    "summary": "实时道岔调度与错站回看",
+    "use": "按照运行单及时扳岔并复盘首个错误路口",
+    "mechanism": "连续模拟按到达岔心的事件时刻采样道岔状态"
+  },
+  {
+    "path": "last-train",
+    "source": "last-train/README.md",
+    "source_blob": "efa2dcb17b7a07623718b4ff188063230f4764bc",
+    "title": "末班调度 · Last Train",
+    "summary": "同步回合铁路调度谜题",
+    "use": "扳岔或安排列车停一拍，让多车从同线路网安全到达",
+    "mechanism": "离散同步移车检测同点占用、迎面交错，广搜给出提示"
+  },
+  {
+    "path": "late-apex",
+    "source": "late-apex/README.md",
+    "source_blob": "d6171c4b2f564d4690778e7eee9676166d1014b1",
+    "title": "晚刹 · Late Apex",
+    "summary": "弯道走线与圈速对照",
+    "use": "拖动弯道控制点、回放走线与参考影车，比较路长和圈时",
+    "mechanism": "由路径几何曲率、抓地及加减速限制推算速度曲线"
+  },
+  {
+    "path": "light-post",
+    "source": "light-post/README.md",
+    "source_blob": "b8fb516d85b8cab666d39c7f2fb25b23fe5a2f2f",
+    "title": "折光邮局 · Light Post",
+    "summary": "反射与滤色光路邮递谜题",
+    "use": "转动镜片让每一束光进入对应颜色窗口，收集邮票",
+    "mechanism": "逐格追踪方向和色别，分光和滤色，寻找最少镜片翻转"
+  },
+  {
+    "path": "mispick",
+    "source": "mispick/README.md",
+    "source_blob": "73d0236147707812136827e96cc3c5a61173dd36",
+    "title": "错综 · Mispick",
+    "summary": "从织物断口追查织谱错误",
+    "use": "对照正样、次品与织机记录，修复经纱或其他工序",
+    "mechanism": "按穿综、绑综、踏序生成布面，与原样逐格核对"
+  },
+  {
+    "path": "moth-census",
+    "source": "moth-census/README.md",
+    "source_blob": "14f9e65b9eb5cbea9e48bf72e249997ea4b7c4d1",
+    "title": "虫灯夜班 · Moth Census",
+    "summary": "飞蛾标志重捕与种群估计",
+    "use": "把第二晚飞蛾与第一晚标记档案配对，比较估计与模拟真值",
+    "mechanism": "由捕捉量和重访数估计种群，展示抽样波动"
+  },
+  {
+    "path": "narrowframe",
+    "source": "narrowframe/README.md",
+    "source_blob": "a30bf72c1fcff74af0aed6e3e395cb191a8d0ebe",
+    "title": "窄幅 · Narrowframe",
+    "summary": "主体保护的图片尺寸重构",
+    "use": "标记主体并收窄照片，对比中心裁切和导出结果",
+    "mechanism": "对受保护像素增加代价，动态规划迭代移除低能量接缝"
+  },
+  {
+    "path": "night-shift-yard",
+    "source": "night-shift-yard/README.md",
+    "source_blob": "0fafcf097f51a7a7424f267826630712b83edff2",
+    "title": "夜班调度室 · Night Shift",
+    "summary": "可回拨的多车分岔调度",
+    "use": "逐分钟扳岔调车，回到关键时刻改动某次操作",
+    "mechanism": "有向轨道同步移动与冲突检测，重放后续已记录操作"
+  },
+  {
+    "path": "night-switch",
+    "source": "night-switch/README.md",
+    "source_blob": "eec59629c6c61e4219e6d50d15ec0e6f7f0ad04c",
+    "title": "夜班道岔 · Night Switch",
+    "summary": "可复盘行车票的道岔谜题",
+    "use": "据时刻表逐分钟送车，保存 SVG 行车票并重新载入回看",
+    "mechanism": "分钟级轨道占用和到站检查，票据内保存可重放的班次记录"
+  },
+  {
+    "path": "night-switchyard",
+    "source": "night-switchyard/README.md",
+    "source_blob": "6ad0bacc99a39332f7b388bcbf4832cb7bed0945",
+    "title": "夜班调车场 · Night Switchyard",
+    "summary": "带动画回放的限容股道编组",
+    "use": "在三股道腾挪车厢，按货单发车并导出调车过程 GIF",
+    "mechanism": "从股道端成组移动、限制容量和顺序，逐步重播移动记录"
+  },
+  {
+    "path": "night-yard",
+    "source": "night-yard/README.md",
+    "source_blob": "8382cbd6f006cddd27a8d886fbe7481bbd8e9b68",
+    "title": "编组夜班 · Night Yard",
+    "summary": "三股道车组排序谜题",
+    "use": "成组转移股道左端车辆，在发车线拼出运单头部",
+    "mechanism": "限制股道和牵引数量，广度优先搜索最短转移路线"
+  },
+  {
+    "path": "north-siding",
+    "source": "north-siding/README.md",
+    "source_blob": "765a2ffab6adc6fe321cc6a672eeb4c8ded4c6e9",
+    "title": "北岔调车场 · North Siding",
+    "summary": "含独立牵出线的 Inglenook 调车谜题",
+    "use": "分别执行牵出或推入，把 A 道排妥并清空牵出线",
+    "mechanism": "显式牵出线与股道容量建模，双向广度优先搜索"
+  },
+  {
+    "path": "oddmark-inquest",
+    "source": "oddmark-inquest/README.md",
+    "source_blob": "0fbb005d1c2f58f735fc14a298b33fc414b51f39",
+    "title": "异重印局 · Oddmark",
+    "summary": "三次称量辨认异常铜印",
+    "use": "自主分配左右两盘，判断十二枚印中的异印和偏重方向",
+    "mechanism": "逐次用天平三值反馈排除二十四种假设"
+  },
+  {
+    "path": "oddweight-archive",
+    "source": "oddweight-archive/README.md",
+    "source_blob": "585caef2e695b4fe97f2683797463d053941d5d6",
+    "title": "缺行谱 · Lacuna",
+    "summary": "可容忍一次读数缺失的称量谱设计",
+    "use": "编辑分盘、寻找碰撞反例并导出译码表",
+    "mechanism": "枚举异常轻重的读数签名，删除任一行检验可区分性"
+  },
+  {
+    "path": "overprint-studio",
+    "source": "overprint-studio/README.md",
+    "source_blob": "aa51102314233393f69369c44763afda7ae6a218",
+    "title": "叠色印务 · Overprint Studio",
+    "summary": "三色套印数字工作室",
+    "use": "挑选原稿并调版位、显隐和墨色，制作印样",
+    "mechanism": "分别生成色版，按版层偏移与油墨重叠合成图像"
+  },
+  {
+    "path": "paimon-star-cruise",
+    "source": "paimon-star-cruise/README.md",
+    "source_blob": "d78ca190aa904319dab69436f27cc5874e3336c3",
+    "title": "派蒙的星海巡航 · 七元素重建版",
+    "summary": "七元素三航路街机游戏与可编辑工程",
+    "use": "移动派蒙、切换元素拦截敌人并触发连锁反应",
+    "mechanism": "元素附着与组合反应驱动交互对象及追踪弹；README 记录官方 Windows 加载与实机试玩待验"
+  },
+  {
+    "path": "paper-chime",
+    "source": "paper-chime/README.md",
+    "source_blob": "b6ffd1d8c0ab3d86a6cbd05bf17e97cb64e9b020",
+    "title": "回针 · 残谱修复室",
+    "summary": "八音盒残谱听辨修复游戏",
+    "use": "对照参考音频和破损纸带，在缺口补回音符",
+    "mechanism": "以打孔位置对应音高与时刻，试听和核对修复段"
+  },
+  {
+    "path": "paper-pianola",
+    "source": "paper-pianola/README.md",
+    "source_blob": "21958198e895f793a651c255f1c60636ddf51c66",
+    "title": "孔谱工房 · 纸带音乐盒",
+    "summary": "十五音纸带音乐盒",
+    "use": "在十五行三十二格的纸带上打孔编曲并播放",
+    "mechanism": "将纸带纵行映射音簧、横列映射时值，生成同时发声的和弦"
+  },
+  {
+    "path": "polar-room",
+    "source": "polar-room/README.md",
+    "source_blob": "fcee1d78077a43776b4f2adfec48504d55aa45e0",
+    "title": "偏光室 · Polar Room",
+    "summary": "透明薄膜偏振拼贴实验",
+    "use": "旋转检偏片、移动薄膜层，观察并导出干涉色",
+    "mechanism": "沿叠放次序在各波长旋转 Stokes 向量，投影到检偏方向"
+  },
+  {
+    "path": "prism-post",
+    "source": "prism-post/README.md",
+    "source_blob": "29c1da88ce2d30e499c2d90ffd9fac6b39655574",
+    "title": "折光邮局 · Prism Post",
+    "summary": "加色分光邮路谜题及关卡编辑器",
+    "use": "旋镜混合光色完成投递，制作并分享可求解的新关卡",
+    "mechanism": "逐通道追踪 RGB 分光与加色，按翻转数求解"
+  },
+  {
+    "path": "punch-tape",
+    "source": "punch-tape/README.md",
+    "source_blob": "bf74d0ec1ab171c6178b0b853511aa7ea1c1754e",
+    "title": "孔谱 · Punch Tape",
+    "summary": "MIDI 改编与机械八音盒纸带制谱",
+    "use": "导入 MIDI，编辑音孔并导出乐谱或纸样",
+    "mechanism": "音符映射到十五音纸带的行列和机械打孔约束"
+  },
+  {
+    "path": "ridgeline-records",
+    "source": "ridgeline-records/README.md",
+    "source_blob": "e4cdbff650ae49a5953072cd51d873eb982d0795",
+    "title": "山脊唱片 · Ridgeline Records",
+    "summary": "地形剖面生成音乐",
+    "use": "在虚构地图上选 A、B 两点，试听不同路线的旋律",
+    "mechanism": "沿剖面采样地形高度并映射音高序列"
+  },
+  {
+    "path": "roomtone-lab",
+    "source": "roomtone-lab/README.md",
+    "source_blob": "4f4395b3961693daa52c4bb7d4dd9abbf6750db4",
+    "title": "Roomtone · 回声测绘室",
+    "summary": "二维房间早期声反射实验",
+    "use": "改变声源、听者与墙体，对比回声并导出 WAV",
+    "mechanism": "镜像声源计算平面反射路径、到达时间与衰减"
+  },
+  {
+    "path": "roulette-press",
+    "source": "roulette-press/README.md",
+    "source_blob": "06a96fb536b303959f8bc24816b13bc20d28a267",
+    "title": "回线印务所 · Roulette Press",
+    "summary": "滚圆曲线多层版画",
+    "use": "调整齿轮与笔孔，叠加多层轨迹并导出 SVG",
+    "mechanism": "内外滚圆的齿比决定闭合参数曲线，按层叠印"
+  },
+  {
+    "path": "sapwood-register",
+    "source": "sapwood-register/README.md",
+    "source_blob": "fc1815c8fb1d89808ba355d8390409fc9751603c",
+    "title": "同岁线 · Ring Register",
+    "summary": "模拟木样年轮交叉定年",
+    "use": "标出窄轮并对齐林地年表，推定起始年份并导出测量记录",
+    "mechanism": "对齐样本年轮宽度序列与参照序列，比较窄轮位置及逐年读数"
+  },
+  {
+    "path": "section-room",
+    "source": "section-room/README.md",
+    "source_blob": "9abd3a2d139186167518f1dd27a984ba32c8246a",
+    "title": "透物室 · Section Room",
+    "summary": "多角度投影的截面重建演示",
+    "use": "采集标本投影，逐角重建并观察切面",
+    "mechanism": "线积分生成投影，反投影累加重建截面"
+  },
+  {
+    "path": "selvedge-loom",
+    "source": "selvedge-loom/README.md",
+    "source_blob": "22ed95a0a286151ab554efa1e754f3a01e49683f",
+    "title": "Selvedge 织样室 · 织谱反推台",
+    "summary": "四综四踏目标布面的织谱反推",
+    "use": "改变交织点，求最少硬件数量和可执行织谱",
+    "mechanism": "按同起同落的经纱和不同提综行分组，构造穿综、绑综和踏序"
+  },
+  {
+    "path": "selvedge-repair",
+    "source": "selvedge-repair/README.md",
+    "source_blob": "e4cec3436dfbf3bd4a92294100604b72300e64e6",
+    "title": "梭间织样修复所 · Selvedge Repair",
+    "summary": "带自由织机的织样修复谜题",
+    "use": "参照样布校正错误的穿综、踏序和系结，并导出 WIF",
+    "mechanism": "用四综升综模型逐格重织，检查跨循环的浮线"
+  },
+  {
+    "path": "shadowplay-studio",
+    "source": "shadowplay-studio/README.md",
+    "source_blob": "20a3bbeea7503f490d5d7748c85213a76cb58c70",
+    "title": "幕间 · 皮影排演室",
+    "summary": "皮影动作关键帧编辑器",
+    "use": "移动人物与关节，排演借扇片段并导出剧照或 GIF",
+    "mechanism": "按关节层级更新变换矩阵，在时间线关键帧间插值"
+  },
+  {
+    "path": "sherd-room",
+    "source": "sherd-room/README.md",
+    "source_blob": "b14384be5ce1b44d3d9c98ea93d352c90099b9d8",
+    "title": "合器 · The Sherd Room",
+    "summary": "陶片断口与纹饰拼合游戏",
+    "use": "观察器形和图案，拖动碎片复原陶器",
+    "mechanism": "匹配相邻陶片的轮廓和纹饰连续性，将其归位"
+  },
+  {
+    "path": "shunt-yard",
+    "source": "shunt-yard/README.md",
+    "source_blob": "7b43a07285234edba857cd42fef9fe05ac6d9645",
+    "title": "折返货场 · Shunt Yard",
+    "summary": "股道编组与可分享货票的谜题",
+    "use": "移动股端车组完成货单，设置编组目标生成可交换货票码",
+    "mechanism": "在受容量限制的三股道图上反向广搜，给出最少移动步数"
+  },
+  {
+    "path": "shunting-puzzle-press",
+    "source": "shunting-puzzle-press/README.md",
+    "source_blob": "62c0540cf15551b649f81fa17cfa705de98b1b35",
+    "title": "夜班调车场 · Night Shift Yard",
+    "summary": "可编题的调车场谜题",
+    "use": "按发车单重排车辆，在出题台设计并交换班次题码",
+    "mechanism": "牵出线与尽头线容量限制下验证车组次序及题目可达性"
+  },
+  {
+    "path": "shuttle-atlas",
+    "source": "shuttle-atlas/README.md",
+    "source_blob": "2fabe3c220a1562926bfaa6a307859a9942835e8",
+    "title": "梭谱 · Shuttle Atlas",
+    "summary": "四综织物正向打样室",
+    "use": "编辑穿综、绑综、踩踏和排色，查看布面与浮线",
+    "mechanism": "从织谱三部分算出经纬交织，并跨循环统计浮长"
+  },
+  {
+    "path": "shuttle-loom",
+    "source": "shuttle-loom/README.md",
+    "source_blob": "a94b29ea7e53fffe964ddd54eebc7bd4670a2b8b",
+    "title": "梭间 · 织物验布室",
+    "summary": "根据签样修订织图的验布游戏",
+    "use": "比较签样与实样，从八份委托追查并纠正错误",
+    "mechanism": "从织谱模拟样布，以两份交织结果定位错误的工序"
+  },
+  {
+    "path": "shuttle-score",
+    "source": "shuttle-score/README.md",
+    "source_blob": "bed0056ec88714c7279c4a6af241a0e7a8bf659e",
+    "title": "梭间 · Shuttle Score",
+    "summary": "以织谱为乐谱的乐器",
+    "use": "编辑经纬网格，查看布纹并播放相应乐句",
+    "mechanism": "把织谱的提综结果映射到音符及播放时序"
+  },
+  {
+    "path": "slowpost",
+    "source": "slowpost/README.md",
+    "source_blob": "c86787114ea607a0827824c05f5a6fad1cb30439",
+    "title": "慢波邮局 · Slowpost",
+    "summary": "以慢扫描电视互寄图像",
+    "use": "把照片导出为声音 WAV，从该音频解码还原 PNG",
+    "mechanism": "Martin M1 逐行编码三个颜色分量，接收端检测报头及行同步"
+  },
+  {
+    "path": "sounding-isles",
+    "source": "sounding-isles/README.md",
+    "source_blob": "1e733d5e3a8d4ba59b87ac79fc6b3f33f344e872",
+    "title": "盲听群岛 · The Sounding Isles",
+    "summary": "以雾号定向的航海定位游戏",
+    "use": "在两个船位试听并记录方位，在海图上标出灯塔",
+    "mechanism": "声源定向和两条方位线交会定位"
+  },
+  {
+    "path": "spindle-atlas",
+    "source": "spindle-atlas/README.md",
+    "source_blob": "ea4ed3a4f1804adc686d3c63d27a0b3cd0b2b31d",
+    "title": "转瞬印社 · Spindle Atlas",
+    "summary": "诡盘动画制版",
+    "use": "重排十二个姿态，试看顺行、逆行和定格并打印纸盘",
+    "mechanism": "转盘狭缝周期采样画格，将姿态序列镜像映射至圆盘"
+  },
+  {
+    "path": "sunset-chaser",
+    "source": "sunset-chaser/README.md",
+    "source_blob": "b3be2c7d45cec67aa48d9f9cc0afca3fa4ae0821",
+    "title": "暮航 · 追着日落飞",
+    "summary": "沿纬线飞行的日落时长模拟",
+    "use": "调整航向、地速、日期，对照地面与空中太阳高度和日照时间",
+    "mechanism": "沿时间线推进经度，计算两位置的太阳高度和昼夜分界"
+  },
+  {
+    "path": "tessera-ledger",
+    "source": "tessera-ledger/README.md",
+    "source_blob": "6785cf3d97d822e0aa964784e89514970cd380bb",
+    "title": "嵌色账簿 · Tessera Ledger",
+    "summary": "带库存限制的马赛克施工图设计",
+    "use": "将图像量化为色砖，输入库存，导出逐格施工图与用料",
+    "mechanism": "在 Oklab 空间以最短增广路求解带颜色容量的像素分配"
+  },
+  {
+    "path": "threadform",
+    "source": "threadform/README.md",
+    "source_blob": "9966d241b00d09868af87ce5865321c6bbe709f9",
+    "title": "封钉续绕台 · 弦像",
+    "summary": "封钉后修订既有连续绕线谱",
+    "use": "保留已绕线段，替换后续被封钉位并导出修订路径",
+    "mechanism": "约束连续端点和已绕前缀，在可用钉间重选替代落点"
+  },
+  {
+    "path": "threadprint",
+    "source": "threadprint/README.md",
+    "source_blob": "739d585e5123b0595098c48ab9ce3278c8da171c",
+    "title": "引线 · Threadprint",
+    "summary": "以单根连续线逼近图像",
+    "use": "输入灰度底稿、回放绕线方案，导出钉位图和逐段绕线谱",
+    "mechanism": "从现有端点贪心选择降低像素平方误差最大的可用弦"
+  },
+  {
+    "path": "tide-press",
+    "source": "tide-press/README.md",
+    "source_blob": "d811d67cefcd35d3be1f8634afe1c27d60a24b84",
+    "title": "潮汐版画室 · Tide Press",
+    "summary": "数字海景木刻版画",
+    "use": "拖动太阳、切换配色，在选定母版上印出海景",
+    "mechanism": "参数化生成刻纹、波形与套色图层，按当前画面输出"
+  },
+  {
+    "path": "tidepool-key",
+    "source": "tidepool-key/README.md",
+    "source_blob": "c65bb6fa8c79d92de8f4d7fd0d4c8842ce921d05",
+    "title": "潮间检索簿 · Intertidal Key",
+    "summary": "潮池生物二歧检索表",
+    "use": "逐问鉴定图版，替换特征后重新生成并打印检索表",
+    "mechanism": "根据物种的二元可见特征分裂候选集，检查分辨能力"
+  },
+  {
+    "path": "tidepost",
+    "source": "tidepost/README.md",
+    "source_blob": "ee3d44f18a23513907d34cf9f7c9cc3280ead85c",
+    "title": "潮汐邮局 · Tidepost",
+    "summary": "有周期通航窗口的航线邮递谜题",
+    "use": "在岛间航行或等潮，最少行动送达两封信",
+    "mechanism": "四位掩码表示通航潮位，在港口、潮位、签收状态上广搜"
+  },
+  {
+    "path": "whale-lift",
+    "source": "whale-lift/README.md",
+    "source_blob": "fa463cd17c1aee1d46a4bfb485bd239eccbba311",
+    "title": "鲸跃机 · Whale Lift",
+    "summary": "从目标升程反推纸鲸凸轮",
+    "use": "编排八点升程并比较实际托举曲线，打印等大凸轮纸样",
+    "mechanism": "周期单调插值后求半平面交，从凸轮支撑函数重算升程"
+  }
+]

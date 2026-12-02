@@ -1,0 +1,81 @@
+{
+  "kind": "mutable",
+  "entry": "entry",
+  "params": [
+    "a",
+    "b"
+  ],
+  "blocks": {
+    "entry": {
+      "code": [],
+      "term": [
+        "br",
+        "a",
+        "split",
+        "outer"
+      ]
+    },
+    "split": {
+      "code": [],
+      "term": [
+        "br",
+        "b",
+        "left",
+        "right"
+      ]
+    },
+    "left": {
+      "code": [
+        [
+          "v",
+          "mov",
+          5
+        ]
+      ],
+      "term": [
+        "jmp",
+        "inner"
+      ]
+    },
+    "right": {
+      "code": [
+        [
+          "v",
+          "mov",
+          9
+        ]
+      ],
+      "term": [
+        "jmp",
+        "inner"
+      ]
+    },
+    "inner": {
+      "code": [],
+      "term": [
+        "jmp",
+        "done"
+      ]
+    },
+    "outer": {
+      "code": [
+        [
+          "v",
+          "mov",
+          12
+        ]
+      ],
+      "term": [
+        "jmp",
+        "done"
+      ]
+    },
+    "done": {
+      "code": [],
+      "term": [
+        "ret",
+        "v"
+      ]
+    }
+  }
+}

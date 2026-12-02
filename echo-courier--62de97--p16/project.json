@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P16",
+  "slot": "P16",
+  "name": "echo-courier",
+  "category": "B",
+  "purpose": "信使重玩并让过去的自己配合压板送件",
+  "core_mechanism": "逐回合同步回放先前动作带与当前行动，解锁门后完成目标",
+  "inputs_outputs": "移动、回卷与地图→同步解谜通关记录",
+  "project_path": "echo-courier--62de97--p16",
+  "owner": "/root/p16",
+  "claim_sequence": 288,
+  "schema_version": "1.0",
+  "title": "回廊信使",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "ceaeb2d3ed05b1079e2f0b412a9144acfd26b992",
+  "initial_review_commit": "07de3e5b86b4be345332a2b7063394c39e12dad6",
+  "initial_reviewers": [
+    "/root/blind",
+    "/root/p12"
+  ],
+  "final_reviewer": "/root/close_av",
+  "development_assistants": [
+    "/root/finish_ui"
+  ],
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [
+    "https://github.com/increpare/PuzzleScript/blob/HEAD/src/Documentation/rules.html",
+    "https://github.com/microsoft/TextWorld",
+    "https://github.com/tmewett/BrogueCE"
+  ],
+  "run": "python -m http.server 8765 --bind 127.0.0.1",
+  "demo": "evidence/desktop-v3.png",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/desktop-v3.png",
+    "reviews/P16-final.md"
+  ],
+  "finding": "四章在桌面键盘和模拟触屏均通关，支持回放、撤销、刷新恢复，检查 320 像素窄屏。"
+}

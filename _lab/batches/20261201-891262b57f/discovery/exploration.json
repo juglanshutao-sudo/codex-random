@@ -1,0 +1,223 @@
+{
+  "scope": "Candidate preregistrations only. Thresholds and resource estimates are proposed design choices. No experimental measurements or production implementations.",
+  "primary": [
+    {
+      "slug": "quadrature-stop-audit",
+      "title": "Can two extra evaluations catch an adaptive quadrature rule stopping early?",
+      "domain": "numerical analysis",
+      "motivation": "An integrator that never samples a localized feature can report an acceptable error while missing most of the integral. An inexpensive panel-level audit may catch some such early stops.",
+      "hypothesis": "On accepted 7/15 Gauss–Kronrod panels on [0,1], testing midpoints of the two widest unsampled gaps recovers at least 10 percentage points more true tolerance violations than two random stratified probes, with at most 5% false alarms on accurately integrated controls.",
+      "mechanism": "Add the endpoints to the ordered GK15 node positions only for ranking gaps. Break ties from left to right. At each probe compare the true function to the barycentric interpolant through the 15 original samples; flag if panel width times the larger discrepancy exceeds 10^-6.",
+      "baseline": "Use the same first 15 samples, interpolation, threshold, and two extra calls for one random probe per half interval. Show unmodified GK15 and GK21 as 15- and 21-evaluation cost anchors.",
+      "variables": "Vary probe placement, bump width and center, smooth-function family. Count sensitivity conditional on GK15 accepting an inaccurate panel. Report false alarms conditional on GK15 accepting an accurate panel. Define inaccurate by absolute difference from the known integral >10^-6.",
+      "verification": "Use 256 seeded uniform centers for each halfwidth 1/64, 3/128 and 1/32. The function (1−((x−c)/w)^2)_+^2 integrates to 16w/15 on its full support. Add 256 analytic controls each from shifted exponentials, sinusoids and degree ≤8 polynomials. Weight width strata equally, use paired stratified bootstrap intervals across functions. Save seeds, flag counts per stratum and actual evaluation counts.",
+      "failure": "An upper 95% bound for sensitivity gain below 10 percentage points, or a lower 95% bound for the accurate-panel false-alarm fraction above 5%, refutes the stated effect. Overlap is inconclusive; report any empty denominator.",
+      "challenges": [
+        "A finite sample cannot certify the absence of narrow features. Sweep widths and report conditional, benchmark-specific sensitivity.",
+        "A large interpolation discrepancy can coexist with a correctly integrated smooth function. Include cancellation-prone smooth controls and record false alarms."
+      ],
+      "uncertainty": "Bumps anywhere outside the large-gap probes can still evade detection. Whether this geometry of probes buys a meaningful gain at the chosen budget is untested.",
+      "benefit": "Gives integrator maintainers an explicit cost-versus-detection curve and shows where a successful stopping test deserves an additional diagnostic.",
+      "differentiation": "Tests one change to the stopping decision at a matched function-evaluation budget. It does not claim a new embedded integration rule.",
+      "resources": "Ordinary CPU, Python/SciPy or equivalent scalar arithmetic, <1 GB and a planned budget of one hour; no external dataset.",
+      "sources": [
+        {
+          "project": "scipy/scipy",
+          "url": "https://github.com/scipy/scipy/blob/main/scipy/integrate/_quad_vec.py",
+          "blob_sha": "064ef8720b796e0dd532c18b0900eeb88ce9b016",
+          "lesson": "Embedded panel error estimator and GK15/GK21 definitions."
+        },
+        {
+          "project": "JuliaMath/QuadGK.jl",
+          "url": "https://github.com/JuliaMath/QuadGK.jl/blob/master/src/adapt.jl",
+          "blob_sha": "faf45853408171a6033f3cd6c33e4aeb8ca94197",
+          "lesson": "Reference adaptive stopping and panel refinement logic."
+        },
+        {
+          "project": "boostorg/math",
+          "url": "https://github.com/boostorg/math/blob/develop/include/boost/math/quadrature/gauss_kronrod.hpp",
+          "blob_sha": "f66b9de5d0de666adece4d5c7f86e994aac40dae",
+          "lesson": "Independent implementation and tabulated Gauss–Kronrod rules."
+        }
+      ]
+    },
+    {
+      "slug": "octave-error-evidence",
+      "title": "Do odd harmonics predict octave errors in a streaming pitch estimate?",
+      "domain": "audio signal processing",
+      "motivation": "A note tracker can report a confident estimate at double or half the intended fundamental. A calibrated error probability lets a musician-facing application flag an ambiguous note.",
+      "hypothesis": "A logistic calibrator adding contrast in odd-harmonic evidence improves held-out Brier score by at least 0.010 over the strongest development-selected comparator for detecting octave errors in frozen CREPE-tiny estimates.",
+      "mechanism": "At f̂/2, f̂ and 2f̂, compare amplitudes of the first four available odd harmonics with their local spectral flanks using the trailing 1,024 samples. Use differences of that normalized evidence across pitch candidates as two extra scalar features. Enforce common Nyquist-valid harmonic support within each comparison.",
+      "baseline": "Freeze tracker outputs, use 16 kHz audio, a 64 ms trailing frame, 10 ms hop, no Viterbi smoothing, and end-of-frame timestamps throughout. Compare peak and octave-bin activation margins, those margins plus independent aubio YIN disagreement, and a two-feature ablation using all-harmonic energy. Choose the comparator on development data and use the same regularization sweep for all fits.",
+      "variables": "Cross four harmonic-envelope families (1/k, 1/k², exp(−k/4), and a smooth formant-shaped envelope), 5 fundamentals (110, 155, 220, 310, 400 Hz), SNR 0/10/20 dB, and odd-harmonic attenuation 0/−6/−18/−30 dB. Octave event means | |1200 log2(f̂/f)| −1200 | <50 cents.",
+      "verification": "Generate eight seeded phase/noise draws per cell, for 1,920 one-second monophonic clips. Rotate the held-out envelope family, fit only on other families with a seed-disjoint tuning split, and save each held-out probability. Compute clip-mean Brier differences and stratified clip-bootstrap intervals. Report event counts, timing and errors by SNR/F0.",
+      "failure": "If the upper paired 95% confidence limit on Brier-score improvement is below 0.010, the hypothesized effect is refuted. An interval crossing 0.010 is inconclusive; a zero-event test stratum is separately disclosed.",
+      "challenges": [
+        "Short windows blur closely spaced harmonics at low F0. Freeze the window, use local spectral flanks, and stratify by F0.",
+        "Overlapping frames share noise and phase. Hold out whole clips/families and resample clips rather than frames."
+      ],
+      "uncertainty": "The established pitch estimator may already encode the proposed evidence. Controlled spectra also omit the variation of real performances.",
+      "benefit": "Quantifies when exposing an octave-risk indicator is warranted at the same audio lookahead.",
+      "differentiation": "The predicted variable is an octave-error probability for a fixed estimate. Existing pitch algorithms supply independent features and labels are generated from signal ground truth.",
+      "resources": "One CPU, pinned CREPE-tiny weights, aubio and mir_eval; planned budget ≤8 CPU-hours and 4 GB RAM. Generate clips on demand.",
+      "sources": [
+        {
+          "project": "marl/crepe",
+          "url": "https://github.com/marl/crepe/blob/master/crepe/core.py",
+          "blob_sha": "03ea52edd5767738ae993bab1789459a7a819e7a",
+          "lesson": "Fixed pitch model, native activations and frame alignment."
+        },
+        {
+          "project": "aubio/aubio",
+          "url": "https://github.com/aubio/aubio/blob/master/src/pitch/pitchyin.c",
+          "blob_sha": "85b4566bc5240fea8ae8485c8e99a3c0414ba78f",
+          "lesson": "Independent YIN difference-function pitch estimate."
+        },
+        {
+          "project": "mir-evaluation/mir_eval",
+          "url": "https://github.com/mir-evaluation/mir_eval/blob/main/mir_eval/melody.py",
+          "blob_sha": "154ea845713d8deda35d3bf28cc6169264f07f86",
+          "lesson": "Melody pitch conventions and cents-based secondary accuracy metrics."
+        }
+      ]
+    },
+    {
+      "slug": "krylov-residual-restart",
+      "title": "When should mixed-precision conjugate gradients spend one residual recomputation?",
+      "domain": "sparse numerical linear algebra",
+      "motivation": "A recurrence may announce convergence even though the residual b−Ax is still large. A solver with a budget of one higher-precision matrix product has to decide when to spend it.",
+      "hypothesis": "Replacing the residual once when the recursive relative residual first drops below 10 times the target, then restarting CG, will increase the fraction of genuinely converged float32 solves by at least 5 percentage points over spending the same replacement at the target itself.",
+      "mechanism": "Run classical unpreconditioned float32 conjugate gradients from zero. At the first threshold crossing compute b−Ax in float64 using the same stored coefficients, round the corrected residual back to float32 and reset the search direction to it. Following that one refresh, stop at the first recursive relative residual ≤10^-5 or the shared product cap.",
+      "baseline": "Use identical matrices, right-hand sides, summation order, sparse format, float32 arithmetic and cap of 500 algorithmic matrix-vector products. The main comparator refreshes once at the first crossing of 10^-5. Both policies charge a high-precision refresh as one product and report actual time and precision separately. Include plain float32 CG and float64 CG as contextual anchors. Count each never-triggered or capped case in its assigned arm.",
+      "variables": "The only intervention in the primary comparison is first trigger at 10^-4 or 10^-5. Vary grid size and scale spread. Primary success is an independently computed float64 norm(b−Ax)/norm(b) ≤10^-5 for the solve as returned. Report absolute difference of paired success fractions; also report wall time, true residual and trigger frequency.",
+      "verification": "Use 16×16 and 32×32 Dirichlet five-point Poisson stencils. For each of 4 spreads s={0,1,2,3}, form DAD with diagonal D_i=2^k_i, k_i sampled uniformly from the integers −s to s. Use 32 stored seeds per grid/spread to generate D and a Rademacher right-hand side, 256 paired systems total. Verify symmetry and positive definiteness on a small dense control. Evaluate both candidates on exactly the same systems; pair and stratify the bootstrap by grid and spread. Final independent residual checks are charged equally as evaluation-only work.",
+      "failure": "An upper paired 95% confidence limit below +5 percentage points refutes the specified benefit. An interval touching +5 points is inconclusive. Count breakdowns and product-cap exits as failures unless the independent final residual already meets tolerance.",
+      "challenges": [
+        "Rounding the original linear system can masquerade as solver failure. Use powers-of-two diagonal scales and exactly representable matrix and RHS entries, then cast those stored values for float64 verification.",
+        "Restarting destroys conjugacy, and high-condition-number systems may never cross a trigger. Include every seeded system and report trigger frequency and capped cases by spread."
+      ],
+      "uncertainty": "A late refresh might be more accurate, and an early restart could slow progress enough to erase its benefit. The comparison remains restricted to the chosen budget and family of scaled SPD systems.",
+      "benefit": "A solver maintainer gets a measured decision about when a single expensive correction helps, together with the scaling regimes where it fails.",
+      "differentiation": "Reliable residual replacement is established. This isolates the timing of a single paid refresh at fixed product count and distinguishes the recursive and actual residuals. Prior work: https://epubs.siam.org/doi/10.1137/S1064827599353865",
+      "resources": "One CPU, NumPy/SciPy sparse float32/float64 kernels, <1 GB RAM, planned ≤2 CPU-hours and no external data.",
+      "sources": [
+        {
+          "project": "scipy/scipy",
+          "url": "https://github.com/scipy/scipy/blob/main/scipy/sparse/linalg/_isolve/iterative.py",
+          "blob_sha": "da9247aa12fdf812a3e9b4338278de5fc0f03f9d",
+          "lesson": "Classical conjugate-gradient recurrence and recursive stopping test."
+        },
+        {
+          "project": "petsc/petsc",
+          "url": "https://github.com/petsc/petsc/blob/main/src/ksp/ksp/impls/cg/pipecgrr/pipecgrr.c",
+          "blob_sha": "a2f9a87c377a566ec5be82c3a2bd0e829eacd3d5",
+          "lesson": "Independent pipelined-CG implementation with an explicit residual replacement trigger, establishing prior art."
+        },
+        {
+          "project": "ginkgo-project/ginkgo",
+          "url": "https://github.com/ginkgo-project/ginkgo/blob/develop/examples/simple-solver/simple-solver.cpp",
+          "blob_sha": "48cfc799715caf0207928dd6272256e1ea9a5ad6",
+          "lesson": "SpMV and independent Euclidean residual norm verification."
+        }
+      ]
+    },
+    {
+      "slug": "six-view-silhouette",
+      "title": "Can six reference views protect outlines at a fixed triangle budget?",
+      "domain": "computer graphics",
+      "motivation": "Thin bends and protrusions can disappear when a mesh is simplified even if aggregate 3D error is low. Thumbnail and model viewers often expose silhouettes at arbitrary orientations.",
+      "hypothesis": "At 10% of the source triangles, vertex locks derived from six visible silhouettes reduce mean held-out contour error by ≥10% versus the strongest of curvature-based locks, spatially uniform locks, and unmodified simplification, with ≤5% increase in symmetric surface error.",
+      "mechanism": "Render the original mesh from the six Cartesian directions. Apportion each visible foreground-border pixel to the nearest projected vertex of its front-most hit triangle. Rank vertices by number of distinct views contributing a hit, then pixel support and stable vertex ID. Lock the top 0.5% vertices, run meshopt_simplifyWithAttributes, and freeze the rule.",
+      "baseline": "Use the same meshoptimizer version, positions, winding, target and options. Match the exact number of locks for mean-curvature and farthest-point spatially uniform baselines. Include unmodified meshoptimizer and report libigl QSlim separately as an independent quadric baseline. Select the main comparator by calibration-mesh contour error.",
+      "variables": "Vary lock placement, geometric family and view angle. Average the 95th percentile of bidirectional contour-to-contour pixel distances across 24 new Fibonacci-sphere views and then across meshes. Report separate surface distance from 20,000 area-weighted samples per direction, normalized by bounding-box diagonal.",
+      "verification": "Create 16 seeded watertight parametric meshes from four families (knotted tube, fluted vase, lobed sphere, ridged torus) × four parameter sets. One mesh per family for calibration, 12 held out. Freeze cameras, model centering/orientation and random seeds; use 512-pixel masks with four subpixel samples. For each output check target triangle count within 1% and valid triangles. Compare paired effects with a family-stratified mesh bootstrap and show all mesh rows.",
+      "failure": "A 95% upper bound on contour gain below 10%, over 5% surface-error increase, or inability to reach the triangle budget on any test mesh refutes the operational hypothesis. An interval straddling 10% is inconclusive. A zero-error baseline leaves relative improvement undefined and must be disclosed.",
+      "challenges": [
+        "Six camera axes can oversample familiar contours. Hold out all 24 evaluation views and perturb canonical orientation deterministically per mesh.",
+        "Pixel aliasing or an unmet triangle budget can mimic an improvement. Supersample, use distance as well as sample-based surface error, and check actual output counts."
+      ],
+      "uncertainty": "Locks may spend the simplifier's budget on views absent from the final camera orbit and worsen hidden surfaces.",
+      "benefit": "Offers a measurable criterion for spending a small fixed vertex-lock budget on silhouettes in offline level-of-detail generation.",
+      "differentiation": "Image-driven simplification is established. The specific test compares six precomputed mask views with matched lock budgets and no per-collapse rendering; lighting, textures and natural scan transfer are outside the primary claim. Prior art: https://faculty.cc.gatech.edu/~turk/my_papers/image_simp_tog2000.pdf",
+      "resources": "One CPU running meshoptimizer, libigl and Open3D ray casting. Planned ≤8 CPU-hours, 4 GB RAM, procedural meshes with no asset-license dependency.",
+      "sources": [
+        {
+          "project": "zeux/meshoptimizer",
+          "url": "https://github.com/zeux/meshoptimizer/blob/master/src/meshoptimizer.h",
+          "blob_sha": "92763589fb934252708d7b17b7e734303525e924",
+          "lesson": "Simplification API accepts a per-vertex lock array and target index count."
+        },
+        {
+          "project": "libigl/libigl",
+          "url": "https://github.com/libigl/libigl/blob/main/include/igl/qslim.cpp",
+          "blob_sha": "b1332d30a4e1510ac5f47881a6e12d03258f6fcf",
+          "lesson": "Independent point-to-plane quadric simplifier for geometry-only reference."
+        },
+        {
+          "project": "isl-org/Open3D",
+          "url": "https://github.com/isl-org/Open3D/blob/main/examples/python/geometry/ray_casting_to_image.py",
+          "blob_sha": "8fc0083bb645673587d544ea5d18a077f50cbf68",
+          "lesson": "Headless pinhole ray casting to obtain independent masks and depth hits."
+        }
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "spatial-filter-probes",
+      "title": "Does spreading a fixed probe budget improve lossless filter selection?",
+      "domain": "scientific array compression",
+      "motivation": "Compression filters respond to local numeric structure. Measuring only the head of a chunk may misclassify a scientific array that changes regime inside the chunk.",
+      "hypothesis": "For fixed-size float32 chunks, distributing four 1-KiB filter probes across the chunk reduces compressed-byte overhead against an offline oracle by ≥0.5 percentage points compared with the better of prefix probing and a development-selected fixed filter. Total encode time must be ≤1.10× prefix probing and every decode byte-exact.",
+      "mechanism": "For each 256-KiB chunk place probes at 0%, 25%, 50% and 75% aligned to element boundaries. For each candidate filter, sum output sizes of four separately framed probe encodes at fixed Zstd level 3. Encode the complete chunk once with the winning filter and serialize its ID.",
+      "baseline": "The matched-cost prefix baseline evaluates the same four filters on four consecutive 1-KiB strips at the head, resetting context identically. Include fixed raw, shuffle, bitshuffle, delta→shuffle; select the strongest fixed policy using development fields only. Exhaustive whole-chunk trials define an explicitly offline size oracle. Report upstream Btune as related prior work with a different search budget.",
+      "variables": "Vary probe location while keeping block size, frame format, four transforms, compression level, codec library, threads and random seed fixed. Overhead = full serialized bytes / sum of per-chunk minimum full serialized bytes −1 for a field, including tags and headers. Aggregate equally over fields.",
+      "verification": "Pilot deterministically generated stationary, step-change, ramp and random-bit arrays. For the primary test, select the first four eligible float32 fields in lexicographic order from each of two SDRBench suites (Hurricane and NYX); reserve first field of each for development. Take 64 nonoverlapping equally spaced full chunks per field. Bootstrap paired contiguous eight-chunk groups within field; show every field. Alternate timed order on one pinned CPU and include filter selection, allocation and codec time.",
+      "failure": "Reject the claimed size effect if its upper paired 95% limit falls below 0.5 percentage points against either required baseline; reject operational use on any mismatch or timing ratio above 1.10. If only synthetic data are available, the primary claim remains untested.",
+      "challenges": [
+        "Short probe frames and full chunks have different compression context. Match probe framing and report regret relative to a full-chunk oracle.",
+        "Special floats and byte order can hide loss in numeric equality tests. Compare decompressed raw bytes, including signed zero, infinities and distinct NaN payloads."
+      ],
+      "uncertainty": "The prefix may already characterize most real fields; natural variation might leave essentially no gap to the oracle.",
+      "benefit": "Identifies whether distributing the sampling budget earns back any compression savings using the existing codec backend.",
+      "differentiation": "Adaptive filter choice exists in Btune. This isolates one policy variable, sample placement under identical trial cost, and tests it on unseen fields.",
+      "resources": "Single-thread CPU, 4 GB RAM, budget ≤8 CPU-hours plus explicitly measured source downloads; stream or memory-map public arrays. SDRBench field specifications: https://sdrbench.github.io/datasets.html",
+      "sources": [
+        {
+          "project": "Blosc/c-blosc2",
+          "url": "https://github.com/Blosc/c-blosc2/blob/main/WHATS-NEW.rst",
+          "blob_sha": "db5f4133958b5f007ea72aa47973ed9053e66ead",
+          "lesson": "Lossless filter chains including delta followed by shuffle."
+        },
+        {
+          "project": "kiyo-masui/bitshuffle",
+          "url": "https://github.com/kiyo-masui/bitshuffle/blob/master/src/bitshuffle.h",
+          "blob_sha": "f8e5b8f2c76ff71b13c7369374e67142a2a87ba7",
+          "lesson": "Block bit transposition and downstream Zstd encoding."
+        },
+        {
+          "project": "meta/zstd",
+          "url": "https://github.com/meta/zstd/blob/dev/programs/README.md",
+          "blob_sha": "662c547ca421702f38708ef0bb0fb5064d8ddfc9",
+          "lesson": "Upstream compression size and encode/decode timing benchmark conventions."
+        },
+        {
+          "project": "ironArray/Blosc2-Btune",
+          "url": "https://github.com/ironArray/Blosc2-Btune/blob/main/README.md",
+          "blob_sha": "2b8c652b999dd24831c270db1f25c8776fc41424",
+          "lesson": "Prior art for per-chunk filter and codec tuning."
+        }
+      ],
+      "why_reserve": "Sample placement in typed floating-point scientific arrays is distinct from row-predictor selection in PNG, but both investigate adaptive compression filters. Reserve to maximize portfolio breadth."
+    },
+    {
+      "slug": "workflow-duration-drift",
+      "title": "Can a scheduler detect shared slowdown early enough to reprioritize a workflow?",
+      "hypothesis": "Using task-family-specific observed-to-predicted duration ratios to update remaining critical-path priorities reduces median makespan by ≥3% versus a global ratio and frozen priorities on held-out workflow instances with family-specific synthetic slowdown.",
+      "baseline": "Same eight identical workers, precedence constraints and per-task initial estimates; compare frozen bottom-level ranking, a global-ratio update and the same per-family update without shrinkage.",
+      "verification": "Replay held-out DAGs with seeded homogeneous, single-family and independent duration multipliers. Use prior runs only for initial estimates and a paired interval across workflows; reject if upper limit on the ≥3% effect is below target or no-drift makespan increases over 2%. Useful as a controlled perturbation, with production transfer unresolved.",
+      "url": "https://github.com/wfcommons/WfInstances/blob/main/README.md",
+      "why_reserve": "Real trace schemas and repeated task classes need checking before freezing the eligible workflow panel."
+    }
+  ]
+}

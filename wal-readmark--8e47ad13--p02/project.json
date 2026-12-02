@@ -9,10 +9,25 @@
   "project_path": "wal-readmark--8e47ad13--p02",
   "inputs_outputs": "快照与提交序列→逐步帧账和延迟",
   "owner": "/root/p02",
-  "status": "独立评审中",
+  "status": "已完成",
   "claim_sequence": 963,
   "exploratory": true,
-  "version": "af39ec0815d23bf5b276a215a6c16be5614cffe7",
+  "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
   "run": "./verify.sh",
-  "demo": "README.md"
+  "demo": "evidence/modes.json",
+  "title": "SQLite 快照与检查点",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/research_l.md",
+    "reviews/research_m.md",
+    "reviews/research_r.md"
+  ],
+  "main_user_action": "选择读快照释放顺序，检查回填帧和文件长度",
+  "technical_form": "Python sqlite3 本地实验",
+  "keywords": [
+    "SQLite",
+    "WAL",
+    "快照",
+    "检查点"
+  ]
 }

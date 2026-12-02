@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P07",
+  "slot": "P07",
+  "name": "busy-veil",
+  "category": "C",
+  "purpose": "排班者发布只有占用区间的日历",
+  "core_mechanism": "白名单解析明确支持的事件，合并区间并按 RFC 导出 freebusy",
+  "inputs_outputs": "ICS 与时间范围→脱敏 VFREEBUSY",
+  "project_path": "busy-veil--62de97--p07",
+  "owner": "/root/p07",
+  "claim_sequence": 279,
+  "schema_version": "1.0",
+  "title": "只发布忙时",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "72503aaaa15725fb5d028e3f3ed0f031c7f9e81f",
+  "initial_review_commit": "c5fce019689c81b901258d2cdeadde3fba5e159d",
+  "initial_reviewers": [
+    "/root"
+  ],
+  "final_reviewer": "/root/sound_review",
+  "development_assistants": [],
+  "exploration": false,
+  "demand_evidence": [
+    "https://support.google.com/calendar/answer/15716974?hl=en"
+  ],
+  "references": [
+    "https://support.google.com/calendar/answer/15716974?hl=en",
+    "https://www.rfc-editor.org/rfc/rfc5545.html",
+    "https://github.com/kewisch/ical.js/wiki/Common-Use-Cases"
+  ],
+  "run": "python busyveil.py examples/team.ics public.ics --from 20261102T140000Z --until 20261102T180000Z",
+  "demo": "examples/shared.ics",
+  "review": "reviews/README.md",
+  "evidence": [
+    "examples/shared.ics",
+    "reviews/P07-final.md"
+  ],
+  "finding": "跨时区事件合为 14:00–16:30 UTC，可向外按时间格取整并核对跨夏令时时长。"
+}

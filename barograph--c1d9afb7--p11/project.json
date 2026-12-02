@@ -1,0 +1,24 @@
+{
+  "project_id": "20261201-c1d9afb7-P11",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P11",
+  "title": "节奏裁谱 · Barograph",
+  "category": "D",
+  "owner": "/root/p11",
+  "directory": "barograph--c1d9afb7--p11",
+  "purpose": "排版者制作可裁切的可变宽乐谱小节",
+  "core_mechanism": "按节拍权重和换行惩罚动态规划分配行宽",
+  "inputs_outputs": "节奏表 → 印刷版面",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "3889d9a06b3e8883030502b516cb1e59d5136eb7",
+  "run": "python3 barograph.py examples/relay.rhythm practice.svg",
+  "demo": "examples/relay.pdf",
+  "exploratory": false,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ],
+  "demand_evidence": "docs/design.md"
+}

@@ -1,0 +1,221 @@
+{
+  "schema": 2,
+  "old": {
+    "channel": "潮汐笔记 · 上线复核",
+    "items": 3,
+    "sha256": "53375bbd62f1a8b8b215f51544cc2338ed207812a45a069d8e6dd49f71735295"
+  },
+  "new": {
+    "channel": "潮汐笔记 · 上线复核",
+    "items": 3,
+    "sha256": "216cf96538c3b37f211782094fc151e87a15e1595c0c0c78f5d8f63e28e2c84a"
+  },
+  "counts": {
+    "unchanged": 1,
+    "media-url-changed": 1,
+    "media-attributes-changed": 1
+  },
+  "attention": 3,
+  "episodes": {
+    "old:1": {
+      "title": "潮声先导",
+      "guids": [],
+      "enclosures": [
+        "https://media.example/trailer.mp3"
+      ],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
+    },
+    "old:2": {
+      "title": "海面以下",
+      "guids": [
+        "tide/1"
+      ],
+      "enclosures": [
+        "https://media.example/one.mp3"
+      ],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
+    },
+    "old:3": {
+      "title": "暗流",
+      "guids": [
+        "tide/2"
+      ],
+      "enclosures": [
+        "https://media.example/two.mp3"
+      ],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
+    },
+    "new:1": {
+      "title": "潮声先导",
+      "guids": [],
+      "enclosures": [
+        "https://media.example/trailer.mp3"
+      ],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
+    },
+    "new:2": {
+      "title": "海面以下",
+      "guids": [
+        "tide/1"
+      ],
+      "enclosures": [],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": []
+    },
+    "new:3": {
+      "title": "暗流",
+      "guids": [
+        "tide/2"
+      ],
+      "enclosures": [
+        "https://media.example/two.mp3"
+      ],
+      "published": "Sun, 01 Nov 2026 12:00:00 GMT",
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "2048",
+          "audio/aac"
+        ]
+      ]
+    }
+  },
+  "groups": [
+    {
+      "status": "unchanged",
+      "items": [
+        "old:1",
+        "new:1"
+      ],
+      "match_basis": "enclosure",
+      "missing_identity": {
+        "old:1": [
+          "guid"
+        ],
+        "new:1": [
+          "guid"
+        ]
+      },
+      "reasons": [],
+      "evidence": [
+        {
+          "kind": "enclosure",
+          "value": "https://media.example/trailer.mp3",
+          "items": [
+            "old:1",
+            "new:1"
+          ]
+        }
+      ],
+      "changes": {},
+      "needs_attention": true
+    },
+    {
+      "status": "media-url-changed",
+      "items": [
+        "old:2",
+        "new:2"
+      ],
+      "match_basis": "guid",
+      "missing_identity": {
+        "new:2": [
+          "enclosure"
+        ]
+      },
+      "reasons": [],
+      "evidence": [
+        {
+          "kind": "guid",
+          "value": "tide/1",
+          "items": [
+            "old:2",
+            "new:2"
+          ]
+        }
+      ],
+      "changes": {
+        "enclosures": [
+          [
+            "https://media.example/one.mp3"
+          ],
+          []
+        ]
+      },
+      "needs_attention": true
+    },
+    {
+      "status": "media-attributes-changed",
+      "items": [
+        "old:3",
+        "new:3"
+      ],
+      "match_basis": "guid+enclosure",
+      "missing_identity": {},
+      "reasons": [],
+      "evidence": [
+        {
+          "kind": "enclosure",
+          "value": "https://media.example/two.mp3",
+          "items": [
+            "old:3",
+            "new:3"
+          ]
+        },
+        {
+          "kind": "guid",
+          "value": "tide/2",
+          "items": [
+            "old:3",
+            "new:3"
+          ]
+        }
+      ],
+      "changes": {
+        "length": [
+          "1000",
+          "2048"
+        ],
+        "type": [
+          "audio/mpeg",
+          "audio/aac"
+        ]
+      },
+      "needs_attention": true
+    }
+  ]
+}

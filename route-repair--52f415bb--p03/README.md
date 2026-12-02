@@ -58,3 +58,14 @@ V1 增加可编辑事件文件、随机过程与初图恢复、两项消融和�
 1. Koenig、Likhachev、Furcy 的《Lifelong Planning A*》图 6 给出双分量键、顶点更新和停止条件。本实现沿用这些语义，并逐次处理成批无向修改。论文讨论的更一般图模型与理论问题超出本实验的栅格范围。[论文 PDF](https://idm-lab.org/bib/abstracts/papers/aij04.pdf)
 2. NetworkX 的 astar_path 源码展示已发现代价、缓存启发值与过期入队处理。这里的重算实现记录有效和陈旧弹出，只面向整数栅格；未测 NetworkX 的实际速度。[实现源码](https://networkx.org/documentation/stable/_modules/networkx/algorithms/shortest_paths/astar.html)
 3. Moving AI 的房间及迷宫基准和格式说明展示地图坐标、可通行地形和走廊宽度。这里自生成带权四邻接图，以控制封路分布；结果仅描述随附生成器，暂无其公共场景上的可比成绩。[地图格式](https://www.movingai.com/benchmarks/formats.html) · [基准地图](https://movingai.com/benchmarks/grids.html)
+
+### 连续封路与复通
+
+V2 按实际发生变化的无向边计数，另列请求数。重复关闭已关闭的边或重新写入原权重时，两种计数会不同。V3 在另选的八个种子上保留上一步的路况，比较均匀随机改边与针对当前路线的改边。每条轨迹运行 64 步，断连时允许复通，四种方法的代价和路径逐步核对 Dijkstra。此实验独立于主要假设。
+
+- uniform 的有效弹出次数比中位数为 0.1018，断连状态共 214 次。
+- route 的有效弹出次数比中位数为 0.5754，断连状态共 192 次。
+
+运行 `python -B stress.py stress-results`。[原始事件](evidence/v3/stress-steps.csv) · [轨迹摘要](evidence/v3/stress-summary.csv)
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

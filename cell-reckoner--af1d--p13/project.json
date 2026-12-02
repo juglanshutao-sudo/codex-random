@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P13",
+  "title": "Cell Reckoner",
+  "category": "G",
+  "core_mechanism": "解析单表公式，替换依赖边并传播脏标记；按强连通分量识别循环，跟踪值错误及被阻断的依赖路径。",
+  "purpose": "帮助排程表维护者复现公式修改、定位环依赖并解释受影响的单元格。",
+  "inputs_outputs": "workbook and edit stream → values, recomputation trace, cycle proof",
+  "owner_task": "/root/p13",
+  "project_path": "cell-reckoner--af1d--p13",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "导入产能 CSV，逐批回放 JSONL 修改，可看到哪些格重算、哪些复用缓存，以及如何在修复上游公式后恢复余量。",
+  "keywords": [
+    "电子表格",
+    "公式引擎",
+    "增量重算",
+    "依赖图",
+    "强连通分量",
+    "环检测",
+    "产能排程"
+  ],
+  "run": "python3 -B reckon.py import-csv examples/capacity.csv capacity.json && python3 -B reckon.py run capacity.json examples/proposal.jsonl",
+  "demo": "evidence/capacity-session.txt",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P13-final.md",
+  "reviewers": [
+    "/root/p12"
+  ],
+  "evidence_commit": "da82df18b4172bbf2f1fba84849099f8def98c3f"
+}

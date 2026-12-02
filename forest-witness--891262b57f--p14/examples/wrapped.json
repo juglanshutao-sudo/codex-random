@@ -1,0 +1,8 @@
+{
+  "start":"Call",
+  "rules":[
+    ["Call",["f","(",{"ref":"Args"},")"]],
+    ["Args",[{"ref":"Args"},{"ref":"Args"}]],
+    ["Args",["x"]]
+  ]
+}

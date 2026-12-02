@@ -1,0 +1,18 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_cli_validation_and_immutable_output (test_experiment.ResidualTests.test_cli_validation_and_immutable_output) ... ok
+test_nonpositive_curvature (test_experiment.ResidualTests.test_nonpositive_curvature) ... ok
+test_observer_and_budget (test_experiment.ResidualTests.test_observer_and_budget) ... ok
+test_one_eigendirection_and_exhaustion_before_refresh (test_experiment.ResidualTests.test_one_eigendirection_and_exhaustion_before_refresh) ... ok
+test_published_evidence_shape_and_inference (test_experiment.ResidualTests.test_published_evidence_shape_and_inference) ... ok
+test_seed_and_matrix_exactness (test_experiment.ResidualTests.test_seed_and_matrix_exactness) ... ok
+test_stencil_agrees_with_sparse_and_direct_solution (test_experiment.ResidualTests.test_stencil_agrees_with_sparse_and_direct_solution) ... ok
+test_zero_rhs (test_experiment.ResidualTests.test_zero_rhs) ... ok
+test_full_trajectory_archive (test_followup.FollowupTests.test_full_trajectory_archive) ... ok
+test_holdout_budgets_and_paired_contrast (test_followup.FollowupTests.test_holdout_budgets_and_paired_contrast) ... ok
+test_last_product_cases_from_independent_exact_review (test_followup.FollowupTests.test_last_product_cases_from_independent_exact_review) ... ok
+test_new_seed_range_and_trace_endpoint_equivalence (test_followup.FollowupTests.test_new_seed_range_and_trace_endpoint_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.217s
+
+OK

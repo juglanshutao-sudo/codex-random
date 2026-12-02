@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1e8"><title>Switchyard Loops · Channel Works</title><link rel="icon" href="art/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="./" aria-label="Channel Works home"><img src="art/mark.svg" width="37" height="37" alt="">Channel Works</a><nav aria-label="Puzzle navigation"><button id="catalog"><i data-icon="stack"></i> Chart index</button><button id="manual"><i data-icon="book"></i> How to play</button></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>Switchyard <em>Loops</em></h1><p>Flip tiles to connect the marked ports. Keep the closed loops on target.</p></div><div class="serial"><span>PUZZLE</span><b>Nº 010</b></div></section>
+<div class="workspace">
+<section class="chart-panel" aria-label="Interactive routing chart">
+<div class="chart-heading"><span><i class="live"></i> Live schematic</span><span id="scale"></span></div>
+<div class="chart-mat"><div class="contour" aria-hidden="true"></div><svg id="board" role="group" aria-label="Routing switches and boundary ports"></svg></div>
+<div class="legend"><span><i class="swatch route"></i>Selected route</span><span><i class="swatch ring"></i>Closed loop</span><span><i data-icon="lock"></i>Fixed tile</span></div>
+</section>
+<aside class="order" aria-label="Chart objectives and controls">
+<div class="order-head"><div class="eyeline"><span id="chart-id"></span><i class="ruling"></i><i data-icon="flag"></i></div><h2 id="chart-title"></h2><div class="details"><span id="moves"></span><b>·</b><span id="par"></span></div></div>
+<section class="targets"><div class="section-head"><h3>Port pairs</h3><span id="pair-count"></span></div><div class="pairs" id="pairs"></div></section>
+<section class="loop-check"><span class="loop-glyph" aria-hidden="true">∞</span><div><h3>Closed loops</h3><small id="loop-note"></small></div><strong id="rings"></strong></section>
+<div class="tools"><button class="primary" id="hint"><i data-icon="bulb"></i>Get a hint</button><button id="undo"><i data-icon="undo"></i>Undo</button></div>
+<div class="notice" id="notice" role="status"></div>
+</aside></div>
+<section class="bottom"><div class="trace-info"><i data-icon="route"></i><span id="trace-text"></span><button id="inspect" aria-haspopup="dialog">Trace log <i data-icon="next"></i></button></div><div class="utility"><button id="share"><i data-icon="link"></i>Share chart</button><button id="restart"><i data-icon="reset"></i>Restart</button></div></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyeline">CHANNEL WORKS</span><button id="dismiss" aria-label="Close dialog"><i data-icon="close"></i></button></div><div id="dialog-body"></div></dialog>
+<script type="module" src="src/app.js"></script></body></html>

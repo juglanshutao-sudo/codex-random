@@ -100,6 +100,26 @@ def resolve_loop(raw, markers, role):
             "begin_id": begin, "end_id": end, "start": a, "end": b, "frames": b-a}
 
 
+def instrument_warnings(instrument):
+    if instrument is None:
+        return []
+    warnings = []
+    for field, lower, upper in (
+        ("base_note", 0, 127), ("detune_cents", -50, 50),
+        ("low_note", 0, 127), ("high_note", 0, 127),
+        ("low_velocity", 1, 127), ("high_velocity", 1, 127),
+    ):
+        value = instrument[field]
+        if not lower <= value <= upper:
+            warnings.append({"field": field, "value": value,
+                             "message": f"INST {field} must be in [{lower}, {upper}]"})
+    for low, high in (("low_note", "high_note"), ("low_velocity", "high_velocity")):
+        if instrument[low] > instrument[high]:
+            warnings.append({"field": low, "value": instrument[low],
+                             "message": f"INST {low} exceeds {high} ({instrument[high]})"})
+    return warnings
+
+
 def inspect(stream):
     chunks = scan_chunks(stream)
     if b"COMM" not in chunks or chunks[b"COMM"][1] != 18:
@@ -136,7 +156,8 @@ def inspect(stream):
                  (("sustain", raw[8:14]), ("release", raw[14:20]))}
     return {"format": "AIFF", "channels": channels, "bits": bits, "frames": frames, "rate_hz": str(rate),
             "pcm_byte_offset": pcm_at, "ssnd_offset": offset, "ssnd_block_size": block_size,
-            "markers": list(markers.values()), "instrument": instrument, "loops": loops}
+            "markers": list(markers.values()), "instrument": instrument, "loops": loops,
+            "warnings": instrument_warnings(instrument)}
 
 
 def blocks(stream, info, start, end, backward=False):
@@ -214,7 +235,51 @@ def render(stream, info, role, output, cycles, play):
     finally:
         temp_path.unlink(missing_ok=True)
     return {"file": output.name, "frames": frames, "role": role, "cycles": cycles,
-            "pcm_sha256": actual.hexdigest(), "start": a, "end": b}
+            "pcm_sha256": actual.hexdigest(), "start": a, "end": b, "warnings": info["warnings"]}
+
+
+def catalog(root, target):
+    """Walk patch files without loading their PCM and retain individual failures."""
+    if not root.is_dir():
+        raise FormatError(f"catalog needs a directory: {root}")
+    rows = []
+    scan_errors = []
+
+    def record_scan_error(error):
+        relative = os.path.relpath(error.filename, root)
+        scan_errors.append({"directory": relative, "error": error.strerror})
+
+    for directory, dirs, names in os.walk(root, onerror=record_scan_error):
+        dirs.sort()
+        for name in sorted(names):
+            path = Path(directory, name)
+            if path.suffix.lower() not in {".aiff", ".aif", ".aifc"} or path.is_symlink():
+                continue
+            row = {"path": path.relative_to(root).as_posix()}
+            rows.append(row)
+            try:
+                if not path.is_file():
+                    raise FormatError("expected a regular file")
+                with path.open("rb") as src:
+                    info = inspect(src)
+            except (ValueError, OSError) as err:
+                row.update(status="error", error=str(err))
+                continue
+            active = {role: loop for role, loop in info["loops"].items() if loop["mode"] != "off"}
+            playback = []
+            if target == "trinity-pbs":
+                if "release" in active:
+                    playback.append({"role": "release", "effect": "release loop ignored"})
+                if active.get("sustain", {}).get("mode") == "alternating":
+                    playback.append({"role": "sustain", "effect": "alternating loop played forward"})
+            row.update(status="review" if info["warnings"] or playback else "ok",
+                       active_loops=active, instrument=info["instrument"],
+                       warnings=info["warnings"], playback_differences=playback)
+    rows.sort(key=lambda row: row["path"])
+    totals = {status: sum(row["status"] == status for row in rows)
+              for status in ("ok", "review", "error")}
+    return {"format": "loopledger.catalog.v1", "target": target, "files": len(rows),
+            "totals": totals, "scan_errors": scan_errors, "entries": rows}
 
 
 def main(argv=None):
@@ -230,16 +295,25 @@ def main(argv=None):
             cmd.add_argument("output", type=Path, help="new WAV file")
         if action == "audition":
             cmd.add_argument("--cycles", type=int, default=3)
+    cat = sub.add_parser("catalog", help="audit an entire patch library and report unreadable files")
+    cat.add_argument("directory", type=Path)
+    cat.add_argument("--target", choices=["source", "trinity-pbs"], default="source",
+                     help="include documented Korg Trinity PBS loop playback differences")
     args = parser.parse_args(argv)
     try:
+        if args.command == "catalog":
+            result = catalog(args.directory, args.target)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return int(bool(result["totals"]["review"] or result["totals"]["error"] or result["scan_errors"]))
         with args.source.open("rb") as src:
             info = inspect(src)
             result = info if args.command == "inspect" else render(
                 src, info, args.role, args.output, getattr(args, "cycles", 1), args.command == "audition")
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
     except (OSError, ValueError, wave.Error) as err:
         parser.exit(2, f"loopledger: {err}\n")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

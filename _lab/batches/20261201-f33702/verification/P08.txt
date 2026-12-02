@@ -1,0 +1,49 @@
+P08 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python3 -m unittest -v
+test_bounded_search_and_inventory (test_foundry.Arithmetic.test_bounded_search_and_inventory) ... ok
+test_known_balanced_cycle (test_foundry.Arithmetic.test_known_balanced_cycle) ... ok
+test_repeated_faces_and_different_sizes (test_foundry.Arithmetic.test_repeated_faces_and_different_sizes) ... ok
+test_budget_stops_only_if_another_candidate_exists (test_limits.Limits.test_budget_stops_only_if_another_candidate_exists) ... ok
+test_die_ids_can_match_inventory_column_names (test_limits.Limits.test_die_ids_can_match_inventory_column_names) ... ok
+test_missed_edges_reopen_and_expose_exact_counts (test_limits.Limits.test_missed_edges_reopen_and_expose_exact_counts) ... ok
+test_reject_stock_corruption_without_publishing_kit (test_limits.Limits.test_reject_stock_corruption_without_publishing_kit) ... ok
+test_two_face_triples_against_unpruned_permutations (test_limits.Limits.test_two_face_triples_against_unpruned_permutations) ... ok
+test_reopen_audit_and_print (test_packet.Packet.test_reopen_audit_and_print) ... ok
+test_cube_geometry_from_actual_svg (test_paper.Paper.test_cube_geometry_from_actual_svg) ... ok
+test_long_die_name_fits_below_top_seam (test_paper.Paper.test_long_die_name_fits_below_top_seam) ... ok
+test_maximum_token_sheet_and_constant_reroll (test_paper.Paper.test_maximum_token_sheet_and_constant_reroll) ... ok
+test_best_single_swap_against_position_oracle (test_tune.Tune.test_best_single_swap_against_position_oracle) ... ok
+test_no_change_when_all_faces_identical (test_tune.Tune.test_no_change_when_all_faces_identical) ... ok
+test_tune_writes_reopenable_artifact (test_tune.Tune.test_tune_writes_reopenable_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.802s
+
+OK
+
+exit 0
+
+$ python3 benchmarks.py
+Schaefer-Schweig ex. 2.3
+  A > B: 5 wins, 0 ties, 4 losses; raw P = 5/9
+  B > C: 5 wins, 0 ties, 4 losses; raw P = 5/9
+  C > A: 5 wins, 0 ties, 4 losses; raw P = 5/9
+NRICH Dicey Dice
+  A > B: 20 wins, 4 ties, 12 losses; raw P = 5/9
+  B > C: 20 wins, 4 ties, 12 losses; raw P = 5/9
+  C > A: 20 wins, 0 ties, 16 losses; raw P = 5/9
+Grime, Curious dice
+  A > B: 26 wins, 0 ties, 10 losses; raw P = 13/18
+  B > C: 24 wins, 0 ties, 12 losses; raw P = 2/3
+  C > D: 24 wins, 0 ties, 12 losses; raw P = 2/3
+  D > E: 26 wins, 0 ties, 10 losses; raw P = 13/18
+  E > A: 25 wins, 0 ties, 11 losses; raw P = 25/36
+  A > C: 21 wins, 0 ties, 15 losses; raw P = 7/12
+  C > E: 21 wins, 0 ties, 15 losses; raw P = 7/12
+  E > B: 20 wins, 0 ties, 16 losses; raw P = 5/9
+  B > D: 20 wins, 0 ties, 16 losses; raw P = 5/9
+  D > A: 20 wins, 0 ties, 16 losses; raw P = 5/9
+16 directed reference edges checked.
+
+exit 0

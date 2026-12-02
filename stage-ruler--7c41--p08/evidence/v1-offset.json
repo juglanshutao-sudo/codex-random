@@ -1,0 +1,320 @@
+{
+  "calibration": {
+    "marks": [
+      {
+        "axis": "x",
+        "config": "20x-bin1-camA",
+        "index": "0",
+        "pitch": "10",
+        "px": "13.2",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "20x-bin1-camA",
+        "index": "1",
+        "pitch": "10",
+        "px": "33.1",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "20x-bin1-camA",
+        "index": "2",
+        "pitch": "10",
+        "px": "53.0",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "20x-bin1-camA",
+        "index": "3",
+        "pitch": "10",
+        "px": "73.2",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "20x-bin1-camA",
+        "index": "4",
+        "pitch": "10",
+        "px": "92.9",
+        "unit": "um"
+      },
+      {
+        "axis": "y",
+        "config": "20x-bin1-camA",
+        "index": "0",
+        "pitch": "0.01",
+        "px": "20.8",
+        "unit": "mm"
+      },
+      {
+        "axis": "y",
+        "config": "20x-bin1-camA",
+        "index": "1",
+        "pitch": "0.01",
+        "px": "50.9",
+        "unit": "mm"
+      },
+      {
+        "axis": "y",
+        "config": "20x-bin1-camA",
+        "index": "2",
+        "pitch": "0.01",
+        "px": "81.0",
+        "unit": "mm"
+      },
+      {
+        "axis": "y",
+        "config": "20x-bin1-camA",
+        "index": "3",
+        "pitch": "0.01",
+        "px": "110.9",
+        "unit": "mm"
+      },
+      {
+        "axis": "y",
+        "config": "20x-bin1-camA",
+        "index": "4",
+        "pitch": "0.01",
+        "px": "141.1",
+        "unit": "mm"
+      },
+      {
+        "axis": "x",
+        "config": "40x-bin2-camB",
+        "index": "0",
+        "pitch": "10",
+        "px": "200",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "40x-bin2-camB",
+        "index": "1",
+        "pitch": "10",
+        "px": "160",
+        "unit": "um"
+      },
+      {
+        "axis": "x",
+        "config": "40x-bin2-camB",
+        "index": "2",
+        "pitch": "10",
+        "px": "120",
+        "unit": "um"
+      },
+      {
+        "axis": "y",
+        "config": "40x-bin2-camB",
+        "index": "0",
+        "pitch": "10",
+        "px": "100",
+        "unit": "um"
+      },
+      {
+        "axis": "y",
+        "config": "40x-bin2-camB",
+        "index": "1",
+        "pitch": "10",
+        "px": "150",
+        "unit": "um"
+      },
+      {
+        "axis": "y",
+        "config": "40x-bin2-camB",
+        "index": "2",
+        "pitch": "10",
+        "px": "200",
+        "unit": "um"
+      }
+    ],
+    "profiles": {
+      "20x-bin1-camA": {
+        "x": {
+          "dof": 3,
+          "intercept_px": 13.179999999999993,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": 0.020000000000003126
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": -0.029999999999997584
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": -0.0800000000000054
+            },
+            {
+              "index": 3,
+              "observed_minus_fitted": 0.1699999999999946
+            },
+            {
+              "index": 4,
+              "observed_minus_fitted": -0.0800000000000054
+            }
+          ],
+          "slope_px_per_um": 1.995,
+          "slope_se_px_per_um": 0.003785938897200177,
+          "u_um_per_px": 0.0009512349538508368,
+          "um_per_px": 0.5012531328320802
+        },
+        "y": {
+          "dof": 3,
+          "intercept_px": 20.82,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": -0.020000000000003126
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": 0.01999999999999602
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": 0.060000000000002274
+            },
+            {
+              "index": 3,
+              "observed_minus_fitted": -0.09999999999999076
+            },
+            {
+              "index": 4,
+              "observed_minus_fitted": 0.03999999999999915
+            }
+          ],
+          "slope_px_per_um": 3.006,
+          "slope_se_px_per_um": 0.0023094010767583818,
+          "u_um_per_px": 0.00025557679017197167,
+          "um_per_px": 0.33266799733865604
+        }
+      },
+      "40x-bin2-camB": {
+        "x": {
+          "dof": 1,
+          "intercept_px": 200.0,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": 0.0
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": 0.0
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": 0.0
+            }
+          ],
+          "slope_px_per_um": -4.0,
+          "slope_se_px_per_um": 0.0,
+          "u_um_per_px": 0.0,
+          "um_per_px": 0.25
+        },
+        "y": {
+          "dof": 1,
+          "intercept_px": 100.0,
+          "residuals_px": [
+            {
+              "index": 0,
+              "observed_minus_fitted": 0.0
+            },
+            {
+              "index": 1,
+              "observed_minus_fitted": 0.0
+            },
+            {
+              "index": 2,
+              "observed_minus_fitted": 0.0
+            }
+          ],
+          "slope_px_per_um": 5.0,
+          "slope_se_px_per_um": 0.0,
+          "u_um_per_px": 0.0,
+          "um_per_px": 0.2
+        }
+      }
+    },
+    "schema": "stage-ruler/calibration/1"
+  },
+  "calibration_sha256": "3eeab9ddcd9e3258b850855c602adb5932571d58b62a20338c4ea9b6b4d9214d",
+  "results": [
+    {
+      "config": "40x-bin2-camB",
+      "dx_um": 0.25,
+      "dy_um": 0.0,
+      "image": "offset-check",
+      "length_um": 0.25,
+      "segment": "local",
+      "u_fit_um": 0.0,
+      "u_status": "fit-only",
+      "x1": "0",
+      "x2": "1",
+      "y1": "0",
+      "y2": "0"
+    },
+    {
+      "config": "40x-bin2-camB",
+      "dx_um": 0.0,
+      "dy_um": 0.0,
+      "image": "offset-check",
+      "length_um": 0.0,
+      "segment": "translated",
+      "u_fit_um": null,
+      "u_status": "zero-length",
+      "x1": "10000000000000000",
+      "x2": "10000000000000001",
+      "y1": "0",
+      "y2": "0"
+    },
+    {
+      "config": "40x-bin2-camB",
+      "dx_um": 0.0,
+      "dy_um": 0.0,
+      "image": "offset-check",
+      "length_um": 0.0,
+      "segment": "coincident",
+      "u_fit_um": null,
+      "u_status": "zero-length",
+      "x1": "10000000000000001",
+      "x2": "10000000000000001",
+      "y1": "0",
+      "y2": "0"
+    }
+  ],
+  "schema": "stage-ruler/measurements/1",
+  "segments": [
+    {
+      "config": "40x-bin2-camB",
+      "image": "offset-check",
+      "segment": "local",
+      "x1": "0",
+      "x2": "1",
+      "y1": "0",
+      "y2": "0"
+    },
+    {
+      "config": "40x-bin2-camB",
+      "image": "offset-check",
+      "segment": "translated",
+      "x1": "10000000000000000",
+      "x2": "10000000000000001",
+      "y1": "0",
+      "y2": "0"
+    },
+    {
+      "config": "40x-bin2-camB",
+      "image": "offset-check",
+      "segment": "coincident",
+      "x1": "10000000000000001",
+      "x2": "10000000000000001",
+      "y1": "0",
+      "y2": "0"
+    }
+  ]
+}

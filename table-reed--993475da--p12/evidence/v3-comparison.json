@@ -1,0 +1,14 @@
+{
+  "fixed_five": {
+    "build": "5 frames \u00d7 512 samples | gain 1 | worst key RMS 0.3211379 FS (outside target)",
+    "frames": 5,
+    "max_cycle_rms_error": 0.3211379038020484,
+    "scan_rms_error_vs_score_fs": 0.093169517103477
+  },
+  "adaptive": {
+    "build": "9 frames \u00d7 512 samples | gain 1 | worst key RMS 0 FS (within target)",
+    "frames": 9,
+    "max_cycle_rms_error": 0.0,
+    "scan_rms_error_vs_score_fs": 3.709934465090777e-08
+  }
+}

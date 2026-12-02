@@ -1,0 +1,188 @@
+{
+  "first_build": {
+    "reader.txt": "rebuild",
+    "station.json": "rebuild",
+    "SHA256SUMS": "rebuild",
+    "reader-kit.zip": "rebuild"
+  },
+  "unchanged_build": {
+    "reader.txt": "reuse",
+    "station.json": "reuse",
+    "SHA256SUMS": "reuse",
+    "reader-kit.zip": "reuse"
+  },
+  "format_only_edit": [
+    {
+      "target": "reader.txt",
+      "status": "reuse",
+      "reasons": [],
+      "sha256": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+      "bytes": 274,
+      "previous_sha256": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+      "observed_sha256": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+      "output_change": "same",
+      "rule_sha256": "154bb152db65a7fbb3aac8ddfdcdb6213fa8bf59aa3cd22c58ca3d7716a27483",
+      "previous_rule_sha256": "154bb152db65a7fbb3aac8ddfdcdb6213fa8bf59aa3cd22c58ca3d7716a27483",
+      "input_changes": {},
+      "dependencies": []
+    },
+    {
+      "target": "station.json",
+      "status": "rebuild",
+      "reasons": [
+        "input changed: file:source/station.json"
+      ],
+      "sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "bytes": 60,
+      "previous_sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "observed_sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "output_change": "same",
+      "rule_sha256": "b32a373599632d52640638120748ee88cb7536e853a7cf73f08b8e5c92142730",
+      "previous_rule_sha256": "b32a373599632d52640638120748ee88cb7536e853a7cf73f08b8e5c92142730",
+      "input_changes": {
+        "file:source/station.json": {
+          "before": "88dc53abc3fd6b9f54cc7d066f5283e9e5f60417987b042999db7ed738071dc3",
+          "after": "23b3fbbea392bf6b0c8fd061cbe0d8c622e205f7d7cb6af588035b38603a4af3"
+        }
+      },
+      "dependencies": []
+    },
+    {
+      "target": "SHA256SUMS",
+      "status": "reuse",
+      "reasons": [],
+      "sha256": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+      "bytes": 156,
+      "previous_sha256": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+      "observed_sha256": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+      "output_change": "same",
+      "rule_sha256": "d20f034728b38f8c5ef560f0da3dae6ebb99fa06cd030f269fad47cda6c10d9d",
+      "previous_rule_sha256": "d20f034728b38f8c5ef560f0da3dae6ebb99fa06cd030f269fad47cda6c10d9d",
+      "input_changes": {},
+      "dependencies": [
+        "reader.txt",
+        "station.json"
+      ]
+    },
+    {
+      "target": "reader-kit.zip",
+      "status": "reuse",
+      "reasons": [],
+      "sha256": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+      "bytes": 804,
+      "previous_sha256": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+      "observed_sha256": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+      "output_change": "same",
+      "rule_sha256": "250359b885cb504ac96ca1e4e5bc095077daad07f9694b098190d424e0816bff",
+      "previous_rule_sha256": "250359b885cb504ac96ca1e4e5bc095077daad07f9694b098190d424e0816bff",
+      "input_changes": {},
+      "dependencies": [
+        "SHA256SUMS",
+        "station.json",
+        "reader.txt"
+      ]
+    }
+  ],
+  "preserved_mtime_edit": [
+    {
+      "target": "reader.txt",
+      "status": "rebuild",
+      "reasons": [
+        "input changed: file:source/check-in.txt"
+      ],
+      "sha256": "efad787d048c2bd8fa35d5424fa4a77b706f32b75dcb7f186b657f5357d04f42",
+      "bytes": 275,
+      "previous_sha256": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+      "observed_sha256": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+      "output_change": "changed",
+      "rule_sha256": "154bb152db65a7fbb3aac8ddfdcdb6213fa8bf59aa3cd22c58ca3d7716a27483",
+      "previous_rule_sha256": "154bb152db65a7fbb3aac8ddfdcdb6213fa8bf59aa3cd22c58ca3d7716a27483",
+      "input_changes": {
+        "file:source/check-in.txt": {
+          "before": "22140b0c16d292d8f54e92a2a2bf9a292b99afe9a91daf8a42734dbc8d2ea1b9",
+          "after": "71c230c5569643677078e0c403465b0479cef37e9f3f6a03635be865274c033d"
+        }
+      },
+      "dependencies": []
+    },
+    {
+      "target": "station.json",
+      "status": "reuse",
+      "reasons": [],
+      "sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "bytes": 60,
+      "previous_sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "observed_sha256": "684177d62d046cd0f7ef977727d9fecd3d2065b204e920c0ac30218da3a8e362",
+      "output_change": "same",
+      "rule_sha256": "b32a373599632d52640638120748ee88cb7536e853a7cf73f08b8e5c92142730",
+      "previous_rule_sha256": "b32a373599632d52640638120748ee88cb7536e853a7cf73f08b8e5c92142730",
+      "input_changes": {},
+      "dependencies": []
+    },
+    {
+      "target": "SHA256SUMS",
+      "status": "rebuild",
+      "reasons": [
+        "input changed: target:reader.txt"
+      ],
+      "sha256": "e5045fe590826a649c8dab24839f54516797da50390a51ca281486ce2f5236cd",
+      "bytes": 156,
+      "previous_sha256": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+      "observed_sha256": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+      "output_change": "changed",
+      "rule_sha256": "d20f034728b38f8c5ef560f0da3dae6ebb99fa06cd030f269fad47cda6c10d9d",
+      "previous_rule_sha256": "d20f034728b38f8c5ef560f0da3dae6ebb99fa06cd030f269fad47cda6c10d9d",
+      "input_changes": {
+        "target:reader.txt": {
+          "before": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+          "after": "efad787d048c2bd8fa35d5424fa4a77b706f32b75dcb7f186b657f5357d04f42"
+        }
+      },
+      "dependencies": [
+        "reader.txt",
+        "station.json"
+      ]
+    },
+    {
+      "target": "reader-kit.zip",
+      "status": "rebuild",
+      "reasons": [
+        "input changed: target:SHA256SUMS",
+        "input changed: target:reader.txt"
+      ],
+      "sha256": "45e4bf21742a3f7a30e1e2b651c81d0869eb7c420657350891643c8692eca41f",
+      "bytes": 805,
+      "previous_sha256": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+      "observed_sha256": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+      "output_change": "changed",
+      "rule_sha256": "250359b885cb504ac96ca1e4e5bc095077daad07f9694b098190d424e0816bff",
+      "previous_rule_sha256": "250359b885cb504ac96ca1e4e5bc095077daad07f9694b098190d424e0816bff",
+      "input_changes": {
+        "target:SHA256SUMS": {
+          "before": "7ddcdb5debd4606b221a302414f87cdae2465e71b77e0c791c782a27922d1f35",
+          "after": "e5045fe590826a649c8dab24839f54516797da50390a51ca281486ce2f5236cd"
+        },
+        "target:reader.txt": {
+          "before": "1cb0cbeef387ed9490526f649ef387635ce73eda2a26aa07d3a1362d821580ff",
+          "after": "efad787d048c2bd8fa35d5424fa4a77b706f32b75dcb7f186b657f5357d04f42"
+        }
+      },
+      "dependencies": [
+        "SHA256SUMS",
+        "station.json",
+        "reader.txt"
+      ]
+    }
+  ],
+  "zip_before_edit": "cd1c25f4ef8fb50f329e39ae35fb2f1dcd62f7d8067ae1aa7b67fc785cdf20f7",
+  "zip_after_edit": "45e4bf21742a3f7a30e1e2b651c81d0869eb7c420657350891643c8692eca41f",
+  "checked_outputs": [
+    "SHA256SUMS",
+    "reader-kit.zip",
+    "reader.txt",
+    "station.json"
+  ],
+  "explain_matches_build": true,
+  "incremental_equals_clean_bytes": true,
+  "recipient_verified_zip_contents_and_checksums": true
+}

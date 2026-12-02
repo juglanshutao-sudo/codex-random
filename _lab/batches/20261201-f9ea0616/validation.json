@@ -1,0 +1,314 @@
+{
+  "P01": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "doorway-chain--f9ea--p01",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 5 tests in 0.078s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P02": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "pin-compact--f9ea--p02",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 10 tests in 2.069s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P03": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "leverage-line--f9ea--p03",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 7 tests in 0.144s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P04": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "lift-traffic--f9ea--p04",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 check.py",
+        "exit": 0,
+        "result": [
+          "Ran 7 tests in 0.108s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P05": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "braille-cells--f9ea--p05",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 13 tests in 1.125s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P06": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "tar-lineage--f9ea--p06",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 10 tests in 1.139s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P07": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "invoice-rails--f9ea--p07",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 12 tests in 0.172s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P08": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "movement-docket--f9ea--p08",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "test_declared_copy_inventory_checks_identity_and_board_range (test_movement.MovementUse.test_declared_copy_inventory_checks_identity_and_board_range) ... ok",
+          "Ran 18 tests in 1.836s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P09": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "book-edge--f9ea--p09",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 verify.py",
+        "exit": 0,
+        "result": [
+          "Ran 3 tests in 1.671s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P10": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "dart-finish--f9ea--p10",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 8 tests in 0.739s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P11": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "dependency-docket--f9ea--p11",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 test_docket.py",
+        "exit": 0,
+        "result": [
+          "Ran 5 tests in 1.310s",
+          "OK"
+        ]
+      },
+      {
+        "command": "python3 evidence/catalog_oracle.py",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      }
+    ]
+  },
+  "P12": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "jug-calendar--f9ea--p12",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 test_jug.py",
+        "exit": 0,
+        "result": [
+          "Ran 6 tests in 0.634s",
+          "OK"
+        ]
+      }
+    ]
+  },
+  "P13": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "nocturne-press--f9ea--p13",
+    "passed": true,
+    "commands": [
+      {
+        "command": "node test/probe.js",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      },
+      {
+        "command": "node test/geometry.js",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      },
+      {
+        "command": "python3 test/browser.py",
+        "exit": 0,
+        "result": [
+          "Named figure lookup centers on Hook; whole-plate reset and the zero-figure state verified."
+        ]
+      }
+    ]
+  },
+  "P14": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "brine-exchange--f9ea--p14",
+    "passed": true,
+    "commands": [
+      {
+        "command": "node --test tests/market.test.cjs",
+        "exit": 0,
+        "result": [
+          "ℹ pass 5"
+        ]
+      },
+      {
+        "command": "node tests/chart-probe.cjs",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      },
+      {
+        "command": "node tests/short-season.cjs",
+        "exit": 0,
+        "result": [
+          "\"variant\": \"Two passages exactly. No waiting; cash-only departure. Enumerate all affordable loading, destinations, delivery choices and liquidation on arrival.\","
+        ]
+      },
+      {
+        "command": "python3 tests/journey.py --capture final",
+        "exit": 0,
+        "result": [
+          "{\"seed\": 1847, \"end_ledger\": \"6,北锚湾,交回季账,0,206\", \"ticket_actions\": 9, \"early_settlement\": \"lost\", \"tampered_file\": \"rejected\", \"mobile_delivery\": \"A\", \"page_errors\": []}"
+        ]
+      }
+    ]
+  },
+  "P15": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "curtain-match--f9ea--p15",
+    "passed": true,
+    "commands": [
+      {
+        "command": "node test.js",
+        "exit": 0,
+        "result": [
+          "PASS real workroom near-whole and near-half examples use different schedules",
+          "PASS empty, malformed and oversized numeric jobs rejected",
+          "PASS single full width; precision of short fractional repeat",
+          "PASS CLI exported schedule and proof round-trip",
+          "PASS chalk proof independently recovers heading, signed mismatch, intersecting cuts and overrun"
+        ]
+      },
+      {
+        "command": "python3 browser_check.py",
+        "exit": 0,
+        "result": [
+          "PASS: real desktop/mobile layouts, invalid recovery, short roll, job re-open, SVG download, print PDF, small-screen edit."
+        ]
+      },
+      {
+        "command": "python3 proof_check.py",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      }
+    ]
+  },
+  "P16": {
+    "checkout": "6930f3232a4025726dda0d3fcad791e3af61c4b6",
+    "project": "motif-decode--f9ea--p16",
+    "passed": true,
+    "commands": [
+      {
+        "command": "python3 -m unittest -v",
+        "exit": 0,
+        "result": [
+          "Ran 13 tests in 0.190s",
+          "OK"
+        ]
+      },
+      {
+        "command": "python3 run.py predict 600 399 201 591 406 202",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      },
+      {
+        "command": "python3 run.py evaluate --data data/samples.csv --out checked.json",
+        "exit": 0,
+        "result": [
+          "进程正常结束"
+        ]
+      }
+    ]
+  }
+}

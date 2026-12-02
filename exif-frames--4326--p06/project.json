@@ -16,17 +16,30 @@
     "COCO",
     "标注迁移"
   ],
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
   "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
-  "demo": "README.md",
-  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "demo": "examples/display.json",
+  "verified_code": "2cea5e7af00875f2b61d083581e7f9336f17b86a",
   "evidence": [
     "examples/raw.json",
     "examples/display.json",
-    "test_frames.py"
+    "test_frames.py",
+    "test_masks.py"
   ],
   "exploration": false,
   "demand_evidence": "https://github.com/HumanSignal/label-studio-ml-backend/issues/535",
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p05",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P06-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p11",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P06-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P06-final.md"
 }

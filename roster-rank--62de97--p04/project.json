@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P04",
+  "slot": "P04",
+  "name": "roster-rank",
+  "category": "F",
+  "purpose": "志愿服务组织者研究最大覆盖与志愿顺序之间的代价",
+  "core_mechanism": "在可列举小图上比较串行独裁匹配与增广路匹配、校验覆盖与志愿等级",
+  "inputs_outputs": "有序偏好及容量→配对与公平性统计",
+  "project_path": "roster-rank--62de97--p04",
+  "owner": "/root/p04",
+  "claim_sequence": 276,
+  "schema_version": "1.0",
+  "title": "志愿顺位",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code_commit": "6621013a11086633172990f922efb69d8bd4bf13",
+  "initial_review_commit": "01f9c54193803a00a20798011fae250ee3d1cb51",
+  "initial_reviewers": [
+    "/root/literature",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "final_reviewer": "/root/science_close",
+  "development_assistants": [],
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [
+    "https://cs.uwaterloo.ca/~klarson/papers/HLC.AAMAS2016.pdf",
+    "https://doi.org/10.1145/1198513.1198520",
+    "https://www.sciencedirect.com/science/article/abs/pii/S037722171631030X"
+  ],
+  "run": "python roster.py examples/clinic.json --order examples/priority.json",
+  "demo": "evidence/rank-witnesses.json",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/rank-witnesses.json",
+    "reviews/P04-final.md"
+  ],
+  "finding": "1,920 组配对试次。给出同覆盖可保留首选的反例，也构造了满配必须牺牲首选的链。"
+}

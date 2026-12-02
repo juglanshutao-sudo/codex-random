@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P07",
+  "slot": "P07",
+  "title": "地物索引修复台",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "GIS 人员修复缺失或不一致的 SHX",
+  "main_user_action": "检查 SHP 记录并重建配对索引",
+  "core_mechanism": "以大端 16 位字偏移走查记录、核对 100 字节混合端序首部",
+  "inputs_outputs": "SHP 与可选 SHX → 索引文件与定位报告",
+  "project_path": "shape-offset--a91b87--p07",
+  "claim_event_id": "20261201-a91b87-P07-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "地物索引修复台",
+    "C"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P07.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "339cee38a9e64def896f76132471d079b956bc79",
+  "demo": "evidence/swapped.json",
+  "run": "python3 -B shape_offset.py audit examples/stations.shp --index examples/reference.shx",
+  "reviewers": [
+    "/root"
+  ],
+  "demand_quota": true,
+  "evidence_summary": "重建的 SHX 通过 GDAL 的 1,024 条随机顺序读取，纠正了属性 A 与错误地物坐标 30 的静默错配。"
+}

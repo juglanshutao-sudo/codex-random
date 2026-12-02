@@ -1,0 +1,37 @@
+test_cli_bad_json_and_open_exit (test_composer.Composition.test_cli_bad_json_and_open_exit) ... ok
+test_cli_roundtrip (test_composer.Composition.test_cli_roundtrip) ... ok
+test_collision_away_from_rounds (test_composer.Composition.test_collision_away_from_rounds) ... ok
+test_input_rejections (test_composer.Composition.test_input_rejections) ... ok
+test_internal_rounds (test_composer.Composition.test_internal_rounds) ... ok
+test_open_splice (test_composer.Composition.test_open_splice) ... ok
+test_sbs (test_composer.Composition.test_sbs) ... ok
+test_art_classroom_warning_and_effect (test_rehearsal.Announcements.test_art_classroom_warning_and_effect) ... ok
+test_bad_announcement (test_rehearsal.Announcements.test_bad_announcement) ... ok
+test_no_assumed_warning (test_rehearsal.Announcements.test_no_assumed_warning) ... ok
+test_saved_follow_via_cli (test_rehearsal.Practice.test_saved_follow_via_cli) ... ok
+test_treble_hunt_path (test_rehearsal.Practice.test_treble_hunt_path) ... ok
+test_all_legal_explicit_patterns (test_rules.Rules.test_all_legal_explicit_patterns) ... ok
+test_external_places_and_internal_gap (test_rules.Rules.test_external_places_and_internal_gap) ... ok
+test_full_equivalence_and_malformed (test_rules.Rules.test_full_equivalence_and_malformed) ... ok
+test_plain_bob_minor_reference (test_rules.Rules.test_plain_bob_minor_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.488s
+
+OK
+SMF 0 / 480 PPQ / 90 BPM / Tubular Bells / 222 on-off pairs; all pitches and ticks match 37 rows. Cues single/bob/single at 7920, 17280, 26640 ticks.
+Bell 6: 37 personal positions, movements and predecessors; 222 pitch/time/velocity pairs; 3 audible and text cues verified.
+36 变换 · true-closed · /tmp/tmpt8fo_wm6/treble
+Bell 1: 37 personal positions, movements and predecessors; 222 pitch/time/velocity pairs; 0 audible and text cues verified.
+Hunt Major, 16 changes, 17 rows, 136 note pairs, all pitches/ticks/velocities match, final off 17250
+SBS change 10 B 315264 ''
+SBS change 12 B 132564 'single'
+SBS change 22 B 216345 ''
+SBS change 24 B 132645 'bob'
+SBS change 34 B 214356 ''
+SBS change 36 B 123456 'single'
+d62f736e2a5bd11a533b57fac5e59351cc935b513d7b4449ec226cb086cd8490  examples/classroom/practice.mid
+731bf3192f905a91721583ffb5ac46ba33dab50645705e9cadc91300145334ee  examples/classroom/practice.tsv
+e91895ec6afb98dc6c57dce57ecca951b2c0d84a71fc3e7227779885893b9a82  examples/classroom/proof.json
+33d504ecac3295b3c3b40780821ad9e7c94fc0550e66bff7cbad870847de82a6  examples/classroom/rows.tsv
+b126776189a3f1b174c05ff7265d469cb467a96702cce2a82ac5fb9331d0f8b7  examples/classroom/touch.mid

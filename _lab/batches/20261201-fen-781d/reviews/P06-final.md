@@ -1,0 +1,9 @@
+# P06 independent final retest
+
+Reviewer /root/p12 against frozen commit 3bebe0947c4aa4332638cb53b20a0e533bedc755, Linux CPython 3.12.14. Ran all 6 tests from the snapshot with bytecode writes disabled. Additional CLI calls operated on temporary copies of samples/bell.aiff.
+
+**P06-R8-1 closed.** Starting at INST payload (8 bytes after its chunk identifier), separate copies changed byte 0 to FF, byte 1 to 7F or byte 4 to 00. Each inspect exited 0 with exactly one warning naming base_note = −1, detune_cents = 127 or low_velocity = 0 and its actual legal interval. Values 127, +50 and 1 respectively, and −50 detune, gave no warnings. Reversing note and velocity ranges flagged low_note and low_velocity. For each malformed copy, extract sustain retained the warning, and Python wave reopened the 16 kHz, stereo 16-bit output. All 8,000 frames equalled an independent FFmpeg decode of source frames [4000,12000), SHA-256 1f39032a3ce146dc3a2f2bb5873dc5419fc99950e37d002f48f10f9fc6ddcf02.
+
+**Catalog and playback.** Source-only catalog on the original fixture exited 0 and marked one ok. Trinity PBS exited 1 and flagged only release ignored. With sustain mode set to alternating and release off, source-only reported no playback difference; the PBS profile reported exactly sustain played forward and returned 1. A directory containing that valid file and a four-byte truncated AIFF returned 1 and counts ok=1, review=0, error=1. Missing directory and unsupported target both returned 2. Claims about these two loop behaviors are scoped to the documented profile; no hardware was tested.
+
+Ran audition release with two cycles and decoded the new WAV with FFmpeg. All 28,796 stereo frames matched two concatenated copies of the independent forward source slice plus its backward interior, SHA-256 f01fe21cd99ea93e2683d368e34df378e24acc837b6f90fffcddf7722bf7ab03. The reviewed correction, export and migration workflow pass.

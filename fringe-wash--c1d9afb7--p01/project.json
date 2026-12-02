@@ -9,10 +9,18 @@
   "purpose": "光学学习者测量薄膜反射干涉在有限光谱带宽下消失的条件",
   "core_mechanism": "空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较",
   "inputs_outputs": "厚度、折射率及谱宽 → 反射率、误差曲线与失效边界",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "b344129ef4eebad4aa6ebcb8a7d300fc02d4020b",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "b7109118ff9be16a45ba58052e613795dc1f532a",
   "run": "python3 fringe.py case examples/one-cycle.json",
   "demo": "evidence/fringes.png",
-  "exploratory": true
+  "exploratory": true,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "research_conclusion": "在声明范围内获得支持，具体假设、反例及适用边界见 README 与独立复验。"
 }

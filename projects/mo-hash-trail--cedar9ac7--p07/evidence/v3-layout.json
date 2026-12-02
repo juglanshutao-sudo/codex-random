@@ -1,0 +1,40 @@
+{
+  "header": {
+    "revision": "0.0",
+    "endian": "little",
+    "entries": 8,
+    "original_table": 28,
+    "translation_table": 92,
+    "hash_table": 156,
+    "slots": 13,
+    "charset": "UTF-8"
+  },
+  "model": "descriptor-order insertion at disk capacity",
+  "status": "match",
+  "different_slots": 0,
+  "examples": [],
+  "insertion_probe_histogram": {
+    "1": 5,
+    "2": 1,
+    "3": 2
+  },
+  "worst_insertion": {
+    "index": 2,
+    "key": "Colour",
+    "key_hex": "436f6c6f7572",
+    "trail": [
+      {
+        "slot": 12,
+        "existing_word": 2
+      },
+      {
+        "slot": 0,
+        "existing_word": 1
+      },
+      {
+        "slot": 1,
+        "existing_word": 0
+      }
+    ]
+  }
+}

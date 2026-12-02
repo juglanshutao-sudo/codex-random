@@ -1,0 +1,15 @@
+✔ queen ray stops at opponent, cliffs and board edge (2.259068ms)
+✔ source and square beyond source are legal seals (0.455187ms)
+✔ separation does not prematurely score territory (0.919577ms)
+✔ seeded openings are reproducible connected and rotationally symmetric (55.939998ms)
+✔ each move consumes precisely one free cell, finishes and has a legal reply when playable (1.402125ms)
+✔ each authored study has exactly one winning first turn against full search (38.046825ms)
+✔ replay validates every turn before installing a record (0.72299ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.489939

@@ -1,0 +1,76 @@
+<osm version="0.6" generator="Relation Rings hand-built teaching sample">
+  <node id="1" lon="0" lat="0" />
+  <node id="2" lon="10" lat="0" />
+  <node id="3" lon="10" lat="10" />
+  <node id="4" lon="0" lat="10" />
+  <node id="5" lon="1" lat="1" />
+  <node id="6" lon="9" lat="1" />
+  <node id="7" lon="9" lat="9" />
+  <node id="8" lon="1" lat="9" />
+  <node id="9" lon="3" lat="3" />
+  <node id="10" lon="7" lat="3" />
+  <node id="11" lon="7" lat="7" />
+  <node id="12" lon="3" lat="7" />
+  <node id="13" lon="4" lat="4" />
+  <node id="14" lon="6" lat="4" />
+  <node id="15" lon="6" lat="6" />
+  <node id="16" lon="4" lat="6" />
+  <way id="10">
+    <nd ref="1" />
+    <nd ref="2" />
+    <nd ref="3" />
+  </way>
+  <way id="13">
+    <nd ref="1" />
+    <nd ref="4" />
+    <nd ref="3" />
+  </way>
+  <way id="17">
+    <nd ref="5" />
+    <nd ref="6" />
+    <nd ref="7" />
+    <nd ref="8" />
+    <nd ref="5" />
+  </way>
+  <way id="19">
+    <nd ref="9" />
+    <nd ref="10" />
+    <nd ref="11" />
+    <nd ref="12" />
+    <nd ref="9" />
+  </way>
+  <way id="22">
+    <nd ref="13" />
+    <nd ref="14" />
+    <nd ref="15" />
+    <nd ref="16" />
+    <nd ref="13" />
+  </way>
+  <relation id="91">
+    <member type="way" ref="22" role="inner" />
+    <member type="way" ref="13" role="outer" />
+    <member type="way" ref="19" role="outer" />
+    <member type="way" ref="17" role="inner" />
+    <member type="way" ref="10" role="outer" />
+    <tag k="type" v="multipolygon" />
+    <tag k="name" v="Nested islands" />
+  </relation>
+  <relation id="92">
+    <member type="way" ref="10" role="outer" />
+    <member type="way" ref="13" role="inner" />
+    <tag k="type" v="multipolygon" />
+    <tag k="name" v="Review the role of the north edge" />
+  </relation>
+  <node id="21" lon="0" lat="0" />
+  <way id="26">
+    <nd ref="21" />
+    <nd ref="4" />
+    <nd ref="3" />
+  </way>
+  <relation id="93">
+    <member type="way" ref="10" role="outer" />
+    <member type="way" ref="26" role="outer" />
+    <tag k="type" v="multipolygon" />
+    <tag k="name" v="Coincident endpoints, distinct IDs" />
+  </relation>
+</osm>

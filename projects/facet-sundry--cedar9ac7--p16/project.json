@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P16",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "project_path": "projects/facet-sundry--cedar9ac7--p16",
+  "purpose": "制作形似切割玻璃的原创纸版图像",
+  "main_user_action": "制作形似切割玻璃的原创纸版图像",
+  "core_mechanism": "Bevel截面折线映射每块多边形边界距离，环境色带沿法向产生连续折面",
+  "category": "A",
+  "title": "切潮 · Breakwater",
+  "inputs_outputs": "轮廓与斜面参数→可重复色版和大幅栅格作品",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python cut.py new-print.png --width 800",
+  "demo": "plates/breakwater.png",
+  "review": "reviews/p15.md",
+  "reviews": [
+    "reviews/p15.md"
+  ],
+  "evidence": [
+    "evidence/design.md",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1.png",
+    "evidence/v2.png",
+    "evidence/v3-comparison.png",
+    "evidence/v3-tests.json"
+  ],
+  "verified_tree_commit": "26c0f91a97840c66de0d913441c51185a7b1f67c",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

@@ -49,7 +49,7 @@ const SeedCircuit = (() => {
   }
   function choices(s, after) {
     const wallet=after.stock[s.turn%2];
-    return [-1,...s.market.map((id,i)=>orders[id].cost.every((n,c)=>wallet[c]>=n)?i:-1).filter(i=>i>=0)];
+    return [-1,...s.market.map((id,i)=>id!==null && orders[id].cost.every((n,c)=>wallet[c]>=n)?i:-1).filter(i=>i>=0)];
   }
   function finish(s,a,slot) {
     if (!choices(s,a).includes(slot)) throw new Error('合约未满足');
@@ -58,7 +58,7 @@ const SeedCircuit = (() => {
     if (slot>=0) {
       id=market[slot];
       orders[id].cost.forEach((n,c)=>{stock[p][c]-=n;spent[c]+=n;});
-      vp[p]+=orders[id].vp; market[slot]=s.deck[cursor++];
+      vp[p]+=orders[id].vp; market[slot]=s.deck[cursor++] ?? null;
     }
     const record={pit:a.pit,end:a.end,n:a.path.length,take:a.take,crop:a.crop,slot,id};
     return {...s,board:a.board,stock,vp,spent,market,cursor,turn:s.turn+1,log:s.log.concat(record)};
@@ -73,14 +73,20 @@ const SeedCircuit = (() => {
   function value(s, p) {
     let worth=score(s,p);
     if (s.turn===rounds*2) return worth;
-    const best=Math.max(...s.market.map(id=>{
+    const best=Math.max(0,...s.market.filter(id=>id!==null).map(id=>{
       const o=orders[id], wallet=s.stock[p];
       const missing=o.cost.reduce((sum,need,i)=>sum+Math.max(0,need-wallet[i]),0);
       return (o.vp-o.cost[0]-o.cost[1])/(1+missing)**2;
     }));
     return worth+0.44*best;
   }
-  function bot(s, depth=2) {
+  // Unrevealed replacements stay unavailable for both sides of a forecast.
+  // Do not copy private state: the seed is sufficient to reconstruct the deck.
+  function publicPosition({board,market,turn,stock,vp}) {
+    return {board,market,turn,stock,vp,deck:[],cursor:0,log:[],spent:[0,0]};
+  }
+  function bot(position, depth=2) {
+    const s=publicPosition(position);
     const p=s.turn%2, actions=moves(s);
     if (!actions.length) throw new Error('本季已结束');
     let best=null, bestScore=-Infinity;
@@ -93,10 +99,28 @@ const SeedCircuit = (() => {
     }
     return {pit:best.pit,slot:best.slot};
   }
+  function study(position,pit) {
+    const s=publicPosition(position), p=s.turn%2, a=sow(s,pit);
+    return choices(s,a).map(slot=>{
+      const next=finish(s,a,slot);
+      let response=null;
+      if(next.turn<rounds*2){
+        const reply=bot(next,1);
+        const result=sow(next,reply.pit);
+        response={...reply,end:result.end,take:result.take,crop:result.crop,
+          order:reply.slot<0?null:next.market[reply.slot]};
+      }
+      const id=slot<0?null:s.market[slot];
+      const cost=id===null?0:orders[id].cost.reduce((sum,n)=>sum+n,0);
+      return {pit,slot,id,end:a.end,landed:a.count,harvest:a.take,crop:a.crop,
+        stock:next.stock[p],vp:next.vp[p],afterScore:score(next,p),
+        net:id===null?0:orders[id].vp-cost,response};
+    });
+  }
   function replay(seed,actions) {
     if (!Array.isArray(actions) || actions.length>rounds*2) throw new Error('棋谱无效');
     return actions.reduce((s,a)=>move(s,a[0],a[1]),start(seed));
   }
-  return {rounds,crops,orders,label,start,score,pits,sow,choices,finish,move,moves,bot,replay,random};
+  return {rounds,crops,orders,label,start,score,pits,sow,choices,finish,move,moves,bot,study,replay,random};
 })();
 if (typeof module!=='undefined') module.exports=SeedCircuit;

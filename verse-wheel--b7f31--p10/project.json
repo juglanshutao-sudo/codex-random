@@ -1,0 +1,42 @@
+{
+  "id": "20261201-b7f31-P10",
+  "project_id": "20261201-b7f31-P10",
+  "name": "verse-wheel",
+  "title": "停渡簿",
+  "category": "A",
+  "owner": "/root/p10",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "purpose": "读者生成可重复的原创散文乐章",
+  "mechanism": "六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本",
+  "entrypoint": "index.html",
+  "commands": {
+    "read": "node cli.cjs",
+    "serve": "python3 -m http.server 8010 --bind 127.0.0.1",
+    "verify": "node tests/core.cjs && python3 tests/cli.py",
+    "browser": "python3 tests/browser.py"
+  },
+  "artifacts": [
+    "evidence/folio.pdf",
+    "evidence/sample.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/decision.png",
+    "evidence/awaiting-choice.png",
+    "evidence/paired-endings.png",
+    "evidence/paired-edition.html",
+    "evidence/mobile-comparison.png"
+  ],
+  "batch_id": "20261201-b7f31",
+  "slot": "P10",
+  "project_path": "verse-wheel--b7f31--p10",
+  "core_mechanism": "六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本",
+  "verified_commit": "fd8e55a22a6533790159f4610dc84ce26b4edc0a",
+  "verified_project_tree": "bda781009ab362fdca3c74266610157425f1fe6a",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P10-accept_verse.md",
+    "../_lab/batches/20261201-b7f31/reviews/P10-root.md"
+  ],
+  "demo": "evidence/folio.pdf"
+}

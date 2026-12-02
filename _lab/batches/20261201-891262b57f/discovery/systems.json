@@ -1,0 +1,211 @@
+{
+  "research_date": "2026-12-01",
+  "primary": [
+    {
+      "title": "Compile mutable control flow into static single assignment form",
+      "field": "compilers and program analysis",
+      "user_action": "A compiler student feeds a basic-block program to a CLI, prints the transformed function and runs both forms on concrete arguments.",
+      "mechanism": "Compute reachable blocks, dominators, immediate dominators and iterated dominance frontiers. Insert φ nodes, then traverse the dominator tree with a version stack per local. A small interpreter executes φ nodes simultaneously at block entry.",
+      "input": "JSON control-flow graph with initialized integer parameters, integer arithmetic, comparisons, conditional branches and returns.",
+      "output": "SSA JSON with incoming (predecessor, value) pairs, a dominance report, and optional side-by-side return values.",
+      "challenges": [
+        "A loop-carried variable requires placing a φ at its own header through the iterated frontier.",
+        "Ordinary uses are dominated inside their blocks. A φ operand instead has to be available on its incoming edge, and mutually dependent φ assignments read the prior state."
+      ],
+      "uncertainty": "Define treatment of provably uninitialized reads and unreachable blocks before running equivalence tests. Restrict the first release to reachable, definitely initialized input.",
+      "acceptance": "Check a diamond, nested join, loop-carried sum and parallel swap. Structural verification checks unique definitions, exact predecessor sets and dominance. Compare results for all arguments in a small predeclared range against an independently executed mutable program.",
+      "resources": "A general-purpose language, standard-library JSON, finite input fixtures and an interpreter with an instruction limit. LLVM is optional comparative reading.",
+      "value": "Students can inspect the exact point where each assignment merges and connect optimizer terminology to executable behavior. LLVM's tutorial demonstrates the analogous mem2reg transformation in a production compiler.",
+      "sources": [
+        [
+          "Cytron et al., Efficiently Computing Static Single Assignment Form and the Control Dependence Graph",
+          "https://cs.brown.edu/research/pubs/techreports/reports/CS-91-21.html",
+          "Introduces dominance-frontier construction for general control-flow graphs."
+        ],
+        [
+          "LLVM Language Reference, φ instruction",
+          "https://llvm.org/docs/LangRef.html#phi-instruction",
+          "Defines incoming predecessor/value pairs, edge-use semantics and placement at block entry."
+        ],
+        [
+          "LLVM Kaleidoscope, Extending the Language with Mutable Variables",
+          "https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl07.html",
+          "Shows mem2reg promoting stack locals to SSA registers and inserting φ nodes, with a before/after example."
+        ]
+      ]
+    },
+    {
+      "title": "Count and independently certify exact-cover polyomino tilings",
+      "field": "combinatorial search",
+      "user_action": "A puzzle author enters a board and pieces, requests one tiling or an exact count, and receives coordinates that can be checked directly.",
+      "mechanism": "Normalize allowed rigid orientations, enumerate all translations that fit the board, then encode board cells and required piece identities as exact-cover columns. Search the sparsest uncovered column with reversible cover/uncover. Flood-fill empty cells after a placement and prune if a component area cannot equal a subset sum of the remaining connected-piece areas.",
+      "input": "A grid board mask that may contain holes, edge-connected required pieces with named copies, and a per-piece rotation/reflection policy.",
+      "output": "Coordinates and transforms of each chosen placement, one human-readable board, exact fixed-coordinate counts, and explored/pruned branch counts.",
+      "challenges": [
+        "Symmetric pieces generate duplicate orientations, and exchanging identical labeled copies can multiply counts. Canonicalize orientations and define labels and board-coordinate conventions before search.",
+        "Each connected remaining piece must fit within one residual component. Apply subset-sum area rejection only when it proves a component impossible, and restore sparse rows exactly on return from each branch."
+      ],
+      "uncertainty": "Component-area checks can cost more than the branches they remove. Benchmark equivalent searches with pruning enabled and disabled on rectangular and punctured boards, and report search nodes separately from elapsed time.",
+      "acceptance": "Write a separate verifier that reconstructs each transformed piece from the submitted coordinates and checks shape, legal orientation, board coverage, no overlap and exact piece usage. Compare DLX counts against a dense exhaustive enumerator on tiny boards and compare pruning on/off. For labeled dominoes on a fixed 2×n board, verify n! times the usual domino tiling count. Include an isolated odd cell as a verifiable prune case.",
+      "resources": "Standard-library CLI, bitset or integer subset sums, generated tiny board masks and a separate witness checker. A two-dimensional board and a small finite piece set keep enumeration affordable.",
+      "value": "A puzzle author can reproduce a solution or discover that a puzzle has multiple tilings, and a second checker can verify a placement without trusting the search algorithm. Sage's polyomino and exact-cover interfaces show this is an established computational workflow.",
+      "sources": [
+        [
+          "Knuth, Dancing Links",
+          "https://arxiv.org/pdf/cs/0011047",
+          "Describes reversible sparse-list search for exact cover with tiling examples."
+        ],
+        [
+          "SageMath tiling solver",
+          "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tiling.html",
+          "Exposes polyomino transformations, declared piece reuse and a board tiling solver."
+        ],
+        [
+          "SageMath dancing links documentation",
+          "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/dancing_links.html",
+          "Documents the exact-cover search interface and enumeration of solutions."
+        ]
+      ]
+    },
+    {
+      "title": "Measure LSM compaction on a replayable key-value workload",
+      "field": "storage systems",
+      "user_action": "A database learner replays one operation trace twice with different compaction thresholds and inspects the tables and read/write cost behind each answer.",
+      "mechanism": "Buffer ordered key versions in memory, flush immutable sorted runs, query newest visible versions, merge runs with a heap, and retire obsolete values and tombstones when all older overlapping runs have been included. Instrument encoded payload bytes, written run bytes and runs probed.",
+      "input": "JSONL put, delete, get, half-open range-scan, flush and compact operations, plus a run-size and trigger configuration.",
+      "output": "Key-value query results, a directory of actual sorted run files, a deterministic compaction trace and explicit read/write counters.",
+      "challenges": [
+        "Dropping a deletion marker above an older overlapping run can make a deleted value reappear.",
+        "A range scan must merge several versions in key order and suppress tombstones consistently with point reads."
+      ],
+      "uncertainty": "State the exact counter definitions and exclude filesystem metadata. First scope is single-process, deterministic replay and orderly reopen, with power-loss recovery outside its measurement claim.",
+      "acceptance": "Compare reads, deletes and scans against a sorted in-memory map throughout a seeded trace and after reopening a completed checkpoint. Exercise overwrite/delete/reinsert across multiple levels. Show identical logical results but distinct bytes written or table probes for two settings.",
+      "resources": "Temporary local disk, a standard library with binary or JSON record I/O, and synthetic sequential, random and hot-key traces.",
+      "value": "Concrete file contents reveal how deletion and compaction preserve visible state and why physical cost varies across workloads. LevelDB and RocksDB document deployments of these mechanisms, and Bigtable's paper names actual storage applications.",
+      "sources": [
+        [
+          "LevelDB implementation notes",
+          "https://github.com/google/leveldb/blob/main/doc/impl.md",
+          "Documents memtables, sorted tables, overlapping level-0 ranges and the condition for dropping deletion markers."
+        ],
+        [
+          "RocksDB compaction overview",
+          "https://github.com/meta/rocksdb/wiki/Compaction",
+          "Explains tiered and leveled merging and their different read, write and space costs."
+        ],
+        [
+          "Chang et al., Bigtable",
+          "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/",
+          "Documents use by web indexing, Google Earth and Google Finance and the diversity of their access requirements."
+        ]
+      ]
+    },
+    {
+      "title": "Compose a paragraph with a globally optimal set of line breaks",
+      "field": "computational typography and dynamic programming",
+      "user_action": "An editor supplies text and a column width, then sees both the composed lines and the exact spacing or hyphen costs that selected them.",
+      "mechanism": "Represent measured runs as boxes, adjustable spaces as glue and discretionary hyphens as penalties. Build a directed acyclic graph of legal break positions and use dynamic programming with previous-line state to minimize a documented demerit function.",
+      "input": "Plain text in a declared subset with ordinary spaces, nonbreaking spaces, hard breaks and discretionary hyphens, or explicit box/glue/penalty JSON with integer width units.",
+      "output": "A text preview plus break offsets, actual per-line adjustments, discretionary hyphens and an itemized total cost.",
+      "challenges": [
+        "A soft hyphen adds width only if its breakpoint is selected. Hard and prohibited breaks constrain all candidate paths.",
+        "Adjacent hyphenated lines couple costs across transitions, so the solver must retain enough state to distinguish partial paths ending at the same position."
+      ],
+      "uncertainty": "Glyph advances, shaping and dictionary hyphenation depend on language and font. Use premeasured runs and a stated ASCII-width preview convention for the baseline, and declare the exact supported break rules.",
+      "acceptance": "Match brute-force enumeration under the same objective for short generated paragraphs, including tied solutions, nonbreaking spans, forced breaks and no feasible line. Include a fixed example in which global optimization has strictly lower cost than greedy wrapping.",
+      "resources": "A standard library, integer or rational arithmetic, synthetic line-break fixtures and an exhaustive oracle limited to short paragraphs. No GUI or font installation is required.",
+      "value": "A change near the end of a paragraph can visibly improve an earlier line. Adobe documents this choice in its shipping Paragraph Composer and explains its effect on spacing and hyphenation.",
+      "sources": [
+        [
+          "Knuth and Plass, Breaking Paragraphs into Lines",
+          "https://gwern.net/doc/design/typography/tex/1981-knuth.pdf",
+          "The original paper describes boxes, glue, penalties, feasible breakpoints and global optimization by dynamic programming. DOI 10.1002/spe.4380111102."
+        ],
+        [
+          "Unicode Standard Annex #14",
+          "https://www.unicode.org/reports/tr14/",
+          "Defines break opportunities and distinguishes them from choosing actual line endings to fit available space."
+        ],
+        [
+          "Adobe InDesign text composition",
+          "https://helpx.adobe.com/indesign/desktop/format-and-style-text/composition-and-text-wrapping/set-text-composition.html",
+          "Explains how Paragraph Composer considers multiple breakpoints together to improve spacing and reduce hyphenation."
+        ]
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "title": "Stream audio through a rational polyphase resampler",
+      "field": "digital signal processing",
+      "user_action": "A sound editor converts a short PCM WAV between two sample rates and checks that arbitrary input block sizes yield the same signal.",
+      "mechanism": "Reduce the integer rate ratio, design a windowed low-pass FIR filter, partition taps into phases and preserve filter history and phase across blocks.",
+      "input": "Mono PCM WAV, target sample rate, and a block size.",
+      "output": "Resampled PCM WAV plus frame count, filter delay and clipping count.",
+      "challenges": [
+        "Input/output alignment and end padding determine which frames to emit and how to trim the filter tail.",
+        "Sample history and rational phase must carry between blocks to avoid clicks or drift."
+      ],
+      "uncertainty": "Choose a declared transition band and stopband tolerance for a bounded ratio family. Exclude extremes which would need multistage filters.",
+      "acceptance": "Compare a reference zero-insert/filter/decimate implementation before quantization on miniature fixtures. Test impulse delay, constant level, off-band tone rejection and exact block-size invariance.",
+      "resources": "Standard-library WAV I/O, generated impulses/tones, and optional SciPy for independent numerical comparison.",
+      "value": "One audio fixture can teach sampling theory, spectral quality and stateful streaming. libsamplerate documents a real quality failure when stateless whole-file processing is applied independently to successive chunks.",
+      "sources": [
+        [
+          "SciPy resample_poly",
+          "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html",
+          "Documents rational upsampling, low-pass filtering, downsampling and boundary extension."
+        ],
+        [
+          "SciPy upfirdn",
+          "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.upfirdn.html",
+          "Specifies polyphase upsample/filter/downsample and its computational cost."
+        ],
+        [
+          "libsamplerate FAQ",
+          "https://libsndfile.github.io/libsamplerate/faq.html",
+          "Explains why continuous streaming requires retained state and why signal peaks can grow."
+        ]
+      ]
+    },
+    {
+      "title": "Find two concrete parses of an ambiguous input",
+      "field": "formal languages and parsing",
+      "user_action": "A grammar author submits a token sequence, checks membership and asks for two distinct derivations when ambiguity is present.",
+      "mechanism": "Compute a token-position Earley chart with prediction, scanning and completion. Deduplicate recognition items but retain packed alternatives for the same symbol and span. Traverse the packed forest to extract two distinct derivations.",
+      "input": "Grammar productions with terminal tokens and a token array. Scope the first release to epsilon-free productions and acyclic unit-production chains to ensure the requested witnesses are finite.",
+      "output": "Accept/reject result, chart sizes, a shared forest and up to two witness trees whose leaves reconstruct the input.",
+      "challenges": [
+        "Deduplicating chart states must preserve distinct split points even when different derivations agree on the recognized span.",
+        "Left-recursive rules require a worklist and incremental completion; expanding all parse trees can consume exponential space."
+      ],
+      "uncertainty": "The forest can grow quickly on long ambiguous input. Limit the witness count, measure forest size against input length and document the valid grammar subset.",
+      "acceptance": "Generate short sentences with an independent bounded derivation enumerator, check membership and ambiguity separately, and check both extracted trees against production rules and original tokens. The grammar S → S S | x should give 1, 1, 2 and 5 parses for strings of lengths 1–4.",
+      "resources": "Standard-library chart and forest maps, a small arithmetic grammar and synthetic token arrays. Lark serves as an optional cross-check.",
+      "value": "Two printed derivations expose the exact grammatical ambiguity. Lark demonstrates this workflow on a real implemented parser and offers a packed-forest API for efficient traversal.",
+      "sources": [
+        [
+          "Lark parsing algorithms",
+          "https://lark-parser.readthedocs.io/en/stable/parsers.html",
+          "Documents its general Earley parser and use of a shared packed parse forest to represent ambiguity."
+        ],
+        [
+          "Lark forest API",
+          "https://lark-parser.readthedocs.io/en/stable/forest.html",
+          "Defines symbol nodes and individual packed derivations with rule-specific child references."
+        ],
+        [
+          "Lark ambiguity example",
+          "https://lark-parser.readthedocs.io/en/stable/examples/fruitflies.html",
+          "Presents an executable grammar giving two distinct structures for the same words."
+        ]
+      ]
+    }
+  ],
+  "excluded_after_registry_check": [
+    {
+      "title": "Explain recursive Datalog results with replayable proofs",
+      "reason": "Original primary demoted because an independently claimed positive Datalog project overlaps its core."
+    }
+  ]
+}

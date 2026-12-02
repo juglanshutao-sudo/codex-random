@@ -1,0 +1,49 @@
+{
+  "calibration": {
+    "free": 4.296462334213528,
+    "curvature": 4.579949444841124,
+    "spread": 4.338988327268307
+  },
+  "comparator": "free",
+  "test_meshes": 12,
+  "measurements": {
+    "192": {
+      "held_silhouette": 4.676811335713582,
+      "held_comparator": 4.686133235747799,
+      "gain": 0.0019892520261919344,
+      "ci95": [
+        -0.03529820670889223,
+        0.04673768614135381
+      ],
+      "surface_change": -0.0022195392983996864,
+      "decision": "refuted",
+      "counterexamples": [
+        "braid-1",
+        "flute-1",
+        "flute-3",
+        "pod-1",
+        "pod-3",
+        "ridge-1",
+        "ridge-3"
+      ]
+    },
+    "96": {
+      "held_silhouette": 2.3618943085931074,
+      "held_comparator": 2.3757063451555247,
+      "gain": 0.005813865249205685,
+      "ci95": [
+        -0.02211866245173531,
+        0.040774527042944986
+      ],
+      "surface_change": -0.0022195392983996864,
+      "decision": "refuted",
+      "counterexamples": [
+        "flute-1",
+        "flute-3",
+        "pod-1",
+        "pod-2",
+        "ridge-1"
+      ]
+    }
+  }
+}

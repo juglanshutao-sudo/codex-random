@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "project_path": "fox-thread--7c41--p09",
+  "purpose": "印刷逻辑游戏",
+  "core_mechanism": "在闭辫结交叉上按Fox三色关系推理并出示唯一解或分歧点",
+  "inputs_outputs": "辫与色线索→可玩关卡、题卡、裁判和证明",
+  "schema_version": "1.0",
+  "title": "Fox Thread · 三色缆结",
+  "name": "Fox Thread · 三色缆结",
+  "category": "B",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python -m http.server 8100 --bind 127.0.0.1",
+  "entry": "index.html",
+  "demo": "evidence/plates.pdf",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": false,
+  "validated_commit": "8d640ec289267cccc7581bbc89e259f734f0db56",
+  "evidence": [
+    "evidence/plates.pdf"
+  ],
+  "technical_form": "浏览器 ES 模块游戏和 PDF 题册",
+  "main_user_action": "印刷逻辑游戏：辫与色线索→可玩关卡、题卡、裁判和证明",
+  "keywords": [
+    "印刷逻辑游戏",
+    "Fox Thread"
+  ],
+  "registration_sequence": 842
+}

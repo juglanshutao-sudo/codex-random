@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P06",
+  "slot": "P06",
+  "title": "纸上沟通路径 · Board Route",
+  "category": "C",
+  "path": "board-route--f032a235--p06",
+  "purpose": "沟通板使用者制作离线备用沟通册",
+  "core_mechanism": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
+  "inputs_outputs": "Open Board 包 → 纸页、词汇索引和按键路径",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
+    "V2": "eebd2d1c15c5c0c9783ff04d09b1841a96e30d52",
+    "V3": "949b9c99dbb738254f275341362df27b73e0512c"
+  },
+  "owner": "/root/p06",
+  "review": "reviews/README.md",
+  "run": "python3 board_route.py build examples/daybook.obz book",
+  "demo": "artifacts/verified/daybook.pdf",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "71860b3f4d661d63d026dca3be768b14de717b31"
+  }
+}

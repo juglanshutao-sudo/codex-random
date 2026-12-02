@@ -1,0 +1,40 @@
+{
+  "project_id": "20261201-7f42d6a9-P02",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P02",
+  "name": "Jam Memory",
+  "category": "F",
+  "purpose": "交通流仿真研究者",
+  "main_user_action": "改变观测窗检查初始拥堵能保持多久",
+  "core_mechanism": "在周期路上用慢启动和标准同步更新做成对运行，对照相同车数的自由与聚簇初值",
+  "inputs_outputs": "环长、密度、种子和时间窗 → 流量差及窗口敏感性",
+  "distinct_from_related_projects": [
+    "与车队列调度及均匀班距不同，检测初始化滞回"
+  ],
+  "title": "车流记忆 · Jam Memory",
+  "owner_task": "/root/p02",
+  "path": "jam-memory--7f42--p02",
+  "technical_form": "Python + C99",
+  "status": "研发与独立复验通过",
+  "version": "cfbba80aebba",
+  "source_commit": "cfbba80aebbadf8b4d26b8a24d95bbc4bca2dd4d",
+  "entrypoint": "study.py",
+  "run": "python study.py --config experiment.json --out out/main",
+  "demo": "results/memory.png",
+  "evidence": [
+    "results/result.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_literature",
+    "/root/review_methods",
+    "/root/review_replication"
+  ],
+  "keywords": [
+    "交通流",
+    "慢启动",
+    "稀有事件"
+  ]
+}

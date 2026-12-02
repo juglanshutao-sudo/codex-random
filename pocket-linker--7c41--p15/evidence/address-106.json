@@ -1,0 +1,52 @@
+{
+  "verified": true,
+  "size": 34,
+  "sha256": "741dfbcae79e6932490ac81562d9ed31fbea4f93d41b7cc9f2d4a2d898d93eae",
+  "byte": {
+    "address": 262,
+    "image_offset": 5,
+    "byte": "01",
+    "object": "driver",
+    "section": ".text",
+    "kind": "relocation",
+    "section_offset": 2,
+    "input_byte": "00",
+    "field_byte": 1,
+    "patch": {
+      "object": "driver",
+      "section": ".text",
+      "offset": 1,
+      "type": "ABS16",
+      "symbol": "handler",
+      "bound_object": "override",
+      "S": 280,
+      "A": 1,
+      "P": 261,
+      "value": 281,
+      "before": "0000",
+      "written": "1901"
+    },
+    "candidates": [
+      {
+        "object": "fallback",
+        "name": "handler",
+        "binding": "weak",
+        "section": ".text",
+        "offset": 2,
+        "address": 274,
+        "selected": false,
+        "decision": "overridden by strong"
+      },
+      {
+        "object": "override",
+        "name": "handler",
+        "binding": "strong",
+        "section": ".text",
+        "offset": 0,
+        "address": 280,
+        "selected": true,
+        "decision": "bound"
+      }
+    ]
+  }
+}

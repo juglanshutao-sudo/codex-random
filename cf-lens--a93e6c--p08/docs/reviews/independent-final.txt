@@ -1,0 +1,151 @@
+snapshot 8eee21612d80bb1057ba4fe1d1b66f6faa219474 project 08 /tmp/a93e6c-rtools-final-p08-export
+platform Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+NumPy, SciPy 2.3.5 1.17.0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/pilot.py 
+index=3 raw=9999 transform_first=119.99000 equals_stored_fill=False
+SciPy_reference_mask_at_3=True valid_points=14/15
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/verify.py 
+test_bad_request_preserves_outputs (__main__.Acceptance.test_bad_request_preserves_outputs) ... ok
+test_exact_equality (__main__.Acceptance.test_exact_equality) ... ok
+test_original_domain_and_negative_scale (__main__.Acceptance.test_original_domain_and_negative_scale) ... ok
+test_upstream_temperature_decoder (__main__.Acceptance.test_upstream_temperature_decoder) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.704s
+
+OK
+exit 0
+local SciPy upstream and release SHA c32c0c0eca49d904f8df5fec254affe431ea1b7a6df554ef0c9cdf47d8de5829 c32c0c0eca49d904f8df5fec254affe431ea1b7a6df554ef0c9cdf47d8de5829
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py list data/example_2.nc 
+{
+  "Temperature": {
+    "dimensions": [
+      "Temperature"
+    ],
+    "shape": [
+      15
+    ],
+    "dtype": ">i4",
+    "attributes": {
+      "scale_factor": 0.009999999776482582,
+      "missing_value": 9999,
+      "_FillValue": 9999,
+      "add_offset": 20
+    }
+  }
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit data/example_2.nc Temperature --per-status 20 --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/temp 
+15 values; 14 valid; 15 sample rows → /tmp/a93e6c-rtools-p08-run-0tptfv8e/temp
+report_id=c6db9cbcef83dfe4c371db2cdb4853b69c5dec8c3223f75258c9d1cb17808c54
+exit 0
+Scipy temperature all 15 samples: max absolute error 0.0 counts {'valid': 14, 'fill': 1, 'missing': 0, 'nonfinite': 0, 'below': 0, 'above': 0, 'overflow': 0}
+source https://raw.githubusercontent.com/pydata/xarray-data/master/air_temperature.nc c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit /tmp/a93e6c-rtools-cases/air_temperature.nc air --point 0,0,0 --point 2919,24,52 --chunk-size 9941 --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/nmc 
+3869000 values; 3869000 valid; 2 sample rows → /tmp/a93e6c-rtools-p08-run-0tptfv8e/nmc
+report_id=644bbc2a265268fecb85ff70f1e4e9679fe8a381ca2571e7015339ec7b477f0a
+exit 0
+NMC reopened summary {'schema_version': 2, 'sampling': {'per_status': 1, 'requested': [[0, 0, 0], [2919, 24, 52]]}, 'tool_version': '3.0.0', 'sha256': 'c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b', 'variable': 'air', 'dimensions': ['time', 'lat', 'lon'], 'shape': [2920, 25, 53], 'dtype': '>i2', 'attributes': {'long_name': '4xDaily Air temperature at sigma level 995', 'units': 'degK', 'scale_factor': 0.01}, 'rule': {'fill': -32767, 'fill_source': 'default', 'missing': [], 'effective_min': -32766, 'effective_max': None, 'range_source': 'inferred from fill', 'unsigned': False, 'scale': 0.01, 'offset': 0.0, 'warnings': []}, 'total': 3869000, 'counts': {'valid': 3869000, 'fill': 0, 'missing': 0, 'nonfinite': 0, 'below': 0, 'above': 0, 'overflow': 0}, 'physical_range': [221.0, 317.40000000000003], 'sample_rows': 2, 'source_name': 'air_temperature.nc', 'size_bytes': 7751328} samples [{'sha256': 'c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b', 'variable': 'air', 'index': '[0,0,0]', 'coordinates': '{"time":{"value":1867128.0,"units":"hours since 1800-01-01"},"lat":{"value":75.0,"units":"degrees_north"},"lon":{"value":200.0,"units":"degrees_east"}}', 'stored': '24120', 'packed': '24120', 'status': 'valid', 'physical': '241.20000000000002', 'units': 'degK', 'selection': 'requested'}, {'sha256': 'c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b', 'variable': 'air', 'index': '[2919,24,52]', 'coordinates': '{"time":{"value":1884642.0,"units":"hours since 1800-01-01"},"lat":{"value":15.0,"units":"degrees_north"},"lon":{"value":330.0,"units":"degrees_east"}}', 'stored': '29569', 'packed': '29569', 'status': 'valid', 'physical': '295.69', 'units': 'degK', 'selection': 'requested'}]
+netCDF-C independently read [0, 0, 0] 24120 * 0.01 = 241.20000000000002
+netCDF-C independently read [2919, 24, 52] 29569 * 0.01 = 295.69
+NMC independent full decoded range 221.0 317.40000000000003 count 3869000
+NC_BYTE actual attrs {'_Unsigned': b'true', 'valid_range': array([  0, 250], dtype='>i2')} raw [0, 127, -56, -1] unsigned [0, 127, 200, 255]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit /tmp/a93e6c-rtools-cases/unsigned-byte.nc v --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/unsigned --per-status 10 
+4 values; 3 valid; 4 sample rows → /tmp/a93e6c-rtools-p08-run-0tptfv8e/unsigned
+report_id=0a635234f39d648da3d4851eadc8955e607137d84c8cd61adf339146e09e4413
+exit 0
+Final unsigned [('0', '0', 'valid'), ('127', '127', 'valid'), ('-56', '200', 'valid'), ('-1', '255', 'above')]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit data/example_2.nc Temperature --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/err --point 15 
+cf-lens: point '15' is outside zero-based shape (15,)
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit data/example_2.nc Temperature --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/temp 
+cf-lens: destination exists: /tmp/a93e6c-rtools-p08-run-0tptfv8e/temp
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/test_byte.py 
+test_domain_and_flags (__main__.Byte.test_domain_and_flags) ... ok
+test_invalid_point_has_one_diagnostic (__main__.Byte.test_invalid_point_has_one_diagnostic) ... ok
+test_outside_domain_and_error_cleanup (__main__.Byte.test_outside_domain_and_error_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.758s
+
+OK
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/test_provenance.py 
+test_changed_source_and_invalid_schema (__main__.Provenance.test_changed_source_and_invalid_schema) ... ok
+test_deleted_and_coherently_reselected_rows (__main__.Provenance.test_deleted_and_coherently_reselected_rows) ... ok
+test_legacy_report (__main__.Provenance.test_legacy_report) ... ok
+test_native_reader_independently_rejects_wrong_code_or_rank (__main__.Provenance.test_native_reader_independently_rejects_wrong_code_or_rank) ... ok
+test_source_replay_and_detached_receipt (__main__.Provenance.test_source_replay_and_detached_receipt) ... ok
+test_tamper_diagnostics_and_no_repair (__main__.Provenance.test_tamper_diagnostics_and_no_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.816s
+
+OK
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify data/example_2.nc evidence/v3-temperature --expected-id 28dcafa9f7ff6c8bc826f46334c7674b7625542065afcd3987bbfcaf4445410e 
+{
+  "status": "verified",
+  "sha256": "c32c0c0eca49d904f8df5fec254affe431ea1b7a6df554ef0c9cdf47d8de5829",
+  "report_id": "28dcafa9f7ff6c8bc826f46334c7674b7625542065afcd3987bbfcaf4445410e",
+  "variable": "Temperature",
+  "scanned_values": 15,
+  "native_sample_reads": 3,
+  "netcdf_c": "4.9.3",
+  "sampling": "replayed",
+  "receipt_matched": true
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify /tmp/a93e6c-rtools-cases/air_temperature.nc evidence/v3-air-report --expected-id 8f7e0edab07efa412cb5e6c4bbb3e234539bf251f50fb228fe6a7407a5f71f07 
+{
+  "status": "verified",
+  "sha256": "c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b",
+  "report_id": "8f7e0edab07efa412cb5e6c4bbb3e234539bf251f50fb228fe6a7407a5f71f07",
+  "variable": "air",
+  "scanned_values": 3869000,
+  "native_sample_reads": 3,
+  "netcdf_c": "4.9.3",
+  "sampling": "replayed",
+  "receipt_matched": true
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify data/example_2.nc evidence/v1-temperature 
+{
+  "status": "verified",
+  "sha256": "c32c0c0eca49d904f8df5fec254affe431ea1b7a6df554ef0c9cdf47d8de5829",
+  "report_id": "5b1ec7e76cb4ddfdb69098d785bbf2eeb3a42bd16ce2f11d1e3fa8701911b7ff",
+  "variable": "Temperature",
+  "scanned_values": 15,
+  "native_sample_reads": 3,
+  "netcdf_c": "4.9.3",
+  "sampling": "legacy rows only",
+  "receipt_matched": false
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py audit /tmp/a93e6c-rtools-cases/air_temperature.nc air --out /tmp/a93e6c-rtools-p08-run-0tptfv8e/fresh --point 391,7,5 --chunk-size 7777 
+3869000 values; 3869000 valid; 2 sample rows → /tmp/a93e6c-rtools-p08-run-0tptfv8e/fresh
+report_id=3899ca9d6599546671c75dd56744cc98773e072caa88306e868cfe81f2711c72
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify /tmp/a93e6c-rtools-p08-run-0tptfv8e/renamed.nc /tmp/a93e6c-rtools-p08-run-0tptfv8e/fresh --expected-id 3899ca9d6599546671c75dd56744cc98773e072caa88306e868cfe81f2711c72 --chunk-size 32000 
+{
+  "status": "verified",
+  "sha256": "c606b89c35970a2983b914b76df4adbb409003ef34aa7cfd7f582e41f307482b",
+  "report_id": "3899ca9d6599546671c75dd56744cc98773e072caa88306e868cfe81f2711c72",
+  "variable": "air",
+  "scanned_values": 3869000,
+  "native_sample_reads": 2,
+  "netcdf_c": "4.9.3",
+  "sampling": "replayed",
+  "receipt_matched": true
+}
+exit 0
+newly chosen NMC points [('[0,0,0]', '24120', '241.20000000000002'), ('[391,7,5]', '27740', '277.40000000000003')]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify /tmp/a93e6c-rtools-cases/air_temperature.nc /tmp/a93e6c-rtools-p08-run-0tptfv8e/fresh --expected-id 3899ca9d6599546671c75dd56744cc98773e072caa88306e868cfe81f2711c72 
+cf-lens: report receipt differs from expected-id
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cf_lens.py verify /tmp/a93e6c-rtools-cases/air_temperature.nc /tmp/a93e6c-rtools-p08-run-0tptfv8e/fresh 
+cf-lens: samples.csv line 3, field physical differs from source replay
+exit 2
+FINAL INDEPENDENT CHECKS COMPLETED

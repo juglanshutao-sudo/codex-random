@@ -1,0 +1,296 @@
+{
+  "reviewer": "/root",
+  "environment": "Linux x86_64, CPython 3.12.14, Node 24.22.3, GCC 14.2, Chromium 156",
+  "projects": {
+    "P11": {
+      "archived_commit": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+      "commands_and_results": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "rc": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "identical": null,
+          "diagnostic": "----------------------------------------------------------------------\nRan 10 tests in 0.151s\n\nOK"
+        },
+        {
+          "command": "python -B tests/workflow.py",
+          "rc": 0,
+          "stdout_sha256": "79a69e2da3914b5690a0393eddf4e14beae4b1a53ca28c7d4cf8acab9223bca2",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B tests/label_proof.py",
+          "rc": 0,
+          "stdout_sha256": "303f1c924c2c11681508845702c04ab96103c8d2760d28af091eb86f379a6714",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B tests/audit_rehearsal.py",
+          "rc": 0,
+          "stdout_sha256": "4a3cebb3cb369d765ca9d9a0e5521816457f4b014705e324d63519758725e891",
+          "identical": null,
+          "diagnostic": ""
+        }
+      ]
+    },
+    "P12": {
+      "archived_commit": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+      "commands_and_results": [
+        {
+          "command": "make -B -j2 check",
+          "rc": 0,
+          "stdout_sha256": "6e38957f6877f6eb3cf600639a989922cf55c9b8999191294e30b67c415566a4",
+          "identical": null,
+          "diagnostic": "OK\n.......\n----------------------------------------------------------------------\nRan 7 tests in 3.139s\n\nOK"
+        }
+      ]
+    },
+    "P13": {
+      "archived_commit": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+      "commands_and_results": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "rc": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "identical": null,
+          "diagnostic": "----------------------------------------------------------------------\nRan 12 tests in 0.764s\n\nOK"
+        },
+        {
+          "command": "python -B reproduce.py roundtrip",
+          "rc": 0,
+          "stdout_sha256": "cf25f4afa77a9620811e3a3f9f728eacae0d202fa874cfc74334dabb91fc28a4",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "reproduced": "decisions.tsv",
+          "sha256": "0355601a13577da12d7bfdc07aa9f2f5dbbaa59dd4eb6da2e4cc5d1e50e39546"
+        },
+        {
+          "reproduced": "model.json.gz",
+          "sha256": "51369f5f17fc20ee282b2cd3f9f8e322edfb949d6bd8417066b836e8dcaf1b75"
+        },
+        {
+          "reproduced": "predictions.tsv",
+          "sha256": "1cebeaf0730aa5314f4fef500e9429090f78515530c39d7afd3e41a8c075f3e8"
+        },
+        {
+          "reproduced": "priority-decisions.tsv",
+          "sha256": "890a4a5586765ba9ca1494ebbc3e55d507728754d2f13a418819b6beada11ff8"
+        },
+        {
+          "reproduced": "priority-partial.conllu",
+          "sha256": "3a5852fdd2e08fc5da2c0847dc0196612657b2bc9c4a3755066c231f38856442"
+        },
+        {
+          "reproduced": "queue.tsv",
+          "sha256": "8791b7516759117f3b278c139d13c34b1949da8ec7a65ac31df2950ad241d51f"
+        },
+        {
+          "reproduced": "reviewed.conllu",
+          "sha256": "b70d1eb97807d207eaed08f31f16c8b506cf266fe13169a30ae53b46e473a55a"
+        },
+        {
+          "reproduced": "v1-test.json",
+          "sha256": "7b4a8f5d72d28a422cc9d9ebca8dcca5fedf2625ed96d200365994ef2fc7a0c6"
+        },
+        {
+          "reproduced": "v3-budget100.json",
+          "sha256": "46efda9d35cca270f46c394593449463f9d7c3e02a24122f23b6ab38241eb314"
+        },
+        {
+          "command": "python -B tagger.py evaluate evidence/model.json.gz data/en_atis-ud-test.conllu.gz --review-budget 100",
+          "rc": 0,
+          "stdout_sha256": "46efda9d35cca270f46c394593449463f9d7c3e02a24122f23b6ab38241eb314",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "test_scores": {
+            "model_sha256": "22ec46ff0b322e458a4150f468570a50a7e2164ab793f8bfd70bcf65c2fdc117",
+            "holdout_sha256": "88c9e20ac2f82e6b218e3cb9f2ec347db8105f4f5fa9d4a4354044d87c8585a4",
+            "input_sentences": 586,
+            "evaluated_sentences": 586,
+            "excluded_training_overlap": 0,
+            "excluded_holdout_duplicates": 0,
+            "overall": {
+              "n": 6580,
+              "model_correct": 6510,
+              "baseline_correct": 6315,
+              "model_accuracy": 0.9893617021276596,
+              "baseline_accuracy": 0.959726443768997
+            },
+            "known": {
+              "n": 6537,
+              "model_correct": 6473,
+              "baseline_correct": 6303,
+              "model_accuracy": 0.9902095762582225,
+              "baseline_accuracy": 0.9642037631941257
+            },
+            "oov": {
+              "n": 43,
+              "model_correct": 37,
+              "baseline_correct": 12,
+              "model_accuracy": 0.8604651162790697,
+              "baseline_accuracy": 0.27906976744186046
+            },
+            "top_errors": [
+              {
+                "gold": "ADV",
+                "predicted": "ADJ",
+                "count": 15
+              },
+              {
+                "gold": "NOUN",
+                "predicted": "PROPN",
+                "count": 8
+              },
+              {
+                "gold": "ADV",
+                "predicted": "PROPN",
+                "count": 4
+              },
+              {
+                "gold": "ADJ",
+                "predicted": "ADV",
+                "count": 4
+              },
+              {
+                "gold": "PROPN",
+                "predicted": "ADJ",
+                "count": 3
+              },
+              {
+                "gold": "AUX",
+                "predicted": "VERB",
+                "count": 3
+              },
+              {
+                "gold": "VERB",
+                "predicted": "NOUN",
+                "count": 3
+              },
+              {
+                "gold": "PROPN",
+                "predicted": "NOUN",
+                "count": 2
+              },
+              {
+                "gold": "DET",
+                "predicted": "PRON",
+                "count": 2
+              },
+              {
+                "gold": "PART",
+                "predicted": "ADP",
+                "count": 2
+              },
+              {
+                "gold": "ADJ",
+                "predicted": "PROPN",
+                "count": 2
+              },
+              {
+                "gold": "VERB",
+                "predicted": "AUX",
+                "count": 2
+              }
+            ],
+            "review_budget": {
+              "requested_tokens": 100,
+              "eligible_tokens": 6580,
+              "selected_tokens": 100,
+              "total_errors": 70,
+              "errors_captured": 38,
+              "errors_missed": 32,
+              "precision": 0.38,
+              "error_recall": 0.5428571428571428,
+              "uniform_sample_expected_captured": 1.0638297872340425
+            }
+          }
+        }
+      ]
+    },
+    "P15": {
+      "archived_commit": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+      "commands_and_results": [
+        {
+          "command": "python -B tests/verify.py",
+          "rc": 0,
+          "stdout_sha256": "029d2bc3685b85d88e334855e4300a5efc47d826ed78b9a0a6955b515f0d93e3",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B tests/rim.py",
+          "rc": 0,
+          "stdout_sha256": "36bd21605fb0b8cc919424231d1877bfa40860ac0d9f4fdacbee4fdb4042632e",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B tests/field.py",
+          "rc": 0,
+          "stdout_sha256": "0144a29eadf41d4c1596686971bdddb281dd34ff1f188c60ede3aad16cd15b88",
+          "identical": null,
+          "diagnostic": ""
+        }
+      ]
+    },
+    "P16": {
+      "archived_commit": "467f883e1ad8f065f00f061d05e4f86c3627fb4d",
+      "commands_and_results": [
+        {
+          "command": "python -B -m unittest discover -s tests -q",
+          "rc": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "identical": null,
+          "diagnostic": "----------------------------------------------------------------------\nRan 23 tests in 7.693s\n\nOK"
+        },
+        {
+          "command": "python -B panel_benchmark.py",
+          "rc": 0,
+          "stdout_sha256": "f06d3ee435b4ed18ccef73b7d28ff214c36576a5bdd6f61339a780cf9262a535",
+          "identical": "evidence/v3/panel-grid.csv",
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B benchmark.py",
+          "rc": 0,
+          "stdout_sha256": "74f0648ed8bd77cfb0ea5c500795e5b6149568fea65bf2cb13d36d18c0fe3282",
+          "identical": "evidence/v1/sweep.csv",
+          "diagnostic": ""
+        }
+      ],
+      "prior_snapshot": "b80f3beff07f14aca5884bb157f7608fd17dae04"
+    },
+    "P14": {
+      "archived_commit": "9b1b6a4ab3184d72bfde41e1ca7e2b92ba049214",
+      "commands_and_results": [
+        {
+          "command": "node tests/runs.cjs",
+          "rc": 0,
+          "stdout_sha256": "d6d836023c123d8457e087df4e8728a14c278bafb020010a6c12be861e510783",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "node tests/archive.cjs",
+          "rc": 0,
+          "stdout_sha256": "5217c85f4495066aa05d06d754b1706e95906e3edcb87f934aa553ed36d1c282",
+          "identical": null,
+          "diagnostic": ""
+        },
+        {
+          "command": "python -B tests/browser.py",
+          "rc": 0,
+          "stdout_sha256": "466a3844468fdcf3bd388f3331daee3da6dbd3d27eb961107e5694ef5a53f4c0",
+          "identical": null,
+          "diagnostic": ""
+        }
+      ]
+    }
+  }
+}

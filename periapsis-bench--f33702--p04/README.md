@@ -34,7 +34,7 @@ python -m unittest -v
 * `mean` 和 `cubic` 对 f(E)=E−e sin E−M 迭代。后者取 (1−e)x + ex³/6 = |M| 的正根作为初值。用数学初始界建立搜索区间，随后按 binary64 残差符号更新端点。Newton 提议落出搜索区间时取中点。邻近真根时符号可能因舍入而翻转，真根可能落在更新后的区间之外。数学上的唯一根来自 f′≥1−e>0。输入符号单独处理。
 * `bisect` 采用相同残差，每步取中点。 `loose` 在相同 M 初值迭代中额外启用绝对残差提前停止。四种方法均记录计算得到的残差和高精度残差。 `analytic` 为圆轨道或 M=0 的解析解，`float_zero` 表示浮点残差为零，`adjacent` 为两边界浮点数相邻，`unchanged` 为更新后数值不变，`residual` 为达到松阈值，`limit` 为已用尽预算。数值停止状态本身不能证明误差小。
 * |E|<0.5 时通过 E³ 起头的泰勒展开求 E−sin E，导数用 (1−e)+2e sin²(E/2)，轨道坐标用稳定的等价公式 x=(1−e)−2sin²(E/2)，y=√((1−e)(1+e)) sin E。长度均除以半长轴 a。
-* 参考计算从二进制浮点输入的精确整数比分数起步，使用 90 位十进制工作精度、直接正弦和独立高精度区间二分，再计算真近点角和位置。角误差比较双精度 atan2(y,x) 与高精度 atan2，使用最短圆弧。E_error 与 ref_residual 各有单独列，误差指标数值同时包含求根与适用的坐标转换误差。
+* 参考计算从二进制浮点输入的精确整数比分数起步，从 90 位十进制工作精度起步，非零 M 另加 max(0, ⌈−2 log₁₀ |M|⌉) 位、直接正弦和独立高精度区间二分，再计算真近点角和位置。角误差比较双精度 atan2(y,x) 与高精度 atan2，使用最短圆弧。E_error 与 ref_residual 各有单独列，误差指标数值同时包含求根与适用的坐标转换误差。
 * 结果覆盖 40 个预定正均角输入、18 个常规对照和 10 个边界对照，四条方法合计 272 行。13 位以上的输入数字只是二进制浮点的标识。此网格并非轨道群体样本，求解误差也没有计入天体摄动或模型误差。
 
 ## 文献、范围与复现依据
@@ -49,7 +49,7 @@ python -m unittest -v
 
 主网格主动沿 M∝(1−e)³ᐟ² 取样，可能漏掉基本二分的坏条件。用固定的 12 个十进制 M 以及最小正 binary64 数，与 7 个偏心率交叉得到 91 个输入。原浮点二分法在 4 个输入耗尽 64 次预算。补充方法 `tight` 利用 1−cos t ≥ 2t²/π² (0≤t≤π) 积分得到 E−sin E ≥ 2E³/(3π²)，进而用 (16M/e)^(1/3) 收紧原上界。这使 4 个超限均恢复，并将最大求值次数降至 54。两个方法的中位数均为 53。这个事后发现独立于预先声明的两项假设。
 
-当 |M|<2⁻⁹⁷⁰ 时，E 的三次修正相对线性项小于 2⁻¹⁷⁸¹；除松残差基线外，其余方法直接返回 M/(1−e)，记录为 `linear_limit`。这样规避了次正规残差因下溢而虚报零的问题。ref_residual_decimal 保留极小残差，position_error_over_radius 以该时刻的真实焦距为单位。运行 `python stress.py --out reproduced` 可重建 [全部 182 条压力记录](evidence/bracket_stress.csv)。命令返回 JSON 摘要，仓库里的 [bracket_summary.json](evidence/bracket_summary.json) 为一次实测。变体的性能结论仅针对这 91 个输入。
+当 |M|<2⁻⁹⁷⁰ 时，E 的三次修正相对线性项小于 2⁻¹⁷⁸¹；除松残差基线外，其余方法直接返回 M/(1−e)，记录为 `linear_limit`。这样规避了次正规残差因下溢而虚报零的问题。E_error_decimal 和 ref_residual_decimal 分别保留极小角误差和残差，position_error_over_radius 以该时刻的真实焦距为单位。运行 `python stress.py --out reproduced` 可重建 [全部 182 条压力记录](evidence/bracket_stress.csv)。命令返回 JSON 摘要，仓库里的 [bracket_summary.json](evidence/bracket_summary.json) 为一次实测。变体的性能结论仅针对这 91 个输入。
 
 
 ## 复核舍入对迭代方向的影响
@@ -59,3 +59,5 @@ python -m unittest -v
 ```sh
 python bench.py sign 0x1.fffffffffffffp-1 0x1.658b42bc95019p-6 0.51
 ```
+
+[独立评审、问题与复验](docs/reviews/README.md)

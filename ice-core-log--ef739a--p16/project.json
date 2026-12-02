@@ -1,0 +1,53 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "category": "E",
+  "core_mechanism": "按钻孔分组留出评估地层分类树，并按验证集损失剪枝、导出每次分裂的解释",
+  "purpose": "层序标注研究者",
+  "main_user_action": "训练、审查分裂、导出可解释岩相预测",
+  "inputs_outputs": "有标签的钻孔测井数值→剪枝树、未见钻孔标注及决策路径",
+  "project_path": "ice-core-log--ef739a--p16",
+  "claim_event_id": "20261202-ef739a/P16/1",
+  "claim_sequence": 496,
+  "title": "岩相判读树",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Ice Core Log",
+  "form": "Python CLI",
+  "keywords": [
+    "树模型",
+    "岩相解释",
+    "留井验证",
+    "测井",
+    "剪枝"
+  ],
+  "entrypoint": "facies.py",
+  "run": "python3 facies.py predict evidence/force-run/model.json examples/interval.csv",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "evidence/well-accuracy.png",
+    "PROTOCOL.md",
+    "data/NOTICE.md",
+    "evidence/v0.txt",
+    "evidence/v1-run.txt",
+    "evidence/force-run/metrics.json",
+    "evidence/force-run/model.json",
+    "evidence/reviewed.jsonl",
+    "evidence/v1-tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/crosscheck.json",
+    "evidence/v3-tests.txt"
+  ],
+  "summary": "训练可解释的岩相分类树，再把十口井逐一留出，查看准确率增益与少数岩相的漏判。",
+  "demo": "evidence/predictions.jsonl",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P16/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/well-accuracy.png",
+  "independent_reviewers": [
+    "p05"
+  ]
+}

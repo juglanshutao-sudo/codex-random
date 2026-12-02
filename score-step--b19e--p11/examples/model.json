@@ -1,0 +1,38 @@
+{
+  "format": "score-step-crf-v1",
+  "epochs": 80,
+  "regularization": 0.01,
+  "takes": 9,
+  "pieces": [
+    "copper-window",
+    "hazel-key",
+    "lantern-walk",
+    "low-tide",
+    "night-post",
+    "reed-boat",
+    "ribbon-bridge",
+    "tin-roof"
+  ],
+  "score_sha256": [
+    "119d5d070776b2167b7c8872ab879668d23dbfc7921a9670dcb7080d045f7edf",
+    "72f27b57888148ec9a4215f6d436036050fbca7d6fdf7204eb08b165069ca45e",
+    "8cc3a768b686b7aaeb0b320dc6ea2da27ef697d1de4ff7ece356b74cf23630fd",
+    "8d9dac3d6e2ca6dc54d2c1b2fbfe7c544436a606476b9ac2365cf9c97fc58f61",
+    "99e93bd396375c8f7028e3943c65c9de18b8507c8e1496fdf5f7c9796f5c638c",
+    "9ec611c57383d9895066016c40fb5a078403926ca010b6a64232b6c99b117126",
+    "a8e7dc7acf1f77eff8e2a596fe44794fa9ddf35d107ce405cb3e4b6b3069660a",
+    "dedf2c637d5710fb03ad670ec3b33fee48153bcfd47261f7f1090fdea52dc646"
+  ],
+  "weights": {
+    "pair": 1.65148193450435,
+    "pitch_equal": 2.2345688980699423,
+    "pitch_one": -0.8850463737226887,
+    "pitch_two": -1.238104561154567,
+    "pitch_three_to_five": -1.506704588929006,
+    "pitch_far": -0.20323370924724787,
+    "phase_distance": -2.2540505577702703,
+    "delete": -1.6514819345043432,
+    "insert": -1.6514819345043423,
+    "insert_close_neighbor": -0.6635134939300787
+  }
+}

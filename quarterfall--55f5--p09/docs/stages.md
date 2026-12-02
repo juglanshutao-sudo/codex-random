@@ -1,0 +1,27 @@
+# Stage evidence
+
+## V0 · stable rotation
+
+**Hypothesis before test.** A fixed 6 × 6 coordinate system permits four directions of stable compaction without reversing token order. Reject if any of four hand-computed sparse boards or a two-turn placement/rotation trace differs by a single identifier. Budget: one pure engine, four directional fixtures, two moves. Duplicate colors carry distinct integer IDs so a color-only match cannot hide an inversion.
+
+**Observed.** `node tests/spike.mjs` passed four directional arrays of 36 cells and the drop and tilt states of two moves. Downward lane 5 lands at index 34 and tilts to index 30. The next leftward lane 6 places token 2 at index 31; the up tilt puts 1 and 2 in top columns 1 and 2. The engine also records the winning phase. Still open at V0: browser operation, AI, completed match, replay and independent verification.
+
+## V1 · full match and persistent branching replay
+
+Original V1 browser evidence comes from the 1440 × 900 human/Club match and the 390 × 844 touch local match. The first ended at turn 15 on a tilt with four winning cells. Reloading the archive, stepping backward and forward, and playing the final decision again from a branch reproduced the ending. On the phone nine touch moves led to leftward gravity with up next. Import and rewind succeeded without horizontal overflow. No JavaScript errors were recorded. See `tests/browser.py` and `evidence/operated.json`. The independent V1 report at batch review P09-visualqa additionally compared 4,046 positions in 320 games with an independent oracle, including 9 simultaneous-line draws. At this stage the numeric shortcuts failed from ordinary buttons and lane activation lost keyboard focus.
+
+## V2 · independent review fixes
+
+The new Chromium regression first failed at the reviewer's first action: with focus restored to New match, pressing 3 left the counter at TURN 01. The shortcut handler incorrectly excluded every ordinary button. It now excludes typing, modifiers, dialogs and repeated keystrokes, and accepts digits from ordinary controls. Keyboard-initiated moves remember the lane through both animation and the CPU response; when the next human can act the matching legal lane receives focus, or another legal lane if that one filled. At a terminal position focus moves to Review. The native dialog is named from its dynamic title.
+
+The on-board header now names the entry edge before the board on mobile. Larger edge numbers have vector direction markers. The Review link uses a drawn arrow, avoiding the missing icon glyph observed on Linux. The mobile heading and New match remain on one line at 390px. `python tests/keyboard.py` reproduces both reported shortcut sequences, Enter focus continuity, dialog naming and protected typing. Chrome touch/desktop smoke, screenshots and independent retest are separate checks.
+
+## V3 · tactical study and playable positions
+
+**Reference gap targeted.** Pons's solver exposes actionable information per move; Pentago illustrates how an intermediate winning placement differs from a rotation win. Quarterfall had previously shown a landing ghost and the next direction but left both redistributions and an opponent's immediate win to mental simulation.
+
+**Change.** Move study builds a pair of boards from the actual live or replay position, shows where the incoming disc lands and finishes, counts every disc moved, distinguishes a drop win from a tilt win and simultaneous draw, and exhaustively checks legal opponent replies for a one-move win. Three reachable practice positions cover a tilt win, an opponent's line, and a choice between a drop win and a simultaneous draw. Choosing a lane is read-only until Play or Start challenge is activated.
+
+**Verification.** `node tests/study.mjs` checked four explicit tactical results, all 18 legal lesson decisions and three immediate winning replies, unchanged source positions and unchanged Club choices. A synthesized full board without a line was added to `node tests/engine.mjs`; that fixture tests adjudication, without claiming historical reachability. `python tests/browser.py` played the 15-turn human/Club match, reopened its saved ending, reproduced it from a fork, and tested actual phone-sized touch moves. It also confirmed that preview leaves live play unchanged, committed the sample tilt win and the simultaneous draw, and compared the highlighted four and eight counter sets. The turn-ending drop correctly omits the second board. `python tests/keyboard.py` reran the original shortcuts and accessible dialog checks.
+
+**Owner visual inspection.** Opened all six 1440 × 900 / 390 × 844 captures. On mobile the current entry edge is above the board; the right-edge lane digits and drawn arrows are legible. The two study boards, phase descriptions, simultaneous-line outlines and action fit the 390px dialog without horizontal overflow. Desktop and mobile use different actual modes in the live captures (CPU/local) and visibly label them. Outputs: `evidence/desktop.png`, `mobile.png`, `finished.png`, `mobile-finished.png`, `move-study.png`, `mobile-study.png` under evidence. Browser results are machine-readable in `evidence/operated.json` and `evidence/keyboard.json`. Browser emulation was used for mobile; no physical handset or screen-reader speech was exercised. Visual inspection by the implementing owner and the independent V2/V3 retest are separate records.

@@ -1,0 +1,9 @@
+{
+  "variables": ["logged", "signed", "waiver", "complete"],
+  "left": "complete & (signed | waiver)",
+  "right": "(complete & signed) | waiver",
+  "orders": [
+    ["logged", "complete", "signed", "waiver"],
+    ["waiver", "signed", "complete", "logged"]
+  ]
+}

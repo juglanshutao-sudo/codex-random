@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P10",
+  "title": "Burr Field",
+  "category": "A",
+  "core_mechanism": "以固定种子叠加不同角度的摇刀齿痕，用灰度蒙版或笔路磨低齿高；对归档样张裁片验哈希，按像素测量提亮范围。",
+  "purpose": "为原创数字美柔汀版画拉印同一铜版的连续状态。",
+  "inputs_outputs": "seed, paths, masks → plate proofs and tonal-change series",
+  "owner_task": "/root/p10",
+  "project_path": "burr-field--af1d--p10",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "灯塔、夜蛾和干果膜三幅作品展示光如何从暗底中显现；可打印单张、导出整套印次、携带字体重印或比较同一位置的齿纹。",
+  "keywords": [
+    "美柔汀",
+    "Mezzotint",
+    "铜版画",
+    "摇刀",
+    "磨光",
+    "生成艺术",
+    "套准",
+    "试印"
+  ],
+  "run": "python3 burr.py edition beacon --seed 47 --width 900 -o low-water",
+  "demo": "examples/low-water.png",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P10-final.md",
+  "reviewers": [
+    "/root/p11"
+  ],
+  "evidence_commit": "79c8107dec4227e5c1469e37ba140ce8b892db21"
+}

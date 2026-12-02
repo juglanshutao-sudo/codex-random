@@ -16,10 +16,15 @@
   "exploratory": false,
   "demand_evidence": true,
   "run": "python invite.py examples/inbox/*.ics",
-  "demo": "evidence/inbox.txt",
+  "demo": "evidence/bundles.txt",
   "review": "REVIEW.md",
   "independent_reviewers": [
     "/root/p15",
     "/root"
-  ]
+  ],
+  "demand_reference": {
+    "batch_note": "discovery/needs.md",
+    "heading": "P07. Reconcile iTIP invitation updates and cancellations",
+    "source": "https://bugzilla.mozilla.org/show_bug.cgi?id=1756547"
+  }
 }

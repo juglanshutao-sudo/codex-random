@@ -1,0 +1,15 @@
+12 vertices, 16 edges; chordal=false
+
+Component 'A' | 7 vertices | hole
+  Reverse order fails at 'E': later neighbors 'D' and 'A' have no edge.
+  Induced cycle of length 5 starts 'E' -- 'A' -- 'B' -- 'C' ... (1 more)
+
+Component 'K' | 4 vertices | peo
+  Maximum clique size 3, witnessed when removing 'M'.
+  Elimination order runs from 'N' to 'K'.
+
+Component 'quiet desk' | 1 vertices | peo
+  Maximum clique size 1, witnessed when removing 'quiet desk'.
+  Elimination order runs from 'quiet desk' to 'quiet desk'.
+
+Use solve for the complete certificate or explain for each elimination step.

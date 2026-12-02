@@ -1,0 +1,1221 @@
+{
+  "project_tree_digest_sha256": "d9a3a8eb62ddb520e0152eff35bdd7fd43657766340c4c3f094d1cf480faa1f6",
+  "projects": [
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "asian-control--c7a91--p03",
+      "git_tree": "ac3da99ea2d8704e3b39c8c8ed563536c652fe7d",
+      "links": {
+        "demo": "asian-control--c7a91--p03/evidence/bounded/diagnostic.png",
+        "evidence": "asian-control--c7a91--p03/evidence/v0-batches.csv",
+        "guide": "asian-control--c7a91--p03/README.md",
+        "review": "asian-control--c7a91--p03/reviews/README.md",
+        "run": "asian-control--c7a91--p03/bounded_study.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "F",
+        "core_mechanism": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
+        "demo": "evidence/bounded/diagnostic.png",
+        "demo_data": "evidence/bounded/summary.json",
+        "description": "原无界先导方法的总体假设被反例推翻。用新种子对照限幅和固定控制系数的等预算方差与先导成本。",
+        "entrypoint": "bounded_study.py",
+        "evidence": [
+          "evidence/v0-batches.csv",
+          "evidence/study/summary.json",
+          "evidence/study/trials.csv",
+          "evidence/study/reference.csv",
+          "evidence/study/diagnostic.png",
+          "evidence/bounded/summary.json",
+          "evidence/bounded/trials.csv",
+          "evidence/bounded/reference.csv",
+          "evidence/bounded/reachable-stress.csv",
+          "evidence/bounded/diagnostic.png",
+          "evidence/replay.json",
+          "evidence/tests.txt"
+        ],
+        "followup_scope": "post-review exploratory comparison; both revised estimators have finite variance",
+        "id": "20261202-c7a91-P03",
+        "independent_review_records": [
+          "reviews/final-literature.md",
+          "reviews/final-method.md",
+          "reviews/final-replay.md"
+        ],
+        "keywords": [
+          "Monte Carlo",
+          "Asian option",
+          "variance reduction",
+          "control variate"
+        ],
+        "license": "MIT",
+        "main_user_action": "重放预登记实验或改变先导预算，检查原始重复、区间及效率。",
+        "name": "路径平均的控制变量",
+        "original_population_conclusion": "refuted: unrestricted estimator has infinite second moment and undefined mean in the continuous model",
+        "owner": "/root/p03",
+        "project_id": "20261202-c7a91-P03",
+        "project_path": "asian-control--c7a91--p03",
+        "review": "reviews/README.md",
+        "run": "python -B bounded_study.py --out my-bounded",
+        "slot": "P03",
+        "source_sha256": {
+          "asian.py": "ffb88c04872d9e3481c7e9b0caf65d495d91bb365b3c4d8fd9ac8adcdb8e6cbb",
+          "bounded_study.py": "a6bf0f03904bf0a0e8b6d1cbaf8e58f1ceb215b8bcb822f07935f5fc6f4d34fb",
+          "followup-design.json": "a238af75e62f9bf4737fb088cc4f1200997e91579f75b4b07251464a25b85d99",
+          "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2",
+          "study.py": "d5b12506a01ca4957939a87347d74b4b7893d3a33209fdb660518637925e3560",
+          "verify_replay.py": "298c34daa473913593343c2ef3ffde8e8a1489bf44f2ece0cfb689fcc33f2bd4"
+        },
+        "stage": "V3",
+        "status": "已完成",
+        "test": "python -B -m unittest -v",
+        "type": "research",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "94cbf1260d3d10aa5af5bf4ab8ec3300e7e0982e",
+        "project.json": "7970c8fbaa4501519fe3a0710d70d0f337909e21"
+      },
+      "status": "已完成",
+      "summary": "原无界先导方法的总体假设被反例推翻。用新种子对照限幅和固定控制系数的等预算方差与先导成本。",
+      "title": "路径平均的控制变量"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "braid-ferry--c7a91--p16",
+      "git_tree": "9779553473cf71e1a8ddecb747ae25ab24538692",
+      "links": {
+        "demo": "braid-ferry--c7a91--p16/evidence/desktop.png",
+        "evidence": "braid-ferry--c7a91--p16/evidence/v0-words.csv.gz",
+        "guide": "braid-ferry--c7a91--p16/README.md",
+        "review": "braid-ferry--c7a91--p16/reviews/review_systems.md",
+        "run": "braid-ferry--c7a91--p16/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "B",
+        "core_mechanism": "有限状态图上的 Artin 局部改写，精确目标判断和可逐帧重演的路径证书。",
+        "demo": "evidence/desktop.png",
+        "description": "六个原创四股辫词改写关卡及有界习题编辑器，支持逐窗预览、双态复盘和自包含证书。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/v0-words.csv.gz",
+          "evidence/v0-enumeration.json",
+          "evidence/campaign-search.json",
+          "evidence/browser-results.json",
+          "evidence/tidal-lock.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/replay.png",
+          "STAGES.md",
+          "reviews/review_systems.md",
+          "evidence/window-focus.png",
+          "evidence/mobile-options.png",
+          "evidence/replay-diff.png",
+          "evidence/practice-proof.json",
+          "evidence/practice-checks.json",
+          "evidence/practice-oracle.json",
+          "evidence/revision-browser.json",
+          "evidence/practice-studio.png",
+          "evidence/practice-verified.png",
+          "evidence/one-move.png"
+        ],
+        "id": "20261202-c7a91-P16",
+        "independent_review_records": [
+          "reviews/final-systems.md"
+        ],
+        "inputs_outputs": "带符号词和玩家走法 → 核验的改写历史、最终状态、JSON 证书",
+        "keywords": [
+          "braid group",
+          "Artin presentation",
+          "代数解谜",
+          "证书复播"
+        ],
+        "license": "MIT",
+        "main_user_action": "选择交叉窗口，施用滑动、交换、抵消或插入，在预算内改到目标词。",
+        "name": "辫渡 · Braid Ferry",
+        "owner": "/root/p16",
+        "project_id": "20261202-c7a91-P16",
+        "project_path": "braid-ferry--c7a91--p16",
+        "purpose": "代数解谜玩家与图形群论学习者",
+        "review": "reviews/README.md",
+        "reviews": [
+          "reviews/review_systems.md"
+        ],
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P16",
+        "stage": "V3",
+        "status": "已完成",
+        "technical_form": "静态网页、ES 模块、实时 SVG 与浏览器本地存储",
+        "test": "node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py && node tests/practice.mjs && python3 tests/practice_oracle.py && python3 tests/revision_browser.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "1.2.1"
+      },
+      "sources": {
+        "README.md": "8ee43bfe9b00346a801091ca00649eb6a1fcad5d",
+        "project.json": "b4b1e52bfa735fea9b22727a0166abd47bbd836a"
+      },
+      "status": "已完成",
+      "summary": "六个原创四股辫词改写关卡及有界习题编辑器，支持逐窗预览、双态复盘和自包含证书。",
+      "title": "辫渡 · Braid Ferry"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "coverage-shift--c7a91--p02",
+      "git_tree": "e39b4b62b5b6f69f835d80299e07b183f7210309",
+      "links": {
+        "demo": "coverage-shift--c7a91--p02/evidence/reference/coverage.png",
+        "evidence": "coverage-shift--c7a91--p02/protocol.json",
+        "guide": "coverage-shift--c7a91--p02/README.md",
+        "review": "coverage-shift--c7a91--p02/reviews/README.md",
+        "run": "coverage-shift--c7a91--p02/study.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "F",
+        "core_mechanism": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
+        "demo": "evidence/reference/coverage.png",
+        "description": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
+        "entrypoint": "study.py",
+        "evidence": [
+          "protocol.json",
+          "evidence/v0_quantiles.csv",
+          "evidence/study/blocks.csv",
+          "evidence/study/report.json",
+          "evidence/study/coverage.png",
+          "evidence/demo/targets.csv",
+          "evidence/tests.txt",
+          "evidence/reference-design.json",
+          "evidence/reference/report.json",
+          "evidence/reference/blocks.csv",
+          "evidence/reference/coverage.png",
+          "evidence/tests-v2.txt",
+          "evidence/tests-v3.txt",
+          "evidence/v3-reproduction.txt"
+        ],
+        "id": "20261202-c7a91-P02",
+        "independent_review_records": [
+          "reviews/final-literature.md",
+          "reviews/final-method.md",
+          "reviews/final-replay.md"
+        ],
+        "keywords": [
+          "covariate shift",
+          "split conformal",
+          "block bootstrap"
+        ],
+        "main_user_action": "运行受控迁移实验，自定义迁移强度，再回放单个校准块的目标预测",
+        "name": "迁移分布的覆盖率",
+        "owner": "/root/p02",
+        "project_id": "20261202-c7a91-P02",
+        "project_path": "coverage-shift--c7a91--p02",
+        "purpose": "研究者量化校准迁移对预测区间可靠性的影响",
+        "result": "在声明范围内获得支持",
+        "review": "reviews/README.md",
+        "reviews": [
+          "reviews/review_literature.md",
+          "reviews/review_method.md",
+          "reviews/review_replay.md"
+        ],
+        "run": "python study.py run --out my-study",
+        "schema_version": "1.0",
+        "slot": "P02",
+        "stage": "V3",
+        "status": "已完成",
+        "technology": [
+          "Python",
+          "NumPy",
+          "SciPy",
+          "Matplotlib"
+        ],
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "8bf9363a4991888a273126ee0c4fce39cdd3d082",
+        "project.json": "6a74bbafb0ec8d2a5acf647f2bdf7935b0d1f21c"
+      },
+      "status": "已完成",
+      "summary": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
+      "title": "迁移分布的覆盖率"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "G",
+      "directory": "cross-slot--c7a91--p15",
+      "git_tree": "4573bf283bc56bf759829d084a0cb9a49addb695",
+      "links": {
+        "demo": "cross-slot--c7a91--p15/evidence/session.txt",
+        "evidence": "cross-slot--c7a91--p15/evidence/v0-matching.json",
+        "guide": "cross-slot--c7a91--p15/README.md",
+        "review": "cross-slot--c7a91--p15/reviews/README.md",
+        "run": "cross-slot--c7a91--p15/cross_slot.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "G",
+        "core_mechanism": "双向交叉字母弧一致性固定点、最大二分匹配和交替路径 Hall 见证、可选定额分支搜索。",
+        "demo": "evidence/session.txt",
+        "description": "为英文填字编辑从格盘与词库提取横竖词槽，逐交点解释删词原因，核对全异分配并导出可复算证据。",
+        "entrypoint": "cross_slot.py",
+        "evidence": [
+          "evidence/v0-matching.json",
+          "evidence/v1-oracle.json",
+          "evidence/v1-tests.txt",
+          "evidence/session.txt",
+          "evidence/session-report.json",
+          "evidence/edge-support.json",
+          "evidence/two-bays.json"
+        ],
+        "id": "20261202-c7a91-P15",
+        "independent_review_records": [
+          "reviews/final-systems.md"
+        ],
+        "keywords": [
+          "crossword",
+          "arc-consistency",
+          "matching",
+          "Hall witness",
+          "editor"
+        ],
+        "license": "MIT",
+        "main_user_action": "检查槽位、锁定或解锁候选词，追踪冲突、重算并导出报告或修复后的格盘。",
+        "name": "填字交叉审计",
+        "owner": "/root/p15",
+        "project_id": "20261202-c7a91-P15",
+        "project_path": "cross-slot--c7a91--p15",
+        "purpose": "字谜制作者、校对人员在冻结题格前定位词库冲突和未交叉字位。",
+        "review": "reviews/README.md",
+        "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
+        "schema_version": "1.0",
+        "slot": "P15",
+        "stage": "V3",
+        "stage_log": "STAGES.md",
+        "status": "已完成",
+        "technical_form": "Python 标准库批处理 CLI 和交互会话",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "bfac1d2e1e655c6d0f85895a3e0d5009d687c865",
+        "project.json": "200af735664eb8cf348265bc451f22d4668536ee"
+      },
+      "status": "已完成",
+      "summary": "为英文填字编辑从格盘与词库提取横竖词槽，逐交点解释删词原因，核对全异分配并导出可复算证据。",
+      "title": "填字交叉审计"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "cue-parts--c7a91--p07",
+      "git_tree": "eefe96292ea5d67ca16ba99841ca26cb90ebcc4b",
+      "links": {
+        "demo": "cue-parts--c7a91--p07/evidence/print/part.pdf",
+        "evidence": "cue-parts--c7a91--p07/evidence/v0-observation.json",
+        "guide": "cue-parts--c7a91--p07/README.md",
+        "review": "cue-parts--c7a91--p07/reviews/README.md",
+        "run": "cue-parts--c7a91--p07/cueparts.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "按 TEI 文档顺序构建场内发声、动作事件和归一化尾词索引，合并多人归属，定位接词歧义",
+        "demo": "evidence/print/part.pdf",
+        "description": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
+        "entrypoint": "cueparts.py",
+        "evidence": [
+          "evidence/v0-observation.json",
+          "evidence/test-v1.txt",
+          "evidence/print-v1.json",
+          "evidence/print/part.pdf",
+          "evidence/stages.md",
+          "evidence/extended/cues.json",
+          "evidence/test-v3.txt"
+        ],
+        "id": "20261202-c7a91-P07",
+        "independent_review_records": [
+          "reviews/final-tools.md"
+        ],
+        "keywords": [
+          "TEI",
+          "戏剧",
+          "排练",
+          "接词",
+          "打印"
+        ],
+        "license": "MIT",
+        "main_user_action": "列出演员角色并按所选角色导出分场 HTML、打印版与接词数据",
+        "name": "角色排练分本",
+        "owner": "/root/p07",
+        "project_id": "20261202-c7a91-P07",
+        "project_path": "cue-parts--c7a91--p07",
+        "purpose": "戏剧教师与排练助理制作可分发的演员个人本",
+        "review": "reviews/README.md",
+        "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
+        "slot": "P07",
+        "stage": "V3",
+        "status": "已完成",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "c84d5460a0746886fcfafb00ad9c7fffcb93c19f",
+        "project.json": "d0ae953cb263a9c5d372f63948ac6909c4aaff22"
+      },
+      "status": "已完成",
+      "summary": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
+      "title": "角色排练分本"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "description-gap--c7a91--p05",
+      "git_tree": "beda3fd36aa62ea7e133821272f5e092a7c964ee",
+      "links": {
+        "demo": "description-gap--c7a91--p05/evidence/demo/session.txt",
+        "evidence": "description-gap--c7a91--p05/evidence/v0-trials.csv",
+        "guide": "description-gap--c7a91--p05/README.md",
+        "review": "description-gap--c7a91--p05/reviews/README.md",
+        "run": "description-gap--c7a91--p05/run.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。",
+        "demo": "evidence/demo/session.txt",
+        "description": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
+        "entrypoint": "run.py",
+        "evidence": [
+          "evidence/v0-trials.csv",
+          "evidence/v1-scale.csv",
+          "evidence/demo/plan.json",
+          "evidence/voice/map-description.mp3",
+          "evidence/tests-v1.txt",
+          "docs/stages.md",
+          "evidence/tests-v3.txt",
+          "evidence/required/plan.json"
+        ],
+        "id": "20261202-c7a91-P05",
+        "independent_review_records": [
+          "reviews/final-tools.md"
+        ],
+        "inputs_outputs": "WebVTT 与有时长的脚本输出为 TSV 录制单、WebVTT 描述轨、纯文本及 JSON 缺口诊断",
+        "license": "MIT",
+        "main_user_action": "导入对白保护区及候选口述片段并导出录制单",
+        "name": "口述影像留白排程",
+        "owner": "/root/p05",
+        "project_id": "20261202-c7a91-P05",
+        "project_path": "description-gap--c7a91--p05",
+        "purpose": "口述影像录制编辑",
+        "review": "reviews/README.md",
+        "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
+        "schema_version": "1.0",
+        "slot": "P05",
+        "stage": "V3",
+        "status": "已完成",
+        "technology": "Python 3.10+ standard library",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "f4477a30031b6cb52936467b8a96e28905efe57d",
+        "project.json": "8a376cddfc708163e65ec4db65a6e792c9f51319"
+      },
+      "status": "已完成",
+      "summary": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
+      "title": "口述影像留白排程"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "digit-order--c7a91--p04",
+      "git_tree": "b5808bf029e92213c68d7566a68ee039b60d1156",
+      "links": {
+        "demo": "digit-order--c7a91--p04/evidence/permutations/permutations.png",
+        "evidence": "digit-order--c7a91--p04/docs/preregistration.json",
+        "guide": "digit-order--c7a91--p04/README.md",
+        "review": "digit-order--c7a91--p04/reviews/README.md",
+        "run": "digit-order--c7a91--p04/study.py"
+      },
+      "manifest": {
+        "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+        "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+        "batch_id": "20261202-c7a91",
+        "blocker_or_next_action": "已完成三项独立审查反馈修正及追加试验，待批次验收。",
+        "category": "F",
+        "claim_event_id": "20261202-c7a91/P04/1",
+        "claim_sequence": 436,
+        "core_mechanism": "随机化低差异序列与普通蒙特卡洛在有效维度变化下的配对误差实验",
+        "demo": "evidence/permutations/permutations.png",
+        "description": "具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。",
+        "distinct_from_related_projects": [
+          "已有窄峰求积采用一维区间细分，本项目测高维网点维序"
+        ],
+        "entrypoint": "study.py",
+        "evidence": [
+          "docs/preregistration.json",
+          "evidence/pilot.csv",
+          "evidence/main/trials.csv",
+          "evidence/main/primary.json",
+          "evidence/main/report.md",
+          "evidence/main/manifest.json",
+          "docs/permutation-protocol.json",
+          "evidence/permutations/trials.csv",
+          "evidence/permutations/profiles.csv",
+          "evidence/permutations/report.md",
+          "evidence/permutations/manifest.json",
+          "evidence/revision-validation.txt",
+          "docs/stages.md"
+        ],
+        "id": "20261202-c7a91-P04",
+        "independent_review_records": [
+          "reviews/final-literature.md",
+          "reviews/final-method.md",
+          "reviews/final-replay.md"
+        ],
+        "inputs_outputs": "维度排列、样本预算、随机化重复→RMSE、误差分布和敏感性",
+        "keywords": [
+          "RQMC",
+          "Sobol",
+          "coordinate order",
+          "RMSE",
+          "effective dimension"
+        ],
+        "last_material_progress_at": "2026-12-02T02:35:47.848790+00:00",
+        "license": "MIT",
+        "main_user_action": "置换同一函数的输入维序，按相同预算重复估计积分",
+        "name": "拟随机积分的坐标次序",
+        "owner": "/root/p04",
+        "project_id": "20261202-c7a91-P04",
+        "project_path": "digit-order--c7a91--p04",
+        "purpose": "高维积分算法研究者",
+        "replaces_claim_event": null,
+        "review": "reviews/README.md",
+        "reviews": [
+          "reviews/review_literature.md",
+          "reviews/review_method.md",
+          "reviews/review_replay.md"
+        ],
+        "run": "python study.py run --out reproduction",
+        "schema_version": "1.0",
+        "slot": "P04",
+        "source_sha256": {
+          "docs/permutation-protocol.json": "b38478f422783ff4a61ca01ddcb45d85a04b0efa3c80b2e4d0afc0254d6aa00f",
+          "docs/preregistration.json": "afe3b24fe188e9f077489cb46cc522f0e1fa936fd9308c536851f898b35602a4",
+          "permutation_study.py": "e0bec90eff0df13aa7d6e8132006fca5e025875deb3a9af7b4b6a58ff5298843",
+          "quadrature.py": "2a897c1daaabef7aaeaf04c16b3df7769e802c993eca9675af9e8fff6e3b20c4",
+          "study.py": "00c244f4f84955d6bb7e367d5f4a91061fde9b8e71872f0e14586cc71202a44e",
+          "test_review.py": "069d7212235f0e8964459f262f308be58e23affca4e4592cc5eee16eeec31631",
+          "test_study.py": "e807b4568a99a37164dccd1718e02f721e470c044675c8ba574cdca404fe1e9d"
+        },
+        "stage": "V3",
+        "status": "已完成",
+        "technical_form": "reproducible CPU experiment / CLI",
+        "test": "python -m unittest -v",
+        "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+        "type": "research",
+        "version": "3.0.0",
+        "work_branch": "lab/batch-20261202-c7a91"
+      },
+      "sources": {
+        "README.md": "a4ebf0cd51b5e1d93538c82f0b2bd8150b02d7c7",
+        "project.json": "8dcce7f5ecc34da706adb330e34aa07a46b82c3d"
+      },
+      "status": "已完成",
+      "summary": "具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。",
+      "title": "拟随机积分的坐标次序"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "D",
+      "directory": "metamer-lamp--c7a91--p14",
+      "git_tree": "105ec3918ba63f99f0fe7b1ba7fef7bdb5c98b68",
+      "links": {
+        "demo": "metamer-lamp--c7a91--p14/evidence/desktop-contributions.png",
+        "evidence": "metamer-lamp--c7a91--p14/evidence/browser.json",
+        "guide": "metamer-lamp--c7a91--p14/README.md",
+        "review": "metamer-lamp--c7a91--p14/reviews/README.md",
+        "run": "metamer-lamp--c7a91--p14/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "D",
+        "core_mechanism": "正交投影到参考光 XYZ 映射的零空间，构造物理有界的对称反射谱，并在第二光源下比较 CIE Lab 色差。",
+        "demo": "evidence/desktop-contributions.png",
+        "description": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/browser.json",
+          "evidence/default-experiment.json",
+          "evidence/demo-contributions.json",
+          "evidence/demo-reopen.json",
+          "evidence/demo-spectra.csv",
+          "evidence/design.md",
+          "evidence/desktop-contributions.png",
+          "evidence/desktop-match.png",
+          "evidence/desktop.png",
+          "evidence/independent.json",
+          "evidence/mobile-contributions.png",
+          "evidence/mobile-spectrum.png",
+          "evidence/mobile.png",
+          "evidence/tiny-difference.png",
+          "evidence/v0.json",
+          "evidence/v2-regression.json"
+        ],
+        "id": "20261202-c7a91-P14",
+        "independent_review_records": [
+          "reviews/final-systems.md"
+        ],
+        "keywords": [
+          "metamerism",
+          "CIE 1931",
+          "spectral reflectance",
+          "tristimulus contribution",
+          "offline light booth"
+        ],
+        "license": "MIT (source); CC BY-SA 4.0 (CIE data and exported spectral CSV)",
+        "main_user_action": "在 D65 与 A 间切换同一组样片，测量色差、探查反射率并导出或恢复实验。",
+        "name": "同色异谱灯箱 · Metamer Lamp",
+        "owner": "/root/p14",
+        "project_id": "20261202-c7a91-P14",
+        "project_path": "metamer-lamp--c7a91--p14",
+        "purpose": "为颜色科学课堂制作、解释并复算跨光源的同色异谱样片。",
+        "review": "reviews/README.md",
+        "review_status": "V1 独立审查已完成，V2/V3 作者复验通过",
+        "run": "python -m http.server 8014 --bind 127.0.0.1",
+        "slot": "P14",
+        "source_sha256": {
+          "index.html": "2382ea348e04ded9ea7203737ecf77511b51e6a6becfdcdb2c5b60e3b250d03b",
+          "src/app.mjs": "f5f87376106e3b4253415913b830ea6c76bd57ce734244797c00bc2f4d47ef15",
+          "src/color.mjs": "4a68fe799893ab531d5fbf6123d41123f0f80f55558f3a5fd4f0bb945402857f",
+          "style.css": "7425bed7cbc46fd920390f71352f34b282b7c551f30dfef59a2e4f4e220e4922"
+        },
+        "stage": "V3",
+        "status": "已完成",
+        "test": "node tests/v0.mjs && python tests/independent.py && python tests/browser.py",
+        "type": "offline-browser-workbench",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "f699438c82cb5519ed707c7e7ef2e52359cd5d7d",
+        "project.json": "f595e4cff8b849f60470526abf570a8ebccffe39"
+      },
+      "status": "已完成",
+      "summary": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+      "title": "同色异谱灯箱 · Metamer Lamp"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "D",
+      "directory": "notch-cabinet--c7a91--p12",
+      "git_tree": "827454371004f9c392c39480097d732a212fdce3",
+      "links": {
+        "demo": "notch-cabinet--c7a91--p12/evidence/v3-desktop.png",
+        "evidence": "notch-cabinet--c7a91--p12/evidence/V0-plan.md",
+        "guide": "notch-cabinet--c7a91--p12/README.md",
+        "review": "notch-cabinet--c7a91--p12/reviews/README.md",
+        "run": "notch-cabinet--c7a91--p12/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "D",
+        "core_mechanism": "分别枚举四分之一转与周期位移，在每个尺度独立最小化对称覆盖率 L1 距离，显示两侧见证与逐像素差异。",
+        "demo": "evidence/v3-desktop.png",
+        "description": "编辑成组二值周期纹理，在四种尺度下逐对寻找重样，核对和导出可独立复算的缩印报告及 A4 矢量样签。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/V0-plan.md",
+          "evidence/v0-trials.csv",
+          "evidence/v0-witness.json",
+          "evidence/browser-run.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/inspector.png",
+          "evidence/mobile-editor.png",
+          "evidence/demo.notch.json",
+          "evidence/demo-plate.svg",
+          "STAGES.md",
+          "reviews/review_games.md",
+          "evidence/v2-before.json",
+          "evidence/v2-after.json",
+          "evidence/v2-max-label-plate.svg",
+          "evidence/v2-mobile-wide.png",
+          "evidence/v3-audit-check.json",
+          "evidence/v3-orbit.scale-audit.json",
+          "evidence/v3-edited.scale-audit.json",
+          "evidence/v3-desktop.png",
+          "evidence/v3-mobile.png",
+          "evidence/v3-audit-desktop.png",
+          "evidence/v3-audit-mobile.png",
+          "evidence/v3-browser-regression.json"
+        ],
+        "id": "20261202-c7a91-P12",
+        "independent_review_records": [
+          "reviews/final-games.md"
+        ],
+        "keywords": [
+          "印刷校样",
+          "黑白纹理",
+          "面积采样",
+          "距离矩阵",
+          "alignment witness",
+          "SVG"
+        ],
+        "license": "MIT",
+        "main_user_action": "在校样张选取样签、修改母格、比较所有样本在不同尺度下的数值并复核具体对齐见证。",
+        "name": "格签收藏柜 · Notch Cabinet",
+        "owner": "/root/p12",
+        "project_id": "20261202-c7a91-P12",
+        "project_path": "notch-cabinet--c7a91--p12",
+        "purpose": "为桌游组件、图例与单色印刷制作重复纹理标签。",
+        "review": "reviews/README.md",
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P12",
+        "stage": "V3",
+        "status": "已完成",
+        "technical_form": "无第三方运行依赖的静态 HTML、CSS、JavaScript、原创 SVG",
+        "test": "node tests/core.test.cjs && node tests/model.test.cjs && python3 tests/browser.py && python3 tests/layout.py && python3 tests/audit.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "3ae78c3e5748bc4cb226f29c109edef2be72fd91",
+        "project.json": "dbcfab68783a8ea449698538212daa375ac7f023"
+      },
+      "status": "已完成",
+      "summary": "编辑成组二值周期纹理，在四种尺度下逐对寻找重样，核对和导出可独立复算的缩印报告及 A4 矢量样签。",
+      "title": "格签收藏柜 · Notch Cabinet"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "phase-watch--c7a91--p08",
+      "git_tree": "aae3c214bf3af7099ecbf3761200f98d68ae515d",
+      "links": {
+        "demo": "phase-watch--c7a91--p08/evidence/stripe82/phase.svg",
+        "evidence": "phase-watch--c7a91--p08/evidence/v0-circle.json",
+        "guide": "phase-watch--c7a91--p08/README.md",
+        "review": "phase-watch--c7a91--p08/reviews/README.md",
+        "run": "phase-watch--c7a91--p08/phase_watch.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。",
+        "demo": "evidence/stripe82/phase.svg",
+        "description": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
+        "entrypoint": "phase_watch.py",
+        "evidence": [
+          "evidence/v0-circle.json",
+          "evidence/stripe82/phase.svg",
+          "evidence/stripe82/coverage.json",
+          "evidence/boundaries/coverage.json",
+          "STAGES.md",
+          "evidence/tests-v3.txt",
+          "evidence/one-visit.json"
+        ],
+        "id": "20261202-c7a91-P08",
+        "independent_review_records": [
+          "reviews/final-tools.md"
+        ],
+        "keywords": [
+          "AAVSO Extended",
+          "RR Lyrae",
+          "圆周空档",
+          "多波段测光",
+          "观测计划"
+        ],
+        "license": "MIT for original software; separately credited observational data",
+        "main_user_action": "导入本地 AAVSO Extended、选择目标和波段、指定星历和规划时刻，读取各带缺口并审计源行。",
+        "name": "变星观测空档图",
+        "owner": "/root/p08",
+        "project_id": "20261202-c7a91-P08",
+        "project_path": "phase-watch--c7a91--p08",
+        "purpose": "编制观测计划的变星观测者",
+        "review": "reviews/README.md",
+        "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
+        "schema_version": "1.0",
+        "slot": "P08",
+        "stage": "V3",
+        "status": "已完成",
+        "technical_form": "离线 Python 标准库 CLI，生成 JSON、TSV 和独立 SVG",
+        "test": "python3 -m unittest discover -s tests -v",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "9c5ece396e6296c24d7212fbe53ce7bc5f5332ba",
+        "project.json": "906da0b7a47ed47c6fb4f02f6af85fe14fb5fbeb"
+      },
+      "status": "已完成",
+      "summary": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
+      "title": "变星观测空档图"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "A",
+      "directory": "reverse-rule-atlas--c7a91--p11",
+      "git_tree": "d2a1993c5704a8771aa1e216c0d41402b9d8fbb0",
+      "links": {
+        "demo": "reverse-rule-atlas--c7a91--p11/evidence/echo-lattice.svg",
+        "evidence": "reverse-rule-atlas--c7a91--p11/docs/V0-plan.md",
+        "guide": "reverse-rule-atlas--c7a91--p11/README.md",
+        "review": "reverse-rule-atlas--c7a91--p11/reviews/README.md",
+        "run": "reverse-rule-atlas--c7a91--p11/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "A",
+        "core_mechanism": "二阶可逆细胞自动机使用异或回代且保存环形边界与分支种子",
+        "demo": "evidence/echo-lattice.svg",
+        "description": "本地浏览器双色版画工作室。改写规则真值表、编辑种子、双向播放并冻结来源，比较一位扰动在历史和未来的传播。可从独立末两行复原任意指定代，与外部检查点逐位核对并导出 CLI 可复算的见证。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "docs/V0-plan.md",
+          "evidence/v0.json",
+          "evidence/model.txt",
+          "evidence/browser.json",
+          "evidence/desktop.png",
+          "evidence/mobile.png",
+          "evidence/fork-desktop.png",
+          "evidence/example-atlas.json",
+          "evidence/endpoint.json",
+          "evidence/fork-difference.svg",
+          "docs/stages.md",
+          "evidence/v2-subjects.json",
+          "evidence/v2-browser.json",
+          "evidence/final/v2-browser.json",
+          "evidence/final/browser.json",
+          "evidence/final/desktop.png",
+          "evidence/final/mobile.png",
+          "evidence/final/fork-desktop.png",
+          "evidence/final/recovery-desktop.png",
+          "evidence/final/recovery-witness.json",
+          "evidence/final/mismatch-witness.json",
+          "evidence/final/cli-replay.json"
+        ],
+        "id": "20261202-c7a91-P11",
+        "independent_review_records": [
+          "reviews/final-games.md"
+        ],
+        "inputs_outputs": "两行种子、规则、环宽、代号与选格 → 可重开的图谱、独立状态对、双向和差异 SVG 版画",
+        "keywords": [
+          "生成艺术",
+          "可逆细胞自动机",
+          "二阶",
+          "数字版画",
+          "SVG"
+        ],
+        "license": "MIT",
+        "main_user_action": "编辑连续两代种子、演化或倒推、选格分支并导出版画",
+        "name": "逆生图谱 · Reverse Rule Atlas",
+        "owner": "/root/p11",
+        "project_id": "20261202-c7a91-P11",
+        "project_path": "reverse-rule-atlas--c7a91--p11",
+        "purpose": "动态版画体验者、像素艺术创作者与可逆计算学习者",
+        "review": "reviews/README.md",
+        "review_status": "V1 independently reviewed; V2 findings repaired and V3 author-retested; independent final retest pending",
+        "run": "python -m http.server 8000 --bind 127.0.0.1",
+        "slot": "P11",
+        "stage": "V3",
+        "status": "已完成",
+        "technology": "Browser ES modules, Canvas 2D, SVG; Node.js and Python Playwright for verification",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "1a25f8d61b93254ad49784ad095f801987ca5b4f",
+        "project.json": "f00307e0db8f30f4f5b2c6036fe4731dc8164a23"
+      },
+      "status": "已完成",
+      "summary": "本地浏览器双色版画工作室。改写规则真值表、编辑种子、双向播放并冻结来源，比较一位扰动在历史和未来的传播。可从独立末两行复原任意指定代，与外部检查点逐位核对并导出 CLI 可复算的见证。",
+      "title": "逆生图谱 · Reverse Rule Atlas"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "service-delta--c7a91--p06",
+      "git_tree": "57fe0e0166fbc98cd219b622c699847b03be6e03",
+      "links": {
+        "demo": "service-delta--c7a91--p06/evidence/demo/report.json",
+        "evidence": "service-delta--c7a91--p06/evidence/v0.json",
+        "guide": "service-delta--c7a91--p06/README.md",
+        "review": "service-delta--c7a91--p06/reviews/README.md",
+        "run": "service-delta--c7a91--p06/service_delta.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集",
+        "demo": "evidence/demo/report.json",
+        "description": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
+        "entrypoint": "service_delta.py",
+        "evidence": [
+          "evidence/v0.json",
+          "evidence/demo/summary.csv",
+          "evidence/demo/changes.csv",
+          "evidence/mbta-audit.json",
+          "evidence/mbta-boundaries/report.json",
+          "evidence/v1-tests.txt",
+          "docs/stages.md",
+          "evidence/v3-tests.txt",
+          "evidence/origin-comparison.jsonl"
+        ],
+        "id": "20261202-c7a91-P06",
+        "independent_review_records": [
+          "reviews/final-tools.md"
+        ],
+        "inputs_outputs": "本地 GTFS 目录或 ZIP、含首尾日期区间，输出 CSV 和 JSON 审计表",
+        "keywords": [
+          "static GTFS",
+          "service day",
+          "calendar exceptions",
+          "transit",
+          "multiset"
+        ],
+        "license": "MIT (original code, fictional GTFS inputs and documentation)",
+        "main_user_action": "选择两版 GTFS 和日期范围，检查路线方向汇总与例外行",
+        "name": "公交服务日变动账",
+        "owner": "/root/p06",
+        "project_id": "20261202-c7a91-P06",
+        "project_path": "service-delta--c7a91--p06",
+        "purpose": "审查节假日和时刻表改点的公交数据编辑",
+        "review": "reviews/README.md",
+        "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
+        "schema_version": "1.0",
+        "slot": "P06",
+        "stage": "V3",
+        "status": "已完成",
+        "technology": "Python 3.11+ standard library",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "68f3e37d464de57c51fce11851a884e71423a443",
+        "project.json": "97df9b509776c058b7d7166125b0fe3433e52edd"
+      },
+      "status": "已完成",
+      "summary": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
+      "title": "公交服务日变动账"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "D",
+      "directory": "sidereal-wheel--c7a91--p13",
+      "git_tree": "3cf961cb0f1b49e01fd7d654e4d724d6943d1ea0",
+      "links": {
+        "demo": "sidereal-wheel--c7a91--p13/evidence/v3/cape-print.pdf",
+        "evidence": "sidereal-wheel--c7a91--p13/STAGES.md",
+        "guide": "sidereal-wheel--c7a91--p13/README.md",
+        "review": "sidereal-wheel--c7a91--p13/reviews/README.md",
+        "run": "sidereal-wheel--c7a91--p13/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "D",
+        "core_mechanism": "将恒星坐标与纬度地平遮罩统一投影，在球面高度上独立校验可见星",
+        "demo": "evidence/v3/cape-print.pdf",
+        "description": "由时间与经度推算当地平均恒星时，双半球极投影和独立球面高度检验连接交互观测与双层纸样。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "STAGES.md",
+          "evidence/v0/protocol.md",
+          "evidence/v0/geometry.json",
+          "evidence/v1/browser.json",
+          "evidence/v1/usno.json",
+          "evidence/v1/desktop.png",
+          "evidence/v1/mobile.png",
+          "evidence/v1/mobile-controls.png",
+          "evidence/v1/cape-print.pdf",
+          "evidence/v1/cape-print.html",
+          "evidence/v1/environment.txt",
+          "evidence/v1/source-sha256.txt",
+          "reviews/review_systems.md",
+          "evidence/v2/review-regressions.json",
+          "evidence/v2/source-sha256.txt",
+          "evidence/v3/browser.json",
+          "evidence/v3/geometry.json",
+          "evidence/v3/usno.json",
+          "evidence/v3/year-card.json",
+          "evidence/v3/review-regressions.json",
+          "evidence/v3/desktop.png",
+          "evidence/v3/mobile.png",
+          "evidence/v3/north-horizon-mobile.png",
+          "evidence/v3/south-horizon-mobile.png",
+          "evidence/v3/cape-print.pdf",
+          "evidence/v3/cape-print.html",
+          "evidence/v3/paper-card.png",
+          "evidence/v3/calendar.png",
+          "evidence/v3/source-sha256.txt"
+        ],
+        "id": "20261202-c7a91-P13",
+        "independent_review_records": [
+          "reviews/final-systems.md"
+        ],
+        "inputs_outputs": "纬度、时刻与星表→转动星图、地平开窗和可打印叠片",
+        "keywords": [
+          "星盘",
+          "地平线",
+          "恒星时",
+          "输出纸样"
+        ],
+        "license": "MIT; included PyEphem MIT notice for catalog",
+        "main_user_action": "按纬度与当地恒星时旋转活动星图并输出可打印叠片",
+        "name": "恒星转盘",
+        "owner": "/root/p13",
+        "project_id": "20261202-c7a91-P13",
+        "project_path": "sidereal-wheel--c7a91--p13",
+        "purpose": "观星者与星图制作者",
+        "review": "reviews/README.md",
+        "review_status": "Pinned V1 reviewed; V2 fixes and V3 annual paper conversion card exercised by author; final independent retest pending.",
+        "run": "python -m http.server 8013 --bind 127.0.0.1",
+        "slot": "P13",
+        "stage": "V3",
+        "status": "已完成",
+        "technology": "Offline HTML/CSS/JS and SVG",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "23bd0e301fd2b31971409d2e3fcfd763e1d32226",
+        "project.json": "bc96d1408563ac01a37b17171a631ddeddaa6dc5"
+      },
+      "status": "已完成",
+      "summary": "由时间与经度推算当地平均恒星时，双半球极投影和独立球面高度检验连接交互观测与双层纸样。",
+      "title": "恒星转盘"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "signal-tricks--c7a91--p09",
+      "git_tree": "996d4ad6a1e8071778b4a45b0b50389d983ac5fc",
+      "links": {
+        "demo": "signal-tricks--c7a91--p09/evidence/desktop.png",
+        "evidence": "signal-tricks--c7a91--p09/evidence/browser.json",
+        "guide": "signal-tricks--c7a91--p09/README.md",
+        "review": "signal-tricks--c7a91--p09/reviews/review_games.md",
+        "run": "signal-tricks--c7a91--p09/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "B",
+        "core_mechanism": "枚举固定引牌与公开手牌的合法赢家谱，验证全局最少区分线索并逐墩回放每个关键线索的反例。",
+        "demo": "evidence/desktop.png",
+        "description": "单人跟花残局与最少线索制题器。可交换自制任务票，在另一浏览器求解并独立核验证书。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/browser.json",
+          "evidence/composer.png",
+          "evidence/desktop.png",
+          "evidence/discovery.jsonl",
+          "evidence/exchange-exhaustive.json",
+          "evidence/mobile-composer.png",
+          "evidence/mobile.png",
+          "evidence/received-mobile.png",
+          "evidence/sample-answer.json",
+          "evidence/share.png",
+          "evidence/v0-enumeration.json",
+          "evidence/visual-retest.json",
+          "evidence/witness.png"
+        ],
+        "id": "20261202-c7a91-P09",
+        "independent_review_records": [
+          "reviews/final-games.md"
+        ],
+        "keywords": [
+          "trick-taking",
+          "deduction",
+          "minimum distinguishing subset",
+          "counterexample"
+        ],
+        "license": "MIT",
+        "main_user_action": "解局后选择制题目标、删除契约线索，重放证明另一条赢家谱的逐手反例。",
+        "name": "信号墩 · Signal Tricks",
+        "owner": "/root/p09",
+        "project_id": "20261202-c7a91-P09",
+        "project_path": "signal-tricks--c7a91--p09",
+        "review": "reviews/README.md",
+        "reviews": [
+          "reviews/review_games.md"
+        ],
+        "run": "python -m http.server 8090 --bind 127.0.0.1",
+        "slot": "P09",
+        "source_sha256": {
+          "art/beacon.svg": "0297b6a8735ba5fae0f28c6cdeaa4732dd964befe85c4ded9c19962f1b3d451e",
+          "art/draw.py": "0231d57df8b462971aca15b9e3bf6577fec12e2db2ddc727a362e790e24c1cd9",
+          "art/north-head.png": "f2a3581bc960bf69aa49d0990a50ee20454927d7930349752372b2dd84f580bf",
+          "index.html": "685a36b24b1e029e38ae5ab273c46fb26d3724bad2cdad96dd963624ddbd06b7",
+          "src/app.mjs": "be8f4971c85ad81e0e93bb7c3905b9efbb550e0c3bfb96bde163d8ab21a06c8a",
+          "src/deals.mjs": "c683617dd89577fea94b7c6983eabf71d6309d01f5a971274e03f3a9307f7b28",
+          "src/exchange.mjs": "a1f6942e43884bb7a34d60e8f0434931d2472e63041b937208bce8e2c259eb4b",
+          "src/solver.mjs": "27b5ff0d5814176b51b19a0ef66de7b8c0a18fde2ca4b3d068e2f64170c28b53",
+          "src/state.mjs": "41733369be3cc83776fb6aaeeb86bc38a6ad7af26be2dcc1fc480ad2a2bf8dc6",
+          "style.css": "e12ab91b3d91ebad027b5576a7f4ab1db677c343a0b425513d9741334dfb7a76",
+          "verify.mjs": "db240186174569855fa8949c873e4a42810683029bbb68bd4f781c00275ef688"
+        },
+        "stage": "V3",
+        "status": "已完成",
+        "test": "node tests/v0.mjs && node tests/records.mjs && node tests/exchange.mjs && python tests/browser.py && node verify.mjs evidence/sample-answer.json",
+        "type": "browser-game",
+        "version": "1.2.0"
+      },
+      "sources": {
+        "README.md": "62afcdfeca183ae9f991f05d48118a64f60428ac",
+        "project.json": "9fb542e6a9cda1e18095735200f86976f2fbc683"
+      },
+      "status": "已完成",
+      "summary": "单人跟花残局与最少线索制题器。可交换自制任务票，在另一浏览器求解并独立核验证书。",
+      "title": "信号墩 · Signal Tricks"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "B",
+      "directory": "switchyard-loops--c7a91--p10",
+      "git_tree": "d417d6a4a881192a100ed0d909e35f2fca1ddec3",
+      "links": {
+        "demo": "switchyard-loops--c7a91--p10/evidence/v3-desktop.png",
+        "evidence": "switchyard-loops--c7a91--p10/evidence/v0-summary.json",
+        "guide": "switchyard-loops--c7a91--p10/README.md",
+        "review": "switchyard-loops--c7a91--p10/reviews/README.md",
+        "run": "switchyard-loops--c7a91--p10/index.html"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "B",
+        "core_mechanism": "两种片内半边配对与邻格端口连接，分解成边界路径和闭环，枚举合法布局求最近等价解。",
+        "demo": "evidence/v3-desktop.png",
+        "description": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。可逐弯正向或反向查验航线与孤环。",
+        "entrypoint": "index.html",
+        "evidence": [
+          "evidence/v0-summary.json",
+          "evidence/v0-states.csv.gz",
+          "evidence/v1-core.txt",
+          "evidence/demo.json",
+          "evidence/v1-browser.json",
+          "evidence/v1-desktop.png",
+          "evidence/v1-mobile.png",
+          "evidence/v1-complete.png",
+          "STAGES.md",
+          "reviews/review_games.md",
+          "evidence/v2-accessible.json",
+          "evidence/v2-browser.json",
+          "evidence/v3-accessible.json",
+          "evidence/v3-browser.json",
+          "evidence/v3-core.txt",
+          "evidence/v3-desktop.png",
+          "evidence/v3-mobile.png",
+          "evidence/v3-trace-log.png",
+          "evidence/v3-mobile-trace.png"
+        ],
+        "id": "20261202-c7a91-P10",
+        "independent_review_records": [
+          "reviews/final-games.md"
+        ],
+        "keywords": [
+          "spatial puzzle",
+          "拓扑",
+          "端口配对",
+          "孤立闭环",
+          "最近解提示",
+          "可复玩种子"
+        ],
+        "license": "MIT",
+        "main_user_action": "翻动未锁板块，选端口追线路，以全局配对和孤环计数判赢；重放通关步骤或分享种子。",
+        "name": "端口回环 · Switchyard Loops",
+        "owner": "/root/p10",
+        "project_id": "20261202-c7a91-P10",
+        "project_path": "switchyard-loops--c7a91--p10",
+        "purpose": "喜欢徒手追踪线路和探索等价解的空间逻辑玩家",
+        "review": "reviews/README.md",
+        "run": "python3 -m http.server 8080 --bind 127.0.0.1",
+        "schema_version": "1.0",
+        "slot": "P10",
+        "stage": "V3",
+        "status": "已完成",
+        "technical_form": "离线静态 HTML、CSS、ES 模块和原创可交互 SVG，浏览器本地存储",
+        "test": "node tests/spike.mjs && node tests/core.test.mjs && node tests/demo.mjs && python3 tests/browser.py",
+        "url": "http://127.0.0.1:8080/",
+        "version": "1.2.0"
+      },
+      "sources": {
+        "README.md": "69896716d8d1b84f281e90f9722113a2b0d887a2",
+        "project.json": "28eec23dbaeb6b58771a780b2290ab3641daabba"
+      },
+      "status": "已完成",
+      "summary": "翻转双弧线板块，同时满足边界端口配对和孤立闭环数量的五关空间谜题。可逐弯正向或反向查验航线与孤环。",
+      "title": "端口回环 · Switchyard Loops"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "trace-budget--c7a91--p01",
+      "git_tree": "dbc666244851e52696b5316c8fbc1cfc0c0a80a6",
+      "links": {
+        "demo": "trace-budget--c7a91--p01/evidence/crossover-grid/crossover.png",
+        "evidence": "trace-budget--c7a91--p01/docs/preregistration.json",
+        "guide": "trace-budget--c7a91--p01/README.md",
+        "review": "trace-budget--c7a91--p01/reviews/README.md",
+        "run": "trace-budget--c7a91--p01/run.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "F",
+        "core_mechanism": "比较随机迹估计与低秩投影残差估计的固定查询代价",
+        "demo": "evidence/crossover-grid/crossover.png",
+        "description": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
+        "entrypoint": "run.py",
+        "evidence": [
+          "docs/preregistration.json",
+          "evidence/main/summary.json",
+          "evidence/main/trials.csv",
+          "evidence/main/crossover.png",
+          "evidence/v0-controls.json",
+          "evidence/tests-v1.txt",
+          "docs/stages.md",
+          "docs/grid-plan.json",
+          "evidence/v2-runtime.json",
+          "evidence/v2-v1-comparison.txt",
+          "evidence/tests-v3.txt",
+          "evidence/replay-v3.txt",
+          "evidence/crossover-grid/comparison.json",
+          "evidence/crossover-grid/trials.csv",
+          "evidence/crossover-grid/crossover.png",
+          "evidence/v3-sha256.txt"
+        ],
+        "id": "20261202-c7a91-P01",
+        "independent_review_records": [
+          "reviews/final-literature.md",
+          "reviews/final-method.md",
+          "reviews/final-replay.md"
+        ],
+        "inputs_outputs": "矩阵隐式算子与查询预算→逐次估计、误差和反例",
+        "keywords": [
+          "随机数值线性代数",
+          "矩阵迹",
+          "Hutch++",
+          "配对试验"
+        ],
+        "license": "MIT",
+        "main_user_action": "在指定矩阵乘预算下切换谱形并重算误差",
+        "name": "迹估计的预算账本",
+        "owner": "/root/p01",
+        "project_id": "20261202-c7a91-P01",
+        "project_path": "trace-budget--c7a91--p01",
+        "purpose": "数值线性代数研究者",
+        "review": "reviews/README.md",
+        "review_status": "V1 independently reviewed; V3 awaiting independent retest",
+        "run": "python run.py --out reproduced",
+        "slot": "P01",
+        "stage": "V3",
+        "status": "已完成",
+        "study_id": "trace-spectrum-crossover",
+        "technology": "Python / NumPy / Matplotlib",
+        "version": "3.0.0"
+      },
+      "sources": {
+        "README.md": "223cba5cd0b9c465d6865c58e8f9363a9240f84f",
+        "project.json": "7f32d5adbb490384c338cc3193d338ff6fda5354"
+      },
+      "status": "已完成",
+      "summary": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
+      "title": "迹估计的预算账本"
+    }
+  ],
+  "schema": 1
+}

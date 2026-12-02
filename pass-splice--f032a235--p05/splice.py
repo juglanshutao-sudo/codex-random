@@ -2,12 +2,14 @@
 """Inspect and splice numeric LAS 2.0 passes with cell-level provenance."""
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 import csv
 import json
 from pathlib import Path
 import sys
 import tempfile
 
+from grid_quality import analyse, grid_fit
 from las_data import InputError, depth_scale, display, factor, number, read_las
 
 
@@ -39,26 +41,18 @@ def unique_items(pairs):
 def snap(depth, grid):
     if grid is None:
         return depth
-    origin, step, tol = grid
-    low = origin + ((depth-origin)//step)*step
-    # The two adjacent grid points suffice for a unique match. With a wider
-    # tolerance any additional point also implies at least two adjacent hits.
-    if depth == low:
-        if tol >= step:
-            raise InputError(f"ambiguous grid at {display(depth)}")
-        return low
-    hits = [mark for mark in (low, low+step) if abs(mark-depth) <= tol]
-    if len(hits) != 1:
-        reason = "ambiguous grid" if hits else "off grid"
-        raise InputError(f"{reason} at {display(depth)}")
-    return hits[0]
+    fit = grid_fit(depth, grid)
+    if fit.count != 1:
+        reason = "ambiguous grid" if fit.count else "off grid"
+        raise InputError(f"{reason} at {display(depth)}; {fit.count} candidates")
+    return fit.nearest
 
 
 def load_plan(plan):
     cfg = json.loads(plan.read_text(encoding="utf-8"), object_pairs_hook=unique_items)
     obj(cfg, ("well","datum","depth_unit","sources","channels"), ("grid",))
     well, datum = label(cfg["well"]), label(cfg["datum"])
-    output_scale = depth_scale(label(cfg["depth_unit"]))
+    depth_scale(label(cfg["depth_unit"]))
     grid = None
     if "grid" in cfg:
         g = obj(cfg["grid"], ("origin","step","tolerance"))
@@ -68,7 +62,7 @@ def load_plan(plan):
     specs = cfg["sources"]
     if not isinstance(specs,dict) or not specs:
         raise InputError("sources must be a nonempty object")
-    logs, indexed, identities, paths = {}, {}, {}, set()
+    logs, identities, paths = {}, {}, set()
     for source, spec in sorted(specs.items()):
         label(source)
         obj(spec, ("file",), ("datum_evidence",))
@@ -91,18 +85,6 @@ def load_plan(plan):
                 raise InputError(f"{source}: conflicting {k} {ident!r}, expected {identities[k]!r}")
             if ident:
                 identities[k] = ident
-        points = {}
-        scale = depth_scale(log.curves[0].unit)/output_scale
-        for row in log.records:
-            measured = row.depth*scale
-            try:
-                aligned = snap(measured, grid)
-            except InputError as e:
-                raise InputError(f"{source}:{row.first}: {e}") from e
-            if aligned in points:
-                raise InputError(f"{source}: lines {points[aligned][0].first} and {row.first} map to same grid depth {display(aligned)}")
-            points[aligned] = row, measured
-        indexed[source] = points
     channels, used = {}, set()
     if not isinstance(cfg["channels"], list) or not cfg["channels"]:
         raise InputError("channels must be a nonempty array")
@@ -140,20 +122,55 @@ def load_plan(plan):
         channels[name] = mapped
     if used != set(logs):
         raise InputError(f"source without mapped channel: {sorted(set(logs)-used)}")
-    return cfg, logs, indexed, channels
+    return cfg, logs, grid, channels
 
 
-def write_report(plan, dest):
-    cfg, logs, indexed, channels = load_plan(plan)
+def index_rows(cfg, logs, grid):
+    indexed = {}
+    output_scale = depth_scale(cfg["depth_unit"])
+    for source, log in logs.items():
+        points = {}
+        scale = depth_scale(log.curves[0].unit)/output_scale
+        for row in log.records:
+            measured = row.depth*scale
+            try:
+                aligned = snap(measured, grid)
+            except InputError as e:
+                raise InputError(f"{source}:{row.first}: {e}") from e
+            if aligned in points:
+                raise InputError(f"{source}: lines {points[aligned][0].first} and {row.first} map to same grid depth {display(aligned)}")
+            points[aligned] = row, measured
+        indexed[source] = points
+    return indexed
+
+
+@contextmanager
+def new_report(dest):
     if dest.exists():
         raise InputError(f"output exists: {dest}; choose a new directory")
-    depths = sorted(set().union(*(p.keys() for p in indexed.values())))
-    units = {c["name"]: c["unit"] for c in cfg["channels"]}
-    counts = Counter()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".pass-splice-",dir=dest.parent) as temp:
         staging = Path(temp)/"report"
         staging.mkdir()
+        yield staging
+        staging.rename(dest)
+
+
+def diagnose(plan, dest):
+    cfg, logs, grid, _ = load_plan(plan)
+    if grid is None:
+        raise InputError("grid-check requires a grid with origin, step and tolerance")
+    with new_report(dest) as staging:
+        return analyse(cfg, logs, grid, staging)
+
+
+def write_report(plan, dest):
+    cfg, logs, grid, channels = load_plan(plan)
+    indexed = index_rows(cfg, logs, grid)
+    depths = sorted(set().union(*(p.keys() for p in indexed.values())))
+    units = {c["name"]: c["unit"] for c in cfg["channels"]}
+    counts = Counter()
+    with new_report(dest) as staging:
         with (staging/"depth.csv").open("w",newline="",encoding="utf-8") as f, \
              (staging/"sources.csv").open("w",newline="",encoding="utf-8") as p, \
              (staging/"issues.csv").open("w",newline="",encoding="utf-8") as e:
@@ -201,7 +218,6 @@ def write_report(plan, dest):
                     "inputs":{s:{**cfg["sources"][s], "sha256":log.checksum, "rows":len(log.records),
                                  "LAS_NULL":display(log.null)} for s,log in logs.items()}}
         (staging/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        staging.rename(dest)
     return manifest
 
 
@@ -213,6 +229,9 @@ def main(argv=None):
     merge = sub.add_parser("merge",help="merge inputs into a new report directory")
     merge.add_argument("plan",type=Path)
     merge.add_argument("output",type=Path)
+    check = sub.add_parser("grid-check",help="diagnose alignment and all grid failures (exit 3 if unsuitable)")
+    check.add_argument("plan",type=Path)
+    check.add_argument("output",type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "inspect":
@@ -223,6 +242,11 @@ def main(argv=None):
                     print(f"~{sec} {k} = {log.header[sec,k][1]}")
             for i,c in enumerate(log.curves,1):
                 print(f"{i:3}  {c.name}#{c.occurrence}  {c.unit}  {c.description}")
+        elif args.command == "grid-check":
+            result = diagnose(args.plan,args.output)
+            print(f"mergeable={result['mergeable']} · {len(result['sources'])} sources · {args.output}")
+            if not result["mergeable"]:
+                return 3
         else:
             result = write_report(args.plan,args.output)
             print(f"{result['depth_rows']} depths [{result['depth_unit']}] · {len(result['channels'])} channels · {result['events']}")

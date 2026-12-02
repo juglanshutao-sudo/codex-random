@@ -1,0 +1,234 @@
+[
+  {
+    "slot": "P01",
+    "owner": "/root/p01",
+    "path": "projects/theta-ledger--88bb--p01",
+    "research": true,
+    "demand": false,
+    "reviewers": [
+      "/root/p03",
+      "/root/p04",
+      "/root/p05",
+      "/root/p02"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "190919328a1b897685c5cf9a5881abf6f8b48824e9539c0db65503e4541a1a0f",
+    "project_tree": "a19c8c5ccfa50573e8bc2486ef641a738d06340c"
+  },
+  {
+    "slot": "P02",
+    "owner": "/root/p02",
+    "path": "projects/majority-circuit--88bb--p02",
+    "research": true,
+    "demand": false,
+    "reviewers": [
+      "/root/history",
+      "/root/p05",
+      "/root/p03"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "04ad3d780a9d8e72c1d2523c0d6229fb5c6ead323a204d77717535589c364b5e",
+    "project_tree": "beb07275139fb2b9b554e20b2b4f1ffa9f6332a2"
+  },
+  {
+    "slot": "P03",
+    "owner": "/root/p03",
+    "path": "projects/median-furnace--88bb--p03",
+    "research": true,
+    "demand": false,
+    "reviewers": [
+      "/root/p01",
+      "/root/p02",
+      "/root/p05"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "98274aa364e3eec3f53603d370e4f708b729ce1ce2858125c9a83790278f9d8e",
+    "project_tree": "444ae568f0e8ef03b9b2b46a64a3665791acd465"
+  },
+  {
+    "slot": "P04",
+    "owner": "/root/p04",
+    "path": "projects/queue-glass--88bb--p04",
+    "research": true,
+    "demand": false,
+    "reviewers": [
+      "/root/history",
+      "/root/p03",
+      "/root/p01"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "786778c91f9448830acfb452d363831eec0ed35349e69114640acb6c5c17aea9",
+    "project_tree": "1cfc5981df68a958cd1c3cde5e4c288e6d03f460"
+  },
+  {
+    "slot": "P05",
+    "owner": "/root/p05",
+    "path": "projects/minor-planet-desk--88bb--p05",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p02"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "3396248a32b51884fc0713728e847e48a5e394a90986630a9b1e025d741461a9",
+    "project_tree": "6060215c777fe70386a950ed020cb821a533e596",
+    "demand_evidence": "README.md"
+  },
+  {
+    "slot": "P06",
+    "owner": "/root/p06",
+    "path": "projects/relation-rings--88bb--p06",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p07"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "8b3651d4a47c6c305e6c28911091ced7ec78488801e2ba7cf6556923d75f027e",
+    "project_tree": "99a244597ab9df97ef13a9a7d76fdbc07801d474",
+    "demand_evidence": "docs/research.md"
+  },
+  {
+    "slot": "P07",
+    "owner": "/root/p07",
+    "path": "projects/split-journal--88bb--p07",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p08"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "f2f723c6d621364fb6c569590128f8184ffc57606b2a6456b8e23cefb1857ab7",
+    "project_tree": "ec2296984cc67d2cfdf8cd12dd9837cde8b8f227",
+    "demand_evidence": "SOURCES.md"
+  },
+  {
+    "slot": "P08",
+    "owner": "/root/p08",
+    "path": "projects/perforation-log--88bb--p08",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p07"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "e3dfe4d05d04ee0565d2613b15b9e7344c9d3fae2b7d804dabee2031fed301a6",
+    "project_tree": "058cfae7507ef252d651e914ad50d14e15534cd4",
+    "demand_evidence": "docs/sources.md"
+  },
+  {
+    "slot": "P09",
+    "owner": "/root/p09",
+    "path": "projects/counterseal--88bb--p09",
+    "research": false,
+    "demand": false,
+    "reviewers": [
+      "/root",
+      "/root/p10"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "50e7c75027e790b40d0d7c50aae6d3ca321fbf8b4e91377c1d98cba07a09d4ed",
+    "project_tree": "a47c52a121f36eaa7dcb4dd23edd064e52582f0c"
+  },
+  {
+    "slot": "P10",
+    "owner": "/root/p10",
+    "path": "projects/meniscus-alphabet--88bb--p10",
+    "research": false,
+    "demand": false,
+    "reviewers": [
+      "/root",
+      "/root/p09",
+      "/root/p11"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "0630b58a5672eee221192dac61457a79e2bd0d486fe07d696ae7603f0648acf1",
+    "project_tree": "8c059cafb281719fcf3ec47f1300f95f0b53e17f"
+  },
+  {
+    "slot": "P11",
+    "owner": "/root/p11",
+    "path": "projects/pleat-score--88bb--p11",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p10"
+    ],
+    "source_commit": "4e173ecacb8ed4a2aa6bef51d0212b4006694598",
+    "review_sha256": "3d94c60a294d97bffde9396d2c0872c15ff3192e5014bf5274d25ad5fe6cc2f9",
+    "project_tree": "3fc4947b9e04bdca2a409a6296019d827525fb7a",
+    "demand_evidence": "docs/sources.md"
+  },
+  {
+    "slot": "P12",
+    "owner": "/root/p12",
+    "path": "projects/keyhand-reader--88bb--p12",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p13",
+      "/root"
+    ],
+    "source_commit": "97ad615d1e8f093f095dcd301754e2f791d764f4",
+    "review_sha256": "f81434f4b096338a04f3988ac4627ac4f9d7d89a0ed94f7f4a03bca11c5477d9",
+    "project_tree": "ff55d455ee514ffcefc9133d97815df175d673ec",
+    "demand_evidence": "docs/sources.md"
+  },
+  {
+    "slot": "P13",
+    "owner": "/root/p13",
+    "path": "projects/shannon-cabinet--88bb--p13",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p14"
+    ],
+    "source_commit": "b05c63041871257e2d7875738d78708e5406ab57",
+    "review_sha256": "b7f7d6662808e8c3ba8669a3965f764e8daef23cde7b2a730640b5b06c3c8ddf",
+    "project_tree": "2c9abbde553d665c543894ff46911717d86a703b",
+    "demand_evidence": "docs/sources.md"
+  },
+  {
+    "slot": "P14",
+    "owner": "/root/p14",
+    "path": "projects/tally-transducer--88bb--p14",
+    "research": false,
+    "demand": false,
+    "reviewers": [
+      "/root/p15",
+      "/root/p13"
+    ],
+    "source_commit": "97ad615d1e8f093f095dcd301754e2f791d764f4",
+    "review_sha256": "e0fd47deef715666787294ef3a3479674d5a16ddcd51c955f9a62e496cd0e62c",
+    "project_tree": "9ebdc976365f7a509ff475dd1e76918655e0885c"
+  },
+  {
+    "slot": "P15",
+    "owner": "/root/p15",
+    "path": "projects/umbrella-type--88bb--p15",
+    "research": false,
+    "demand": true,
+    "reviewers": [
+      "/root/p14",
+      "/root"
+    ],
+    "source_commit": "f071cb59bb9d16f56931826aea2cd0404846d0e6",
+    "review_sha256": "10b535973e53fa2a5e0f67dc1d053ef84ab130340156234330a5ac35727ace82",
+    "project_tree": "c53c806ec43732999d272b145ff4ad4c9b030f9d",
+    "demand_evidence": "docs/sources.md"
+  },
+  {
+    "slot": "P16",
+    "owner": "/root/p16",
+    "path": "projects/pocket-estuary--88bb--p16",
+    "research": false,
+    "demand": false,
+    "reviewers": [
+      "/root/p15",
+      "/root"
+    ],
+    "source_commit": "711856df8e5e53533c5933c14e73d3cdb16828ed",
+    "review_sha256": "7300a7c5389ef436a2f779ae291631ca42b3a2ff2fe2173b02ba15b49374deb0",
+    "project_tree": "28956ae89c247f57cb2512a1a5ad123bde67a535"
+  }
+]

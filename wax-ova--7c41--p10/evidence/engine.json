@@ -1,0 +1,65 @@
+{
+  "samples": [
+    {
+      "pattern": 0,
+      "counts": [
+        10112,
+        19136,
+        14912,
+        16752,
+        12816
+      ],
+      "pixels": 73728,
+      "passes": 4
+    },
+    {
+      "pattern": 1,
+      "counts": [
+        7086,
+        14988,
+        11316,
+        18870,
+        21468
+      ],
+      "pixels": 73728,
+      "passes": 4
+    },
+    {
+      "pattern": 2,
+      "counts": [
+        6336,
+        17280,
+        9280,
+        11584,
+        29248
+      ],
+      "pixels": 73728,
+      "passes": 4
+    },
+    {
+      "pattern": 3,
+      "counts": [
+        73728,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pixels": 73728,
+      "passes": 4
+    }
+  ],
+  "checks": [
+    "round-trip",
+    "mutually-exclusive masks",
+    "monotone protection",
+    "seam brush",
+    "pole clipping",
+    "one-pixel motif",
+    "empty passes",
+    "invalid archive",
+    "SVG masks reconstructed",
+    "four overlay layers at five widths",
+    "physical limits and invalid inputs"
+  ]
+}

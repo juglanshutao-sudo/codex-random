@@ -15,11 +15,34 @@
   "owner": "/root/p15",
   "claim_sequence": 111,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "registered",
-  "version": null,
+  "status": "completed",
+  "version": "V3",
   "exploration": false,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": []
+  "references": [
+    "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/solo.html",
+    "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+    "https://www.sokobond.com/"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P15/visual_review.md",
+  "evidence": [
+    "lockgarden--8fd9--p15/evidence/v3-branches.json",
+    "lockgarden--8fd9--p15/evidence/v3-browser.json",
+    "lockgarden--8fd9--p15/evidence/v3-branch-mobile.png"
+  ],
+  "v1_commit": "d72c8eada3fc36e12f01ca77307b587e2271c13c",
+  "verified_code_commit": "3fb006376ac2ad845d107a80455a1209c716be9f",
+  "run": "python3 -m http.server 8015 --bind 127.0.0.1",
+  "demo": "index.html",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P15/visual_review.md"
+  ],
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "comparison_document": "docs/design.md",
+  "preview": "evidence/v3-branch-desktop.png",
+  "verified_delivery_commit": "812d2421bdaee8dad481f348e792b280bac903c9",
+  "coordination_completion_commit": "4fd896cb62152d7afb46e6c42b1410a2b1921291",
+  "featured_result": "evidence/v3-branch-desktop.png"
 }

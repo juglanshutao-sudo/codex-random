@@ -4,12 +4,59 @@
   "name": "Parquet Sieve",
   "category": "C",
   "description": "对本地 Parquet 文件预测逐行组跳读，并以独立全扫描核对实际匹配。",
-  "mechanism": "有类型的范围与空值证明、逐组保守决策和逐批 Arrow 谓词核验",
+  "mechanism": "同列有类型条件交集、页脚范围与空值证明、逐批 Arrow 全扫描核验",
   "entrypoint": "sieve.py",
   "path": "parquet-sieve--993475da--p08",
-  "status": "V1 complete; awaiting independent review",
-  "version": "V1",
-  "keywords": ["Parquet", "row group", "predicate pushdown", "statistics", "CLI"],
-  "demand_evidence": ["https://github.com/duckdb/duckdb/discussions/5814","https://github.com/apache/arrow-rs/issues/1191"],
-  "evidence": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/sorted.json", "evidence/shuffled.json", "evidence/no-statistics.json"]
+  "status": "已完成 · 独立终验通过",
+  "version": "V3",
+  "keywords": [
+    "Parquet",
+    "row group",
+    "predicate pushdown",
+    "statistics",
+    "CLI"
+  ],
+  "demand_evidence": [
+    "https://github.com/duckdb/duckdb/discussions/5814",
+    "https://github.com/apache/arrow-rs/issues/1191"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/sorted.json",
+    "evidence/shuffled.json",
+    "evidence/no-statistics.json",
+    "reviews/acceptance.md",
+    "evidence/v2-tests.txt",
+    "evidence/v2-contradiction.json",
+    "evidence/v3-contradiction.json",
+    "evidence/v3-nan-control.json",
+    "evidence/v3-tests.txt"
+  ],
+  "project_id": "20261201-993475da-P08",
+  "batch_id": "20261201-993475da",
+  "owner": "/root/p08",
+  "core_mechanism": "解释 Parquet 列块统计的范围和空值计数，保守判定行组，独立全扫描检查和量化跳读",
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-contradiction.json",
+  "run": "python sieve.py examples/no-statistics.parquet --where meter gt 5 --where meter le 5 --verify",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://github.com/duckdb/duckdb/discussions/5814",
+    "decision": "accepted",
+    "reviewers": [
+      {
+        "role": "acceptance",
+        "agent": "/root/practical_review",
+        "report": "reviews/acceptance.md",
+        "revision": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+      }
+    ],
+    "verification": [
+      "evidence/v3-nan-control.json",
+      "evidence/v3-contradiction.json"
+    ],
+    "final_code_commit": "8f6e009fbef8351d2a10b4f16160bda071229ef5"
+  }
 }

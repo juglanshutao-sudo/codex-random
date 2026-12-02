@@ -1,0 +1,28 @@
+$ python3 sparsemap.py map examples/release.simg
+event=image  version=1.0  block_size=4096  blocks=7  chunks=4  physical_bytes=8272  logical_bytes=28672  file_header_bytes=28  chunk_header_bytes=12
+event=chunk  chunk=0  kind=RAW  first_block=0  end_block=1  file_header=28  file_payload=40  payload_bytes=4096
+event=chunk  chunk=1  kind=FILL  first_block=1  end_block=3  file_header=4136  file_payload=4148  payload_bytes=4  pattern_hex=78563412
+event=chunk  chunk=2  kind=DONT_CARE  first_block=3  end_block=6  file_header=4152  file_payload=4164  payload_bytes=0
+event=chunk  chunk=3  kind=RAW  first_block=6  end_block=7  file_header=4164  file_payload=4176  payload_bytes=4096
+exit 0
+
+$ python3 sparsemap.py locate examples/release.simg 2 --count 5 --json
+{"event":"chunk","chunk":1,"kind":"FILL","first_block":1,"end_block":3,"file_header":4136,"file_payload":4148,"payload_bytes":4,"pattern_hex":"78563412","match_first_block":2,"match_end_block":3}
+{"event":"chunk","chunk":2,"kind":"DONT_CARE","first_block":3,"end_block":6,"file_header":4152,"file_payload":4164,"payload_bytes":0,"match_first_block":3,"match_end_block":6}
+{"event":"chunk","chunk":3,"kind":"RAW","first_block":6,"end_block":7,"file_header":4164,"file_payload":4176,"payload_bytes":4096,"match_first_block":6,"match_end_block":7,"match_file_offset":4176}
+exit 0
+
+$ python3 sparsemap.py read examples/release.simg 4097 9
+bytes in hex: 563412785634127856
+exit 0
+
+$ python3 sparsemap.py read examples/release.simg 12286 5
+sparsemap: file 0x1038: chunk 2: undefined logical bytes [12288,12291); select --holes zero to synthesize
+exit 2
+
+$ python3 sparsemap.py verify examples/checked.simg --require-full
+event=checksum  scope=chunk-2  file_offset=4164  end_block=3  expected=98d52f33  computed=98d52f33  status=match
+event=checksum  scope=chunk-5  file_offset=8300  end_block=7  expected=f910ff8b  computed=f910ff8b  status=match
+event=checksum  scope=header  file_offset=24  end_block=7  expected=f910ff8b  computed=f910ff8b  status=match
+event=result  zero_view_crc32=f910ff8b  checksum_coverage=full  checked=3  mismatches=0  last_checked_end_block=7
+exit 0

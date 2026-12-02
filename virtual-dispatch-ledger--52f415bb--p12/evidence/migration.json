@@ -1,0 +1,971 @@
+{
+  "format": "dispatch-ledger/1",
+  "runtime": "CPython 3.12.14",
+  "changes": [
+    {
+      "type": "Archived",
+      "change": "same",
+      "before": {
+        "status": "selected",
+        "key": "Indexed",
+        "impl": "index_v1",
+        "source": "catalog"
+      },
+      "after": {
+        "status": "selected",
+        "key": "Indexed",
+        "impl": "index_v1",
+        "source": "catalog"
+      }
+    },
+    {
+      "type": "Arrival",
+      "change": "added",
+      "before": null,
+      "after": {
+        "status": "default",
+        "key": "object",
+        "impl": "default",
+        "source": "built-in"
+      }
+    },
+    {
+      "type": "Both",
+      "change": "changed",
+      "before": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v1",
+        "source": "loader"
+      },
+      "after": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v2",
+        "source": "new-reader"
+      }
+    },
+    {
+      "type": "Legacy",
+      "change": "removed",
+      "before": {
+        "status": "default",
+        "key": "object",
+        "impl": "default",
+        "source": "built-in"
+      },
+      "after": null
+    },
+    {
+      "type": "Parcel",
+      "change": "changed",
+      "before": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v1",
+        "source": "loader"
+      },
+      "after": {
+        "status": "ambiguous",
+        "keys": [
+          "Indexed",
+          "Readable"
+        ]
+      }
+    },
+    {
+      "type": "Plain",
+      "change": "same",
+      "before": {
+        "status": "default",
+        "key": "object",
+        "impl": "default",
+        "source": "built-in"
+      },
+      "after": {
+        "status": "default",
+        "key": "object",
+        "impl": "default",
+        "source": "built-in"
+      }
+    },
+    {
+      "type": "Scan",
+      "change": "changed",
+      "before": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v1",
+        "source": "loader"
+      },
+      "after": {
+        "status": "selected",
+        "key": "Scan",
+        "impl": "scan_exact",
+        "source": "scan-plugin"
+      }
+    },
+    {
+      "type": "Signed",
+      "change": "changed",
+      "before": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v1",
+        "source": "loader"
+      },
+      "after": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v2",
+        "source": "new-reader"
+      }
+    }
+  ],
+  "before": {
+    "queries": {
+      "Parcel": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        },
+        "mro": [
+          "Parcel",
+          "object"
+        ],
+        "candidates": {
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[2]",
+                "source": "format-plugin",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 1,
+              "key": "Readable",
+              "impl": "read_v1",
+              "source": "loader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[2]",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Scan": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        },
+        "mro": [
+          "Scan",
+          "Parcel",
+          "object"
+        ],
+        "candidates": {
+          "Readable": {
+            "via": [
+              {
+                "to": "Parcel",
+                "kind": "base",
+                "at": "types[3]",
+                "from": "Scan"
+              },
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[2]",
+                "source": "format-plugin",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 1,
+              "key": "Readable",
+              "impl": "read_v1",
+              "source": "loader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "Parcel",
+                "kind": "base",
+                "at": "types[3]",
+                "from": "Scan"
+              },
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[2]",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Signed": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        },
+        "mro": [
+          "Signed",
+          "object"
+        ],
+        "candidates": {
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[3]",
+                "source": "auth-plugin",
+                "from": "Signed"
+              }
+            ],
+            "registration": {
+              "event": 1,
+              "key": "Readable",
+              "impl": "read_v1",
+              "source": "loader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[4]",
+                "from": "Signed"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Plain": {
+        "outcome": {
+          "status": "default",
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        },
+        "mro": [
+          "Plain",
+          "object"
+        ],
+        "candidates": {
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[5]",
+                "from": "Plain"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Archived": {
+        "outcome": {
+          "status": "selected",
+          "key": "Indexed",
+          "impl": "index_v1",
+          "source": "catalog"
+        },
+        "mro": [
+          "Archived",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Indexed",
+                "kind": "virtual",
+                "at": "events[4]",
+                "source": "catalog-plugin",
+                "from": "Archived"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[6]",
+                "from": "Archived"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Legacy": {
+        "outcome": {
+          "status": "default",
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        },
+        "mro": [
+          "Legacy",
+          "object"
+        ],
+        "candidates": {
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[7]",
+                "from": "Legacy"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Both": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        },
+        "mro": [
+          "Both",
+          "Readable",
+          "Indexed",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Indexed",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              }
+            ],
+            "registration": {
+              "event": 1,
+              "key": "Readable",
+              "impl": "read_v1",
+              "source": "loader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              },
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[0]",
+                "from": "Readable"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "object": [
+        {
+          "event": 0,
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        }
+      ],
+      "Readable": [
+        {
+          "event": 1,
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        }
+      ],
+      "Indexed": [
+        {
+          "event": 2,
+          "key": "Indexed",
+          "impl": "index_v1",
+          "source": "catalog"
+        }
+      ]
+    },
+    "virtual": [
+      {
+        "kind": "virtual",
+        "class": "Parcel",
+        "abc": "Readable",
+        "source": "format-plugin",
+        "event": 3,
+        "already_member": false
+      },
+      {
+        "kind": "virtual",
+        "class": "Signed",
+        "abc": "Readable",
+        "source": "auth-plugin",
+        "event": 4,
+        "already_member": false
+      },
+      {
+        "kind": "virtual",
+        "class": "Archived",
+        "abc": "Indexed",
+        "source": "catalog-plugin",
+        "event": 5,
+        "already_member": false
+      }
+    ]
+  },
+  "after": {
+    "queries": {
+      "Parcel": {
+        "outcome": {
+          "status": "ambiguous",
+          "keys": [
+            "Indexed",
+            "Readable"
+          ]
+        },
+        "mro": [
+          "Parcel",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Indexed",
+                "kind": "virtual",
+                "at": "events[5]",
+                "source": "new-catalog",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[2]",
+                "source": "format-plugin",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 8,
+              "key": "Readable",
+              "impl": "read_v2",
+              "source": "new-reader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[2]",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Scan": {
+        "outcome": {
+          "status": "selected",
+          "key": "Scan",
+          "impl": "scan_exact",
+          "source": "scan-plugin"
+        },
+        "mro": [
+          "Scan",
+          "Parcel",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Parcel",
+                "kind": "base",
+                "at": "types[3]",
+                "from": "Scan"
+              },
+              {
+                "to": "Indexed",
+                "kind": "virtual",
+                "at": "events[5]",
+                "source": "new-catalog",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "Readable": {
+            "via": [
+              {
+                "to": "Parcel",
+                "kind": "base",
+                "at": "types[3]",
+                "from": "Scan"
+              },
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[2]",
+                "source": "format-plugin",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 8,
+              "key": "Readable",
+              "impl": "read_v2",
+              "source": "new-reader"
+            }
+          },
+          "Scan": {
+            "via": [],
+            "registration": {
+              "event": 7,
+              "key": "Scan",
+              "impl": "scan_exact",
+              "source": "scan-plugin"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "Parcel",
+                "kind": "base",
+                "at": "types[3]",
+                "from": "Scan"
+              },
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[2]",
+                "from": "Parcel"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Signed": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v2",
+          "source": "new-reader"
+        },
+        "mro": [
+          "Signed",
+          "object"
+        ],
+        "candidates": {
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "virtual",
+                "at": "events[3]",
+                "source": "auth-plugin",
+                "from": "Signed"
+              }
+            ],
+            "registration": {
+              "event": 8,
+              "key": "Readable",
+              "impl": "read_v2",
+              "source": "new-reader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[4]",
+                "from": "Signed"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Plain": {
+        "outcome": {
+          "status": "default",
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        },
+        "mro": [
+          "Plain",
+          "object"
+        ],
+        "candidates": {
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[5]",
+                "from": "Plain"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Archived": {
+        "outcome": {
+          "status": "selected",
+          "key": "Indexed",
+          "impl": "index_v1",
+          "source": "catalog"
+        },
+        "mro": [
+          "Archived",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Indexed",
+                "kind": "virtual",
+                "at": "events[4]",
+                "source": "catalog-plugin",
+                "from": "Archived"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[6]",
+                "from": "Archived"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Both": {
+        "outcome": {
+          "status": "selected",
+          "key": "Readable",
+          "impl": "read_v2",
+          "source": "new-reader"
+        },
+        "mro": [
+          "Both",
+          "Readable",
+          "Indexed",
+          "object"
+        ],
+        "candidates": {
+          "Indexed": {
+            "via": [
+              {
+                "to": "Indexed",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              }
+            ],
+            "registration": {
+              "event": 2,
+              "key": "Indexed",
+              "impl": "index_v1",
+              "source": "catalog"
+            }
+          },
+          "Readable": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              }
+            ],
+            "registration": {
+              "event": 8,
+              "key": "Readable",
+              "impl": "read_v2",
+              "source": "new-reader"
+            }
+          },
+          "object": {
+            "via": [
+              {
+                "to": "Readable",
+                "kind": "base",
+                "at": "types[9]",
+                "from": "Both"
+              },
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[0]",
+                "from": "Readable"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      },
+      "Arrival": {
+        "outcome": {
+          "status": "default",
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        },
+        "mro": [
+          "Arrival",
+          "object"
+        ],
+        "candidates": {
+          "object": {
+            "via": [
+              {
+                "to": "object",
+                "kind": "base",
+                "at": "types[8]",
+                "from": "Arrival"
+              }
+            ],
+            "registration": {
+              "event": 0,
+              "key": "object",
+              "impl": "default",
+              "source": "built-in"
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "object": [
+        {
+          "event": 0,
+          "key": "object",
+          "impl": "default",
+          "source": "built-in"
+        }
+      ],
+      "Readable": [
+        {
+          "event": 1,
+          "key": "Readable",
+          "impl": "read_v1",
+          "source": "loader"
+        },
+        {
+          "event": 8,
+          "key": "Readable",
+          "impl": "read_v2",
+          "source": "new-reader"
+        }
+      ],
+      "Indexed": [
+        {
+          "event": 2,
+          "key": "Indexed",
+          "impl": "index_v1",
+          "source": "catalog"
+        }
+      ],
+      "Scan": [
+        {
+          "event": 7,
+          "key": "Scan",
+          "impl": "scan_exact",
+          "source": "scan-plugin"
+        }
+      ]
+    },
+    "virtual": [
+      {
+        "kind": "virtual",
+        "class": "Parcel",
+        "abc": "Readable",
+        "source": "format-plugin",
+        "event": 3,
+        "already_member": false
+      },
+      {
+        "kind": "virtual",
+        "class": "Signed",
+        "abc": "Readable",
+        "source": "auth-plugin",
+        "event": 4,
+        "already_member": false
+      },
+      {
+        "kind": "virtual",
+        "class": "Archived",
+        "abc": "Indexed",
+        "source": "catalog-plugin",
+        "event": 5,
+        "already_member": false
+      },
+      {
+        "kind": "virtual",
+        "class": "Parcel",
+        "abc": "Indexed",
+        "source": "new-catalog",
+        "event": 6,
+        "already_member": false
+      }
+    ]
+  }
+}

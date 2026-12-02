@@ -1,0 +1,6 @@
+﻿programme,date,track,file,audio_index,language,profile,stream_index,tag_language,channels,sample_rate,decoded_seconds,source_sha256,source_comparison,previous_sha256,integrated_lufs,delta_lu,true_peak_dbtp,lra_lu,status,issues,detail
+HARBOR,2026-12-01,Music & effects,media/harbor-ident.mka,1,zxx,broadcast,1,zxx,1,24000,8.0,b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b,no_prior_identity,,-43.48,-20.48,-32.69,0.0,HOLD,LUFS_LOW,
+HARBOR,2026-12-01,Promised commentary,media/harbor-ident.mka,2,,broadcast,,,,,,b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b,no_prior_identity,,,,,,HOLD,MISSING_STREAM,requested audio ordinal 2; file has 2 audio streams
+CAL,2026-12-01,Digital zero,media/silence.flac,0,,broadcast,0,,1,48000,4.0,3f5fae8db0e9d25a9be49d30d263ea773e73d953271bb66e37167af05e0fcdd0,no_prior_identity,,,,,0.0,HOLD,DIGITAL_SILENCE,
+CAL,2026-12-01,Below gate,media/below-gate.flac,0,,broadcast,0,,1,48000,4.0,3833d704887e04cbfad5ee781b112c1c13a137c99ce67c67e1d521b1da7c9d67,no_prior_identity,,,,-79.99,0.0,HOLD,BELOW_GATE_OR_SHORT,
+CAL,2026-12-01,Transient overshoot,media/peak.flac,0,,broadcast,0,,1,48000,4.0,e22e40c7c0f9edb06ee72d9201919b09b5ce26c574bb7c73482902f95bdd37d2,no_prior_identity,,-22.79,0.21,-0.01,0.3,HOLD,TRUE_PEAK_HIGH,

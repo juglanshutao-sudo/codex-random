@@ -25,6 +25,22 @@ def show(label, data):
         print("    ∅")
 
 
+def tracked_counts(view, match):
+    key, left, right = match
+    return (view.left.get(key, {}).get(left, 0), view.right.get(key, {}).get(right, 0))
+
+
+def explanation(view, match, before, output):
+    old_l, old_r = before
+    new_l, new_r = tracked_counts(view, match)
+    dl, dr = new_l-old_l, new_r-old_r
+    terms = [dl*old_r, old_l*dr, dl*dr]
+    published = output.get(tuple(match), 0)
+    if sum(terms) != published:
+        raise ArithmeticError("所选连接行与三项展开不符")
+    return dict(row=match, old=[old_l, old_r], new=[new_l, new_r], terms=terms, published=published)
+
+
 def emit(record, as_json):
     if as_json:
         print(json.dumps(record, ensure_ascii=False, separators=(",", ":")))
@@ -32,6 +48,15 @@ def emit(record, as_json):
     print(f"事务 {record['seq']}" + ("  [全量核对通过]" if record["verified"] else ""))
     show("连接差分", record["join_delta"])
     show("分组计数变化", record["group_delta"])
+    if "explain" in record:
+        ex = record["explain"]
+        left, right, cross = ex["terms"]
+        print(f"  追踪 {json.dumps(ex['row'], ensure_ascii=False)}")
+        print(f"    左右重数 {ex['old']} → {ex['new']}")
+        print(f"    dL×R {left:+d}   L×dR {right:+d}   dL×dR {cross:+d}   合计 {ex['published']:+d}")
+    if "work" in record:
+        w = record["work"]
+        print(f"  配对乘法  增量 {w['pair_products']} 次   当前全量 {w['full_pairs']} 次，局部重建 {w['rebuilt_keys']} 个键")
 
 
 def inspect(view, seq, as_json):
@@ -63,14 +88,22 @@ def replay(args):
                     continue
                 try:
                     changes = read_transaction(line, seq+1)
-                    joined, groups = view.commit(changes)
+                    before = tracked_counts(view, args.explain) if args.explain else None
+                    work = {} if args.work else None
+                    joined, groups = view.commit(changes, work=work, adaptive=args.strategy == "auto")
                 except ValueError as exc:
                     raise ValueError(f"{args.journal} 第 {line_no} 行：{exc}") from exc
                 if oracle:
                     oracle.verify(changes, view, joined, groups)
                 seq += 1
-                emit(dict(seq=seq, join_delta=encode(joined), group_delta=encode(groups),
-                          verified=bool(oracle)), args.json)
+                report = dict(seq=seq, join_delta=encode(joined), group_delta=encode(groups),
+                              verified=bool(oracle))
+                if args.explain:
+                    report["explain"] = explanation(view, args.explain, before, joined)
+                if args.work:
+                    report["work"] = work
+                emit(report, args.json)
+                sys.stdout.flush()
                 if seq == args.through:
                     break
     if args.through is not None and seq < args.through:
@@ -89,6 +122,11 @@ def main():
     inputs = run.add_mutually_exclusive_group()
     inputs.add_argument("--base", type=Path, help="导入初始 CSV")
     inputs.add_argument("--resume", type=Path, help="从快照继续，日志从下一笔开始")
+    run.add_argument("--explain", nargs=3, metavar=("KEY","LEFT","RIGHT"),
+                     help="逐笔追踪指定连接行的旧值、新值和三项差分")
+    run.add_argument("--strategy", choices=("auto","terms"), default="auto",
+                     help="auto 对逐键代价择优，terms 始终展开三项")
+    run.add_argument("--work", action="store_true", help="比较增量与当前全量的配对乘法次数")
     run.add_argument("--through", type=int, help="停在此序号（含）")
     run.add_argument("--checkpoint", type=Path, help="成功后原子写入快照")
     run.add_argument("--verify", action="store_true", help="逐笔比对全量重算")

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Depth ramp stress test",
+  "caption": "The lamp and square share a center. The cutout moves tenfold in depth within 0.24 seconds.",
+  "duration": 1,
+  "fps": 4,
+  "screen": {"width": 320, "height": 180, "z": 64},
+  "lamp": [{"t": 0, "position": [160, 90, 0]}],
+  "occluders": [{
+    "id": "square",
+    "points": [[-1, -1], [1, -1], [1, 1], [-1, 1]],
+    "keys": [
+      {"t": 0, "position": [160, 90, 1]},
+      {"t": 0.24, "position": [160, 90, 10]}
+    ]
+  }],
+  "frames": [0, 0.5]
+}

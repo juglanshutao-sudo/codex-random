@@ -39,3 +39,16 @@ def study_cases():
         ("open", circuit(["s", "t", "a"], [["isolated", "s", "a", 1]])),
     ):
         yield name, None, None, data
+
+
+def mechanism_controls():
+    yield "equal-current-short", circuit(["s", "t"], [
+        ["test", "s", "t", 1], ["bypass", "s", "t", 1]])
+    yield "equal-current-long", circuit(["s", "a", "t"], [
+        ["test", "s", "a", 1], ["rest", "a", "t", 2], ["bypass", "s", "t", 3]])
+    yield "current-rank-reversal", circuit(["s", "a", "t"], [
+        ["low-r1", "s", "a", 1], ["low-r2", "s", "a", 1],
+        ["high-r30", "a", "t", 30], ["high-r60", "a", "t", 60]])
+    yield "complete-four", circuit(["s", "a", "b", "t"], [
+        [u+v, u, v, "3/2"] for u, v in
+        (("s","a"), ("s","b"), ("s","t"), ("a","b"), ("a","t"), ("b","t"))])

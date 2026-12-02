@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P13",
+  "slot": "P13",
+  "title": "寄存器着色工作台",
+  "owner": "/root/p13",
+  "category": "G",
+  "purpose": "编译学习者追踪分支合流的寄存器压力",
+  "main_user_action": "输入小型控制流中间表示并改变寄存器数",
+  "core_mechanism": "活跃变量不动点、干涉图和显式溢出分配",
+  "inputs_outputs": "基本块 → 活跃集、干涉边与可核验分配",
+  "project_path": "live-range--a91b87--p13",
+  "claim_event_id": "20261201-a91b87-P13-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "寄存器着色工作台",
+    "G"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P13.json",
+  "delivery_gate": "accepted",
+  "verified_revision": "24520d3d33c7d6e425519b6c088e4c8bfeddae68",
+  "demo": "evidence/sweep.txt",
+  "run": "python3 -B workbench.py run examples/loop.ir -k 2 --args 11",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p01"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "循环程序 K=2 时，匹配的训练输入把访存从 134 次降到 90 次，失配输入则升到 150 次。"
+}

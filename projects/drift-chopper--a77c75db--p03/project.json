@@ -13,15 +13,71 @@
   "schema_version": "1.0",
   "name": "正反读数台",
   "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
-  "status": "待独立审查",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploration": true,
-  "demand_evidence": [],
-  "references": [],
-  "reviews": [],
-  "evidence": [
-    "evidence/summary.json"
+  "demand_evidence": [
+    {
+      "url": "https://www.oiml.org/en/files/pdf_r/r111-1-e04.pdf",
+      "use": "OIML 砝码比较规程明确规定 ABBA/ABA 读数序列与间隔。项目用记录时刻解读一次延迟的影响。",
+      "checked": "2026-12-01 UTC"
+    },
+    {
+      "url": "https://www.tek.com/en/documents/whitepaper/accurate-low-resistance-measurements-start-identifying-sources-error",
+      "use": "Keithley 描述微弱低阻测量使用电流换向分离热电势及消除短窗线性漂移的流程。",
+      "checked": "2026-12-01 UTC"
+    }
   ],
-  "source_commit": "6d0077e24ef3a88473401361dd02474d7b60b7e7",
-  "demo": "evidence/summary.json"
+  "references": [
+    "https://arxiv.org/abs/1009.1894",
+    "https://www.oiml.org/en/files/pdf_r/r111-1-e04.pdf",
+    "https://www.tek.com/en/documents/whitepaper/accurate-low-resistance-measurements-start-identifying-sources-error"
+  ],
+  "reviews": [
+    {
+      "role": "问题与已有工作",
+      "reviewer": "/root/research_sources",
+      "report": "reviews/sources.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "937eae9e46e21786ac92b23424c4ff6a0dcf8802",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "方法与实现",
+      "reviewer": "/root/research_method",
+      "report": "reviews/method.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "2fda9ab479b96b1b97dca4c03ba0ac5eeaca47dd",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    },
+    {
+      "role": "复现与反例",
+      "reviewer": "/root/research_reproduce",
+      "report": "reviews/reproduction.md",
+      "commits": [
+        "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+        "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
+      ]
+    }
+  ],
+  "evidence": [
+    "evidence/conditions.csv",
+    "evidence/summary.json",
+    "evidence/analyzed-example.json",
+    "PREREGISTRATION.md"
+  ],
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9",
+  "demo": "evidence/timing-sweep.svg",
+  "verified_tree": "9db8efdca52037e43acdf18dee5f0828ca4c1a2e",
+  "counts_toward_demand_quota": false,
+  "review": "reviews/README.md",
+  "run": "python drift.py analyze examples/delayed-abba.csv --sigma 1",
+  "verified_result": "末次读数迟到 1 秒时，时间校正把线性偏差从 0.25 µV 降到零，噪声方差由 0.25000 升到 0.25735 µV²。9 个条件下的 27 个方法结果均通过预设检验。",
+  "limitations": "等权与时间校正的均方误差分界只适用于 q=0。噪声独立同方差，实机的换向瞬态、协方差与仪器热漂仍需测量。",
+  "research_conclusion": "在声明范围内获得支持"
 }

@@ -1,0 +1,15 @@
+# Packaging workflow and references
+
+A package engineer investigating a playback report receives a media sequence number and a rendition playlist. The reporter for hls.js issue 7744 downloaded the byte range for sequence 6, inspected the fragment boxes and compared its track ID with the initialization section. The reporter ultimately attributed that incident to a CDN issue. The manual investigation establishes why precise range identification, initialization context and a portable fragment help with triage. Range Reel reproduces the file-inspection step from an offline mirror. CDN diagnosis and network behavior require separate evidence. [hls.js investigation](https://github.com/video-dev/hls.js/issues/7744)
+
+A yt-dlp user asked for support for external downloaders with byte-range manifests, describing the need to combine requests over shared resources. The physical coverage report provides the unique offsets and lengths needed for such a workflow. Runtime transfer performance was outside this project's measurements. [yt-dlp request 1507](https://github.com/yt-dlp/yt-dlp/issues/1507)
+
+| Reference examined | Capability in the source | Decision for this tool |
+| --- | --- | --- |
+| FFmpeg HLS muxer | Its single-file mode places many segments in one file with explicit playlist ranges. | Use an actual muxer output as independent ground truth. Also handle later omitted offsets and produce physical read intervals. [FFmpeg HLS options](https://ffmpeg.org/ffmpeg-formats.html#hls-2) |
+| Video.js m3u8-parser | Its manifest representation carries segment length and offset, timeline and separate initialization map ranges. | Keep media and initialization spans separate. Calculate the union across both for the chosen window and materialize their bytes. [Manifest structure](https://github.com/videojs/m3u8-parser#manifest-object) |
+| kuu/hls-parser | It parses and serializes playlist objects. Its issue 41 illustrates a historical map-range serialization failure in a real parse–write workflow. | Compare both the rewritten playlist and physical bytes against known media, then decode the output independently. [Library API](https://github.com/kuu/hls-parser#api) · [Historical issue](https://github.com/kuu/hls-parser/issues/41) |
+| RFC 8216 | Sections 4.3.2.2 and 4.3.2.5 define previous-segment range continuation and map scope. Section 8.1 supplies a small whole-resource example. | Reject a stale cursor after a resource change, keep map state until replacement, and test the local form of the example. [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html) |
+| HLS second-edition draft 22 | Its map definition explicitly requires an offset when a byte range is given. | Accept whole initialization resources or explicit range offsets, including zero. [Draft §4.4.4.5](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis-22#section-4.4.4.5) |
+
+Sources examined on 2026-12-01. The reports describe the reporters' own workflows. The incident-window export and expected time savings in triage are design inferences. The demonstrated reduction is the 17,818 unneeded source bytes omitted for the sample incident.

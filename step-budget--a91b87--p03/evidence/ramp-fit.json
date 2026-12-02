@@ -1,0 +1,44 @@
+{
+  "exact": {
+    "segments": [
+      {
+        "start": 0,
+        "end": 2,
+        "mean": "3/2"
+      },
+      {
+        "start": 2,
+        "end": 4,
+        "mean": "7/2"
+      },
+      {
+        "start": 4,
+        "end": 6,
+        "mean": "11/2"
+      }
+    ],
+    "sse": "3/2",
+    "candidates": 14
+  },
+  "greedy": {
+    "segments": [
+      {
+        "start": 0,
+        "end": 1,
+        "mean": "1"
+      },
+      {
+        "start": 1,
+        "end": 3,
+        "mean": "5/2"
+      },
+      {
+        "start": 3,
+        "end": 6,
+        "mean": "5"
+      }
+    ],
+    "sse": "5/2",
+    "candidates": 9
+  }
+}

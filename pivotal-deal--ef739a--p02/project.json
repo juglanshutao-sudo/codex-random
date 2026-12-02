@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "category": "F",
+  "core_mechanism": "排列反转对偶采样与精确子集枢轴概率比较",
+  "purpose": "投票权研究者",
+  "main_user_action": "改变权重与配额、比较等预算采样",
+  "inputs_outputs": "投票权重→误差分布和反例",
+  "project_path": "pivotal-deal--ef739a--p02",
+  "claim_event_id": "20261202-ef739a/P02/1",
+  "claim_sequence": 482,
+  "title": "反转排列能省下多少投票权样本？",
+  "status": "研发验收通过",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "run": "python3 pivotal.py compare --weights 5,3,2,1,1 --quota 7 --budget 128 --seed 0",
+  "summary": "同一套选民，仅改变门槛就可能让反序采样从降低误差变成放大误差。",
+  "demo": "evidence/quota-paper.csv",
+  "review": "../_lab/batches/20261202-ef739a/reviews/P02/README.md",
+  "validated_source_commit": "b3cb114f7ca03eb239513ba5947b939d964193ef",
+  "verification_evidence": "evidence/paper-validation.txt",
+  "independent_reviewers": [
+    "p09",
+    "p12",
+    "p13"
+  ],
+  "entrypoint": "pivotal.py",
+  "evidence": [
+    "evidence/paper-validation.txt"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "subtitle-spool/1",
+  "sha256": "c8998e11798602773745193f56e14d8acc47bb996ccd1601bad8eb401b5db4cf",
+  "size": 1536,
+  "header": {
+    "disk_format": "STL25.01",
+    "fps": 25,
+    "display_code": "1",
+    "display": "level-1 teletext",
+    "character_table": "00",
+    "alphabet": "Latin",
+    "code_page": "850",
+    "title": "Night quay",
+    "language": "09",
+    "timecode_status": "1",
+    "programme_start_raw": "01000000",
+    "first_cue_raw": "01001312",
+    "declared_blocks_raw": "00004",
+    "declared_blocks": 4,
+    "declared_subtitles_raw": "00002",
+    "declared_subtitles": 2
+  },
+  "blocks": [
+    {
+      "offset": 1024,
+      "group": 0,
+      "number": 513,
+      "extension": 0,
+      "role": "continuation",
+      "text_range": [
+        1040,
+        1152
+      ]
+    },
+    {
+      "offset": 1152,
+      "group": 0,
+      "number": 513,
+      "extension": 254,
+      "role": "private",
+      "payload_range": [
+        1168,
+        1280
+      ]
+    },
+    {
+      "offset": 1280,
+      "group": 0,
+      "number": 513,
+      "extension": 255,
+      "role": "final",
+      "text_range": [
+        1296,
+        1307
+      ]
+    },
+    {
+      "offset": 1408,
+      "group": 0,
+      "number": 514,
+      "extension": 255,
+      "role": "final",
+      "text_range": [
+        1424,
+        1445
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "group": 0,
+      "number": 513,
+      "kind": "subtitle",
+      "final_block_seen": true,
+      "time_in": {
+        "label": "01:00:13:12",
+        "frame": 90337,
+        "offset": 1029
+      },
+      "time_out": {
+        "label": "01:00:17:00",
+        "frame": 90425,
+        "offset": 1033
+      },
+      "text": " Harbour bell. The last ferry crosses the estuary.\nA lamp shines over the landing.\n                        Café du port.",
+      "block_offsets": [
+        1024,
+        1280
+      ],
+      "row": 20,
+      "justification": 2,
+      "cumulative_status": 0,
+      "controls": [
+        {
+          "offset": 1041,
+          "at": 1,
+          "hex": "0b",
+          "name": "start box"
+        },
+        {
+          "offset": 1306,
+          "at": 120,
+          "hex": "0a",
+          "name": "end box"
+        }
+      ],
+      "accents": [
+        {
+          "at": 110,
+          "text": "é",
+          "offsets": [
+            1151,
+            1296
+          ]
+        }
+      ]
+    },
+    {
+      "group": 0,
+      "number": 514,
+      "kind": "comment",
+      "final_block_seen": true,
+      "time_in": {
+        "label": "01:00:20:00",
+        "frame": 90500,
+        "offset": 1413
+      },
+      "time_out": {
+        "label": "01:00:21:00",
+        "frame": 90525,
+        "offset": 1417
+      },
+      "text": "Confirm speaker name.",
+      "block_offsets": [
+        1408
+      ],
+      "row": 20,
+      "justification": 2,
+      "cumulative_status": 0,
+      "controls": [],
+      "accents": []
+    }
+  ],
+  "diagnostics": []
+}

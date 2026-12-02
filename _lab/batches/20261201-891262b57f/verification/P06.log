@@ -1,0 +1,20 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_end_to_end_interval_quarantine_and_measured_holdout (test_checks.HeldOutChecks.test_end_to_end_interval_quarantine_and_measured_holdout) ... ok
+test_limits_and_duplicate_times (test_checks.HeldOutChecks.test_limits_and_duplicate_times) ... ok
+test_single_anchor_quarantine_excludes_measured_anchor (test_checks.HeldOutChecks.test_single_anchor_quarantine_excludes_measured_anchor) ... ok
+test_public_batch (test_clocktrail.CLI.test_public_batch) ... ok
+test_repeated_gpx_keeps_conflict (test_clocktrail.CLI.test_repeated_gpx_keeps_conflict) ... ok
+test_validation_leaves_no_partial_result (test_clocktrail.CLI.test_validation_leaves_no_partial_result) ... ok
+test_ambiguous_half_turn (test_clocktrail.TimeAndTrack.test_ambiguous_half_turn) ... ok
+test_anchors_piecewise (test_clocktrail.TimeAndTrack.test_anchors_piecewise) ... ok
+test_bad_anchor_session (test_clocktrail.TimeAndTrack.test_bad_anchor_session) ... ok
+test_explicit_zone_and_subseconds (test_clocktrail.TimeAndTrack.test_explicit_zone_and_subseconds) ... ok
+test_gap_and_missing_fix (test_clocktrail.TimeAndTrack.test_gap_and_missing_fix) ... ok
+test_reject_corrupt_track (test_clocktrail.TimeAndTrack.test_reject_corrupt_track) ... ok
+test_single_anchor_horizon_closed (test_clocktrail.TimeAndTrack.test_single_anchor_horizon_closed) ... ok
+test_fractional_and_integral_singleton_with_metadata_collision (test_review.ReviewRegression.test_fractional_and_integral_singleton_with_metadata_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.751s
+
+OK

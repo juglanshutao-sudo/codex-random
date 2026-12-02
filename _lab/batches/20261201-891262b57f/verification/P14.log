@@ -1,0 +1,20 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_deep_disagreement_among_billions (test_discovery.DiagnosisTest.test_deep_disagreement_among_billions) ... ok
+test_rule_choice_and_hidden_split (test_discovery.DiagnosisTest.test_rule_choice_and_hidden_split) ... ok
+test_unique_and_rejected (test_discovery.DiagnosisTest.test_unique_and_rejected) ... ok
+test_independent_shortest_search (test_discovery.DiscoveryTest.test_independent_shortest_search) ... ok
+test_shortest_and_boundary (test_discovery.DiscoveryTest.test_shortest_and_boundary) ... ok
+test_single_word_finite_exhaustion_and_budget (test_discovery.DiscoveryTest.test_single_word_finite_exhaustion_and_budget) ... ok
+test_validation_and_cli (test_discovery.DiscoveryTest.test_validation_and_cli) ... ok
+test_catalan_and_sharing (test_witness.ChartTest.test_catalan_and_sharing) ... ok
+test_cli_files_exit_codes_and_replay (test_witness.ChartTest.test_cli_files_exit_codes_and_replay) ... ok
+test_dead_recursion_and_error_frontier (test_witness.ChartTest.test_dead_recursion_and_error_frontier) ... ok
+test_expression (test_witness.ChartTest.test_expression) ... ok
+test_hidden_child_and_cartesian_product (test_witness.ChartTest.test_hidden_child_and_cartesian_product) ... ok
+test_seeded_differential (test_witness.ChartTest.test_seeded_differential) ... ok
+test_validation (test_witness.ChartTest.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.480s
+
+OK

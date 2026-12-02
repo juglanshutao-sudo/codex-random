@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:f="urn:trace-breaks:field-log" version="1.1" creator="Trace Breaks fixture">
+  <metadata><name>Dateline survey / fixture</name></metadata>
+  <wpt lat="0" lon="179.999"><name>Bench A</name><extensions><f:id>42</f:id></extensions></wpt>
+  <rte><name>Planned traverse</name><rtept lat="0" lon="179.999"/><rtept lat="0" lon="-179.999"/></rte>
+  <trk><name>Crossing</name><extensions><f:device>Receiver A</f:device></extensions>
+    <trkseg>
+      <trkpt lat="0" lon="179.999"><time>2025-03-01T07:00:00+08:00</time></trkpt>
+      <trkpt lat="0" lon="-179.999"><time>2025-02-28T23:00:00Z</time><extensions><f:hr>112</f:hr></extensions></trkpt>
+      <trkpt lat="0" lon="-179.998"><time>2025-02-28T23:05:00Z</time></trkpt>
+      <trkpt lat="0" lon="-179.997"><time>2025-02-28T23:18:00Z</time></trkpt>
+      <trkpt lat="0" lon="-179.980"><time>2025-02-28T23:17:59.500Z</time></trkpt>
+      <trkpt lat="0" lon="-179.963"><ele>4.2</ele></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="1" lon="42"><time>2025-03-02T07:00:00Z</time></trkpt>
+      <trkpt lat="1" lon="43"><time>2025-03-02T07:01:00Z</time></trkpt>
+      <extensions><f:summary samples="2">calibrated</f:summary></extensions>
+    </trkseg>
+  </trk>
+  <trk><name>Next day</name><trkseg><trkpt lat="2" lon="2"/></trkseg><trkseg/></trk>
+  <extensions><f:survey>GPX test inventory</f:survey></extensions>
+</gpx>

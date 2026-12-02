@@ -1,0 +1,288 @@
+{
+  "profile": "strict-cent-v1",
+  "invoice": "RAIL-42",
+  "currency": "EUR",
+  "status": "pass",
+  "checks": [
+    {
+      "rule": "PEPPOL-EN16931-R120",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R120/",
+      "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount",
+      "declared": "18.28",
+      "expected": "18.28",
+      "delta": "0",
+      "pass": true,
+      "formula": "round2(quantity × price / base quantity [default 1]) + charges − allowances",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity",
+          "value": "3"
+        },
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cac:Price[1]/cbc:PriceAmount",
+          "value": "23.70"
+        },
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cac:Price[1]/cbc:BaseQuantity",
+          "value": "4"
+        },
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cac:AllowanceCharge[1]/cbc:Amount",
+          "value": "0.50",
+          "sign": 1,
+          "role": "charge",
+          "charge_indicator": {
+            "path": "/Invoice/cac:InvoiceLine[1]/cac:AllowanceCharge[1]/cbc:ChargeIndicator",
+            "value": "true"
+          }
+        }
+      ]
+    },
+    {
+      "rule": "PEPPOL-EN16931-R120",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R120/",
+      "path": "/Invoice/cac:InvoiceLine[2]/cbc:LineExtensionAmount",
+      "declared": "8",
+      "expected": "8",
+      "delta": "0",
+      "pass": true,
+      "formula": "round2(quantity × price / base quantity [default 1]) + charges − allowances",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:InvoiceLine[2]/cbc:InvoicedQuantity",
+          "value": "1"
+        },
+        {
+          "path": "/Invoice/cac:InvoiceLine[2]/cac:Price[1]/cbc:PriceAmount",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "rule": "PEPPOL-EN16931-R040",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-peppol/PEPPOL-EN16931-R040/",
+      "path": "/Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+      "declared": "2",
+      "expected": "2",
+      "delta": "0",
+      "pass": true,
+      "formula": "round2(base × percentage / 100)",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:AllowanceCharge[1]/cbc:BaseAmount",
+          "value": "20"
+        },
+        {
+          "path": "/Invoice/cac:AllowanceCharge[1]/cbc:MultiplierFactorNumeric",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "rule": "BR-S-08",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-S-08/",
+      "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount",
+      "declared": "16.28",
+      "expected": "16.28",
+      "delta": "0",
+      "pass": true,
+      "formula": "S 20%: line amounts + document charges − document allowances",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount",
+          "value": "18.28",
+          "sign": 1,
+          "role": "line-net"
+        },
+        {
+          "path": "/Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+          "value": "2",
+          "sign": -1,
+          "role": "allowance",
+          "charge_indicator": {
+            "path": "/Invoice/cac:AllowanceCharge[1]/cbc:ChargeIndicator",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-17",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-17/",
+      "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount",
+      "declared": "3.26",
+      "expected": "3.26",
+      "delta": "0",
+      "pass": true,
+      "formula": "round2(taxable amount × VAT rate / 100)",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxableAmount",
+          "value": "16.28"
+        },
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cac:TaxCategory[1]/cbc:Percent",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "rule": "BR-Z-08",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-Z-08/",
+      "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount",
+      "declared": "8.00",
+      "expected": "8",
+      "delta": "0",
+      "pass": true,
+      "formula": "Z 0%: line amounts + document charges − document allowances",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:InvoiceLine[2]/cbc:LineExtensionAmount",
+          "value": "8",
+          "sign": 1,
+          "role": "line-net"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-17",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-17/",
+      "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount",
+      "declared": "0.00",
+      "expected": "0",
+      "delta": "0",
+      "pass": true,
+      "formula": "round2(taxable amount × VAT rate / 100)",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxableAmount",
+          "value": "8.00"
+        },
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cac:TaxCategory[1]/cbc:Percent",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-14",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-14/",
+      "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount",
+      "declared": "3.26",
+      "expected": "3.26",
+      "delta": "0",
+      "pass": true,
+      "formula": "sum of VAT breakdown tax amounts",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[1]/cbc:TaxAmount",
+          "value": "3.26"
+        },
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cac:TaxSubtotal[2]/cbc:TaxAmount",
+          "value": "0.00"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-10",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-10/",
+      "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount",
+      "declared": "26.28",
+      "expected": "26.28",
+      "delta": "0",
+      "pass": true,
+      "formula": "sum of declared line amounts",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount",
+          "value": "18.28"
+        },
+        {
+          "path": "/Invoice/cac:InvoiceLine[2]/cbc:LineExtensionAmount",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-11",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-11/",
+      "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:AllowanceTotalAmount",
+      "declared": "2.00",
+      "expected": "2",
+      "delta": "0",
+      "pass": true,
+      "formula": "sum of document AllowanceTotalAmount",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-13",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-13/",
+      "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount",
+      "declared": "24.28",
+      "expected": "24.28",
+      "delta": "0",
+      "pass": true,
+      "formula": "line total − allowances + charges",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount",
+          "value": "26.28"
+        },
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:AllowanceTotalAmount",
+          "value": "2.00"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-15",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-15/",
+      "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount",
+      "declared": "27.54",
+      "expected": "27.54",
+      "delta": "0",
+      "pass": true,
+      "formula": "tax exclusive total + VAT total",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxExclusiveAmount",
+          "value": "24.28"
+        },
+        {
+          "path": "/Invoice/cac:TaxTotal[1]/cbc:TaxAmount",
+          "value": "3.26"
+        }
+      ]
+    },
+    {
+      "rule": "BR-CO-16",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-16/",
+      "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableAmount",
+      "declared": "17.50",
+      "expected": "17.5",
+      "delta": "0",
+      "pass": true,
+      "formula": "tax inclusive total − prepaid + payable rounding",
+      "inputs": [
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:TaxInclusiveAmount",
+          "value": "27.54"
+        },
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PrepaidAmount",
+          "value": "10"
+        },
+        {
+          "path": "/Invoice/cac:LegalMonetaryTotal[1]/cbc:PayableRoundingAmount",
+          "value": "-0.04"
+        }
+      ]
+    }
+  ]
+}

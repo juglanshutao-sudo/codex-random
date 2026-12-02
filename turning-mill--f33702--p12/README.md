@@ -33,3 +33,5 @@ python3 tests/browser.py
 [玩法、终局与边界](docs/rules.md) · [验证协议、对标与素材来源](docs/verification.md) · [版本记录](docs/stages.md)
 
 本项目的类别为游戏。公开规则和成熟实现证明存在传统玩法，不足以推断对本变体的市场需求。三个残局用于核验旋转的策略作用。
+
+[独立评审、问题与复验](docs/reviews/README.md)

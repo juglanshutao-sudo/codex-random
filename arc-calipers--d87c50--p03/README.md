@@ -64,3 +64,7 @@ The code first rescales both coordinates by an exact power of two, then subtract
 ## Evidence
 
 [Full fit records](evidence/fits.csv.gz) · [All parameter summaries](evidence/summary.csv) · [Numerical decisions](evidence/decisions.json) · [Development ledger](LEDGER.md) · [Independent reviews](REVIEW.md). The CSV files use one row per fit or pair. Every fitted cloud can be regenerated from the span, the zero-based index of σ in (0.001,0.01,0.04) and the replicate. All points and plots were generated here. Exact floating-point tails can depend on the solver, math libraries and platform. This is a numerical experiment under isotropic independent Gaussian noise. No measurement uncertainty model for a particular device is implied.
+
+## Source and license provenance
+
+The project authors implemented the circle-fit comparison, supplied the exact-circle fixture and generated the noisy arc coordinates, fit tables, resampling results and figure with the included scripts. The papers above supply the estimator and experiment background. The installed NumPy 2.3.5 and SciPy 1.17.0 distributions use BSD-3-Clause for their own code and list additional notices for bundled components. Matplotlib 3.10.8 uses its own Matplotlib License Agreement. This project and the repository root contain no separate license grant for the project-authored code or data. [NumPy license](https://numpy.org/doc/stable/license.html) · [SciPy license](https://github.com/scipy/scipy/blob/v1.17.0/LICENSE.txt) · [Matplotlib license](https://matplotlib.org/stable/project/license.html)

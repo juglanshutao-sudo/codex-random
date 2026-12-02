@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "c5d81282e46571d813fdcab06d67ef96c848c736922deaba5189a9658b1e43f6",
+  "correction": "xml_logs/s08/medium/arrow05.xml",
+  "transfer_writers": [
+    "09",
+    "10",
+    "11"
+  ],
+  "model_before": "14398afe022d88e95c91395cbd1cd856ab59b0c3347b0cad32693b64d56544b9",
+  "model_after": "f342bd68458661306a3874c0865b20b48aef08d1992fe37d9e0d64d9ae1df186",
+  "baseline_by_speed_all_test_writers": {
+    "fast": {
+      "known_correct": 225,
+      "known_wrong": 9,
+      "known_review": 86,
+      "unknown_accept": 0,
+      "unknown_review": 320
+    },
+    "medium": {
+      "known_correct": 279,
+      "known_wrong": 7,
+      "known_review": 34,
+      "unknown_accept": 0,
+      "unknown_review": 320
+    },
+    "slow": {
+      "known_correct": 276,
+      "known_wrong": 3,
+      "known_review": 41,
+      "unknown_accept": 0,
+      "unknown_review": 320
+    }
+  },
+  "transfer": {
+    "before": {
+      "known_correct": 584,
+      "known_wrong": 8,
+      "known_review": 128,
+      "unknown_accept": 0,
+      "unknown_review": 720
+    },
+    "after": {
+      "known_correct": 607,
+      "known_wrong": 8,
+      "known_review": 105,
+      "unknown_accept": 3,
+      "unknown_review": 717
+    }
+  },
+  "changed_outcomes_by_true_class": {
+    "arrow": {
+      "known_review to known_correct": 24,
+      "known_correct to known_review": 1
+    },
+    "pigtail": {
+      "unknown_review to unknown_accept": 3
+    }
+  },
+  "arrow_limit": [
+    0.13077907223081292,
+    0.16832425756031535
+  ]
+}

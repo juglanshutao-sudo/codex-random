@@ -1,0 +1,93 @@
+{
+  "mode": "FOLD",
+  "tolerance_deg": 1e-06,
+  "boundary_vertices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "vertices": [
+    {
+      "vertex": 0,
+      "edges_ccw": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "sectors_deg": [
+        90.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "alternating_sums_deg": [
+        180.0,
+        180.0
+      ],
+      "alternating_difference_deg": 0.0,
+      "opposite_pairs": [],
+      "failures": []
+    },
+    {
+      "vertex": 1,
+      "edges_ccw": [
+        5,
+        6,
+        0,
+        4
+      ],
+      "sectors_deg": [
+        90.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "alternating_sums_deg": [
+        180.0,
+        180.0
+      ],
+      "alternating_difference_deg": 0.0,
+      "opposite_pairs": [],
+      "failures": []
+    }
+  ],
+  "active_edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "unconstrained_unknown_edges": [],
+  "candidates": [],
+  "nodes": 1,
+  "complete": true,
+  "stop": "exhausted",
+  "first_rejection": {
+    "before_propagation": "UMMMVVVBBBBBBBBBB",
+    "after_propagation": "VMMMVVVBBBBBBBBBB",
+    "reason": "vertex 1: Maekawa impossible on edges [5, 6, 0, 4], M=0, U=0, degree=4",
+    "deductions": [
+      {
+        "edge": 0,
+        "value": "V",
+        "vertex": 0,
+        "rule": "Maekawa",
+        "feasible_mountain_totals": [
+          3
+        ]
+      }
+    ]
+  },
+  "status": "contradiction"
+}

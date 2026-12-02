@@ -1,0 +1,103 @@
+{
+  "format_version": 1,
+  "reports": [
+    {
+      "file": "examples/night.txt",
+      "counts": {
+        "rows": 3,
+        "accepted": 3,
+        "rejected": 0,
+        "detections": 2,
+        "limits": 1,
+        "warnings": 0,
+        "errors": 0
+      },
+      "groups": [
+        {
+          "observer": "TST01",
+          "date_format": "JD",
+          "filter": "B",
+          "detections": 1,
+          "limits": 0
+        },
+        {
+          "observer": "TST01",
+          "date_format": "JD",
+          "filter": "V",
+          "detections": 1,
+          "limits": 0
+        },
+        {
+          "observer": "TST02",
+          "date_format": "HJD",
+          "filter": "CV",
+          "detections": 0,
+          "limits": 1
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "file": "examples/night.txt",
+      "counts": {
+        "rows": 3,
+        "accepted": 3,
+        "rejected": 0,
+        "detections": 2,
+        "limits": 1,
+        "warnings": 3,
+        "errors": 0
+      },
+      "groups": [
+        {
+          "observer": "TST01",
+          "date_format": "JD",
+          "filter": "B",
+          "detections": 1,
+          "limits": 0
+        },
+        {
+          "observer": "TST01",
+          "date_format": "JD",
+          "filter": "V",
+          "detections": 1,
+          "limits": 0
+        },
+        {
+          "observer": "TST02",
+          "date_format": "HJD",
+          "filter": "CV",
+          "detections": 0,
+          "limits": 1
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 9,
+          "field": "ROW",
+          "code": "repeated-observation",
+          "severity": "warning",
+          "evidence": "SS CYG",
+          "message": "Same observer, target, date and filter on examples/night.txt:9. Compare the two records before uploading."
+        },
+        {
+          "line": 10,
+          "field": "ROW",
+          "code": "repeated-observation",
+          "severity": "warning",
+          "evidence": "SS CYG",
+          "message": "Same observer, target, date and filter on examples/night.txt:10. Compare the two records before uploading."
+        },
+        {
+          "line": 13,
+          "field": "ROW",
+          "code": "repeated-observation",
+          "severity": "warning",
+          "evidence": "U GEM",
+          "message": "Same observer, target, date and filter on examples/night.txt:13. Compare the two records before uploading."
+        }
+      ]
+    }
+  ],
+  "io_errors": []
+}

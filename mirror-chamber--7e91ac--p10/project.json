@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "A",
+  "purpose": "生成多幅同一小剧场在三镜中的万花筒图版",
+  "main_user_action": "生成多幅同一小剧场在三镜中的万花筒图版",
+  "core_mechanism": "追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样",
+  "inputs_outputs": "种子、镜室与道具参数→图版及反射次数图",
+  "project_path": "mirror-chamber--7e91ac--p10",
+  "keywords": [
+    "几何光学",
+    "镜面反射",
+    "印样"
+  ],
+  "title": "河口守望 · The Estuary",
+  "version": "V3",
+  "status": "研发验收通过",
+  "demo": "evidence/estuary/edition.png",
+  "run": "python3 edition.py examples/estuary.json /tmp/estuary-edition --width 720",
+  "review": "reviews/README.md",
+  "research": false,
+  "demand_evidence": false,
+  "reviewers": [
+    "/root/p15"
+  ],
+  "reviewed_source": "e2e124da5e83d391fd4d88dccb86668416137a96",
+  "verified_source": "2137a62a15e2cd2fef2aff22b07c4d92144c5fe6"
+}

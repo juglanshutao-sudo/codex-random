@@ -1,0 +1,77 @@
+{
+  "format": "rational-lantern/next-1",
+  "interval": "(0,1)",
+  "minimum": {
+    "format": "rational-lantern/1",
+    "interval": "(0,1)",
+    "runs": [],
+    "result": {
+      "witness": "1/2",
+      "denominator": "2",
+      "numerators": [
+        "1",
+        "1"
+      ]
+    },
+    "proof": {
+      "kind": "farey",
+      "lower": "0",
+      "upper": "1"
+    }
+  },
+  "result": {
+    "denominator": "3",
+    "first": "1",
+    "last": "2",
+    "step": "1"
+  },
+  "proof": {
+    "kind": "split",
+    "left": {
+      "format": "rational-lantern/1",
+      "interval": "(0,1/2)",
+      "runs": [
+        [
+          "upper",
+          "1"
+        ]
+      ],
+      "result": {
+        "witness": "1/3",
+        "denominator": "3",
+        "numerators": [
+          "1",
+          "1"
+        ]
+      },
+      "proof": {
+        "kind": "farey",
+        "lower": "0",
+        "upper": "1/2"
+      }
+    },
+    "right": {
+      "format": "rational-lantern/1",
+      "interval": "(1/2,1)",
+      "runs": [
+        [
+          "lower",
+          "1"
+        ]
+      ],
+      "result": {
+        "witness": "2/3",
+        "denominator": "3",
+        "numerators": [
+          "2",
+          "2"
+        ]
+      },
+      "proof": {
+        "kind": "farey",
+        "lower": "1/2",
+        "upper": "1"
+      }
+    }
+  }
+}

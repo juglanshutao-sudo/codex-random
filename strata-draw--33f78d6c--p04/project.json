@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P04",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P04",
+  "name": "Strata Draw",
+  "category": "F",
+  "project_path": "strata-draw--33f78d6c--p04",
+  "summary": "抽样设计者比较同预算的均值估计。从已知有限总体分层抽取并计入先导样本成本。",
+  "purpose": "抽样设计者比较同预算的均值估计",
+  "core_mechanism": "从已知有限总体分层抽取并计入先导样本成本",
+  "inputs_outputs": "总体与预算→分配、偏差与误差分布",
+  "conditions": "Python",
+  "owner": "/root/p04",
+  "research": true,
+  "keywords": [
+    "研究",
+    "F",
+    "strata-draw"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "2e0f3776f09b1813c6c319fc9e847a8ca15db5f7",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "docs/binary-risk.md",
+  "demo": "docs/binary-risk.md",
+  "reviewers": [
+    "/root/science_literature",
+    "/root/science_method",
+    "/root/science_repro"
+  ],
+  "run": "python check.py evidence/main",
+  "references": [
+    "https://doi.org/10.1111/j.2397-2335.1934.tb04184.x",
+    "https://errorstatistics.com/wp-content/uploads/2019/01/neyman-1934.pdf",
+    "https://proceedings.mlr.press/v28/carpentier13.html",
+    "https://www.sciencedirect.com/science/article/pii/S0304407624001398",
+    "https://arxiv.org/abs/2206.04643"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "binary_risk.py": "0340f8c9946f06d2ce7cf512454f0c4f9470a6478c5f4e963d2f4872621518b9",
+    "check.py": "8d488f2daa8e07dd578420acdb14612cf8029aee5f61aff998911a01c5d48325",
+    "check_binary.py": "0a7c607807845e357ff583aeed7eaacd17dd24fd3b4e530a4b2f3aa86b7fae0f",
+    "strata_draw.py": "0e73b195be1ea7033d862cd9974a17b06f165779e2e3214355c070abe2be14dc"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

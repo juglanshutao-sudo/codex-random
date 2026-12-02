@@ -1,0 +1,6 @@
+registers=true -> exit 2, error: registers must be an integer
+registers=1.0 -> exit 2, error: registers must be an integer
+peak_live=true -> exit 2, error: peak_live must be an integer
+peak_live=1.0 -> exit 2, error: peak_live must be an integer
+spill_slots=false -> exit 2, error: spill_slots must be an integer
+spill_slots=0.0 -> exit 2, error: spill_slots must be an integer

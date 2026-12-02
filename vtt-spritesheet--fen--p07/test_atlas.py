@@ -1,3 +1,4 @@
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
@@ -5,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+from PIL import Image
 
 from atlas_audit import audit
 
@@ -36,6 +39,52 @@ class StoryboardTest(unittest.TestCase):
             self.assertEqual({i["code"] for i in obj["issues"]},
                              {"crop-bounds", "missing", "gap", "overlap"} if code else set())
             self.assertEqual(obj["cues"][0]["size"], [240, 120])
+
+    def test_encoded_fragment_components(self):
+        values = [
+            "xywh=pixel:120,60,120,60",
+            "%78ywh=pixel%3A120%2C60%2C120%2C60",
+            "xywh%3Dpixel%3A120%2C60%2C120%2C60",
+            "xywh=pixel:120,60,120,60%26xywh=0,0,1,1",
+            "xywh=pixel:120%2C60%2,120,60",
+            "xywh=pixel%FF120,60,120,60",
+            "xywh=0,0,1,1&xywh=0,0,2,2",
+        ]
+        times = [f"00:0{i}.000" for i in range(len(values)+1)]
+        refs = [IMG + "#" + value for value in values]
+        obj = self.sequence(list(zip(times, times[1:], refs)))
+        self.assertEqual([c["verified"] for c in obj["cues"]], [True, True] + [False]*5)
+        self.assertEqual(obj["cues"][0]["crop"], obj["cues"][1]["crop"])
+        self.assertEqual([i["code"] for i in obj["issues"]], ["fragment"]*5)
+
+    def test_preview_boundary_and_errors(self):
+        def extract(name, at):
+            return subprocess.run([sys.executable, HERE / "atlas_audit.py",
+                                   self.base / name, "--preview-at", at], capture_output=True)
+
+        with Image.open(self.base / "atlases/Field Notes.jpg") as im:
+            # The instant of transition belongs to the frame on the right.
+            expected = im.convert("RGBA").crop((120, 0, 240, 60))
+        good = extract("ready.vtt", "00:02.500")
+        self.assertEqual(good.returncode, 0, good.stderr)
+        with Image.open(BytesIO(good.stdout)) as actual:
+            self.assertEqual(actual.size, (120, 60))
+            self.assertEqual(actual.tobytes(), expected.tobytes())
+        for at, code in [("00:02.100", b"overlap"), ("00:05.100", b"gap"),
+                         ("00:06.000", b"unverified"), ("00:10.000", b"outside-window")]:
+            bad = extract("damaged.vtt", at)
+            self.assertEqual((bad.returncode, bad.stdout), (1, b""))
+            self.assertIn(code, bad.stderr)
+
+    def test_preview_decodes_image_body(self):
+        atlas = self.base / "atlases/Field Notes.jpg"
+        content = atlas.read_bytes()
+        atlas.write_bytes(content[:len(content)//2])
+        self.assertTrue(audit(self.base / "ready.vtt")["cues"][0]["verified"])
+        proc = subprocess.run([sys.executable, HERE / "atlas_audit.py", self.base / "ready.vtt",
+                               "--preview-at", "00:00.000"], capture_output=True)
+        self.assertEqual((proc.returncode, proc.stdout), (1, b""))
+        self.assertIn(b"cannot decode", proc.stderr)
 
     def test_paths(self):
         target = self.base / "sub"

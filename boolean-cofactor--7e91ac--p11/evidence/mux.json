@@ -1,0 +1,220 @@
+{
+  "expression": "(s & hi) | (~s & lo)",
+  "variables": [
+    "hi",
+    "lo",
+    "s"
+  ],
+  "total_orders": 6,
+  "joint_spectrum": [
+    {
+      "size": 3,
+      "peak": 1,
+      "orders": 2,
+      "example": [
+        "s",
+        "hi",
+        "lo"
+      ]
+    },
+    {
+      "size": 4,
+      "peak": 2,
+      "orders": 2,
+      "example": [
+        "hi",
+        "s",
+        "lo"
+      ]
+    },
+    {
+      "size": 5,
+      "peak": 2,
+      "orders": 2,
+      "example": [
+        "hi",
+        "lo",
+        "s"
+      ]
+    }
+  ],
+  "selected": {
+    "order": [
+      "hi",
+      "lo",
+      "s"
+    ],
+    "root": 6,
+    "nodes": [
+      {
+        "id": 2,
+        "variable": "s",
+        "low": 1,
+        "high": 0
+      },
+      {
+        "id": 3,
+        "variable": "lo",
+        "low": 0,
+        "high": 2
+      },
+      {
+        "id": 4,
+        "variable": "s",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 5,
+        "variable": "lo",
+        "low": 4,
+        "high": 1
+      },
+      {
+        "id": 6,
+        "variable": "hi",
+        "low": 3,
+        "high": 5
+      }
+    ],
+    "size": 5,
+    "widths": [
+      1,
+      2,
+      2
+    ],
+    "peak": 2
+  },
+  "minimum_size": {
+    "order": [
+      "s",
+      "hi",
+      "lo"
+    ],
+    "root": 4,
+    "nodes": [
+      {
+        "id": 2,
+        "variable": "lo",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 3,
+        "variable": "hi",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 4,
+        "variable": "s",
+        "low": 2,
+        "high": 3
+      }
+    ],
+    "size": 3,
+    "widths": [
+      1,
+      1,
+      1
+    ],
+    "peak": 1,
+    "attaining_orders": 2
+  },
+  "minimum_peak": {
+    "order": [
+      "s",
+      "hi",
+      "lo"
+    ],
+    "root": 4,
+    "nodes": [
+      {
+        "id": 2,
+        "variable": "lo",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 3,
+        "variable": "hi",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 4,
+        "variable": "s",
+        "low": 2,
+        "high": 3
+      }
+    ],
+    "size": 3,
+    "widths": [
+      1,
+      1,
+      1
+    ],
+    "peak": 1,
+    "attaining_orders": 2
+  },
+  "maximum_size": {
+    "order": [
+      "hi",
+      "lo",
+      "s"
+    ],
+    "root": 6,
+    "nodes": [
+      {
+        "id": 2,
+        "variable": "s",
+        "low": 1,
+        "high": 0
+      },
+      {
+        "id": 3,
+        "variable": "lo",
+        "low": 0,
+        "high": 2
+      },
+      {
+        "id": 4,
+        "variable": "s",
+        "low": 0,
+        "high": 1
+      },
+      {
+        "id": 5,
+        "variable": "lo",
+        "low": 4,
+        "high": 1
+      },
+      {
+        "id": 6,
+        "variable": "hi",
+        "low": 3,
+        "high": 5
+      }
+    ],
+    "size": 5,
+    "widths": [
+      1,
+      2,
+      2
+    ],
+    "peak": 2,
+    "attaining_orders": 2
+  },
+  "compare": "(s | lo) & (~s | hi)",
+  "comparison": {
+    "variables": [
+      "hi",
+      "lo",
+      "s"
+    ],
+    "differing_assignments": 0,
+    "rows": 8,
+    "equivalent": true,
+    "witness": null
+  }
+}

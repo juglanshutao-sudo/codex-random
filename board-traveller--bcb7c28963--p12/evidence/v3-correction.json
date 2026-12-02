@@ -1,0 +1,323 @@
+{
+  "format": "board-traveller/corrections-1",
+  "plan_sha256": "0658078ed5f213ed334aeb55f309a3df0450e16b6f9e270b6d3eac6218640587",
+  "before_sha256": "77b1ac59ac735682af0d9519196c873db4c6cb6e022b97e395cb765ba5dbb131",
+  "after_sha256": "fbd6d7f834678ca13ecbb260a35c6afc0631b32c0bcca437c60eecc5849c966b",
+  "sessions": [
+    {
+      "session": "Club-A",
+      "boards": [
+        {
+          "board": 1,
+          "rows": [
+            {
+              "round": 1,
+              "table": 1,
+              "ns": "1",
+              "ew": "1",
+              "cause": "corrected slip",
+              "before": {
+                "score_line": 2,
+                "contract": "4H",
+                "declarer": "S",
+                "tricks": 10,
+                "ns_raw": 420,
+                "played_tables": 3,
+                "lower": 1,
+                "equal": 1,
+                "higher": 0,
+                "ns_mp": 1.5,
+                "ew_mp": 0.5,
+                "top": 2
+              },
+              "after": {
+                "score_line": 2,
+                "contract": "4H",
+                "declarer": "S",
+                "tricks": 9,
+                "ns_raw": -50,
+                "played_tables": 3,
+                "lower": 0,
+                "equal": 0,
+                "higher": 2,
+                "ns_mp": 0.0,
+                "ew_mp": 2.0,
+                "top": 2
+              }
+            },
+            {
+              "round": 2,
+              "table": 3,
+              "ns": "3",
+              "ew": "2",
+              "cause": "same-board comparison",
+              "before": {
+                "score_line": 7,
+                "contract": "3NT",
+                "declarer": "W",
+                "tricks": 8,
+                "ns_raw": 50,
+                "played_tables": 3,
+                "lower": 0,
+                "equal": 0,
+                "higher": 2,
+                "ns_mp": 0.0,
+                "ew_mp": 2.0,
+                "top": 2
+              },
+              "after": {
+                "score_line": 7,
+                "contract": "3NT",
+                "declarer": "W",
+                "tricks": 8,
+                "ns_raw": 50,
+                "played_tables": 3,
+                "lower": 1,
+                "equal": 0,
+                "higher": 1,
+                "ns_mp": 1.0,
+                "ew_mp": 1.0,
+                "top": 2
+              }
+            },
+            {
+              "round": 3,
+              "table": 2,
+              "ns": "2",
+              "ew": "3",
+              "cause": "same-board comparison",
+              "before": {
+                "score_line": 9,
+                "contract": "4H",
+                "declarer": "N",
+                "tricks": 10,
+                "ns_raw": 420,
+                "played_tables": 3,
+                "lower": 1,
+                "equal": 1,
+                "higher": 0,
+                "ns_mp": 1.5,
+                "ew_mp": 0.5,
+                "top": 2
+              },
+              "after": {
+                "score_line": 9,
+                "contract": "4H",
+                "declarer": "N",
+                "tricks": 10,
+                "ns_raw": 420,
+                "played_tables": 3,
+                "lower": 2,
+                "equal": 0,
+                "higher": 0,
+                "ns_mp": 2.0,
+                "ew_mp": 0.0,
+                "top": 2
+              }
+            }
+          ]
+        }
+      ],
+      "ns": {
+        "before": "ranked",
+        "after": "ranked",
+        "reason_after": null,
+        "pairs": [
+          {
+            "pair": "1",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 3.5,
+              "top": 6,
+              "percentage": 58.3333,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 2
+            },
+            "after": {
+              "mp": 2.0,
+              "top": 6,
+              "percentage": 33.3333,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 3
+            }
+          },
+          {
+            "pair": "2",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 4.0,
+              "top": 6,
+              "percentage": 66.6667,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 1
+            },
+            "after": {
+              "mp": 4.5,
+              "top": 6,
+              "percentage": 75.0,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 1
+            }
+          },
+          {
+            "pair": "3",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 1.5,
+              "top": 6,
+              "percentage": 25.0,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 3
+            },
+            "after": {
+              "mp": 2.5,
+              "top": 6,
+              "percentage": 41.6667,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 2
+            }
+          }
+        ]
+      },
+      "ew": {
+        "before": "ranked",
+        "after": "ranked",
+        "reason_after": null,
+        "pairs": [
+          {
+            "pair": "1",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 3.0,
+              "top": 6,
+              "percentage": 50.0,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 2
+            },
+            "after": {
+              "mp": 4.5,
+              "top": 6,
+              "percentage": 75.0,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 1
+            }
+          },
+          {
+            "pair": "2",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 5.0,
+              "top": 6,
+              "percentage": 83.3333,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 1
+            },
+            "after": {
+              "mp": 4.0,
+              "top": 6,
+              "percentage": 66.6667,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 2
+            }
+          },
+          {
+            "pair": "3",
+            "boards": [
+              1
+            ],
+            "causes": [
+              "board contribution changed"
+            ],
+            "before": {
+              "mp": 1.0,
+              "top": 6,
+              "percentage": 16.6667,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 3
+            },
+            "after": {
+              "mp": 0.5,
+              "top": 6,
+              "percentage": 8.3333,
+              "counted": [
+                1,
+                2,
+                3
+              ],
+              "rank": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

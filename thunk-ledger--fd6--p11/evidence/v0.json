@@ -1,0 +1,26 @@
+[
+  {
+    "share": true,
+    "recursive": false,
+    "answer": 14,
+    "starts": 1
+  },
+  {
+    "share": false,
+    "recursive": false,
+    "answer": 14,
+    "starts": 2
+  },
+  {
+    "share": true,
+    "recursive": true,
+    "answer": "cycle",
+    "starts": 1
+  },
+  {
+    "share": false,
+    "recursive": true,
+    "answer": "cycle",
+    "starts": 1
+  }
+]

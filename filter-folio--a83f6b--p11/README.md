@@ -61,3 +61,35 @@ python folio.py render my-folio proof-01
 单元测试覆盖四组手算、灰轴、256 个 sRGB 码值、工程移动后复开、已存在目录、零滤镜行、尺寸不匹配和彩色输入。`verify.py` 只使用 Python 与 Pillow，独立读回原稿、合成图、四张校样／误差图、参数和 CSV，逐像素检查通道、残差和有效色域，重新统计全部指标。制版只处理图中实际出现的灰度对，逆解按 4096 对分块。8 位双输入至多出现 65,536 对。
 
 两组原稿均由本项目原创的几何构图与固定种子纹理生成。`python artwork.py new-originals` 可在新目录重画原图。先前同库 Overprint Studio 通过改变三张油墨色版的位置制作套印，Filter Folio 通过给定两幅独立的观察目标反求复合色图。无需下载参考图或在线调用服务。源代码和两幅作品的来源与授权见 [LICENSE](LICENSE)。
+
+### V2 独立复核后的输入修正
+
+独立审查复现了两个可以编译却违反工程声明的输入。V2 统一编译器和独立查验器的文件契约，将引号内的数字及布尔型滤镜值拒绝在具体行列；PNG 读取器检查 IHDR 中的真实位深与颜色类型。构造的 4 × 1、2 位灰阶 PNG 可由 Pillow 自动展开为 0、85、170、255，本工具按 8 位输入约定拒收。错误的校样和输入会返回非零状态及简短诊断。新回归在 V1 上曾失败。修复后六组用例全部通过，两组原有作品均通过逐像素回读。运行 `python -m unittest -v test_folio.InputContractTests` 可重现。
+
+### V3 用测试色块建立自己的响应矩阵
+
+`chart` 会输出八幅中央 160 × 160 色块图和一个空白读数表。保持同一台 SDR 显示器、亮度、镜片位置、测量口径、环境光与仪器积分设置，关闭会改动色温或局部亮度的动态模式。按原尺寸依次显示这些 PNG，让仪器读中央色块。红、青滤镜各读一遍，把同一单位的线性光度仪读数填入 `red_reading` 与 `cyan_reading`。手机自动曝光照片的像素值不能直接做这种读数。
+
+```sh
+python folio.py chart my-patches
+# 填好 my-patches/readings.csv 后，在 --source 中记录实际使用的设备及条件
+python folio.py calibrate examples/tide my-patches/readings.csv my-measured-folio --kind measured --source "显示器、滤镜、仪器、亮度和测量日期"
+python folio.py render my-measured-folio measured-proof
+python verify.py my-measured-folio measured-proof
+```
+
+黑、红、绿、蓝四项参与拟合。对每片滤镜单独计算黑位与三个原色净读数，再除以三个净读数之和，得到一行矩阵。白、50% 灰、暖混色和冷混色保留用于检验。模型对保留色块的预测与黑位校正、归一化的实际读数逐项相减，记录有符号残差。默认最大容许绝对残差为 0.02，可通过 `--tolerance` 设定并留档。某一项超限，命令返回非零，在输出目录保存原始 CSV 与 `calibration.json`，列出失败的色块／滤镜，供排查照明、输入码值和响应非线性。只有通过保留色块检查才生成可编译的新工程。色域限制从输入工程继承。四个保留色块支持有限的模型适用性检查。
+
+没有仪器也能用随附的**合成读数**跑通全流程。两组黑位是 0.53 和 0.8，自设的原色响应分别为 (0.84, 0.115, 0.045) 与 (0.105, 0.635, 0.26)，四个保留色块另加小幅扰动。四块均通过 0.02 门槛，最大绝对残差为 0.006。测试另把白块的红滤镜读数改为 150，工具报告 `white/red` 超限并保存诊断。[示例原始读数](examples/simulated-patches.csv) · [含逐块预测的诊断](evidence/simulated-calibration.json)
+
+```sh
+python folio.py calibrate examples/tide examples/simulated-patches.csv demo-calibrated --kind simulated --source "Synthetic readings from a second display/filter model"
+python folio.py render demo-calibrated demo-proof
+python compare.py
+```
+
+`compare.py` 在同一台**模拟显示器**上逐像素评估同一幅涨落潮原稿的三种 8 位 RGB 合成图。三组使用相同的完整色域、目标和观察矩阵，双滤镜合并 RMSE 分别为直接分通道 0.036334、默认串扰预设 0.022533、由合成色块拟合 0.014366。此例的观察器就是生成拟合原色读数的模型，结果说明设备响应匹配在这个设定下的作用。实物准确度和其他设备的改善幅度尚未测定。[逐通道数据与参考矩阵](evidence/simulated-comparison.json)
+
+新版首页校样将栈桥的一段用方框标在合成图上，底部把同一区域的两幅有符号残差放大两倍，额外使用 0.04 的满量程，让桩柱、栏杆和木板误差在正常查看尺寸下可见。原始误差 PNG 继续使用 0.15 的量程。运行 `python proof_sheet.py` 可再生首页校样。
+
+已保存的 [色块拟合工程](examples/calibrated-tide/folio.json) 与 [该工程的合成图](examples/calibrated-tide-proof/composite.png) 可以直接复核。运行 `python verify.py examples/calibrated-tide examples/calibrated-tide-proof` 会用 `folio.json` 中已经保存的响应模型核对输出图像、误差和报告。要查验模型与原始读数的关系，请用上一节的 `folio.py calibrate` 命令从所保留的色块 CSV 重新拟合，并比较生成的校准报告。

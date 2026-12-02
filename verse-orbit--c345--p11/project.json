@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P11",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P11",
+  "title": "回文轨道",
+  "category": "A",
+  "purpose": "文字艺术读者与创作者",
+  "core_mechanism": "用带重合音节或字符的约束环构造双向诗路并排印",
+  "main_user_action": "改变词环和约束生成可往返阅读的诗版",
+  "inputs_outputs": "原创词表、种子、约束→可重建诗版 SVG 和路径",
+  "path": "verse-orbit--c345--p11",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "双向诗",
+    "SVG",
+    "约束求解"
+  ],
+  "version": "792d12be75b5dd96eef92cd0eade4eae505625f0",
+  "verified_snapshot": "741ccece7d9bfb327c0e362e237b3c135cd1d47e",
+  "owner": "/root/p11",
+  "research": false,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_play_final",
+    "/root/review_play"
+  ],
+  "reverified_by": [
+    "/root/resume_play_final"
+  ],
+  "demo": "evidence/v3/borrowed-shore.svg",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

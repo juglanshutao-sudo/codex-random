@@ -12,6 +12,7 @@
 python evidence/v0_probe.py
 python -m unittest discover -s tests -v
 python experiment.py --config configs/smoke.json --out /tmp/rr-smoke
+python experiment.py --config configs/interior.json --out /tmp/rr-interior
 python experiment.py --config configs/study.json --out /tmp/rr-study
 diff -r evidence/study /tmp/rr-study
 ```
@@ -21,7 +22,7 @@ diff -r evidence/study /tmp/rr-study
 | 文件 | 如何使用 |
 |---|---|
 | [config.json](evidence/study/config.json) | 保存该次运行使用的完整参数。修改配置可探索不同种子、规模、令牌数和有理数热点份额。 |
-| [observations.csv](evidence/study/observations.csv) | 每个实验条件、种子、方法和事件一行。包含峰值、键负载总体 CV²、迁移键数和迁移请求单位、存活节点间移动、令牌条目数和每次查询的摘要次数。 |
+| [observations.csv](evidence/study/observations.csv) | 每个实验条件、种子、方法和事件一行。包含峰值、键负载总体 CV²、迁移键数和迁移请求单位、存活节点间移动、令牌条目数和每次查询的摘要次数，及容量约束下所有可行热点占比的精确端点。 |
 | [nodes.csv](evidence/study/nodes.csv) | 每个成员一行，包括零负载节点、键计数、精确请求单位和热点持有标记。可从这里重新计算全部峰值。 |
 | [report.md](evidence/study/report.md) | 均匀与热点峰值的中位数、最小与最大值，事件迁移率、模型预测和配对差。 |
 
@@ -32,6 +33,18 @@ diff -r evidence/study /tmp/rr-study
 - **成员事件**。基线是 0 至 N−1。加入节点 N 与移除节点 ⌊N/2⌋ 各自从基线开始。既有令牌和得分不受成员顺序影响。碰撞时取最小节点号。两个状态都包含的一对节点之间的迁移记为 survivor move。对环和 HRW，这一计数应严格为零。实际迁移份额取决于种子；交换对称模型下加入和离开的期望份额分别为 1/(N+1) 与 1/N。
 - **工作负载**。键 0 接收份额 p，其他 K−1 个键均分余量。p=a/b 时，键 0 的整数权重为 a(K−1)，每个冷键为 b−a。键数代表等权流量；整数权重代表可重复的期望请求量。16 台机器时，半数请求集中在一个不可分键上，峰值至少为平均的 8 倍。仅三个键时，均匀峰值也至少为 16/3 倍。
 - **理论校准**。对节点键数 cᵢ，CV²=N·Σcᵢ²/K²−1。理想独立均匀分配下 E[CV²]=(N−1)/K。V 个独立均匀令牌的环中，圆周间隔构成 Dirichlet 分布，每节点合计份额服从 Beta(V,(N−1)V)。条件于此份额再分配有限个键，可得 (N−1)/K + (1−1/K)(N−1)/(NV+1)。报告并排列出预测与八个种子的样本均值。模型假定独立连续均匀散列；64 位摘要、有限种子与取模的整数舍入使实测值可能偏离。
+
+## 热点份额的容量上限
+
+把配置中的 `headroom` 设为单个节点最多可承受的平均负载倍数（有理数字符串，默认 `"3/2"`）。在该预算下，标准场景的 HRW 能容许热点独占约 2.90% 至 3.71% 的请求，具体取决于种子；128 令牌环对应 2.47% 至 3.98%。这些数是各个种子的**上端点**。逐行查阅 `hot_share_min` 和 `hot_share_max` 可看到该次成员变更后的精确闭区间，`capacity_feasible=0` 表示没有可行份额。
+
+![左图展示八个种子下 HRW 和 128 令牌环可容许的最大热点份额。右图展示四键反例中，两条节点需求线同时低于容量的中间区段。](evidence/capacity.png)
+
+设物理节点数为 N，容量倍数为 H，每节点可接受的请求份额 s=H/N。在 K 个键中，热点持有者共有 c 个键，其分到的冷流量比例为 q=(c−1)/(K−1)。热点份额为 p 时，该节点请求份额为 q+(1−q)p；其他节点中冷键数最多者有 m 个键，其请求份额为 m(1−p)/(K−1)。求解两者都不超过 s 的 p，并与 [1/K,1] 相交，即得完整可行区间。分数运算保留端点和仅单点可行的情况。所有键落在一个节点时，只有该节点容量能覆盖全部请求，才可接受任意 p。
+
+**一个能重放的反例**。使用上面的 interior 配置，3 台机器、4 个键、HRW 种子 11 把键分配为 [1,2,2,2]。当每台容量为平均需求的 7/4 时，均匀请求使节点 2 承担 3/4 流量而过载。热点键 0 由节点 1 持有，增加它的份额反而为节点 2 卸载。精确可行区间是 [5/12,7/12]，两端都可行。单调地寻找“从均匀到首次超载”的阈值会错过整个区间。[可复现配置](configs/interior.json)
+
+上图使用归档数据和四键反例。可选的重新绘图命令为 `python evidence/plot_capacity.py`，需要 Matplotlib 3.6 或更高版本。核心试验只使用标准库。
 
 ## 验收与研究边界
 
@@ -46,3 +59,7 @@ diff -r evidence/study /tmp/rr-study
 3. DeCandia 等，SOSP 2007，第 4.2、6 节。采用随机多令牌环的设计，暴露令牌数作为变量；Dynamo 的副本、故障处理和后续分区策略超出实验模型。[Dynamo: Amazon’s Highly Available Key-value Store](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html)
 
 批次 20261201-993475da · 槽位 P02 · 负责人 p02 · 目录 rendezvous-rings--993475da--p02。阶段性证据见 [研发记录](evidence/stages.md)。
+
+## 独立终验与交付
+
+本批验收所用代码为 `da9b2bf9b`。各项复核均保留原始发现及修正后的结论。[独立评审](reviews/README.md) · [批次报告](../_lab/batches/20261201-993475da/report.md)

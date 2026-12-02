@@ -1,0 +1,55 @@
+{
+  "slot": "P02",
+  "project_id": "20261201-6f39c2-P02",
+  "name": "沙堆雪崩的两把尺",
+  "project_path": "toppling-clocks--6f39c2--p02",
+  "purpose": "检验有限开边界阿贝尔沙堆中，倾倒总量和同步轮数是否会把同一底盘上的两次单粒扰动排成相反顺序。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "F",
+  "discipline": "离散动力系统研究",
+  "core_mechanism": "每格达四粒即向四邻各送一粒，越界进入汇点。核对串行及并行最终格高、逐格总倾倒和汇点损失；同步步开始时的每个不稳定格仅倾倒一次。用总倾倒和非空同步轮数作两种严重度。",
+  "main_user_action": "向稳定方阵的指定格加一粒沙，用逐格队列和每轮并行倾倒各回放一次；在同一已达再生类的底盘分别向边界和内部投沙，统计严重度排序逆转。",
+  "inputs_outputs": "整数稳定方阵及投放行列，或预设尺寸、种子、快照数 → 终盘、各格倾倒数、每轮活跃格数、总倾倒、并行时长、出界粒数、配对样本表和可回放逆序反例。",
+  "owner": "/root/p02",
+  "is_research": true,
+  "demand_source": "Python 标准库，整数网格和可复现伪随机种子。",
+  "references": [
+    {
+      "title": "SageMath, Abelian Sandpile Model",
+      "url": "https://www.sagemath.org/doc/thematic_tutorials/sandpile.html",
+      "note": "带汇点稳定化返回终态与逐点发射向量，可设计序无关性验证。"
+    },
+    {
+      "title": "Dhar, The Abelian sandpile and related models",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378437198004932",
+      "note": "综述阿贝尔沙堆、再生类与雪崩规模的理论背景。"
+    },
+    {
+      "title": "Ivashkevich、Ktitarev、Priezzhev, Waves of topplings in an Abelian sandpile",
+      "url": "https://www.sciencedirect.com/science/article/pii/0378437194901880",
+      "note": "研究分波及边界源雪崩；此处测量预定义并行更新轮数，与按源格复倾分波区别。"
+    }
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 sandpile.py examples/reversal.json",
+  "demo": "evidence/reversal.png",
+  "evidence": [
+    "evidence/reversal.png",
+    "evidence/equilibrium.json",
+    "evidence/oracle.json"
+  ],
+  "research_conclusion": "登记的 3 个尺寸中 2 个达到 2% 门槛，独立平衡抽样中为 1 个；生成树与再生盘的双射经独立穷举复验。",
+  "implementation_commit": "3889ed46cfcc33b531b650cc5fd482b58b8cf408",
+  "v1_review_commit": "370e8278ff92997f138c33c78c665845073e24c8",
+  "reviewers": [
+    "research_methods",
+    "research_repro",
+    "research_sources"
+  ],
+  "final_reviewers": [
+    "research_repro"
+  ]
+}

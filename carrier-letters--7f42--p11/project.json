@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P11",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P11",
+  "name": "Carrier Letters",
+  "category": "A",
+  "purpose": "声音诗听众",
+  "main_user_action": "聆听原创诗句逐节脱离人声并由环境载波重述",
+  "core_mechanism": "分析原作朗诵的多频带包络，向原创载波移植节律与发音谱，编排可重放的分节转场",
+  "inputs_outputs": "朗诵、载波与分节谱 → 立体声音诗和独听对照",
+  "distinct_from_related_projects": [
+    "与颗粒素材匹配、共振峰元音编译和陶瓷打击乐合成都不同"
+  ],
+  "title": "楼有一张嘴 · Carrier Letters",
+  "owner_task": "/root/p11",
+  "path": "carrier-letters--7f42--p11",
+  "technical_form": "FLAC / MP4 / Python / FFmpeg",
+  "status": "研发与独立复验通过",
+  "version": "9f7aaa2ac31b",
+  "source_commit": "9f7aaa2ac31b1e60b07c85dc5202d529e83c0e9e",
+  "entrypoint": "release/captioned.mp4",
+  "run": "播放 release/captioned.mp4；用 render.py 重建",
+  "demo": "release/captioned.mp4",
+  "evidence": [
+    "evidence/playback-v3.json"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "keywords": [
+    "声音诗",
+    "声码器",
+    "频带包络"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_workflows"
+  ]
+}

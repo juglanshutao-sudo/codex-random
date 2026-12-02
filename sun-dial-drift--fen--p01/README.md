@@ -29,3 +29,29 @@ The fixed hypothesis allowed 30 s absolute discrepancy each day across 2000–20
 ## Provenance
 
 The P01 project owner implemented the CLI, tests and experiment here. Source materials were read through web search. Horizons was queried directly with the public HTTP API. Source code is original to this repository. Reference formulas were independently implemented from the cited documentation. The JPL response retains its attribution and service notices. See the [development record](STAGES.md).
+
+## Independent daily check and orbital controls
+
+In an additional 365-date DE441 comparison (2023, disjoint from the registered monthly sample), the harmonic approximation exceeded half a minute on **57 days**. Its largest error was 40.85 s on March 13. The orbital comparator's largest error was 2.18 s on January 14. The dotted lines show the half-minute tolerance.
+
+![Daily equation of time in 2023 and model errors relative to DE441](evidence/annual-comparison.png)
+
+On February 14, 2024, eccentricity acting alone produced −5.0712 min and tilt acting alone produced −9.2477 min. Both together gave −14.1608 min. The non-additive part is +0.1581 min because the equatorial projection acts on the perturbed longitude. Over the leap year, the eccentricity-only range was ±7.66 min and the tilt-only range was ±9.86 min. Both effects set to zero gave at most 2.04 × 10⁻¹³ min in magnitude. The tilt-only case retains Earth's date-specific tilt. [Daily single-effect controls](evidence/controls.csv)
+
+The four sign changes in the 2023 JPL series correspond to dates when a sundial agrees with local mean time. Straight-line interpolation between adjacent noons places the harmonic model's June crossing **49.32 hours later** than the JPL crossing; the orbital model was 0.16 hours later. The quoted differences compare interpolants of finite daily samples. The extra digits in the CSV support reproduction. [Crossing intervals](evidence/crossings.csv) · [Monthly errors](evidence/by-month.csv) · [Daily JPL and model values](evidence/holdout.csv)
+
+For the primary scan's worst date, 2037-01-11, the harmonic and orbital values differ from the JPL *forecast* by +52.66 s and −0.78 s. This ephemeris predates the event, uses an extrapolated Earth-orientation correction and supplies model-to-model evidence. [Peak-date forecast](evidence/peak.csv) · [Original forecast metadata](data/horizons-peak.txt)
+
+```bash
+python3 -B seasonal.py --out /tmp/sundial-seasonal
+# Optional download of fresh JPL input tables for comparison with data/.
+python3 -B fetch_ephemeris.py daily monthly peak --out /tmp/sundial-ephemeris
+# Optional figure rebuild (requires matplotlib).
+python3 -B plot.py
+```
+
+The V3 analysis used the frozen V1 models, with no fitting to JPL. All routine commands replay against the archived tables offline. Future JPL requests can return updated Earth-orientation metadata. [V3 numerical summary](evidence/seasonal.json) · [Independent review record](STAGES.md)
+
+## 交付核对
+
+已复验版本 `94201c4dac50`。可在本目录运行 `python3 sundial.py study --out results`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P01-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

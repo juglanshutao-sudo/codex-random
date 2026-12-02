@@ -1,0 +1,8 @@
+# Exact program contracts for a flow meter and a temperature difference.
+let flow = 2[galUS/min]
+assert flow * 30[s] == 1[galUS]
+assert degF(32) == degC(0)
+let lift = degF(105) - degF(65)
+assert lift == 40[dF]
+assert lift == 200[dK] / 9
+show flow * 30[s] -> [L]

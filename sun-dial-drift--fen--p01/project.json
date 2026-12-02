@@ -9,10 +9,55 @@
   "purpose": "天文计时研究者",
   "core_mechanism": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
   "inputs_outputs": "日期与轨道参数 → 分钟误差、反例",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "37ba40d",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "94201c4dac50c7ad16c2b2d96a1335849db5e60f",
   "run": "python3 sundial.py study --out results",
-  "demo": "evidence/v0.txt",
-  "exploratory": true
+  "demo": "evidence/annual-comparison.png",
+  "exploratory": true,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P01-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p08",
+      "/root/p09",
+      "/root/p10",
+      "/root/p05"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "PROTOCOL.md": "faf2cfd81bf753ca30a2f11558eb2da51a11b7fbdc069a50dfca0e947219fc14",
+      "STAGES.md": "4f1cf0b3eca5f299d6c25547edfb40d2a1514900f648fd0f7c36b2f48fc75dd3",
+      "data/horizons-daily.txt": "d8bbd57d5bafecc94d624355947a6e0ab07243bab71fc42a7c5aaf4e9b26fa40",
+      "data/horizons-monthly.txt": "bedd68cf751ffd706b5c138a4d2fda7e2209c06780546d6a0c2ff63e05fa1b29",
+      "data/horizons-peak.txt": "15ba6f01d5d39b144883999cff902bfa26056ce2907278f9d8ddcf04771851ba",
+      "evidence/annual-comparison.png": "d58790fafe5f94db744b0128d5e4bbe5e4515b6dcc3ed1803b013f629e56425f",
+      "evidence/by-month.csv": "7ea17aa6aec3b7f8a0e2f1eafc93b40771553bf5736bd16957d68900b15b3631",
+      "evidence/controls.csv": "2b38143f3b6c50eb82f2c52a8431af49d012d0bee0e92c080de03097785a3d54",
+      "evidence/crossings.csv": "333d7ba90464ccb8af73420b4ed54bcb2d711358ff428a0305c7c8e2a5a52512",
+      "evidence/daily.csv.gz": "259647506304e414f824d0699da50a56a532010388b5ae64116a91a114f51a2b",
+      "evidence/ephemeris.csv": "3b40f3123762b9db3680fdc1fa1356d51971de21de082c35a97103881e0cdc16",
+      "evidence/holdout.csv": "f0af4d074be50b2bfec3ca7cfe9e683a3f2090ab69c964a3738dc021d0e9ae62",
+      "evidence/peak.csv": "ee5378c54d5f8ac6405fe5b73acef74afec5b78e21ed340e0aeaf09e1546a55c",
+      "evidence/seasonal.json": "f124bdda630b51a31ba751168ed04aaa0bf7b026670fceab43f9b87d590b05a9",
+      "evidence/summary.json": "f6d9e8c4d1c0dcfe34886589af661574a42c3d77207398d999b4e52c645a148c",
+      "evidence/v0.txt": "ca809951f5682729ed4007503eaca9a2295a93a7720a60ba2c4ca82c06731322",
+      "evidence/v1-sha256.txt": "0173c3b23793b402888c13ccc23960877839af14883c328b3378eaf6e00fd70e",
+      "evidence/v3-sha256.txt": "5a860026bfa728c3306bca4a8fecd6cb484cef57549ddb41abaadf4ef2b7accc",
+      "fetch_ephemeris.py": "5bb1045a8e7f8f7150c35a2ed86ce3eef2ef86c7c3ef94f55ac5e235191e3031",
+      "plot.py": "534204fd849bfe7803b8b9abe3129a52ecf0276c5d6e853127fbfe1239ff650a",
+      "seasonal.py": "55724cf9d2f7e8c074558c48005f751a284963a40867f8f9c72252983f769fbe",
+      "sundial.py": "3afff156f7710057ec68556c31c142e6b1dc9dd6c2932488fd1ee08b1c26e4c1",
+      "test_seasonal.py": "8b4836b872e5a3ddc63b5102ee1909bc3a914ffe30ee0df60680c6b7b817aa74",
+      "test_sundial.py": "06bf8234e8abff9d31796e18a36a33cf999e49520f5942f2b57ac0c8f6f6d70f",
+      "v0_probe.py": "919596b132ead58e184657fc6c217eb82d2fe02eb7e16469681d7ea00bd6c5f1"
+    }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

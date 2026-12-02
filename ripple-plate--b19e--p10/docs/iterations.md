@@ -1,0 +1,24 @@
+# Iterations
+
+| Stage | Kind | Question, intervention and observed outcome | Remaining issue |
+| --- | --- | --- | --- |
+| V0 | Substantive mechanism | Before building the editor, implemented spatial quadrature coefficients, selected three original arrays and exercised the field through an independent direct trigonometric sum. At 51 points with opposing sources the bisector cancelled. Same-phase mirror coefficients agreed across five positions. Finite source centres avoid a singularity. The probe became the release core suite. See evidence/v0-run.txt. | Establish the continuous field to exported file link and usable source controls on a small screen. |
+| V1 | Substantive workflow | Editable source locations and phases, shared wavelength, frozen or live prints, three paired inks, editable gallery, local shelf, validated portable recipes, and full-resolution PNG export. Keyboard and pointer controls operate the same model. Real desktop and mobile browser flows, downloaded files and readback in evidence/. | Narrow engraved strokes look more irregular in the screen preview than solid areas. Further review should assess visual sampling and whether edit feedback is easy to find when the inspector extends below the viewport. |
+
+## Author inspection
+
+Opened both full-page Chromium screenshots after operating the editor. At 1280 × 900, the desktop image puts the double-ink field at the left and the control column alongside. Pins A and B remain legible on solid shapes, numeric values correspond to the selected B, and the gallery appears immediately below the transport. The engraved contour shoulders have visible pixel texture at some angles. At 390 × 844 the mobile image shows a changed, three-source green-and-ochre composition. The selected C is visible among both the pins and buttons. The stacked rail extends down the document; all sampled controls were reachable by touch or focus, without sideways scrolling. These are author observations. Independent review is tracked separately.
+
+## V2 · Review repairs
+
+**Record kind:** substantive iteration. The independent review at V1 reproduced a mismatch between fractional recipe values and integer-step sliders, a coordinate edit changing its untouched axis, and acceptance of an array in the ink field. Both range controls now allow fractions while handling one-unit keyboard steps explicitly. Only dragging quantizes coordinates to tenths; numeric edits preserve the other axis. Validation now requires a string ink name. The mobile inspector includes a small live proof with a return link, and playback uses a text-colour CSS triangle in place of an emoji glyph.
+
+The real Chromium regression imported wavelength 17.6, phase 13.7 and Y=20.056. It changed only X to 80, rejected an ink array, downloaded the resulting JSON and compared every field to the expected object. It edited phase at 390 pixels, verified the visible small proof's pixels changed, and returned to the large field by touch. [Read-back recipe](../evidence/v2-precision.ripple.json) · [Run](../evidence/v2-run.txt)
+
+## V3 · Print separations
+
+**Record kind:** substantive iteration. V1 supplied a finished composite. Working separately with the two inks also requires equal-size, aligned coverage masks. Each signed contour now has its own black-on-white proof mode. The export freezes the displayed frame, caches its spatial coefficients once, rasterizes both registered positive films, puts them with the recipe into a deterministic local ZIP, and leaves the portable composite PNG available. Gray levels express anti-aliased partial coverage. Screen preview now samples 1200 × 800 to improve the fine contour shoulders. The 1800 × 1200 composite renderer and version 1 recipes remain compatible.
+
+The browser switched to a crest proof and verified grayscale canvas samples. Python's ZIP reader checked all records and CRCs; Pillow decoded both films, confirmed grayscale channels, 0–255 coverage and zero overlap. Recombining the two masks on the paper base with the recorded inks and measuring all 2,160,000 pixels gave at most one 8-bit level of difference per channel from the exported composite. This measures digital registration and quantization; physical press registration and media response remain untested.
+
+The author opened the final two device captures and the scrolled inspector image. The previously broken diagonal contour shoulders read more continuously in the desktop enlargement. At phone size, the editor shows three source pins, and the smaller proof remains visible while the phase slider has keyboard focus. The original print fits the viewport after a single tap. [Final run](../evidence/v3-run.txt) · [Film proof](../evidence/v3-crest-film.png) · [Mobile inspector](../evidence/v3-mobile-detail.png) · [Exported films](../evidence/registered-films.zip)

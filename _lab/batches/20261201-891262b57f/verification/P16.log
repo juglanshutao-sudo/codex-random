@@ -1,0 +1,18 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_cli_reversible_and_deterministic (test_foundry.Composition.test_cli_reversible_and_deterministic) ... ok
+test_exhaustive_corpus (test_foundry.Composition.test_exhaustive_corpus) ... ok
+test_glue_widths (test_foundry.Composition.test_glue_widths) ... ok
+test_hard_resets_and_blank_lines (test_foundry.Composition.test_hard_resets_and_blank_lines) ... ok
+test_infeasible_nbsp_has_source_location (test_foundry.Composition.test_infeasible_nbsp_has_source_location) ... ok
+test_invalid_cli_and_unreachable (test_foundry.Composition.test_invalid_cli_and_unreachable) ... ok
+test_mandatory_soft_hyphen_and_coupling (test_foundry.Composition.test_mandatory_soft_hyphen_and_coupling) ... ok
+test_tied_optimum (test_foundry.Composition.test_tied_optimum) ... ok
+test_generated_profiles (test_proof_frontier.CountAndDrawing.test_generated_profiles) ... ok
+test_press_handoff_and_unreachable_count (test_proof_frontier.CountAndDrawing.test_press_handoff_and_unreachable_count) ... ok
+test_source_positions_and_svg (test_proof_frontier.CountAndDrawing.test_source_positions_and_svg) ... ok
+test_zero_empty_blank_and_mandatory (test_proof_frontier.CountAndDrawing.test_zero_empty_blank_and_mandatory) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.282s
+
+OK

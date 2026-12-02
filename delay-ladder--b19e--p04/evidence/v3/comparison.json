@@ -1,0 +1,44 @@
+{
+  "registered": {
+    "rows": 36,
+    "predictors": {
+      "elmore": {
+        "median_abs_rel_error": 0.4389272543007855,
+        "max_abs_rel_error": 0.4426950408889636
+      },
+      "ln2_elmore": {
+        "median_abs_rel_error": 0.002611630650547092,
+        "max_abs_rel_error": 0.24906576750482678
+      },
+      "gamma": {
+        "median_abs_rel_error": 0.002036164392709594,
+        "max_abs_rel_error": 0.038939192370270215
+      }
+    },
+    "gamma_more_accurate": 27,
+    "gamma_less_accurate": 0,
+    "tied": 9
+  },
+  "new_grid": {
+    "rows": 18,
+    "predictors": {
+      "elmore": {
+        "median_abs_rel_error": 0.4224473583488636,
+        "max_abs_rel_error": 0.4412360420308923
+      },
+      "ln2_elmore": {
+        "median_abs_rel_error": 0.014034624065543067,
+        "max_abs_rel_error": 0.10142064428355457
+      },
+      "gamma": {
+        "median_abs_rel_error": 0.010198459972133977,
+        "max_abs_rel_error": 0.03489848784089555
+      }
+    },
+    "gamma_more_accurate": 18,
+    "gamma_less_accurate": 0,
+    "tied": 0
+  },
+  "worst_variance_rel_discrepancy": 3.080136146138557e-11,
+  "moment_identity_passed": true
+}

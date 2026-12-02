@@ -1,0 +1,68 @@
+format-version: 1.4
+data-version: training/2026-10
+ontology: term-ferry-training
+remark: Training graph only. Historical edges and annotations are fictional.
+
+[Term]
+id: GO:0005634
+name: nucleus
+namespace: cellular_component
+
+[Term]
+id: GO:0005829
+name: cytosol
+namespace: cellular_component
+
+[Term]
+id: GO:9000001
+name: obsolete teaching nuclear site
+namespace: cellular_component
+alt_id: GO:9000101
+is_obsolete: true
+replaced_by: GO:9000002 ! intermediate historical term
+
+[Term]
+id: GO:9000002
+name: obsolete teaching nuclear compartment
+namespace: cellular_component
+is_obsolete: true
+replaced_by: GO:0005634 ! nucleus
+
+[Term]
+id: GO:9000003
+name: obsolete teaching soluble fraction
+namespace: cellular_component
+is_obsolete: true
+consider: GO:0005634
+consider: GO:0005829
+
+[Term]
+id: GO:9000004
+name: obsolete teaching fraction with two formal replacements
+namespace: cellular_component
+is_obsolete: true
+replaced_by: GO:9000002
+replaced_by: GO:0005829
+
+[Term]
+id: GO:9000005
+name: obsolete teaching fraction with a circular link
+is_obsolete: true
+replaced_by: GO:9000006
+
+[Term]
+id: GO:9000006
+name: obsolete teaching intermediate
+is_obsolete: true
+replaced_by: GO:9000005
+
+[Term]
+id: GO:9000007
+name: obsolete external teaching term
+is_obsolete: true
+replaced_by: DEMO:unavailable
+
+[Term]
+id: GO:9000008
+name: obsolete teaching root
+is_obsolete: true

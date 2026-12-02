@@ -1,0 +1,33 @@
+{
+  "stable": {
+    "a": 1,
+    "b": 0,
+    "c": 1
+  },
+  "odometer": {
+    "a": 0,
+    "b": 0,
+    "c": 0
+  },
+  "sink_flux": 0,
+  "burn": {
+    "recurrent": false,
+    "layers": [
+      [
+        "s"
+      ],
+      [
+        "a"
+      ]
+    ],
+    "unburnt": [
+      "b",
+      "c"
+    ]
+  },
+  "count": {
+    "determinant": 2,
+    "stable_space": 12,
+    "enumerated_recurrent": 2
+  }
+}

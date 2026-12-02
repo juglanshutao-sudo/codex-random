@@ -1,0 +1,20 @@
+work <RUN>
+fixed [{'start': '2026-12-01T19:45:00+13:45', 'end': '2026-12-01T20:15:00+13:45', 'seconds': 1800, 'members': ['Maya', 'Otto']}, {'start': '2026-12-01T20:15:00+13:45', 'end': '2026-12-01T20:45:00+13:45', 'seconds': 1800, 'members': ['Léa', 'Maya']}] relay [{'start': '2026-12-01T19:45:00+13:45', 'end': '2026-12-01T20:45:00+13:45', 'seconds': 3600}]
+text ['  fixed:1 2026-12-01T19:45:00+13:45 → 2026-12-01T20:15:00+13:45  (30 min)  2 · ["Maya", "Otto"]', '  fixed:2 2026-12-01T20:15:00+13:45 → 2026-12-01T20:45:00+13:45  (30 min)  2 · ["Léa", "Maya"]']
+samefile interval-choir: choose an output different from the input schedule
+skipped day interval-choir: availability[0].start: 2011-12-30T09:00 does not exist in Pacific/Apia; choose a valid local time
+empty accepted
+fall fixed seconds [4500, 4500] relay [9000]
+independent exhaustive 18 draws, 96-person draw 195 input intervals; fixed/relay counts [4, 1]
+half-hour fixed/relay counts [2, 1]
+calendar fixed:1 [('15:10', '15:36', 2)]
+calendar fixed:2 [('15:32', '16:05', 2)]
+calendar relay:1 [('15:10', '15:36', 2), ('15:36', '16:05', 2)]
+negative interval-choir: relay:99: only 1 relay windows; check the text report
+negative interval-choir: availability[0].start: 2011-12-30T09:00 does not exist in Pacific/Apia; choose a valid local time
+negative choir.py: error: --windows-only applies to text or JSON reports
+negative interval-choir: choose an output different from the input schedule
+96-person calendar fixed:14 1 3600
+96-person calendar relay:23 2 4800
+fold fixed:2 [('05:30', '06:45', ['Ana', 'Chen'])]
+fold relay:1 [('04:30', '05:45', ['Ana', 'Bea']), ('05:45', '06:45', ['Ana', 'Chen']), ('06:45', '07:00', ['Chen', 'Dee'])]

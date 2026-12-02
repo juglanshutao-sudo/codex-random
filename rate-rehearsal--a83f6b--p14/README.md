@@ -56,3 +56,36 @@ python3 -B rate.py analyze examples/conflict.json
 - 德州大学 EE382C 的讲义解释了每个 actor 达到配额后的停用条件，可用于手工跟踪本例和检查受限前缀。[EE382C 讲义](https://users.ece.utexas.edu/~bevans/courses/ee382c/lectures/17_sdf/intro_sdf_scheduling.html)
 
 代码、输入图、说明和数据均为此项目原创。论文与手册仅用于核对模型定义，未复制第三方代码、图表或模型。原创内容按 [MIT 许可证](LICENSE) 提供。
+
+### V2 · 证书写入修正
+
+独立评审在 Linux 上观察到 V1 替换目标证书时，临时文件的写入句柄仍然打开。V2 完成写入并关闭句柄后才替换，失败时删除临时文件并保留先前证书。回归用例先在 V1 复现打开句柄，再模拟拒绝替换和正常替换两种结果。用 `python3 -B -m unittest -v test_output` 复现。本次运行平台为 Linux / CPython 3.12.14，Windows 原生文件系统行为未经实机验证。
+
+### V3 · 为独立 FIFO 分配最少令牌槽
+
+如果每条队列各有一块专用存储，设计者需要为它在整轮中的最高占用预留槽位。V3 的目标函数是各条 FIFO 峰值之和。在固定初态、逐分量最简次数以及原子顺序执行语义下比较所有合法的一周期顺序。
+
+```bash
+python3 -B rate.py optimize examples/batching.json --trace -o /tmp/batching-proof.json
+python3 -B rate.py verify examples/batching.json /tmp/batching-proof.json --trace
+python3 -B rate.py optimize examples/batching.json --budget 1
+python3 -B evidence/storage_oracle.py
+```
+
+| 采集 → 分块 → 计量的 9 次执行 | 样本 FIFO 峰值 | 块 FIFO 峰值 | 专用槽位总数 |
+|---|---:|---:|---:|
+| 优先执行列表前端的 actor | 6 | 4 | 10 |
+| 提前安排计量，让分块队列先腾空 | 4 | 2 | 6 |
+
+本例最优顺序为 Capture、Capture、Block、Capture、Meter、Meter、Block、Meter、Meter，两条边都回到初态。查询检查了 28 个前缀，得到最优界 [6, 6]。原始证书和逐步占用见 [排程](evidence/batching.proof.json) 与 [终端结果](evidence/batching.txt)。只允许检查一个前缀时返回可行的 10 槽顺序，报告区间 [5, 10]。[限额试验](evidence/budget-one.txt)
+
+分析器先保存可行的优先级排程作为上界，再在未完成的执行配额内按深度优先搜索合法顺序。每条边的峰值至少是初始令牌、单次生产量和单次消费量三者中的最大值。已经执行的前缀还提供了这条边目前实际到达的峰值。如果将这些逐边下界相加已经大于等于现有最优候选，就可排除该分支。找到更好的完整周期时替换候选。从同一执行次数状态出发的两条路径可能有不同的历史峰值，因此搜索保留各自的路径历史。
+
+- `exact` 表示穷尽了每个可能改善结果的分支，或可行解达到了通用下界。
+- `prefix_limit` 表示达到用户给定前缀预算。`--budget` 默认为 20,000，支持 1–100,000。仍可保存并回放当前最好顺序。
+- `length_limit` 表示初始解与通用下界之间还有差距，且最简周期超过 64 步。程序返回这两个界和可行解，不展开搜索树。
+- `no_period` 表示模型在指定初态无可优化周期，可查看普通分析器给出的矛盾闭环或阻塞前缀。基础模型的 20,000 步分析上限同样适用。
+
+`-o` 的证书可独立验证顺序合法性和上界。重新运行 `optimize` 可以复算搜索边界和最优性。这里按等宽令牌计专用槽位；共享内存、不同字宽、时间限制、多周期优化以及边界宽度的收紧需要其他目标或算法。SDF³ 手册中的存储／吞吐设计空间分析可处理不同的问题范围。[SDF³ 分析手册](https://sstuijk.estue.nl/tools/sdf3/manuals/moc/sdf/analyze.html)
+
+独立对照从六组已知次数向量构造 144 个三 actor 图，覆盖链、环、平行边和自环。参考程序按次数列出 10,224 个完整候选词，直接回放每个词的读前库存，保留 1,186 个合法顺序，取逐边峰值之和的最小值。38 个图阻塞，106 个图的精确值全部一致，其中 87 个优于优先级顺序。另用预算 1 和 4 得到 212 个区间，全部包含参考最优值。用例覆盖这批有限图，未测真实设备。[对照结果](evidence/storage-oracle.json)

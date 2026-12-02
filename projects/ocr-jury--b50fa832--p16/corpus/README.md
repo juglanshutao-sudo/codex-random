@@ -1,0 +1,5 @@
+# Controlled English OCR corpus
+
+Twelve original, newly written mock archival documents comprise 36 lines. Documents D01–D07 are training, D08–D09 calibration, D10–D12 held out. Different scans of one document never cross those partitions. The source images are synthetic low-resolution print; every hypothesis in transcripts.tsv was actually recognized by Tesseract 5.5.0, English language data, PSM 7. The three columns use one recognizer with distinct preprocessing and therefore have correlated errors. Do not treat them as three independent engines or as naturally degraded historical scans.
+
+Run python3 read_scans.py with Pillow, tesseract, eng.traineddata, and the Liberation Regular serif, mono and sans fonts installed. The font paths are configurable with --fonts. The RNG and the acquisition transform are part of the script. Output SHA-256 on this machine: 88b91b4efd561b29c07ace6e5724590ff6f12ad07818b861e270521bbde06e2a. The original text, two example scans and recognized transcripts are included; there are no font or recognition-model binaries in the corpus.

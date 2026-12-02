@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_supports_three_way_constraint_loop (test_diagnostics.Diagnostics.test_supports_three_way_constraint_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/mro-loom--228c491e5f--p13/tests/test_diagnostics.py", line 18, in test_supports_three_way_constraint_loop
+    edges = r["precedence_cycle"]
+            ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'precedence_cycle'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

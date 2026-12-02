@@ -7,3 +7,7 @@ Reviewer /root/visual_review. Submitted revision 23b4073. I inspected the suppli
 - **Task completion.** “Freeze plate” is the dominant action on both screens. The opening copy promises a vector print, but the button gives little indication that freezing leads to export. Lower priority: identify that next step in the control or adjacent text. No freeze/export state is visible in these two images, so this review reserves judgment on that interaction.
 
 Images examined: [desktop](../evidence/desktop.png) and [mobile](../evidence/mobile.png).
+
+## Final visual check at b943957
+
+Reviewed [desktop](../evidence/desktop-final.png), [phone](../evidence/mobile-final.png), and [frozen output](../evidence/frozen-final.png). “Freeze & export” now communicates the next step on both viewports. A visible “Back to proof” link follows the last phone control. The frozen dialog gives the plate most of the space and places Download SVG beside Return to studio. Physical gap units are shown in the controls. Both opening-screen findings have been addressed. At shallow angles, some underpass gaps are small in this full-plate view; the crossing inspector and vector image allow closer inspection.

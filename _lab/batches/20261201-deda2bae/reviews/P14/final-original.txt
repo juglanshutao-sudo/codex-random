@@ -1,0 +1,6 @@
+gradients {'x': [[[-28.0]], [[8.0]]], 'b': [[14.0, -12.0, 50.0], [-6.0, -44.0, 18.0]], 's': 6.5, 'dead': 0} direction {'direction': {'x': [[[1.0]], [[2.0]]], 'b': [[1.0, -1.0, 1.0], [2.0, 1.0, 2.0]], 's': -1.0, 'dead': 0.0}, 'step': 1e-05, 'reverse': 37.5, 'centered': 37.50000000071195, 'error': 7.119496103769052e-10, 'tolerance': 0.00037510000000711953, 'passed': True} sub sum_axes [[0], [1, 2]]
+direction present in JSON report? True
+ambiguous input {"inputs":{"x":[1,true]},"nodes":[],"output":"x","seed":[1,1]} returncode 2 forward 程序错误：x 含布尔值，需要有限实数
+
+ambiguous input {"inputs":{"x":2,"x":4},"nodes":[],"output":"x"} returncode 2 forward 程序错误：图 存在重复字段 'x'
+

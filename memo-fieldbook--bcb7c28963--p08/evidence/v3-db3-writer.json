@@ -1,0 +1,60 @@
+{
+  "writer": "dbf 0.99.11 / db3",
+  "reader": "dbfread 2.0.7",
+  "summary": {
+    "rows": {
+      "active": 3,
+      "deleted": 1
+    },
+    "memo_blocks": {
+      "terminated": 5
+    },
+    "issues": {}
+  },
+  "independent_comparison": [
+    {
+      "row": 1,
+      "field": "OBS",
+      "block": 1,
+      "payload_bytes": 1183,
+      "pair_at": 1695
+    },
+    {
+      "row": 1,
+      "field": "ANNOT",
+      "block": 4,
+      "payload_bytes": 511,
+      "pair_at": 2559
+    },
+    {
+      "row": 2,
+      "field": "OBS",
+      "block": 6,
+      "payload_bytes": 540,
+      "pair_at": 3612
+    },
+    {
+      "row": 2,
+      "field": "ANNOT",
+      "block": 8,
+      "payload_bytes": 11,
+      "pair_at": 4107
+    },
+    {
+      "row": 4,
+      "field": "OBS",
+      "block": 10,
+      "payload_bytes": 36,
+      "pair_at": 5156
+    }
+  ],
+  "unreferenced_old_revision_found_only_in_source": true,
+  "dbt_layout": {
+    "block_bytes": 512,
+    "terminator_hex": "1a1a",
+    "bytes": 5158,
+    "trailing_bytes_after_whole_blocks": 38,
+    "tail": "ends_at_memo_terminator"
+  },
+  "sha256_verified_members": 5
+}

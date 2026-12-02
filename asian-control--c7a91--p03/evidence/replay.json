@@ -1,0 +1,23 @@
+{
+  "study": {
+    "trials.csv": 1280,
+    "reference.csv": 64,
+    "inference": "matches",
+    "plot": "matches"
+  },
+  "bounded": {
+    "trials.csv": 2048,
+    "reference.csv": 512,
+    "inference": "matches",
+    "plot": "matches"
+  },
+  "undefined_stress": {
+    "ratio_interval": null,
+    "price_interval": [
+      -0.1,
+      0.19999999999999998
+    ],
+    "undefined": 521,
+    "price_contradiction": "contradicted"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "third_party": {
+    "library": "libsndfile-1.2.2",
+    "frames": 66150,
+    "channels": 2,
+    "rate": 44100,
+    "root": 69,
+    "nloops": 1,
+    "mode": 801,
+    "count": 0,
+    "start": 22050,
+    "end_as_reported": 43103
+  },
+  "raw_preserved": [
+    {
+      "kind": "fmt ",
+      "bytes_including_header_and_pad": 24,
+      "sha256": "ff2aeb2a0899562b7b6e9c623e5c6e65f50753a7b27024b49e35fb21a89b8eea"
+    },
+    {
+      "kind": "bext",
+      "bytes_including_header_and_pad": 610,
+      "sha256": "71eaac116c8a28a6817d0c70723f928a0026aa8985ec41cc5228e013bbaeb91b"
+    },
+    {
+      "kind": "xtra",
+      "bytes_including_header_and_pad": 14,
+      "sha256": "cd4ac9e741e0f2e386f1cdbae408240505c1be9e32e7ef258b48ed44d96623d9"
+    },
+    {
+      "kind": "data",
+      "bytes_including_header_and_pad": 396908,
+      "sha256": "0a9fc5e5d4d2a689ddec505d3868b1698ec82249af9bc78a23fa30347815c9ff"
+    }
+  ],
+  "three_cycles_pcm_bytes": 378954,
+  "preview_pcm_sha256": "16561e1da172330e1b5b59b9f8d0f4e2b783fdb9478d8c58a7c72fbac91eaa4a"
+}

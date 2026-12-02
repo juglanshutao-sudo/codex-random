@@ -1,0 +1,201 @@
+Independent clean Git archive. Reviewer /root. swing-chamber--d87c50--p14 9ab6c31882b11ede4d32ae1c4264c49eb3fc5e6b
+$ python -B -m unittest discover -v
+test_all_small_triples (test_chamber.Correctness.test_all_small_triples) ... ok
+test_random_larger_games (test_chamber.Correctness.test_random_larger_games) ... ok
+test_single_player_and_zero_weight (test_chamber.Correctness.test_single_player_and_zero_weight) ... ok
+test_two_indices_differ (test_chamber.Correctness.test_two_indices_differ) ... ok
+test_18_districts_at_both_quota_extremes (test_chamber.DualBoundary.test_18_districts_at_both_quota_extremes) ... ok
+test_counts_match_brute_and_build_once_per_positive_weight_member (test_chamber.SweepReuse.test_counts_match_brute_and_build_once_per_positive_weight_member) ... ok
+test_json_named_witness_and_dummy (test_cli.StudentWorkflow.test_json_named_witness_and_dummy) ... ok
+test_sweep_keeps_ids_and_reaches_endpoints (test_cli.StudentWorkflow.test_sweep_keeps_ids_and_reaches_endpoints) ... ok
+test_unusable_inputs_explain_the_error (test_cli.StudentWorkflow.test_unusable_inputs_explain_the_error) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.934s
+
+OK
+exit 0
+
+$ python -B experiment.py scaling
+{
+  "python": "3.12.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "timer": "time.perf_counter",
+  "single_quota": [
+    {
+      "n": 8,
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1
+      ],
+      "quota": 15,
+      "dp": {
+        "seconds": [
+          0.00020653100000345148,
+          0.00017949099992620177,
+          0.00017225400006282143
+        ],
+        "median_seconds": 0.00017949099992620177
+      },
+      "total_swings": 252,
+      "enumeration": {
+        "seconds": [
+          0.008879830999831029,
+          0.008582336000017676,
+          0.00655676999986099
+        ],
+        "median_seconds": 0.008582336000017676
+      }
+    },
+    {
+      "n": 16,
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2
+      ],
+      "quota": 30,
+      "dp": {
+        "seconds": [
+          0.0033669839999674878,
+          0.00239615300006335,
+          0.0023769059998812736
+        ],
+        "median_seconds": 0.00239615300006335
+      },
+      "total_swings": 91632
+    },
+    {
+      "n": 24,
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3
+      ],
+      "quota": 46,
+      "dp": {
+        "seconds": [
+          0.016658392999943317,
+          0.014242222999655496,
+          0.014552645000094344
+        ],
+        "median_seconds": 0.014552645000094344
+      },
+      "total_swings": 28938892
+    },
+    {
+      "n": 32,
+      "weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        2,
+        3,
+        4
+      ],
+      "quota": 62,
+      "dp": {
+        "seconds": [
+          0.046716874000139796,
+          0.050570150000112335,
+          0.049714500999925804
+        ],
+        "median_seconds": 0.049714500999925804
+      },
+      "total_swings": 8612144252
+    }
+  ],
+  "full_sweep": {
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "first": 1,
+    "last": 78,
+    "rows": 936,
+    "seconds": [
+      0.0045416060002025915,
+      0.003476981999938289,
+      0.0031764880000082485
+    ],
+    "median_seconds": 0.003476981999938289
+  }
+}
+exit 0

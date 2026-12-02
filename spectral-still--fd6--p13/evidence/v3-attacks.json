@@ -1,0 +1,72 @@
+{
+  "events": [
+    {
+      "fixture": "impulse",
+      "marked": false,
+      "peak_frame": 32256,
+      "central90_ms": 66.4375,
+      "normalized_error": 1.2448689858353608,
+      "placements": []
+    },
+    {
+      "fixture": "impulse",
+      "marked": true,
+      "peak_frame": 32000,
+      "central90_ms": 0.0625,
+      "normalized_error": 0.0,
+      "placements": [
+        {
+          "id": "strike",
+          "gesture": "g1",
+          "out_center": 32000,
+          "radius_frames": 200
+        }
+      ]
+    },
+    {
+      "fixture": "burst",
+      "marked": false,
+      "peak_frame": 32256,
+      "central90_ms": 64.1875,
+      "normalized_error": 1.2912154682539378,
+      "placements": []
+    },
+    {
+      "fixture": "burst",
+      "marked": true,
+      "peak_frame": 32000,
+      "central90_ms": 1.0625,
+      "normalized_error": 0.013136177226267906,
+      "placements": [
+        {
+          "id": "strike",
+          "gesture": "g1",
+          "out_center": 32000,
+          "radius_frames": 200
+        }
+      ]
+    }
+  ],
+  "wrong_marker_on_tone": [
+    {
+      "marked": false,
+      "min_relative_rms": 0.9433115221847591,
+      "max_relative_rms": 0.9679405154468733
+    },
+    {
+      "marked": true,
+      "min_relative_rms": 0.3260910440206603,
+      "max_relative_rms": 1.4118551926418188
+    }
+  ],
+  "crossing_centers": [
+    8000,
+    28000
+  ],
+  "checks": {
+    "impulse_in_one_sample": true,
+    "impulse_at_authored_crossing": true,
+    "protected_burst_lower_error": true,
+    "repeated_forward_and_reverse": true
+  }
+}

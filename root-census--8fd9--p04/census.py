@@ -98,7 +98,10 @@ def main():
     try:
         p = poly(reversed([int(c) for c in args.coeffs.split(",")]))
         a, b = F(args.left), F(args.right)
-        result = {"scan": scan(p, a, b, args.cells), "exact": isolate(p, a, b, F(args.width))}
+        width = F(args.width)
+        result = {"coeffs_desc": list(map(int, reversed(p))), "a": str(a), "b": str(b),
+                  "width": str(width), "scan": scan(p, a, b, args.cells),
+                  "exact": isolate(p, a, b, width)}
     except (ValueError, ZeroDivisionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))

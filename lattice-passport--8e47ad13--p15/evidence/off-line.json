@@ -1,0 +1,89 @@
+{
+  "format": "lattice-passport/2",
+  "rank": 1,
+  "index": "infinite",
+  "basis": [
+    [
+      4,
+      6
+    ]
+  ],
+  "basis_coefficients": [
+    [
+      -1,
+      -2
+    ]
+  ],
+  "results": [
+    {
+      "target": [
+        4,
+        6
+      ],
+      "member": true,
+      "basis_coordinates": [
+        1
+      ],
+      "remainder": [
+        0,
+        0
+      ],
+      "coefficients": [
+        -1,
+        -2
+      ]
+    },
+    {
+      "target": [
+        1,
+        1
+      ],
+      "member": false,
+      "basis_coordinates": [
+        0
+      ],
+      "remainder": [
+        1,
+        1
+      ],
+      "coefficients": [
+        0,
+        0
+      ],
+      "obstruction": {
+        "normal": [
+          3,
+          -2
+        ],
+        "modulus": 0,
+        "target_value": 1
+      }
+    },
+    {
+      "target": [
+        2,
+        3
+      ],
+      "member": false,
+      "basis_coordinates": [
+        0
+      ],
+      "remainder": [
+        2,
+        3
+      ],
+      "coefficients": [
+        0,
+        0
+      ],
+      "obstruction": {
+        "normal": [
+          0,
+          1
+        ],
+        "modulus": 6,
+        "target_value": 3
+      }
+    }
+  ]
+}

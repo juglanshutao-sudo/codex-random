@@ -1,0 +1,93 @@
+{
+  "format": "shelf-return/lc-subset-v1",
+  "scan": [
+    {
+      "barcode": "D-032",
+      "call_number": "QA76.316 .B45",
+      "scan_line": 2,
+      "catalog_line": 5
+    },
+    {
+      "barcode": "D-014",
+      "call_number": "QA76.315 .B45",
+      "scan_line": 3,
+      "catalog_line": 2
+    },
+    {
+      "barcode": "D-015",
+      "call_number": "QA76.3155 .B45",
+      "scan_line": 4,
+      "catalog_line": 3
+    },
+    {
+      "barcode": "D-102",
+      "call_number": "QA\n76.3155\n.B45 2008",
+      "scan_line": 5,
+      "catalog_line": 9
+    },
+    {
+      "barcode": "D-073",
+      "call_number": "QA76.3155 .B45 1993",
+      "scan_line": 6,
+      "catalog_line": 6
+    },
+    {
+      "barcode": "D-091",
+      "call_number": "QA76.31550 .B450 1993",
+      "scan_line": 7,
+      "catalog_line": 8
+    },
+    {
+      "barcode": "D-088",
+      "call_number": "QA76.3155 .B45 M47",
+      "scan_line": 8,
+      "catalog_line": 7
+    },
+    {
+      "barcode": "D-150",
+      "call_number": "QA76.32 .C6",
+      "scan_line": 9,
+      "catalog_line": 12
+    },
+    {
+      "barcode": "D-023",
+      "call_number": "QA9 .R4",
+      "scan_line": 10,
+      "catalog_line": 4
+    }
+  ],
+  "anchors": [
+    "D-014",
+    "D-015",
+    "D-073",
+    "D-091",
+    "D-088",
+    "D-150"
+  ],
+  "minimum_moves": 3,
+  "moves": [
+    {
+      "barcode": "D-032",
+      "before": "D-150"
+    },
+    {
+      "barcode": "D-102",
+      "before": "D-088"
+    },
+    {
+      "barcode": "D-023",
+      "before": "D-014"
+    }
+  ],
+  "target": [
+    "D-023",
+    "D-014",
+    "D-015",
+    "D-073",
+    "D-091",
+    "D-102",
+    "D-088",
+    "D-032",
+    "D-150"
+  ]
+}

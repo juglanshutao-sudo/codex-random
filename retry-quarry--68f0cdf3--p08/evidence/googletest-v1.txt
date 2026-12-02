@@ -1,0 +1,14 @@
+重试采石场  /  JUnit 运行轨迹
+运行顺序  normal → include-disabled
++ 通过  F 失败  R 重试恢复  S 跳过  - 缺测  ? 歧义  . 范围未采集
+
++ +  gtest-linux / AllTests / Ledger / Ledger / Balance [batch_test.cc]
++ F  gtest-linux / AllTests / Ledger / Ledger / DISABLED_Release [batch_test.cc]  成败混合
+   include-disabled  include-disabled.xml#1  failure  batch_test.cc:4\nFailed\nrelease check failed\n
+S S  gtest-linux / AllTests / Ledger / Ledger / Remote [batch_test.cc]  跳过
+? ?  gtest-linux / AllTests / Ledger / Ledger / Validation [batch_test.cc]  歧义
+   normal  normal.xml#2  ?  contradictory retry or failure markers
+   include-disabled  include-disabled.xml#2  ?  contradictory retry or failure markers
+
+身份总数 4   成败混合 1  持续失败 0  单次失败 0  缺测 0  歧义 1  跳过 1
+门禁  超限 flaky=1 > 0

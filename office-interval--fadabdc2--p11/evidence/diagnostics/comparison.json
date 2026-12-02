@@ -1,0 +1,48 @@
+{
+  "source": "occupancy.zip/datatest2.txt",
+  "archive_sha256": "4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a",
+  "model_sha256": "53949edd628abebd5e6f5314f8f79095c9e10889b478d1a4f0b5bb79da42cd35",
+  "report_sha256": "82d63aedaaaf2abcf7b9089de4ec14140678f1fccbbd3dc8bb85e0450d3ef876",
+  "n": 9752,
+  "light_threshold_lux": 377.75,
+  "paired": {
+    "both_correct": 9086,
+    "light_only_correct": 602,
+    "full_only_correct": 13,
+    "both_wrong": 51
+  },
+  "disagreement_rows": 615,
+  "intervals": 54,
+  "at_fit_mean": {
+    "Temperature": {
+      "fit_mean": 21.18115707680951,
+      "changed": 530,
+      "errors_removed": 510,
+      "errors_added": 20
+    },
+    "Humidity": {
+      "fit_mean": 23.17581956369711,
+      "changed": 271,
+      "errors_removed": 95,
+      "errors_added": 176
+    },
+    "Light": {
+      "fit_mean": 161.44166019140863,
+      "changed": 2154,
+      "errors_removed": 43,
+      "errors_added": 2111
+    },
+    "CO2": {
+      "fit_mean": 625.228594577619,
+      "changed": 891,
+      "errors_removed": 285,
+      "errors_added": 606
+    },
+    "HumidityRatio": {
+      "fit_mean": 0.0036202429164252873,
+      "changed": 187,
+      "errors_removed": 118,
+      "errors_added": 69
+    }
+  }
+}

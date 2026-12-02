@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P12",
+  "project_id": "20261201-fadabdc2-P12",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Cover Clause",
+  "path": "cover-clause--fadabdc2--p12",
+  "category": "G",
+  "owner": "/root/p12",
+  "audience": "数字逻辑学生",
+  "main_user_action": "比较布尔函数的最小积之和，还原覆盖证书",
+  "core_mechanism": "含无关项的素蕴含项生成与精确加权集合覆盖，输出等价性或反例",
+  "inputs_outputs": "最小项、无关项和权重→最简表达式、覆盖表与真值验证",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": false,
+  "code_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043",
+  "run": "python3 -B cover_clause.py profile examples/four-covers.json evidence/four-covers.proof.json",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/four-covers-profile.txt",
+  "evidence": "evidence/four-covers.proof.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_alpha",
+      "initial_record": "docs/reviews/P12-alpha.md",
+      "record": "docs/reviews/P12-alpha-final.md",
+      "source_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043"
+    }
+  ],
+  "result": "一份旧格式证书可区分独占、代价必选、可替换、从未入选四类素蕴含项。",
+  "limitation": "搜索范围和规模限制见项目说明。"
+}

@@ -9,11 +9,11 @@ from alignment import cost, full, replay, seam
 from benchmark import FAMILIES, sample
 
 
-def main():
-    with Path("evidence/raw.csv").open(newline="") as f:
+def verify_study(file, sizes, seeds, repeats):
+    with Path(file).open(newline="") as f:
         rows = list(csv.DictReader(f))
-    expected = set(product(FAMILIES, (64, 128, 256), (11, 23, 47), ("full", "seam"),
-                           [("time_ns", t) for t in range(1, 6)] + [("peak_bytes", 1)]))
+    expected = set(product(FAMILIES, sizes, seeds, ("full", "seam"),
+                           [("time_ns", t) for t in range(1, repeats + 1)] + [("peak_bytes", 1)]))
     refs = {}
     for row in rows:
         cohort = (row["family"], int(row["n"]), int(row["seed"]))
@@ -37,9 +37,15 @@ def main():
             raise ValueError((cohort, observed, actual))
     if expected:
         raise ValueError(f"{len(expected)} missing trials")
+    print(f"{file}: {len(rows)} observations, {len(refs)} input pairs verified")
+
+
+def main():
+    verify_study("evidence/raw.csv", (64, 128, 256), (11, 23, 47), 5)
+    verify_study("evidence/confirmation.csv", (256,), (29, 83), 3)
     if json.loads(Path(sys.argv[1]).read_text()) != Path("examples/after.txt").read_text().split():
         raise ValueError("demo replay disagrees with actual target")
-    print(f"{len(rows)} observations, {len(refs)} input pairs, replay verified")
+    print("demonstration replay verified")
 
 
 if __name__ == "__main__":

@@ -16,26 +16,43 @@
     return {available, needed};
   }
 
-  function step(level, state, load) {
+  function inspect(level, state, load) {
     const all = (1 << level.people.length) - 1;
     if (!Number.isInteger(load) || load < 0 || load > all ||
-        state.bell >= level.deadline || state.across === all) return null;
+        state.bell >= level.deadline || state.across === all) return {error:'这班航程已经结束。'};
     let dest = state.boat, across = state.across;
     if (load) {
       const onBank = state.boat ? state.across : all ^ state.across;
-      if ((onBank & load) !== load) return null;
+      if ((onBank & load) !== load) return {error:'只能接载船所在岸的旅客。'};
       let weight = 0;
       level.people.forEach((p, i) => { if (load & (1 << i)) weight += p.weight; });
-      if (weight > level.tides[state.bell % level.tides.length]) return null;
+      const limit = level.tides[state.bell % level.tides.length];
+      if (weight > limit) return {error:'所选共重 '+weight+'，超过本响载重 '+limit+'。'};
       dest = 1 - dest;
       across ^= load;
     }
     const next = {across, boat: dest, bell: state.bell + 1};
     for (let bank = 0; bank < 2; ++bank) {
       const {available, needed} = light(level, next, bank);
-      if (available < needed) return null;
+      if (available < needed) return {error:(bank ? '东岸' : '西岸')+'到岸时仅有 '+available+' 光，需要 '+needed+' 光。',next};
     }
-    return next;
+    return {next};
+  }
+
+  function step(level, state, load) {
+    const result = inspect(level, state, load);
+    return result.error ? null : result.next;
+  }
+
+  function replay(level, moves) {
+    if (!Array.isArray(moves) || moves.length > level.deadline) return null;
+    const states = [{across:0,boat:0,bell:0}];
+    for (const load of moves) {
+      const next = step(level, states[states.length-1], load);
+      if (!next) return null;
+      states.push(next);
+    }
+    return states;
   }
 
   function solve(level, start = {across: 0, boat: 0, bell: 0}) {
@@ -60,7 +77,7 @@
     }
     return null;
   }
-  const api = {light, step, solve};
+  const api = {light, inspect, step, solve, replay};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Ferry = api;
 })(globalThis);

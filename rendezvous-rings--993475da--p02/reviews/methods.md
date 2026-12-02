@@ -77,3 +77,77 @@ checked study cells 240 nodes 3840
 99999999999999999999/100000000000000000000 ring 1.171875 16.0 409499999999999999996159
  from keys to requests strictly reversed the ranking on **0/1** 
 ```
+
+## V3 独立复验通过
+
+评审任务 `/root/research_methods`。冻结提交 `da9b2bf9ba58c5511c855b5f01e40237f9d892c0`。复查 `experiment.py`、`report.py`、`capacity.py`、`configs/interior.json`、`tests/test_capacity.py`、归档逐节点和逐条件数据。V1 的严格排名缺陷已关闭。原种子和极端有理数热点份额给出 1/1 反转，份额恰为 1 时正确识别真实平局为 0/1。
+
+我直接在每个节点的整条仿射需求直线上求容量交点，用所有不等式的交集重建可行区间。冻结的 240 个配置全部匹配，包括 120 个无解稀疏配置。标准基础成员集的可行上端中位数为 HRW 0.03218312346、128 令牌环 0.03154751446，均使用需求占比。另生成 2,000 个未参与实现的新配置，改变节点数、键数、逐节点占用与有理数预算，区间均一致。四键内部可行区间反例复算为 [5/12, 7/12]。结论依赖同速节点、单主键及固定的冷键均匀份额。运行 `python -m unittest discover -s tests -v` 通过 11 项。
+
+<details>
+<summary>从冻结提交的项目目录重放本轮独立核验</summary>
+
+```bash
+OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python - <<'PY'
+import csv,json,random
+from collections import defaultdict
+from fractions import Fraction as F
+from statistics import median
+from capacity import capacity_interval
+from experiment import replay
+from report import report
+
+def oracle(c,h,R):
+    K,N=sum(c),len(c); lo,hi=F(1,K),F(1)
+    for j,occ in enumerate(c):
+        # Evaluate the node's load at p=0 and 1, then clip the full domain.
+        y0=F(occ-(j==h),K-1); y1=F(j==h); slope=y1-y0
+        if slope==0:
+            if N*y0>R:return None
+        else:
+            crossing=(R/N-y0)/slope
+            if slope>0:hi=min(hi,crossing)
+            else:lo=max(lo,crossing)
+    return (lo,hi) if lo<=hi else None
+def rows(path):
+    with open(path) as f:return list(csv.DictReader(f))
+tags=lambda r:tuple(r[k] for k in ['case','seed','method','vnodes','event'])
+ns=defaultdict(list)
+for n in rows('evidence/study/nodes.csv'):ns[tags(n)].append(n)
+endpoints=defaultdict(list); sparse=0
+for r in rows('evidence/study/observations.csv'):
+    nodes=ns[tags(r)]; counts=[int(x['keys']) for x in nodes]
+    owner=next(i for i,x in enumerate(nodes) if x['hot_owner']=='1')
+    result=oracle(counts,owner,F(r['headroom']))
+    actual=(F(r['hot_share_min']),F(r['hot_share_max'])) if r['capacity_feasible']=='1' else None
+    assert result==actual
+    if r['case']=='sparse' and actual is None:sparse+=1
+    if r['case']=='standard' and r['event']=='base' and actual:
+        endpoints[r['method'],r['vnodes']].append(actual[1])
+print('observations',len(ns),'sparse empty',sparse,'median upper',*[float(median(endpoints[k])) for k in [('hrw','0'),('ring','128')]])
+rng=random.Random(202612017)
+for _ in range(2000):
+    n=rng.randrange(1,15); k=rng.randrange(2,140); placed=rng.choices(range(n),k=k)
+    counts=[placed.count(j) for j in range(n)]; owner=placed[0]; R=F(rng.randrange(1,100),rng.randrange(1,30))
+    assert capacity_interval(counts,owner,R)==oracle(counts,owner,R)
+print('additional rational capacity cases',2000)
+c=json.load(open('configs/interior.json')); rs,ns=replay(c)
+r=next(r for r in rs if r['method']=='hrw' and r['event']=='base')
+print('interior interval',r['hot_share_min'],r['hot_share_max'])
+for p in ('99999999999999999999/100000000000000000000','1'):
+    c={'seeds':[11],'virtual_nodes':[128],'cases':[dict(name='edge',nodes=16,keys=4096,hot_share=p)]}
+    r,_=replay(c); count=report(c,r).split('strictly reversed the ranking on **')[1].split('**')[0]
+    print('edge reversal',p,count)
+    assert count==('0/1' if p=='1' else '1/1')
+PY
+```
+
+```text
+observations 240 sparse empty 120 median upper 0.032183123458263706 0.0315475144645659
+additional rational capacity cases 2000
+interior interval 5/12 7/12
+edge reversal 99999999999999999999/100000000000000000000 1/1
+edge reversal 1 0/1
+```
+
+</details>

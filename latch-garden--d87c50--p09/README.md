@@ -2,7 +2,7 @@
 
 A six-chamber puzzle game for players who enjoy planning a route and then improving it. Guide the lantern keeper to a moonflower. Every visit to a pressure plate flips all gates in its family. Some gates begin open, so opening a shortcut can also close the way home.
 
-![First Bloom on a desktop](evidence/desktop.png)
+![First Bloom on a desktop](evidence/final/desktop.png)
 
 ## Play offline
 
@@ -17,13 +17,14 @@ Open `http://127.0.0.1:8080/`. Use the same browser and address to return to a s
 - Press an arrow or WASD to move one stone. On a phone, tap a neighboring stone or one of the four direction buttons. Holding a key counts once per press.
 - Enter a flower-marked plate to flip that family. A gap between two stakes is an open gate. You can cross it from any direction. Entering an obstructed tile costs zero steps.
 - Press Z or choose **Undo** to reverse the keeper and the gate states together. R or **Restart** restarts the current chamber. Previously earned clear records persist.
-- Reach the pale flower to see the current step count and personal best. Choose **Next chamber** to continue. Open **Garden index** to replay a cleared chamber. The **Field guide** shows the three family marks.
+- Reach the pale flower to see the current step count and personal best. Choose **Next chamber** to continue. Open **Garden index** to replay a cleared chamber. The field key shows every family in the chamber alongside its plate and the open and closed gate shapes. The **Field guide** describes the rules.
+- Choose **Study walk** on a clear result to scrub through the route or jump to the next plate visit. The result compares your steps and flips with each chamber’s independently verified minima. The index’s **Study** button opens the saved personal-best walk while preserving the chamber you are playing.
 
-[Mobile play](evidence/mobile.png) · [Fourth chamber](evidence/desktop-briar.png) · [Final result](evidence/all-bloom.png) · [Design and references](docs/design.md) · [Rounds](docs/rounds.md)
+[Route journal](evidence/final/journal.png) · [Mobile play](evidence/final/mobile.png) · [Fourth chamber](evidence/final/desktop-briar.png) · [Final result](evidence/final/all-bloom.png) · [Design and references](docs/design.md) · [Rounds](docs/rounds.md)
 
 ## Reproduce a walk
 
-For a short demo, begin *First Bloom*. Press **left, up, up, left**. The rose plate retracts the gate next to the moonflower. Press **Z**, observe that the gate rises again, then **left** to return to the plate. From there, **up, right, up, right, right, down, down, right, right, right** reaches the flower in 14 counted steps. The [solution file](evidence/solutions.json) contains paths for all six chambers, where `U D L R` stand for the four directions.
+For a short demo, begin *First Bloom*. Press **left, up, up, left**. The rose plate retracts the gate next to the moonflower. Press **Z**, observe that the gate rises again, then **left** to return to the plate. From there, **up, right, up, right, right, down, down, right, right, right** reaches the flower in 14 counted steps. For a replay example, step right, left, right, left while standing on the rose plate, then finish the same route. The clear result reports 18 steps and three flips. **Study walk** stops at steps 4, 6, 8 and 18, showing exactly when each detour changed the gate. The [solution file](evidence/solutions.json) contains paths for all six chambers, where `U D L R` stand for the four directions.
 
 ## Check the puzzles and interface
 
@@ -45,7 +46,7 @@ The first two commands use Python’s standard library. `solve.py` reads the lev
 | Reed Hollow | 33 | 5 | 4 |
 | Night Orchard | 31 | 5 | 5 |
 
-The last two commands use Python Playwright and Chromium. Set `CHROMIUM` to the executable path when it differs from `/usr/bin/chromium`. Measured with Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79. The browser check hosts the game at a nested path, presses the calculated moves on the real page, tests touch, checks persistence after reload, captures screenshots and writes JSON. The offline check admits only loopback assets on launch and disconnects the browser before the first move. Managed Chromium blocks direct `file://` navigation. Local HTTP is the verified launch method. [Browser run](evidence/browser.json) · [Disconnected run](evidence/offline.json) · [Depth run](evidence/depth.json)
+The last two commands use Python Playwright and Chromium. Set `CHROMIUM` to the executable path when it differs from `/usr/bin/chromium`. Measured with Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79. The browser check hosts the game at a nested path, presses the calculated moves on the real page, plays all six chambers by touch, checks persistence after reload, compares the SHA-256 of the live and replayed RGBA pixels at all 168 recorded states, captures screenshots and writes JSON. The offline check admits only loopback assets on launch and disconnects the browser before the first move. Managed Chromium blocks direct `file://` navigation. Local HTTP is the verified launch method. [Browser run](evidence/final/browser.json) · [Disconnected run](evidence/final/offline.json) · [Depth run](evidence/depth.json)
 
 ## Origins
 

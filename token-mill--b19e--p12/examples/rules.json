@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {"name": "SPACE", "pattern": "[ \\r\\t\\n]+", "skip": true},
+    {"name": "IF", "pattern": "if"},
+    {"name": "NAME", "pattern": "[a-z][a-z0-9]*"},
+    {"name": "OLD_IF", "pattern": "if"},
+    {"name": "EQ", "pattern": "="},
+    {"name": "EQEQ", "pattern": "=="},
+    {"name": "NUMBER", "pattern": "[0-9]+"}
+  ]
+}

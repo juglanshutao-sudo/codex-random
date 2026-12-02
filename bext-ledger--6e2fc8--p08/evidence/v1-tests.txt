@@ -1,0 +1,16 @@
+test_ambiguity_prevents_baseline (test_ledger.LedgerTests.test_ambiguity_prevents_baseline) ... ok
+test_bad_catalog (test_ledger.LedgerTests.test_bad_catalog) ... ok
+test_bad_file_baseline_all_or_nothing_and_audit_evidence (test_ledger.LedgerTests.test_bad_file_baseline_all_or_nothing_and_audit_evidence) ... ok
+test_checked_in_demo (test_ledger.LedgerTests.test_checked_in_demo) ... ok
+test_duplicate_references_on_catalog_side (test_ledger.LedgerTests.test_duplicate_references_on_catalog_side) ... ok
+test_extensible_pcm (test_ledger.LedgerTests.test_extensible_pcm) ... ok
+test_format_changes_with_identical_payload (test_ledger.LedgerTests.test_format_changes_with_identical_payload) ... ok
+test_header_and_size_mismatch (test_ledger.LedgerTests.test_header_and_size_mismatch) ... ok
+test_invalid_chunks_rejected (test_ledger.LedgerTests.test_invalid_chunks_rejected) ... ok
+test_odd_pad_large_payload_unaligned_chunk_and_history (test_ledger.LedgerTests.test_odd_pad_large_payload_unaligned_chunk_and_history) ... ok
+test_snapshot_reopens_and_wave_library_agrees (test_ledger.LedgerTests.test_snapshot_reopens_and_wave_library_agrees) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.637s
+
+OK

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "ok": true,
+  "error": null,
+  "messages": [],
+  "state": {
+    "rack": "-1",
+    "needles": {
+      "f0": [
+        4
+      ]
+    }
+  },
+  "focus": {
+    "needle": "f0",
+    "held": [
+      4
+    ],
+    "ancestry": [
+      {
+        "id": 1,
+        "line": 4,
+        "needle": "f3",
+        "direction": "+",
+        "carriers": [
+          "A"
+        ],
+        "parents": [],
+        "moves": [
+          {
+            "line": 8,
+            "src": "f3",
+            "dst": "b1"
+          }
+        ],
+        "end": {
+          "line": 9,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 2,
+        "line": 5,
+        "needle": "f3",
+        "direction": "-",
+        "carriers": [
+          "B"
+        ],
+        "parents": [],
+        "moves": [
+          {
+            "line": 8,
+            "src": "f3",
+            "dst": "b1"
+          }
+        ],
+        "end": {
+          "line": 9,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 3,
+        "line": 6,
+        "needle": "b1",
+        "direction": "+",
+        "carriers": [
+          "A"
+        ],
+        "parents": [],
+        "moves": [],
+        "end": {
+          "line": 9,
+          "reason": "knit",
+          "child": 4
+        }
+      },
+      {
+        "id": 4,
+        "line": 9,
+        "needle": "b1",
+        "direction": "-",
+        "carriers": [
+          "A",
+          "B"
+        ],
+        "parents": [
+          3,
+          1,
+          2
+        ],
+        "moves": [
+          {
+            "line": 11,
+            "src": "b1",
+            "dst": "f0"
+          }
+        ],
+        "end": null
+      }
+    ]
+  },
+  "through": 11
+}

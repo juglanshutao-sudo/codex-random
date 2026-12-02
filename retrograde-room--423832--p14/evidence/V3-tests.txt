@@ -1,0 +1,18 @@
+test_error_leaves_no_output_directory (test_export.ExportTests.test_error_leaves_no_output_directory) ... ok
+test_highest_midi_pitch_is_audible (test_export.ExportTests.test_highest_midi_pitch_is_audible) ... ok
+test_reopen_and_rebuild_matches_audio_midi_and_table (test_export.ExportTests.test_reopen_and_rebuild_matches_audio_midi_and_table) ... ok
+test_subsample_note_reports_source_and_preserves_symbolic_export (test_export.ExportTests.test_subsample_note_reports_source_and_preserves_symbolic_export) ... ok
+test_bad_inputs_explain_the_line (test_score.ScoreTests.test_bad_inputs_explain_the_line) ... ok
+test_range_after_transposition (test_score.ScoreTests.test_range_after_transposition) ... ok
+test_rejects_unrepresentable_clock (test_score.ScoreTests.test_rejects_unrepresentable_clock) ... ok
+test_reverse_preserves_rest_duration_and_identity (test_score.ScoreTests.test_reverse_preserves_rest_duration_and_identity) ... ok
+test_voice_cannot_shadow_report_fields (test_score.ScoreTests.test_voice_cannot_shadow_report_fields) ... ok
+test_audition_cuts_held_note_on_the_ensemble_clock (test_study.StudyTests.test_audition_cuts_held_note_on_the_ensemble_clock) ... ok
+test_inversion_precedes_transposition_and_rest_is_preserved (test_study.StudyTests.test_inversion_precedes_transposition_and_rest_is_preserved) ... ok
+test_pair_motion_resets_at_rest (test_study.StudyTests.test_pair_motion_resets_at_rest) ... ok
+test_perfect_parallel_fifth_is_identified (test_study.StudyTests.test_perfect_parallel_fifth_is_identified) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.993s
+
+OK

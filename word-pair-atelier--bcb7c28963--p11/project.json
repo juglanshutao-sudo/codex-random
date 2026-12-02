@@ -1,0 +1,57 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P11",
+  "slot": "P11",
+  "project_path": "word-pair-atelier--bcb7c28963--p11",
+  "category": "E",
+  "core_mechanism": "含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性",
+  "inputs_outputs": "双语句对与待对齐句→词边、参数、留出评估及可订正对齐",
+  "owner": "/root/p11",
+  "main_user_action": "从平行句训练无监督翻译词典、对齐新句并检查词对后验",
+  "claim_event_id": "ddfadbd6f9534276b24f517c86045779",
+  "title": "Word Pair Atelier · 双语词对齐工作台",
+  "run": "python3 atelier.py score evidence/demo-model.json data/heldout.tsv",
+  "demo": "evidence/heldout-score.json",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "exploratory": false,
+  "demand_evidence": "https://www2.statmt.org/moses/?n=FactoredTraining.AlignWords",
+  "reviewers": [
+    {
+      "agent": "/root/other_review",
+      "role": "独立命令行验收",
+      "report": "docs/reviews/other.md",
+      "version": "6fb15820e52d5c214f94ed8092e087166d663b44"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "1eed93d4c9b6a2f6b22e451231c32f21d1249cbc",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "evidence/heldout-score.json",
+      "sha256": "e044808396d5df015541014f8506cb8bb5df6a9017d7d5debe46374faf046ab5"
+    },
+    {
+      "path": "evidence/v2-verification.json",
+      "sha256": "45f3e1b0c7cafdb9c50d1e1dcc545a68a4119fb2a91453a508f0e0ef50dfd62b"
+    },
+    {
+      "path": "evidence/demo-model.json",
+      "sha256": "ffaf6d8fde236a12cae866aa4e17e105ba0ff0d7e9bc714e7d4393651657b9d7"
+    },
+    {
+      "path": "evidence/v3-atools-parity.json",
+      "sha256": "569b92a711a9c7edee668f7b1a7b6842f890e61f4f18b850c4a932fbf5986a3c"
+    },
+    {
+      "path": "evidence/v3-coordination.json",
+      "sha256": "97bf2f6d5fc83ad5bea4e749f51aa48182308fe1dacaef2e1fcf175549144460"
+    },
+    {
+      "path": "docs/reviews/other.md",
+      "sha256": "8c0724d7ff8170c7ed35b2afe517e720acebaf751d844226cc583e24b84e2586"
+    }
+  ]
+}

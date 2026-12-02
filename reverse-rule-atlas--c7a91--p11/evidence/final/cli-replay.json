@@ -1,0 +1,38 @@
+[
+  {
+    "command": "node tests/model.mjs",
+    "exit": 0,
+    "stdout": "PASS: negative-time fork, one flipped cell, adjacent unchanged row, frozen source, round-trip serialization, SVG identity, cold recovery, 21 preset-width cases and 10 invalid files.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node tests/recovery.mjs evidence/final/recovery-witness.json",
+    "exit": 0,
+    "stdout": "PASS: backward, forward and zero-distance recovery, exact mismatch index, independently recomputed witness, rejection of forged result, incompatible rules and widths, malformed endpoints.\n",
+    "stderr": ""
+  },
+  {
+    "command": "node verify.mjs evidence/final/recovery-witness.json",
+    "exit": 0,
+    "stdout": "{\n  \"steps\": -101,\n  \"reconstructed\": [\n    \"0000011001100100110011000000000110011001001100110000000001100110010011001100000\",\n    \"1111001100110101100110011111110011001101011001100111111100110011010110011001111\"\n  ],\n  \"mismatches\": [\n    [],\n    []\n  ],\n  \"matched\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "node verify.mjs evidence/final/mismatch-witness.json",
+    "exit": 1,
+    "stdout": "{\n  \"steps\": -101,\n  \"reconstructed\": [\n    \"0000011001100100110011000000000110011001001100110000000001100110010011001100000\",\n    \"1111001100110101100110011111110011001101011001100111111100110011010110011001111\"\n  ],\n  \"mismatches\": [\n    [\n      0\n    ],\n    []\n  ],\n  \"matched\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "node verify.mjs evidence/final/witness-endpoint.json evidence/final/witness-target.json",
+    "exit": 0,
+    "stdout": "{\n  \"format\": \"reverse-rule-witness\",\n  \"version\": 1,\n  \"endpoint\": {\n    \"format\": \"reverse-rule-pair\",\n    \"version\": 1,\n    \"anchor\": 84,\n    \"rule\": 126,\n    \"pair\": [\n      \"1111001100110101100110011111110011001101011001100111111100110011010110011001111\",\n      \"0001100110011011001100110000011001100110110011001100000110011001101100110011000\"\n    ]\n  },\n  \"target\": {\n    \"format\": \"reverse-rule-pair\",\n    \"version\": 1,\n    \"anchor\": -17,\n    \"rule\": 126,\n    \"pair\": [\n      \"0000011001100100110011000000000110011001001100110000000001100110010011001100000\",\n      \"1111001100110101100110011111110011001101011001100111111100110011010110011001111\"\n    ]\n  },\n  \"result\": {\n    \"steps\": -101,\n    \"reconstructed\": [\n      \"0000011001100100110011000000000110011001001100110000000001100110010011001100000\",\n      \"1111001100110101100110011111110011001101011001100111111100110011010110011001111\"\n    ],\n    \"mismatches\": [\n      [],\n      []\n    ],\n    \"matched\": true\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "node verify.mjs evidence/final/invalid-witness-test.json",
+    "exit": 2,
+    "stdout": "",
+    "stderr": "Recorded matched differs from the replay.\n"
+  }
+]

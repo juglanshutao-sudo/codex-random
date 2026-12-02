@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "issue": "urn:column-relay:river-gazette:1912-04-07",
+  "mets_file": "issue.xml",
+  "mets_sha256": "65d85ac105c9d6064432417f9382c57d0b94fe384b46f00646ef984bbdb1e22c",
+  "article": "ferry",
+  "label": "The bell returns",
+  "segments": [
+    {
+      "role": "TITLE",
+      "div": "title",
+      "parts": [
+        {
+          "logical_path": [
+            {
+              "id": "ferry",
+              "type": "ARTICLE"
+            },
+            {
+              "id": "title",
+              "type": "TITLE"
+            }
+          ],
+          "file_id": "OCR_A",
+          "region": "bell",
+          "physical_pages": [
+            {
+              "div": "leaf1",
+              "label": "I",
+              "order": "1"
+            }
+          ],
+          "href": "file://./alto/front.xml",
+          "alto_sha256": "af122c2a38953eba0b7a08aaf4f53625d7937c1dac6703157eef8979e8a5bebc",
+          "page_id": "front",
+          "page_number": "1",
+          "unit": "pixel",
+          "bbox": [
+            "80",
+            "110",
+            "720",
+            "80"
+          ],
+          "kind": "TextBlock",
+          "lines": [
+            {
+              "id": "F16",
+              "text": "The bell returns",
+              "tokens": 3
+            }
+          ]
+        }
+      ],
+      "reading_text": "The bell returns",
+      "joins": []
+    },
+    {
+      "role": "PARAGRAPH",
+      "div": "crossing",
+      "parts": [
+        {
+          "logical_path": [
+            {
+              "id": "ferry",
+              "type": "ARTICLE"
+            },
+            {
+              "id": "body",
+              "type": "BODY"
+            },
+            {
+              "id": "crossing",
+              "type": "PARAGRAPH"
+            },
+            {
+              "id": "crossing-text",
+              "type": "TEXT"
+            }
+          ],
+          "file_id": "OCR_A",
+          "region": "lead",
+          "physical_pages": [
+            {
+              "div": "leaf1",
+              "label": "I",
+              "order": "1"
+            }
+          ],
+          "href": "file://./alto/front.xml",
+          "alto_sha256": "af122c2a38953eba0b7a08aaf4f53625d7937c1dac6703157eef8979e8a5bebc",
+          "page_id": "front",
+          "page_number": "1",
+          "unit": "pixel",
+          "bbox": [
+            "80",
+            "240",
+            "720",
+            "65"
+          ],
+          "kind": "TextBlock",
+          "lines": [
+            {
+              "id": "F17",
+              "text": "At dawn the ferry bell",
+              "tokens": 5
+            }
+          ]
+        },
+        {
+          "logical_path": [
+            {
+              "id": "ferry",
+              "type": "ARTICLE"
+            },
+            {
+              "id": "body",
+              "type": "BODY"
+            },
+            {
+              "id": "crossing",
+              "type": "PARAGRAPH"
+            },
+            {
+              "id": "crossing-text",
+              "type": "TEXT"
+            }
+          ],
+          "file_id": "OCR_D",
+          "region": "lead",
+          "physical_pages": [
+            {
+              "div": "leaf4",
+              "label": "IV",
+              "order": "4"
+            }
+          ],
+          "href": "alto/back.xml",
+          "alto_sha256": "ba6081e629d6ef22a8702ac4c76635f215047f5f81dbb07351a8d90a08d1b590",
+          "page_id": "back",
+          "page_number": "4",
+          "unit": "pixel",
+          "bbox": [
+            "880",
+            "170",
+            "740",
+            "80"
+          ],
+          "kind": "TextBlock",
+          "lines": [
+            {
+              "id": "B11",
+              "text": "sounded twice over the water.",
+              "tokens": 5
+            }
+          ]
+        }
+      ],
+      "reading_text": "At dawn the ferry bell sounded twice over the water.",
+      "joins": []
+    },
+    {
+      "role": "PARAGRAPH",
+      "div": "watch",
+      "parts": [
+        {
+          "logical_path": [
+            {
+              "id": "ferry",
+              "type": "ARTICLE"
+            },
+            {
+              "id": "body",
+              "type": "BODY"
+            },
+            {
+              "id": "watch",
+              "type": "PARAGRAPH"
+            }
+          ],
+          "file_id": "OCR_D",
+          "region": "watch",
+          "physical_pages": [
+            {
+              "div": "leaf4",
+              "label": "IV",
+              "order": "4"
+            }
+          ],
+          "href": "alto/back.xml",
+          "alto_sha256": "ba6081e629d6ef22a8702ac4c76635f215047f5f81dbb07351a8d90a08d1b590",
+          "page_id": "back",
+          "page_number": "4",
+          "unit": "pixel",
+          "bbox": [
+            "880",
+            "350",
+            "740",
+            "80"
+          ],
+          "kind": "TextBlock",
+          "lines": [
+            {
+              "id": "B12",
+              "text": "The keeper marked the hour.",
+              "tokens": 5
+            }
+          ]
+        }
+      ],
+      "reading_text": "The keeper marked the hour.",
+      "joins": []
+    }
+  ],
+  "errors": [],
+  "complete": true
+}

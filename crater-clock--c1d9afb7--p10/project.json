@@ -1,0 +1,24 @@
+{
+  "project_id": "20261201-c1d9afb7-P10",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P10",
+  "title": "陨石纪时 · Crater Clock",
+  "category": "A",
+  "owner": "/root/p10",
+  "directory": "crater-clock--c1d9afb7--p10",
+  "purpose": "图像作者用遮挡堆积生成陨坑版画",
+  "core_mechanism": "按撞击顺序更新带抛射物的高度场",
+  "inputs_outputs": "种子和龄期 → 图版与高度网格",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "dceed94e2140ae49bc9cce9390ced415bd910683",
+  "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+  "demo": "evidence/v3/series.jpg",
+  "exploratory": false,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_method",
+    "/root/review_play"
+  ]
+}

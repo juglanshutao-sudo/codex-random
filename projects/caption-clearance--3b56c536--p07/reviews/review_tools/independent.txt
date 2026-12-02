@@ -1,0 +1,24 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B clearance.py /tmp/tmp1kxl043a/input.vtt /tmp/tmp1kxl043a/regions.json --out /tmp/tmp1kxl043a/out --fail-on-review 
+ 3   #       time (ms)   result    position  cue
+  1       0–2000     placed    lower     wide
+  2    2000–4000     review    —         slide
+     cue 2 has no individually admissible constant position
+     lower: full-frame diagram 2000–4000 ms
+     upper: full-frame diagram 2000–4000 ms
+ 
+WEBVTT
+
+wide
+00:00.000 --> 00:02.000 line:78% position:50%,center size:80% align:center
+WWWWWWWWW WWWWWWWWW WWWWWWWWW WWWWWWWWW
+
+slide
+00:02.000 --> 00:04.000
+<v Host>Leave it here.
+
+wide {'number': 1, 'id': 'wide', 'start_ms': 0, 'end_ms': 2000, 'mode': 'automatic', 'candidates': [{'pose': 'lower', 'rect': [0.095, 0.775, 0.905, 0.85], 'conflicts': [], 'outside': False}, {'pose': 'upper', 'rect': [0.095, 0.075, 0.905, 0.15], 'conflicts': [], 'outside': False}], 'status': 'placed', 'pose': 'lower', 'reason': None} slide {'number': 2, 'id': 'slide', 'start_ms': 2000, 'end_ms': 4000, 'mode': 'automatic', 'candidates': [{'pose': 'lower', 'rect': [0.095, 0.775, 0.905, 0.85], 'conflicts': [{'label': 'full-frame diagram', 'start_ms': 2000, 'end_ms': 4000}], 'outside': False}, {'pose': 'upper', 'rect': [0.095, 0.075, 0.905, 0.15], 'conflicts': [{'label': 'full-frame diagram', 'start_ms': 2000, 'end_ms': 4000}], 'outside': False}], 'status': 'review', 'pose': None, 'reason': 'cue 2 has no individually admissible constant position'}
+{"renderer": "Chromium 156.0.8078.79", "viewport": [640, 360], "device_scale_factor": 1, "playwright": "1.62.0", "results": [{"seconds": 1, "active_ids": ["wide"], "painted_bbox_px": [64, 281, 576, 301], "screenshot": "native-01.png", "painted_bands_px": {"lower": [64, 281, 576, 301]}}, {"seconds": 3, "active_ids": ["slide"], "painted_bbox_px": [265, 339, 375, 359], "screenshot": "native-02.png", "painted_bands_px": {"lower": [265, 339, 375, 359]}}]}
+observed overlap in obstacle= False
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B clearance.py /tmp/tmp1kxl043a/input.vtt /tmp/tmp1kxl043a/regions.json --out /tmp/tmp1kxl043a/bad --fail-on-review 
+ 2  caption-clearance: expected normalized [left,top,right,bottom], got [0, 1, 1, 0]
+

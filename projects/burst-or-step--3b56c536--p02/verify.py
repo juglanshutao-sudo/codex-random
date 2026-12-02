@@ -74,6 +74,44 @@ def invoke(*args):
     return subprocess.run([sys.executable, "-B", *map(str, args)], cwd=ROOT, capture_output=True, text=True)
 
 
+def check_review_regressions():
+    from study import run
+    try:
+        fit([1e-200], [0], 1, 1, 1)
+    except ValueError as exc:
+        assert "underflow" in str(exc)
+    else:
+        raise AssertionError("a positive objective silently underflowed to zero")
+    cfg = json.loads((ROOT/"protocol.json").read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        run({**cfg, "match_tolerance": 0, "seed_count": 1}, out)
+        saved = json.loads((out/"protocol.json").read_text())
+        assert "0 samples" in saved["event_rule"]
+        assert "one sample" not in saved["event_rule"]
+
+
+def check_penalty_sensitivity():
+    import gzip
+    from sensitivity import sweep
+    protocol = json.loads((ROOT/"protocol.json").read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp)/"sensitivity"
+        result = sweep(protocol, output)
+        assert len(result) == 18
+        for f in ("thresholds.csv","observations.csv.gz","protocol.json"):
+            assert (output/f).read_bytes() == (ROOT/"results/sensitivity"/f).read_bytes()
+        with gzip.open(output/"observations.csv.gz","rt") as stream:
+            data = list(csv.DictReader(stream))
+            assert len(data) == 3*3*2*12*24
+        design = json.loads((output/"protocol.json").read_text())
+        for name in ("penalty","cap","duration"):
+            assert {float(r[name]) for r in data} == set(design[name+"_grid"])
+        assert design["condition"] == "artifact" and "decision_rule" not in design
+        assert all(r[3] == (r[4] if r[4] <= 12 else "") for r in result)
+    print("PASS 5,184 held-out penalty/cap observations and 18 threshold comparisons")
+
+
 def check_io():
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
@@ -107,4 +145,6 @@ def check_io():
 if __name__ == "__main__":
     check_fitter()
     check_match()
+    check_review_regressions()
+    check_penalty_sensitivity()
     check_io()

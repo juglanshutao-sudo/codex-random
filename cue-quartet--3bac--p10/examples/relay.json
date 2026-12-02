@@ -1,0 +1,79 @@
+{
+  "format": "cue-quartet/1",
+  "title": "Passing current",
+  "bpm": 92,
+  "home": [
+    [
+      17,
+      67
+    ],
+    [
+      38,
+      34
+    ],
+    [
+      63,
+      65
+    ],
+    [
+      83,
+      30
+    ]
+  ],
+  "cues": [
+    {
+      "id": "a1",
+      "dancer": "A",
+      "move": "drop",
+      "source": null,
+      "count": 1,
+      "x": 22,
+      "y": 57
+    },
+    {
+      "id": "b1",
+      "dancer": "B",
+      "move": "step",
+      "source": "a1",
+      "count": 0,
+      "x": 45,
+      "y": 31
+    },
+    {
+      "id": "c1",
+      "dancer": "C",
+      "move": "turn",
+      "source": "b1",
+      "count": 1,
+      "x": 64,
+      "y": 56
+    },
+    {
+      "id": "d1",
+      "dancer": "D",
+      "move": "reach",
+      "source": null,
+      "count": 9,
+      "x": 81,
+      "y": 29
+    },
+    {
+      "id": "a2",
+      "dancer": "A",
+      "move": "turn",
+      "source": "c1",
+      "count": 0,
+      "x": 25,
+      "y": 66
+    },
+    {
+      "id": "b2",
+      "dancer": "B",
+      "move": "reach",
+      "source": "a2",
+      "count": 0,
+      "x": 42,
+      "y": 42
+    }
+  ]
+}

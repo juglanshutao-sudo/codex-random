@@ -1,0 +1,50 @@
+[
+  {
+    "case": "left",
+    "method": "bisection",
+    "calls": 1,
+    "lo": 0.0,
+    "hi": 0.0,
+    "contains": true
+  },
+  {
+    "case": "left",
+    "method": "hybrid",
+    "calls": 1,
+    "lo": 0.0,
+    "hi": 0.0,
+    "contains": true
+  },
+  {
+    "case": "sqrt2",
+    "method": "bisection",
+    "calls": 30,
+    "lo": 1.4142135605216026,
+    "hi": 1.4142135679721832,
+    "contains": true
+  },
+  {
+    "case": "sqrt2",
+    "method": "hybrid",
+    "calls": 23,
+    "lo": 1.414213562373095,
+    "hi": 1.4142135623730951,
+    "contains": true
+  },
+  {
+    "case": "flat",
+    "method": "bisection",
+    "calls": 30,
+    "lo": 0.3333333283662796,
+    "hi": 0.3333333358168602,
+    "contains": true
+  },
+  {
+    "case": "flat",
+    "method": "hybrid",
+    "calls": 54,
+    "lo": 0.3333333285437368,
+    "hi": 0.3333333356441493,
+    "contains": true
+  }
+]

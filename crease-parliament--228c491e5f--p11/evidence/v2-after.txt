@@ -1,0 +1,63 @@
+Public deal   seed 27  ·  width 12
+CREASE PARLIAMENT    /    Open roll
+Tickets F/B   #1 X/.   #2 ./O   #3 O/X   #4 O/.   #5 ./.   #6 O/.
+Tickets F/B   #7 ./O   #8 X/X   #9 X/X   #10 O/.   #11 X/X   #12 O/O
+Stacks read down from top. #3F = ticket 3 front up. Each pair reads up / down.
+F 正朝上，B 背朝上；印记按上面 / 下面读。O 圆印，X 方印，. 空白。
+
+SITTING 01  |  12 columns  |  O Circle 0    X Square 0
+  columns 1–6  ·  顶层向下读 / top first
+  depth     1        2        3        4        5        6    
+    1    #1F X/.  #2F ./O  #3F O/X  #4F O/.  #5F ./.  #6F O/.
+  columns 7–12  ·  顶层向下读 / top first
+  depth     7        8        9        10       11       12   
+    1    #7F ./O  #8F X/X  #9F X/X  #10F O/. #11F X/X #12F O/O
+O Circle to fold / 待折   L1  R1  L2  R2  L3  R3  L4  R4  L5  R5  L6  R6
+
+Line · Circle folds L1 / 圆印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1F  ->  #1B  |  on #2F
+  #1F [X] meets #2F [.]  ->  no vote 无票
+
+SITTING 02  |  11 columns  |  O Circle 0    X Square 0
+  columns 1–6  ·  顶层向下读 / top first
+  depth     1        2        3        4        5        6    
+    1    #1B ./X  #3F O/X  #4F O/.  #5F ./.  #6F O/.  #7F ./O
+    2    #2F ./O
+  columns 7–11  ·  顶层向下读 / top first
+  depth     7        8        9        10       11   
+    1    #8F X/X  #9F X/X  #10F O/. #11F X/X #12F O/O
+X Square to fold / 待折   L1  R1  L2  R2  L3  R3  L4  R4  L5  R5
+
+Line · Square folds L1 / 方印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #1B #2F  ->  #2B #1F  |  on #3F
+  #1B [.] meets #3F [O]  ->  no vote 无票
+
+SITTING 03  |  10 columns  |  O Circle 0    X Square 0
+  columns 1–6  ·  顶层向下读 / top first
+  depth     1        2        3        4        5        6    
+    1    #2B O/.  #4F O/.  #5F ./.  #6F O/.  #7F ./O  #8F X/X
+    2    #1F X/.
+    3    #3F O/X
+  columns 7–10  ·  顶层向下读 / top first
+  depth     7        8        9        10   
+    1    #9F X/X  #10F O/. #11F X/X #12F O/O
+O Circle to fold / 待折   L1  R1  L2  R2  L3  R3  L4  R4  L5  R5
+
+Line · Circle folds L1 / 圆印折
+  旧列 1 翻到旧列 2 (现列 1) · top first / 顶层向下
+    #2B #1F #3F  ->  #3B #1B #2F  |  on #4F
+  #2B [O] meets #4F [O]  ->  Circle 圆印 +1
+
+SITTING 04  |  9 columns  |  O Circle 1    X Square 0
+  columns 1–6  ·  顶层向下读 / top first
+  depth     1        2        3        4        5        6    
+    1    #3B X/O  #5F ./.  #6F O/.  #7F ./O  #8F X/X  #9F X/X
+    2    #1B ./X
+    3    #2F ./O
+    4    #4F O/.
+  columns 7–9  ·  顶层向下读 / top first
+  depth     7        8        9    
+    1    #10F O/. #11F X/X #12F O/O
+X Square to fold / 待折   L1  R1  L2  R2  L3  R3  L4  R4

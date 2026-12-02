@@ -110,6 +110,14 @@ class LanternTests(unittest.TestCase):
             with self.subTest(kw=kw), self.assertRaises(ham.FormatError):
                 ham.Image(sample(bytes(12),**kw))
 
+    def test_active_color_cycle_is_outside_static_profile(self):
+        def source(flags):
+            cycle = struct.pack(">HHHBB", 0, 8192, flags, 0, 1)
+            return sample(bytes(12), comp=0, extra=chunk(b"CRNG", cycle))
+        self.assertIsInstance(ham.Image(source(0)), ham.Image)
+        with self.assertRaisesRegex(ham.FormatError, "CRNG"):
+            ham.Image(source(1))
+
     def test_chunks_padding_duplicates_limits_and_dynamic_palette(self):
         im = ham.Image(sample(bytes(12),comp=0,extra=chunk(b"ANNO",b"x")))
         self.assertEqual(im.decode()["width"],1)

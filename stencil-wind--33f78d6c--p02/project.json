@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P02",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P02",
+  "name": "Stencil Wind",
+  "category": "F",
+  "project_path": "stencil-wind--33f78d6c--p02",
+  "summary": "数值计算学习者量化平流离散误差。在周期网格比较迎风与限流通量的精确平移误差。",
+  "purpose": "数值计算学习者量化平流离散误差",
+  "core_mechanism": "在周期网格比较迎风与限流通量的精确平移误差",
+  "inputs_outputs": "波形、相位和 CFL→误差、守恒与极值",
+  "conditions": "Python NumPy",
+  "owner": "/root/p02",
+  "research": true,
+  "keywords": [
+    "研究",
+    "F",
+    "stencil-wind"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "dc7f2869fa7c8e3bf46cba581ad5dde088ebc0d7",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/stress_summary.json",
+  "demo": "evidence/transport.png",
+  "reviewers": [
+    "/root/science_literature",
+    "/root/science_method",
+    "/root/science_repro"
+  ],
+  "run": "python wind.py benchmark --out reproduction",
+  "references": [
+    "https://doi.org/10.1137/0721062",
+    "https://doi.org/10.1017/CBO9780511791253.007",
+    "https://www.clawpack.org/gallery/_static/notebooks/classic/advection_1d/advection_1d.html"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "examples/pilot.py": "6232bcd2ffb61e47c6730ea5cee77381d8eb0668299eb5294ba6c79ac840ebb6",
+    "figure.py": "4e1904eb5128e4c4e0bd4a47c4c97a69796a58b700346b733a360451e093e080",
+    "stress.py": "62bdeb785e1283003b2a098e6c80b50f3e61875cf299b88403b5f31335153710",
+    "tests/test_stress.py": "856a458696e43840847d929817de59a2b3ff4fd0ef8df3bba97263eee45e93a6",
+    "tests/test_transport.py": "b8f5f07e1c7283aa663e39337fbc8f3596a63cd37e513dd0dbfb9d91fc0ebcf6",
+    "transport.py": "048128dfd86fb1bc56c8607488b2e05158da7be22022041d9b98beba3b3cbd49",
+    "wind.py": "0cc329fd1db3c7a7a27d8100ffe4c90043b7989f9f7427e052091e0618825f6c"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

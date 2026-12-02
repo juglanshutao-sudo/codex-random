@@ -1,0 +1,84 @@
+{
+  "nslc": "XX.DEMO..BHZ",
+  "record": 0,
+  "byte_offset": 0,
+  "stationxml_sha256": "0834868b3fff37e36cf899d84df07f2f50df3c5f146c91ff2959f67d395cc8c3",
+  "xpath_ns": {
+    "s": "http://www.fdsn.org/xml/station/1"
+  },
+  "record_sha256": "e3860165f28a8cd535bc5a318d76d724c10300c83ab1375b67200ce9747ca883",
+  "sample_index": 36,
+  "unix_seconds": "8520336018/5",
+  "rate_hz": "10",
+  "rate_source": "factor_multiplier",
+  "status": "missing",
+  "reason": "no_epoch",
+  "slice": 6,
+  "index_range": [
+    36,
+    40
+  ],
+  "candidates": [],
+  "nearest_previous": [
+    {
+      "id": "n1.s1.c3",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[3]",
+      "response_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[1]/s:Channel[3]/s:Response",
+      "rate_hz": "10",
+      "original_bounds": {
+        "network": [
+          "2024-01-01T00:00:00.000Z",
+          "2024-01-01T00:00:08.900Z"
+        ],
+        "station": [
+          "2024-01-01T00:00:00.000Z",
+          "2024-01-01T00:00:03.500Z"
+        ],
+        "channel": [
+          "2024-01-01T00:00:02.000Z",
+          null
+        ]
+      },
+      "effective_start_unix_s": "1704067202",
+      "effective_end_unix_s": "3408134407/2",
+      "start_limited_by": [
+        "channel"
+      ],
+      "end_limited_by": [
+        "station"
+      ],
+      "distance_seconds": "1/10"
+    }
+  ],
+  "nearest_next": [
+    {
+      "id": "n1.s2.c1",
+      "channel_xpath": "/s:FDSNStationXML/s:Network[1]/s:Station[2]/s:Channel[1]",
+      "response_xpath": null,
+      "rate_hz": "10",
+      "original_bounds": {
+        "network": [
+          "2024-01-01T00:00:00.000Z",
+          "2024-01-01T00:00:08.900Z"
+        ],
+        "station": [
+          "2024-01-01T00:00:04.000Z",
+          null
+        ],
+        "channel": [
+          "2024-01-01T00:00:00.000Z",
+          "2024-01-01T00:00:04.700Z"
+        ]
+      },
+      "effective_start_unix_s": "1704067204",
+      "effective_end_unix_s": "17040672047/10",
+      "start_limited_by": [
+        "station"
+      ],
+      "end_limited_by": [
+        "channel"
+      ],
+      "distance_seconds": "2/5"
+    }
+  ]
+}

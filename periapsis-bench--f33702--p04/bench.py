@@ -94,7 +94,8 @@ def study(folder):
                                           r["status"] != "limit" for r in selected),
             max_angle_error_rad=max(r["angle_error"] for r in selected))
     report["environment"] = dict(python=sys.version.split()[0], mpmath=mp.__version__,
-                                 float_mantissa_bits=sys.float_info.mant_dig, oracle_dps=90)
+                                 float_mantissa_bits=sys.float_info.mant_dig, oracle_min_dps=90,
+                                 oracle_extra_dps="max(0, ceil(-2 log10(abs(M)))) for nonzero M")
     (folder / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 

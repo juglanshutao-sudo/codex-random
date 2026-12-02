@@ -1,0 +1,86 @@
+[
+  {
+    "id": "reed",
+    "people": 3,
+    "checkedTransitions": 896,
+    "legalEdges": 194,
+    "minimum": 3,
+    "path": [
+      5,
+      4,
+      6
+    ],
+    "firstLegal": 5,
+    "firstDoomed": 0
+  },
+  {
+    "id": "mist",
+    "people": 4,
+    "checkedTransitions": 5120,
+    "legalEdges": 594,
+    "minimum": 5,
+    "path": [
+      10,
+      2,
+      5,
+      8,
+      10
+    ],
+    "firstLegal": 5,
+    "firstDoomed": 0
+  },
+  {
+    "id": "moon",
+    "people": 4,
+    "checkedTransitions": 5632,
+    "legalEdges": 645,
+    "minimum": 7,
+    "path": [
+      0,
+      10,
+      2,
+      0,
+      5,
+      4,
+      6
+    ],
+    "firstLegal": 4,
+    "firstDoomed": 3
+  },
+  {
+    "id": "shoal",
+    "people": 5,
+    "checkedTransitions": 26624,
+    "legalEdges": 1307,
+    "minimum": 6,
+    "path": [
+      10,
+      8,
+      5,
+      0,
+      2,
+      26
+    ],
+    "firstLegal": 8,
+    "firstDoomed": 7
+  },
+  {
+    "id": "last",
+    "people": 6,
+    "checkedTransitions": 122880,
+    "legalEdges": 4695,
+    "minimum": 8,
+    "path": [
+      40,
+      32,
+      17,
+      0,
+      8,
+      12,
+      8,
+      42
+    ],
+    "firstLegal": 6,
+    "firstDoomed": 5
+  }
+]

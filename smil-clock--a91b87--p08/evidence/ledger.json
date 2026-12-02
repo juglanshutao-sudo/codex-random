@@ -1,0 +1,54 @@
+{
+  "time_unit": "microsecond",
+  "duration_us": 5750000,
+  "clips": [
+    {
+      "document": "examples/01.smil",
+      "anchor": "start",
+      "source": "examples/media/reader A.mp3",
+      "begin_us": 10000000,
+      "end_us": 12000000,
+      "occurrence": 1,
+      "book_begin_us": 0,
+      "book_end_us": 2000000,
+      "previous_source_occurrence": null,
+      "source_jump_us": null
+    },
+    {
+      "document": "examples/01.smil",
+      "anchor": "break",
+      "source": "examples/media/bell.mp3",
+      "begin_us": 1000000,
+      "end_us": 2000000,
+      "occurrence": 2,
+      "book_begin_us": 2000000,
+      "book_end_us": 3000000,
+      "previous_source_occurrence": null,
+      "source_jump_us": null
+    },
+    {
+      "document": "examples/part-two/02.smil",
+      "anchor": "reprise",
+      "source": "examples/media/reader A.mp3",
+      "begin_us": 11000000,
+      "end_us": 13000000,
+      "occurrence": 3,
+      "book_begin_us": 3000000,
+      "book_end_us": 5000000,
+      "previous_source_occurrence": 1,
+      "source_jump_us": -1000000
+    },
+    {
+      "document": "examples/part-two/02.smil",
+      "anchor": "after-cut",
+      "source": "examples/media/reader A.mp3",
+      "begin_us": 15250000,
+      "end_us": 16000000,
+      "occurrence": 4,
+      "book_begin_us": 5000000,
+      "book_end_us": 5750000,
+      "previous_source_occurrence": 3,
+      "source_jump_us": 2250000
+    }
+  ]
+}

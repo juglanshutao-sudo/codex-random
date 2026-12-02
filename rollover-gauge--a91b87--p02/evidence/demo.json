@@ -1,0 +1,45 @@
+{
+  "modulus": 100,
+  "intervals": [
+    {
+      "from_minute": 0,
+      "to_minute": 30,
+      "upper_ticks": 120,
+      "local": {
+        "status": "ambiguous",
+        "first": 10,
+        "last": 110,
+        "stride": 100,
+        "count": 2
+      },
+      "anchored": {
+        "status": "unique",
+        "first": 110,
+        "last": 110,
+        "stride": 100,
+        "count": 1
+      }
+    },
+    {
+      "from_minute": 30,
+      "to_minute": 40,
+      "upper_ticks": 40,
+      "local": {
+        "status": "unique",
+        "first": 20,
+        "last": 20,
+        "stride": 100,
+        "count": 1
+      },
+      "anchored": {
+        "status": "unique",
+        "first": 20,
+        "last": 20,
+        "stride": 100,
+        "count": 1
+      }
+    }
+  ],
+  "total_ticks": 130,
+  "joint_constraint": "Choose one anchored value per interval with sum equal to total_ticks."
+}

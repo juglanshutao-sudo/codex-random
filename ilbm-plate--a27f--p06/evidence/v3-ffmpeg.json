@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "inputs": [
+    {
+      "input": "calibration-index.ilbm",
+      "bytes": 118,
+      "sha256": "422fa1f8f92661fc7177e51f8806bb0dbece55f354bb587b75edee5bc0bb05db",
+      "size": [
+        17,
+        2
+      ],
+      "opaque": 25,
+      "checks": {
+        "ffmpeg": {
+          "rgb_mismatches": 0,
+          "alpha_mismatches": 0
+        }
+      }
+    },
+    {
+      "input": "calibration-mask.ilbm",
+      "bytes": 118,
+      "sha256": "6f7f001ffa8e0cb139d45f01ae0cd4cbe0711cfe6ddc75d47dfaa3a5254720b2",
+      "size": [
+        17,
+        2
+      ],
+      "opaque": 17,
+      "checks": {
+        "ffmpeg": {
+          "rgb_mismatches": 0,
+          "alpha_mismatches": 0
+        }
+      }
+    },
+    {
+      "input": "headland-brush.ilbm",
+      "bytes": 2246,
+      "sha256": "e95051f7eb98a8fb20e0ddcfeba03062f4dda9fd47abf498152f1946877cb879",
+      "size": [
+        81,
+        46
+      ],
+      "opaque": 2565,
+      "checks": {
+        "ffmpeg": {
+          "rgb_mismatches": 0,
+          "alpha_mismatches": 0
+        }
+      }
+    }
+  ]
+}

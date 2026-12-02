@@ -1,0 +1,54 @@
+{
+  "original": {
+    "status": "ambiguous",
+    "steps": 5,
+    "count": 3,
+    "witnesses": [
+      [
+        "LAKE",
+        "MAKE",
+        "MIKE",
+        "MINE",
+        "MINT",
+        "MIST"
+      ],
+      [
+        "LAKE",
+        "LIKE",
+        "MIKE",
+        "MINE",
+        "MINT",
+        "MIST"
+      ]
+    ]
+  },
+  "status": "single_block_available",
+  "minimum_blocks": 1,
+  "checked": 5,
+  "fixes": [
+    {
+      "block": "LIKE",
+      "steps": 5,
+      "witness": [
+        "LAKE",
+        "MAKE",
+        "MIKE",
+        "MINE",
+        "MINT",
+        "MIST"
+      ]
+    },
+    {
+      "block": "MIKE",
+      "steps": 5,
+      "witness": [
+        "LAKE",
+        "LIKE",
+        "LINE",
+        "MINE",
+        "MINT",
+        "MIST"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9da"><title>Lantern Descent · 灯下岩层</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%232a4037'/%3E%3Cpath d='M12 28h16l-3-15H15z' stroke='%23f8b35b' stroke-width='3' fill='none'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="wrap">
+<header><div class="dept"><span class="strata-mark" aria-hidden="true">≋</span> 岩层勘探站 <span class="en">/ FIELD STATION</span></div>
+<div class="head-tools"><button id="help">玩法</button><button id="read-log">读日志</button><button id="change">更换洞区 ↗</button></div></header>
+<main><div class="mast"><div><div class="imprint">地下采样手记 <i></i> FIELD GAME</div><h1>Lantern <em>Descent</em></h1></div>
+<p>带回至少 <strong>3 种矿物</strong>。<br>每次前行，都要留下回程的光。</p></div>
+<div class="spread"><section class="map-card" aria-labelledby="map-title">
+<div class="plate-head"><h2 id="map-title">洞穴剖面</h2><span id="seed-tag"></span></div>
+<div class="map"><canvas id="stone" aria-hidden="true"></canvas><svg viewBox="0 0 740 421" id="routes" role="img" aria-labelledby="mapdesc"><title id="mapdesc">洞穴位置与可通行路线。地图下方提供对应移动按钮。</title></svg></div>
+<div class="legend"><span><i class="dot here" id="position-key"></i><span id="position-legend">当前位置</span></span><span><i class="dot checked"></i> 已勘测</span><span><i class="dot unknown"></i> 未进入</span><span class="map-scale">剖面纵尺 · 米</span></div>
+<div class="routes-head"><h2 id="route-head">通往哪里？</h2><span id="return"></span></div><div id="choices"></div>
+</section>
+<aside aria-label="勘探记录"><div class="ledger-title"><span>探险手记</span><i>Field notes</i></div>
+<section class="oil-section"><div class="metric"><h2>灯油余量</h2><strong id="oil"></strong></div><div id="gauge" aria-hidden="true"></div><p id="oil-note"></p></section>
+<section><div class="metric"><h2>矿样箱</h2><strong id="count"></strong></div><div id="box"></div></section>
+<section class="record"><div class="record-heading"><h2>现场记录</h2><span id="turn"></span></div><div id="journal" aria-live="polite" aria-atomic="true"></div></section>
+<div id="actions"><button id="scout">探照洞口 <span>−1 灯油</span></button><button id="extract"></button></div>
+<p class="save-message" id="save-state"></p>
+</aside></div>
+</main></div>
+<dialog id="sheet"><form method="dialog"><button value="close" class="close" aria-label="关闭">×</button></form><div id="dialog-body"></div></dialog>
+<script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script><script src="archive.js"></script>
+</body></html>

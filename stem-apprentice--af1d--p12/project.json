@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P12",
+  "title": "Stem Apprentice",
+  "category": "E",
+  "core_mechanism": "从带标签独奏 WAV 学习非负频谱模板，在混合频谱中估计各源激活并以软掩膜重建时间对齐的声部。",
+  "purpose": "让音乐制作者用一组独奏样本对同音色的鼓组混音分轨。",
+  "inputs_outputs": "training WAVs plus mix → separated WAVs, model and residual measurements",
+  "owner_task": "/root/p12",
+  "project_path": "stem-apprentice--af1d--p12",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "research": false,
+  "summary": "可试听底鼓、军鼓和踩镲，检查重建残差；对照带还包含关闭踩镲后的合奏，附噪声和相同音色的边界试验。",
+  "keywords": [
+    "鼓组分轨",
+    "音源分离",
+    "NMF",
+    "非负矩阵分解",
+    "软掩膜",
+    "频谱模板",
+    "WAV"
+  ],
+  "run": "python3 stem.py demo fresh-session",
+  "demo": "evidence/audit/audition.wav",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P12-final.md",
+  "reviewers": [
+    "/root/p14",
+    "/root"
+  ],
+  "evidence_commit": "6f4bc897c7a36286d7faf09d55aa5dda948ceedd"
+}

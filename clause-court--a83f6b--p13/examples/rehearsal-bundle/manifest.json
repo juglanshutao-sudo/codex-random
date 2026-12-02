@@ -1,0 +1,36 @@
+{
+  "format": "clause-court/alternatives-1",
+  "sha256": "b92e3c8176f7b97d4cfc0da1f78046b9224220bd2cae6c8fa0de4d98c15e24f9",
+  "max_results": 8,
+  "max_subsets": 4096,
+  "examined_subsets": 128,
+  "total_subsets": 128,
+  "complete": true,
+  "stop_reason": "exhausted",
+  "cores": [
+    {
+      "ids": [
+        6,
+        7
+      ],
+      "certificate": "core-001.json"
+    },
+    {
+      "ids": [
+        1,
+        2,
+        3
+      ],
+      "certificate": "core-002.json"
+    },
+    {
+      "ids": [
+        1,
+        4,
+        5
+      ],
+      "certificate": "core-003.json"
+    }
+  ],
+  "status": "UNSAT"
+}

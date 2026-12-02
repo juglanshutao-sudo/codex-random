@@ -1,0 +1,21 @@
+{
+  "kind": "generated",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "dimension": 32,
+  "registration_sha256": "afe3b24fe188e9f077489cb46cc522f0e1fa936fd9308c536851f898b35602a4",
+  "raw_sha256": "cbda6879e839638004867036d7d9c85e8abc7d7d2de8b493cb9461421145113f",
+  "n_raw_rows": 2048,
+  "derived_sha256": {
+    "statistics.csv": "e4bb8411de4000933219014e8e0d5b7070ae18e8c24024aac95f0d7e44154890",
+    "primary.json": "5b0723c6b92be20ebb0c5576bc57bbd498759b117a621c47b5efb6013c66dfcb",
+    "report.md": "3fff9f6179ccd0892a6c3a1149294e778ba5d6d5303d157bd64407931c4b837c",
+    "accuracy.png": "4cb0a8b0dea5fe89954d98b83c80fa1b8f20ccc77b4d685067a172b5cb6b6c3e"
+  },
+  "scrambler": "SciPy LMS+digital shift; Joe-Kuo search criterion 6; 30 bits",
+  "stream_scheme": "SeedSequence([427104, replicate, 1 or 2]); net and IID use disjoint generators"
+}

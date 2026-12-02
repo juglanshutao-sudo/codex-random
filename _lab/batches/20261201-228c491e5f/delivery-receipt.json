@@ -1,0 +1,127 @@
+{
+  "batch": "20261201-228c491e5f",
+  "source_snapshot": "082c248526ed986734b2e7c9f5f6f61842f278d8",
+  "integrated_commit": "adf5ee6c1a72b13d990b74964fd4b20f41359ce8",
+  "registration_completion_commit": "94d6891a5af5c3123062f87cc066d5b4edc11cad",
+  "observed_remote_refs": {
+    "refs/heads/batch/20261201-228c491e5f": "082c248526ed986734b2e7c9f5f6f61842f278d8",
+    "refs/heads/main": "fc3f194a62bdc165778165a78a407bfebc3099a9",
+    "refs/heads/lab/coordination": "e91e4320b8eab468ec92c26bccf8a7a7878f62d0"
+  },
+  "catalog_total_at_readback": 884,
+  "checks": "All sixteen released source trees equal the integrated and observed remote trees. Changes since the reviewed version are limited to README.md, project.json or reviews/. The released batch directory, catalogue fields, claims and completion states were read back from the remote refs.",
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "section-sphere-inversion--228c491e5f--p01",
+      "reviewed_code": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+      "released_tree": "4dc5454ff44a0b2c9d3c6ff2fa516c974a4e2dba",
+      "registration_blob": "553195927f92a6a7d78abfd5cc1bd266434dca69"
+    },
+    {
+      "slot": "P02",
+      "path": "catenary-bias--228c491e5f--p02",
+      "reviewed_code": "6dd2d989e7ddae99769b609cca9d72b5e08d22b4",
+      "released_tree": "ea77cffd2ecea44d4bf308a80f151a1ebe1fa88f",
+      "registration_blob": "ec5326e7745954648e83f8ef23f50546f82695e0"
+    },
+    {
+      "slot": "P03",
+      "path": "landmark-detour--228c491e5f--p03",
+      "reviewed_code": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+      "released_tree": "afb09fdfcc5a3b3093bb5d64164563306e64fd07",
+      "registration_blob": "55bcbe30e4aff3aad06726643898e29ec3dc3dca"
+    },
+    {
+      "slot": "P04",
+      "path": "ramp-relaxation--228c491e5f--p04",
+      "reviewed_code": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+      "released_tree": "b5314b83e5c3d9193dd6a8153fe737ab2cd38297",
+      "registration_blob": "8a6aac6df99e4244416c9cb24f8758bfe7b3c657"
+    },
+    {
+      "slot": "P05",
+      "path": "punch-desk--228c491e5f--p05",
+      "reviewed_code": "6324d15bbfc0d5980d5ac85b8008bef5056d8885",
+      "released_tree": "adeb2b53cfec2d2cfc8069ae53cce90c2461bada",
+      "registration_blob": "4e5631962a51649c9e09fa8f194601e523447433"
+    },
+    {
+      "slot": "P06",
+      "path": "spoke-order--228c491e5f--p06",
+      "reviewed_code": "cc169114d4ea4b511be1dc1209c78b07372c94ad",
+      "released_tree": "ee7217409ae1d9fc0e5b638a6e08008337bfb6a1",
+      "registration_blob": "79338db87a32e9d6173a09cb3b712d3e083c2d4b"
+    },
+    {
+      "slot": "P07",
+      "path": "wing-preset--228c491e5f--p07",
+      "reviewed_code": "859c1856d53d14e4be092c1f7a6da657466337c7",
+      "released_tree": "ddcd23ebafd60955432ad09593e9fa27dd99ec80",
+      "registration_blob": "b869d411c372af68688c57792ec175134f417238"
+    },
+    {
+      "slot": "P08",
+      "path": "triangle-tray--228c491e5f--p08",
+      "reviewed_code": "cc71cd2a841e4bb66ffd51fdf5c0f370fa46a261",
+      "released_tree": "5642fdfcf668b5456fd890cef749fd7af00e3ffa",
+      "registration_blob": "d1b4e95afaf07eab04713fc7ca8cb96d10dc9c2a"
+    },
+    {
+      "slot": "P09",
+      "path": "table-of-pauses--228c491e5f--p09",
+      "reviewed_code": "f0bec64e7080be383e7cc0a46b79a66c623a94ad",
+      "released_tree": "f48b3ccd0e1fe691476ff86f147a92974c9ceddc",
+      "registration_blob": "e81c566fb00c2ed178f796eafcc04b4f547c6dc5"
+    },
+    {
+      "slot": "P10",
+      "path": "blocking-folio--228c491e5f--p10",
+      "reviewed_code": "5226dea48a69a1e9e378fb7336d604456074d146",
+      "released_tree": "27fe4ed7cfd754ca189ed63529bd913c47eb308d",
+      "registration_blob": "a9e31ad379af4ec80e7ac6df283919040094cd7a"
+    },
+    {
+      "slot": "P11",
+      "path": "crease-parliament--228c491e5f--p11",
+      "reviewed_code": "554e114ce9d234e4c62633dc8875c2520bebca90",
+      "released_tree": "ffbc9ea287b288f7d55208168128e526744d3a3e",
+      "registration_blob": "587441657f7625856c15d98f323603d15931ff86"
+    },
+    {
+      "slot": "P12",
+      "path": "hours-in-the-gutter--228c491e5f--p12",
+      "reviewed_code": "10378ad4d419e67169f3142d72eeab92adf5b5b3",
+      "released_tree": "7212e3c18d0655ea0486438461091365cb9e0928",
+      "registration_blob": "49258f3edd70a0868469c8e43d6a8a6df9db1039"
+    },
+    {
+      "slot": "P13",
+      "path": "mro-loom--228c491e5f--p13",
+      "reviewed_code": "b7d779790b118b50beab822523a7c780d172338c",
+      "released_tree": "9c89ad0013217510f9ea381ec8050b500e2ed4eb",
+      "registration_blob": "8bd1e50652a436d19063d8e14a5248ae6ba91136"
+    },
+    {
+      "slot": "P14",
+      "path": "roll-inspect--228c491e5f--p14",
+      "reviewed_code": "8ac021e239acd85bafe08a56f236c4679ba216bb",
+      "released_tree": "3f802ed05d15efae4b0c87cddf61b7cf16d798b7",
+      "registration_blob": "3afe520b1d489328d862b097f66d00dca327279c"
+    },
+    {
+      "slot": "P15",
+      "path": "span-micrometer--228c491e5f--p15",
+      "reviewed_code": "826afd5643258a89c2ca35a4ce2056a3cbc09448",
+      "released_tree": "2c1f4f9061a9a123b02d83e20739af62adcf420a",
+      "registration_blob": "15ba750884444467d846909d3f778a5d35a618b3"
+    },
+    {
+      "slot": "P16",
+      "path": "biquad-bench--228c491e5f--p16",
+      "reviewed_code": "648b28463e9bb1b1357462d5fc03246992c15404",
+      "released_tree": "2787bc533b10bbc87d9b91ab408c1fb0c2c9ab37",
+      "registration_blob": "6624caf861c04183104ca04504ab58930554b3ca"
+    }
+  ]
+}

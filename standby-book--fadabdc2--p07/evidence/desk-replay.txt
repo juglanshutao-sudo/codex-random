@@ -1,0 +1,16 @@
+CUE  TRIGGER  ACTION INTERVAL [start,end)  •  CALL / SOURCE
+S10  0.000  [0.000,18.000)  Platform rain  •  manual GO  House dark
+LX11  2.000  [3.250,6.750)  Window catches light  •  continue from S10  
+V12  6.750  [6.750,7.550)  Departure board pulses  •  follow from LX11  
+S20  14.600  [14.600,14.800)  Latch clicks  •  manual GO  Hand leaves the latch
+LX21  14.600  [15.350,17.850)  Carriage warms  •  continue from S20  
+S22  17.850  [17.850,23.850)  Motor recedes  •  follow from LX21  
+LX30  22.000  [22.500,26.500)  Platform empties  •  manual GO  Conductor turns away
+
+Concurrent actions on a shared clock
+S10 + LX11  [3.250,6.750)
+S10 + V12  [6.750,7.550)
+S10 + S20  [14.600,14.800)
+S10 + LX21  [15.350,17.850)
+S10 + S22  [17.850,18.000)
+S22 + LX30  [22.500,23.850)

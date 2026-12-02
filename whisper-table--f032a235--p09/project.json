@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P09",
+  "slot": "P09",
+  "title": "耳语席 · Whisper Table",
+  "category": "B",
+  "path": "whisper-table--f032a235--p09",
+  "purpose": "玩家通过安排席位改变消息传播，达成秘密投递条件",
+  "core_mechanism": "座次约束、按回合的邻座耳语传播和可回放的胜负判定",
+  "inputs_outputs": "关卡与座次操作 → 路径、终局与复盘",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
+  "verified_code_versions": {
+    "V1": "cc0bc2f1e4bd83e0d3d434effa07f428fab559bf",
+    "V2": "0c68b466970c87be7488a20f5d17a2f06a449118",
+    "V3": "57c7803955753927d5998ab9e3ae8e2bd9ffc8f0"
+  },
+  "owner": "/root/p09",
+  "review": "reviews/README.md",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/route-replay.png",
+  "research": false,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "90f4d7253e485b4f8aabf1fc1dafe2e799b20ee5"
+  }
+}

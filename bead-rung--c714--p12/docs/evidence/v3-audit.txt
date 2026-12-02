@@ -1,0 +1,11 @@
+$ python bead_rung.py audit examples/tideglass.json examples/first-range.txt --through 12
+Tideglass | loading positions 1-12
+Planned 12 beads / observed 12 beads.
+MATCH. Every observed color agrees in this range.
+exit 0
+$ python bead_rung.py audit examples/tideglass.json examples/short-range.txt --through 12
+Tideglass | loading positions 1-12
+Planned 12 beads / observed 11 beads.
+Missing N. Candidate: load 1 (work round 24, chart column 2).
+Identical beads make every load position 1-5 equivalent, ending at load 5 (work round 24, chart column 10).
+exit 1

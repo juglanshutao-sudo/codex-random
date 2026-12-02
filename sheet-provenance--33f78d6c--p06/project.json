@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P06",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P06",
+  "name": "Sheet Provenance",
+  "category": "C",
+  "project_path": "sheet-provenance--33f78d6c--p06",
+  "summary": "科研数据整理者按显式列映射合并异构表并拆回。用逐行来源标识连接统一表与各源的结构描述。",
+  "purpose": "科研数据整理者按显式列映射合并异构表并拆回",
+  "core_mechanism": "用逐行来源标识连接统一表与各源的结构描述",
+  "inputs_outputs": "CSV/TSV 和映射→统一表与逐源恢复",
+  "conditions": "Python",
+  "owner": "/root/p06",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "sheet-provenance"
+  ],
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "a188229d4af770a1329812ee1674c1b56832888d",
+  "source": "README.md",
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-trace.json",
+  "demo": "examples/palmer/observations.zip",
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "run": "python sheet_provenance.py verify examples/palmer/observations.zip",
+  "references": [
+    "https://csvkit.readthedocs.io/en/latest/scripts/csvstack.html",
+    "https://www.w3.org/TR/tabular-data-model/#simple-example",
+    "https://specs.frictionlessdata.io/table-schema/",
+    "https://www.rfc-editor.org/rfc/rfc4180#section-2"
+  ],
+  "demand_evidence": "README.md",
+  "code_sha256": {
+    "examples/palmer/prepare.py": "be81472209aa1bfff7cee28b32da9010c99310de51b289c137065d1cf6b243bb",
+    "sheet_provenance.py": "03e4a76ce6bcf23e28107b01e3ba7413c00e632491e395bc3b8ebb5e67a672ab",
+    "tests/test_workflow.py": "8d0c7b2cf542ed7b3945d14497db563cea74cd9e6ac944b55bbd5d48281b3f56"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
+}

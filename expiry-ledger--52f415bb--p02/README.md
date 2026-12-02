@@ -69,3 +69,11 @@ python -B experiment.py case --config examples/default.json --day 3 --regime low
 实验不主张门店可取得同幅度节约。采购、失销、持有和报损费用都采用合成单位，所有策略都知道需求转移机制。条件以相同权重计数，各自并不代表特定市场中的出现概率。关店结清已产生足以翻转门槛的差异。
 
 核心文件为 [ledger.py](ledger.py)、[experiment.py](experiment.py)、[probe.py](probe.py) 和 [test_ledger.py](test_ledger.py)。本仓库原创源码、示例、图表和合成数据使用 [MIT 许可证](LICENSE)。论文仅作为外部参照。版本指纹见 [V1 文件校验](evidence/v1.sha256)，独立评审与后续版本状态以批次的项目记录为准。
+
+### 换算币值与需求变动
+
+V2 把策略并列判断改为按成本浮点精度计算的容差。小额币种和计价单位变化不会将真实的成本差吞入固定绝对阈值。单日采购单价为 1、1e−12 和 1e9 的三个同构算例均选择第一天订 1 单位，总成本除以缩放系数均为 10。[单位换算测试](evidence/v2-tests.txt)
+
+V3 区分设计时估计的需求持续概率和实际运行时的持续概率。对每套模型先冻结整张动作表，再在另一个模型中逐日传播库存状态概率。三种假设与三种实际环境共给出 27 条政策账目，包括已知真实模型时的最优成本、超额成本、缺货与过期量。例如，按 0.1 持续概率优化的动态政策转入 0.5 环境时多付 14.085 成本单位。运行 `OPENBLAS_NUM_THREADS=1 python -B transfer.py transfer.csv`。[完整迁移矩阵](evidence/v3-transfer.csv) · [主实验复算](evidence/v3-main.json)
+
+[已有工作与假设](reviews/literature.md) · [方法与实现](reviews/method.md) · [复现与反例](reviews/reproduction.md)

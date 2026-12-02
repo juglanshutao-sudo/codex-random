@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261201-8c7d55fa",
+  "project_id": "20261201-8c7d55fa-P16",
+  "title": "垂链量尺",
+  "category": "F",
+  "core_mechanism": "将无量纲双曲函数反解为悬链参数，沿弧长反求采样点并校验垂向荷载平衡",
+  "path": "projects/slack-span--8c7d55fa--p16",
+  "purpose": "工程学习者从不等高锚点间距与链长求静态悬链线、弧长标记与支反力",
+  "owner": "/root/p16",
+  "status": "已通过独立验收",
+  "version": "1.0.0",
+  "run": "python3 -B slack_span.py examples/teaching-rig.json",
+  "demo": "evidence/final-sheet/profile.png",
+  "review": "reviews/README.md"
+}

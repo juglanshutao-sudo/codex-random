@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P07",
+  "slot": "P07",
+  "title": "节目响度交接",
+  "path": "programme-level--891262b57f--p07",
+  "category": "C",
+  "purpose": "批量测量节目交付响度并导出可核对的 QC 记录",
+  "audience": "节目后期制作人员",
+  "core_mechanism": "读取实际音频，按声明的响度与峰值规范逐项判定",
+  "inputs_outputs": "音频文件以及交付目标 → 逐文件测量结果和异常清单",
+  "owner": "/root/p07",
+  "status": "研发与独立评审通过",
+  "exploration": false,
+  "demand_evidence_required": true,
+  "claim_event_id": "20261201-891262b57f/P07/1",
+  "claim_sequence": 151,
+  "version": "V3",
+  "entry": "ledger.py",
+  "evidence": "evidence/trace-experiments.json",
+  "review_status": "V1 independently passed; V2/V3 retest pending",
+  "demo": "evidence/v3-handoff/peak-events.csv",
+  "run": "python3 ledger.py examples/delivery.csv examples/profiles.json results",
+  "validation_command": "python3 -B -m unittest discover -v",
+  "stage_history": "STAGES.md",
+  "validated_code": "dd3cacc592d0b721b0a0d3851d7e17db38cdb86e",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_workflows",
+      "verified_revision": "33fad22de0d88738a9680ad940a7f1a8d974c1bd",
+      "report": "reviews/review_workflows.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": true,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/dd3cacc592d0b721b0a0d3851d7e17db38cdb86e/programme-level--891262b57f--p07",
+  "outcome": "能识别同路径媒体被替换，并把样例 2 ms 超峰定位到 2.000–2.100 s 复听窗口。"
+}

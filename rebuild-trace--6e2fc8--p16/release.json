@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "default": [
+    "rebuild-trace-source.zip"
+  ],
+  "rules": {
+    "SHA256SUMS": {
+      "inputs": [
+        "file:README.md",
+        "file:SEMANTICS.md",
+        "file:rebuild.py",
+        "file:assets.py",
+        "file:demo.py",
+        "file:release_check.py",
+        "file:release.json",
+        "file:tests/probe.py",
+        "file:tests/test_rebuild.py",
+        "file:example/build.json",
+        "file:example/source/check-in.txt",
+        "file:example/source/closing.txt",
+        "file:example/source/station.json"
+      ],
+      "action": {
+        "op": "checksums",
+        "names": [
+          "README.md",
+          "SEMANTICS.md",
+          "rebuild.py",
+          "assets.py",
+          "demo.py",
+          "release_check.py",
+          "release.json",
+          "tests/probe.py",
+          "tests/test_rebuild.py",
+          "example/build.json",
+          "example/source/check-in.txt",
+          "example/source/closing.txt",
+          "example/source/station.json"
+        ]
+      }
+    },
+    "rebuild-trace-source.zip": {
+      "inputs": [
+        "file:README.md",
+        "file:SEMANTICS.md",
+        "file:rebuild.py",
+        "file:assets.py",
+        "file:demo.py",
+        "file:release_check.py",
+        "file:release.json",
+        "file:tests/probe.py",
+        "file:tests/test_rebuild.py",
+        "file:example/build.json",
+        "file:example/source/check-in.txt",
+        "file:example/source/closing.txt",
+        "file:example/source/station.json",
+        "target:SHA256SUMS"
+      ],
+      "action": {
+        "op": "zip",
+        "names": [
+          "README.md",
+          "SEMANTICS.md",
+          "rebuild.py",
+          "assets.py",
+          "demo.py",
+          "release_check.py",
+          "release.json",
+          "tests/probe.py",
+          "tests/test_rebuild.py",
+          "example/build.json",
+          "example/source/check-in.txt",
+          "example/source/closing.txt",
+          "example/source/station.json",
+          "SHA256SUMS"
+        ]
+      }
+    }
+  }
+}

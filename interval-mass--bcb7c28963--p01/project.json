@@ -1,0 +1,73 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P01",
+  "slot": "P01",
+  "project_path": "interval-mass--bcb7c28963--p01",
+  "category": "F",
+  "core_mechanism": "Turnbull 质量分配与中点替代经验分布的覆盖和误差对照",
+  "inputs_outputs": "检查区间与删失模式→估计曲线、似然及误差表",
+  "owner": "/root/p01",
+  "main_user_action": "用访问区间重建事件时间分布并检查不可辨识区间",
+  "claim_event_id": "b918e7c764614250922dc273366856ff",
+  "title": "Interval Mass · 两次巡检之间的失效分布",
+  "run": "python3 -B interval_mass.py data/overlap.csv --times 1 1.5 2",
+  "demo": "results/overlap.json",
+  "status": "已完成",
+  "version": "V3",
+  "code_revision": "2a940addf1c1c069ebedb52288e91ccdde4ae98f",
+  "exploratory": true,
+  "demand_evidence": "",
+  "reviewers": [
+    {
+      "agent": "/root/research_questions",
+      "role": "研究问题与推广范围",
+      "report": "docs/reviews/questions.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_methods",
+      "role": "独立方法与基线",
+      "report": "docs/reviews/methods.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    },
+    {
+      "agent": "/root/research_reproduce",
+      "role": "独立复现及破坏性样例",
+      "report": "docs/reviews/reproduce.md",
+      "version": "c221391cc7c2576ad7c3f058ed5466ced2765308"
+    }
+  ],
+  "verified_source_commit": "6fb15820e52d5c214f94ed8092e087166d663b44",
+  "verified_project_tree": "18f9638ab4cb6aba15b02ffdd1f5150ea3162e07",
+  "review": "docs/reviews/README.md",
+  "evidence": [
+    {
+      "path": "results/overlap.json",
+      "sha256": "46259df0a0ef90448d17544e99464e8f82dc123d4c788512b356e15d5a75832b"
+    },
+    {
+      "path": "results/sensitivity-summary.json",
+      "sha256": "764f7aef58f207029ea0f1ffa92c8f9e5bf72bd07a17cfada725738a61f68039"
+    },
+    {
+      "path": "results/limited-refits.json",
+      "sha256": "df87d596584855b6ba66160d975e09323d8b7990ecb903e5c3249dfa3649561b"
+    },
+    {
+      "path": "results/sensitivity-replicates.csv",
+      "sha256": "e8106f4942cf244df37868f4b4ae3c259ba4dd1e5639e7ff805fab37c677ff3a"
+    },
+    {
+      "path": "docs/reviews/questions.md",
+      "sha256": "7cf2e3b6ad80452de6165164c10ec59bc36c6481cb1f9d08596a1d3b162913b9"
+    },
+    {
+      "path": "docs/reviews/methods.md",
+      "sha256": "595834e0702bbc874a0e2b72dcc28fee074462aab5925b083067ec9f39d59492"
+    },
+    {
+      "path": "docs/reviews/reproduce.md",
+      "sha256": "94329f827a99af87da0957df53eadd4810cfa07386a0e5a71c10864f16fc49df"
+    }
+  ]
+}

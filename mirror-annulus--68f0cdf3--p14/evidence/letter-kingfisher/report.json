@@ -1,0 +1,84 @@
+{
+  "schema": 2,
+  "model": "finite_eye_ideal_cylindrical_sidewall",
+  "source_name": "kingfisher.png",
+  "source_sha256": "2ea19a2bc6621dd6dfa1b300e03d2a619b2297cccf4a6d45b3a68de3adb4497f",
+  "source_pixels": [
+    720,
+    810
+  ],
+  "setup_mm": {
+    "radius": 24.0,
+    "mirror_height": 70.0,
+    "distance": 235.0,
+    "eye_height": 170.0,
+    "aim": 32.0,
+    "frame_width": 35.0,
+    "page_width": 279.4,
+    "page_height": 215.9,
+    "center_x": 130.0,
+    "center_y": 57.0
+  },
+  "requested_dpi": 110,
+  "paper_pixels": [
+    1210,
+    935
+  ],
+  "proof_pixels": [
+    551,
+    620
+  ],
+  "camera_samples": {
+    "visible": 341608,
+    "miss_mirror": 0,
+    "below_base": 12,
+    "above_rim": 0,
+    "miss_ground": 0,
+    "outside_print_area": 0
+  },
+  "visible_fraction": 0.9999648732509806,
+  "visible_rgb_mean_absolute_error_0_255": 0.807030280321304,
+  "worst_visible_tile_mae_0_255": 3.0634382262420714,
+  "worst_tile_xy_8x8": [
+    0,
+    7
+  ],
+  "cross_check": {
+    "rays": 783,
+    "recovered": 783,
+    "max_screen_residual_mm": 1.7087429094237174e-07
+  },
+  "mask_rgb": {
+    "visible": [
+      246,
+      245,
+      233
+    ],
+    "miss_mirror": [
+      37,
+      55,
+      72
+    ],
+    "below_base": [
+      66,
+      110,
+      120
+    ],
+    "above_rim": [
+      176,
+      90,
+      60
+    ],
+    "miss_ground": [
+      112,
+      84,
+      124
+    ],
+    "outside_print_area": [
+      230,
+      174,
+      71
+    ]
+  },
+  "pdf_sha256": "474b05f4ac45d4998d362ce98767bbb8bbfcd8a39ab58fdf093cd6ef11dd699d"
+}

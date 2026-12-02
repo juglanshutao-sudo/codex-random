@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "name": "TurnWitness",
+  "category": "F",
+  "slot": "P02",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P02",
+  "owner": "/root/p02",
+  "project_path": "turn-witness--55f5--p02",
+  "version": "V3",
+  "status": "已完成",
+  "summary": "判断三个 binary64 平面点的精确转向，复现浮点抵消与溢出。",
+  "main_user_action": "输入六个十进制或十六进制坐标，核对符号和计算路径。",
+  "mechanism": "带误差界的方向判定、带指数跨度证明的二次幂缩放、整数网格回退与独立有理数预言机",
+  "entry": "turnwitness.py",
+  "run": "python3 turnwitness.py 0 0 134217728 134217729 134217729 134217730",
+  "evidence": [
+    "evidence/protocol.md",
+    "evidence/v0.json",
+    "evidence/v1-primary.json",
+    "evidence/example.json",
+    "STAGES.md",
+    "evidence/v2-mixture.json",
+    "evidence/v3-scaling.json",
+    "evidence/scaling-plan.md"
+  ],
+  "facts": {
+    "primary_cases": 3584,
+    "filtered_mismatches": 0,
+    "always_exact_mismatches": 0,
+    "ordinary_fast_accepts": 512,
+    "ordinary_n": 512,
+    "mixture_conditions": 14,
+    "secondary_stress_cases": 4608,
+    "v3_oracle_mismatches": 0,
+    "extreme_scaled_exact_calls_before": 1024,
+    "extreme_scaled_exact_calls_after": 0
+  },
+  "keywords": [
+    "orient2d",
+    "binary64",
+    "exact predicate",
+    "numerical geometry"
+  ],
+  "core_mechanism": "用带误差界的浮点过滤器判断三点方向，难例交给精确整数运算",
+  "code_commit": "54272e27534a07dad7ececbf408fdf831129845b",
+  "review": "../_lab/batches/20261201-55f5acddbf/reviews/P02-methods.md",
+  "reviews": [
+    "../_lab/batches/20261201-55f5acddbf/reviews/P02-methods.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P02-replica.md",
+    "../_lab/batches/20261201-55f5acddbf/reviews/P02-scholar.md"
+  ],
+  "demo": "evidence/v3-scaling.json"
+}

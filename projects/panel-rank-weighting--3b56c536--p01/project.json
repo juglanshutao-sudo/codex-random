@@ -7,9 +7,35 @@
   "category": "F",
   "mechanism": "Exact subset Kemeny optimization under reciprocal-group and equal-ballot weights.",
   "summary": "A matched 480-profile study tests top-choice recovery when 13 of 16 ballots share a panel. Compare named profiles and inspect all optimal heads.",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "entry": "panel.py",
-  "verify_argv": ["python3", "-B", "verify.py"],
-  "evidence": ["evidence/probe.json", "evidence/trials.csv", "evidence/summary.json", "evidence/counterexamples.json", "evidence/benchmark.csv", "examples/analysis.json", "docs/protocol.md", "docs/iterations.md"]
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/trials.csv",
+    "evidence/summary.json",
+    "evidence/counterexamples.json",
+    "evidence/benchmark.csv",
+    "examples/analysis.json",
+    "docs/protocol.md",
+    "docs/iterations.md"
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/research_literature/report.md",
+    "reviews/research_literature/retest-715604eb.md",
+    "reviews/research_methods/review-927b8bdf.md",
+    "reviews/research_methods/retest-b527ba16.md",
+    "reviews/research_reproduction/report.md",
+    "reviews/research_reproduction/retest-715604eb.md"
+  ],
+  "demo": "examples/analysis.json",
+  "run": "README.md",
+  "core_mechanism": "精确枚举等损失的共识排名，比较按选票或按组加权。"
 }

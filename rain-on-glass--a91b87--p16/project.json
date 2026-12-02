@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P16",
+  "slot": "P16",
+  "title": "玻璃雨记",
+  "owner": "/root/p16",
+  "category": "A",
+  "purpose": "观众观看由雨滴汇流勾出城市倒影的原创短片",
+  "main_user_action": "播放三段雨势由疏到密再停歇的镜头并重渲指定帧",
+  "core_mechanism": "液滴沉积、碰并守恒、重力脱钉与残留水迹场驱动分镜",
+  "inputs_outputs": "原创窗景与降雨种子 → 短片、分镜及可复现状态",
+  "project_path": "rain-on-glass--a91b87--p16",
+  "claim_event_id": "20261201-a91b87-P16-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "玻璃雨记",
+    "A"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P16.json",
+  "delivery_gate": "accepted",
+  "verified_revision": "7446c77e32bc7086c18953ed9ffd187ce34b2bfb",
+  "demo": "output/the-last-crossing.mp4",
+  "run": "python3 -B verify.py",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p14"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "10.5 秒原创雨窗短片，252 帧全部解码；车轮过接缝的 12 个声音事件可从成片测出。"
+}

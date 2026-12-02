@@ -1,0 +1,24 @@
+起始人物  小舟 /林/  @R@
+来源  GEDCOM 7.0  SHA-256 4ebe9294f44bc77607a82f049d7c73fdee113e183a39f1d5a93da5b853805816
+关系范围  BIRTH 与无 PEDI 的家庭（排除明确收养事件的无类型链接）；跳过有异议、已否定及未知状态枚举的链接。
+
+代数  已知路径位置  唯一人物  同代多出位置
+   1             2         2             0
+   2             4         3             1
+   3             1         1             0
+   4             0         0             0
+
+重复祖先  共 2 人
+云帆 /方/  @C@ · 2 个位置（第2代×2）
+  1. @R@ → @FR@.HUSB[BIRTH, L7/L44] → @A@ → @FA@.HUSB[BIRTH, L18/L48] → @C@
+  2. @R@ → @FR@.WIFE[BIRTH, L7/L45] → @B@ → @FB@.WIFE[UNSPECIFIED, L23/L53] → @C@
+岸平 /沈/  @E@ · 2 个位置（第2代×1，第3代×1）
+  1. @R@ → @FR@.WIFE[BIRTH, L7/L45] → @B@ → @FB@.HUSB[UNSPECIFIED, L23/L52] → @E@
+  2. @R@ → @FR@.HUSB[BIRTH, L7/L44] → @A@ → @FA@.WIFE[BIRTH, L18/L49] → @D@ → @FD@.HUSB[BIRTH, L31/L56] → @E@
+
+家庭链接审阅（每项保留家庭 ID、关系标签与原文件行号）
+L7  @R@ → @FR@  BIRTH · PROVEN · 计入 HUSB/WIFE
+L10  @R@ → @FS@  ADOPTED · UNSPECIFIED · 家庭类型或收养事件不在选择范围 · 收养事件 WIFE
+L18  @A@ → @FA@  BIRTH · UNSPECIFIED · 计入 HUSB/WIFE
+L23  @B@ → @FB@  UNSPECIFIED · UNSPECIFIED · 计入 HUSB/WIFE
+L31  @D@ → @FD@  BIRTH · UNSPECIFIED · 计入 HUSB

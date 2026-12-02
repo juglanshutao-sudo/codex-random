@@ -12,8 +12,13 @@ COMMITTED VERSIONS
 stock: 3@v0(initial store) → 1@v1(late)
 receipt: 0@v0(initial store)
 
+VERSION ORDER
+1/1 serial orders preserve the observed source writers and per-key version order.
+
 SERIAL REPLAYS OF COMMITTED PROGRAMS
-late: stock=1, receipt=0 | invariant True | match True
+late: stock=1, receipt=0 | final invariant True | match True
+  initial   stock=3 → sum 3, required ≥ 0 (holds)
   late: write stock=1
+    commit v1 (step 3) with stock=1 | stock=1 → sum 1, required ≥ 0 (holds)
 
 1/1 orders match committed read values, write decisions and final cells.

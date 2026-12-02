@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P06",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P06",
+  "title": "书帖校样",
+  "category": "D",
+  "purpose": "装帧师和小刊创作者",
+  "core_mechanism": "依帖分配正反面页位，独立套叠回读",
+  "main_user_action": "把已有 PDF 分成可双面印刷装订的书帖",
+  "inputs_outputs": "PDF 或页数、帖厚→拼版 PDF 与校样清单",
+  "path": "gather-proof--c345--p06",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "PDF",
+    "书帖",
+    "拼版"
+  ],
+  "version": "792d12be75b5dd96eef92cd0eade4eae505625f0",
+  "verified_snapshot": "d650700e52e3ce33e8e932a53cdd3fb74acb264f",
+  "owner": "/root/p06",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_finalpractical",
+    "/root/review_practical"
+  ],
+  "reverified_by": [
+    "/root/resume_finalpractical"
+  ],
+  "demo": "evidence/press/print.pdf",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

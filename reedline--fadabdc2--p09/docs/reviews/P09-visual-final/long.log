@@ -1,0 +1,93 @@
+Chromium: 156.0.8078.79
+Keyboard path [['BUTTON', 'e3'], ['BUTTON', 'e4'], ['BUTTON', 'stop'], ['BUTTON', 'e4']]
+desktop Basalt wins 29
+touch Basalt wins 29
+{
+  "keyboard": {
+    "choices": [
+      [
+        "Approach \u00b7 2 stones\nRemove f3, g3",
+        [
+          "f3",
+          "g3"
+        ]
+      ],
+      [
+        "Withdraw \u00b7 1 stone\nRemove c3",
+        [
+          "c3"
+        ]
+      ]
+    ],
+    "afterApproach_ArrowUp_Tab_ShiftTab": [
+      [
+        "BUTTON",
+        "e3"
+      ],
+      [
+        "BUTTON",
+        "e4"
+      ],
+      [
+        "BUTTON",
+        "stop"
+      ],
+      [
+        "BUTTON",
+        "e4"
+      ]
+    ]
+  },
+  "desktopStudy": {
+    "initialDark": [
+      "b2",
+      "c3",
+      "f2",
+      "f3",
+      "g3"
+    ],
+    "replayEditIgnored": true,
+    "withdrawEarlyStop": "Study incomplete"
+  },
+  "desktopGame": {
+    "result": "Basalt wins",
+    "controlActions": 29,
+    "verifiedLedgerSteps": 39,
+    "finalBoard": ".B....................BB.....B...............",
+    "last": "Basalt \u00b7 c3\u2013c2A \u00b7 Approach \u00b7 took c1"
+  },
+  "touchStudy": {
+    "afterE3Boxes": {
+      "#board": {
+        "x": 13.59375,
+        "y": 282.21875,
+        "width": 332.796875,
+        "height": 188.578125
+      },
+      ".move-choice:first-child": {
+        "x": 20.59375,
+        "y": 478.796875,
+        "width": 155.890625,
+        "height": 53.359375
+      },
+      ".move-choice:last-child": {
+        "x": 183.484375,
+        "y": 478.796875,
+        "width": 155.90625,
+        "height": 53.359375
+      }
+    },
+    "result": "Study solved",
+    "last": "Ivory \u00b7 g5\u2013g4A \u00b7 Approach \u00b7 took g3, g2"
+  },
+  "touchGame": {
+    "result": "Basalt wins",
+    "controlActions": 29,
+    "verifiedLedgerSteps": 39,
+    "finalBoard": ".B....................BB.....B...............",
+    "last": "Basalt \u00b7 c3\u2013c2A \u00b7 Approach \u00b7 took c1"
+  },
+  "resetDuringReply": "Step 0 / 0",
+  "pageErrors": [],
+  "externalRequests": []
+}

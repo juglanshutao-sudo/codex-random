@@ -1,0 +1,8 @@
+pathway_id,from_stop_id,to_stop_id,pathway_mode,is_bidirectional,traversal_time,min_width,max_slope,stair_count,facility_id,signposted_as,reversed_signposted_as
+in,E,H,6,0,3,1.1,,,,Trains,
+out,H,X,7,0,4,1.1,,,,River exit,
+A-lift,H,A,5,1,35,1.2,,,L1,Island A,Street
+B-lift,H,A,5,1,40,1.2,,,L2,Island A,Street
+A-stairs,H,A,2,1,16,1.2,,-15,,Island A,Street
+C-lift,H,B1,5,1,42,,,,L3,Island B,Street
+T-stairs,H,T,2,1,24,1.3,,-18,,Island T,Street

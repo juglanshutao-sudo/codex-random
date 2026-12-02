@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+  <part-list><score-part id="D"><part-name>Doubling desk</part-name></score-part></part-list>
+  <part id="D">
+    <measure number="1">
+      <attributes><divisions>2</divisions><staves>2</staves>
+        <transpose><chromatic>0</chromatic><double/></transpose>
+      </attributes>
+      <note><pitch><step>G</step><octave>2</octave></pitch><duration>2</duration><voice>1</voice><staff>1</staff></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><staff>1</staff></note>
+      <backup><duration>4</duration></backup>
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>2</voice><staff>2</staff></note>
+      <attributes><transpose number="1"><diatonic>-1</diatonic><chromatic>-2</chromatic><double above="yes"/></transpose></attributes>
+      <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>2</voice><staff>2</staff></note>
+    </measure>
+    <measure number="2">
+      <note><pitch><step>F</step><alter>0.5</alter><octave>4</octave></pitch><duration>2</duration><voice>1</voice><staff>1</staff></note>
+      <attributes><transpose><chromatic>0</chromatic></transpose></attributes>
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><staff>1</staff></note>
+      <backup><duration>4</duration></backup>
+      <note><rest/><duration>2</duration><voice>2</voice><staff>2</staff></note>
+      <note><pitch><step>G</step><octave>2</octave></pitch><duration>2</duration><voice>2</voice><staff>2</staff></note>
+    </measure>
+  </part>
+</score-partwise>

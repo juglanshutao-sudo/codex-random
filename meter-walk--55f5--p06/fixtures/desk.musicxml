@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<score-partwise version="4.0">
+  <part-list><score-part id="P1"><part-name>Editor study</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="0" implicit="yes">
+      <attributes><divisions>3</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice></note>
+    </measure>
+    <measure number="1">
+      <note><rest/><duration>4</duration><voice>1</voice></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>8</duration><voice>1</voice><staff>1</staff></note>
+      <note><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>3</duration><voice>1</voice><staff>2</staff></note>
+      <backup><duration>9</duration></backup>
+      <note><grace/><pitch><step>F</step><octave>4</octave></pitch><voice>2</voice></note>
+      <note><pitch><step>G</step><octave>4</octave></pitch><duration>3</duration><voice>2</voice></note>
+      <forward><duration>6</duration><voice>2</voice></forward>
+    </measure>
+    <measure number="2">
+      <attributes><divisions>2.5</divisions><time><beats>3+2</beats><beat-type>8</beat-type></time></attributes>
+      <note><rest/><duration>5</duration><voice>1</voice></note>
+    </measure>
+    <measure number="3">
+      <note><rest/><duration>7.5</duration><voice>1</voice></note>
+    </measure>
+    <measure number="free">
+      <attributes><time><senza-misura/></time></attributes>
+      <note><rest/><duration>10</duration><voice>1</voice></note>
+    </measure>
+  </part>
+</score-partwise>

@@ -1,0 +1,131 @@
+{
+  "name": "METU reproduction",
+  "geometry": "external disk, centred translating follower, clockwise driver from +x",
+  "input_parameters": {
+    "base_radius_mm": 50.0,
+    "roller_radius_mm": 10.0,
+    "rpm": 1.0,
+    "pressure_limit_deg": 26.0
+  },
+  "sampling": {
+    "max_step_deg": 0.5,
+    "minimum_intervals_per_segment": 8,
+    "rows": 724,
+    "scope": "sampled local extrema, both sides of each junction"
+  },
+  "max_absolute_pressure_deg": 26.10873909830566,
+  "signed_pressure_at_peak": {
+    "value": 26.10873909830566,
+    "segment": 1,
+    "angle_deg": 54.0,
+    "side": "interior"
+  },
+  "segment_pressure_analysis": {
+    "method": "per-segment log-rate stationary equation, bracketed bisection",
+    "peak": {
+      "segment": 1,
+      "law": "cycloidal",
+      "phase": 0.4484545394207997,
+      "angle_deg": 53.81454473049597,
+      "signed_pressure_deg": 26.109286501797573,
+      "low_lift_phase_bracket": [
+        0.44845453942079966,
+        0.4484545394207997
+      ]
+    },
+    "segments": [
+      {
+        "segment": 1,
+        "law": "cycloidal",
+        "phase": 0.4484545394207997,
+        "angle_deg": 53.81454473049597,
+        "signed_pressure_deg": 26.109286501797573,
+        "low_lift_phase_bracket": [
+          0.44845453942079966,
+          0.4484545394207997
+        ]
+      },
+      {
+        "segment": 2,
+        "law": "dwell",
+        "angle_deg": 120.0,
+        "signed_pressure_deg": 0.0,
+        "phase": 0.0,
+        "low_lift_phase_bracket": null
+      },
+      {
+        "segment": 3,
+        "law": "cycloidal",
+        "phase": 0.5515454605792003,
+        "angle_deg": 246.18545526950402,
+        "signed_pressure_deg": -26.109286501797573,
+        "low_lift_phase_bracket": [
+          0.44845453942079966,
+          0.4484545394207997
+        ]
+      },
+      {
+        "segment": 4,
+        "law": "dwell",
+        "angle_deg": 300.0,
+        "signed_pressure_deg": 0.0,
+        "phase": 0.0,
+        "low_lift_phase_bracket": null
+      }
+    ],
+    "max_absolute_pressure_deg": 26.109286501797573,
+    "pressure_limit_exceeded": true,
+    "pressure_only_base_radius": {
+      "status": "finite",
+      "lower_bound_mm": 50.36788545533877,
+      "witness_segment": 1,
+      "witness_angle_deg": 53.84385731788975
+    }
+  },
+  "minimum_offset_factor": {
+    "value": 0.8333333333333334,
+    "segment": 1,
+    "angle_deg": 0.0,
+    "side": "right"
+  },
+  "rows_above_pressure_limit": 20,
+  "rows_at_local_offset_risk": 0,
+  "transitions": [
+    {
+      "angle_deg": 0.0,
+      "from_segment": 4,
+      "to_segment": 1,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 171.88733853924703,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    },
+    {
+      "angle_deg": 120.0,
+      "from_segment": 1,
+      "to_segment": 2,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": -171.88733853924703,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    },
+    {
+      "angle_deg": 180.0,
+      "from_segment": 2,
+      "to_segment": 3,
+      "delta_d2s_mm_per_rad2": -0.0,
+      "delta_d3s_mm_per_rad3": -171.88733853924703,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    },
+    {
+      "angle_deg": 300.0,
+      "from_segment": 3,
+      "to_segment": 4,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 171.88733853924703,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    }
+  ]
+}

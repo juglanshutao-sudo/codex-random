@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P03",
+  "slot": "P03",
+  "title": "负荷曲线分段实验",
+  "owner": "/root/p03",
+  "category": "F",
+  "purpose": "研究者测量给定段数的拟合损失",
+  "main_user_action": "比较最佳优先切分和全局动态规划",
+  "core_mechanism": "固定段数的连续最小二乘分割与穷举预言机",
+  "inputs_outputs": "数值负荷序列 → 分段与误差开销",
+  "project_path": "step-budget--a91b87--p03",
+  "claim_event_id": "20261201-a91b87-P03-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": true,
+  "keywords": [
+    "负荷曲线分段实验",
+    "F"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P03.json",
+  "reviewed_input": "2c1f898025b84a0d273e7236623cf0315985e7a3",
+  "demo": "evidence/comparison.png",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "5074e177b32752e8d6cf6b001867d86119da4dff",
+  "run": "python3 -B step_budget.py evidence/ramp.json -k 3 --method refine",
+  "reviewers": [
+    "/root/p08",
+    "/root/p09",
+    "/root/p10"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "在 288 次配对中，允许移动贪心切点后有 60 次改善，27 次仍未达到全局最优。"
+}

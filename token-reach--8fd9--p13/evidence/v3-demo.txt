@@ -1,0 +1,46 @@
+区域分析  ·  4 个标识  ·  完整图
+  可避免死锁  1
+  必然死锁  2
+  死锁不可达  1
+  未知  0
+#0  gate=1 line=0 jammed=0 stopped=0  →  可避免死锁
+#1  gate=0 line=1 jammed=0 stopped=0  →  死锁不可达
+#2  gate=0 line=0 jammed=1 stopped=0  →  必然死锁
+#3  gate=0 line=0 jammed=0 stopped=1  →  必然死锁
+#0 的证据
+  到达死锁  ·  2 步
+    0  段起点  →  gate=1 line=0 jammed=0 stopped=0
+    1  feed_jam  →  gate=0 line=0 jammed=1 stopped=0
+    2  trip_stop  →  gate=0 line=0 jammed=0 stopped=1
+  进入循环  ·  1 步
+    0  段起点  →  gate=1 line=0 jammed=0 stopped=0
+    1  feed_line  →  gate=0 line=1 jammed=0 stopped=0
+  可反复触发的循环  ·  1 步
+    0  段起点  →  gate=0 line=1 jammed=0 stopped=0
+    1  recirculate  →  gate=0 line=1 jammed=0 stopped=0
+核对通过（标识图、截断边界、区域分类、死锁路径与循环证明）
+区域分析  ·  3 个标识  ·  截断图
+  可避免死锁  0
+  必然死锁  0
+  死锁不可达  1
+  未知  2
+#0  gate=1 line=0 jammed=0 stopped=0  →  未知
+#1  gate=0 line=1 jammed=0 stopped=0  →  死锁不可达
+#2  gate=0 line=0 jammed=1 stopped=0  →  未知
+#0 的证据
+  进入循环  ·  1 步
+    0  段起点  →  gate=1 line=0 jammed=0 stopped=0
+    1  feed_line  →  gate=0 line=1 jammed=0 stopped=0
+  可反复触发的循环  ·  1 步
+    0  段起点  →  gate=0 line=1 jammed=0 stopped=0
+    1  recirculate  →  gate=0 line=1 jammed=0 stopped=0
+区域分析  ·  4 个标识  ·  完整图
+  可避免死锁  1
+  必然死锁  2
+  死锁不可达  1
+  未知  0
+#2  gate=0 line=0 jammed=1 stopped=0  →  必然死锁
+#2 的证据
+  到达死锁  ·  1 步
+    0  段起点  →  gate=0 line=0 jammed=1 stopped=0
+    1  trip_stop  →  gate=0 line=0 jammed=0 stopped=1

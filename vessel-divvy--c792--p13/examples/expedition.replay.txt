@@ -1,0 +1,120 @@
+Verified 12 goods, 15 steps and 20 ordered EF1 comparisons.
+
+Step 1. Give "Compass" to "Ada"
+  Unenvied before the gift: "Ada", "Bao", "Cy", "Dee", "Eli"
+  Holdings [] -> ["Compass"]
+  Own value 0 -> 3
+
+Step 2. Give "Barometer" to "Bao"
+  Unenvied before the gift: "Bao", "Cy", "Dee", "Eli"
+  Holdings [] -> ["Barometer"]
+  Own value 0 -> 3
+
+Step 3. Rotate 2 bundles
+  "Ada" receives ["Barometer"] from "Bao"
+  Holdings ["Compass"] -> ["Barometer"]
+  Own value 3 -> 9
+  "Bao" receives ["Compass"] from "Ada"
+  Holdings ["Barometer"] -> ["Compass"]
+  Own value 3 -> 8
+
+Step 4. Give "Sextant" to "Cy"
+  Unenvied before the gift: "Cy", "Dee", "Eli"
+  Holdings [] -> ["Sextant"]
+  Own value 0 -> 9
+
+Step 5. Give "Lead line" to "Dee"
+  Unenvied before the gift: "Dee", "Eli"
+  Holdings [] -> ["Lead line"]
+  Own value 0 -> 2
+
+Step 6. Give "Logbook" to "Eli"
+  Unenvied before the gift: "Eli"
+  Holdings [] -> ["Logbook"]
+  Own value 0 -> 2
+
+Step 7. Rotate 2 bundles
+  "Bao" receives ["Logbook"] from "Eli"
+  Holdings ["Compass"] -> ["Logbook"]
+  Own value 8 -> 9
+  "Eli" receives ["Compass"] from "Bao"
+  Holdings ["Logbook"] -> ["Compass"]
+  Own value 2 -> 4
+
+Step 8. Give "Chronometer" to "Dee"
+  Unenvied before the gift: "Dee", "Eli"
+  Holdings ["Lead line"] -> ["Lead line", "Chronometer"]
+  Own value 2 -> 10
+
+Step 9. Give "Chart" to "Ada"
+  Unenvied before the gift: "Ada", "Bao", "Eli"
+  Holdings ["Barometer"] -> ["Barometer", "Chart"]
+  Own value 9 -> 16
+
+Step 10. Give "Telescope" to "Bao"
+  Unenvied before the gift: "Bao", "Eli"
+  Holdings ["Logbook"] -> ["Logbook", "Telescope"]
+  Own value 9 -> 15
+
+Step 11. Give "Astrolabe" to "Eli"
+  Unenvied before the gift: "Eli"
+  Holdings ["Compass"] -> ["Compass", "Astrolabe"]
+  Own value 4 -> 6
+
+Step 12. Give "Sounder" to "Cy"
+  Unenvied before the gift: "Cy"
+  Holdings ["Sextant"] -> ["Sextant", "Sounder"]
+  Own value 9 -> 10
+
+Step 13. Rotate 4 bundles
+  "Bao" receives ["Lead line", "Chronometer"] from "Dee"
+  Holdings ["Logbook", "Telescope"] -> ["Lead line", "Chronometer"]
+  Own value 15 -> 16
+  "Dee" receives ["Sextant", "Sounder"] from "Cy"
+  Holdings ["Lead line", "Chronometer"] -> ["Sextant", "Sounder"]
+  Own value 10 -> 14
+  "Cy" receives ["Compass", "Astrolabe"] from "Eli"
+  Holdings ["Sextant", "Sounder"] -> ["Compass", "Astrolabe"]
+  Own value 10 -> 12
+  "Eli" receives ["Logbook", "Telescope"] from "Bao"
+  Holdings ["Compass", "Astrolabe"] -> ["Logbook", "Telescope"]
+  Own value 6 -> 10
+
+Step 14. Give "Almanac" to "Ada"
+  Unenvied before the gift: "Ada", "Bao", "Cy", "Dee", "Eli"
+  Holdings ["Barometer", "Chart"] -> ["Barometer", "Chart", "Almanac"]
+  Own value 16 -> 22
+
+Step 15. Give "Anemometer" to "Bao"
+  Unenvied before the gift: "Bao", "Cy", "Dee", "Eli"
+  Holdings ["Lead line", "Chronometer"] -> ["Lead line", "Chronometer", "Anemometer"]
+  Own value 16 -> 17
+
+Final allocation
+  "Ada" holds ["Barometer", "Chart", "Almanac"]
+  "Bao" holds ["Lead line", "Chronometer", "Anemometer"]
+  "Cy" holds ["Compass", "Astrolabe"]
+  "Dee" holds ["Sextant", "Sounder"]
+  "Eli" holds ["Logbook", "Telescope"]
+
+Ordered EF1 comparisons (20)
+  "Ada" viewing "Bao": 22 >= 16, no removal needed
+  "Ada" viewing "Cy": 22 >= 12, no removal needed
+  "Ada" viewing "Dee": 22 >= 4, no removal needed
+  "Ada" viewing "Eli": 22 >= 8, no removal needed
+  "Bao" viewing "Ada": 17 < 20, remove "Chart" (9), leaving 11 <= 17
+  "Bao" viewing "Cy": 17 >= 9, no removal needed
+  "Bao" viewing "Dee": 17 >= 9, no removal needed
+  "Bao" viewing "Eli": 17 >= 15, no removal needed
+  "Cy" viewing "Ada": 12 < 15, remove "Barometer" (7), leaving 8 <= 12
+  "Cy" viewing "Bao": 12 >= 12, no removal needed
+  "Cy" viewing "Dee": 12 >= 10, no removal needed
+  "Cy" viewing "Eli": 12 >= 9, no removal needed
+  "Dee" viewing "Ada": 14 >= 11, no removal needed
+  "Dee" viewing "Bao": 14 >= 10, no removal needed
+  "Dee" viewing "Cy": 14 >= 7, no removal needed
+  "Dee" viewing "Eli": 14 >= 8, no removal needed
+  "Eli" viewing "Ada": 10 >= 10, no removal needed
+  "Eli" viewing "Bao": 10 < 12, remove "Chronometer" (5), leaving 7 <= 10
+  "Eli" viewing "Cy": 10 >= 6, no removal needed
+  "Eli" viewing "Dee": 10 >= 9, no removal needed

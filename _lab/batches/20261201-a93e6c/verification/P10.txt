@@ -1,0 +1,123 @@
+P10 3767496048182aa7f4aa88e3e286e2ca3dd2beb7:vein-garden--a93e6c--p10
+$ node tests/spike.cjs
+{
+  "experiment": "V0 edge colony, same initial field",
+  "seed": 1847,
+  "at": 47,
+  "readAt": 91,
+  "point": {
+    "x": 688,
+    "y": 292
+  },
+  "controlNodes": 0,
+  "treatedNodes": 53,
+  "controlTotal": 1175,
+  "treatedTotal": 1245,
+  "identicalReplay": true,
+  "tieOwner": 0
+}
+$ node tests/invariants.cjs
+3 seeds: nearest-owner oracle, parent ordering, saved replay, invalid inputs passed
+$ node tests/comparison.cjs
+{
+  "seed": 1847,
+  "quantization": 0.1,
+  "event": {
+    "at": 37,
+    "tool": "add",
+    "x": 680,
+    "y": 292
+  },
+  "samples": [
+    {
+      "frame": 36,
+      "currentNodes": 599,
+      "controlNodes": 599,
+      "addedEdges": 0,
+      "absentEdges": 0
+    },
+    {
+      "frame": 37,
+      "currentNodes": 625,
+      "controlNodes": 625,
+      "addedEdges": 0,
+      "absentEdges": 0
+    },
+    {
+      "frame": 38,
+      "currentNodes": 653,
+      "controlNodes": 653,
+      "addedEdges": 1,
+      "absentEdges": 1
+    },
+    {
+      "frame": 51,
+      "currentNodes": 1005,
+      "controlNodes": 998,
+      "addedEdges": 50,
+      "absentEdges": 43
+    },
+    {
+      "frame": 75,
+      "currentNodes": 1249,
+      "controlNodes": 1175,
+      "addedEdges": 119,
+      "absentEdges": 45
+    }
+  ],
+  "eraseOnly": {
+    "addedEdges": 518,
+    "absentEdges": 590
+  }
+}
+$ python3 -B tests/browser.py
+{
+  "browser": "156.0.8078.79",
+  "desktop": [
+    1280,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "touchEdit": true,
+  "keyboardEdit": true,
+  "svgPaths": 22,
+  "recipe": {
+    "format": "vein-garden/1",
+    "seed": 1847,
+    "form": "lobata",
+    "density": 1301,
+    "reach": 39,
+    "frame": 96,
+    "field": true,
+    "view": "specimen",
+    "events": [
+      {
+        "at": 55,
+        "tool": "add",
+        "x": 720,
+        "y": 282
+      }
+    ]
+  },
+  "savedAndReplayedGeometrySHA256": "480121c4301f4185b7f13308b794dcc8dd0fb56b8aaceff8140b253fe49268b2",
+  "pairedPrintSHA256": "c832ebf665a8e5fee79e21c8334245a3e88ff9c2558c086293c5daf186937017",
+  "loupeEvent": {
+    "at": 75,
+    "tool": "add",
+    "x": 680,
+    "y": 292
+  },
+  "malformedFormOriginalIntact": true,
+  "mobilePlateAtArchive": {
+    "x": 16,
+    "y": 0,
+    "width": 358,
+    "height": 250.59375
+  },
+  "320pxNoOverflow": true,
+  "browserErrors": []
+}
+P10 passed

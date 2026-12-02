@@ -1,0 +1,140 @@
+{
+  "forced_job": "big",
+  "baseline": {
+    "version": 1,
+    "objective": {
+      "count_by_priority": [
+        1,
+        3,
+        0
+      ],
+      "total_assigned_g": "160.2"
+    },
+    "searched_states": 131,
+    "assignments": [
+      {
+        "job": "handle",
+        "spool": "B",
+        "priority": 2,
+        "use_g": "50.0",
+        "usable_after_job_g": "0.0"
+      },
+      {
+        "job": "foot-L",
+        "spool": "A",
+        "priority": 2,
+        "use_g": "40.0",
+        "usable_after_job_g": "40.0"
+      },
+      {
+        "job": "foot-R",
+        "spool": "A",
+        "priority": 2,
+        "use_g": "40.0",
+        "usable_after_job_g": "0.0"
+      },
+      {
+        "job": "window",
+        "spool": "C",
+        "priority": 1,
+        "use_g": "30.2",
+        "usable_after_job_g": "10.0"
+      }
+    ],
+    "spools": [
+      {
+        "spool": "A",
+        "net_g": "85.0",
+        "reserve_g": "5.0",
+        "assigned_g": "80.0",
+        "remaining_g": "5.0",
+        "usable_g": "0.0"
+      },
+      {
+        "spool": "B",
+        "net_g": "52.5",
+        "reserve_g": "2.5",
+        "assigned_g": "50.0",
+        "remaining_g": "2.5",
+        "usable_g": "0.0"
+      },
+      {
+        "spool": "C",
+        "net_g": "41.2",
+        "reserve_g": "1.0",
+        "assigned_g": "30.2",
+        "remaining_g": "11.0",
+        "usable_g": "10.0"
+      }
+    ],
+    "unassigned": [
+      {
+        "job": "tag",
+        "material": "petg",
+        "color": "clear",
+        "diameter_mm": "1.75",
+        "priority": 3,
+        "required_g": "12.0",
+        "new_spool_usable_g": "12.0",
+        "reason": "allocated_elsewhere",
+        "best_existing_spool": "C",
+        "shortfall_g": "2.0"
+      },
+      {
+        "job": "big",
+        "material": "petg",
+        "color": "clear",
+        "diameter_mm": "1.75",
+        "priority": 1,
+        "required_g": "99.0",
+        "new_spool_usable_g": "99.0",
+        "reason": "single_spool_capacity",
+        "best_existing_spool": "C",
+        "shortfall_g": "89.0"
+      },
+      {
+        "job": "gasket",
+        "material": "tpu",
+        "color": "black",
+        "diameter_mm": "1.75",
+        "priority": 3,
+        "required_g": "7.0",
+        "new_spool_usable_g": "7.0",
+        "reason": "no_compatible_spool",
+        "best_existing_spool": null,
+        "shortfall_g": null
+      }
+    ]
+  },
+  "status": "infeasible",
+  "alternative": null,
+  "witness": {
+    "required_g": "99.0",
+    "spools": [
+      {
+        "spool": "A",
+        "mismatches": [
+          "material",
+          "color"
+        ],
+        "initial_usable_g": "80.0",
+        "minimum_extra_usable_g": null
+      },
+      {
+        "spool": "B",
+        "mismatches": [
+          "material",
+          "color"
+        ],
+        "initial_usable_g": "50.0",
+        "minimum_extra_usable_g": null
+      },
+      {
+        "spool": "C",
+        "mismatches": [],
+        "initial_usable_g": "40.2",
+        "minimum_extra_usable_g": "58.8"
+      }
+    ]
+  }
+}

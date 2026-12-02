@@ -1,0 +1,38 @@
+{
+  "two-members": {
+    "members": 2,
+    "status": "stable",
+    "trace_steps": 2,
+    "trace_json_bytes": 192,
+    "covered_matchings": 1,
+    "stable_matchings": 1,
+    "census_json_bytes": 127
+  },
+  "two-rotations": {
+    "members": 8,
+    "status": "stable",
+    "trace_steps": 14,
+    "trace_json_bytes": 969,
+    "covered_matchings": 105,
+    "stable_matchings": 2,
+    "census_json_bytes": 7638
+  },
+  "no-solution": {
+    "members": 8,
+    "status": "impossible",
+    "trace_steps": 12,
+    "trace_json_bytes": 858,
+    "covered_matchings": 105,
+    "stable_matchings": 0,
+    "census_json_bytes": 7652
+  },
+  "ten_seed_42": {
+    "members": 10,
+    "status": "stable",
+    "trace_steps": 13,
+    "trace_json_bytes": 1007,
+    "covered_matchings": 945,
+    "stable_matchings": 1,
+    "census_json_bytes": 77573
+  }
+}

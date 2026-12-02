@@ -1,5 +1,5 @@
 {
-  "rule": "tail",
+  "rule": "switch",
   "threshold": 4,
   "seed": null,
   "lower_bound": 8,
@@ -42,6 +42,8 @@
       "branch": "tail",
       "pressure": 1.0,
       "resource": "bench",
+      "pressure_units": 2,
+      "resource_capacity": 2,
       "precedence_release": 0,
       "start": 0,
       "finish": 3
@@ -55,6 +57,8 @@
       "branch": "tail",
       "pressure": 2.0,
       "resource": "bench",
+      "pressure_units": 4,
+      "resource_capacity": 2,
       "precedence_release": 3,
       "start": 3,
       "finish": 6
@@ -68,6 +72,8 @@
       "branch": "tail",
       "pressure": 1.0,
       "resource": "bench",
+      "pressure_units": 2,
+      "resource_capacity": 2,
       "precedence_release": 0,
       "start": 0,
       "finish": 3
@@ -80,6 +86,8 @@
       "branch": "tail",
       "pressure": 1.0,
       "resource": "technician",
+      "pressure_units": 1,
+      "resource_capacity": 1,
       "precedence_release": 6,
       "start": 6,
       "finish": 8

@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 from struct import Struct
 
+from capacity import capacity_interval
+
 ENCODE = Struct(">QQQ")
 STUDY = Path(__file__).parent / "configs" / "study.json"
 
@@ -85,8 +87,12 @@ def positive_integer(value, minimum):
 
 
 def validate(cfg):
-    if not isinstance(cfg, dict) or set(cfg) != {"seeds", "virtual_nodes", "cases"}:
-        raise ValueError("expected seeds, virtual_nodes and cases")
+    required = {"seeds", "virtual_nodes", "cases"}
+    if not isinstance(cfg, dict) or not required <= cfg.keys() <= required | {"headroom"}:
+        raise ValueError("expected seeds, virtual_nodes, cases and optional headroom")
+    headroom = cfg.get("headroom", "3/2")
+    if not isinstance(headroom, str) or Fraction(headroom) <= 0:
+        raise ValueError("headroom must be a quoted positive rational number")
     for field, minimum in (("seeds", 0), ("virtual_nodes", 1)):
         arr = cfg[field]
         if (not isinstance(arr, list) or not arr or
@@ -115,6 +121,7 @@ def validate(cfg):
 def replay(cfg):
     validate(cfg)
     observations, per_node = [], []
+    headroom = Fraction(cfg.get("headroom", "3/2"))
     methods = [("modulo", 0), ("hrw", 0)] + [("ring", v) for v in cfg["virtual_nodes"]]
     for case in cfg["cases"]:
         n, k = case["nodes"], case["keys"]
@@ -128,6 +135,10 @@ def replay(cfg):
                     placement = Placement(method, members, vnodes, seed)
                     owners = [placement.owner(i) for i in range(k)]
                     metrics, loads = evaluate(owners, initial, members, set(base) & set(members), weights)
+                    interval = capacity_interval([count for count, _ in loads], members.index(owners[0]), headroom)
+                    metrics.update(headroom=str(headroom), capacity_feasible=int(interval is not None),
+                                   hot_share_min=str(interval[0]) if interval else "",
+                                   hot_share_max=str(interval[1]) if interval else "")
                     fields = dict(case=case["name"], seed=seed, method=method, vnodes=vnodes, event=event)
                     observations.append(dict(fields, nodes=len(members), keys=k, hot_share=case["hot_share"],
                                              token_entries=len(placement.tokens), hashes_per_lookup=(

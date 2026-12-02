@@ -1,0 +1,65 @@
+{
+  "schema": "folio-dsc/1",
+  "bytes": 511,
+  "complete": true,
+  "declared_pages": 3,
+  "declarations": {
+    "header": {
+      "value": "(atend)",
+      "offset": 50
+    },
+    "trailer": {
+      "value": 3,
+      "offset": 494
+    }
+  },
+  "trailer": 484,
+  "eof": 505,
+  "pages": [
+    {
+      "physical": 1,
+      "label": "cover",
+      "ordinal": 1,
+      "start": 221,
+      "end": 434,
+      "sha256": "a33a40f8dbc0fe684ce55b0177b38f7d754585d634e32bb68a6466b76b1090b5"
+    },
+    {
+      "physical": 2,
+      "label": "proof",
+      "ordinal": 2,
+      "start": 434,
+      "end": 459,
+      "sha256": "30bf6611792744520056e6813941704499455bbcdcff4517b611559208ab2675"
+    },
+    {
+      "physical": 3,
+      "label": "final",
+      "ordinal": 3,
+      "start": 459,
+      "end": 484,
+      "sha256": "56ac53ad814007648bc0f0ac05cd252537f4842aa9193969f8d8db8526e71798"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "BeginBinary",
+      "start": 320,
+      "payload_start": 338,
+      "payload_end": 363,
+      "end": 375,
+      "count": 25,
+      "unit": "bytes"
+    },
+    {
+      "kind": "BeginData",
+      "start": 375,
+      "payload_start": 402,
+      "payload_end": 424,
+      "end": 434,
+      "count": 1,
+      "unit": "lines"
+    }
+  ],
+  "diagnostics": []
+}

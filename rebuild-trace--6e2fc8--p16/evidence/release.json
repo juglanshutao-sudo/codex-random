@@ -1,0 +1,25 @@
+{
+  "environment": [
+    "Linux",
+    "x86_64",
+    "3.12.14"
+  ],
+  "artifact": "rebuild-trace-source.zip",
+  "files_checked": 13,
+  "archive_bytes": 50408,
+  "archive_sha256": "5491531c17d7274c2a13ada2c616fc0b63a5ff0f4279a87c4a7712b00788e99e",
+  "reopened_archive_runs_demo": true,
+  "rebuilt_from_zip_byte_identical": true,
+  "reader_demo_sha256": "45e4bf21742a3f7a30e1e2b651c81d0869eb7c420657350891643c8692eca41f",
+  "cold_actions": 2,
+  "cold_wall_ms": 70.76,
+  "warm_wall_ms": [
+    84.851,
+    95.081,
+    85.085,
+    86.608,
+    70.356
+  ],
+  "warm_median_ms": 85.085,
+  "timing_scope": "Full CLI invocation including interpreter startup, local temporary filesystem."
+}

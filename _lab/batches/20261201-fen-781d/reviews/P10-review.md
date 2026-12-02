@@ -1,0 +1,5 @@
+# P10 functional review of V1
+
+Independent reviewer /root/p15. Reviewed snapshot 8f47e7e487ba8b955467da919551a8e79e732d67 following the earlier screenshot-only packet. Read the deal construction, pot, fee, stock, state transition, terminal rules, minimax recurrence and DOM replay code. The rival minimizes the human margin; scores already banked are additive and can be omitted from the memo identity.
+
+Ran a separate Chromium touch session at 360 × 740 and read the seven-row manifest from the live UI. On deal 1921 I passed whenever legal and otherwise took. The recorded moves were pass, take, pass, take, pass, pass, take, take, take, pass, take, take. My Python ledger rebuilt each pot from the displayed colors, fees and raise colors, checked nonnegative reserves and found 7–7 after seven successful takes. The UI showed 7–7 and “A draw.” A forward walk of all 12 replay frames reached a disabled Next and the same final scores. A terminal reload retained the settled result; retry restored deal 1921 with scores at zero. No additional rule or interaction defect observed in this path. The two earlier visual findings remain distinct and require V2 retest.

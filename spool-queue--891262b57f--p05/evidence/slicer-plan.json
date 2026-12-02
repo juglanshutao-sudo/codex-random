@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "objective": {
+    "count_by_priority": [
+      0,
+      1,
+      0
+    ],
+    "total_assigned_g": "6.5"
+  },
+  "searched_states": 3,
+  "assignments": [
+    {
+      "job": "issue13915",
+      "spool": "B",
+      "priority": 2,
+      "use_g": "6.5",
+      "usable_after_job_g": "0.0"
+    }
+  ],
+  "spools": [
+    {
+      "spool": "A",
+      "net_g": "7.4",
+      "reserve_g": "1.0",
+      "assigned_g": "0.0",
+      "remaining_g": "7.4",
+      "usable_g": "6.4"
+    },
+    {
+      "spool": "B",
+      "net_g": "7.5",
+      "reserve_g": "1.0",
+      "assigned_g": "6.5",
+      "remaining_g": "1.0",
+      "usable_g": "0.0"
+    }
+  ],
+  "unassigned": [],
+  "slicer_intake": [
+    {
+      "job": "issue13915",
+      "estimate_g": "6.47",
+      "planned_g": "6.5"
+    }
+  ]
+}

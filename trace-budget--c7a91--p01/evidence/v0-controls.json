@@ -1,0 +1,44 @@
+{
+  "seed": 7101,
+  "dense_trace": 49.50000000000001,
+  "analytic_trace": 49.5,
+  "dense_h": 54.6314880185574,
+  "implicit_h": 54.63148801855738,
+  "dense_pp": 47.580542503889546,
+  "implicit_pp": 47.580542503889546,
+  "both_queries": 24,
+  "controls": {
+    "identity": {
+      "trial": 1,
+      "spike": 0,
+      "truth": 27,
+      "hutch": 27.0,
+      "hutchpp": 28.856729842595563,
+      "hutch_abs": 0.0,
+      "hutchpp_abs": 1.8567298425955627,
+      "hutch_rel": 0.0,
+      "hutchpp_rel": 0.06876777194798381,
+      "hutch_queries": 12,
+      "hutchpp_queries": 12,
+      "hutch_ns": 42015,
+      "hutchpp_ns": 303129,
+      "qr_ns": 91831
+    },
+    "diagonal_spike": {
+      "trial": 1,
+      "spike": 256,
+      "truth": 795,
+      "hutch": 795.0,
+      "hutchpp": 666.8280937885021,
+      "hutch_abs": 0.0,
+      "hutchpp_abs": 128.1719062114979,
+      "hutch_rel": 0.0,
+      "hutchpp_rel": -0.16122252353647537,
+      "hutch_queries": 12,
+      "hutchpp_queries": 12,
+      "hutch_ns": 13826,
+      "hutchpp_ns": 75860,
+      "qr_ns": 52082
+    }
+  }
+}

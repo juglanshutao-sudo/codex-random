@@ -1,0 +1,24 @@
+# Synthetic Polish catalog for checking teen exceptions during an upgrade.
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 ? 1 : 2);\n"
+
+#. Labels near a file count
+#: list.py:11
+msgctxt "files"
+msgid "file"
+msgid_plural "files"
+msgstr[0] "plik"
+msgstr[1] "pliki"
+msgstr[2] "plików"
+
+#. Abbreviated unit on a small display
+#: display.py:22
+msgctxt "units"
+msgid "unit"
+msgid_plural "units"
+msgstr[0] "szt."
+msgstr[1] "szt."
+msgstr[2] "szt."

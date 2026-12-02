@@ -1,0 +1,37 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "opus",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration": "96.006500"
+        }
+    ]
+}
+[Parsed_ebur128_0 @ 0x7fa2ac002500] t: 95.999979  TARGET:-23 LUFS    M:-155.6 S: -33.6     I: -27.7 LUFS       LRA:   7.1 LU  FTPK: -897.1 -897.1 dBFS  TPK:  -2.4  -1.6 dBFS
+[Parsed_ebur128_0 @ 0x7fa2ac002500] Summary:
+
+  Integrated loudness:
+    I:         -27.7 LUFS
+    Threshold: -38.3 LUFS
+
+  Loudness range:
+    LRA:         7.1 LU
+    Threshold: -48.5 LUFS
+    LRA low:   -32.5 LUFS
+    LRA high:  -25.4 LUFS
+
+  True peak:
+    Peak:       -1.6 dBFS
+[out#0/null @ 0x55a9fda78240] video:0KiB audio:18000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:36.00 bitrate=N/A speed= 196x    
+0f4fdbf0c16b58e56cfac4a719ef976de00946f6eb53146fb45470402e3c0197  listening/after-backspace.opus
+289c90a1fd799d1f62adff062fe44726b22df3ad575cff521a949311bfdcf564  listening/carriage-study.flac
+
+V3: ffplay SDL dummy playback from 87 to 91 seconds exited 0. Virtual sink; no acoustic judgment.

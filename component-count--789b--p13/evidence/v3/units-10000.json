@@ -1,0 +1,68 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source": {
+    "counter.py": "21b7c86679cef4ff13efba871745a95f514e988a2b5012f7df05a7a1ba224bb8",
+    "dimacs.py": "857bb1a01e3c36b1a53dbfc7637a20e0e6fdc94d63d7d295fe68c960cc8ce8a8",
+    "replay.py": "a408ac6193e2420df1173c26660eef8fd167af9bcd376779a6cd71f07d96ecdd"
+  },
+  "measurements": [
+    {
+      "family": "independent",
+      "variables": 10000,
+      "source_sha256": "17a9c0871dd72b2d8e03168fb4a17b7b2be0068f25f757c2a1362b7c04649e3a",
+      "models": 1,
+      "units": 10000,
+      "count_ms": [
+        16.523,
+        17.33,
+        17.252
+      ],
+      "check_ms": [
+        19.745,
+        18.119,
+        18.284
+      ],
+      "median_count_ms": 17.252,
+      "median_check_ms": 18.284
+    },
+    {
+      "family": "chain",
+      "variables": 10000,
+      "source_sha256": "1a352d0fedeab7beabfb0863232417fd76f8eebe48ff415fb2d2d5264b05a6ba",
+      "models": 1,
+      "units": 10000,
+      "count_ms": [
+        17.002,
+        16.712,
+        60.028
+      ],
+      "check_ms": [
+        21.368,
+        21.654,
+        22.372
+      ],
+      "median_count_ms": 17.002,
+      "median_check_ms": 21.654
+    },
+    {
+      "family": "chain_conflict",
+      "variables": 10000,
+      "source_sha256": "97b4d0ccc134097cec242027a85863e0a8a02aef2ad7e0dfdd4ed4e69eaf6e39",
+      "models": 0,
+      "units": 10000,
+      "count_ms": [
+        19.287,
+        17.035,
+        18.997
+      ],
+      "check_ms": [
+        23.777,
+        18.006,
+        19.999
+      ],
+      "median_count_ms": 18.997,
+      "median_check_ms": 19.999
+    }
+  ]
+}
