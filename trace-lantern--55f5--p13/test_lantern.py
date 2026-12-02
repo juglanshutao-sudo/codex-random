@@ -39,11 +39,23 @@ class LanternTests(unittest.TestCase):
         self.assertTrue(analyze("false U true", end)["value"])
         self.assertEqual(analyze("true U false", end)["explanation"][0]["rule"], "until-goal-missing")
 
+    def test_first_focus_requires_earlier_observations(self):
+        for formula, history, expected in [
+            ("G p", [["p"],["p"],[]], [True,True,False]),
+            ("F p", [[],[],["p"]], [False,False,True]),
+        ]:
+            report = analyze(formula, [{"holds": h} for h in history], proof=True)
+            atoms = {s["at"]: s["value"] for s in report["explanation"] if s["rule"].startswith("atom-")}
+            self.assertEqual([atoms[i] for i in range(3)], expected)
+            self.assertEqual(report["explanation"][0]["focus"], 2)
+
     def test_full_nested_diagnosis(self):
         data = json.loads(Path("examples/retry.json").read_text())
         result = analyze("G (request -> (pending U ack))", data, proof=True, table=True)
         self.assertFalse(result["value"])
-        first, implication, until = result["explanation"][:3]
+        first = result["explanation"][0]
+        implication = next(step for step in result["explanation"] if step["rule"] == "implication" and step["at"] == 2)
+        until = next(step for step in result["explanation"] if step["rule"] == "until-guard-broken" and step["at"] == 2)
         self.assertEqual((first["focus"], until["focus"]), (2, 3))
         self.assertEqual([edge["value"] for edge in implication["children"]], [True, False])
         for row in result["table"]:

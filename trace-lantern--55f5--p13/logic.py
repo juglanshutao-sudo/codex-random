@@ -167,6 +167,7 @@ class Evaluation:
             focus = self.focus[number][at]
             if (op == "F") == value:
                 rule = "first-witness" if value else "first-violation"
+                require(args[0], at, focus - 1)
                 require(args[0], focus, focus)
             else:
                 rule = "suffix-all-true" if value else "suffix-all-false"
@@ -177,9 +178,11 @@ class Evaluation:
             if value:
                 rule = "until-witness"
                 require(guard, at, focus - 1)
+                require(goal, at, focus - 1)
                 require(goal, focus, focus)
             else:
                 require(goal, at, focus)
+                require(guard, at, focus - 1)
                 if not self.values[guard][focus]:
                     rule = "until-guard-broken"
                     require(guard, focus, focus)
