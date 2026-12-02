@@ -1,0 +1,28 @@
+{
+  "status": "solved",
+  "count": 1,
+  "count_exact": true,
+  "states": 5,
+  "remaining_after_locks": {
+    "A": 2,
+    "B": 1,
+    "E": 4,
+    "H": 1,
+    "K": 1,
+    "M": 1,
+    "P": 2,
+    "R": 1,
+    "S": 1
+  },
+  "locks": {
+    "A": "MACE"
+  },
+  "answers": [
+    "MACE",
+    "AMBER",
+    "SHAPE",
+    "KEEP"
+  ],
+  "reason": "complete enumeration in supplied bank",
+  "revision": "954ca13166e789e8f39221edf18d4ef77ccc752decd4f185662b6dd668dcf8eb"
+}

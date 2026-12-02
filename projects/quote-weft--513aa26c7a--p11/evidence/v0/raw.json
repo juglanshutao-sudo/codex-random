@@ -1,0 +1,50 @@
+{
+  "quote": "A tea?",
+  "initials": "AA",
+  "trials": [
+    {
+      "answers": [
+        "ATE",
+        "A"
+      ],
+      "missing": {},
+      "excess": {},
+      "match": true
+    },
+    {
+      "answers": [
+        "ATE",
+        "AX"
+      ],
+      "missing": {},
+      "excess": {
+        "X": 1
+      },
+      "match": false
+    },
+    {
+      "answers": [
+        "AT",
+        "A"
+      ],
+      "missing": {
+        "E": 1
+      },
+      "excess": {},
+      "match": false
+    },
+    {
+      "answers": [
+        "AT",
+        "AX"
+      ],
+      "missing": {
+        "E": 1
+      },
+      "excess": {
+        "X": 1
+      },
+      "match": false
+    }
+  ]
+}
