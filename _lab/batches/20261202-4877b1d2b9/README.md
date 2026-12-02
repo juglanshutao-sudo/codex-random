@@ -23,7 +23,7 @@
 
 | 槽位与作品 | 可体验的机制 | 状态与入口 |
 | --- | --- | --- |
-| [P05 双子文集](../../../gemtext-folio--4877--p05/) | 同源 Gemini 链接、章节与标题定位转换，保留预排版语义并生成 EPUB 阅读顺序与导航。 | 已登记，待研发验收  |
+| [P05 双子文集](../../../gemtext-folio--4877--p05/) | 同源 Gemini 链接、章节与标题定位转换，保留预排版语义并生成 EPUB 阅读顺序与导航。 | V1 已冻结，待独立复验 [演示](../../../gemtext-folio--4877--p05/example/fog-radio.epub) |
 | [P06 更正沿革](../../../notice-trails--4877--p06/) | 区分更新通知和被更新作品，规范 DOI、保留方向与原始字段、区分缺记录和无已知通知。 | V1 已冻结，独立审查中 [演示](../../../notice-trails--4877--p06/evidence/dossier.txt) |
 | [P07 试题计分镜](../../../item-weigh--4877--p07/) | 解析 QTI choiceInteraction、match_correct/map_response，对合法选项组合计分并给反直觉得分证据。 | 已登记，待研发验收  |
 | [P08 列表编号校样](../../../counter-specimen--4877--p08/) | 实现 CSS Counter Styles 的子集算法、范围、补位、负号与 fallback；能与真实浏览器示例核对。 | 已登记，待研发验收  |
