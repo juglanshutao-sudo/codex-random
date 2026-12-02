@@ -1,0 +1,10 @@
+eligible [2021, 2022, 2023, 2024] pooled 1461
+p, period, typical = 0 2470 2110
+p, period, typical = 10 1882/5 1661/5
+p, period, typical = 50 453/5 747/10
+p, period, typical = 90 111/5 2403/100
+p, period, typical = 100 453/100 1667/200
+token 0 status 0 result ('1.0', 'valid')
+token 1__0 status 2 result yearbook: CSV line 2: flow: expected a finite decimal in ASCII notation
+token 1E+9999999 status 2 result yearbook: CSV line 2: flow: decimal precision or exponent outside supported range
+token -0.5 status 2 result yearbook: CSV line 2: flow: expected a finite nonnegative value

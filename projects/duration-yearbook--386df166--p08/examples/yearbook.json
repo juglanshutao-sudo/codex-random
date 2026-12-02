@@ -10,12 +10,14 @@
     2023,
     2024
   ],
+  "flow_domain": "nonnegative",
   "pooled_days": 1461,
   "ledger": [
     {
       "water_year": 2020,
       "expected_days": 366,
       "valid_days": 2,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": "absent",
       "eligible": false,
@@ -32,6 +34,7 @@
       "water_year": 2021,
       "expected_days": 365,
       "valid_days": 365,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": null,
       "eligible": true,
@@ -41,6 +44,7 @@
       "water_year": 2022,
       "expected_days": 365,
       "valid_days": 365,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": null,
       "eligible": true,
@@ -50,6 +54,7 @@
       "water_year": 2023,
       "expected_days": 365,
       "valid_days": 365,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": null,
       "eligible": true,
@@ -59,6 +64,7 @@
       "water_year": 2024,
       "expected_days": 366,
       "valid_days": 366,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": "valid",
       "eligible": true,
@@ -68,6 +74,7 @@
       "water_year": 2025,
       "expected_days": 365,
       "valid_days": 2,
+      "negative_days": 0,
       "zero_days": 0,
       "leap_day": null,
       "eligible": false,
@@ -135,6 +142,116 @@
         "2022": "7.57",
         "2023": "9.15",
         "2024": "4.53"
+      }
+    }
+  ],
+  "threshold_exceedance": [
+    {
+      "threshold": "0",
+      "period": {
+        "at_least_days": 1461,
+        "equal_days": 0,
+        "valid_days": 1461,
+        "percent": "100.000000"
+      },
+      "typical_percent": "100.000000",
+      "annual": {
+        "2021": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2022": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2023": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2024": {
+          "at_least_days": 366,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "100.000000"
+        }
+      }
+    },
+    {
+      "threshold": "50",
+      "period": {
+        "at_least_days": 995,
+        "equal_days": 1,
+        "valid_days": 1461,
+        "percent": "68.104038"
+      },
+      "typical_percent": "64.383562",
+      "annual": {
+        "2021": {
+          "at_least_days": 318,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "87.123288"
+        },
+        "2022": {
+          "at_least_days": 223,
+          "equal_days": 1,
+          "valid_days": 365,
+          "percent": "61.095890"
+        },
+        "2023": {
+          "at_least_days": 247,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "67.671233"
+        },
+        "2024": {
+          "at_least_days": 207,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "56.557377"
+        }
+      }
+    },
+    {
+      "threshold": "100",
+      "period": {
+        "at_least_days": 689,
+        "equal_days": 2,
+        "valid_days": 1461,
+        "percent": "47.159480"
+      },
+      "typical_percent": "40.080470",
+      "annual": {
+        "2021": {
+          "at_least_days": 261,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "71.506849"
+        },
+        "2022": {
+          "at_least_days": 135,
+          "equal_days": 2,
+          "valid_days": 365,
+          "percent": "36.986301"
+        },
+        "2023": {
+          "at_least_days": 142,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "38.904110"
+        },
+        "2024": {
+          "at_least_days": 151,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "41.256831"
+        }
       }
     }
   ]

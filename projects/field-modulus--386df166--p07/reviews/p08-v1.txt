@@ -1,0 +1,14 @@
+Kakioka official exit 0 rows 2 {"quality": {"provenance_unknown": 2}, "rows": 2, "tolerance_nt": 1.0}
+  2015-03-17 46631.781632 0.081632 provenance_unknown 
+  2015-03-17 46631.341266 -0.058734 provenance_unknown 
+Independent HDZF exit 0 rows 4 {"quality": {"exceeds": 2, "unavailable": 1, "within": 1}, "rows": 4, "tolerance_nt": 1.0}
+  2024-02-29 500.000000 0.000000 within 
+  2024-02-29 500.000000 10.000000 exceeds 
+Invalid DOY exit 2 rows 0 field-modulus: line 7: DOY disagrees with DATE
+Calculated F exit 0 rows 4 {"quality": {"dependent": 3, "unavailable": 1}, "rows": 4, "tolerance_nt": 1.0}
+  2024-02-29 500.000000 0.000000 dependent 
+  2024-02-29 500.000000 10.000000 dependent 
+Decimal threshold ties exit 0 rows 2 {"quality": {"exceeds": 2}, "rows": 2, "tolerance_nt": 0.1}
+  2024-02-29 500.000000 0.100000 exceeds 
+  2024-02-29 500.000000 0.101000 exceeds 
+WDC concatenated block exit 2 rows 0 field-modulus: line 11: expected date, time, day of year and four components

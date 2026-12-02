@@ -78,9 +78,39 @@ class Yearbook(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn(msg, result.stderr)
 
+    def test_decimal_input_domain(self):
+        for raw in ["1__0", "1e9999999", "0e-9999999", "1" * 25, "９"]:
+            with self.subTest(raw=raw):
+                result = self.invoke([["A", "ft^3/s", "2024-02-29", raw]])
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("CSV line 2", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+        result = self.invoke(daily(2024, lambda i: "1.2e1"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(D(json.loads(result.stdout)["curves"][0]["period"]), 12)
+
+    def test_signed_and_threshold_ties(self):
+        rows = daily(2023, lambda i: -1 if i < 183 else 0)
+        rows += daily(2024, lambda i: 0 if i < 183 else 1)
+        rejected = self.invoke(rows)
+        self.assertEqual(rejected.returncode, 2)
+        result = self.invoke(rows, "--signed", "--threshold=-2,0,1,2", "--percent", "0,100")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["flow_domain"], "signed")
+        self.assertEqual([y["negative_days"] for y in data["ledger"]], [183, 0])
+        self.assertEqual([D(c["period"]) for c in data["curves"]], [1, -1])
+        low, zero, one, high = data["threshold_exceedance"]
+        self.assertEqual([row["period"]["at_least_days"] for row in (low,zero,one,high)], [731,548,183,0])
+        self.assertEqual(zero["period"]["equal_days"], 365)
+        self.assertEqual(zero["period"]["percent"], "74.965800")
+        self.assertEqual(zero["typical_percent"], "74.931507")
+        self.assertEqual(zero["annual"]["2023"]["valid_days"], 365)
+        self.assertEqual(zero["annual"]["2024"]["valid_days"], 366)
+
     def test_real_station(self):
         result = subprocess.run([sys.executable,str(ROOT / "yearbook.py"),str(ROOT / "examples/usgs-01491000.csv"),
-                                 "--percent","0,10,50,90,100"], capture_output=True, text=True)
+                                 "--percent","0,10,50,90,100","--threshold","0,50,100"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         data = json.loads(result.stdout)
         self.assertEqual(data["eligible_years"], [2021,2022,2023,2024])

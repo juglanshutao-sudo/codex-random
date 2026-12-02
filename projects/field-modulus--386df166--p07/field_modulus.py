@@ -4,6 +4,8 @@ import argparse
 import csv
 from collections import Counter
 from datetime import date
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 import json
 import math
 from pathlib import Path
@@ -24,7 +26,34 @@ def value(token):
             return None, reason
     if not re.fullmatch(r"[-+]?[0-9]{1,6}(?:[.][0-9]{1,3})?", token):
         raise ValueError(f"invalid field value {token!r}")
-    return float(token), None
+    return Decimal(token), None
+
+
+def read_tolerance(token):
+    try:
+        t = Decimal(token)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError("expected a decimal threshold") from None
+    if not t.is_finite() or t < 0:
+        raise argparse.ArgumentTypeError("tolerance must be finite and nonnegative")
+    return t
+
+
+def exceeds_limit(raw, tolerance):
+    # Physical readings have at most six integer and three fraction digits.
+    # Even the largest possible discrepancy falls below 3 million nT.
+    if tolerance >= 3_000_000:
+        return False
+    if "G" in raw:
+        return abs(raw["G"]) > tolerance
+    # In milli-nT units, S and f² are integers. Any nonzero difference
+    # |sqrt(S)-f| = |S-f²|/(sqrt(S)+f) exceeds 1e-13 nT on this input range.
+    t = Fraction(0) if tolerance < Decimal("1e-13") else Fraction(tolerance) * 1000
+    axes = "HZ" if "H" in raw else "XYZ"
+    squared = sum(int(raw[c] * 1000) ** 2 for c in axes)
+    scalar = int(raw["F"] * 1000)
+    lo, hi = scalar - t, scalar + t
+    return squared > hi * hi or (lo > 0 and squared < lo * lo)
 
 
 def schema(headers, columns):
@@ -74,7 +103,7 @@ def audit(tokens, code, layout, line, provenance, tolerance):
         h = math.hypot(x, y)
     if "D" in raw and h is not None and raw["D"] is not None:
         theta = math.radians(raw["D"] / 60)
-        x, y = h * math.cos(theta), h * math.sin(theta)
+        x, y = float(h) * math.cos(theta), float(h) * math.sin(theta)
     magnitude = math.hypot(h, z) if h is not None and z is not None else None
     diff = None
     quality = "unavailable"
@@ -85,12 +114,12 @@ def audit(tokens, code, layout, line, provenance, tolerance):
     else:
         method = "f_" + provenance
         if magnitude is not None and raw["F"] is not None:
-            diff = magnitude - raw["F"]
+            diff = magnitude - float(raw["F"])
     if diff is not None:
         if method in {"f_unknown", "f_calculated"}:
             quality = "provenance_unknown" if method == "f_unknown" else "dependent"
         else:
-            quality = "exceeds" if abs(diff) > tolerance else "within"
+            quality = "exceeds" if exceeds_limit(raw, tolerance) else "within"
     return dict(zip(FIELDS, (line, code, day, clock, layout, x, y, z, magnitude,
                              raw.get("F"), raw.get("G"), diff, method, quality, "|".join(notes))))
 
@@ -131,11 +160,9 @@ def main(argv=None):
     p.add_argument("file", help="IAGA-2002 text path or - for stdin")
     p.add_argument("--f-source", choices=("unknown", "independent", "calculated"), default="unknown",
                    help="origin of reported F, as verified from station metadata")
-    p.add_argument("--tolerance", type=float, default=1.0, metavar="NT",
+    p.add_argument("--tolerance", type=read_tolerance, default=Decimal("1"), metavar="NT",
                    help="absolute diagnostic threshold in nT (default 1)")
     args = p.parse_args(argv)
-    if not math.isfinite(args.tolerance) or args.tolerance < 0:
-        p.error("tolerance must be finite and nonnegative")
     try:
         if args.file == "-":
             output = list(rows(sys.stdin, args.f_source, args.tolerance))
@@ -145,8 +172,8 @@ def main(argv=None):
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         for row in output:
-            writer.writerow({k: f"{v:.6f}" if isinstance(v, float) else v for k, v in row.items()})
-        print(json.dumps({"rows": len(output), "tolerance_nt": args.tolerance,
+            writer.writerow({k: f"{v:.6f}" if isinstance(v, (float, Decimal)) else v for k, v in row.items()})
+        print(json.dumps({"rows": len(output), "tolerance_nt": str(args.tolerance),
                           "quality": Counter(r["quality"] for r in output)}, sort_keys=True), file=sys.stderr)
     except (ValueError, OSError) as exc:
         print(f"field-modulus: {exc}", file=sys.stderr)

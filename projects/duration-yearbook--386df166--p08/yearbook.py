@@ -6,9 +6,11 @@ import csv
 import json
 import re
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from datetime import date, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
+from fractions import Fraction
 from statistics import median
 
 DAY = timedelta(days=1)
@@ -17,17 +19,23 @@ USGS = {"monitoring_location_id", "unit_of_measure", "time", "value",
         "parameter_code", "statistic_id", "approval_status", "time_series_id", "qualifier"}
 
 
-def number(token, name):
+def number(token, name, signed=False):
+    # Python Decimal also accepts underscores and non-ASCII digits. The input
+    # format deliberately accepts only portable ASCII decimal notation.
+    if len(token) > 128 or not re.fullmatch(r"[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[Ee][+-]?[0-9]+)?", token):
+        raise ValueError(f"{name}: expected a finite decimal in ASCII notation")
     try:
         value = Decimal(token)
     except InvalidOperation:
         raise ValueError(f"{name}: invalid decimal {token!r}") from None
-    if not value.is_finite() or value < 0:
+    if not value.is_finite() or (not signed and value < 0):
         raise ValueError(f"{name}: expected a finite nonnegative value")
+    if len(value.as_tuple().digits) > 24 or not -100 <= value.as_tuple().exponent <= 100:
+        raise ValueError(f"{name}: decimal precision or exponent outside supported range")
     return value
 
 
-def read_daily(path):
+def read_daily(path, signed=False):
     records, qualifiers = {}, Counter()
     station = unit = series = None
     with open(path, encoding="utf-8-sig", newline="") as stream:
@@ -73,7 +81,7 @@ def read_daily(path):
                 elif raw.upper() in {"", "NA"}:
                     reason = "NA"
                 else:
-                    flow = number(raw, "flow")
+                    flow = number(raw, "flow", signed)
                     if native and field("qualifier"):
                         qualifiers[field("qualifier")] += 1
                 records[day] = (flow, reason)
@@ -106,7 +114,7 @@ def audit_year(year, records):
     if calendar.isleap(year):
         leap = records.get(date(year, 2, 29), (None, "absent"))[1] or "valid"
     ledger = {"water_year": year, "expected_days": expected, "valid_days": len(values),
-              "zero_days": values.count(0), "leap_day": leap, "eligible": len(values) == expected, "gaps": gaps}
+              "negative_days": sum(v < 0 for v in values), "zero_days": values.count(0), "leap_day": leap, "eligible": len(values) == expected, "gaps": gaps}
     return ledger, sorted(values, reverse=True)
 
 
@@ -128,7 +136,48 @@ def percentages(raw):
     return sorted(grid)
 
 
-def report(station, unit, records, qualifiers, grid):
+def threshold_grid(raw, signed):
+    if raw is None:
+        return []
+    values = [number(token.strip(), "threshold", signed) for token in raw.split(",")]
+    if len(set(values)) != len(values):
+        raise ValueError("thresholds must be unique")
+    return sorted(values)
+
+
+def percent_text(ratio):
+    scaled = 100 * Decimal(ratio.numerator) / Decimal(ratio.denominator)
+    return str(scaled.quantize(Decimal("0.000001")))
+
+
+def count_row(days, equal, total):
+    return {"at_least_days": days, "equal_days": equal, "valid_days": total,
+            "percent": percent_text(Fraction(days, total))}
+
+
+def empirical(complete, thresholds):
+    if not complete or not thresholds:
+        return []
+    ascending = {year: list(reversed(values)) for year, values in complete.items()}
+    result = []
+    for threshold in thresholds:
+        annual, rates = {}, []
+        all_days = all_equal = total = 0
+        for year, values in ascending.items():
+            left = bisect_left(values, threshold)
+            matched = len(values) - left
+            equal = bisect_right(values, threshold) - left
+            annual[year] = count_row(matched, equal, len(values))
+            rates.append(Fraction(matched, len(values)))
+            all_days += matched
+            all_equal += equal
+            total += len(values)
+        result.append({"threshold": threshold, "period": count_row(all_days, all_equal, total),
+                       "typical_percent": percent_text(median(rates)), "annual": annual})
+    return result
+
+
+def report(station, unit, records, qualifiers, grid, thresholds, signed):
     ledger, complete = [], {}
     for year in range(water_year(min(records)), water_year(max(records)) + 1):
         line, values = audit_year(year, records)
@@ -145,17 +194,24 @@ def report(station, unit, records, qualifiers, grid):
     return {"status": "ok" if complete else "no_complete_years", "station": station, "unit": unit,
             "method": "Weibull descending rank/(N+1), linear flow interpolation, endpoint clamp",
             "accepted_qualifiers_all_valid_rows": dict(qualifiers), "eligible_years": list(complete),
-            "pooled_days": len(pooled), "ledger": ledger, "curves": curves}
+            "flow_domain": "signed" if signed else "nonnegative",
+            "pooled_days": len(pooled), "ledger": ledger, "curves": curves,
+            "threshold_exceedance": empirical(complete, thresholds)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="UTF-8 daily CSV")
     parser.add_argument("--percent", default="5,10,25,50,75,90,95", help="comma-separated exceedance percentages")
+    parser.add_argument("--threshold", help="comma-separated discharge levels for direct counts of days >= level")
+    parser.add_argument("--signed", action="store_true", help="allow signed daily mean flow (e.g. reverse flow)")
     args = parser.parse_args()
     try:
         grid = percentages(args.percent)
-        output = report(*read_daily(args.input), grid)
+        thresholds = threshold_grid(args.threshold, args.signed)
+        with localcontext() as context:
+            context.prec = 512
+            output = report(*read_daily(args.input, args.signed), grid, thresholds, args.signed)
     except (OSError, ValueError, csv.Error) as error:
         print(f"yearbook: {error}", file=sys.stderr)
         return 2
