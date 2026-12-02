@@ -4,48 +4,110 @@ const saveKey = 'orchard.graft-table.v3', legacyKey = 'orchard.graft-table.v1';
 const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 let state, face, rot, frame=null, notice='', storageWarning='', draft=0;
 let baseline=null, stale=false, busy=false, incoming=null;
-let shared=!!navigator.locks;
-function loadCurrent() {
-  baseline=localStorage.getItem(saveKey);
-  const raw=baseline ?? localStorage.getItem(legacyKey);
-  state=raw ? Graft.decode(raw) : Graft.start(1601);
-  notice=raw?'已从上次的行动记录恢复果园。':'';
-  stale=false;
-}
-try {loadCurrent();}
-catch {state=Graft.start(1601);notice='未能读取上次的果园。';}
+let shared=!!navigator.locks, db=null, channel=null, pendingCheck=false;
 function memoryWarning() {storageWarning='此页仅在内存中继续，请使用棋谱交接保存。';}
-if(!shared) memoryWarning();
-function externalUpdate() {
-  if(shared && localStorage.getItem(saveKey)!==baseline) {stale=true;render();}
+function oldValue(key) {
+  try {return localStorage.getItem(key);} catch {return null;}
+}
+function openJournal() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('graft-table-journal',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('saves');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+    request.onblocked=()=>reject(new Error('棋谱库暂时无法打开'));
+  });
+}
+// The previous release used a localStorage snapshot. Consult it only if the journal is empty.
+function currentRaw() {
+  return new Promise((resolve,reject)=>{
+    const req=db.transaction('saves','readonly').objectStore('saves').get('current');
+    req.onsuccess=()=>resolve(req.result ?? oldValue(saveKey));
+    req.onerror=()=>reject(req.error);
+  });
+}
+function restore(raw) {
+  const input=raw ?? oldValue(legacyKey);
+  const restored=input ? Graft.decode(input) : Graft.start(1601);
+  state=restored;baseline=raw;stale=false;
+  notice=input?'已从上次的行动记录恢复果园。':'';
+}
+function becomeLocal() {
+  shared=false;stale=false;memoryWarning();
+}
+async function initialize() {
+  document.querySelector('main').inert=true;
+  let raw=oldValue(saveKey);
+  if(shared) {
+    try {
+      db=await openJournal();
+      db.onversionchange=()=>{db.close();becomeLocal();render();};
+      raw=await currentRaw();
+    } catch {becomeLocal();}
+  } else memoryWarning();
+  try {restore(raw);}
+  catch {state=Graft.start(1601);baseline=raw;notice='未能读取上次的果园。';}
+  try {
+    channel=new BroadcastChannel(saveKey);
+    channel.onmessage=externalUpdate;
+  } catch { /* A storage event also signals successful writes. */ }
+  firstChoice();render();
+  document.querySelector('main').inert=false;
+  document.documentElement.dataset.ready='true';
+  if(shared) await externalUpdate();
+}
+async function externalUpdate() {
+  if(!shared || !db || !state) return;
+  if(busy) {pendingCheck=true;return;}
+  const observed=baseline;
+  try {
+    const raw=await currentRaw();
+    if(busy) {pendingCheck=true;return;}
+    if(baseline===observed && raw!==baseline) {stale=true;render();}
+  } catch {becomeLocal();render();}
 }
 window.addEventListener('storage', e=>{
   if(e.key===saveKey || e.key===null) externalUpdate();
 });
-// Check inside the origin-wide lock. Events alone can arrive after a second tab's click.
+// IndexedDB serializes overlapping readwrite transactions from all renderer processes.
+// Compare and replace the authoritative revision in one transaction; publish only after commit.
+function replaceCurrent(expected,value) {
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('saves','readwrite');
+    const store=tx.objectStore('saves');
+    const req=store.get('current');
+    let applied=false;
+    req.onsuccess=()=>{
+      if((req.result ?? oldValue(saveKey))!==expected) return;
+      store.put(value,'current');applied=true;
+    };
+    tx.oncomplete=()=>resolve(applied);
+    tx.onabort=()=>reject(tx.error || new Error('棋谱事务中止'));
+  });
+}
 async function write(next,message) {
   if(stale || busy) return false;
   busy=true;
   let applied=false;
   try {
     if(shared) {
-      await navigator.locks.request(saveKey,()=>{
-        if(localStorage.getItem(saveKey)!==baseline) {stale=true;return;}
+      await navigator.locks.request(saveKey,async ()=>{
         const value=JSON.stringify({...JSON.parse(Graft.encode(next)),revision:crypto.randomUUID()});
-        localStorage.setItem(saveKey,value);
+        applied=await replaceCurrent(baseline,value);
+        if(!applied) {stale=true;return;}
         baseline=value;
-        applied=true;
+        try {localStorage.setItem(saveKey,value);}
+        catch {storageWarning='棋谱已存入本机数据库，可使用棋谱交接备份。';}
+        channel?.postMessage('saved');
       });
     } else applied=true;
-  } catch {
-    shared=false;memoryWarning();applied=true;
-  } finally {
-    busy=false;
-  }
+  } catch {becomeLocal();applied=true;}
+  finally {busy=false;}
   if(applied) {
     state=next;notice=message;frame=null;draft=0;firstChoice();
   }
   render();
+  if(pendingCheck) {pendingCheck=false;await externalUpdate();}
   return applied;
 }
 function firstChoice() {
@@ -156,8 +218,11 @@ $('offers').onclick=e=>{
   if(!b)return;
   draft=Number(b.dataset.contract);render();$('offers').children[draft].focus({preventScroll:true});
 };
-$('sync').onclick=()=>{
-  try {loadCurrent();frame=null;draft=0;firstChoice();notice='已载入其他标签的最新棋谱。';}
+$('sync').onclick=async ()=>{
+  let raw;
+  try {raw=await currentRaw();}
+  catch {becomeLocal();render();return;}
+  try {restore(raw);frame=null;draft=0;firstChoice();notice='已载入其他标签的最新棋谱。';}
   catch {notice='共享棋谱损坏。可先交接当前页的原局。';}
   render();
 };
@@ -208,4 +273,4 @@ $('accept').onclick=async ()=>{
 };
 $('dismiss').onclick=()=>$('handoff').close();
 $('rules').onclick=()=>$('manual').showModal();$('close').onclick=()=>$('manual').close();
-firstChoice();render();
+initialize();
