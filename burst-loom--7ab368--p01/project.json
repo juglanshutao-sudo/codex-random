@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P01",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "双突发交织台",
+  "category": "F",
+  "core_mechanism": "按组计算单校验可辨识性，穷举相位并核对模区间预测",
+  "purpose": "链路编码研究者比较相同冗余成本下连续、轮转与错相三种排布",
+  "main_user_action": "输入块尺寸和双段擦除间隔，逐包重放恢复与失败",
+  "inputs_outputs": "数据与擦除几何→实际解码、反例与区间图表",
+  "nearest_difference": "Stripe Salvage 做 RS 文件重组；这里检验擦除间隔如何击穿固定等成本分组",
+  "owner": "/root/p01",
+  "status": "V1 baseline",
+  "version": "V1",
+  "entry": "loom.py",
+  "demo": "examples/resonance.json",
+  "evidence": "evidence/summary.json",
+  "verify": "python3 verify.py"
+}

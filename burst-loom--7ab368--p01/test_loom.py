@@ -1,0 +1,93 @@
+import json
+import unittest
+from pathlib import Path
+
+from loom import Code, LAYOUTS, burst_mask, erase, replay
+from study import modulo_prediction
+
+
+def in_span(target, basis):
+    while target:
+        pivot = target.bit_length()
+        if pivot not in basis:
+            break
+        target ^= basis[pivot]
+    return target == 0
+
+
+def observable_ids(rows, erased, n):
+    # A source coordinate is determined by retained wire equations iff its
+    # unit vector lies in their GF(2) row span. No group-recovery rule here.
+    basis = {}
+    for i, r in enumerate(rows):
+        if i in erased:
+            continue
+        while r:
+            pivot = r.bit_length()
+            if pivot not in basis:
+                basis[pivot] = r
+                break
+            r ^= basis[pivot]
+    return {i for i in range(n) if in_span(1 << i, basis)}
+
+
+class Recovery(unittest.TestCase):
+    def test_equation_oracle_all_masks(self):
+        source = bytes((0, 90, 255, 0, 17, 200))
+        n = len(source)
+        for layout in LAYOUTS:
+            code = Code.build(3, 2, layout)
+            frame = code.encode(source)
+            impulses = [code.encode(bytes(int(j == k) for j in range(n))) for k in range(n)]
+            equations = [sum(int(b) << k for k, b in enumerate(column)) for column in zip(*impulses)]
+            for bits in range(1 << len(frame)):
+                mask = {i for i in range(len(frame)) if bits & (1 << i)}
+                values, restored = code.decode(erase(frame, mask))
+                expected = observable_ids(equations, mask, n)
+                self.assertEqual([source[i] if i in expected else None for i in range(n)], values)
+                self.assertEqual(set(restored), {i for i in expected if code.inverse[i] in mask})
+
+    def test_same_codewords_by_permutation(self):
+        source = bytes(range(12))
+        for layout in LAYOUTS:
+            code = Code.build(4, 3, layout)
+            self.assertEqual(sorted(code.order), list(range(12)))
+            self.assertEqual(code.encode(source)[12:], bytes((3, 2, 9, 8)))
+
+    def test_parity_and_zero_are_distinct(self):
+        config = json.loads(Path("examples/parity-loss.json").read_text())
+        for data in replay(config)["layouts"].values():
+            self.assertEqual(data["unknown_source_ids"], [0])
+            self.assertIsNone(data["decoded_source_bytes"][0])
+        config["erased_slots"] = [0]
+        for data in replay(config)["layouts"].values():
+            self.assertEqual(data["decoded_source_bytes"][0], 0)
+
+    def test_rfc_like_single_burst_and_formula(self):
+        for width in range(1,7):
+            code = Code.build(6, 3, "round_robin")
+            data = bytes(range(18))
+            for a in range(19-width):
+                actual, _ = code.decode(erase(code.encode(data), range(a, a+width)))
+                self.assertEqual(list(data), actual)
+        for l,r,d in ((1,4,6),(5,2,8),(3,5,4),(6,6,6)):
+            for a in range(19-d-r):
+                obs = erase(code.encode(data), burst_mask(a,d,l,r,18))
+                self.assertEqual(code.decode(obs)[0].count(None), modulo_prediction(6,l,r,d))
+
+    def test_input_errors(self):
+        cfg = json.loads(Path("examples/resonance.json").read_text())
+        for key,value in (("groups",False),("groups",0),("source_hex","0g"),("source_hex","ff")):
+            with self.assertRaises(ValueError):
+                replay(dict(cfg, **{key:value}))
+        for key,value in (("scope","ring"),("start",True),("distance",1),("first",0),("start",17)):
+            with self.assertRaises(ValueError):
+                replay(dict(cfg, bursts=dict(cfg["bursts"], **{key:value})))
+        del cfg["bursts"]
+        for slots in ([30], [-1], [0, 0], [True], 7):
+            with self.assertRaises(ValueError):
+                replay(dict(cfg, erased_slots=slots))
+
+
+if __name__ == "__main__":
+    unittest.main()
