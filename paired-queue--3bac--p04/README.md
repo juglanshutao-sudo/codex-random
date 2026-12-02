@@ -57,4 +57,4 @@ cmp exact.csv evidence/oracle.csv
 
 - [先于试验写下的方案及失败条件](PROTOCOL.md)和[三项参照的具体对照](REFERENCES.md)说明研究价值、假设和适用边界。
 - [原始成本](evidence/study/raw.csv)、[分组与逐种子统计](evidence/study/summary.json)、[实际终端结果](evidence/study-output.txt)、[解析复核](evidence/oracle.csv)与[推导](ORACLE.md)可逐项检查。
-- [版本与验证](VERSIONS.md)记录独立事件模拟核对、边界反例和修订。项目负责人为本批次 P04。CLI、实验参数、代码、测试、仿真数据及结果图为本项目创作。程序使用 Python 标准库、NumPy 和 SciPy；可选制图使用 Matplotlib。第三方论文、源码和图表均未随成品复制。仓库许可条款适用。
+- [版本与验证](VERSIONS.md)记录独立事件模拟核对、边界反例和修订。项目负责人为本批次 P04。CLI、实验参数、代码、测试、仿真数据及结果图为本项目创作。程序使用 Python 标准库、NumPy 和 SciPy；可选制图使用 Matplotlib。第三方论文、源码和图表均未随成品复制。本项目没有单独声明软件或数据许可证。

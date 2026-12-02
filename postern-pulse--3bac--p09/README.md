@@ -52,3 +52,5 @@ The recorded environment used Node 24.22.3, Python 3.12, Playwright 1.62.0 and C
 The [architecture and art-direction record](DESIGN.md) includes four alternatives, the three reference works read, and how the prototype differs from them. The [solved tapes and traces](evidence/solutions.json) contain spoilers. [Browser observations](evidence/browser-results.json), [mobile play](evidence/mobile.png) and the [edge interception](evidence/desktop-intercept.png) show actual runs.
 
 The P09 project owner produced the original static HTML, CSS, JavaScript, handwritten rules, three authored contracts and SVG artwork for this repository. The system fonts are supplied by the viewer’s device. No third-party code, fonts, game screenshots, datasets or licensed reference artwork are bundled. The three developer/publisher pages are design references. There is no claim of a commercial game playtest, generated-level solver or user study.
+
+This project has no separate software or artwork license declaration.

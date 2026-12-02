@@ -1,8 +1,16 @@
 # 自主研发实验室 · 20261201-3bac1db6
 
-本批登记序号 **642—657**。以下 13 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 8 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
+本批登记序号 **642—657**。以下 16 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 10 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
 
 [共同登记回执](registration.json) · [选题、备选与避重记录](discovery.md) · [根说明书](../../../Codex_自主研发实验室_项目说明书_v3.md) · [全库作品索引](../../catalog/README.md)
+
+## 从这里开始
+
+想先玩一局，可从 **Postern Pulse** 的第一封港口邮件开始。想动手创作，打开 **四人先后**，把领舞入拍从第 1 拍改到第 2 拍，观察另外三人的响应。想核对研究结论，可在 **Arc Design** 中比较理想测量与重复点位有系统误差时的相反排序。
+
+| 邮务中转站 · 规划一轮收发 | 四人先后 · 移动一个触发拍 | 骰面工坊 · 改造一个骰面 |
+|---|---|---|
+| [![邮务中转站桌面运行截图](../../../postern-pulse--3bac--p09/evidence/desktop.png)](../../../postern-pulse--3bac--p09/) | [![四人先后桌面运行截图](../../../cue-quartet--3bac--p10/evidence/desktop.png)](../../../cue-quartet--3bac--p10/) | [![骰面工坊桌面运行截图](../../../die-atelier--3bac--p13/evidence/desktop.png)](../../../die-atelier--3bac--p13/) |
 
 ## 项目与证据
 
@@ -20,10 +28,10 @@
 | P10 | [Cue Quartet · 四人先后](../../../cue-quartet--3bac--p10/) | 创作工具 | 排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。 | [实际浏览器完成编排、保存重开、打印表和动画导出；500 组舞谱与独立调度模型对照。](../../../cue-quartet--3bac--p10/evidence/desktop.png) | [评审通过](reviews/P10/README.md) |
 | P11 | [Merge Lexicon · 合并词典](../../../merge-lexicon--3bac--p11/) | AI 工作流 | 从训练文件学习字节对合并规则，解释新文件中每个 token 的来源、字节范围与还原过程。 | [从训练样本学得 64 条规则，7 条留出记录从 129 字节编码成 82 个 token，均逐字节解码还原。](../../../merge-lexicon--3bac--p11/evidence/audit.json) | [评审通过](reviews/P11/README.md) |
 | P12 | [Fault Choir · 电路故障合唱](../../../fault-choir--3bac--p12/) | 基础系统 | 比较单个信号固定高低电平时的输出签名，生成能区分候选线路故障的输入向量。 | [教学复用器的 8 个输入组合可完全枚举；见证输入可独立回放，超出搜索上限的等价关系保持未决。](../../../fault-choir--3bac--p12/evidence/mux.json) | [评审通过](reviews/P12/README.md) |
-| P13 | Die Atelier | 游戏 | Persistent physical die-face replacement trades future roll distributions against current order rewards. | — | 作者开发或评审中 |
+| P13 | [Die Atelier · 骰面工坊](../../../die-atelier--3bac--p13/) | 游戏 | 用骰子完成订单并永久更换骰面，当前订单的取舍会改变以后每次掷出的概率。 | [浏览器完成五张订单并逐步回放完整决策。同一组 256 个种子中自适应改面策略获得 232 次通关，保持原骰面策略获得 91 次。](../../../die-atelier--3bac--p13/evidence/refit.png) | [评审通过](reviews/P13/README.md) |
 | P14 | [Sheet Ohms · 四端薄膜方阻](../../../sheet-ohms--3bac--p14/) | 工程科研 | 按端子和电流正反向归并电压读数，核查互易性，再解不对称的 van der Pauw 方程。 | [三组已发表铝箔数据的求解值与表内结果相差不超过 0.075%；偏置算例恢复 100 Ω/□。](../../../sheet-ohms--3bac--p14/evidence/foil_comparison.csv) | [评审通过](reviews/P14/README.md) |
-| P15 | Pixel Opbook | 基础系统 | QOI 64-entry hashed pixel cache, run and modular deltas over RGB(A) with per-op attribution and strict end-marker validation. | — | 作者开发或评审中 |
-| P16 | Wind Triangle | 实用软件 | Rotate apparent wind-from vectors by vessel heading, add motion vectors by course and reference frame, preserve calm/unknown direction and cross-check reverse projection. | — | 作者开发或评审中 |
+| P15 | [Pixel Opbook · QOI 像素账簿](../../../pixel-opbook--3bac--p15/) | 基础系统 | 逐操作码追踪 QOI 文件中颜色、缓存和游程如何还原像素，并可双向转码。 | [8 对官方示例解码与 PNG 独立一致；四组用例与上游 C 编解码器双向互读。](../../../pixel-opbook--3bac--p15/evidence/workshop.txt) | [评审通过](reviews/P15/README.md) |
+| P16 | [Wind Triangle · 船上风三角](../../../wind-triangle--3bac--p16/) | 实用软件 | 将相对船首的风、航向及对地航迹分开，反算地面风与有足够观测时的水面风，再正向投影。 | [10 条船舶实测记录中，用船首向计算的风矢量均方根差为 0.0435 节，用对地航迹代替后为 0.3934 节。](../../../wind-triangle--3bac--p16/evidence/lasker-trace.csv) | [评审通过](reviews/P16/README.md) |
 
 ## 本地体验
 
@@ -61,11 +69,11 @@
 
 ### P09 · Postern Pulse · 邮务中转站
 
-进入[项目目录](../../../postern-pulse--3bac--p09/)，执行 `python3 -m http.server 8761 --bind 127.0.0.1`。细节见[运行说明](../../../postern-pulse--3bac--p09/README.md)、[参照与依据](../../../postern-pulse--3bac--p09/DESIGN.md)和[评审记录](reviews/P09/README.md)。
+进入[项目目录](../../../postern-pulse--3bac--p09/)，执行 `python3 -m http.server 8000 --bind 127.0.0.1`。细节见[运行说明](../../../postern-pulse--3bac--p09/README.md)、[参照与依据](../../../postern-pulse--3bac--p09/DESIGN.md)和[评审记录](reviews/P09/README.md)。
 
 ### P10 · Cue Quartet · 四人先后
 
-进入[项目目录](../../../cue-quartet--3bac--p10/)，执行 `python3 -m http.server 8760 --bind 127.0.0.1`。细节见[运行说明](../../../cue-quartet--3bac--p10/README.md)、[参照与依据](../../../cue-quartet--3bac--p10/docs/design.md)和[评审记录](reviews/P10/README.md)。
+进入[项目目录](../../../cue-quartet--3bac--p10/)，执行 `python3 -m http.server 8000 --bind 127.0.0.1`。细节见[运行说明](../../../cue-quartet--3bac--p10/README.md)、[参照与依据](../../../cue-quartet--3bac--p10/docs/design.md)和[评审记录](reviews/P10/README.md)。
 
 ### P11 · Merge Lexicon · 合并词典
 
@@ -75,9 +83,21 @@
 
 进入[项目目录](../../../fault-choir--3bac--p12/)，执行 `python3 choir.py examples/mux.bench examples/seed.vec --pair s/0 healthy`。细节见[运行说明](../../../fault-choir--3bac--p12/README.md)、[参照与依据](../../../fault-choir--3bac--p12/README.md)和[评审记录](reviews/P12/README.md)。
 
+### P13 · Die Atelier · 骰面工坊
+
+进入[项目目录](../../../die-atelier--3bac--p13/)，执行 `python3 -m http.server 8713 --bind 127.0.0.1`。细节见[运行说明](../../../die-atelier--3bac--p13/README.md)、[参照与依据](../../../die-atelier--3bac--p13/DESIGN.md)和[评审记录](reviews/P13/README.md)。
+
 ### P14 · Sheet Ohms · 四端薄膜方阻
 
 进入[项目目录](../../../sheet-ohms--3bac--p14/)，执行 `python3 sheet_ohms.py examples/asymmetric.csv`。细节见[运行说明](../../../sheet-ohms--3bac--p14/README.md)、[参照与依据](../../../sheet-ohms--3bac--p14/REFERENCES.md)和[评审记录](reviews/P14/README.md)。
+
+### P15 · Pixel Opbook · QOI 像素账簿
+
+进入[项目目录](../../../pixel-opbook--3bac--p15/)，执行 `python3 opbook.py inspect examples/workshop.qoi`。细节见[运行说明](../../../pixel-opbook--3bac--p15/README.md)、[参照与依据](../../../pixel-opbook--3bac--p15/evidence/references.md)和[评审记录](reviews/P15/README.md)。
+
+### P16 · Wind Triangle · 船上风三角
+
+进入[项目目录](../../../wind-triangle--3bac--p16/)，执行 `python3 wind.py recover examples/lasker.csv --unit m/s`。细节见[运行说明](../../../wind-triangle--3bac--p16/README.md)、[参照与依据](../../../wind-triangle--3bac--p16/evidence/references.md)和[评审记录](reviews/P16/README.md)。
 
 ## 执行与复验
 
@@ -85,6 +105,8 @@
 
 本批使用宿主提供的独立上下文，每次最多 1 位主协调者和 6 位工作者。研究项目每项由不同于作者的三名评审检查问题与文献、方法与实现、独立复现与反例。科研负责人在运行主实验前将协议摘要与哈希发送给协调者；项目 Git 历史中首次协议提交同时包含结果。各评审在固定版本上独立检查结论与结果。评审目录保留报告、复验版本和未纳入结论的边界。独立角色标识、需求依据、运行示例与被审代码提交也可在项目的 `project.json` 查看。
 
-安装各项目 README 中列出的依赖后，在仓库根目录运行 `python3 _lab/batches/20261201-3bac1db6/verify.py --tests` 可在临时副本中执行本批的便携测试。完整实验和浏览器端到端测试的命令在各项目 README 中。
+安装各项目 README 中列出的依赖后，在仓库根目录运行 `python3 _lab/batches/20261201-3bac1db6/verify.py --tests` 可在临时副本中执行本批的便携测试。完整实验和浏览器端到端测试的命令在各项目 README 中。见[批次复验输出](verification.txt)和[独立交付抽查](portfolio-audit.md)。
+
+许可按各项目文件和第三方来源分别说明。就本次交付版本，P02、P04、P09、P11、P12 没有单独声明项目许可证，仓库根目录没有统一的 LICENSE 或 COPYING 文件。P02、P04、P09 在最终打包时补充或校正了 README 的许可说明；独立交付抽查记录了三个修订文件的对象号。与各自被审版本相比，16 个项目的程序、测试、数据与运行证据一致。
 
 不同用户启动的并发团队均使用同一登记分支。批次分支为 `lab/20261201-3bac1db6`，规范交付分支为 `main`。恢复时按原登记号和已保存项目继续，详见[登记提交](https://github.com/juglanshutao-sudo/codex-random/commit/4aecfe59c543a1f8db18a2ea8ba8d81a11857438)。
