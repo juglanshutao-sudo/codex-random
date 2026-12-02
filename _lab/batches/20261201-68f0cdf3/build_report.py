@@ -59,6 +59,10 @@ def render():
              '## 选题、工作分工与保存', '',
              '主智能体核对了 63 个历史项目。共同登记分支接纳本批序号 626–641。16 名负责人在互不重叠的目录实施，实际并发上限为一名主智能体和六名子智能体。四项研究的文献、方法与复现分别由三个独立任务负责。各项目评审页列有角色、问题、实测和对应提交。', '',
              '[登记回执](registration.json) · [环境与分工](environment.md) · [备选与避重](alternatives.md) · [全部选题](selection.json) · [仓库总索引](../../catalog/README.md)', '']
+    lines += ['## 复核记录', '',
+              '[六项工具交叉试用](practical-crosscheck.md) · [来源和使用说明订正](reference-updates.json)', '']
+    if (BATCH / 'publication-audit.md').is_file():
+        lines += ['[16 项参照、需求来源及交付链接核对](publication-audit.md)', '']
     if len(ready) == 16:
         lines += ['## 建议先体验', '',
                   '- **盐场值班**。在浏览器里试一次精确装船，再撤回。提前一潮拿奖金和等待下一单会怎样改变池中盐量，回放可以逐步比较。',

@@ -27,6 +27,10 @@
 
 [登记回执](registration.json) · [环境与分工](environment.md) · [备选与避重](alternatives.md) · [全部选题](selection.json) · [仓库总索引](../../catalog/README.md)
 
+## 复核记录
+
+[六项工具交叉试用](practical-crosscheck.md) · [来源和使用说明订正](reference-updates.json)
+
 ## 建议先体验
 
 - **盐场值班**。在浏览器里试一次精确装船，再撤回。提前一潮拿奖金和等待下一单会怎样改变池中盐量，回放可以逐步比较。
