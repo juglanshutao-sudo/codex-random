@@ -1,0 +1,100 @@
+{
+  "sample_rate_hz": 8000,
+  "wav_sha256": [
+    "6b3eaace206209a00447a06c563aaeb7bbc3df380f7ab4ce82029eae11bcae85",
+    "deb71fe68618c0b3b346c51c1df374b5f308f3f02c4a130dbb8fe007c5354973"
+  ],
+  "role_order": "source_ms observed_ms role label",
+  "measured": [
+    [
+      0,
+      1000,
+      "initial",
+      "head"
+    ],
+    [
+      1100,
+      2372,
+      "listen",
+      "gate latch"
+    ],
+    [
+      2300,
+      3879,
+      "listen",
+      "radio click"
+    ],
+    [
+      3400,
+      5258,
+      "listen",
+      "chain tap"
+    ],
+    [
+      4700,
+      6873,
+      "listen",
+      "meter tick"
+    ],
+    [
+      6000,
+      8500,
+      "initial",
+      "slow section ends"
+    ],
+    [
+      7100,
+      9600,
+      "listen",
+      "rope snap"
+    ],
+    [
+      9000,
+      11500,
+      "listen",
+      "bell"
+    ],
+    [
+      10000,
+      12500,
+      "detail",
+      "speed ramp begins"
+    ],
+    [
+      11000,
+      13870,
+      "detail",
+      "speed ramp turns"
+    ],
+    [
+      11300,
+      14060,
+      "listen",
+      "stern wash"
+    ],
+    [
+      12000,
+      14500,
+      "initial",
+      "tail"
+    ]
+  ],
+  "exports": [
+    {
+      "landmarks": "landmarks.csv",
+      "exit_code": 3,
+      "max_abs_ms": 260,
+      "median_abs_ms": 3,
+      "before_sha256": "2cc36a71f8f1bf2aeae7afa2fc34f9afa7320464f52af51d75ba0fcbe2d3de00",
+      "after_sha256": "2cc36a71f8f1bf2aeae7afa2fc34f9afa7320464f52af51d75ba0fcbe2d3de00"
+    },
+    {
+      "landmarks": "landmarks-final.csv",
+      "exit_code": 0,
+      "max_abs_ms": 8,
+      "median_abs_ms": 2,
+      "before_sha256": "2cc36a71f8f1bf2aeae7afa2fc34f9afa7320464f52af51d75ba0fcbe2d3de00",
+      "after_sha256": "9ad3ebca549a076cac79a8af066bd5154e3eb8bce1564ea009cd05cd2e2a6912"
+    }
+  ]
+}

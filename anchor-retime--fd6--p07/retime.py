@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 import tempfile
 
@@ -101,17 +102,21 @@ class Warp:
             return len(self.anchors) - 1
         return bisect_right(self.sources, t)
 
-    def mark(self, stamp, where):
-        old = millis(stamp)
+    def predict(self, old, where):
         index = self.locate(old)
         band = self.bands[index]
         if band.name in ("before", "after") and self.policy == "reject":
-            raise Problem("outside", f"{where}: {stamp} is {band.name} anchor coverage; add a landmark or select --outside offset/extend")
+            raise Problem("outside", f"{where}: {old} ms is {band.name} anchor coverage; add a landmark or select --outside offset/extend")
         numerator = band.left[1] * band.slope.denominator + (old - band.left[0]) * band.slope.numerator
         if numerator < 0:
-            raise Problem("negative", f"{where}: {stamp} maps before zero; revise the first landmark or outside policy")
+            raise Problem("negative", f"{where}: {old} ms maps before zero; revise the first landmark or outside policy")
         # Round exact nonnegative ratios to nearest millisecond, ties up.
         new = (2 * numerator + band.slope.denominator) // (2 * band.slope.denominator)
+        return new, band
+
+    def mark(self, stamp, where):
+        old = millis(stamp)
+        new, band = self.predict(old, where)
         previous = self.seen_target.get(new)
         if previous and previous[0] != old:
             raise Problem("collision", f"{where}: {old} ms and {previous[0]} ms ({previous[1]}) both round to {new} ms; revise nearby anchors")
@@ -239,24 +244,80 @@ def retime(data, anchors, outside="reject", details=False):
     return "".join(lines.parts), report
 
 
-def publish(path, content, replace):
-    if path.is_symlink():
+def output_info(path, protected):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    if stat.S_ISLNK(info.st_mode):
         raise Problem("output_symlink", f"{path}: choose a regular output file")
+    if not stat.S_ISREG(info.st_mode):
+        raise Problem("output_type", f"{path}: only regular files can be replaced")
+    if any(os.path.samestat(info, item.stat()) for item in protected):
+        raise Problem("output_alias", "choose an output distinct from all inputs")
+    return info
+
+
+def publish(path, content, replace, protected):
+    previous = output_info(path, protected)
+    if previous is not None and not replace:
+        raise Problem("output_exists", f"{path} already exists; choose a fresh file or use --replace")
     fd, temporary = tempfile.mkstemp(prefix=".anchor-", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(content)
             f.flush()
+            if previous is not None:
+                os.fchmod(f.fileno(), previous.st_mode & 0o777)
             os.fsync(f.fileno())
-        if replace:
-            os.replace(temporary, path)
-        else:
+        if previous is None:
             try:
                 os.link(temporary, path)
             except FileExistsError as exc:
-                raise Problem("output_exists", f"{path} already exists; choose a fresh file or use --replace") from exc
+                raise Problem("output_exists", f"{path} appeared during publication; inspect and retry") from exc
+        else:
+            current = output_info(path, protected)
+            if current is None or not os.path.samestat(previous, current) or current.st_ctime_ns != previous.st_ctime_ns:
+                raise Problem("output_changed", f"{path} changed during retiming; inspect and retry")
+            os.replace(temporary, path)
     finally:
         Path(temporary).unlink(missing_ok=True)
+
+
+def heldout_report(data, anchors, policy, tolerance):
+    reader = csv.reader(io.StringIO(data, newline=""), strict=True)
+    if next(reader, None) != ["source_ms", "observed_ms", "label"]:
+        raise Problem("observation_header", "expected CSV header source_ms,observed_ms,label")
+    warp = Warp(anchors, policy)
+    fitted = set(warp.sources)
+    seen = set()
+    rows = []
+    for row in reader:
+        if not row:
+            continue
+        where = f"observations line {reader.line_num}"
+        if len(row) != 3 or any(re.fullmatch(r"[0-9]+", v) is None for v in row[:2]):
+            raise Problem("observation_value", f"{where}: expected two unsigned integer milliseconds and a label")
+        source, observed = map(int, row[:2])
+        if source in fitted:
+            raise Problem("observation_fitted", f"{where}: {source} ms is a fitted landmark; use an independent observation")
+        if source in seen:
+            raise Problem("observation_duplicate", f"{where}: {source} ms was already observed; choose a distinct event")
+        seen.add(source)
+        predicted, band = warp.predict(source, where)
+        rows.append(dict(label=row[2], source_ms=source, observed_ms=observed,
+                         predicted_ms=predicted, residual_ms=predicted-observed, band=band.name))
+    if not rows:
+        raise Problem("observation_count", "supply at least one independent observation")
+    signed = sorted(row["residual_ms"] for row in rows)
+    absolute = sorted(abs(value) for value in signed)
+    count = len(rows)
+    middle = (count - 1) // 2
+    over = None if tolerance is None else sum(value > tolerance for value in absolute)
+    return dict(count=count, median_residual_ms=signed[middle], median_absolute_ms=absolute[middle],
+                p95_absolute_ms=absolute[(95*count + 99)//100 - 1], max_absolute_ms=absolute[-1],
+                max_error_ms=tolerance, over_tolerance=over, passed=None if over is None else over == 0,
+                rows=rows)
 
 
 def display(report):
@@ -267,6 +328,14 @@ def display(report):
         print(f"{b['band']:<10} {b['slope']:<10} {b['marks']:>5} {b['cue_spans']:>11}")
     for cue in report.get("cue_timings", []):
         print(f"line {cue['line']} {cue['id'] or '(anonymous)'}  {cue['source_ms']} -> {cue['target_ms']} ms, inline {cue['inline_ms']}")
+
+    audit = report.get("observations")
+    if audit:
+        print(f"Held-out timing: {audit['count']} observations, median absolute error {audit['median_absolute_ms']} ms, worst {audit['max_absolute_ms']} ms")
+        for row in audit["rows"]:
+            print(f"  {row['label']!r}: source {row['source_ms']} ms, observed {row['observed_ms']} ms, predicted {row['predicted_ms']} ms ({row['residual_ms']:+d} ms)")
+        if audit["passed"] is not None:
+            print(f"  {audit['over_tolerance']} over the {audit['max_error_ms']} ms limit")
 
 
 def main(argv=None):
@@ -282,23 +351,36 @@ def main(argv=None):
             p.add_argument("--replace", action="store_true", help="atomically replace an existing output")
         p.add_argument("--outside", choices=["reject", "offset", "extend"], default="reject",
                        help="reject beyond landmarks (default), carry nearest offset, or extend nearest slope")
+        p.add_argument("--observations", type=Path, help="held-out CSV with source_ms,observed_ms,label")
+        p.add_argument("--max-error-ms", type=int, help="withhold release if any observation exceeds this absolute error")
         p.add_argument("--json", action="store_true", help="print a machine-readable report")
         p.add_argument("--details", action="store_true", help="include per-cue IDs, ranges and old/new inline timestamps")
     args = parser.parse_args(argv)
     try:
+        if args.max_error_ms is not None and (args.observations is None or args.max_error_ms < 0):
+            raise Problem("observation_tolerance", "--max-error-ms requires --observations and a nonnegative limit")
         anchors = read_anchors(args.anchors.read_bytes().decode("utf-8-sig"))
         data = args.vtt.read_bytes().decode("utf-8")
         rendered, report = retime(data, anchors, args.outside, args.details)
-        if args.command == "apply":
-            for protected in (args.vtt, args.anchors):
-                if args.output.exists() and args.output.samefile(protected):
-                    raise Problem("output_alias", "choose an output distinct from both inputs")
-            publish(args.output, rendered.encode("utf-8"), args.replace)
+        withheld = False
+        protected = [args.vtt, args.anchors]
+        if args.observations is not None:
+            data = args.observations.read_bytes().decode("utf-8-sig")
+            audit = heldout_report(data, anchors, args.outside, args.max_error_ms)
+            report["observations"] = audit
+            withheld = audit["passed"] is False
+            protected.append(args.observations)
+        if args.command == "apply" and not withheld:
+            publish(args.output, rendered.encode("utf-8"), args.replace, protected)
         report["mode"] = args.command
         if args.json:
             print(json.dumps(report, ensure_ascii=True, indent=2))
         else:
             display(report)
+        if withheld:
+            message = "held-out observations exceeded the requested tolerance; no subtitle was written"
+            print(json.dumps(dict(error="timing_accuracy", message=message)) if args.json else message, file=sys.stderr)
+            return 3
         return 0
     except (ValueError, csv.Error, OSError) as exc:
         code = getattr(exc, "code", "io" if isinstance(exc, OSError) else "input")

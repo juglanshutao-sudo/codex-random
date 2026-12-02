@@ -5,9 +5,9 @@
   "name": "anchor-retime",
   "category": "D",
   "core_mechanism": "Piecewise monotone rational time mapping of WebVTT cue boundaries and inline word timestamps with byte-preserving edits and a per-band audit.",
-  "version": "1.0",
-  "run": "python3 retime.py check examples/river.vtt examples/landmarks.csv --details",
-  "demo": "evidence/river-release.vtt",
+  "version": "1.2",
+  "run": "python3 retime.py check examples/river.vtt examples/landmarks-final.csv --observations examples/observations.csv --max-error-ms 20",
+  "demo": "evidence/river-final.vtt",
   "status": "in_review",
   "tests": "python3 -m unittest -v",
   "iterations": "ITERATIONS.md"

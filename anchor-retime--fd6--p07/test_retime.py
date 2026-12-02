@@ -1,14 +1,17 @@
 import csv
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 import json
+import os
+import stat
 from pathlib import Path
 import random
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from retime import Problem, Warp, format_like, read_anchors, retime
+from retime import Problem, Warp, format_like, heldout_report, publish, read_anchors, retime
 
 ROOT = Path(__file__).resolve().parent
 LANDMARKS = [(0,1000), (6000,8500), (12000,14500)]
@@ -121,6 +124,48 @@ class TimingTests(unittest.TestCase):
                 read_anchors("source_ms,target_ms\n" + rows)
 
 
+class ObservationTests(unittest.TestCase):
+    header = "source_ms,observed_ms,label\n"
+
+    def test_residuals_inclusive_limit_and_robust_summary(self):
+        data = (ROOT/"examples/observations.csv").read_text()
+        old = heldout_report(data, LANDMARKS, "reject", 20)
+        self.assertEqual([r["residual_ms"] for r in old["rows"]], [3,-4,-8,2,0,0,-260])
+        self.assertEqual((old["median_residual_ms"], old["median_absolute_ms"],old["p95_absolute_ms"]), (0,3,260))
+        self.assertFalse(old["passed"])
+        self.assertEqual(old["over_tolerance"],1)
+        improved = read_anchors((ROOT/"examples/landmarks-final.csv").read_text())
+        new = heldout_report(data, improved, "reject", 8)
+        self.assertTrue(new["passed"])
+        self.assertEqual(new["max_absolute_ms"],8)
+        self.assertEqual(new["rows"][-1]["residual_ms"], -1)
+
+    def test_input_order_and_independence(self):
+        sample = self.header + '2000,3503,"up, down"\n1000,2246,turn\n'
+        result = heldout_report(sample, LANDMARKS, "reject", None)
+        self.assertEqual([r["label"] for r in result["rows"]], ["up, down", "turn"])
+        self.assertEqual(result["median_residual_ms"], -3)
+        self.assertEqual(result["median_absolute_ms"], 3)
+        self.assertIsNone(result["passed"])
+        invalid = [("observation_header", "wrong"), ("observation_count", self.header),
+                   ("observation_value", self.header + "a,8,s"),
+                   ("observation_fitted", self.header + "6000,8000,copied"),
+                   ("observation_duplicate", self.header+"9000,5000,a\n9000,6000,b")]
+        for code, data in invalid:
+            with self.subTest(code=code), self.assertRaises(Problem) as ctx:
+                heldout_report(data, LANDMARKS, "reject", None)
+            self.assertEqual(ctx.exception.code,code)
+
+    def test_outside_and_observations_do_not_mutate_cue_collisions(self):
+        observations = self.header + "13000,15500,tail"
+        with self.assertRaisesRegex(Problem,"after anchor coverage"):
+            heldout_report(observations,LANDMARKS,"reject",0)
+        self.assertTrue(heldout_report(observations,LANDMARKS,"offset",0)["passed"])
+        close = self.header + "1,0,a\n2,0,b"
+        result = heldout_report(close, [(0,0),(100,1)], "reject",0)
+        self.assertTrue(result["passed"])
+
+
 class CommandTests(unittest.TestCase):
     def cli(self, *args):
         return subprocess.run([sys.executable, str(ROOT/"retime.py"), *map(str,args)],
@@ -162,6 +207,69 @@ class CommandTests(unittest.TestCase):
             out.symlink_to(src)
             self.assertEqual(self.cli("apply",src,anchors,out,"--replace").returncode,2)
             self.assertTrue(out.is_symlink())
+
+    def test_publish_mode_special_files_and_dangling_link(self):
+        src, anchors = ROOT/"examples/river.vtt", ROOT/"examples/landmarks.csv"
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)/"published.vtt"
+            out.write_text("delivered")
+            out.chmod(0o6754)
+            self.assertEqual(self.cli("apply",src,anchors,out,"--replace").returncode, 0)
+            self.assertEqual(stat.S_IMODE(out.stat().st_mode),0o754)
+            pipe = Path(d)/"pipeline"
+            os.mkfifo(pipe)
+            for special in (pipe, Path(d)):
+                r = self.cli("apply",src,anchors,special,"--replace","--json")
+                self.assertEqual((r.returncode,json.loads(r.stderr)["error"]), (2,"output_type"))
+            self.assertTrue(stat.S_ISFIFO(pipe.lstat().st_mode))
+            dangling = Path(d)/"link"
+            dangling.symlink_to(Path(d)/"absent")
+            r = self.cli("apply",src,anchors,dangling,"--replace","--json")
+            self.assertEqual((r.returncode,json.loads(r.stderr)["error"]), (2,"output_symlink"))
+            self.assertTrue(dangling.is_symlink())
+            alias = Path(d)/"source-alias"
+            private_source = Path(d)/"private.vtt"
+            private_source.write_bytes(src.read_bytes())
+            os.link(private_source, alias)
+            r = self.cli("apply",private_source,anchors,alias,"--replace","--json")
+            self.assertEqual((r.returncode,json.loads(r.stderr)["error"]), (2,"output_alias"))
+            self.assertEqual(list(Path(d).glob(".anchor-*")),[])
+
+    def test_changed_destination_during_staging(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d)/"delivery.vtt"
+            target.write_bytes(b"old")
+            def change_file(fd):
+                incoming = Path(d)/"other.vtt"
+                incoming.write_bytes(b"incoming version")
+                incoming.replace(target)
+            with patch("retime.os.fsync", side_effect=change_file), self.assertRaises(Problem) as fail:
+                publish(target, b"new", True, [])
+            self.assertEqual(fail.exception.code,"output_changed")
+            self.assertEqual(target.read_bytes(),b"incoming version")
+            self.assertEqual(list(Path(d).glob(".anchor-*")),[])
+
+    def test_holdout_gate_recovery_and_input_alias(self):
+        fixtures = ROOT/"examples"
+        src, orig, new = fixtures/"river.vtt", fixtures/"landmarks.csv", fixtures/"landmarks-final.csv"
+        obs = fixtures/"observations.csv"
+        config = ["--observations",obs,"--max-error-ms","20","--json"]
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)/"current.vtt"
+            out.write_bytes(b"previous version")
+            r = self.cli("apply",src,orig,out,"--replace",*config)
+            self.assertEqual((r.returncode,json.loads(r.stderr)["error"]), (3,"timing_accuracy"))
+            self.assertEqual(json.loads(r.stdout)["observations"]["over_tolerance"],1)
+            self.assertEqual(out.read_bytes(),b"previous version")
+            r = self.cli("apply",src,new,out,"--replace",*config)
+            self.assertEqual(r.returncode,0)
+            self.assertTrue(json.loads(r.stdout)["observations"]["passed"])
+            self.assertIn(b"00:10.500 --> 00:13.185", out.read_bytes())
+            r = self.cli("apply",src,new,obs,"--replace",*config)
+            self.assertEqual(json.loads(r.stderr)["error"],"output_alias")
+            for args in [("--max-error-ms","2"),("--max-error-ms","-1","--observations",obs)]:
+                r = self.cli("check",src,new,*args,"--json")
+                self.assertEqual((r.returncode,json.loads(r.stderr)["error"]), (2,"observation_tolerance"))
 
 if __name__ == "__main__":
     unittest.main()
