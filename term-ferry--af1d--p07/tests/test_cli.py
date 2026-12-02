@@ -2,12 +2,16 @@ import csv
 import gzip
 import hashlib
 import io
+from contextlib import redirect_stdout
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import term_ferry
 
 from ontology import InputError, Ontology, resolve
 
@@ -72,6 +76,35 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(self.rows('annotations.tsv')[0], {'key': 'first\nslide', 'id': 'GO:0005634'})
         self.assertEqual(self.rows('review.tsv')[0]['source_line'], '4')
+
+    def test_replacing_paths_during_migration_keeps_digests_of_parsed_bytes(self):
+        for compressed in (False, True):
+            with self.subTest(compressed=compressed):
+                suffix = '.gz' if compressed else ''
+                encode = gzip.compress if compressed else bytes
+                annotation = self.work / ('rows.tsv' + suffix)
+                obo = self.work / ('ontology.obo' + suffix)
+                out = self.work / ('report-' + str(compressed))
+                originals = {obo: encode((FIXTURES / 'curation.obo').read_bytes()),
+                             annotation: encode(b'term_id\nGO:9000101\n')}
+                for path, data in originals.items():
+                    path.write_bytes(data)
+                original_parse = term_ferry.migrate_tsv
+
+                def substitute_then_read(source, dest, column, process):
+                    for path in originals:
+                        swap = self.work / 'replacement'
+                        swap.write_bytes(encode(b'different content'))
+                        swap.replace(path)
+                    return original_parse(source, dest, column, process)
+
+                with patch.object(term_ferry, 'migrate_tsv', substitute_then_read), redirect_stdout(io.StringIO()):
+                    self.assertEqual(term_ferry.main(['migrate', str(obo), str(annotation),
+                                                      '--out', str(out)]), 0)
+                report = json.loads((out / 'manifest.json').read_text())
+                self.assertEqual(report['ontology']['sha256'], hashlib.sha256(originals[obo]).hexdigest())
+                self.assertEqual(report['annotations']['sha256'], hashlib.sha256(originals[annotation]).hexdigest())
+                self.assertEqual((out / 'annotations.tsv').read_text(), 'term_id\nGO:0005634\n')
 
     def test_malformed_late_row_discards_partial_report(self):
         source = self.work / 'bad.tsv'

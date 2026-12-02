@@ -1,0 +1,22 @@
+{
+  "title": "The Last Ferry · Act I",
+  "duration_ms": 2125,
+  "step_ms": 250,
+  "patch": {
+    "pier.wash": {"address": 1, "initial": 0},
+    "boat.rim": {"address": 12, "initial": 0},
+    "door.practical": {"address": 48, "initial": 32}
+  },
+  "scenes": {
+    "dusk": {"pier.wash": 255, "boat.rim": 192},
+    "horn": {"pier.wash": 0},
+    "door": {"door.practical": 240},
+    "exit": {"boat.rim": 0, "door.practical": 0}
+  },
+  "cues": [
+    {"id": "LX1", "at_ms": 0, "fade_ms": 1000, "scene": "dusk", "call": "Curtain clears the pier"},
+    {"id": "LX1.5", "at_ms": 375, "fade_ms": 500, "scene": "horn", "call": "First horn, lose the pier"},
+    {"id": "LX2", "at_ms": 625, "fade_ms": 0, "scene": "door", "call": "Latch strikes, cabin lamp on"},
+    {"id": "LX3", "at_ms": 1375, "fade_ms": 750, "scene": "exit", "call": "Boat disappears into fog"}
+  ]
+}

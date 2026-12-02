@@ -16,7 +16,12 @@ Created birch.json.
     2.92,
     2.96
   ],
-  "minimum_web_mm": 7.52
+  "full_kerf_mm": 0.16,
+  "minimum_web_mm": 7.52,
+  "checked_beam_width_mm": 0.16,
+  "remaining_web_mm": 7.36,
+  "beam_to_page_mm": 2.92,
+  "engraving_clearance_mm": 2.03
 }
 Logged observation 1 for slot 3.
 Logged observation 2 for slot 4.
@@ -39,7 +44,13 @@ Logged observation 3 for slot 5.
   "slot_paths_mm": [
     9.84
   ],
+  "full_kerf_mm": 0.16,
   "minimum_web_mm": 13.58,
+  "checked_beam_width_mm": 0.16,
+  "remaining_web_mm": 13.42,
+  "beam_to_page_mm": 2.92,
+  "engraving_clearance_mm": 2.83,
+  "between_cut_bands_mm": 5.84,
   "tab_path_mm": 10.16,
   "finished_clearance_mm": 0.0
 }
@@ -60,7 +71,12 @@ Logged observation 3 for slot 5.
     2.92,
     2.96
   ],
-  "minimum_web_mm": 7.52
+  "full_kerf_mm": 0.16,
+  "minimum_web_mm": 7.52,
+  "checked_beam_width_mm": 0.16,
+  "remaining_web_mm": 7.36,
+  "beam_to_page_mm": 2.92,
+  "engraving_clearance_mm": 2.03
 }
 {
   "kind": "pair",
@@ -73,7 +89,13 @@ Logged observation 3 for slot 5.
   "slot_paths_mm": [
     9.84
   ],
+  "full_kerf_mm": 0.16,
   "minimum_web_mm": 13.58,
+  "checked_beam_width_mm": 0.16,
+  "remaining_web_mm": 13.42,
+  "beam_to_page_mm": 2.92,
+  "engraving_clearance_mm": 2.83,
+  "between_cut_bands_mm": 5.84,
   "tab_path_mm": 10.16,
   "finished_clearance_mm": 0.0
 }

@@ -11,3 +11,5 @@ Added the full 480-case grid, three control families, exact condition bands, a 1
 Tested with CPython 3.12.14 on Linux and Matplotlib 3.10.8 for the optional figure. Six test methods exercise the arithmetic, coefficient identities, trace, threshold boundaries, population and reproducible exports. The full command sequence and exported evidence are in README.md. Skills used for the work included grill-me, brainstorming, writing-plans, test-driven-development, systematic-debugging and verification-before-completion. Sources were read via web search. The CLI uses only Python's standard library.
 
 V2 and V3 are reserved for independent review, targeted changes and release reproduction.
+
+V2 reproduced the reviewer's false positive after removing nine baseline failures and added a unique full-grid identity check. V3 reran the same inputs at seven decimal precisions, outside the registered decision; the report includes every failed identity. Seven regression tests pass and the 1,444 raw observations match the V1 export byte for byte.

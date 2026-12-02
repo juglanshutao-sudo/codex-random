@@ -1,7 +1,9 @@
 """Group identical Unicode outcomes before comparing any two hypotheses."""
+import bisect
 import codecs
+import math
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 LIMIT = 65536
 MIN_MARGIN = .25
@@ -23,6 +25,87 @@ def safe_preview(text, limit=100):
 
 def result(status, reason, **details):
     return dict(status=status, reason=reason, groups=[], excluded=[], evidence=[]) | details
+
+
+def region_risks(data, profiles, global_encodings, ceiling):
+    """Look for a second encoding even if it failed strict decoding of the whole file."""
+    counts = Counter(data)
+    entropy = -sum((n / len(data)) * math.log2(n / len(data)) for n in counts.values())
+    if len(data) >= 12 and entropy <= 2:
+        return [dict(kind="low_information", start=0, end=len(data),
+                     distinct_bytes=len(counts), entropy_bits=round(abs(entropy), 5))]
+    if len(data) < 48:
+        return []
+
+    # A window must not cut a character belonging to the full-file winner. When
+    # possible end on a whitespace boundary, shared by all supported encodings.
+    decoder = codecs.getincrementaldecoder(global_encodings[0])()
+    boundaries = [0]
+    for i, byte in enumerate(data, 1):
+        decoder.decode(bytes([byte]))
+        if not decoder.getstate()[0]:
+            boundaries.append(i)
+
+    def align(offset, slack):
+        available = boundaries[bisect.bisect_left(boundaries, offset - slack):
+                               bisect.bisect_right(boundaries, offset + slack)]
+        spaces = [n for n in available if n and data[n - 1] in b" \n\t\r"]
+        return min(spaces or available, key=lambda n: (abs(n - offset), n))
+
+    def at(offset, slack):
+        return align(offset, slack) if 0 < offset < len(data) else offset
+
+    segments = set()
+    for width, stride, slack in ((48, 24, 5), (18, 12, 3)):
+        starts = set(range(0, len(data) - stride + 1, stride)) | {len(data) - width}
+        for start in starts:
+            segments.add((at(start, slack), at(min(start + width, len(data)), slack)))
+    conflicts = []
+    for start, end in sorted(segments):
+        chunk = data[start:end]
+        short = len(chunk) < 24
+        if len(chunk) < 12 or sum(b >= 128 for b in chunk) < (4 if short else 6):
+            continue
+        texts = {}
+        for enc in {p.enc for p in profiles}:
+            try:
+                val = chunk.decode(enc)
+            except UnicodeDecodeError:
+                continue
+            if readable(val):
+                texts[enc] = val
+        local = defaultdict(list)
+        for p in profiles:
+            if p.enc in texts:
+                local[texts[p.enc]].append((sum(p.bits(chunk)) / len(chunk), p.enc, p.lang))
+        if len(local) < 2:
+            continue
+        ordered = sorted((min(models), val) for val, models in local.items())
+        (score, enc, lang), winning_text = ordered[0]
+        whole_text = texts[global_encodings[0]]
+        if winning_text == whole_text:
+            continue
+        # Compare against the cheapest model for the same Unicode text. A language
+        # switch that keeps the same encoding is therefore not an encoding switch.
+        (global_score, global_enc, global_lang) = min(local[whole_text])
+        gain = global_score - score
+        separation = ordered[1][0][0] - score
+        required_gain, required_separation = (1.4, .65) if short else (1.0, .45)
+        if score <= ceiling and gain >= required_gain and separation >= required_separation:
+            conflicts.append(dict(kind="segment_conflict", start=start, end=end,
+                                  encodings=sorted({m[1] for m in local[winning_text]}),
+                                  score_profile=f"{lang}/{enc}", bits_per_byte=round(score, 5),
+                                  preview=safe_preview(winning_text), global_preview=safe_preview(whole_text),
+                                  global_profile=f"{global_lang}/{global_enc}", global_bits_per_byte=round(global_score, 5),
+                                  gain_bits_per_byte=round(gain, 5), runner_margin=round(separation, 5)))
+    # Bound serialized output even for a file with many alternating regions.
+    witnesses = []
+    for region in sorted(conflicts, key=lambda w: -w["gain_bits_per_byte"]):
+        if all(region["end"] <= w["start"] or region["start"] >= w["end"] for w in witnesses):
+            witnesses.append(region)
+        if len(witnesses) == 6:
+            break
+    return sorted(witnesses, key=lambda w: w["start"])
 
 
 def analyze(data, profiles, *, margin=MIN_MARGIN, ceiling=MAX_BITS):
@@ -96,5 +179,11 @@ def analyze(data, profiles, *, margin=MIN_MARGIN, ceiling=MAX_BITS):
         status, reason = "equivalent", "领先译文对应多个编码标签"
     else:
         status, reason = "decided", "在受测候选中领先"
-    return result(status, reason, groups=[r[1] for r in ranks], excluded=excluded, evidence=evidence,
-                  margin=None if gap is None else round(gap, 5))
+    global_status = status
+    risks = region_risks(data, profiles, first["encodings"], ceiling)
+    if risks:
+        status = "review"
+        reason = "字节分布信息量过低" if risks[0]["kind"] == "low_information" else "局部译文与整篇候选分歧"
+    return result(status, reason, global_status=global_status,
+                  groups=[r[1] for r in ranks], excluded=excluded, evidence=evidence,
+                  risks=risks, margin=None if gap is None else round(gap, 5))

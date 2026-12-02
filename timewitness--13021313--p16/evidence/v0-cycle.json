@@ -1,0 +1,23 @@
+[
+  {
+    "label": "edit-proof",
+    "side": "min",
+    "start": "proof",
+    "end": "edit",
+    "weight": -3
+  },
+  {
+    "label": "press-cutoff",
+    "side": "max",
+    "start": "edit",
+    "end": "press",
+    "weight": 4
+  },
+  {
+    "label": "proof-press",
+    "side": "min",
+    "start": "press",
+    "end": "proof",
+    "weight": -2
+  }
+]

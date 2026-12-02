@@ -1,0 +1,454 @@
+P15  Proof of Weights
+Git commit 4d26d934a0236e02666f6c42c39d98b1d7303f3e
+
+$ python -B verify.py
+{
+  "verified_worlds": 156,
+  "questions_per_world": 9,
+  "charters_per_world": 6,
+  "classifications": {
+    "0": 264,
+    "1": 480,
+    "2": 192
+  },
+  "guaranteed_hearings": [
+    {
+      "act": 1,
+      "opening": [
+        0,
+        4
+      ],
+      "allowance": 6,
+      "maximum_paid": 5,
+      "paid_histogram": {
+        "0": 10,
+        "1": 15,
+        "2": 26,
+        "3": 69,
+        "4": 24,
+        "5": 12
+      },
+      "proofs_with_multiple_profiles": 124
+    },
+    {
+      "act": 2,
+      "opening": [
+        0
+      ],
+      "allowance": 6,
+      "maximum_paid": 6,
+      "paid_histogram": {
+        "1": 4,
+        "2": 12,
+        "3": 34,
+        "4": 64,
+        "5": 28,
+        "6": 14
+      },
+      "proofs_with_multiple_profiles": 125
+    },
+    {
+      "act": 3,
+      "opening": [],
+      "allowance": 7,
+      "maximum_paid": 7,
+      "paid_histogram": {
+        "2": 4,
+        "3": 12,
+        "4": 34,
+        "5": 64,
+        "6": 28,
+        "7": 14
+      },
+      "proofs_with_multiple_profiles": 125
+    }
+  ]
+}
+exit 0
+
+$ python -B verify_challenges.py
+{
+  "profiles": 156,
+  "unique_transcripts": 1479,
+  "allocations": 8874,
+  "categories": {
+    "proved": 1570,
+    "refuted": 6648,
+    "mixed": 656
+  },
+  "exact_ordered_witness_digest": "9068475841a34fb6b3428ce835f7f8a00111fd24018261e15dd2aa288d8b7e9e"
+}
+exit 0
+
+$ python -B revision_checks.py --output $TMPDIR/regressions
+{"before": "6 MOTIONS LEFT", "after": "5 MOTIONS LEFT", "log": ["Quay & Bank \u00b7 Ferry / Lamps", "Quay & Rise \u00b7 Ferry / Crane", "Quay & Bank \u00b7 Ferry / Crane"], "forward": [["Page 2 of 9", "next-page"], ["Page 3 of 9", "next-page"], ["Page 4 of 9", "next-page"], ["Page 5 of 9", "next-page"], ["Page 6 of 9", "next-page"], ["Page 7 of 9", "next-page"], ["Page 8 of 9", "next-page"], ["Page 9 of 9", "prev-page"]], "backward": [["Page 8 of 9", "prev-page"], ["Page 7 of 9", "prev-page"], ["Page 6 of 9", "prev-page"], ["Page 5 of 9", "prev-page"], ["Page 4 of 9", "prev-page"], ["Page 3 of 9", "prev-page"], ["Page 2 of 9", "prev-page"], ["Page 1 of 9", "next-page"]], "old_saves_resumed": ["draft", "verdict", "archive"], "counterexample_journeys": [{"device": "desktop", "seed": 3179, "clues": [[0, 1], [4, 0]], "allocation": [1, 0, 2], "compatible": 21, "support": 12, "witness_rankings": ["Crane \u203a Ferry \u203a Lamps", "Lamps \u203a Ferry \u203a Crane", "Crane \u203a Ferry \u203a Lamps"], "forecasts": [[1, 1, 1], [2, 1, 2], [3, 2, 0], [5, 0, 2], [6, 1, 1], [7, 1, 1], [8, 1, 2]], "paid_question": 2, "observed": 2, "posterior": 3, "support_after": 3, "zero_support_verified": true, "proven_verified": true}, {"device": "mobile", "seed": 16073, "clues": [[0, 1], [4, 1]], "allocation": [1, 0, 2], "compatible": 52, "support": 10, "witness_rankings": ["Ferry \u203a Lamps \u203a Crane", "Lamps \u203a Ferry \u203a Crane", "Crane \u203a Ferry \u203a Lamps"], "forecasts": [[1, 2, 2], [2, 2, 2], [3, 2, 0], [5, 1, 2], [6, 1, 1], [7, 1, 1], [8, 1, 2]], "paid_question": 3, "observed": 1, "posterior": 28, "support_after": 5, "zero_support_verified": true, "proven_verified": true}]}
+exit 0
+
+$ python -B browser_journey.py --output $TMPDIR/campaign
+{
+  "browser": "156.0.8078.79",
+  "journeys": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "folio": 3179,
+      "hearings": [
+        {
+          "hearing": 1,
+          "public_clues": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 5,
+              "left": 2,
+              "candidate_count_before": 21
+            }
+          ],
+          "assignment": [
+            1,
+            0,
+            2
+          ],
+          "proof": "3/3 signed \u00b7 2 first choices. 2 of 2 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        },
+        {
+          "hearing": 2,
+          "public_clues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 1,
+              "left": 1,
+              "candidate_count_before": 92
+            },
+            {
+              "pair": 3,
+              "left": 2,
+              "candidate_count_before": 56
+            },
+            {
+              "pair": 5,
+              "left": 0,
+              "candidate_count_before": 13
+            },
+            {
+              "pair": 7,
+              "left": 2,
+              "candidate_count_before": 5
+            }
+          ],
+          "assignment": [
+            2,
+            1,
+            0
+          ],
+          "proof": "3/3 signed \u00b7 3 first choices. 1 of 1 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        },
+        {
+          "hearing": 3,
+          "public_clues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 0,
+              "left": 1,
+              "candidate_count_before": 156
+            },
+            {
+              "pair": 1,
+              "left": 1,
+              "candidate_count_before": 92
+            },
+            {
+              "pair": 3,
+              "left": 2,
+              "candidate_count_before": 56
+            },
+            {
+              "pair": 5,
+              "left": 1,
+              "candidate_count_before": 13
+            },
+            {
+              "pair": 8,
+              "left": 0,
+              "candidate_count_before": 7
+            },
+            {
+              "pair": 4,
+              "left": 2,
+              "candidate_count_before": 2
+            }
+          ],
+          "assignment": [
+            1,
+            2,
+            0
+          ],
+          "proof": "3/3 signed \u00b7 2 first choices. 1 of 1 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        }
+      ],
+      "immediate_replay": [
+        "Narrow charter",
+        "Narrow charter",
+        "Narrow charter"
+      ],
+      "replay_ending": "The unfinished record",
+      "page_errors": []
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "folio": 16073,
+      "hearings": [
+        {
+          "hearing": 1,
+          "public_clues": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 1,
+              "left": 1,
+              "candidate_count_before": 52
+            },
+            {
+              "pair": 5,
+              "left": 1,
+              "candidate_count_before": 28
+            },
+            {
+              "pair": 6,
+              "left": 0,
+              "candidate_count_before": 16
+            },
+            {
+              "pair": 2,
+              "left": 1,
+              "candidate_count_before": 5
+            },
+            {
+              "pair": 7,
+              "left": 0,
+              "candidate_count_before": 3
+            }
+          ],
+          "assignment": [
+            0,
+            1,
+            2
+          ],
+          "proof": "3/3 signed \u00b7 2 first choices. 2 of 2 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        },
+        {
+          "hearing": 2,
+          "public_clues": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 1,
+              "left": 1,
+              "candidate_count_before": 92
+            },
+            {
+              "pair": 3,
+              "left": 2,
+              "candidate_count_before": 56
+            },
+            {
+              "pair": 5,
+              "left": 0,
+              "candidate_count_before": 13
+            },
+            {
+              "pair": 7,
+              "left": 2,
+              "candidate_count_before": 5
+            }
+          ],
+          "assignment": [
+            2,
+            1,
+            0
+          ],
+          "proof": "3/3 signed \u00b7 3 first choices. 1 of 1 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        },
+        {
+          "hearing": 3,
+          "public_clues": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "motions": [
+            {
+              "pair": 0,
+              "left": 2,
+              "candidate_count_before": 156
+            },
+            {
+              "pair": 1,
+              "left": 2,
+              "candidate_count_before": 32
+            },
+            {
+              "pair": 2,
+              "left": 1,
+              "candidate_count_before": 12
+            },
+            {
+              "pair": 5,
+              "left": 1,
+              "candidate_count_before": 8
+            },
+            {
+              "pair": 8,
+              "left": 0,
+              "candidate_count_before": 4
+            }
+          ],
+          "assignment": [
+            1,
+            0,
+            2
+          ],
+          "proof": "3/3 signed \u00b7 2 first choices. 2 of 2 profiles supported a strong charter for this allocation. The charter was proven before filing."
+        }
+      ],
+      "immediate_replay": [
+        "Strong charter",
+        "Narrow charter",
+        "Narrow charter"
+      ],
+      "replay_ending": "A divided house",
+      "page_errors": []
+    }
+  ]
+}
+exit 0

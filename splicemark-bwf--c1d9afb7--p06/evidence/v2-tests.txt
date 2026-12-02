@@ -1,0 +1,14 @@
+test_exact_riff_header_boundary (test_publication.PublishTests.test_exact_riff_header_boundary) ... ok
+test_kill_during_write_allows_exact_command_retry (test_publication.PublishTests.test_kill_during_write_allows_exact_command_retry) ... ok
+test_preserves_empty_existing_destination (test_publication.PublishTests.test_preserves_empty_existing_destination) ... ok
+test_racing_command_publishes_one_complete_set (test_publication.PublishTests.test_racing_command_publishes_one_complete_set) ... ok
+test_cross_midnight_and_preserve_existing_output (test_splicemark.TimelineTests.test_cross_midnight_and_preserve_existing_output) ... ok
+test_intersection_reads_with_source_offsets (test_splicemark.TimelineTests.test_intersection_reads_with_source_offsets) ... ok
+test_reject_invalid_metadata_or_missing_intersection (test_splicemark.TimelineTests.test_reject_invalid_metadata_or_missing_intersection) ... ok
+test_riff_corruption (test_splicemark.TimelineTests.test_riff_corruption) ... ok
+test_union_orders_channels_preserves_high_word_and_fills (test_splicemark.TimelineTests.test_union_orders_channels_preserves_high_word_and_fills) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.097s
+
+OK

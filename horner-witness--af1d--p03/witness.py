@@ -161,6 +161,10 @@ def counts(rows):
 
 
 def summarize(rows):
+    expected = {(c.key, c.family, c.degree, c.x.hex()) for c in cases()}
+    observed = {(r['case'], r['family'], r['degree'], r['x_hex']) for r in rows}
+    if len(rows) != len(expected) or observed != expected:
+        raise ValueError('registered grid needs each main and control case exactly once')
     primary = [r for r in rows if r['in_primary']]
     totals = counts(primary)
     baseline = [r for r in rows if r['family'] == 'main']
@@ -172,7 +176,7 @@ def summarize(rows):
         key = f"{r['family']} | {r['band']}"
         groups.setdefault(key, []).append(r)
     return dict(verdict='supported within declared grid' if supported else 'refuted on declared grid',
-                primary=totals, main_decimal_mismatches=discrepancies,
+                primary=totals, main_rows=len(baseline), main_decimal_mismatches=discrepancies,
                 primary_by_degree={n: counts([r for r in primary if r['degree'] == n])
                                    for n in (4, 7, 10, 13)},
                 by_family_and_condition={key: counts(group) for key, group in sorted(groups.items())})
@@ -185,7 +189,7 @@ def report(summary):
              f"{primary['qualifying']} of {primary['rows']} primary rows met both accuracy targets "
              f"({primary['qualifying']/primary['rows']:.1%}, required 80%). "
              f"The 160-digit result differed from correctly rounded exact truth on "
-             f"{summary['main_decimal_mismatches']} of 480 main-grid rows.", '',
+             f"{summary['main_decimal_mismatches']} of {summary['main_rows']} main-grid rows.", '',
              'A qualifying row improves the absolute error by at least 100×, strictly improves on '
              'ordinary evaluation and keeps compensated relative error below one part per million. '
              'A sign failure includes returning zero for a nonzero answer.', '',
@@ -217,6 +221,24 @@ def write_sweep(path, rows):
     return summary
 
 
+def precision_audit():
+    """Post-hoc sensitivity of decimal evaluation; the locked test stays at 160."""
+    main_cases = [case for case in cases() if case.family == 'main']
+    result = []
+    for precision in (80, 100, 160, 200, 250, 320, 400):
+        failures = []
+        with localcontext() as ctx:
+            ctx.prec = precision
+            for case in main_cases:
+                exact = case.factored(Fraction.from_float(case.x))
+                observed = horner([Decimal(a) for a in case.coefficients], Decimal.from_float(case.x))
+                if float(observed) != float(exact):
+                    failures.append(case.key)
+        result.append(dict(digits=precision, tested=len(main_cases), mismatches=len(failures),
+                           failed_cases=failures))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -224,10 +246,13 @@ def main():
     sweep.add_argument('--out', type=Path, required=True)
     trace = sub.add_parser('trace', help='emit one row and its per-step residuals as JSON')
     trace.add_argument('case', help='an ID from cases.csv, e.g. main-n10-plus-m23-k12')
+    sub.add_parser('precision', help='print the post-hoc decimal precision sensitivity audit as JSON')
     args = parser.parse_args()
     if (sys.float_info.radix, sys.float_info.mant_dig, sys.float_info.rounds) != (2, 53, 1):
         parser.error('requires binary64 with round to nearest')
-    if args.action == 'trace':
+    if args.action == 'precision':
+        print(json.dumps(precision_audit(), indent=2))
+    elif args.action == 'trace':
         case = next((c for c in cases() if c.key == args.case), None)
         if case is None:
             parser.error('unknown case ID; use an ID from cases.csv')

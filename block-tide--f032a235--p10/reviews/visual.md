@@ -9,3 +9,11 @@
 | 当前代数在画下清楚标大，Export SVG 则在顶栏；截图中的按钮未标出导出时刻。 | 当画面停在 0007 时，输出当前帧还是起始母版缺少文字确认。 | 给导出按钮或下载反馈标明当前代数，尤其在手机返回顶栏导出时。 |
 
 母版缩略图、目前所选油墨、纸上编号与打印图的关系可辨。规则表把每一项的 2×2 输入、输出放在一行，选择另一项后交换目的状态的操作文字明确。截图本身不能证明倒放实际回到母版。
+
+## 独立功能核对
+
+2026-12-01 19:04 UTC，任务 `/root/visual`，SHA `fb95f695f6cbfbdfde75854f50684c244c407f97`。在仓库运行 `git archive fb95f695 block-tide--f032a235--p10`，解至 `/tmp/visual-f032-P10`。Linux、Node 24.22.3、Python 3.12.14、Chromium 156.0.8078.79。首次打开四张盲审截图后才查看实现。核查 core.mjs 的环绕相位和刻痕时序、studio.mjs 的状态与导出、print.mjs 的矢量路径和例图。
+
+归档实跑 `node tests/spike.mjs` 和 `node tests/verify.mjs examples/worked-plate.json examples/worked-plate.svg`。三种母版、三条规则、两个起相、100 步带刻痕前后往返均通过，样例 JSON 可逐字节复现 SVG，11 类不合法文件均拒绝。`python3 tests/browser.py --out /tmp/visual-f032-P10/generated` 实际操作了第 7 代刻格、规则交换、墨组、双向播放、暂停、重开、下载、窄屏触控。实际输出包含 `Returned mother bitmap matches the original`。
+
+另写不导入任何项目模块的 `edition-check.py`。命令 `python edition-check.py /tmp/visual-f032-P10/generated` 逐个解码 SVG 墨段并核对下载 JSON 中的原始位图、规则及刻痕。程序独立正演到第 7 代，全部 8,064 个格子与实际 SVG 相同，其中 2,059 个着墨；刻痕位于 [7,4089]，倒行完整回归第零代。同一浏览器脚本可稳定复现先载入不合法会话、再点 Inspect 并检查有效格后，旧的“Could not open session”仍停在状态区，该图被当作干预成果展示。建议有效操作更新该反馈，重拍可定位刻痕的干预图。复验在第 7 代刻格后能读出该格与代数，并从手机近画面操作往返；导出仍与上述逐位核验相符。下载文件名和成功提示本来就包含当前代数，首次视觉建议针对点击前的提示。

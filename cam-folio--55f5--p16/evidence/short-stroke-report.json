@@ -1,0 +1,69 @@
+{
+  "name": "Short rise / undercut investigation",
+  "geometry": "external disk, centred translating follower, clockwise driver from +x",
+  "input_parameters": {
+    "base_radius_mm": 9.0,
+    "roller_radius_mm": 8.0,
+    "rpm": 60.0,
+    "pressure_limit_deg": 32.0
+  },
+  "sampling": {
+    "max_step_deg": 0.5,
+    "minimum_intervals_per_segment": 8,
+    "rows": 724,
+    "scope": "sampled local extrema, both sides of each junction"
+  },
+  "max_absolute_pressure_deg": 70.79510000775649,
+  "signed_pressure_at_peak": {
+    "value": 70.79510000775649,
+    "segment": 1,
+    "angle_deg": 9.5,
+    "side": "interior"
+  },
+  "minimum_offset_factor": {
+    "value": -2.245580715850986,
+    "segment": 1,
+    "angle_deg": 25.0,
+    "side": "left"
+  },
+  "rows_above_pressure_limit": 105,
+  "rows_at_local_offset_risk": 10,
+  "transitions": [
+    {
+      "angle_deg": 0.0,
+      "from_segment": 4,
+      "to_segment": 1,
+      "delta_d2s_mm_per_rad2": 518.4,
+      "delta_d3s_mm_per_rad3": 0.0,
+      "acceleration_jump": true,
+      "jerk_jump": false
+    },
+    {
+      "angle_deg": 25.0,
+      "from_segment": 1,
+      "to_segment": 2,
+      "delta_d2s_mm_per_rad2": 518.4,
+      "delta_d3s_mm_per_rad3": 0.0,
+      "acceleration_jump": true,
+      "jerk_jump": false
+    },
+    {
+      "angle_deg": 85.0,
+      "from_segment": 2,
+      "to_segment": 3,
+      "delta_d2s_mm_per_rad2": -0.0,
+      "delta_d3s_mm_per_rad3": -148.40742242281803,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    },
+    {
+      "angle_deg": 200.0,
+      "from_segment": 3,
+      "to_segment": 4,
+      "delta_d2s_mm_per_rad2": 0.0,
+      "delta_d3s_mm_per_rad3": 148.40742242281803,
+      "acceleration_jump": false,
+      "jerk_jump": true
+    }
+  ]
+}

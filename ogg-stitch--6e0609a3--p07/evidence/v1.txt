@@ -1,0 +1,16 @@
+test_cli_atomic_roundtrip (__main__.Verify.test_cli_atomic_roundtrip) ... ok
+test_continuation_conflict (__main__.Verify.test_continuation_conflict) ... ok
+test_damaged_recovery (__main__.Verify.test_damaged_recovery) ... ok
+test_ffprobe_audio_packet_hashes (__main__.Verify.test_ffprobe_audio_packet_hashes) ... ok
+test_fixture_rebuild (__main__.Verify.test_fixture_rebuild) ... ok
+test_flags_granule_sequence (__main__.Verify.test_flags_granule_sequence) ... ok
+test_libogg_and_granule_attribution (__main__.Verify.test_libogg_and_granule_attribution) ... ok
+test_offset_limit_and_truncation (__main__.Verify.test_offset_limit_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.318s
+
+OK
+FFprobe audio packets size/SHA-256 exact: 12 across 2 Opus links
+interleaved.ogg libogg serial/bytes/granule exact: 9 records lengths [1, 1, 0, 5, 255, 510, 3, 1, 6]
+two-tones.opus libogg serial/bytes/granule exact: 16 records lengths [19, 46, 95, 66, 59, 56, 62, 48, 19, 46, 88, 62, 59, 65, 60, 54]

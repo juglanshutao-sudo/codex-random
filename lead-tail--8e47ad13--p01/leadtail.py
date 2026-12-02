@@ -11,7 +11,9 @@ from collections import Counter
 from fractions import Fraction
 from itertools import accumulate
 from pathlib import Path
-from statistics import NormalDist, mean, stdev
+from statistics import mean, stdev
+
+from gaussian import normal_ceiling
 
 
 def integer(value):
@@ -46,8 +48,8 @@ def parse(doc):
     if not isinstance(doc["targets"], list) or not doc["targets"] or not all(isinstance(t, str) for t in doc["targets"]):
         raise ValueError("targets must be quoted probabilities, e.g. [\"0.95\"]")
     targets = [Fraction(t) for t in doc["targets"]]
-    if any(not 0 < float(t) < 1 for t in targets) or len(targets) != len(set(targets)):
-        raise ValueError("targets must be distinct and in (0,1) at floating-point precision")
+    if any(not 0 < t < 1 for t in targets) or len(targets) != len(set(targets)):
+        raise ValueError("targets must be distinct and in (0,1)")
     cycles, seeds = doc["cycles"], doc["seeds"]
     if not integer(cycles) or cycles < 1:
         raise ValueError("cycles must be a positive integer")
@@ -97,8 +99,7 @@ def quantile(pmf, target):
 def normal_stock(demand, lead, target):
     mu, var = moments(demand)
     days, day_var = moments(lead)
-    sigma = math.sqrt(days * var + mu ** 2 * day_var)
-    return max(0, math.ceil(mu * days + NormalDist().inv_cdf(float(target)) * sigma))
+    return normal_ceiling(mu * days, days * var + mu ** 2 * day_var, target)
 
 
 class Sampler:
@@ -179,7 +180,8 @@ def run(doc, out):
         staging.rename(out)
     print("law  target  normal_r  exact_service  simulated  exact_r")
     for n, t, baseline, srv, empirical, quant, _, _ in rows:
-        print(f"{n:4} {float(t):7.2%} {baseline:8} {float(srv):13.4%} {float(empirical):9.4%} {quant:8}")
+        label = f"{float(t):.2%}" if (t*10000).denominator == 1 else str(t)
+        print(f"{n:4} {label:>7} {baseline:8} {float(srv):13.4%} {float(empirical):9.4%} {quant:8}")
 
 
 def main():

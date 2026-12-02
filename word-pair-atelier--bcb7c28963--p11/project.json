@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P11",
+  "slot": "P11",
+  "project_path": "word-pair-atelier--bcb7c28963--p11",
+  "category": "E",
+  "core_mechanism": "含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性",
+  "inputs_outputs": "双语句对与待对齐句→词边、参数、留出评估及可订正对齐",
+  "owner": "/root/p11",
+  "main_user_action": "从平行句训练无监督翻译词典、对齐新句并检查词对后验",
+  "claim_event_id": "ddfadbd6f9534276b24f517c86045779",
+  "title": "Word Pair Atelier · 双语词对齐工作台",
+  "run": "python3 atelier.py score evidence/demo-model.json data/heldout.tsv",
+  "demo": "evidence/heldout-score.json",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "1e14ef0e884139cc17b5e3281905b425dd03e200",
+  "exploratory": false,
+  "demand_evidence": "https://www.nltk.org/api/nltk.translate.ibm1.html",
+  "reviewers": []
+}

@@ -1,0 +1,1477 @@
+{
+  "correct": {
+    "greedy": 52,
+    "modal": 28,
+    "viterbi": 58
+  },
+  "exact_pieces": {
+    "greedy": 2,
+    "modal": 0,
+    "viterbi": 2
+  },
+  "free_position_correct": {
+    "one_pin": 61,
+    "viterbi": 51
+  },
+  "free_positions": 91,
+  "notes": 103,
+  "passage_agreement": {
+    "distinct_notes": 103,
+    "distinct_passages": 12,
+    "groups": [
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "modal": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "viterbi": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          }
+        },
+        "notes": [
+          60,
+          64,
+          62,
+          65,
+          64,
+          67,
+          69,
+          67,
+          64
+        ],
+        "reference_ids": [
+          "hr01_turn_and_climb"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 7,
+            "best_whole_reference_matches": 7,
+            "mean_reference_matches": 7.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 7,
+            "best_whole_reference_matches": 7,
+            "mean_reference_matches": 7.0
+          }
+        },
+        "notes": [
+          76,
+          74,
+          72,
+          71,
+          69,
+          67,
+          69,
+          65,
+          64
+        ],
+        "reference_ids": [
+          "hr02_pivoted_fall"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 9,
+            "best_whole_reference_matches": 9,
+            "mean_reference_matches": 9.0
+          },
+          "modal": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "viterbi": {
+            "any_reference_matches": 9,
+            "best_whole_reference_matches": 9,
+            "mean_reference_matches": 9.0
+          }
+        },
+        "notes": [
+          61,
+          63,
+          64,
+          66,
+          68,
+          66,
+          64,
+          63,
+          61
+        ],
+        "reference_ids": [
+          "hr03_two_dark_steps"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 4.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 4,
+            "best_whole_reference_matches": 4,
+            "mean_reference_matches": 4.0
+          }
+        },
+        "notes": [
+          62,
+          65,
+          69,
+          69,
+          69,
+          67,
+          65,
+          62
+        ],
+        "reference_ids": [
+          "hr04_repeated_apex"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 9,
+            "best_whole_reference_matches": 9,
+            "mean_reference_matches": 9.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 9,
+            "best_whole_reference_matches": 9,
+            "mean_reference_matches": 9.0
+          }
+        },
+        "notes": [
+          67,
+          74,
+          71,
+          67,
+          76,
+          74,
+          71,
+          69,
+          67
+        ],
+        "reference_ids": [
+          "hr05_broad_reply"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "R",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 0,
+            "best_whole_reference_matches": 0,
+            "mean_reference_matches": 0.0
+          },
+          "modal": {
+            "any_reference_matches": 1,
+            "best_whole_reference_matches": 1,
+            "mean_reference_matches": 1.0
+          },
+          "viterbi": {
+            "any_reference_matches": 0,
+            "best_whole_reference_matches": 0,
+            "mean_reference_matches": 0.0
+          }
+        },
+        "notes": [
+          69,
+          71,
+          72,
+          74,
+          76,
+          72,
+          74
+        ],
+        "reference_ids": [
+          "hr06_short_pickup"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "modal": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "viterbi": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          }
+        },
+        "notes": [
+          43,
+          47,
+          50,
+          48,
+          47,
+          45,
+          43,
+          47,
+          50
+        ],
+        "reference_ids": [
+          "hl01_low_question"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 7,
+            "best_whole_reference_matches": 7,
+            "mean_reference_matches": 7.0
+          }
+        },
+        "notes": [
+          53,
+          52,
+          50,
+          48,
+          47,
+          45,
+          43,
+          45,
+          48
+        ],
+        "reference_ids": [
+          "hl02_sloped_walk"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 1,
+            "best_whole_reference_matches": 1,
+            "mean_reference_matches": 1.0
+          },
+          "modal": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "viterbi": {
+            "any_reference_matches": 1,
+            "best_whole_reference_matches": 1,
+            "mean_reference_matches": 1.0
+          }
+        },
+        "notes": [
+          49,
+          51,
+          54,
+          53,
+          51,
+          49,
+          46,
+          49
+        ],
+        "reference_ids": [
+          "hl03_double_black"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 8,
+            "best_whole_reference_matches": 8,
+            "mean_reference_matches": 8.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 8,
+            "best_whole_reference_matches": 8,
+            "mean_reference_matches": 8.0
+          }
+        },
+        "notes": [
+          41,
+          41,
+          48,
+          45,
+          48,
+          53,
+          48,
+          45,
+          41
+        ],
+        "reference_ids": [
+          "hl04_pulsed_leap"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 5,
+            "best_whole_reference_matches": 5,
+            "mean_reference_matches": 5.0
+          },
+          "modal": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "viterbi": {
+            "any_reference_matches": 5,
+            "best_whole_reference_matches": 5,
+            "mean_reference_matches": 5.0
+          }
+        },
+        "notes": [
+          55,
+          52,
+          48,
+          47,
+          50,
+          53,
+          55,
+          52
+        ],
+        "reference_ids": [
+          "hl05_short_bridge"
+        ]
+      },
+      {
+        "disputed_positions_1based": [],
+        "hand": "L",
+        "methods": {
+          "greedy": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          },
+          "modal": {
+            "any_reference_matches": 3,
+            "best_whole_reference_matches": 3,
+            "mean_reference_matches": 3.0
+          },
+          "viterbi": {
+            "any_reference_matches": 2,
+            "best_whole_reference_matches": 2,
+            "mean_reference_matches": 2.0
+          }
+        },
+        "notes": [
+          60,
+          57,
+          53,
+          50,
+          45,
+          50,
+          53,
+          52,
+          50
+        ],
+        "reference_ids": [
+          "hl06_broken_descent"
+        ]
+      }
+    ],
+    "methods": {
+      "greedy": {
+        "any_reference_matches": 52,
+        "best_whole_reference_matches": 52,
+        "mean_reference_matches": 52.0
+      },
+      "modal": {
+        "any_reference_matches": 28,
+        "best_whole_reference_matches": 28,
+        "mean_reference_matches": 28.0
+      },
+      "viterbi": {
+        "any_reference_matches": 58,
+        "best_whole_reference_matches": 58,
+        "mean_reference_matches": 58.0
+      }
+    },
+    "reference_rows": 12
+  },
+  "pieces": 12,
+  "pins_satisfied": 12,
+  "raw": [
+    {
+      "correct": {
+        "greedy": 3,
+        "modal": 3,
+        "one_pin": 4,
+        "viterbi": 3
+      },
+      "free_position_correct": {
+        "one_pin": 3,
+        "viterbi": 3
+      },
+      "hand": "R",
+      "id": "hr01_turn_and_climb",
+      "notes": [
+        60,
+        64,
+        62,
+        65,
+        64,
+        67,
+        69,
+        67,
+        64
+      ],
+      "pin_1based": [
+        5,
+        1
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3,
+          4,
+          3,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          3,
+          4,
+          3,
+          2
+        ],
+        "viterbi": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3,
+          4,
+          3,
+          2
+        ]
+      },
+      "reference": [
+        1,
+        3,
+        2,
+        4,
+        1,
+        3,
+        5,
+        3,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 7,
+        "modal": 2,
+        "one_pin": 7,
+        "viterbi": 7
+      },
+      "free_position_correct": {
+        "one_pin": 6,
+        "viterbi": 6
+      },
+      "hand": "R",
+      "id": "hr02_pivoted_fall",
+      "notes": [
+        76,
+        74,
+        72,
+        71,
+        69,
+        67,
+        69,
+        65,
+        64
+      ],
+      "pin_1based": [
+        5,
+        1
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          3,
+          4,
+          3,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          3,
+          4,
+          3,
+          2
+        ],
+        "viterbi": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          3,
+          4,
+          3,
+          2
+        ]
+      },
+      "reference": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        3,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 9,
+        "modal": 3,
+        "one_pin": 9,
+        "viterbi": 9
+      },
+      "free_position_correct": {
+        "one_pin": 8,
+        "viterbi": 8
+      },
+      "hand": "R",
+      "id": "hr03_two_dark_steps",
+      "notes": [
+        61,
+        63,
+        64,
+        66,
+        68,
+        66,
+        64,
+        63,
+        61
+      ],
+      "pin_1based": [
+        5,
+        3
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        "viterbi": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          1,
+          3,
+          2
+        ]
+      },
+      "reference": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 4,
+        "modal": 2,
+        "one_pin": 4,
+        "viterbi": 4
+      },
+      "free_position_correct": {
+        "one_pin": 3,
+        "viterbi": 3
+      },
+      "hand": "R",
+      "id": "hr04_repeated_apex",
+      "notes": [
+        62,
+        65,
+        69,
+        69,
+        69,
+        67,
+        65,
+        62
+      ],
+      "pin_1based": [
+        5,
+        5
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          4,
+          3,
+          2
+        ],
+        "viterbi": [
+          1,
+          3,
+          5,
+          5,
+          5,
+          4,
+          3,
+          2
+        ]
+      },
+      "reference": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 9,
+        "modal": 2,
+        "one_pin": 9,
+        "viterbi": 9
+      },
+      "free_position_correct": {
+        "one_pin": 8,
+        "viterbi": 8
+      },
+      "hand": "R",
+      "id": "hr05_broad_reply",
+      "notes": [
+        67,
+        74,
+        71,
+        67,
+        76,
+        74,
+        71,
+        69,
+        67
+      ],
+      "pin_1based": [
+        5,
+        5
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          5,
+          3,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          5,
+          3,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "viterbi": [
+          1,
+          5,
+          3,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "reference": [
+        1,
+        5,
+        3,
+        1,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 0,
+        "modal": 1,
+        "one_pin": 4,
+        "viterbi": 0
+      },
+      "free_position_correct": {
+        "one_pin": 3,
+        "viterbi": 0
+      },
+      "hand": "R",
+      "id": "hr06_short_pickup",
+      "notes": [
+        69,
+        71,
+        72,
+        74,
+        76,
+        72,
+        74
+      ],
+      "pin_1based": [
+        4,
+        2
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "viterbi": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          4
+        ]
+      },
+      "reference": [
+        2,
+        3,
+        1,
+        2,
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 2,
+        "modal": 3,
+        "one_pin": 8,
+        "viterbi": 3
+      },
+      "free_position_correct": {
+        "one_pin": 7,
+        "viterbi": 3
+      },
+      "hand": "L",
+      "id": "hl01_low_question",
+      "notes": [
+        43,
+        47,
+        50,
+        48,
+        47,
+        45,
+        43,
+        47,
+        50
+      ],
+      "pin_1based": [
+        5,
+        3
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          5,
+          3,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          5,
+          3,
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          2
+        ],
+        "viterbi": [
+          5,
+          3,
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          1
+        ]
+      },
+      "reference": [
+        5,
+        3,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        1
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 2,
+        "modal": 2,
+        "one_pin": 7,
+        "viterbi": 7
+      },
+      "free_position_correct": {
+        "one_pin": 6,
+        "viterbi": 6
+      },
+      "hand": "L",
+      "id": "hl02_sloped_walk",
+      "notes": [
+        53,
+        52,
+        50,
+        48,
+        47,
+        45,
+        43,
+        45,
+        48
+      ],
+      "pin_1based": [
+        5,
+        3
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          3,
+          4,
+          5,
+          4,
+          5,
+          4,
+          3,
+          2
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          1,
+          2,
+          3,
+          4,
+          5,
+          4,
+          3
+        ],
+        "viterbi": [
+          1,
+          3,
+          1,
+          2,
+          3,
+          4,
+          5,
+          4,
+          3
+        ]
+      },
+      "reference": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 1,
+        "modal": 3,
+        "one_pin": 5,
+        "viterbi": 1
+      },
+      "free_position_correct": {
+        "one_pin": 4,
+        "viterbi": 1
+      },
+      "hand": "L",
+      "id": "hl03_double_black",
+      "notes": [
+        49,
+        51,
+        54,
+        53,
+        51,
+        49,
+        46,
+        49
+      ],
+      "pin_1based": [
+        5,
+        3
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          5,
+          4,
+          3,
+          1,
+          2,
+          3,
+          4,
+          3
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          5,
+          4,
+          3,
+          2,
+          3,
+          4,
+          5,
+          3
+        ],
+        "viterbi": [
+          5,
+          4,
+          3,
+          1,
+          2,
+          3,
+          4,
+          3
+        ]
+      },
+      "reference": [
+        4,
+        3,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 8,
+        "modal": 2,
+        "one_pin": 8,
+        "viterbi": 8
+      },
+      "free_position_correct": {
+        "one_pin": 7,
+        "viterbi": 7
+      },
+      "hand": "L",
+      "id": "hl04_pulsed_leap",
+      "notes": [
+        41,
+        41,
+        48,
+        45,
+        48,
+        53,
+        48,
+        45,
+        41
+      ],
+      "pin_1based": [
+        5,
+        2
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          5,
+          5,
+          1,
+          3,
+          2,
+          1,
+          2,
+          3,
+          5
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          5,
+          5,
+          1,
+          3,
+          2,
+          1,
+          2,
+          3,
+          5
+        ],
+        "viterbi": [
+          5,
+          5,
+          1,
+          3,
+          2,
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "reference": [
+        5,
+        5,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 5,
+        "modal": 2,
+        "one_pin": 5,
+        "viterbi": 5
+      },
+      "free_position_correct": {
+        "one_pin": 4,
+        "viterbi": 4
+      },
+      "hand": "L",
+      "id": "hl05_short_bridge",
+      "notes": [
+        55,
+        52,
+        48,
+        47,
+        50,
+        53,
+        55,
+        52
+      ],
+      "pin_1based": [
+        5,
+        3
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          3,
+          5,
+          4,
+          3,
+          2,
+          1,
+          3
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          5,
+          4,
+          3,
+          2,
+          1,
+          3
+        ],
+        "viterbi": [
+          1,
+          3,
+          5,
+          4,
+          3,
+          2,
+          1,
+          3
+        ]
+      },
+      "reference": [
+        1,
+        2,
+        4,
+        5,
+        3,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "correct": {
+        "greedy": 2,
+        "modal": 3,
+        "one_pin": 3,
+        "viterbi": 2
+      },
+      "free_position_correct": {
+        "one_pin": 2,
+        "viterbi": 2
+      },
+      "hand": "L",
+      "id": "hl06_broken_descent",
+      "notes": [
+        60,
+        57,
+        53,
+        50,
+        45,
+        50,
+        53,
+        52,
+        50
+      ],
+      "pin_1based": [
+        5,
+        4
+      ],
+      "pin_satisfied": true,
+      "prediction": {
+        "greedy": [
+          1,
+          3,
+          5,
+          4,
+          5,
+          3,
+          2,
+          3,
+          4
+        ],
+        "modal": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "one_pin": [
+          1,
+          3,
+          5,
+          5,
+          4,
+          3,
+          2,
+          3,
+          4
+        ],
+        "viterbi": [
+          1,
+          3,
+          5,
+          4,
+          5,
+          3,
+          2,
+          3,
+          4
+        ]
+      },
+      "reference": [
+        1,
+        2,
+        3,
+        1,
+        4,
+        3,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "test_sha256": "eb6d5cd65eea497e3560ad6826d372f55ce2c165d102d4dfb3f44bc3098b843a",
+  "training_sha256": "1521ae452d3b7f0962bc07653881f9cf327fc3965fcd354b1934d0d675056c4e"
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "20261201-7f42d6a9-P05",
+  "batch_id": "20261201-7f42d6a9",
+  "slot": "P05",
+  "name": "Take Roll",
+  "category": "C",
+  "purpose": "现场录音师与声音剪辑",
+  "main_user_action": "把一组录音交接成场次和通道表",
+  "core_mechanism": "在 RIFF 块中解析 iXML 与 bext，展开多轨元数据并标记冲突和缺项",
+  "inputs_outputs": "WAV 文件 → 可追溯录音报告",
+  "distinct_from_related_projects": [
+    "与剪辑表审计和 CD 扇区分配不同，关注同期录音元数据"
+  ],
+  "title": "声场交班单 · Take Roll",
+  "owner_task": "/root/p05",
+  "path": "take-roll--7f42--p05",
+  "technical_form": "Python CLI",
+  "status": "研发与独立复验通过",
+  "version": "2b2e51fe0de5",
+  "source_commit": "2b2e51fe0de57c4a7e241f453fa7fd253eacadc7",
+  "entrypoint": "take_roll.py",
+  "run": "python take_roll.py \"examples/day/Unit A\" report",
+  "demo": "examples/report/clips.csv",
+  "evidence": [
+    "evidence/v3-tests.txt"
+  ],
+  "discovery": "../_lab/batches/20261201-7f42d6a9/report.md",
+  "registered_commit": "303e0586a4ca26ce331d4f6aa68608c3780433b1",
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_literature"
+  ],
+  "keywords": [
+    "BWF",
+    "iXML",
+    "声道交接"
+  ]
+}

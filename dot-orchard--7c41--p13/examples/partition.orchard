@@ -1,0 +1,12 @@
+# 第一幕 · 东园收到旧梨。西园离线摘除，同期东园重新登记。
+replicas west east hill
+add west 梨
+send west basket
+deliver basket east
+remove west 梨
+send west harvest
+add east 梨
+send east bloom
+checkpoint east
+expect west
+expect hill

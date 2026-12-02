@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P04",
+  "slot": "P04",
+  "project_path": "bitmap-census--bcb7c28963--p04",
+  "category": "G",
+  "core_mechanism": "分块稀疏数组及密集位图的交集基数，比较固定表示和阈值",
+  "inputs_outputs": "整数集合和查询→交集基数、存储字节及工作量",
+  "owner": "/root/p04",
+  "main_user_action": "选择容器表示并观察交集计算的成本",
+  "claim_event_id": "adf5384ccb0d463cbf32963c6189cbbc",
+  "title": "Bitmap Census · 倒排集合交集实验",
+  "run": "python3 -B experiment.py --out reproduced --repeats 5",
+  "demo": "evidence/primary.csv",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "0e443cc38d3b35aba9243d1ec7ce388ed91c1f32",
+  "exploratory": true,
+  "demand_evidence": "",
+  "reviewers": []
+}

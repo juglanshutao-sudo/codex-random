@@ -1,0 +1,136 @@
+{
+  "required_columns": [
+    2,
+    3
+  ],
+  "usable_windows": [
+    {
+      "start_depth": "103",
+      "first_line": 19,
+      "samples": 3,
+      "end_depth": "104",
+      "last_line": 21,
+      "span": "1"
+    }
+  ],
+  "grid_coverage": {
+    "available": true,
+    "absent_ranges": [
+      {
+        "start_depth": "101.5",
+        "end_depth": "101.5",
+        "samples": 1
+      }
+    ],
+    "expected": 9,
+    "observed": 8,
+    "absent": 1
+  },
+  "source": "intake.las",
+  "sha256": "81f36aeeb8fe13cf1bf180ae1be0139a34d016f4bf01507d8659b1016f8e758e",
+  "wrapped": false,
+  "declared": {
+    "STRT": "100",
+    "STOP": "104",
+    "STEP": "0.5",
+    "NULL": "-123.45"
+  },
+  "depth_unit": "FT",
+  "first_depth": "100",
+  "last_depth": "104",
+  "samples": 8,
+  "curves": [
+    {
+      "column": 1,
+      "mnemonic": "DEPT",
+      "unit": "FT",
+      "description": "Depth",
+      "header_line": 10,
+      "null_samples": 0
+    },
+    {
+      "column": 2,
+      "mnemonic": "GR",
+      "unit": "GAPI",
+      "description": "Gamma ray",
+      "header_line": 11,
+      "null_samples": 3
+    },
+    {
+      "column": 3,
+      "mnemonic": "CAL",
+      "unit": "IN",
+      "description": "Caliper diameter",
+      "header_line": 12,
+      "null_samples": 3
+    }
+  ],
+  "null_readings": 6,
+  "intervals": [
+    {
+      "column": 2,
+      "mnemonic": "GR",
+      "curve_unit": "GAPI",
+      "depth_unit": "FT",
+      "start_depth": "100.5",
+      "samples": 2,
+      "first_record_line": 15,
+      "first_value_line": 15,
+      "end_depth": "101",
+      "last_record_line": 16,
+      "last_value_line": 16
+    },
+    {
+      "column": 2,
+      "mnemonic": "GR",
+      "curve_unit": "GAPI",
+      "depth_unit": "FT",
+      "start_depth": "102",
+      "samples": 1,
+      "first_record_line": 17,
+      "first_value_line": 17,
+      "end_depth": "102",
+      "last_record_line": 17,
+      "last_value_line": 17
+    },
+    {
+      "column": 3,
+      "mnemonic": "CAL",
+      "curve_unit": "IN",
+      "depth_unit": "FT",
+      "start_depth": "100",
+      "samples": 1,
+      "first_record_line": 14,
+      "first_value_line": 14,
+      "end_depth": "100",
+      "last_record_line": 14,
+      "last_value_line": 14
+    },
+    {
+      "column": 3,
+      "mnemonic": "CAL",
+      "curve_unit": "IN",
+      "depth_unit": "FT",
+      "start_depth": "102",
+      "samples": 2,
+      "first_record_line": 17,
+      "first_value_line": 17,
+      "end_depth": "102.5",
+      "last_record_line": 18,
+      "last_value_line": 18
+    }
+  ],
+  "issues": [
+    {
+      "code": "depth_gap",
+      "line": 17,
+      "previous_line": 16,
+      "depth": "102",
+      "previous_depth": "101",
+      "observed": "1",
+      "declared": "0.5",
+      "depth_unit": "FT",
+      "skipped_steps": 1
+    }
+  ]
+}

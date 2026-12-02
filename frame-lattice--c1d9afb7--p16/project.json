@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-c1d9afb7-P16",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P16",
+  "title": "Frame Lattice · 桁架力学实验台",
+  "category": "F",
+  "owner": "/root/p16",
+  "directory": "frame-lattice--c1d9afb7--p16",
+  "purpose": "结构力学学习者研究平面铰接桁架的传力和失稳模态",
+  "core_mechanism": "组装杆件刚度、施加边界条件、求位移/轴力和支反力",
+  "inputs_outputs": "带单位的节点、杆件、约束及载荷 → 力学报告",
+  "technology": "Python + NumPy CLI",
+  "keywords": ["二维桁架", "虚功", "刚度矩阵", "机构"],
+  "status": "独立审查中",
+  "version": "V1",
+  "run": "python lattice.py examples/three_joint.json",
+  "demo": "evidence/v1/load-path.png",
+  "evidence": "evidence/v1/sweep.csv",
+  "exploratory": true
+}

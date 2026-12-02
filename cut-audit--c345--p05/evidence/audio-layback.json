@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "title": "Picture layback",
+  "rate": "24",
+  "mode": "ndf",
+  "cuts": [
+    {
+      "line": 2,
+      "event": "001",
+      "reel": "AX",
+      "track": "V",
+      "clip": "",
+      "black": false,
+      "source_in": "00:00:00:00",
+      "source_out": "00:00:01:00",
+      "record_in": "00:00:00:00",
+      "record_out": "00:00:01:00",
+      "source_start": 0,
+      "source_end": 24,
+      "record_start": 0,
+      "record_end": 24,
+      "source_duration": 24,
+      "record_duration": 24,
+      "raw": "001 AX V C 00:00:00:00 00:00:01:00 00:00:00:00 00:00:01:00"
+    },
+    {
+      "line": 6,
+      "event": "003",
+      "reel": "BP",
+      "track": "V",
+      "clip": "",
+      "black": false,
+      "source_in": "00:00:00:00",
+      "source_out": "00:00:01:00",
+      "record_in": "00:00:01:12",
+      "record_out": "00:00:02:12",
+      "source_start": 0,
+      "source_end": 24,
+      "record_start": 36,
+      "record_end": 60,
+      "source_duration": 24,
+      "record_duration": 24,
+      "raw": "003 BP V C 00:00:00:00 00:00:01:00 00:00:01:12 00:00:02:12"
+    }
+  ],
+  "issues": [
+    {
+      "code": "GAP",
+      "line": 6,
+      "message": "成片区间未被画面覆盖",
+      "related_line": 2,
+      "start": 24,
+      "end": 36,
+      "frames": 12
+    }
+  ],
+  "audio_events": 1,
+  "audio_annotations": [
+    {
+      "event": "002",
+      "line": 5,
+      "raw": "AUD  3",
+      "channel": "3"
+    }
+  ],
+  "segments": [
+    {
+      "first_line": 2,
+      "last_line": 6,
+      "start": 0,
+      "end": 60,
+      "covered": 48,
+      "gap_frames": 12,
+      "extra_layers": 0
+    }
+  ],
+  "barriers": 0
+}

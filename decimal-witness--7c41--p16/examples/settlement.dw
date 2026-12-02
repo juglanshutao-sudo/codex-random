@@ -1,0 +1,8 @@
+# A meter bills two identical fractional units, then rounds a half-cent rebate.
+usage = div 1 3
+again = div 1 3
+clear
+rebate = quantize 2.345 0.01
+invoice = sub 25.00 $rebate
+audit = quantize 1.2300 0.01
+zero = quantize -0.0001 0.01

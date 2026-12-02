@@ -18,11 +18,30 @@
     "F",
     "clock-orchard"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "3565899872cb7901187c07f7810504dc7453df13",
+  "status": "已交付",
+  "version": "V3",
+  "verified_code_commit": "dc7f2869fa7c8e3bf46cba581ad5dde088ebc0d7",
   "source": "README.md",
-  "review": null,
-  "evidence": null,
-  "demo": null
+  "review": "reviews/README.md",
+  "evidence": "sensitivity/trials.csv",
+  "demo": "clock-error.png",
+  "reviewers": [
+    "/root/science_literature",
+    "/root/science_method",
+    "/root/science_repro"
+  ],
+  "run": "python clock_orchard.py fit example.csv --method ts --query-s 35",
+  "references": [
+    "https://doi.org/10.1145/1031495.1031501",
+    "https://doi.org/10.1080/01621459.1968.10480934",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "clock_orchard.py": "827dc1ee8b1ff92fa502a94885c2f042ac8a91bbd7f2bc582204bf3832982960",
+    "plot_results.py": "09db2e0abfe2878741e888dfa7bafd46e3177f3cd621f2f434e911d4c2e86e56",
+    "sensitivity.py": "6b1a1cb525e3a0a03ad20074728db46cf399df9db8e0137ed43383a2198a13ab",
+    "test_clock_orchard.py": "f5f15df91a5804addf104c6226392b8fdcc1a2a1bdb517532aecf86c5ec1a397"
+  },
+  "remote_receipt": "https://github.com/juglanshutao-sudo/codex-random/commit/8c249adb80afaa4bff627dcefe4866187ec54bc7"
 }

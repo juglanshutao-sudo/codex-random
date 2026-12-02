@@ -1,0 +1,5 @@
+# Secondary scaling intervention
+
+The V1 guard deliberately gives up at exponent extremes. After independent review, test whether a power-of-two shift of all six coordinates can restore the certified fast decision in roughly uniformly scaled data. Choose a shared exponent from the largest absolute coordinate, and admit the second-stage filter only after verifying every nonzero coordinate scales into a normal, reversible range. Comparing the V1 guard with this path on the identical primary inputs isolates any change in fallback frequency. Keep the simpler V1 control callable for replication. The desired criterion is fewer exact calls on both extreme rescalings and zero new sign mismatches. Measure the time cost even if it increases.
+
+Separately check full-width random exponent mixtures, duplicate points and cyclic/reversed orders. Many mixed-exponent configurations cannot share a safe normalization and are expected to use integer arithmetic. These are supplementary stress checks and do not change the primary hypotheses.

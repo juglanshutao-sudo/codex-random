@@ -1,0 +1,87 @@
+P15 18975e72b98a4f40a439850be8627bcd2831e0d4:type-tide--a93e6c--p15
+$ python3 -B make.py check
+{
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "size": [
+    960,
+    540
+  ],
+  "fps": "24/1",
+  "decoded_frames": 648,
+  "duration": 27.0,
+  "audio_streams": 0
+}
+$ python3 -B verify.py
+{
+  "frames_read": 648,
+  "join_mean_RGB_difference": {
+    "120": 0.009,
+    "240": 0.074,
+    "372": 0.004,
+    "504": 0.0
+  },
+  "poster_matches_independent_frame_selection": [
+    [
+      0.02,
+      0
+    ],
+    [
+      7.75,
+      186
+    ],
+    [
+      13.78,
+      330
+    ],
+    [
+      26.99,
+      647
+    ]
+  ]
+}
+$ python3 -B handoff.py
+{
+  "V3": {
+    "key_copper_pixels_at_320px": 26,
+    "bright_pixels_above_point_before_contact": [
+      0,
+      0,
+      0
+    ],
+    "leading_tip_y": [
+      402,
+      375,
+      343
+    ]
+  }
+}
+$ python3 -B reprint.py
+{
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "output_threads": 1,
+  "fingerprints": {
+    "release": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    },
+    "reprint_1": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    },
+    "reprint_2": {
+      "decoded_frames": 648,
+      "container_sha256": "41f87403b51b4ac9c561ee8d33edccc941b8ae8c1ce59bf398ebc76e09ed1e7a",
+      "full_decoded_rgb24_sha256": "04b2f3553011f3a83188501ca3c50ed6e0fb362479ed3236280ee04b9e9ef35e"
+    }
+  }
+}
+P15 passed

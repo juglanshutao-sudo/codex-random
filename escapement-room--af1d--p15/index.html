@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9"><title>Escapement Room · Clockwork puzzles</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="drawing.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor"/><path d="M7 20h6l5-9 4 17 5-9h6M20 3v4m0 26v4M3 20h3m28 0h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Escapement Room</span></div><nav aria-label="Workshop tools"><button id="library">Movements</button><button id="guide">Field guide</button><button id="sound" aria-pressed="false">Sound off</button></nav></header>
+<main>
+  <div class="intro"><div><p class="kicker" id="chapter"></p><h1 id="title"></h1></div><p id="brief"></p></div>
+  <div class="bench">
+    <section class="mechanism" aria-labelledby="cutaway-label">
+      <div class="section-head"><h2 id="cutaway-label">Movement cutaway</h2><span id="view-label"></span></div>
+      <div id="drawing"></div>
+      <div class="strip"><span><i class="dot"></i><b id="stage-state">At rest</b></span><span id="counts"></span></div>
+    </section>
+    <section class="card" aria-labelledby="score-label">
+      <div class="section-head"><h2 id="score-label">Chime score</h2><span id="duration"></span></div>
+      <div id="goals"></div>
+      <div class="tuning"><div class="tune-head"><h3>Train settings</h3><div id="voice-tabs" aria-label="Select bell to adjust"></div></div><div id="settings"></div></div>
+      <div class="play"><button id="run" class="primary">Run movement</button><button id="step">Step</button></div>
+    </section>
+  </div>
+  <section class="trace" aria-labelledby="trace-label"><div class="trace-head"><div><p class="kicker">Recording strip</p><h2 id="trace-label">Pulse trace</h2></div><output id="counter"></output></div>
+    <div class="trace-scroll" tabindex="0" aria-label="Scrollable pulse trace"><div id="trace-grid"></div></div>
+    <div class="trace-bottom"><p id="readout"></p><div class="transport"><button id="rewind" title="Return to the beginning">Rewind</button><button id="replay">Replay</button></div></div>
+    <div id="verdict" role="status" aria-live="polite"></div>
+    <details id="inspection">
+      <summary>Inspect signal path</summary>
+      <div class="inspect-body">
+        <div class="inspect-head"><label>Train <select id="inspect-voice" aria-label="Inspect signal train"></select></label><button id="find-mismatch" hidden>Locate first mismatch</button></div>
+        <p id="diagnosis" hidden></p>
+        <div class="signal" role="group" aria-label="Inspect a signal stage">
+          <button id="signal-drive" data-part="drive"><b>Input</b><span></span></button>
+          <button id="signal-wheel" data-part="wheel"><b>Wheel</b><span></span></button>
+          <button id="signal-pawl" data-part="pawl"><b>Pawl</b><span></span></button>
+          <button id="signal-bell" data-part="bell"><b>Bell</b><span></span></button>
+        </div>
+        <p id="signal-detail"></p>
+        <div class="inspect-actions"><button id="upstream" hidden>Follow brass output</button><button id="compare" aria-expanded="false" hidden>Compare input routes</button></div>
+        <div id="route-comparison" hidden></div>
+      </div>
+    </details>
+  </section>
+  <div class="foot"><span id="progress"></span><span id="saved">Progress saved on this device</span></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-content"></div></dialog>
+</body></html>

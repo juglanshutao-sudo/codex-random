@@ -1,0 +1,172 @@
+{
+  "entry": "dispatch",
+  "unreachable": [
+    "unused"
+  ],
+  "exits": [
+    "panic",
+    "return"
+  ],
+  "termination": {
+    "cleanup": "always_exits",
+    "dispatch": "may_exit_or_diverge",
+    "panic": "always_exits",
+    "poll": "may_exit_or_diverge",
+    "return": "always_exits",
+    "write": "always_exits"
+  },
+  "exit_postdominators": {
+    "cleanup": [
+      "cleanup",
+      "return"
+    ],
+    "dispatch": [
+      "dispatch"
+    ],
+    "panic": [
+      "panic"
+    ],
+    "poll": [
+      "cleanup",
+      "poll",
+      "return",
+      "write"
+    ],
+    "return": [
+      "return"
+    ],
+    "write": [
+      "cleanup",
+      "return",
+      "write"
+    ]
+  },
+  "exit_forest_parent": {
+    "cleanup": "return",
+    "dispatch": null,
+    "panic": null,
+    "poll": "write",
+    "return": null,
+    "write": "cleanup"
+  },
+  "maximal_postdominators": {
+    "cleanup": [
+      "cleanup",
+      "return"
+    ],
+    "dispatch": [
+      "dispatch"
+    ],
+    "panic": [
+      "panic"
+    ],
+    "poll": [
+      "poll"
+    ],
+    "return": [
+      "return"
+    ],
+    "write": [
+      "cleanup",
+      "return",
+      "write"
+    ]
+  },
+  "control_dependence": [
+    {
+      "controller": "dispatch",
+      "target": "cleanup",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "panic",
+        "poll"
+      ]
+    },
+    {
+      "controller": "dispatch",
+      "target": "panic",
+      "forcing": [
+        "panic"
+      ],
+      "allowing_avoidance": [
+        "poll",
+        "write"
+      ]
+    },
+    {
+      "controller": "dispatch",
+      "target": "poll",
+      "forcing": [
+        "poll"
+      ],
+      "allowing_avoidance": [
+        "panic",
+        "write"
+      ]
+    },
+    {
+      "controller": "dispatch",
+      "target": "return",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "panic",
+        "poll"
+      ]
+    },
+    {
+      "controller": "dispatch",
+      "target": "write",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "panic",
+        "poll"
+      ]
+    },
+    {
+      "controller": "poll",
+      "target": "cleanup",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "poll"
+      ]
+    },
+    {
+      "controller": "poll",
+      "target": "poll",
+      "forcing": [
+        "poll"
+      ],
+      "allowing_avoidance": [
+        "write"
+      ]
+    },
+    {
+      "controller": "poll",
+      "target": "return",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "poll"
+      ]
+    },
+    {
+      "controller": "poll",
+      "target": "write",
+      "forcing": [
+        "write"
+      ],
+      "allowing_avoidance": [
+        "poll"
+      ]
+    }
+  ]
+}

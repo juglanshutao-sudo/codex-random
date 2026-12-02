@@ -1,0 +1,51 @@
+{
+  "positive_count": 4,
+  "primary_comparable": true,
+  "ordinary": {
+    "plugin": 0.7694267515923566,
+    "scaled": 0.9617834394904458,
+    "jackknife": 1.2124722411346611
+  },
+  "all_zero_equals_zero": {
+    "plugin": 0.7694267515923566,
+    "scaled": 0.9617834394904458,
+    "jackknife": 1.2124722411346611
+  },
+  "households": [
+    {
+      "row": 1,
+      "income": 3.0,
+      "gini_without": 0.7337662337662337,
+      "change": -0.035660517826122895,
+      "pseudovalue": 0.9120688228968481
+    },
+    {
+      "row": 2,
+      "income": 0.0,
+      "gini_without": 0.7117834394904459,
+      "change": -0.05764331210191076,
+      "pseudovalue": 0.9999999999999996
+    },
+    {
+      "row": 3,
+      "income": 1.0,
+      "gini_without": 0.7211538461538461,
+      "change": -0.04827290543851048,
+      "pseudovalue": 0.9625183733463984
+    },
+    {
+      "row": 4,
+      "income": 3.0,
+      "gini_without": 0.7337662337662337,
+      "change": -0.035660517826122895,
+      "pseudovalue": 0.9120688228968481
+    },
+    {
+      "row": 5,
+      "income": 150.0,
+      "gini_without": 0.39285714285714285,
+      "change": -0.3765696087352138,
+      "pseudovalue": 2.2757051865332114
+    }
+  ]
+}

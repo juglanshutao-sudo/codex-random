@@ -1,0 +1,139 @@
+{
+  "status": "match",
+  "input": "x",
+  "cost": "0.25",
+  "paths": "infinite",
+  "outputs": "infinite",
+  "best": {
+    "output": "X.",
+    "cost": "0.25",
+    "final_state": "end",
+    "final_cost": "0",
+    "steps": [
+      {
+        "id": "consume",
+        "src": "start",
+        "dst": "review",
+        "read": "x",
+        "write": "X",
+        "span": [
+          0,
+          1
+        ],
+        "output_span": [
+          0,
+          1
+        ],
+        "cost": "0.25",
+        "running_cost": "0.25"
+      },
+      {
+        "id": "finish",
+        "src": "review",
+        "dst": "end",
+        "read": "",
+        "write": ".",
+        "span": [
+          1,
+          1
+        ],
+        "output_span": [
+          1,
+          2
+        ],
+        "cost": "0",
+        "running_cost": "0.25"
+      }
+    ]
+  },
+  "alternative": {
+    "output": "X!.",
+    "cost": "0.25",
+    "final_state": "end",
+    "final_cost": "0",
+    "steps": [
+      {
+        "id": "consume",
+        "src": "start",
+        "dst": "review",
+        "read": "x",
+        "write": "X",
+        "span": [
+          0,
+          1
+        ],
+        "output_span": [
+          0,
+          1
+        ],
+        "cost": "0.25",
+        "running_cost": "0.25"
+      },
+      {
+        "id": "insert",
+        "src": "review",
+        "dst": "join",
+        "read": "",
+        "write": "!",
+        "span": [
+          1,
+          1
+        ],
+        "output_span": [
+          1,
+          2
+        ],
+        "cost": "0",
+        "running_cost": "0.25"
+      },
+      {
+        "id": "return",
+        "src": "join",
+        "dst": "review",
+        "read": "",
+        "write": "",
+        "span": [
+          1,
+          1
+        ],
+        "output_span": [
+          2,
+          2
+        ],
+        "cost": "0",
+        "running_cost": "0.25"
+      },
+      {
+        "id": "finish",
+        "src": "review",
+        "dst": "end",
+        "read": "",
+        "write": ".",
+        "span": [
+          1,
+          1
+        ],
+        "output_span": [
+          2,
+          3
+        ],
+        "cost": "0",
+        "running_cost": "0.25"
+      }
+    ]
+  },
+  "pump": {
+    "prefix": [
+      "consume"
+    ],
+    "cycle": [
+      "insert",
+      "return"
+    ],
+    "suffix": [
+      "finish"
+    ],
+    "final_state": "end",
+    "cycle_output": "!"
+  }
+}

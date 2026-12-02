@@ -1,0 +1,21 @@
+test_conflicting_feedback_and_identity (test_clerk.ClerkTests.test_conflicting_feedback_and_identity) ... ok
+test_decisions_require_explicit_confirmation (test_clerk.ClerkTests.test_decisions_require_explicit_confirmation) ... ok
+test_duplicate_id_and_renamed_content_leaks (test_clerk.ClerkTests.test_duplicate_id_and_renamed_content_leaks) ... ok
+test_empty_whitespace_and_unterminated (test_clerk.ClerkTests.test_empty_whitespace_and_unterminated) ... ok
+test_invalid_inputs_and_overwrite_guard (test_clerk.ClerkTests.test_invalid_inputs_and_overwrite_guard) ... ok
+test_repeat_training_and_scores (test_clerk.ClerkTests.test_repeat_training_and_scores) ... ok
+test_round_trip_and_relearn (test_clerk.ClerkTests.test_round_trip_and_relearn) ... ok
+test_score_counts_non_candidates (test_clerk.ClerkTests.test_score_counts_non_candidates) ... ok
+test_source_changed_invalidates_review (test_clerk.ClerkTests.test_source_changed_invalidates_review) ... ok
+test_source_offsets (test_clerk.ClerkTests.test_source_offsets) ... ok
+test_uncertainty_queue (test_clerk.ClerkTests.test_uncertainty_queue) ... ok
+test_editor_can_restore_structure_and_feed_back (test_extension.RevisionTests.test_editor_can_restore_structure_and_feed_back) ... ok
+test_legacy_can_infer_and_requires_retraining_before_scoring (test_extension.RevisionTests.test_legacy_can_infer_and_requires_retraining_before_scoring) ... ok
+test_nfc_nfd_copies_in_both_directions (test_extension.RevisionTests.test_nfc_nfd_copies_in_both_directions) ... ok
+test_overlapping_anchors_resolve_to_one_decision (test_extension.RevisionTests.test_overlapping_anchors_resolve_to_one_decision) ... ok
+test_structure_training_and_artifacts (test_extension.RevisionTests.test_structure_training_and_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.539s
+
+OK

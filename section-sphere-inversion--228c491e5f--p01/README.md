@@ -93,3 +93,5 @@ python3 -B spheres.py infer evidence/profiles.csv --small 1 --large 2
 3. Rothman 等用重建体及模拟研究切片厚度和不可见极小剖面。这里使用相同绝对剖面半径门槛做失配压力试验，原文的固定帽角测量是另一种检测机制。[PLOS ONE 2023](https://doi.org/10.1371/journal.pone.0277148)
 
 这些数据均为合成数据。连续粒径分布、非球形颗粒、有限视场、剖面间相关性、材料制样及检测误差需要独立实测。负责人为 20261201-228c491e5f/P01-lead，类别为 F 工程与科研。
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

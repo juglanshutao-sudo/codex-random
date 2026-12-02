@@ -1,0 +1,73 @@
+{
+  "example_frames": 195556,
+  "example_sha256": "b187db3f7c6dfb8e6f25089b39f9f9d4387716a07fa90a07bd4bccb6504dc8ce",
+  "measured_spectrum": [
+    {
+      "degrees": "-4",
+      "expected_hz": 60,
+      "observed_hz": 59.999986,
+      "error_cents": -0.000414
+    },
+    {
+      "degrees": "-1",
+      "expected_hz": 120,
+      "observed_hz": 119.999986,
+      "error_cents": -0.000207
+    },
+    {
+      "degrees": "0",
+      "expected_hz": 180,
+      "observed_hz": 179.999986,
+      "error_cents": -0.000138
+    },
+    {
+      "degrees": "1",
+      "expected_hz": 200,
+      "observed_hz": 199.999986,
+      "error_cents": -0.000124
+    },
+    {
+      "degrees": "2",
+      "expected_hz": 270,
+      "observed_hz": 269.999986,
+      "error_cents": -9.2e-05
+    },
+    {
+      "degrees": "4",
+      "expected_hz": 540,
+      "observed_hz": 539.999986,
+      "error_cents": -4.6e-05
+    },
+    {
+      "degrees": "-1,1,4",
+      "expected_hz": 120,
+      "observed_hz": 119.999986,
+      "error_cents": -0.000207
+    },
+    {
+      "degrees": "-1,1,4",
+      "expected_hz": 200,
+      "observed_hz": 200.000014,
+      "error_cents": 0.000124
+    },
+    {
+      "degrees": "-1,1,4",
+      "expected_hz": 540,
+      "observed_hz": 540.000014,
+      "error_cents": 4.6e-05
+    }
+  ],
+  "invalid_input_messages": {
+    "denominator": "错误：谱稿第 1 行：Fraction(1, 0)",
+    "frequency": "错误：谱稿第 1 行：(34, 'Numerical result out of range')",
+    "gain": "错误：谱稿第 1 行：拍数须为正数，力度须在 (0,1] 内",
+    "beats": "错误：谱稿第 1 行：拍数须为正数，力度须在 (0,1] 内",
+    "arity": "错误：谱稿第 1 行：每行填：拍数 音级[,音级] [力度]",
+    "empty": "错误：谱稿没有事件",
+    "overwrite_input": "错误：输出文件与输入文件相同",
+    "version": "错误：不支持的作品格式",
+    "count": "错误：Scala 声明音级数和条目数不一致"
+  },
+  "archive_reopened_without_sources": true,
+  "rests_silent": true
+}

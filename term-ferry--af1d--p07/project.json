@@ -4,16 +4,30 @@
   "project_id": "20261201-af1d1e5384-P07",
   "title": "Term Ferry",
   "category": "C",
-  "core_mechanism": "Follow OBO alt_id and replaced_by chains, distinguish consider suggestions from automatic replacements, retain branch and cycle evidence",
-  "purpose": "Curators migrate obsolete ontology identifiers in annotations",
+  "core_mechanism": "沿 alt_id 和 replaced_by 链解析替代编号，区分 consider 提示、分支和循环，以 OBO 行号记录每项决定。",
+  "purpose": "把旧本体编号迁移到指定 OBO 快照，并列出需要策展人决定的注释。",
   "inputs_outputs": "local OBO plus annotation IDs → auditable old-to-current mapping and unresolved review list",
   "owner_task": "/root/p07",
   "project_path": "term-ferry--af1d--p07",
-  "status": "独立评审及改进中",
-  "version": "V1",
+  "status": "已通过独立复验",
+  "version": "V3",
   "research": false,
-  "evidence_commit": "915149ab51136d36cbef91c1aed83e40616b14d0",
-  "demo": "README.md",
-  "run": "README.md",
-  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P07-workflow.md"
+  "evidence_commit": "3e73dbe872bcb79cdcc14fd77c6c2664d1fa3328",
+  "demo": "examples/sample-report/mapping.tsv",
+  "run": "python3 -B term_ferry.py migrate examples/curation.obo examples/bench.tsv --out my-report",
+  "review": "../_lab/batches/20261201-af1d1e5384/reviews/P07-workflow.md",
+  "summary": "保留原始 TSV 或 GAF，生成迁移副本、映射表、复核清单与源摘要。附带真实 GO 归档的可重放样例。",
+  "keywords": [
+    "本体迁移",
+    "OBO",
+    "GeneOntology",
+    "GO",
+    "GAF",
+    "注释整理",
+    "证据链"
+  ],
+  "reviewers": [
+    "/root"
+  ],
+  "demand_source": "https://github.com/geneontology/go-ontology/issues/25259"
 }

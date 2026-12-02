@@ -9,14 +9,21 @@
   "purpose": "存储引擎研究者比较压实策略的成本",
   "core_mechanism": "由近期查询热度及有序段键区间重叠选择压实，结合版本和墓碑检查取值",
   "inputs_outputs": "版本化读写轨迹 → 合并轨迹、数据正确性及读写放大",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已交付 · 独立终验通过",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70"
+    "V1": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70",
+    "V2": "58178e6be3f2192af43b1874c4917f3bde9ff582",
+    "V3": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
   },
   "owner": "/root/p03",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
-  "research": true
+  "run": "python3 run_heat.py replay examples/drift.csv --policy heat --rows 4",
+  "demo": "results/bloom.md",
+  "research": true,
+  "delivery": {
+    "default_branch": "main",
+    "commit": "e42a6ddf2ebb17344bc2fc82cccc760f2e3cd327",
+    "tree_at_checkpoint": "af8089809d30c683a1ac9567981caca664d6dadc"
+  }
 }

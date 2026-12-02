@@ -1,0 +1,35 @@
+{
+  "hypotheses": {
+    "H1": {
+      "qualifying": 13,
+      "total": 54,
+      "required_share": 0.6,
+      "decision": "refuted on panel",
+      "ties": 0,
+      "losses": 41
+    },
+    "H2": {
+      "qualifying": 54,
+      "total": 54,
+      "required_share": 0.8,
+      "decision": "supported on panel"
+    },
+    "H3": {
+      "qualifying": 54,
+      "total": 54,
+      "required_share": 1.0,
+      "decision": "supported on panel"
+    }
+  },
+  "min_larger_endpoint_half_gap": 0.31962887465660905,
+  "max_context_doubling_change": 5.162537064506978e-15,
+  "max_harmonic_oracle_error": 5.440092820663267e-15,
+  "method_history_cases": 1080,
+  "sample_history_rows": 20160,
+  "no_nonempty_trusted_interval": {
+    "odd": 51,
+    "even": 44,
+    "constant": 44,
+    "gust": 49
+  }
+}

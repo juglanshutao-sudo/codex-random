@@ -1,0 +1,16 @@
+test_bad_pin_empty_input_and_broken_checkpoint (test_cli.CLITests.test_bad_pin_empty_input_and_broken_checkpoint) ... ok
+test_evaluation_records_raw_counts_and_leakage (test_cli.CLITests.test_evaluation_records_raw_counts_and_leakage) ... ok
+test_retrain_predict_pin_and_provenance (test_cli.CLITests.test_retrain_predict_pin_and_provenance) ... ok
+test_contour_audit_blocks_train_test_transforms (test_piano.ModelTests.test_contour_audit_blocks_train_test_transforms) ... ok
+test_note_names (test_piano.ModelTests.test_note_names) ... ok
+test_pin_and_marginals_match_enumeration (test_piano.ModelTests.test_pin_and_marginals_match_enumeration) ... ok
+test_pins_and_notes_rejected (test_piano.ModelTests.test_pins_and_notes_rejected) ... ok
+test_single_note_and_distant_note (test_piano.ModelTests.test_single_note_and_distant_note) ... ok
+test_training_labels_change_the_fitted_prediction (test_piano.ModelTests.test_training_labels_change_the_fitted_prediction) ... ok
+test_exact_references_cannot_inflate_evaluation (test_review.ReviewTests.test_exact_references_cannot_inflate_evaluation) ... ok
+test_outputs_cannot_replace_input_including_links (test_review.ReviewTests.test_outputs_cannot_replace_input_including_links) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.733s
+
+OK

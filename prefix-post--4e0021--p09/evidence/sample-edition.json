@@ -1,0 +1,131 @@
+{
+  "format": "prefix-post",
+  "version": 1,
+  "seed": "BRACKEN-17",
+  "legs": [
+    [
+      {
+        "id": 1,
+        "code": "0",
+        "mode": "branch"
+      },
+      {
+        "id": 2,
+        "code": "10",
+        "mode": "direct"
+      },
+      {
+        "id": 3,
+        "code": "01",
+        "mode": "branch"
+      },
+      {
+        "id": 5,
+        "code": "110",
+        "mode": "direct"
+      },
+      {
+        "id": 7,
+        "code": "111",
+        "mode": "direct"
+      },
+      {
+        "id": 6,
+        "code": "011",
+        "mode": "direct"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "code": "00",
+        "mode": "branch"
+      },
+      {
+        "id": 3,
+        "code": "01",
+        "mode": "direct"
+      },
+      {
+        "id": 2,
+        "code": "10",
+        "mode": "branch"
+      },
+      {
+        "id": 5,
+        "code": "11",
+        "mode": "direct"
+      },
+      {
+        "id": 7,
+        "code": "001",
+        "mode": "direct"
+      },
+      {
+        "id": 8,
+        "code": "101",
+        "mode": "direct"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "code": "00",
+        "mode": "branch"
+      },
+      {
+        "id": 3,
+        "code": "10",
+        "mode": "direct"
+      },
+      {
+        "id": 2,
+        "code": "11",
+        "mode": "branch"
+      },
+      {
+        "id": 6,
+        "code": "001",
+        "mode": "direct"
+      },
+      {
+        "id": 5,
+        "code": "111",
+        "mode": "direct"
+      },
+      {
+        "id": 8,
+        "code": "010",
+        "mode": "branch"
+      },
+      {
+        "id": 7,
+        "code": "011",
+        "mode": "branch"
+      },
+      {
+        "id": 9,
+        "code": "0101",
+        "mode": "branch"
+      },
+      {
+        "id": 11,
+        "code": "0111",
+        "mode": "branch"
+      },
+      {
+        "mode": "pass"
+      },
+      {
+        "id": 13,
+        "code": "01011",
+        "mode": "direct"
+      },
+      {
+        "id": 14,
+        "code": "01111",
+        "mode": "direct"
+      }
+    ]
+  ]
+}

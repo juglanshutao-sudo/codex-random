@@ -1,0 +1,16 @@
+{
+  "slot": "P10",
+  "stage": "V3",
+  "commit": "56b6dd6cc448195286986fd59b13ce77dfb8607c",
+  "tree": "c366b2e7b7da6fbaeec99d65cb58b43e2225e399",
+  "executor": "/root",
+  "working_directory": "prefix-parlor--deda--p10",
+  "command": [
+    "python",
+    "-B",
+    "verify_lesson.py"
+  ],
+  "exit_code": 0,
+  "output": "house: 2366 reachable nonterminals, 4701 letter choices; all outcomes and sample-line parity agree.\nAda seed 426: 1310 reachable nonterminals, 2293 letter choices; all outcomes and sample-line parity agree.\n",
+  "timestamp_utc": "2026-12-01T18:56:13.006572+00:00"
+}

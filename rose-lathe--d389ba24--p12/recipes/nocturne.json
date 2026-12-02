@@ -1,0 +1,92 @@
+{
+  "title": "夜螺",
+  "paper": [
+    160,
+    160
+  ],
+  "ground": "#132A34",
+  "tolerance": 0.035,
+  "groups": [
+    {
+      "center": [
+        80,
+        80
+      ],
+      "radius": 42,
+      "cuts": 30,
+      "feed": 0.43,
+      "ink": "#A1D6BF",
+      "tip": 0.19,
+      "cams": [
+        {
+          "gear": "9/2",
+          "lift": 12,
+          "phase": 0,
+          "index": 6.5
+        },
+        {
+          "gear": "3",
+          "lift": 3,
+          "phase": 0,
+          "index": -3
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        80
+      ],
+      "radius": 34,
+      "cuts": 12,
+      "feed": 0.38,
+      "ink": "#EEC481",
+      "tip": 0.18,
+      "cams": [
+        {
+          "gear": "9",
+          "lift": 4,
+          "phase": 0,
+          "index": -7
+        },
+        {
+          "gear": "3/2",
+          "lift": 6,
+          "phase": 90,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        80
+      ],
+      "radius": 16,
+      "cuts": 17,
+      "feed": 0.7,
+      "ink": "#79AEB8",
+      "tip": 0.17,
+      "cams": [
+        {
+          "gear": "3",
+          "lift": 5,
+          "phase": 0,
+          "index": 4
+        }
+      ]
+    },
+    {
+      "center": [
+        80,
+        80
+      ],
+      "radius": 65,
+      "cuts": 2,
+      "feed": 1,
+      "ink": "#BC9C74",
+      "tip": 0.22,
+      "cams": []
+    }
+  ]
+}

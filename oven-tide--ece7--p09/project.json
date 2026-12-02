@@ -1,0 +1,37 @@
+{
+  "project_id": "20261201-ece7f16465-P09",
+  "title": "炉班",
+  "category": "B",
+  "purpose": "在有发酵窗口、热惯性和两个共享炉位的面包房中完成三个班次",
+  "main_user_action": "阅读工单，逐轮装入面包、设定炉温或等待，收班后回看动作或重玩",
+  "core_mechanism": "每步五分钟，先以起始实温烘烤再向目标移动十度，入炉窗口与两炉位约束共同决定排程",
+  "keywords": [
+    "回合制",
+    "排程",
+    "烘焙",
+    "热惯性",
+    "离线游戏"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python3 -m http.server 8099 --bind 127.0.0.1，访问 http://127.0.0.1:8099/",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/process.md",
+    "evidence/v0.ndjson",
+    "evidence/rules.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/win.png",
+    "examples/morning.json",
+    "evidence/contrast.txt",
+    "evidence/paused.png",
+    "evidence/replay.png",
+    "evidence/replay-check.txt",
+    "evidence/exports/oven-tide-shift-2-turn-14.json"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "9a353a396faf85b202c19399f38ceb18ddff2889",
+  "demo": "evidence/replay.png"
+}

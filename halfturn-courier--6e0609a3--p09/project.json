@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "category": "B",
+  "core_mechanism": "莫比乌斯格带将位置与手性联动，门约束需要带方向状态搜索",
+  "purpose": "解谜玩家探索翻面后的非定向路径",
+  "main_user_action": "穿越扭接边翻转朝向，访问有向标记再抵达出口",
+  "inputs_outputs": "关卡、方向输入 → 解路、步数、重玩",
+  "project_path": "halfturn-courier--6e0609a3--p09",
+  "title": "半转邮路 · Halfturn Courier",
+  "version": "V3",
+  "status": "研发与独立验收通过",
+  "accepted": true,
+  "exploratory": false,
+  "v1_commit": "cd426fe9d0c4f57cddba49ad6d3580b01cdb02d9",
+  "independent_reviewers": [
+    "/root/review_games"
+  ],
+  "run": "在源码目录运行 python3 -m http.server 3609 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:3609/。",
+  "demo": "Halfturn-Courier.zip",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/browser.txt",
+    "docs/v3.md",
+    "evidence/v3/desktop-review.png"
+  ],
+  "reviewed_commit": "ca503f3558e083d7efa8814e1bdf8ab0857bf148",
+  "review": "docs/reviews/README.md"
+}

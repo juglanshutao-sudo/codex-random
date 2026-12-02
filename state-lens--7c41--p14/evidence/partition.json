@@ -1,0 +1,63 @@
+{
+  "machine": {
+    "alphabet": [
+      "tap",
+      "turn"
+    ],
+    "initial": "q0",
+    "states": {
+      "q0": {
+        "tap": {
+          "next": "q1",
+          "out": "beep"
+        },
+        "turn": {
+          "next": "q0",
+          "out": "locked"
+        }
+      },
+      "q1": {
+        "tap": {
+          "next": "q2",
+          "out": "beep"
+        },
+        "turn": {
+          "next": "q0",
+          "out": "locked"
+        }
+      },
+      "q2": {
+        "tap": {
+          "next": "q2",
+          "out": "beep"
+        },
+        "turn": {
+          "next": "q0",
+          "out": "open"
+        }
+      }
+    }
+  },
+  "classes": {
+    "q0": [
+      "idle",
+      "idle_alt"
+    ],
+    "q1": [
+      "one"
+    ],
+    "q2": [
+      "two"
+    ]
+  },
+  "unreachable": [
+    "retired"
+  ],
+  "mapping": {
+    "idle": "q0",
+    "idle_alt": "q0",
+    "one": "q1",
+    "retired": null,
+    "two": "q2"
+  }
+}

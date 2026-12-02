@@ -60,12 +60,12 @@ class Tile:
         return self.j-self.i in (1, 4)
 
 
-def patch(offsets, center, width, height, edge):
+def patch(offsets, center, width, height, edge, padding=0.):
     """Paper coordinates in mm. Positive world y points down on the sheet."""
     # sum u_k u_k^T = 5I/2. Rounding five strip coordinates moves their
     # projected sum by at most 5 edges anywhere in the intersecting tile.
     mid = (center - sum(g*u for g,u in zip(offsets, STAR))) / 2.5
-    radius = (math.hypot(width,height)/(2*edge)+5.000001)/2.5
+    radius = (math.hypot(width+2*padding,height+2*padding)/(2*edge)+5.000001)/2.5
     ranges = []
     for u, phase in zip(STAR, offsets):
         h = dot(mid,u)+phase
@@ -90,16 +90,20 @@ def patch(offsets, center, width, height, edge):
                 origin = sum(d*w for d,w in zip(base,STAR))
                 corners = tuple((z-center)*edge+page_center for z in (origin,origin+u,origin+u+v,origin+v))
                 visible = area(clip(list(corners), width,height))
-                if visible > 1e-10:
+                covers = visible > 1e-10
+                if padding and not covers:
+                    outside = [z+complex(padding,padding) for z in corners]
+                    covers = area(clip(outside,width+2*padding,height+2*padding)) > 1e-10
+                if covers:
                     tiles.append(Tile(i,j,n,m,tuple(base),corners,visible))
     return tiles
 
 
-def make_patch(offsets, center, width, height, edge, resolve=False):
+def make_patch(offsets, center, width, height, edge, resolve=False, padding=0.):
     for shift in (0., 1e-5, 1e-4, 1e-3):
         effective = tuple(g+shift*h for g,h in zip(offsets,JITTER))
         try:
-            return patch(effective,center,width,height,edge), effective, shift
+            return patch(effective,center,width,height,edge,padding), effective, shift
         except Singular:
             if not resolve or shift == 1e-3:
                 raise

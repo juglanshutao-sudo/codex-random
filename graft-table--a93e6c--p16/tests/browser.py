@@ -67,6 +67,7 @@ with sync_playwright() as pw:
             if step==9:
                 before=status(page)
                 page.reload()
+                page.wait_for_function("document.documentElement.dataset.ready==='true'")
                 assert before==status(page)
                 for f in page.locator(".die").all():
                     activate(f)
@@ -90,6 +91,7 @@ with sync_playwright() as pw:
         else:
             assert log["replay"]==actual
         page.reload()
+        page.wait_for_function("document.documentElement.dataset.ready==='true'")
         assert status(page)==end
         if not touch:
             page.screenshot(path=str(evidence/"harvest.png"),full_page=True)

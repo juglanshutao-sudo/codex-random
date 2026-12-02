@@ -21,6 +21,13 @@ class QuadratureChecks(unittest.TestCase):
             exact = (b**(n+1) - a**(n+1)) / (n+1)
             self.assertAlmostEqual(gl2(lambda x: x**n, a, b), exact, places=15)
 
+    def test_unrepresentable_open_panel_rejected(self):
+        from math import nextafter
+        for point in (nextafter(1.0, 0.0), 1 - 2**-52):
+            for method in ("aligned-adaptive", "aligned-uniform"):
+                with self.assertRaisesRegex(ValueError, "interior nodes"):
+                    integrate(lambda x: float(x > point), method, 140, point)
+
     def test_true_calls_and_partition(self):
         for b in (12, 20, *ledger.BUDGETS):
             for method in METHODS:

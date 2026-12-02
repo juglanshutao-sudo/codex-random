@@ -1,0 +1,139 @@
+{
+  "program": "95d28a64a3be357dd9f83f13032ba85d34410b6a64e74648ab5b1171738a6f7e",
+  "search": "exhaustive",
+  "limit": 10000,
+  "processes": [
+    "Dispatch",
+    "Worker",
+    "Display"
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "pc": [
+        0,
+        0,
+        0
+      ],
+      "status": "running",
+      "omitted_edges": 0
+    },
+    {
+      "id": 1,
+      "pc": [
+        1,
+        1,
+        0
+      ],
+      "status": "running",
+      "omitted_edges": 0
+    },
+    {
+      "id": 2,
+      "pc": [
+        1,
+        0,
+        1
+      ],
+      "status": "deadlock",
+      "omitted_edges": 0
+    },
+    {
+      "id": 3,
+      "pc": [
+        2,
+        2,
+        0
+      ],
+      "status": "running",
+      "omitted_edges": 0
+    },
+    {
+      "id": 4,
+      "pc": [
+        3,
+        2,
+        1
+      ],
+      "status": "complete",
+      "omitted_edges": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "to": 1,
+      "send": "Dispatch",
+      "receive": "Worker",
+      "channel": "job"
+    },
+    {
+      "from": 0,
+      "to": 2,
+      "send": "Dispatch",
+      "receive": "Display",
+      "channel": "job"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "send": "Worker",
+      "receive": "Dispatch",
+      "channel": "ready"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "send": "Dispatch",
+      "receive": "Display",
+      "channel": "job"
+    }
+  ],
+  "omitted_edges": 0,
+  "witnesses": {
+    "deadlock": {
+      "format": "rendeztrace-witness-1",
+      "program": "95d28a64a3be357dd9f83f13032ba85d34410b6a64e74648ab5b1171738a6f7e",
+      "outcome": "deadlock",
+      "events": [
+        {
+          "send": "Dispatch",
+          "receive": "Display",
+          "channel": "job"
+        }
+      ],
+      "pc": [
+        1,
+        0,
+        1
+      ]
+    },
+    "complete": {
+      "format": "rendeztrace-witness-1",
+      "program": "95d28a64a3be357dd9f83f13032ba85d34410b6a64e74648ab5b1171738a6f7e",
+      "outcome": "complete",
+      "events": [
+        {
+          "send": "Dispatch",
+          "receive": "Worker",
+          "channel": "job"
+        },
+        {
+          "send": "Worker",
+          "receive": "Dispatch",
+          "channel": "ready"
+        },
+        {
+          "send": "Dispatch",
+          "receive": "Display",
+          "channel": "job"
+        }
+      ],
+      "pc": [
+        3,
+        2,
+        1
+      ]
+    }
+  }
+}

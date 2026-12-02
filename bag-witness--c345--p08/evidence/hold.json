@@ -1,0 +1,74 @@
+{
+  "profile": "bag-witness/local-1.0",
+  "accepted": false,
+  "summary": {
+    "payload_files": 2,
+    "payload_bytes": 129,
+    "files_hashed": 7,
+    "bytes_hashed": 616,
+    "checks_matched": 4,
+    "manifest_rows": 8
+  },
+  "manifests": {
+    "manifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 2,
+      "kind": "manifest"
+    },
+    "manifest-sha512.txt": {
+      "algorithm": "sha512",
+      "listed": 1,
+      "kind": "manifest"
+    },
+    "tagmanifest-sha256.txt": {
+      "algorithm": "sha256",
+      "listed": 5,
+      "kind": "tagmanifest"
+    }
+  },
+  "finding_count": 5,
+  "findings": [
+    {
+      "code": "unlisted-payload",
+      "path": "data/plates/\u8611\u83c7 12%.txt",
+      "manifest": "manifest-sha512.txt"
+    },
+    {
+      "code": "digest-mismatch",
+      "path": "data/catalog.tsv",
+      "manifest": "manifest-sha256.txt",
+      "line": 1,
+      "algorithm": "sha256",
+      "expected": "930bd2e465f756239507ebe3a73e66482ce58ae5db025359230cd50fdfa44b0f",
+      "actual": "fde21cdb20bb045d5fa5d977887fd6d3414b98435924b4a2b1e8b53ef1ef8165"
+    },
+    {
+      "code": "digest-mismatch",
+      "path": "data/catalog.tsv",
+      "manifest": "manifest-sha512.txt",
+      "line": 1,
+      "algorithm": "sha512",
+      "expected": "cb422a2450ff44c2f1489ecd4e9f8f0655990189d65df2ad82e342ba39c0a9b0d873f7fcbe7c10dccbc6b34fcf188f69c34446a01e886cec9af346095a75cbad",
+      "actual": "af3de1b447376d1325b13c6ded8d1baea6a73ddfc14b7630e01b471d6958d8974ff5e5f9af795ccefa3450958785b4eea82d75efbf44400ed32f391f4310e148"
+    },
+    {
+      "code": "digest-mismatch",
+      "path": "description.txt",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 3,
+      "algorithm": "sha256",
+      "expected": "db6cd0f8f2f9f8ab14e82dcd45193bfb900521571b5a41e9103c5b8316405b95",
+      "actual": "212c45c636b3fb80c0de664b8fec42ce8021dc6f63a5807e8ba4022ded1b4d4b"
+    },
+    {
+      "code": "digest-mismatch",
+      "path": "manifest-sha512.txt",
+      "manifest": "tagmanifest-sha256.txt",
+      "line": 5,
+      "algorithm": "sha256",
+      "expected": "d8c660a7d401a2e47e60e43c037b9e38879e476767ed0ed73715fbd61a205a6a",
+      "actual": "e184a31945884769e94040c159f86a6fe3f697c6c05176f8e49c9157e284ae15"
+    }
+  ],
+  "omitted_findings": 0
+}

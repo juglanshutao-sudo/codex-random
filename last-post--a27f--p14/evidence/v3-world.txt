@@ -1,0 +1,16 @@
+{
+  "reachableStates": 914,
+  "active": 362,
+  "terminal": 552,
+  "edges": 1644,
+  "roundTrips": 914,
+  "inclusiveHandoffs": 19,
+  "sameMinuteBoardings": 60,
+  "midnightCrossings": 503,
+  "newMisses": 1080,
+  "oracleOrigins": 119,
+  "forecastComparisons": 3846,
+  "endings": 8,
+  "individualOutcomeCombinations": 20
+}
+PASS all eight endings, immutable actions, inclusive windows, no nonterminal dead ends, every reachable state archived/replayed, independent minute-expanded route oracle, corrupt archives refused.

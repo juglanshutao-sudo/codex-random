@@ -45,6 +45,12 @@ class Bench(unittest.TestCase):
         self.assertEqual(len(data["pairs"]), 1)
         self.assertEqual((data["pairs"][0]["top"], data["pairs"][0]["bottom"]),
                          ("P18K", "P12K"))
+        pair = data["pairs"][0]
+        self.assertEqual(pair["power_rating_check"], "unspecified")
+        self.assertAlmostEqual(pair["nominal_power"]["top_mw"],
+                               (5 - pair["nom_v"]) * pair["nom_source_ma"])
+        self.assertAlmostEqual(pair["nominal_power"]["bottom_mw"],
+                               pair["nom_v"] * pair["nom_bottom_ma"])
         r = run(ROOT / "examples/tight-budget.json", stock)
         self.assertEqual(r.returncode, 1)
         data = json.loads(r.stdout)

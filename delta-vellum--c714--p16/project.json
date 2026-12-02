@@ -1,0 +1,37 @@
+{
+  "name": "差分书页 · Delta Vellum",
+  "project_id": "20261201-c7149f02-P16",
+  "owner": "/root/p16",
+  "category": "G",
+  "mechanisms": [
+    "rolling source-block matching",
+    "bounded exact COPY/ADD selection",
+    "dual SHA-256 reconstruction verification",
+    "atomic output replacement",
+    "backward extension over pending literals",
+    "verified inverse delta",
+    "clipped target-to-origin byte map"
+  ],
+  "entrypoint": "delta_vellum.py",
+  "status": "研发及独立复验通过",
+  "purpose": "Teach version-storage mechanics by creating and replaying compact checked binary deltas.",
+  "demo": "demo/update.vlm",
+  "evidence": [
+    "docs/iterations.md",
+    "docs/sources.md",
+    "docs/evidence/v1-tests.txt",
+    "demo/inspection.json",
+    "demo/rebuilt.bin",
+    "docs/evidence/v3-tests.txt",
+    "docs/evidence/v3-rollback.json",
+    "demo/transition.json"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "对滚动块匹配产生 COPY/ADD 指令，按源和结果摘要验证、原子输出",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "f6130fd710bc9f822ce0a40ddfa2e24e3f0d99ff",
+  "reviewers": [
+    "/root/history"
+  ],
+  "version": "3.0"
+}

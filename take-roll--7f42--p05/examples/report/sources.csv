@@ -1,0 +1,65 @@
+﻿file,file_channel,field,value,source,offset
+Damaged/cut.wav,,format,0x0001,fmt.wFormatTag,32
+Damaged/cut.wav,,channels,2,fmt.nChannels,32
+Damaged/cut.wav,,rate_hz,48000,fmt.nSamplesPerSec,32
+Damaged/cut.wav,,container_bits,16,fmt.wBitsPerSample,32
+Damaged/cut.wav,,frames,6000,data.size / fmt.nBlockAlign,666
+Damaged/cut.wav,,duration_fraction,1/8,frames / fmt.nSamplesPerSec,666
+Damaged/cut.wav,,duration_s,0.125000000,frames / fmt.nSamplesPerSec (rounded),666
+Damaged/cut.wav,,description,INT stairwell,bext.description,56
+Damaged/cut.wav,,originator,Unit A,bext.originator,312
+Damaged/cut.wav,,originator_ref,UA-2026-1130-0001,bext.originator_ref,344
+Damaged/cut.wav,,date,2026-11-30,bext.date,376
+Damaged/cut.wav,,origination_time,09:00:00,bext.origination_time,386
+Damaged/cut.wav,,start_sample,1555200000,bext.TimeReference,394
+Unit A/12B-03.wav,,format,0x0001,fmt.wFormatTag,32
+Unit A/12B-03.wav,,channels,2,fmt.nChannels,32
+Unit A/12B-03.wav,,rate_hz,48000,fmt.nSamplesPerSec,32
+Unit A/12B-03.wav,,container_bits,16,fmt.wBitsPerSample,32
+Unit A/12B-03.wav,,frames,6000,data.size / fmt.nBlockAlign,666
+Unit A/12B-03.wav,,duration_fraction,1/8,frames / fmt.nSamplesPerSec,666
+Unit A/12B-03.wav,,duration_s,0.125000000,frames / fmt.nSamplesPerSec (rounded),666
+Unit A/12B-03.wav,,description,INT stairwell,bext.description,56
+Unit A/12B-03.wav,,originator,Unit A,bext.originator,312
+Unit A/12B-03.wav,,originator_ref,UA-2026-1130-0001,bext.originator_ref,344
+Unit A/12B-03.wav,,date,2026-11-30,bext.date,376
+Unit A/12B-03.wav,,origination_time,09:00:00,bext.origination_time,386
+Unit A/12B-03.wav,,start_sample,1555200000,bext.TimeReference,394
+Unit A/12B-03.wav,,project,Night Crossing,BWFXML/PROJECT,24674
+Unit A/12B-03.wav,,tape,A01,BWFXML/TAPE,24674
+Unit A/12B-03.wav,,scene,12B,BWFXML/SCENE,24674
+Unit A/12B-03.wav,,take,03,BWFXML/TAKE,24674
+Unit A/12B-03.wav,,circled,TRUE,BWFXML/CIRCLED,24674
+Unit A/12B-03.wav,,note,"Door, ""metal"" on tail",BWFXML/NOTE,24674
+Unit A/12B-03.wav,2,file_channel,2,BWFXML/TRACK_LIST/TRACK[1]/INTERLEAVE_INDEX,24674
+Unit A/12B-03.wav,2,recorder_input,6,BWFXML/TRACK_LIST/TRACK[1]/CHANNEL_INDEX,24674
+Unit A/12B-03.wav,2,name,Lav B,BWFXML/TRACK_LIST/TRACK[1]/NAME,24674
+Unit A/12B-03.wav,1,file_channel,1,BWFXML/TRACK_LIST/TRACK[2]/INTERLEAVE_INDEX,24674
+Unit A/12B-03.wav,1,recorder_input,4,BWFXML/TRACK_LIST/TRACK[2]/CHANNEL_INDEX,24674
+Unit A/12B-03.wav,1,name,Boom,BWFXML/TRACK_LIST/TRACK[2]/NAME,24674
+Unit B/12B-03.wav,,format,0x0001,fmt.wFormatTag,20
+Unit B/12B-03.wav,,channels,2,fmt.nChannels,20
+Unit B/12B-03.wav,,rate_hz,48000,fmt.nSamplesPerSec,20
+Unit B/12B-03.wav,,container_bits,16,fmt.wBitsPerSample,20
+Unit B/12B-03.wav,,frames,6000,data.size / fmt.nBlockAlign,472
+Unit B/12B-03.wav,,duration_fraction,1/8,frames / fmt.nSamplesPerSec,472
+Unit B/12B-03.wav,,duration_s,0.125000000,frames / fmt.nSamplesPerSec (rounded),472
+Unit B/12B-03.wav,,project,Night Crossing,BWFXML/PROJECT,44
+Unit B/12B-03.wav,,tape,B02,BWFXML/TAPE,44
+Unit B/12B-03.wav,,scene,12B,BWFXML/SCENE,44
+Unit B/12B-03.wav,,take,03,BWFXML/TAKE,44
+Unit B/12B-03.wav,,circled,TRUE,BWFXML/CIRCLED,44
+Unit B/12B-03.wav,,note,"Door, ""metal"" on tail",BWFXML/NOTE,44
+Unit B/12B-03.wav,2,file_channel,2,BWFXML/TRACK_LIST/TRACK[1]/INTERLEAVE_INDEX,44
+Unit B/12B-03.wav,2,recorder_input,6,BWFXML/TRACK_LIST/TRACK[1]/CHANNEL_INDEX,44
+Unit B/12B-03.wav,2,name,Lav B,BWFXML/TRACK_LIST/TRACK[1]/NAME,44
+Unit B/12B-03.wav,1,file_channel,1,BWFXML/TRACK_LIST/TRACK[2]/INTERLEAVE_INDEX,44
+Unit B/12B-03.wav,1,recorder_input,4,BWFXML/TRACK_LIST/TRACK[2]/CHANNEL_INDEX,44
+Unit B/12B-03.wav,1,name,Boom,BWFXML/TRACK_LIST/TRACK[2]/NAME,44
+Wild/room.wav,,format,0x0001,fmt.wFormatTag,20
+Wild/room.wav,,channels,1,fmt.nChannels,20
+Wild/room.wav,,rate_hz,48000,fmt.nSamplesPerSec,20
+Wild/room.wav,,container_bits,16,fmt.wBitsPerSample,20
+Wild/room.wav,,frames,6000,data.size / fmt.nBlockAlign,44
+Wild/room.wav,,duration_fraction,1/8,frames / fmt.nSamplesPerSec,44
+Wild/room.wav,,duration_s,0.125000000,frames / fmt.nSamplesPerSec (rounded),44

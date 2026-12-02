@@ -4,7 +4,7 @@
   "project_id": "20261201-e903cee0-P09",
   "slot": "P09",
   "name": "Lumen Rake",
-  "summary": "从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications.",
+  "summary": "从配光测量积分各角区光通量。",
   "category": "C",
   "purpose": "Lighting designers comparing luminaire output by zone",
   "main_user_action": "Read a Type C photometry file and integrate its measured intensity into zonal lumens",
@@ -12,7 +12,7 @@
   "inputs_outputs": "IES distribution to zonal flux and ledger",
   "path": "lumen-rake--e903cee0--p09",
   "owner": "/root/p09",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "research": false,
   "claim_sequence": 217,
   "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
@@ -28,7 +28,9 @@
     "python checks/v0.py"
   ],
   "review": "REVIEW.md",
+  "version": "V3",
   "review_files": [
+    "reviews/P09-final.md",
     "reviews/P09-independent.md"
   ]
 }

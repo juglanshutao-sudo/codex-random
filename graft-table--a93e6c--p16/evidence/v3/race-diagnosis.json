@@ -1,0 +1,112 @@
+{
+  "order": [
+    "A",
+    "B"
+  ],
+  "samples": {
+    "A": {
+      "log": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "stale": true,
+      "busy": false,
+      "warning": "",
+      "base": "{\"format\":\"graft-table/3\",\"seed\":1601,\"log\":[{\"rest\":true},{\"rest\":true},{\"rest\":true},{\"rest\":true}],\"revision\":\"6a87cc8e-c246-4d5c-8b55-cc95e115e0cb\"}",
+      "notice": "第 4 手 · 养根一手，树液已满（+0）。"
+    },
+    "B": {
+      "log": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true,
+          "contract": 1
+        }
+      ],
+      "stale": false,
+      "busy": false,
+      "warning": "",
+      "base": "{\"format\":\"graft-table/3\",\"seed\":1601,\"log\":[{\"rest\":true},{\"rest\":true},{\"rest\":true},{\"rest\":true,\"contract\":1}],\"revision\":\"ae53ae8a-5b44-40c2-a0cf-ad20587bda55\"}",
+      "notice": "第 4 手 · 养根一手，树液已满（+0）。"
+    }
+  },
+  "observed_records": [
+    {
+      "format": "graft-table/3",
+      "seed": 1601,
+      "log": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "revision": "6a87cc8e-c246-4d5c-8b55-cc95e115e0cb"
+    },
+    {
+      "format": "graft-table/3",
+      "seed": 1601,
+      "log": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true,
+          "contract": 1
+        }
+      ],
+      "revision": "ae53ae8a-5b44-40c2-a0cf-ad20587bda55"
+    }
+  ],
+  "disk": {
+    "format": "graft-table/3",
+    "seed": 1601,
+    "log": [
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true
+      },
+      {
+        "rest": true,
+        "contract": 1
+      }
+    ],
+    "revision": "ae53ae8a-5b44-40c2-a0cf-ad20587bda55"
+  }
+}

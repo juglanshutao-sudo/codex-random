@@ -105,3 +105,70 @@ class QuarryTest(unittest.TestCase):
         obj["runs"][1]["id"] = "other"
         path.write_text(json.dumps(obj))
         self.assertIn("already used", self.cli(path).stderr)
+
+    def test_suppression_then_failure_keeps_skip_and_single_failure(self):
+        suppressed = '<testcase name="x" status="notrun" result="suppressed"/>'
+        failed = '<testcase name="x"><failure/></testcase>'
+        path = self.inputs([[("A", f"<testsuite>{case}</testsuite>")] for case in (suppressed, failed)])
+        data, _ = analyze(path, {"flaky": 0})
+        case = data["tests"][0]
+        self.assertEqual(case["flags"], ["single-failure", "skipped"])
+        self.assertFalse(data["gate"]["violations"])
+        row = case["runs"]["1"]["records"][0]
+        self.assertEqual(row["attributes"], {"status": "notrun", "result": "suppressed"})
+
+    def test_status_agreement_and_conflicts_keep_evidence(self):
+        variants = [
+            ('', '', 'pass'),
+            ('status="notrun"', '', 'skipped'),
+            ('result="suppressed"', '', 'skipped'),
+            ('status="run" result="skipped"', '<skipped/>', 'skipped'),
+            ('status="notrun" result="suppressed"', '<failure message="witness"/>', 'ambiguous'),
+            ('status="run" result="suppressed"', '', 'ambiguous'),
+            ('status="notrun" result="completed"', '', 'ambiguous'),
+            ('result="completed"', '<skipped/>', 'ambiguous'),
+            ('result="unsupported"', '', 'ambiguous'),
+        ]
+        for attrs, children, expected in variants:
+            with self.subTest(attrs=attrs, children=children):
+                xml = f'<testsuite><testcase name="x" {attrs}>{children}</testcase></testsuite>'
+                data, _ = analyze(self.inputs([[("A", xml)]]), {})
+                cell = data["tests"][0]["runs"]["1"]
+                self.assertEqual(cell["state"], expected)
+                record = cell["records"][0]
+                if expected == "ambiguous":
+                    self.assertTrue(record["attributes"])
+                    self.assertTrue(record["conflicts"])
+                    self.assertFalse(record["attempts"])
+                if "witness" in children:
+                    self.assertEqual(record["markers"][0]["message"], "witness")
+
+    def test_real_google_reports_multiple_assertions_are_one_failed_execution(self):
+        result = self.cli(ROOT / "examples/googletest/history.json", "--limit", "flaky=0", "--json", "-")
+        self.assertEqual(result.returncode, 0)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["counts"], {"flaky":0,"persistent":1,"single-failure":1,
+                                         "skipped":2,"ambiguous":0,"missing":0})
+        validation = next(r for r in data["tests"] if r["identity"]["name"] == "Validation")
+        for cell in validation["runs"].values():
+            self.assertEqual(cell["state"], "failed")
+            record = cell["records"][0]
+            self.assertEqual(record["attempts"], ["failure"])
+            self.assertEqual(len(record["markers"]), 2)
+
+    def test_parallel_failures_without_reporter_evidence_remain_ambiguous(self):
+        suite = '<testsuite><testcase name="x"><failure/><failure/></testcase></testsuite>'
+        data, _ = analyze(self.inputs([[("A", suite)]]), {})
+        row = data["tests"][0]["runs"]["1"]
+        self.assertEqual(row["state"], "ambiguous")
+        self.assertEqual(len(row["records"][0]["markers"]), 2)
+
+    def test_real_surefire_retries(self):
+        result = self.cli(ROOT / "examples/maven/history.json", "--limit", "flaky=0", "--json", "-")
+        self.assertEqual(result.returncode, 1)
+        data = json.loads(result.stdout)
+        seen = {row["identity"]["name"]: row["runs"]["contract"]["records"][0]["attempts"]
+                for row in data["tests"]}
+        self.assertEqual(seen, {"recovers": ["failure", "pass"], "exhausts": ["failure"] * 3,
+                                "stable": ["pass"]})
+        self.assertEqual(data["gate"]["violations"], ["flaky"])

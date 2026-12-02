@@ -3,10 +3,37 @@
   "project_id": "20261201-c7149f02-P12",
   "owner": "/root/p12",
   "category": "D",
-  "mechanisms": ["signed half-pitch spiral placement", "whole-strand reversal", "lossless needle-run decoding", "registered seam period"],
+  "mechanisms": [
+    "signed half-pitch spiral placement",
+    "whole-strand reversal",
+    "lossless needle-run decoding",
+    "registered seam period",
+    "strand transcription alignment with ambiguous edit ranges",
+    "three-angle cylinder projection"
+  ],
   "entrypoint": "bead_rung.py",
-  "status": "V1 frozen for independent review",
+  "status": "研发及独立复验通过",
   "purpose": "Compile an outside-view rope motif into a checkable needle-order worksheet and recover its chart from that order.",
   "demo": "examples/tideglass/sheet.pdf",
-  "evidence": ["docs/iterations.md", "docs/sources.md", "docs/evidence/v1-check.txt", "examples/tideglass/preview.svg"]
+  "evidence": [
+    "docs/iterations.md",
+    "docs/sources.md",
+    "docs/evidence/v1-check.txt",
+    "examples/tideglass/preview.svg",
+    "docs/evidence/v3-paper-proof.txt",
+    "docs/evidence/v3-audit.txt",
+    "docs/evidence/v3-tests.txt",
+    "examples/tideglass/faces.svg",
+    "docs/evidence/v2-labels-after.txt",
+    "docs/evidence/v2-layout.png",
+    "docs/evidence/v2-tests.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "按斜向螺旋穿珠顺序编译环状图案，生成可复核的串珠批单和反向预览",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "f516e8c8783e6d4b057a3b8935e26328b037efce",
+  "reviewers": [
+    "/root/edition_review"
+  ],
+  "version": "3.0"
 }

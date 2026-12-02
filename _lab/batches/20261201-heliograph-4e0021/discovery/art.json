@@ -1,0 +1,192 @@
+[
+  {
+    "slot": "P09",
+    "title": "Prefix Post",
+    "category": "Strategy game",
+    "audience": "Head-to-head strategy players",
+    "action": "Spend a shift splitting a spare code leaf or assigning a dispatch then contest the remaining contracts.",
+    "mechanism": "Reversible turn history on a finite binary frontier, a live contract market and weighted delivery cost.",
+    "io": "Scenario + moves → scored campaign, readable move ledger, replay.",
+    "difference": "Offline optimizer #547 finds a static alphabetic optimum. This is sequential contested assignment with changing orders and no reorder of already mailed codes.",
+    "hard_aspects": [
+      "Balance immediate short leaves against maintaining descendants.",
+      "Give the opponent believable alternative moves without a long search on mobile."
+    ],
+    "uncertainty": "Greedy dispatch may dominate.",
+    "verification": "Replay a full campaign; independently check descendant bans, depth-weighted cost and tiny endgame minimax choices. Reject if every meaningful turn has a dominant dispatch.",
+    "value": "An evening-length series of short, explainable tactical contests.",
+    "references": [
+      {
+        "url": "https://www.csfieldguide.org.nz/en/chapters/coding-compression/huffman-coding/",
+        "comparison": "The Field Guide decodes mixed-length symbols and shows how frequency changes depth cost. Keep its exact bit accounting; replace static optimal construction with irreversible commitments."
+      },
+      {
+        "url": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN-Century-Spice-Road-Rules_2024_compressed.pdf",
+        "comparison": "Century's face-up point cards and single-action turns provide a visible tempo benchmark. Our replenishment advances by dispatch clocks and shares prefix capacity."
+      },
+      {
+        "url": "https://images-cdn.asmodee.us/filer_public/bb/99/bb99c065-fb11-4cad-a918-e02099fd1a36/spl01_rules.pdf",
+        "comparison": "Splendor's limited reservation and permanent development explain denial versus engine building. Our contested resource is how many codewords can survive in a subtree."
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "title": "Margin Choir",
+    "category": "Demand-backed creative media production",
+    "audience": "Local film educators and audio describers",
+    "action": "Attach recorded narration to a film by placing inline or extended cues and specify protected dialogue/captions.",
+    "mechanism": "Compile source-to-output time mapping, freeze video for extended cues, mix recorded narration and retime captions.",
+    "io": "Local video + narration clips + cue sheet → described film, captions and timing proof.",
+    "difference": "#53 crops/rejoins subtitle intervals. This workflow creates a new audio-described video and preserves source dialogue across extended pauses.",
+    "hard_aspects": [
+      "Map multiple co-located or adjacent edits without cumulative drift.",
+      "Mix audible narration and preserve protected audio intervals without clipping."
+    ],
+    "uncertainty": "Can a rendered edition preserve synchronization through successive pauses?",
+    "verification": "Encode and decode a known color/timecode test reel, durations and cue timings within one video frame, test illegal overlap, audition narrations and inspect transitions. Genuine film editing and voices required.",
+    "value": "A reusable locally rendered edition an instructor can play without a hosted player.",
+    "references": [
+      {
+        "url": "https://www.w3.org/WAI/media/av/description/",
+        "comparison": "W3C distinguishes a separately edited described video when natural gaps are too short; this defines the main deliverable."
+      },
+      {
+        "url": "https://www.ski.org/project/youdescribe/",
+        "comparison": "Smith-Kettlewell's YouDescribe describes inline and extended clips and visible authoring cues. The proposed file compiler uses local sources and reproducible output."
+      },
+      {
+        "url": "https://ableplayer.github.io/ableplayer/demos/desc4.html",
+        "comparison": "Able Player's alternate extended video demonstrates a delivery target. Produce the alternate itself."
+      },
+      {
+        "url": "https://www.perkins.org/resource/creating-audio-descriptions-music-videos-youdescribe/",
+        "comparison": "Perkins documents a specific recorded music-video description workflow, including choosing inline playback to preserve music. Evidence of work, not measured demand for this product."
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "title": "Catchword",
+    "category": "Literary deduction game",
+    "audience": "Readers of archival mysteries",
+    "action": "Inspect each fictional bifolium, orient and nest sheets, then cite the physical and textual observations that support a reconstruction.",
+    "mechanism": "Recto/verso orientation, conjugate leaf pairing, signature fragments, catchwords, specific textual clues and incompatible witnesses define a bounded constraint puzzle.",
+    "io": "Disordered original fragments + player's placements → reconstructed gathering, competing explanations and narrative resolution.",
+    "difference": "Foldroom imposes a known page sequence; #551 maps supplied positions and conjugates. Here the positions and witness credibility are unknown and deduced.",
+    "hard_aspects": [
+      "Write mutually constraining clues with plausible alternate readings.",
+      "Certify intended solutions while hints expose evidence rather than the answer."
+    ],
+    "uncertainty": "Placement may be solvable by reading prose alone.",
+    "verification": "Enumerate permitted assemblies and verify each case's intended solution set; remove one critical observation and show a counterexample. Play one case with keyboard-only controls.",
+    "value": "Readers learn to test material evidence while uncovering an original mystery.",
+    "references": [
+      {
+        "url": "https://www.folger.edu/blogs/collation/signature-statements/",
+        "comparison": "Folger's signature statement worked example shows signed first halves and unsigned mates; use diacritical clues sparingly."
+      },
+      {
+        "url": "https://viscoll.org/collation/",
+        "comparison": "VisColl distinguishes gatherings of bifolia from floating digitized pages and describes singletons. Preserve conjugacy when moving a piece."
+      },
+      {
+        "url": "https://www.tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/en/html/MS.html",
+        "comparison": "TEI's manuscript description separates collation, signatures and catchwords. Use these as distinct evidence types without requiring TEI import."
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "title": "Port of Masks",
+    "category": "Collaborative drawing game / artwork",
+    "audience": "Friends and workshop participants sharing one screen",
+    "action": "Each artist draws one hidden band, leaves a pair of visible seam marks, and hands the device to the next artist before the final parade reveal.",
+    "mechanism": "Clip strokes to a private band, reveal only boundary connectors and combine authored frames into a coherent printable mask procession.",
+    "io": "Original parade motifs + private marks → named composite mask and single SVG exhibition sheet.",
+    "difference": "Overprint combines ink layers on a visible image. This game partitions visibility between collaborators and reserves the complete image for the reveal.",
+    "hard_aspects": [
+      "Leak-proof handoff, undo and correctly clipped vector paths.",
+      "Create distinctive art direction and a meaningful authored single-participant demo in addition to group play."
+    ],
+    "uncertainty": "Would mismatched join positions make the reveal illegible?",
+    "verification": "Construct boundary-crossing strokes, reopen handoff and inspect what is visible, export and independently render SVG including connectors. Complete demo and three-person relay at narrow and wide sizes.",
+    "value": "A local workshop can keep its collective drawing as a printable artifact.",
+    "references": [
+      {
+        "url": "https://www.nga.gov/stories/articles/exquisite-corpse-kerry-james-marshall-and-friends",
+        "comparison": "The National Gallery lesson describes folding and extending just a few lines across the edge, and Marshall's collaborations. Base disclosure on those marks."
+      },
+      {
+        "url": "https://www.moma.org/collection/works/35701",
+        "comparison": "MoMA's 1926–27 composite demonstrates different drawing vocabularies joining into one body. Offer materially distinct approaches within a coherent parade edition."
+      },
+      {
+        "url": "https://www.playexquisitecorpse.com/about",
+        "comparison": "The web Exquisite Corpse game's hint-line practice is close prior art. Distinguish our bounded shared-device procession, printable lineup, and authored masking compositions."
+      }
+    ]
+  },
+  {
+    "slot": "backup",
+    "title": "Six Last Words",
+    "category": "Original constrained literary work",
+    "audience": "Poetry readers and writing workshops",
+    "action": "Follow six words through a 39-line original sestina, then recast a speaker's six lines while the installation checks the circles of recurrence.",
+    "mechanism": "Permutation of six line endings and a three-line envoi, layered original line readings grouped by theme and speaker.",
+    "io": "Original text + chosen word path / revisions → six cross-stanza readings and a printable verse edition.",
+    "difference": "#11 constructs a bidirectional overlap ring; this tracks semantic change of repeated endings across an authored long poem.",
+    "hard_aspects": [
+      "Write 39 lines with distinct senses at recurrences.",
+      "Validate line endings and envoi with punctuation and repeated words."
+    ],
+    "uncertainty": "Changing perspectives may not earn the repeated reading.",
+    "verification": "Check the six permutations and envoi independently; a deliberate wrong ending must be located and survive export/reopen as a flagged revision.",
+    "value": "A coherent work about how a single word inherits several meanings.",
+    "references": [
+      {
+        "url": "https://poets.org/glossary/sestina",
+        "comparison": "Academy of American Poets supplies six stanza permutations and the envoi, used for the line-level rule."
+      },
+      {
+        "url": "https://poets.org/text/flexing-form-contemporary-innovation-sestina",
+        "comparison": "The essay traces shifts of sense and energy under recurrence. Write motifs with developing senses, not merely correct endpoints."
+      },
+      {
+        "url": "https://media.vam.ac.uk/vamembed/media/uploads/files/creative_writing_museums_prose_poetry_techniques_sestina.pdf",
+        "comparison": "V&A's creative writing exercise situates the sestina in museum-inspired making. An original object sequence supplies material for a complete poem."
+      }
+    ]
+  },
+  {
+    "slot": "backup",
+    "title": "Relief Constellations",
+    "category": "Creative tactile illustration proofing",
+    "audience": "Educators and illustrators preparing touch-readable artwork",
+    "action": "Build an original raised-line night-sky story, simplifying shapes and assigning distinguishable motifs to a texture key before printing.",
+    "mechanism": "Geometry with physical-size clearances plus region texture identifiers; move congested features to a keyed companion panel.",
+    "io": "Editable shape/texture scene → millimetre-scaled SVG masters and a textual key.",
+    "difference": "#487 rasterizes paths onto six-dot braille cells; these are full-scale continuous raised-line art and keyed physical textures.",
+    "hard_aspects": [
+      "Measure minimum line separation including joins at physical scale.",
+      "Balance spatial relationships against tactile crowding while retaining a coherent picture."
+    ],
+    "uncertainty": "Hardware and touch-reader validation unavailable in a hosted run.",
+    "verification": "Verify saved millimetre scale, collision fixtures, editable keyed layers and two original multi-panel motifs. Reserve usability claims until real raised prints are read by people.",
+    "value": "Separates the representation problem from label and printing mechanics.",
+    "references": [
+      {
+        "url": "https://accessiblegraphics.org/formats/tactile/design/",
+        "comparison": "Accessible Graphics explains sequential tactile perception and the need to simplify. Use limited details and a guide to relating panels."
+      },
+      {
+        "url": "https://www.aph.org/product/tactileview/",
+        "comparison": "APH documents TactileView's device-oriented preview and page sizing. Produce conventional physical artwork and report what printing remains untested."
+      },
+      {
+        "url": "https://www.brailleauthority.org/sites/default/files/tg/web-manual/toc.html",
+        "comparison": "BANA separates guidelines, texture palettes and line styles. Use that vocabulary and document exact production assumptions."
+      }
+    ]
+  }
+]

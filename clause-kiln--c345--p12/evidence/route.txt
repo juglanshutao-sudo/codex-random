@@ -1,0 +1,20 @@
+每轮新增（第 0 轮为输入） 7 → 6 → 8 → 2 → 1 → 0
+闭包事实数 24
+?- arrives("样品 A", Place).   [4]
+   Place = glaze
+   Place = kiln
+   Place = mixer
+   Place = press
+?- route(X, X).   [2]
+   X = glaze
+   X = press
+?- route(kiln, dock).   [0]
+推导 arrives("样品 A", kiln)
+  [4] arrives("样品 A", kiln)  ← R3 L11 stop("样品 A", dock) ∧ route(dock, kiln)
+  [0] stop("样品 A", dock)  ← 输入 L8
+  [3] route(dock, kiln)  ← R2 L10 route(dock, glaze) ∧ edge(glaze, kiln)
+  [2] route(dock, glaze)  ← R2 L10 route(dock, mixer) ∧ edge(mixer, glaze)
+  [1] route(dock, mixer)  ← R1 L9 edge(dock, mixer)
+  [0] edge(dock, mixer)  ← 输入 L6
+  [0] edge(mixer, glaze)  ← 输入 L7
+  [0] edge(glaze, kiln)  ← 输入 L5

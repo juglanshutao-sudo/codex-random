@@ -1,0 +1,264 @@
+{
+  "primary_supported": false,
+  "cells": [
+    {
+      "schedule": "sparse",
+      "penalty": 0.1,
+      "trials": 120,
+      "mean_gain": 0.007048611111111112,
+      "paired_ci95": [
+        -0.0025199846700581776,
+        0.0166172068922804
+      ],
+      "ridge_accuracy": 0.7155208333333333,
+      "rate_accuracy": 0.7084722222222223,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.7673888255416191,
+      "within_rate": 0.7629092686105229,
+      "across_ridge": 0.6769761530081104,
+      "across_rate": 0.6680183997094783
+    },
+    {
+      "schedule": "sparse",
+      "penalty": 1.0,
+      "trials": 120,
+      "mean_gain": 0.010798611111111111,
+      "paired_ci95": [
+        0.004354019515924187,
+        0.017243202706298037
+      ],
+      "ridge_accuracy": 0.7192708333333333,
+      "rate_accuracy": 0.7084722222222223,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.776999511321062,
+      "within_rate": 0.7629092686105229,
+      "across_ridge": 0.6763708994068515,
+      "across_rate": 0.6680183997094783
+    },
+    {
+      "schedule": "sparse",
+      "penalty": 10.0,
+      "trials": 120,
+      "mean_gain": 0.004479166666666667,
+      "paired_ci95": [
+        0.0006175631268122549,
+        0.008340770206521079
+      ],
+      "ridge_accuracy": 0.712951388888889,
+      "rate_accuracy": 0.7084722222222223,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.7673888255416191,
+      "within_rate": 0.7629092686105229,
+      "across_ridge": 0.6724972763587943,
+      "across_rate": 0.6680183997094783
+    },
+    {
+      "schedule": "primary",
+      "penalty": 0.1,
+      "trials": 120,
+      "mean_gain": 0.011111111111111112,
+      "paired_ci95": [
+        0.0003024576303429626,
+        0.021919764591879262
+      ],
+      "ridge_accuracy": 0.8124305555555557,
+      "rate_accuracy": 0.8013194444444445,
+      "connected_fraction": 0.8,
+      "within_ridge": 0.8163060610402636,
+      "within_rate": 0.8052371399914028,
+      "across_ridge": 0.6900452488687783,
+      "across_rate": 0.6776018099547512
+    },
+    {
+      "schedule": "primary",
+      "penalty": 1.0,
+      "trials": 120,
+      "mean_gain": 0.01993055555555556,
+      "paired_ci95": [
+        0.011480239102710052,
+        0.028380872008401066
+      ],
+      "ridge_accuracy": 0.8212499999999999,
+      "rate_accuracy": 0.8013194444444445,
+      "connected_fraction": 0.8,
+      "within_ridge": 0.824974924774323,
+      "within_rate": 0.8052371399914028,
+      "across_ridge": 0.7036199095022625,
+      "across_rate": 0.6776018099547512
+    },
+    {
+      "schedule": "primary",
+      "penalty": 10.0,
+      "trials": 120,
+      "mean_gain": 0.011666666666666665,
+      "paired_ci95": [
+        0.006343194523684169,
+        0.016990138809649162
+      ],
+      "ridge_accuracy": 0.8129861111111112,
+      "rate_accuracy": 0.8013194444444445,
+      "connected_fraction": 0.8,
+      "within_ridge": 0.8170224960596074,
+      "within_rate": 0.8052371399914028,
+      "across_ridge": 0.6855203619909502,
+      "across_rate": 0.6776018099547512
+    },
+    {
+      "schedule": "dense",
+      "penalty": 0.1,
+      "trials": 120,
+      "mean_gain": 0.006736111111111111,
+      "paired_ci95": [
+        0.0016455445345999083,
+        0.011826677687622314
+      ],
+      "ridge_accuracy": 0.9027083333333332,
+      "rate_accuracy": 0.8959722222222222,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9027083333333333,
+      "within_rate": 0.8959722222222222,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "dense",
+      "penalty": 1.0,
+      "trials": 120,
+      "mean_gain": 0.006666666666666667,
+      "paired_ci95": [
+        0.001765772641832239,
+        0.011567560691501095
+      ],
+      "ridge_accuracy": 0.9026388888888889,
+      "rate_accuracy": 0.8959722222222222,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9026388888888889,
+      "within_rate": 0.8959722222222222,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "dense",
+      "penalty": 10.0,
+      "trials": 120,
+      "mean_gain": 0.007083333333333334,
+      "paired_ci95": [
+        0.0037015562436729433,
+        0.010465110422993725
+      ],
+      "ridge_accuracy": 0.9030555555555556,
+      "rate_accuracy": 0.8959722222222222,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9030555555555555,
+      "within_rate": 0.8959722222222222,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "complete",
+      "penalty": 0.1,
+      "trials": 120,
+      "mean_gain": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ridge_accuracy": 0.9229166666666667,
+      "rate_accuracy": 0.9229166666666667,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9229166666666667,
+      "within_rate": 0.9229166666666667,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "complete",
+      "penalty": 1.0,
+      "trials": 120,
+      "mean_gain": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ridge_accuracy": 0.9229166666666667,
+      "rate_accuracy": 0.9229166666666667,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9229166666666667,
+      "within_rate": 0.9229166666666667,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "complete",
+      "penalty": 10.0,
+      "trials": 120,
+      "mean_gain": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "ridge_accuracy": 0.9229166666666667,
+      "rate_accuracy": 0.9229166666666667,
+      "connected_fraction": 1.0,
+      "within_ridge": 0.9229166666666667,
+      "within_rate": 0.9229166666666667,
+      "across_ridge": null,
+      "across_rate": null
+    },
+    {
+      "schedule": "pools",
+      "penalty": 0.1,
+      "trials": 120,
+      "mean_gain": 3.4722222222222215e-05,
+      "paired_ci95": [
+        -0.001899668829093167,
+        0.001969113273537611
+      ],
+      "ridge_accuracy": 0.8594444444444443,
+      "rate_accuracy": 0.8594097222222222,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.8891369047619048,
+      "within_rate": 0.8891369047619048,
+      "across_ridge": 0.8334635416666667,
+      "across_rate": 0.8333984375
+    },
+    {
+      "schedule": "pools",
+      "penalty": 1.0,
+      "trials": 120,
+      "mean_gain": 0.00045138888888888914,
+      "paired_ci95": [
+        -0.000879508993974014,
+        0.0017822867717517924
+      ],
+      "ridge_accuracy": 0.8598611111111112,
+      "rate_accuracy": 0.8594097222222222,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.8891369047619048,
+      "within_rate": 0.8891369047619048,
+      "across_ridge": 0.8342447916666667,
+      "across_rate": 0.8333984375
+    },
+    {
+      "schedule": "pools",
+      "penalty": 10.0,
+      "trials": 120,
+      "mean_gain": 0.0007986111111111113,
+      "paired_ci95": [
+        -0.0005196915240987684,
+        0.002116913746320991
+      ],
+      "ridge_accuracy": 0.8602083333333334,
+      "rate_accuracy": 0.8594097222222222,
+      "connected_fraction": 0.0,
+      "within_ridge": 0.8891369047619048,
+      "within_rate": 0.8891369047619048,
+      "across_ridge": 0.8348958333333333,
+      "across_rate": 0.8333984375
+    }
+  ],
+  "seed": 20261201,
+  "trials": 120,
+  "players": 16,
+  "games_per_pair": 5
+}

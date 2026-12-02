@@ -1,0 +1,133 @@
+======================================================================
+ERROR: test_split_merge_turn_and_yarn_over_origins (test_stitch.CompilerTests.test_split_merge_turn_and_yarn_over_origins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 33, in test_split_merge_turn_and_yarn_over_origins
+    result = json.loads(self.run_cli("trace", self.source, "3:1").stdout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: K3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 WS: K4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: K4 => 3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: [K2]x0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: []x2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: [K2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) (row='1 RS: Q4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 54, in test_check_rejects_bad_counts_sides_and_nested_syntax
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_demo_and_invalid_trace (test_stitch.CompilerTests.test_demo_and_invalid_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 71, in test_demo_and_invalid_trace
+    self.assertIn("11 -> 9", self.run_cli("check", ROOT / "examples/alder.knit").stdout)
+AssertionError: '11 -> 9' not found in ''
+
+======================================================================
+FAIL: test_error_caret_points_to_repeated_operation (test_stitch.CompilerTests.test_error_caret_points_to_repeated_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 44, in test_error_caret_points_to_repeated_operation
+    self.assertEqual(proc.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_nested_fixed_repeats_account_for_every_stitch (test_stitch.CompilerTests.test_nested_fixed_repeats_account_for_every_stitch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 40, in test_nested_fixed_repeats_account_for_every_stitch
+    self.assertIn("10 -> 10", proc.stdout)
+AssertionError: '10 -> 10' not found in ''
+
+======================================================================
+FAIL: test_split_merge_turn_and_yarn_over_origins (test_stitch.CompilerTests.test_split_merge_turn_and_yarn_over_origins) (target='3:1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 29, in test_split_merge_turn_and_yarn_over_origins
+    self.assertTrue(proc.stdout.strip(), "trace emitted no result")
+AssertionError: '' is not true : trace emitted no result
+
+======================================================================
+FAIL: test_split_merge_turn_and_yarn_over_origins (test_stitch.CompilerTests.test_split_merge_turn_and_yarn_over_origins) (target='3:2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 29, in test_split_merge_turn_and_yarn_over_origins
+    self.assertTrue(proc.stdout.strip(), "trace emitted no result")
+AssertionError: '' is not true : trace emitted no result
+
+======================================================================
+FAIL: test_split_merge_turn_and_yarn_over_origins (test_stitch.CompilerTests.test_split_merge_turn_and_yarn_over_origins) (target='3:3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 29, in test_split_merge_turn_and_yarn_over_origins
+    self.assertTrue(proc.stdout.strip(), "trace emitted no result")
+AssertionError: '' is not true : trace emitted no result
+
+======================================================================
+FAIL: test_svg_row_geometry_and_split_group (test_stitch.CompilerTests.test_svg_row_geometry_and_split_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-cedar/projects/stitch-grammar--cedar9ac7--p11/test_stitch.py", line 61, in test_svg_row_geometry_and_split_group
+    self.assertTrue(dest.exists())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.169s
+
+FAILED (failures=14, errors=1)

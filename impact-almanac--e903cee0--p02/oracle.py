@@ -21,6 +21,14 @@ class Oracle:
             energy = self.g * self.h * self.e ** (2 * index)
             return float(time), float(energy)
 
+    def apex_height(self, index):
+        """Height in metres for the physical rebound after this ordinal hit."""
+        if index < 1 or self.e == 0:
+            return None
+        with localcontext() as ctx:
+            ctx.prec = 60
+            return self.h * self.e ** (2 * index)
+
     def rest(self):
         if self.e == 1:
             return None

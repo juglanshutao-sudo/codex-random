@@ -13,6 +13,40 @@
   ],
   "simultaneous_requests": 2,
   "committed_requests": 1,
+  "races": [
+    {
+      "request_order": [
+        "A",
+        "B"
+      ],
+      "winner": "A",
+      "loser": "B",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    },
+    {
+      "request_order": [
+        "B",
+        "A"
+      ],
+      "winner": "B",
+      "loser": "A",
+      "simultaneous_requests": 2,
+      "committed_writes": 1,
+      "saved_turns": 4,
+      "stale_actions_blocked": true
+    }
+  ],
+  "failed_persistence_exported": [
+    "missing_locks",
+    "indexeddb_denied",
+    "lock_rejected",
+    "transaction_aborted"
+  ],
+  "stale_mirror_ignored": true,
+  "prior_v3_migrated": true,
   "handoff": {
     "format": "graft-table/3",
     "seed": 1601,

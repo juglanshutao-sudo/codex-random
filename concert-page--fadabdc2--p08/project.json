@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P08",
+  "project_id": "20261201-fadabdc2-P08",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Concert Page",
+  "path": "concert-page--fadabdc2--p08",
+  "category": "C",
+  "owner": "/root/p08",
+  "audience": "乐谱编辑与排练编配者",
+  "main_user_action": "检查MusicXML移调乐器的书写音是否给出预期实音并导出逐事件核对表",
+  "core_mechanism": "跟踪part与staff的transpose半音及八度变化，解析复调时间游标与和弦，将声部书写音转换成可追溯实音",
+  "inputs_outputs": "MusicXML乐谱→逐事件书写/实音、拍位和移调变更证据",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043",
+  "run": "python3 -B concert_page.py examples/octave-desk.musicxml",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/octave-events.csv",
+  "evidence": "evidence/verify-v3.txt",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P08-beta.md",
+      "record": "docs/reviews/P08-beta-final.md",
+      "source_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043"
+    }
+  ],
+  "result": "复核跨声部变调和八度加倍，出版谱例含 1,951 和 186 个音符事件。",
+  "limitation": "公开谱例核查不等同于乐队排练。"
+}

@@ -1,0 +1,16 @@
+test_all_ranks (test_vt.VTTests.test_all_ranks) ... ok
+test_channel_binding (test_vt.VTTests.test_channel_binding) ... ok
+test_empty_and_ambiguous (test_vt.VTTests.test_empty_and_ambiguous) ... ok
+test_independent_count (test_vt.VTTests.test_independent_count) ... ok
+test_independent_deletion_oracle (test_vt.VTTests.test_independent_deletion_oracle) ... ok
+test_invalid (test_vt.VTTests.test_invalid) ... ok
+test_large_index (test_vt.VTTests.test_large_index) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.200s
+
+OK
+n=256 a=173, decimal digits=75, SHA256(decimal ASCII)=800a320e65421f620abd5a9ec7a5afb54966b4d24938be4987071b7a003aa1c2
+n=999 a=0, decimal digits=298, SHA256(decimal ASCII)=f693332a0d04389cf42e4e75ad392e71a714d3a405df946b87f9cb31dd68ace2
+n=8191 a=777, decimal digits=2462, SHA256(decimal ASCII)=b6070cd99aa15b895d96168c15027df981a8e3939fc0883eda748f8d88d49dd0
+n=10000 a=7, decimal digits=3007, SHA256(decimal ASCII)=08e9ea57a9e84f5c9bac2def25408b729350bfd690409dc3e346505be5613297

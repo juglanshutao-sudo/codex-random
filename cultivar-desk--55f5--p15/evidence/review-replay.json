@@ -1,0 +1,82 @@
+{
+  "batch": {
+    "created": "2026-12-02T01:56:02.860802+00:00",
+    "filename": "inbox.csv",
+    "id": "0d6ff6a3540dc6974fdb89c9013db37a23fa182d14124253ba5a8eafb9657018",
+    "input_sha256": "97e0524cc8c79b9a630451b552d6b63707dd775126feefc4c867bf9373f12d3d",
+    "model_id": "f2b4e3a52e72438a80961f970fa86c68820ac7ab0a88ce678187c84b7a01bc18",
+    "source": "UCI Wine classroom replay: rows 15, 84, 162 (zero-based)"
+  },
+  "export_samples": 3,
+  "processes": 7,
+  "sample": {
+    "csv_line": 4,
+    "decision": "class_2",
+    "history": [
+      {
+        "created": "2026-12-02T01:56:03.413200+00:00",
+        "decision": "defer",
+        "note": "Empty set; consult the source label.",
+        "reviewer": "classroom-demo",
+        "revision": 1
+      },
+      {
+        "created": "2026-12-02T01:56:03.812569+00:00",
+        "decision": "class_2",
+        "note": "Revealed UCI row 162 label after saving the prediction.",
+        "reviewer": "classroom-demo",
+        "revision": 2
+      }
+    ],
+    "measurements": {
+      "alcalinity_of_ash": 22.0,
+      "alcohol": 12.85,
+      "ash": 2.58,
+      "color_intensity": 5.58,
+      "flavanoids": 0.6,
+      "hue": 0.87,
+      "magnesium": 106.0,
+      "malic_acid": 3.27,
+      "nonflavanoid_phenols": 0.6,
+      "od280/od315_of_diluted_wines": 2.11,
+      "proanthocyanins": 0.96,
+      "proline": 570.0,
+      "total_phenols": 1.65
+    },
+    "prediction": {
+      "nearest_train": [
+        {
+          "distance_z": 1.5060108221207147,
+          "label": "class_2",
+          "row": 139
+        },
+        {
+          "distance_z": 1.693484044957941,
+          "label": "class_2",
+          "row": 161
+        },
+        {
+          "distance_z": 1.811710644308936,
+          "label": "class_2",
+          "row": 142
+        }
+      ],
+      "outside_train_range": [],
+      "p_values": {
+        "class_0": 0.07692307692307693,
+        "class_1": 0.06666666666666667,
+        "class_2": 0.09090909090909091
+      },
+      "probabilities": {
+        "class_0": 0.004706016520048101,
+        "class_1": 0.08459923085190908,
+        "class_2": 0.9106947526280427
+      },
+      "set": [],
+      "top_label": "class_2",
+      "width": 0
+    },
+    "sample_id": "wine-162"
+  },
+  "test_n": 36
+}

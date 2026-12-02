@@ -33,6 +33,14 @@ Reducing the step from 0.060 to 0.027 s increased the first-impact delay. The en
 
 Across 64 factorial cases and one control, the largest first-eight normalized timing and energy errors of the event-driven method were 2.79e-15 and 1.12e-16 (upper bounds rounded outward). The largest normalized rest-time discrepancy was 1.43e-14. All 32 partially elastic projected-grid trials rebounded after the physical accumulation time. Across the 65 grid trials, 48 exceeded 1% of release energy in their first-rebound error. The four height/gravity combinations check change of scale. They represent repeated dimensionless configurations.
 
+## How high does the next flight go?
+
+Both commands export [apexes.csv](data/apexes.csv), with one row per recorded impact. After launch at speed v⁺ from floor level, free flight reaches its nominal peak v⁺²/(2g) metres above the floor after v⁺/g seconds. The solver can step over that instant. This height predicts the peak of the continuous flight between updates. A maximum taken only over saved frames can be smaller. The export flags predictions whose peak falls beyond the run horizon.
+
+For the 0.060 s example above, the first projected rebound launches at 0.51 m/s and predicts **0.13005 m**. The continuum reference for rebound n is h·e²ⁿ, giving **0.125 m** for n=1. The signed height error is **+0.00505 m**. The matching localized launch predicts 0.125 m. On the last projected rebound, the predicted peak time lies after the 3.75 s observation horizon.
+
+Join the apex table to the event table by case, method and index. `ordinal_rebound` pairs the nth recorded launch with the nth analytic rebound. `post_rest_chatter` preserves a predicted numerical peak but leaves the reference and error blank after the continuum rest-time margin. A perfectly inelastic contact is labeled `rest_at_impact` and has empty peak fields. A numerically unresolved zero launch likewise has no predicted peak. An analytically summed tail contributes no individual rows. Decimal arithmetic on the exported-speed precision retains tiny nonzero heights even when their kinetic energy underflows binary64. [Extreme-gravity example](data/extreme/apexes.csv)
+
 ## Work added by the floor projection
 
 At each hit the ideal kinetic loss is (1−e²)·v_before²/2. If the numerical ball penetrates by d metres, projecting it to the floor adds g·d joules at unit mass. From the previous rebound to the next, exact free flight preserves mechanical energy. The rebound energy change should therefore equal projection work minus restitution loss.

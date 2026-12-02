@@ -1,0 +1,211 @@
+{
+  "format": "reed-ferry/1",
+  "day": 2,
+  "actions": [
+    {
+      "type": "cross",
+      "ids": [
+        1
+      ]
+    },
+    {
+      "type": "wait"
+    },
+    {
+      "type": "cross",
+      "ids": [
+        3
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        4
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        6
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        0
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": [
+        2
+      ]
+    },
+    {
+      "type": "wait"
+    },
+    {
+      "type": "wait"
+    },
+    {
+      "type": "cross",
+      "ids": [
+        5
+      ]
+    },
+    {
+      "type": "cross",
+      "ids": []
+    },
+    {
+      "type": "cross",
+      "ids": [
+        7
+      ]
+    }
+  ],
+  "records": [
+    {
+      "tick": 0,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "下潮",
+      "water": 5,
+      "draft": 5,
+      "passengers": [
+        "陈叔"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 1,
+      "from": "柳东",
+      "to": "柳东",
+      "phase": "低潮",
+      "water": 3,
+      "draft": null,
+      "passengers": [],
+      "action": "等潮"
+    },
+    {
+      "tick": 2,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "初涨",
+      "water": 4,
+      "draft": 4,
+      "passengers": [
+        "桥生"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 3,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "上潮",
+      "water": 6,
+      "draft": 6,
+      "passengers": [
+        "冬青"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 4,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "满潮",
+      "water": 8,
+      "draft": 5,
+      "passengers": [
+        "周师"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 5,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "初落",
+      "water": 7,
+      "draft": 3,
+      "passengers": [
+        "莲子"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 6,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "下潮",
+      "water": 5,
+      "draft": 5,
+      "passengers": [
+        "孟婆婆"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 7,
+      "from": "苇西",
+      "to": "苇西",
+      "phase": "低潮",
+      "water": 3,
+      "draft": null,
+      "passengers": [],
+      "action": "等潮"
+    },
+    {
+      "tick": 8,
+      "from": "苇西",
+      "to": "苇西",
+      "phase": "初涨",
+      "water": 4,
+      "draft": null,
+      "passengers": [],
+      "action": "等潮"
+    },
+    {
+      "tick": 9,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "上潮",
+      "water": 6,
+      "draft": 6,
+      "passengers": [
+        "杏姑"
+      ],
+      "action": "渡河"
+    },
+    {
+      "tick": 10,
+      "from": "柳东",
+      "to": "苇西",
+      "phase": "满潮",
+      "water": 8,
+      "draft": 1,
+      "passengers": [],
+      "action": "渡河"
+    },
+    {
+      "tick": 11,
+      "from": "苇西",
+      "to": "柳东",
+      "phase": "初落",
+      "water": 7,
+      "draft": 6,
+      "passengers": [
+        "福庆"
+      ],
+      "action": "渡河"
+    }
+  ],
+  "result": {
+    "t": 12,
+    "bank": 1,
+    "mask": 255,
+    "status": "won"
+  }
+}

@@ -139,3 +139,16 @@ export function drawGarden(level,water,active=[]) {
   }
   return s+items.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
 }
+
+export function flowArrow(from, to) {
+  const center = i => {
+    const [x,z,w,d,h] = poolSpecs[i];
+    return p(x+w*.5,z+d*.5,h+18);
+  };
+  const a=center(from),b=center(to);
+  const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
+  const end=[b[0]-dx*11/len,b[1]-dy*11/len];
+  const bend=[(a[0]+b[0])/2,(a[1]+b[1])/2-32];
+  const path='M'+xy(a)+' Q'+xy(bend)+' '+xy(end);
+  return '<defs><marker id="flowhead" markerUnits="userSpaceOnUse" orient="auto" markerWidth="14" markerHeight="15" refX="9" refY="7"><path d="m1 1 11 6-11 6 2-6z" fill="#aa512d" stroke="#ffedcd" stroke-width="1.2"/></marker></defs><path d="'+path+'" stroke="#fff1ca" fill="none" stroke-width="6" stroke-linecap="round"/><path d="'+path+'" stroke="#aa512d" fill="none" stroke-width="2.8" stroke-dasharray="6 3" marker-end="url(#flowhead)"/>'+dot(a[0],a[1],3.5,3.5,'#ad532e');
+}

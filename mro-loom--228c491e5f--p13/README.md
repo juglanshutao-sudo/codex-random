@@ -52,3 +52,5 @@ python3 -B evidence/bench.py
 ```
 
 验证程序 census.py 使用 CPython、Perl 与其核心模块 JSON::PP、mro。它穷举五个类在固定拓扑编号下的有序父类声明，核对最后一个类的结果与每步证据，并按固定步长取样交由 Perl 查核。计时程序测量无跟踪模式的单继承链。请求全部轨迹时，输出随各个类的合并步骤和阻挡来源增加。
+
+[本批来源与使用条件](../_lab/batches/20261201-228c491e5f/sources.md) · [独立审查](reviews/README.md)

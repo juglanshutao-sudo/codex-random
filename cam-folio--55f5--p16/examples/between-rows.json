@@ -1,0 +1,10 @@
+{
+  "name": "Between-grid pressure witness",
+  "base_radius_mm": 39.2, "roller_radius_mm": 0.8, "rpm": 12, "pressure_limit_deg": 56.4,
+  "segments": [
+    {"law":"harmonic", "span_deg":75, "end_mm":92},
+    {"law":"dwell", "span_deg":105, "end_mm":92},
+    {"law":"harmonic", "span_deg":75, "end_mm":0},
+    {"law":"dwell", "span_deg":105, "end_mm":0}
+  ]
+}

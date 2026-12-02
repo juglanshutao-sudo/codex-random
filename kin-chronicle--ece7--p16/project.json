@@ -1,0 +1,40 @@
+{
+  "project_id": "20261201-ece7f16465-P16",
+  "title": "谱牒年界",
+  "category": "C",
+  "purpose": "帮助家史研究者用原始日期和关系证据核查年代冲突。",
+  "main_user_action": "读取本地 GEDCOM，沿行号和引文核查冲突，再查看个人上下界或导出 JSON。",
+  "core_mechanism": "公历模糊日期外包区间、可追溯的双向出生家庭关系、上下界约束传播和见证路径。",
+  "keywords": [
+    "家谱",
+    "GEDCOM",
+    "年代校验",
+    "区间传播",
+    "来源追溯"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python -B chronicle.py examples/river-register.ged",
+  "review": "REVIEW.md",
+  "evidence": [
+    "examples/river-register.ged",
+    "examples/same-day.ged",
+    "evidence/demo.txt",
+    "evidence/person.txt",
+    "evidence/demo.json",
+    "evidence/test.txt",
+    "evidence/v0.txt",
+    "REFERENCES.md",
+    "DEVELOPMENT.md",
+    "evidence/v2-tests.txt",
+    "evidence/v2-official.json",
+    "evidence/v2-fork.txt",
+    "examples/forked-birth.ged",
+    "evidence/v3-fork.txt",
+    "evidence/v3-fork.json",
+    "evidence/v3-tests.txt"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "196609c84ba40e44e847d2708cdde5a1071b272f",
+  "demo": "evidence/v3-fork.txt"
+}

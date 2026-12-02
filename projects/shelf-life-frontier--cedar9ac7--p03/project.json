@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P03",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "project_path": "projects/shelf-life-frontier--cedar9ac7--p03",
+  "purpose": "用不同寿命与订单适配要求研究易腐库存分配",
+  "main_user_action": "用不同寿命与订单适配要求研究易腐库存分配",
+  "core_mechanism": "逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿",
+  "category": "F",
+  "title": "shelf-life-frontier",
+  "inputs_outputs": "寿命批次和订单→报废与欠交数量、最优证书",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": true,
+  "run": "python -B shelf.py demo.json",
+  "demo": "evidence/demo-result.json",
+  "review": "reviews/p02.md",
+  "reviews": [
+    "reviews/p02.md",
+    "reviews/p04.md",
+    "reviews/p05.md"
+  ],
+  "evidence": [
+    "evidence/certificate.json",
+    "evidence/demo-result.json",
+    "evidence/flow-check.txt",
+    "evidence/panel.jsonl",
+    "evidence/party-options.json",
+    "evidence/stages.md",
+    "evidence/summary.json",
+    "evidence/tests-final.txt",
+    "evidence/tests-v1.txt",
+    "evidence/v0.txt"
+  ],
+  "verified_tree_commit": "0bf250c4ca3f6d4fbb2867eace46bd80b978efe6"
+}

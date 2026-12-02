@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porcelain Hours · Follow the score</title><link rel="icon" href="data:,">
+<style>
+:root {color-scheme: light dark; --paper:#f7f4eb; --ink:#202f30; --teal:#205e5c; --rule:#bcc7bf; --tint:#dbe8df}
+@media(prefers-color-scheme:dark){:root{--paper:#182827;--ink:#e5ece3;--teal:#a9d5c9;--rule:#526962;--tint:#2f4640}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:52rem;padding:2rem clamp(1rem,4vw,3rem);background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:"Crimson Text",Georgia,serif;font-weight:500}h1{font-size:clamp(2.5rem,7vw,4.2rem);margin:.2em 0 0}h2{font-size:1.65rem;margin-bottom:.45rem}p{line-height:1.5}audio{display:block;width:100%;margin:1.3rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.55rem}button{font:inherit;color:var(--teal);background:var(--paper);padding:.5rem .8rem;border:1px solid var(--rule);border-radius:.2rem;cursor:pointer}button:focus-visible{outline:3px solid var(--teal)}button:hover{background:var(--tint)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.55rem .35rem;text-align:left;border-bottom:1px solid var(--rule)}th{font-size:.82rem}td:first-child{white-space:nowrap}tr.current{background:var(--tint);font-weight:650}a{color:var(--teal)}
+@media(max-width:32rem){body{padding:.8rem}td,th{padding:.4rem .2rem;font-size:.85rem}}
+</style>
+<main>
+<h1>Porcelain Hours</h1>
+<p>Follow edition 811, a four-minute score for six porcelain vessels. Play the recording or jump to a passage. The highlighted row marks the latest attack.</p>
+<audio id="recording" controls preload="none"><source src="porcelain-hours.opus" type="audio/ogg; codecs=opus"><source src="porcelain-hours.flac" type="audio/flac"></audio>
+<nav aria-label="Jump to a passage" id="passages"></nav>
+<h2 id="movement">I. An empty place</h2>
+<table aria-label="Recent and upcoming strikes">
+<thead><tr><th scope="col">Onset</th><th scope="col">Bowl</th><th scope="col">Pitch</th><th scope="col">Touch</th><th scope="col">Phrase</th></tr></thead>
+<tbody id="strikes"></tbody></table>
+<p><a href="811.csv">Complete event score (CSV)</a> · <a href="porcelain-hours.flac">Lossless edition (FLAC)</a></p>
+<noscript>Enable JavaScript to follow the attacks, or open the complete event score.</noscript>
+</main>
+<script src="811.js"></script>
+<script>
+const player = document.getElementById('recording');
+async function prepareAudio() {
+  // A simple static HTTP server may not implement byte ranges. Loading the
+  // compact edition once gives the native player a seekable local object.
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const file = player.canPlayType('audio/ogg; codecs=opus') ? 'porcelain-hours.opus' : 'porcelain-hours.flac';
+    try {
+      const response = await fetch(file);
+      if (response.ok) {
+        player.src = URL.createObjectURL(await response.blob());
+        player.dataset.editionFile = file;
+      }
+    } catch { /* The native source elements also support direct playback. */ }
+  }
+  player.preload = 'metadata';
+  player.load();
+}
+const strikes = edition.strikes;
+const passages = edition.sections.map(([sec, end, name]) => [sec, name]);
+for (const [phrase, name] of [['remembered knocks', 'Cobalt’s return'], ['completed', 'Final answer']]) {
+  passages.push([strikes.find(strike => strike[4] === phrase)[0], name]);
+}
+function clock(sec) {
+  const ticks = Math.round(sec * 100);
+  return Math.floor(ticks / 6000) + ':' + ((ticks % 6000) / 100).toFixed(2).padStart(5,'0');
+}
+for (const [sec, name] of passages) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.disabled = true;
+  button.addEventListener('click', () => { player.currentTime = sec; update(); });
+  document.getElementById('passages').append(button);
+}
+let last = -2;
+function update() {
+  const t = player.currentTime;
+  const movement = edition.sections.filter(([start]) => start <= t).at(-1)[2];
+  const heading = document.getElementById('movement');
+  if (heading.textContent !== movement) heading.textContent = movement;
+  let next = strikes.findIndex(strike => strike[0] > t);
+  const index = next === -1 ? strikes.length - 1 : next - 1;
+  if (index === last) return;
+  last = index;
+  const rows = [];
+  for (let i = Math.max(0,index-2); i < Math.min(strikes.length,index+6); i++) {
+    const [sec, ...values] = strikes[i];
+    const row = document.createElement('tr');
+    for (const value of [clock(sec), ...values]) {
+      const cell = row.insertCell();
+      cell.textContent = value;
+    }
+    if (i === index) { row.className = 'current'; row.setAttribute('aria-current','time'); }
+    rows.push(row);
+  }
+  document.getElementById('strikes').replaceChildren(...rows);
+}
+function tick() { update(); if (!player.paused && !player.ended) requestAnimationFrame(tick); }
+player.addEventListener('play', tick);
+player.addEventListener('loadedmetadata', () => {
+  for (const button of document.querySelectorAll('#passages button')) button.disabled = false;
+});
+for (const event of ['loadedmetadata','timeupdate','seeked','ended']) player.addEventListener(event,update);
+update();
+prepareAudio();
+</script>
+</html>

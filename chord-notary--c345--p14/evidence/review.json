@@ -1,0 +1,277 @@
+{
+  "format": "chord-timeline/1",
+  "title": "渡口草谱",
+  "model_sha256": "b4d1c8cbc1117044793376a3705cffcd8afce83617ace4e8bc776469fb82d377",
+  "score_sha256": "dfd426578513861e89aae60ae9e6cb0431e2dd0d8e768381dafbd20d4ebc03f4",
+  "training_sha256": "0e07ad50c4cac0407d1fabae3be1fb7a87f538771b7955753462efa2cf8dade0",
+  "rows": [
+    {
+      "model_label": "F:maj",
+      "local_label": "F:maj",
+      "flags": [],
+      "posterior": {
+        "F:maj": 0.78674723,
+        "A:min": 0.11218532,
+        "D:min": 0.06361638,
+        "C:maj": 0.03096937,
+        "E:min": 0.00629424,
+        "G:maj": 0.00018747
+      },
+      "context": {
+        "from": "START",
+        "probability": 0.13636363636363635
+      },
+      "unsupported_share": 0.0,
+      "segment": 1,
+      "start": 0,
+      "end": 1,
+      "notes": [
+        [
+          "a",
+          53,
+          1
+        ],
+        [
+          "b",
+          57,
+          1
+        ],
+        [
+          "c",
+          60,
+          1
+        ]
+      ],
+      "final": "F:maj",
+      "edits": []
+    },
+    {
+      "model_label": "A:min",
+      "local_label": "C:maj",
+      "flags": [
+        "音级稀少",
+        "上下文改判"
+      ],
+      "posterior": {
+        "A:min": 0.72505546,
+        "C:maj": 0.24913947,
+        "F:maj": 0.01416246,
+        "E:min": 0.01109758,
+        "D:min": 0.00040946,
+        "G:maj": 0.00013557
+      },
+      "context": {
+        "from": "F:maj",
+        "probability": 0.05555555555555555
+      },
+      "unsupported_share": 0.0,
+      "segment": 2,
+      "start": 1,
+      "end": 2,
+      "notes": [
+        [
+          "c",
+          60,
+          0.75
+        ],
+        [
+          "d",
+          64,
+          1
+        ]
+      ],
+      "final": "A:min",
+      "edits": []
+    },
+    {
+      "model_label": "D:min",
+      "local_label": "D:min",
+      "flags": [],
+      "posterior": {
+        "D:min": 0.94772023,
+        "F:maj": 0.05179362,
+        "A:min": 0.00020312,
+        "G:maj": 0.00015806,
+        "E:min": 0.00011917,
+        "C:maj": 5.79e-06
+      },
+      "context": {
+        "from": "A:min",
+        "probability": 0.2777777777777778
+      },
+      "unsupported_share": 0.0,
+      "segment": 3,
+      "start": 2,
+      "end": 3,
+      "notes": [
+        [
+          "e",
+          50,
+          1
+        ],
+        [
+          "f",
+          65,
+          1
+        ],
+        [
+          "g",
+          69,
+          0.5
+        ]
+      ],
+      "final": "D:min",
+      "edits": []
+    },
+    {
+      "model_label": "G:maj",
+      "local_label": "G:maj",
+      "flags": [],
+      "posterior": {
+        "G:maj": 0.99319084,
+        "E:min": 0.00594873,
+        "D:min": 0.00062116,
+        "C:maj": 0.00018626,
+        "F:maj": 3.122e-05,
+        "A:min": 2.179e-05
+      },
+      "context": {
+        "from": "D:min",
+        "probability": 0.7222222222222222
+      },
+      "unsupported_share": 0.0,
+      "segment": 4,
+      "start": 3,
+      "end": 4,
+      "notes": [
+        [
+          "h",
+          43,
+          1
+        ],
+        [
+          "i",
+          59,
+          1
+        ],
+        [
+          "j",
+          62,
+          1
+        ]
+      ],
+      "final": "G:maj",
+      "edits": []
+    },
+    {
+      "model_label": "N",
+      "local_label": "N",
+      "flags": [],
+      "posterior": {
+        "N": 1.0
+      },
+      "context": {
+        "from": "SILENCE",
+        "probability": 1.0
+      },
+      "unsupported_share": 0.0,
+      "segment": 5,
+      "start": 4,
+      "end": 5,
+      "notes": [],
+      "final": "N",
+      "edits": []
+    },
+    {
+      "model_label": "G:maj",
+      "local_label": "D:min",
+      "flags": [
+        "候选接近",
+        "音级偏离",
+        "上下文改判"
+      ],
+      "posterior": {
+        "G:maj": 0.63479552,
+        "D:min": 0.28648355,
+        "E:min": 0.05050639,
+        "F:maj": 0.02463332,
+        "A:min": 0.00190807,
+        "C:maj": 0.00167315
+      },
+      "context": {
+        "from": "START",
+        "probability": 0.045454545454545456
+      },
+      "unsupported_share": 0.333333,
+      "segment": 6,
+      "start": 5,
+      "end": 6,
+      "notes": [
+        [
+          "k",
+          47,
+          1
+        ],
+        [
+          "l",
+          53,
+          1
+        ],
+        [
+          "m",
+          62,
+          1
+        ]
+      ],
+      "final": "B:dim",
+      "edits": [
+        {
+          "utc": "2026-12-01T18:20:30.258445+00:00",
+          "from": "G:maj",
+          "to": "B:dim",
+          "reason": "B、D、F 组成减三和弦，低音为 B。"
+        }
+      ]
+    },
+    {
+      "model_label": "C:maj",
+      "local_label": "C:maj",
+      "flags": [],
+      "posterior": {
+        "C:maj": 0.92719687,
+        "E:min": 0.03054077,
+        "A:min": 0.03015977,
+        "G:maj": 0.01036628,
+        "F:maj": 0.00156042,
+        "D:min": 0.00017589
+      },
+      "context": {
+        "from": "G:maj",
+        "probability": 0.6818181818181818
+      },
+      "unsupported_share": 0.0,
+      "segment": 7,
+      "start": 6,
+      "end": 7,
+      "notes": [
+        [
+          "n",
+          48,
+          1
+        ],
+        [
+          "o",
+          55,
+          1
+        ],
+        [
+          "p",
+          64,
+          1
+        ]
+      ],
+      "final": "C:maj",
+      "edits": []
+    }
+  ]
+}

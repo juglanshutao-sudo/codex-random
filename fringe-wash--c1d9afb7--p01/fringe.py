@@ -3,10 +3,11 @@ import argparse
 import csv
 import json
 import math
-import sys
+import os
+import tempfile
 from pathlib import Path
 
-from optics import Film, incoherent, phase_powers, spectrum, summarize
+from optics import Film, band_reference, incoherent, phase_powers, spectrum, summarize
 
 
 def write_rows(path, fields, rows):
@@ -14,6 +15,45 @@ def write_rows(path, fields, rows):
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(fields)
         writer.writerows(rows)
+
+
+def export_spectrum(source, destination, film, samples):
+    # samefile also recognizes hard links; replace publishes a complete CSV.
+    if source.resolve() == destination.resolve() or (
+            destination.exists() and source.samefile(destination)):
+        raise ValueError("spectrum destination refers to the input JSON")
+    with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as temporary:
+        staging = Path(temporary.name)
+    try:
+        write_rows(staging, ["wavenumber_per_nm", "wavelength_nm", "R", "T"],
+                   spectrum(film, samples))
+        os.replace(staging, destination)
+    finally:
+        staging.unlink(missing_ok=True)
+
+
+def sampling_details(result):
+    cycles = result["roundtrip_cycles_in_band"]
+    density = result["samples_used"] / cycles if cycles > 0 else None
+    return {"samples_per_period": density,
+            "below_two_samples_per_period": density is not None and density < 2}
+
+
+def accuracy_report(film, result):
+    reference = band_reference(film)
+    discrepancy = abs(result["R"] - reference["R"])
+    # Room for double-precision rounding in the comparison, in addition to
+    # the explicit bound on the omitted Fourier terms.
+    uncertainty = reference["truncation_bound"] + 1e-12
+    tolerance = 1e-8
+    if discrepancy + uncertainty <= tolerance:
+        status = "agrees"
+    elif discrepancy - uncertainty > tolerance:
+        status = "disagrees"
+    else:
+        status = "inconclusive"
+    return {**reference, "midpoint_abs_difference": discrepancy,
+            "comparison_tolerance": tolerance, "midpoint_status": status}
 
 
 def case_at(n1, multiple, bandwidth):
@@ -89,9 +129,10 @@ def main():
             data = json.loads(args.input.read_text(encoding="utf-8"))
             film = Film(**data)
             reply = {**vars(film), **summarize(film, args.samples)}
+            reply["sampling"] = sampling_details(reply)
+            reply["band_reference"] = accuracy_report(film, reply)
             if args.spectrum:
-                write_rows(args.spectrum, ["wavenumber_per_nm", "wavelength_nm", "R", "T"],
-                           spectrum(film, args.samples))
+                export_spectrum(args.input, args.spectrum, film, args.samples)
         print(json.dumps(reply, indent=2, allow_nan=False))
     except (OSError, ValueError, TypeError, ArithmeticError) as error:
         parser.exit(2, f"fringe: {error}\n")

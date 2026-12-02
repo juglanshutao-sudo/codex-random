@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "model": "finite_eye_ideal_cylindrical_sidewall",
   "source_name": "kingfisher.png",
   "source_sha256": "2ea19a2bc6621dd6dfa1b300e03d2a619b2297cccf4a6d45b3a68de3adb4497f",
@@ -37,7 +37,12 @@
     "outside_print_area": 3888
   },
   "visible_fraction": 0.977682805456355,
-  "visible_rgb_mean_absolute_error_0_255": 0.3741332231523731,
+  "visible_rgb_mean_absolute_error_0_255": 0.37413322315237313,
+  "worst_visible_tile_mae_0_255": 2.4324376384474626,
+  "worst_tile_xy_8x8": [
+    0,
+    7
+  ],
   "cross_check": {
     "rays": 765,
     "recovered": 765,
@@ -74,5 +79,6 @@
       174,
       71
     ]
-  }
+  },
+  "pdf_sha256": "6764115c012800ed575d7bdf6ae2ca5fac54318947afa4fcefecb3b8a9c62199"
 }

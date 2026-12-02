@@ -1,0 +1,214 @@
+{
+  "input": "actual 6th press face and both calibration faces rasterized at 144 dpi",
+  "pixel_mm": 0.1764,
+  "duplex_target_trials": [
+    {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "scale": 1,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          0.078,
+          0.012
+        ],
+        "B": [
+          0.019,
+          -0.075
+        ],
+        "C": [
+          0.007,
+          -0.057
+        ],
+        "D": [
+          0.087,
+          0.001
+        ]
+      }
+    },
+    {
+      "dx_mm": 0.5,
+      "dy_mm": -0.5,
+      "scale": 1,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          0.567,
+          -0.473
+        ],
+        "B": [
+          0.533,
+          -0.585
+        ],
+        "C": [
+          0.499,
+          -0.54
+        ],
+        "D": [
+          0.533,
+          -0.462
+        ]
+      }
+    },
+    {
+      "dx_mm": 1,
+      "dy_mm": -1,
+      "scale": 1,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          1.05,
+          -0.925
+        ],
+        "B": [
+          0.857,
+          -0.998
+        ],
+        "C": [
+          1.023,
+          -1.123
+        ],
+        "D": [
+          0.986,
+          -0.96
+        ]
+      }
+    },
+    {
+      "dx_mm": -2,
+      "dy_mm": 1,
+      "scale": 1,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          -1.946,
+          0.94
+        ],
+        "B": [
+          -2.089,
+          0.918
+        ],
+        "C": [
+          -2.098,
+          0.943
+        ],
+        "D": [
+          -1.972,
+          1.015
+        ]
+      }
+    },
+    {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "scale": 0.99,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          1.249,
+          0.805
+        ],
+        "B": [
+          -1.175,
+          0.662
+        ],
+        "C": [
+          1.117,
+          -0.845
+        ],
+        "D": [
+          -1.121,
+          -0.666
+        ]
+      }
+    },
+    {
+      "dx_mm": 0,
+      "dy_mm": 0,
+      "scale": 1.01,
+      "front_view_back_mark_delta_mm": {
+        "A": [
+          -1.242,
+          -0.743
+        ],
+        "B": [
+          1.262,
+          -0.73
+        ],
+        "C": [
+          -1.196,
+          0.646
+        ],
+        "D": [
+          1.25,
+          0.625
+        ]
+      }
+    }
+  ],
+  "fold_position_trials": [
+    {
+      "fold_x_offset_mm": -5,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": -2,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": -1,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": -0.5,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": 0,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": 0.5,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": 1,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": 2,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    },
+    {
+      "fold_x_offset_mm": 5,
+      "both_sides_visible": true,
+      "line_midpoint_range_mm": 0.0
+    }
+  ],
+  "crease_occlusion_trials": [
+    {
+      "simulated_unprinted_crease_mm": 0,
+      "visible_wire_gap_mm": 0.0
+    },
+    {
+      "simulated_unprinted_crease_mm": 0.25,
+      "visible_wire_gap_mm": 0.176
+    },
+    {
+      "simulated_unprinted_crease_mm": 0.5,
+      "visible_wire_gap_mm": 0.529
+    },
+    {
+      "simulated_unprinted_crease_mm": 1,
+      "visible_wire_gap_mm": 1.058
+    },
+    {
+      "simulated_unprinted_crease_mm": 2,
+      "visible_wire_gap_mm": 1.94
+    }
+  ],
+  "limit": "Ideal flat-paper raster simulation only. The center uses a single printed face. Stock, ink cracking, driver scaling, offset and human folding were not physically measured."
+}

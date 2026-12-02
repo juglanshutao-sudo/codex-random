@@ -1,0 +1,65 @@
+$ python reckon.py import-csv examples/capacity.csv base.json
+Imported 24 stored cells into base.json
+
+$ python reckon.py run base.json examples/two-errors.jsonl --save audit.json
+EDIT 1  Audit import contains zero parallel lanes in assembly and a rework allowance tied to the final packing time
+  D2 inputs  +F2
+  G4 inputs  +D4
+  D4 inputs  +G4
+      F2  · → 0
+      D2  36 → "#DIV/0!"
+      D4  10 → "#CYCLE!"
+      G4  · → "#CYCLE!"
+      D5  58 → "#BLOCKED!"
+      D7  6 → "#BLOCKED!"
+      F1  · → "parallel lanes"
+      G1  · → "rework hours"
+  cycle  D4 → G4 → D4   members  D4, G4
+  8 visited, 20 cached stored cells reused
+
+$ python reckon.py inspect audit.json D7 --all-causes
+D7  "=D6-D5"  →  "#BLOCKED!"
+  inputs     D5, D6
+  dependents ∅
+  cause      D7 → D5 → D2   #DIV/0!  division by zero
+  upstream root errors: 2
+    D7 → D5 → D2   #DIV/0!  division by zero
+    D7 → D5 → D4   #CYCLE!  circular dependency
+      cycle  D4 → G4 → D4
+      group  D4, G4
+
+$ echo '{"set":{"F2":2}}' | python reckon.py run audit.json - --save lanes.json
+EDIT 1  
+      F2  0 → 2
+      D2  "#DIV/0!" → 18
+      D5  "#BLOCKED!" → "#BLOCKED!"
+      D7  "#BLOCKED!" → "#BLOCKED!"
+  4 visited, 24 cached stored cells reused
+
+$ python reckon.py inspect lanes.json D7 --all-causes
+D7  "=D6-D5"  →  "#BLOCKED!"
+  inputs     D5, D6
+  dependents ∅
+  cause      D7 → D5 → D4   #CYCLE!  circular dependency
+  cycle      D4 → G4 → D4
+  members    D4, G4
+  upstream root errors: 1
+    D7 → D5 → D4   #CYCLE!  circular dependency
+      cycle  D4 → G4 → D4
+      group  D4, G4
+
+$ echo '{"set":{"G4":"=B4*C4*0.1"}}' | python reckon.py run lanes.json - --save complete.json
+EDIT 1  
+  G4 inputs  +B4 +C4 -D4
+      G4  "#CYCLE!" → 1
+      D4  "#CYCLE!" → 11
+      D5  "#BLOCKED!" → 41
+      D7  "#BLOCKED!" → 23
+  4 visited, 24 cached stored cells reused
+
+$ python reckon.py inspect complete.json D7 --all-causes
+D7  "=D6-D5"  →  23
+  inputs     D5, D6
+  dependents ∅
+  upstream root errors: 0
+

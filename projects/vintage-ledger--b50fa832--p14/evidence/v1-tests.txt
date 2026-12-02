@@ -1,0 +1,13 @@
+test_all_import_orders (test_ledger.LedgerTests.test_all_import_orders) ... ok
+test_arithmetic_beyond_decimal_context (test_ledger.LedgerTests.test_arithmetic_beyond_decimal_context) ... ok
+test_concurrent_import (test_ledger.LedgerTests.test_concurrent_import) ... ok
+test_conflict_retry_and_replacement (test_ledger.LedgerTests.test_conflict_retry_and_replacement) ... ok
+test_empty_full_patch_and_tombstones (test_ledger.LedgerTests.test_empty_full_patch_and_tombstones) ... ok
+test_export_replay_and_tamper (test_ledger.LedgerTests.test_export_replay_and_tamper) ... ok
+test_mixed_grains_and_ranges_rejected (test_ledger.LedgerTests.test_mixed_grains_and_ranges_rejected) ... ok
+test_rejected_rows_are_atomic (test_ledger.LedgerTests.test_rejected_rows_are_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.113s
+
+OK

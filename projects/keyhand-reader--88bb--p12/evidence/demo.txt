@@ -1,0 +1,28 @@
+KEYHAND READER  /  个人手键练习回放
+
+合成练习 eval-22  ·  11 个按下/松开时段  ·  1171 个词典内可行短语
+  SO          54.673%   log L = -48.481
+  GO          45.327%   log L = -48.668
+  R K          0.000%   log L = -66.627
+
+最佳候选的时段归因
+   0  down   98.66 ms   dot    z=+1.25
+   1  up     78.28 ms   inner  z=-0.78
+   2  down  111.04 ms   dot    z=+2.23
+   3  up     67.27 ms   inner  z=-2.05
+   4  down   70.78 ms   dot    z=-1.52
+   5  up    377.27 ms   letter z=+1.39
+   6  down  122.29 ms   dash   z=-0.50
+   7  up     83.52 ms   inner  z=-0.24
+   8  down  139.58 ms   dash   z=+0.60
+   9  up     94.58 ms   inner  z=+0.79
+  10  down  158.74 ms   dash   z=+1.68
+
+练习标签为 GO。确认后重训，校准记录从 12 增至 13 条。
+
+实测按钮记录  ·  上游 CSV 第 81 行
+   358.121 ms  →  dash
+   142.844 ms  →  dot
+   459.678 ms  →  dash
+   124.999 ms  →  dot
+  上游标签 C，模型首选 C。仅测得按下时长。

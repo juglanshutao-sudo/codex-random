@@ -25,26 +25,32 @@ def cascade(a, b):
     ])
 
 
-def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_residual=1e-9):
+def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_residual=1e-9, max_noise_gain=None):
     """Inputs run left→right. Raise PointError on an untrustworthy point."""
     with np.errstate(divide="raise", over="raise", invalid="raise", under="ignore"):
-        fixtures = []
+        diagnostics["method"] = "internal-waves"
         for name, s in (("left", left), ("right", right)):
             t = chain(s, name, floor)
-            cond = np.linalg.cond(t)
+            if abs(s[0,1]) <= floor:
+                raise PointError(f"{name}: reverse transmission below floor")
+            cond = float(np.linalg.cond(t))
             if np.isfinite(cond):
-                diagnostics[f"{name}_cond"] = float(cond)
+                diagnostics[f"{name}_cond"] = cond
             if not np.isfinite(cond) or cond > max_cond:
                 raise PointError(f"{name}: fixture condition {cond:.5g} exceeds {max_cond:g}")
-            fixtures.append(t)
-        lmat, rmat = fixtures
-        mid = np.linalg.solve(lmat, chain(measured, "measured", floor))
-        t = np.linalg.solve(rmat.T, mid.T).T
-        if t[0, 0] == 0:
-            raise PointError("DUT chain conversion has zero pivot")
-        s21 = 1/t[0, 0]
-        s11, s22 = t[1, 0]*s21, -t[0, 1]*s21
-        dut = np.array([[s11, t[1, 1]-s11*t[0, 1]], [s21, s22]])
+        # Each column is one external unit excitation. At the DUT, A is the
+        # incident wave and B the outgoing wave. Solve B = S_dut A.
+        outward = np.array([left[0,1], right[1,0]])
+        inward = np.array([left[1,0], right[0,1]])
+        reflection = np.array([left[1,1], right[0,0]])
+        b = (measured - np.diag([left[0,0],right[1,1]])) / outward[:, None]
+        a = np.diag(inward) + reflection[:, None] * b
+        cond = float(np.linalg.cond(a))
+        if np.isfinite(cond):
+            diagnostics["excitation_cond"] = cond
+        if not np.isfinite(cond) or cond > max_cond:
+            raise PointError(f"internal excitation condition {cond:.5g} exceeds {max_cond:g}")
+        dut = np.linalg.solve(a.T, b.T).T
         rebuilt = cascade(cascade(left, dut), right)
         residual = float(np.max(np.abs(rebuilt-measured)))
         if not np.isfinite(residual) or not np.all(np.isfinite(dut)):
@@ -52,4 +58,13 @@ def recover(measured, left, right, diagnostics, floor=1e-12, max_cond=1e8, max_r
         diagnostics["residual"] = residual
         if residual > max_residual:
             raise PointError(f"reconstruction residual {residual:.5g} exceeds {max_residual:g}")
+        # dD = (I - D R) O^-1 dM A^-1. This product of spectral
+        # norms is the induced first-order gain under Frobenius norms.
+        response = (np.eye(2) - dut * reflection) / outward
+        gain = float(np.linalg.norm(response,2) / np.linalg.svd(a,compute_uv=False)[-1])
+        if not np.isfinite(gain):
+            raise PointError("non-finite measurement noise gain")
+        diagnostics["noise_gain"] = gain
+        if max_noise_gain is not None and gain > max_noise_gain:
+            raise PointError(f"measurement noise gain {gain:.5g} exceeds {max_noise_gain:g}")
         return dut

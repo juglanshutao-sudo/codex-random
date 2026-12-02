@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P10",
+  "slot": "P10",
+  "title": "Wax Ova · 蜡层星卵",
+  "category": "D",
+  "owner": "/root/p10",
+  "project_path": "wax-ova--7c41--p10",
+  "purpose": "设计蜡染蛋纹，核对每道保色工序",
+  "main_user_action": "在蛋壳与平展图编辑五色稿，然后观察四道新增留蜡、累积保护及浸染",
+  "core_mechanism": "从最终色反推首次保护轮次，由独立正演逐格复核，输出套准印样",
+  "inputs_outputs": "原创或自绘色稿 → 四层留蜡版、揭蜡色稿、JSON 与 A4 SVG",
+  "keywords": [
+    "wax resist",
+    "pysanky",
+    "inverse masks",
+    "registration proof"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python -m http.server 8100 --bind 127.0.0.1",
+  "entry": "index.html",
+  "evidence": "evidence/desktop.png",
+  "name": "Wax Ova · 蜡层星卵",
+  "demo": "evidence/solar-proof.svg",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": false,
+  "validated_commit": "28f340d13929acc661a8c54184c02d2d0439ac17",
+  "technical_form": "浏览器绘图工作台和 SVG 套准印样",
+  "registration_sequence": 843
+}

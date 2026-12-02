@@ -1,0 +1,8 @@
+# The grammar owner intends to add single '=' and rename bare identifiers.
+# Placing Name ahead of Less accidentally shadows the '<' comparison.
+Query <- Equal / Bare / Less
+Equal <- Name ("==" / "=") Name
+Less <- Name "<" Name
+Bare <- Name
+Name <- Letter+
+Letter <- "a" / "b"

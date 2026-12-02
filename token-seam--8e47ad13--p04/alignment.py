@@ -55,6 +55,17 @@ def _split(a, b, lo, mid, hi, start, end):
 
 def seam(old, new):
     """Hirschberg reconstruction; allocate frontiers along the shorter input."""
+    return _reconstruct(old, new, 0)
+
+
+def hybrid(old, new, leaf_cells=256):
+    """Use full traceback in subproblems whose complete table fits leaf_cells."""
+    if type(leaf_cells) is not int or leaf_cells < 4:
+        raise ValueError("leaf_cells must be an integer >= 4")
+    return _reconstruct(old, new, leaf_cells)
+
+
+def _reconstruct(old, new, leaf_cells):
     swap = len(old) < len(new)
     a, b = (new, old) if swap else (old, new)
     path = []
@@ -62,13 +73,19 @@ def seam(old, new):
     def emit(x, y):
         path.append((y, x) if swap else (x, y))
 
-    def visit(lo, hi, start, end):
+    # Push the right part first to emit the alignment in forward order.
+    pending = [(0, len(a), 0, len(b))]
+    while pending:
+        lo, hi, start, end = pending.pop()
         if start == end:
             for i in range(lo, hi):
                 emit(a[i], None)
         elif lo == hi:
             for j in range(start, end):
                 emit(None, b[j])
+        elif leaf_cells and (hi - lo + 1) * (end - start + 1) <= leaf_cells:
+            for x, y in full(a[lo:hi], b[start:end]):
+                emit(x, y)
         elif hi - lo == 1:
             x = a[lo]
             matched = next((j for j in range(end - 1, start - 1, -1) if b[j] == x), end - 1)
@@ -77,10 +94,9 @@ def seam(old, new):
         else:
             mid = (hi + lo) // 2
             split = _split(a, b, lo, mid, hi, start, end)
-            visit(lo, mid, start, split)
-            visit(mid, hi, split, end)
+            pending.append((mid, hi, split, end))
+            pending.append((lo, mid, start, split))
 
-    visit(0, len(a), 0, len(b))
     return path
 
 

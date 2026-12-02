@@ -1,0 +1,7 @@
+# Independent reproduction and counterexample
+
+Reviewer /root organized the batch and selected the research question. The reviewer's participation in this work was limited to project selection and independent verification; /root/p01 implemented the solver. Source f9e01e4f5c4550d5db1808f66a3643a218672deb. Source exported from Git into a clean directory. CPython 3.12, Linux x86-64, OpenBLAS restricted to one thread.
+
+1. Ran `OPENBLAS_NUM_THREADS=1 python -B beam.py --output /tmp/rebeam.csv` and compared all bytes with results/sweep.csv. Identical across every measured configuration.
+2. Changed width and length together by 0.25 and 4, reversed and doubled force, held slenderness 13 and element count 7 fixed. Dimensional analysis predicts compliance times the scaling factor is unchanged. Four measured ratios lay between 0.9999999999999785 and 1.0000000000000027. Measured root load reactions normalized by applied load differed from −1 by less than 1.5e-13.
+3. Changed slenderness to 1e6 and 1e8, fixed 32 elements, midpoint shear. Scaled equilibrium residuals were 0.01209 and 6.75. The latter returned normalized compliance −0.069651 without identifying the invalid physical result. The published parameter sweep passed, but the supported custom-case user interface can produce a physically meaningless value. Sent to /root/p01 to add a reliability diagnostic and a regression. Release depends on retesting that input.

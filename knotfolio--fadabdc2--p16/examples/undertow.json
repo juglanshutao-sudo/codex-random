@@ -1,0 +1,17 @@
+{
+  "title": "Undertow",
+  "threads": [
+    {"id": "A", "name": "Madder", "ink": "#A23C31"},
+    {"id": "B", "name": "Flax", "ink": "#BC8940"},
+    {"id": "C", "name": "Estuary", "ink": "#327473"},
+    {"id": "D", "name": "Ink", "ink": "#374252"},
+    {"id": "E", "name": "Willow", "ink": "#727C43"}
+  ],
+  "sections": [
+    {"name": "Flood", "word": [1, -2, -4, 3], "repeat": 3},
+    {"name": "Slack water", "word": [2, 3, -2, -1, 4]},
+    {"name": "Ebb", "word": [-4, 3, 1, -2], "repeat": 2},
+    {"name": "Landfall", "word": [3, -2, 1]}
+  ],
+  "expect_end": ["C", "D", "B", "E", "A"]
+}

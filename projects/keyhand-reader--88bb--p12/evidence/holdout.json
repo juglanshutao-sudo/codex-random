@@ -1,0 +1,185 @@
+{
+  "n_train": 12,
+  "n_test": 24,
+  "fixed_unit_ms": 76.4389045310748,
+  "trained": {
+    "exact": 23,
+    "top3": 24,
+    "review": 1
+  },
+  "fixed": {
+    "exact": 11,
+    "top3": 19,
+    "review": 11
+  },
+  "rows": [
+    {
+      "id": "eval-01",
+      "expected": "WE GO",
+      "in_vocabulary": true,
+      "trained": "WE GO",
+      "fixed": "R E R D"
+    },
+    {
+      "id": "eval-02",
+      "expected": "AT WEST PIER",
+      "in_vocabulary": true,
+      "trained": "AT WEST PIER",
+      "fixed": "IT WEST PIER"
+    },
+    {
+      "id": "eval-03",
+      "expected": "AM I",
+      "in_vocabulary": true,
+      "trained": "AM I",
+      "fixed": "A A I"
+    },
+    {
+      "id": "eval-04",
+      "expected": "GO EAST",
+      "in_vocabulary": true,
+      "trained": "GO EAST",
+      "fixed": "R D EAST"
+    },
+    {
+      "id": "eval-05",
+      "expected": "SEE ME",
+      "in_vocabulary": true,
+      "trained": "SEE ME",
+      "fixed": "SEE N E"
+    },
+    {
+      "id": "eval-06",
+      "expected": "TO SEA",
+      "in_vocabulary": true,
+      "trained": "TO SEA",
+      "fixed": "E R SEA"
+    },
+    {
+      "id": "eval-07",
+      "expected": "IS IT WET",
+      "in_vocabulary": true,
+      "trained": "IS IT WET",
+      "fixed": "IS IT WET"
+    },
+    {
+      "id": "eval-08",
+      "expected": "NO SUN",
+      "in_vocabulary": true,
+      "trained": "NO SUN",
+      "fixed": "IS SUN"
+    },
+    {
+      "id": "eval-09",
+      "expected": "WE SEE SEA",
+      "in_vocabulary": true,
+      "trained": "WE SEE SEA",
+      "fixed": "WE SEE SEA"
+    },
+    {
+      "id": "eval-10",
+      "expected": "ON PIER",
+      "in_vocabulary": true,
+      "trained": "ON PIER",
+      "fixed": "ON PIER"
+    },
+    {
+      "id": "eval-11",
+      "expected": "IT IS",
+      "in_vocabulary": true,
+      "trained": "IT IS",
+      "fixed": "I E IS"
+    },
+    {
+      "id": "eval-12",
+      "expected": "BY ME",
+      "in_vocabulary": true,
+      "trained": "BY ME",
+      "fixed": "BY I E"
+    },
+    {
+      "id": "eval-13",
+      "expected": "A",
+      "in_vocabulary": true,
+      "trained": "A",
+      "fixed": "A"
+    },
+    {
+      "id": "eval-14",
+      "expected": "N",
+      "in_vocabulary": true,
+      "trained": "N",
+      "fixed": "N"
+    },
+    {
+      "id": "eval-15",
+      "expected": "T",
+      "in_vocabulary": true,
+      "trained": "T",
+      "fixed": "E"
+    },
+    {
+      "id": "eval-16",
+      "expected": "E",
+      "in_vocabulary": true,
+      "trained": "E",
+      "fixed": "E"
+    },
+    {
+      "id": "eval-17",
+      "expected": "TEA",
+      "in_vocabulary": true,
+      "trained": "TEA",
+      "fixed": "TEA"
+    },
+    {
+      "id": "eval-18",
+      "expected": "AT",
+      "in_vocabulary": true,
+      "trained": "AT",
+      "fixed": "IT"
+    },
+    {
+      "id": "eval-19",
+      "expected": "D",
+      "in_vocabulary": true,
+      "trained": "D",
+      "fixed": "D"
+    },
+    {
+      "id": "eval-20",
+      "expected": "R",
+      "in_vocabulary": true,
+      "trained": "R",
+      "fixed": "R"
+    },
+    {
+      "id": "eval-21",
+      "expected": "WE",
+      "in_vocabulary": true,
+      "trained": "WE",
+      "fixed": "WE"
+    },
+    {
+      "id": "eval-22",
+      "expected": "GO",
+      "in_vocabulary": true,
+      "trained": "SO",
+      "fixed": "SO"
+    },
+    {
+      "id": "eval-23",
+      "expected": "I",
+      "in_vocabulary": true,
+      "trained": "I",
+      "fixed": "I"
+    },
+    {
+      "id": "eval-24",
+      "expected": "DE",
+      "in_vocabulary": true,
+      "trained": "DE",
+      "fixed": "D E"
+    }
+  ]
+}

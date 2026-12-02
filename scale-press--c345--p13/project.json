@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P13",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P13",
+  "title": "音律排谱器",
+  "category": "D",
+  "purpose": "微分音作曲者",
+  "core_mechanism": "从音分与频率比映射到实际音高，用声部调度或合成保留调律",
+  "main_user_action": "用 Scala 音阶把音级谱变为可试听的曲稿",
+  "inputs_outputs": "SCL、谱稿→可保存作品与可试听音频",
+  "path": "scale-press--c345--p13",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "Scala SCL",
+    "微分音",
+    "WAV"
+  ],
+  "version": "bd4029a851a60424a6f5a71254af98b042946c9b",
+  "verified_snapshot": "bd4029a851a60424a6f5a71254af98b042946c9b",
+  "owner": "/root/p13",
+  "research": false,
+  "demand_evidence": "README.md",
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/resume_systems_final",
+    "/root/review_systems"
+  ],
+  "reverified_by": [
+    "/root/resume_systems_final"
+  ],
+  "demo": "evidence/river-ab.wav",
+  "run": "README.md",
+  "verify": "python3 verify.py && python3 verify_session.py"
+}

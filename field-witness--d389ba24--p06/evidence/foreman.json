@@ -1,0 +1,146 @@
+{
+  "schema": "field-witness/1",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "window_seconds": 2,
+  "policy": {
+    "min_motion_y": 1.0,
+    "min_decisive_frames": 6,
+    "min_decisive_fraction": 0.4,
+    "min_dominance": 0.9
+  },
+  "sources": [
+    {
+      "source_name": "foreman.y4m",
+      "sha256": "9b37e95ae2d06b3b173d6130965f450009216084bae12b2025248814baf057af",
+      "stream": {
+        "index": 0,
+        "codec_name": "rawvideo",
+        "width": 176,
+        "height": 144,
+        "field_order": "progressive",
+        "avg_frame_rate": "30000/1001"
+      },
+      "windows": [
+        {
+          "window_start_us": 0,
+          "window_end_us": 2000000,
+          "first_pts_us": 0,
+          "last_pts_us": 1968633,
+          "frames": 60,
+          "raw": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 7,
+            "undetermined": 53
+          },
+          "moving": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 7,
+            "undetermined": 52
+          },
+          "decisive": 7,
+          "dominance": 1.0,
+          "observed": "insufficient",
+          "assessment": "review-evidence"
+        },
+        {
+          "window_start_us": 2000000,
+          "window_end_us": 4000000,
+          "first_pts_us": 2002000,
+          "last_pts_us": 3970633,
+          "frames": 60,
+          "raw": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 20,
+            "undetermined": 40
+          },
+          "moving": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 20,
+            "undetermined": 40
+          },
+          "decisive": 20,
+          "dominance": 1.0,
+          "observed": "insufficient",
+          "assessment": "review-evidence"
+        },
+        {
+          "window_start_us": 4000000,
+          "window_end_us": 6000000,
+          "first_pts_us": 4004000,
+          "last_pts_us": 5972633,
+          "frames": 60,
+          "raw": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 36,
+            "undetermined": 24
+          },
+          "moving": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 36,
+            "undetermined": 24
+          },
+          "decisive": 36,
+          "dominance": 1.0,
+          "observed": "progressive",
+          "assessment": "consistent"
+        },
+        {
+          "window_start_us": 6000000,
+          "window_end_us": 8000000,
+          "first_pts_us": 6006000,
+          "last_pts_us": 7974633,
+          "frames": 60,
+          "raw": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 50,
+            "undetermined": 10
+          },
+          "moving": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 50,
+            "undetermined": 10
+          },
+          "decisive": 50,
+          "dominance": 1.0,
+          "observed": "progressive",
+          "assessment": "consistent"
+        },
+        {
+          "window_start_us": 8000000,
+          "window_end_us": 10000000,
+          "first_pts_us": 8008000,
+          "last_pts_us": 9976633,
+          "frames": 60,
+          "raw": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 4,
+            "undetermined": 56
+          },
+          "moving": {
+            "tff": 0,
+            "bff": 0,
+            "progressive": 4,
+            "undetermined": 56
+          },
+          "decisive": 4,
+          "dominance": 1.0,
+          "observed": "insufficient",
+          "assessment": "review-evidence"
+        }
+      ],
+      "observed_orders": [
+        "progressive"
+      ],
+      "frames": 300
+    }
+  ]
+}

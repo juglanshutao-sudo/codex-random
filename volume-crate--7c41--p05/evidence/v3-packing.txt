@@ -1,0 +1,6 @@
+3003 distinct multisets, 4 strict volume-count improvements; all matched independent subset DP.
+Counterexample, node cap 0 {'first_fit_volumes': 3, 'lower_bound': 2, 'result_volumes': 3, 'optimal': False, 'search_nodes': 0, 'search_node_budget': 0, 'stop': 'node-limit'}
+Counterexample, node cap 1 {'first_fit_volumes': 3, 'lower_bound': 2, 'result_volumes': 3, 'optimal': False, 'search_nodes': 1, 'search_node_budget': 1, 'stop': 'node-limit'}
+Counterexample, node cap 9 {'first_fit_volumes': 3, 'lower_bound': 2, 'result_volumes': 2, 'optimal': True, 'search_nodes': 9, 'search_node_budget': 9, 'stop': 'lower-bound-met'}
+Counterexample, node cap 100 {'first_fit_volumes': 3, 'lower_bound': 2, 'result_volumes': 2, 'optimal': True, 'search_nodes': 9, 'search_node_budget': 100, 'stop': 'lower-bound-met'}
+65+ positive files: {'first_fit_volumes': 24, 'lower_bound': 22, 'result_volumes': 24, 'optimal': False, 'search_nodes': 0, 'search_node_budget': 50000, 'stop': 'item-limit'}

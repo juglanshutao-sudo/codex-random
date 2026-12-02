@@ -1,0 +1,458 @@
+{
+  "format": "decimal-witness/1",
+  "source": "# A meter bills two identical fractional units, then rounds a half-cent rebate.\nusage = div 1 3\nagain = div 1 3\nclear\nrebate = quantize 2.345 0.01\ninvoice = sub 25.00 $rebate\naudit = quantize 1.2300 0.01\nzero = quantize -0.0001 0.01\n",
+  "initial": {
+    "prec": 9,
+    "rounding": "half_even",
+    "Emin": -999999,
+    "Emax": 999999,
+    "traps": [],
+    "clamp": 0
+  },
+  "report": {
+    "status": "complete",
+    "steps": [
+      {
+        "line": 2,
+        "source": "usage = div 1 3",
+        "op": "div",
+        "dest": "usage",
+        "operands": [
+          {
+            "token": "1",
+            "line": null,
+            "value": {
+              "text": "1",
+              "sign": 0,
+              "digits": "1",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          },
+          {
+            "token": "3",
+            "line": null,
+            "value": {
+              "text": "3",
+              "sign": 0,
+              "digits": "3",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          }
+        ],
+        "before": [],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": {
+          "text": "0.333333333",
+          "sign": 0,
+          "digits": "333333333",
+          "exponent": -9,
+          "quantum": "1E-9"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 3,
+        "source": "again = div 1 3",
+        "op": "div",
+        "dest": "again",
+        "operands": [
+          {
+            "token": "1",
+            "line": null,
+            "value": {
+              "text": "1",
+              "sign": 0,
+              "digits": "1",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          },
+          {
+            "token": "3",
+            "line": null,
+            "value": {
+              "text": "3",
+              "sign": 0,
+              "digits": "3",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          }
+        ],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": {
+          "text": "0.333333333",
+          "sign": 0,
+          "digits": "333333333",
+          "exponent": -9,
+          "quantum": "1E-9"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 4,
+        "source": "clear",
+        "op": "clear",
+        "dest": null,
+        "operands": [],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [],
+        "result": null,
+        "trap": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": []
+      },
+      {
+        "line": 5,
+        "source": "rebate = quantize 2.345 0.01",
+        "op": "quantize",
+        "dest": "rebate",
+        "operands": [
+          {
+            "token": "2.345",
+            "line": null,
+            "value": {
+              "text": "2.345",
+              "sign": 0,
+              "digits": "2345",
+              "exponent": -3,
+              "quantum": "1E-3"
+            }
+          },
+          {
+            "token": "0.01",
+            "line": null,
+            "value": {
+              "text": "0.01",
+              "sign": 0,
+              "digits": "1",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          }
+        ],
+        "before": [],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": {
+          "text": "2.34",
+          "sign": 0,
+          "digits": "234",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 6,
+        "source": "invoice = sub 25.00 $rebate",
+        "op": "sub",
+        "dest": "invoice",
+        "operands": [
+          {
+            "token": "25.00",
+            "line": null,
+            "value": {
+              "text": "25.00",
+              "sign": 0,
+              "digits": "2500",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          },
+          {
+            "token": "$rebate",
+            "line": 5,
+            "value": {
+              "text": "2.34",
+              "sign": 0,
+              "digits": "234",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          }
+        ],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [],
+        "result": {
+          "text": "22.66",
+          "sign": 0,
+          "digits": "2266",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 7,
+        "source": "audit = quantize 1.2300 0.01",
+        "op": "quantize",
+        "dest": "audit",
+        "operands": [
+          {
+            "token": "1.2300",
+            "line": null,
+            "value": {
+              "text": "1.2300",
+              "sign": 0,
+              "digits": "12300",
+              "exponent": -4,
+              "quantum": "1E-4"
+            }
+          },
+          {
+            "token": "0.01",
+            "line": null,
+            "value": {
+              "text": "0.01",
+              "sign": 0,
+              "digits": "1",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          }
+        ],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [
+          "Rounded"
+        ],
+        "result": {
+          "text": "1.23",
+          "sign": 0,
+          "digits": "123",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 8,
+        "source": "zero = quantize -0.0001 0.01",
+        "op": "quantize",
+        "dest": "zero",
+        "operands": [
+          {
+            "token": "-0.0001",
+            "line": null,
+            "value": {
+              "text": "-0.0001",
+              "sign": 1,
+              "digits": "1",
+              "exponent": -4,
+              "quantum": "1E-4"
+            }
+          },
+          {
+            "token": "0.01",
+            "line": null,
+            "value": {
+              "text": "0.01",
+              "sign": 0,
+              "digits": "1",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          }
+        ],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": {
+          "text": "-0.00",
+          "sign": 1,
+          "digits": "0",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 9,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      }
+    ],
+    "registers": {
+      "usage": {
+        "line": 2,
+        "value": {
+          "text": "0.333333333",
+          "sign": 0,
+          "digits": "333333333",
+          "exponent": -9,
+          "quantum": "1E-9"
+        }
+      },
+      "again": {
+        "line": 3,
+        "value": {
+          "text": "0.333333333",
+          "sign": 0,
+          "digits": "333333333",
+          "exponent": -9,
+          "quantum": "1E-9"
+        }
+      },
+      "rebate": {
+        "line": 5,
+        "value": {
+          "text": "2.34",
+          "sign": 0,
+          "digits": "234",
+          "exponent": -2,
+          "quantum": "1E-2"
+        }
+      },
+      "invoice": {
+        "line": 6,
+        "value": {
+          "text": "22.66",
+          "sign": 0,
+          "digits": "2266",
+          "exponent": -2,
+          "quantum": "1E-2"
+        }
+      },
+      "audit": {
+        "line": 7,
+        "value": {
+          "text": "1.23",
+          "sign": 0,
+          "digits": "123",
+          "exponent": -2,
+          "quantum": "1E-2"
+        }
+      },
+      "zero": {
+        "line": 8,
+        "value": {
+          "text": "-0.00",
+          "sign": 1,
+          "digits": "0",
+          "exponent": -2,
+          "quantum": "1E-2"
+        }
+      }
+    },
+    "context": {
+      "prec": 9,
+      "rounding": "half_even",
+      "Emin": -999999,
+      "Emax": 999999,
+      "traps": [],
+      "clamp": 0
+    },
+    "sticky": [
+      "Inexact",
+      "Rounded"
+    ]
+  }
+}

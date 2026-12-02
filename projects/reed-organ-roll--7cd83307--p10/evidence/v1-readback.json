@@ -1,0 +1,25 @@
+{
+  "rate_hz": 24000,
+  "frames": 523636,
+  "seconds": 21.818166666666666,
+  "peak_abs_int16": 28960,
+  "cue_rms_dbfs": {
+    "intake": -16.29,
+    "gallery": -11.36,
+    "unpowered": -15.87,
+    "return": -13.81
+  },
+  "empty_under_load": [
+    {
+      "start_s": 6.865,
+      "end_s": 7.02,
+      "max_abs_pcm": 0
+    },
+    {
+      "start_s": 11.895,
+      "end_s": 16.0227,
+      "max_abs_pcm": 0
+    }
+  ],
+  "largest_row_balance_error": 1.0000001937626735e-09
+}

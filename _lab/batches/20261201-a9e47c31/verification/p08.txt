@@ -1,0 +1,133 @@
+p08 sqlite-btree-map--a9e47c31--p08
+Code snapshot eebec1ac12ebb72e3656c6c420bb7e2329f13d0d
+Extracted from git archive into a fresh temporary directory.
+$ python3 -B -m unittest discover -s tests -v
+test_cli_export_reopen_errors_and_input_unchanged (test_space.SpaceTests.test_cli_export_reopen_errors_and_input_unchanged) ... ok
+test_dbstat_name_collision_and_minimum_cells (test_space.SpaceTests.test_dbstat_name_collision_and_minimum_cells) ... ok
+test_freelist_and_pointermap (test_space.SpaceTests.test_freelist_and_pointermap) ... ok
+test_full_chain_and_budgets (test_space.SpaceTests.test_full_chain_and_budgets) ... ok
+test_individual_fragment_gap (test_space.SpaceTests.test_individual_fragment_gap) ... ok
+test_max_page_empty_root_signed_rowid_and_utf16 (test_space.SpaceTests.test_max_page_empty_root_signed_rowid_and_utf16) ... ok
+test_small_input_and_trailing_byte (test_space.SpaceTests.test_small_input_and_trailing_byte) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.480s
+
+OK
+
+exit 0
+$ python3 -B examples/verify_real.py /usr/share/proj/proj.db
+{
+  "input": "proj.db",
+  "input_sha256": "8bbb2ea3a88c44383f51e205755c32bff09b8aff7937eca001a1cd519714be60",
+  "input_unchanged": true,
+  "python": "3.12.14",
+  "parser_sha256": "5ec9df78e080e3f4af261e305d0e7366da89d0deb332f49be021288664e47361",
+  "sqlite": "3.53.1",
+  "catalog": {
+    "DATABASE.LAYOUT.VERSION.MAJOR": "1",
+    "DATABASE.LAYOUT.VERSION.MINOR": "5",
+    "EPSG.VERSION": "v12.004",
+    "ESRI.VERSION": "ArcGIS Pro 3.4",
+    "IGNF.VERSION": "3.1.0",
+    "NKG.VERSION": "1.0.w",
+    "PROJ.VERSION": "9.6.0",
+    "PROJ_DATA.VERSION": "1.21"
+  },
+  "geodetic_crs_rows": 2100,
+  "physical_bytes": 9359360,
+  "reopened_pages": 2285,
+  "payload_bytes": 8059219,
+  "unused_bytes": 707232,
+  "trees": 62,
+  "allocation": {
+    "freelist_trunk": 0,
+    "freelist_leaf": 0,
+    "pointer_map": 0,
+    "lock_byte": 0
+  },
+  "largest_trees": [
+    {
+      "tree": "usage",
+      "type": "table",
+      "root": 8,
+      "pages": 306,
+      "bytes": 1253376,
+      "max_payload": 91,
+      "internal": 1,
+      "leaf": 305,
+      "overflow": 0,
+      "payload": 1107502,
+      "unused": 13339,
+      "structure": 132535,
+      "reserved": 0
+    },
+    {
+      "tree": "alias_name",
+      "type": "table",
+      "root": 51,
+      "pages": 263,
+      "bytes": 1077248,
+      "max_payload": 103,
+      "internal": 1,
+      "leaf": 262,
+      "overflow": 0,
+      "payload": 971583,
+      "unused": 12281,
+      "structure": 93384,
+      "reserved": 0
+    },
+    {
+      "tree": "conversion_table",
+      "type": "table",
+      "root": 32,
+      "pages": 226,
+      "bytes": 925696,
+      "max_payload": 470,
+      "internal": 13,
+      "leaf": 213,
+      "overflow": 0,
+      "payload": 875172,
+      "unused": 30854,
+      "structure": 19670,
+      "reserved": 0
+    },
+    {
+      "tree": "projected_crs",
+      "type": "table",
+      "root": 33,
+      "pages": 221,
+      "bytes": 905216,
+      "max_payload": 686,
+      "internal": 8,
+      "leaf": 213,
+      "overflow": 0,
+      "payload": 851787,
+      "unused": 20002,
+      "structure": 33427,
+      "reserved": 0
+    },
+    {
+      "tree": "idx_usage_object",
+      "type": "index",
+      "root": 62,
+      "pages": 191,
+      "bytes": 782336,
+      "max_payload": 76,
+      "internal": 3,
+      "leaf": 188,
+      "overflow": 0,
+      "payload": 696103,
+      "unused": 11921,
+      "structure": 74312,
+      "reserved": 0
+    }
+  ],
+  "dbstat": {
+    "sqlite": "3.53.1",
+    "matched_pages": 2285,
+    "oracle_exceptions": []
+  }
+}
+
+exit 0

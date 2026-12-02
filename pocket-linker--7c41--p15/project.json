@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "purpose": "基础系统",
+  "core_mechanism": "布局可重定位对象，解析强弱符号、加数与PC相对修补",
+  "inputs_outputs": "对象→内存镜像、映射和重定位账本",
+  "project_path": "pocket-linker--7c41--p15",
+  "status": "已完成",
+  "title": "Pocket Linker · 口袋静态链接器",
+  "category": "G",
+  "version": "V3",
+  "entry": "linker.py",
+  "run": "python oracle.py",
+  "continuation_owner": "/root/finish_d",
+  "evidence": [
+    "evidence/demo.zip",
+    "evidence/address-106.json",
+    "evidence/address-121.json",
+    "evidence/v3-tests.txt",
+    "evidence/v3-oracle.txt",
+    "evidence/v3-gnu.txt"
+  ],
+  "exploration": false,
+  "demand_driven": false,
+  "name": "Pocket Linker · 口袋静态链接器",
+  "demo": "evidence/map.json",
+  "review": "reviews/README.md",
+  "validated_commit": "5f3a5c88b6091291c0eb1cb6becd8dbc28b90632",
+  "technical_form": "Python 对象链接器和二进制镜像",
+  "main_user_action": "基础系统：对象→内存镜像、映射和重定位账本",
+  "keywords": [
+    "基础系统",
+    "Pocket Linker"
+  ],
+  "registration_sequence": 848
+}

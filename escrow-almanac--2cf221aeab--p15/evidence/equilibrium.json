@@ -1,0 +1,47 @@
+{
+  "expected_margin_A": "-10/11",
+  "pure_floor_A": -6,
+  "pure_ceiling_A": 2,
+  "strategy": {
+    "A": [
+      {
+        "bid": 0,
+        "probability": "7/11"
+      },
+      {
+        "bid": 2,
+        "probability": "4/11"
+      }
+    ],
+    "B": [
+      {
+        "bid": 0,
+        "probability": "4/11"
+      },
+      {
+        "bid": 2,
+        "probability": "7/11"
+      }
+    ]
+  },
+  "payoff_matrix_A": [
+    [
+      -6,
+      -6,
+      2,
+      2
+    ],
+    [
+      8,
+      -6,
+      -6,
+      2
+    ],
+    [
+      8,
+      8,
+      -6,
+      -6
+    ]
+  ]
+}

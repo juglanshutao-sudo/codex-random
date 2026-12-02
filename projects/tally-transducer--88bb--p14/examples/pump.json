@@ -1,0 +1,10 @@
+{
+  "start":"start",
+  "final":{"end":0},
+  "arcs":[
+    {"id":"consume","src":"start","dst":"review","read":"x","write":"X","cost":"0.25"},
+    {"id":"insert","src":"review","dst":"join","read":"","write":"!","cost":0},
+    {"id":"return","src":"join","dst":"review","read":"","write":"","cost":0},
+    {"id":"finish","src":"review","dst":"end","read":"","write":".","cost":0}
+  ]
+}

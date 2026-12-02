@@ -1,0 +1,323 @@
+{
+  "format": "margin-anchor/1",
+  "old": {
+    "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+    "sha256": "c4c94f33669474aafb923ec07ee28c4ce7fadf0c4f7b7ffa88e40216723f8cf4",
+    "logical_codepoints": 518,
+    "bytes": 518
+  },
+  "new": {
+    "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+    "sha256": "0c90847ff29c8746c72be6e5305a01b588482a67e4bd0a7a850fbc9c530b236b",
+    "logical_codepoints": 558,
+    "bytes": 558
+  },
+  "offsets": "Unicode code points, half-open; UTF-8 BOM removed, CRLF/CR to LF",
+  "summary": {
+    "confirmed": 2,
+    "lost": 1,
+    "editor-confirmed": 1
+  },
+  "review": [
+    {
+      "original_annotation": {
+        "id": "urn:example:margin:comment-1",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Compare the description of the war.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+          "selector": [
+            {
+              "type": "TextQuoteSelector",
+              "exact": "a great civil war"
+            },
+            {
+              "type": "TextPositionSelector",
+              "start": 205,
+              "end": 222
+            }
+          ]
+        }
+      },
+      "status": "confirmed",
+      "reason": "unique literal in both snapshots; supplied context agrees",
+      "exact": "a great civil war",
+      "old": {
+        "start": 205,
+        "end": 222,
+        "prefix": " equal.\"\n\nNow we are engaged in ",
+        "suffix": ", testing whether that nation, o"
+      },
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "start": 203,
+          "end": 220,
+          "prefix": "d equal.\n\nNow we are engaged in ",
+          "suffix": ", testing whether that nation, o"
+        }
+      ],
+      "selected": {
+        "start": 203,
+        "end": 220,
+        "prefix": "d equal.\n\nNow we are engaged in ",
+        "suffix": ", testing whether that nation, o"
+      },
+      "item": 0
+    },
+    {
+      "original_annotation": {
+        "id": "urn:example:margin:comment-2",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Two-word spelling in this draft.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+          "selector": {
+            "type": "TextQuoteSelector",
+            "exact": "battle field"
+          }
+        }
+      },
+      "status": "lost",
+      "reason": "exact quotation absent",
+      "exact": "battle field",
+      "old": {
+        "start": 338,
+        "end": 350,
+        "prefix": "g endure. We are met on a great ",
+        "suffix": " of that war. We have come to de"
+      },
+      "candidate_count": 0,
+      "candidates": [],
+      "item": 1
+    },
+    {
+      "original_annotation": {
+        "id": "urn:example:margin:comment-3",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Trace this editorial phrase.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+          "selector": {
+            "type": "TextPositionSelector",
+            "start": 132,
+            "end": 147
+          }
+        }
+      },
+      "status": "confirmed",
+      "reason": "unique literal in both snapshots; supplied context agrees",
+      "exact": "the proposition",
+      "old": {
+        "start": 132,
+        "end": 147,
+        "prefix": "ed in liberty, and dedicated to ",
+        "suffix": " that \"all men are created equal"
+      },
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "start": 132,
+          "end": 147,
+          "prefix": "ed in Liberty, and dedicated to ",
+          "suffix": " that all men are created equal."
+        }
+      ],
+      "selected": {
+        "start": 132,
+        "end": 147,
+        "prefix": "ed in Liberty, and dedicated to ",
+        "suffix": " that all men are created equal."
+      },
+      "item": 2
+    },
+    {
+      "original_annotation": {
+        "id": "urn:example:margin:comment-4",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Compare the quotation marks on each side.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+          "selector": {
+            "type": "TextQuoteSelector",
+            "exact": "all men are created equal",
+            "prefix": "\"",
+            "suffix": ".\""
+          }
+        }
+      },
+      "status": "editor-confirmed",
+      "reason": "Both copies contain the complete equality clause in the opening sentence. The missing quotation marks are exactly the change this note tracks.",
+      "exact": "all men are created equal",
+      "old": {
+        "start": 154,
+        "end": 179,
+        "prefix": "icated to the proposition that \"",
+        "suffix": ".\"\n\nNow we are engaged in a grea"
+      },
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "start": 153,
+          "end": 178,
+          "prefix": "dicated to the proposition that ",
+          "suffix": ".\n\nNow we are engaged in a great"
+        }
+      ],
+      "item": 3,
+      "automatic_status": "review",
+      "automatic_reason": "conflicting or insufficient context to establish occurrence identity",
+      "selected": {
+        "start": 153,
+        "end": 178,
+        "prefix": "dicated to the proposition that ",
+        "suffix": ".\n\nNow we are engaged in a great"
+      },
+      "editor_decision": {
+        "format": "margin-anchor/decision/1",
+        "comparison_sha256": "f6bb2dd47751f4d8329357c321d5eb6372aad64bfd61f179d6290882de340e5e",
+        "item": 3,
+        "annotation_id": "urn:example:margin:comment-4",
+        "original_status": "review",
+        "old": {
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html",
+          "sha256": "c4c94f33669474aafb923ec07ee28c4ce7fadf0c4f7b7ffa88e40216723f8cf4",
+          "logical_codepoints": 518,
+          "bytes": 518
+        },
+        "new": {
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+          "sha256": "0c90847ff29c8746c72be6e5305a01b588482a67e4bd0a7a850fbc9c530b236b",
+          "logical_codepoints": 558,
+          "bytes": 558
+        },
+        "exact": "all men are created equal",
+        "selection": {
+          "start": 153,
+          "end": 178,
+          "prefix": "dicated to the proposition that ",
+          "suffix": ".\n\nNow we are engaged in a great"
+        },
+        "reviewer": "Demonstration editor",
+        "reason": "Both copies contain the complete equality clause in the opening sentence. The missing quotation marks are exactly the change this note tracks.",
+        "decision_sha256": "2a74dcaf74130b50564cba9bc9517bd47eaaf1bfa10fc64139add1e36a23ef1b"
+      }
+    }
+  ],
+  "page": {
+    "@context": "http://www.w3.org/ns/anno.jsonld",
+    "id": "urn:uuid:5c28cd51-c6ea-51d8-a925-13c8301664c8",
+    "type": "AnnotationPage",
+    "items": [
+      {
+        "id": "urn:example:margin:comment-1",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Compare the description of the war.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+          "selector": [
+            {
+              "type": "TextQuoteSelector",
+              "exact": "a great civil war",
+              "prefix": "d equal.\n\nNow we are engaged in ",
+              "suffix": ", testing whether that nation, o"
+            },
+            {
+              "type": "TextPositionSelector",
+              "start": 203,
+              "end": 220
+            }
+          ]
+        }
+      },
+      {
+        "id": "urn:example:margin:comment-3",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Trace this editorial phrase.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+          "selector": [
+            {
+              "type": "TextQuoteSelector",
+              "exact": "the proposition",
+              "prefix": "ed in Liberty, and dedicated to ",
+              "suffix": " that all men are created equal."
+            },
+            {
+              "type": "TextPositionSelector",
+              "start": 132,
+              "end": 147
+            }
+          ]
+        }
+      },
+      {
+        "id": "urn:example:margin:comment-4",
+        "type": "Annotation",
+        "motivation": "commenting",
+        "body": {
+          "type": "TextualBody",
+          "value": "Compare the quotation marks on each side.",
+          "language": "en"
+        },
+        "target": {
+          "type": "SpecificResource",
+          "source": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-hay-draft.html",
+          "selector": [
+            {
+              "type": "TextQuoteSelector",
+              "exact": "all men are created equal",
+              "prefix": "dicated to the proposition that ",
+              "suffix": ".\n\nNow we are engaged in a great"
+            },
+            {
+              "type": "TextPositionSelector",
+              "start": 153,
+              "end": 178
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "adjudication": {
+    "comparison_sha256": "f6bb2dd47751f4d8329357c321d5eb6372aad64bfd61f179d6290882de340e5e",
+    "decisions": 1
+  }
+}

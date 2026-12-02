@@ -1,0 +1,278 @@
+{
+  "schema": "bracket-manifest/1",
+  "settings": {
+    "ordered_pattern_ev": [
+      -2.0,
+      0.0,
+      2.0
+    ],
+    "tolerance_ev": 0.12,
+    "max_gap_seconds": 3.0,
+    "single_camera_assertion": null
+  },
+  "summary": {
+    "frames": 15,
+    "complete_groups": 2,
+    "review_frames": 9
+  },
+  "groups": [
+    {
+      "id": 1,
+      "camera": [
+        "exif",
+        "Bench",
+        "A-771"
+      ],
+      "status": "complete",
+      "reasons": [],
+      "paths": [
+        "Z7.jpg",
+        "Z9.jpg",
+        "Z1.jpg"
+      ],
+      "method": "ExposureBiasValue",
+      "offsets_ev": [
+        -2.0,
+        0.0,
+        2.0
+      ],
+      "missing_ev": [],
+      "repeated_ev": []
+    },
+    {
+      "id": 2,
+      "camera": [
+        "exif",
+        "Bench",
+        "A-771"
+      ],
+      "status": "review",
+      "reasons": [
+        "duplicate_offsets"
+      ],
+      "paths": [
+        "Z5.jpg",
+        "Z6.jpg",
+        "Z2.jpg",
+        "Z4.jpg"
+      ],
+      "method": "ExposureBiasValue",
+      "offsets_ev": [
+        -2.0,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "missing_ev": [],
+      "repeated_ev": [
+        0.0
+      ]
+    },
+    {
+      "id": 3,
+      "camera": [
+        "exif",
+        "Bench",
+        "B-228"
+      ],
+      "status": "review",
+      "reasons": [
+        "missing_offsets"
+      ],
+      "paths": [
+        "Z8.jpg",
+        "Z3.jpg"
+      ],
+      "method": "ExposureBiasValue",
+      "offsets_ev": [
+        -2.0,
+        2.0
+      ],
+      "missing_ev": [
+        0.0
+      ],
+      "repeated_ev": []
+    },
+    {
+      "id": 4,
+      "camera": [
+        "exif",
+        "Bench",
+        "B-228"
+      ],
+      "status": "review",
+      "reasons": [
+        "ambiguous_capture_order"
+      ],
+      "paths": [
+        "tie-0.jpg",
+        "tie-1.jpg",
+        "tie-2.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "camera": [
+        "exif",
+        "Bench",
+        "C-105"
+      ],
+      "status": "complete",
+      "reasons": [],
+      "paths": [
+        "meter-0.tif",
+        "meter-1.tif",
+        "meter-2.tif"
+      ],
+      "method": "settings",
+      "relative_to_first_ev": [
+        0.0,
+        2.0,
+        4.0
+      ]
+    }
+  ],
+  "frames": {
+    "Z1.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 09:00:00",
+        "bias_ev": "2.0"
+      }
+    },
+    "Z2.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 09:00:12",
+        "bias_ev": "0.0"
+      }
+    },
+    "Z3.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "B-228",
+        "captured": "2025:11:18 08:59:59",
+        "bias_ev": "2.0"
+      }
+    },
+    "Z4.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 09:00:13",
+        "bias_ev": "2.0"
+      }
+    },
+    "Z5.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 09:00:10",
+        "bias_ev": "-2.0"
+      }
+    },
+    "Z6.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 09:00:11",
+        "bias_ev": "0.0"
+      }
+    },
+    "Z7.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 08:59:58",
+        "bias_ev": "-2.0"
+      }
+    },
+    "Z8.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "B-228",
+        "captured": "2025:11:18 08:59:58",
+        "bias_ev": "-2.0"
+      }
+    },
+    "Z9.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "A-771",
+        "captured": "2025:11:18 08:59:59",
+        "bias_ev": "0.0"
+      }
+    },
+    "meter-0.tif": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "C-105",
+        "captured": "2025:11:18 09:00:18",
+        "seconds": "0.000625",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    },
+    "meter-1.tif": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "C-105",
+        "captured": "2025:11:18 09:00:19",
+        "seconds": "0.0025",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    },
+    "meter-2.tif": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "C-105",
+        "captured": "2025:11:18 09:00:20",
+        "seconds": "0.01",
+        "f_number": "4.0",
+        "iso": "100"
+      }
+    },
+    "tie-0.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "B-228",
+        "captured": "2025:11:18 09:00:28",
+        "bias_ev": "-2.0"
+      }
+    },
+    "tie-1.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "B-228",
+        "captured": "2025:11:18 09:00:28",
+        "bias_ev": "0.0"
+      }
+    },
+    "tie-2.jpg": {
+      "exif": {
+        "camera_make": "Bench",
+        "camera_model": "Atlas",
+        "serial": "B-228",
+        "captured": "2025:11:18 09:00:28",
+        "bias_ev": "2.0"
+      }
+    }
+  }
+}

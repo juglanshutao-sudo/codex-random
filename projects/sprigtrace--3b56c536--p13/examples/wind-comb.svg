@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="800" height="700" role="img" aria-labelledby="title desc">
+<meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>
 <title id="title">Wind Comb · Sprigtrace</title>
 <desc id="desc">Generation 6, 642 strokes. Ink grades show levels of nested branches. </desc>
 <rect width="800" height="700" fill="#f5f1e5"/>
@@ -652,7 +653,57 @@
 <polyline id="stroke-642" data-source="5:16" points="314.39149,163.28013 310.42863,163.76671" stroke="#264735" stroke-width="2.80"/>
 
 </g>
-<g fill="#394a3b" font-family="monospace" font-size="12">
+<g id="ink-stats" fill="#394a3b" font-family="monospace" font-size="12">
 <text x="36" y="673">642 STROKES   /   6 BRANCH LEVELS</text>
 <text x="764" y="673" text-anchor="end">64.6 × 121 UNITS</text></g>
+<g id="picker" visibility="hidden" font-family="monospace" fill="#75432e">
+<g id="pick-cursor" visibility="hidden" pointer-events="none" stroke="#923718" fill="none" stroke-width="1.4">
+<path d="M-10 0H-3 M3 0H10 M0 -10V-3 M0 3V10"/><circle r="2"/></g>
+<text id="pick-readout" role="status" aria-live="polite" x="400" y="634" text-anchor="middle" font-size="14">Pick a stroke for --at</text></g>
+<style>
+:root { max-width: 100%; height: auto; }
+@media screen and (max-width: 600px) {
+  :root[data-picker-ready] #ink-stats { transform: translateY(-42px); }
+  :root[data-picker-ready] #pick-readout { font-size: 32px; transform: translateY(44px); }
+}
+@media screen and (max-width: 400px) {
+  :root[data-picker-ready] #pick-readout { font-size: 40px; }
+}
+</style>
+<script><![CDATA[// Embedded in each standalone plate. The compiler resolves these viewBox coordinates.
+(() => {
+  const plate = document.documentElement;
+  const picker = document.getElementById("picker");
+  const cursor = document.getElementById("pick-cursor");
+  const readout = document.getElementById("pick-readout");
+  let x = 400;
+  let y = 373;
+
+  function showPoint(newX, newY) {
+    x = Math.max(0, Math.min(800, newX));
+    y = Math.max(0, Math.min(700, newY));
+    cursor.setAttribute("transform", "translate(" + x + " " + y + ")");
+    cursor.setAttribute("visibility", "visible");
+    readout.textContent = "--at " + x.toFixed(3) + " " + y.toFixed(3);
+  }
+
+  plate.setAttribute("data-picker-ready", "");
+  picker.setAttribute("visibility", "visible");
+  plate.setAttribute("tabindex", "0");
+  plate.addEventListener("click", event => {
+    const matrix = plate.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    showPoint(point.x, point.y);
+  });
+  const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  plate.addEventListener("keydown", event => {
+    const direction = arrows[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    showPoint(x + direction[0] * step, y + direction[1] * step);
+  });
+})();
+]]></script>
 </svg>

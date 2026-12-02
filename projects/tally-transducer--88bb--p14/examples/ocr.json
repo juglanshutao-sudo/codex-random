@@ -1,0 +1,15 @@
+{
+  "start":"line",
+  "final":{"line":0},
+  "arcs":[
+    {"id":"r","src":"line","dst":"line","read":"r","write":"r","cost":0},
+    {"id":"n","src":"line","dst":"line","read":"n","write":"n","cost":0},
+    {"id":"i","src":"line","dst":"line","read":"i","write":"i","cost":0},
+    {"id":"1","src":"line","dst":"line","read":"1","write":"1","cost":0},
+    {"id":"l","src":"line","dst":"line","read":"l","write":"l","cost":0},
+    {"id":"rn/m","src":"line","dst":"line","read":"rn","write":"m","cost":"0.18"},
+    {"id":"1/l","src":"line","dst":"line","read":"1","write":"l","cost":"0.25"},
+    {"id":"r/m","src":"line","dst":"line","read":"r","write":"m","cost":"0.4"},
+    {"id":"delete-n","src":"line","dst":"line","read":"n","write":"","cost":"0.2"}
+  ]
+}

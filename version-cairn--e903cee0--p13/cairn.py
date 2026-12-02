@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 import tempfile
 
+from diagnosis import check_deduction, derive, describe
+
 
 def need(condition, message):
     if not condition:
@@ -125,7 +127,7 @@ def resolve(catalog, roots):
     for i in core:
         assignment = search(index, [roots[n] for n in core if n != i])
         repairs.append({"drop": i, "selection": assignment})
-    return dict(base, kind="conflict", core=core, relaxations=repairs)
+    return dict(base, kind="conflict", core=core, relaxations=repairs, diagnosis=derive(index, roots, core))
 
 
 def check_selection(index, roots, selected):
@@ -157,12 +159,17 @@ def verify(catalog, roots, artifact):
         check_selection(index, roots, artifact["selection"])
     else:
         need(kind == "conflict", "unsupported result kind")
-        keys(artifact, (*base, "kind", "core", "relaxations"), "conflict")
+        fields = (*base, "kind", "core", "relaxations")
+        if "diagnosis" in artifact:
+            fields += ("diagnosis",)
+        keys(artifact, fields, "conflict")
         core = artifact["core"]
         need(isinstance(core, list) and len(core) > 0 and
              all(type(i) is int and 0 <= i < len(roots) for i in core) and
              sorted(set(core)) == core, "invalid core root indices")
-        need(search(index, [roots[i] for i in core]) is None, "claimed core is satisfiable")
+        deduced = "diagnosis" in artifact and check_deduction(index, roots, core, artifact["diagnosis"])
+        if not deduced:
+            need(search(index, [roots[i] for i in core]) is None, "claimed core is satisfiable")
         repairs = artifact["relaxations"]
         need(isinstance(repairs, list) and len(repairs) == len(core), "missing relaxation")
         for i, repair in zip(core, repairs):
@@ -207,18 +214,25 @@ def main():
     cmds = cli.add_subparsers(dest="command", required=True)
     resolve_cmd = cmds.add_parser("resolve", help="emit a lock (exit 0) or a minimal conflict (exit 1)")
     verify_cmd = cmds.add_parser("verify", help="reopen and validate a saved result")
-    for cmd in (resolve_cmd, verify_cmd):
+    explain_cmd = cmds.add_parser("explain", help="verify a conflict and print its dependency deductions")
+    for cmd in (resolve_cmd, verify_cmd, explain_cmd):
         cmd.add_argument("catalog", type=Path)
         cmd.add_argument("roots", type=Path)
     resolve_cmd.add_argument("-o", "--output", type=Path, help="atomically replace this result file (default stdout)")
-    verify_cmd.add_argument("result", type=Path)
+    for cmd in (verify_cmd, explain_cmd):
+        cmd.add_argument("result", type=Path)
     args = cli.parse_args()
     try:
         catalog, roots = read(args.catalog), read(args.roots)
-        if args.command == "verify":
+        if args.command in ("verify", "explain"):
             result = read(args.result)
             verify(catalog, roots, result)
-            print(f"Verified {result['kind']}.")
+            if args.command == "verify":
+                print(f"Verified {result['kind']}.")
+            else:
+                need(result["kind"] == "conflict", "explain expects a conflict artifact")
+                for line in describe(index_catalog(catalog), roots, result["core"], result.get("diagnosis")):
+                    print(line)
             return 0
         result = resolve(catalog, roots)
         payload = json.dumps(result, indent=2, sort_keys=True) + "\n"

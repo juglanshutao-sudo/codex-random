@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<mets xmlns="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:m="http://www.loc.gov/mods/v3" LABEL="Harbour Gazette · training issue">
+  <dmdSec ID="d1"><mdWrap MDTYPE="MODS"><xmlData><m:mods><m:relatedItem type="original"><m:identifier type="reel number">R</m:identifier><m:identifier type="reel sequence number">1</m:identifier></m:relatedItem></m:mods></xmlData></mdWrap></dmdSec>
+  <fileSec>
+    <fileGrp USE="master"><file ID="f1" MIMETYPE="image/tiff"><FLocat xlink:href="main-001.tif"/></file><file ID="f2"><FLocat xlink:href="supp-001.tif"/></file></fileGrp>
+    <fileGrp USE="ocr"><file ID="o1"><FLocat xlink:href="main-001.alto.xml"/></file><file ID="orphan"><FLocat xlink:href="unallocated.xml"/></file></fileGrp>
+  </fileSec>
+  <structMap TYPE="PHYSICAL"><div TYPE="issue">
+    <div TYPE="section" LABEL="Main"><div TYPE="page" ID="p1" ORDER="1" ORDERLABEL="1" DMDID="d1"><fptr FILEID="f1"/><fptr FILEID="o1"/></div></div>
+    <div TYPE="section" LABEL="Supplement"><div TYPE="page" ID="p2" ORDER="1" ORDERLABEL="1"><fptr FILEID="f2"/><fptr FILEID="lost"/></div></div>
+  </div></structMap>
+  <structMap TYPE="LOGICAL"><div TYPE="issue" LABEL="Contents">
+    <div TYPE="article" ID="story" LABEL="Shipping report"><fptr><area FILEID="o1"/></fptr></div>
+    <div TYPE="article" ID="advert" LABEL="Market notices"/>
+  </div></structMap>
+  <structLink><smLink xlink:from="advert" xlink:to="p2"/></structLink>
+</mets>

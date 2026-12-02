@@ -1,0 +1,174 @@
+{
+  "game": "Proof of Weights",
+  "folio": 4294967295,
+  "wards": [
+    "Quay",
+    "Bank",
+    "Rise"
+  ],
+  "hearings": [
+    {
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "first": 2,
+      "signatures": 3,
+      "level": 2,
+      "act": 0,
+      "profile": [
+        4,
+        1,
+        5
+      ],
+      "charter": [
+        2,
+        0,
+        1
+      ],
+      "spent": 0,
+      "minutes": [
+        {
+          "comparison": "Quay & Bank · Ferry / Lamps",
+          "votes": [
+            2,
+            0
+          ]
+        },
+        {
+          "comparison": "Quay & Rise · Ferry / Crane",
+          "votes": [
+            0,
+            2
+          ]
+        }
+      ],
+      "compatible": 5,
+      "strong": 5,
+      "works": [
+        "Ferry",
+        "Lamps",
+        "Crane"
+      ]
+    },
+    {
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "first": 2,
+      "signatures": 3,
+      "level": 2,
+      "act": 1,
+      "profile": [
+        3,
+        5,
+        2
+      ],
+      "charter": [
+        1,
+        2,
+        0
+      ],
+      "spent": 4,
+      "minutes": [
+        {
+          "comparison": "Quay & Bank · Pump / Sluice",
+          "votes": [
+            0,
+            2
+          ]
+        },
+        {
+          "comparison": "Bank & Rise · Sluice / Cistern",
+          "votes": [
+            1,
+            1
+          ]
+        },
+        {
+          "comparison": "Quay & Rise · Sluice / Cistern",
+          "votes": [
+            2,
+            0
+          ]
+        },
+        {
+          "comparison": "Bank & Rise · Pump / Sluice",
+          "votes": [
+            0,
+            2
+          ]
+        },
+        {
+          "comparison": "Bank & Rise · Pump / Cistern",
+          "votes": [
+            1,
+            1
+          ]
+        }
+      ],
+      "compatible": 2,
+      "strong": 2,
+      "works": [
+        "Pump",
+        "Sluice",
+        "Cistern"
+      ]
+    },
+    {
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "first": 3,
+      "signatures": 3,
+      "level": 2,
+      "act": 2,
+      "profile": [
+        2,
+        4,
+        0
+      ],
+      "charter": [
+        1,
+        2,
+        0
+      ],
+      "spent": 3,
+      "minutes": [
+        {
+          "comparison": "Bank & Rise · Clinic / School",
+          "votes": [
+            1,
+            1
+          ]
+        },
+        {
+          "comparison": "Quay & Rise · Clinic / School",
+          "votes": [
+            2,
+            0
+          ]
+        },
+        {
+          "comparison": "Bank & Rise · Kitchen / Clinic",
+          "votes": [
+            2,
+            0
+          ]
+        }
+      ],
+      "compatible": 5,
+      "strong": 5,
+      "works": [
+        "Kitchen",
+        "Clinic",
+        "School"
+      ]
+    }
+  ]
+}

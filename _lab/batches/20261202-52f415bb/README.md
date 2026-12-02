@@ -1,5 +1,7 @@
 # 20261202-52f415bb 批次记录
 
+[浏览 16 项作品、运行证据及独立评审](report.md)
+
 共同登记的 16 个选题使用序号 930–945。登记提交为 `9a015bcc51482811a0ba0ba2ef058057a31e1697`，随后在远端 `313f8b72c322f824fdbe3f77f5556a9c77fbd6b3` 上复核全部 16 个 blob 与负责人。登记对应立项，不计作研发验收。
 
 [16 项选题与负责人](charters.json) · [候选、参照与有限技术探查](research/) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-52f415bb)

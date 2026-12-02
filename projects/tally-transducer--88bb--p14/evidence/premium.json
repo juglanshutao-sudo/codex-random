@@ -1,0 +1,71 @@
+{
+  "status": "match",
+  "input": "catalogue",
+  "cost": "0.400000001",
+  "paths": "one",
+  "outputs": "one",
+  "best": {
+    "output": "catalog*",
+    "cost": "0.400000001",
+    "final_state": "done",
+    "final_cost": "0.1",
+    "steps": [
+      {
+        "id": "keep-stem",
+        "src": "scan",
+        "dst": "suffix",
+        "read": "catalog",
+        "write": "catalog",
+        "span": [
+          0,
+          7
+        ],
+        "output_span": [
+          0,
+          7
+        ],
+        "cost": "0.1",
+        "running_cost": "0.1"
+      },
+      {
+        "id": "mark",
+        "src": "suffix",
+        "dst": "suffix",
+        "read": "",
+        "write": "*",
+        "span": [
+          7,
+          7
+        ],
+        "output_span": [
+          7,
+          8
+        ],
+        "cost": "0.000000001",
+        "running_cost": "0.100000001"
+      },
+      {
+        "id": "drop-ue",
+        "src": "suffix",
+        "dst": "done",
+        "read": "ue",
+        "write": "",
+        "span": [
+          7,
+          9
+        ],
+        "output_span": [
+          8,
+          8
+        ],
+        "cost": "0.2",
+        "running_cost": "0.300000001"
+      }
+    ]
+  },
+  "alternative": null,
+  "pump": null,
+  "target": "catalog*",
+  "unconstrained_cost": "0.4",
+  "extra_cost": "0.000000001"
+}

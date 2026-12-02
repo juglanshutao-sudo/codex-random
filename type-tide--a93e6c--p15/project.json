@@ -12,7 +12,7 @@
   "title": "Type Tide",
   "summary": "观众观看由诗行结构驱动的无声动态字体短片。字形遮罩、排版运动与逐镜连续时间合成。",
   "version": "V3",
-  "status": "独立评审中",
+  "status": "已验收",
   "claim_event_id": "20261201-a93e6c-P15-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
@@ -50,5 +50,14 @@
       "reprint.py"
     ]
   ],
-  "demand_sources": []
+  "demand_sources": [],
+  "review": "docs/reviews/README.md",
+  "reviewers": [
+    {
+      "agent": "/root/visual_c",
+      "role": "independent",
+      "report": "docs/reviews/independent-final.md",
+      "reviewed_commit": "18975e72b98a4f40a439850be8627bcd2831e0d4"
+    }
+  ]
 }

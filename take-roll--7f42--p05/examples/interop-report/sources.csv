@@ -1,0 +1,12 @@
+﻿file,file_channel,field,value,source,offset
+surround.wav,,format,0xfffe,fmt.wFormatTag,20
+surround.wav,,valid_bits,24,fmt.Samples.wValidBitsPerSample,38
+surround.wav,,channel_mask,0x0000003f,fmt.dwChannelMask,40
+surround.wav,,channels,6,fmt.nChannels,20
+surround.wav,,rate_hz,48000,fmt.nSamplesPerSec,20
+surround.wav,,container_bits,24,fmt.wBitsPerSample,20
+surround.wav,,frames,6000,data.size / fmt.nBlockAlign,712
+surround.wav,,duration_fraction,1/8,frames / fmt.nSamplesPerSec,712
+surround.wav,,duration_s,0.125000000,frames / fmt.nSamplesPerSec (rounded),712
+surround.wav,,originator,Take Roll,bext.originator,324
+surround.wav,,start_sample,216000000,bext.TimeReference,406

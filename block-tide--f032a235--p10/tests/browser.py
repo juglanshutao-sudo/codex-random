@@ -8,7 +8,7 @@ from shutil import which
 from threading import Thread
 from xml.etree import ElementTree as ET
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +43,8 @@ def run(out):
             desk.keyboard.press("ArrowRight")
             desk.keyboard.press("Enter")
             assert "Toggled cell" in desk.locator("#status").inner_text()
+            assert "(57, 36)" in desk.locator("#ledger").inner_text()
+            desk.screenshot(path=out/"intervened.png",full_page=True)
             desk.get_by_role("button", name="Kelp bed").click()
             desk.locator("#edit-rule").click()
             desk.locator("#rule-grid button").nth(1).click()
@@ -58,6 +60,17 @@ def run(out):
             metadata = ET.parse(out/"worked-plate.svg").find("{http://www.w3.org/2000/svg}metadata")
             assert json.loads(metadata.text) == edition
             assert edition["generation"] == 7 and len(edition["strikes"]) == 1
+            desk.locator("#comparison summary").click()
+            expect(desk.locator("#diff-count")).to_contain_text("+1 / −0")
+            for _ in range(5):
+                desk.locator("#compare-next").click()
+            assert "6 different · +4 / −2" in desk.locator("#diff-count").inner_text()
+            desk.screenshot(path=out/"compare-generation12.png",full_page=True)
+            desk.locator("#before-strike").click()
+            assert "0006 · 0 different" in desk.locator("#diff-count").inner_text()
+            desk.locator("#compare-next").click()
+            expect(desk.locator("#diff-count")).to_contain_text("+1 / −0")
+            desk.locator("#comparison summary").click()
             desk.locator("#direction").select_option("-1")
             desk.locator("#play").click()
             desk.wait_for_function("document.querySelector('#generation').textContent === '0000'")
@@ -83,7 +96,7 @@ def run(out):
             field = desk.locator("#proof [data-field]").bounding_box()
             desk.mouse.click(field["x"]+2, field["y"]+2)
             assert "offset B" in desk.locator("#probe").inner_text()
-            desk.screenshot(path=out/"intervened.png", full_page=True)
+            assert "Inspected cell" in desk.locator("#status").inner_text()
             desk.goto(url+"docs/directions.html")
             desk.locator("#sheet .thumb").last.wait_for()
             desk.locator("body > main").screenshot(path=out/"directions.png")
@@ -103,6 +116,22 @@ def run(out):
             assert phone.evaluate("document.documentElement.scrollWidth === innerWidth")
             phone.locator("#next").tap()
             assert phone.locator("#generation").inner_text() == "0001"
+            phone.locator("#strike").tap()
+            phone.locator("#cell-x").fill("111")
+            phone.locator("#cell-y").fill("71")
+            phone.locator("#target-action").tap()
+            assert "(111, 71)" in phone.locator("#ledger").inner_text()
+            phone.screenshot(path=out/"phone-strike.png")
+            phone.locator("#comparison summary").tap()
+            expect(phone.locator("#diff-count")).to_contain_text("1 different")
+            phone.locator("#compare-next").tap()
+            phone.locator("#comparison").screenshot(path=out/"phone-compare.png")
+            phone.locator("#compare-back").tap()
+            phone.locator("#comparison summary").tap()
+            phone.locator("#back").tap()
+            assert "0 recorded strikes" in phone.locator("#ledger").inner_text()
+            phone.locator("#next").tap()
+            assert "(111, 71)" in phone.locator("#ledger").inner_text()
             phone.get_by_role("button", name="Split estuary").tap()
             assert phone.locator("#plate-code").inner_text() == "BT / 02"
             phone.locator("#undo-new").tap()

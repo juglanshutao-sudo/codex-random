@@ -1,0 +1,47 @@
+old: full   consumed [0, 3]
+    Query [0,3)
+      Less [0,3)
+        Name [0,1)
+        Name [2,3)
+    Evaluation (memoized calls appear once per name and position):
+      enter Query @0
+      enter Equal @0
+      enter Name @0
+      enter Letter @0
+      choice @0 committed arm 1 through 1
+      match Letter [0,1)
+      enter Letter @1
+      fail  Letter @1
+      match Name [0,1)
+      fail  Equal @0
+      enter Less @0
+      enter Name @2
+      enter Letter @2
+      choice @2 committed arm 1 through 3
+      match Letter [2,3)
+      enter Letter @3
+      fail  Letter @3
+      match Name [2,3)
+      match Less [0,3)
+      choice @0 committed arm 2 through 3
+      match Query [0,3)
+new: prefix   consumed [0, 1]
+    Query [0,1)
+      Bare [0,1)
+        Name [0,1)
+    Farthest attempted check: {'offset': 1, 'expected': ['"="', '"a"', '"b"', '<end of input>']}
+    Evaluation (memoized calls appear once per name and position):
+      enter Query @0
+      enter Equal @0
+      enter Name @0
+      enter Letter @0
+      choice @0 committed arm 1 through 1
+      match Letter [0,1)
+      enter Letter @1
+      fail  Letter @1
+      match Name [0,1)
+      fail  Equal @0
+      enter Bare @0
+      match Bare [0,1)
+      choice @0 committed arm 2 through 1
+      match Query [0,1)

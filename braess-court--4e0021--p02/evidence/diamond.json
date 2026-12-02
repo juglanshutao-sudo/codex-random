@@ -1,0 +1,172 @@
+{
+  "demand": "1",
+  "shortcut": "bridge",
+  "before": {
+    "wardrop": {
+      "total_time": "3/2",
+      "mean_time": "3/2",
+      "routes": [
+        {
+          "edges": [
+            "rise",
+            "upper"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "3/2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "lower",
+            "fall"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "3/2",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "rise": "1/2",
+        "upper": "1/2",
+        "lower": "1/2",
+        "fall": "1/2"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "optimal": {
+      "total_time": "3/2",
+      "mean_time": "3/2",
+      "routes": [
+        {
+          "edges": [
+            "rise",
+            "upper"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "lower",
+            "fall"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "rise": "1/2",
+        "upper": "1/2",
+        "lower": "1/2",
+        "fall": "1/2"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "price_of_anarchy": "1"
+  },
+  "after": {
+    "wardrop": {
+      "total_time": "2",
+      "mean_time": "2",
+      "routes": [
+        {
+          "edges": [
+            "rise",
+            "upper"
+          ],
+          "flow": "0",
+          "actual_time": "2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "rise",
+            "bridge",
+            "fall"
+          ],
+          "flow": "1",
+          "actual_time": "2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "lower",
+            "fall"
+          ],
+          "flow": "0",
+          "actual_time": "2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "rise": "1",
+        "upper": "0",
+        "lower": "0",
+        "fall": "1",
+        "bridge": "1"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "optimal": {
+      "total_time": "3/2",
+      "mean_time": "3/2",
+      "routes": [
+        {
+          "edges": [
+            "rise",
+            "upper"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "rise",
+            "bridge",
+            "fall"
+          ],
+          "flow": "0",
+          "actual_time": "1",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        },
+        {
+          "edges": [
+            "lower",
+            "fall"
+          ],
+          "flow": "1/2",
+          "actual_time": "3/2",
+          "decision_cost": "2",
+          "gap_to_minimum": "0"
+        }
+      ],
+      "edge_flows": {
+        "rise": "1/2",
+        "upper": "1/2",
+        "lower": "1/2",
+        "fall": "1/2",
+        "bridge": "0"
+      },
+      "flow_residual": "0",
+      "complementarity_gap": "0"
+    },
+    "price_of_anarchy": "4/3"
+  },
+  "mean_equilibrium_change": "1/2",
+  "effect": "harm"
+}

@@ -15,7 +15,8 @@ def open_app(page):
     for name in ["model.js","artwork.js","app.js"]:
         html=html.replace(f'<script src="{name}"></script>',"<script>"+(BASE/name).read_text()+"</script>")
     page.set_content(html)
-with sync_playwright() as pw:
+if __name__ == '__main__':
+ with sync_playwright() as pw:
     import os
     args={'args':['--disable-crashpad-for-testing','--no-sandbox']}
     if os.environ.get('CHROMIUM_BIN'):args['executable_path']=os.environ['CHROMIUM_BIN']

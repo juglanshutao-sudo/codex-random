@@ -1,0 +1,10 @@
+P08  Concert Page
+Git commit 4c5efed31dced02e540a60cd8cd7a33e10b7e043
+
+$ python -B verify.py
+PASS two-voice read, 10 hand-derived sounding events, inherited scope, CSV re-open, part filter
+PASS LilyPond 72b eleven-part sounding unison and 72c three bars across an instrument change
+PASS MXL rootfile, malformed inputs, missing file, chromatic fallback, recovery and deterministic output
+PASS equivalent boundary divisions before either voice; onsets, provenance, concert pitch
+PASS octave doubling: W3C G2/G1, above/no, staff/part replacement, seven score events, MXL, validation and CSV compatibility
+exit 0

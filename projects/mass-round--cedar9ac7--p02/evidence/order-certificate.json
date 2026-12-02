@@ -1,0 +1,34 @@
+{
+  "group": "A",
+  "original": {
+    "group": "A",
+    "group_quota": "2",
+    "group_distribution": {
+      "0": "1/2",
+      "4": "1/2"
+    },
+    "group_mean": "2",
+    "group_variance": "4"
+  },
+  "reordered": {
+    "group": "A",
+    "group_quota": "2",
+    "group_distribution": {
+      "2": "1"
+    },
+    "group_mean": "2",
+    "group_variance": "0"
+  },
+  "reordered_ids": [
+    "item-1",
+    "item-3",
+    "item-5",
+    "item-7",
+    "item-2",
+    "item-4",
+    "item-6",
+    "item-8"
+  ],
+  "minimum_possible_variance": "0",
+  "variance_reduction": "4"
+}

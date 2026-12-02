@@ -1,0 +1,351 @@
+{
+  "phase": "Pre-registration discovery",
+  "candidates": [
+    {
+      "slot": "P01",
+      "name": "Binomial Coverage Atlas",
+      "audience": "Statistics instructors and experimental analysts",
+      "action": "Inspect frequentist coverage and expected width for small fixed samples.",
+      "mechanism": "For each count form three intervals. Sum binomial masses over covering counts. Probe both sides of each endpoint for discontinuities.",
+      "inputs": "Sample size, confidence, finite probability grid and jump probes.",
+      "outputs": "Coverage, width, endpoint witnesses per method, paired contrasts.",
+      "hypothesis": "On the specified near-boundary grid at n=10,20 the minimum Wilson coverage exceeds minimum clipped Wald coverage. Exact equal-tailed coverage across the tested grid reaches at least nominal minus 1e-10.",
+      "baseline": "Clipped two-sided Wald; Wilson score and Clopper–Pearson compared using identical data and closed endpoints.",
+      "variables": [
+        "n",
+        "p",
+        "nominal confidence",
+        "interval construction",
+        "side of endpoint"
+      ],
+      "counterexample": "At p=0 and 1 all three intervals cover with probability one. Wilson may dip below nominal between jumps.",
+      "hard_problems": [
+        "Avoid classification mistakes from rounding at zero, one and adjacent jumps.",
+        "Distinguish one-sided limits from the attained closed-interval value while summing all counts.",
+        "Avoid promoting point-grid minima to global bounds."
+      ],
+      "requirements": [
+        "Finite integer n≥1, 0<alpha<1.",
+        "Document clipping and flag numerical endpoints.",
+        "Export each test cell, count acceptance set and widths."
+      ],
+      "verification": [
+        "Brown et al. n=100, p=.106 and .107 give Wald .952 and .911 rounded.",
+        "NIST example x=4,n=20, confidence .9 gives Clopper–Pearson rounded (.071,.400).",
+        "Check p↔1-p symmetry, total mass 1 and endpoint closedness."
+      ],
+      "distinctness": "Quorum Dice solves finite sequential draws without replacement. Quadrat Richness targets sampling coverage/richness rather than fixed-n Bernoulli confidence sets.",
+      "sources": [
+        {
+          "title": "Brown, Cai & DasGupta, Statistical Science 16",
+          "url": "https://repository.upenn.edu/bitstreams/c3690c8b-efaf-485b-a984-39cfc22aae13/download",
+          "reading": "Opening pages give an explicit coverage jump at .106/.107 and examine length as a second criterion.",
+          "scope": "Reproduce this witness, then export jump-sided comparisons."
+        },
+        {
+          "title": "NIST Engineering Statistics Handbook 7.2.4.1",
+          "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+          "reading": "Provides the Wilson expression, inversion of both binomial tails and a 4/20 exact example.",
+          "scope": "Check individual intervals independently of ensemble coverage."
+        },
+        {
+          "title": "statsmodels proportion_confint",
+          "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html",
+          "reading": "Notes specify clipping and beta equal-tailed Clopper–Pearson conservatism.",
+          "scope": "Defines how to match endpoint conventions in reference comparisons."
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "name": "Braess Court",
+      "audience": "Transportation and network-science students",
+      "action": "Add a shortcut and compare equilibrium and system-optimal routing across demand and shortcut costs.",
+      "mechanism": "On a single-commodity directed network, reconstruct link flows from route incidence. Minimize integrated affine costs for Wardrop flow and flow-weighted costs for system optimum. Certify both through feasible support and unused-route inequalities.",
+      "inputs": "Network with affine nonnegative latency coefficients; terminals, demand and optional shortcut.",
+      "outputs": "Path and edge flows, latency change, price of anarchy, residuals and phase diagram.",
+      "hypothesis": "On the unit diamond, installing the free cross-link raises mean Wardrop time from 1.5 to 2 and leaves optimal mean time at 1.5. Sweep contains all three signs of the equilibrium difference; the system optimum never worsens for identical original links.",
+      "baseline": "Identical graph with only the added directed edge disabled; solve both objectives on both graphs.",
+      "variables": [
+        "demand",
+        "shortcut intercept",
+        "route availability",
+        "private versus marginal latency"
+      ],
+      "counterexample": "For sufficiently high shortcut cost the equilibrium avoids it. At low positive demand the shortcut improves equilibrium. Thus connector length alone cannot predict harm.",
+      "hard_problems": [
+        "Recover a feasible equilibrium when edge-cost slopes vanish or several routes tie.",
+        "Certify all route alternatives, including unused paths sharing edges.",
+        "Keep social latency and routing potential distinct."
+      ],
+      "requirements": [
+        "Enumerate simple routes on bounded graphs, document small-network scope.",
+        "Expose each edge's intercept and slope; never infer traffic from map data.",
+        "Keep fixed demand across the paired comparison."
+      ],
+      "verification": [
+        "Canonical unit-flow Wardrop 3/2→2, PoA 4/3; option to ignore shortcut proves optimum cannot worsen.",
+        "Flow conservation and minimum actual cost for all equilibrium used routes; marginal edge cost a+2bx for system optimum.",
+        "Independent hand-solvable parallel-route split and low/high demand controls."
+      ],
+      "distinctness": "#274 models headway spacing, #290 fixed-cost facility allocation. Here flow-dependent congestion determines route choice in a nonatomic game.",
+      "sources": [
+        {
+          "title": "Braess, Nagurney & Wakolbinger, On a Paradox of Traffic Planning",
+          "url": "https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf",
+          "reading": "English translation models directed roads and contrasts individually selected paths with network-wide optimum.",
+          "scope": "Motivates a paired network experiment under fixed demand."
+        },
+        {
+          "title": "Roughgarden & Tardos, How Bad Is Selfish Routing?",
+          "url": "https://www.cs.yale.edu/homes/lans/readings/routing/roughgarden-selfish-2002.pdf",
+          "reading": "Figure 1 presents the unit-demand diamond, free connector, original latency 3/2 and new equilibrium latency 2; optimal routing ignores the connector at this setting.",
+          "scope": "Serves as a published numerical regression and separates PoA from the before/after effect."
+        },
+        {
+          "title": "Beckmann, McGuire & Winsten, Studies in the Economics of Transportation",
+          "url": "https://cowles.yale.edu/sites/default/files/2022-08/specpub-beckmann-mcguire-winsten.pdf",
+          "reading": "Chapter 3 discusses average-cost equilibrium, its optimization formulation and possible nonunique route assignments; §4.3.2 minimizes aggregate cost.",
+          "scope": "Check minimum-route conditions with private costs or marginal costs as appropriate; compare objective values under degeneracy."
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "name": "Window Leakage Bench",
+      "audience": "Signal-processing students selecting a taper for harmonic measurements",
+      "action": "Sweep window shape, fixed sample lengths, bin offsets and two-tone separation.",
+      "mechanism": "Evaluate each normalized discrete-time Fourier transform on an oversampled frequency grid, then measure coherent-gain-corrected nearest-bin amplitude and whether two neighboring peaks resolve.",
+      "inputs": "Uniformly sampled synthetic complex exponentials and rectangular, periodic Hann and five-term flat-top windows.",
+      "outputs": "First-null width, peak sidelobe in dB, scalloping loss in dB, two-tone separation witnesses.",
+      "hypothesis": "At lengths 64 and 128, periodic Hann has smaller peak sidelobe than rectangular and greater first-null width. Flat-top exhibits less half-bin amplitude error than Hann for isolated tones.",
+      "baseline": "Rectangular window on the identical record and frequency grid.",
+      "variables": [
+        "window",
+        "N",
+        "bin offset",
+        "tone separation",
+        "phase",
+        "amplitude ratio"
+      ],
+      "counterexample": "With integer-bin equal-strength tones one bin apart the rectangle can distinguish bin amplitudes cleanly; taper sidelobe improvements can broaden their combined peaks.",
+      "hard_problems": [
+        "Separate sidelobes from the central lobe and define null or first-local-minimum convention.",
+        "Normalize by coherent gain; evaluate scalloping on native bins independently of zero-padding.",
+        "Specify two-tone resolution explicitly and test phase dependence."
+      ],
+      "requirements": [
+        "Use finite uniform sampling, no observation-time jitter.",
+        "Record grid spacing and unit conventions.",
+        "Preserve raw frequency-response metrics plus paired tone fixtures."
+      ],
+      "verification": [
+        "Boxcar half-bin ratio matches 1/(N*sin(pi/(2N))).",
+        "Periodic Hann coherent gain is 1/2.",
+        "Single-tone and double-tone runs record dB conventions and agree with direct DFT."
+      ],
+      "distinctness": "Pulse Sieve measures aliasing from irregular astronomical observation times. This study fixes uniform observation times and estimates the transfer behavior of the taper.",
+      "sources": [
+        {
+          "title": "Harris, On the Use of Windows for Harmonic Analysis with the DFT",
+          "url": "https://www.cs.cmu.edu/afs/cs/user/bhiksha/WWW/courses/dsp/spring2013/WWW/schedule/readings/windows_comparison2_harris.pdf",
+          "reading": "Discussion around Table I distinguishes sidelobes from main-lobe width and warns that coherent addition complicates two-tone resolution.",
+          "scope": "Reproduce the response tradeoff and test the effect of tone phase with named controls."
+        },
+        {
+          "title": "SciPy Hann documentation",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.windows.hann.html",
+          "reading": "Defines the raised cosine and distinguishes the symmetric filter-design form from periodic spectral analysis.",
+          "scope": "Fix sym=False to avoid the endpoint convention changing N-dependent metrics."
+        },
+        {
+          "title": "SciPy flat-top documentation",
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.windows.flattop.html",
+          "reading": "Notes describe a five-term cosine expansion tuned to reduce amplitude scalloping from bin center to edge.",
+          "scope": "Use for the amplitude control and evaluate width in the same sweep."
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "name": "Winding Fill Census",
+      "audience": "Vector artists and graphics engineers",
+      "action": "Reverse and overlap oriented contours; inspect exactly where filled areas differ.",
+      "mechanism": "Partition y into slabs at vertex and crossing heights. Order edges in each open slab. Accumulate signed winding and integrate the linear band widths exactly with rational arithmetic.",
+      "inputs": "Closed rational piecewise-linear contours with repeated or crossing edges.",
+      "outputs": "Histogram of bounded area by nonzero winding, parity/nonzero area difference and an interior rational witness.",
+      "hypothesis": "For equally oriented nested squares the disagreement equals exactly the inner area. Reversing the inner eliminates the difference. Under reversal of all contours area(w) becomes area(-w), leaving either filled area invariant.",
+      "baseline": "Even-odd fill and a separate probe classifier using half-open ray crossings.",
+      "variables": [
+        "orientation",
+        "overlap multiplicity",
+        "point order",
+        "touches/retracing",
+        "contour family"
+      ],
+      "counterexample": "Bow-tie self-crossing can produce only +1 and −1 areas, yielding no disagreement. Self-intersection alone does not imply differing fill.",
+      "hard_problems": [
+        "Split at all proper edge crossings with exact arithmetic, aggregating coincident events.",
+        "Exclude zero-measure boundary bands and keep opposite retraced edges from changing winding.",
+        "Report bounded classes with clear treatment of unbounded zero winding."
+      ],
+      "requirements": [
+        "Close every contour under a stated convention.",
+        "Retain orientation and multiplicity, integer/rational coordinates.",
+        "Emit exact rational areas and replayable witness locations."
+      ],
+      "verification": [
+        "Nested 4×4 and 2×2 rectangles in same orientation: areas 16 vs 12, difference 4. Reverse inner: both 12.",
+        "Double walk around unit square gives nonzero area 1 and even-odd area 0.",
+        "Weighted area histogram equals signed shoelace area, and independent off-edge classification matches each reported band."
+      ],
+      "distinctness": "#242 concerns cancellation in signed areas of simple polygons. #248 concerns raster ROI error and #254 axis-aligned geometry. Here polygonal self-crossings and directed overlaps can create entire winding classes absent from those experiments.",
+      "sources": [
+        {
+          "title": "W3C SVG 2 §13.4.2",
+          "url": "https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty",
+          "reading": "Defines nonzero by directional crossings and evenodd by parity; default fill-rule is nonzero.",
+          "scope": "Defines the two filled-region semantics and compound-path input."
+        },
+        {
+          "title": "OpenGL Utility Library 1.3 §5.4",
+          "url": "https://registry.khronos.org/OpenGL/specs/gl/glu1.3.pdf",
+          "reading": "States that winding is constant in each region of the contour partition and sums across individual contours.",
+          "scope": "Motivates a signed-area histogram rather than per-rule renderer comparisons."
+        },
+        {
+          "title": "Alciatore & Miranda, A Winding Number and Point-in-Polygon Algorithm",
+          "url": "https://www.engr.colostate.edu/~dga/documents/papers/point_in_polygon.pdf",
+          "reading": "Defines a point axis-crossing test and excludes points on the contour from the winding-number definition.",
+          "scope": "Supplies a separately structured witness oracle; it does not integrate areas."
+        },
+        {
+          "title": "Haines, Point in Polygon Strategies",
+          "url": "https://erich.realtimerendering.com/ptinpoly/",
+          "reading": "Uses a star center with winding two, and explains half-plane conventions for vertices in crossing tests.",
+          "scope": "Provides an adversarial family and tie-handling rationale."
+        }
+      ]
+    },
+    {
+      "slot": "backup",
+      "name": "Month-end Recurrence Census",
+      "audience": "Calendar engineers",
+      "action": "How do policies diverge over Gregorian cycles?",
+      "mechanism": "Enumerate anchor-relative monthly clamping, iterative clamping and RFC 5545 invalid-date skipping, with date-only proleptic Gregorian dates.",
+      "hypothesis": "An anchored 31st emits 2800 valid months over a 4800-month full cycle under skip and 4800 under either clamp. After a common-year February iterative day stays ≤28.",
+      "baseline": "Strict RFC monthly day-of-month skip compared to two stated clamp contracts.",
+      "variables": [
+        "day of month",
+        "start year",
+        "interval",
+        "rule",
+        "comparison horizon"
+      ],
+      "counterexample": "Day 28 produces identical results for all policies. Interval 12 can avoid short months forever.",
+      "inputs": "Start date, month stride, occurrence count or end month.",
+      "outputs": "Per-target-month emissions, missing-month counts, day drift and elapsed horizon.",
+      "hard_problems": [
+        "Distinguish skipped months from counted occurrences",
+        "separate arithmetic from RFC recurrence semantics",
+        "handle leap century boundaries."
+      ],
+      "requirements": [
+        "Persist target month and original anchor.",
+        "Index by month and enforce count/time termination separately."
+      ],
+      "verification": [
+        "Jan 31, 2003 plus 1 month, then 1 month is Mar 28; direct plus 2 months is Mar 31.",
+        "Compare counts for 2000–2399 and 2400–2799; century and ordinary leap cases."
+      ],
+      "sources": [
+        {
+          "title": "RFC 5545 §3.3.10",
+          "url": "https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10",
+          "reading": "Invalid generated dates are skipped without consuming COUNT. Grounds the skip baseline."
+        },
+        {
+          "title": "dateutil relativedelta",
+          "url": "https://dateutil.readthedocs.io/en/stable/relativedelta.html",
+          "reading": "Examples clamp Jan 31 plus one month in February while Jan 31 plus two months lands March 31. Grounds direct-anchor cases."
+        },
+        {
+          "title": "Java LocalDate.plusMonths",
+          "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/time/LocalDate.html",
+          "reading": "Defines replacement by the last valid day after month arithmetic. Reapplying this operation permits cumulative drift."
+        }
+      ]
+    },
+    {
+      "slot": "backup",
+      "name": "ISBN Transcription Census",
+      "audience": "Bibliographic metadata maintainers",
+      "action": "Compare which synthetic payload substitutions and transpositions pass the historic and modern ISBN checks.",
+      "mechanism": "Enumerate digit-pair residues and positions under the two modular weights, then construct valid synthetic fixtures and inject errors to verify each predicted class.",
+      "hypothesis": "Every adjacent unequal payload-digit swap is detected by ISBN-10. ISBN-13 misses adjacent unequal payload swaps exactly when the two digits differ by five.",
+      "baseline": "A plain length/character validator and scheme-specific modular verification on identical 9-digit title payloads with synthetic 978 prefix for ISBN-13.",
+      "variables": [
+        "digit pair",
+        "position parity",
+        "distance",
+        "error class",
+        "checksum scheme"
+      ],
+      "counterexample": "Same-parity swaps in ISBN-13 always preserve the weighted sum. Swapping identical characters changes no identifier and must be omitted from detection rates.",
+      "inputs": "Seeded payload or complete enumeration of pair states, excluding reserved prefix and check character from swap targets.",
+      "outputs": "Exact class frequencies, per-distance detection rates and paired synthetic witnesses.",
+      "hard_problems": [
+        "Ensure ISBN-10 terminal X is legal only in the check position",
+        "match mutation denominators",
+        "separate assigned bibliographic validity from arithmetic validity."
+      ],
+      "requirements": [
+        "Publish numerator and denominator and include leading zeros.",
+        "Keep prefix constant across comparisons and label generated checksums as synthetic."
+      ],
+      "verification": [
+        "Verify published ISBN-13 example 978-0-11-000222-4.",
+        "Regenerate check digits independently and compare residue predictions for every ordered unequal pair and position."
+      ],
+      "sources": [
+        {
+          "title": "International ISBN Agency manual, Appendix 1",
+          "url": "https://www.isbn-international.org/sites/default/files/ISBN%20Manual%202012%20-corr.pdf",
+          "reading": "Specifies alternating weights and works 978-0-11-000222-4. Gives the encoding oracle."
+        },
+        {
+          "title": "Canadian ISBN Agency, 1984 manual §2.4",
+          "url": "https://publications.gc.ca/collections/collection_2024/bac-lac/SN3-207-1984-eng.pdf",
+          "reading": "Describes weights 10 through 2 and terminal X for residue ten. Gives historical rule for comparison."
+        },
+        {
+          "title": "Library of Congress MARC 21 field 020",
+          "url": "https://www.loc.gov/marc/bibliographic/bd020.html",
+          "reading": "Distinguishes correct length, structure and checksum from applicability to a bibliographic item. Limits interpretation to arithmetic transcription detection."
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    [
+      "Monotone Knot Audit",
+      "#321 claims held-out PCHIP; #177 PAVA concerns noisy monotone fitting and #164 estimates threshold exposure."
+    ],
+    [
+      "Scanline Filter Trial",
+      "Row Witness already studies filter choice and exhaustive compressed-size comparisons."
+    ],
+    [
+      "Roundoff Order Census",
+      "#113 and #145 already study floating-point summation."
+    ],
+    [
+      "Apportionment Paradox Atlas",
+      "Last Seat covers the allocation domain."
+    ],
+    [
+      "Chamfer Distance Isotropy",
+      "#244 took chamfer distance."
+    ]
+  ]
+}

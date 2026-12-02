@@ -1,6 +1,8 @@
 """Standalone A4 SVG sheets. Coordinates are 3 units per millimeter."""
 from html import escape
 
+from hints import opening
+
 INK = '#163b35'
 RED = '#9c3c2a'
 GRAY = '#4d605b'
@@ -74,7 +76,8 @@ def render(puzzle, proof=None):
         s.text(42, 201, '下方给出唯一解的计数，以及删去一条线索后出现的另一种排法。', 13)
     else:
         s.text(42, 179, f'每格填一栋楼的高度。每行、每列都恰好使用一次 1 到 {n}。', 14)
-        s.text(42, 201, '站在边数的位置朝盘内看，数得见的楼。前方较高的楼会挡住后方矮楼。', 13)
+        s.text(42, 200, '站在边数的位置朝盘内看，数得见的楼。前方较高的楼会挡住后方矮楼。', 13)
+        s.text(42, 221, '盘外留白表示该方向没有给线索。', 12, GRAY)
     x, y, width = 165, 294, 300
     diagram(s, x, y, width, n, proof['solution'] if answer else None)
     s.text(315, 242, '北  ·  向下看', 12, GRAY, align='middle')
@@ -102,10 +105,15 @@ def render(puzzle, proof=None):
         s.text(42, 813, '北、南从左计；西、东从上计。浅色格为改动处。', 11, GRAY)
         diagram(s, 490, 710, 95, n, witness['alternative'], proof['solution'])
     else:
-        s.text(42, 715, '试着从街的一头看', 18, INK, SERIF, bold=True)
-        s.text(42, 745, '示例排成 2、1、3。', 14)
-        s.text(42, 769, '从左能看见 2 和 3，从右只看见 3。', 13)
-        s.text(42, 800, '盘外留白表示该方向没有给线索。', 12, GRAY)
+        hint = opening(clues)
+        s.text(42, 712, '起手提示', 18, INK, SERIF, bold=True)
+        if hint:
+            s.text(42, 741, hint.location, 14, RED, bold=True)
+            s.text(42, 769, hint.reason, 12)
+            s.text(42, 797, hint.conclusion, 13)
+        else:
+            s.text(42, 750, '四边空白，可以从任何行开始。', 13)
+        s.text(398, 705, '遮挡示例', 13, GRAY, bold=True)
         for j, h in enumerate((2,1,3)):
             bx = 398 + 52*j
             s.rect(bx, 791-h*24, 36, h*24, GRAY if j == 1 else INK)
@@ -113,6 +121,7 @@ def render(puzzle, proof=None):
                 s.line(bx+4, 791-k*24, bx+32, 791-k*24, 'white', .8)
             s.text(bx+18, 811, h, 13, GRAY, MONO, 'middle')
         s.line(387, 792, 553, 792, INK, 1.5)
+        s.text(398, 830, "从左见 2 栋，从右见 1 栋。", 11, GRAY)
     s.line(42, 839, 588, 839)
     s.text(42, 859, '楼影手册  /  天际线逻辑题', 11, GRAY)
     s.text(588, 859, f'{edition}   ·   A4', 11, GRAY, align='end')

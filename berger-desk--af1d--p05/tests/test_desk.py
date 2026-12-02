@@ -80,6 +80,25 @@ class Commands(unittest.TestCase):
         self.assertEqual(report['crosstable']['1']['2'],['W½'])
         self.assertEqual(report['crosstable']['2']['1'], ['B½'])
 
+    def test_pending_physical_lines_and_score_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sheet = Path(folder)/'partial.csv'
+            lines = (ROOT/'data/final.csv').read_text().splitlines()
+            lines[1:] = reversed(lines[1:])
+            expected = []
+            for i, line in enumerate(lines[1:], 1):
+                if len(expected) < 2 and not line.endswith('BYE'):
+                    fields = line.split(',')
+                    expected.append((i+1, int(fields[0])))
+                    lines[i] = ','.join(fields[:3]+['*'])
+            sheet.write_text('\n'.join(lines)+'\n')
+            report = json.loads(self.run_cli('audit','data/roster.csv',sheet,'--timeline',
+                                             '--require-final','--json',status=1))
+            self.assertEqual(expected, [(issue['line'], issue['round']) for issue in report['issues']])
+            self.assertEqual(report['timeline'][-1]['pending'], 2)
+            self.assertEqual(report['timeline'][-1]['standings'],
+                             [{k:p[k] for k in ('seed','rank','points')} for p in report['standings']])
+
     def test_misprints(self):
         report = json.loads(self.run_cli('audit','data/roster.csv','data/misprints.csv','--json',status=1))
         self.assertEqual(report['status'],'invalid')
