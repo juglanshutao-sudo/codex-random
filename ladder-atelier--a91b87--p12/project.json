@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P12",
+  "slot": "P12",
+  "title": "词梯排题室",
+  "owner": "/root/p12",
+  "category": "D",
+  "purpose": "制谜人从自有词表排出可印的词梯题",
+  "main_user_action": "设端点、屏蔽词、查唯一性并导出谜页与答案",
+  "core_mechanism": "词图按位置索引、最短路径数与歧义见证",
+  "inputs_outputs": "词表与约束 → 可重开工程、谜页、答案",
+  "project_path": "ladder-atelier--a91b87--p12",
+  "claim_event_id": "20261201-a91b87-P12-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "词梯排题室",
+    "D"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P12.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "00daf51ca8b6fa70bff066c3733345ca1d1cf12a",
+  "demo": "evidence/demo/suggestions.json",
+  "run": "python3 -B ladder.py check evidence/demo/lakeside.json",
+  "reviewers": [
+    "/root/p06"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "制谜者可以验证唯一最短解；示例中屏蔽 LIKE 或 MIKE 各自形成唯一解，还能打印独立答案页。"
+}

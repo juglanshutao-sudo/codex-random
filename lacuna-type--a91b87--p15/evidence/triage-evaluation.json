@@ -1,0 +1,927 @@
+{
+  "training_sha256": "81129abdb13570edf164dc4278e07b8431054d8f1830901fc06113724dbe3a28",
+  "cases_sha256": "9603948c06c5c23121ba5989b59f394f4a46e7edb483b619aabeea7a6de5d196",
+  "summary": {
+    "two_sided": {
+      "top1": 10,
+      "top5": 12,
+      "cases": 16
+    },
+    "left_only": {
+      "top1": 10,
+      "top5": 11,
+      "cases": 16
+    },
+    "selective": {
+      "threshold": 0.506585,
+      "cases": 16,
+      "suggested": 8,
+      "inspect": 8,
+      "correct": 8,
+      "errors": 0,
+      "coverage": 0.5,
+      "selective_accuracy": 1.0
+    }
+  },
+  "cases": [
+    {
+      "left": "天还没亮就换",
+      "gold": "灯芯",
+      "right": "，再擦木箱。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.04783,
+        "left_seam": {
+          "context": "换",
+          "edge": "铜",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "铃",
+          "count": 3
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "铜铃",
+          "灯芯",
+          "灯罩",
+          "红旗",
+          "以后"
+        ],
+        "rank": 2
+      },
+      "left_only": {
+        "top5": [
+          "灯芯",
+          "铜铃",
+          "灯罩",
+          "灯守",
+          "灯影"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.04783,
+        "left_seam": {
+          "context": "换",
+          "edge": "铜",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "铃",
+          "count": 3
+        }
+      }
+    },
+    {
+      "left": "从西塔归来擦",
+      "gold": "灯罩",
+      "right": "，发现少了一枚钉。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.13123,
+        "left_seam": {
+          "context": "擦",
+          "edge": "灯",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "罩",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "灯罩",
+          "灯芯",
+          "铜铃",
+          "水位",
+          "潮表"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "灯罩",
+          "亮灯",
+          "灯芯",
+          "灯守",
+          "灯影"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.13123,
+        "left_seam": {
+          "context": "擦",
+          "edge": "灯",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "罩",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "阿芦试着摇",
+      "gold": "铜铃",
+      "right": "，阿禾记下响声。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 1.251985,
+        "left_seam": {
+          "context": "摇",
+          "edge": "铜",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "铃",
+          "count": 3
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "铜铃",
+          "水位",
+          "灯芯",
+          "潮表",
+          "船名"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "铜铃",
+          "铜。",
+          "铜，",
+          "水位",
+          "，东"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 1.251985,
+        "left_seam": {
+          "context": "摇",
+          "edge": "铜",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "铃",
+          "count": 3
+        }
+      }
+    },
+    {
+      "left": "雾稀了也敲",
+      "gold": "木鱼",
+      "right": "一下。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "铃，",
+          "苔，"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "木鱼",
+          "木桩",
+          "木闩",
+          "木尺",
+          "木箱"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.15222,
+        "left_seam": {
+          "context": "敲",
+          "edge": "木",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "一下。",
+          "edge": "鱼",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "带上纸笔翻",
+      "gold": "潮表",
+      "right": "，顺手擦掉油印。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.83413,
+        "left_seam": {
+          "context": "翻",
+          "edge": "潮",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "表",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "潮表",
+          "铜铃",
+          "水位",
+          "灯芯",
+          "船名"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "潮表",
+          "潮。",
+          "潮，",
+          "潮时",
+          "潮拾"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 0.83413,
+        "left_seam": {
+          "context": "翻",
+          "edge": "潮",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "，",
+          "edge": "表",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "新来的值守只记",
+      "gold": "水",
+      "right": "位，没写风向。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 2.91977,
+        "left_seam": {
+          "context": "记",
+          "edge": "水",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "位，",
+          "edge": "水",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "水",
+          "船",
+          "风",
+          "。",
+          "，"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "水",
+          "船",
+          "风",
+          "。",
+          "，"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 2.91977,
+        "left_seam": {
+          "context": "记",
+          "edge": "水",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "位，",
+          "edge": "水",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "大船入湾，要见",
+      "gold": "红",
+      "right": "旗停船。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.88511,
+        "left_seam": {
+          "context": "见",
+          "edge": "红",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗停船",
+          "edge": "红",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "红",
+          "青",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "红",
+          "青",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 0.88511,
+        "left_seam": {
+          "context": "见",
+          "edge": "红",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗停船",
+          "edge": "红",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "灯亮之前，见",
+      "gold": "青",
+      "right": "旗缓行。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.49959,
+        "left_seam": {
+          "context": "见",
+          "edge": "青",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗缓行",
+          "edge": "青",
+          "count": 2
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "青",
+          "红",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "红",
+          "青",
+          "。",
+          "，",
+          "灯"
+        ],
+        "rank": 2
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.49959,
+        "left_seam": {
+          "context": "见",
+          "edge": "青",
+          "count": 2
+        },
+        "right_seam": {
+          "context": "旗缓行",
+          "edge": "青",
+          "count": 2
+        }
+      }
+    },
+    {
+      "left": "今夜逢雨，依然点",
+      "gold": "灯",
+      "right": "守夜。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 3.29129,
+        "left_seam": {
+          "context": "点",
+          "edge": "灯",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "守夜",
+          "edge": "灯",
+          "count": 3
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "灯",
+          "。",
+          "，",
+          "潮",
+          "木"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "灯",
+          "。",
+          "，",
+          "潮",
+          "木"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 3.29129,
+        "left_seam": {
+          "context": "点",
+          "edge": "灯",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "守夜",
+          "edge": "灯",
+          "count": 3
+        }
+      }
+    },
+    {
+      "left": "荒废的灶房仍能生",
+      "gold": "火",
+      "right": "烧茶。",
+      "length": 1,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 3.70403,
+        "left_seam": {
+          "context": "生",
+          "edge": "火",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "烧茶。",
+          "edge": "火",
+          "count": 3
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "火",
+          "。",
+          "，",
+          "灯",
+          "潮"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "火",
+          "。",
+          "，",
+          "灯",
+          "潮"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 3.70403,
+        "left_seam": {
+          "context": "生",
+          "edge": "火",
+          "count": 3
+        },
+        "right_seam": {
+          "context": "烧茶。",
+          "edge": "火",
+          "count": 3
+        }
+      }
+    },
+    {
+      "left": "光从",
+      "gold": "东窗",
+      "right": "照进来。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.181235,
+        "left_seam": {
+          "context": "",
+          "edge": "铜",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "铃",
+          "count": 0
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "铜铃",
+          "，东",
+          "水位",
+          "铃。",
+          "东窗"
+        ],
+        "rank": 5
+      },
+      "left_only": {
+        "top5": [
+          "铜铃",
+          "水位",
+          "，东",
+          "灯罩",
+          "灯芯"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "no_observed_seam",
+        "threshold": 0.506585,
+        "margin_per_char": 0.181235,
+        "left_seam": {
+          "context": "",
+          "edge": "铜",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "铃",
+          "count": 0
+        }
+      }
+    },
+    {
+      "left": "新泥留在",
+      "gold": "石阶",
+      "right": "上。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.991645,
+        "left_seam": {
+          "context": "在",
+          "edge": "石",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "上",
+          "edge": "阶",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "石阶",
+          "水位",
+          "水面",
+          "水里",
+          "右页"
+        ],
+        "rank": 1
+      },
+      "left_only": {
+        "top5": [
+          "石阶",
+          "水面",
+          "水位",
+          "水里",
+          "右页"
+        ],
+        "rank": 1
+      },
+      "triage": {
+        "action": "suggest",
+        "reason": "threshold_met",
+        "threshold": 0.506585,
+        "margin_per_char": 0.991645,
+        "left_seam": {
+          "context": "在",
+          "edge": "石",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "上",
+          "edge": "阶",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "山",
+      "gold": "雀",
+      "right": "落在刚刷好的木桩上。",
+      "length": 1,
+      "unseen_char": true,
+      "signal": {
+        "margin_per_char": 0.07504,
+        "left_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "。",
+          "，",
+          "影",
+          "灯",
+          "潮"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "。",
+          "，",
+          "灯",
+          "潮",
+          "木"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "no_observed_seam",
+        "threshold": 0.506585,
+        "margin_per_char": 0.07504,
+        "left_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "。",
+          "count": 0
+        }
+      }
+    },
+    {
+      "left": "少年在外湾捡到",
+      "gold": "琥珀",
+      "right": "。",
+      "length": 2,
+      "unseen_char": true,
+      "signal": {
+        "margin_per_char": 0.25297,
+        "left_seam": {
+          "context": "到",
+          "edge": "外",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "。",
+          "edge": "湾",
+          "count": 1
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "外湾",
+          "铜铃",
+          "水位",
+          "烧茶",
+          "灯罩"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "阿芦",
+          "阿禾",
+          "外湾",
+          "阿。",
+          "阿，"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.25297,
+        "left_seam": {
+          "context": "到",
+          "edge": "外",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "。",
+          "edge": "湾",
+          "count": 1
+        }
+      }
+    },
+    {
+      "left": "傍晚我把",
+      "gold": "油布",
+      "right": "借给了南岸的邻居。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.21107,
+        "left_seam": {
+          "context": "把",
+          "edge": "灯",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "芯",
+          "count": 0
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "灯芯",
+          "灯罩",
+          "灯守",
+          "铜铃",
+          "灯影"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "灯芯",
+          "灯罩",
+          "灯守",
+          "灯影",
+          "铜铃"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.21107,
+        "left_seam": {
+          "context": "把",
+          "edge": "灯",
+          "count": 1
+        },
+        "right_seam": {
+          "context": "",
+          "edge": "芯",
+          "count": 0
+        }
+      }
+    },
+    {
+      "left": "昨夜湾口新添一艘",
+      "gold": "小舟",
+      "right": "。",
+      "length": 2,
+      "unseen_char": false,
+      "signal": {
+        "margin_per_char": 0.27767,
+        "left_seam": {
+          "context": "",
+          "edge": "铜",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "。",
+          "edge": "铃",
+          "count": 4
+        }
+      },
+      "two_sided": {
+        "top5": [
+          "铜铃",
+          "水位",
+          "烧茶",
+          "灯罩",
+          "潮表"
+        ],
+        "rank": null
+      },
+      "left_only": {
+        "top5": [
+          "铜铃",
+          "水位",
+          "，东",
+          "灯罩",
+          "灯芯"
+        ],
+        "rank": null
+      },
+      "triage": {
+        "action": "inspect",
+        "reason": "close_candidates",
+        "threshold": 0.506585,
+        "margin_per_char": 0.27767,
+        "left_seam": {
+          "context": "",
+          "edge": "铜",
+          "count": 0
+        },
+        "right_seam": {
+          "context": "。",
+          "edge": "铃",
+          "count": 4
+        }
+      }
+    }
+  ],
+  "calibration_sha256": "9d585c4a9dc7a2c0811a28b357c5d8448458521cad0399290c073d96c5002a18",
+  "policy_sha256": "8faac17f2223000724c980ac229627ead580717f6b972e6b1d4d3754672feeab",
+  "model_sha256": "5642ab5e4aaa52452c1b4e94dd4c77e44d3b1c50f0905cb60454d8a0a1b22b3c"
+}

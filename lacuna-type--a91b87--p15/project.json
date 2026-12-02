@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P15",
+  "slot": "P15",
+  "title": "缺文补字台",
+  "owner": "/root/p15",
+  "category": "E",
+  "purpose": "创作者用自己的语料为定长文字缺口生成可选择的补字",
+  "main_user_action": "训练正反向字符模型，按两侧上下文排序并接受或更改建议",
+  "core_mechanism": "平滑字符 n-gram 与受约束的双向候选评分，提供候选来源与相对分数",
+  "inputs_outputs": "自有语料与含缺口的文本 → 模型、留出评估与可编辑复原稿",
+  "project_path": "lacuna-type--a91b87--p15",
+  "claim_event_id": "20261201-a91b87-P15-1",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "缺文补字台",
+    "E"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P15.json",
+  "delivery_gate": "accepted",
+  "verified_revision": "7446c77e32bc7086c18953ed9ffd187ce34b2bfb",
+  "demo": "evidence/triage-policy.json",
+  "run": "python3 -B lacuna.py --help",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p02"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "用自有语料训练双向补字模型。普通留出集筛出的 8 个首选全部正确，困难集 5 个推荐有 3 个错误。"
+}

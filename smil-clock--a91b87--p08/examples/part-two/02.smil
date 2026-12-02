@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<smil xmlns="http://www.w3.org/2001/SMIL20/">
+  <head><meta name="dtb:totalElapsedTime" content="00:00:03"/></head>
+  <body><seq>
+    <par id="reprise"><text src="../book.xml#reprise"/>
+      <audio src="../media/reader%20A.mp3" clipBegin="00:11" clipEnd="00:13"/>
+    </par>
+    <par id="after-cut"><text src="../book.xml#after-cut"/>
+      <audio src="../media/reader%20A.mp3" clipBegin="0:00:15.250" clipEnd="0:00:16.000"/>
+    </par>
+  </seq></body>
+</smil>

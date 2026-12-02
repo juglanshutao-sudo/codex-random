@@ -1,0 +1,18 @@
+test_all_transaction_amount_errors_are_visible (test_cli.CliTests.test_all_transaction_amount_errors_are_visible) ... ok
+test_control_errors_are_independent (test_cli.CliTests.test_control_errors_are_independent) ... ok
+test_document_errors_are_machine_readable (test_cli.CliTests.test_document_errors_are_machine_readable) ... ok
+test_duplicate_and_ill_formed_controls (test_cli.CliTests.test_duplicate_and_ill_formed_controls) ... ok
+test_file_mode_generates_actionable_human_readable_output (test_cli.CliTests.test_file_mode_generates_actionable_human_readable_output) ... ok
+test_limits_and_equivalent_decimal_forms (test_cli.CliTests.test_limits_and_equivalent_decimal_forms) ... ok
+test_namespace_prefix_does_not_change_results (test_cli.CliTests.test_namespace_prefix_does_not_change_results) ... ok
+test_no_sensitive_identifiers_in_report (test_cli.CliTests.test_no_sensitive_identifiers_in_report) ... ok
+test_offset_errors_survive_balancing_group (test_cli.CliTests.test_offset_errors_survive_balancing_group) ... ok
+test_one_bad_amount_suppresses_its_parent_totals_only (test_cli.CliTests.test_one_bad_amount_suppresses_its_parent_totals_only) ... ok
+test_only_xml_whitespace_is_collapsed_in_amounts (test_cli.CliTests.test_only_xml_whitespace_is_collapsed_in_amounts) ... ok
+test_partial_totals_never_masquerade_as_a_reconciled_total (test_cli.CliTests.test_partial_totals_never_masquerade_as_a_reconciled_total) ... ok
+test_reconciled_group_and_each_batch (test_cli.CliTests.test_reconciled_group_and_each_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.914s
+
+OK

@@ -1,0 +1,39 @@
+{
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "fid": 0,
+  "before_label_x": [
+    "A",
+    30.0
+  ],
+  "restored_label_x": [
+    "A",
+    0.0
+  ],
+  "reported_misdirections": [
+    {
+      "code": "offset_words",
+      "shx_byte": 100,
+      "record": 1,
+      "actual": 92,
+      "expected": 50,
+      "lands_in": {
+        "region": "record_header",
+        "record": 4,
+        "byte_in_region": 0
+      }
+    },
+    {
+      "code": "offset_words",
+      "shx_byte": 124,
+      "record": 4,
+      "actual": 50,
+      "expected": 92,
+      "lands_in": {
+        "region": "record_header",
+        "record": 1,
+        "byte_in_region": 0
+      }
+    }
+  ],
+  "geometry_and_attributes_unchanged": true
+}

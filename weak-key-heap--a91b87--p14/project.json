@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P14",
+  "slot": "P14",
+  "title": "弱键堆实验机",
+  "owner": "/root/p14",
+  "category": "G",
+  "purpose": "语言运行时学习者检查弱键表何时保持值存活",
+  "main_user_action": "编辑堆与根、逐轮回收并查看保活依据及反例",
+  "core_mechanism": "强边闭包与 ephemeron 键可达条件的最小不动点，区分弱引用和自支撑环",
+  "inputs_outputs": "标号对象图、强边、弱引用与弱键表 → 标记轮次、存活集、清理结果、差异见证",
+  "project_path": "weak-key-heap--a91b87--p14",
+  "claim_event_id": "20261201-a91b87-P14-2",
+  "schema_version": 1,
+  "version": "V3",
+  "status": "V3 验证通过 · 批次分支",
+  "research": false,
+  "keywords": [
+    "弱键堆实验机",
+    "G"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P14.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "accepted",
+  "verified_revision": "d3055409ae57775d5cf7fe592283abd151122b77",
+  "demo": "evidence/demo.txt",
+  "run": "python3 -B workbench.py examples/compiler.heap",
+  "reviewers": [
+    "/root/p16"
+  ],
+  "demand_quota": false,
+  "evidence_summary": "可逐轮解释弱键表为何保住或清除对象。600 个小堆与独立模型比对，深链和自支撑环另行复验。"
+}

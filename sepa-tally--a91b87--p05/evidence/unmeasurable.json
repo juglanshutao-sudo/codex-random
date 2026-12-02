@@ -1,0 +1,74 @@
+{
+  "report_version": 1,
+  "profile": "pain.001.001.09/EUR-InstdAmt",
+  "status": "differences",
+  "group": {
+    "path": "GrpHdr",
+    "measurable_count": 3,
+    "known_eur": "30.35",
+    "declared_count": 5,
+    "observed_count": 5,
+    "count_delta": 0,
+    "declared_eur": "33.81",
+    "measured_eur": null,
+    "sum_delta_eur": null
+  },
+  "batches": [
+    {
+      "path": "PmtInf[1]",
+      "measurable_count": 2,
+      "known_eur": "10.20",
+      "declared_count": 3,
+      "observed_count": 3,
+      "count_delta": 0,
+      "declared_eur": "10.30",
+      "measured_eur": null,
+      "sum_delta_eur": null,
+      "transfers": [
+        {
+          "path": "PmtInf[1]/CdtTrfTxInf[1]",
+          "amount_eur": null
+        },
+        {
+          "path": "PmtInf[1]/CdtTrfTxInf[2]",
+          "amount_eur": "0.20"
+        },
+        {
+          "path": "PmtInf[1]/CdtTrfTxInf[3]",
+          "amount_eur": "10.00"
+        }
+      ]
+    },
+    {
+      "path": "PmtInf[2]",
+      "measurable_count": 1,
+      "known_eur": "20.15",
+      "declared_count": 2,
+      "observed_count": 2,
+      "count_delta": 0,
+      "declared_eur": "23.51",
+      "measured_eur": null,
+      "sum_delta_eur": null,
+      "transfers": [
+        {
+          "path": "PmtInf[2]/CdtTrfTxInf[1]",
+          "amount_eur": "20.15"
+        },
+        {
+          "path": "PmtInf[2]/CdtTrfTxInf[2]",
+          "amount_eur": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "path": "PmtInf[1]/CdtTrfTxInf[1]/Amt/InstdAmt",
+      "reason": "at most two written fractional digits are supported"
+    },
+    {
+      "path": "PmtInf[2]/CdtTrfTxInf[2]/Amt/InstdAmt/@Ccy",
+      "reason": "expected EUR currency"
+    }
+  ]
+}

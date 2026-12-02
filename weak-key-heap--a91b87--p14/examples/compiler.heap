@@ -1,0 +1,26 @@
+# A document editor caches an AST, an IR and a compiled preview.
+alloc Editor Cache File AST Token Memo IR Preview ClosedFile Notes Orphan Stats
+root Editor Cache
+strong Editor File
+strong AST Token
+strong AST Memo
+strong Notes ClosedFile
+weak Editor ClosedFile
+weak Editor Preview
+
+# Deliberately register consumers before producers.
+entry Cache IR Preview
+entry Memo Token IR
+entry Cache File AST
+entry Cache ClosedFile Notes
+entry Orphan File Stats
+gc document_open
+
+# Closing the tab severs its only strong path to the file.
+cut Editor File
+gc document_closed
+
+# Allocating a fresh file with the same display label cannot restore a cleared entry.
+alloc File
+strong Editor File
+gc document_reopened

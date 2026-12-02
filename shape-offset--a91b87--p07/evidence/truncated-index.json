@@ -1,0 +1,45 @@
+{
+  "action": "audit",
+  "shape_type": 1,
+  "shp_bytes": 168,
+  "records": 3,
+  "shx_bytes": 124,
+  "inspected_index": {
+    "status": "different",
+    "difference_count": 3,
+    "first_differences": [
+      {
+        "code": "entry_incomplete",
+        "shx_byte": 100,
+        "record": 1,
+        "bytes_read": 4
+      },
+      {
+        "code": "missing_record_range",
+        "shx_byte": 108,
+        "record": 2,
+        "last": 3,
+        "count": 2
+      },
+      {
+        "code": "index_physical_size",
+        "shx_byte": 104,
+        "record": null,
+        "actual": 104,
+        "expected": 124
+      }
+    ],
+    "partial_record": {
+      "record": 1,
+      "shx_byte": 100,
+      "bytes_read": 4
+    },
+    "missing_records": {
+      "first": 2,
+      "last": 3,
+      "count": 2,
+      "shx_byte": 108
+    }
+  },
+  "published": false
+}

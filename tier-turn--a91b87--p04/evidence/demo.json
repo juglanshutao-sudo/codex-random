@@ -1,0 +1,34 @@
+{
+  "price": 4.0,
+  "policies": {
+    "instant": {
+      "fast": 3,
+      "slow": 9,
+      "copies": 5,
+      "reversals": 3,
+      "cost": 50.0
+    },
+    "hysteresis": {
+      "fast": 4,
+      "slow": 8,
+      "copies": 1,
+      "reversals": 0,
+      "cost": 32.0
+    },
+    "frozen": {
+      "fast": 4,
+      "slow": 8,
+      "copies": 1,
+      "reversals": 0,
+      "cost": 32.0
+    }
+  },
+  "hysteresis_vs": {
+    "instant": {
+      "relation": "first always cheaper"
+    },
+    "frozen": {
+      "relation": "equal everywhere"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+K=2  peak live=6  stack slots=4
+Fixed-point sweeps: exit, step, even, odd, choose, head, start -> step, even, odd, choose, head -> stable
+
+start -> head   IN {}   OUT {i, n, one, parity, sum}
+  USE {}   DEF {i, n, one, parity, sum}
+    3  n = arg 0                {} -> {n}
+       arg t0 0 | store s1 t0
+    4  i = const 0              {n} -> {i, n}
+       const t0 0 | store s3 t0
+    5  sum = const 0            {i, n} -> {i, n, sum}
+       const r0 0
+    6  parity = const 0         {i, n, sum} -> {i, n, parity, sum}
+       const r1 0
+    7  one = const 1            {i, n, parity, sum} -> {i, n, one, parity, sum}
+       const t0 1 | store s0 t0
+    8  jmp head                 {i, n, one, parity, sum} -> {i, n, one, parity, sum}
+       jmp head
+
+head -> choose, exit   IN {i, n, one, parity, sum}   OUT {i, n, one, parity, sum}
+  USE {i, n}   DEF {more}
+   10  more = lt i n            {i, n, one, parity, sum} -> {i, more, n, one, parity, sum}
+       load t0 s3 | load t1 s1 | lt t0 t0 t1 | store s2 t0
+   11  br more choose exit      {i, more, n, one, parity, sum} -> {i, n, one, parity, sum}
+       load t0 s2 | br t0 choose exit
+
+choose -> odd, even   IN {i, n, one, parity, sum}   OUT {i, n, one, sum}
+  USE {parity}   DEF {}
+   13  br parity odd even       {i, n, one, parity, sum} -> {i, n, one, sum}
+       br r1 odd even
+
+odd -> step   IN {i, n, one, sum}   OUT {i, n, one, parity, sum}
+  USE {i, sum}   DEF {parity, sum}
+   15  sum = add sum i          {i, n, one, sum} -> {i, n, one, sum}
+       load t0 s3 | add r0 r0 t0
+   16  parity = const 0         {i, n, one, sum} -> {i, n, one, parity, sum}
+       const r1 0
+   17  jmp step                 {i, n, one, parity, sum} -> {i, n, one, parity, sum}
+       jmp step
+
+even -> step   IN {i, n, one, sum}   OUT {i, n, one, parity, sum}
+  USE {}   DEF {parity}
+   19  parity = const 1         {i, n, one, sum} -> {i, n, one, parity, sum}
+       const r1 1
+   20  jmp step                 {i, n, one, parity, sum} -> {i, n, one, parity, sum}
+       jmp step
+
+step -> head   IN {i, n, one, parity, sum}   OUT {i, n, one, parity, sum}
+  USE {i, one}   DEF {i}
+   22  i = add i one            {i, n, one, parity, sum} -> {i, n, one, parity, sum}
+       load t0 s3 | load t1 s0 | add t0 t0 t1 | store s3 t0
+   23  jmp head                 {i, n, one, parity, sum} -> {i, n, one, parity, sum}
+       jmp head
+
+exit -> return   IN {sum}   OUT {}
+  USE {sum}   DEF {}
+   25  ret sum                  {sum} -> {}
+       ret r0
+
+Interference (one witness per edge)
+  i -- more   L11 live before
+  i -- n   L8 live before
+  i -- one   L8 live before
+  i -- parity   L8 live before
+  i -- sum   L8 live before
+  more -- n   L11 live before
+  more -- one   L11 live before
+  more -- parity   L11 live before
+  more -- sum   L11 live before
+  n -- one   L8 live before
+  n -- parity   L8 live before
+  n -- sum   L8 live before
+  one -- parity   L8 live before
+  one -- sum   L8 live before
+  parity -- sum   L8 live before
+Simplification order (asterisk = potential spill): i* more* n* one* parity sum
+Homes: i=s3, more=s2, n=s1, one=s0, parity=r1, sum=r0
