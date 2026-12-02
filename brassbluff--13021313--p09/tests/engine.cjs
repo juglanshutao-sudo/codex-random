@@ -36,3 +36,33 @@ for(const level of G.levels){
 assert.throws(()=>G.replay({version:1,seed:'q',level:'x',moves:[]}));
 assert.throws(()=>G.replay({version:1,seed:'q',level:G.levels[0],moves:[{type:'next'}]}));
 console.log('All boundary, odds, privacy, budget and replay checks passed.',JSON.stringify(summaries));
+
+const digest=require('node:crypto').createHash;
+const oldRecord=require('../evidence/v1/sample-match.json');
+const hashes=require('./legacy-digests.json');
+for(let i=0;i<hashes.length;i++){
+  const position=G.replay({...oldRecord,moves:oldRecord.moves.slice(0,i+1)});
+  assert.equal(digest('sha256').update(JSON.stringify(position)).digest('hex'),hashes[i]);
+  assert.equal(G.pack(position).version,1);
+}
+assert.equal(G.create('latest').version,2);
+assert.throws(()=>G.replay({...oldRecord,version:3}));
+console.log('All 11 original decision states match their frozen V1 hashes.');
+
+// Substitute every hidden human die, preserving inspected faces, after public history.
+let checked=0;
+for(let i=0;i<50;i++){
+  const g=G.create('privacy-boundary-'+i);
+  while(g.phase!=='end'){
+    if(g.phase==='settled'){G.move(g,{type:'next'});continue;}
+    const original=G.view(g,1), changed=structuredClone(g);
+    const hiddenFrom=changed.round.exposed[0].length;
+    for(let j=hiddenFrom;j<4;j++) changed.round.hands[0][j]=changed.round.hands[0][j]%6+1;
+    const redacted=G.view(changed,1), stream='same-tie-breaks-'+checked;
+    assert.deepEqual(redacted,original);
+    assert.deepEqual(G.policy(redacted,G.stream(stream)),G.policy(original,G.stream(stream)));
+    G.move(g,G.policy(G.view(g,0),G.stream('player-'+i+'-'+checked)));
+    checked++;
+  }
+}
+console.log('Privacy substitutions left',checked,'policy observations and decisions unchanged.');

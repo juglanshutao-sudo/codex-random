@@ -9,3 +9,7 @@ A new match starts automatically. **Rulebook** covers all moves. **New match** s
 Run `node tests/v0.cjs` for the evidence probe and `node tests/engine.cjs` for independent odds enumeration, bid boundaries, privacy invariance, budgets and 400 terminal matches with exact replay. The desktop and mobile browser flows use Python Playwright and the system Chromium binary. Original art can be rebuilt with `python art/engrave.py` (Pillow).
 
 [Design choices](design.md) · [Reference comparisons](references.md) · [Stage evidence](stages.md)
+
+The current edition mixes credible claims with deliberate bluffs. Guildmaster uses public verdicts from earlier dispatches. Both sides see each inspection. Historical records replay with their original policy. After a round, open **What could I know?** for the odds supported by your own pouch and any dice you inspected.
+
+Run `node tests/balance.cjs` to reproduce [the five-strategy comparison](strategy.md) and `python tests/browser.py` to repeat the complete Chromium flows. [Phone at the opening](evidence/v3/mobile.png) · [Phone after inspection](evidence/v3/mobile-inspected.png) · [Desktop dispatch](evidence/v3/desktop.png) · [Playthrough record](evidence/v3/sample-match.json) · [Independent V1 player review](reviews/ordinary.md)

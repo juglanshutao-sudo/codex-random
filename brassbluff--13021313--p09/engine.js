@@ -42,10 +42,16 @@ const Brass = (() => {
     return {
       hand:[...r.hands[seat]], seen:[...r.exposed[1-seat]],
       last:r.bid?{...r.bid}:null, seals:s.seals[seat], level:s.level,
+      past:s.rounds.map(round=>({
+        answered:round.result.who===seat,
+        choice:round.result.type,
+        truth:round.result.truth,
+        q:round.bid.q
+      })),
       track:r.events.filter(e=>e.type==='bid').map(e=>({mine:e.who===seat,q:e.q,f:e.f}))
     };
   }
-  function policy(v,random) {
+  function legacyPolicy(v,random) {
     const expert=v.level===levels[1], known=v.hand.concat(v.seen);
     const p=bid=>odds(known,4-v.seen.length,bid);
     // A repeated opposing face is a public signal, discounted because it may be a bluff.
@@ -69,6 +75,45 @@ const Brass = (() => {
     }
     return {type:'bid',...ranked[0].b};
   }
+  // All quantities below are computed from one seat's observation. The
+  // random stream breaks ties and mixes truthful declarations with bluffs.
+  function policy(v,random) {
+    const master=v.level===levels[1], known=v.hand.concat(v.seen);
+    const chance=b=>odds(known,4-v.seen.length,b);
+    const bids=offers(v.last);
+    if(v.last) {
+      const raw=chance(v.last);
+      let belief=raw;
+      if(master && raw>0 && raw<1) {
+        const pastClaims=v.past.filter(r=>r.answered && r.q===v.last.q);
+        const repeated=v.track.filter(b=>!b.mine && b.f===v.last.f).length>1;
+        // A voluntarily named face can carry information beyond fair-die odds.
+        const usefulHistory=pastClaims.reduce((sum,r)=>sum+(r.truth?1:-1),0);
+        belief=Math.max(.02,Math.min(.98,raw+.06+.08*usefulHistory+(repeated?.06:0)));
+      }
+      if(v.seals && belief>.24 && belief<.76 && random()<(master?.57:.27))
+        return {type:'inspect'};
+      const confidence=Math.abs(.5-belief)*2;
+      if(!bids.length || confidence>.79 || random()<.27+.56*confidence) {
+        const cutoff=master?.5:.32+random()*.36;
+        return {type:belief>=cutoff?'vouch':'challenge'};
+      }
+    }
+    // Exploit an observable preference in the rival's past verdicts, then
+    // sample legal bids near a true/false target. Avoid public absurdities.
+    const rivalCalls=v.past.filter(r=>!r.answered);
+    const bias=rivalCalls.reduce((sum,r)=>sum+(r.choice==='vouch'?1:-1),0);
+    const targetTruth=master?Math.max(.12,Math.min(.88,.5-.17*bias)):.55;
+    const target=random()<targetTruth?.75+random()*.22:.04+random()*.23;
+    let best=null, bestScore=-Infinity;
+    for(const b of bids) {
+      const prob=chance(b);
+      const quantityPenalty=Math.abs(b.q-Math.max(2,v.last?.q||2))*.13;
+      const score=-Math.abs(prob-target)-quantityPenalty+random()*(master?.28:.55);
+      if(score>bestScore){bestScore=score;best=b;}
+    }
+    return {type:'bid',...best};
+  }
   function deal(s){
     const number=s.rounds.length+1;
     const rng=stream('pouches|'+s.seed+'|'+number);
@@ -76,9 +121,10 @@ const Brass = (() => {
       hands:Array.from({length:2},()=>Array.from({length:4},()=>1+Math.floor(rng()*6)))};
     s.phase='play';
   }
-  function create(seed,level=levels[1]) {
+  function create(seed,level=levels[1],version=2) {
     if(typeof seed!=='string'||!seed.trim()||seed.length>48||!levels.includes(level)) throw Error('Use a seed of 1–48 characters and a listed opponent.');
-    const s={version:1,seed,level,standing:[3,3],seals:[2,2],rounds:[],moves:[]};
+    if(![1,2].includes(version)) throw Error('Unrecognized policy version.');
+    const s={version,seed,level,standing:[3,3],seals:[2,2],rounds:[],moves:[]};
     deal(s); automate(s); return s;
   }
   function apply(s,action){
@@ -116,7 +162,8 @@ const Brass = (() => {
     while(s.phase==='play' && s.round.turn===ROOK){
       const r=s.round;
       const rng=stream('policy|'+s.seed+'|'+r.number+'|'+r.events.length);
-      apply(s,policy(view(s,ROOK),rng));
+      const choose=s.version===1?legacyPolicy:policy;
+      apply(s,choose(view(s,ROOK),rng));
     }
   }
   function move(s,a){
@@ -131,10 +178,10 @@ const Brass = (() => {
     automate(s);
     return s;
   }
-  function pack(s){return {version:1,seed:s.seed,level:s.level,moves:s.moves};}
+  function pack(s){return {version:s.version,seed:s.seed,level:s.level,moves:s.moves};}
   function replay(record){
-    if(record?.version!==1||!Array.isArray(record.moves)||record.moves.length>270) throw Error('Unrecognized match record.');
-    const s=create(record.seed,record.level);
+    if(![1,2].includes(record?.version)||!levels.includes(record.level)||!Array.isArray(record.moves)||record.moves.length>270) throw Error('Unrecognized match record.');
+    const s=create(record.seed,record.level,record.version);
     for(const a of record.moves) move(s,a);
     return s;
   }
