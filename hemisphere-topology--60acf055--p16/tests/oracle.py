@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from surface import analyze
+from certificates import replay
 
 
 def rank(rows):
@@ -76,7 +77,10 @@ def reference(faces):
 
 
 def compare(faces):
-    actual = analyze(faces)['components']
+    report = analyze(faces)
+    report.update(format='json', face_lines=None)
+    replay(faces,None,'json',None,report)
+    actual = report['components']
     supports = flood(faces)
     assert len(actual)==len(supports)
     counts = {'orientable':0,'nonorientable':0,'invalid':0}
@@ -107,3 +111,4 @@ if __name__ == '__main__':
     counts = compare(rp2)
     assert counts['nonorientable']==1
     print('6-vertex projective plane:',reference(rp2))
+    print('Certificate verifier also replayed all 1024 reports on their input faces.')

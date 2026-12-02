@@ -1,25 +1,25 @@
 """The documented OBJ subset and zero-based JSON input."""
 import json
-import math
+from decimal import Decimal, InvalidOperation
 import re
 
 from surface import MeshError, validate_face
 
 
 INTEGER = re.compile(r'[+-]?[0-9]+\Z')
+DECIMAL = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z')
 
 
 def coords(values, lengths, location, text=False):
     if not isinstance(values, list) or len(values) not in lengths:
         raise MeshError(f"{location}: expected {'/'.join(map(str,lengths))} coordinates")
-    try:
-        for value in values:
-            if not text and type(value) not in (int, float):
-                raise ValueError
-            if not math.isfinite(float(value)):
-                raise ValueError
-    except (ValueError, OverflowError):
-        raise MeshError(f"{location}: coordinates must be finite numbers") from None
+    for value in values:
+        if text:
+            valid = DECIMAL.fullmatch(value) is not None
+        else:
+            valid = type(value) is int or (isinstance(value, Decimal) and value.is_finite())
+        if not valid:
+            raise MeshError(f"{location}: coordinates must be finite decimal numbers")
 
 
 def obj_index(token, count, location):
@@ -64,7 +64,10 @@ def read_obj(stream):
 
 
 def read_json(stream):
-    data = json.load(stream)
+    try:
+        data = json.load(stream, parse_float=Decimal)
+    except InvalidOperation:
+        raise MeshError('decimal exponent exceeds the parser range') from None
     if isinstance(data, list):
         return data, None, None
     if not isinstance(data, dict) or 'faces' not in data:

@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from certificates import CertificateError, replay
 from mesh_io import read_json, read_obj
 from surface import MeshError, analyze
 
@@ -81,6 +82,7 @@ def main(argv=None):
     p.add_argument('mesh', help='OBJ or JSON file, or - for stdin')
     p.add_argument('--format', choices=['obj','json'], help='override file suffix (required for stdin)')
     p.add_argument('--json', action='store_true', help='emit the full machine-readable report')
+    p.add_argument('--verify', type=Path, metavar='REPORT', help='replay an earlier JSON report against this mesh')
     p.add_argument('-o','--output', type=Path, help='write a new report (default stdout)')
     p.add_argument('--require', choices=['manifold','orientable','closed-orientable'],
                    help='exit 1 if this condition fails on any face component or no faces exist')
@@ -92,9 +94,20 @@ def main(argv=None):
         stream = nullcontext(sys.stdin) if args.mesh == '-' else open(args.mesh,encoding='utf-8-sig')
         with stream as inp:
             faces, count, lines = (read_obj if kind=='obj' else read_json)(inp)
-        report = analyze(faces,count)
-        report.update(format=kind,face_lines=lines)
-        output = json.dumps(report,indent=2,ensure_ascii=False) + '\n' if args.json else describe(report)
+        if args.verify is not None:
+            with args.verify.open(encoding='utf-8-sig') as stream:
+                report = json.load(stream)
+            result = replay(faces,count,kind,lines,report)
+            message = f"Verified mesh certificate (components={result['components']}, faces={result['faces']}).\n"
+        else:
+            report = analyze(faces,count)
+            report.update(format=kind,face_lines=lines)
+            result = report
+            message = None
+        if args.json:
+            output = json.dumps(result,indent=2,ensure_ascii=False) + '\n'
+        else:
+            output = message if message is not None else describe(report)
         if args.output is None:
             sys.stdout.write(output)
         else:
@@ -108,6 +121,9 @@ def main(argv=None):
                 good = good and all(not c['boundary_edges'] for c in comps)
             return 0 if good else 1
         return 0
+    except CertificateError as exc:
+        print(f'hemisphere: certificate mismatch: {exc}', file=sys.stderr)
+        return 1
     except (ValueError, OSError, RecursionError) as exc:
         print(f'hemisphere: {exc}', file=sys.stderr)
         return 2

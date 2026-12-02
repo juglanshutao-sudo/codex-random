@@ -32,6 +32,18 @@ python -B evidence/workflow.py
 - `conflict_cycle` 的每步包含相邻两面的 ID、公共边及所需异或值。沿闭路把这些值异或，1 意味着起点不得不同时取两个方向。Möbius 示例返回这样的五步闭路，同时仍有可遍历的一圈边界。
 - `chi` 始终是当前录入细胞的 V−E+F，可用于核对计数。合格、连通、可定向分量上 `genus=(2−边界圈数−chi)/2`。非流形分量的 `orientable`、`boundary_loops` 和 `genus` 为 null；不可定向曲面的 `genus` 为 null。孤立顶点单列为含两端的区间，不参与分量计数或亏格。
 
+## 复验一份现成的报告
+
+```sh
+python -B hemisphere.py examples/szilassi.obj --verify evidence/szilassi-report.json
+python -B hemisphere.py examples/szilassi.obj --verify my-audit.json --require closed-orientable
+python -B evidence/verify_workflow.py
+```
+
+`--verify` 接受 V1 及以后写出的 `hemisphere/1` JSON。核验器独立读取输入面环：用面间并查集还原连通分量、依据共享径向边还原顶点扇、用面环的无向边集找副本。它逐边应用报告给出的翻转，或检查闭路的相邻面、端点及每步异或值，并核对每条边界边是否恰好出现一次。计数、χ、亏格、坏点面组、孤立顶点区间和 OBJ 行号也会检查。核验器不调用分析器和奇偶求解器；等效的整分量反向或边界圈反向仍能通过。
+
+在真实模型旧报告中虚报「仅反转面 2」，核验会指出内部边 (3, 9) 两侧方向重复。在 Möbius 带报告中改掉闭路奇偶值或漏掉整圈边界，核验分别报告错误步骤或缺失的 10 条边。通过时可加 `--json` 得到机读摘要。这里验证的是原输入的拓扑声明。坐标移动但组合关系及行号不变时，同一证书仍适用。[修改前后的实录](evidence/verify-v3.txt)
+
 ## 输入与退出状态
 
 JSON 接受面环数组或对象，例如：
@@ -40,14 +52,14 @@ JSON 接受面环数组或对象，例如：
 {"vertices":[[0,0],[1,0],[1,1],[0,1]],"faces":[[0,1,2],[2,0,3]]}
 ```
 
-面的首尾隐式闭合。每片面至少三个不同的非负整数索引，所有顶点在该环只出现一次。对象可用 `vertex_count` 替换坐标表。两者同时指定时数量须一致。两者均省略时按最大索引加一推断顶点总数。坐标支持 2、3、4 维有限数，仅用于输入验证。先创建新的报告名；`-o` 会拒绝覆盖已有文件。可用 `--format obj|json` 覆盖后缀，配合输入名 `-` 从标准输入读取。
+面的首尾隐式闭合。每片面至少三个不同的非负整数索引，所有顶点在该环只出现一次。对象可用 `vertex_count` 替换坐标表。两者同时指定时数量须一致。两者均省略时按最大索引加一推断顶点总数。坐标支持 2、3、4 维有限数，仅用于输入验证。JSON 整数保持精确类型，小数按十进制读取，超出二进制双精度范围的有限坐标也可审计；解析范围受 Python 的整数字面量长度及 Decimal 指数范围约束。先创建新的报告名；`-o` 会拒绝覆盖已有文件。可用 `--format obj|json` 覆盖后缀，配合输入名 `-` 从标准输入读取。
 
-OBJ 支持 `v x y z [w]`、`vt`、`vn`、四种常见 `f` 引用形式、负相对索引、注释和分组/材质声明。索引基于当前行前已声明的对应条目。未知指令、点线几何、续行和扩展顶点色会给出错误。在编辑器中修正报告所指的行后可重跑。没有几何焊接、相交或面积检查；重复坐标的不同索引表示不同顶点。本报告不能判定三维模型是否可打印或外法线朝向。
+OBJ 支持 `v x y z [w]`、`vt`、`vn`、四种常见 `f` 引用形式、负相对索引、注释和分组/材质声明。坐标使用 ASCII 有符号十进制，可带小数点或 e/E 指数；数字下划线、NaN、Infinity 均会报错。索引基于当前行前已声明的对应条目。未知指令、点线几何、续行和扩展顶点色会给出错误。在编辑器中修正报告所指的行后可重跑。没有几何焊接、相交或面积检查；重复坐标的不同索引表示不同顶点。本报告不能判定三维模型是否可打印或外法线朝向。
 
 |返回码|含义|
 |---|---|
 |0|报告已生成；若指定条件，所有面分量通过|
-|1|报告已生成；`--require manifold\|orientable\|closed-orientable` 未满足，或没有任何面|
+|1|证书与输入不符，或报告已生成但`--require manifold\|orientable\|closed-orientable` 未满足（含没有任何面）|
 |2|输入、选项或输出路径有误，参看标准错误|
 
 默认只报告。存在孤立顶点时，条件针对有面的支撑集判定，可在 JSON 中另行检查 `unused_vertex_count`。人读摘要可能缩短长序列，JSON 保留完整证书。
@@ -63,7 +75,7 @@ python -B tests/scale.py
 python -B evidence/v0_probe.py
 ```
 
-测试有磁盘、圆柱、四面体、环面、穿孔环面、Möbius 带、夹点、三面共边、重复面和局部平行弧。重标顶点、调换面顺序和绕序后重新核对不变量，并直接从输入边复算证书。独立小规模判据用有理数相对边界矩阵的核维数判定可定向性，穷举五个有标签顶点上 1,023 种非空三角形子集，另测闭射影平面。规模脚本构造 12,288 个四边形的环面。耗时随机器和解释器变化。[判据输出](evidence/oracle-v1.txt) · [规模运行](evidence/scale-v1.txt) · [完整用例](evidence/tests-v1.txt)
+测试有磁盘、圆柱、四面体、环面、穿孔环面、Möbius 带、夹点、三面共边、重复面和局部平行弧。重标顶点、调换面顺序和绕序后重新核对不变量，并直接从输入边复算证书。独立小规模判据用有理数相对边界矩阵的核维数判定可定向性，穷举五个有标签顶点上 1,023 种非空三角形子集，另测闭射影平面。规模脚本构造 12,288 个四边形的环面。耗时随机器和解释器变化。[判据输出](evidence/oracle-v1.txt) · [规模运行](evidence/scale-v1.txt) · [V3 全部 18 项用例](evidence/tests-v3.txt) · [1,024 份证书复验](evidence/oracle-v3.txt)
 
 ## 参照与取舍
 
@@ -73,4 +85,4 @@ python -B evidence/v0_probe.py
 
 原始模型 `examples/szilassi.obj` 来自 Debian Inkscape 1.4-6 的 `/usr/share/inkscape/extensions/Poly3DObjects/szilassi.obj`，保留原字节，SHA-256 见 CLI 记录。同目录保留该包的版权通知和 GPL 正文。其余示例、工具和检验脚本为本项目原创，使用系统 Python、unittest 及标准库，无外部服务。[版权通知](examples/INKSCAPE-COPYRIGHT.txt) · [GPL](examples/INKSCAPE-GPL.txt)
 
-负责人 `/root/p16`，目录 `hemisphere-topology--60acf055--p16`。V1 待独立审查。[阶段记录](iterations.md)
+负责人 `/root/p16`，目录 `hemisphere-topology--60acf055--p16`。V1 的两项独立输入审查问题已修正；V3 待独立复验。[阶段记录](iterations.md)

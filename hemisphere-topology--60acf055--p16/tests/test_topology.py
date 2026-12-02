@@ -10,6 +10,7 @@ import unittest
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 
 def audit(faces):
