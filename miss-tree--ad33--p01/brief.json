@@ -1,0 +1,63 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P01",
+    "slot": "P01",
+    "owner": "/root/p01",
+    "name": "查找与落空",
+    "category": "F",
+    "claim_event_id": "ad33-claim-de2e23798-P01",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1269,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "查找与落空 · 按成功及间隙频数比较 Knuth 单调根界与全区间 DP，重建树并核对加权访问成本",
+    "main_user_action": "命中和未命中频数，运行并检查最优决策树、成本与候选计数",
+    "core_mechanism": "按成功及间隙频数比较 Knuth 单调根界与全区间 DP，重建树并核对加权访问成本",
+    "inputs_outputs": "命中和未命中频数→最优决策树、成本与候选计数",
+    "distinct_from_related_projects": [
+      "邻项 alphabetic-press 构造叶上字母码，此处同时对内部键与外部落空结点计费"
+    ],
+    "project_path": "miss-tree--ad33--p01",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:29.998401+00:00"
+  },
+  "research": {
+    "key": "obst",
+    "status": "selected",
+    "title": "漏查有多贵：最优二叉搜索树的单调根实验",
+    "goal": "研究同一有序词表的失败查询频率改变后，树根与每次查询的平均比较数如何变化，并量化相邻区间的最优根能省下多少候选试探。",
+    "mechanism": "以内部键权 p 和相邻间隙权 q 计真实键比较次数，空树代价为 0；非空区间代价等于区间总权加两个子问题代价。用前缀和取权，固定并列取最小根。三次版逐根尝试，Knuth 版用相邻短区间的最优根给出候选上下界。",
+    "inputs": "已排序互异键、n 个命中权、n+1 个间隙权，均为非负整数；生成均匀、单热点、零权、单侧漏查偏重族。",
+    "outputs": "最小加权比较总数、按总权归一化的均值、可重建的根表和树，以及两算法逐规模候选计数。总权为零时均值单独标为无定义。",
+    "difficulties": [
+      "要统一真实键比较次数与另一常见的虚拟叶访问计费口径。两者相差所有间隙权之和。",
+      "并列根在零权实例中大量出现；左右边界必须同用一种并列规则，且要处理单键和空区间。"
+    ],
+    "unknown": "对不同输入分布与规模，省下的试根次数何时足以抵消 Python 层边界与表访问开销？",
+    "hypothesis": "在固定同一输入族、同一并列规则下，两版完整代价相同；均匀输入从 n=32 翻倍到 64 时，限界版计数增长小于 5 倍，而全扫描增长大于 7 倍。",
+    "fair_baseline": "两版复用前缀和、整数运算和同一根表表示；以候选评估数为主指标，运行时间另报。独立枚举小树并模拟每种命中或漏查的比较路径取最小值。",
+    "falsifier": "任何小实例重放比较总数错、全扫描的固定并列根在限界外、或指定增长比未达阈值，分别推翻正确性或具体性能假设。",
+    "validation": "穷举 n≤4 的 0/1 权重，小样本枚举所有不同树形；检查根表中序、逐路径费用、相邻根单调性和整体缩放权重不改树。",
+    "environment": "Python 3 标准库 itertools、fractions、time；整数原型与 CLI 本地运行。",
+    "value": "查询失败占比较高时，可以量化只看命中率会选错哪棵树，亦可观察区间动态规划降阶的实际代价。",
+    "sources": [
+      [
+        "Donald Knuth，Optimum Binary Search Trees",
+        "https://users.ime.usp.br/~coelho/mac0323-2019/aulas/aula11/Knuth71.pdf",
+        "命中和间隙两类权重、子问题最优根单调性及二次算法。"
+      ],
+      [
+        "CLRS-Lean，Optimal Binary Search Trees",
+        "https://tanktechnology.github.io/CLRS-Lean/CLRSLean/FourthEdition/Chapter_14/Section_14_5_Optimal_Binary_Search_Trees/",
+        "对照整权、空区间及并列选择最小根的可计算定义，将树和递推的最小值核对。"
+      ],
+      [
+        "Vijay K. Garg，Dynamic Programming",
+        "https://users.ece.utexas.edu/~garg/publicCompanion/chapter10.html",
+        "用仅有命中权的区间三次递推作 q=0 特例基线。"
+      ]
+    ]
+  }
+}

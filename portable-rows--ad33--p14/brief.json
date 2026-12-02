@@ -1,0 +1,61 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P14",
+    "slot": "P14",
+    "owner": "/root/p14",
+    "name": "行集交换",
+    "category": "G",
+    "claim_event_id": "ad33-claim-de2e23798-P14",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1282,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "行集交换 · 实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+    "main_user_action": "整数行号与 portable 字节流，运行并检查互操作集合和运算结果",
+    "core_mechanism": "实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+    "inputs_outputs": "整数行号与 portable 字节流→互操作集合和运算结果",
+    "distinct_from_related_projects": [
+      "bitmap-census 用自有格式比较阈值；此处交付标准容器互读和持久集合代数"
+    ],
+    "project_path": "portable-rows--ad33--p14",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.002792+00:00"
+  },
+  "research": {
+    "slug": "roaring-rowset",
+    "title": "可跨实现交换和按序号检索的 Roaring 行号文件",
+    "status": "拟选",
+    "purpose": "列式查询执行器把谓词命中的行号保存为集合，用交、并、差组合筛选结果，还需要能把结果交给另一个实现继续处理。",
+    "mechanism": "把 32 位无符号行号按高 16 位分桶，低 16 位按分布存为有序数组、定长位图或游程。按容器类型分派集合运算，并直接读写 portable Roaring 格式。 建立容器基数前缀表并在容器内定位，支持 rank(x)、select(k) 和半开区间计数。",
+    "io": "输入行号文本或兼容的二进制集合，以及交、并、差操作；输出可交换的二进制结果，或按序列出的行号、基数和容器统计。 支持从发布文件导出完整有序行号流并重新编码，rank 返回不大于 x 的成员数，select 以 0 为起始序号。",
+    "difficulties": [
+      "数组与位图在基数 4096 的边界有不同的文件解释方式；游程容器由显式标记决定，不能单靠基数判断。",
+      "跨容器的序号依赖基数累计；容器内的 select 分别按数组位置、机器字人口计数及游程长度实现。集合运算后需同步索引，并用较宽计数覆盖 2^32 的总基数。"
+    ],
+    "risk": "同一个集合允许不同的合法二进制表示，直接要求字节完全相同会把正确产物判错。互读后比较成员和基数，并用指定表示的手写样本单独核查格式。",
+    "validation_conditions": "本地安装固定版本 CRoaring 作为外部对照；准备空集、单值、基数 4095/4096/4097、跨桶游程和最大 32 位行号。",
+    "validation_method": "做双向文件交换，分别由本工具和 CRoaring 写入并由对方读取。对不同容器组合执行交并差，以普通集合比较全部元素；记录连续、稀疏、稠密三组数据的实际编码大小。 检查 select(k)→rank 的 k+1 恒等式及 [0,2^32) 等半开区间。完成 CRoaring 发布→本工具读入→文本导出→重编→CRoaring 加载的闭环。",
+    "value": "学到稀疏表示如何与集合代数配合，可直接把生成文件交给已有数据库或库的适配层。",
+    "demand": "CRoaring 项目列出 Apache Doris、ClickHouse 等实际使用方；开发者的论文给出公开数据和压缩位图集合运算的实验。",
+    "references": [
+      [
+        "Roaring 交换格式",
+        "https://github.com/RoaringBitmap/RoaringFormatSpec",
+        "按容器说明编码 cookie、游程标志、基数与数据偏移，采用规范对 4096 的定义。"
+      ],
+      [
+        "CRoaring",
+        "https://github.com/RoaringBitmap/CRoaring",
+        "以 portable 读写和集合运算 API 建立互操作验证。"
+      ],
+      [
+        "Roaring 开发者论文与实验数据",
+        "https://roaringbitmap.org/publications/",
+        "参考原论文对稀疏度和游程的区分，给文件大小和运算正确性设计三类数据。"
+      ]
+    ],
+    "differentiation": "库中 bitmap-census 使用自定义文件做阈值交集计数。本题的核心契约为外部格式兼容、发布后可无损恢复成员，以及按序号和范围定位；已有文件可用 CRoaring 双向验收。"
+  }
+}

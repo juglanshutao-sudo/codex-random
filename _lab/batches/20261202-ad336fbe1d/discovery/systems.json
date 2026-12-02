@@ -1,0 +1,178 @@
+{
+  "create_batch": "20261202-ad336fbe1d",
+  "role": "基础系统选题研究专员",
+  "receiver": "/root",
+  "candidates": [
+    {
+      "slug": "dwarf-line-map",
+      "title": "从 ELF 行号表还原指令对应的源文件与行",
+      "status": "拟选",
+      "purpose": "发布工程师有链接完成的带调试信息的 ELF 和日志中的链接期指令地址，想找出对应的源码位置，并辨别哪些地址缺少映射。",
+      "mechanism": "从小端 x86-64 ELF 可执行文件定位未压缩的 DWARF 5 行号段及字符串段，自行解释标准、特殊和扩展行号指令。以 end_sequence 分段，为有长度的地址区间建立有序索引并支持批量查找。",
+      "io": "输入 ELF 和一列十六进制链接期地址。输出每个地址命中的文件、行、列、左闭右开区间，或明确的未映射状态。提供一个多源文件 C 小程序及其可重建命令。",
+      "difficulties": [
+        "指令能同时推进地址和源码行。相同地址可连续产生多行，零长度行和序列终点不能独占一段地址。",
+        "DWARF 5 用描述符指定目录表与文件表字段的编码。读取内联字符串及 .debug_line_str/.debug_str 中的引用，才能还原不同编译器发出的路径。"
+      ],
+      "risk": "把运行时 ASLR 地址、分离调试文件或不同 DWARF 表单混入第一版会掩盖行号机错误。首版明确要求链接期地址，固定 x86-64、DWARF32 单元和声明支持的表单，对其他编码给出单元偏移及原因。",
+      "validation_conditions": "Linux，GCC 和 Clang 编译 -gdwarf-5 -O0 的非 PIE 多编译单元样例，另备含重复地址、序列间隙的固定行表；验证工具为 llvm-dwarfdump 和 GNU addr2line。",
+      "validation_method": "与 llvm-dwarfdump --debug-line 逐行比对状态及顺序，再对唯一归属区间的首地址、末字节和紧接的边界作查询，用 addr2line -e 对照路径和行号。间隙与最后一个 end_sequence 由手算期望验证。",
+      "value": "同一份产物可同时测出解码和区间查询是否正确；真实地址和源码行能由两种独立工具重现。",
+      "demand": "GNU addr2line 手册描述了接收可执行文件和地址并输出源码位置的实际调试工作流。",
+      "references": [
+        [
+          "DWARF 5 标准第 6.2 节",
+          "https://dwarfstd.org/doc/DWARF5.pdf",
+          "采用行号寄存器、目录字段描述符、序列终止和地址跨度的标准语义。"
+        ],
+        [
+          "LLVM llvm-dwarfdump",
+          "https://llvm.org/docs/CommandGuide/llvm-dwarfdump.html",
+          "用 --debug-line 的逐行输出定位首次偏离的状态，而不只比对最终行号。"
+        ],
+        [
+          "GNU Binutils addr2line",
+          "https://sourceware.org/binutils/docs/binutils/addr2line.html",
+          "借鉴批量地址查询和未知文件或行的输出约定，作为端到端对照。"
+        ]
+      ]
+    },
+    {
+      "slug": "roaring-rowset",
+      "title": "可跨实现交换和按序号检索的 Roaring 行号文件",
+      "status": "拟选",
+      "purpose": "列式查询执行器把谓词命中的行号保存为集合，用交、并、差组合筛选结果，还需要能把结果交给另一个实现继续处理。",
+      "mechanism": "把 32 位无符号行号按高 16 位分桶，低 16 位按分布存为有序数组、定长位图或游程。按容器类型分派集合运算，并直接读写 portable Roaring 格式。 建立容器基数前缀表并在容器内定位，支持 rank(x)、select(k) 和半开区间计数。",
+      "io": "输入行号文本或兼容的二进制集合，以及交、并、差操作；输出可交换的二进制结果，或按序列出的行号、基数和容器统计。 支持从发布文件导出完整有序行号流并重新编码，rank 返回不大于 x 的成员数，select 以 0 为起始序号。",
+      "difficulties": [
+        "数组与位图在基数 4096 的边界有不同的文件解释方式；游程容器由显式标记决定，不能单靠基数判断。",
+        "跨容器的序号依赖基数累计；容器内的 select 分别按数组位置、机器字人口计数及游程长度实现。集合运算后需同步索引，并用较宽计数覆盖 2^32 的总基数。"
+      ],
+      "risk": "同一个集合允许不同的合法二进制表示，直接要求字节完全相同会把正确产物判错。互读后比较成员和基数，并用指定表示的手写样本单独核查格式。",
+      "validation_conditions": "本地安装固定版本 CRoaring 作为外部对照；准备空集、单值、基数 4095/4096/4097、跨桶游程和最大 32 位行号。",
+      "validation_method": "做双向文件交换，分别由本工具和 CRoaring 写入并由对方读取。对不同容器组合执行交并差，以普通集合比较全部元素；记录连续、稀疏、稠密三组数据的实际编码大小。 检查 select(k)→rank 的 k+1 恒等式及 [0,2^32) 等半开区间。完成 CRoaring 发布→本工具读入→文本导出→重编→CRoaring 加载的闭环。",
+      "value": "学到稀疏表示如何与集合代数配合，可直接把生成文件交给已有数据库或库的适配层。",
+      "demand": "CRoaring 项目列出 Apache Doris、ClickHouse 等实际使用方；开发者的论文给出公开数据和压缩位图集合运算的实验。",
+      "references": [
+        [
+          "Roaring 交换格式",
+          "https://github.com/RoaringBitmap/RoaringFormatSpec",
+          "按容器说明编码 cookie、游程标志、基数与数据偏移，采用规范对 4096 的定义。"
+        ],
+        [
+          "CRoaring",
+          "https://github.com/RoaringBitmap/CRoaring",
+          "以 portable 读写和集合运算 API 建立互操作验证。"
+        ],
+        [
+          "Roaring 开发者论文与实验数据",
+          "https://roaringbitmap.org/publications/",
+          "参考原论文对稀疏度和游程的区分，给文件大小和运算正确性设计三类数据。"
+        ]
+      ],
+      "differentiation": "库中 bitmap-census 使用自定义文件做阈值交集计数。本题的核心契约为外部格式兼容、发布后可无损恢复成员，以及按序号和范围定位；已有文件可用 CRoaring 双向验收。"
+    },
+    {
+      "slug": "lalr-merge-diagnosis",
+      "title": "定位 LALR 状态合并引入的语法冲突",
+      "status": "拟选",
+      "purpose": "语言工具作者希望知道新文法的冲突原本就在 LR(1) 项目集中，还是由于多个 LR(1) 状态被合并而出现，从而定位应当调整的产生式。",
+      "mechanism": "从增广文法求 nullable、FIRST 及规范 LR(1) 闭包与转移，再按相同 LR(0) 核合并展望符。为 ACTION 项保留贡献它的原始状态和产生式，输出合并前后的冲突差异。",
+      "io": "输入无优先级覆盖的终结符声明、产生式和可选 token 流。输出稳定编号的冲突报告、核项目、展望符及其原始状态；无冲突的表可运行 token 流，输出接受结果与规约序列。",
+      "difficulties": [
+        "可空后缀会把外层展望符传入闭包；需迭代到不动点，否则会漏报。",
+        "合并后的动作要做去重并保留来源，才能区分规范 LR(1) 已有冲突和合并新增的 reduce/reduce 冲突。"
+      ],
+      "risk": "大型文法的规范 LR(1) 状态数会膨胀。首版面向小文法，显式设置状态和项目预算，超出时报告最后完成的状态和未完成分析。",
+      "validation_conditions": "固定 GNU Bison 版本，同一文法分别选 canonical-lr 和 lalr，关闭优先级覆盖。覆盖无冲突四则文法、经典 LR(1) 非 LALR(1) 文法、含可空后缀的文法及悬挂 else。",
+      "validation_method": "以 S→aAd|bAe|aBe|bBd、A→c、B→c 为例，核查规范表无冲突而合并后在 d、e 上各有一对竞争规约。与 Bison 报告按项目和展望符核对，忽略实现自定状态编号；对无冲突小文法穷举短 token 串比较接受结果。",
+      "value": "直接解释为什么合法的 LR(1) 文法会在常用解析器生成器里得到冲突，并能将一个报告还原为具体的原始状态对。",
+      "demand": "GNU Bison 手册收录了 LALR 合并造成的冲突案例；SQLite 真实使用 Lemon 生成 SQL 的 LALR(1) 解析器。",
+      "references": [
+        [
+          "GNU Bison 手册源稿",
+          "https://raw.githubusercontent.com/akimd/bison/master/doc/bison.texi",
+          "采用 Mysterious Conflicts 中的分层诊断思路，以及 canonical-lr 与 lalr 的对照开关。"
+        ],
+        [
+          "SQLite Lemon",
+          "https://www.sqlite.org/lemon.html",
+          "参照 SQLite 从文法生成 LALR 表的使用场景，限定输入为产生式和 token 流。"
+        ],
+        [
+          "PLY 解析器文档",
+          "https://ply.readthedocs.io/en/latest/ply.html",
+          "借鉴 parser.out 同时列项目、有效和被丢弃动作的可检查输出。"
+        ]
+      ]
+    },
+    {
+      "slug": "make-fifo-job-client",
+      "title": "遵守 GNU Make 全局并发上限的批处理执行器",
+      "status": "拟选",
+      "purpose": "构建脚本需要并行执行多个独立的生成命令，同时与外层 make 及其他递归构建共享并发额度，避免单个配方重复占满机器。",
+      "mechanism": "实现 POSIX GNU Make 4.4+ 命名 FIFO jobserver 客户端，读取 MAKEFLAGS 中生效的认证参数。第一份工作使用配方已有的隐式槽位，额外子进程取得单字节令牌后才启动，结束后原样归还。独立调用可显式设置本地并发度。",
+      "io": "输入逐行 argv 数组和继承的构建环境，直接启动进程；输出每项退出状态、汇总退出码和可选的领取/归还事件。",
+      "difficulties": [
+        "等待新令牌的同时必须回收已经退出的孩子。所有竞争者都在等待令牌时，仍应能用释放的隐式槽继续工作。",
+        "令牌在取得、创建子进程、子进程退出或收到终止请求之间须有唯一归属。启动失败也要原样归还；隐式槽永不写入 FIFO。"
+      ],
+      "risk": "时序偶然正确掩盖死锁或令牌泄漏。以控制管道给工作进程设置屏障，在领取后、启动失败和正常回收时分别观察计数；明确可处理的终止方式为正常退出及可捕获信号。",
+      "validation_conditions": "Linux 或其他 POSIX 环境、GNU Make 4.4+，显式使用 FIFO jobserver。两条配方各自启动执行器，另用预填不同字节的私有 FIFO 验证字节守恒。",
+      "validation_method": "以 make -j3 同时执行两组工作，用带文件锁的计数器逐次测量活跃叶进程，设置可达三路并发的屏障并检查峰值恰为 3。再注入不存在的程序、非零退出、SIGTERM，比较私有 FIFO 初末字节多重集，并以超时发现死锁。",
+      "value": "外层 make 可以直接调用成品，验证要同时体现并发限额、实际并行与终止后的资源归还。",
+      "demand": "Cargo 的构建脚本继承一个作业槽，需要额外 CPU 时应与 jobserver 协调；Ninja 在 POSIX 上已接入 Make 的 FIFO 协议。",
+      "references": [
+        [
+          "GNU Make 手册源稿",
+          "https://raw.githubusercontent.com/mirror/make/master/doc/make.texi",
+          "按 POSIX Jobserver 条目实现隐式槽、认证和同字节归还语义。"
+        ],
+        [
+          "Ninja 手册",
+          "https://ninja-build.org/manual.html",
+          "采用其 POSIX FIFO 兼容范围，区分 Make 4.4+ 的 FIFO 与旧式描述符对。"
+        ],
+        [
+          "Cargo 构建脚本与 jobserver",
+          "https://doc.rust-lang.org/cargo/reference/build-scripts.html#jobserver",
+          "参考构建脚本继承单个槽位并申请额外并发的调用方式设计兄弟配方。"
+        ]
+      ]
+    },
+    {
+      "slug": "gettext-catalog-compiler",
+      "title": "编译可被 GNU gettext 和 Python 读取的消息目录",
+      "status": "备选",
+      "purpose": "本地化构建要把译者维护的 UTF-8 PO 文本变成应用部署用的 MO 文件，保留同词不同语境和一条消息的多种复数译法。",
+      "mechanism": "自行解析 UTF-8 PO 条目、跨行字符串、转义、msgctxt 和 msgstr[n]，处理 fuzzy 与过期条目。按 GNU revision 0 生成排序后的原文表、译文表和字符串池，可省略哈希表；保留元数据供目标运行时执行复数规则。",
+      "io": "输入一份 UTF-8 .po，输出可直接部署的 .mo，或带原文件行号的重复键、复数索引缺失及转义错误。",
+      "difficulties": [
+        "同形 msgid 可有不同上下文；上下文拼接、原文复数对和译文列表分别使用不同分隔符，排序键和字符串长度必须按字节处理。",
+        "注释、fuzzy、已删除条目、转义以及跨行引号共同决定哪些条目生效；元数据条目的空 msgid 又具有正常含义。"
+      ],
+      "risk": "二进制布局正确仍可能在运行时选错上下文或复数译文。比较实际加载查询结果，并用同一文件覆盖同形词和复数语言。",
+      "validation_conditions": "准备有上下文、跨行文本、fuzzy、过期项和三种复数形式的 UTF-8 波兰语目录。安装 GNU msgfmt、msgunfmt 和 Python 标准库 gettext。",
+      "validation_method": "以 GNU msgfmt 和本工具分别编译同一 PO，交给 Python GNUTranslations 执行 gettext、pgettext、npgettext，在 1、2、5、12、22 上比较输出。再以 msgunfmt 回读，按消息键比对生效条目。",
+      "value": "输出是框架可直接加载的翻译文件，既检验二进制格式，也能观察翻译回退和复数的用户可见结果。",
+      "demand": "Django 文档要求用 compilemessages 编译 PO 供应用使用；Python gettext 文档定义了 GNUTranslations 的 MO 加载与上下文复数查询。",
+      "references": [
+        [
+          "GNU gettext 手册源稿",
+          "https://raw.githubusercontent.com/autotools-mirror/gettext/master/gettext-tools/doc/gettext.texi",
+          "依据 GNU MO 文件布局、PO 格式和复数条目说明实现编译布局。"
+        ],
+        [
+          "Python gettext",
+          "https://docs.python.org/3/library/gettext.html",
+          "以 GNUTranslations 的上下文、复数和未命中行为设计互操作验证。"
+        ],
+        [
+          "Django 翻译工作流",
+          "https://docs.djangoproject.com/en/5.2/topics/i18n/translation/",
+          "以 Django 本地化构建中的 PO→MO 阶段确定输入、产物和部署意义。"
+        ]
+      ]
+    }
+  ]
+}

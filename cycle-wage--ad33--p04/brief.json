@@ -1,0 +1,63 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P04",
+    "slot": "P04",
+    "owner": "/root/p04",
+    "name": "环均值凭证",
+    "category": "F",
+    "claim_event_id": "ad33-claim-de2e23798-P04",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1272,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "环均值凭证 · 按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+    "main_user_action": "整数有向图，运行并检查有理最优值、边序列、约化成本与基线核对",
+    "core_mechanism": "按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+    "inputs_outputs": "整数有向图→有理最优值、边序列、约化成本与基线核对",
+    "distinct_from_related_projects": [
+      "有别于固定起终点最短路，可机验全图所有环的平均成本下界"
+    ],
+    "project_path": "cycle-wage--ad33--p04",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:29.999808+00:00"
+  },
+  "research": {
+    "key": "mean-cycle",
+    "status": "selected",
+    "title": "给最小平均权环附一张可独立核验的证书",
+    "goal": "求带整数边权有向图的最小环平均权重，并能让独立检查器从一个实际环与各点势值直接确认全局最优。",
+    "mechanism": "按含环的强连通分量运行 Karp 定长游走动态规划，精确分数比较各局部最优值。设全局值为 a/b，将每条边转为 b·w−a，从可达所有点的虚源计算最短距离 h；所有边满足 b·w−a+h[u]−h[v]≥0，在等号边子图中找一条有向环。",
+    "inputs": "点数、有唯一 ID 的有向多重边和整数权；涵盖负权、自环、平行边、断开分量及无环图。",
+    "outputs": "无环状态或约分分数 a/b、按 ID 排列的环、全图整数势值与各边最小松弛量；另报放松次数。",
+    "difficulties": [
+      "Karp 公式使用恰好 k 条边，按分量处理不可达状态，不能以任意前驱重复节点替代带证书的最优环。",
+      "平行边必须保留 ID；势值证书应覆盖全图，各边非负与环闭合、环重总和等式要分别核验。"
+    ],
+    "unknown": "在含多个并列最优环与大整数权时，能否在所有分量上同时产出低成本可复核的证书？",
+    "hypothesis": "对每个有环小图，全图势值给出的下界与回传环的实得均值相等，并与枚举所有简单环所得值相同；按比例平移所有权值会令最优均值平移同一常数。",
+    "fair_baseline": "小图比较完全枚举简单环与精确分数，不按浮点近似排名；同样保留平行边。单独登记求最优值、构建证书和验算三段成本。",
+    "falsifier": "任一边约化权为负、给出的边序列不闭合、回放总权乘 b 不等于 a×环长、无环图返回环、或枚举结果不同均为可复现反例。",
+    "validation": "枚举极小带负边图，随机 n≤7；显式加入权绝对值超过 2^53 的近并列环、纯 DAG、两分量、自环和平行边，故意篡改证书检查拒绝。",
+    "environment": "Python 3 标准库 fractions、collections、itertools；不依赖图计算库。",
+    "value": "按每次重复操作的平均成本寻找最便宜循环，独立验证仅需逐边和逐环检查，可追踪算法返回了正确数值却拿错环的情况。",
+    "sources": [
+      [
+        "Karp，A Characterization of the Minimum Cycle Mean in a Digraph",
+        "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1977/ERL-m-77-47.pdf",
+        "原文定长路径递推、按强连通分量求最小值与复杂度。"
+      ],
+      [
+        "LEMON，karp_mmc.h 实现",
+        "https://sources.debian.org/src/liblemon/1.3.1%2Bdfsg-2/lemon/karp_mmc.h",
+        "参考工业图算法库如何分开求均值与具体环，并处理分量及整数代价类型。"
+      ],
+      [
+        "Chaturvedi、McConnell，A Note On Finding Minimum Mean Cycle",
+        "https://www.cs.colostate.edu/~rmm/minCycleMean.pdf",
+        "定理1的分子差序和图1的取环反例，可对照设计独立证书。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P02",
+    "slot": "P02",
+    "owner": "/root/p02",
+    "name": "端点余量",
+    "category": "F",
+    "claim_event_id": "ad33-claim-de2e23798-P02",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1270,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "端点余量 · 以独立的端点余量评估双指数积分，比较舍入后坐标计算及停止准则",
+    "main_user_action": "函数族、网格和预算，运行并检查逐层误差、饱和与停止诊断",
+    "core_mechanism": "以独立的端点余量评估双指数积分，比较舍入后坐标计算及停止准则",
+    "inputs_outputs": "函数族、网格和预算→逐层误差、饱和与停止诊断",
+    "distinct_from_related_projects": [
+      "与一般积分演示不同，直接对照端点消失及错误停止的影响"
+    ],
+    "project_path": "endpoint-ledger--ad33--p02",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:29.999171+00:00"
+  },
+  "research": {
+    "key": "tanh-sinh",
+    "status": "selected",
+    "title": "端点剩余距离使双指数求积多保留几位",
+    "goal": "测量 tanh–sinh 变量代换中，提前将横坐标舍入到 0 或 1 会丢失多少精度，并检验相邻网格看似收敛时真实误差。",
+    "mechanism": "在 [0,1] 将积分变量写成 logistic(π sinh(t))，以 exp(-|π sinh(t)|)/(1+exp(-|π sinh(t)|)) 单算距最近端点的距离 d；使用偶对称权重、嵌套梯形节点、fsum 与明确尾截断。给测试函数传入 x 及 d，以 d 表达敏感侧的幂和对数。",
+    "inputs": "左右端的 x^(-α) 或 (1−x)^(-α)、端点对数、光滑多项式、含内部尖峰的有解析值函数；α、尾截断、步长和函数求值预算。",
+    "outputs": "逐层估值、解析真误差、层间差、端点舍入/跳点数、求值数，以及预算内是否达到指定误差。",
+    "difficulties": [
+      "节点坐标可能已为端点而真实余量仍可表示，权重与奇异函数分开求值也可能触发 0×∞；必须声明可支持的参数域与数值尾部。",
+      "尾截断、步长误差与舍入平台的表现相似。应以解析真值拆开层间差和真实误差，记录实际求值数。"
+    ],
+    "unknown": "在二进制 64 位浮点下，哪些 α 和节点预算会让朴素算法报告稳定但仍丢失多位？",
+    "hypothesis": "对右端 α=1/2 与足够密且尾截断收敛的同一网格，余量版的绝对误差至少比跳过舍入端点的朴素版小 100 倍；对光滑多项式，该改进未必出现。",
+    "fair_baseline": "朴素版和余量版使用相同层级、映射、权重、求和及尾截断，单独改变敏感参数表示；另报相等实际预算的开区间中点法。",
+    "falsifier": "若误差比不足 100，记录实际比值、尾部估计和舍入节点，不外推精度增益；用已知真值内部窄峰特意寻找层差很小但真误差大的情况。",
+    "validation": "校验常数、左右镜像和 ∫(1−x)^(-α)=1/(1−α)，再用 arctan 原函数的窄洛伦兹峰检测漏峰；分别变化网格和尾截断。",
+    "environment": "Python 3 标准库 math、statistics；闭式真值免装高精度库。",
+    "value": "数值积分程序可根据实测区分精度已足、坐标吞掉尾部和采样漏峰，适合检查误差估计器。",
+    "sources": [
+      [
+        "Boost.Math，Handling functions with large features near an endpoint",
+        "https://www.boost.org/doc/libs/1_70_0/libs/math/doc/html/math_toolkit/double_exponential/de_tanh_sinh_2_arg.html",
+        "双参数回调额外传距最近端点的差，直接指向消减误差。"
+      ],
+      [
+        "mpmath，Numerical integration",
+        "https://mpmath.org/doc/1.3.0/calculus/integration.html",
+        "端点奇异、内部不光滑和不可见窄峰的不同表现，可借区间分割案例设计负例。"
+      ],
+      [
+        "Trefethen、Nakatsukasa、Weideman，Exponential node clustering",
+        "https://people.maths.ox.ac.uk/trefethen/clustering.pdf",
+        "第8节及图13对比 tanh 与 tanh–sinh 的节点聚集和误差随规模变化。"
+      ]
+    ]
+  }
+}

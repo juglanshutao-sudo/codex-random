@@ -1,0 +1,502 @@
+{
+  "batch_id": "20261202-ad336fbe1d",
+  "catalog": {
+    "ref": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+    "records": 1183,
+    "source": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/_lab/catalog/projects.json"
+  },
+  "registry": {
+    "ref": "697d5898b1570c89038061b6f876ab156314854d",
+    "batch_dirs": 70,
+    "json_files": 1145,
+    "direct_P_files": 1120,
+    "fields": [
+      {
+        "name": "claim_sequence",
+        "type": "integer",
+        "count": 1142,
+        "min": 1,
+        "max": 1139,
+        "max_evidence": [
+          "20261202-d5305138/P16.json",
+          "20261202-d5305138/events/d5305138-all16-P16.json"
+        ]
+      }
+    ],
+    "numeric_aliases": [],
+    "other_sequence_named_fields": [
+      {
+        "name": "claim_identities_and_sequences_preserved",
+        "type": "boolean",
+        "count": 1,
+        "source": "20261202-d5305138/events/d5305138-v1-checkpoint-and-review-1.json"
+      }
+    ],
+    "unique_sequence_values": 1126,
+    "snapshot_event_duplicates": [
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136,
+      1137,
+      1138,
+      1139
+    ],
+    "missing_within_range": [
+      790,
+      791,
+      792,
+      793,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807
+    ],
+    "next_if_same_head": 1140
+  },
+  "method": "按项目标题、目录、摘要、目的、主要用户操作、核心机制、输入输出及相关项说明逐题搜索。相近项目查看固定 main 上的 README。仅检查登记快照及其历史事件，本记录不是远端优先级凭证。",
+  "candidates": [
+    {
+      "slot": "P01",
+      "candidate": "含落空频数的 Knuth 最优二叉搜索树",
+      "search_terms": "Knuth, alphabetic, splay, optimal BST, 有序前缀, 最优搜索树, 二叉查找, 旋树",
+      "decision": "保留",
+      "mechanism_comparison": "Alphabetic Press 在叶上存符号并优化码长。旋树迁徙对命中序列逐步旋转，以次序为变量。本题同时对内部键命中与 n+1 个间隙未命中计费，比较根界受限和穷举根窗口的代价、重建与实际搜索成本。",
+      "neighbors": [
+        {
+          "project_id": "20261201-f33702-P03",
+          "title": "Alphabetic Press",
+          "path": "alphabetic-press--f33702--p03",
+          "summary": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/alphabetic-press--f33702--p03/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-f33702/P03.json"
+        },
+        {
+          "project_id": "20261201-68f0cdf3-P01",
+          "title": "旋树迁徙",
+          "path": "splay-migration--68f0cdf3--p01",
+          "summary": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/splay-migration--68f0cdf3--p01/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-68f0cdf3/P01.json"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "candidate": "tanh–sinh 双指数求积的停止",
+      "search_terms": "tanh-sinh, double exponential, quadrature, Gauss, 自适应积分, 求积, 端点奇异, 停止",
+      "decision": "保留",
+      "mechanism_comparison": "Hidden Peak 已研究相邻估计误判收敛，成因是不知道内部窄峰位置；Interface Ledger 围绕内部界面的位置误差分裂 Gauss 面板。本题固定端点代数/对数奇异，独立追踪尾部、步长与舍入后坐标饱和，重点是错误停止的成因和端点余量构造。",
+      "neighbors": [
+        {
+          "project_id": "20261201-b50fa832-P05",
+          "title": "Hidden Peak Quadrature",
+          "path": "projects/hidden-peak--b50fa832--p05",
+          "summary": "Compare nested/adaptive and coverage-first quadrature on finite narrow-pulse families against analytic integrals; record missed mass, budget and failure examples.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/projects/hidden-peak--b50fa832--p05/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-b50fa832/P05.json"
+        },
+        {
+          "project_id": "20261201-af1d1e5384-P04",
+          "title": "Interface Ledger",
+          "path": "interface-ledger--af1d--p04",
+          "summary": "将开型 Gauss 求积面板按估计界面分割，比较均匀与局部细分，并逐步偏移报告位置以测量误差变化。",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/interface-ledger--af1d--p04/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-af1d1e5384/P04.json"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "candidate": "最小循环移位、提前终止与周期并列",
+      "search_terms": "Booth, Duval, Lyndon, necklace, minimal rotation, 最小旋转, 循环移位, 原根, 周期",
+      "decision": "撤换",
+      "mechanism_comparison": "Necklace Lex 已实现双候选最小移位、原根、并列偏移、独立后缀验算，示范直接使用短周期输入。仅增加提前退出对照不足以区分项目。",
+      "neighbors": [
+        {
+          "project_id": "20261201-b7f31-P13",
+          "title": "环词证书 · necklace-lex",
+          "path": "necklace-lex--b7f31--p13",
+          "summary": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/necklace-lex--b7f31--p13/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-b7f31/P13.json"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "candidate": "替补：离散 Fréchet 耦合、阈值可达与局部贪心",
+      "search_terms": "Fréchet, Frechet, Hausdorff, dynamic time warping, 轨迹, 瓶颈匹配, 轨迹对齐, 弗雷歇, 弗雷谢, 曲线匹配",
+      "decision": "保留替补",
+      "mechanism_comparison": "Gesture Folio 用轨迹对齐估计手势类别和类内拒识阈值。Press Trace 按同一时刻求最近相遇。本题在不反向的一对格径上允许一方停留，以最大间距的最小值为目标，验证路径与阈值，观察顺序颠倒的代价。",
+      "neighbors": [
+        {
+          "project_id": "20261201-003cd6c1-P08",
+          "title": "Gesture Folio",
+          "path": "gesture-folio--003c--p08",
+          "summary": "按弧长重采样后学习类模板与拒识阈值，以轨迹对齐代价给出置信与可回灌示例",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/gesture-folio--003c--p08/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-003cd6c1/P08.json"
+        },
+        {
+          "project_id": "20261201-fadabdc2-P13",
+          "title": "Press Trace",
+          "path": "press-trace--fadabdc2--p13",
+          "summary": "在直线或分段轨迹上求同时刻最小间距与最近相遇时间并生成走位图",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/press-trace--fadabdc2--p13/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-fadabdc2/P13.json"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "candidate": "Karp 最小均值环与势函数证书",
+      "search_terms": "Karp, minimum mean cycle, reduced cost, primal-dual, circulation, 负环, 平均环, 平均权, 差分约束, 对偶势",
+      "decision": "保留",
+      "mechanism_comparison": "Timewitness 找矛盾负环及可行日程，配对凭证机验证最低成本二分指派。本题需精确有理环均值、所有边的非负约化成本、达到等值的有向环和可独立验算的证书。",
+      "neighbors": [
+        {
+          "project_id": "20261201-13021313-P16",
+          "title": "Timewitness · 工期约束证书",
+          "path": "timewitness--13021313--p16",
+          "summary": "Integer simple temporal network, labelled Bellman–Ford cycles, reweighted shortest paths and independent report replay.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/timewitness--13021313--p16/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-13021313/P16.json"
+        },
+        {
+          "project_id": "20261201-8c7d55fa-P15",
+          "title": "配对凭证机",
+          "path": "projects/match-dual--8c7d55fa--p15",
+          "summary": "求二分指派及对偶势，输出匹配与互补松弛证明，不可行时导出 Hall 缺集",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/projects/match-dual--8c7d55fa--p15/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-8c7d55fa/P15.json"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "candidate": "共用物件的多角度影戏",
+      "search_terms": "shadow play, shadow puppet, silhouette, visual hull, 影戏, 影偶, 皮影, 剪影, 投影",
+      "decision": "撤换",
+      "mechanism_comparison": "Umbra Score 已用关键帧光源、剪影深度和投影方向排演有节奏的影戏；Shadow Foundry 从正侧顶投影反求一个实体。两者分别覆盖戏剧投影与同物多向轮廓，本批改选转席。",
+      "neighbors": [
+        {
+          "project_id": "20261201-7ef6eccb27-P15",
+          "title": "影幕曲谱 · Umbra Score",
+          "path": "umbra-score--7ef6--p15",
+          "summary": "Ray–plane intersection converts keyed lamp and cutout depth to screen-space transforms. Adaptive subdivision bounds geometry error in standalone SVG playback.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/umbra-score--7ef6--p15/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-7ef6eccb27/P15.json"
+        },
+        {
+          "project_id": "20261202-a83f6b-P16",
+          "title": "Shadow Foundry",
+          "path": "shadow-foundry--a83f6b--p16",
+          "summary": "三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/shadow-foundry--a83f6b--p16/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261202-a83f6b/P16.json"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "candidate": "替补：可转菜盘、有限公共菜与相对席位",
+      "search_terms": "lazy Susan, turntable, carousel, rotating table, round table, 转桌, 圆桌, 传菜, 旋席, 转盘, 餐桌",
+      "decision": "保留替补",
+      "mechanism_comparison": "Carousel Shift 用定时开合的桥连接两条货环，每件行李须限期送抵目标。Jury Carousel 通过换座改写评委的邻接投票。转席使用固定六席与六格菜盘，每回合上菜和旋盘后，两位当班夹菜者从正前方取菜，终局同时核对份数与偏好。",
+      "neighbors": [
+        {
+          "project_id": "20261201-2791e7e3-P09",
+          "title": "滑架信号",
+          "path": "carousel-shift--2791--p09",
+          "summary": "周期错位、有限动作和可证最短解的货物交接",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/carousel-shift--2791--p09/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-2791e7e3/P09.json"
+        },
+        {
+          "project_id": "20261201-7ef6eccb27-P13",
+          "title": "旋席剧场 · Jury Carousel",
+          "path": "jury-carousel--7ef6--p13",
+          "summary": "Adjacent seat exchanges rewire five directed preferences. Votes resolve simultaneously and each juror carries an opinion into the next act.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/jury-carousel--7ef6--p13/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-7ef6eccb27/P13.json"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "candidate": "双人异步剧场调度游戏",
+      "search_terms": "theatre, understudy, stagehand, cue, cooperative, asynchronous, 双人合作, 异步, 剧场, 后台, 场务, 调度",
+      "decision": "撤换（与已登记区分方向见比较）",
+      "mechanism_comparison": "Understudy at the Orpheum 是舞台监督操控两场务换角、预备、叫场。Dead Air Duet 第二案由拟音员、舞台监督私持证词、限定八封电报推断固定顺序。错时后台由两名真人各自密封操作，同时揭示，时空依赖从已选指令演化，作品需实现双方决策和交接后果。",
+      "neighbors": [
+        {
+          "project_id": "20261201-b50fa832-P09",
+          "title": "Understudy at the Orpheum",
+          "path": "projects/orpheum--b50fa832--p09",
+          "summary": "Plan understudy substitutions, preparation and cue timing across a scored show with mutually exclusive resource choices.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/projects/orpheum--b50fa832--p09/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-b50fa832/P09.json"
+        },
+        {
+          "project_id": "20261201-6f39c2-P11",
+          "title": "沉默电台双人案",
+          "path": "dead-air-duet--6f39c2--p11",
+          "summary": "枚举排列并按角色证词筛选信息集；根据可证真/假/未知生成电报答复，两个信息集的交集锁定次序。",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/dead-air-duet--6f39c2--p11/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-6f39c2/P11.json"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "candidate": "循环逐层磨损电声短曲",
+      "search_terms": "tape loop, tape decay, generational, re-record, feedback, wear, 再录, 逐层磨损, 磁带环, 退磁, 递归再录",
+      "decision": "转向同声异义",
+      "mechanism_comparison": "After Backspace 已用首段真实声音再录、降速、空间偏移及叠印构成末段的原创短曲。仅把再录次数改成循环层数很难阐明作品差异。",
+      "neighbors": [
+        {
+          "project_id": "20261202-52f415bb-P14",
+          "title": "退格以后",
+          "path": "after-backspace--52f415bb--p14",
+          "summary": "击键和回车合成声演化为取自首段的再录声部",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/after-backspace--52f415bb--p14/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261202-52f415bb/P14.json"
+        },
+        {
+          "project_id": "20261201-b50fa832-P10",
+          "title": "Porcelain Hours",
+          "path": "projects/porcelain-hours--b50fa832--p10",
+          "summary": "Synthesize an original evolving ceramic ensemble with resonator voices, an intentional formal arc and a deterministic score.",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/projects/porcelain-hours--b50fa832--p10/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-b50fa832/P10.json"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "candidate": "替补：同源拟音被听成两个声场",
+      "search_terms": "foley, soundscape, acousmatic, misheard sound, 拟音, 错听, 同一声源, 听觉场景",
+      "decision": "保留替补",
+      "mechanism_comparison": "Foley Room 已可编排不同声谱，合成渡船和失物窗口两场。两个声场让相同波形在厨房与海港分别承担具体的不同声源身份；分轨时间表可以逐处回查复用。宜保留可播放的上下文对照片段。",
+      "neighbors": [
+        {
+          "project_id": "20261201-62de97-P14",
+          "title": "无声放映",
+          "path": "foley-room--62de97--p14",
+          "summary": "逐事件调度、合成拟音与声像混合，输出带时间点的制作清单",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/foley-room--62de97--p14/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-62de97/P14.json"
+        },
+        {
+          "project_id": "20261202-52f415bb-P14",
+          "title": "退格以后",
+          "path": "after-backspace--52f415bb--p14",
+          "summary": "击键和回车合成声演化为取自首段的再录声部",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/after-backspace--52f415bb--p14/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261202-52f415bb/P14.json"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "candidate": "折叠换声部艺术家书，深化为三扇河段纸门",
+      "search_terms": "foldout, artist book, flap book, accordion book, foldable, flexagon, 折页, 倒装书, 折叠书, 翻片, 双声部",
+      "decision": "保留深化",
+      "mechanism_comparison": "书脊合拢的时刻以倒装双入口和中央合页对读两个固定见证。打烊之前的两张嘴用齐读时刻同步双人固定台词。屈折纸工坊轮换六角纸的三面图样。三扇河段独立翻面改变三处命名和桥是否存在，共八种可枚举叙事，让每扇纸门的实体遮露可直接核验。",
+      "neighbors": [
+        {
+          "project_id": "20261201-228c491e5f-P12",
+          "title": "书脊合拢的时刻",
+          "path": "hours-in-the-gutter--228c491e5f--p12",
+          "summary": "倒装书跨页共显候车椅线索并在中心会合",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/hours-in-the-gutter--228c491e5f--p12/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-228c491e5f/P12.json"
+        },
+        {
+          "project_id": "20261201-60acf055-P11",
+          "title": "打烊之前的两张嘴",
+          "path": "two-mouths-at-closing--60acf055--p11",
+          "summary": "两份原创中文台词用短轨补休、公开发令、一拍共吸和齐读在六个会合点重聚。同一计时表生成两种节奏的全谱、独立分谱及逐拍排练文本。",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/two-mouths-at-closing--60acf055--p11/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-60acf055/P11.json"
+        },
+        {
+          "project_id": "20261202-bcb7c28963-P10",
+          "title": "Fold Atelier · 屈折纸工坊",
+          "path": "flexagon-atelier--bcb7c28963--p10",
+          "summary": "三面六角 flexagon 三角纸带的正反面置换、旋转与翻面模拟",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/flexagon-atelier--bcb7c28963--p10/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261202-bcb7c28963/P10.json"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "candidate": "二次候选：以四名乘客完成姿态为触发信号的原创屏幕舞蹈",
+      "search_terms": "cue, choreography, gesture, dance, 群舞, 动作触发, 舞谱",
+      "decision": "撤换",
+      "mechanism_comparison": "已读 Cue Quartet；四人群舞、前一人的姿态启动后一人、局部修改发令重算群体走位三点均相同。",
+      "neighbors": [
+        {
+          "path": "cue-quartet--3bac--p10",
+          "title": "Cue Quartet · 四人先后",
+          "summary": "排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。",
+          "project_id": "20261201-3bac1db6-P10",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/cue-quartet--3bac--p10/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-3bac1db6/P10.json"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "candidate": "替补：巷口最后一张年画，单一版面的四次减版套印",
+      "search_terms": "reduction print, linocut, woodcut, independent plates, overprint, 减版, 套色, 套印, 木刻, 雕版",
+      "decision": "保留替补",
+      "mechanism_comparison": "套印工房按颜色子集生成各自独立的凸版母版，叠色印务用可单独关闭、错位的三块蒙版，潮汐版画室依参数生成浪纹。从同一块版逐次刻去区域，每次校样留存被后续刀次永久移去的图层，最终纸面保留四次累印，可核对阶段间形状真包含。",
+      "neighbors": [
+        {
+          "path": "ink-subsets--a9e47c31--p13",
+          "title": "套印工房 · Pullproof",
+          "summary": "以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样",
+          "project_id": "20261201-a9e47c31-P13",
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/ink-subsets--a9e47c31--p13/README.md",
+          "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/697d5898b1570c89038061b6f876ab156314854d/registry/20261201-a9e47c31/P13.json"
+        },
+        {
+          "path": "overprint-studio",
+          "title": "叠色印务 · Overprint Studio",
+          "summary": "一间可以离线使用的三色套印工作室。把锦鲤的朱红色版向右移六格，鱼鳞边缘会露出底下的金墨。关掉靛蓝版，还能看到哪些轮廓是靠叠色印出来的。",
+          "project_id": null,
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/overprint-studio/README.md",
+          "registry": null
+        },
+        {
+          "path": "tide-press",
+          "title": "潮汐版画室 · Tide Press",
+          "summary": "一间可以带走的数字木刻工坊。选一块母版，在纸上按住太阳往下拖，看近处的浪头怎样压低。把套色从海青换成赭石，再把这一刻印成一张有留白、有墨标的版画。",
+          "project_id": null,
+          "readme": "https://github.com/juglanshutao-sudo/codex-random/blob/1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b/tide-press/README.md",
+          "registry": null
+        }
+      ]
+    }
+  ],
+  "concurrent_registry_recheck": {
+    "ref": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+    "batch_dirs": 75,
+    "json_files": 1233,
+    "direct_P_files": 1188,
+    "fields": [
+      {
+        "name": "claim_sequence",
+        "type": "integer",
+        "count": 1230,
+        "min": 1,
+        "max": 1207,
+        "max_evidence": [
+          "20261202-b9067e688427/P16.json",
+          "20261202-b9067e688427/events/P16-claim.json"
+        ]
+      }
+    ],
+    "numeric_aliases": [],
+    "other_sequence_named_fields": [
+      {
+        "name": "claim_identities_and_sequences_preserved",
+        "type": "boolean",
+        "count": 1,
+        "source": "20261202-d5305138/events/d5305138-v1-checkpoint-and-review-1.json"
+      }
+    ],
+    "unique_sequence_values": 1194,
+    "snapshot_event_duplicates": [
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136,
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1192,
+      1193,
+      1194,
+      1195,
+      1196,
+      1197,
+      1198,
+      1199,
+      1200,
+      1201,
+      1202,
+      1203,
+      1204,
+      1205,
+      1206,
+      1207
+    ],
+    "missing_within_range": [
+      790,
+      791,
+      792,
+      793,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807
+    ],
+    "next_if_same_head": 1208
+  },
+  "concurrent_neighbor_notes": [
+    {
+      "slot": "P10",
+      "path": "wardrobe-track--4e21931763--p06",
+      "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde/registry/20261202-4e21931763/P06.json",
+      "comparison": "同期还有将衣物位置和时间窗推导成后台任务的工具，进一步支持从异步剧场撤换至减版木刻。"
+    },
+    {
+      "slot": "P11",
+      "path": "missing-strand--0c9c--p10",
+      "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde/registry/20261202-0c9c263bc407/P10.json",
+      "comparison": "该作品用掩蔽令听觉产生声音连续错觉；同波型声场追踪相同拟音被归因于厨房/海港不同声源。"
+    },
+    {
+      "slot": "P12",
+      "path": "last-train-peepshow--4e21931763--p12",
+      "registry": "https://github.com/juglanshutao-sudo/codex-random/blob/b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde/registry/20261202-4e21931763/P12.json",
+      "comparison": "该作由纸层遮挡和视锥控制观看。河段纸门独立翻起改变三个局部句/物与八种叙事状态。"
+    }
+  ]
+}
