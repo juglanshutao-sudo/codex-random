@@ -7,6 +7,7 @@
   const storageKey="moire-folio-proofs-v1";
   let current=model.initial(model.studies[0]), layer="both", playing=!media.matches, drag=null, last=0, request=0, timer, draft;
   const art=$("art"), motion=$("motion");
+  let zoomed=false;
   function notify(message) {
     $("notice").textContent=message;clearTimeout(timer);timer=setTimeout(()=>$("notice").textContent="",3500);
   }
@@ -22,7 +23,13 @@
     art.innerHTML=model.combined(current);
     art.querySelector("svg").removeAttribute("aria-hidden");
     applyLayer();
+    applyZoom();
   }
+  function applyZoom() {
+    art.querySelector("svg").setAttribute("viewBox",zoomed?"225 137.5 450 275":"0 0 900 550");
+    $("zoom").setAttribute("aria-pressed",String(zoomed));
+  }
+  $("zoom").addEventListener("click",()=>{zoomed=!zoomed;applyZoom();});
   function applyLayer() {
     for(const k of ["a","b"]) art.querySelector("#"+k+"-"+current.study).style.display=layer==="both"||layer===k?"":"none";
     document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.layer===layer));
@@ -62,7 +69,7 @@
     if(playing&&!document.hidden) request=requestAnimationFrame(frame);
   }
   function choose(recipe) {
-    layer="both";current={...recipe};fullUpdate();
+    layer="both";zoomed=false;current={...recipe};fullUpdate();
   }
   const gallery=$("gallery");
   for(const [i,s] of model.studies.entries()){
@@ -98,19 +105,63 @@
     current.phase=model.cycle(current.phase+(e.key==="ArrowLeft"?-1:1)*(e.shiftKey?10:1));paintPose();
   });
   document.querySelectorAll("dialog .close").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+  const nameField=$("proof-name");
+  const nameError=$("name-error");
+  function validateName() {
+    const message=nameField.value.trim()?"":"Enter a name with at least one visible character.";
+    nameField.setCustomValidity(message);
+    nameField.setAttribute("aria-invalid",String(Boolean(message)));
+    nameError.textContent=message;
+  }
+  nameField.addEventListener("input",validateName);
+  nameField.addEventListener("invalid",validateName);
   $("save").addEventListener("click",()=>{
     setMotion(false);draft={...current};
     $("proof-name").value=model.get(draft.study).title+" · "+Math.round(draft.phase)+"°";
+    validateName();
     $("save-dialog").showModal();$("proof-name").focus();$("proof-name").select();
   });
   $("save-form").addEventListener("submit",e=>{
     e.preventDefault();const name=$("proof-name").value.trim();
-    if(!name){$("proof-name").focus();return;}
+    if(!name){validateName();nameField.reportValidity();return;}
     try {const items=proofs();items.unshift({name,recipe:draft});localStorage.setItem(storageKey,JSON.stringify(items));}
-    catch{notify("Storage is unavailable. Export plates to keep your recipe.");return;}
+    catch{nameError.textContent="Storage is unavailable. Close this window and export plates to keep your recipe.";return;}
     refreshCount();$("save-dialog").close();notify("Proof saved.");
   });
+  const importFile=$("import-file"), importError=$("import-error");
+  let importRequest=0;
+  $("archive-dialog").addEventListener("close",()=>{importRequest++;});
+  importFile.addEventListener("change",async()=>{
+    const file=importFile.files[0];
+    if(!file)return;
+    const id=++importRequest;
+    importError.textContent="";
+    try {
+      if(file.size>2*1024*1024)throw new Error("Choose an exported ZIP smaller than 2 MB, or its recipe.json.");
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      const zip=bytes[0]===0x50 && bytes[1]===0x4b;
+      if(!zip && bytes.length>8192)throw new Error("Choose a Moiré Folio recipe.json smaller than 8 KB.");
+      const source=zip?extractPlateRecipe(bytes):new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+      let document;
+      try {document=JSON.parse(source);} catch {throw new Error("The file could not be read as JSON. Choose an exported ZIP or its recipe.json.");}
+      if(document?.format!=="moire-folio/1")throw new Error("Choose a recipe exported by Moiré Folio, version 1.");
+      const recipe=model.clean(document.recipe);
+      if(!recipe || !["density","angle","travel"].every(key=>Number.isInteger(document.recipe[key])))
+        throw new Error("This recipe contains an unknown study or an invalid plate setting. Choose the original export.");
+      if(document.width_mm!==180 || document.height_mm!==110 || document.paper!==model.get(recipe.study).colors[0])
+        throw new Error("This recipe's paper differs from the named study. Choose the original export.");
+      if(id!==importRequest || !$("archive-dialog").open)return;
+      setMotion(false);choose(recipe);$("archive-dialog").close();
+      notify("Exported proof opened at its saved phase.");
+    } catch(error) {
+      if(id!==importRequest)return;
+      importError.textContent=error instanceof TypeError?"The file could not be decoded. Choose an exported ZIP or recipe.json.":error.message;
+    } finally {
+      if(id===importRequest)importFile.value="";
+    }
+  });
   $("archive").addEventListener("click",()=>{
+    importError.textContent="";importFile.value="";
     const list=$("proofs");list.replaceChildren();const items=proofs();
     if(!items.length){const p=document.createElement("p");p.className="empty";p.textContent="Your saved proofs will appear here.";list.append(p);}
     for(const p of items) {

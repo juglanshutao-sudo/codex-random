@@ -15,7 +15,7 @@
 <div class="art-column">
 <div class="captionline"><span>WORKING PROOF</span><span id="sheet-code"></span></div>
 <div id="art" tabindex="0" role="group" aria-label="Print preview. Drag horizontally or use arrow keys to move the second plate."></div>
-<div class="under-art"><div class="switches" role="group" aria-label="Visible ink layers"><button data-layer="both" aria-pressed="true">Composite</button><button data-layer="a" aria-pressed="false">Plate A</button><button data-layer="b" aria-pressed="false">Plate B</button></div><span class="drag-note">↔ &nbsp; Drag to shift phase</span></div>
+<div class="under-art"><div class="view-tools"><div class="switches" role="group" aria-label="Visible ink layers"><button data-layer="both" aria-pressed="true">Composite</button><button data-layer="a" aria-pressed="false">Plate A</button><button data-layer="b" aria-pressed="false">Plate B</button></div><button id="zoom" aria-pressed="false">2× detail</button></div><span class="drag-note">Drag print to shift phase</span></div>
 </div>
 <div class="console">
 <div class="captionline"><span>PLATE SETTINGS</span><span id="serial"></span></div>
@@ -34,6 +34,7 @@
 <section class="studies" aria-labelledby="gallery-heading"><h2 id="gallery-heading">Study index</h2><div id="gallery"></div></section>
 <p id="notice" role="status" aria-live="polite"></p>
 </main>
-<dialog id="save-dialog"><form id="save-form"><div class="dialog-top"><h2>Save a proof</h2><button class="close" type="button" aria-label="Close">×</button></div><p>Keep this exact phase and both plates on this browser.</p><label for="proof-name">Proof name</label><input id="proof-name" maxlength="64" required autocomplete="off"><button class="solid">Save proof</button></form></dialog>
-<dialog id="archive-dialog"><div class="dialog-top"><h2>Saved proofs</h2><button class="close" aria-label="Close">×</button></div><p>Open a proof at its saved phase.</p><div id="proofs"></div></dialog>
+<dialog id="save-dialog"><form id="save-form"><div class="dialog-top"><h2>Save a proof</h2><button class="close" type="button" aria-label="Close">×</button></div><p>Keep this exact phase and both plates on this browser.</p><label for="proof-name">Proof name</label><input id="proof-name" maxlength="64" required autocomplete="off" aria-describedby="name-error"><p id="name-error" class="form-error" role="alert"></p><button class="solid">Save proof</button></form></dialog>
+<dialog id="archive-dialog"><div class="dialog-top"><h2>Saved proofs</h2><button class="close" aria-label="Close">×</button></div><p>Open a proof at its saved phase.</p><div id="proofs"></div>
+<div class="import-area"><label for="import-file">Open an exported proof</label><p id="file-help">Choose the exported ZIP or its recipe.json file.</p><input type="file" id="import-file" accept=".zip,.json" aria-describedby="file-help import-error"><p id="import-error" class="form-error" role="alert"></p></div></dialog>
 </body></html>

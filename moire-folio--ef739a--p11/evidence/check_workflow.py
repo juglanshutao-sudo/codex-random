@@ -1,4 +1,5 @@
 """Exercise the public controls in headless Chromium and inspect actual downloads."""
+import hashlib
 import functools
 import http.server
 import io
@@ -63,7 +64,16 @@ def main():
             page.get_by_role("button",name="Composite",exact=True).click()
             result["direct_drag_keyboard_sliders_and_plate_isolation"]=True
             page.locator("#save").click()
-            page.locator("#proof-name").fill("Relay / field proof")
+            name=page.locator("#proof-name")
+            name.fill("   ")
+            page.locator("#save-form button.solid").click()
+            assert page.locator("#name-error").is_visible()
+            assert not name.evaluate("(e) => e.checkValidity()")
+            assert "visible character" in name.evaluate("(e) => e.validationMessage")
+            assert page.locator("#count").inner_text()=="0"
+            name.fill("Relay / field proof")
+            assert name.evaluate("(e) => e.checkValidity()")
+            result["whitespace_name_rejected_then_corrected"]=True
             page.locator("#save-form button.solid").click()
             assert page.locator("#count").inner_text()=="1"
             saved=page.evaluate("JSON.parse(localStorage.getItem('moire-folio-proofs-v1'))[0].recipe")
@@ -109,6 +119,65 @@ def main():
             assert mp.evaluate("document.documentElement.scrollWidth===innerWidth")
             mp.screenshot(path=EV/"mobile.png",full_page=True)
             result["mobile_touch_no_overflow"]=True
+            mp.locator("#zoom").tap()
+            assert mp.locator("#art svg").get_attribute("viewBox")=="225 137.5 450 275"
+            mp.screenshot(path=EV/"mobile-detail.png",full_page=True)
+            mp.locator("#zoom").tap()
+            assert mp.locator("#art svg").get_attribute("viewBox")=="0 0 900 550"
+            result["mobile_detail_doubles_scale"]=True
+            other=p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"),args=["--disable-dev-shm-usage"])
+            reader=other.new_page(reduced_motion="reduce",accept_downloads=True,viewport={"width":800,"height":780})
+            reader.goto(url)
+            reader.on("pageerror",lambda exc: errors.append(str(exc)))
+            assert reader.locator("#count").inner_text()=="0"
+            reader.locator("#archive").click()
+            baseline=reader.locator("#art").inner_html()
+            chooser=reader.locator("#import-file")
+            broken_zip=filename.read_bytes()[:-9]
+            damaged=bytearray(filename.read_bytes())
+            offset=damaged.find(b'moire-folio/1')
+            assert offset>0
+            damaged[offset]^=1
+            invalid_files=[
+                ("syntax.json",b'{',"could not be read"),
+                ("version.json",json.dumps({**recipe,"format":"future/2"}).encode(),"version 1"),
+                ("settings.json",json.dumps({**recipe,"recipe":{**saved,"density":24.5}}).encode(),"invalid plate setting"),
+                ("bounds.json",json.dumps({**recipe,"recipe":{**saved,"phase":400}}).encode(),"invalid plate setting"),
+                ("paper.json",json.dumps({**recipe,"width_mm":0}).encode(),"paper differs"),
+                ("partial.zip",broken_zip,"ZIP is incomplete"),
+                ("altered.zip",bytes(damaged),"original Moiré Folio ZIP"),
+            ]
+            for raw_name,content,expect in invalid_files:
+                chooser.set_input_files({"name":raw_name,"mimeType":"application/octet-stream","buffer":content})
+                reader.wait_for_function("(s)=>document.querySelector('#import-error').textContent.includes(s)",arg=expect)
+                assert reader.locator("#archive-dialog").is_visible()
+                assert reader.locator("#art").inner_html()==baseline
+            result["invalid_imports_preserved_art"]=[i[0] for i in invalid_files]
+            checks=[]
+            def import_and_export(file_input,expected,expected_hashes):
+                chooser.set_input_files(file_input)
+                reader.locator("#archive-dialog").wait_for(state="hidden")
+                assert reader.get_by_role("button",name="Play motion").is_visible()
+                assert reader.locator("#count").inner_text()=="0"
+                with reader.expect_download() as reopened: reader.locator("#export").click()
+                with zipfile.ZipFile(reopened.value.path()) as archive:
+                    assert archive.testzip() is None
+                    assert json.loads(archive.read("recipe.json"))==expected
+                    hashes={a:hashlib.sha256(archive.read(a)).hexdigest() for a in expected_hashes}
+                    assert hashes==expected_hashes
+                return {"phase":expected["recipe"]["phase"],"sha256":hashes}
+            with zipfile.ZipFile(filename) as z:
+                hashes={a:hashlib.sha256(z.read(a)).hexdigest() for a in ("plate-a.svg","plate-b.svg")}
+            checks.append(import_and_export(filename,recipe,hashes))
+            assert not saved["phase"].is_integer()
+            reader.locator("#archive").click()
+            v1=json.loads((EV/"v1-compatibility.json").read_text())
+            legacy=v1["from_v1_export"]
+            checks.append(import_and_export({"name":"recipe.json","mimeType":"application/json","buffer":json.dumps(legacy).encode()},legacy,v1["svg_sha256"]))
+            reader.locator("#angle").press("ArrowRight")
+            assert reader.locator("#angle").input_value()==str(legacy["recipe"]["angle"]+1)
+            result["separate_browser_process_import_zip_and_legacy_JSON"]=checks
+            other.close()
             assert not errors, errors
             result["page_errors"]=errors
             browser.close()

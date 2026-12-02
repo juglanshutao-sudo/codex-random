@@ -19,7 +19,10 @@
   ];
   const limits = {density: [15, 28], angle: [-40,40], phase:[0,360], travel:[0,65]};
   const get = id => studies.find(s => s.id === id);
-  function cycle(value){return ((value % 360) + 360) % 360;}
+  function cycle(value){
+    const phase=value%360;
+    return phase<0 ? phase+360 : phase;
+  }
   function clean(v) {
     const s = v && get(v.study);
     if (!s || !Object.keys(limits).every(k => typeof v[k] === "number" && Number.isFinite(v[k]) && v[k] >= limits[k][0] && v[k] <= limits[k][1])) return null;

@@ -2,6 +2,7 @@
   "browser": "156.0.8078.79",
   "pause_and_reduced_motion": true,
   "direct_drag_keyboard_sliders_and_plate_isolation": true,
+  "whitespace_name_rejected_then_corrected": true,
   "export": {
     "filename": "lunar-relay.zip",
     "size": 62853,
@@ -12,11 +13,37 @@
       "study": "relay",
       "density": 24,
       "angle": -12,
-      "phase": 64.77565632458231,
+      "phase": 64.77565632458234,
       "travel": 33
     }
   },
   "local_reopen": true,
   "mobile_touch_no_overflow": true,
+  "mobile_detail_doubles_scale": true,
+  "invalid_imports_preserved_art": [
+    "syntax.json",
+    "version.json",
+    "settings.json",
+    "bounds.json",
+    "paper.json",
+    "partial.zip",
+    "altered.zip"
+  ],
+  "separate_browser_process_import_zip_and_legacy_JSON": [
+    {
+      "phase": 64.77565632458234,
+      "sha256": {
+        "plate-a.svg": "1634212599c50be2aadba40f86b69a0905117a5974453af6427f4cd742def9a3",
+        "plate-b.svg": "0145d8d4659c0f294428d0ef151a6d55ebae79d951bf48a4e9fc480f2c6b22fd"
+      }
+    },
+    {
+      "phase": 64.77565632458231,
+      "sha256": {
+        "plate-a.svg": "1634212599c50be2aadba40f86b69a0905117a5974453af6427f4cd742def9a3",
+        "plate-b.svg": "0145d8d4659c0f294428d0ef151a6d55ebae79d951bf48a4e9fc480f2c6b22fd"
+      }
+    }
+  ],
   "page_errors": []
 }
