@@ -1,5 +1,7 @@
 """Even-origin integer 5/3 lifting. Matrix coordinates and shapes use (row, column)."""
 FORMAT = 'lift-pyramid/1'
+ORDERED_FORMAT = 'lift-pyramid/2'
+AXIS_ORDERS = ('rows-first', 'columns-first')
 BANDS = ('LL', 'HL', 'LH', 'HH')
 
 
@@ -72,20 +74,37 @@ def _cols(packed, h, w, operation):
             packed[y][x] = value
 
 
-def analyze(matrix, count=None, maxval=None):
+def axis_passes(order):
+    if order == 'rows-first':
+        return _rows, _cols
+    if order == 'columns-first':
+        return _cols, _rows
+    raise ValueError('unknown axis order')
+
+
+def analyze(matrix, count=None, maxval=None, axis_order='rows-first'):
     h, w = matrix_shape(matrix)
     levels = make_levels(h, w, max_depth(h,w) if count is None else count)
     packed = [row.copy() for row in matrix]
+    first, second = axis_passes(axis_order)
     for level in levels:
         h, w = level['shape']
-        _rows(packed, h, w, forward)
-        _cols(packed, h, w, forward)
-    return {'format':FORMAT, 'levels':levels, 'pgm_maxval':maxval, 'packed':packed}
+        first(packed, h, w, forward)
+        second(packed, h, w, forward)
+    result = {'format':FORMAT, 'levels':levels, 'pgm_maxval':maxval, 'packed':packed}
+    if axis_order != 'rows-first':
+        result.update(format=ORDERED_FORMAT, axis_order=axis_order)
+    return result
 
 
 def validate(p):
-    if not isinstance(p, dict) or p.get('format') != FORMAT:
-        raise ValueError(f'expected {FORMAT} pyramid')
+    if not isinstance(p, dict) or p.get('format') not in (FORMAT, ORDERED_FORMAT):
+        raise ValueError('unrecognized lift-pyramid format')
+    if p['format'] == FORMAT:
+        if p.get('axis_order', 'rows-first') != 'rows-first':
+            raise ValueError('lift-pyramid/1 requires rows-first')
+    elif p.get('axis_order') not in AXIS_ORDERS:
+        raise ValueError('lift-pyramid/2 requires an explicit supported axis order')
     h, w = matrix_shape(p.get('packed'))
     levels = p.get('levels')
     if not isinstance(levels, list):
@@ -108,10 +127,11 @@ def synthesize(p, stop=0):
         pixels = [row[:w] for row in p['packed'][:h]]
     else:
         pixels = [row.copy() for row in p['packed']]
+    first, second = axis_passes(p.get('axis_order', 'rows-first'))
     for level in reversed(levels[stop:]):
         h, w = level['shape']
-        _cols(pixels, h, w, inverse)
-        _rows(pixels, h, w, inverse)
+        second(pixels, h, w, inverse)
+        first(pixels, h, w, inverse)
     return pixels
 
 

@@ -5,7 +5,7 @@ import json
 import sys
 
 from imageio53 import read_image, read_json, write_image, write_json
-from pyramid import BANDS, analyze, band_values, box, residual, synthesize, validate
+from pyramid import AXIS_ORDERS, BANDS, analyze, band_values, box, residual, synthesize, validate
 
 
 def parse_band(value):
@@ -50,7 +50,8 @@ def inventory(p):
             bands[band] = {'shape':[y1-y0,x1-x0], 'min':min(values, default=None),
                            'max':max(values, default=None), 'energy':sum(v*v for v in values)}
         levels.append({'level':i, 'bands':bands})
-    return {'shape':[len(p['packed']),len(p['packed'][0])], 'levels':levels}
+    return {'shape':[len(p['packed']),len(p['packed'][0])],
+            'axis_order':p.get('axis_order','rows-first'), 'levels':levels}
 
 
 def cli():
@@ -60,6 +61,8 @@ def cli():
     enc.add_argument('input')
     enc.add_argument('output')
     enc.add_argument('--levels',type=int,help='default: continue until a single approximation remains')
+    enc.add_argument('--axis-order', choices=AXIS_ORDERS, default='rows-first',
+                     help='analysis pass order; columns-first matches OpenJPEG at origin (0, 0)')
     dec = subs.add_parser('decode', help='restore full image or an intermediate approximation')
     dec.add_argument('input')
     dec.add_argument('output')
@@ -87,7 +90,7 @@ def cli():
         print(json.dumps({k:v for k,v in result.items() if k!='residual'}))
     elif args.command == 'encode':
         pixels, maxval = read_image(args.input)
-        p = analyze(pixels,args.levels,maxval)
+        p = analyze(pixels,args.levels,maxval,args.axis_order)
         write_json(args.output,p)
         print(f"encoded {len(pixels[0])} x {len(pixels)}, {len(p['levels'])} levels")
     else:

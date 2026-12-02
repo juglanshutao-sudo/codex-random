@@ -1,0 +1,151 @@
+$ python lift.py encode camera.pgm pyramid.json --levels 3
+encoded 127 x 125, 3 levels
+$ python lift.py inspect pyramid.json
+{
+  "shape": [
+    125,
+    127
+  ],
+  "axis_order": "rows-first",
+  "levels": [
+    {
+      "level": 1,
+      "bands": {
+        "LL": {
+          "shape": [
+            63,
+            64
+          ],
+          "min": -19,
+          "max": 264,
+          "energy": 89863581
+        },
+        "HL": {
+          "shape": [
+            63,
+            63
+          ],
+          "min": -161,
+          "max": 206,
+          "energy": 2329893
+        },
+        "LH": {
+          "shape": [
+            62,
+            64
+          ],
+          "min": -143,
+          "max": 109,
+          "energy": 1041516
+        },
+        "HH": {
+          "shape": [
+            62,
+            63
+          ],
+          "min": -171,
+          "max": 167,
+          "energy": 1621308
+        }
+      }
+    },
+    {
+      "level": 2,
+      "bands": {
+        "LL": {
+          "shape": [
+            32,
+            32
+          ],
+          "min": -36,
+          "max": 246,
+          "energy": 22957988
+        },
+        "HL": {
+          "shape": [
+            32,
+            32
+          ],
+          "min": -129,
+          "max": 180,
+          "energy": 569541
+        },
+        "LH": {
+          "shape": [
+            31,
+            32
+          ],
+          "min": -106,
+          "max": 100,
+          "energy": 377343
+        },
+        "HH": {
+          "shape": [
+            31,
+            32
+          ],
+          "min": -148,
+          "max": 148,
+          "energy": 734046
+        }
+      }
+    },
+    {
+      "level": 3,
+      "bands": {
+        "LL": {
+          "shape": [
+            16,
+            16
+          ],
+          "min": -17,
+          "max": 263,
+          "energy": 5806771
+        },
+        "HL": {
+          "shape": [
+            16,
+            16
+          ],
+          "min": -135,
+          "max": 202,
+          "energy": 204422
+        },
+        "LH": {
+          "shape": [
+            16,
+            16
+          ],
+          "min": -116,
+          "max": 110,
+          "energy": 194008
+        },
+        "HH": {
+          "shape": [
+            16,
+            16
+          ],
+          "min": -158,
+          "max": 118,
+          "energy": 303281
+        }
+      }
+    }
+  ]
+}
+$ python lift.py band pyramid.json 1:HL horizontal-high.json
+HL level 1, 63 x 63
+$ python lift.py decode pyramid.json restored.pgm
+restored 127 x 125, scale 0
+Identical P5 header and all 15,875 raster bytes.
+$ python lift.py decode pyramid.json approximation.json --scale 2
+restored 32 x 32, scale 2
+$ python lift.py diff camera.pgm restored.pgm lossless-error.json
+{"shape": [125, 127], "direction": "rebuilt - source", "changed": 0, "sse": 0, "max_abs": 0}
+$ python lift.py edit pyramid.json edited.json --drop 1:HH --set 2:HL:3:2:-40
+edited edited.json
+$ python lift.py decode edited.json edited-image.json
+restored 127 x 125, scale 0
+$ python lift.py diff camera.pgm edited-image.json edit-error.json
+{"shape": [125, 127], "direction": "rebuilt - source", "changed": 10413, "sse": 801489, "max_abs": 111}
+Independent pixel-by-pixel residual audit passed.

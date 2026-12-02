@@ -79,6 +79,45 @@ class Workflow(unittest.TestCase):
         p = self.run_cli('edit','p.json','p.json','--drop','1:HH',success=False)
         self.assertIn('exist',p.stderr)
         self.assertEqual(self.read('p.json')['packed'], [[4,6],[4,4]])
+    def test_openjpeg_approximation_files_and_edits(self):
+        from pyramid import analyze
+        cases = json.loads((ROOT/'tests/openjpeg-ll.json').read_text())
+        rows_first_differences = 0
+        for i,case in enumerate(cases):
+            source = case['source']
+            stages = case['approximations']
+            src, pyramid = f's{i}.json',f'p{i}.json'
+            (self.dir/src).write_text(json.dumps(source))
+            self.run_cli('encode',src,pyramid,'--levels',len(stages),'--axis-order','columns-first')
+            self.assertEqual(self.read(pyramid)['format'],'lift-pyramid/2')
+            self.assertEqual(self.read(pyramid)['axis_order'],'columns-first')
+            for scale,expected in enumerate([source]+stages):
+                out = f'r{i}-{scale}.json'
+                self.run_cli('decode',pyramid,out,'--scale',scale)
+                self.assertEqual(self.read(out),expected)
+                if scale:
+                    old = analyze(source,scale)
+                    h,w = old['levels'][-1]['low_shape']
+                    rows_first_differences += sum(a!=b for row,r in zip(old['packed'][:h],expected)
+                                                  for a,b in zip(row[:w],r))
+            self.run_cli('edit',pyramid,f'e{i}.json','--drop','1:HH')
+            self.run_cli('decode',f'e{i}.json',f'edited{i}.json')
+            edited = self.read(f'edited{i}.json')
+            self.assertNotEqual(edited,source)
+            self.assertEqual(analyze(edited,len(stages),axis_order='columns-first')['packed'],
+                             self.read(f'e{i}.json')['packed'])
+        self.assertGreater(rows_first_differences,0)
+
+    def test_reject_ambiguous_axis_order(self):
+        (self.dir/'s.json').write_text('[[1,2],[3,4]]')
+        self.run_cli('encode','s.json','p.json')
+        p = self.read('p.json')
+        for i,(version,order) in enumerate([('lift-pyramid/1','columns-first'),
+                                            ('lift-pyramid/2','diagonal'),('lift-pyramid/2',None)]):
+            p.update(format=version,axis_order=order)
+            (self.dir/'mixed.json').write_text(json.dumps(p))
+            self.run_cli('decode','mixed.json',f'o{i}.json',success=False)
+
     def test_binary_pgm(self):
         for maxval, raster in [(255,b'# \n'),(65535,bytes.fromhex('0023ffff0100'))]:
             (self.dir/'in.pgm').write_bytes(f'P5\n# hello\n3 1\n{maxval}\n'.encode()+raster)
@@ -86,6 +125,17 @@ class Workflow(unittest.TestCase):
             self.run_cli('decode',f'p{maxval}.json',f'out{maxval}.pgm')
             output = (self.dir/f'out{maxval}.pgm').read_bytes()
             self.assertEqual(output, f'P5\n3 1\n{maxval}\n'.encode()+raster)
+    def test_maxval_comment_preserves_binary_raster(self):
+        from imageio53 import read_pgm
+        for ending in (b'\n', b'\r', b'\r\n'):
+            for first in (0, 9, 10, 13, 32, 35, 255):
+                data = b'P5\n1 1\n255# maxval'+ending+bytes([first])
+                self.assertEqual(read_pgm(data), ([[first]],255))
+            data = b'P5\n1 1\n4095# maxval'+ending+b'\x01\x23'
+            self.assertEqual(read_pgm(data), ([[291]],4095))
+        with self.assertRaises(ValueError):
+            read_pgm(b'P5\n1 1\n255# unterminated')
+
     def test_bad_files(self):
         for i, raw in enumerate(['[[true]]','[[1],[2,3]]','[]','[[1.25]]']):
             (self.dir/'bad.json').write_text(raw)

@@ -11,6 +11,7 @@ SPACE = b' \t\n\r\v\f'
 SKIP = re.compile(rb'(?:[ \t\n\r\v\f]+|\#[^\r\n]*)*')
 TOKEN = re.compile(rb'[^\s#]+')
 DIGITS = re.compile(rb'[0-9]+')
+COMMENT_END = re.compile(rb'[\r\n]')
 
 
 def read_pgm(data):
@@ -44,6 +45,12 @@ def read_pgm(data):
         if SKIP.match(data,pos).end() != len(data):
             raise ValueError('extra PGM samples')
     else:
+        if data[pos:pos+1] == b'#':
+            # The terminator of a comment attached to maxval is the raster separator.
+            terminator = COMMENT_END.search(data,pos)
+            if terminator is None:
+                raise ValueError('unterminated comment after P5 maxval')
+            pos = terminator.start()
         if pos == len(data) or data[pos] not in SPACE:
             raise ValueError('missing P5 header separator')
         size = 1 if maxval < 256 else 2
