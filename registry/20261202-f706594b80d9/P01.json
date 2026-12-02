@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P01",
+  "slot": "P01",
+  "title": "声管双探针的盲频",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-f706594b80d9-P01-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1740,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "声学实验者确定哪些频率允许从管内复声压可信地反演端面反射率，并检验多探头能否填补失效频带。",
+  "main_user_action": "声学实验者确定哪些频率允许从管内复声压可信地反演端面反射率，并检验多探头能否填补失效频带。",
+  "core_mechanism": "以两点平面行波的线性分解为基线，比较从三个非等距位置中选取 |sin(kΔx)| 最大的一对、三点复数最小二乘。固定声压噪声和每通道增益/相位偏差，扫频、探头间距、吸收与硬端边界。",
+  "inputs_outputs": {
+    "input": "种子、声速、位置、频率、复反射系数、通道增益/相位误差和噪声。",
+    "output": "逐频复反射误差、吸声系数误差、病态标记、有效带宽分数、误差图、原始CSV。"
+  },
+  "distinct_from_related_projects": "echo-lock--c345--p01 比较有色噪声下的时延互相关；fringe-wash--c1d9afb7--p01 做薄膜光学干涉。这里研究有限观测点对前后行波分解的可辨识度。",
+  "project_path": "duct-blind-bands--f706594b80d9--p01",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.731459+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

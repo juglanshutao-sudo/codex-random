@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P08",
+  "slot": "P08",
+  "title": "Choice Bank Press",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-f706594b80d9-P08-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1747,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "教学设计师把已有的 Moodle GIFT 选择题和判断题导成 1EdTech QTI 3 可交付题库，逐题复核迁移前后的正确项与得分。",
+  "main_user_action": "教学设计师把已有的 Moodle GIFT 选择题和判断题导成 1EdTech QTI 3 可交付题库，逐题复核迁移前后的正确项与得分。",
+  "core_mechanism": "词法扫描 GIFT 的题界、转义、注释、选项与百分比分值，生成具备唯一标识和评分声明的 QTI item XML，以 imsmanifest.xml 组织 item-bank ZIP。仅开放有明确评分映射的题型。",
+  "inputs_outputs": {
+    "input": "UTF-8 .gift 文本，单选、判断以及可准确映射的多选；上游 Moodle 4.5 测试用文本含单选 Q2、多选 colours、多个判断实例，也有须明确拒绝的其他题型。",
+    "output": "QTI 3 item-bank ZIP、带源行号/题型/答案映射的审阅表、原子写入与具体的不支持语法报告。"
+  },
+  "distinct_from_related_projects": "Catalog Mender 迁移本地化键；本项目针对学习评量，将答案与部分得分语义从 GIFT 编译为可交换的题库并复核评分。。最新相近登记 20261202-4877b1d2b9/P07 输入现有 QTI XML 并审查评分。本项目交付 GIFT 词法解析、跨格式评分映射、QTI 3 条目及成套可交接题库包；回读评分用于迁移验收。",
+  "project_path": "choice-bank-press--f706594b80d9--p08",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.747432+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

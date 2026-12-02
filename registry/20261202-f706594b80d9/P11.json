@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P11",
+  "slot": "P11",
+  "title": "四眼穿书 · Four-Hole Rehearsal",
+  "category": "D",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-f706594b80d9-P11-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1750,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "让手工书制作者为自己的笔记本印出四眼打孔纸样，并在动手前在正、反面练习同一根线的穿行。日本国立国会图书馆和地方图书馆均提供针对学习者的分步教学。",
+  "main_user_action": "让手工书制作者为自己的笔记本印出四眼打孔纸样，并在动手前在正、反面练习同一根线的穿行。日本国立国会图书馆和地方图书馆均提供针对学习者的分步教学。",
+  "core_mechanism": "将四目綴じ的穿孔、绕书脊和绕天地头编码为有正反面和当前穿出处的连续路线，以实体开本、留边和厚度计算针孔及各段长度。",
+  "inputs_outputs": {
+    "input": "成品高宽、厚度、留边、左/右装订选择、下一步穿针或绕边动作。",
+    "output": "尺度可检的打孔模板、正反面可重放的缝线图和估算用线明细。"
+  },
+  "distinct_from_related_projects": "登记 20261201-c345d13252/P06 是书帖印刷分页，20261201-f33702/P07 描述既有书帖的缺叶和替换。这里验证线在两面之间的连续路线与孔距。",
+  "project_path": "four-hole-rehearsal--f706594b80d9--p11",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.754191+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

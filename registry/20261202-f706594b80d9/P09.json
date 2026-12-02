@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P09",
+  "slot": "P09",
+  "title": "缺号前锋 · The Missing Six",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-f706594b80d9-P09-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1748,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "备用游戏。让两人打完一局有随机性却能筹划的五格角逐；三个原创训练残局专讲故意移去己方棋子如何改变下一掷的行动权。",
+  "main_user_action": "备用游戏。让两人打完一局有随机性却能筹划的五格角逐；三个原创训练残局专讲故意移去己方棋子如何改变下一掷的行动权。",
+  "core_mechanism": "改编并署名 Ingo Althöfer 的 EinStein würfelt nicht!。双方各有编号一至六的棋子，掷中存活号只能动该子；缺号时可在仍存的最近较小号和最近较大号中任选其一。每步向对角目标前进一格，可吃敌我任一子，到达对角或清空对方即胜。",
+  "inputs_outputs": {
+    "input": "布置己方六子、掷骰、选择可动号码及落点；在原创残局中预测吃己子前后各号可动的机会。",
+    "output": "完整的同屏对局、双方逐手骰序回放、每个候选棋子可在哪些骰面上被选择的图，以及训练关结果。"
+  },
+  "distinct_from_related_projects": "历史 20261201-deda2bae/P09 的双陆棋用骰值定移动距离，20261201-003cd6c1/P09 用子集和消骰。本题以骰值选择身份，缺号会将同一骰面的行动权让渡给两侧编号，并允许主动吃己子来改变这种关系。已复查协调提交 9f1a876f91b39dc81f93b22e9731319ad494e58a。",
+  "project_path": "missing-six--f706594b80d9--p09",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.749795+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

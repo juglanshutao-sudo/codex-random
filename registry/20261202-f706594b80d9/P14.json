@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P14",
+  "slot": "P14",
+  "title": "没有署名的家书",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-f706594b80d9-P14-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1753,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "玩家整理三代人的来信，通过相同人物相互称呼的差异推断一套原创虚构语言，再给最后一封信找到唯一收信人。",
+  "main_user_action": "玩家整理三代人的来信，通过相同人物相互称呼的差异推断一套原创虚构语言，再给最后一封信找到唯一收信人。",
+  "core_mechanism": "每封卡以具体写信人确定称谓原点。章节依次引入世代方向、同辈长幼及亲属路径的合并类别；可在两个互相竞争的词义解释间挑选一个关键人物来询问。终局用学得的规则解出未见人物组合。",
+  "inputs_outputs": {
+    "input": "原创家族图、双向署名称谓卡、有限探问额度、玩家选择的词义图例与最后信封。文本终端和静态纸面样张均可运行。",
+    "output": "能通关和重玩的章节、信箱问答、错误解释对应的反例来信、独立终局家系及还原每一次称谓的结局读本。"
+  },
+  "distinct_from_related_projects": "历史 kinship-trail 查询 GEDCOM 最短路径和证据。本作让玩家从互称语料找分类规则，探问机会会改变还能区分的解释。",
+  "project_path": "unsigned-kinletters--f706594b80d9--p14",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.760898+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

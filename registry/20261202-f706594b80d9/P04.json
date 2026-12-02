@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P04",
+  "slot": "P04",
+  "title": "词尾共享能省下多少状态",
+  "category": "G",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-f706594b80d9-P04-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1743,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "词典运行库作者量化词族中共享词尾对静态词典大小的贡献，并证明索引识别的词集与输入相同。",
+  "main_user_action": "词典运行库作者量化词族中共享词尾对静态词典大小的贡献，并证明索引识别的词集与输入相同。",
+  "core_mechanism": "同一有序UTF-8词表建普通 trie 和基于右语言等价的增量最小无环 DFA。两者使用相同序列化格式，在成套词缀逐渐打乱、前缀密度不同的合成语料上比较。",
+  "inputs_outputs": {
+    "input": "有序词表或种子、词干及词缀数量、受控的词尾共享程度、查词清单。",
+    "output": "可查索引、状态/边/实存字节/词、分档对比曲线、正反例及权利语言验收。"
+  },
+  "distinct_from_related_projects": "prefix-parlor--deda--p10 用词典树裁定接字博弈；state-lens--7c41--p14 找 Mealy 机的最短区分串。这里测量有限词典索引的最小无环接受器及其压缩。",
+  "project_path": "lexicon-right-languages--f706594b80d9--p04",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.738913+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

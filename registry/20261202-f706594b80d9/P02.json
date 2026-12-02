@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P02",
+  "slot": "P02",
+  "title": "闪射后的半升温时间",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-f706594b80d9-P02-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1741,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "热物性研究者确定有限加热时长何时使常用半升温法系统性低估热扩散率。",
+  "main_user_action": "热物性研究者确定有限加热时长何时使常用半升温法系统性低估热扩散率。",
+  "core_mechanism": "固定厚度绝热薄板，比较从脉冲开始计时的 Parker 半升温基线、按脉冲重心减时、以已知方脉冲卷积响应做整曲线反演；用独立保守型一维有限体积求解器生成验证数据。",
+  "inputs_outputs": {
+    "input": "厚度、真扩散率、加热时长、采样周期、零点偏差、噪声及种子。",
+    "output": "背面温升曲线、真/估扩散率、相对偏差和方差、超过5%误差的脉宽图与CSV。"
+  },
+  "distinct_from_related_projects": "thermal-lockin--a91b87--p01 采用半无限体的谐波振幅与相滞；thermal-twin-design--52f415bb--p01 比较双指数采样；本题以有限绝热板受短脉冲后的后表面温升求逆。",
+  "project_path": "flash-half-rise--f706594b80d9--p02",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.733781+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

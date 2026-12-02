@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P10",
+  "slot": "P10",
+  "title": "Pallet Contents Replay",
+  "category": "C",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-f706594b80d9-P10-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1749,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "仓储数据对接员根据 EPCIS 2.0 装箱、部分拆箱和清空事件，复原发运当时托盘内实际覆盖的序列号。",
+  "main_user_action": "仓储数据对接员根据 EPCIS 2.0 装箱、部分拆箱和清空事件，复原发运当时托盘内实际覆盖的序列号。",
+  "core_mechanism": "按 eventTime 重放带序列号的 AggregationEvent；ADD/DELETE 分别修改容器的包含边，空 DELETE 清空，OBSERVE 保留其观察性质；输出某次作业的嵌套托盘展开和逐项来源事件。",
+  "inputs_outputs": {
+    "input": "本地 EPCIS 2.0 JSON/JSON-LD 中采用标准上下文和实例级标识的事件、目标托盘 ID、截止时刻。",
+    "output": "展开后的叶子序列号装箱单 CSV、父子树、每次变更的证据；缺少装箱来源、重叠父容器、环和不支持的数量级事件有单列诊断。"
+  },
+  "distinct_from_related_projects": "Asset Turn 按固定套件成员计算借用空档。这里依据逐次发生的 EPCIS 聚合边，复原动态嵌套内容与包装单。",
+  "project_path": "pallet-contents-replay--f706594b80d9--p10",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.752075+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

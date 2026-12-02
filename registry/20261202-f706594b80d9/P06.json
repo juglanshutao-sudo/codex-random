@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P06",
+  "slot": "P06",
+  "title": "Tender Rewind",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-f706594b80d9-P06-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1745,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "采购数据编辑输入一个采购过程陆续发布的公告，查看某日有效的招标金额、中标方或合同条款，并定位产生差异的公告。",
+  "main_user_action": "采购数据编辑输入一个采购过程陆续发布的公告，查看某日有效的招标金额、中标方或合同条款，并定位产生差异的公告。",
+  "core_mechanism": "逐 OCID 按带时区的公告时间重放 OCDS 1.1 核心字段，区分空值删除、普通对象合并、按 id 合并的数组、整表替换和元数据特例；稳定的 id 路径生成含前后值的来源日志。",
+  "inputs_outputs": {
+    "input": "OCDS core 1.1 release packages、一个 OCID 和截止时间；可用标准官方合并页内嵌的 tender / amendment / two awards JSON。",
+    "output": "截止日的 compiled release JSON，以及可按字段检索的差异表，包含 release id、日期和前后值，附重复/冲突的输入诊断。"
+  },
+  "distinct_from_related_projects": "Invoice Rails 独立校验账单算术，此工具重建同一采购全过程的历史字段状态，并能逐个来源追索修订。",
+  "project_path": "tender-rewind--f706594b80d9--p06",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.743343+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

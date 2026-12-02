@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P03",
+  "slot": "P03",
+  "title": "并行复制的最短落地序列",
+  "category": "G",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-f706594b80d9-P03-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1742,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "编译器开发者测量同一条边上的同时寄存器赋值，在串行移动指令上需要多少条指令和临时位置。",
+  "main_user_action": "编译器开发者测量同一条边上的同时寄存器赋值，在串行移动指令上需要多少条指令和临时位置。",
+  "core_mechanism": "基线把每个活跃源快照到独立临时寄存器再赋回。实验组消除自复制，先释放无依赖目标，再用单个共享临时位置打破环；用小规模符号机器状态广搜独立求最少指令，寻找启发式差距。",
+  "inputs_outputs": {
+    "input": "唯一目标的标量寄存器映射，覆盖置换、分叉源、自复制、多个环和未改寄存器。",
+    "output": "顺序移动清单、逐步符号值、语义对照、移动数和临时位置数、相对最优差距分布与反例。"
+  },
+  "distinct_from_related_projects": "live-range--a91b87--p13 与 spillway-ir--6e0609a3--p16 解决活跃性和溢出分配；这里固定分配，只编译 SSA 边上的并行赋值。",
+  "project_path": "parallel-copy-floor--f706594b80d9--p03",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.736008+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

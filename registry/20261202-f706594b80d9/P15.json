@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P15",
+  "slot": "P15",
+  "title": "Parent Filing Map",
+  "category": "C",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-f706594b80d9-P15-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1754,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "LEI 参考数据管理员把会计合并直接/最终母公司申报关系和不披露原因整理成逐实体可交接的覆盖率表。",
+  "main_user_action": "LEI 参考数据管理员把会计合并直接/最终母公司申报关系和不披露原因整理成逐实体可交接的覆盖率表。",
+  "core_mechanism": "按子 LEI 和关系角色连接 GLEIF RR-CDF 与 Reporting Exceptions，分离有效关系、过期关系、披露例外、缺失、冲突，保留角色、依据和有效期。",
+  "inputs_outputs": {
+    "input": "同一快照的原生 RR-CDF 2.1、RepEx 2.1 与可选 LEI-CDF 3.1 XML，以及机构 LEI 清单。",
+    "output": "每个机构两角色的已报母公司/例外/缺报/冲突状态表，以及定位输入记录的证据列。"
+  },
+  "distinct_from_related_projects": "两个官方 CDF 对父子关系和例外分别建模，归并结果可以解释缺少关系的原因；会计合并关系与一般图祖先查询的处理不同。",
+  "project_path": "parent-filing-map--f706594b80d9--p15",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.762986+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

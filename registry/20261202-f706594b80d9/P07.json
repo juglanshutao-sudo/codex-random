@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P07",
+  "slot": "P07",
+  "title": "Buoy Spectrum Check",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-f706594b80d9-P07-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1746,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "海洋资料处理员用 NDBC 频谱重算有效波高与峰值周期，同一站点同一观测时段对照公开气象产品，找出带宽、缺测或匹配误差。",
+  "main_user_action": "海洋资料处理员用 NDBC 频谱重算有效波高与峰值周期，同一站点同一观测时段对照公开气象产品，找出带宽、缺测或匹配误差。",
+  "core_mechanism": "映射 NDBC 频谱带宽，离散积分得 m0、m2；由 4√m0、峰值密度频率倒数以及适用时的 √(m0/m2) 求指标，按显式时间容差匹配 bulk 数据，报告选中时间及差值。",
+  "inputs_outputs": {
+    "input": "NDBC 站 46042 2023 spectral-wave-density 及 stdmet 两种档案的离线快照，支持从官方 NetCDF 提取后保存的数行 CSV；按分辨率明示宽度表。",
+    "output": "逐时刻波高/周期、配对偏移、频率覆盖和超差行 CSV，以及可视化一个超差时段的能量贡献图。"
+  },
+  "distinct_from_related_projects": "CF Lens 解码 CF 缺测和量纲，对本项目的输入预处理有启发；这里执行 NDBC 专用谱矩积分并直接与独立站点成品对账。",
+  "project_path": "buoy-spectrum-check--f706594b80d9--p07",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.745311+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

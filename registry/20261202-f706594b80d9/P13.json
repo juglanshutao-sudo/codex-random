@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P13",
+  "slot": "P13",
+  "title": "借来的名字",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-f706594b80d9-P13-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1752,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "让研究编程语言的人输入含绑定名和未知项的方程组，得到可代回检查的最一般名义合一解及剩余新鲜性条件。",
+  "main_user_action": "让研究编程语言的人输入含绑定名和未知项的方程组，得到可代回检查的最一般名义合一解及剩余新鲜性条件。",
+  "core_mechanism": "原子、抽象、构造子、带有限置换的未知项分型。异名抽象合一产生交换和新鲜性条件，同一未知项的两种悬置按置换分歧集分解；组合替换时同步传播条件并检查循环。",
+  "inputs_outputs": {
+    "input": "文本方程组、原子新鲜性断言，以及可选的待检验具体替换。Python 标准库足够。",
+    "output": "替换、规范化的新鲜性义务、逐步规则轨迹，或带冲突子项的失败；附嵌套遮蔽、变量捕获、同一未知项两种置换的完整示例。"
+  },
+  "distinct_from_related_projects": "历史 binder-trace 与已有 lambda 项规约器做局部无名表示和求值。本作解含元变量的多个方程，并能返回仍须满足的约束。",
+  "project_path": "borrowed-atoms--f706594b80d9--p13",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.758390+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}

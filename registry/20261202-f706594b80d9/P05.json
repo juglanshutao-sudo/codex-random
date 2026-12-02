@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P05",
+  "slot": "P05",
+  "title": "Replicate Table",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-f706594b80d9-P05-1",
+  "transaction_id": "6612e86e-d528-4237-9336-126082875268",
+  "attempt_id": "6612e86e-d528-4237-9336-126082875268",
+  "claim_sequence": 1744,
+  "based_on_coordination_commit": "982521b32825875880d17788c7abe5a343ff5924",
+  "purpose": "地方研究员从 ACS PUMS 人口样本生成自定义年龄或性别分组的加权人数、组内比例与 90% 误差界，获得可用于报告的表格。",
+  "main_user_action": "地方研究员从 ACS PUMS 人口样本生成自定义年龄或性别分组的加权人数、组内比例与 90% 误差界，获得可用于报告的表格。",
+  "core_mechanism": "在同一遍流式计算中维护 PWGTP 以及 PWGTP1…80 各自的分子、分母，逐副本重算比率，用 sqrt(4/80 × Σ(副本估计−完整估计)²) 求标准误，再计算 90% MOE。",
+  "inputs_outputs": {
+    "input": "2023 ACS 1-year person CSV（整州或压缩文件的裁剪列）、分组和目标/总体谓词。已打开 DC 的 psam_p11.csv，6735 行。",
+    "output": "带组别、样本量、估计数/比例、SE、MOE 及无法计算原因的 CSV；可重开的分析定义和结果摘要。"
+  },
+  "distinct_from_related_projects": "Gini Lens 研究模拟抽样的偏差，Panel Rank Weighting 计算偏序共识；本工具对实际 ACS 微观记录的 80 个发布权重逐一重估。",
+  "project_path": "replicate-table--f706594b80d9--p05",
+  "work_branch": "batch/20261202-f706594b80d9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:50:01.741356+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core validation and end-to-end implementation"
+}
