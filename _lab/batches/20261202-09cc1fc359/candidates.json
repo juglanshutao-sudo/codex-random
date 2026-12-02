@@ -814,24 +814,48 @@
     "slug": "telescope-sentence",
     "title": "伸缩句工坊",
     "category": "D",
-    "user": "互动文学创作者",
-    "action": "给句中词语编写可以层层展开或收回的叙事",
-    "mechanism": "用替换树编辑同一句文字的多种分辨率，按可逆节点展开保存阅读轨迹",
-    "io": "嵌套文本和词组→可回收文章及独立读本",
-    "delta": "张开的是词内更多叙述，而不是一般分支选择。",
+    "user": "想把一段观察写成可逐层阅读作品的微型小说作者和写作教师",
+    "action": "写下一句极短的故事，在词组内部安置可展开的另一种描述，再在新描述中嵌入下一层。切换读者视图按任意次序探索，同时保存可独立打开的成品。",
+    "mechanism": "每个可展开节点拥有短、长两种文本表面；子节点用稳定身份附于父节点的长文本，兄弟展开互不覆盖。交叠选区提示冲突，折回保留层级与正文。",
+    "io": "作者原句、选区、替换文本和嵌套关系 → 可续写工程、离线可阅读的 HTML 作品及纯文本全展开稿。",
+    "delta": "after-backspace 以击键声再录作曲，字脊诗摺依据原词序选取指定字；本软件的作品以读者点击一个具体短语来改变同一句的叙述密度，各次展开保留局部上下文。六节诗题因 returning-words 已剔除。",
+    "difficulties": [
+      "重复词、中文标点和 emoji 多码位文本下的稳定选区",
+      "内外层编辑、交叠范围提示、撤销和导出后恢复相同展开关系"
+    ],
+    "unknown": "一个故事的平行展开能否改变读者观察顺序，同时任意一层收回后句子仍自然可读？",
+    "validation": "原创三层短篇含两个相同词和两个独立分支，核查展开 A→B 与 B→A 的结果、折回后复开、含组合字符的选区、删除父节点提示；离线打开 HTML，实际用鼠标与键盘读完。",
+    "conditions": "本地浏览器，后续打开编辑、创建三层分支，在新页面实读导出的作品，保留作者、读者展开和离线成品实机截图。",
+    "value": "作者可以把同一瞬间写成一句话或一段经历，读者自己决定在哪个细节停留，成品离线可传阅。",
     "query": [
       "telescopic text",
+      "stretchtext",
+      "expand-in-place",
+      "nested expansion",
+      "hypertext",
+      "伸缩文本",
+      "层叠扩写",
       "伸缩句",
-      "telescoping text"
+      "句中扩写",
+      "分级展开"
     ],
-    "difficulties": [
-      "边界用例构造与输入域定义",
-      "独立参考算法与误差核对"
+    "refs": [
+      {
+        "name": "UQAM NT2 · Telescopic Text",
+        "url": "https://archive.nt2.uqam.ca/nt2-3/en/repertoire/telescopic-text.html",
+        "observation": "馆藏条目描述 Joe Davis 的 I made tea 如何由一句短句随读者操作伸展成较长叙事。"
+      },
+      {
+        "name": "Jacky Zhao · Telescopic Text",
+        "url": "https://jackyzha0.github.io/telescopic-text/",
+        "observation": "开源工具由缩进项目符号组织扩写层级，示例可以转换为嵌入作品的代码。"
+      },
+      {
+        "name": "Basseq · Telescopic Text editor",
+        "url": "https://basseq.com/fun/telescopictext/",
+        "observation": "编辑器允许选择一段文字、用扩写替换，仍记住原有短句以便重置和展开。"
+      }
     ],
-    "unknown": "边界及输入扰动的表现",
-    "validation": "用可手算实例及独立实现复核全部边界",
-    "conditions": "本地 Python 及离线样本",
-    "value": "可复核的量化证据",
     "slot": null
   },
   {
@@ -878,6 +902,101 @@
     "validation": "用可手算实例及独立实现复核全部边界",
     "conditions": "本地 Python 及离线样本",
     "value": "可复核的量化证据",
+    "slot": null
+  },
+  {
+    "slug": "letterweight-night",
+    "title": "封笺夜邮",
+    "category": "B",
+    "user": "喜欢用少量情报判断行动的单人策略玩家和本地对手",
+    "action": "各自给四枚公开编号的邮袋藏入两封真信，再在五乘五邮路上选择前进、截邮或花掉两枚验封票之一，查某一行对方真信数量的奇偶性。",
+    "mechanism": "每轮仅可做一项行动，邮袋跨出对岸或被截才揭示类别，真信投达得二分、截到真信得一分。每次验封固定当时行中邮袋身份集合，以 GF(2) 奇偶约束与总真数推断其可行身份，不把旧线索错误套到新位置。",
+    "io": "秘密布袋、移动和限次验封 → 探查票根、公开得分、两方视图和结束后可查的真相棋谱。",
+    "delta": "Geister 通过隐蔽棋色和逃脱胜负制造佯动；本作将位置时点的奇偶观测作为消耗回合的公开行动，并按投递与截件计分。对照 terrace-herd 可知其棋子身份和信息完全公开。",
+    "difficulties": [
+      "只用当前玩家的信息集给对手决策，保持换手和读档时的保密",
+      "邮袋移动、揭示后仍能正确解释先前奇偶票根和推断集"
+    ],
+    "unknown": "两张验封票抵得上放弃一个前进回合吗，能否产生几种可行的早晚验封策略？",
+    "validation": "枚举 C(4,2) 种初始分配验证每张票和揭示后的剩余候选；对 AI 交换隐藏真值但保持相同公开输入，验证决策在固定随机种子下不变。复现截错、过岸、回合上限计分及平分。",
+    "conditions": "固定每方最多12回合、无可动态可跳过，默认离线单人并可同屏换手；实际在真实浏览器完成一局并留验封、换手与揭晓截图。",
+    "value": "一次探查的机会成本具体可见，赛后可逐张翻看票根，定位自己何时有足够证据推断某个邮袋。",
+    "query": [
+      "Geister",
+      "hidden ghost",
+      "ghost escape",
+      "good ghost",
+      "parity observation",
+      "hidden parcel",
+      "奇偶验袋",
+      "限次验封",
+      "坏鬼",
+      "幽灵棋"
+    ],
+    "refs": [
+      {
+        "name": "Ludii · Geister",
+        "url": "https://ludii.games/details.php?keyword=Geister",
+        "observation": "每方独知自己棋子的类别，捕获或逃离会改变胜负。"
+      },
+      {
+        "name": "Studiogiochi · Fantasmi",
+        "url": "https://studiogiochi.com/en/publications/fantasmi-en/",
+        "observation": "出版者说明恶鬼被对手拿走反而能推进己方胜利，解释隐藏身份为何能支持佯动。"
+      },
+      {
+        "name": "Simon Tatham’s Puzzles · Black Box",
+        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/blackbox.html",
+        "observation": "玩家只从边界探查结果推断内部配置，历史探查可复查；本项目换成可移动的已编号邮袋和限次奇偶读数。"
+      }
+    ],
+    "slot": null
+  },
+  {
+    "slug": "temari-meridians",
+    "title": "针渡经纬",
+    "category": "D",
+    "user": "手鞠刺绣初学者和想在动针之前比较配色、针位的手作爱好者",
+    "action": "给球体分经线、在南北两极布下交替高低针位、安排花瓣圈次与线色，通过转球和逐针播放检查连接，导出针位表和分面参考图。",
+    "mechanism": "把固定球周、等角经线编号和沿经线的实长换算为球面针点；每一针按有序前后关系沿限定球面短弧在两根定位线间穿行，绘制层级交叠，并明确处理经度回绕。",
+    "io": "球周、等分数、距极点实长、经线步长、圈次与配色 → 可旋转线球、逐针编号表、毫米距离和多面图纸。",
+    "delta": "纸偶动作谱以角限及接触约束绘制运动链；Lantern Gores 处理灯罩纸瓣展开，本作把球面经线上的针位和覆盖先后编成逐步完成的球面针法。历史无同目的手鞠或球面刺绣项目。",
+    "difficulties": [
+      "球极、经度接缝、背面遮挡与前后几圈的遮盖次序",
+      "球周的毫米标记、不同等分和跨线步长下的闭合条件"
+    ],
+    "unknown": "仅凭一张多视图和针位编号，读者能否区分交错的下一条经线并核对圈尾闭合？",
+    "validation": "用八等分示例确认赤道针位相差球周八分之一；逐针表按经线取模查闭合和往返编号，验证六、八、十二等分共线端点；旋转半圈对照后侧参考图，重新打开导出的毫米表。",
+    "conditions": "后续需在真实浏览器实际编辑、转球、走完一圈并保存正背面和纸样截图；未做实物时仅声称数字针谱经过验证。",
+    "value": "使用者可在针线覆盖旧线之前改动花瓣长度与色序，拿着标明距极点实长的针序表复现自己的图案。",
+    "query": [
+      "temari",
+      "simple division",
+      "spherical embroidery",
+      "kiku",
+      "手鞠",
+      "手毬",
+      "球面刺绣",
+      "经线针位",
+      "菊纹"
+    ],
+    "refs": [
+      {
+        "name": "TemariKai · Simple Division Marking Lines",
+        "url": "https://www.temarikai.com/HowToPages/simpledivision2.html",
+        "observation": "以两极和赤道将球分成等宽楔形区，示例八等分为针位索引提供几何依据。"
+      },
+      {
+        "name": "Barbara Suess · Temari Workbook",
+        "url": "https://japanesetemari.com/wp-content/uploads/2024/10/Temari_Workbook_Suess.pdf",
+        "observation": "教材用球体等分和标记的工作表组织多种针位布局。"
+      },
+      {
+        "name": "TemariKai · CC01 kiku pattern",
+        "url": "https://www.temarikai.com/PatternsPages/Simple/CC01.html",
+        "observation": "实例以极点和赤道的相对距离安排菊纹花瓣，并按圈交替线色；项目另制原创花样。"
+      }
+    ],
     "slot": null
   }
 ]
