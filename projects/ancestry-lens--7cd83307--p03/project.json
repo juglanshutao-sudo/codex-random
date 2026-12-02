@@ -2,7 +2,7 @@
   "id": "20261201-7cd83307-P03",
   "title": "Ancestry Lens",
   "category": "F",
-  "status": "ready_for_independent_retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0.0",
   "summary": "Paired binary-state experiments measure how adaptive resampling changes filtering RMSE and surviving founder families.",
   "mechanism": "Bootstrap particle filter, fixed-purpose random streams, persistent founder IDs, log-space exact reference and paired bootstrap intervals.",
@@ -29,5 +29,13 @@
     "reviews/p10-v1.md",
     "reviews/p11-v1.md",
     "reviews/p12-v1.md"
-  ]
+  ],
+  "project_id": "20261201-7cd83307-P03",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/ancestry-lens--7cd83307--p03",
+  "core_mechanism": "Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams.",
+  "review": "reviews/README.md",
+  "validated_commit": "2e086f84964d8f688776fc4ca2628e8887e5b5f2",
+  "owner": "/root/p03",
+  "demo": "README.md"
 }
