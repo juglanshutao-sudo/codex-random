@@ -75,3 +75,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [行内权重原型与手算反例](evidence/V0.md) · [V1 命令、实测和边界](evidence/V1.md) · [小文法的独立穷举实现](tests/test_inside.py) · [整节、导出与训练复核](tests/test_press.py)
+
+[独立评审记录](evidence/independent-V1.md) · [V2 导出修复与 GFM 读回验证](evidence/V2.md)

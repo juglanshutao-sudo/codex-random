@@ -3,6 +3,8 @@
 import argparse
 import json
 import os
+import re
+import string
 from pathlib import Path
 import sys
 import tempfile
@@ -31,12 +33,30 @@ def verify(stanza, edition):
     return len(stanza.lines) * edition["count"]
 
 
+def markdown_text(text):
+    # Prose parsers fold repeated spaces. A code span retains authored spacing.
+    if "  " in text:
+        return code_span(text)
+    return "".join("\\" + ch if ch in string.punctuation else ch for ch in text)
+
+
+def code_span(text):
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    fence = "`" * (longest + 1)
+    touches_fence = text.startswith(("`", " ")) or text.endswith(("`", " "))
+    padding = " " if text.strip(" ") and touches_fence else ""
+    return fence + padding + text + padding + fence
+
+
 def render(edition):
-    rows = [f"# {edition['title']}", "", f"Seed `{edition['seed']}` · {edition['count']} poems", ""]
+    count = edition["count"]
+    noun = "poem" if count == 1 else "poems"
+    rows = [f"# {markdown_text(edition['title'])}", "",
+            f"Seed {code_span(edition['seed'])} · {count} {noun}", ""]
     for number, poem in enumerate(edition["poems"], 1):
         rows.extend([f"## {number}", ""])
         for line in poem["lines"]:
-            rows.append(line["text"] + "  ")
+            rows.append(markdown_text(line["text"]) + "  ")
         rows.extend(["", "| Line | Spoken units | Scheme | Rhyme |", "|---:|---|:---:|---|"])
         for i, line in enumerate(poem["lines"], 1):
             scan = " · ".join(w["stress"] for w in line["words"])
