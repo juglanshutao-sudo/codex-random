@@ -258,12 +258,16 @@
       "title": "拼布落缝序",
       "category": "D",
       "owner": "/root/p15",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "efc5fc73032537e67e890413fd44354f1e79cee7",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "12598919145b69cef7e65f5d7cbb65d7723a169c",
+      "source_commit": "12598919145b69cef7e65f5d7cbb65d7723a169c",
+      "evidence": "evidence/strips-a4.pdf",
+      "demand_evidence": "docs/design.md"
     },
     "P16": {
       "directory": "timewitness--13021313--p16",

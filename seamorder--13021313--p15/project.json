@@ -5,8 +5,8 @@
   "category": "D",
   "purpose": "Recover a straight-seam assembly order from the drawn layout of a patchwork block.",
   "core_mechanism": "Exact convex partition checks and recursive full separating chords with independently replayable assembly or obstruction certificates.",
-  "status": "review-ready",
-  "version": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
+  "version": "3.0",
   "keywords": [
     "foundation paper piecing",
     "guillotine seams",
@@ -16,5 +16,6 @@
   "directory": "seamorder--13021313--p15",
   "run": "seamorder.py",
   "demo": "evidence/signal-flags.svg",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "12598919145b69cef7e65f5d7cbb65d7723a169c"
 }
