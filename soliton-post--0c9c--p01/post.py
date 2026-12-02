@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from fountain import MODES, encode, erasures, receive, split_data
+from fountain import MODES, encode, lost_sequences, receive, split_data
 
 
 def read_bag(path):
@@ -60,15 +60,12 @@ def run(args):
         return 0
     bag, rows = read_bag(args.input)
     if args.action == "erase":
-        drops = erasures(args.seed, args.loss)
-        # Validate loss separately even for an empty bag.
-        if not 0 <= args.loss <= 1:
-            raise ValueError("loss must be between 0 and 1")
-        bag["packets"] = [row for row in bag["packets"] if not next(drops)]
+        lost = lost_sequences((row[0] for row in bag["packets"]), args.seed, args.loss)
+        bag["packets"] = [row for row in bag["packets"] if row[0] not in lost]
         write_bag(args.output, bag)
         print(f"sent={len(rows)} received={len(bag['packets'])}")
         return 0
-    report, data = receive(rows, bag["k"], bag["width"], bag["length"], bag["sha256"])
+    report, data = receive(rows, bag["k"], bag["width"], bag["length"], bag["sha256"], args.decoder)
     print(json.dumps(report, sort_keys=True))
     if data is None:
         return 2
@@ -89,6 +86,7 @@ def main():
     erase.add_argument("--loss", type=float, required=True)
     erase.add_argument("--seed", type=int, default=0)
     get = sub.add_parser("receive")
+    get.add_argument("--decoder", choices=("peel", "hybrid"), default="peel")
     for cmd in (send, erase, get):
         cmd.add_argument("input", type=Path)
         cmd.add_argument("output", type=Path)

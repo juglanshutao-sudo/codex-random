@@ -19,7 +19,7 @@ LOSSES = (0., .1, .3)
 EXTRA = (25, 50, 100)
 
 
-def trials(count):
+def trials(count, decoder="peel"):
     for k in SIZES:
         max_n = k * 2
         for seed in range(count):
@@ -37,9 +37,11 @@ def trials(count):
                     xors = sum(m.bit_count()-1 for m, _ in packets[:sent])
                     for loss, good in traces.items():
                         arrived = [row for row, ok in zip(packets[:sent], good) if ok]
-                        report, decoded = receive(arrived, k, width, len(data), digest)
+                        report, decoded = receive(arrived, k, width, len(data), digest, decoder)
                         if decoded is not None and decoded != data:
                             raise AssertionError("byte-for-byte comparison failed")
+                        if decoder == "hybrid":
+                            report["recovered_sha256"] = hashlib.sha256(decoded).hexdigest() if decoded is not None else ""
                         yield dict(k=k, seed=seed, loss=loss, extra_pct=extra, mode=mode,
                                    sent=sent, encoder_xors=xors, **report)
 

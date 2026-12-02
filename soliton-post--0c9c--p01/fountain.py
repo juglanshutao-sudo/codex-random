@@ -65,16 +65,25 @@ def bits(mask):
         mask ^= bit
 
 
-def rank_of(rows):
+def augmented_basis(rows):
+    """Insert equations by largest pivot. A nonzero dependent RHS is inconsistent."""
     basis = {}
-    for mask, _ in rows:
+    for mask, value in rows:
         while mask:
             pivot = mask.bit_length() - 1
             if pivot not in basis:
-                basis[pivot] = mask
+                basis[pivot] = mask, value
                 break
-            mask ^= basis[pivot]
-    return len(basis)
+            previous, rhs = basis[pivot]
+            mask ^= previous
+            value ^= rhs
+        if mask == 0 and value:
+            raise ValueError("contradictory packet payloads")
+    return basis
+
+
+def rank_of(rows):
+    return len(augmented_basis(rows))
 
 
 def peel(rows, k):
@@ -104,9 +113,25 @@ def peel(rows, k):
     return known
 
 
-def receive(rows, k, width, length, digest):
-    rank = rank_of(rows)
+def back_substitute(basis, k):
+    solution = {}
+    for pivot in range(k):
+        mask, rhs = basis[pivot]
+        for lower in bits(mask ^ (1 << pivot)):
+            rhs ^= solution[lower]
+        solution[pivot] = rhs
+    return solution
+
+
+def receive(rows, k, width, length, digest, decoder="peel"):
+    if decoder not in ("peel", "hybrid"):
+        raise ValueError("unknown decoder")
+    basis = augmented_basis(rows)
+    rank = len(basis)
     known = peel(rows, k)
+    peeled = len(known)
+    if decoder == "hybrid" and peeled < k and rank == k:
+        known = back_substitute(basis, k)
     status = "verified"
     data = None
     if len(known) < k:
@@ -120,14 +145,44 @@ def receive(rows, k, width, length, digest):
         data = b"".join(known[i].to_bytes(width, "big") for i in range(k))[:length]
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("SHA-256 mismatch on recovered payload")
-    return {"received": len(rows), "rank": rank, "peeled": len(known),
+    return {"received": len(rows), "rank": rank, "peeled": peeled,
             "initial_singletons": sum(mask.bit_count() == 1 for mask, _ in rows),
             "status": status}, data
+
+
+CHANNEL_BLOCK = 4096
+
+
+def channel_block(seed, block):
+    # Block zero preserves the pre-registered V1 experiment's trajectories.
+    key = f"channel/{seed}" if block == 0 else f"channel/{seed}/{block}"
+    return random.Random(key)
+
+
+def lost_sequences(numbers, seed, loss):
+    """Same sequence ID always sees the same channel coin, including sparse mailbags."""
+    if not 0 <= loss <= 1:
+        raise ValueError("loss must be between 0 and 1")
+    previous_block = None
+    lost = set()
+    for seq in sorted(set(numbers)):
+        block, offset = divmod(seq, CHANNEL_BLOCK)
+        if block != previous_block:
+            generator = channel_block(seed, block)
+            cursor = 0
+            previous_block = block
+        for _ in range(cursor, offset):
+            generator.random()
+        if generator.random() < loss:
+            lost.add(seq)
+        cursor = offset + 1
+    return lost
 
 
 def erasures(seed, loss):
     if not 0 <= loss <= 1:
         raise ValueError("loss must be between 0 and 1")
-    channel = random.Random(f"channel/{seed}")
-    while True:
-        yield channel.random() < loss
+    for block in range(2**32 // CHANNEL_BLOCK):
+        channel = channel_block(seed, block)
+        for _ in range(CHANNEL_BLOCK):
+            yield channel.random() < loss
