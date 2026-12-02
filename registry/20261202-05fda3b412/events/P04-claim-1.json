@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-05fda3b412/P04/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1585,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "圆窗里的点",
+  "category": "F",
+  "purpose": "空间统计学习者",
+  "main_user_action": "改变位置抖动、周期边界与窗口尺度",
+  "core_mechanism": "扫描滑动圆窗测点数方差，比较抖动格点与同密度固定总数随机点，分析有限尺寸误判",
+  "inputs_outputs": "点列、窗口半径、种子→方差尺度曲线与误判证据",
+  "distinct_from_related_projects": [
+    "比较空间点型的计数涨落及大窗口边界偏差，与贴图抖动和蓝噪纹理生成不同"
+  ],
+  "project_path": "window-grain--05fda3--p04",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-05fda3b412/P02/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1583,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "孔数反推",
+  "category": "F",
+  "purpose": "格点几何研究者",
+  "main_user_action": "选择格点轮廓并改变内环配置",
+  "core_mechanism": "独立边界格点计数、带孔 Pick 反演与扫描内部点，比较仅用面积的混淆及失效边界",
+  "inputs_outputs": "整格外环和内环→孔数估计、拓扑真值与反例",
+  "distinct_from_related_projects": [
+    "不同于轮廓简化和格点填充工具，研究哪些观测足以反推出孔数"
+  ],
+  "project_path": "hole-census--05fda3--p02",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

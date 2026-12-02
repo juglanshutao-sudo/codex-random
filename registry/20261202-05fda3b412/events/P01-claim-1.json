@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-05fda3b412/P01/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1582,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "错格积分",
+  "category": "F",
+  "purpose": "数值分析学习者",
+  "main_user_action": "改变周期频率、采样节点数和平移组",
+  "core_mechanism": "同一预算下对周期梯形求积做相位平移，检验嵌套网格虚假收敛和多相位共同盲点",
+  "inputs_outputs": "傅里叶系数、节点预算→真误差与检出盲区",
+  "distinct_from_related_projects": [
+    "区别于一般求积精度演示，核心是以有限频谱可构造的反例校验收敛诊断"
+  ],
+  "project_path": "alias-quadrature--05fda3--p01",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

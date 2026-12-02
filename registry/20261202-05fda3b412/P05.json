@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-05fda3b412/P05/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1586,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "错打复核台",
+  "category": "C",
+  "purpose": "定向越野打卡裁判",
+  "main_user_action": "赛后比对电子打卡顺序与候选线路并复核重访",
+  "core_mechanism": "有序重复控制号下寻找路线与选手打卡的最优对应，分清有效额外打卡、漏点和多种对齐解释，保存逐孔见证",
+  "inputs_outputs": "线路与实际刷卡表→各线路判定和可回放错打明细",
+  "distinct_from_related_projects": [
+    "control-splits 处理 IOF 已配准结果与分段排名；此项从未裁定的原始打卡序列判定重访、错打与路线歧义"
+  ],
+  "project_path": "punch-verdict--05fda3--p05",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

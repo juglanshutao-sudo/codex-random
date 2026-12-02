@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-05fda3b412/P06/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1587,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "纸样反求色版",
+  "category": "D",
+  "purpose": "工作室印刷制版员",
+  "main_user_action": "输入纸张、墨和叠印实测色样并分解一张目标图",
+  "core_mechanism": "通过实印色卡拟合有限墨量组合与叠印预测，逆求各层灰阶覆盖并量化超色域误差",
+  "inputs_outputs": "色卡和目标图→独立版片、预测印样与色差记录",
+  "distinct_from_related_projects": [
+    "overprint-studio 从已有版片拼合，未做从纸墨色卡反求独立分版"
+  ],
+  "project_path": "ink-inverse--05fda3--p06",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

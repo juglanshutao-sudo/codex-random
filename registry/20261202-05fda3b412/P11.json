@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-05fda3b412/P11/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1592,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "废法成墙",
+  "category": "B",
+  "purpose": "规则解谜玩家",
+  "main_user_action": "推挪有效法条并安排废止时机",
+  "core_mechanism": "法条失效时其旧字形占据通路成为永久地形，玩家依次改变通行并为后续走位预留空间",
+  "inputs_outputs": "关卡和移动→可撤回轨迹、胜负与解法重放",
+  "distinct_from_related_projects": [
+    "历史推箱和移物棋不以废止规则的原占位形态改变后续拓扑"
+  ],
+  "project_path": "statute-rubble--05fda3--p11",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

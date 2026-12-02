@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-05fda3b412/P03/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1584,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "截圆偏差",
+  "category": "F",
+  "purpose": "材料几何研究者",
+  "main_user_action": "比较粒径谱、切片抽样和反演",
+  "core_mechanism": "球径加权选取及随机截平面产生截圆，比较朴素直方图与正演矩阵校正对粒径谱的恢复",
+  "inputs_outputs": "球径分布、样本量、分箱→展开误差和不可辨识范围",
+  "distinct_from_related_projects": [
+    "面向非生物惰性球粒的切面抽样推断，区别于二维图像粒径量取"
+  ],
+  "project_path": "section-urn--05fda3--p03",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

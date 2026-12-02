@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-05fda3b412/P08/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1589,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "踏板配系编译",
+  "category": "C",
+  "purpose": "脚踏织机织工",
+  "main_user_action": "给定电子提综目标和可用踏板反求接结与踩踏",
+  "core_mechanism": "以有限综框集合分解和逐梭并集覆盖优化踏板预算，反演每一梭并输出不可行证据",
+  "inputs_outputs": "逐梭提综、踏板预算→接结、踩踏谱和逐梭证明",
+  "distinct_from_related_projects": [
+    "loom-lift 读取已有系结、核验提综并分析浮长；此处逆求织机物理配置"
+  ],
+  "project_path": "treadle-cover--05fda3--p08",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}

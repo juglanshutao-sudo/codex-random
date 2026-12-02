@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "4.1",
+  "batch_id": "20261202-05fda3b412",
+  "project_id": "20261202-05fda3b412-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-05fda3b412/P12/1",
+  "transaction_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "attempt_id": "dfcd177467ac49b5847804defc0dd4fe",
+  "claim_sequence": 1593,
+  "based_on_coordination_commit": "54fcd81ae31274018e8248e7fc99803127d77954",
+  "name": "两盏灯的纸戏",
+  "category": "B",
+  "purpose": "空间解谜玩家",
+  "main_user_action": "折动连体纸景使两盏灯同时照出目标两幕",
+  "core_mechanism": "共享铰链约束下离散折角同时改变两方向投影，两个目标影像共用同一可折构型",
+  "inputs_outputs": "连体折板与折角→前后幕剪影及逐幕吻合反馈",
+  "distinct_from_related_projects": [
+    "shadow-foundry 从遮罩反推自由体素，shadowplay 操纵分离演员；这里解同一铰链构型的双投影"
+  ],
+  "project_path": "hinge-shadows--05fda3--p12",
+  "work_branch": "lab/20261202-05fda3b412",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:02.684796+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core verification"
+}
