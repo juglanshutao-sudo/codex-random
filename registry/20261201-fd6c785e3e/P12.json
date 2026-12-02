@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "echo-conservatory",
+  "category": "B",
+  "claim_event_id": "20261201-fd6c785e3e/P12/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1117,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "玩家以受限脉冲引导两种反应相反的洞穴生物完成迁移",
+  "main_user_action": "玩家以受限脉冲引导两种反应相反的洞穴生物完成迁移",
+  "core_mechanism": "同时更新两类生物的吸引与排斥，重播指令并求解有限关卡",
+  "inputs_outputs": "关卡与脉冲→迁移终局及可复验回放",
+  "distinct_from_related_projects": [
+    "其他车场谜题基于推移或道岔，此处依赖同时响应与物种非对称"
+  ],
+  "project_path": "echo-conservatory--fd6--p12",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.684514+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

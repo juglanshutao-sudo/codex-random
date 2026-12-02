@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "stopping-ledger",
+  "category": "F",
+  "claim_event_id": "20261201-fd6c785e3e/P02/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1107,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "实验研究者量化在多次查看后作结论的错误率",
+  "main_user_action": "实验研究者量化在多次查看后作结论的错误率",
+  "core_mechanism": "反演 beta 混合似然比置信序列，以吸收路径递推核查首次越界概率",
+  "inputs_outputs": "二元试验路径和查看计划→置信带、覆盖率、宽度",
+  "distinct_from_related_projects": [
+    "quorum-dice 的有限总体序贯判决不同于连续概率参数的随时有效置信序列"
+  ],
+  "project_path": "stopping-ledger--fd6--p02",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.682623+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

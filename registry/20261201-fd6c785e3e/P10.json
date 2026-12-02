@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "facet-ledger",
+  "category": "D",
+  "claim_event_id": "20261201-fd6c785e3e/P10/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1115,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "刻面设计者用分度盘与刀深预演切割，检查面被后刀吃掉的位置",
+  "main_user_action": "刻面设计者用分度盘与刀深预演切割，检查面被后刀吃掉的位置",
+  "core_mechanism": "对初始毛坯逐刀按有向半空间截切，追踪面来源与交点",
+  "inputs_outputs": "切割序列→面多边形、消失面、切割图",
+  "distinct_from_related_projects": [
+    "hinge-lantern 展开现有多面体，此处按工艺切面构造晶体"
+  ],
+  "project_path": "facet-ledger--fd6--p10",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.684045+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

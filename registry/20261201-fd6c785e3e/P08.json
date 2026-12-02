@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "shelf-return",
+  "category": "C",
+  "claim_event_id": "20261201-fd6c785e3e/P08/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1113,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "图书馆员从实际书架扫描顺序定位最少需移出的书",
+  "main_user_action": "图书馆员从实际书架扫描顺序定位最少需移出的书",
+  "core_mechanism": "解析国会图书馆索书号分类、Cutter 小数与日期，用最长非递减子序列生成保留及搬移见证",
+  "inputs_outputs": "条码与索书号扫描清单→有序目标和移书清单",
+  "distinct_from_related_projects": [
+    "folio-sort 搜索 MARCXML；此处核对实体排列并输出可回放修正"
+  ],
+  "project_path": "shelf-return--fd6--p08",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.683693+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

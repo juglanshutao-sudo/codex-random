@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "disparity-horizon",
+  "category": "F",
+  "claim_event_id": "20261201-fd6c785e3e/P04/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1109,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "视觉计量研究者检查远距深度区间的覆盖损失",
+  "main_user_action": "视觉计量研究者检查远距深度区间的覆盖损失",
+  "core_mechanism": "对正视差置信集作倒数反演，同 delta 近似在量化及高斯扰动下对照",
+  "inputs_outputs": "基线焦距、视差与噪声→有界无界空集及覆盖率",
+  "distinct_from_related_projects": [
+    "stereofold 制作观察图，此处检验非线性测量区间覆盖"
+  ],
+  "project_path": "disparity-horizon--fd6--p04",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.683012+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

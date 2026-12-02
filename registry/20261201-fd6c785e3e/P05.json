@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "blorb-atlas",
+  "category": "C",
+  "claim_event_id": "20261201-fd6c785e3e/P05/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1110,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "互动小说作者模拟解释器的资源查找，定位无法播放的媒体",
+  "main_user_action": "互动小说作者模拟解释器的资源查找，定位无法播放的媒体",
+  "core_mechanism": "把 Blorb RIdx 的用途和编号解析到 IFF 物理块边界并交叉核对封面",
+  "inputs_outputs": "资源包→查询回执、别名与失效偏移",
+  "distinct_from_related_projects": [
+    "shapeledger 校对地理数据索引；此处重现 Glk 图声及游戏资源选择"
+  ],
+  "project_path": "blorb-atlas--fd6--p05",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.683180+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

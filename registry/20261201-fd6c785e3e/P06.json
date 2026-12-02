@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "bead-partition",
+  "category": "C",
+  "claim_event_id": "20261201-fd6c785e3e/P06/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1111,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "软材料模拟人员核对合成珠子静态选择组的覆盖",
+  "main_user_action": "软材料模拟人员核对合成珠子静态选择组的覆盖",
+  "core_mechanism": "GROMACS NDX 组集合运算与指定原子全集的覆盖及互斥见证",
+  "inputs_outputs": "NDX、珠子数及分组→交集、空缺与可重开索引",
+  "distinct_from_related_projects": [
+    "bitmap-census 评估存储，roi-overlap 量几何交集；本题输出可复用的拓扑编号分区"
+  ],
+  "project_path": "bead-partition--fd6--p06",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.683299+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "spectral-still",
+  "category": "D",
+  "claim_event_id": "20261201-fd6c785e3e/P13/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1118,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "声音作者冻结录音片段并在保持的频谱间构作轨迹",
+  "main_user_action": "声音作者冻结录音片段并在保持的频谱间构作轨迹",
+  "core_mechanism": "按相邻 STFT 帧估计瞬时频率，以连续相位推进和重叠相加重合成",
+  "inputs_outputs": "WAV 和可编辑运动谱→定长 WAV 与帧对应",
+  "distinct_from_related_projects": [
+    "波表、循环接缝与颗粒匹配均不同于冻结帧的持续相位推进"
+  ],
+  "project_path": "spectral-still--fd6--p13",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.684813+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

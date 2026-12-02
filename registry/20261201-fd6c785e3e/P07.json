@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "anchor-retime",
+  "category": "D",
+  "claim_event_id": "20261201-fd6c785e3e/P07/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1112,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "字幕编辑者用多组已知声画对应点修复变速造成的字幕漂移",
+  "main_user_action": "字幕编辑者用多组已知声画对应点修复变速造成的字幕漂移",
+  "core_mechanism": "分段单调有理时间映射同步转换 cue 边界及行内卡拉 OK 时标",
+  "inputs_outputs": "WebVTT 和锚点→可重读字幕与对应报告",
+  "distinct_from_related_projects": [
+    "clock-splice 展开 MPEGTS，caption-splice 执行剪切，本题拟合分段漂移"
+  ],
+  "project_path": "anchor-retime--fd6--p07",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.683420+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

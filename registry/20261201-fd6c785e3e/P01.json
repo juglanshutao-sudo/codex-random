@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "rate-reversal",
+  "category": "F",
+  "claim_event_id": "20261201-fd6c785e3e/P01/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1106,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "分析者拆解粗率反转，检查缺失层是否仍允许判断标准化差值方向",
+  "main_user_action": "分析者拆解粗率反转，检查缺失层是否仍允许判断标准化差值方向",
+  "core_mechanism": "Kitagawa 对称分解和缺失分层率盒约束的精确可达上下界",
+  "inputs_outputs": "分层计数和标准权重→分解、界端见证与穷举实验",
+  "distinct_from_related_projects": [
+    "分层配额抽样研究估计量；此处以目标人群重新加权并证明符号可辨性"
+  ],
+  "project_path": "rate-reversal--fd6--p01",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.682340+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

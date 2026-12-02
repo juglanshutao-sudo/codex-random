@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "thunk-ledger",
+  "category": "G",
+  "claim_event_id": "20261201-fd6c785e3e/P11/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1116,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "语言学习者比较按需与按名求值的求值轨迹和工作量",
+  "main_user_action": "语言学习者比较按需与按名求值的求值轨迹和工作量",
+  "core_mechanism": "带共享堆与更新的延迟求值，追踪强制、回用与黑洞",
+  "inputs_outputs": "惰性小语言程序→值、堆轨迹与对照",
+  "distinct_from_related_projects": [
+    "unspool-vm 回退栈机器；本题比较惰性求值中共享与重复求值"
+  ],
+  "project_path": "thunk-ledger--fd6--p11",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.684241+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

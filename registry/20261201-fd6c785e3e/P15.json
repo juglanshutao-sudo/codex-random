@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "night-queue",
+  "category": "F",
+  "claim_event_id": "20261201-fd6c785e3e/P15/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1120,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "天文排程者在总转动预算和可见窗口内排出观测顺序",
+  "main_user_action": "天文排程者在总转动预算和可见窗口内排出观测顺序",
+  "core_mechanism": "保留到达时刻与已耗转角的非支配状态，输出整段曝光的可行证书",
+  "inputs_outputs": "目标、窗口及转速→按优先级优化的时间线",
+  "distinct_from_related_projects": [
+    "Kepler-18 解释已观测凌星，本题在时间约束下分配未来曝光"
+  ],
+  "project_path": "night-queue--fd6--p15",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.685172+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}

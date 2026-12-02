@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fd6c785e3e",
+  "project_id": "20261201-fd6c785e3e-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "bag-ledger",
+  "category": "G",
+  "claim_event_id": "20261201-fd6c785e3e/P16/1",
+  "transaction_id": "6148e8968abb46c88775acee5b825914",
+  "attempt_id": "6148e8968abb46c88775acee5b825914",
+  "claim_sequence": 1121,
+  "based_on_coordination_commit": "1b3872d90fad1f280274678d66fe569a8a1acf3e",
+  "purpose": "数据学生解释多重集查询为何产生特定行数",
+  "main_user_action": "数据学生解释多重集查询为何产生特定行数",
+  "core_mechanism": "类型化关系代数递归传播元组重数，解释联结乘积、差和投影累加",
+  "inputs_outputs": "带模式的表与表达式→多重集结果与执行解释",
+  "distinct_from_related_projects": [
+    "bag-witness 检查 BagIt 摘要，bucket-join 是有界磁盘算子，此处检验组合表达式语义"
+  ],
+  "project_path": "bag-ledger--fd6--p16",
+  "work_branch": "lab/20261201-fd6c785e3e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:03.685252+00:00",
+  "blocker_or_next_action": "派发负责人，按预先约定的验收条件验证核心机制"
+}
