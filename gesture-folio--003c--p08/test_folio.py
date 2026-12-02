@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -73,6 +74,18 @@ class FolioTest(unittest.TestCase):
         self.assertIn("rolled back",self.cli("import",self.db,"-",ok=False,stdin=json.dumps(broken)))
         self.assertEqual(self.cli("import",self.db,EX/"training.json")["unchanged"],9)
         self.assertEqual(self.cli("train",self.db,self.model)["samples"],9)
+
+    def test_import_preserves_sampling_and_signed_event_bounds(self):
+        row = {"id": "pen", "label": "line", "points": [[0, 0], [0, 0], [1, 1]]}
+        self.cli("import", self.db, "-", stdin=json.dumps([row]))
+        with sqlite3.connect(self.db) as db:
+            saved = db.execute("SELECT points FROM samples WHERE id='pen'").fetchone()[0]
+        self.assertEqual(json.loads(saved), row["points"])
+        self.assertEqual(self.cli("import", self.db, "-", stdin=json.dumps([row]))["unchanged"], 1)
+        row["points"].pop(0)
+        self.assertIn("conflicting", self.cli("import", self.db, "-", stdin=json.dumps([row]), ok=False))
+        for number in (-1, 0, 2**63):
+            self.assertIn("64-bit", self.cli("inspect", self.db, number, ok=False))
 
     def test_concurrent_resolution_and_replay(self):
         self.fitted()

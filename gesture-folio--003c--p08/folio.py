@@ -66,7 +66,9 @@ def import_rows(db, rows):
             writer = item.get("writer")
             if writer is not None:
                 name(writer,"writer")
-            points = encode(path_points(item.get("points")))
+            raw = item.get("points")
+            path_points(raw)  # Validate geometry while retaining every recorded sample.
+            points = encode([[float(x), float(y)] for x, y in raw])
             prev = db.execute("SELECT label,writer,points FROM samples WHERE id=?",(key,)).fetchone()
             if prev:
                 if tuple(prev) != (label,writer,points):
@@ -123,6 +125,8 @@ def save_model(model,path):
 
 
 def event(db,key):
+    if not 1 <= key <= 2**63 - 1:
+        raise ValueError("event ID must be a positive signed 64-bit integer")
     row = db.execute("SELECT * FROM events WHERE id=?",(key,)).fetchone()
     if row is None:
         raise ValueError(f"event {key} does not exist")
