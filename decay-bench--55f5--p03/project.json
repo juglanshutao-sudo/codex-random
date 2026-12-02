@@ -10,7 +10,7 @@
   "run": "python decay.py evidence/v1/example.wav",
   "owner": "P03",
   "status": "under_review",
-  "version": "V3",
+  "version": "V4",
   "evidence": [
     "DESIGN.md",
     "STAGES.md",
@@ -29,7 +29,10 @@
     "evidence/v3/measured-crops.json",
     "evidence/v3/tests.txt",
     "evidence/v3/reproduction.txt",
-    "examples/ATTRIBUTION.md"
+    "examples/ATTRIBUTION.md",
+    "evidence/v4/before.txt",
+    "evidence/v4/tests.txt",
+    "evidence/v4/reproduction.txt"
   ],
   "facts": {
     "language": "Python",
@@ -42,7 +45,7 @@
     "exploratory_shape_cases": 48,
     "measured_room_recordings": 1,
     "measured_crops": 3,
-    "test_methods": 9,
+    "test_methods": 11,
     "measured_room_truth": null
   }
 }

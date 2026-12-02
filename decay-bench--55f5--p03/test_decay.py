@@ -82,6 +82,50 @@ class DecayTests(unittest.TestCase):
                     self.assertEqual(run.returncode, 0)
                     self.assertEqual(json.loads(run.stdout)["duration_s"], 1 / RATE)
 
+    def test_declared_riff_and_chunk_boundaries(self):
+        def chunk(tag, data):
+            return tag + struct.pack("<I", len(data)) + data + bytes(len(data) % 2)
+
+        def riff(chunks, declared=None):
+            body = b"WAVE" + chunks
+            length = len(body) if declared is None else declared
+            return b"RIFF" + struct.pack("<I", length) + body
+
+        fmt = chunk(b"fmt ", struct.pack("<HHIIHH", 1, 2, RATE, RATE * 4, 4, 16))
+        frames = chunk(b"data", struct.pack("<hh", 16384, -16384))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "riff.wav"
+            # Independent M3 reproducer: RIFF claims 42 bytes, of which only 40 exist.
+            truncated = riff(fmt + b"data" + struct.pack("<I", 5) + bytes(4), declared=42)
+            for case, raw in {
+                "M3": truncated,
+                "unbacked_outer_size": riff(fmt + frames, declared=80),
+                "subchunk_beyond_declared_parent": riff(fmt + frames, declared=39),
+                "unbacked_trailing_chunk": riff(fmt + frames + b"JUNK" + struct.pack("<I", 8) + b"xy"),
+                "partial_chunk_header": riff(fmt + frames + b"JUN"),
+                "absent_odd_chunk_pad": riff(fmt + frames + b"JUNK" + struct.pack("<I", 1) + b"x"),
+            }.items():
+                with self.subTest(case=case):
+                    path.write_bytes(raw)
+                    run = subprocess.run([sys.executable, Path(__file__).with_name("decay.py"), path],
+                                         capture_output=True)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn(b"input error", run.stderr)
+            # Irregular ordering of optional and unknown top-level chunks, even and odd lengths.
+            path.write_bytes(riff(chunk(b"JUNK", b"abc") + fmt + chunk(b"LIST", b"INFO")
+                                  + frames + chunk(b"note", b"z")) + b"outside the RIFF form")
+            self.assertEqual(read_wav(path, 1), ([0.5], RATE))
+            self.assertEqual(read_wav(path, 2), ([-0.5], RATE))
+
+    @unittest.skipUnless(Path("/dev/stdin").exists(), "requires POSIX stdin path")
+    def test_nonseekable_recording_stream(self):
+        root = Path(__file__).parent
+        source = (root / "evidence" / "v1" / "example.wav").read_bytes()
+        run = subprocess.run([sys.executable, root / "decay.py", "/dev/stdin"],
+                             input=source, capture_output=True, check=True)
+        self.assertEqual(json.loads(run.stdout), json.loads(
+            (root / "evidence" / "v1" / "wav-result.json").read_text()))
+
     def test_channels_and_integer_widths(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "stereo.wav"

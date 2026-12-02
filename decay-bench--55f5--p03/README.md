@@ -52,3 +52,5 @@ python -m unittest -v
 执行 study.py 会在指定目录写入或覆盖 grid.csv、adverse.csv、summary.json 和 example.wav。与 evidence/v1 下的同名文件比较可核对 V1。源码、测试、种子与人工合成 WAV 均由本批 P03 项目负责人原创。附带的 VOiCES 实测 WAV 遵循 CC BY 4.0。研究资料保留原作权利与链接。独立审查由批次负责人记录，作者不签发独立通过结论。
 
 可选重绘命令为 `python plot_profiles.py /tmp/decaybench-profiles/shape-cases.csv /tmp/decaybench-profiles/shape-profiles.png`。独立 V1 审查覆盖已有研究、方法实现与反例复现，发现的两个边界错误和时间窗表述已在 V2 修正。[方法](../_lab/batches/20261201-55f5acddbf/reviews/P03-methods.md) · [反例](../_lab/batches/20261201-55f5acddbf/reviews/P03-replica.md) · [研究问题](../_lab/batches/20261201-55f5acddbf/reviews/P03-scholar.md)
+
+V4 修复了独立复验发现的截断 WAV。读取时同时检查 RIFF 声明长度、每个顶层块及填充边界、data 声明字节数和 PCM 整帧长度。正常的可选块、奇数块填充和 POSIX 输入管道均有回归测试。[V4 测试结果](evidence/v4/tests.txt) · [实验再现](evidence/v4/reproduction.txt)

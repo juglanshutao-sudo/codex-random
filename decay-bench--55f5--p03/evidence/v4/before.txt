@@ -1,0 +1,45 @@
+FFFFF
+======================================================================
+FAIL: test_declared_riff_and_chunk_boundaries (test_decay.DecayTests.test_declared_riff_and_chunk_boundaries) (case='M3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 112, in test_declared_riff_and_chunk_boundaries
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_declared_riff_and_chunk_boundaries (test_decay.DecayTests.test_declared_riff_and_chunk_boundaries) (case='unbacked_outer_size')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 112, in test_declared_riff_and_chunk_boundaries
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_declared_riff_and_chunk_boundaries (test_decay.DecayTests.test_declared_riff_and_chunk_boundaries) (case='unbacked_trailing_chunk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 112, in test_declared_riff_and_chunk_boundaries
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_declared_riff_and_chunk_boundaries (test_decay.DecayTests.test_declared_riff_and_chunk_boundaries) (case='partial_chunk_header')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 112, in test_declared_riff_and_chunk_boundaries
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_declared_riff_and_chunk_boundaries (test_decay.DecayTests.test_declared_riff_and_chunk_boundaries) (case='absent_odd_chunk_pad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/atelier-55f5/decay-bench--55f5--p03/test_decay.py", line 112, in test_declared_riff_and_chunk_boundaries
+    self.assertEqual(run.returncode, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 1.103s
+
+FAILED (failures=5)

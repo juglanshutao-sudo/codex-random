@@ -1,5 +1,6 @@
 """Broadband energy-decay estimators. Time in seconds, power levels in dB."""
 import argparse
+import io
 import json
 import math
 import statistics
@@ -140,28 +141,62 @@ def estimate(samples, rate, *, shape=False):
     return {"baseline": baseline, "compensated": compensated(power, rate, shape)}
 
 
-def read_wav(path, channel=1):
-    with wave.open(str(path), "rb") as wav:
-        channels = wav.getnchannels()
-        rate, width, count = wav.getframerate(), wav.getsampwidth(), wav.getnframes()
-        if not 1 <= channel <= channels:
-            raise ValueError(f"channel must be between 1 and {channels}")
-        if wav.getcomptype() != "NONE" or width not in (1, 2, 3, 4):
-            raise ValueError("expected uncompressed integer PCM WAV, 8/16/24/32 bit")
-        frame_bytes = channels * width
-        # wave rounds the declared data byte count down to whole frames. Reading
-        # one beyond that count reveals any fractional bytes inside the data chunk.
-        data = wav.readframes(count + 1)
-        if len(data) != frame_bytes * count:
-            raise ValueError("incomplete WAV frame data")
-        samples = []
-        for p in range((channel - 1) * width, len(data), frame_bytes):
-            integer = int.from_bytes(data[p:p + width], "little", signed=width > 1)
-            if width == 1:
-                integer -= 128
-            samples.append(integer / (2 ** (8 * width - 1)))
-        return samples, rate
+def riff_data_length(stream):
+    """Validate the full RIFF form and return the first data chunk's declared bytes."""
+    physical_end = stream.seek(0, 2)
+    stream.seek(0)
+    header = stream.read(12)
+    if len(header) != 12 or header[:4] != b"RIFF" or header[8:] != b"WAVE":
+        raise ValueError("expected a RIFF/WAVE header")
+    riff_end = 8 + int.from_bytes(header[4:8], "little")
+    if not 12 <= riff_end <= physical_end:
+        raise ValueError("invalid or truncated RIFF form length")
+    offset = 12
+    first_data = None
+    while offset < riff_end:
+        if riff_end - offset < 8:
+            raise ValueError("incomplete RIFF chunk header")
+        stream.seek(offset)
+        chunk = stream.read(8)
+        if len(chunk) != 8:
+            raise ValueError("truncated RIFF chunk header")
+        size = int.from_bytes(chunk[4:], "little")
+        if chunk[:4] == b"data" and first_data is None:
+            first_data = size
+        offset += 8 + size + size % 2
+        if offset > riff_end:
+            raise ValueError("RIFF chunk or its padding exceeds the declared form length")
+    if first_data is None:
+        raise ValueError("WAV data chunk missing")
+    stream.seek(0)
+    return first_data
 
+
+def read_wav(path, channel=1):
+    with open(path, "rb") as source:
+        # The CLI also accepts paths to a FIFO. Buffer only nonseekable input for validation.
+        stream = source if source.seekable() else io.BytesIO(source.read())
+        declared = riff_data_length(stream)
+        with wave.open(stream, "rb") as wav:
+            channels = wav.getnchannels()
+            rate, width, count = wav.getframerate(), wav.getsampwidth(), wav.getnframes()
+            if not 1 <= channel <= channels:
+                raise ValueError(f"channel must be between 1 and {channels}")
+            if wav.getcomptype() != "NONE" or width not in (1, 2, 3, 4):
+                raise ValueError("expected uncompressed integer PCM WAV, 8/16/24/32 bit")
+            frame_bytes = channels * width
+            if declared != frame_bytes * count:
+                raise ValueError("incomplete WAV frame data")
+            data = wav.readframes(count)
+            if len(data) != declared:
+                raise ValueError("truncated WAV frame data")
+    samples = []
+    for p in range((channel - 1) * width, len(data), frame_bytes):
+        integer = int.from_bytes(data[p:p + width], "little", signed=width > 1)
+        if width == 1:
+            integer -= 128
+        samples.append(integer / (2 ** (8 * width - 1)))
+    return samples, rate
 
 def main():
     parser = argparse.ArgumentParser(description="Estimate broadband T20 from an impulse-response PCM WAV")
