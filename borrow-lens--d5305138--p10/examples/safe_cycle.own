@@ -1,0 +1,8 @@
+owner buffer
+entry start
+start:
+  new buffer
+  jump repeat
+repeat:
+  use buffer
+  jump repeat

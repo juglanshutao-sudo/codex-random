@@ -1,0 +1,94 @@
+from __future__ import annotations
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import sys
+import time
+import numpy as np
+from .core import Config, Fluid, NUMERICAL_VERSION
+from .score import make_score, validate_score
+from .render import direction_studies, render_film, verify_media, plate
+
+
+def probe(output):
+    output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
+    cfg=Config(nx=48,ny=27,dye_scale=1)
+    sim=Fluid(cfg,make_score())
+    rng=np.random.default_rng(1824)
+    sim.u[:]=rng.normal(size=sim.u.shape);sim.v[:]=rng.normal(size=sim.v.shape)
+    sim.enforce_boundaries()
+    before=float(np.linalg.norm(sim.divergence()[sim.fluid]))
+    sim.project(.02)
+    after=float(np.linalg.norm(sim.divergence()[sim.fluid]))
+    full=Fluid(Config(nx=96,ny=54,dye_scale=2),make_score())
+    metrics=[];start=time.monotonic()
+    for _ in range(1728):
+        row=full.step()
+        if full.frame%24==0:
+            metrics.append(row)
+    report={'protocol':'docs/design.md V0 frozen protocol','numerical_version':NUMERICAL_VERSION,
+            'projection_l2_before':before,'projection_l2_after':after,'projection_ratio':after/before,
+            'full_trajectory_frames':1728,'peak_divergence_linf':max(r['divergence_after_linf'] for r in metrics),
+            'closed_face_max':max(r['closed_face_max'] for r in metrics),
+            'all_finite':True,'final_state_sha256':full.state_hash(),
+            'wall_seconds':time.monotonic()-start,'per_second':metrics}
+    assert after<1e-8 and after/before<1e-8
+    assert report['peak_divergence_linf']<1e-8 and report['closed_face_max']==0
+    output.write_text(json.dumps(report,indent=2)+'\n')
+    plate(full,(960,540)).save(output.with_suffix('.png'))
+    return {k:v for k,v in report.items() if k!='per_second'}
+
+
+def main():
+    p=argparse.ArgumentParser(description='Render and replay the 72-second silent fluid composition Tidemarks.')
+    sub=p.add_subparsers(dest='command',required=True)
+    s=sub.add_parser('make-score',help='Write an editable deterministic event recipe.')
+    s.add_argument('--seed',type=int,default=1139)
+    s.add_argument('--direction',choices=('seam','curtain','reef','night'),default='seam')
+    s.add_argument('--output',type=Path,default=Path('recipes/tidal-seam.json'))
+    s=sub.add_parser('probe',help='Run projection and full-duration low-resolution stability probes.')
+    s.add_argument('--output',type=Path,default=Path('evidence/v0-probe.json'))
+    s=sub.add_parser('directions',help='Render four different actual fluid composition studies.')
+    s.add_argument('--output',type=Path,default=Path('outputs/directions'))
+    s=sub.add_parser('render',help='Create the complete 72-second movie, prints and checkpoints.')
+    s.add_argument('--recipe',type=Path,default=Path('recipes/tidal-seam.json'))
+    s.add_argument('--output',type=Path,default=Path('outputs/master'))
+    s.add_argument('--preview',action='store_true',help='Same 72-second score at smaller simulation/video resolution.')
+    s=sub.add_parser('resume',help='Continue an existing checkpoint and save a fresh checkpoint.')
+    s.add_argument('--checkpoint',type=Path,required=True)
+    s.add_argument('--frames',type=int,required=True)
+    s.add_argument('--output',type=Path,required=True)
+    s=sub.add_parser('verify-media',help='Probe metadata, decode every video frame, and verify print images.')
+    s.add_argument('--output',type=Path,default=Path('outputs/master'))
+    args=p.parse_args()
+    try:
+        if args.command=='make-score':
+            args.output.parent.mkdir(parents=True,exist_ok=True)
+            args.output.write_text(json.dumps(make_score(args.seed,args.direction),ensure_ascii=False,indent=2)+'\n')
+            result={'recipe':str(args.output)}
+        elif args.command=='probe':
+            result=probe(args.output)
+        elif args.command=='directions':
+            result={'sheet':str(direction_studies(args.output))}
+        elif args.command=='render':
+            recipe=validate_score(json.loads(args.recipe.read_text()))
+            result=render_film(recipe,args.output,
+                config=Config(nx=128,ny=72,dye_scale=2) if args.preview else None,
+                size=(960,540) if args.preview else (1920,1080))
+        elif args.command=='resume':
+            if args.frames<0:
+                raise ValueError('--frames must be nonnegative.')
+            sim=Fluid.load(args.checkpoint)
+            if sim.frame+args.frames>1728:
+                raise ValueError('Resume would exceed the score end at frame 1728.')
+            for _ in range(args.frames):sim.step()
+            sim.save(args.output)
+            result={'frame':sim.frame,'state_sha256':sim.state_hash(),'checkpoint':str(args.output)}
+        else:
+            result=verify_media(args.output)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    except (ValueError,RuntimeError,OSError,KeyError,AssertionError) as e:
+        p.exit(2,f'tidal: {type(e).__name__}: {e}\n')
+
+if __name__=='__main__':main()
