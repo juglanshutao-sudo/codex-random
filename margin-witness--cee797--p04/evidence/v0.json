@@ -1,0 +1,103 @@
+{
+  "fine": {
+    "margins": [
+      [
+        10,
+        2,
+        4
+      ],
+      [
+        10,
+        8,
+        6
+      ]
+    ],
+    "cell_order": [
+      "A_yes",
+      "A_no",
+      "B_yes",
+      "B_no"
+    ],
+    "allocations": 9,
+    "attainable_differences": [
+      "-1/5",
+      "0",
+      "1/5",
+      "2/5",
+      "3/5"
+    ],
+    "lower_witness": [
+      [
+        0,
+        2,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        2,
+        0
+      ]
+    ],
+    "upper_witness": [
+      [
+        2,
+        0,
+        2,
+        6
+      ],
+      [
+        6,
+        2,
+        0,
+        2
+      ]
+    ]
+  },
+  "pooled": {
+    "margins": [
+      [
+        20,
+        10,
+        10
+      ]
+    ],
+    "cell_order": [
+      "A_yes",
+      "A_no",
+      "B_yes",
+      "B_no"
+    ],
+    "allocations": 11,
+    "attainable_differences": [
+      "-1",
+      "-4/5",
+      "-3/5",
+      "-2/5",
+      "-1/5",
+      "0",
+      "1/5",
+      "2/5",
+      "3/5",
+      "4/5",
+      "1"
+    ],
+    "lower_witness": [
+      [
+        0,
+        10,
+        10,
+        0
+      ]
+    ],
+    "upper_witness": [
+      [
+        10,
+        0,
+        0,
+        10
+      ]
+    ]
+  }
+}
