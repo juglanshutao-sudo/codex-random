@@ -5,7 +5,6 @@ import os
 import pwd
 import random
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -83,6 +82,59 @@ def oracle_policy(d):
             os.environ['APT_CONFIG'] = old
 
 
+def oracle_status(d):
+    path = d/'status'
+    template = ('Package: scope-test\nArchitecture: amd64\nVersion: 7\n'
+                'Maintainer: Reviewer <review@example.invalid>\nDescription: probe\nStatus: {}\n')
+    cases = []
+    for first in ('install', 'unknown', 'hold', 'deinstall', 'purge'):
+        cases.append((f'{first} ok installed', True, True))
+    cases.extend([('INSTALL REINSTREQ INSTALLED', True, True), ('unknown ok config-files', True, False),
+                  ('hold reinstreq unpacked', True, False), ('bogus nonsense installed', False, False),
+                  ('install nonsense installed', False, False), ('purge ok unknown-state', False, False),
+                  ('bogus ok config-files', False, False), ('hold broken unpacked', False, False),
+                  ('hold installed', False, False)])
+    for words, valid, retained in cases:
+        path.write_text(template.format(words))
+        expected = 0 if valid else 2
+        run('dpkg-query', f'--admindir={d}', '-W', 'scope-test', code=expected)
+        result = subprocess.run([sys.executable, '-B', ROOT/'epoch_ladder.py', '--status', path, '--json'],
+                                capture_output=True, text=True)
+        assert result.returncode == expected, (words, result)
+        if valid:
+            assert json.loads(result.stdout)['counts']['retain'] == int(retained), words
+        else:
+            assert f'{path}:1:' in result.stderr and 'Status' in result.stderr, result.stderr
+    return len(cases)
+
+
+def verify_sweep(d):
+    args = ['--status', ROOT/'examples/status', '--source', 'testing', '500', ROOT/'examples/testing']
+    def audit(weight, *extra):
+        return json.loads(cli(*args, '--source', 'stable', str(weight), ROOT/'examples/stable', '--json', *extra))
+
+    report = audit(1000, '--sweep', 'stable')
+    assert report == json.loads((ROOT/'evidence/sweep.json').read_text())
+    assert report['sweep_source'] == 'stable'
+    sampled = {-32768, -1, 0, 1, 99, 100, 101, 499, 500, 501, 998, 999, 1000, 1001, 32767}
+    checked = 0
+    for weight in sorted(sampled):
+        for row, actual in zip(report['packages'], audit(weight)['packages']):
+            band, = [b for b in row['priority_ranges'] if b['min'] <= weight <= b['max']]
+            win = next((r for r in actual['offers'] if r['reason'] == 'selected'), {})
+            expected = dict(candidate=actual['candidate'], action=actual['action'],
+                            source=win.get('source'), line=win.get('line'))
+            assert band['outcome'] == expected, (weight, band, expected)
+            checked += 1
+    for row in report['packages']:
+        bounds = row['priority_ranges']
+        assert bounds[0]['min'] == -32768 and bounds[-1]['max'] == 32767
+        for left, right in zip(bounds, bounds[1:]):
+            assert left['max'] + 1 == right['min'] and left['outcome'] != right['outcome']
+    cli(*args, '--sweep', 'absent', code=2)
+    return checked
+
+
 def flows(d):
     args = ['--status', ROOT/'examples/status']
     a = ['--source', 'stable', '1000', ROOT/'examples/stable']
@@ -111,4 +163,5 @@ if __name__ == '__main__':
         d = Path(temp)
         print(json.dumps({'dpkg':run('dpkg','--version').splitlines()[0], 'apt':run('apt-cache','--version').strip(),
                           'version_pairs':oracle_versions(), 'apt_candidates':oracle_policy(d),
+                          'status_oracle_cases':oracle_status(d), 'sweep_selections':verify_sweep(d),
                           'installed_snapshot_retain':flows(d)},indent=2))

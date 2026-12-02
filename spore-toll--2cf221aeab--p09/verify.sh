@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-python3 -m unittest -v test_game
+python3 -m unittest -v test_game test_edition
 python3 probe.py > "$tmp/probe"
 cmp "$tmp/probe" evidence/core.jsonl
 python3 campaign.py "$tmp/campaign"

@@ -52,3 +52,37 @@ with tempfile.TemporaryDirectory() as temp:
     incomplete = json.loads(run("--strict", path, rc=1).stdout)
     assert {"no-identity", "malformed-id"} <= {i["code"] for i in incomplete["diagnostics"]}
 print("PASS: scoped aliases, bidirectional trace, depth, roles, CSV round-trip, dangling and ambiguous links, invalid input.")
+
+with tempfile.TemporaryDirectory() as temp:
+    path = Path(temp) / "encoded.xml"
+    for encoding in ("X-NONSENSE", "shift_jis"):
+        path.write_text(f'<?xml version="1.0" encoding="{encoding}"?><premis/>')
+        fail = run(path, rc=2)
+        assert not fail.stdout and "Traceback" not in fail.stderr, fail
+        assert str(path) in fail.stderr and "encoding" in fail.stderr.lower(), fail
+
+derivative = Path("examples/derivative.xml")
+files = [catalog, events, derivative]
+def directed(start, direction, *more, inputs=files):
+    return json.loads(run("--trace", "object", "local", start,
+                          "--direction", direction, *more, *inputs).stdout)
+up = directed("access-jpeg", "upstream")
+down = directed("glass-negative", "downstream")
+assert up == json.loads(Path("evidence/upstream.json").read_text())
+assert set(up["nodes"]) == set(down["nodes"]) and len(up["nodes"]) == 5
+assert all(up["distance"][k] + down["distance"][k] == 4 for k in up["nodes"])
+assert len(up["links"]) == 4 and len(down["links"]) == 4
+assert len(directed("access-jpeg", "downstream")["nodes"]) == 1
+assert len(directed("master-tiff", "upstream", "--hops", "1")["nodes"]) == 2
+with tempfile.TemporaryDirectory() as temp:
+    path = Path(temp) / "role.xml"
+    path.write_text(derivative.read_text().replace(">source<", ">custom<"))
+    limited = directed("access-jpeg", "upstream", inputs=[catalog, events, path])
+    assert len(limited["nodes"]) == 2 and len(limited["links"]) == 1
+    path.write_text(derivative.read_text().replace(">master-tiff<", ">access-jpeg<"))
+    cycle = directed("access-jpeg", "upstream", "--hops", "999", inputs=[catalog, events, path])
+    assert len(cycle["nodes"]) == 2 and len(cycle["links"]) == 2
+csv_edges = csv.DictReader(io.StringIO(run("--trace", "object", "local", "access-jpeg",
+                                           "--direction", "upstream", "--format", "csv", *files).stdout))
+assert sorted(int(r["distance"]) for r in csv_edges if r["record"] == "entity") == list(range(5))
+print("PASS: unknown and unsupported XML codecs return 2; two-generation upstream/downstream, role ambiguity, cycle, CSV witness and hop boundary.")

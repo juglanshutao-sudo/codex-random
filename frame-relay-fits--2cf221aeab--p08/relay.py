@@ -115,6 +115,37 @@ def decimal(v):
         s = s.rstrip('0').rstrip('.')
     return ('-' if v < 0 else '') + s
 
+def card_number(value):
+    """Choose an exact spelling for the 70-character FITS value field."""
+    fixed = decimal(value)
+    if len(fixed) <= 70:
+        return fixed
+    sign = '-' if value < 0 else ''
+    whole, _, fraction = fixed.lstrip('-').partition('.')
+    digits = (whole + fraction).lstrip('0')
+    significant = digits.rstrip('0')
+    # value = signed significant integer times 10**scale.
+    scale = len(digits) - len(significant) - len(fraction)
+    # A short integer mantissa is usually enough. Moving its decimal point
+    # can keep the exponent in the supported range near the input boundary.
+    candidates = []
+    for places in range(len(significant)):
+        exponent = scale + places
+        if abs(exponent) <= 308:
+            split = len(significant) - places
+            mantissa = significant[:split]
+            if places:
+                mantissa += '.' + significant[split:]
+            candidates.append(f'{sign}{mantissa}E{exponent}')
+    # A product can have a positive scale over 308 yet a shifted integer
+    # mantissa can still fit in one card with exponent +308.
+    if scale > 308:
+        candidates.append(sign + significant + '0'*(scale-308) + 'E308')
+    if scale + len(significant) <= -308:
+        leading = -(scale + len(significant) + 308)
+        candidates.append(sign + '.' + '0'*leading + significant + 'E-308')
+    return min([fixed, *candidates], key=len)
+
 @dataclass
 class Frame:
     ref: tuple
@@ -183,10 +214,10 @@ def cut(src, units, index, section, output):
             fields[k]=hdu.header[k]
     fields.update(CTYPE1="'LINEAR'", CTYPE2="'LINEAR'")
     for i in range(2):
-        fields[f'CRPIX{i+1}']=decimal(mapped.ref[i])
-        fields[f'CRVAL{i+1}']=decimal(mapped.val[i])
+        fields[f'CRPIX{i+1}']=card_number(mapped.ref[i])
+        fields[f'CRVAL{i+1}']=card_number(mapped.val[i])
         for j in range(2):
-            fields[f'CD{i+1}_{j+1}']=decimal(mapped.cd[2*i+j])
+            fields[f'CD{i+1}_{j+1}']=card_number(mapped.cd[2*i+j])
     need(not output.exists(), f"Destination already exists: {output}")
     bpp = abs(hdu.bitpix)//8
     first = min(x,z)-1

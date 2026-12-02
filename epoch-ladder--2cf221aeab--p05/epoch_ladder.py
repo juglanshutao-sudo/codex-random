@@ -7,7 +7,7 @@ import lzma
 import re
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cmp_to_key, lru_cache
 from pathlib import Path
 
@@ -117,21 +117,29 @@ class Offer:
     line: int
 
 
+def fully_installed(raw):
+    words = raw.lower().split()
+    if len(words) != 3:
+        raise InputError('Status must contain selection, error flag, and lifecycle')
+    selection, flag, state = words
+    if selection not in {'unknown', 'install', 'hold', 'deinstall', 'purge'}:
+        raise InputError(f'invalid Status selection {selection!r}')
+    if flag not in {'ok', 'reinstreq'}:
+        raise InputError(f'invalid Status error flag {flag!r}')
+    if state not in {'not-installed', 'config-files', 'half-installed', 'unpacked',
+                     'half-configured', 'triggers-awaited', 'triggers-pending', 'installed'}:
+        raise InputError(f'invalid Status lifecycle {state!r}')
+    return state == 'installed'
+
+
 def read_index(path, source, priority, inventory, installed=None):
     for line, stanza in paragraphs(path):
         try:
             name = stanza['package']
             if not re.fullmatch(r'[a-z0-9][a-z0-9+.-]+', name):
                 raise InputError('invalid package name')
-            if installed is not None:
-                status = stanza['status'].split()
-                if len(status) != 3 or status[2] not in {
-                    'not-installed', 'config-files', 'half-installed', 'unpacked',
-                    'half-configured', 'triggers-awaited', 'triggers-pending', 'installed',
-                }:
-                    raise InputError('invalid Status')
-                if status[2] != 'installed':
-                    continue
+            if installed is not None and not fully_installed(stanza['status']):
+                continue
             arch = stanza['architecture']
             if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', arch):
                 raise InputError('invalid architecture')
@@ -177,6 +185,32 @@ def trace(offers, current):
     return dict(installed=current, action=action, candidate=best.version if best else None, offers=rows)
 
 
+def priority_sweep(offers, current, label):
+    """Partition the signed priority range at every possible change of winner."""
+    fixed = [offer for offer in offers if offer.source != label]
+    selected_fixed = next((r for r in trace(fixed, current)['offers'] if r['reason'] == 'selected'), None)
+    # Archive eligibility changes at 1 and 1000. Within those bands the
+    # archive winner is fixed, and can overtake the fixed winner only at
+    # its priority (version tie break) or one integer above it.
+    cuts = {-32768, 1, 1000, 32768}
+    if selected_fixed:
+        fixed_priority = selected_fixed['priority']
+        cuts.update((fixed_priority, fixed_priority + 1))
+    boundaries = sorted(cuts)
+    intervals = []
+    for low, stop in zip(boundaries, boundaries[1:]):
+        trial = [replace(o, priority=low) if o.source == label else o for o in offers]
+        result = trace(trial, current)
+        winner = next((r for r in result['offers'] if r['reason'] == 'selected'), {})
+        outcome = dict(candidate=result['candidate'], action=result['action'],
+                       source=winner.get('source'), line=winner.get('line'))
+        if intervals and intervals[-1]['outcome'] == outcome:
+            intervals[-1]['max'] = stop - 1
+        else:
+            intervals.append(dict(min=low, max=stop - 1, outcome=outcome))
+    return intervals
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--status', required=True, help='installed dpkg status snapshot')
@@ -184,6 +218,7 @@ def main():
     parser.add_argument('--json', action='store_true', help='print the full decision trace as JSON')
     parser.add_argument('--explain', action='store_true', help='include each candidate reason in the text output')
     parser.add_argument('--fail-downgrade', action='store_true', help='exit 1 if any selected candidate is older')
+    parser.add_argument('--sweep', metavar='LABEL', help='find priority ranges that change the winning offer from a source')
     args = parser.parse_args()
     installed = {}
     inventory = defaultdict(list)
@@ -197,20 +232,34 @@ def main():
             if not re.fullmatch(r'-?[0-9]{1,5}', priority) or not -32768 <= int(priority) <= 32767:
                 raise InputError(f'priority outside signed 16-bit range: {priority!r}')
             read_index(path, label, int(priority), inventory)
+        if args.sweep is not None and (args.sweep not in labels or args.sweep == '@installed'):
+            raise InputError(f'unknown archive for --sweep: {args.sweep!r}')
     except (OSError, EOFError, ValueError, lzma.LZMAError) as e:
         parser.exit(2, f'epoch-ladder: {e}\n')
     rows = [dict(package=key[0], architecture=key[1], **trace(offers, installed.get(key)))
             for key, offers in sorted(inventory.items())]
+    if args.sweep:
+        for row in rows:
+            key = (row['package'], row['architecture'])
+            if any(o.source == args.sweep for o in inventory[key]):
+                row['priority_ranges'] = priority_sweep(inventory[key], installed.get(key), args.sweep)
     counts = {action: sum(r['action'] == action for r in rows)
               for action in ('new', 'retain', 'upgrade', 'downgrade', 'unavailable')}
     if args.json:
-        print(json.dumps(dict(schema=1, counts=counts, packages=rows), indent=2))
+        report = dict(schema=1, counts=counts, packages=rows)
+        if args.sweep:
+            report['sweep_source'] = args.sweep
+        print(json.dumps(report, indent=2))
     else:
         for r in rows:
             print(f"{r['package']}:{r['architecture']}  {r['action']:11} {r['installed'] or '—'} → {r['candidate'] or '—'}")
             if args.explain:
                 for offer in r['offers']:
                     print(f"  {offer['source']}:{offer['line']}  {offer['version']}  pin={offer['priority']}  {offer['reason']}")
+            for band in r.get('priority_ranges', []):
+                outcome = band['outcome']
+                print(f"  {args.sweep} pin {band['min']}..{band['max']}: {outcome['action']} "
+                      f"{outcome['candidate'] or '—'} ({outcome['source'] or 'no source'})")
         print('  '.join(f'{k}={v}' for k, v in counts.items()))
     return int(args.fail_downgrade and counts['downgrade'] > 0)
 

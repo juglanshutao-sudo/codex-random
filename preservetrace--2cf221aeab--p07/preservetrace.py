@@ -35,7 +35,10 @@ def read_xml(path):
     parser.CharacterDataHandler = tree.data
     parser.StartDoctypeDeclHandler = reject_dtd
     with path.open("rb") as file:
-        parser.ParseFile(file)
+        try:
+            parser.ParseFile(file)
+        except LookupError as exc:
+            raise ValueError(f"unsupported XML encoding: {exc}") from exc
     return tree.close()
 
 
@@ -122,7 +125,7 @@ class Archive:
                 self.issues.append(dict(code=status + "-link", at=link["declared_by"],
                                         field=link["field"], occurrence=link["occurrence"]))
 
-    def report(self, query=None, hops=4):
+    def report(self, query=None, hops=4, direction="both"):
         if not query:
             return dict(nodes=self.nodes, links=self.links, diagnostics=self.issues)
         matches = self.index.get(tuple(query), [])
@@ -132,6 +135,9 @@ class Archive:
         distance = {origin: 0}
         queue = deque([origin])
         links = set()
+        # With directed queries, only explicit event-side object roles establish
+        # a direction. An unqualified reverse declaration cannot establish one.
+        approach, leave = ("outcome", "source") if direction == "upstream" else ("source", "outcome")
         while queue:
             here = queue.popleft()
             if distance[here] >= hops:
@@ -140,6 +146,10 @@ class Archive:
                 continue
             for i in self.incident[here]:
                 link = self.links[i]
+                if direction != "both":
+                    role = leave if here == link["declared_by"] else approach
+                    if link["field"] != "linkingObjectIdentifier" or role not in link["roles"]:
+                        continue
                 links.add(i)
                 if link["status"] == "resolved":
                     other = (link["candidates"][0] if link["declared_by"] == here
@@ -147,7 +157,8 @@ class Archive:
                     if other not in distance:
                         distance[other] = distance[here] + 1
                         queue.append(other)
-        return dict(origin=origin, hops=hops, distance=distance,
+        context = {"direction": direction} if direction != "both" else {}
+        return dict(**context, origin=origin, hops=hops, distance=distance,
                     nodes={k: self.nodes[k] for k in distance},
                     links=[self.links[i] for i in sorted(links)],
                     diagnostics=[d for d in self.issues if d.get("at") in distance or
@@ -178,12 +189,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--trace", nargs=3, metavar=("KIND", "TYPE", "VALUE"))
+    parser.add_argument("--direction", choices=("both", "upstream", "downstream"), default="both",
+                        help="with an object trace, follow explicit source/outcome role declarations")
     parser.add_argument("--hops", type=int, default=4, help="maximum reference hops (default 4)")
     parser.add_argument("--format", choices=("json", "csv"), default="json")
     parser.add_argument("--strict", action="store_true", help="exit 1 on diagnostics in report")
     args = parser.parse_args()
     if args.hops < 0:
         parser.error("--hops must be nonnegative")
+    if args.direction != "both" and (not args.trace or args.trace[0] != "object"):
+        parser.error("directed traversal requires --trace object TYPE VALUE")
     archive = Archive()
     try:
         seen = set()
@@ -197,7 +212,7 @@ def main():
             except (ValueError, expat.ExpatError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
         archive.finish()
-        report = archive.report(args.trace, args.hops)
+        report = archive.report(args.trace, args.hops, args.direction)
         if args.format == "json":
             print(json.dumps(report, ensure_ascii=False, indent=2))
         else:

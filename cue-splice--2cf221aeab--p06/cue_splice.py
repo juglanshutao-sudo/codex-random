@@ -12,6 +12,7 @@ import sys
 from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from edl import load_edl
 from timecode import CLOCKS
 
 
@@ -44,8 +45,11 @@ def load_table(path, fields):
     return rows, hashlib.sha256(raw).hexdigest()
 
 
-def read_segments(clock, path):
-    rows, digest = load_table(path, ["segment", "source_in", "source_out", "record_in"])
+def read_segments(clock, path, reel=None):
+    if reel is None:
+        rows, digest = load_table(path, ["segment", "source_in", "source_out", "record_in"])
+    else:
+        rows, digest = load_edl(path, clock, reel)
     segments = []
     end_of_day = "24:00:00" + (";" if clock.drop else ":") + "00"
     for line, (name, src, out, dst) in rows:
@@ -75,9 +79,9 @@ def csv_bytes(header, rows):
     return stream.getvalue().encode("utf-8")
 
 
-def reconform(rate, cue_path, edit_path):
+def reconform(rate, cue_path, edit_path, reel=None, coverage=False):
     clock = CLOCKS[rate]
-    segments, edit_hash = read_segments(clock, edit_path)
+    segments, edit_hash = read_segments(clock, edit_path, reel)
     rows, cue_hash = load_table(cue_path, ["cue", "name", "source_tc"])
     cues = []
     for line, (key, name, tc) in rows:
@@ -118,11 +122,33 @@ def reconform(rate, cue_path, edit_path):
         "record_triggers": len(sheet), "cue_counts": {s: statuses[s] for s in ("mapped", "reused", "deleted")},
         "input_sha256": {"cues": cue_hash, "edits": edit_hash},
     }
-    return {
+    if reel is not None:
+        summary["edl_reel"] = reel
+    output = {
         "prompts.csv": csv_bytes(["cue", "name", "record_tc", "segment"], sheet),
         "audit.csv": csv_bytes(["cue", "name", "source_tc", "status", "segment", "record_tc", "delta_frames"], audit),
         "summary.json": (json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode(),
     }
+    if coverage:
+        # Count how many destination copies each source frame has, including
+        # internal gaps where the cue list may contain no trigger to warn us.
+        changes = Counter()
+        for segment in segments:
+            changes[segment.start] += 1
+            changes[segment.stop] -= 1
+        spans = []
+        copies = 0
+        start = None
+        for point, delta in sorted(changes.items()):
+            if delta == 0:
+                continue
+            if start is not None:
+                spans.append((start, point, copies, (point - start) * copies))
+            copies += delta
+            start = point
+        output["coverage.csv"] = csv_bytes(
+            ["source_in_frame", "source_out_frame", "copies", "record_frames"], spans)
+    return output
 
 
 def publish(target, files):
@@ -146,9 +172,11 @@ def main():
     parser.add_argument("cues", type=Path)
     parser.add_argument("edits", type=Path)
     parser.add_argument("output", type=Path, help="new ZIP containing prompts.csv, audit.csv and summary.json")
+    parser.add_argument("--edl-reel", help="read cuts-only CMX 3600; match this source reel")
+    parser.add_argument("--coverage", action="store_true", help="include source frame coverage by multiplicity")
     args = parser.parse_args()
     try:
-        files = reconform(args.rate, args.cues, args.edits)
+        files = reconform(args.rate, args.cues, args.edits, args.edl_reel, args.coverage)
         publish(args.output, files)
     except (OSError, ValueError) as exc:
         print(f"cue-splice: {exc}", file=sys.stderr)

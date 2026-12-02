@@ -48,3 +48,28 @@ class Crops(unittest.TestCase):
             self.assertEqual(path.read_bytes(),b'keep')
         with self.assertRaises(ValueError):
             scan(io.BytesIO(sample()[:-1]))
+
+class CalibrationCards(unittest.TestCase):
+    def test_exponent_cards_and_unencodable_product(self):
+        from fractions import Fraction
+        from relay import number
+        cases = [
+            ({'CDELT1': '1E-80'}, 'CD1_1', Fraction(1, 10**80)),
+            ({'CRVAL1': '1E+80'}, 'CRVAL1', Fraction(10**80)),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for extra, key, expected in cases:
+                src = io.BytesIO(sample(extra=extra))
+                target = Path(tmp)/key
+                cut(src, scan(src), 1, '2:4,2:4', target)
+                raw = target.read_bytes()
+                self.assertEqual(number(scan(io.BytesIO(raw))[0].header, key), expected)
+                self.assertEqual(struct.unpack_from('>9h',raw,BLOCK),
+                                 (22,23,24,32,33,34,42,43,44))
+            # The exact product has 100 significant digits, more than a card can hold.
+            coeff = '9'*50
+            src = io.BytesIO(sample(extra={'CDELT1': coeff, 'PC1_1': coeff}))
+            target = Path(tmp)/'too-long'
+            with self.assertRaisesRegex(ValueError, 'Cannot encode CD1_1 exactly'):
+                cut(src, scan(src), 1, '2:4,2:4', target)
+            self.assertFalse(target.exists())

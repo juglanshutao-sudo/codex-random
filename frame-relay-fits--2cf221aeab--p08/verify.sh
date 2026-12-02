@@ -15,3 +15,9 @@ cmp evidence/reverse.json "$tmp/proof"
 python3 relay.py inventory "$tmp/cut.fits" > "$tmp/out"
 if python3 relay.py cut "$tmp/input.fits" 1:2,9:90 "$tmp/bad" --hdu 1; then exit 1; fi
 test ! -e "$tmp/bad"
+if python3 -c 'from ctypes.util import find_library; import sys; sys.exit(not find_library("cfitsio"))'; then
+    python3 native_check.py > "$tmp/native"
+    cmp evidence/cfitsio.json "$tmp/native"
+else
+    echo "CFITSIO interoperability skipped: shared library unavailable" >&2
+fi

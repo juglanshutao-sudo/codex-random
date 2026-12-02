@@ -15,6 +15,16 @@ python3 preservetrace.py --strict examples/events.xml
 
 第一条用条码别名找到 TIFF 母版，再找到 2026-03-17 的 capture 事件、底片与采集设备。第二条写出可重读的完整 CSV。第三条单独检查事件移交包，输出三条未解析引用并返回 1。示例由本项目原创。[完整查询输出](evidence/trace.json)
 
+## 追溯两代来源
+
+```sh
+python3 preservetrace.py --trace object local access-jpeg --direction upstream examples/catalog.xml examples/events.xml examples/derivative.xml
+```
+
+访问 JPEG 的上游依次为迁移事件、TIFF 母版、捕获事件与底片。以 `glass-negative` 为起点，改用 `--direction downstream` 可逐步查到两个后代。每一步均附原始标识符、声明节点、字段序号和原始角色，图分叉时列出所有可达证据。跳数仍按声明计，两代关系通常需要四跳。
+
+有向模式仅沿事件明确声明的 `source` 和 `outcome` 精确词值遍历。未标角色与其他词表可用默认双向模式查看；歧义引用只列候选。无结果只表示在输入与跳数范围内没有相应声明。多个输入/结果只证明参与同一事件；工具不能据此区分其中哪些比特被派生。[两代查询实测](evidence/upstream.json)
+
 ## 读结果
 
 - 查询键由实体类别、标识类型、标识值组成。大小写有意义，元素值去除首尾空白。对象可以有多个等价标识。查询有多个匹配时错误退出，列出全部出处。

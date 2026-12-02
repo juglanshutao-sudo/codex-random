@@ -30,3 +30,17 @@ The tool does not interpret detector-specific metadata or compute positions on t
 - CFITSIO supports rectangular and mirror-reversed sections. Its binary-format coverage and performance exceed this focused implementation. [CFITSIO implementation](https://github.com/HEASARC/cfitsio/blob/develop/imcompress.c)
 
 [Source inspection and project agreement](DESIGN.md) · [Stage evidence](STAGES.md)
+
+## Comparison with native FITS I/O
+
+The default verification uses CFITSIO when its shared library is installed. CFITSIO creates a double-precision FITS exposure, Frame Relay cuts across both reversed axes, and CFITSIO reopens the result and checks twelve sample values, dimensions, and the extreme calibration cards −1E−80 and 1E80. Run independently with `python3 native_check.py`. Frame Relay encodes decimal calibrations exactly, selecting an exponential spelling when a fixed one exceeds a FITS card. Input exponent magnitudes up to 308 are supported. If the transformed coefficient cannot fit exactly in a single supported FITS card, the crop exits before publication.
+
+A separate run used pixel data from Astropy's WFPC2 observation fixture, image extension 1 of root U2EQ0201T. CFITSIO decoded the 40 × 40 plane and wrote a test input with explicit linear detector axes. The receipt covers those measured pixel values in the test frame. The source's celestial calibration was discarded for this experiment. Actual camera operation and sky-coordinate transformations were outside its scope. To repeat on a machine with CFITSIO, download Astropy's fixture under the name `test0.fits`, then compare the JSON to [the observation receipt](evidence/wfpc2.json). The script verifies the fixture's SHA-256 before reading pixels.
+
+```sh
+curl -fLsS -H 'Accept: application/vnd.github.raw+json' \
+  https://api.github.com/repos/astropy/astropy/git/blobs/da03f268d99793a590b084b7291a6c9c26589d76 -o test0.fits
+python3 native_check.py --wfpc2 test0.fits
+```
+
+[Astropy FITS test fixture](https://github.com/astropy/astropy/blob/main/astropy/io/fits/tests/data/test0.fits) · [CFITSIO receipt](evidence/cfitsio.json)

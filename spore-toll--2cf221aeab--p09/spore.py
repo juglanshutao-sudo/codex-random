@@ -119,6 +119,29 @@ class Board:
         return {self.coord(i): self.solve(self.advance(self.start, i)[0]) is not None
                 for i in self.moves(self.start)}
 
+    def hint(self, route, reveal=False):
+        """Assess the current pencil position; reveal at most one move on request."""
+        states = [self.start]
+        for move in route:
+            states.append(self.advance(states[-1], move)[0])
+        state = states[-1]
+        if self.won(state):
+            return dict(status='won')
+        path = self.solve(state)
+        if path is None:
+            for turn in range(len(states)-2, -1, -1):
+                if self.solve(states[turn]) is not None:
+                    return dict(status='cannot_win', rewind_to_completed_turn=turn)
+            return dict(status='board_has_no_win')
+        legal = list(self.moves(state))
+        viable = sum(self.solve(self.advance(state, i)[0]) is not None for i in legal)
+        advice = dict(status='in_play', legal_choices=len(legal), winning_choices=viable)
+        if reveal:
+            after, reply = self.advance(state, path[0])
+            advice.update(move=self.coord(path[0]), enzyme_after=after.enzyme,
+                          rival_reply=self.coord(reply) if reply is not None else None)
+        return advice
+
     def replay(self, route):
         result = []
         state = self.start
@@ -159,11 +182,13 @@ def main():
     gen = sub.add_parser('generate')
     gen.add_argument('seed', type=int)
     gen.add_argument('--tier', type=int, choices=(1,2,3), default=2)
-    for name in ['solve','replay','print']:
+    for name in ['solve','replay','hint','print']:
         p = sub.add_parser(name)
         p.add_argument('board', type=Path)
-        if name == 'replay':
+        if name in ('replay','hint'):
             p.add_argument('moves', nargs='*')
+        if name == 'hint':
+            p.add_argument('--reveal', action='store_true')
         if name == 'print':
             p.add_argument('pdf', type=Path)
     args = parser.parse_args()
@@ -176,7 +201,9 @@ def main():
             require(args.pdf.resolve() != args.board.resolve(), "choose a separate output file")
             print_edition([board],args.pdf)
             return
-        if args.command == 'replay':
+        if args.command == 'hint':
+            value = board.hint([board.index(c) for c in args.moves], args.reveal)
+        elif args.command == 'replay':
             value = board.replay([board.index(c) for c in args.moves])
         else:
             solution = board.solve()

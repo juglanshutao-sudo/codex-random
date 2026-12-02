@@ -29,3 +29,11 @@ cat rehearsal/audit.csv
 [原始样本结果](evidence/)包含手算样例和由独立 FFmpeg 帧号算法比对的原始计数。安装了 libavutil 的系统可用 `python3 -B check_clock.py` 重做外部核查。主套件只需要 Python。扫描源区间起止事件并在每个触发点展开活动匹配，以输出数量为主要扩张因素；若大量段复用同一片段，审计输出会随匹配数增长。所有输入和输出在内存中处理。
 
 [立项与四份原始参照](DESIGN.md)记录了 QLab 的逐提示触发方式、Matchbox 的切点修正历史、FFmpeg 的丢帧计数实现和编辑人员关于漏项的实际问题。源代码为本项目独立实现。签核前应复查上游提供的匹配段，并在排练中确认实际效果。
+
+## 从剪辑台的 CMX 3600 清单重套底
+
+```sh
+python3 -B cue_splice.py --rate 29.97df --edl-reel OLD --coverage examples/cues.csv examples/rehearsal.edl rehearsal-edl.zip
+```
+
+指定代表旧画面的源带名。示例中的插入镜头属于另一盘源带，旧画面最后两帧则在新片中出现两次。支持单视频轨、整数帧等速直切和明确的 FCM；逐条验证源/目标时长、整条记录时间轴的重叠和事件 ID。溶解、变速或混合轨要先在剪辑台处理。源区间覆盖表 `coverage.csv` 使用从零起算的整数帧与排他终点，列出所选源带最小到最大剪点之间每段帧被使用几次，零次的区段也保留。只有启用开关才附该表。[已生成的排练包](evidence/rehearsal-edl.zip)
