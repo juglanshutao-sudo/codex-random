@@ -8,7 +8,11 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "交错时针 · Crossing Hands",
   "core_mechanism": "编排两枚圆盘指针的同步运动，通过交叉交换货物并准确送达。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V1",
+  "status": "V1 已保存，独立评审中",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python -m http.server 3000",
+  "demo": "index.html",
+  "preview": "evidence/v1-desktop.png",
+  "verified_source_commit": "5406b4f837e7b6db44df44c84f38a775be62771e"
 }
