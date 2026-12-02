@@ -32,3 +32,5 @@
 热网络结论限于软件仿真。绘图与纸面作品检查到实际渲染和输出文件，未在物理绘图仪或打印机上试制。声音检查包括 PCM 解码、回读及虚拟音频设备播放，未做扬声器监听。FITS 处理限于显式声明的线性检测器坐标。声谱、纸面及命令行形式均可从仓库本地使用，无需公开部署。
 
 [批次执行与登记依据](execution.md) · [候选和参照资料](discovery/) · [共同登记的接纳提交](https://github.com/juglanshutao-sudo/codex-random/commit/0250c2e62ba7bd4595f072a4c5a3ef17d0907993) · [批次保存分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-2cf221aeab) · [全库展示入口](../../catalog/README.md)
+
+最终合批前从提交 `d6e59c5add17bb9736ab7c29f6b264a7d489f652` 导出本批独立源码树，在空目录依次执行全部 16 个入口，退出码为 0。复验前后逐字节检查，未改变或新增任何源码树文件。[全套运行输出](clean-run.log)
