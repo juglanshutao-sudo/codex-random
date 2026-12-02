@@ -35,7 +35,7 @@
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 独立评审中。局部竞争的空间殖民分枝，记录生长结构 [体验](../../vein-garden--a93e6c--p10/index.html) [审查](../../vein-garden--a93e6c--p10/docs/reviews/independent-v1.md)
 - [Vowel Glass](../../vowel-glass--33f78d6c--p15/) · 独立审查中。逐采样插值声源、基频与三个复数谐振器的中心频率 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav)
 
-## 完整游戏（45）
+## 完整游戏（46）
 
 - [Button Escrow · 纽扣寄售桌](../../button-escrow--fen--p10/) · 已完成。共享报价池、过牌累积、不同可兑现颜色和对手有限储备 [体验](../../button-escrow--fen--p10/index.html) [审查](../../button-escrow--fen--p10/../_lab/batches/20261201-fen-781d/reviews/P10-final.md)
 - [双岸播棋](../../cairn-pass--c792--p15/) · 研发与独立复验通过。在双岸播棋中连续行棋、吃子和收官，与搜索对手竞技 [体验](../../cairn-pass--c792--p15/evidence/match.txt) [审查](../../cairn-pass--c792--p15/../_lab/batches/20261201-c79237b0b4/reviews/P15-review.md)
@@ -82,6 +82,7 @@
 - [Twist Domino](../../twist-domino--af1d--p09/) · 开发中。Draft oriented double-ended domino ribbons to extend paired lanes; the final twisted seam cross-matches lane values, with limited swaps and a searched opponent
 - [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 完成。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演 [体验](../../undertow-tricks--a9f31e--p15/index.html) [审查](../../undertow-tricks--a9f31e--p15/docs/review.md)
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · 独立审查中。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/README.md) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
+- [烛影小剧场](../../wick-press--4326--p16/) · 独立复验中。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-review.md)
 
 ## 实用独立软件（106）
 

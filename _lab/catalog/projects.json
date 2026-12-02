@@ -6413,6 +6413,21 @@
     "path": "whisper-table--f032a235--p09"
   },
   {
+    "title": "烛影小剧场",
+    "summary": "Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放",
+    "category": "B",
+    "status": "独立复验中",
+    "source": "wick-press--4326--p16/project.json",
+    "source_sha256": "57018285249c0f75029c8cbf26a3ed0989cdff72f72a12bd3a8d1bf5597256ab",
+    "project_id": "20261201-43268cd3-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-43268cd3/reviews/P16-review.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 4416 --bind 127.0.0.1",
+    "batch_id": "20261201-43268cd3",
+    "path": "wick-press--4326--p16"
+  },
+  {
     "title": "侧台道具预置簿",
     "summary": "逐提示检查带副本标识的道具保管人与位置及复位链",
     "category": "C",

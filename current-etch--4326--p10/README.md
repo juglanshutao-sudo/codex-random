@@ -30,7 +30,7 @@ node tests/plot.cjs
 python3 tests/browser.py
 ```
 
-Node 18+ 可运行核心检验。浏览器检验使用 Python 3.10+、Playwright 与 Chromium，会临时启动回环 HTTP 服务。检验覆盖直线、圆、奇点、距离、版号复现、坏输入、大小屏操作、重载、下载和重新导入；独立 XML 解析器检查实际文件几何，第二次导出与第一次逐字节比较。[V0 数值](evidence/v0.json) · [浏览器结果](evidence/browser.json) · [手机实拍](evidence/mobile.png) · [开发及参照](docs/development.md)
+Node 18+ 可运行核心检验。浏览器检验使用 Python 3.10+、Playwright 与 Chromium，会临时启动回环 HTTP 服务。检验覆盖直线、圆、奇点、距离、版号复现、坏输入、大小屏操作、重载、下载和重新导入；独立 XML 解析器检查实际文件几何，第二次导出与第一次逐字节比较。[V0 数值](evidence/v0.json) · [浏览器结果](evidence/browser.json) · [390 × 844 Chromium 移动视口截图](evidence/mobile.png) · [开发及参照](docs/development.md)
 
 代码、印版和图标为本项目原创，随 [MIT 许可](LICENSE) 分发。UI 使用系统字体，其实际字形取决于设备。实物打印尚未验证。
 
