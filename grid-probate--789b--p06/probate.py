@@ -33,8 +33,14 @@ class Audit:
 
     def check(self, name, stored, computed, locations, regions):
         ok = stored == computed
+        spans = []
+        for region in regions:
+            if isinstance(region, str):
+                spans.extend(self.result["byte_regions"][region])
+            else:
+                spans.append(region)
         self.result["checks"].append(dict(name=name, ok=ok, stored=stored, computed=computed,
-                                         storage_offsets=locations, regions=regions))
+                                         storage_offsets=locations, regions=regions, resolved_ranges=spans))
         if not ok:
             self.finding("checksum", locations[0], f"{name} differs")
 

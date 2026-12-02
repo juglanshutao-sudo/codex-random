@@ -50,6 +50,19 @@ def render(report):
     return "\n".join(lines)+"\n"
 
 
+def explain_offset(report, position):
+    if not 0 <= position < report["size"]:
+        raise ValueError(f"offset {position} outside input")
+    checks = [item["name"] for item in report["checks"]
+              if any(start <= position < end for start, end in item["resolved_ranges"])]
+    stored = [item["name"] for item in report["checks"] if position in item["storage_offsets"]]
+    fields = [item for item in report["fields"] if item["offset"] <= position <= item["nul"]]
+    slots = [slot["id"] for slot in report["slots"]
+             if any(slot["clue_offset"] == item["offset"] for item in fields)]
+    return dict(offset=position, checksum_inputs=checks, checksum_storage=stored,
+                fields=[item["role"] for item in fields], clue_slots=slots)
+
+
 def write_output(target, content):
     temp_path = None
     try:
@@ -68,6 +81,8 @@ def main(argv=None):
     parser.add_argument("puzzle", type=Path, help="binary .puz input (up to 2 MiB)")
     parser.add_argument("--json", action="store_true", help="machine-readable audit with byte ranges")
     parser.add_argument("-o", "--output", type=Path, help="save report atomically to this path")
+    parser.add_argument("--offset", type=int, action="append", default=[],
+                        help="trace a zero-based file offset to checksum domains and clue slots; repeatable")
     args = parser.parse_args(argv)
     try:
         if args.output and args.output.exists() and args.output.samefile(args.puzzle):
@@ -77,7 +92,13 @@ def main(argv=None):
         if len(data) > MAX_BYTES:
             raise ValueError("input exceeds 2 MiB")
         report = inspect(data)
+        traces = [explain_offset(report, position) for position in args.offset]
+        if traces:
+            report["offset_traces"] = traces
         content = json.dumps(report, ensure_ascii=False, indent=2)+"\n" if args.json else render(report)
+        if traces and not args.json:
+            for trace in traces:
+                content += f"@{trace['offset']} " + json.dumps(trace, ensure_ascii=False) + "\n"
         if args.output:
             write_output(args.output, content)
         else:
