@@ -15,7 +15,19 @@
 
 两组操作同时改变了搜索策略及跨越固定对象的权限。已向作者提出针对同一批 64 个输入加入限制跨越的贪心消融。将 V1 差异解释为策略组合的结果。
 
-最终版本复验待作者冻结 V2/V3。
+## V2/V3 方法终审 · PASS
+
+终验提交 `ca8fadb5c87ba8ca0083b4b150d51165528a71fc`。`compact.py` SHA-256 `ff03af41fdc216310732b570cce76c5d3911e9e86b613853766e1980f8fdc558`，`followup.py` SHA-256 `894e9851bb9577efb1baf8ae0650cd9cd723e1ad3dc3c30479ff1fa0d97e0d72`。在独立快照执行 10 项测试，复验原始基准，并重建后续数据。
+
+```bash
+python3 -B -m unittest -q
+python3 -B run.py ablation --out /tmp/f9methods/final/ablation
+diff -r evidence/v2 /tmp/f9methods/final/ablation
+python3 -B run.py frontiers --out /tmp/f9methods/final/frontiers
+diff -r evidence/v3 /tmp/f9methods/final/frontiers
+```
+
+两批归档逐字节吻合。独立枚举端点，只在源和目标间无固定字节时允许区内移动，核对 87 个输入的三种策略最终布局、复制量及最大空洞。在 64 对主案例中，区内贪心相对滑动平均增加 0.625 字节；同一贪心放宽跨区权限再增加 2.25 字节。前者有 4 对变差。再以剩余预算递减的穷举，在 16 个小堆 × 5 档预算 × 2 种权限下复核最优孔洞及达到其所需的最少复制量，160 项全部吻合。此前策略与权限混合的解释问题已由事后消融关闭。结果适用于固定布局及单次按复制字节计费的模型，未估计真实停顿或内存吞吐。
 
 ## 可重做的独立检查
 
@@ -94,3 +106,50 @@ print('All 80 non-control layouts regenerate independently')
 
 </details>
 
+<details><summary>p02_final.py</summary>
+
+`PYTHONPATH=. python3 -B /tmp/f9methods/p02_final.py` · SHA-256 `8f518cf86a9c7a9da6695673ee62a5e08eeb06ff0b1c9e7176414149d4425042`
+
+```python
+from p02pin_check import candidates,shape,exact,greedy,stable
+from functools import lru_cache
+import csv,json
+from statistics import mean
+def legal(s,p,b,restricted):
+    for h,n,j,q in candidates(s,p,b):
+        i=s.index(h)
+        if not restricted or not (set(s[min(i,j):max(i,j)]) & set(p)):
+            yield h,n,j,q
+def regional(s,p,b):
+    start=b
+    while True:
+        options=[(-shape(q)[0],-shape(q)[1],n,h,j,q) for h,n,j,q in legal(s,p,b,True) if shape(q)>shape(s)]
+        if not options:break
+        _,_,n,_,_,s=min(options);b-=n
+    return s,start-b
+@lru_cache(None)
+def opt(s,p,b,restricted):
+    best=(shape(s)[0],0)
+    for h,n,j,q in legal(s,p,b,restricted):
+        l,neg=opt(q,p,b-n,restricted)
+        best=max(best,(l,neg-n))
+    return best
+d=[[],[]]
+for row in map(json.loads,open('evidence/v2/plans.jsonl')):
+    for name,fn in [('slide',stable),('regional',regional),('unrestricted',greedy)]:
+        final,cost=fn(row['layout'],row['pins'],row['budget'])
+        result=row['policies'][name];assert (result['final'],result['largest'],result['copied'])==(final,shape(final)[0],cost)
+    if row['family']=='primary':
+        l=[row['policies'][k]['largest'] for k in ('slide','regional','unrestricted')]
+        d[0].append(l[1]-l[0]);d[1].append(l[2]-l[1])
+v=[]
+for row in map(json.loads,open('evidence/v3/exact.jsonl')):
+    for name,restricted in [('regional',True),('unrestricted',False)]:
+        o=opt(row['layout'],row['pins'],row['budget'],restricted);a=row[name]
+        assert o==(a['largest'],-a['copied'])
+    v.append(row)
+assert len(v)==80 and len(d[0])==64
+print('87 plans x 3; 80 budget/heap pairs x 2 exact optima; within-region and permission gains:',*[mean(x) for x in d])
+```
+
+</details>

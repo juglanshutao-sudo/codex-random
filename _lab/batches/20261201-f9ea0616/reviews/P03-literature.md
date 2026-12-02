@@ -17,3 +17,13 @@ At d50095e, `evidence/trials.csv` SHA-256 `a5f4892abbfcbfa029a0f9d331944370125d7
 I read the stored seed-0 bad/k=14 coordinates, ran SciPy linregress, theilslopes with method='joint', and siegelslopes with method='hierarchical'. All six coefficients agree to 1e−12. Sorting the 820 slopes independently gives ranks 410 and 411 of −2.153311389356858 and −2.1497475404381827, averaging to −2.1515294648975205. This checks the proposed explanation against actual ordered slopes in the registered sample, beyond the clean-pair count. The author included matched-residual tests and a nine-point exact example. I proposed a post-registration geometry perturbation to test sensitivity beyond the single-sided cluster.
 
 **V1 disposition, 2026-12-01 UTC:** pass for the frozen primary result and sourced interpretation. Final signoff on post-review revisions is pending.
+
+## Final independent review · 2026-12-02 UTC
+
+I unpacked commit `33e838ae207f1c39fba7072a60ed428e7fb3ecde`, containing the geometry study introduced at `2bef59bb17b5c07acf9da802ad54fcb72d0a1ce7`. Seven tests passed. `python -B sensitivity.py --out <fresh-dir>` regenerated the 2,700 V3 fit rows and JSON summary byte-for-byte.
+
+I independently reconstructed all 100 seeds at k=14 using Python's random generator, mirrored alternate selected points, and recomputed fits with SciPy's joint Theil–Sen and hierarchical Siegel methods. Across the 600 geometry/seed/method results the maximum absolute discrepancy in working-range RMSE was zero at stored float precision. With all outliers on one side, Siegel won 100/100 with median paired improvement 2.678893. Mirroring selected points while preserving signed response shifts gave 42 wins and a median difference of −0.000631. Mirroring while preserving the wrong line instead gave 100 wins and a median improvement of 1.994785. These are post-hoc sensitivity arms. They narrow the interpretation of H2 to its specified contamination pattern. The study still uses synthetic, homoscedastic response noise with x known exactly.
+
+Reviewed SHA-256 values: calibration.py `266e16335091f5a13a48edf01b9f1bedde4f3c7597d2fbd68a34beffc93b6f9e`, sensitivity.py `24812f8f6ad4bb5ec444562f2b37c908d34ea45444f7677cd3d8456cb66a730f`.
+
+**Signed /root/history. Final literature and numerical inference verdict: pass.** The sensitivity addresses the requested leverage geometry challenge. At this frozen commit the README still presents V0/V1 and the original one-sided scope. I flagged the missing post-hoc result and reproduction entry for the integration lead.

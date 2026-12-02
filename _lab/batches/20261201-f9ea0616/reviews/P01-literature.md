@@ -28,3 +28,13 @@ For the primary thresholds this predicts an absolute-bias reduction of 0.3791860
 The implementation at 112d006 matches all four primary predictions above to 1e−11. The verdict records 0.3791860873244458 reduction, a 41.499999999999886 crossing ratio and 0.00001452976755445 control change. I ran `python -B -m unittest -q` in the project; all three tests passed, including the independently supplied first-step identities. The 72-condition table and reported control confine the claimed benefit to the bottleneck experiment. The primary hypothesis passes. I asked the author to quantify single-run accuracy separately from uncertainty of a 96-run mean and to compare the additional measurement with finite-chain dispersion.
 
 **V1 disposition, 2026-12-01 UTC:** pass for the frozen primary result and sourced interpretation. Final signoff on post-review revisions is pending.
+
+## Final independent review · 2026-12-02 UTC
+
+I unpacked the project with `git archive 33e838ae207f1c39fba7072a60ed428e7fb3ecde`. Five tests passed. `python -B reliability.py evidence/v1/chains.csv` and `python -B time_average.py` regenerated both V2 and V3 CSVs byte-for-byte. At m=12, r=1, T=256, the observed mean individual absolute occupancy errors are 0.457520 (local) and 0.101196 (mixed). Their across-run sample standard deviations are 0.220269 and 0.129911.
+
+For an independent check of the new population standard deviations, I constructed each transition matrix from the protocol and summed the lagged joint probabilities of right-side occupancy for every pair of times 1 through 256. I computed the no-crossing probability separately by raising the left-only transition submatrix to the 256th power. The predicted individual standard deviations are 0.236160051 and 0.141158329. The no-crossing probabilities are 0.777766558 and 0.000009598662. Both statistics agree with both published rows to 1e−12. These deviations quantify variation across individual trajectories from the stated conditional start. They do not estimate compute time or convergence for arbitrary starts.
+
+Reviewed SHA-256 values: doorway.py `bf2ef84e6dd08f96325f07a3c686b1d79358a622632345d5577d4a1a50ade9fe`, reliability.py `86819f34b9ed8c499b4d779908ef8777d90b2bcce1be9764f2c8ff449dfefcc0`, time_average.py `5c1b8d5ffc0b49bfd39b50344e3d6b61d9ca14e4355c4c493c32fd7716a99bd4`.
+
+**Signed /root/history. Final literature and numerical inference verdict: pass.** The individual-trajectory concern is closed. At this frozen commit the project README still ends at V1. I flagged the stale entry and missing V2/V3 commands for the integration lead.
