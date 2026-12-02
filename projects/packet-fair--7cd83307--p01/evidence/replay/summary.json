@@ -1,0 +1,50 @@
+{
+  "rr": {
+    "horizon": 1200,
+    "busy_bytes": 1200,
+    "flows": {
+      "large": {
+        "arrivals": 2,
+        "service_bytes": 920,
+        "busy_share": 0.7666666666666667,
+        "p95_queue_wait": 1030
+      },
+      "small": {
+        "arrivals": 3,
+        "service_bytes": 200,
+        "busy_share": 0.16666666666666666,
+        "p95_queue_wait": 1780
+      },
+      "voice": {
+        "arrivals": 2,
+        "service_bytes": 80,
+        "busy_share": 0.06666666666666667,
+        "p95_queue_wait": 1710
+      }
+    }
+  },
+  "drr": {
+    "horizon": 1200,
+    "busy_bytes": 1200,
+    "flows": {
+      "large": {
+        "arrivals": 2,
+        "service_bytes": 740,
+        "busy_share": 0.6166666666666667,
+        "p95_queue_wait": 1210
+      },
+      "small": {
+        "arrivals": 3,
+        "service_bytes": 300,
+        "busy_share": 0.25,
+        "p95_queue_wait": 200
+      },
+      "voice": {
+        "arrivals": 2,
+        "service_bytes": 160,
+        "busy_share": 0.13333333333333333,
+        "p95_queue_wait": 250
+      }
+    }
+  }
+}

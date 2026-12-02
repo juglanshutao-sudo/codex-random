@@ -1,0 +1,7 @@
+# Halfturn Courier — first look
+
+Viewed the supplied desktop and mobile PNGs before opening code, documentation, or design rationale. The screenshots depict different game states: desktop is at A05 before movement, mobile at C01 after step 2 and the first stamp.
+
+- **Medium · Recognizing the paired edges takes careful reading.** The matching top-left / bottom-right triangles and top-right / bottom-left dots are tiny. On the mobile capture they occupy only a few pixels, along with the row and column letters. They do not independently convey the crossing nearly as clearly as the explicit A-to-C dispatch text. Once the player has crossed, the updated position, back-face label, 02 counter, dashed trail, and logged outcome do explain what happened.
+- **Low · The phone's strongest crossing feedback is below the controls.** The postal dispatch and outcome text begin in the lower half of the phone while the board and face indicator stay at the top. The avatar visually covers much of the just-collected stamp in C01, so the changed dispatch check mark is the clearest confirmation.
+- **Working well.** The large active courier pointer, hatched blocked cells, distinct lettered stamp, flag destination, and green forward action make the first move legible. The checklist specifies C01/back and C03/exit separately. The orientation tag and current coordinates give unambiguous state in text, and the postal strip, stamp, and dispatch typography communicate the premise without obscuring the game.

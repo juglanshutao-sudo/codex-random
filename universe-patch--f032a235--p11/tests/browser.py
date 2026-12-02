@@ -129,6 +129,34 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler,directory=root)) as s
     }""")
     page.screenshot(path=out/'mobile-long-fields.png',full_page=True)
     print('PASS 390 px long location (90 chars), ID (60), production (120); address column clear; touch jump and U02 pending navigation')
+    # The same first-fit failure is recoverable without disturbing a reservation.
+    for device in ('desktop','phone'):
+        if device=='phone':
+            session=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+            screen=session.new_page();screen.goto(page.url)
+        else:
+            screen=page;screen.set_viewport_size({'width':1440,'height':920})
+        def activate(locator):
+            (locator.tap if device=='phone' else locator.click)()
+        screen.locator('#file').set_input_files(root/'examples/split-pockets.patch.json')
+        screen.get_by_role('heading',name='Split pockets').wait_for()
+        activate(screen.locator('#gap-summary'))
+        activate(screen.get_by_role('button',name='005–006 · 2 ch'))
+        assert '005' in screen.locator('#readout').inner_text()
+        activate(screen.locator('#preview'))
+        assert 'Largest remaining gap: 2' in screen.locator('#dialog').inner_text()
+        activate(screen.locator('#retry'))
+        assert 'Recovered allocation' in screen.locator('#dialogTitle').inner_text()
+        assert '005–006' in screen.locator('#dialogBody').inner_text()
+        assert '001–003' in screen.locator('#dialogBody').inner_text()
+        screen.screenshot(path=out/('fragment-'+device+'.png'))
+        activate(screen.get_by_role('button',name='Apply 2 changes'))
+        assert screen.locator('#csv').is_enabled()
+        assert '0 free ranges' in screen.locator('#gap-summary').inner_text()
+        activate(screen.locator('#undo'))
+        assert screen.locator('#csv').is_disabled()
+        assert 'longest 3 ch' in screen.locator('#gap-summary').inner_text()
+    print('PASS fragmented plan: blocked → retry → U01/005–006 and 001–003 → apply → undo on desktop and touch.')
     assert not errors, errors
     print('PASS desktop, mobile, map keyboard + record editor, two-universe preview/apply/undo')
     print('PASS JSON download/import/reload, rejected input preserved state, CSV re-read, printed all 10 records')

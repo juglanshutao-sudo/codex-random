@@ -82,3 +82,5 @@ curl -fL https://raw.githubusercontent.com/pydata/xarray-data/master/air_tempera
 ### 重叠与缺口各占多久
 
 V2 在加上原点之后统一按微秒取偶舍入，两种历元表达同一半微秒时得到相同中心和区间边界。V3 在有 bounds 的每个历法组内汇总最早至最晚边界之间按覆盖来源数分类的时长，单位为整数微秒。三份记录重叠一分钟时，overlap_us 计一分钟，redundant_row_us 计两分钟。union_us 与 gap_us 之和等于 envelope_us。纯采样点不推断持续时间。[跨原点复验](evidence/v2-cross-origin.txt) · [三重覆盖及原流程测试](evidence/v3-tests.txt)
+
+[独立验收与修正复验](reviews/acceptance.md)

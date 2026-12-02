@@ -1,0 +1,63 @@
+{
+  "observations": 20,
+  "span_days": 18.5,
+  "daily_window_power": 1.3976380934637865e-30,
+  "twice_daily_window_power": 1.0,
+  "methods": {
+    "raw_fourier": {
+      "status": "unique",
+      "peak": 2.0,
+      "period_days": 0.5,
+      "peak_power": 0.9802732374548455,
+      "runner": 0.5,
+      "runner_power": 0.4902244051014306,
+      "tied_peaks": [
+        2.0
+      ],
+      "sampling_aliases": [],
+      "runner_relative_gap": 0.4999104470359348
+    },
+    "centered_fourier": {
+      "status": "ambiguous",
+      "peak": 0.72,
+      "period_days": 1.3888888888888888,
+      "peak_power": 0.5135180037969024,
+      "runner": 1.28,
+      "runner_power": 0.5135180037969028,
+      "tied_peaks": [
+        0.72,
+        1.28
+      ],
+      "sampling_aliases": [
+        {
+          "frequency": 1.28,
+          "relation": "sum",
+          "window_frequency": 2.0,
+          "max_phase_residual_cycles": 0.0
+        }
+      ],
+      "runner_relative_gap": 0.0
+    },
+    "floating_ls": {
+      "status": "ambiguous",
+      "peak": 0.72,
+      "period_days": 1.3888888888888888,
+      "peak_power": 0.9999999999999993,
+      "runner": 1.28,
+      "runner_power": 1.0,
+      "tied_peaks": [
+        0.72,
+        1.28
+      ],
+      "sampling_aliases": [
+        {
+          "frequency": 1.28,
+          "relation": "sum",
+          "window_frequency": 2.0,
+          "max_phase_residual_cycles": 0.0
+        }
+      ],
+      "runner_relative_gap": 0.0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "controller": "dispatch",
+  "target": "cleanup",
+  "dependent": true,
+  "successors": [
+    {
+      "successor": "panic",
+      "forces_target": false,
+      "witness": {
+        "kind": "exit",
+        "path": [
+          "panic"
+        ]
+      }
+    },
+    {
+      "successor": "poll",
+      "forces_target": false,
+      "witness": {
+        "kind": "lasso",
+        "stem": [],
+        "cycle": [
+          "poll",
+          "poll"
+        ]
+      }
+    },
+    {
+      "successor": "write",
+      "forces_target": true,
+      "witness": {
+        "kind": "hit",
+        "path": [
+          "write",
+          "cleanup"
+        ],
+        "worst_case_edges": 1
+      }
+    }
+  ]
+}

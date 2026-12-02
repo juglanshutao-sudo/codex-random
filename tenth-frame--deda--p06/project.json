@@ -1,0 +1,30 @@
+{
+  "id": "20261201-deda2bae-P06",
+  "project_id": "20261201-deda2bae-P06",
+  "slot": "P06",
+  "batch_id": "20261201-deda2bae",
+  "name": "第十格记分簿",
+  "category": "C",
+  "main_user_action": "逐球输入倒瓶或记号，核对分数，按格更正并导出",
+  "core_mechanism": "按球架与补球资格验证，用每格后续实际投球结算红利，按格号回算更正",
+  "entry": "ledger.py",
+  "run": "python3 ledger.py show examples/usbc-150.json",
+  "demo": "evidence/demo.txt",
+  "verification": [
+    "python3 -m unittest discover -s tests -v",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/demo.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v2-v3-demo.txt"
+  ],
+  "status": "已通过独立复验",
+  "review_demo": "sh examples/review.sh",
+  "purpose": "保龄球记分员核算未完赛与终局积分",
+  "demo_command": "sh examples/demo.sh",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P06/",
+  "verified_code_commit": "a96aa8e751845b4e1f8502071f4b5171b4d1b4b0",
+  "verified_tree": "d4ed837147730aa3f7f265994dbd54415f88f83b"
+}

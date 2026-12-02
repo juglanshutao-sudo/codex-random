@@ -58,6 +58,61 @@ def winning_paths(bill, moves=()):
         if winner == bill.solo and (not bill.duet or bill.duet in whole or bill.duet[::-1] in whole):
             yield rest
 
+def diagnose(bill, moves):
+    """Find the earliest lost prefix; compare every next legal move at its parent."""
+    actual = evaluate(bill.order, bill.solo, bill.duet, moves)
+    viable = list(winning_paths(bill))
+    prefix = []
+    failed_turn = None
+    chosen = None
+    for turn, move in enumerate(moves, 1):
+        matching = [path for path in viable if path[turn-1] == move]
+        if not matching:
+            failed_turn, chosen = turn, move
+            break
+        viable = matching
+        prefix.append(move)
+
+    state = evaluate(bill.order, bill.solo, bill.duet, prefix)
+    options = {}
+    if len(state['board']) > 1:
+        for winner, rest in paths(state['board']):
+            solo = winner == bill.solo
+            met = state['duet_met'] or any(set(pair) == set(bill.duet) for pair in rest)
+            totals = options.setdefault(rest[0], dict(total=0, solo=0, duet=0, wins=0))
+            totals['total'] += 1
+            totals['solo'] += int(solo)
+            totals['duet'] += int(met)
+            totals['wins'] += int(solo and met)
+    return dict(failed_turn=failed_turn, chosen=chosen, prefix=prefix, options=options,
+                result=actual['result'], board=state['board'])
+
+def explain(bill, moves):
+    info = diagnose(bill, moves)
+    print(f"{bill.title}   终曲 {bill.solo}   指定合奏 {bill.duet or '无'}")
+    if info['result'] == 'win':
+        print('这份演出记录完成了全部约定。')
+        return info
+    if info['failed_turn']:
+        print(f"第 {info['failed_turn']} 拍首次失去全部可胜后续：所选邻对 {info['chosen']}。")
+        stats = info['options'][info['chosen']]
+        detail = f"独奏条件满足 {stats['solo']} 种"
+        if bill.duet:
+            detail += f"，搭档条件满足 {stats['duet']} 种"
+        print(f"选后共有 {stats['total']} 种后续时序，{detail}，节目单达成 0 种。")
+    else:
+        print('已记录的每一步都保留了达成节目单的机会。')
+    print('回到队列  '+'  '.join(p+'·'+VOICE[voice((p,seen))] for p,seen in info['board']))
+    print('下一对    可胜后续 / 全部后续（按逐拍时序计）')
+    ordered = sorted(info['options'].items(),key=lambda item: -item[1]['wins'])
+    maximum = ordered[0][1]['wins']
+    for pair, counts in ordered:
+        note = '  保留最多' if counts['wins'] == maximum else ''
+        if pair == info['chosen']:
+            note += '  原选择'
+        print(f"  {pair}       {counts['wins']} / {counts['total']}{note}")
+    return info
+
 def show(bill, moves):
     state = evaluate(bill.order,bill.solo,bill.duet,moves)
     print(f'{bill.title}  |  终曲 {bill.solo}  |  指定合奏 {bill.duet or "无"}')
@@ -70,9 +125,10 @@ def show(bill, moves):
     print({'win':'谢幕成功','loss':'节目单未达成','in_progress':'演出进行中'}[state['result']])
     return state
 
-def write_log(path, bill_id, moves):
+def write_log(path, bill_id, moves, *, exclusive=False):
     data = {'format':'encore-line/1','bill':bill_id,'moves':list(moves)}
-    Path(path).write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
+    with Path(path).open('x' if exclusive else 'w', encoding='utf-8') as file:
+        file.write(json.dumps(data,indent=2)+'\n')
 
 def read_log(path):
     data = json.loads(Path(path).read_text(encoding='utf-8'))
@@ -127,6 +183,9 @@ def main():
     p=sub.add_parser('replay')
     p.add_argument('file')
     p.add_argument('--continue-play',action='store_true')
+    p=sub.add_parser('coach', help='诊断存档中首次失去胜机的一拍')
+    p.add_argument('file')
+    p.add_argument('--retry', metavar='NEW_FILE', help='另存可继续演出的复练起点')
     args=parser.parse_args()
     if args.cmd=='list':
         for bid,bill in BILLS.items():
@@ -134,6 +193,14 @@ def main():
         return
     if args.cmd=='play':
         play(args.bill,[])
+    elif args.cmd=='coach':
+        bid,moves = read_log(args.file)
+        info = explain(BILLS[bid],moves)
+        if args.retry:
+            if info['result'] == 'win':
+                raise ValueError('这份记录已获胜，没有需要恢复的复练起点。')
+            write_log(args.retry,bid,info['prefix'],exclusive=True)
+            print(f'复练起点已保存至 {args.retry}，保留 {len(info["prefix"])} 拍。')
     elif args.cmd=='replay':
         bid,moves=read_log(args.file)
         if args.continue_play:

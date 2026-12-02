@@ -1,0 +1,406 @@
+{
+  "schema": "kerf-tree/1",
+  "order_sha256": "89fea3e6cb168a3bc8821f6aebcb431a6c2d7ac06fbedf71650340c218b8a2ed",
+  "status": "feasible",
+  "reason": "greedy_witness",
+  "exact_work": 0,
+  "trees": [
+    {
+      "kind": "cut",
+      "size": [
+        150,
+        1500
+      ],
+      "axis": "H",
+      "at": 350,
+      "a": {
+        "kind": "part",
+        "size": [
+          150,
+          350
+        ],
+        "id": "背板",
+        "rotated": false
+      },
+      "b": {
+        "kind": "cut",
+        "size": [
+          150,
+          1147
+        ],
+        "axis": "H",
+        "at": 250,
+        "a": {
+          "kind": "part",
+          "size": [
+            150,
+            250
+          ],
+          "id": "侧板毛坯（后续斜切）",
+          "rotated": false
+        },
+        "b": {
+          "kind": "cut",
+          "size": [
+            150,
+            894
+          ],
+          "axis": "H",
+          "at": 250,
+          "a": {
+            "kind": "part",
+            "size": [
+              150,
+              250
+            ],
+            "id": "侧板毛坯（后续斜切）",
+            "rotated": false
+          },
+          "b": {
+            "kind": "cut",
+            "size": [
+              150,
+              641
+            ],
+            "axis": "H",
+            "at": 210,
+            "a": {
+              "kind": "part",
+              "size": [
+                150,
+                210
+              ],
+              "id": "顶板",
+              "rotated": false
+            },
+            "b": {
+              "kind": "cut",
+              "size": [
+                150,
+                428
+              ],
+              "axis": "H",
+              "at": 200,
+              "a": {
+                "kind": "part",
+                "size": [
+                  150,
+                  200
+                ],
+                "id": "面板",
+                "rotated": false
+              },
+              "b": {
+                "kind": "cut",
+                "size": [
+                  150,
+                  225
+                ],
+                "axis": "H",
+                "at": 120,
+                "a": {
+                  "kind": "part",
+                  "size": [
+                    150,
+                    120
+                  ],
+                  "id": "底板",
+                  "rotated": false
+                },
+                "b": {
+                  "kind": "offcut",
+                  "size": [
+                    150,
+                    102
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "inspection": {
+    "sheets": [
+      {
+        "no": 1,
+        "id": "鸟箱木板",
+        "copy": 1,
+        "size": [
+          150,
+          1500
+        ]
+      }
+    ],
+    "cuts": [
+      {
+        "sheet": 1,
+        "path": "R",
+        "rect": [
+          0,
+          0,
+          150,
+          1500
+        ],
+        "no": 1,
+        "axis": "H",
+        "offset": 350,
+        "band": [
+          0,
+          350,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          350
+        ],
+        "b_size": [
+          150,
+          1147
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RB",
+        "rect": [
+          0,
+          353,
+          150,
+          1147
+        ],
+        "no": 2,
+        "axis": "H",
+        "offset": 250,
+        "band": [
+          0,
+          603,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          250
+        ],
+        "b_size": [
+          150,
+          894
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RBB",
+        "rect": [
+          0,
+          606,
+          150,
+          894
+        ],
+        "no": 3,
+        "axis": "H",
+        "offset": 250,
+        "band": [
+          0,
+          856,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          250
+        ],
+        "b_size": [
+          150,
+          641
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RBBB",
+        "rect": [
+          0,
+          859,
+          150,
+          641
+        ],
+        "no": 4,
+        "axis": "H",
+        "offset": 210,
+        "band": [
+          0,
+          1069,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          210
+        ],
+        "b_size": [
+          150,
+          428
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBB",
+        "rect": [
+          0,
+          1072,
+          150,
+          428
+        ],
+        "no": 5,
+        "axis": "H",
+        "offset": 200,
+        "band": [
+          0,
+          1272,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          200
+        ],
+        "b_size": [
+          150,
+          225
+        ]
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBBB",
+        "rect": [
+          0,
+          1275,
+          150,
+          225
+        ],
+        "no": 6,
+        "axis": "H",
+        "offset": 120,
+        "band": [
+          0,
+          1395,
+          150,
+          3
+        ],
+        "a_size": [
+          150,
+          120
+        ],
+        "b_size": [
+          150,
+          102
+        ]
+      }
+    ],
+    "leaves": [
+      {
+        "sheet": 1,
+        "path": "RA",
+        "rect": [
+          0,
+          0,
+          150,
+          350
+        ],
+        "kind": "part",
+        "id": "背板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBA",
+        "rect": [
+          0,
+          353,
+          150,
+          250
+        ],
+        "kind": "part",
+        "id": "侧板毛坯（后续斜切）",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBA",
+        "rect": [
+          0,
+          606,
+          150,
+          250
+        ],
+        "kind": "part",
+        "id": "侧板毛坯（后续斜切）",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBA",
+        "rect": [
+          0,
+          859,
+          150,
+          210
+        ],
+        "kind": "part",
+        "id": "顶板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBBA",
+        "rect": [
+          0,
+          1072,
+          150,
+          200
+        ],
+        "kind": "part",
+        "id": "面板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBBBA",
+        "rect": [
+          0,
+          1275,
+          150,
+          120
+        ],
+        "kind": "part",
+        "id": "底板",
+        "rotated": false
+      },
+      {
+        "sheet": 1,
+        "path": "RBBBBBB",
+        "rect": [
+          0,
+          1398,
+          150,
+          102
+        ],
+        "kind": "offcuts"
+      }
+    ],
+    "counts": {
+      "背板": 1,
+      "侧板毛坯（后续斜切）": 2,
+      "顶板": 1,
+      "面板": 1,
+      "底板": 1
+    },
+    "area_mm2": {
+      "stock": 225000,
+      "parts": 207000,
+      "kerf": 2700,
+      "offcuts": 15300,
+      "unopened": 0
+    }
+  }
+}

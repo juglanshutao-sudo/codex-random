@@ -1,0 +1,16 @@
+{
+  "slot": "P15",
+  "stage": "V3",
+  "commit": "1c1fabad6039cbff783c24d2c5d656dd261a5fb4",
+  "tree": "14e6615161f9e20d0157f69411f507dbc639c4b0",
+  "executor": "/root",
+  "working_directory": "exposure-ledger--deda--p15",
+  "command": [
+    "python",
+    "-B",
+    "checks/proofs.py"
+  ],
+  "exit_code": 0,
+  "output": "5-layer 32-frame shot -> 8 pages (8 frames x 4 layer columns maximum)\nexplicit repeated cel = expose; inherited cel = hold; clear and held transparency retain distinct actions\nframe 32 starts 00:02+07 at 12 fps; all 32 composite references resolve; cropped artwork retains original alpha\nquoted markup note renders as literal text; all referenced proof images found\n",
+  "timestamp_utc": "2026-12-01T18:58:08.981305+00:00"
+}

@@ -11,9 +11,17 @@
   "owner": "/root/p09",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p09.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "6469de2ef71c7f300fdb3d477380d0794deffcd9",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "87bb5a6a64a805c49857647bbcb0a54de7e4c783",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "6469de2ef71c7f300fdb3d477380d0794deffcd9",
+  "verified_code": "87bb5a6a64a805c49857647bbcb0a54de7e4c783",
+  "demo": "evidence/handoff/receipt.json",
+  "run": "python reel.py verify evidence/handoff",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ]
 }

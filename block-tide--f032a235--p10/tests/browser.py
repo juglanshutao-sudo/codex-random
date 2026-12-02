@@ -8,7 +8,7 @@ from shutil import which
 from threading import Thread
 from xml.etree import ElementTree as ET
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,6 +60,17 @@ def run(out):
             metadata = ET.parse(out/"worked-plate.svg").find("{http://www.w3.org/2000/svg}metadata")
             assert json.loads(metadata.text) == edition
             assert edition["generation"] == 7 and len(edition["strikes"]) == 1
+            desk.locator("#comparison summary").click()
+            expect(desk.locator("#diff-count")).to_contain_text("+1 / −0")
+            for _ in range(5):
+                desk.locator("#compare-next").click()
+            assert "6 different · +4 / −2" in desk.locator("#diff-count").inner_text()
+            desk.screenshot(path=out/"compare-generation12.png",full_page=True)
+            desk.locator("#before-strike").click()
+            assert "0006 · 0 different" in desk.locator("#diff-count").inner_text()
+            desk.locator("#compare-next").click()
+            expect(desk.locator("#diff-count")).to_contain_text("+1 / −0")
+            desk.locator("#comparison summary").click()
             desk.locator("#direction").select_option("-1")
             desk.locator("#play").click()
             desk.wait_for_function("document.querySelector('#generation').textContent === '0000'")
@@ -111,6 +122,12 @@ def run(out):
             phone.locator("#target-action").tap()
             assert "(111, 71)" in phone.locator("#ledger").inner_text()
             phone.screenshot(path=out/"phone-strike.png")
+            phone.locator("#comparison summary").tap()
+            expect(phone.locator("#diff-count")).to_contain_text("1 different")
+            phone.locator("#compare-next").tap()
+            phone.locator("#comparison").screenshot(path=out/"phone-compare.png")
+            phone.locator("#compare-back").tap()
+            phone.locator("#comparison summary").tap()
             phone.locator("#back").tap()
             assert "0 recorded strikes" in phone.locator("#ledger").inner_text()
             phone.locator("#next").tap()

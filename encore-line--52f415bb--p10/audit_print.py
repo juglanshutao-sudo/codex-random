@@ -8,7 +8,7 @@ from verify import analyze
 if __name__=='__main__':
     root=Path(__file__).parent
     pdf=fitz.open(root/'print/encore-line.pdf')
-    assert len(pdf)==5
+    assert len(pdf)==6
     tiles=[]
     for i,page in enumerate(pdf):
         assert abs(page.rect.width-595.28)<.1 and abs(page.rect.height-841.89)<.1
@@ -24,14 +24,25 @@ if __name__=='__main__':
             for actor in CAST.values():
                 assert actor.name in page.get_text()
             tile.save(root/'evidence/deck.webp',quality=90)
+    log=pdf[3]
+    for title in ('逐拍排演记录','起始队列','所选邻对','留下者','返场音色','合拢后的队列','指定同台'):
+        assert title in log.get_text()
+    for i in range(7):
+        top=341+i*43
+        assert str(i+1) in log.get_textbox(fitz.Rect(39,top,75,top+41))
+        for x1,x2 in ((80,147),(153,210),(216,300),(306,469)):
+            blank=fitz.Rect(x1,top+3,x2,top+40)
+            assert not log.get_textbox(blank).strip()
+            assert min(log.get_pixmap(clip=blank,colorspace=fitz.csGRAY).samples) > 240
+    tiles[3].save(root/'evidence/replay-sheet.webp',quality=92)
     for bid,b in BILLS.items():
-        assert b.title in pdf[2].get_text() and b.title in pdf[4].get_text()
+        assert b.title in pdf[2].get_text() and b.title in pdf[5].get_text()
         assert ' '.join(b.order) in pdf[2].get_text()
-        assert '   '.join(analyze(b)['example']) in pdf[4].get_text()
+        assert '   '.join(analyze(b)['example']) in pdf[5].get_text()
     w,h=tiles[0].size
     spread=Image.new('RGB',(3*w+40,2*h+30),'#ccd1cf')
     for i,tile in enumerate(tiles):
         spread.paste(tile,(10+(i%3)*(w+10),10+(i//3)*(h+10)))
     spread.thumbnail((900,900))
     spread.save(root/'evidence/print-overview.webp',quality=85)
-    print('5 A4 pages; 8 actor names; 8 printed bills, orders and solutions checked; all text blocks inside A4.')
+    print('6 A4 pages; blank fourth-page log verified; 8 actor names; 8 printed bills, orders and solutions checked; all text blocks inside A4.')

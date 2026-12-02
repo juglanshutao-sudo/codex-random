@@ -1,0 +1,164 @@
+{
+  "schema": "readalong-atlas/1",
+  "package": "EPUB/book.opf",
+  "chapters": [
+    {
+      "spine": 1,
+      "idref": "a",
+      "linear": "yes",
+      "passages": [
+        {
+          "par": 1,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[1]",
+          "text_src": "../text/river%20watch.xhtml#title",
+          "dom": "/html[1]/body[1]/h1[1]",
+          "run_range": [
+            0,
+            1
+          ],
+          "phrase": "River watch.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "0",
+          "clip_end": "3s",
+          "asset": "EPUB/sound/river.mp3",
+          "media_type": "audio/mpeg",
+          "begin_s": "0",
+          "end_s": "3",
+          "duration_s": "3"
+        },
+        {
+          "par": 2,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[2]",
+          "text_src": "../text/river%20watch.xhtml#river",
+          "dom": "/html[1]/body[1]/p[1]",
+          "run_range": [
+            1,
+            4
+          ],
+          "phrase": "The river rose at dawn.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "3000ms",
+          "clip_end": "00:00:06",
+          "asset": "EPUB/sound/river.mp3",
+          "media_type": "audio/mpeg",
+          "begin_s": "3.000",
+          "end_s": "6",
+          "duration_s": "3.000"
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "dom": "/html[1]/body[1]/h1[1]/text()[1]",
+          "text": "River watch.",
+          "targeted_by": [
+            1
+          ],
+          "recorded_by": [
+            1
+          ]
+        },
+        {
+          "index": 1,
+          "dom": "/html[1]/body[1]/p[1]/text()[1]",
+          "text": "The river ",
+          "targeted_by": [
+            2
+          ],
+          "recorded_by": [
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "dom": "/html[1]/body[1]/p[1]/em[1]/text()[1]",
+          "text": "rose",
+          "targeted_by": [
+            2
+          ],
+          "recorded_by": [
+            2
+          ]
+        },
+        {
+          "index": 3,
+          "dom": "/html[1]/body[1]/p[1]/em[1]/following-sibling::text()[1]",
+          "text": " at dawn.",
+          "targeted_by": [
+            2
+          ],
+          "recorded_by": [
+            2
+          ]
+        }
+      ],
+      "document": "EPUB/text/river watch.xhtml",
+      "overlay": "EPUB/timing/one.smil",
+      "duration_s": "6.000",
+      "known_clip_sum_s": "6.000",
+      "coverage": {
+        "eligible": 4,
+        "targeted": 4,
+        "recorded": 4
+      }
+    },
+    {
+      "spine": 2,
+      "idref": "b",
+      "linear": "yes",
+      "passages": [
+        {
+          "par": 1,
+          "id": null,
+          "location": "EPUB/timing/two.smil:par[1]",
+          "text_src": "../text/bridge.xhtml#bridge",
+          "dom": "/html[1]/body[1]/p[1]",
+          "run_range": [
+            0,
+            1
+          ],
+          "phrase": "We marked the bridge.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "00:06",
+          "clip_end": "0:00:09",
+          "asset": "EPUB/sound/river.mp3",
+          "media_type": "audio/mpeg",
+          "begin_s": "6",
+          "end_s": "9",
+          "duration_s": "3"
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "dom": "/html[1]/body[1]/p[1]/text()[1]",
+          "text": "We marked the bridge.",
+          "targeted_by": [
+            1
+          ],
+          "recorded_by": [
+            1
+          ]
+        }
+      ],
+      "document": "EPUB/text/bridge.xhtml",
+      "overlay": "EPUB/timing/two.smil",
+      "duration_s": "3",
+      "known_clip_sum_s": "3",
+      "coverage": {
+        "eligible": 1,
+        "targeted": 1,
+        "recorded": 1
+      }
+    }
+  ],
+  "diagnostics": [],
+  "duration_s": "9.000",
+  "known_clip_sum_s": "9.000",
+  "counts": {}
+}

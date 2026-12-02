@@ -1,0 +1,36 @@
+{
+  "project_id": "20261201-ece7f16465-P04",
+  "title": "斜向距离 · Chamfer Compass",
+  "category": "F",
+  "purpose": "测量整数栅格距离的方向误差，核查它何时改变阈值与最近源归属。",
+  "main_user_action": "输入矩形尺寸与源坐标，比较四套模板，或重跑固定的十二张测试图。",
+  "core_mechanism": "多源 Dijkstra、八分区解析式与平方欧氏 oracle 逐点对照，使用最近源距离间隔认证归属。",
+  "keywords": [
+    "倒角距离",
+    "Chamfer",
+    "栅格度量",
+    "Voronoi",
+    "近邻归属",
+    "科研 CLI"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "run": "python compass.py study --out my-run",
+  "review": "REVIEW.md",
+  "evidence": [
+    "PROTOCOL.md",
+    "ASSIGNMENT-ADDENDUM.md",
+    "METHOD.md",
+    "STAGES.md",
+    "evidence/study/summary.json",
+    "evidence/study/pixels.csv.gz",
+    "evidence/report.txt",
+    "evidence/directions-and-owners.png",
+    "evidence/tests.txt",
+    "evidence/layouts.csv",
+    "evidence/tie-witness.json"
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "03607005bbf883c94e69ea6b85e3d032ed9449b4",
+  "demo": "evidence/directions-and-owners.png"
+}

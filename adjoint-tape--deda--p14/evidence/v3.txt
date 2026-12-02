@@ -1,0 +1,18 @@
+test_cli_roundtrip_and_errors (__main__.Semantics.test_cli_roundtrip_and_errors) ... ok
+test_full_jacobian_by_index (__main__.Semantics.test_full_jacobian_by_index) ... ok
+test_jacobian_size_and_rounding (__main__.Semantics.test_jacobian_size_and_rounding) ... ok
+test_multiple_seeds_and_dead_input (__main__.Semantics.test_multiple_seeds_and_dead_input) ... ok
+test_nonlinear_scalar_oracle (__main__.Semantics.test_nonlinear_scalar_oracle) ... ok
+test_projection_can_hide_a_wrong_rule (__main__.Semantics.test_projection_can_hide_a_wrong_rule) ... ok
+test_rejections (__main__.Semantics.test_rejections) ... ok
+test_scalar_empty_and_zero_seed (__main__.Semantics.test_scalar_empty_and_zero_seed) ... ok
+test_signed_seed_and_trace (__main__.Semantics.test_signed_seed_and_trace) ... ok
+test_strict_json_and_replay_overrides (__main__.Semantics.test_strict_json_and_replay_overrides) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.920s
+
+OK
+full 6x10 Jacobian, worst difference 4.44e-10 at [1, 6]
+32 nonlinear graphs, max absolute oracle discrepancy 1.78e-15
+deliberate wrong add rule: directional pass, Jacobian failed coordinates [[0, 0], [0, 1]]

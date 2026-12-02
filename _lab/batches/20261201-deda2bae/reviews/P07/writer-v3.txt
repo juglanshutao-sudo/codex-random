@@ -1,0 +1,9 @@
+LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5
+case | original last declaration | saved last declaration | text start x / marker x (pt) | measured (cm) | declared expectation (cm)
+INHERITED | named/Survey ['2cm', '4cm'] | absent | 56.80 / 85.15 | 1.000 | 2
+  OBSERVED DIFFERENCE: the saved Writer document and PDF omit this named child's inherited stops.
+REPLACED | automatic/Stop3 ['3cm'] | automatic/P1 ['1.1811in'] | 56.80 / 141.85 | 3.000 | 3
+CLEARED | automatic/Reset [] | automatic/P2 [] | 56.80 / 85.15 | 1.000 | 1
+DEFAULT | absent | absent | 56.80 / 85.15 | 1.000 | 1
+DIRECT | named/Survey ['2cm', '4cm'] | named/Survey ['0.7874in', '1.5752in'] | 56.80 / 113.50 | 2.000 | 2
+AUTOINHERIT | named/Survey ['2cm', '4cm'] | named/Survey ['0.7874in', '1.5752in'] | 56.80 / 113.50 | 2.000 | 2

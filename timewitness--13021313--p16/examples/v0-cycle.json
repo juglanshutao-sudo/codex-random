@@ -1,0 +1,6 @@
+{"events":["desk","edit","proof","press"],"origin":"desk","constraints":[
+  {"id":"edit-proof","from":"edit","to":"proof","min":3,"max":null},
+  {"id":"proof-press","from":"proof","to":"press","min":2,"max":null},
+  {"id":"press-cutoff","from":"edit","to":"press","min":null,"max":4},
+  {"id":"loose-cutoff","from":"edit","to":"press","min":null,"max":8}
+]}

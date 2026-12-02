@@ -6,7 +6,7 @@ const Proof = (() => {
   function card(name, layers, motif=6, i=0) {
     const lines = {};
     for (const [j, layer] of layers.entries()) {
-      lines[layer.key] = {left:layer.base,right:layer.base,ls:0,rs:0,mid:layer.base + Math.sin(i*1.8+j)*4};
+      lines[layer.key] = {left:layer.base,right:layer.base,ls:0,rs:0,mid:motif===6 ? layer.base : layer.base + Math.sin(i*1.8+j)*4};
     }
     return {name,motif,lines,scan:""};
   }
@@ -36,6 +36,24 @@ const Proof = (() => {
     }
     return d;
   }
+  function loadSaved(d) {
+    let restored=0;
+    // V1's unillustrated cards inherited a demo-only height displacement.
+    // Recover only its exact signature; normal validation handles other errors.
+    if(d?.format==="myriorama/1" && Array.isArray(d.cards) && Array.isArray(d.layers)){
+      for(const c of d.cards){
+        if(c?.motif!==6)continue;
+        d.layers.forEach((layer,j)=>{
+          const v=c.lines?.[layer?.key];
+          if(v && (v.mid<0 || v.mid>d.height) && v.left===layer.base && v.right===layer.base &&
+             v.ls===0 && v.rs===0 && Math.abs(v.mid-layer.base-4*Math.sin(j))<1e-10){
+            v.mid=layer.base;restored++;
+          }
+        });
+      }
+    }
+    return {deck:check(d),restored};
+  }
   function compare(d,ai,bi) {
     const rows=d.layers.map(l=>{
       const a=d.cards[ai].lines[l.key], b=d.cards[bi].lines[l.key];
@@ -56,6 +74,26 @@ const Proof = (() => {
     for(let a=0;a<d.cards.length;a++)for(let b=0;b<d.cards.length;b++)if(a!==b)pairs.push(compare(d,a,b));
     return pairs;
   }
+  function compareEdit(before,after){
+    const first=report(before),second=report(after);
+    const changes=[];
+    for(let i=0;i<first.length;i++){
+      const oldPair=first[i],newPair=second[i];
+      for(let j=0;j<oldPair.rows.length;j++){
+        const prior=oldPair.rows[j],current=newPair.rows[j];
+        const changed=["missing","bad","gap","angle","nominal","da","db"].some(k=>prior[k]!==current[k]);
+        if(changed)changes.push({
+          ai:oldPair.ai,bi:oldPair.bi,left:after.cards[oldPair.ai].name,right:after.cards[oldPair.bi].name,
+          layer:after.layers[j].label,prior,current
+        });
+      }
+    }
+    // A change record represents a specific applied edit, even if later shuffled.
+    const limits=d=>({cut:d.cut,tolerance:d.tolerance,angle:d.angle});
+    return {format:"myriorama/change-1",title:after.title,pairs:first.length,
+      before_failed:first.filter(p=>p.bad).length,after_failed:second.filter(p=>p.bad).length,
+      before_limits:limits(before),after_limits:limits(after),changes};
+  }
   function severity(row,d){
     if(row.missing)return Infinity;
     const ratio=(n,t)=>t===0?(n>1e-9?Infinity:0):n/t;
@@ -65,6 +103,6 @@ const Proof = (() => {
     const e=2.5, q=w/2, a=v.left+v.ls*e, b=v.right-v.rs*e, h=(q-e)/3;
     return `M -3 ${v.left-3*v.ls} L ${e} ${a} C ${e+h} ${a+h*v.ls} ${q-h} ${v.mid} ${q} ${v.mid} S ${w-e-h} ${b-h*v.rs} ${w-e} ${b} L ${w+3} ${v.right+3*v.rs}`;
   }
-  return {sample,check,compare,report,severity,path,card,ink,motifs};
+  return {sample,check,loadSaved,compare,compareEdit,report,severity,path,card,ink,motifs};
 })();
 if(typeof module!=="undefined")module.exports=Proof;

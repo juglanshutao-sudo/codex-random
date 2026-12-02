@@ -1,0 +1,92 @@
+{
+  "format": "stock-ledger/1",
+  "job_sha256": "ec4c181e6f04c8fff33149475f26d67e7921b39f79d8c23e46c3f899940ba8e9",
+  "unit": "mm",
+  "search": {
+    "status": "optimal",
+    "budget": 100000,
+    "work": 76,
+    "complete": true
+  },
+  "boards": [
+    {
+      "id": "rack-A",
+      "length": 1830,
+      "left_trim": 8,
+      "right_trim": 6,
+      "cuts": [
+        {
+          "part": "stile",
+          "start": 8,
+          "end": 908,
+          "next_start": 911,
+          "separation": "saw"
+        },
+        {
+          "part": "stile",
+          "start": 911,
+          "end": 1811,
+          "next_start": 1814,
+          "separation": "saw"
+        }
+      ],
+      "remainder": 10
+    },
+    {
+      "id": "rack-B",
+      "length": 1210,
+      "left_trim": 4,
+      "right_trim": 0,
+      "cuts": [
+        {
+          "part": "rail",
+          "start": 4,
+          "end": 554,
+          "next_start": 557,
+          "separation": "saw"
+        },
+        {
+          "part": "stop",
+          "start": 557,
+          "end": 857,
+          "next_start": 860,
+          "separation": "saw"
+        },
+        {
+          "part": "stop",
+          "start": 860,
+          "end": 1160,
+          "next_start": 1163,
+          "separation": "saw"
+        }
+      ],
+      "remainder": 47
+    },
+    {
+      "id": "offcut-D",
+      "length": 553,
+      "left_trim": 0,
+      "right_trim": 0,
+      "cuts": [
+        {
+          "part": "rail",
+          "start": 0,
+          "end": 550,
+          "next_start": 553,
+          "separation": "saw"
+        }
+      ],
+      "remainder": 0
+    }
+  ],
+  "totals": {
+    "drawn": 3593,
+    "boards": 3,
+    "finished": 3500,
+    "passes": 9,
+    "sawdust": 27,
+    "trim_scrap": 9,
+    "remnants": 57,
+    "yield_percent": 97.412
+  }
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "berth": "Pilot Wharf",
+    "one_way": {
+      "distance": 2,
+      "count": 1
+    },
+    "two_way": {
+      "distance": 2,
+      "count": 1
+    },
+    "extra_turns": 0,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 5,
+        "optimal_continuations": 1,
+        "budget_margin": -1
+      },
+      {
+        "hinge": "B",
+        "remaining": 1,
+        "optimal_continuations": 1,
+        "budget_margin": 3
+      }
+    ]
+  },
+  {
+    "berth": "Salt Steps",
+    "one_way": {
+      "distance": 3,
+      "count": 1
+    },
+    "two_way": {
+      "distance": 3,
+      "count": 2
+    },
+    "extra_turns": 0,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 2,
+        "optimal_continuations": 1,
+        "budget_margin": 3
+      },
+      {
+        "hinge": "B",
+        "remaining": 6,
+        "optimal_continuations": 2,
+        "budget_margin": -1
+      }
+    ]
+  },
+  {
+    "berth": "Outer Lock",
+    "one_way": {
+      "distance": 4,
+      "count": 1
+    },
+    "two_way": {
+      "distance": 2,
+      "count": 1
+    },
+    "extra_turns": 2,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 5,
+        "optimal_continuations": 1,
+        "budget_margin": 1
+      },
+      {
+        "hinge": "B",
+        "remaining": 3,
+        "optimal_continuations": 1,
+        "budget_margin": 3
+      }
+    ]
+  },
+  {
+    "berth": "Ropewalk",
+    "one_way": {
+      "distance": 5,
+      "count": 1
+    },
+    "two_way": {
+      "distance": 5,
+      "count": 7
+    },
+    "extra_turns": 0,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 4,
+        "optimal_continuations": 1,
+        "budget_margin": 3
+      },
+      {
+        "hinge": "B",
+        "remaining": 6,
+        "optimal_continuations": 1,
+        "budget_margin": 1
+      }
+    ]
+  },
+  {
+    "berth": "East Gantry",
+    "one_way": {
+      "distance": 4,
+      "count": 2
+    },
+    "two_way": {
+      "distance": 4,
+      "count": 3
+    },
+    "extra_turns": 0,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 7,
+        "optimal_continuations": 8,
+        "budget_margin": -1
+      },
+      {
+        "hinge": "B",
+        "remaining": 7,
+        "optimal_continuations": 2,
+        "budget_margin": -1
+      },
+      {
+        "hinge": "C",
+        "remaining": 3,
+        "optimal_continuations": 2,
+        "budget_margin": 3
+      }
+    ]
+  },
+  {
+    "berth": "Ferry Reach",
+    "one_way": {
+      "distance": 6,
+      "count": 2
+    },
+    "two_way": {
+      "distance": 4,
+      "count": 1
+    },
+    "extra_turns": 2,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 9,
+        "optimal_continuations": 16,
+        "budget_margin": -1
+      },
+      {
+        "hinge": "B",
+        "remaining": 5,
+        "optimal_continuations": 2,
+        "budget_margin": 3
+      },
+      {
+        "hinge": "C",
+        "remaining": 9,
+        "optimal_continuations": 2,
+        "budget_margin": -1
+      }
+    ]
+  },
+  {
+    "berth": "Dry Dock",
+    "one_way": {
+      "distance": 8,
+      "count": 7
+    },
+    "two_way": {
+      "distance": 8,
+      "count": 28
+    },
+    "extra_turns": 0,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 7,
+        "optimal_continuations": 3,
+        "budget_margin": 3
+      },
+      {
+        "hinge": "B",
+        "remaining": 11,
+        "optimal_continuations": 7,
+        "budget_margin": -1
+      },
+      {
+        "hinge": "C",
+        "remaining": 7,
+        "optimal_continuations": 4,
+        "budget_margin": 3
+      }
+    ]
+  },
+  {
+    "berth": "Deepwater",
+    "one_way": {
+      "distance": 11,
+      "count": 1
+    },
+    "two_way": {
+      "distance": 9,
+      "count": 14
+    },
+    "extra_turns": 2,
+    "choices": [
+      {
+        "hinge": "A",
+        "remaining": 10,
+        "optimal_continuations": 1,
+        "budget_margin": 2
+      },
+      {
+        "hinge": "B",
+        "remaining": 12,
+        "optimal_continuations": 3,
+        "budget_margin": 0
+      },
+      {
+        "hinge": "C",
+        "remaining": 12,
+        "optimal_continuations": 6,
+        "budget_margin": 0
+      }
+    ]
+  }
+]

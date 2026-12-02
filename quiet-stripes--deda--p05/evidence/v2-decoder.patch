@@ -1,0 +1,100 @@
+--- V1/stripecheck.py
++++ V2/stripecheck.py
+@@ -88,12 +88,49 @@
+                 continue
+             stop = ends[j]
+             pitch = (stop-start)/95
+-            if pitch < 1.5:
++            if (stop-start+1)/95 < 1.5:
+                 continue
+             guards = [lengths[k][1] for k in (i,i+1,i+2,j-2,j-1,j)]
+             if any(abs(n-pitch) > max(1, pitch*0.49) for n in guards):
+                 continue
+-            yield start, stop, lengths[i-1][1] if i else 0, lengths[j+1][1] if j+1<len(lengths) else 0
++            yield start, stop, ends[i:j], lengths[i-1][1] if i else 0, lengths[j+1][1] if j+1<len(lengths) else 0
++
++
++def fit_low_resolution(start, stop, inner_edges, dark):
++    """Invert pixel-center quantization of all edges on a straight 95X grid."""
++    edges = [start, *inner_edges, stop]
++    assignments = set()
++    results = {}
++    # Each end of the symbol is independently quantized within half a pixel.
++    # Nearby seeds recover the integer index of each transition. The following
++    # interval intersection then solves continuously, independent of seed spacing.
++    for left_shift in (-0.5, -0.25, 0, 0.25, 0.5):
++        for right_shift in (-0.5, -0.25, 0, 0.25, 0.5):
++            origin = start+left_shift
++            pitch = (stop+right_shift-origin)/95
++            assignments.add(tuple(round((e-origin)/pitch) for e in edges))
++    for indices in sorted(assignments):
++        if any(b <= a for a,b in zip(indices,indices[1:])):
++            continue
++        low, high = 1.5, (stop-start+1)/95
++        for j,(edge,index) in enumerate(zip(edges,indices)):
++            for i in range(j):
++                span, count = edge-edges[i], index-indices[i]
++                low = max(low, (span-1)/count)
++                high = min(high, (span+1)/count)
++            if low > high+1e-9:
++                break
++        if low > high+1e-9:
++            continue
++        pitch = (low+high)/2
++        origin_lo = max(e-0.5-k*pitch for e,k in zip(edges,indices))
++        origin_hi = min(e+0.5-k*pitch for e,k in zip(edges,indices))
++        origin = (origin_lo+origin_hi)/2
++        centers = [int(origin+(k+0.5)*pitch) for k in range(95)]
++        bits = "".join(str(dark[x]) for x in centers)
++        results[bits] = (centers, dict(origin_x=round(origin,6), pitch_px=round(pitch,6),
++                                      pitch_range=[round(low,6),round(high,6)]))
++    return results
+ 
+ 
+ def scan(row, y):
+@@ -104,28 +141,39 @@
+         return dict(result, issues=["low_contrast"])
+     best = None
+     valid = []
+-    for start,stop,left,right in candidate_windows(dark):
++    uncertain = False
++    for start,stop,edges,left,right in candidate_windows(dark):
+         unit = (stop-start)/95
+-        centers = [int(start+(i+0.5)*unit) for i in range(95)]
+-        bits = "".join(str(dark[k]) for k in centers)
++        fit = None
++        if unit < 2:
++            models = fit_low_resolution(start,stop,edges,dark)
++            if len(models) != 1:
++                uncertain = True
++                continue
++            bits, (centers, fit) = next(iter(models.items()))
++        else:
++            centers = [int(start+(i+0.5)*unit) for i in range(95)]
++            bits = "".join(str(dark[k]) for k in centers)
+         parsed = interpret(bits)
+         quality = sum(g["ok"] for g in parsed["groups"])
+         if quality < 11:
+             continue
+         score = (not parsed["issues"],quality,parsed["parity"] in PARITIES,-len(parsed["guard_errors"]))
+-        item = (score,start,stop,left,right,centers,parsed)
++        item = (score,start,stop,left,right,centers,parsed,fit)
+         if not parsed["issues"]:
+             valid.append((start,stop,parsed["candidate"]))
+         if best is None or score > best[0]:
+             best = item
+     if best is None:
+-        return dict(result, issues=["no_grid"])
++        return dict(result, issues=["resolution_uncertain" if uncertain else "no_grid"])
+     if len(valid)>1:
+         return dict(result, issues=["multiple_symbols"], symbols=valid)
+-    _,start,stop,left,right,centers,parsed = best
++    _,start,stop,left,right,centers,parsed,fit = best
+     unit = (stop-start)/95
+     zones = {}
+     result.update(parsed)
++    if fit:
++        result["grid_fit"] = fit
+     result["decoded"] = None if parsed["issues"] else parsed["candidate"]
+     for side,px,required,edge in (("left",left,11,start-left==0), ("right",right,7,stop+right==len(row))):
+         zones[side] = dict(pixels=px, modules=round(px/unit,3), required=required,

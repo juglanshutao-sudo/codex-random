@@ -1,0 +1,4 @@
+%a:i8 = const 4
+%b:i16 = const 7
+%bad:i8 = add %a, %b
+ret i8 %bad

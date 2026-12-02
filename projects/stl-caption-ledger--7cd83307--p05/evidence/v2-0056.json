@@ -1,0 +1,86 @@
+{
+  "ttconv-original": {
+    "exit": 2,
+    "counts": [
+      1,
+      4
+    ],
+    "diagnostics": [
+      {
+        "code": "count_mismatch",
+        "offset": 238,
+        "message": "declared_blocks is b'1    '; observed 4."
+      }
+    ],
+    "numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "matching-space-counts": {
+    "exit": 0,
+    "counts": [
+      4,
+      4
+    ],
+    "diagnostics": [],
+    "numbers": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "duplicate-across-groups": {
+    "exit": 2,
+    "counts": [
+      4,
+      4
+    ],
+    "diagnostics": [
+      {
+        "code": "duplicate_cue",
+        "offset": 1281,
+        "message": "Subtitle number 2 already occurred on this disk."
+      },
+      {
+        "code": "number_sequence",
+        "offset": 1409,
+        "message": "Subtitle 4 follows 2; expected 3."
+      }
+    ],
+    "numbers": [
+      1,
+      2,
+      2,
+      4
+    ]
+  },
+  "discontinuous-numbering": {
+    "exit": 2,
+    "counts": [
+      4,
+      4
+    ],
+    "diagnostics": [
+      {
+        "code": "number_sequence",
+        "offset": 1281,
+        "message": "Subtitle 93 follows 2; expected 3."
+      },
+      {
+        "code": "number_sequence",
+        "offset": 1409,
+        "message": "Subtitle 4 follows 93; expected 94."
+      }
+    ],
+    "numbers": [
+      1,
+      2,
+      93,
+      4
+    ]
+  }
+}

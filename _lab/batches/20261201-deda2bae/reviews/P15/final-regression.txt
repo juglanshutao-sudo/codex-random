@@ -1,0 +1,14 @@
+multi= False 摄影单错误：sheet.csv 第 7 格（起始行 8）：unexpected end of data
+multi= True 摄影单错误：sheet.csv 第 7 格（起始行 9）：unexpected end of data
+摄影单错误：sheet.csv 表头（起始行 1）：unexpected end of data
+5-layer 32-frame shot -> 8 pages (8 frames x 4 layer columns maximum)
+explicit repeated cel = expose; inherited cel = hold; clear and held transparency retain distinct actions
+frame 32 starts 00:02+07 at 12 fps; all 32 composite references resolve; cropped artwork retains original alpha
+quoted markup note renders as literal text; all referenced proof images found
+32 格 · 12 fps · 8/3 秒 · 4 层 · 17 张画稿
+32 decoded frames match RGBA sequence and ledger; fcTL delays all 1/12; loop = infinite
+two independent CLI runs produced identical preview bytes
+reopened shortened light cue; changed pixels on frames [5, 6]
+missing cel reported frame and layer; failed render left no partial output; existing output protected
+source-over, clear and hold after clear RGBA: [(73, 33, 134, 192), (0, 20, 200, 128), (0, 0, 0, 0), (0, 0, 0, 0)]
+PASS

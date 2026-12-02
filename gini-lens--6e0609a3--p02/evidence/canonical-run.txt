@@ -1,0 +1,58 @@
+{
+  "seed": 20261201,
+  "repeats_per_cell": 12000,
+  "sizes": [
+    8,
+    32,
+    128
+  ],
+  "law_order": [
+    "LN05",
+    "LN12",
+    "P30",
+    "P125",
+    "Z50",
+    "Z85"
+  ],
+  "draws": 216000,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "raw_columns": [
+    "plugin",
+    "scaled",
+    "jackknife",
+    "positive_count",
+    "max_share"
+  ],
+  "statistics": {
+    "H1": {
+      "status": "supported",
+      "abs_scaled_bias_minus_half_abs_raw": [
+        -0.01476074842885593,
+        -0.016934935196272705,
+        -0.012586561661439158
+      ]
+    },
+    "H2": {
+      "status": "supported",
+      "jack_bias_plus_003": [
+        -0.07377692353360145,
+        -0.07753316379188673,
+        -0.07002068327531617
+      ]
+    },
+    "H3": {
+      "status": "supported",
+      "abs_jack_bias_minus_abs_raw": [
+        -0.03721974784258564,
+        -0.039858206184325506,
+        -0.03407673202888963
+      ],
+      "plugin_mse_minus_jack_mse": [
+        -0.0006029301713475177,
+        -0.0007667671368251918,
+        -0.0004390932058698435
+      ]
+    }
+  }
+}

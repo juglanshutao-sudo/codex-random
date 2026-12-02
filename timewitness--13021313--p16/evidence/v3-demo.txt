@@ -1,0 +1,242 @@
+{
+  "status": "feasible",
+  "origin": "open",
+  "schedule": {
+    "open": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 6,
+    "courier": 6
+  },
+  "windows": {
+    "open": {
+      "min": 0,
+      "max": 0
+    },
+    "proof": {
+      "min": 2,
+      "max": 6
+    },
+    "press": {
+      "min": 5,
+      "max": 9
+    },
+    "archive": {
+      "min": 6,
+      "max": null
+    },
+    "courier": {
+      "min": null,
+      "max": null
+    }
+  }
+}
+{
+  "verified": true,
+  "status": "feasible"
+}
+{
+  "status": "feasible",
+  "origin": "beta4",
+  "schedule": {
+    "beta4": 0,
+    "rc1": 14,
+    "rc2": 37,
+    "rc3": 72,
+    "final": 91
+  },
+  "windows": {
+    "beta4": {
+      "min": 0,
+      "max": 0
+    },
+    "rc1": {
+      "min": 14,
+      "max": 14
+    },
+    "rc2": {
+      "min": 37,
+      "max": 37
+    },
+    "rc3": {
+      "min": 72,
+      "max": 72
+    },
+    "final": {
+      "min": 91,
+      "max": 91
+    }
+  }
+}
+{
+  "verified": true,
+  "status": "feasible"
+}
+{
+  "status": "infeasible",
+  "cycle": [
+    {
+      "label": "edit-proof",
+      "side": "min",
+      "start": "proof",
+      "end": "edit",
+      "weight": -3
+    },
+    {
+      "label": "press-cutoff",
+      "side": "max",
+      "start": "edit",
+      "end": "press",
+      "weight": 4
+    },
+    {
+      "label": "proof-press",
+      "side": "min",
+      "start": "press",
+      "end": "proof",
+      "weight": -2
+    }
+  ],
+  "sum": -1
+}
+{
+  "verified": true,
+  "status": "infeasible"
+}
+{
+  "status": "bound",
+  "origin": "dock",
+  "event": "proof",
+  "side": "min",
+  "schedule": {
+    "dock": 0,
+    "proof": -1,
+    "press": 5,
+    "archive": 7,
+    "shore": 4
+  },
+  "value": -1,
+  "path": [
+    {
+      "label": "plate",
+      "side": "max",
+      "start": "proof",
+      "end": "press",
+      "weight": 6
+    },
+    {
+      "label": "arrival",
+      "side": "min",
+      "start": "press",
+      "end": "dock",
+      "weight": -5
+    }
+  ],
+  "sum": 1
+}
+{
+  "verified": true,
+  "status": "bound"
+}
+{
+  "status": "bound",
+  "origin": "dock",
+  "event": "proof",
+  "side": "max",
+  "schedule": {
+    "dock": 0,
+    "proof": 9,
+    "press": 12,
+    "archive": 14,
+    "shore": 14
+  },
+  "value": 9,
+  "path": [
+    {
+      "label": "arrival",
+      "side": "max",
+      "start": "dock",
+      "end": "press",
+      "weight": 12
+    },
+    {
+      "label": "plate",
+      "side": "min",
+      "start": "press",
+      "end": "proof",
+      "weight": -3
+    }
+  ],
+  "sum": 9
+}
+{
+  "verified": true,
+  "status": "bound"
+}
+{
+  "status": "bound",
+  "origin": "dock",
+  "event": "dock",
+  "side": "max",
+  "schedule": {
+    "dock": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 7,
+    "shore": 7
+  },
+  "value": 0,
+  "path": [],
+  "sum": 0
+}
+{
+  "verified": true,
+  "status": "bound"
+}
+{
+  "status": "bound",
+  "origin": "dock",
+  "event": "archive",
+  "side": "max",
+  "schedule": {
+    "dock": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 7,
+    "shore": 7
+  },
+  "value": null,
+  "cut": [
+    "dock",
+    "press",
+    "proof"
+  ]
+}
+{
+  "verified": true,
+  "status": "bound"
+}
+{
+  "status": "bound",
+  "origin": "dock",
+  "event": "shore",
+  "side": "min",
+  "schedule": {
+    "dock": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 7,
+    "shore": 7
+  },
+  "value": null,
+  "cut": [
+    "archive",
+    "dock",
+    "press",
+    "proof"
+  ]
+}
+{
+  "verified": true,
+  "status": "bound"
+}

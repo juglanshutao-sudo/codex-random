@@ -1,0 +1,51 @@
+{
+  "rate": 48000,
+  "exports": {
+    "master": {
+      "frames": 4608000,
+      "bytes": 10400282,
+      "file_sha256": "ff2adca5ebe100dc4151559db4117314a75fdfd3fc8c90c4c35562ec9ea39c1e",
+      "decoded_f32_sha256": "3af2cbeeb9d1538c2ca3348f45a11f28faed9d0ceb3dff5b4f0e84013189d4f6"
+    },
+    "direct": {
+      "frames": 4608000,
+      "bytes": 8119117,
+      "file_sha256": "551209a943ed4e155398d9e41e26a81102da37663b26a3e24306facbc2646927",
+      "decoded_f32_sha256": "e939122f0052017baa63ee0c977c058557b6681cb4c4902100c04500218db045"
+    },
+    "memory": {
+      "frames": 4608000,
+      "bytes": 3839110,
+      "file_sha256": "7c9e9cba5bfe630b01750cf6113bf1fd677cf81f11be765963aa9e5524f4a106",
+      "decoded_f32_sha256": "0649790ab89e0b143ec1e54d980740e5651c58523d7c05bd722a605fef1e9fe5"
+    }
+  },
+  "stem_sum_peak_error": 2.384185791015625e-07,
+  "study_seconds": 12.27,
+  "study_windows": [
+    {
+      "track": "direct",
+      "original": [
+        8.66,
+        11.08
+      ],
+      "study_start": 0
+    },
+    {
+      "track": "memory",
+      "original": [
+        87.2,
+        90.55
+      ],
+      "study_start": 2.97
+    },
+    {
+      "track": "master",
+      "original": [
+        90.0,
+        95.4
+      ],
+      "study_start": 6.87
+    }
+  ]
+}

@@ -21,6 +21,13 @@ def main():
     complete_cmd.add_argument("spec")
     complete_cmd.add_argument("--given", nargs="*", help="override the spec's repeating list")
     complete_cmd.add_argument("--limit", type=int, default=12)
+    for name in ("transform","verify-transform"):
+        cmd = sub.add_parser(name, help="compute or verify exact basis coordinate changes")
+        cmd.add_argument("spec")
+        cmd.add_argument("source", help="source basis certificate")
+        cmd.add_argument("target", help="target basis certificate")
+        if name == "verify-transform":
+            cmd.add_argument("report")
     args = parser.parse_args()
     try:
         raw = read_json(args.spec)
@@ -29,6 +36,13 @@ def main():
         elif args.action == "complete":
             from .complete import complete
             result = complete(raw, args.given, args.limit)
+        elif args.action in ("transform", "verify-transform"):
+            from .transform import transform, verify_transform
+            source, target = read_json(args.source), read_json(args.target)
+            if args.action == "transform":
+                result = transform(raw, source, target)
+            else:
+                result = verify_transform(raw, source, target, read_json(args.report))
         elif args.action == "verify":
             result = verify(raw, read_json(args.certificate))
         else:

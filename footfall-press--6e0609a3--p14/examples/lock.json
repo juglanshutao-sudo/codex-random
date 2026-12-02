@@ -1,0 +1,198 @@
+{
+  "title": "The Lock at Closing",
+  "grammar": {
+    "water": [
+      {
+        "symbols": [
+          "site",
+          "water_body",
+          "water_verb"
+        ],
+        "weight": 2
+      },
+      {
+        "symbols": [
+          "water_place",
+          "water_body",
+          "water_verb"
+        ],
+        "weight": 1
+      }
+    ],
+    "site": [
+      {
+        "symbols": [
+          "relation",
+          "landmark"
+        ],
+        "weight": 1
+      }
+    ],
+    "crew": [
+      {
+        "symbols": [
+          "worker",
+          "work",
+          "circumstance"
+        ],
+        "weight": 1
+      }
+    ],
+    "work": [
+      {
+        "symbols": [
+          "read",
+          "gauge"
+        ],
+        "weight": 2
+      },
+      {
+        "symbols": [
+          "tend",
+          "gear"
+        ],
+        "weight": 1
+      }
+    ],
+    "crossing": [
+      {
+        "symbols": [
+          "site",
+          "rigging",
+          "rig_verb"
+        ],
+        "weight": 1
+      },
+      {
+        "symbols": [
+          "rig_place",
+          "rigging",
+          "rig_verb"
+        ],
+        "weight": 2
+      }
+    ],
+    "departure": [
+      {
+        "symbols": [
+          "lamp",
+          "lamp_end"
+        ],
+        "weight": 1
+      }
+    ]
+  },
+  "lexicon": {
+    "relation": [
+      {"text": "beyond", "stress": "01", "weight": 2},
+      {"text": "beneath", "stress": "01", "weight": 2},
+      {"text": "beside", "stress": "01", "weight": 1}
+    ],
+    "landmark": [
+      {"text": "the arch", "stress": "01", "weight": 1},
+      {"text": "the bridge", "stress": "01", "weight": 2},
+      {"text": "the wall", "stress": "01", "weight": 1}
+    ],
+    "water_place": [
+      {"text": "along the piles", "stress": "0101", "weight": 1},
+      {"text": "before the gate", "stress": "0101", "weight": 1},
+      {"text": "against the keel", "stress": "0101", "weight": 2}
+    ],
+    "water_body": [
+      {"text": "the eddies", "stress": "010", "weight": 2},
+      {"text": "the shadows", "stress": "010", "weight": 1},
+      {"text": "the ripples", "stress": "010", "weight": 2}
+    ],
+    "water_verb": [
+      {"text": "slide", "stress": "1", "weight": 2, "rhyme": "ide"},
+      {"text": "glide", "stress": "1", "weight": 1, "rhyme": "ide"},
+      {"text": "sway", "stress": "1", "weight": 1, "rhyme": "ay"},
+      {"text": "play", "stress": "1", "weight": 1, "rhyme": "ay"},
+      {"text": "veer", "stress": "1", "weight": 1, "rhyme": "eer"},
+      {"text": "cling", "stress": "1", "weight": 1, "rhyme": "ing"}
+    ],
+    "worker": [
+      {"text": "the keeper", "stress": "010", "weight": 2},
+      {"text": "the pilot", "stress": "010", "weight": 1},
+      {"text": "the boatman", "stress": "010", "weight": 1}
+    ],
+    "read": [
+      {"text": "reads", "stress": "1", "weight": 2},
+      {"text": "checks", "stress": "1", "weight": 1},
+      {"text": "marks", "stress": "1", "weight": 1}
+    ],
+    "gauge": [
+      {"text": "the gauge", "stress": "01", "weight": 2},
+      {"text": "the depth", "stress": "01", "weight": 1},
+      {"text": "the tide", "stress": "01", "weight": 1}
+    ],
+    "tend": [
+      {"text": "tests", "stress": "1", "weight": 2},
+      {"text": "works", "stress": "1", "weight": 1}
+    ],
+    "gear": [
+      {"text": "the brake", "stress": "01", "weight": 1},
+      {"text": "the gate", "stress": "01", "weight": 1},
+      {"text": "the pump", "stress": "01", "weight": 1}
+    ],
+    "circumstance": [
+      {"text": "at night", "stress": "01", "weight": 2, "rhyme": "ite"},
+      {"text": "by sight", "stress": "01", "weight": 1, "rhyme": "ite"},
+      {"text": "by day", "stress": "01", "weight": 1, "rhyme": "ay"},
+      {"text": "once more", "stress": "01", "weight": 2, "rhyme": "ore"},
+      {"text": "ashore", "stress": "01", "weight": 1, "rhyme": "ore"}
+    ],
+    "rig_place": [
+      {"text": "against the sky", "stress": "0101", "weight": 2},
+      {"text": "above the deck", "stress": "0101", "weight": 1},
+      {"text": "beyond the lamps", "stress": "0101", "weight": 1}
+    ],
+    "rigging": [
+      {"text": "the cables", "stress": "010", "weight": 1},
+      {"text": "the halyards", "stress": "010", "weight": 2},
+      {"text": "the pennants", "stress": "010", "weight": 2}
+    ],
+    "rig_verb": [
+      {"text": "swing", "stress": "1", "weight": 2, "rhyme": "ing"},
+      {"text": "sing", "stress": "1", "weight": 1, "rhyme": "ing"},
+      {"text": "sway", "stress": "1", "weight": 2, "rhyme": "ay"},
+      {"text": "stray", "stress": "1", "weight": 1, "rhyme": "ay"},
+      {"text": "veer", "stress": "1", "weight": 1, "rhyme": "eer"},
+      {"text": "slide", "stress": "1", "weight": 1, "rhyme": "ide"}
+    ],
+    "lamp": [
+      {"text": "we leave a lamp", "stress": "0101", "weight": 2},
+      {"text": "one light remains", "stress": "0101", "weight": 1},
+      {"text": "the lantern swings", "stress": "0101", "weight": 2}
+    ],
+    "lamp_end": [
+      {"text": "against the night", "stress": "0101", "weight": 2, "rhyme": "ite"},
+      {"text": "to catch the light", "stress": "0101", "weight": 1, "rhyme": "ite"},
+      {"text": "to mark the way", "stress": "0101", "weight": 2, "rhyme": "ay"},
+      {"text": "across the bay", "stress": "0101", "weight": 1, "rhyme": "ay"},
+      {"text": "beside the door", "stress": "0101", "weight": 2, "rhyme": "ore"},
+      {"text": "above the shore", "stress": "0101", "weight": 1, "rhyme": "ore"}
+    ]
+  },
+  "form": {
+    "scheme": "ABAB",
+    "lines": [
+      {
+        "root": "water",
+        "meter": "01010101"
+      },
+      {
+        "root": "crew",
+        "meter": "01010101"
+      },
+      {
+        "root": "crossing",
+        "meter": "01010101"
+      },
+      {
+        "root": "departure",
+        "meter": "01010101"
+      }
+    ]
+  }
+}

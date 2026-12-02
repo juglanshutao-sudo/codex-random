@@ -1,0 +1,14 @@
+Git archive 6b66afe5913dcf72d2247a29fe09ab46d0daf74d route-repair--52f415bb--p03
+$ python -B -m unittest -v
+test_idempotent_updates (test_event_accounting.ChangeAccounting.test_idempotent_updates) ... ok
+test_all_square_topologies_match_simple_path_enumeration (test_routes.RepairTests.test_all_square_topologies_match_simple_path_enumeration) ... ok
+test_bridge_disconnect_reopen (test_routes.RepairTests.test_bridge_disconnect_reopen) ... ok
+test_generated_trace_replays_deterministically (test_routes.RepairTests.test_generated_trace_replays_deterministically) ... ok
+test_invalid_batch_atomic (test_routes.RepairTests.test_invalid_batch_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.037s
+
+OK
+
+Exit 0
