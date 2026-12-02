@@ -43,6 +43,22 @@ class Scheduling(unittest.TestCase):
         self.assertFalse(window(gap, 5)["continuous_backlog_certified"])
         self.assertTrue(window(gap, 2)["continuous_backlog_certified"])
 
+    def test_hard_link_output_preserves_the_input(self):
+        import contextlib
+        import os
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from byte_turn import main
+        with TemporaryDirectory() as d:
+            inp, out = Path(d)/"input", Path(d)/"output"
+            sample = b"arrival,flow,bytes\n0,A,5\n"
+            inp.write_bytes(sample)
+            os.link(inp, out)
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as err:
+                main(["replay", str(inp), "--policy", "rr", "--events", str(out)])
+            self.assertEqual(err.exception.code, 2)
+            self.assertEqual(inp.read_bytes(), sample)
+
     def test_bad_trace(self):
         for body in ["", "0,a,0", "1,a,1\n0,b,1", "4,,2", "0,A,2,surplus"]:
             with self.subTest(body=body), self.assertRaises(ValueError):

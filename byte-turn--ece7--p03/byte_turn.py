@@ -197,7 +197,7 @@ def main(argv=None):
             if args.window is not None:
                 summary["window"] = window(result, args.window)
             if args.events:
-                if args.events.resolve() == args.input.resolve():
+                if args.events.exists() and args.events.samefile(args.input):
                     raise ValueError("input and events paths must differ")
                 with args.events.open("w", newline="", encoding="utf-8") as stream:
                     write_events(stream, result)

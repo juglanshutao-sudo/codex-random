@@ -13,7 +13,7 @@
     "稀疏负载"
   ],
   "status": "awaiting_independent_retest",
-  "version": "V3",
+  "version": "V4",
   "run": "python3 -B byte_turn.py replay evidence/study/sparse.csv --policy drr --quantum 900",
   "review": "待独立审查",
   "evidence": [
