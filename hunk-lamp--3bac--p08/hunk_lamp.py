@@ -279,8 +279,8 @@ def render(result):
 
 
 def read_lines(path):
-    with path.open(encoding="utf-8") as stream:
-        return [line.removesuffix("\n") for line in stream]
+    with path.open(encoding="utf-8", newline="\n") as stream:
+        return [line[:-2] if line.endswith("\r\n") else line.removesuffix("\n") for line in stream]
 
 
 def main():
