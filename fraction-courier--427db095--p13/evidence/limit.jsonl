@@ -1,0 +1,6 @@
+{"event": "boundary", "step": 0, "micro": 0, "integer": 15, "pc": "wait", "line": 2, "A": 0, "B": 1}
+{"event": "fraction", "micro": 1, "rule": 1, "before": 15, "after": 7, "phase": "jump"}
+{"event": "fraction", "micro": 2, "rule": 3, "before": 7, "after": 5, "phase": "source"}
+{"event": "boundary", "step": 1, "micro": 2, "integer": 5, "pc": "wait", "line": 2, "A": 0, "B": 0}
+{"event": "fraction", "micro": 3, "rule": 2, "before": 5, "after": 7, "phase": "jump"}
+{"event": "limit", "cause": "micro_steps", "micro": 3, "pending_rule": 3, "integer": 7, "last_boundary": {"step": 1, "micro": 2, "integer": 5, "pc": "wait", "line": 2, "A": 0, "B": 0}}

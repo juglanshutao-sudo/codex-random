@@ -1,0 +1,4 @@
+# Move the exponent of 2 into the exponent of 3.
+take: DEC A give done
+give: INC B take
+done: HALT

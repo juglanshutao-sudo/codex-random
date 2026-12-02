@@ -1,0 +1,23 @@
+{"event": "boundary", "step": 0, "micro": 0, "integer": 120, "pc": "take", "line": 2, "A": 3, "B": 1}
+{"event": "fraction", "micro": 1, "rule": 1, "before": 120, "after": 156, "phase": "jump"}
+{"event": "fraction", "micro": 2, "rule": 4, "before": 156, "after": 84, "phase": "source"}
+{"event": "boundary", "step": 1, "micro": 2, "integer": 84, "pc": "give", "line": 3, "A": 2, "B": 1}
+{"event": "fraction", "micro": 3, "rule": 3, "before": 84, "after": 684, "phase": "jump"}
+{"event": "fraction", "micro": 4, "rule": 6, "before": 684, "after": 180, "phase": "source"}
+{"event": "boundary", "step": 2, "micro": 4, "integer": 180, "pc": "take", "line": 2, "A": 2, "B": 2}
+{"event": "fraction", "micro": 5, "rule": 1, "before": 180, "after": 234, "phase": "jump"}
+{"event": "fraction", "micro": 6, "rule": 4, "before": 234, "after": 126, "phase": "source"}
+{"event": "boundary", "step": 3, "micro": 6, "integer": 126, "pc": "give", "line": 3, "A": 1, "B": 2}
+{"event": "fraction", "micro": 7, "rule": 3, "before": 126, "after": 1026, "phase": "jump"}
+{"event": "fraction", "micro": 8, "rule": 6, "before": 1026, "after": 270, "phase": "source"}
+{"event": "boundary", "step": 4, "micro": 8, "integer": 270, "pc": "take", "line": 2, "A": 1, "B": 3}
+{"event": "fraction", "micro": 9, "rule": 1, "before": 270, "after": 351, "phase": "jump"}
+{"event": "fraction", "micro": 10, "rule": 4, "before": 351, "after": 189, "phase": "source"}
+{"event": "boundary", "step": 5, "micro": 10, "integer": 189, "pc": "give", "line": 3, "A": 0, "B": 3}
+{"event": "fraction", "micro": 11, "rule": 3, "before": 189, "after": 1539, "phase": "jump"}
+{"event": "fraction", "micro": 12, "rule": 6, "before": 1539, "after": 405, "phase": "source"}
+{"event": "boundary", "step": 6, "micro": 12, "integer": 405, "pc": "take", "line": 2, "A": 0, "B": 4}
+{"event": "fraction", "micro": 13, "rule": 2, "before": 405, "after": 1377, "phase": "jump"}
+{"event": "fraction", "micro": 14, "rule": 5, "before": 1377, "after": 891, "phase": "source"}
+{"event": "boundary", "step": 7, "micro": 14, "integer": 891, "pc": "done", "line": 4, "A": 0, "B": 4}
+{"event": "halt", "step": 7, "micro": 14, "integer": 891, "pc": "done", "line": 4, "A": 0, "B": 4}

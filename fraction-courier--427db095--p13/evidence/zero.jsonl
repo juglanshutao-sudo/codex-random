@@ -1,0 +1,5 @@
+{"event": "boundary", "step": 0, "micro": 0, "integer": 15, "pc": "take", "line": 2, "A": 0, "B": 1}
+{"event": "fraction", "micro": 1, "rule": 2, "before": 15, "after": 51, "phase": "jump"}
+{"event": "fraction", "micro": 2, "rule": 5, "before": 51, "after": 33, "phase": "source"}
+{"event": "boundary", "step": 1, "micro": 2, "integer": 33, "pc": "done", "line": 4, "A": 0, "B": 1}
+{"event": "halt", "step": 1, "micro": 2, "integer": 33, "pc": "done", "line": 4, "A": 0, "B": 1}
