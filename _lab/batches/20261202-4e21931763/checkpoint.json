@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-4e21931763",
-  "observed_at": "2026-12-02T18:48:47.157433+00:00",
+  "observed_at": "2026-12-02T18:52:22.346743+00:00",
   "projects": [
     {
       "slot": "P01",
@@ -17,6 +17,7 @@
       "demo": "demo.html",
       "written_review_files": [
         "reviews/P01/method.md",
+        "reviews/P01/repro.md",
         "reviews/P01/sources.md",
         "reviews/P01/visual.md"
       ]
@@ -36,6 +37,7 @@
       "demo": "examples/replay.json",
       "written_review_files": [
         "reviews/P02/method.md",
+        "reviews/P02/repro.md",
         "reviews/P02/sources.md"
       ]
     },
@@ -54,6 +56,7 @@
       "demo": "evidence/plate.png",
       "written_review_files": [
         "reviews/P03/method.md",
+        "reviews/P03/repro.md",
         "reviews/P03/sources.md",
         "reviews/P03/visual.md"
       ]
@@ -72,6 +75,9 @@
       "run": "python drum.py examples/counterflow.json",
       "demo": "demo.html",
       "written_review_files": [
+        "reviews/P04/method.md",
+        "reviews/P04/repro.md",
+        "reviews/P04/sources.md",
         "reviews/P04/visual.md"
       ]
     },
@@ -88,14 +94,26 @@
       "local_frozen_status": "v1-awaiting-independent-review",
       "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
       "demo": "evidence/deer-creek/section.svg",
-      "written_review_files": []
+      "written_review_files": [
+        "reviews/P05/visual.md"
+      ]
     },
     {
       "slot": "P06",
       "title": "后台换装工作单",
       "path": "wardrobe-track--4e21931763--p06",
-      "snapshots": [],
-      "written_review_files": []
+      "snapshots": [
+        {
+          "commit": "c30ac48b8c4b803793d3a43e713a8edcecdac597",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "awaiting_independent_review",
+      "run": "python -B wardrobe.py reopen demo/plan.json",
+      "demo": "demo/dresser-sheets.html",
+      "written_review_files": [
+        "reviews/P06/visual.md"
+      ]
     },
     {
       "slot": "P07",
