@@ -73,3 +73,5 @@ python3 -B evidence/check_fogra.py FOGRA39.txt
 - [V1 独立评审](../_lab/batches/20261201-c1d9afb7/reviews/p07-v1.md) · [对径高精度测试](tests/antipodes.csv) · [V3 全部测试](evidence/v3-tests.txt)
 - [34 对逐项原始结果](evidence/v0-vectors.csv) · [运行记录](evidence/v1-tests.txt) · [导出重开记录](evidence/v1-workflow.txt)
 - 数值核验数据来自 Sharma、Wu、Dalal 的[公开补充测试表](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/dataNprograms/ciede2000testdata.txt)，本地仅保留七列数值。未引入第三方实现代码。FOGRA39 七组数值的来源见上表。原创代码与原创说明采用 [MIT 许可证](LICENSE)，第三方公开数值及其归属单列于此。
+
+[独立审查、版本与复验结果](REVIEW.md)

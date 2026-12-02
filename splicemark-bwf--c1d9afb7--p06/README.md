@@ -70,3 +70,5 @@ V2 复现了独立评审指出的两个问题。根据实际 WAV 头布局计算
 V3 增加离线 verify，能复核旧版已经交付的样例。16 项测试包括闰日午夜后第二块缓冲区的损坏定位，也包括修改导出音频后同时更新清单摘要的情形。另用 FFmpeg 独立裁切原件，两段 PCM 的 SHA-256 均与 verify 相同。[源样本核验报告](evidence/v3-demo-verification.json) · [FFmpeg 独立摘要](evidence/v3-ffmpeg-source-hashes.txt) · [V3 测试记录](evidence/v3-tests.txt)。
 
 项目编号 20261201-c1d9afb7-P06，负责人 /root/p06。原先的 CUE 选题在登记阶段与已接受的项目重合，时间帧试验记录保存在 [选题记录](evidence/prior-claim.md)。本目录交付 BWF 对齐项目。
+
+[独立审查、版本与复验结果](REVIEW.md)

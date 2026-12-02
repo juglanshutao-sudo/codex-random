@@ -35,3 +35,5 @@ python3 tests/regressions.py
 - [设计与参照、阶段记录、依赖与许可](docs/development.md)
 
 仓库包含完整 HTML、CSS、JavaScript、关卡表、原创像素插画和素材生成器。运行游戏无需构建、账号、CDN 或第三方脚本。浏览器的本地文件策略及直接双击 HTML 的存储行为因环境而异，本次验证入口是本机 HTTP。
+
+[独立审查、版本与复验结果](REVIEW.md)

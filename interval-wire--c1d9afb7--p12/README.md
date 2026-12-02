@@ -103,3 +103,5 @@ make -B -j2 check
 - **NetworkX 的 BFS 遍历**从单个起点扩展，覆盖整个可达分量。参照这一语义，测试直接在活跃多重图上重建可达集合，检查森林路径与断开侧，两套实现不共享图状态。[breadth_first_search 源码与说明](https://networkx.org/documentation/stable/_modules/networkx/algorithms/traversal/breadth_first_search.html)
 
 实现和测试采用本项目的 C++ 与 Python 代码，未引入上述作品的运行时依赖。[MIT 许可证](LICENSE)
+
+[独立审查、版本与复验结果](REVIEW.md)

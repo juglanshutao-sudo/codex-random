@@ -16,12 +16,18 @@
     "CIELAB"
   ],
   "implementation": "Python 标准库 CLI",
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "run": "python3 swatch.py examples/FOGRA39-seven.txt examples/press-retest-conditions.csv --tolerance 2 --out report",
   "demo": "evidence/v3-first-proof/report.json",
   "evidence": "evidence/stages.md",
   "exploratory": false,
-  "reviewed_candidate": "e2dc3c342dcb7cfc7f7be3fe36723da2596a9c8d",
-  "reviewed_v1": "e2dc3c342dcb7cfc7f7be3fe36723da2596a9c8d"
+  "reviewed_candidate": "ecff95ff9a65cadb41aaeafbd61e27dea33edfa5",
+  "reviewed_v1": "e2dc3c342dcb7cfc7f7be3fe36723da2596a9c8d",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/p03"
+  ],
+  "demand_evidence": "README.md"
 }

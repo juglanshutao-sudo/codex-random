@@ -18,7 +18,7 @@
     "回合解谜"
   ],
   "technical_form": "离线静态网页 / 原生 Web Audio",
-  "status": "V3 候选待独立复验",
+  "status": "已完成",
   "version": "V3",
   "run": "python3 -m http.server 8090 --bind 127.0.0.1",
   "entry": "index.html",
@@ -33,5 +33,10 @@
   ],
   "exploratory": false,
   "reviewed_v1": "0f28bedaac15ca0814bf152e1d61b71e0e0b1744",
-  "reviewed_candidate": "0f28bedaac15ca0814bf152e1d61b71e0e0b1744"
+  "reviewed_candidate": "a1ee24fb01f8cf2e3f4aedb3fc77d3f275bd1476",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
 }

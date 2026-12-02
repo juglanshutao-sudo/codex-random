@@ -16,13 +16,18 @@
     "裁折纸样",
     "三维投影"
   ],
-  "status": "V1 独立评审已处理，V2/V3 已验证",
+  "status": "已完成",
   "version": "V3",
   "run": "python umbra.py --latitude 39.9 --out my-dial",
-  "demo": "examples/oxford/field-plates.pdf",
+  "demo": "examples/oxford/observation.pdf",
   "preview": "evidence/v3/oxford-plate.png",
   "evidence": "evidence/v3/verification.json",
   "demand_evidence": "docs/research.md",
   "exploratory": false,
-  "reviewed_candidate": "355c1b79b9eac6b6c5ba8f0028e2d7462bf4ff80"
+  "reviewed_candidate": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
 }

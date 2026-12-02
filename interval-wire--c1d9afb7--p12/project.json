@@ -9,10 +9,15 @@
   "purpose": "系统工程学习者查询会反复增删边的离线网络连通史",
   "core_mechanism": "把边的活跃区间分配给时间段树，沿树使用可回滚并查集回答历史查询",
   "inputs_outputs": "增删边及查询事件 → 逐事件的连通答案与证据",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "852fb484d78ffaee445babc8ee9b48fc95526444",
+  "status": "已完成",
+  "version": "V3",
+  "reviewed_candidate": "9b629092335e6e0c7b585279d23ae093ac4cbaa6",
   "run": "make && .build/interval-wire examples/relay.wire",
-  "demo": "examples/relay.jsonl",
-  "exploratory": false
+  "demo": "examples/relay.proof.jsonl",
+  "exploratory": false,
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
 }

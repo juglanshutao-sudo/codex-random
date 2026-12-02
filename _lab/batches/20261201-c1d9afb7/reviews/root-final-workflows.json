@@ -240,14 +240,14 @@
       ]
     },
     "P16": {
-      "archived_commit": "b80f3beff07f14aca5884bb157f7608fd17dae04",
+      "archived_commit": "467f883e1ad8f065f00f061d05e4f86c3627fb4d",
       "commands_and_results": [
         {
           "command": "python -B -m unittest discover -s tests -q",
           "rc": 0,
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "identical": null,
-          "diagnostic": "----------------------------------------------------------------------\nRan 13 tests in 2.189s\n\nOK"
+          "diagnostic": "----------------------------------------------------------------------\nRan 23 tests in 7.693s\n\nOK"
         },
         {
           "command": "python -B panel_benchmark.py",
@@ -263,7 +263,8 @@
           "identical": "evidence/v1/sweep.csv",
           "diagnostic": ""
         }
-      ]
+      ],
+      "prior_snapshot": "b80f3beff07f14aca5884bb157f7608fd17dae04"
     },
     "P14": {
       "archived_commit": "9b1b6a4ab3184d72bfde41e1ca7e2b92ba049214",

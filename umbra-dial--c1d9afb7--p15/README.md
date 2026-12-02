@@ -54,3 +54,5 @@ python tests/field.py
 校验从命令行重新生成八组实际文件，读取 SVG 刻度与安装线，并打开 PDF 检查页面尺寸、对象边界与标尺。独立的三维光线与地面求交覆盖多个太阳赤纬。测试还比较北纬 38° 的公开计算值，并检查三套基础样张及牛津观测表的逐字节重建（基准环境 Python 3.12、ReportLab 4.4.9）。验证止于软件输出、数字测量和渲染检查，尚未裁切纸样或在户外观测。[时线与页面检查](evidence/v2/geometry.json) · [纸面间距复测](evidence/v2/rim-spacing.txt) · [观测表及外部中天时刻核查](evidence/v3/verification.json) · [阶段记录](docs/stages.md) · [需求与三个参照](docs/research.md)
 
 源码、原创图纸、说明及样张以 MIT 许可证提供，可复制、修改、再分发并用于教学制作。内附原版 Liberation 字体采用 SIL Open Font License 1.1。[项目许可证](LICENSE) · [字体许可证](fonts/LICENSE.txt)
+
+[独立审查、版本与复验结果](REVIEW.md)

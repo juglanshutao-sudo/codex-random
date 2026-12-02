@@ -16,11 +16,11 @@
     "种子地图",
     "回合制"
   ],
-  "status": "待独立复验",
+  "status": "已完成",
   "version": "V3",
   "run": "python3 -m http.server 8090 --bind 127.0.0.1",
   "entry": "index.html",
-  "demo": "evidence/desktop-play.png",
+  "demo": "evidence/archive-play.png",
   "evidence": [
     "evidence/runs.json",
     "evidence/browser.json",
@@ -30,5 +30,10 @@
     "evidence/mobile-archive.png"
   ],
   "exploratory": false,
-  "reviewed_candidate": "bdd0d1f17e9422bc79e037128bbbb76ea47c0831"
+  "reviewed_candidate": "9b1b6a4ab3184d72bfde41e1ca7e2b92ba049214",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_play"
+  ]
 }

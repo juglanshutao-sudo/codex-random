@@ -55,3 +55,5 @@ ISBN-10 支持末位 X、模 11 校验和转换为 978 ISBN-13。ISBN-13 检查 
 ## 样本来源与许可
 
 程序、测试和模拟供货样本采用 MIT 许可。两个国会图书馆样本保留来源站点发布的原始字节，用于复现实例。文件各自的 SHA-256 记录在 V0 证据，MIT 声明适用于本项目原创材料。[单条来源](https://www.loc.gov/standards/marcxml/Sandburg/sandburg.xml) · [集合来源](https://www.loc.gov/standards/marcxml/xml/collection.xml) · [MIT](LICENSE)
+
+[独立审查、版本与复验结果](REVIEW.md)

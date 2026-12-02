@@ -16,11 +16,19 @@
     "刚度矩阵",
     "机构"
   ],
-  "status": "V3 平移复核修正候选待独立复验",
+  "status": "已完成",
   "version": "V3",
   "run": "python lattice.py examples/three_joint.json",
   "demo": "evidence/v1/load-path.png",
   "evidence": "evidence/translation/SHA256SUMS",
   "exploratory": true,
-  "reviewed_candidate": "f52a82cbd116fa9b41697ed29d8b8421407a35ca"
+  "reviewed_candidate": "467f883e1ad8f065f00f061d05e4f86c3627fb4d",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "research_conclusion": "在声明范围内获得支持，具体假设、反例及适用边界见 README 与独立复验。"
 }

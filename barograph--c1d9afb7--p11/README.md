@@ -69,3 +69,5 @@ python3 -B tests/workflow.py
 ## 来源与许可
 
 本目录的 Python、节奏语法、记谱图形及《Hand to Hand》均为本项目原创，使用 [MIT 许可证](LICENSE)。运行时仅依赖 Python 标准库。可编辑 SVG 使用系统衬线、无衬线和等宽字体；示例 PDF 由 Inkscape 渲染为路径，预览图由 Poppler 输出。演练声音由原创振荡器和确定性噪声合成，Ogg 试听用 FFmpeg 编码。Mido 的 MIT 许可适用于可选的独立校验库。没有随项目分发字体文件、第三方曲谱或教学卡。
+
+[独立审查、版本与复验结果](REVIEW.md)

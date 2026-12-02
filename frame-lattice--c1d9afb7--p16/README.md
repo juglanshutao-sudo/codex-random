@@ -45,3 +45,5 @@ python benchmark.py > sweep.csv
 模型假定理想平面铰、节点集中力、线弹性轴向杆和小位移。仅用于教学与数值实验。真实结构的稳定承载力、弯曲、屈曲、连接强度、接触或材料失效均超出模型范围。
 
 [远离原点的平移验证](docs/translation.md) · [极浅双杆的精确秩边界](docs/rank-boundary.md) · [实验协议与结论](docs/protocol.md) · [三个工程参照](docs/references.md) · [阶段与复现记录](docs/stages.md) · [演示原始输出](evidence/v1/three-joint.json)
+
+[独立审查、版本与复验结果](REVIEW.md)

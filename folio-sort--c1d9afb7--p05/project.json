@@ -15,7 +15,7 @@
     "ISBN",
     "identifier audit"
   ],
-  "status": "候选完成，独立复验中",
+  "status": "已完成",
   "stage": "V3",
   "owner": "/root/p05",
   "entry": "folio.py",
@@ -41,5 +41,13 @@
   "inputs_outputs": "记录 → 冲突集合",
   "version": "V3",
   "run": "python3 -B tools/worksheet_demo.py",
-  "previously_reviewed_candidate": "04e681bf717de2c3c6f33fc8bdf8f0669c002bb0"
+  "previously_reviewed_candidate": "04e681bf717de2c3c6f33fc8bdf8f0669c002bb0",
+  "review": "REVIEW.md",
+  "reviewed_candidate": "d220222e27c1b0cdb64a3f14d6bf0d7779c3a179",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/p03"
+  ],
+  "demand_evidence": "WORKLOG.md"
 }

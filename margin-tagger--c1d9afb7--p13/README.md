@@ -67,3 +67,5 @@ python3 reproduce.py demo-run
 | 未见词形 | 37 / 43 | 12 / 43 |
 
 训练和测试都是航空问询。只有 43 个测试未见词元，专名替换产生的近重复模板可能横跨划分。请用自己的独立文本衡量实际表现。[方法与阶段证据](docs/iterations.md) · [数据归属、许可与研究参照](docs/sources.md) · [测试集结果](evidence/v1-test.json)
+
+[独立审查、版本与复验结果](REVIEW.md)

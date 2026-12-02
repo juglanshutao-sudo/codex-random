@@ -52,3 +52,5 @@ if sample:
 - [四种设计方向与三项已查阅参考](docs/design.md) · [阶段记录](docs/iterations.md) · [原创代码与图像的 MIT 许可](LICENSE)
 
 作品使用系统字体，未打包第三方图片、字体或运行时代码。
+
+[独立审查、版本与复验结果](REVIEW.md)

@@ -86,3 +86,5 @@ BagIt RFC 8493 的传输、载荷清单和完整性检查说明了馆藏交接�
 | GNU coreutils 9.7 | 为第一版所有普通文件运行 `sha256sum` 后在第二版执行 `--check`，可查原路径缺失、索引不匹配、稳定文件通过。新路径需另寻，样本里的空目录与链接也不在这份普通文件列表。Leaf Delta 将它们加入树并核对双向变化。[SHA-2 utilities](https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html) |
 
 负责人为批次 20261201-c1d9afb7 的 P08，类别 G。原创 Python 实现、测试和馆藏样本按 [MIT](LICENSE) 授权。实际使用 Python、POSIX 文件 API、三种本地命令、Superpowers 测试驱动与完成前验证工作流。[阶段证据](WORKLOG.md)
+
+[独立审查、版本与复验结果](REVIEW.md)
