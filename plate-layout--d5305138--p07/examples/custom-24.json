@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "name": "Asymmetric custom plate",
+  "plate": {
+    "rows": 4,
+    "columns": 6,
+    "plate_id": "CUS-024-C"
+  },
+  "samples": [
+    {
+      "sample_id": "Alpha1",
+      "treatment": "Alpha",
+      "biological_replicate": "1",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Alpha2",
+      "treatment": "Alpha",
+      "biological_replicate": "2",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Beta1",
+      "treatment": "Beta",
+      "biological_replicate": "1",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Beta2",
+      "treatment": "Beta",
+      "biological_replicate": "2",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Gamma1",
+      "treatment": "Gamma",
+      "biological_replicate": "1",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Gamma2",
+      "treatment": "Gamma",
+      "biological_replicate": "2",
+      "technical_replicates": 2
+    }
+  ],
+  "reserved": [
+    "A1",
+    "A2",
+    "A3",
+    "B6"
+  ],
+  "controls": [
+    {
+      "control_id": "BLK",
+      "kind": "blank",
+      "wells": [
+        "D1",
+        "D6"
+      ]
+    }
+  ],
+  "fixed_samples": [
+    {
+      "sample_id": "Alpha1",
+      "technical_replicate": 1,
+      "well": "B2"
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true,
+    "max_biological_per_row": 1
+  },
+  "notes": "Synthetic asymmetric-capacity example. Treatment targets follow eligible capacity, not a naive equal target for every row."
+}

@@ -1,0 +1,3 @@
+Blind visual inspection (before README/design/aesthetic rationale)
+Image opened with view_image: evidence/loop-conflict.png.
+The vertically arranged CFG is legible at native size. Node labels include node number, source line, operation and live variables, so the red write node is directly traceable. The legend explicitly distinguishes red witnessed from amber static-may. The loop-back edge is visually recognizable. Live-variable text and paths are dense but not clipped. The graph alone does not prove witness replay; that needs CLI verification.

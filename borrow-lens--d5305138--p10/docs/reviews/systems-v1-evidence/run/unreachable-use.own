@@ -1,0 +1,12 @@
+owner x
+owner y
+ref r
+entry start
+start:
+new x
+borrow r = &x
+write x
+return
+dead:
+use r
+return

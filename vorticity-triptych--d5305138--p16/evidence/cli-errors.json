@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "tidal",
+      "resume",
+      "--checkpoint",
+      "absent.npz",
+      "--frames",
+      "-1",
+      "--output",
+      "outputs/scratch/unused.npz"
+    ],
+    "returncode": 2,
+    "stderr": "tidal: ValueError: --frames must be nonnegative.\n"
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "tidal",
+      "render",
+      "--recipe",
+      "absent.json"
+    ],
+    "returncode": 2,
+    "stderr": "tidal: FileNotFoundError: [Errno 2] No such file or directory: 'absent.json'\n"
+  }
+]

@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "name": "Screening plate / six treatment arms",
+  "plate": {
+    "format": 384,
+    "plate_id": "SCR-384-B"
+  },
+  "samples": [
+    {
+      "sample_id": "Vehicle-01",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-02",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-03",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-04",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-05",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-06",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-07",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-08",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-09",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-10",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-11",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-12",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-13",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-14",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-15",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-16",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-17",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-18",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-19",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-20",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-21",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-22",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-23",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Vehicle-24",
+      "treatment": "Vehicle",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-01",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-02",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-03",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-04",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-05",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-06",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-07",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-08",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-09",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-10",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-11",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-12",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-13",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-14",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-15",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-16",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-17",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-18",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-19",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-20",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-21",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-22",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-23",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 1-24",
+      "treatment": "Dose 1",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-01",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-02",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-03",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-04",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-05",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-06",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-07",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-08",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-09",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-10",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-11",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-12",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-13",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-14",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-15",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-16",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-17",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-18",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-19",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-20",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-21",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-22",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-23",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 2-24",
+      "treatment": "Dose 2",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-01",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-02",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-03",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-04",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-05",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-06",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-07",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-08",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-09",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-10",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-11",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-12",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-13",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-14",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-15",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-16",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-17",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-18",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-19",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-20",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-21",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-22",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-23",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 3-24",
+      "treatment": "Dose 3",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-01",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-02",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-03",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-04",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-05",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-06",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-07",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-08",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-09",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-10",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-11",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-12",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-13",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-14",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-15",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-16",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-17",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-18",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-19",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-20",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-21",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-22",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-23",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Dose 4-24",
+      "treatment": "Dose 4",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-01",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-01",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-02",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-02",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-03",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-03",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-04",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-04",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-05",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-05",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-06",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-06",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-07",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-07",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-08",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-08",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-09",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-09",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-10",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-10",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-11",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-11",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-12",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-12",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-13",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-13",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-14",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-14",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-15",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-15",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-16",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-16",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-17",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-17",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-18",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-18",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-19",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-19",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-20",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-20",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-21",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-21",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-22",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-22",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-23",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-23",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "Reference drug-24",
+      "treatment": "Reference drug",
+      "biological_replicate": "BIO-24",
+      "technical_replicates": 2
+    }
+  ],
+  "edge_exclusion": 1,
+  "reserved": [
+    "H12",
+    "H13",
+    "I12",
+    "I13"
+  ],
+  "controls": [
+    {
+      "control_id": "BLANK",
+      "kind": "blank",
+      "wells": [
+        "A1",
+        "P24"
+      ]
+    },
+    {
+      "control_id": "POS",
+      "kind": "positive",
+      "wells": [
+        "A24",
+        "P1"
+      ]
+    }
+  ],
+  "constraints": {
+    "no_adjacent_biological": true,
+    "max_biological_per_row": 1,
+    "max_biological_per_column": 1
+  },
+  "notes": "Synthetic 288-unit screening layout, not an actual assay. Each treatment has 24 biological identities and two technical wells per identity."
+}

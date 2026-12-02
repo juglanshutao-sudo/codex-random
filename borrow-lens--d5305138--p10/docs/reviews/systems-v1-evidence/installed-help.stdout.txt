@@ -1,0 +1,12 @@
+usage: borrow-lens [-h] [--version] {analyze,replay} ...
+
+Inspect a custom ownership IR; not a Rust compiler.
+
+positional arguments:
+  {analyze,replay}
+    analyze         parse, analyze, and independently execute a program
+    replay          verify a saved witness by independent re-execution
+
+options:
+  -h, --help        show this help message and exit
+  --version         show program's version number and exit

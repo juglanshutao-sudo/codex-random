@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "document_type": "plate-ledger-frozen-plan",
+  "software": {
+    "name": "Plate Ledger",
+    "version": "1.0.1",
+    "solver_version": "annealed-swaps-1",
+    "python_version": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "spec": {
+    "schema_version": 1,
+    "name": "孔板排布复核",
+    "plate": {
+      "rows": 2,
+      "columns": 3,
+      "plate_id": "中文板-01"
+    },
+    "samples": [
+      {
+        "sample_id": "样本甲",
+        "label": "共享显示名称",
+        "treatment": "载体",
+        "biological_replicate": "生物一",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "样本乙",
+        "label": "共享显示名称",
+        "treatment": "处理",
+        "biological_replicate": "生物一",
+        "technical_replicates": 2,
+        "metadata": {}
+      }
+    ],
+    "reserved": [
+      "A3"
+    ],
+    "edge_exclusion": 0,
+    "controls": [
+      {
+        "control_id": "空白",
+        "label": "缓冲液空白",
+        "kind": "blank",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "fixed_samples": [],
+    "constraints": {
+      "no_adjacent_biological": false,
+      "no_adjacent_treatment": true,
+      "max_biological_per_column": null,
+      "max_biological_per_row": null,
+      "max_treatment_per_column": null,
+      "max_treatment_per_row": null
+    },
+    "weights": {
+      "row": 1.0,
+      "column": 1.0,
+      "adjacent_treatment": 0.35,
+      "adjacent_biological": 1.0
+    },
+    "notes": "中文合成示例；重复显示名不合并独立样本。"
+  },
+  "spec_sha256": "127006b08b9836618d930d60366b20b1223159d8d834978eb95a5c992e7c68b4",
+  "units": [
+    {
+      "unit_id": "U0001",
+      "sample_id": "样本甲",
+      "label": "共享显示名称",
+      "treatment": "载体",
+      "biological_replicate": "生物一",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0002",
+      "sample_id": "样本甲",
+      "label": "共享显示名称",
+      "treatment": "载体",
+      "biological_replicate": "生物一",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0003",
+      "sample_id": "样本乙",
+      "label": "共享显示名称",
+      "treatment": "处理",
+      "biological_replicate": "生物一",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0004",
+      "sample_id": "样本乙",
+      "label": "共享显示名称",
+      "treatment": "处理",
+      "biological_replicate": "生物一",
+      "technical_replicate": 2
+    }
+  ],
+  "result": {
+    "method": "exact",
+    "optimality": "global_for_declared_objective",
+    "layout": [
+      2,
+      1,
+      -1,
+      0,
+      3,
+      -1
+    ],
+    "metrics": {
+      "objective": 0.0,
+      "row_loss": 0.0,
+      "column_loss": 0.0,
+      "adjacent_treatment_pairs": 0,
+      "adjacent_biological_pairs": 0,
+      "treatments": [
+        "处理",
+        "载体"
+      ],
+      "technical_units": 4,
+      "biological_units": 2,
+      "eligible_wells": 4,
+      "unused_eligible_wells": 0,
+      "row_capacity": [
+        2,
+        2
+      ],
+      "column_capacity": [
+        2,
+        2,
+        0
+      ],
+      "row_targets": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "column_targets": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "row_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 1,
+        "cramers_v": 0.0,
+        "defined": true,
+        "sample_count": 4,
+        "occupied_levels": 2,
+        "table": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "axis_totals": [
+          2,
+          2
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "column_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 1,
+        "cramers_v": 0.0,
+        "defined": true,
+        "sample_count": 4,
+        "occupied_levels": 2,
+        "table": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "axis_totals": [
+          2,
+          2,
+          0
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "hard_violations": []
+    },
+    "selected_candidate": 0,
+    "candidates": [
+      {
+        "candidate": 0,
+        "seed": 18287083689176248194,
+        "feasible": true,
+        "objective": 0.0,
+        "initial_objective": null,
+        "initial_hard_violations": null,
+        "evaluated": 24,
+        "feasible_assignments": 8,
+        "accepted": 0,
+        "trace": [],
+        "metrics": {
+          "objective": 0.0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [
+            "处理",
+            "载体"
+          ],
+          "technical_units": 4,
+          "biological_units": 2,
+          "eligible_wells": 4,
+          "unused_eligible_wells": 0,
+          "row_capacity": [
+            2,
+            2
+          ],
+          "column_capacity": [
+            2,
+            2,
+            0
+          ],
+          "row_targets": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "column_targets": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 1,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 4,
+            "occupied_levels": 2,
+            "table": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "axis_totals": [
+              2,
+              2
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 1,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 4,
+            "occupied_levels": 2,
+            "table": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "axis_totals": [
+              2,
+              2,
+              0
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          2,
+          1,
+          -1,
+          0,
+          3,
+          -1
+        ]
+      }
+    ],
+    "seed": 7,
+    "settings": {
+      "candidates": 1,
+      "iterations": 0,
+      "exact_eligible_limit": 8
+    },
+    "selection_policy": "minimum_objective"
+  },
+  "audit_policy": {
+    "ordering": "row-major; A1 is top left",
+    "rng": "Python random.Random MT19937; candidate seed = first 64 SHA256 bits of plate-ledger-v1:<seed>:<candidate>",
+    "claim": "Best objective among the recorded feasible candidates. Constrained optimization is not uniform random sampling.",
+    "hash_scope": "canonical JSON body excluding plan_sha256; integrity check, not a signature"
+  },
+  "plan_sha256": "d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41"
+}

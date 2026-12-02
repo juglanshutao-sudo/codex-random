@@ -103,24 +103,43 @@
       "slot": "P10",
       "path": "borrow-lens--d5305138--p10",
       "owner": "/root/p10",
-      "stage": "V1-ready",
-      "review_assignments": [],
+      "stage": "V3-active",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "v1_verdict": "pass",
+          "report": "docs/reviews/systems-v1.json"
+        }
+      ],
       "remote_delivery": null
     },
     {
       "slot": "P11",
       "path": "boundary-vault--d5305138--p11",
       "owner": "/root/p11",
-      "stage": "V1-ready",
-      "review_assignments": [],
+      "stage": "V1-independent-review-changes-required",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary",
+          "finding": "P11-SYS-001",
+          "status": "open"
+        }
+      ],
       "remote_delivery": null
     },
     {
       "slot": "P12",
       "path": "history-witness--d5305138--p12",
       "owner": "/root/p12",
-      "stage": "V1-ready",
-      "review_assignments": [],
+      "stage": "V1-independent-review-active",
+      "review_assignments": [
+        {
+          "reviewer": "/root/review_systems",
+          "role": "ordinary"
+        }
+      ],
       "remote_delivery": null
     },
     {
@@ -151,7 +170,7 @@
       "slot": "P16",
       "path": "vorticity-triptych--d5305138--p16",
       "owner": "/root/p16",
-      "stage": "segmented-render-recovery",
+      "stage": "V1-ready",
       "review_assignments": [],
       "remote_delivery": null
     }

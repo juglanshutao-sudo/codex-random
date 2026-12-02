@@ -1,0 +1,22 @@
+usage: __main__.py [-h]
+                   {make-score,probe,directions,render,resume,verify-media}
+                   ...
+
+Render and replay the 72-second silent fluid composition Tidemarks.
+
+positional arguments:
+  {make-score,probe,directions,render,resume,verify-media}
+    make-score          Write an editable deterministic event recipe.
+    probe               Run projection and full-duration low-resolution
+                        stability probes.
+    directions          Render four different actual fluid composition
+                        studies.
+    render              Create the complete 72-second movie, prints and
+                        checkpoints.
+    resume              Continue an existing checkpoint and save a fresh
+                        checkpoint.
+    verify-media        Probe metadata, decode every video frame, and verify
+                        print images.
+
+options:
+  -h, --help            show this help message and exit

@@ -1,0 +1,24 @@
+{
+  "scope": "FFmpeg sparse-frame selection syntax only; not a master media validation",
+  "command": [
+    "ffmpeg",
+    "-xerror",
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc2=size=160x90:rate=24:duration=2",
+    "-vf",
+    "select=eq(n\\,23)+eq(n\\,47),scale=96:54",
+    "-fps_mode",
+    "vfr",
+    "-q:v",
+    "2",
+    "outputs/scratch/filter-check/decoded-%02d.jpg"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "output_count": 2
+}

@@ -1,0 +1,54 @@
+{
+  "project_id": "20261202-d5305138-P16",
+  "batch_id": "20261202-d5305138",
+  "slot": "P16",
+  "title": "潮痕三联 · TIDEMARKS",
+  "category": "A",
+  "core_mechanism": "事件谱控制染料与障碍，在持续维护速度和压力、执行自平流与压力投影的二维不可压流场中编排分离、交换、余韵三章影像及三联印作。",
+  "path": "vorticity-triptych--d5305138--p16",
+  "owner": "/root/p16",
+  "status": "implemented_pending_review",
+  "version": "1.0.0",
+  "run": "python3 -m tidal render --recipe recipes/tidal-seam.json --output outputs/master",
+  "demo": "outputs/master/tidemarks.mp4",
+  "preview": "outputs/master/chapter-contact-sheet.png",
+  "review": "docs/reviews/README.md",
+  "research": false,
+  "demand_evidence": {
+    "type": "authorial_art_brief",
+    "source": "../_lab/batches/20261202-d5305138/briefs/P16.md",
+    "statement": "用户明确授权完整原创三章流体短片、三联印作及可重放材料；此项目不以商业市场需求或科研创新作为验收依据。",
+    "primary_reading_record": "docs/sources.md"
+  },
+  "references": [
+    "https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu",
+    "https://github.com/dli/paint",
+    "https://memo.tv/projects/2019/shm/"
+  ],
+  "deliverables": {
+    "film": {
+      "path": "outputs/master/tidemarks.mp4",
+      "seconds": 72,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "frames": 1728,
+      "silent": true
+    },
+    "prints": [
+      "outputs/master/prints/01-separation.png",
+      "outputs/master/prints/02-exchange.png",
+      "outputs/master/prints/03-afterimage.png"
+    ],
+    "contact_sheet": "outputs/master/chapter-contact-sheet.png",
+    "recipe": "recipes/tidal-seam.json",
+    "checkpoints": "outputs/master/checkpoints/",
+    "verification": "outputs/master/media-verification.json",
+    "owner_report": "docs/owner-report.md"
+  },
+  "limitations": [
+    "Owner inspection and complete decoding are documented; actual video playback and independent aesthetic approval have not occurred.",
+    "4200×2800 print exports use a 320×180 velocity grid and 960×540 dye grid; no native 4K simulation or physical print proof is claimed.",
+    "Bounded MacCormack dye transport is not exactly mass conservative."
+  ]
+}

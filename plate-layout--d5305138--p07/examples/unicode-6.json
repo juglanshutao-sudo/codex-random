@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "孔板排布复核",
+  "plate": {
+    "rows": 2,
+    "columns": 3,
+    "plate_id": "中文板-01"
+  },
+  "samples": [
+    {
+      "sample_id": "样本甲",
+      "label": "共享显示名称",
+      "treatment": "载体",
+      "biological_replicate": "生物一",
+      "technical_replicates": 2
+    },
+    {
+      "sample_id": "样本乙",
+      "label": "共享显示名称",
+      "treatment": "处理",
+      "biological_replicate": "生物一",
+      "technical_replicates": 2
+    }
+  ],
+  "reserved": [
+    "A3"
+  ],
+  "controls": [
+    {
+      "control_id": "空白",
+      "label": "缓冲液空白",
+      "kind": "blank",
+      "wells": [
+        "B3"
+      ]
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  },
+  "notes": "中文合成示例；重复显示名不合并独立样本。"
+}

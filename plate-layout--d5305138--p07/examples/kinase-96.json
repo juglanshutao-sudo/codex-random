@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": "Kinase panel / paired technical wells",
+  "plate": {
+    "format": 96,
+    "plate_id": "KIN-096-A"
+  },
+  "samples_csv": "kinase-samples.csv",
+  "edge_exclusion": 1,
+  "reserved": [
+    "D6",
+    "E7"
+  ],
+  "controls": [
+    {
+      "control_id": "BLANK",
+      "label": "Buffer blank",
+      "kind": "blank",
+      "wells": [
+        "A1",
+        "H12"
+      ]
+    },
+    {
+      "control_id": "REF",
+      "label": "Pooled reference",
+      "kind": "reference",
+      "wells": [
+        "A12",
+        "H1"
+      ]
+    }
+  ],
+  "fixed_samples": [
+    {
+      "sample_id": "VEH-01",
+      "technical_replicate": 1,
+      "well": "B2"
+    }
+  ],
+  "constraints": {
+    "no_adjacent_biological": true,
+    "max_biological_per_row": 1,
+    "max_biological_per_column": 1
+  },
+  "weights": {
+    "row": 1,
+    "column": 1,
+    "adjacent_treatment": 0.6,
+    "adjacent_biological": 1
+  },
+  "notes": "Synthetic workflow fixture: four treatments × six biological replicates × two technical wells. Display labels intentionally repeat across treatments. No biological measurements or patient data."
+}

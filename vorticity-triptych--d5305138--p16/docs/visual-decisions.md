@@ -26,3 +26,11 @@ The final score therefore stops the two local pumps at 24 s and brings in a cent
 Paper is warm bone; the two concentration channels absorb red and blue differently to yield blue-green and iron-ochre. Fixed subtle grain and concentration-gradient darkening are display effects. The video has restrained opening typography and small chapter labels, keeping the flow central. Prints place the same physical plate in generous off-white margins with a small bilingual caption and the exact state time. Noto Serif CJK is used where available; the generated work was inspected with correctly rendered Chinese glyphs.
 
 The master simulation grid and dye grid are reported separately from the encoded video and print pixel dimensions. No claim of native 4K fluid detail or physical print-proof inspection is made.
+
+## Final V1 observation of actual deliverables
+
+After completion and full decoding, the owner opened the final 12-frame encoded contact sheet, the complete three-print preview, encoded frame 0, encoded frame 1727 and the 40-second encoded frame. All three full 4200×2800 PNG print files had also been opened individually. The first frame is near-empty warm paper with a fading-in title, rather than a missing/corrupted image. The final frame retains the coloured long arcs and the chapter label.
+
+The contact sheet shows small separated gestures becoming curls in the first chapter; by 40–47 seconds the same materials form two closely related bands crossing the centre; the final chapter retains a diagonally stretched shared structure with exchanged colour positions. The 64- and 71-second frames differ less than earlier frames. That supports the intended afterimage, but an independent observer should assess whether the full interval holds attention. No video playback occurred, so smoothness and real-time pacing are not described as personally watched.
+
+The three-print preview confirms complete borders, bilingual captions and distinct scales of gesture across the edition. Print III fills more of the plate than print I, but remains clear of the caption. Soft edges and limited fine detail remain visible; the numerical dye field is 960×540, independently of the 4200×2800 export. These are owner observations, not an independent approval.

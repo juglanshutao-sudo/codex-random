@@ -1,0 +1,36 @@
+Borrow Lens 1.0.0 | WITNESSED ERROR: concrete input reaches a violation
+Source: examples/last_use.own | lifetime: lexical
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 3 | saved witnesses: 1
+Concrete inputs: 1/1 | states: 4 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL004 [confirmed] examples/last_use.own:11:3
+  borrow of 'document' may conflict with shared loan L1
+    borrow editor = &mut document
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  Replayable witness: W001
+
+D002 BL004 [static_may] examples/last_use.own:12:3
+  write of 'editor' may conflict with shared loan L1
+    write editor
+    ^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+D003 BL004 [static_may] examples/last_use.own:14:3
+  drop of 'document' may conflict with shared loan L1
+    drop document
+    ^^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+Unmatched static diagnostics may involve infeasible combinations or paths after an earlier error.
+
+W001 inputs: (no inputs)
+  Executed path: n0 -> n1 -> n2 -> n3
+  First violation: BL004 at line 11
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

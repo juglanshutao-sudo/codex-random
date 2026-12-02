@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "document_type": "plate-ledger-frozen-plan",
+  "software": {
+    "name": "Plate Ledger",
+    "version": "1.0.1",
+    "solver_version": "annealed-swaps-1",
+    "python_version": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "spec": {
+    "schema_version": 1,
+    "name": "Reserved preparation plate",
+    "plate": {
+      "rows": 2,
+      "columns": 3,
+      "plate_id": "PLATE-01"
+    },
+    "samples": [],
+    "reserved": [
+      "A1"
+    ],
+    "edge_exclusion": 0,
+    "controls": [
+      {
+        "control_id": "BLANK",
+        "label": "BLANK",
+        "kind": "blank",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "fixed_samples": [],
+    "constraints": {
+      "no_adjacent_biological": false,
+      "no_adjacent_treatment": false,
+      "max_biological_per_column": null,
+      "max_biological_per_row": null,
+      "max_treatment_per_column": null,
+      "max_treatment_per_row": null
+    },
+    "weights": {
+      "row": 1.0,
+      "column": 1.0,
+      "adjacent_treatment": 0.35,
+      "adjacent_biological": 1.0
+    },
+    "notes": "Empty sample manifest is valid; degenerate association is undefined."
+  },
+  "spec_sha256": "b6561dddd442c891042514c57e5d0e9d52ede350a9075a42d4932835579b2760",
+  "units": [],
+  "result": {
+    "method": "exact",
+    "optimality": "global_for_declared_objective",
+    "layout": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "metrics": {
+      "objective": 0.0,
+      "row_loss": 0.0,
+      "column_loss": 0.0,
+      "adjacent_treatment_pairs": 0,
+      "adjacent_biological_pairs": 0,
+      "treatments": [],
+      "technical_units": 0,
+      "biological_units": 0,
+      "eligible_wells": 4,
+      "unused_eligible_wells": 4,
+      "row_capacity": [
+        2,
+        2
+      ],
+      "column_capacity": [
+        1,
+        2,
+        1
+      ],
+      "row_targets": [],
+      "column_targets": [],
+      "row_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 0,
+        "cramers_v": null,
+        "defined": false,
+        "sample_count": 0,
+        "occupied_levels": 0,
+        "table": [],
+        "axis_totals": [],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "column_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 0,
+        "cramers_v": null,
+        "defined": false,
+        "sample_count": 0,
+        "occupied_levels": 0,
+        "table": [],
+        "axis_totals": [],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "hard_violations": []
+    },
+    "selected_candidate": 0,
+    "candidates": [
+      {
+        "candidate": 0,
+        "seed": 14870608926330886309,
+        "feasible": true,
+        "objective": 0.0,
+        "initial_objective": null,
+        "initial_hard_violations": null,
+        "evaluated": 1,
+        "feasible_assignments": 1,
+        "accepted": 0,
+        "trace": [],
+        "metrics": {
+          "objective": 0.0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [],
+          "technical_units": 0,
+          "biological_units": 0,
+          "eligible_wells": 4,
+          "unused_eligible_wells": 4,
+          "row_capacity": [
+            2,
+            2
+          ],
+          "column_capacity": [
+            1,
+            2,
+            1
+          ],
+          "row_targets": [],
+          "column_targets": [],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 0,
+            "cramers_v": null,
+            "defined": false,
+            "sample_count": 0,
+            "occupied_levels": 0,
+            "table": [],
+            "axis_totals": [],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 0,
+            "cramers_v": null,
+            "defined": false,
+            "sample_count": 0,
+            "occupied_levels": 0,
+            "table": [],
+            "axis_totals": [],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      }
+    ],
+    "seed": 6,
+    "settings": {
+      "candidates": 1,
+      "iterations": 0,
+      "exact_eligible_limit": 8
+    },
+    "selection_policy": "minimum_objective"
+  },
+  "audit_policy": {
+    "ordering": "row-major; A1 is top left",
+    "rng": "Python random.Random MT19937; candidate seed = first 64 SHA256 bits of plate-ledger-v1:<seed>:<candidate>",
+    "claim": "Best objective among the recorded feasible candidates. Constrained optimization is not uniform random sampling.",
+    "hash_scope": "canonical JSON body excluding plan_sha256; integrity check, not a signature"
+  },
+  "plan_sha256": "92e6f9cf1d3a8aff45a4a747a15897c957c9a36a611b31f978d97d71642f2279"
+}

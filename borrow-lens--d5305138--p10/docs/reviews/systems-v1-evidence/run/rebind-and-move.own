@@ -1,0 +1,16 @@
+owner x
+owner y
+ref r
+entry start
+start:
+new x
+new y
+borrow r = &mut x
+borrow r = &mut y
+write x
+write r
+drop r
+drop y
+move y <- x
+use y
+return

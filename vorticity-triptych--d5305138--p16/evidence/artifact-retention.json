@@ -1,0 +1,40 @@
+{
+  "reason": "The complete joined MP4 passed ffprobe frame counting and full decode. Duplicate encoded segment movies were then pruned; their JSON/CSV/log reports and all full numerical checkpoints are retained. Final movie and print quality are unchanged.",
+  "removed_duplicate_segments": [
+    {
+      "path": "outputs/master/segments/segment-0000-0288.mp4",
+      "bytes": 766217,
+      "sha256": "fc79b13f2f0d0386ba83a2ee8a71d9f6ca4c7d787ea64e780a337ecd1627efa7"
+    },
+    {
+      "path": "outputs/master/segments/segment-0288-0576.mp4",
+      "bytes": 1159574,
+      "sha256": "44458c30e75dd25c8b24a3643e706a177c0f79dc966c17c2acd437285aa693e2"
+    },
+    {
+      "path": "outputs/master/segments/segment-0576-0864.mp4",
+      "bytes": 1391938,
+      "sha256": "e98a2484adc75b58b07912eeda3addd1329f14763fbc95a692c2bccc9ed2f0e6"
+    },
+    {
+      "path": "outputs/master/segments/segment-0864-1152.mp4",
+      "bytes": 1594185,
+      "sha256": "8b2b7d41187673306dbecbd7d5bee4d5cd8a8c8a24b6b1d2cc72ae21cf823ad1"
+    },
+    {
+      "path": "outputs/master/segments/segment-1152-1440.mp4",
+      "bytes": 1542180,
+      "sha256": "f7ded1b7acbc6d2714dcb93a1ca3795b5582905b4c7ee61957fc52a005766180"
+    },
+    {
+      "path": "outputs/master/segments/segment-1440-1728.mp4",
+      "bytes": 1310623,
+      "sha256": "13b6644bb993586edf27e26ecc65a37502f4305d4a173abbd3a40c9eee5bd425"
+    }
+  ],
+  "bytes_removed": 7764717,
+  "broken_original": "outputs/scratch/interrupted-tidemarks.mp4",
+  "broken_original_policy": "Explicitly excluded by outputs/scratch/ in .gitignore; failure facts, original trace/log and frame-0576 state retained under evidence/recovery and outputs/recovery.",
+  "master_bytes": 7760914,
+  "master_sha256": "6c126cb2f92ca1ccaeb7901be7c90956fc5b01406a742df5517f8f19fe4a3358"
+}

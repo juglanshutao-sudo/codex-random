@@ -1,0 +1,166 @@
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.2592592592592593,
+    "row_loss": 0.06172839506172839,
+    "column_loss": 0.19753086419753088,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 12,
+    "biological_units": 6,
+    "eligible_wells": 18,
+    "unused_eligible_wells": 6,
+    "treatments": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+    ],
+    "row_capacity": [
+      3,
+      5,
+      6,
+      4
+    ],
+    "column_capacity": [
+      2,
+      3,
+      3,
+      4,
+      4,
+      2
+    ],
+    "row_targets": [
+      [
+        0.6666666666666666,
+        1.1111111111111112,
+        1.3333333333333333,
+        0.8888888888888888
+      ],
+      [
+        0.6666666666666666,
+        1.1111111111111112,
+        1.3333333333333333,
+        0.8888888888888888
+      ],
+      [
+        0.6666666666666666,
+        1.1111111111111112,
+        1.3333333333333333,
+        0.8888888888888888
+      ]
+    ],
+    "column_targets": [
+      [
+        0.4444444444444444,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8888888888888888,
+        0.8888888888888888,
+        0.4444444444444444
+      ],
+      [
+        0.4444444444444444,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8888888888888888,
+        0.8888888888888888,
+        0.4444444444444444
+      ],
+      [
+        0.4444444444444444,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8888888888888888,
+        0.8888888888888888,
+        0.4444444444444444
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 6,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 12,
+      "occupied_levels": 4,
+      "table": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "axis_totals": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "column_association": {
+      "chi_square": 3.0000000000000004,
+      "degrees_of_freedom": 8,
+      "cramers_v": 0.3535533905932738,
+      "defined": true,
+      "sample_count": 12,
+      "occupied_levels": 5,
+      "table": [
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "axis_totals": [
+        0,
+        3,
+        2,
+        3,
+        3,
+        1
+      ]
+    }
+  },
+  "plan_sha256": "a1d8d4d3e32d3a766a845dd6eab79f0130fb94cf2d0776ee2db3ccc017d499c4",
+  "spec_sha256": "0acf07ccd985afd334171681f9c70e46d6df34ce4e30af42b4a076d00554bd32"
+}
