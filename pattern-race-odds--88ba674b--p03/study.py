@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import json
+from tempfile import TemporaryDirectory
 from collections import Counter
 from fractions import Fraction as F
 from itertools import permutations, product
@@ -12,8 +13,7 @@ from pathlib import Path
 from race import analyze, conway, summarize, trials
 
 
-def run(directory):
-    directory.mkdir(parents=True, exist_ok=True)
+def generate(directory):
     words = ["".join(s) for s in product("HT", repeat=3)]
     summary = {}
     with (directory / "pairs.csv").open("w", newline="") as pairs:
@@ -56,7 +56,24 @@ def run(directory):
     return summary
 
 
+def run(directory):
+    if directory.exists() or directory.is_symlink():
+        raise FileExistsError(f"choose a new output directory: {directory}")
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory.parent) as workspace:
+        stage = Path(workspace) / "results"
+        stage.mkdir()
+        summary = generate(stage)
+        if directory.exists() or directory.is_symlink():
+            raise FileExistsError(f"output path appeared during the run: {directory}")
+        stage.rename(directory)
+    return summary
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    print(json.dumps(run(parser.parse_args().output), indent=2))
+    try:
+        print(json.dumps(run(parser.parse_args().output), indent=2))
+    except OSError as exc:
+        parser.exit(2, f"error: {exc}\n")
