@@ -20,10 +20,10 @@
   ],
   "project_path": "spillway-ir--6e0609a3--p16",
   "work_branch": "batch/20261201-6e0609a3",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-01T18:52:54.208652+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-02T02:10:46.477503+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V0 两个显式临时寄存器在 512 个双溢出实例均保真；推进 V1。",
+  "blocker_or_next_action": "bbc76f5f Freeze V3 for P16，独立复验已签署，等待批次整合。",
   "risks": "同指令读写边界、全溢出压力",
   "validation": "随机程序对拍与极少寄存器手算例"
 }
