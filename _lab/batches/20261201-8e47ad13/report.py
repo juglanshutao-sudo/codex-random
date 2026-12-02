@@ -68,4 +68,8 @@ if (HERE / "verification.json").is_file():
     lines.extend([f"探索研发 {research} 项（P01–P04），有明确需求证据的实用软件 {demand} 项（P05–P08）。16 位负责人分别承担一个项目，独立评审留存 {reviews} 份项目报告。四项研究均由三名互相独立的评审分别检查文献与范围、方法与实现、复现与反例。", "",
                   "声音使用虚拟播放设备复核，纸本通过 PDF 实际栅格化检查。文稿交接的边界漏报和文本对齐的小样本内存反例保存在项目结果中。", ""])
     lines.extend([f"本批最终独立副本复核中，{sum(r['returncode'] == 0 for r in receipts)}/{len(receipts)} 个退出码为零。[每项精确文件摘要和运行输出](verification.json)", ""])
+if (HERE / "delivery.md").is_file():
+    lines.extend(["[远端交付回执与固定提交](delivery.md)", ""])
+if (HERE / "p04-review-closeout.md").is_file():
+    lines.extend(["[P04 文献与范围评审对四倍阈值记录时间的最终核对](p04-review-closeout.md)", ""])
 (HERE / "report.md").write_text("\n".join(lines))
