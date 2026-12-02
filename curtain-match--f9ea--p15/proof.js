@@ -6,24 +6,21 @@ const ClothProof = (() => {
   // matrix maps its vertical period to the measured repeat; a full panel width
   // shifts its right edge by exactly the measured opposite-stitch-line phase.
   function tile(motif) {
-    if (motif === "arc") return `
-      <rect width="100" height="100" fill="#354a63"/>
-      <g fill="none" stroke="#e3d2b5" stroke-width="1.45">
-       <path d="M-50 75 Q0 0 50 75 T150 75 M-50 81 Q0 6 50 81 T150 81 M-50 87 Q0 12 50 87 T150 87"/>
-       <path d="M-50 25 Q0 -50 50 25 T150 25 M-50 31 Q0 -44 50 31 T150 31 M-50 37 Q0 -38 50 37 T150 37"/></g>
-      <g fill="#cc9d77"><circle cx="25" cy="56" r="3"/><circle cx="75" cy="6" r="3"/></g>`;
-    return `<rect width="100" height="100" fill="#e4dcc6"/>
-      <g fill="none" stroke="#61785e" stroke-width="1.3">
-        <path d="M-15 42 C5 47 12 57 25 51 S55 33 69 40 S91 49 106 41 M85 42 C105 47 112 57 125 51"/>
-        <path d="M-15 92 C5 97 12 107 25 101 S55 83 69 90 S91 99 106 91 M-15 -8 C5 -3 12 7 25 1 S55 -17 69 -10 S91 -1 106 -9"/>
-        <path d="M16 52 Q15 42 8 36 M36 45 Q39 38 39 32 M60 38 Q62 29 70 26 M82 45 Q86 53 92 55
-          M16 2 Q15 -8 8 -14 M36 95 Q39 88 39 82 M60 88 Q62 79 70 76 M82 95 Q86 103 92 105"/>
-      </g>
-      <g fill="#6e8463"><path d="M10 39 Q0 38 1 30 Q10 31 10 39 M16 47 Q24 39 22 37 Q13 37 16 47
-        M36 45 Q24 42 26 35 Q34 35 36 45 M65 32 Q58 25 60 22 Q67 23 65 32 M84 48 Q93 43 96 46 Q94 51 84 48
-        M36 95 Q24 92 26 85 Q34 85 36 95 M65 82 Q58 75 60 72 Q67 73 65 82 M84 98 Q93 93 96 96 Q94 101 84 98"/></g>
-      <g fill="#ad6849"><circle cx="39" cy="32" r="3.3"/><circle cx="44" cy="30" r="2.2"/><circle cx="70" cy="26" r="2.8"/>
-        <circle cx="39" cy="82" r="3.3"/><circle cx="44" cy="80" r="2.2"/><circle cx="70" cy="76" r="2.8"/></g>`;
+    function wave(y, amplitude) {
+      return `M0 ${y} C16 ${y-amplitude} 34 ${y-amplitude} 50 ${y} S84 ${y+amplitude} 100 ${y}`;
+    }
+    if (motif === "arc") {
+      const waves = [21,26,31,71,76,81].map(y => `<path d="${wave(y,19)}"/>`).join("");
+      return `<rect width="100" height="100" fill="#354a63"/><g fill="none" stroke="#e3d2b5" stroke-width="1.45">${waves}</g>
+        <g fill="#cc9d77"><circle cx="25" cy="43" r="3"/><circle cx="75" cy="49" r="2"/></g>`;
+    }
+    // Position stems and leaves strictly within a repeating tile. Tangents and
+    // heights of the vine agree at x=0 and x=100, including the tile boundary.
+    const foliage = `<path d="${wave(24,13)}" fill="none" stroke="#61785e" stroke-width="1.7"/>
+      <g stroke="#61785e" stroke-width="1.1" fill="none"><path d="M15 16 Q15 10 10 8 M35 16 Q41 20 45 24 M55 26 Q59 20 70 15 M75 34 Q79 39 87 41"/></g>
+      <g fill="#6e8463"><path d="M12 11 Q4 11 3 4 Q10 3 12 11 M15 16 Q15 7 21 6 Q23 13 15 16 M36 17 Q32 24 39 28 Q42 22 36 17 M60 21 Q53 17 54 12 Q60 13 60 21 M79 37 Q85 32 89 34 Q87 39 79 37"/></g>
+      <g fill="#ad6849"><circle cx="46" cy="24" r="3.2"/><circle cx="50" cy="22" r="2"/><circle cx="70" cy="15" r="3"/></g>`;
+    return `<rect width="100" height="100" fill="#e4dcc6"/>${foliage}<g transform="translate(0 50)">${foliage}<g fill="#9c5038"><circle cx="66" cy="17" r="4"/><circle cx="70" cy="12" r="3.1"/><circle cx="74" cy="16" r="3.3"/></g></g>`;
   }
   function svg(job, plan) {
     const W = job.width, H = job.height, total = W*job.panels;
@@ -38,18 +35,19 @@ const ClothProof = (() => {
       const dx = W/(cross*100), dy = job.repeat/100, shear = -plan.shift/(cross*100);
       defs.push(`<pattern id="p${c.panel}" width="100" height="100" patternUnits="userSpaceOnUse" patternTransform="matrix(${num(dx)} ${num(shear)} 0 ${num(dy)} 0 ${num(-c.left)})">${tile(job.motif)}</pattern>`);
       bodies.push(`<g transform="translate(${num(x)} 0)"><rect width="${W}" height="${H}" fill="url(#p${c.panel})"/>
-        <text x="${W/2}" y="${-8*s}" text-anchor="middle" font-size="${12*s}">P${String(c.panel).padStart(2,"0")}</text>
+        <text x="${W/2}" y="${-8*s}" text-anchor="middle" font-size="${17*s}">P${String(c.panel).padStart(2,"0")}</text>
         </g>`);
     }
-    const seams = hung.slice(1).map((c,i)=>`<path d="M${(i+1)*W} 0v${H}" stroke="#2e4034" opacity=".72" stroke-width="${s}" stroke-dasharray="${4*s} ${3*s}"/>`).join("");
+    const seams = hung.slice(1).map((c,i)=>`<path d="M${(i+1)*W} 0v${H}" stroke="${plan.seams[i].difference ? "#b13220" : "#2e4034"}" opacity=".85" stroke-width="${(plan.seams[i].difference?4:1.75)*s}" stroke-dasharray="${5*s} ${3*s}"/>`).join("");
     const ruler = Math.min(1000,total);
+    const auditLabel = "ok" in plan ? (plan.ok ? " · chalk marks pass" : " · chalk mark conflict") : "";
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${num(width/40)}mm" height="${num(height/40)}mm" viewBox="0 0 ${num(width)} ${num(height)}" role="img" aria-label="Finished face proof for ${xml(job.name)}">
-      <title>${xml(job.name)} · finished face · nominal 1:40 at actual size</title>
+      <title>${xml(job.name)} · finished face · nominal 1:40 at actual size${auditLabel}</title>
       <defs>${defs.join("")}</defs><rect width="100%" height="100%" fill="#edf0e7"/>
       <g transform="translate(${num(margin)} ${num(band)})" font-family="Arial,sans-serif" fill="#344335">
       ${bodies.join("")}${seams}<rect width="${total}" height="${H}" fill="none" stroke="#4a5445" stroke-width="${s}"/>
       <path d="M0 ${H+10*s}v${4*s}h${ruler}v${-4*s}" stroke="#374a3d" fill="none" stroke-width="${s}"/>
-      <text x="0" y="${H+26*s}" font-size="${10*s}">${ruler} mm</text></g></svg>`;
+      <text x="0" y="${H+26*s}" font-size="${10*s}">${ruler} mm</text><text x="${total}" y="${H+26*s}" text-anchor="end" font-size="${12*s}">${auditLabel.slice(3)}</text></g></svg>`;
   }
   return {svg,xml};
 })();

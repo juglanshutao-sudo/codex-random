@@ -39,7 +39,7 @@ const Curtain = (() => {
     const roll = dimension(job.roll, "Usable roll");
     const initial = dimension(job.initial, "Phase at roll start");
     const anchor = dimension(job.anchor, "Phase at first heading");
-    const custom = dimension(job.shift, "Measured edge offset", -10000, 10000);
+    const custom = job.match === "custom" ? dimension(job.shift, "Measured edge offset", -10000, 10000) : 0;
     if (anchor >= r || initial >= r) throw Error("Both phase marks must be smaller than the vertical repeat.");
     if (job.match === "custom" && Math.abs(custom) >= r) throw Error("Measured edge offset must be less than one repeat in magnitude.");
     const shift = {straight:0, half:r/2, quarter:r/4, custom}[job.match];

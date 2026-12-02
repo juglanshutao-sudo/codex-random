@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selvedge · curtain cutting planner</title><link rel="stylesheet" href="style.css"><script defer src="planner.js"></script><script defer src="proof.js"></script><script defer src="app.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selvedge · curtain cutting planner</title><link rel="stylesheet" href="style.css"><script defer src="planner.js"></script><script defer src="marks.js"></script><script defer src="proof.js"></script><script defer src="app.js"></script></head>
 <body><header><div class="brand"><span class="mark" aria-hidden="true">≋</span>Selvedge</div><span class="subbrand">Curtain cutting planner</span><nav aria-label="Job files"><button id="open">Open job</button><button id="save">Save job</button><button id="print" class="ink">Print ticket</button><input hidden type="file" id="file" accept=".json,application/json"></nav></header>
 <main><div class="jobhead"><div><label for="example">Workroom samples</label><select id="example"><option value="studio">Studio survey</option><option value="wisteria">Wisteria · long repeat</option><option value="manila">Manila · quarter drop</option><option value="" hidden>Current job</option></select></div><h1 id="title">Studio survey</h1><span class="units">Dimensions in mm</span></div>
+<div class="jump"><a href="#inputs">Edit measurements</a><a href="#result">View cutting ticket</a></div>
 <div id="notice" role="status"></div>
-<div class="workspace"><form id="inputs"><div class="sectionhead"><h2>Measurements</h2></div>
+<div class="workspace"><form id="inputs"><div class="sectionhead"><h2>Measurements</h2><a class="back" href="#result">View ticket</a></div>
 <label>Job name<input name="name" maxlength="100" required></label>
 <fieldset><legend>Finished curtain</legend><div class="pairs">
 <label>Full widths<input type="number" name="panels" min="1" max="16" step="1" required></label><label>Stitch-line width<input type="number" name="width" min="0.01" step=".01" required></label>
@@ -19,10 +20,14 @@
 <details><summary>How to measure phase</summary><p>On the left joining stitch line, pick a motif as zero. Phase is the distance down the grain from the preceding zero to your mark, within one repeat. Measure at the squared roll start and at the desired first finished heading.</p><p>For a measured match, enter right-edge phase minus left-edge phase at the same height. Check against the stitch lines on your cloth. Enter the distance between these lines as the width. Include the full folded allowance in each turnover.</p></details></fieldset></form>
 <section class="result" id="result" aria-label="Cutting ticket"><div id="error" role="alert" hidden></div><div id="valid">
 <section class="proof"><div class="sectionhead"><h2>Finished face</h2><label class="swatch">Proof motif <select id="motif"><option value="sprig">Sprig</option><option value="arc">Arc</option></select></label></div>
-<div id="drawing"></div><div class="caption"><span id="proofCaption"></span><button id="svg">Save scale proof ↗</button></div></section>
+<div id="drawing"></div><div class="caption"><span id="proofCaption"></span><button id="svg">Save scale proof</button></div></section>
 <section class="ticket"><div class="sectionhead"><h2>Cutting ticket</h2><span id="fitTag"></span></div><p class="fitmsg" id="fitmsg"></p>
 <div class="stats"><div><span>Roll required</span><b id="used"></b></div><div><span>Placement offcuts</span><b id="gaps"></b></div><div><span id="tailLabel">Uncut tail</span><b id="tail"></b></div></div>
-<p id="comparison"></p><div class="tablewrap"><table><caption>Roll order · measure from the squared leading edge, grain pointing down.</caption><thead><tr><th>Cut</th><th>Hang as</th><th>Offcut</th><th>Start</th><th>End</th><th>Top fold</th></tr></thead><tbody id="cuts"></tbody></table></div></section>
+<p id="stockFacts"></p><p id="comparison"></p><div class="tablewrap"><table><caption>Roll order · measure from the squared leading edge, grain pointing down.</caption><thead><tr><th>Cut</th><th>Hang as</th><th>Offcut</th><th>Start</th><th>End</th><th>Top fold</th><th>Bottom fold</th></tr></thead><tbody id="cuts"></tbody></table></div></section>
 <section class="checks"><div class="sectionhead"><h2>Join check</h2><span id="step"></span></div><p>Pin the finished headings level. The right-edge phase of each width must equal its neighbour’s left-edge phase.</p><div id="seams"></div></section>
+<section class="chalk"><div class="sectionhead"><h2>Chalk-mark check</h2><label class="toggle"><input type="checkbox" id="audit">Check my marks</label></div>
+<div id="auditBody" hidden><label for="marks">Raw starts in hanging order, P01 first · mm</label><div class="chalkControls"><textarea rows="2" id="marks" spellcheck="false" aria-describedby="markHelp"></textarea><button id="resetMarks">Use planned starts</button></div>
+<p id="markHelp">Enter the roll distance to each width’s marked top cut. Separate values with spaces. The check uses your marks to rebuild the finished face.</p>
+<div id="markStatus" role="status"></div><ul id="markIssues"></ul><div id="markDrawing"></div><button id="saveMarks">Save checked proof</button></div></section>
 </div></section></div></main><footer>Selvedge <span>Full-width drops · single squared roll · flat before pleating</span></footer>
 </body></html>

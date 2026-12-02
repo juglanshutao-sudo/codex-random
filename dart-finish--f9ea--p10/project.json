@@ -1,0 +1,11 @@
+{
+  "project_id": "20261201-f9ea0616-P10",
+  "title": "双倍收镖簿",
+  "category": "B",
+  "purpose": "飞镖练习者从余分局面按观察到的投手分布选择收镖路线",
+  "core_mechanism": "用回合起分、当前余分、剩余镖数及回合预算计算爆镖回退与适应性收镖概率",
+  "run": "python3 darts.py",
+  "demo": "python3 darts.py replay examples/club-leg.json",
+  "status": "independent-review-requested",
+  "version": "V1"
+}

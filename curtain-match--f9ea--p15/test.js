@@ -54,7 +54,7 @@ test("real workroom near-whole and near-half examples use different schedules",(
   assert.ok(make(550).saved>0);assert.equal(make(500).saved,0);
 });
 test("empty, malformed and oversized numeric jobs rejected",()=>{
-  for(const value of [{}, {...base,panels:17},{...base,repeat:0},{...base,roll:NaN},{...base,shift:"1"},{...base,initial:720},{...base,heading:1.001}]) assert.throws(()=>solve(value));
+  for(const value of [{}, {...base,panels:17},{...base,repeat:0},{...base,roll:NaN},{...base,shift:"1",match:"custom"},{...base,initial:720},{...base,heading:1.001}]) assert.throws(()=>solve(value));
 });
 test("single full width; precision of short fractional repeat",()=>{
   const p=solve({...base,panels:2,repeat:0.01,match:"quarter",initial:0,anchor:0,heading:0});
@@ -66,5 +66,16 @@ test("CLI exported schedule and proof round-trip",()=>{
   assert.deepEqual(JSON.parse(execFileSync(process.execPath,["cut.js","examples/manila.json"])),solve(j));
   assert.ok(execFileSync(process.execPath,["cut.js","examples/manila.json","svg"],{encoding:"utf8"}).includes("Manila"));
   assert.equal(spawnSync(process.execPath,["cut.js","missing.json"]).status,1);
+});
+test("chalk proof independently recovers heading, signed mismatch, intersecting cuts and overrun",()=>{
+  const check=starts=>require("./marks").check(base,starts,require("./planner"));
+  assert.equal(check([0,6120,2880,9000]).ok,true);
+  const slipped=check([0,6180,2880,9000]);
+  assert.deepEqual(slipped.violations.map(v=>[v.kind,v.difference]),[["join",60],["join",-60]]);
+  assert.deepEqual(check([5,6125,2885,9005]).violations,[{kind:"heading",panel:1,difference:5}]);
+  assert.ok(check([0,6120,2880,9720]).violations.some(v=>v.kind==="overrun" && v.amount===320));
+  assert.ok(check([0,6120,2880,8280]).violations.some(v=>v.kind==="overlap" && v.amount===440));
+  for(const starts of [[1,2],[0,6120,2880,-1],[0,false,2880,9000],[0,.001,2880,9000]]) assert.throws(()=>check(starts));
+  assert.equal(spawnSync(process.execPath,["cut.js","examples/chalk-error.json","checked-svg"]).status,2);
 });
 console.log(tests.map(s=>"PASS "+s).join("\n"));
