@@ -30,7 +30,13 @@ Each record carries its 001 values for display and a distinct document-position 
 | tag-conflict / ambiguous-base | Targets disagree or multiple regular fields claim the number. Review the entire set using the listed paths. |
 | invalid-link / invalid-member | A missing, repeated, misplaced or malformed declaration needs review. A recoverable header on an invalid declaration also flags the affected set. |
 
-The JSON groups list candidate regular and alternate paths. Only `status: paired` confirms a reciprocal set. The findings include a location, related field paths and English/Chinese descriptions. Summary counts distinguish groups, fields and diagnostic messages. Repeated declarations or competing bases can produce several messages. The input uses numeric bibliographic data-field tags and one-character indicators. The audit checks MARC-8 codes and the lexical form of optional ISO 15924 identifiers; registry assignment, indicators appropriate to individual tags, language, transliteration accuracy and script detection require separate review. The current implementation holds the collection and report in memory.
+The JSON groups list candidate regular and alternate paths. Only `status: paired` confirms a reciprocal set. The findings include a location, related field paths and English/Chinese descriptions. Summary counts distinguish groups, fields and diagnostic messages. Repeated declarations or competing bases can produce several messages. The input uses numeric bibliographic data-field tags and one-character indicators. The audit checks MARC-8 codes and the lexical form of optional ISO 15924 identifiers; registry assignment, indicators appropriate to individual tags, language, transliteration accuracy and script detection require separate review. For a valid declaration, `links[].orientation` is `rtl` with an explicit `/r`. With the orientation suffix omitted, an 880 has the MARC default `ltr`; a regular field has JSON `null` because its usual direction depends on the primary script. The original declaration remains in `raw`. Text groups list their members in source order.
+
+## 大批量导出
+
+命令行逐条读取 record，完成当前记录的关联核对后将正文写入临时文件。解析到文档末尾才发布完整报告。标准输出使用系统临时目录，命名导出使用目标目录。命名导出组装期间应预留约两倍报告大小的可用磁盘空间。内存开销取决于单条记录及其诊断的大小。Python 函数 `audit(source)` 返回整个报告对象，适合小文件。
+
+在 Linux 和 Python 3.12.14 上，每条含一组双文字标题的合成输入从 120 条增加到 12,000 条时，V3 导出进程的峰值 RSS 在 11,904–12,032 KiB 之间。12,000 条的 JSON 输出为 23,611,425 字节，每条的编号、文字、分组和路径均已复读核对。同规模 V1 使用 229,888 KiB，耗时 1.49 秒；V3 使用 12,008 KiB，耗时 1.96 秒。用 `python evidence/scale.py` 可在 Linux 上重测。[V1 数据](evidence/scale-v1.json) · [V3 数据](evidence/scale-v3.json) · [测试条件与限制](evidence/iterations.md)
 
 ## Charter and acceptance
 

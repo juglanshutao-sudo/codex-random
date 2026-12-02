@@ -30,6 +30,28 @@ def cli(*args, data=None):
     return subprocess.run([sys.executable, str(ROOT/"script_link.py"), *args], input=data, capture_output=True)
 
 class LinkTests(unittest.TestCase):
+    def test_primary_orientation_depends_on_primary_script(self):
+        multilingual = (
+            field("880", ("6", "245-01/Latn"), ("a", "Or")),
+            field("245", ("6", "880-01"), ("a", "אור")),
+            field("880", ("6", "245-01/Arab/r"), ("a", "نور")),
+        )
+        r = run(*multilingual)
+        self.assertEqual(r["diagnostics"], [])
+        orientations = [f["links"][0]["orientation"] for f in r["fields"]]
+        self.assertEqual(orientations, ["ltr", None, "rtl"])
+        explicit = run(field("245", ("6", "880-01/Hebr/r")), field("880", ("6", "245-01/Latn")))
+        self.assertEqual(explicit["fields"][0]["links"][0]["orientation"], "rtl")
+
+    def test_group_text_follows_source_order(self):
+        doc = record(field("880", ("6", "245-01/Latn"), ("a", "Or")),
+                     field("245", ("6", "880-01"), ("a", "אור")),
+                     field("880", ("6", "245-01/Arab/r"), ("a", "نور")))
+        out = cli("-", data=ET.tostring(doc))
+        self.assertEqual(out.returncode, 0)
+        member_paths = [s.strip() for s in out.stdout.decode().splitlines() if s.startswith("      /")]
+        self.assertEqual(member_paths, [f"/m:record/m:datafield[{i}]" for i in (1, 2, 3)])
+
     def test_collection_round_trip(self):
         report = json.loads(cli(str(SAMPLE), "--format", "json").stdout)
         self.assertEqual(report["summary"], dict(records=3, participating_fields=15, paired_groups=2,
@@ -116,6 +138,29 @@ class LinkTests(unittest.TestCase):
         report=audit(io.BytesIO(ET.tostring(c)))
         self.assertEqual(report["summary"]["paired_groups"],0)
         self.assertEqual([r["groups"][0]["status"] for r in report["records"]],["missing-alternate","missing-base"])
+
+    def test_late_failure_after_many_valid_records(self):
+        prefix = f'<collection xmlns="{NS}">'.encode()
+        valid = b'<record><controlfield tag="001">repeat</controlfield></record>'
+        for tail in (b"<record>", b"<unexpected/></collection>", b"</collection><extra/>"):
+            for fmt in ("text", "json"):
+                inp = prefix + valid * 375 + tail
+                with self.subTest(tail=tail, fmt=fmt), tempfile.TemporaryDirectory() as tmp:
+                    for args in ([], ["-o", str(Path(tmp)/"report")]):
+                        response = cli("-", "--format", fmt, *args, data=inp)
+                        self.assertEqual(response.returncode, 2)
+                        self.assertEqual(response.stdout, b"")
+                    self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_empty_and_singleton_stream_exports(self):
+        empty = f'<m:collection xmlns:m="{NS}"/>'.encode()
+        single = ET.tostring(record(field("880", ("6","245-00/Hans"), ("a","桥"))))
+        for source in (empty, single, SAMPLE.read_bytes()):
+            response = cli("-", "--format", "json", data=source)
+            self.assertEqual(response.returncode, 0)
+            materialized = audit(io.BytesIO(source))
+            expected = (json.dumps(materialized, indent=2, ensure_ascii=False) + "\n").encode()
+            self.assertEqual(response.stdout, expected)
 
     def test_stdin_readable_report(self):
         result=cli("-",data=SAMPLE.read_bytes())

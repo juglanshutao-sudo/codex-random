@@ -1,12 +1,14 @@
 """Audit alternate-script links in a MARC21 bibliographic XML record or collection."""
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 import json
 import os
 from pathlib import Path
 import re
 import sys
-from tempfile import NamedTemporaryFile
+import shutil
+from textwrap import indent
+from tempfile import NamedTemporaryFile, TemporaryFile
 from xml.etree import ElementTree as ET
 
 NS = "http://www.loc.gov/MARC21/slim"
@@ -75,7 +77,10 @@ def read_links(field, issues):
             issues.append(diagnostic("malformed-link", subpath))
         else:
             target, number, script, rtl = match.groups()
-            link.update(script=script, orientation="rtl" if rtl else "ltr")
+            orientation = "ltr" if tag == "880" else None
+            if rtl:
+                orientation = "rtl"
+            link.update(script=script, orientation=orientation)
             if (tag == "880" and (target < "010" or target == "880")) or (tag != "880" and target != "880"):
                 issues.append(diagnostic("invalid-target", subpath))
             if tag != "880" and number == "00":
@@ -155,61 +160,118 @@ def audit_record(record, path):
     return dict(path=path, control_numbers=control, datafield_count=data_count, fields=fields,
                 groups=groups, diagnostics=issues)
 
-def audit(source):
-    root = ET.parse(source).getroot()
-    if root.tag == M + "record":
-        records = [audit_record(root, "/m:record")]
-    elif root.tag == M + "collection":
-        records = []
-        for i, node in enumerate(root, 1):
-            if node.tag != M + "record":
+def iter_records(source):
+    """Parse one direct MARCXML record at a time, releasing completed siblings."""
+    depth = 0
+    root = None
+    position = 0
+    for event, node in ET.iterparse(source, events=("start", "end")):
+        if event == "start":
+            depth += 1
+            if depth == 1:
+                root = node
+                if root.tag not in (M + "record", M + "collection"):
+                    raise ValueError("expected a MARCXML collection or record in " + NS)
+            elif depth == 2 and root.tag == M + "collection" and node.tag != M + "record":
                 raise ValueError(f"/m:collection: unexpected child {node.tag}")
-            records.append(audit_record(node, f"/m:collection/m:record[{i}]"))
-    else:
-        raise ValueError("expected a MARCXML collection or record in " + NS)
-    statuses = Counter(f["status"] for r in records for f in r["fields"])
-    summary = dict(records=len(records), participating_fields=sum(statuses.values()),
-                   paired_groups=sum(g["status"] == "paired" for r in records for g in r["groups"]),
-                   intentional_00=statuses["intentional-00"],
-                   diagnostics=sum(len(r["diagnostics"]) for r in records))
-    return dict(format="script-link/1", xpath_namespaces={"m": NS}, summary=summary, records=records)
+            continue
+        if root.tag == M + "record" and depth == 1:
+            yield audit_record(node, "/m:record")
+        elif root.tag == M + "collection" and depth == 2:
+            position += 1
+            record = audit_record(node, f"/m:collection/m:record[{position}]")
+            root.remove(node)
+            node.clear()
+            yield record
+        depth -= 1
 
-def text_report(report):
-    s = report["summary"]
-    lines = [f'Script Link | {s["records"]} records 记录 · {s["paired_groups"]} linked sets 关联组 · '
-             f'{s["intentional_00"]} intentional 00 单列 · {s["diagnostics"]} findings 诊断']
-    for record in report["records"]:
-        ids = ", ".join(map(qtext, record["control_numbers"])) or "(no 001)"
-        lines.extend(["", f'{record["path"]}   001 {ids}'])
-        by_path = {f["path"]: f for f in record["fields"]}
-        displayed = set()
-        def emit_field(path):
-            f = by_path[path]
-            values = " ".join(f'${sub["code"]} {qtext(sub["value"])}' for sub in f["subfields"])
-            lines.append(f'  {f["tag"]} [{",".join(f["indicators"])}] {values}')
-            lines.append("      " + path)
-            displayed.add(path)
-        for group in record["groups"]:
-            lines.append(f'  #{group["occurrence"]}  {group["status"]}')
-            for path in group["regular"] + group["alternates"]:
-                emit_field(path)
-        for path, field in by_path.items():
-            if path not in displayed:
-                lines.append("  " + field["status"])
-                emit_field(path)
-        for issue in record["diagnostics"]:
-            lines.append(f'  ! {issue["code"]}  {issue["path"]}')
-            lines.append(f'    {issue["en"]} {issue["zh"]}')
+def empty_summary():
+    return dict(records=0, participating_fields=0, paired_groups=0, intentional_00=0, diagnostics=0)
+
+def count_record(summary, record):
+    summary["records"] += 1
+    summary["participating_fields"] += len(record["fields"])
+    summary["paired_groups"] += sum(g["status"] == "paired" for g in record["groups"])
+    summary["intentional_00"] += sum(f["status"] == "intentional-00" for f in record["fields"])
+    summary["diagnostics"] += len(record["diagnostics"])
+
+def metadata(summary):
+    return dict(format="script-link/1", xpath_namespaces={"m": NS}, summary=summary)
+
+def audit(source):
+    """Return a materialized report for Python callers."""
+    records = []
+    summary = empty_summary()
+    for record in iter_records(source):
+        count_record(summary, record)
+        records.append(record)
+    return dict(**metadata(summary), records=records)
+
+def text_header(summary):
+    return (f'Script Link | {summary["records"]} records 记录 · {summary["paired_groups"]} linked sets 关联组 · '
+            f'{summary["intentional_00"]} intentional 00 单列 · {summary["diagnostics"]} findings 诊断\n')
+
+def text_record(record):
+    lines = []
+    ids = ", ".join(map(qtext, record["control_numbers"])) or "(no 001)"
+    lines.extend(["", f'{record["path"]}   001 {ids}'])
+    by_path = {f["path"]: f for f in record["fields"]}
+    source_order = {path: i for i, path in enumerate(by_path)}
+    displayed = set()
+    def emit_field(path):
+        f = by_path[path]
+        values = " ".join(f'${sub["code"]} {qtext(sub["value"])}' for sub in f["subfields"])
+        lines.append(f'  {f["tag"]} [{",".join(f["indicators"])}] {values}')
+        lines.append("      " + path)
+        displayed.add(path)
+    for group in record["groups"]:
+        lines.append(f'  #{group["occurrence"]}  {group["status"]}')
+        for path in sorted(group["regular"] + group["alternates"], key=source_order.__getitem__):
+            emit_field(path)
+    for path, field in by_path.items():
+        if path not in displayed:
+            lines.append("  " + field["status"])
+            emit_field(path)
+    for issue in record["diagnostics"]:
+        lines.append(f'  ! {issue["code"]}  {issue["path"]}')
+        lines.append(f'    {issue["en"]} {issue["zh"]}')
     return "\n".join(lines) + "\n"
 
-def publish(content, destination):
-    if destination is None:
-        sys.stdout.buffer.write(content)
+def text_report(report):
+    return text_header(report["summary"]) + "".join(text_record(r) for r in report["records"])
+
+def write_complete_report(body, summary, report_format, output):
+    body.seek(0)
+    if report_format == "text":
+        output.write(text_header(summary).encode("utf-8"))
+        shutil.copyfileobj(body, output)
         return
-    with NamedTemporaryFile(dir=destination.parent, prefix=".script-link-") as tmp:
-        tmp.write(content)
-        tmp.flush()
-        os.link(tmp.name, destination)
+    # Insert records as the final property, keeping the original JSON formatting.
+    header = json.dumps(metadata(summary), indent=2, ensure_ascii=False).removesuffix("\n}")
+    output.write((header + ',\n  "records": [').encode("utf-8"))
+    shutil.copyfileobj(body, output)
+    output.write(b"\n  ]\n}\n" if summary["records"] else b"]\n}\n")
+
+def export(source, report_format, destination):
+    summary = empty_summary()
+    directory = destination.parent if destination else None
+    with TemporaryFile(dir=directory) as body:
+        for record in iter_records(source):
+            if report_format == "json":
+                separator = ",\n" if summary["records"] else "\n"
+                row = separator + indent(json.dumps(record, indent=2, ensure_ascii=False), "    ")
+            else:
+                row = text_record(record)
+            body.write(row.encode("utf-8"))
+            count_record(summary, record)
+        if destination is None:
+            write_complete_report(body, summary, report_format, sys.stdout.buffer)
+        else:
+            with NamedTemporaryFile(dir=directory, prefix=".script-link-") as tmp:
+                write_complete_report(body, summary, report_format, tmp)
+                tmp.flush()
+                os.link(tmp.name, destination)
+    return summary
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
@@ -219,13 +281,11 @@ def main():
     cli.add_argument("--fail-on-findings", action="store_true", help="return 1 after exporting a report with findings")
     args = cli.parse_args()
     try:
-        report = audit(sys.stdin.buffer if args.input == "-" else args.input)
-        content = (json.dumps(report, indent=2, ensure_ascii=False) + "\n"
-                   if args.format == "json" else text_report(report))
-        publish(content.encode("utf-8"), args.output)
+        source = sys.stdin.buffer if args.input == "-" else args.input
+        summary = export(source, args.format, args.output)
     except (OSError, ValueError, ET.ParseError, LookupError) as exc:
         cli.exit(2, f"script-link: {exc}\n")
-    return int(args.fail_on_findings and report["summary"]["diagnostics"] > 0)
+    return int(args.fail_on_findings and summary["diagnostics"] > 0)
 
 if __name__ == "__main__":
     sys.exit(main())

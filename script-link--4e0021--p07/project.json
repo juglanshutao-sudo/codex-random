@@ -11,7 +11,7 @@
   "inputs_outputs": "MARCXML collection → bilingual field concordance and reviewable row diagnostics.",
   "project_path": "script-link--4e0021--p07",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "MARCXML",
     "MARC 21",
@@ -28,8 +28,15 @@
     "evidence/concordance.txt",
     "evidence/v1-tests.txt",
     "evidence/iterations.md",
-    "examples/RIGHTS.md"
+    "examples/RIGHTS.md",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/scale.py",
+    "evidence/scale-v1.json",
+    "evidence/scale-v3.json"
   ],
-  "review": [],
+  "review": [
+    "reviews/independent.md"
+  ],
   "name": "Script Link"
 }
