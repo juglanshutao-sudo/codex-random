@@ -1,0 +1,7 @@
+# Both independent taps can detect faults with the same pass/fail bit.
+INPUT(a)
+INPUT(b)
+OUTPUT(tapA)
+OUTPUT(tapB)
+tapA = BUF(a)
+tapB = BUF(b)

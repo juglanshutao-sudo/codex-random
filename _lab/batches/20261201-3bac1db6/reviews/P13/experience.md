@@ -1,0 +1,32 @@
+## Blind screenshot observations
+
+Reviewer `/root/visual`. I saw only the two supplied screenshots and the goal of winning contracts and upgrading die faces before writing these observations.
+
+Desktop image SHA-256 `671bef66aee2620343551d8d4987575be57757ea130e3643b3ee87dbede56aee`. Phone image SHA-256 `712d26acdc39fa41bf57126e254efb5766f1b53a67720b4f6a6757eb6ee62f32`.
+
+The brass and glass symbols connect the engraved die drawings, six sockets and two material quotas for the clock. I can see the cost of my next decision on the phone: choose one of two glass casts toward 0/1 glass, or forgo that progress to earn a shim. The finite number of casts and changing completion odds give the choice stakes. The desktop tray initially shows two die views, which could look like two different dice until I read the captions. The deck of socket labels makes the die composition explicit. Neither image shows when or where I can change a face or exactly how a shim pays for that; I would try the next cast or field guide.
+
+The phone places the small commission summary above the action, so my current need and casts left stay close. Its socket grid uses two rows cleanly. The button labels remain readable. At desktop size some tray captions are tiny. Beside Run ledger in both headers there appears to be an empty square glyph.
+
+## Independent campaign and rules review
+
+Reviewer `/root/visual`, independent of the P13 author. Initial immutable implementation `7a808c492ce0801f49ca26eacdb66f8b98e6291f` reviewed from a private `git archive` copy. The original blind hashes matched that archive. I read the rules, UI, canvas rendering, portable run, risk and policy evidence, and exercised live play in Chromium 156.0.8078.79.
+
+- `node tests/risk.mjs` and `node tests/strategies.mjs 256` matched the committed results byte-for-byte. Over the 256 fixed seeds, stock earned 91 charters, brass-only 202, glass-only 217, prism-only 168 and adaptive 232. The latter averages 3.578 sealed. These are outcomes for the named policies and panel.
+- Ran `CHROMIUM_PATH=/usr/bin/chromium python3 tests/browser.py` and the same command with a fresh `--evidence` directory. Full saved campaign playback of 44 decisions, keyboard first cast, mid-pair reload, prism refit, invalid JSON handling, restored ending in a reopened browser profile, 375 px touch controls and new seed passed. One screenshot run timed out. The full retry succeeded and regenerated exactly the desktop and mobile image hashes recorded above.
+- Independently played a new 375 px campaign on seed **WATCHMAKER-41**. My separate Python oracle used exact fractions, enumerated all 36 ordered socket outcomes and maximized legal post-cast deliveries. I compared 38 before/after-cast percentage readings against its results within 0.05 percentage point rounding. At the first refit I replaced F2 with twin brass. The next-order estimate rose from 63.3% to 86.0%; after reload that physical socket still carried twin brass. At another refit I replaced F1 with a prism, moving the estimate from 70.5% to 86.5%.
+- The authored campaign earned the charter with **3 of 5 seals and 29 points in 42 decisions**. I copied its run JSON from the ledger, replayed the same seed while melting every pair and keeping the stock die, and obtained **0 seals and 22 points**. An out-of-phase first refit was rejected. Importing the original ledger restored the exact winning tally and five commission records, which survived a reload.
+
+### Original visual finding
+
+The physical die's F5-up drawing mirrors one corner. In `art.mjs`, the F5 and F6 projections give [top, left, right] as [F5,F4,F6] and [F6,F4,F5]. At the same physical corner a rotation can only cycle those three labels. Normal UI reproduction: start **CORNER-28**, melt the first four pairs, fit F4 with a prism, then roll for the second order. The pair is F5 brass / F6 glass. Both cubes show the prism on the left, while the brass and glass symbols exchange top and right, producing opposite handedness. Owner P13 can swap the F5 left/right neighbor indices to [5,3] (zero-based). All other faces are consistent with opposing sockets 1/6, 2/5, 3/4. This rendering flaw affects interpretation of the physical die; it does not change the actual socket probabilities or outcomes.
+
+### Final retest and disposition
+
+**Approved at `8d2771dcb1ce2e2f7bff42b1ab728ad29d57afc0`.** I ran the revised implementation from `a7415edcff6bd9aef473765dfc4efcf871c18be3` and verified with a project-scoped Git diff that the final commit changes only the reviewer attribution in DESIGN.md. One independent reviewer made both visual findings.
+
+On CORNER-28 I repeated the exact melt/refit sequence. The F5-up view now shows brass above glass on its left and prism on its right. The F6-up view shows glass above prism on its left and brass on its right. The same corner thus cycles, as required by rigid rotation. I inspected the new tray capture, SHA-256 `a0f030b47fb62d75ee56b8efa12826228e452071204af2db90d19bcb0832ca6e`. All nine rules tests passed, including the six determinant checks, and the strategy panel and exported sample regenerated. The original handedness finding is closed.
+
+The final 375 px screenshot shows a brass/glass allocation choice on the first cast. The missing glyph beside Run ledger is gone in both sizes. The desktop refit image clearly shows the trade across orders: F2 twin brass raises GILD-24's Pocket heliostat from 63.3% to 86.0% and lowers Meridian compass from 63.3% to 38.1%. The later rows show 0% to 16.1%, and 0% to 0%. The displayed assumption of keeping the same die across those orders makes these percentages interpretable. I opened the final desktop, phone and refit images separately and regenerated matching SHA-256 images in a full browser pass: desktop `5a0bace09e5f1416a7632f997c29eb50bd1e4e8caa89078e1d0032f104e0f8b5`, mobile `64350d14d6fa10624855fb07dd30f0258093af5605918a4f7dc837309e41fe5a`, refit `b0028dca0c90d491f89c81315a3bcab17621e086886650dc4511f5b7bb44090d`.
+
+On the final build, my independent WATCHMAKER-41 campaign again earned 3 seals and 29 points. Its later-order forecast rows for the candidate refits matched the separate exact-rational enumerator for both current and proposed faces, and the 38 in-play forecasts, 42-decision resume, failed tape and full mobile/desktop browser checks passed. No remaining blocking finding. The authored source comparisons are based on published game descriptions/rules. I did not trial the commercial games, test physical devices or measure human engagement.

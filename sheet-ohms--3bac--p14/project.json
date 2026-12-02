@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P14",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "Sheet Ohms · 四端薄膜方阻",
+  "name": "Sheet Ohms",
+  "category": "F",
+  "core_mechanism": "按端子和电流正反向归并电压读数，核查互易性，再解不对称的 van der Pauw 方程。",
+  "purpose": "Teaching labs reduce four-terminal van der Pauw readings and inspect reciprocity before quoting sheet resistance.",
+  "main_user_action": "Import terminal labels, forward/reverse currents and voltage readings, then reconcile offsets and reciprocal configurations.",
+  "inputs_outputs": "Raw signed V and I observations with terminal identities to per-configuration estimates and sheet resistance report.",
+  "path": "sheet-ohms--3bac--p14",
+  "status": "研发与独立评审通过",
+  "version": "642d6d48a12a38c760fe997b9e8ae3129cdceb4b",
+  "run": "python3 sheet_ohms.py examples/asymmetric.csv",
+  "demo": "evidence/foil_comparison.csv",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P14/README.md",
+  "reviewers": [
+    "/root/engineering"
+  ],
+  "evidence": "三组已发表铝箔数据的求解值与表内结果相差不超过 0.075%；偏置算例恢复 100 Ω/□。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": false,
+  "demand_evidence": "REFERENCES.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ]
+}

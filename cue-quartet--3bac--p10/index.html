@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cue Quartet · Choreography studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+<header><div class="mast"><svg aria-hidden="true" width="33" height="34" viewBox="0 0 33 34"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M3 7q7-7 14 0t13 0M3 14q7-7 14 0t13 0M3 21q7-7 14 0t13 0M3 28q7-7 14 0t13 0"/></g></svg><b>Cue Quartet</b><span>Choreography studio</span></div><nav><button id="open">Open</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save">Save score</button><details id="exports"><summary>Export <i aria-hidden="true" class="chev"></i></summary><div class="menu"><button id="sheet">Rehearsal sheet (.html)</button><button id="loop">Motion loop (.svg)</button></div></details></nav></header>
+<main>
+<div class="headline"><div><label class="eyebrow" for="title">Rehearsal score</label><h1><input id="title" maxlength="60" aria-label="Score title" spellcheck="false"></h1></div><label class="study">Load a study<select id="study"><option value="">Choose study…</option><option value="relay">Passing current</option><option value="unison">In unison</option><option value="broken">Broken circuit</option></select></label></div>
+<div class="workspace">
+<section class="performance" aria-label="Rehearsal stage"><div class="sectionhead"><h2>Stage</h2><div class="seg" aria-label="Stage view"><button id="front" aria-pressed="true">Audience</button><button id="top" aria-pressed="false">Floor plan</button></div></div>
+<div class="stagebox"><svg id="stage" viewBox="0 0 800 270" role="img" aria-label="Stage with dancers A through D"><g id="bg"></g><g id="actors"></g><g id="target"></g></svg><span id="viewcaption">Audience view</span><span id="signal"></span></div>
+<div class="transport"><button id="play" class="play">Play</button><button id="rewind" title="Return to count 1" aria-label="Return to count 1"><i aria-hidden="true" class="backmark"></i></button><input type="range" id="time" min="1" max="16.875" step=".125" value="3" aria-label="Rehearsal count"><output id="count">03 / 16</output><label class="tempo"><input type="number" id="bpm" min="40" max="200" aria-label="Tempo in BPM"> BPM</label></div></section>
+<section class="editor"><div class="sectionhead"><h2>Cue inspector</h2><span class="eyebrow" id="cueid"></span></div><div id="fields"></div></section>
+<section class="score"><div class="sectionhead"><h2>Movement score</h2><button id="newcue">＋ Add cue</button></div><p class="hint">Select a phrase to edit it. Click a count to rehearse from there.</p>
+<div class="roll" tabindex="0" aria-label="Scrollable sixteen-count movement score"><div id="grid"></div></div>
+<div id="problems"></div><div id="spacing"></div></section></div>
+<footer><span id="saveState">Local rehearsal</span><span role="status" aria-live="polite" id="status"></span></footer></main>
+<script src="score.js"></script><script src="stage.js"></script><script src="studio.js"></script></html>

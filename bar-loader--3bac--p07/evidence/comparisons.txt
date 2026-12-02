@@ -1,0 +1,12 @@
+Lookahead / 6 complete candidate paths
+Fewest moves to each next target: (5, 6) (plate-pair, collar-pair moves)
+Exhaustive series optimum: (4, 6)
+free-choice: [['2.5', 'collar'], ['5', 'collar'], ['5', '5', 'collar']] / 4 plate-pair moves
+fewest-plates: [['2.5', 'collar'], ['5', 'collar'], ['10', 'collar']] / 5 plate-pair moves
+heaviest-first: [['2.5', 'collar'], ['5', 'collar'], ['10', 'collar']] / 5 plate-pair moves
+Chart sequence, outside cutoff 0 kg: 7 plate-pair, 8 collar-pair
+Chart sequence, outside cutoff 2 kg: 7 plate-pair, 2 collar-pair
+Dense rack / 539 origins, 542 destinations
+Direct: 292138 ordered stack comparisons
+Indexed: 5680 origin-prefix visits + 5254 destination-prefix visits
+All 542 destination costs agree; best: (7, 4)
