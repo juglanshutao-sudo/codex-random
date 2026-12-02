@@ -40,3 +40,8 @@ python3 -B tests/check.py
 ```
 
 The sample builder runs coverage.py on a temporary copy of the new source and replaces the two sample input artifacts. The diff-cover comparison calls its patch parser only. The installed runtime used for verification was CPython 3.12.14 on Linux.
+
+
+## Independent V2 correction
+
+The independent CLI review truncated a changed text patch immediately after its unequal Git blob IDs. Its empty report incorrectly satisfied a coverage gate. The parser now requires positive evidence of a complete non-text section: a binary summary, a pure rename or copy, a mode change, or an empty blob being created or deleted. Text modifications with only an index row return input error 2. The regression also covers truncated creations, deletions, and content-changing renames. Identical output for this project's full trace and diff is checked by the suite.

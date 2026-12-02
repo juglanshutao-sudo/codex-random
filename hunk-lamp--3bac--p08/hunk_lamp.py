@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Join the added side of a unified diff to LCOV line counters."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import posixpath
@@ -108,6 +109,36 @@ def parse_hunk(lines, index):
             "lines": additions}, index
 
 
+def complete_metadata_section(lines):
+    """Check positive evidence that a Git section legitimately lacks text hunks."""
+    if any(line.startswith("Binary files ") and line.endswith(" differ") for line in lines):
+        return True
+    fields = {}
+    for line in lines:
+        key, _, value = line.rpartition(" ")
+        if line.startswith("index "):
+            match = re.fullmatch(r"index ([0-9a-f]{4,64})\.\.([0-9a-f]{4,64})(?: [0-7]{6})?", line)
+            if not match:
+                return False
+            old, new = match.groups()
+            if old != new:
+                empty = [f(b"blob 0\0").hexdigest() for f in (hashlib.sha1, hashlib.sha256)]
+                if set(old) == {"0"} and any(h.startswith(new) for h in empty):
+                    return any(item.startswith("new file mode ") for item in lines)
+                if set(new) == {"0"} and any(h.startswith(old) for h in empty):
+                    return any(item.startswith("deleted file mode ") for item in lines)
+                return False
+        else:
+            fields[key] = value
+    path_move = any(
+        all(any(line.startswith(f"{action} {side} ") for line in lines) for side in ("from", "to"))
+        for action in ("rename", "copy")
+    )
+    if "similarity index" in fields or path_move:
+        return fields.get("similarity index") == "100%" and path_move
+    return "old mode" in fields and "new mode" in fields
+
+
 def parse_patch(lines, strip):
     files = []
     targets = set()
@@ -127,8 +158,8 @@ def parse_patch(lines, strip):
                     "copy from ", "copy to ", "Binary files ")):
                 index += 1
             if index >= len(lines) or not lines[index].startswith("--- "):
-                if index == start + 1:
-                    raise patch_error(start, "Git section has no file headers or metadata")
+                if not complete_metadata_section(lines[start + 1:index]):
+                    raise patch_error(start, "incomplete Git section: missing text hunks or binary summary")
                 metadata_sections += 1
                 continue
         if not lines[index].startswith("--- "):

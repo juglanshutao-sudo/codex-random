@@ -127,6 +127,22 @@ class Evidence(unittest.TestCase):
         self.assertEqual(out["metadata_only_sections"], 1)
         self.assertEqual(inspect("")["files"], [])
 
+    def test_content_change_requires_payload(self):
+        section = "diff --git a/x b/x\n"
+        for meta in [
+                "index 1111111..2222222 100644",
+                "new file mode 100644\nindex 0000000..2222222",
+                "deleted file mode 100644\nindex 1111111..0000000",
+                "similarity index 72%\nrename from x\nrename to y"]:
+            with self.subTest(meta=meta), self.assertRaises(lamp.InputError):
+                inspect(section + meta + "\n")
+        for meta in [
+                "old mode 100644\nnew mode 100755",
+                "new file mode 100644\nindex 0000000..e69de29",
+                "deleted file mode 100644\nindex e69de29..0000000",
+                "index 1111111..2222222 100644\nBinary files a/x and b/x differ"]:
+            self.assertEqual(inspect(section + meta + "\n")["metadata_only_sections"], 1)
+
     def test_invalid_patch_rejected(self):
         for patch in ["nonsense", "--- a/x\n", "--- a/x\n+++ b/x\n",
                       ONE + "+extra\n", ONE + ONE, ONE.replace("-1 +1", "-0 +1"),
