@@ -1,0 +1,271 @@
+{
+  "executed_at_utc": "2026-12-02T03:07:47.461252+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "platform": "Linux"
+  },
+  "method": "Each registered project was extracted by Git blob identity at source_commit to its own empty temporary directory. Every command below ran from that extracted project root. Excerpts are the last lines of combined stdout/stderr.",
+  "project_count": 16,
+  "command_count": 27,
+  "projects": [
+    {
+      "project": "trace-budget--c7a91--p01",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest",
+          "exit": 0,
+          "output_sha256": "eb031c3b519b4429ae896aa79a2462c1ce214a92a2d55c93862e523d2e505a03",
+          "output_excerpt": "Fontconfig error: No writable cache directories\n......\n----------------------------------------------------------------------\nRan 9 tests in 3.615s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "coverage-shift--c7a91--p02",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest",
+          "exit": 0,
+          "output_sha256": "269852b5c4922a70dadd45fb45261abf80447898e9d9457766be0c3fb92955ac",
+          "output_excerpt": "...........\n----------------------------------------------------------------------\nRan 11 tests in 3.320s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "asian-control--c7a91--p03",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest",
+          "exit": 0,
+          "output_sha256": "6eb3e683b23acf4d50d1717dacf1b3938ebc4cef8f3a4b51f7b8f3e137b963f9",
+          "output_excerpt": ".............\n----------------------------------------------------------------------\nRan 13 tests in 7.015s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "digit-order--c7a91--p04",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest",
+          "exit": 0,
+          "output_sha256": "0949c630a37a13f19f291bc2d91bf849fcd43e747d49c73e43ae322d4997f609",
+          "output_excerpt": "Fontconfig error: No writable cache directories\n...........\n----------------------------------------------------------------------\nRan 11 tests in 3.784s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "description-gap--c7a91--p05",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest",
+          "exit": 0,
+          "output_sha256": "0a54c42c57d02dec16b9f5d84f566dbf00b45f3c01bd815b8689a965045fdf50",
+          "output_excerpt": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.305s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "service-delta--c7a91--p06",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests",
+          "exit": 0,
+          "output_sha256": "58ed45107f29fac560cf3c200396c8d73abfab5446a221029bc3d784923afc9c",
+          "output_excerpt": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.588s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "cue-parts--c7a91--p07",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests",
+          "exit": 0,
+          "output_sha256": "0ece1c6ae2bf78049fe714ef9519364bd88b09814cbebbcf228c4297b4da63bb",
+          "output_excerpt": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.555s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "phase-watch--c7a91--p08",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B -m unittest discover -s tests",
+          "exit": 0,
+          "output_sha256": "d24a7a137a8c109c9fc4bf2289fb01a7cc488c172cf41669efc876a6a2758d4f",
+          "output_excerpt": "..........\n----------------------------------------------------------------------\nRan 10 tests in 1.006s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "signal-tricks--c7a91--p09",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tests/records.mjs",
+          "exit": 0,
+          "output_sha256": "4f6d3c3c7e348791e5466b05990b2293de659f162921f2b31373a94706023ec9",
+          "output_excerpt": "PASS save recovery, legal-route validation, record minimum, ambiguous rejection, and irreducible 4-clue contract with a 3-clue optimum."
+        },
+        {
+          "command": "node tests/exchange.mjs",
+          "exit": 0,
+          "output_sha256": "fefa312e429d3d3c570ef44d4ea16b15db4ac359512d36e5d5d26e9c30dc88e7",
+          "output_excerpt": "      \"removalChecks\": 1770\n    }\n  ],\n  \"invalidFormats\": 6,\n  \"tamperedCertificates\": 5\n}"
+        }
+      ]
+    },
+    {
+      "project": "switchyard-loops--c7a91--p10",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node --test tests/core.test.mjs",
+          "exit": 0,
+          "output_sha256": "00273a2a7e9b990333458778e9d18070305b8d7fb1d8baac04bc33c99d4ee23e",
+          "output_excerpt": "ℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 251.791827"
+        }
+      ]
+    },
+    {
+      "project": "reverse-rule-atlas--c7a91--p11",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tests/reverse.mjs",
+          "exit": 0,
+          "output_sha256": "590194bd2022c2f75ee514e60708a84f209a5dd972e3d2511906dcbc005ef19e",
+          "output_excerpt": "        \"0110100000100100111000111010111111011100000011100001000001100011010010110000011101111111110010100111000000100011100000101011111\",\n        \"1000111101111010001101010001110110110101111001011001001010010111001000100100100111010010001000100000110110001010100111000100101\"\n      ]\n    }\n  ]\n}"
+        },
+        {
+          "command": "node tests/model.mjs",
+          "exit": 0,
+          "output_sha256": "ad977631d459c259de95807f17f1dd7c43accce4cbabb56d33e441d5ad6cf4fd",
+          "output_excerpt": "PASS: negative-time fork, one flipped cell, adjacent unchanged row, frozen source, round-trip serialization, SVG identity, cold recovery, 21 preset-width cases and 10 invalid files."
+        },
+        {
+          "command": "node tests/subjects.mjs",
+          "exit": 0,
+          "output_sha256": "fe4acd4441b84d5f8338beff5afc209fed7f67651c5364ac166ade889c8d401c",
+          "output_excerpt": "    \"pair\": [\n      \"1011101\",\n      \"1010111\"\n    ]\n  }\n]"
+        },
+        {
+          "command": "node tests/recovery.mjs",
+          "exit": 0,
+          "output_sha256": "9243e2fe5afeebc8d21761b35507b043f2c7eed5bb99a66a519d0df4a4823aab",
+          "output_excerpt": "PASS: backward, forward and zero-distance recovery, exact mismatch index, independently recomputed witness, rejection of forged result, incompatible rules and widths, malformed endpoints."
+        }
+      ]
+    },
+    {
+      "project": "notch-cabinet--c7a91--p12",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tests/core.test.cjs",
+          "exit": 0,
+          "output_sha256": "a75809d45b61c1864ce79dac38913af1d2f9fd7859d7800b951fd3068dd4e516",
+          "output_excerpt": "PASS: 2048 exhaustive oracle comparisons; known isomorphisms, scale collision, witness counterexample and symmetry."
+        },
+        {
+          "command": "node tests/model.test.cjs",
+          "exit": 0,
+          "output_sha256": "8b47ebfdefb50badf3b281a8284bc38f118596115ef44ea536f1e688af30a0f0",
+          "output_excerpt": "PASS: schema round-trip, 14 invalid inputs, pure fills, periods, 60 symmetric collection pairs and 120 replayed witnesses."
+        }
+      ]
+    },
+    {
+      "project": "sidereal-wheel--c7a91--p13",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tools/geometry.cjs",
+          "exit": 0,
+          "output_sha256": "3b112f9217528f10f87615c5476ee62ef28af1ff03db85a921a6ca66d1a15c2e",
+          "output_excerpt": "      \"tested\": 5760,\n      \"wrong\": 0,\n      \"maxRigidRotationError\": 2.1897020778056683e-15\n    }\n  ]\n}"
+        },
+        {
+          "command": "node tools/reference.cjs",
+          "exit": 0,
+          "output_sha256": "192b22c9814cff7673b04f9c3575cb971fa8be333716229310832ded31e62ad1",
+          "output_excerpt": "      \"usnoHours\": 18.715599630716042,\n      \"implementedHours\": 18.715603883145377,\n      \"differenceSeconds\": 0.015308745605580043\n    }\n  ]\n}"
+        },
+        {
+          "command": "node tools/year_card.cjs",
+          "exit": 0,
+          "output_sha256": "ca71c11ea5fde10cef8f96c368a05ce1175ff068b54f70f3c22aebce2c09f380",
+          "output_excerpt": "      \"samples\": 2920,\n      \"maxErrorSeconds\": 48.30754054837598,\n      \"worst\": \"2099-11-30T00:29:59.000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "project": "metamer-lamp--c7a91--p14",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tests/v0.mjs",
+          "exit": 0,
+          "output_sha256": "81b5fa5f0d8bf577a13e292ec712ae24f5254a65bca608c44f43df683500cd8b",
+          "output_excerpt": "48 trials; max first-lamp XYZ residual 1.8474111129762605e-13 default ΔE76 25.18264581049223"
+        },
+        {
+          "command": "python -B tests/independent.py",
+          "exit": 0,
+          "output_sha256": "5d9159319efeeb45abe6ef65e5d9a40e1df026f9715cb8e68e654ecc23e5bc1b",
+          "output_excerpt": "Independent ΔE76 5.978733960281817e-14 25.18264581049228"
+        }
+      ]
+    },
+    {
+      "project": "cross-slot--c7a91--p15",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "python -B checks/test_workflow.py",
+          "exit": 0,
+          "output_sha256": "bd72e9d6c337eae2ab5a458474a0e38e44e0db7c35f9f4b10ad989bffd167649",
+          "output_excerpt": "test_trace_replay_and_fixed_point (__main__.Workflow.test_trace_replay_and_fixed_point) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.074s\n\nOK"
+        }
+      ]
+    },
+    {
+      "project": "braid-ferry--c7a91--p16",
+      "source_commit": "c8edbc156f1ef22f1cca4c8525506e328ed6493f",
+      "commands": [
+        {
+          "command": "node tests/v0.mjs",
+          "exit": 0,
+          "output_sha256": "65b6bd1bda609423e766087b540da9d7f035ee278172cfcf5a83c031a8dc8c28",
+          "output_excerpt": "        4\n      ]\n    ]\n  },\n  \"assertions\": \"passed\"\n}"
+        },
+        {
+          "command": "node tests/campaign.mjs",
+          "exit": 0,
+          "output_sha256": "ba45b7dc16a59d82418ae465d760624633686237a252e950d22b2bd947335f20",
+          "output_excerpt": "          \"at\": 6\n        }\n      ]\n    }\n  ]\n}"
+        },
+        {
+          "command": "node tests/practice.mjs",
+          "exit": 0,
+          "output_sha256": "12e74c6e60b12ee73989760eb4c7ce75d7c3d25c6b8a13cc8c59ef099bf10850",
+          "output_excerpt": "{\"checks\":\"passed\",\"portableCertificate\":\"braid-ferry/practice-1\",\"shortest\":2,\"emptyDestination\":1,\"searchCap\":12000}"
+        },
+        {
+          "command": "python -B tests/practice_oracle.py",
+          "exit": 0,
+          "output_sha256": "36b8751a95a564916d7bb05c113fc0143e78be4d24ea400b7beb62b42103105f",
+          "output_excerpt": "e},\"expected\":1,\"actual\":1},{\"spec\":{\"start\":[-2,-2],\"target\":[],\"max\":4,\"budget\":2,\"insert\":true},\"expected\":null,\"actual\":null},{\"spec\":{\"start\":[-2,-3,-3],\"target\":[1,-1],\"max\":4,\"budget\":2,\"insert\":false},\"expected\":null,\"actual\":null},{\"spec\":{\"start\":[-1,-3],\"target\":[-3,-1],\"max\":4,\"budget\":4,\"insert\":false},\"expected\":1,\"actual\":1},{\"spec\":{\"start\":[-1,-3],\"target\":[3,-2],\"max\":4,\"budget\":4,\"insert\":false},\"expected\":null,\"actual\":null}]}"
+        }
+      ]
+    }
+  ]
+}
