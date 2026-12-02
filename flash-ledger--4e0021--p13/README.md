@@ -60,3 +60,27 @@ python -m unittest -v
 ### V2 · 镜像导出时的输入保护
 
 独立审查复现了一个文件身份问题。如果输入轨迹与输出镜像是同一 inode 的两个硬链接，V1 会用镜像数据覆盖轨迹。V2 通过文件身份识别已有输出，拒绝主路径、符号链接与硬链接别名。CSV 和镜像都先写入目标目录中的临时文件，再原子替换目标。新增回归覆盖旧轨迹、硬链接和无效切点下旧镜像的保留。在 CPython 3.12.14 上 9 项测试通过，两个 CSV 与失败镜像仍逐字节匹配 V1。[独立审查](reviews/independent.md) · [V2 测试](evidence/v2-tests.txt)
+
+### V3 · 重启后再断一次电
+
+单次断电试验中，提前发布策略首次在第 4 次追加失败。二次断电试验把首次违例提前到第 2 次追加。第 2 次追加的首字节已经写入时断电，序号 1 完整，下一帧槽有残留。重启后写入独立的新事件时，日志必须提前换扇区。在新扇区头发布完成、旧记录还没复制的第 20 个切点再次断电，恢复得到空窗口，丢失了已经确认的序号 1。
+
+```sh
+python doublecuts.py sweep examples/oven.json --next "after reboot" --output /tmp/flash-double-good.csv.gz
+python doublecuts.py sweep examples/oven.json --next "after reboot" --adapter publish-first --output /tmp/flash-double-bad.csv.gz
+python doublecuts.py replay examples/oven.json --next "after reboot" --adapter publish-first --append 2 --first-cut 1 --second-cut 20 --image /tmp/flash-double.bin
+python ledger.py recover examples/oven.json /tmp/flash-double.bin
+```
+
+先对每次追加的所有第一切点按 V1 判据验证。只有恢复窗口等于应用认可的“之前”或“之后”之一时，才启动第二次追加。应用先读取完整窗口，把已落盘但尚未返回的事件纳入已知历史，接着追加 `--next`。这个新事件可以与第一次尝试的载荷不同。第二次判据由原始事件序列、第一次匹配的前缀长度和新载荷构造。每个有效第一状态再次枚举所有顺序字节切点及第二次 ACK，比较整个窗口中的序号和值。
+
+| 策略 | 第一切点 | 第一切点已有违例 | 有效且不同的第一镜像（按追加分组） | 第二切点 | 第二切点违例 |
+|---|---:|---:|---:|---:|---:|
+| commit-last | 748 | 0 | 598 | 121,564 | 0 |
+| publish-first | 748 | 216 | 434 | 81,552 | 26,136 |
+
+每次首次追加内部，字节完全相同且通过第一判据的恢复镜像只展开一次。等价切点数为 equivalent_first_cuts，每个分组的最早切点为 first_cut。不同首次追加单独计数。第一步已经失败的 216 个切点没有可接受的恢复基线，在第二步统计之外。这些行数是确定性枚举结果，不能直接解释为故障概率。可用 sweep 的 `--append N` 单独比较某一次首次追加，或用 replay 的两个切点参数还原逐字节结果。
+
+[正确策略逐行 CSV.gz](evidence/v3-good.csv.gz) · [负对照逐行 CSV.gz](evidence/v3-bad.csv.gz) · [正确摘要](evidence/v3-good.json) · [负对照摘要](evidence/v3-bad.json) · [二次断电回放](evidence/v3-replay.json) · [裸镜像](evidence/v3-cut.bin) · [解码结果](evidence/v3-remount.json) · [12 项测试](evidence/v3-tests.txt)
+
+V3 的矩阵覆盖本例全部 8 次首次追加、一个固定的新事件和第二次断电。任意长度的连续重启链与设备实测需要独立验证。
