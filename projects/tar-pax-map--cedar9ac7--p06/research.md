@@ -1,0 +1,14 @@
+# Format decisions and evidence · 2026-12-01
+
+A preservation engineer has a byte offset from a TAR inventory or damaged-media report. They must establish which stored record occupies that byte, which archived member it describes, and exactly where the effective path or attribute originated. GNU tar's supported block-number listing is direct evidence of this workflow. The claimed improvement is inspectability on one file, not an estimate of demand.
+
+* Ran GNU tar 1.35 with `tar -tRf probe.tar`. It printed block 4 for the long member. Block-number listing and end-of-archive detection are references for the lookup workflow. [GNU tar manual](https://www.gnu.org/software/tar/manual/tar.html)
+* Read and ran CPython 3.12.14 `tarfile.TarInfo._proc_pax` and `_proc_gnulong`. The first local extended header replaces the reported offset in the logical TarInfo. The probe reports block 2 and the same name. Differential listing checks are appropriate for ordinary Python-generated archives. [CPython](https://github.com/python/cpython/blob/3.12/Lib/tarfile.py)
+* Read libarchive's tar dispatcher and `header_pax_global` and `header_pax_extension`. It distinguishes GNU long paths, links, global attributes and duplicate extension headers. This informs handling and refusal of ambiguous or unsupported cases. The product does not reproduce libarchive's legacy-format breadth. [libarchive](https://github.com/libarchive/libarchive/blob/master/libarchive/archive_read_support_format_tar.c)
+* Read the Open Group's pax interchange format (2024), field precedence, lengths and semantics of empty extended attributes. Record lengths count bytes including the prefix and newline. Empty values delete the field. Physical boundaries for special files differ from regular files. [POSIX pax](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html)
+
+## Pre-implementation acceptance
+
+Input is a seekable, uncompressed TAR. Report zero-based half-open byte ranges for headers, extension/data bodies, alignment padding, end markers and unused zero tail. A query at an exact boundary belongs to the next range. Join a member's raw header and effective attributes to the exact extension offset. Repeated member names remain distinct. GNU long names and links and UTF-8 PAX records are exercised with separately generated archives. A checksum failure, unsupported sparse format, malformed PAX framing, short payload, solitary zero block or nonzero trailing archive must produce a diagnostic, never an apparently complete report. No entry contents are extracted or executed.
+
+Most difficult: preserve physical ownership across global and one-shot updates, and advance by effective size while checking truncation and integer fields. The V0 probe shows neither standard CLI view alone contains the combined evidence. Only generated test data and original implementation should be redistributed.
