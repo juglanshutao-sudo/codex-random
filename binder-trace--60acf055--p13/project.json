@@ -6,9 +6,9 @@
   "category": "G",
   "batch_id": "20261201-60acf055",
   "version": "V3",
-  "status": "in_review",
+  "status": "已完成并通过独立复验",
   "mechanism": "命名项转局部无名树，通过移位及代换避免捕获；全最左最外/最内策略定位红式，规范回读和独立命名预言机逐步核对。",
-  "demo": "python -B binder.py replay evidence/cross-scope.json --step 0 --indices --explain",
+  "demo": "evidence/v3-lesson.txt",
   "entrypoint": "binder.py",
   "evidence": [
     "evidence/session.txt",
@@ -18,5 +18,9 @@
     "evidence/v2-replay.txt",
     "evidence/v3.sha256"
   ],
-  "review": "P13-S1/S2 已修复并实测；冻结后待独立复验。见 iterations.md。"
+  "review": "REVIEW.md",
+  "run": "python -B binder.py replay evidence/cross-scope.json --step 0 --indices --explain",
+  "project_id": "20261201-60acf055-P13",
+  "core_mechanism": "命名项转局部无名树，通过移位及代换避免捕获；全最左最外/最内策略定位红式，规范回读和独立命名预言机逐步核对。",
+  "verified_source_commit": "b07c82f2ff6fd2bd0feee76454b8abe179e48843"
 }
