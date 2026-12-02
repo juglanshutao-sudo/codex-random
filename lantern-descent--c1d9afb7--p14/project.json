@@ -16,15 +16,18 @@
     "种子地图",
     "回合制"
   ],
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "待独立复验",
+  "version": "V3",
   "run": "python3 -m http.server 8090 --bind 127.0.0.1",
   "entry": "index.html",
   "demo": "evidence/desktop-play.png",
   "evidence": [
     "evidence/runs.json",
     "evidence/browser.json",
-    "docs/stages.md"
+    "docs/stages.md",
+    "evidence/archive-checks.json",
+    "evidence/limestone-winch-log.json",
+    "evidence/mobile-archive.png"
   ],
   "exploratory": false,
   "reviewed_candidate": "bdd0d1f17e9422bc79e037128bbbb76ea47c0831"

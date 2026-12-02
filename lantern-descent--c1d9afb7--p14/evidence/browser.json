@@ -3,7 +3,37 @@
   "winch": "交回 3 种矿样 · 已勘测 5 间 · 绞车返回",
   "early": "交回 1 种矿样 · 已勘测 2 间 · 步行返回",
   "loss": "交回 0 种矿样 · 已勘测 2 间 · 灯油耗尽",
+  "V1browserResume": "restored original 3-action envelope and continued to room 8",
+  "archive": {
+    "frames": {
+      "walk": 7,
+      "winch": 6,
+      "early": 4,
+      "loss": 16
+    },
+    "importedAfterReject": true,
+    "liveSaveUnchanged": true
+  },
   "mobile": "390 × 844, touch scout / travel / cancel extraction, no horizontal overflow",
+  "mapTouch": "touching the numbered SVG target moved to its corresponding route room",
+  "offline": "loopback-only load, then Chromium offline mode, import / step / identical re-export",
+  "compactMap": {
+    "390": {
+      "labelPx": 15,
+      "targetPx": 44,
+      "overflow": 0
+    },
+    "320": {
+      "labelPx": 15,
+      "targetPx": 44,
+      "overflow": 0
+    },
+    "540": {
+      "labelPx": 15,
+      "targetPx": 44,
+      "overflow": 0
+    }
+  },
   "reload": "midgame ledger and oil identical; all four terminal saves restored",
   "browser": "156.0.8078.79",
   "errors": []
