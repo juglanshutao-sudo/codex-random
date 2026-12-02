@@ -90,3 +90,5 @@ python3 tests/revision_browser.py
 ```
 
 [自拟证书](evidence/practice-proof.json) · [独立 Python BFS 逐例结果](evidence/practice-oracle.json) · [修订版键盘与触屏操作](evidence/revision-browser.json) · [重叠动作预览](evidence/window-focus.png) · [插入前后定位](evidence/replay-diff.png) · [自拟航段编辑器](evidence/practice-studio.png) · [跨浏览器上下文复核](evidence/practice-verified.png) · [独立审查原文](reviews/review_systems.md)
+
+[最终独立复验与首轮问题记录](reviews/README.md)

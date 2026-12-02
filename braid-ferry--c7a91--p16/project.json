@@ -24,7 +24,7 @@
   "url": "http://127.0.0.1:8080/",
   "test": "node tests/v0.mjs && node tests/campaign.mjs && node verify.mjs evidence/tidal-lock.json && python3 tests/browser.py && node tests/practice.mjs && python3 tests/practice_oracle.py && python3 tests/revision_browser.py",
   "version": "1.2.1",
-  "status": "review",
+  "status": "已完成",
   "owner": "/root/p16",
   "license": "MIT",
   "evidence": [
@@ -51,5 +51,11 @@
   ],
   "reviews": [
     "reviews/review_systems.md"
-  ]
+  ],
+  "stage": "V3",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-systems.md"
+  ],
+  "demo": "evidence/desktop.png"
 }

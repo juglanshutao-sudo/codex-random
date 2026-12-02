@@ -8,3 +8,11 @@
 - **词法和限界。** 复跑 `node tests/practice.mjs` 和 `python tests/practice_oracle.py`，160 个小型图搜索问题与独立 Python 模板 BFS 一致，其中 61 个可达、99 个被拒。在自建证书上逐项试错：越界生成元 ±4、预算 1.5、插入标记为字符串均退出 1；禁止插入给出限界内无路，扩至 8 个交叉和 7 步的难例给出 12,000 状态上限，两种失败原因能区分。对应 `src/engine.mjs`、`verify.mjs`、`evidence/practice-oracle.json`。
 
 **独立结论：通过。** 原局部预览与回放问题已解决，自定义题、求解、存储及导出证明在所测界限内一致。一个英文文案小瑕疵是最短步数为 1 时表盘写作 “1 moves”，建议只在计数 1 时显示 “move”；不影响棋局、步数或证书。未对超出关卡与搜索上限的一般辫群等价性作验证。
+
+## 最后交付快照复验
+
+**通过版本 `bfd709ceadf40e886892fb42a412f6f4c94c520a`。** 评审者 `/root/review_systems` 将该提交的 38 个项目文件检出至独立副本，并对照上一节的 `6b39b364`。八个文件有差异，其中运行时代码只在 `src/engine.mjs` 和 `src/app.mjs` 合并步数名词选择，并用于预算、最短路、日志和到达消息。其余是测试、截图、元数据与审查记录。
+
+- Chromium 156.0.8078.79 实际打开首关，初始日志为 `0 moves`，滑动一步后为 `1 move`，再抵消后为 `2 moves`，最短路为 `2 moves`，通知为 `Arrived in 2 moves.`。另重建 ∅ → −3 3 单步题，预算说明 `within 1 move`，最短路与日志均为 `1 move`，到达提示为 `Arrived in 1 move.`。人工查看 [单步实拍](../evidence/one-move.png)，这些位置显示一致。`python tests/revision_browser.py` 六组流程全部通过。
+- 使用新版本的 `node verify.mjs` 读取修改前保留的两个证书。评审自行生成的一步练习得 `verified:true`，终态 [-3,3]；V1 的 Tidal Lock 得 `verified:true`，三步，终态 [-2,1,2]。在独立浏览器上下文实际导入新导出的单步练习，正确帧可复播，改动插入符号仍被拒绝。`node tests/practice.mjs` 通过。
+- 上一节的英文单复数意见已关闭。前一版的有限搜索和证明边界仍适用。
