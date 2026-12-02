@@ -89,6 +89,13 @@ class Deduction(TestCase):
         case.bind("BADC")
         self.assertEqual(case.proof()["first_conflict"], 1)
 
+    def test_all_ending_exhibits(self):
+        from history.verify_exhibits import audit
+        result = audit()
+        self.assertEqual(result["unasked_separators_verified"], 288)
+        self.assertEqual(result["filed_separators_verified"], 144)
+        self.assertGreater(result["minimum_basis_omissions_verified"], 144)
+
     def test_spoofed_evidence(self):
         case = Case("plum","apprentice")
         case.ask(case.bench.question("ink","AB"))
@@ -100,6 +107,35 @@ class Deduction(TestCase):
         for seed in ["","x"*65,"test\n","é",{},0]:
             with self.assertRaises(RuleError):
                 Case(seed, "binder")
+
+    def test_autosave_failure_open_and_sealed(self):
+        for sealed in (False, True):
+            with self.subTest(sealed=sealed), TemporaryDirectory() as tmp:
+                save = Path(tmp) / "current.json"
+                rescue = Path(tmp) / "rescued case.json"
+                old = Path(tmp) / "previous.json"
+                stream = io.StringIO()
+                moves = iter(["seam AB", "ink AB", "fold ABC"] if sealed else [])
+
+                def command(prompt):
+                    question = next(moves, None)
+                    if question:
+                        return question
+                    if not old.exists():
+                        save.rename(old)
+                        save.mkdir()
+                        return "bind ADBC" if sealed else "ink AB"
+                    if not rescue.exists():
+                        return f"save {rescue}"
+                    return "quit"
+
+                with patch("builtins.input", side_effect=command), redirect_stdout(stream):
+                    self.assertEqual(cli(["play", "--seed", "plum", "--save", str(save)]), 0)
+                self.assertIn("Autosave failed", stream.getvalue())
+                self.assertIsNone(read_case(old).binding)
+                latest = read_case(rescue)
+                self.assertEqual(len(latest.entries), 3 if sealed else 1)
+                self.assertEqual(latest.proof()["status"], "certified" if sealed else "open")
 
     def test_cli_resume_and_readback(self):
         with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):

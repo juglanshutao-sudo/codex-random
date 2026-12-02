@@ -66,7 +66,26 @@ def close(case):
         print(f"Entry {report['first_conflict']} contradicts your binding.")
     if report["alternative"]:
         print(f"Another reading consistent with the interviews: {report['alternative']}.")
+    demonstrate(case, report)
     return report
+
+
+def demonstrate(case, report):
+    counter = report["distinguishing_interview"]
+    if counter:
+        line = counter["filed_entry"]
+        heading = f"Filed entry {line}" if line else "An unasked interview (outside the budget)"
+        craft = counter["witness"]
+        folios = counter["folios"]
+        print(f"{heading}: {craft} {folios}.")
+        print(f"  Your binding {counter['submitted']} predicts {'YES' if counter['submitted_yes'] else 'NO'}.")
+        print(f"  Reading {counter['comparison']} predicts {'YES' if counter['comparison_yes'] else 'NO'}.")
+        q = case.bench.question(craft, folios)
+        print(fill(statement(case, q, q.answers_yes(case.secret)), 75))
+    if report["proof_without_each_entry"]:
+        print("Remove one entry from the minimum proof and another reading appears:")
+        for row in report["proof_without_each_entry"]:
+            print(f"  Without #{row['omit_entry']}, the remaining proof admits {row['admitted_order']}.")
 
 
 def write_case(path, case):
@@ -115,18 +134,21 @@ def session(case, autosave):
         ledger(case)
     if autosave:
         write_case(autosave, case)
+    unsaved = False
     while True:
         print(f"\n{status(case)}")
         try:
             line = input("bench> ").strip()
         except EOFError:
-            print("\nDesk closed.")
+            print("\nDesk closed with unsaved changes." if unsaved else "\nDesk closed.")
             return
         if not line:
             continue
         parts = line.split(maxsplit=1)
         cmd, arg = parts[0].lower(), parts[1] if len(parts) == 2 else ""
         try:
+            if case.binding and cmd not in ("save", "ledger", "quit"):
+                raise RuleError("This binding is sealed. Use save PATH, ledger or quit.")
             if cmd in ("help", "ledger", "hint", "quit") and arg:
                 raise RuleError(f"Use {cmd} by itself.")
             if cmd in WITNESSES:
@@ -147,10 +169,13 @@ def session(case, autosave):
             elif cmd == "help":
                 help_text()
             elif cmd == "quit":
+                if unsaved:
+                    print("Desk closed with unsaved changes.")
                 return
             elif cmd == "save" and arg:
                 write_case(arg, case)
                 autosave = arg
+                unsaved = False
                 print(f"Case saved to {arg}.")
             else:
                 raise RuleError("Use ink, seam, fold, ledger, hint, bind, save or quit. Type help.")
@@ -158,8 +183,14 @@ def session(case, autosave):
             print(f"Clerk: {exc}")
             continue
         if cmd in (*WITNESSES, "bind") and autosave:
-            write_case(autosave, case)
-        if case.binding:
+            try:
+                write_case(autosave, case)
+                unsaved = False
+            except OSError as exc:
+                unsaved = True
+                print(f"Autosave failed: {exc}")
+                print("Your case is still at the desk. Use save PATH to keep the latest moves.")
+        if case.binding and not unsaved:
             return
 
 

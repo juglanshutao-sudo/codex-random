@@ -147,11 +147,36 @@ class Case:
         status = "misbound" if self.binding != self.secret else "certified" if count == 1 else "unproven"
         first_conflict = next((i for i, (q, yes) in enumerate(self.entries, 1)
                                if q.answers_yes(self.binding) != yes), None)
-        alternative = next((order for order in self.bench.readings(self.worlds)
-                            if order != self.binding), None)
+        alternative = self.secret if status == "misbound" else next(
+            (order for order in self.bench.readings(self.worlds) if order != self.binding), None)
+        necessity = []
+        if count == 1:
+            for removed in indices:
+                reduced = self.bench.all
+                for other in indices:
+                    if other != removed:
+                        reduced &= kept[other]
+                example = next(p for p in self.bench.readings(reduced) if p != self.secret)
+                necessity.append(dict(omit_entry=removed + 1, admitted_order=example))
+
+        comparison = None
+        if status != "certified":
+            rival = self.secret if status == "misbound" else alternative
+            if first_conflict:
+                q = self.entries[first_conflict - 1][0]
+            else:
+                # Both readings survived. Prefer a discriminator that splits the
+                # entire remaining field as evenly as possible.
+                options = [q for q in self.bench.questions
+                           if q.answers_yes(self.binding) != q.answers_yes(rival)]
+                q = min(options, key=lambda q: abs(2 * (self.worlds & self.bench.mask(q)).bit_count() - count))
+            comparison = dict(witness=q.craft, folios=q.letters, filed_entry=first_conflict,
+                              submitted=self.binding, submitted_yes=q.answers_yes(self.binding),
+                              comparison=rival, comparison_yes=q.answers_yes(rival))
         return dict(status=status, binding=self.binding, original=self.secret,
                     consistent_orders=count, minimum_entry_numbers=[i + 1 for i in indices],
-                    first_conflict=first_conflict, alternative=alternative)
+                    first_conflict=first_conflict, alternative=alternative,
+                    distinguishing_interview=comparison, proof_without_each_entry=necessity)
 
     def record(self):
         return dict(format="marginalia/1", seed=self.seed, mode=self.mode,
