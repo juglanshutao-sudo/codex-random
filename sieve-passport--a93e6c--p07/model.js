@@ -102,7 +102,16 @@ const Sieve = (() => {
   function extraBytes(obj, known) {
     const extras = Object.entries(obj).filter(([k]) => !known.includes(k));
     if (!extras.length) return 0;
-    return new TextEncoder().encode(JSON.stringify(Object.fromEntries(extras))).length;
+    const json = JSON.stringify(Object.fromEntries(extras), (_key, value) => {
+      if (typeof value === "number") {
+        if (!Number.isFinite(value)) throw Error("扩展字段含非有限数。长编号请用双引号写成字符串。");
+        if (Number.isInteger(value) && !Number.isSafeInteger(value)) {
+          throw Error("扩展字段含超出安全整数范围的数。长编号请用双引号写成字符串。");
+        }
+      }
+      return value;
+    });
+    return new TextEncoder().encode(json).length;
   }
   function canonicalInput(s, r, envelope) {
     let bytes = extraBytes(s, inputKeys) + extraBytes(envelope, []);

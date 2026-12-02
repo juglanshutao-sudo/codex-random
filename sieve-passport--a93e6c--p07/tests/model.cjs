@@ -110,3 +110,20 @@ test('V3.1 report-level and input-level metadata share the 1 MiB cap',()=>{
   const small=S.readReport({...doc,extra:'粒'.repeat(150000)});
   assert.equal(JSON.parse(S.serialize(small)).extra.length,150000);
 });
+test('V3.2 rejects lossy numeric metadata at every supported level, preserving quoted identifiers',()=>{
+  const input={...flat,pan_weighing:{tare_g:50,gross_g:70}};
+  const bad=JSON.parse('9223372036854775806');
+  for(const value of [bad,-bad,Infinity,-Infinity,NaN]){
+    const nested={at:[null,{values:[value]}]};
+    const row={...input.sieves[0],weighing:{tare_g:1,gross_g:21,meta:nested}};
+    for(const doc of [
+      {input,trace:nested}, {input:{...input,trace:nested}},
+      {input:{...input,sieves:[{...input.sieves[0],trace:nested},...input.sieves.slice(1)]}},
+      {input:{...input,sieves:[row,...input.sieves.slice(1)]}},
+      {input:{...input,pan_weighing:{...input.pan_weighing,trace:nested}}}
+    ]) assert.throws(()=>S.readReport({format:'sieve-passport/1',...doc}),/长编号.*双引号/);
+  }
+  const trace=['9223372036854775806',Number.MAX_SAFE_INTEGER,Number.MIN_SAFE_INTEGER,2.125];
+  const doc={format:'sieve-passport/1',input,trace};
+  assert.deepEqual(JSON.parse(S.serialize(S.readReport(doc))).trace,trace);
+});

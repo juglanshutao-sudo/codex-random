@@ -209,6 +209,38 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)
     dl.value.save_as(fresh)
     assert set(json.loads(fresh.read_bytes()))=={"format","input","result"}
     print("V3.1: LAB-712, nested routing, __proto__ and constructor survived download/reopen; stale result recomputed; 1 MiB combined limit protected active sheet; no metadata carried into new sample")
+    long_id="9223372036854775806"
+    quoted={**envelope,"tracking":long_id,"input":{**envelope["input"],"name":"V3.2 引号编号"}}
+    packet=json.dumps(quoted,ensure_ascii=False)
+    # Create numeric literals in raw JSON so Python cannot pre-round them.
+    bad_integer=packet.replace('"tracking": "'+long_id+'"','"tracking": '+long_id)
+    overflow=packet.replace('"tracking": "'+long_id+'"','"tracking": {"inner": [1e400]}')
+    for raw,reason in [(bad_integer,"安全整数"),(overflow,"非有限数")]:
+        page.locator("#file").set_input_files({"name":"numeric.json","mimeType":"application/json","buffer":raw.encode()})
+        page.wait_for_selector("#notice:has-text('"+reason+"')")
+        assert "长编号请用双引号" in page.locator("#notice").inner_text()
+        assert page.locator("#name").input_value()==json.loads(fresh.read_bytes())["input"]["name"]
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    preserved=Path(tmp)/"prior.sieve.json"
+    dl.value.save_as(preserved)
+    assert preserved.read_bytes()==fresh.read_bytes()
+    page.locator("#file").set_input_files({"name":"quoted.json","mimeType":"application/json","buffer":packet.encode()})
+    page.wait_for_function("document.getElementById('name').value === 'V3.2 引号编号'")
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    accepted=Path(tmp)/"quoted.sieve.json"
+    dl.value.save_as(accepted)
+    page.reload()
+    page.locator("#file").set_input_files(accepted)
+    page.wait_for_function("document.getElementById('name').value === 'V3.2 引号编号'")
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    twice=Path(tmp)/"quoted-twice.sieve.json"
+    dl.value.save_as(twice)
+    assert json.loads(twice.read_bytes())["tracking"]==long_id
+    assert accepted.read_bytes()==twice.read_bytes()
+    print("V3.2: unquoted 9223372036854775806 and nested 1e400 rejected with distinct errors; original report remained byte-identical; quoted 19-digit ID survived two exports")
     assert not errors, errors
     print("V3: gross/tare sieve and pan round trip; manual change clears evidence; bracket jump returns exact focused row; protected new sheet; 390px has no overflow or page exceptions")
     browser.close()
