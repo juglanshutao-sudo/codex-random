@@ -20,7 +20,7 @@ class Calibration(unittest.TestCase):
         curve = project(rows)
         for (_, value), expected in zip(curve, (95,70,48,48,12)):
             self.assertAlmostEqual(value,expected)
-        self.assertEqual(inverse(curve,48),dict(status='plateau',k_low=50,k_high=75,k_mid=62.5))
+        self.assertEqual(inverse(curve,curve[2][1]),dict(status='plateau',k_low=50,k_high=75,k_mid=62.5))
         self.assertEqual(inverse(curve,99)['status'],'unreachable')
 
     def test_unequal_number_of_repeats(self):
@@ -40,7 +40,7 @@ class Calibration(unittest.TestCase):
 
     def test_csv_checks(self):
         row = dict(group='sheet',patch='p',k=0,lstar=90)
-        for bad in ('nan','90x','-1','101'):
+        for bad in ('nan','90x','-1','101',False):
             with self.assertRaises(ValueError): check_rows([{**row,'lstar':bad}])
         with self.assertRaisesRegex(ValueError,'duplicate'): check_rows([row,row])
 

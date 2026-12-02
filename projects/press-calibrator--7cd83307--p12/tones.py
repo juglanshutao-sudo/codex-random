@@ -6,8 +6,12 @@ from statistics import fmean
 
 
 def measured_number(value, label):
+    if isinstance(value, bool):
+        raise ValueError(f'{label} must be a number')
     try:
         number = float(value)
+    except OverflowError:
+        raise ValueError(f'{label} must be finite and between 0 and 100') from None
     except (TypeError, ValueError):
         raise ValueError(f'{label} must be a number') from None
     if not math.isfinite(number) or not 0 <= number <= 100:
@@ -82,15 +86,15 @@ def compress(points, limit):
 
 
 def inverse(curve, target):
-    if target > curve[0][1] + 1e-10 or target < curve[-1][1] - 1e-10:
+    if target > curve[0][1] or target < curve[-1][1]:
         return dict(status='unreachable', k_low=None, k_high=None, k_mid=None)
-    hits = [x for x,y in curve if abs(y-target) <= 1e-10]
+    hits = [x for x,y in curve if y == target]
     if hits:
         low, high = min(hits), max(hits)
     else:
         for (xa,ya),(xb,yb) in zip(curve, curve[1:]):
             if ya > target > yb:
-                low = high = xa + (target-ya)*(xb-xa)/(yb-ya)
+                low = high = xa + ((target-ya)/(yb-ya))*(xb-xa)
                 break
     return dict(status='plateau' if high > low else 'unique', k_low=low,
                 k_high=high, k_mid=(low+high)/2)
