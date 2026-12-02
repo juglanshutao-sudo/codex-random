@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-3bac1db6
 
-本批登记序号 **642—657**。以下 10 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 5 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
+本批登记序号 **642—657**。以下 13 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 8 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
 
 [共同登记回执](registration.json) · [选题、备选与避重记录](discovery.md) · [根说明书](../../../Codex_自主研发实验室_项目说明书_v3.md) · [全库作品索引](../../catalog/README.md)
 
@@ -14,14 +14,14 @@
 | P04 | [Paired Queue · 成对排队实验](../../../paired-queue--3bac--p04/) | 工程科研 | 比较两台与三台服务台，测量共用顾客到达和服务抽样对等待差估计方差的影响。 | [5,760 次复现记录。主条件方差比 1.636，95% 区间 1.473—1.805；反例条件下理论方差比为 1。](../../../paired-queue--3bac--p04/evidence/variance-ratio.png) | [评审通过](reviews/P04/README.md) |
 | P05 | [Corner Census · 口袋魔方角块核验](../../../corner-census--3bac--p05/) | 基础系统 | 从 24 个贴纸推断角块位置、扭转量和录入错误的见证，并逆向回放转面。 | [八角编码与独立贴纸模型对照；对单面误转的扫描给出可复核修正。](../../../corner-census--3bac--p05/evidence/replay.txt) | [评审通过](reviews/P05/README.md) |
 | P06 | [Profile Atlas · ICC 标签存储图谱](../../../profile-atlas--3bac--p06/) | 实用软件 | 把 ICC 标签解码为字节区间，区分合法的共用载荷、部分重叠、越界和无主数据。 | [LittleCMS 独立核对 28 条原始标签；随附破损样本可定位 16 字节重叠。](../../../profile-atlas--3bac--p06/evidence/clean.txt) | [评审通过](reviews/P06/README.md) |
-| P07 | [Bar Loader · 赛场装片单](../../../bar-loader--3bac--p07/) | 实用软件 | 给定有限成对杠铃片和连续目标重量，寻找能保留内层槓片的装卸序列。 | [225 个种子场次与独立图搜索核对。随附示例从逐次安排的 5 次成对装卸降至 4 次。](../../../bar-loader--3bac--p07/evidence/chart-card.txt) | [评审通过](reviews/P07/README.md) |
+| P07 | [Bar Loader · 赛场装片单](../../../bar-loader--3bac--p07/) | 实用软件 | 给定有限成对杠铃片和连续目标重量，寻找能保留内层杠铃片的装卸序列。 | [225 个种子场次与独立图搜索核对。随附示例从逐次安排的 5 次成对装卸降至 4 次。](../../../bar-loader--3bac--p07/evidence/chart-card.txt) | [评审通过](reviews/P07/README.md) |
 | P08 | [Hunk Lamp · 改动行覆盖率](../../../hunk-lamp--3bac--p08/) | 实用软件 | 把统一补丁的新侧行号与 LCOV 计数逐块关联，区分未覆盖、未测量和文件缺席。 | [真实 coverage.py 跟踪与手工标注对照；7 个改动行，其中 4 行有计数，3 行覆盖。](../../../hunk-lamp--3bac--p08/evidence/sample.txt) | [评审通过](reviews/P08/README.md) |
 | P09 | [Postern Pulse · 邮务中转站](../../../postern-pulse--3bac--p09/) | 游戏 | 玩家同时调度寄出与回收的信件，通过中继台，在指定时刻投递或截获。 | [桌面与模拟触屏走完三个合约并重开存档；同格相遇和反向对穿各有独立规则检查。](../../../postern-pulse--3bac--p09/evidence/desktop.png) | [评审通过](reviews/P09/README.md) |
 | P10 | [Cue Quartet · 四人先后](../../../cue-quartet--3bac--p10/) | 创作工具 | 排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。 | [实际浏览器完成编排、保存重开、打印表和动画导出；500 组舞谱与独立调度模型对照。](../../../cue-quartet--3bac--p10/evidence/desktop.png) | [评审通过](reviews/P10/README.md) |
-| P11 | Merge Lexicon | AI 工作流 | Fit a ranked byte-pair model from weighted word sequences with deterministic tie handling and token-offset lineage. | — | 作者开发或评审中 |
-| P12 | Fault Choir | 基础系统 | Evaluate single stuck-at faults and fault-free circuit, partition signatures, and synthesize distinguishing input vectors or exhaustively certify equivalence within a stated limit. | — | 作者开发或评审中 |
+| P11 | [Merge Lexicon · 合并词典](../../../merge-lexicon--3bac--p11/) | AI 工作流 | 从训练文件学习字节对合并规则，解释新文件中每个 token 的来源、字节范围与还原过程。 | [从训练样本学得 64 条规则，7 条留出记录从 129 字节编码成 82 个 token，均逐字节解码还原。](../../../merge-lexicon--3bac--p11/evidence/audit.json) | [评审通过](reviews/P11/README.md) |
+| P12 | [Fault Choir · 电路故障合唱](../../../fault-choir--3bac--p12/) | 基础系统 | 比较单个信号固定高低电平时的输出签名，生成能区分候选线路故障的输入向量。 | [教学复用器的 8 个输入组合可完全枚举；见证输入可独立回放，超出搜索上限的等价关系保持未决。](../../../fault-choir--3bac--p12/evidence/mux.json) | [评审通过](reviews/P12/README.md) |
 | P13 | Die Atelier | 游戏 | Persistent physical die-face replacement trades future roll distributions against current order rewards. | — | 作者开发或评审中 |
-| P14 | Sheet Ohms | 工程科研 | Derive resistance from current reversal and solve the van der Pauw exponential equation robustly for unequal directional resistances. | — | 作者开发或评审中 |
+| P14 | [Sheet Ohms · 四端薄膜方阻](../../../sheet-ohms--3bac--p14/) | 工程科研 | 按端子和电流正反向归并电压读数，核查互易性，再解不对称的 van der Pauw 方程。 | [三组已发表铝箔数据的求解值与表内结果相差不超过 0.075%；偏置算例恢复 100 Ω/□。](../../../sheet-ohms--3bac--p14/evidence/foil_comparison.csv) | [评审通过](reviews/P14/README.md) |
 | P15 | Pixel Opbook | 基础系统 | QOI 64-entry hashed pixel cache, run and modular deltas over RGB(A) with per-op attribution and strict end-marker validation. | — | 作者开发或评审中 |
 | P16 | Wind Triangle | 实用软件 | Rotate apparent wind-from vectors by vessel heading, add motion vectors by course and reference frame, preserve calm/unknown direction and cross-check reverse projection. | — | 作者开发或评审中 |
 
@@ -66,6 +66,18 @@
 ### P10 · Cue Quartet · 四人先后
 
 进入[项目目录](../../../cue-quartet--3bac--p10/)，执行 `python3 -m http.server 8760 --bind 127.0.0.1`。细节见[运行说明](../../../cue-quartet--3bac--p10/README.md)、[参照与依据](../../../cue-quartet--3bac--p10/docs/design.md)和[评审记录](reviews/P10/README.md)。
+
+### P11 · Merge Lexicon · 合并词典
+
+进入[项目目录](../../../merge-lexicon--3bac--p11/)，执行 `python3 merge_lexicon.py audit evidence/model.json examples/heldout.jsonl`。细节见[运行说明](../../../merge-lexicon--3bac--p11/README.md)、[参照与依据](../../../merge-lexicon--3bac--p11/REFERENCES.md)和[评审记录](reviews/P11/README.md)。
+
+### P12 · Fault Choir · 电路故障合唱
+
+进入[项目目录](../../../fault-choir--3bac--p12/)，执行 `python3 choir.py examples/mux.bench examples/seed.vec --pair s/0 healthy`。细节见[运行说明](../../../fault-choir--3bac--p12/README.md)、[参照与依据](../../../fault-choir--3bac--p12/README.md)和[评审记录](reviews/P12/README.md)。
+
+### P14 · Sheet Ohms · 四端薄膜方阻
+
+进入[项目目录](../../../sheet-ohms--3bac--p14/)，执行 `python3 sheet_ohms.py examples/asymmetric.csv`。细节见[运行说明](../../../sheet-ohms--3bac--p14/README.md)、[参照与依据](../../../sheet-ohms--3bac--p14/REFERENCES.md)和[评审记录](reviews/P14/README.md)。
 
 ## 执行与复验
 
