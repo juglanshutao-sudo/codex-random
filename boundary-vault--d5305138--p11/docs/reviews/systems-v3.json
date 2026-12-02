@@ -1,0 +1,28 @@
+{
+  "project_id": "P11",
+  "reviewer": "/root/review_systems",
+  "role": "ordinary",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "a6b3a82fc5bddd09e94135a4484ec456de39b126",
+  "reviewed_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+  "verdict": "unable_to_verify",
+  "review_status": "recovery rerun in progress; temporary checkpoint, not a final negative verdict",
+  "findings": [
+    {
+      "id": "P11-SYS-001",
+      "severity": "Important",
+      "status": "recheck_pending",
+      "owner": "/root/p11",
+      "evidence": [
+        "docs/reviews/systems-v1.md"
+      ],
+      "historical_recheck": "Before filesystem loss reviewer observed fixed behavior; new current raw rerun pending."
+    }
+  ],
+  "commands": [],
+  "evidence": "docs/reviews/systems-v3-evidence",
+  "report": "docs/reviews/systems-v3.md",
+  "data_loss_note": "The previous V3 review completed, but its new raw logs and reports were lost in the second filesystem loss before remote preservation. V1 evidence is intact. Only new rerun logs can substantiate current counts."
+}

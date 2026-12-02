@@ -1,0 +1,58 @@
+{
+  "project_id": "20261202-d5305138-P14",
+  "project_directory": "pinjoint-score--d5305138--p14",
+  "reviewer": "/root/review_creative",
+  "role": "independent creative, interaction and manufacturing reviewer",
+  "implementation_participation": false,
+  "review_scope": "historical_initial_review_reconstructed_after_second_filesystem_loss",
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "96a20c7a563a9ae9ee06f258d6d58a74f3a3060f",
+  "reviewed_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+  "historical_verdict": "changes_required",
+  "verdict": "unable_to_verify",
+  "verdict_scope": "Current full restored delivery not yet reverified; historical verdict is recorded separately. P14 original blockers remain open.",
+  "historical_raw_evidence_available": false,
+  "historical_report_available": false,
+  "recovery_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "recovery_tree": "96a20c7a563a9ae9ee06f258d6d58a74f3a3060f",
+  "recovery_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+  "current_full_reverification_pending": true,
+  "commands": [
+    {
+      "phase": "current recovery",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "pinjoint-score--d5305138--p14"
+      ],
+      "exit_code": 0,
+      "result": "current files all match pinned commit"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P14-CR-001",
+      "severity": "Important",
+      "status": "open",
+      "evidence_status": "historically_reproduced_original_raw_lost_current_reproduction_pending",
+      "title": "Audit accepts NaN residual and rotation",
+      "correction_owner": "/root/p14"
+    },
+    {
+      "id": "P14-CR-002",
+      "severity": "Important",
+      "status": "open",
+      "evidence_status": "historically_reproduced_original_raw_lost_current_reproduction_pending",
+      "title": "Force export deletes unrelated directory contents with a generic manifest",
+      "correction_owner": "/root/p14"
+    }
+  ],
+  "report": "docs/reviews/creative-v1.md",
+  "evidence_paths": [
+    "docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+    "docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+    "docs/reviews/creative-v1-evidence/recovery-working-tree-check.json"
+  ],
+  "historical_raw_warning": "Old command logs, scripts, replay files, reviewer images and independent results were lost; do not claim those paths exist."
+}

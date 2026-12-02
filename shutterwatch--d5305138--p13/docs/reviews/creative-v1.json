@@ -1,0 +1,51 @@
+{
+  "project_id": "20261202-d5305138-P13",
+  "project_directory": "shutterwatch--d5305138--p13",
+  "reviewer": "/root/review_creative",
+  "role": "independent creative, interaction and manufacturing reviewer",
+  "implementation_participation": false,
+  "review_scope": "historical_initial_review_reconstructed_after_second_filesystem_loss",
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "06ffd8423a575d10da1b37521447681362b0d521",
+  "reviewed_source_sha256": "7207d5b609350f03ee14599db36a1790c944651c2a919dce8a4912be2dea727b",
+  "historical_verdict": "pass",
+  "verdict": "unable_to_verify",
+  "verdict_scope": "Current full restored delivery not yet reverified; historical verdict is recorded separately. P14 original blockers remain open.",
+  "historical_raw_evidence_available": false,
+  "historical_report_available": false,
+  "recovery_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "recovery_tree": "e63bf19b9fe03e95770d4ea2b1f5dafe30848602",
+  "recovery_source_sha256": "0c59125182e2ec2d6922f1aa143473b42e5630c7a6aa04e142079f44cee79b6c",
+  "current_full_reverification_pending": true,
+  "commands": [
+    {
+      "phase": "current recovery",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "shutterwatch--d5305138--p13"
+      ],
+      "exit_code": 0,
+      "result": "current files all match pinned commit"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P13-CR-OBS-001",
+      "severity": "Minor",
+      "status": "open_nonblocking",
+      "evidence_status": "historical_observation_original_raw_lost",
+      "title": "Tutorial lamp hint remains after switching lamp off",
+      "correction_owner": "/root/p13",
+      "current_recheck": "pending"
+    }
+  ],
+  "report": "docs/reviews/creative-v1.md",
+  "evidence_paths": [
+    "docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+    "docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+    "docs/reviews/creative-v1-evidence/recovery-working-tree-check.json"
+  ],
+  "historical_raw_warning": "Old command logs, scripts, replay files, reviewer images and independent results were lost; do not claim those paths exist."
+}

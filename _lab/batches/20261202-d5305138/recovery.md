@@ -22,3 +22,10 @@
 - 先保存可复原的源码与配方检查点，再补较大的媒体和原始输出。明确区分文本检查点、完整快照和最终交付；最终仍须 16 项完整文件、独立评审、V3、公共索引和远端回读全部满足。
 
 恢复后的 exec 使用 `shell="bash"`、`login=false`；必要时命令使用绝对路径。Python 3.12.16、NumPy、SciPy、Matplotlib、Pillow、ReportLab、mpmath 和 FFmpeg 在新环境重新确认可用。
+
+
+## Second filesystem replacement — 2026-12-02T10:37:27Z
+
+The original working directory was actually absent after the execution environment returned. This is distinct from the earlier orchestration-only resets. The same batch was restored from verified remote commit `a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c`; all sixteen production source directories survived remotely. Some unreferenced artifact uploads and the latest uncommitted independent review evidence did not survive locally. Their completion messages remain historical observations, not proof of present files. Original reviewers are restoring clearly marked historical summaries and performing fresh checks where evidence is needed. Original project/owner/claim identities are retained; no new claims were made.
+
+The saved `review-freeze-232a981f.json` records the prior complete project tree and source fingerprints. Missing artifacts will be reproduced from preserved inputs; any byte identity claim requires a hash/tree comparison. Current branch equality alone is not evidence that all originally pending artifacts are present.
