@@ -1,0 +1,22 @@
+examples/modular/bells.sfz  |  attack  |  空区 0  单区 1  确定叠层 0  仅有条件区 0
+键区       力度       状态         确定区域     待定区域
+60         63         单区       1            —
+
+采样区域及来源
+  #1 *triangle  (examples/modular/layers/soft-region.sfz:1)
+     lokey ← <global> key=C4  examples/modular/bells.sfz:1
+     hikey ← <global> key=C4  examples/modular/bells.sfz:1
+     pitch_keycenter ← <global> key=C4  examples/modular/bells.sfz:1
+     hivel ← <group> hivel=63  examples/modular/layers/soft.sfz:1
+     sample ← <region> sample=*triangle  examples/modular/layers/soft-region.sfz:1
+examples/modular/bells.sfz  |  attack  |  空区 0  单区 1  确定叠层 0  仅有条件区 0
+键区       力度       状态         确定区域     待定区域
+60         64         单区       2            —
+
+采样区域及来源
+  #2 *sine  (examples/modular/layers/hard.sfz:2)
+     lokey ← <global> key=C4  examples/modular/bells.sfz:1
+     hikey ← <global> key=C4  examples/modular/bells.sfz:1
+     pitch_keycenter ← <global> key=C4  examples/modular/bells.sfz:1
+     lovel ← <group> lovel=64  examples/modular/layers/hard.sfz:1
+     sample ← <region> sample=*sine  examples/modular/layers/hard.sfz:2

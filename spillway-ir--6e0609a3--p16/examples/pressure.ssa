@@ -1,0 +1,10 @@
+# ((a - b) * (k + k)) + (a ^ b), inclusive of i8 wraparound
+%a:i8 = arg 0
+%b:i8 = arg 1
+%k:i8 = arg 2
+%twice:i8 = add %k, %k
+%diff:i8 = sub %a, %b
+%prod:i8 = mul %diff, %twice
+%mask:i8 = xor %a, %b
+%out:i8 = add %prod, %mask
+ret i8 %out

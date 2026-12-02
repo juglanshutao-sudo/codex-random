@@ -360,6 +360,21 @@
     "path": "block-atlas--d87c50--p06"
   },
   {
+    "title": "块长与覆盖率 · Block Season",
+    "summary": "平稳 AR(1) 的 IID、自助非重叠块与移动块估计，解析方差校准",
+    "category": "F",
+    "status": "研发与独立验收通过",
+    "source": "block-season--6e0609a3--p04/project.json",
+    "source_sha256": "fa1814aa2aac09a8fd4c3ee455875e3014c68b2572b094a6d8a4d3d0a583e96f",
+    "project_id": "20261201-6e0609a3-P04",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/coverage.png",
+    "run": "python3 block_season.py fixtures/edge.csv --method moving --length 2",
+    "batch_id": "20261201-6e0609a3",
+    "path": "block-season--6e0609a3--p04"
+  },
+  {
     "title": "潮块 · Block Tide",
     "summary": "交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出",
     "category": "A",
@@ -506,6 +521,21 @@
     "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
     "batch_id": "20261201-33f78d6c",
     "path": "bridgecut-studio--33f78d6c--p10"
+  },
+  {
+    "title": "Bucket Join · 有预算的磁盘等值连接",
+    "summary": "Grace 分桶散列连接，极端热点组通过有界磁盘重放",
+    "category": "G",
+    "status": "研发与独立验收通过",
+    "source": "bucket-join--6e0609a3--p15/project.json",
+    "source_sha256": "8ac8e4dac414f61e56bdd2cf97740aa6d8bb87575f343285adc136866a67520c",
+    "project_id": "20261201-6e0609a3-P15",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "make demo",
+    "batch_id": "20261201-6e0609a3",
+    "path": "bucket-join--6e0609a3--p15"
   },
   {
     "title": "缓冲装箱",
@@ -1348,6 +1378,21 @@
     "path": "crease-parliament--228c491e5f--p11"
   },
   {
+    "title": "穿越曲线 · Crossing Curve",
+    "summary": "Newman–Ziff 增量并查集首次连通阈值与独立定占据 BFS 对照",
+    "category": "F",
+    "status": "研发与独立验收通过",
+    "source": "crossing-curve--6e0609a3--p03/project.json",
+    "source_sha256": "0b225c15db7889e52cd2e67647aa46616b35035e52d51b5c0f1d2b47115acadc",
+    "project_id": "20261201-6e0609a3-P03",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/crossing.png",
+    "run": "python3 crossing.py analyze evidence/raw.json",
+    "batch_id": "20261201-6e0609a3",
+    "path": "crossing-curve--6e0609a3--p03"
+  },
+  {
     "title": "Crossing Drift",
     "summary": "Compare linear and cubic Hermite event localization on analytic versus Verlet endpoints across phases, with exact crossing clock",
     "category": "F",
@@ -1485,6 +1530,21 @@
     "run": "python study.py --help",
     "batch_id": "20261201-e903cee0",
     "path": "curve-budget--e903cee0--p04"
+  },
+  {
+    "title": "Cushion Run · 库边连线",
+    "summary": "确定性滑盘镜面反射与扫掠碰撞，根据触碰顺序推进关卡",
+    "category": "B",
+    "status": "研发与独立验收通过",
+    "source": "cushion-run--6e0609a3--p10/project.json",
+    "source_sha256": "42e82ea5097745adecf815e2fe35c3f6bec0ba833fd115a4c9d873032d01da65",
+    "project_id": "20261201-6e0609a3-P10",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 3610；访问该目录 index.html",
+    "batch_id": "20261201-6e0609a3",
+    "path": "cushion-run--6e0609a3--p10"
   },
   {
     "title": "倒片室 · Cutback Room",
@@ -2201,6 +2261,21 @@
     "path": "font-rollcall--68f0cdf3--p05"
   },
   {
+    "title": "Footfall Press · 步声诗印",
+    "summary": "有限语法按剩余韵律状态计数或加权，按可完成分支抽样",
+    "category": "D",
+    "status": "研发与独立验收通过",
+    "source": "footfall-press--6e0609a3--p14/project.json",
+    "source_sha256": "c1a219c0328bd06befd62d0f4f4564bf8cd1c1d4fb99fa3b151fb19e34b1140b",
+    "project_id": "20261201-6e0609a3-P14",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "examples/lock.md",
+    "run": "python3 press.py inspect examples/lock.json",
+    "batch_id": "20261201-6e0609a3",
+    "path": "footfall-press--6e0609a3--p14"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -2366,6 +2441,21 @@
     "path": "gap-allan--33bd978d--p02"
   },
   {
+    "title": "Gap Atlas · 不等间隔采样的缺测重建",
+    "summary": "PCHIP 与分段线性插值在成对可见数据上重建留出真值",
+    "category": "F",
+    "status": "研发与独立验收通过",
+    "source": "gap-atlas--6e0609a3--p01/project.json",
+    "source_sha256": "5b9b12be7654f1202e30b170e4aed66467491814d12fbfd56bf990b51465be2a",
+    "project_id": "20261201-6e0609a3-P01",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/effects.png",
+    "run": "python3 gap_atlas.py fill examples/input.csv result.csv",
+    "batch_id": "20261201-6e0609a3",
+    "path": "gap-atlas--6e0609a3--p01"
+  },
+  {
     "title": "频谱缺口实验 · Gap Estuary",
     "summary": "在相同观测预算下比较周期采样与抖动采样的正弦频率辨识，保留配对试验和谱窗",
     "category": "F",
@@ -2451,6 +2541,21 @@
     "run": "python3 geneva.py --slots 6 --rpm 30 --start-s -.4 --end-s 2.8 --intervals 24 --out six-slot-output",
     "batch_id": "20261201-2791e7e3",
     "path": "geneva-motion--2791--p14"
+  },
+  {
+    "title": "小样本基尼系数实验室",
+    "summary": "配对模拟经验 Gini、有限样本缩放与留一法偏差校正，扫尾厚度与零膨胀",
+    "category": "F",
+    "status": "研发与独立验收通过",
+    "source": "gini-lens--6e0609a3--p02/project.json",
+    "source_sha256": "a76c3b2f4bef676af7be60728d48d3ffd0a70d6e7deca1b4fbb94622b74d318a",
+    "project_id": "20261201-6e0609a3-P02",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/canonical/bias-atlas.png",
+    "run": "python3 study.py sample 0 1 2 4",
+    "batch_id": "20261201-6e0609a3",
+    "path": "gini-lens--6e0609a3--p02"
   },
   {
     "title": "Glaze Balance",
@@ -2581,6 +2686,21 @@
     "path": "growth-press--33bd978d--p10"
   },
   {
+    "title": "半转邮路 · Halfturn Courier",
+    "summary": "莫比乌斯格带将位置与手性联动，门约束需要带方向状态搜索",
+    "category": "B",
+    "status": "研发与独立验收通过",
+    "source": "halfturn-courier--6e0609a3--p09/project.json",
+    "source_sha256": "d24801344b4f79122c07b65ba47e04fddd0f37f41aa22f663448ba4fdbc057a3",
+    "project_id": "20261201-6e0609a3-P09",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "Halfturn-Courier.zip",
+    "run": "在源码目录运行 python3 -m http.server 3609 --bind 127.0.0.1，用浏览器打开 http://127.0.0.1:3609/。",
+    "batch_id": "20261201-6e0609a3",
+    "path": "halfturn-courier--6e0609a3--p09"
+  },
+  {
     "title": "Hankel Decay",
     "summary": "Hankel 矩阵铅笔估计复极点并与插值 FFT 峰值比较",
     "category": "F",
@@ -2623,6 +2743,21 @@
     "run": "python3 waveform.py evidence/reconvergent.vcd --signals out_t out_i --between 14 16",
     "batch_id": "20261202-a9f31e",
     "path": "hazard-relay--a9f31e--p14"
+  },
+  {
+    "title": "HDU Ledger · FITS 传输校验清单",
+    "summary": "2880 字节布局与一补和 CHECKSUM/DATASUM 验证",
+    "category": "C",
+    "status": "研发与独立验收通过",
+    "source": "hdu-ledger--6e0609a3--p06/project.json",
+    "source_sha256": "d7c1650d98da853d7ad39960adc7ef9f5546ab1f2bdfa49646ba3b797483fc81",
+    "project_id": "20261201-6e0609a3-P06",
+    "version": "V4",
+    "review": "docs/reviews/README.md",
+    "demo": "docs/v1.md",
+    "run": "python3 hdu_ledger.py examples/night.fits",
+    "batch_id": "20261201-6e0609a3",
+    "path": "hdu-ledger--6e0609a3--p06"
   },
   {
     "title": "HDU Atlas",
@@ -3127,6 +3262,36 @@
     "path": "kerf-folio--e903cee0--p15"
   },
   {
+    "title": "Kerf Tree · 板材下料工单",
+    "summary": "有锯缝的递归断头切割、输出可独立复核的二叉裁切树与余料",
+    "category": "D",
+    "status": "研发与独立验收通过",
+    "source": "kerf-tree--6e0609a3--p11/project.json",
+    "source_sha256": "69e5bf9b05942f53d84d6002e8a389dedb3cd7f2cc8eeb9747e7d8b8bc920722",
+    "project_id": "20261201-6e0609a3-P11",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "demo/nestbox.cards.pdf",
+    "run": "python3 kerf.py verify demo/cabinet.json demo/cabinet.plan.json",
+    "batch_id": "20261201-6e0609a3",
+    "path": "kerf-tree--6e0609a3--p11"
+  },
+  {
+    "title": "Keybed Map · SFZ 采样区审计",
+    "summary": "显式支持的 SFZ 组与区继承及闭区间覆盖，输出未覆盖、重叠和条件诊断",
+    "category": "C",
+    "status": "研发与独立验收通过",
+    "source": "keybed-map--6e0609a3--p05/project.json",
+    "source_sha256": "fdf942f664f0899a5bb3d35c718fe205e4eb4f6e368d87d29ce1ea774dd8548c",
+    "project_id": "20261201-6e0609a3-P05",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/v1-audit.txt",
+    "run": "python3 keybed.py audit examples/forge-bells.sfz --keys C4..B5",
+    "batch_id": "20261201-6e0609a3",
+    "path": "keybed-map--6e0609a3--p05"
+  },
+  {
     "title": "旋坯 · Kiln Profile",
     "summary": "把丰肩罐的中腹向外拉，同样的 500 mL 水就会落到更低的位置。换成长颈瓶，这杯水会漫过瓶口。旋坯让你亲手修出轮廓，量出里面装得下多少水，再带走一张可以沿线裁切的等大截面图。",
     "category": "历史",
@@ -3283,6 +3448,21 @@
     "run": "参见 README.md 的编排与预演命令",
     "batch_id": "20261201-68f0cdf3",
     "path": "lantern-dissolve--68f0cdf3--p10"
+  },
+  {
+    "title": "Lantern Gores · 球形纸灯笼裁片",
+    "summary": "按球面纬线保宽的展开分瓣，外扩胶边与配准刻痕，分页印版",
+    "category": "D",
+    "status": "研发与独立验收通过",
+    "source": "lantern-gores--6e0609a3--p12/project.json",
+    "source_sha256": "67903c52e985fb55cb533e0a4b7dea8beeabaf6d9b77510d042772e9b2b4535a",
+    "project_id": "20261201-6e0609a3-P12",
+    "version": "V4",
+    "review": "docs/reviews/README.md",
+    "demo": "demo/360mm-letter/pattern.pdf",
+    "run": "python3 verify.py demo/300mm-a4",
+    "batch_id": "20261201-6e0609a3",
+    "path": "lantern-gores--6e0609a3--p12"
   },
   {
     "title": "双墨灯谜",
@@ -4152,6 +4332,21 @@
     "path": "oddweight-archive"
   },
   {
+    "title": "Ogg Stitch",
+    "summary": "按序列号、分段表和 continuation 状态重建包，核验页 CRC 与序号",
+    "category": "C",
+    "status": "研发与独立验收通过",
+    "source": "ogg-stitch--6e0609a3--p07/project.json",
+    "source_sha256": "ddfd36aa66d1021e73fac5023e61df9a860702702dffdbd874a1c96d60361f04",
+    "project_id": "20261201-6e0609a3-P07",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/intact.txt",
+    "run": "python3 ogg_stitch.py inspect examples/interleaved.ogg",
+    "batch_id": "20261201-6e0609a3",
+    "path": "ogg-stitch--6e0609a3--p07"
+  },
+  {
     "title": "音频里程表 · opus-milepost",
     "summary": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
     "category": "C",
@@ -4363,6 +4558,21 @@
     "run": "参见 README.md 的双树对照命令",
     "batch_id": "20261201-68f0cdf3",
     "path": "parse-terrace--68f0cdf3--p13"
+  },
+  {
+    "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
+    "summary": "移除指定对后由两端诱发双边截断、解剩余实例、回填并核验阻挡对，输出完整可行伴侣图",
+    "category": "G",
+    "status": "研发与独立验收通过",
+    "source": "partner-witness--6e0609a3--p13/project.json",
+    "source_sha256": "0e3dae1267a32b2960bc7bef47ece46e80b99be9e46b60fd83bf2537ab8a47e4",
+    "project_id": "20261201-6e0609a3-P13",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/v3-contested.txt",
+    "run": "python3 partner_witness.py map examples/holes.json",
+    "batch_id": "20261201-6e0609a3",
+    "path": "partner-witness--6e0609a3--p13"
   },
   {
     "title": "多趟测井拼接 · Pass Splice",
@@ -7342,6 +7552,21 @@
     "path": "spill-order--a27f--p04"
   },
   {
+    "title": "Spillway IR · 看清一次寄存器溢出",
+    "summary": "直线 SSA 活跃区间、线性扫描、显式栈槽溢出和载入，双解释器对照",
+    "category": "G",
+    "status": "研发与独立验收通过",
+    "source": "spillway-ir--6e0609a3--p16/project.json",
+    "source_sha256": "9d9fd86d2de563fd7eec182363e8cdad3fc797bf90561585a5ce3eb632c0b64a",
+    "project_id": "20261201-6e0609a3-P16",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/pressure-trace.txt",
+    "run": "python3 spillway.py run examples/pressure.json --args 101 -41 23 --timeline --trace",
+    "batch_id": "20261201-6e0609a3",
+    "path": "spillway-ir--6e0609a3--p16"
+  },
+  {
     "title": "转瞬印社 · Spindle Atlas",
     "summary": "一间可以把动画带到纸上的诡盘工坊。把月神蛾、海月水母或野兔的十二个姿态排在圆盘上。纸盘始终沿同一方向旋转，镜中的动物却可以顺行、倒放、连续动两轮，甚至完全静止。",
     "category": "历史",
@@ -8422,6 +8647,21 @@
     "run": "python -m desk run evidence/product.fst かん --trace",
     "batch_id": "20261201-1cb6b284",
     "path": "transducer-desk--1cb6--p13"
+  },
+  {
+    "title": "Traverse Book · 导线平差工作底稿",
+    "summary": "Bowditch 按边长分摊坐标闭合差，重建站点和闭合报告",
+    "category": "C",
+    "status": "研发与独立验收通过",
+    "source": "traverse-book--6e0609a3--p08/project.json",
+    "source_sha256": "c4d00f2fae61813f4d387f51001deaf4928b90b738ecd263eb51bd5372f80520",
+    "project_id": "20261201-6e0609a3-P08",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "demo/willis-report/legs.csv",
+    "run": "python3 traverse.py verify demo/willis-report",
+    "batch_id": "20261201-6e0609a3",
+    "path": "traverse-book--6e0609a3--p08"
   },
   {
     "title": "打印盘坐标核对",

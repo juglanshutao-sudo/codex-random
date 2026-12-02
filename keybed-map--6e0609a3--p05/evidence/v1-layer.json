@@ -1,0 +1,186 @@
+{
+  "schema": "keybed-map/1",
+  "command": "probe",
+  "input": "examples/forge-bells.sfz",
+  "context": {
+    "event": "attack",
+    "cc": {},
+    "rand": null,
+    "strike": null,
+    "phrase": null
+  },
+  "domain": {
+    "keys": [
+      65,
+      65
+    ],
+    "velocities": [
+      100,
+      100
+    ]
+  },
+  "totals": {
+    "gap": 0,
+    "single": 0,
+    "layer": 1,
+    "conditional": 0
+  },
+  "rectangles": [
+    {
+      "keys": [
+        65,
+        65
+      ],
+      "velocities": [
+        100,
+        100
+      ],
+      "status": "layer",
+      "definite": [
+        4,
+        5
+      ],
+      "possible": []
+    }
+  ],
+  "regions": [
+    {
+      "id": 4,
+      "file": "examples/forge-bells.sfz",
+      "line": 10,
+      "sample": "*triangle",
+      "keys": [
+        63,
+        71
+      ],
+      "velocities": [
+        72,
+        127
+      ],
+      "trigger": "attack",
+      "unknown": [],
+      "provenance": {
+        "ampeg_attack": {
+          "value": "0.002",
+          "file": "examples/forge-bells.sfz",
+          "line": 3,
+          "scope": "global",
+          "opcode": "ampeg_attack"
+        },
+        "ampeg_release": {
+          "value": "0.38",
+          "file": "examples/forge-bells.sfz",
+          "line": 3,
+          "scope": "global",
+          "opcode": "ampeg_release"
+        },
+        "lokey": {
+          "value": "D#4",
+          "file": "examples/forge-bells.sfz",
+          "line": 10,
+          "scope": "region",
+          "opcode": "lokey"
+        },
+        "hikey": {
+          "value": "B4",
+          "file": "examples/forge-bells.sfz",
+          "line": 10,
+          "scope": "region",
+          "opcode": "hikey"
+        },
+        "lovel": {
+          "value": "72",
+          "file": "examples/forge-bells.sfz",
+          "line": 8,
+          "scope": "group",
+          "opcode": "lovel"
+        },
+        "sample": {
+          "value": "*triangle",
+          "file": "examples/forge-bells.sfz",
+          "line": 10,
+          "scope": "region",
+          "opcode": "sample"
+        }
+      },
+      "eligible": true,
+      "unresolved": []
+    },
+    {
+      "id": 5,
+      "file": "examples/forge-bells.sfz",
+      "line": 13,
+      "sample": "*sine",
+      "keys": [
+        65,
+        69
+      ],
+      "velocities": [
+        100,
+        127
+      ],
+      "trigger": "attack",
+      "unknown": [],
+      "provenance": {
+        "ampeg_attack": {
+          "value": "0.002",
+          "file": "examples/forge-bells.sfz",
+          "line": 3,
+          "scope": "global",
+          "opcode": "ampeg_attack"
+        },
+        "ampeg_release": {
+          "value": "0.38",
+          "file": "examples/forge-bells.sfz",
+          "line": 3,
+          "scope": "global",
+          "opcode": "ampeg_release"
+        },
+        "lokey": {
+          "value": "F4",
+          "file": "examples/forge-bells.sfz",
+          "line": 12,
+          "scope": "group",
+          "opcode": "lokey"
+        },
+        "hikey": {
+          "value": "A4",
+          "file": "examples/forge-bells.sfz",
+          "line": 12,
+          "scope": "group",
+          "opcode": "hikey"
+        },
+        "lovel": {
+          "value": "100",
+          "file": "examples/forge-bells.sfz",
+          "line": 12,
+          "scope": "group",
+          "opcode": "lovel"
+        },
+        "volume": {
+          "value": "-15",
+          "file": "examples/forge-bells.sfz",
+          "line": 12,
+          "scope": "group",
+          "opcode": "volume"
+        },
+        "transpose": {
+          "value": "12",
+          "file": "examples/forge-bells.sfz",
+          "line": 12,
+          "scope": "group",
+          "opcode": "transpose"
+        },
+        "sample": {
+          "value": "*sine",
+          "file": "examples/forge-bells.sfz",
+          "line": 13,
+          "scope": "region",
+          "opcode": "sample"
+        }
+      },
+      "eligible": true,
+      "unresolved": []
+    }
+  ]
+}
