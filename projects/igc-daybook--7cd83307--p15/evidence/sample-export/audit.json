@@ -1,11 +1,12 @@
 {
-  "schema_version": 1,
-  "tool_version": "1.0.0",
+  "schema_version": 2,
+  "tool_version": "3.0.0",
   "input_sha256": "ef2c012a340236d39bd2b8f61e084266408f25fede88f2548054336188521e6c",
   "start_date": "2025-12-31",
   "settings": {
     "gap_s": 30,
-    "difference_m": 100
+    "difference_m": 100,
+    "rate_mps": 50
   },
   "summary": {
     "b_records": 11,
@@ -21,7 +22,19 @@
     "comparable_fixes": 8,
     "median_gnss_minus_pressure_m": 107.5,
     "max_abs_difference_m": 200,
-    "flagged_fixes": 5
+    "flagged_fixes": 5,
+    "rates": {
+      "gnss": {
+        "intervals": 4,
+        "max_abs_mps": 50.0,
+        "flagged_intervals": 0
+      },
+      "pressure": {
+        "intervals": 4,
+        "max_abs_mps": 5.0,
+        "flagged_intervals": 0
+      }
+    }
   },
   "segments": [
     {
@@ -86,5 +99,6 @@
     11,
     12,
     14
-  ]
+  ],
+  "rate_flags": []
 }

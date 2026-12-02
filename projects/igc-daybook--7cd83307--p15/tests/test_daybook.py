@@ -73,6 +73,53 @@ class DaybookTest(unittest.TestCase):
         audit, _ = self.audit(["I013637TDS",fix("120000",suffix="9"),fix("120000",suffix="01")])
         self.assertEqual(audit["summary"]["malformed"], 1)
 
+    def test_declaration_fixed_before_any_B_record(self):
+        with self.assertRaisesRegex(ValueError, r"line 4: .*I record"):
+            self.audit(["HFDTE010125","I013636TDS",fix("120000",suffix="1"),
+                        "I013737TDS",fix("120000",suffix="29")])
+        for lines in (["Btruncated","I00"], ["I00","I00"]):
+            with self.assertRaisesRegex(ValueError, r"line 2: .*I record"):
+                self.audit(lines+[fix("120001")])
+
+    def test_pending_date_conflict_or_corroboration(self):
+        with self.assertRaisesRegex(ValueError, r"line 2: .*date header"):
+            self.audit(["HFDTE010125","HFDTEDATE:020125,01",fix("120000")])
+        with self.assertRaisesRegex(ValueError, r"line 5: .*date header"):
+            self.audit(["HFDTE010125",fix("120000"),"HFDTE020125","Btruncated",
+                        "HFDTE030125",fix("120100")])
+        _, rows = self.audit(["HFDTE010125","HFDTEDATE:010125,01",fix("235959"),
+                              "HFDTE020125","HFDTE020125",fix("000001")])
+        self.assertEqual([r.utc for r in rows], ["2025-01-01T23:59:59Z","2025-01-02T00:00:01Z"])
+
+    def test_common_step_and_dropout(self):
+        audit, rows = read_flight(ROOT / "samples/rate-step.igc", 30, 100)
+        self.assertEqual([(f["first_line"],f["last_line"],f["rate_mps"]) for f in audit["rate_flags"]],
+                         [(4,5,80),(4,5,80)])
+        self.assertNotIn(5, audit["flagged_lines"])
+        self.assertEqual(audit["summary"]["rates"]["gnss"]["intervals"], 2)
+        self.assertEqual(audit["summary"]["rates"]["pressure"]["intervals"], 4)
+        self.assertEqual(rows[2].pressure_rate_mps, 50)
+        self.assertIsNone(rows[4].gnss_rate_mps)
+        self.assertEqual(rows[4].pressure_rate_mps, 0)
+        self.assertIsNone(rows[-1].interval_s)
+
+    def test_rates_respect_every_break(self):
+        lines=[fix("000001"),fix("000001"),fix("000002"),fix("000001"),fix("000003"),
+               "Bbad",fix("000004"),fix("000010","V"),fix("000011"),fix("000100")]
+        audit, rows = self.audit(lines)
+        self.assertTrue(all(row.interval_s is None for row in rows))
+        self.assertEqual(audit["summary"]["rates"]["pressure"]["intervals"], 0)
+        self.assertEqual(audit["rate_flags"], [])
+
+    def test_exact_fractional_rate_threshold(self):
+        audit, rows = self.audit(["I013637TDS",fix("000001",gnss="01029",suffix="00"),
+                                  fix("000001",gnss="01000",suffix="58")])
+        self.assertAlmostEqual(rows[-1].gnss_rate_mps, -50)
+        self.assertEqual(audit["rate_flags"], [])
+        audit, _ = self.audit(["I013637TDS",fix("000001",gnss="01030",suffix="00"),
+                               fix("000001",gnss="01000",suffix="58")])
+        self.assertLess(audit["rate_flags"][0]["rate_mps"], -50)
+
     def test_export_readback_and_reuse(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "published"

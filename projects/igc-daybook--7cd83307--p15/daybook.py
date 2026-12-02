@@ -13,7 +13,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
 
-VERSION = "1.0.0"
+VERSION = "3.0.0"
 US = 1_000_000
 DAY = 86400 * US
 HOUR = 3600 * US
@@ -65,6 +65,9 @@ class Fix:
     gnss_m: int
     segment: int | None = None
     gnss_minus_pressure_m: int | None = None
+    interval_s: float | None = None
+    pressure_rate_mps: float | None = None
+    gnss_rate_mps: float | None = None
 
 
 def parse_fix(record, tds):
@@ -86,10 +89,12 @@ def parse_fix(record, tds):
     return (h * 3600 + m * 60 + s) * US + subsecond, validity, int(pressure), int(gnss)
 
 
-def read_flight(path, gap, difference):
+def read_flight(path, gap, difference, rate=50):
     events, fixes, segments = [], [], []
     anchor = first = None
     initial_date = explicit_day = tds = segment = None
+    declaration_line = None
+    pending_date_line = None
     counts = Counter()
     digest = hashlib.sha256()
 
@@ -114,12 +119,20 @@ def read_flight(path, gap, difference):
                     continue
                 if initial_date is None and anchor is not None:
                     raise ValueError(f"line {line}: first date header follows usable fixes; split or inspect this log")
+                if explicit_day is not None and stated_date != initial_date + timedelta(days=explicit_day):
+                    raise ValueError(f"line {line}: conflicting pending date header from line {pending_date_line}")
+                pending_date_line = line
                 initial_date = initial_date or stated_date
                 explicit_day = (stated_date - initial_date).days
                 if explicit_day < 0 or anchor is not None and explicit_day < anchor // DAY:
                     raise ValueError(f"line {line}: date header precedes accepted day")
                 continue
             if record.startswith("I"):
+                if counts["b_records"]:
+                    raise ValueError(f"line {line}: late I record follows a B record")
+                if declaration_line is not None:
+                    raise ValueError(f"line {line}: duplicate I record; first declaration at line {declaration_line}")
+                declaration_line = line
                 try:
                     tds = extension_time(record)
                 except ValueError as exc:
@@ -166,6 +179,7 @@ def read_flight(path, gap, difference):
                 counts["gaps"] += 1
                 segment = None
             first = tick if first is None else first
+            previous_tick = anchor
             anchor = tick
             if validity == "V":
                 event(line, "invalid_fix", "GNSS position invalid; raw altitude fields retained")
@@ -175,6 +189,8 @@ def read_flight(path, gap, difference):
                 segment = dict(id=len(segments)+1, first_line=line, last_line=line, fixes=0, span_s=0)
                 segments.append(segment)
                 segment_start = tick
+            else:
+                fix.interval_s = (tick - previous_tick) / US
             segment.update(last_line=line, fixes=segment["fixes"]+1, span_s=(tick-segment_start)/US)
             fix.segment = segment["id"]
 
@@ -195,17 +211,45 @@ def read_flight(path, gap, difference):
             offsets.append(delta)
             if abs(delta) >= difference:
                 flagged.append(fix.line)
+    # Rate intervals share a segment and have strictly positive elapsed time.
+    # Test each channel independently so a GNSS dropout does not hide a usable pressure interval.
+    rates = {}
+    rate_flags = []
+    for channel in ("gnss", "pressure"):
+        checked = 0
+        peak = None
+        flagged_count = 0
+        for before, after in zip(fixes, fixes[1:]):
+            if after.interval_s is None:
+                continue
+            first_alt = getattr(before, channel + "_m")
+            last_alt = getattr(after, channel + "_m")
+            if (channel == "gnss" and 0 in (first_alt, last_alt)) or (channel == "pressure" and not pressure_available):
+                continue
+            signed_rate = (last_alt - first_alt) / after.interval_s
+            setattr(after, channel + "_rate_mps", signed_rate)
+            checked += 1
+            magnitude = abs(signed_rate)
+            peak = magnitude if peak is None else max(peak, magnitude)
+            # Match the strict threshold in exact recorder microseconds.
+            interval_us = round(after.interval_s * US)
+            if abs(last_alt - first_alt) * US > rate * interval_us:
+                flagged_count += 1
+                rate_flags.append(dict(channel=channel, first_line=before.line, last_line=after.line,
+                                       interval_s=after.interval_s, rate_mps=signed_rate))
+        rates[channel] = dict(intervals=checked, max_abs_mps=peak, flagged_intervals=flagged_count)
+    rate_flags.sort(key=lambda issue: (issue["last_line"], issue["channel"]))
     summary = dict(b_records=counts["b_records"], parsed_A=counts["A"], parsed_V=counts["V"],
                    malformed=counts["malformed"], quarantined=counts["quarantined"],
                    accepted=len(fixes)-counts["quarantined"], gaps=counts["gaps"],
                    valid_segments=len(segments), record_span_s=(anchor-first)/US,
                    covered_A_span_s=sum(x["span_s"] for x in segments),
                    comparable_fixes=len(offsets), median_gnss_minus_pressure_m=median(offsets) if offsets else None,
-                   max_abs_difference_m=max(map(abs, offsets), default=None), flagged_fixes=len(flagged))
-    audit = dict(schema_version=1, tool_version=VERSION, input_sha256=digest.hexdigest(),
+                   max_abs_difference_m=max(map(abs, offsets), default=None), flagged_fixes=len(flagged), rates=rates)
+    audit = dict(schema_version=2, tool_version=VERSION, input_sha256=digest.hexdigest(),
                  start_date=initial_date.isoformat() if initial_date else None,
-                 settings=dict(gap_s=gap, difference_m=difference),
-                 summary=summary, segments=segments, events=events, flagged_lines=flagged)
+                 settings=dict(gap_s=gap, difference_m=difference, rate_mps=rate),
+                 summary=summary, segments=segments, events=events, flagged_lines=flagged, rate_flags=rate_flags)
     return audit, fixes
 
 
@@ -229,13 +273,14 @@ def main(argv=None):
     cli.add_argument("--out", type=Path, help="create a new directory containing audit.json and fixes.csv")
     cli.add_argument("--gap", type=int, default=30, metavar="SECONDS", help="split intervals strictly longer than this (default 30)")
     cli.add_argument("--difference", type=int, default=100, metavar="METRES", help="flag absolute offsets at or above this value (default 100)")
+    cli.add_argument("--rate", type=int, default=50, metavar="MPS", help="flag within-segment absolute vertical rates strictly above this value (default 50)")
     cli.add_argument("--json", action="store_true", help="print machine-readable audit instead of the digest")
     cli.add_argument("--version", action="version", version=VERSION)
     args = cli.parse_args(argv)
-    if min(args.gap, args.difference) < 1:
+    if min(args.gap, args.difference, args.rate) < 1:
         cli.error("thresholds must be positive")
     try:
-        audit, fixes = read_flight(args.log, args.gap, args.difference)
+        audit, fixes = read_flight(args.log, args.gap, args.difference, args.rate)
         if args.out:
             export(audit, fixes, args.out)
     except (OSError, ValueError) as exc:
@@ -250,6 +295,9 @@ def main(argv=None):
     print(f"{s['valid_segments']} valid runs   {s['gaps']} recording gaps > {args.gap} s")
     print(f"GNSS − pressure   {s['comparable_fixes']} pairs   median {s['median_gnss_minus_pressure_m']} m   peak |Δ| {s['max_abs_difference_m']} m" if s['comparable_fixes'] else "GNSS − pressure   no comparable pairs")
     print(f"{s['flagged_fixes']} fixes at |Δ| ≥ {args.difference} m")
+    for channel, check in s["rates"].items():
+        peak = "—" if check["max_abs_mps"] is None else f"{check['max_abs_mps']:.2f}"
+        print(f"{channel.upper()} rate   {check['intervals']} intervals   peak |rate| {peak} m/s   {check['flagged_intervals']} above {args.rate} m/s")
     for event in audit["events"][:12]:
         print(f"  {event['line'] or 'log':>5}   {event['code']:<20} {event['detail']}")
     if len(audit["events"]) > 12:
