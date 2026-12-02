@@ -1,0 +1,46 @@
+[
+  {
+    "slot": "P01",
+    "slug": "bridge-ratio",
+    "title": "桥路比值量测",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "bridge-ratio--d5305138--p01",
+    "core_mechanism": "以公共潜变量构造相关电压误差，比较完整协方差一阶GUM与自适应MC非线性反演区间及独立积分参考",
+    "owner": "/root/p01"
+  },
+  {
+    "slot": "P02",
+    "slug": "sqrt-observer",
+    "title": "平方根观测器",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "path": "sqrt-observer--d5305138--p02",
+    "core_mechanism": "QR平方根Kalman与相同物理无量纲缩放的Joseph滤波对照，分别量化状态与协方差舍入误差",
+    "owner": "/root/p02"
+  },
+  {
+    "slot": "P03",
+    "slug": "constraint-rig",
+    "title": "闭链约束台",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "constraint-rig--d5305138--p03",
+    "core_mechanism": "笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差",
+    "owner": "/root/p03"
+  },
+  {
+    "slot": "P04",
+    "slug": "singularity-route",
+    "title": "奇异位形走线",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "singularity-route--d5305138--p04",
+    "core_mechanism": "3R机械臂在相同速度限下的自适应DLS与经独立校准固定DLS和伪逆对照，在留出轨迹评价平滑误差交换",
+    "owner": "/root/p04"
+  }
+]
