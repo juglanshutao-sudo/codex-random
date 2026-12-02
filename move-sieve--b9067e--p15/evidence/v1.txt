@@ -1,0 +1,8 @@
+closure oracle: 27 presentations, 1039 targets, all orders, decisions and positive replays match
+mutation representative rejected: representative has wrong image or prefix
+mutation stabilizer deletion rejected: wrong stabilizer generators at layer 1
+mutation changed move node rejected: redundant generator
+mutation orbit deletion rejected: orbit not closed
+mutation cyclic word node rejected: bad DAG reference
+mutation truncated chain rejected: incomplete base
+CLI: factor direction, saved chain round trip, bounded playback, empty group, deep failure, malformed/duplicate input and exhausted budget passed
