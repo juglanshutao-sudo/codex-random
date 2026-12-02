@@ -1,10 +1,10 @@
 """Build the two editions from original Chinese text and vector plates."""
 from io import BytesIO
-import argparse
 import json
 import os
 from pathlib import Path
 import string
+from reading import html_edition
 import pymupdf as pdf
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -28,12 +28,12 @@ CENTER="两端接合时"
 SEAM_DESC="正中红线在折痕两侧相接。窗外的手拉绳，窗内的牌撞杯。"
 
 
-def prepare_fonts():
+def prepare_fonts(extra_text=""):
     source="".join(p.read_text() for p in (BOOK/"story.json",Path(__file__), Path(__file__).with_name("plates.py")))
     for alias,file in (("serif","NotoSerifCJK-Regular.ttc"),("sans","NotoSansCJK-Regular.ttc")):
         font=TTFont(FONTDIR/file,fontNumber=2,recalcTimestamp=False)
         sub=subset.Subsetter()
-        sub.populate(text=source+string.printable)
+        sub.populate(text=source+string.printable+extra_text)
         sub.subset(font)
         # Rebuild the CID-keyed CFF outlines as a small TrueType font. The
         # portable PDF identity mapping then indexes glyphs unambiguously.
@@ -57,6 +57,7 @@ def prepare_fonts():
         fb.setupOS2(sTypoAscender=font["OS/2"].sTypoAscender, sTypoDescender=font["OS/2"].sTypoDescender,
                     usWinAscent=font["OS/2"].usWinAscent,usWinDescent=font["OS/2"].usWinDescent)
         fb.setupPost();fb.setupMaxp()
+        fb.font.recalcTimestamp=False
         fb.font["head"].created=fb.font["head"].modified=3700000000
         buf=BytesIO()
         fb.font.save(buf)
@@ -95,7 +96,7 @@ def header(p,voice,k):
     line(p,(35,51),(W-35,51),c=FAINT,w=.7)
 
 
-def cover(p,v):
+def cover(p,v,screen):
     header(p,v,0)
     txt(p,35,86,"候车室失物簿",10,"sans",BLUE)
     txt(p,33,146,STORY["title"],36,"serif")
@@ -105,7 +106,7 @@ def cover(p,v):
     txt(p,35,461,v["name"]+"手记",11,"sans",BLUE)
     para(p,35,490,v["opening"],346,13,21)
     line(p,(35,543),(W-35,543),c=FAINT,w=.6)
-    txt(p,35,564,"从这扇窗往里读",10,"sans",BLUE)
+    if not screen:txt(p,35,564,"从这扇窗往里读",10,"sans",BLUE)
 
 
 def interior(p,v,item,k,screen):
@@ -119,14 +120,14 @@ def interior(p,v,item,k,screen):
     end=para(p,35,y+55,item["body"],346,13.2,22)
     assert end<=540,(v["id"],k,end)
     line(p,(35,544),(W-35,544),c=FAINT,w=.6)
-    if k==5: txt(p,35,564,SCREEN_TURN if screen else TURN,9.8,"sans",BLUE)
-    else: txt(p,35,564,v["cover"],9,"sans",BLUE)
+    if not screen:
+        txt(p,35,564,TURN if k==5 else v["cover"],9.8,"sans",BLUE)
 
 
 def masters(screen):
     doc=pdf.open()
     for v in VOICES:
-        cover(doc.new_page(width=W,height=H),v)
+        cover(doc.new_page(width=W,height=H),v,screen)
         for k,item in enumerate(v["pages"],1):
             interior(doc.new_page(width=W,height=H),v,item,k,screen)
     return doc
@@ -168,7 +169,38 @@ def summary(d):
         x=35+col*W
         txt(p,x,427,v["name"]+"   /   "+v["pages"][-1]["title"],12,"sans",RUST)
         para(p,x,462,v["pages"][-1]["body"],W-75,13,21)
-    txt(p,35,561,"屏读合页   ·   图按三号纸内面拼合，两段口述均正向排读。",10,"sans",BLUE)
+
+
+def link(p,x,y,width,label,target):
+    # Every action is visible as underlined text, with a larger touch target.
+    ink=BLUE
+    txt(p,x,y,label,10,"sans",ink)
+    w=SIZES["sans"].text_length(label,fontsize=10)
+    line(p,(x,y+3),(x+w,y+3),c=ink,w=.7)
+    p.insert_link({"kind":pdf.LINK_GOTO,"from":pdf.Rect(x-4,y-19,x+width-4,y+10),
+                   "page":target,"to":pdf.Point(0,0),"zoom":0})
+
+
+def add_reader_links(doc):
+    for i in range(12):
+        p=doc[i];k=i%6;side=i//6;other=1-side
+        other_name=("夜班","清晨")[other];own_name=("夜班","清晨")[side]
+        if k==0:
+            actions=[("读"+own_name+"手记",i+1),("换到"+other_name+"封面",6*other),("看中央合页",12)]
+        elif k<5:
+            actions=[("上一页",i-1),("下一页",i+1),("换到"+other_name+"封面",6*other)]
+            obj=VOICES[side]["pages"][k-1]["obj"]
+            j=next(j for j,r in enumerate(VOICES[other]["pages"],1) if r["obj"]==obj)
+            link(p,282,339,101,"对读"+other_name+"物证 "+obj,6*other+j)
+        else:
+            actions=[("重读上一页",i-1),("看中央合页",12),("换到"+other_name+"封面",6*other)]
+        for x,(label,target) in zip((35,160,285),actions):
+            link(p,x,565,104,label,target)
+    last=doc[12]
+    for col,side in enumerate(VOICES):
+        x=35+col*W;short=("夜班","清晨")[col]
+        link(last,x,561,150,"重读"+short+"最后一页",6*col+5)
+        link(last,x+175,561,150,"回到"+short+"封面",6*col)
 
 
 def accessible():
@@ -198,10 +230,12 @@ def make():
     press=imposition(print_master)
     screen=masters(True)
     summary(screen)
+    add_reader_links(screen)
     screen.set_toc([[1,"夜间值班员 · 留在里面的人",1],[1,"清晨清洁员 · 站在外面的人",7],[1,"中央合页 · 两端接合时",13]])
     save(screen,BOOK/"reader.pdf",STORY["title"]+" · 屏读版")
     save(press,BOOK/"three-sheets.pdf",STORY["title"]+" · 三张纸")
     accessible()
+    html_edition(STORY,BOOK)
 
 
 if __name__=="__main__":
