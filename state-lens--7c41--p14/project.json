@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "project_path": "state-lens--7c41--p14",
+  "purpose": "自动机系统",
+  "core_mechanism": "成对Mealy状态搜索最短区别字串，计算等价商机",
+  "inputs_outputs": "转导机→最小商与对照证书",
+  "schema_version": "1.0",
+  "title": "State Lens · 两张状态表会给出同样的响应吗？",
+  "name": "State Lens · 两张状态表会给出同样的响应吗？",
+  "category": "G",
+  "status": "已完成",
+  "version": "V3",
+  "run": "python state_lens.py compare examples/locker.json examples/jammed.json",
+  "entry": "state_lens.py",
+  "demo": "evidence/divergence.json",
+  "review": "reviews/README.md",
+  "exploration": false,
+  "demand_driven": false,
+  "validated_commit": "28f340d13929acc661a8c54184c02d2d0439ac17",
+  "evidence": [
+    "evidence/divergence.json"
+  ],
+  "technical_form": "Python Mealy 自动机分析命令行",
+  "main_user_action": "自动机系统：转导机→最小商与对照证书",
+  "keywords": [
+    "自动机系统",
+    "State Lens"
+  ],
+  "registration_sequence": 847
+}

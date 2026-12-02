@@ -1,0 +1,35 @@
+$ python3 course_crate.py samples/adapt-control.zip
+sha256 4c646200f26f4b64e79e92c2908e96095d925d0a8f0ff6f4231b2f389284c691
+Course Crate  |  @@config._spoor._advancedSettings._manifestIdentifier  |  SCORM 1.2
+
+@@course.title [adapt_scorm]  [default]
+  @@course.title [item_1]  ready  sco
+    index_lms.html  |  resources: res1
+
+1 activities · 1 resources · 0 errors
+exit 0
+
+$ python3 course_crate.py samples/moodle-validscorm.zip
+sha256 cb31ae5bb60b1e6126a27f12b44f42fa8061f5adaf5f284675cabfe6852c9794
+Course Crate  |    |  SCORM unknown
+[error] imsmanifest.xml · invalid_xml · no element found: line 2, column 0
+
+0 activities · 0 resources · 1 errors
+exit 1
+
+$ python3 course_crate.py samples/moodle-badscorm.zip
+sha256 a97c270a79b5458fe6717bec4582815f5cb848faec38ac866b1c5e980179e906
+Course Crate  |    |  SCORM unknown
+[error] package · misplaced_manifest · Expected root 'imsmanifest.xml', found ['badscorm/imsmanifest.xml']
+
+0 activities · 0 resources · 1 errors
+exit 1
+
+$ python3 course_crate.py samples/moodle-invalid.zip
+sha256 19d9a907e45f20c9e481c9f06cba50975bc720d1c2cadd92d15d696828cbe990
+Course Crate  |    |  SCORM unknown
+[error] package · missing_manifest · No root 'imsmanifest.xml'
+
+0 activities · 0 resources · 1 errors
+exit 1
+

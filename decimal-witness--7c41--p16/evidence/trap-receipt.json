@@ -1,0 +1,260 @@
+{
+  "format": "decimal-witness/1",
+  "source": "context prec=3\nbalance = load -0.00\nold = div 1 7\ntrap +Inexact\nbalance = div 2 3\nafter = load 9\n",
+  "initial": {
+    "prec": 28,
+    "rounding": "half_even",
+    "Emin": -999999,
+    "Emax": 999999,
+    "traps": [],
+    "clamp": 0
+  },
+  "report": {
+    "status": "trapped",
+    "steps": [
+      {
+        "line": 1,
+        "source": "context prec=3",
+        "op": "context",
+        "dest": null,
+        "operands": [],
+        "before": [],
+        "raised": [],
+        "result": null,
+        "trap": null,
+        "context": {
+          "prec": 3,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": []
+      },
+      {
+        "line": 2,
+        "source": "balance = load -0.00",
+        "op": "load",
+        "dest": "balance",
+        "operands": [
+          {
+            "token": "-0.00",
+            "line": null,
+            "value": {
+              "text": "-0.00",
+              "sign": 1,
+              "digits": "0",
+              "exponent": -2,
+              "quantum": "1E-2"
+            }
+          }
+        ],
+        "before": [],
+        "raised": [],
+        "result": {
+          "text": "-0.00",
+          "sign": 1,
+          "digits": "0",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 3,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": []
+      },
+      {
+        "line": 3,
+        "source": "old = div 1 7",
+        "op": "div",
+        "dest": "old",
+        "operands": [
+          {
+            "token": "1",
+            "line": null,
+            "value": {
+              "text": "1",
+              "sign": 0,
+              "digits": "1",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          },
+          {
+            "token": "7",
+            "line": null,
+            "value": {
+              "text": "7",
+              "sign": 0,
+              "digits": "7",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          }
+        ],
+        "before": [],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": {
+          "text": "0.143",
+          "sign": 0,
+          "digits": "143",
+          "exponent": -3,
+          "quantum": "1E-3"
+        },
+        "trap": null,
+        "previous": null,
+        "context": {
+          "prec": 3,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 4,
+        "source": "trap +Inexact",
+        "op": "trap",
+        "dest": null,
+        "operands": [],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [],
+        "result": null,
+        "trap": null,
+        "context": {
+          "prec": 3,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [
+            "Inexact"
+          ],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      },
+      {
+        "line": 5,
+        "source": "balance = div 2 3",
+        "op": "div",
+        "dest": "balance",
+        "operands": [
+          {
+            "token": "2",
+            "line": null,
+            "value": {
+              "text": "2",
+              "sign": 0,
+              "digits": "2",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          },
+          {
+            "token": "3",
+            "line": null,
+            "value": {
+              "text": "3",
+              "sign": 0,
+              "digits": "3",
+              "exponent": 0,
+              "quantum": "1E+0"
+            }
+          }
+        ],
+        "before": [
+          "Inexact",
+          "Rounded"
+        ],
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "result": null,
+        "trap": "Inexact",
+        "previous": {
+          "value": {
+            "text": "-0.00",
+            "sign": 1,
+            "digits": "0",
+            "exponent": -2,
+            "quantum": "1E-2"
+          },
+          "line": 2
+        },
+        "context": {
+          "prec": 3,
+          "rounding": "half_even",
+          "Emin": -999999,
+          "Emax": 999999,
+          "traps": [
+            "Inexact"
+          ],
+          "clamp": 0
+        },
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ]
+      }
+    ],
+    "registers": {
+      "balance": {
+        "line": 2,
+        "value": {
+          "text": "-0.00",
+          "sign": 1,
+          "digits": "0",
+          "exponent": -2,
+          "quantum": "1E-2"
+        }
+      },
+      "old": {
+        "line": 3,
+        "value": {
+          "text": "0.143",
+          "sign": 0,
+          "digits": "143",
+          "exponent": -3,
+          "quantum": "1E-3"
+        }
+      }
+    },
+    "context": {
+      "prec": 3,
+      "rounding": "half_even",
+      "Emin": -999999,
+      "Emax": 999999,
+      "traps": [
+        "Inexact"
+      ],
+      "clamp": 0
+    },
+    "sticky": [
+      "Inexact",
+      "Rounded"
+    ]
+  }
+}

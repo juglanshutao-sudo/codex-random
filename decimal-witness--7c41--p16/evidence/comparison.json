@@ -1,0 +1,81 @@
+{
+  "first_difference": 5,
+  "differences": [
+    {
+      "line": 5,
+      "source": "rebate = quantize 2.345 0.01",
+      "left": {
+        "result": {
+          "text": "2.34",
+          "sign": 0,
+          "digits": "234",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ],
+        "trap": null
+      },
+      "right": {
+        "result": {
+          "text": "2.35",
+          "sign": 0,
+          "digits": "235",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "raised": [
+          "Inexact",
+          "Rounded"
+        ],
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ],
+        "trap": null
+      }
+    },
+    {
+      "line": 6,
+      "source": "invoice = sub 25.00 $rebate",
+      "left": {
+        "result": {
+          "text": "22.66",
+          "sign": 0,
+          "digits": "2266",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "raised": [],
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ],
+        "trap": null
+      },
+      "right": {
+        "result": {
+          "text": "22.65",
+          "sign": 0,
+          "digits": "2265",
+          "exponent": -2,
+          "quantum": "1E-2"
+        },
+        "raised": [],
+        "sticky": [
+          "Inexact",
+          "Rounded"
+        ],
+        "trap": null
+      }
+    }
+  ],
+  "left_status": "complete",
+  "right_status": "complete"
+}

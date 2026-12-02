@@ -1,0 +1,38 @@
+$ plan incoming catalog.json --capacity 10 
+  {"charged_bytes": [9, 9, 2], "files": 7, "operation": "plan", "volumes": 3}
+$ pack catalog.json incoming crate 
+  {"charged_bytes": [9, 9, 2], "files": 7, "operation": "pack", "volumes": 3}
+$ verify catalog.json crate 
+  {"charged_bytes": [9, 9, 2], "files": 7, "operation": "verify", "volumes": 3}
+$ verify catalog.json crate/VOL-0002 --volume 2 
+  {"charged_bytes": [9, 9, 2], "files": 7, "operation": "verify", "volumes": 3}
+$ restore catalog.json crate output 
+  {"charged_bytes": [9, 9, 2], "files": 7, "operation": "restore", "volumes": 3}
+Original and restored trees match independently, including the empty directory.
+$ restore catalog.json crate output 
+  volume-crate: destination already exists: output
+$ verify catalog.json crate 
+  volume-crate: content mismatch: nested/leaf 0.txt
+$ restore catalog.json crate broken-output 
+  volume-crate: content mismatch: nested/leaf 0.txt
+$ verify catalog.json crate 
+  volume-crate: crate/VOL-0001/objects: missing [] extra ['extra']
+$ pack catalog.json incoming stale 
+  volume-crate: source differs from plan
+$ plan incoming oversize.json --capacity 7 --unit 4 
+  volume-crate: file exceeds usable capacity: nested/leaf 0.txt
+$ plan incoming incoming/plan.json --capacity 10 
+  volume-crate: destination is inside input directory
+$ plan incoming links.json --capacity 10 
+  volume-crate: expected a regular file: incoming/link
+$ plan incoming alias.json --capacity 10 
+  volume-crate: portable path collision: added
+$ restore tampered.json crate escape-output 
+  volume-crate: invalid path '../escape'
+$ plan empty empty.json --capacity 1 
+  {"charged_bytes": [0], "files": 0, "operation": "plan", "volumes": 1}
+$ pack empty.json empty empty-crate 
+  {"charged_bytes": [0], "files": 0, "operation": "pack", "volumes": 1}
+$ restore empty.json empty-crate empty-out 
+  {"charged_bytes": [0], "files": 0, "operation": "restore", "volumes": 1}
+All checks passed.

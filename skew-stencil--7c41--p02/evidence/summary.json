@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "mpmath": "1.3.0"
+  },
+  "hypotheses": {
+    "min_quadratic": 1.8,
+    "max_chord": 1.2
+  },
+  "slopes": {
+    "exp": {
+      "quadratic": 2.005221680823667,
+      "chord": 1.0201906108409486
+    },
+    "sin": {
+      "quadratic": 1.9970293634965437,
+      "chord": 1.0346815171067205
+    },
+    "log1p": {
+      "quadratic": 1.9906762702547471,
+      "chord": 0.9731833589228012
+    }
+  },
+  "primary_result": "supported in the registered interval",
+  "counts": {
+    "total": 960,
+    "collapsed": 57
+  },
+  "config": {
+    "x": 0.5,
+    "skews": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0.125
+      ],
+      [
+        1,
+        0.001
+      ]
+    ],
+    "primary_j": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "oracle_dps": 100
+  }
+}

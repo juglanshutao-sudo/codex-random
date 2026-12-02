@@ -1,0 +1,177 @@
+{
+  "primary": [
+    {
+      "slug": "catalog-relay",
+      "need": "Localization release engineer prepares a new POT against translations. Identify release blockers with exact catalog identity, plural index and source/translation argument signatures.",
+      "io": "UTF-8 gettext POT + translated PO → JSON release decision with line/context, incomplete/fuzzy entries and discrepancies. Never rewrite a catalog.",
+      "difficult": "Correctly match context, obsolete entries, multiline escapes and plural indices. Compare named/positional placeholders with conversions, flags and literal escapes.",
+      "unknown": "Mixed placeholder grammars. Initially declare supported Python % and brace formats precisely and fail closed on unsupported declared flags.",
+      "verify": "Run fixtures from a real public catalog and a copied entry with a removed argument. Test reordered named args, plural index holes, fuzzy, duplicates and malformed input. Re-open exported JSON and assert release exit codes.",
+      "conditions": "polib absent locally. Can use Python Babel/polib when installed and declare it, or ship a tested scoped PO reader. Check duplicate identifiers before storing entries.",
+      "source_date_utc": "2026-12-01",
+      "source_method": "GitHub connector read of the named documentation or source; upstream programs were not executed during discovery.",
+      "references": [
+        {
+          "repo": "WeblateOrg/weblate",
+          "path": "docs/user/checks.rst",
+          "blob_sha": "1d0221439baddb72aae692d5ad498e51a34a9bc2",
+          "url": "https://github.com/WeblateOrg/weblate/blob/main/docs/user/checks.rst",
+          "observed": "Weblate surfaces checks at submission; docs name placeholders/plurals and describe false positives."
+        },
+        {
+          "repo": "translate/translate",
+          "path": "docs/commands/pofilter.rst",
+          "blob_sha": "92546813123201b10f3757f9ffe041d5312382b5",
+          "url": "https://github.com/translate/translate/blob/master/docs/commands/pofilter.rst",
+          "observed": "pofilter extracts suspect and untranslated/fuzzy messages for correction."
+        },
+        {
+          "repo": "izimobil/polib",
+          "path": "README.rst",
+          "blob_sha": "6dce8c8b8e0327c9c33f8a625c85e742803e3cbc",
+          "url": "https://github.com/izimobil/polib/blob/master/README.rst",
+          "observed": "Iterating POT/PO entries and metadata gives a parser reference."
+        }
+      ],
+      "inference": "Documented workflows establish a use case; demand for this particular command and willingness to adopt it remain unmeasured.",
+      "value": "demand; exact mechanics to compare against main history and shared registry before selection"
+    },
+    {
+      "slug": "album-balance",
+      "need": "Audio publisher renders an album for players without ReplayGain; preserve deliberate inter-track dynamics while hitting a joint loudness/true peak target.",
+      "io": "Ordered WAV/FLAC album → measured integrated loudness, shared gain bounded by true peak, verified separate rendered tracks, JSON results.",
+      "difficult": "Joint gating across tracks must not average LUFS. True peak and quantization/encoding can push a rendered file outside limits.",
+      "unknown": "Silent/very short albums and differing sample rates/channels. Constrain common format, explicitly reject insufficient signal; do not promise dynamic normalization.",
+      "verify": "Generate a two-level calibration album and transient-heavy album; measure concatenated rendered output using ffmpeg ebur128, sample durations/levels and peak. Test corrupted second input and collision safety.",
+      "conditions": "ffmpeg 7.1.5 + ffprobe verified locally; render WAV PCM or lossless FLAC. Reference a redistributable real sample in addition to calibration tones.",
+      "source_date_utc": "2026-12-01",
+      "source_method": "GitHub connector read of the named documentation or source; upstream programs were not executed during discovery.",
+      "references": [
+        {
+          "repo": "slhck/ffmpeg-normalize",
+          "path": "README.md",
+          "blob_sha": "c7d259171d2b12dd4e4c39d701c80e810388b3e5",
+          "url": "https://github.com/slhck/ffmpeg-normalize/blob/master/README.md",
+          "observed": "Album Batch preserves relative loudness; README documents two-pass, summaries, related settings."
+        },
+        {
+          "repo": "Moonbase59/loudgain",
+          "path": "README.md",
+          "blob_sha": "cb630bb264e050d7263b4a63dc4a4fa01a341f27",
+          "url": "https://github.com/Moonbase59/loudgain/blob/master/README.md",
+          "observed": "ReplayGain 2 measures loudness and writes metadata without changing audio."
+        },
+        {
+          "repo": "csteinmetz1/pyloudnorm",
+          "path": "README.md",
+          "blob_sha": "3d59317cef91973d1dfdb6954f144099ad107fdd",
+          "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/README.md",
+          "observed": "BS.1770 meter and peak/loudness normalization examples establish measurement baseline."
+        }
+      ],
+      "inference": "Documented workflows establish a use case; demand for this particular command and willingness to adopt it remain unmeasured.",
+      "value": "demand; exact mechanics to compare against main history and shared registry before selection"
+    },
+    {
+      "slug": "glyph-ration",
+      "need": "Typesetter assembling multilingual offline documents selects bundled fonts small enough to ship while detecting missing clusters before release.",
+      "io": "UTF-8 corpus and explicit local font files → coverage report, selected font bundle manifest with cost and missing-cluster line/offset witnesses.",
+      "difficult": "Cluster boundaries and shaping differ from individual cmap presence. Cover selection may be exponential; report exactness and ties.",
+      "unknown": "Shaping success is not typographic correctness. Variation selectors and ZWJ may be ignored by a shaper, so require diagnostics or declare limited support.",
+      "verify": "Use freely available licensed Latin/CJK fonts and known covered/uncovered/repeated clusters. Compare small candidate sets against exhaustive search; expose exact count vs heuristic on large sets, validate pointer offsets in original source.",
+      "conditions": "fontTools and system libharfbuzz available, fc-query 2.15.0. Can use actual ICU break API or explicit regex dependency for extended grapheme clusters.",
+      "source_date_utc": "2026-12-01",
+      "source_method": "GitHub connector read of the named documentation or source; upstream programs were not executed during discovery.",
+      "references": [
+        {
+          "repo": "googlefonts/glyphsets",
+          "path": "README.md",
+          "blob_sha": "9df1c74135779841d9352d8d2a7a39363acec80e",
+          "url": "https://github.com/googlefonts/glyphsets/blob/main/README.md",
+          "observed": "Google Fonts authors receive curated glyphsets; differences between full downloadable fonts and subsets affect coverage."
+        },
+        {
+          "repo": "fonttools/fonttools",
+          "path": "Lib/fontTools/subset/__init__.py",
+          "blob_sha": "ae5804f9f67f9e8747c71532144d09ff50c17c70",
+          "url": "https://github.com/fonttools/fonttools/blob/main/Lib/fontTools/subset/__init__.py",
+          "observed": "Subsetting workflow takes text or codepoints and retains selected layout features, optimizing webfont sizes."
+        },
+        {
+          "repo": "harfbuzz/harfbuzz",
+          "path": "README.md",
+          "blob_sha": "c8377a18091b3a2127a208d1199f7790f688018b",
+          "url": "https://github.com/harfbuzz/harfbuzz/blob/main/README.md",
+          "observed": "Shaping/GSUB and platform components give a baseline for cluster checks beyond cmap."
+        },
+        {
+          "repo": "foliojs/fontkit",
+          "path": "README.md",
+          "blob_sha": "a81afd67212ae94bc2e49a200b42c21f64e9a972",
+          "url": "https://github.com/foliojs/fontkit/blob/master/README.md",
+          "observed": "Fontkit provides layout, glyph substitution, color glyphs and embedding subsets for PDF workflows."
+        }
+      ],
+      "inference": "Documented workflows establish a use case; demand for this particular command and willingness to adopt it remain unmeasured.",
+      "value": "demand; exact mechanics to compare against main history and shared registry before selection"
+    },
+    {
+      "slug": "calendar-seam",
+      "need": "Planner combines exported schedules offline to report overlapping busy periods and free windows while omitting event titles from shareable output.",
+      "io": "Two ICS calendars and bounded query interval → occurrence witnesses, busy intersections/free windows and a privacy-preserving report.",
+      "difficult": "DST, all-day exclusive end, and floating local times. Recurrence exceptions, cancelled/moved instances can invalidate naive expansion.",
+      "unknown": "Third-party ICS feeds may contain unsupported RRULE/VTIMEZONE. Treat unhandled constructs explicitly, cap expansion and never claim a free window when expansion failed.",
+      "verify": "Exercise sample recurring schedule across DST, EXDATE, cancellation, moved event, touch endpoints, transparent meeting and crossing day boundaries. Compare hand-calculated UTC windows and regenerate repeatably.",
+      "conditions": "dateutil and IANA tzdata available; icalendar/recurring_ical_events not present in initial interpreter. State parser/temporal subset or install real library. Avoid location, title and attendee exposure by default.",
+      "source_date_utc": "2026-12-01",
+      "source_method": "GitHub connector read of the named documentation or source; upstream programs were not executed during discovery.",
+      "references": [
+        {
+          "repo": "sabre-io/vobject",
+          "path": "lib/FreeBusyGenerator.php",
+          "blob_sha": "9eec5c8d7169a30b7c54d19cc11a2edc1e5b5586",
+          "url": "https://github.com/sabre-io/vobject/blob/master/lib/FreeBusyGenerator.php",
+          "observed": "Read generation code: aggregates VEVENT/VFREEBUSY in bounded ranges and defines reference timezone for floating/all-day."
+        },
+        {
+          "repo": "niccokunzmann/python-recurring-ical-events",
+          "path": "README.rst",
+          "blob_sha": "e568ab33f84f35b1c2180cb60bef2a382d9a1669",
+          "url": "https://github.com/niccokunzmann/python-recurring-ical-events/blob/main/README.rst",
+          "observed": "Calendar feeds may repeat, remove and edit events; library handles recurrence complexities."
+        },
+        {
+          "repo": "pimutils/khal",
+          "path": "README.rst",
+          "blob_sha": "045dbb5526896846512e09b86c24f2b2e37ced0c",
+          "url": "https://github.com/pimutils/khal/blob/master/README.rst",
+          "observed": "CLI users read/write calendar events and synchronize external calendars via vdirsyncer."
+        }
+      ],
+      "inference": "Documented workflows establish a use case; demand for this particular command and willingness to adopt it remain unmeasured.",
+      "value": "demand; exact mechanics to compare against main history and shared registry before selection"
+    }
+  ],
+  "alternates": [
+    {
+      "slug": "volume-crate",
+      "io": "File inventory, indivisible file weights and per-volume byte caps → volume manifests and hash-validated restore map.",
+      "difficulty": "Packing quality vs optimality; archives must reproduce portable paths, sparse files and colliding names.",
+      "uncertainty": "Physical-media alignment differs from logical sizes.",
+      "verify": "Compare small optimal bin counts, simulate two constrained local volumes, restore and verify hashes.",
+      "conditions": "Python stdlib, temporary disks; capacity from user. Need demand/source verification if selected.",
+      "value": "Practical backup/transport.",
+      "difference": "Bit-capacity allocation and restore proof."
+    },
+    {
+      "slug": "folio-fold",
+      "io": "PDF pages, sheet/signature size and duplex direction → imposed PDF with blank fill and fold/reading sequence proof.",
+      "difficulty": "Physical front/back registration, page coordinate transforms with rotations and page boxes.",
+      "uncertainty": "Printer-specific duplex conventions.",
+      "verify": "Numbered fixture, simulate folding, pdftotext and raster alignment checks; real printer unverified.",
+      "conditions": "Local PDF library, rasterizer and PDF sample; need demand/source verification if selected.",
+      "value": "Independent publishing.",
+      "difference": "Nested sheet imposition with explicit binding geometry."
+    }
+  ]
+}

@@ -51,6 +51,21 @@
     "path": "aisle-ledger--18dc73--p04"
   },
   {
+    "title": "Album Balance",
+    "summary": "连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测",
+    "category": "C",
+    "status": "已完成",
+    "source": "album-balance--7c41--p06/project.json",
+    "source_sha256": "2b9404655a08b5fa851d3885055b3bf07d61fd1f12f1be99d8da4c20a8fd3d4c",
+    "project_id": "20261201-7c41e938-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/join-test.json",
+    "run": "python verify.py --real",
+    "batch_id": "20261201-7c41e938",
+    "path": "album-balance--7c41--p06"
+  },
+  {
     "title": "Alias Observatory",
     "summary": "异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验",
     "category": "F",
@@ -1242,6 +1257,21 @@
     "path": "coupon-cabinet--b7f31--p02"
   },
   {
+    "title": "Course Crate · SCORM 课程发布前检查",
+    "summary": "从SCORM清单组织树逐节点解析启动资源及包内依赖",
+    "category": "C",
+    "status": "已完成",
+    "source": "course-crate--7c41--p07/project.json",
+    "source_sha256": "8005a9abf4e06fcff6bf9ffbf5eb624a0f59f9c5c5246f2cd0d3ef96cf84ad2f",
+    "project_id": "20261201-7c41e938-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/blocked-activities.txt",
+    "run": "python course_crate.py samples/museum.zip",
+    "batch_id": "20261201-7c41e938",
+    "path": "course-crate--7c41--p07"
+  },
+  {
     "title": "陨石纪时 · Crater Clock",
     "summary": "按撞击顺序更新带抛射物的高度场",
     "category": "A",
@@ -1493,6 +1523,21 @@
     "path": "decay-room--a27f--p11"
   },
   {
+    "title": "Decimal Witness · 十进制逐笔复演",
+    "summary": "逐指令重放十进制上下文、舍入标志与陷阱并检验quantum",
+    "category": "G",
+    "status": "已完成",
+    "source": "decimal-witness--7c41--p16/project.json",
+    "source_sha256": "ab5859b461ba22c7c622ebefa490125d93122c5a87d7ed48d88808630e6c7f98",
+    "project_id": "20261201-7c41e938-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/comparison.json",
+    "run": "python witness.py run examples/settlement.dw",
+    "batch_id": "20261201-7c41e938",
+    "path": "decimal-witness--7c41--p16"
+  },
+  {
     "title": "差值溪流 · delta-rill",
     "summary": "按块 Rice 商余数编码与逐差值 LEB128 对照",
     "category": "G",
@@ -1560,6 +1605,21 @@
     "run": "打开 index.html",
     "batch_id": "20261201-a27f6d49",
     "path": "dockshift--a27f--p09"
+  },
+  {
+    "title": "Dot Orchard · 观察删除集合实验台",
+    "summary": "ORSWOT因果上下文与可重放状态交换，已观察删除和并发添加",
+    "category": "G",
+    "status": "已完成",
+    "source": "dot-orchard--7c41--p13/project.json",
+    "source_sha256": "13c4da5228e643f70dc398778de0638df38fbec62a5edb8ca1fdcddfa1c5dac2",
+    "project_id": "20261201-7c41e938-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo.txt",
+    "run": "python orchard.py run examples/partition.orchard --store demo-session.json",
+    "batch_id": "20261201-7c41e938",
+    "path": "dot-orchard--7c41--p13"
   },
   {
     "title": "双落工事 · Double Bastion",
@@ -2110,6 +2170,21 @@
     "run": "python3 -m http.server 4409 --bind 127.0.0.1",
     "batch_id": "20261201-43268cd3",
     "path": "fourfold-gift--4326--p09"
+  },
+  {
+    "title": "Fox Thread · 三色缆结",
+    "summary": "在闭辫结交叉上按Fox三色关系推理并出示唯一解或分歧点",
+    "category": "B",
+    "status": "已完成",
+    "source": "fox-thread--7c41--p09/project.json",
+    "source_sha256": "e436c423528d7b0a7611b71370881c1d0c0bcd92957fba94b73575afcd8399a4",
+    "project_id": "20261201-7c41e938-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/plates.pdf",
+    "run": "python -m http.server 8100 --bind 127.0.0.1",
+    "batch_id": "20261201-7c41e938",
+    "path": "fox-thread--7c41--p09"
   },
   {
     "title": "Frame Lattice · 桁架力学实验台",
@@ -3346,6 +3421,21 @@
     "path": "lotline--993475da--p04"
   },
   {
+    "title": "LU Afterimage · 混合精度回代实验",
+    "summary": "复用FP32因子，FP64修正与70位独立误差对照",
+    "category": "F",
+    "status": "已完成",
+    "source": "lu-afterimage--7c41--p01/project.json",
+    "source_sha256": "6444b28f5802575819b3749c296abbd31c7624ef0cd495228fca59537b26dc13",
+    "project_id": "20261201-7c41e938-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/default/summary.json",
+    "run": "python afterimage.py solve example.json",
+    "batch_id": "20261201-7c41e938",
+    "path": "lu-afterimage--7c41--p01"
+  },
+  {
     "title": "Lumen Rake",
     "summary": "LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications",
     "category": "C",
@@ -3513,6 +3603,21 @@
     "run": "python -B mileage.py predict evidence/model.json examples/citroen.json",
     "batch_id": "20261201-f33702",
     "path": "mileage-intervals--f33702--p10"
+  },
+  {
+    "title": "Miller Anchor · 球贝塞尔双锚实验",
+    "summary": "带重缩放的 Miller 双锚投影、逐阶深度稳定性与独立高精对照",
+    "category": "F",
+    "status": "已完成",
+    "source": "miller-anchor--7c41--p03/project.json",
+    "source_sha256": "063660f50b6346e275d181783611b67d3c177e18112e35c54b31e87b6c6faacf",
+    "project_id": "20261201-7c41e938-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/depth-75.json",
+    "run": "python study.py depth 75 15",
+    "batch_id": "20261201-7c41e938",
+    "path": "miller-anchor--7c41--p03"
   },
   {
     "title": "圆镜摹印",
@@ -4380,6 +4485,21 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "po-release-delta--33bd978d--p06"
+  },
+  {
+    "title": "Pocket Linker · 口袋静态链接器",
+    "summary": "布局可重定位对象，解析强弱符号、加数与PC相对修补",
+    "category": "G",
+    "status": "已完成",
+    "source": "pocket-linker--7c41--p15/project.json",
+    "source_sha256": "bcb23081f9a4bdc75f2eb4a01f494cb12715efde42dc957731849781093d2bdb",
+    "project_id": "20261201-7c41e938-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/map.json",
+    "run": "python oracle.py",
+    "batch_id": "20261201-7c41e938",
+    "path": "pocket-linker--7c41--p15"
   },
   {
     "title": "残差之外",
@@ -5595,6 +5715,21 @@
     "path": "rain-order--e9485e--p03"
   },
   {
+    "title": "雨落器皿 · Rain Vessels",
+    "summary": "二态雨势驱动滴落序列，累积和泄流反馈到器皿模态与水面气泡",
+    "category": "A",
+    "status": "已完成",
+    "source": "rain-vessels--7c41--p12/project.json",
+    "source_sha256": "2ec8a886de9a144f84a3e5052a90b7ad6a3f12bf7284689470fa9528a08f3ddd",
+    "project_id": "20261201-7c41e938-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "study/close-listening.wav",
+    "run": "python verify.py",
+    "batch_id": "20261201-7c41e938",
+    "path": "rain-vessels--7c41--p12"
+  },
+  {
     "title": "边际校准实验台",
     "summary": "按已知边际校准列联表，给未识别的单元格求锐界",
     "category": "F",
@@ -6391,6 +6526,21 @@
     "path": "segy-tracebook--8e47ad13--p07"
   },
   {
+    "title": "听号房 · Selector Chimes",
+    "summary": "脉冲组驱动群选层架、试线后再按号作末级定位",
+    "category": "A",
+    "status": "已完成",
+    "source": "selector-chimes--7c41--p11/project.json",
+    "source_sha256": "c329ab061712ab8089c8d7455b71c2fb15c41ed5d27857530e5bc4117f925e8c",
+    "project_id": "20261201-7c41e938-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "editions/407-night-call.wav",
+    "run": "python -m http.server 8100 --bind 127.0.0.1",
+    "batch_id": "20261201-7c41e938",
+    "path": "selector-chimes--7c41--p11"
+  },
+  {
     "title": "Selvedge 织样室 · 织谱反推台",
     "summary": "**一块四综织机能织出的犬牙纹，只改一个经纬交点，还能织出来吗？** 在 Selvedge 里画出目标布面，它会算出至少需要几片综框、几块踏板。四综四踏能做到时，可以生成织谱、查看织物正反面，把织谱带走。",
     "category": "历史",
@@ -6697,6 +6847,21 @@
     "path": "sketch-census--8fd9--p02"
   },
   {
+    "title": "导数刻尺 · Skew Stencil",
+    "summary": "实际二进制坐标上的精确插值权重、误差分解与构造性扰动见证",
+    "category": "F",
+    "status": "已完成",
+    "source": "skew-stencil--7c41--p02/project.json",
+    "source_sha256": "46c9d39d2b1114ac13f3511134b54466392d9ebf9a352a0a334512fc752a7e22",
+    "project_id": "20261201-7c41e938-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/noise-witness.csv",
+    "run": "python skew.py study --out study-results",
+    "batch_id": "20261201-7c41e938",
+    "path": "skew-stencil--7c41--p02"
+  },
+  {
     "title": "天际线题册",
     "summary": "行候选置换与列约束、唯一解计数及线索最小化",
     "category": "B",
@@ -6737,6 +6902,21 @@
     "version": "V1",
     "batch_id": "20261202-52f415bb",
     "path": "sliceplane--52f415bb--p08"
+  },
+  {
+    "title": "盘点时隙 · Slot Census",
+    "summary": "标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本",
+    "category": "F",
+    "status": "已完成",
+    "source": "slot-census--7c41--p04/project.json",
+    "source_sha256": "1089b3823a3cc91a9260799d81cfcd790c5eec60f784c1d02904dab8e8a08abf",
+    "project_id": "20261201-7c41e938-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sensitivity.json",
+    "run": "python slot_census.py trace --population 128 --seed 17 --method schoute",
+    "batch_id": "20261201-7c41e938",
+    "path": "slot-census--7c41--p04"
   },
   {
     "title": "慢波邮局 · Slowpost",
@@ -6972,6 +7152,21 @@
     "path": "stack-scope--a27f--p12"
   },
   {
+    "title": "Stage Ruler · 显微刻尺量测",
+    "summary": "按倍率与轴向拟合测微尺及传播拟合不确定度",
+    "category": "C",
+    "status": "已完成",
+    "source": "stage-ruler--7c41--p08/project.json",
+    "source_sha256": "19a80e3e048efbd46c1fb62e8c2fe9aa0d394545cfa913e83e0d0fe932934663",
+    "project_id": "20261201-7c41e938-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-measurements.csv",
+    "run": "python stage_ruler.py replay evidence/v3-report.json",
+    "batch_id": "20261201-7c41e938",
+    "path": "stage-ruler--7c41--p08"
+  },
+  {
     "title": "晶体环表 · star-section-ledger",
     "summary": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
     "category": "C",
@@ -6985,6 +7180,21 @@
     "run": "python3 star_ledger.py samples/NA.cif",
     "batch_id": "20261201-fen-781d",
     "path": "star-section-ledger--fen--p05"
+  },
+  {
+    "title": "State Lens · 两张状态表会给出同样的响应吗？",
+    "summary": "成对Mealy状态搜索最短区别字串，计算等价商机",
+    "category": "G",
+    "status": "已完成",
+    "source": "state-lens--7c41--p14/project.json",
+    "source_sha256": "d9fe322434d42417592a76ca592647068ab9266fac25962078a84ff1442d7386",
+    "project_id": "20261201-7c41e938-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/divergence.json",
+    "run": "python state_lens.py compare examples/locker.json examples/jammed.json",
+    "batch_id": "20261201-7c41e938",
+    "path": "state-lens--7c41--p14"
   },
   {
     "title": "饱和之后 · Steady Slew",
@@ -8248,6 +8458,21 @@
     "path": "virtual-dispatch-ledger--52f415bb--p12"
   },
   {
+    "title": "Volume Crate · 分卷移交",
+    "summary": "按容量装入不可拆文件、写出分卷清单并逐卷核验",
+    "category": "C",
+    "status": "已完成",
+    "source": "volume-crate--7c41--p05/project.json",
+    "source_sha256": "c4c3588c48937f06dc8d34f03158a105c52c5949bf2cfc793cca03dbf3bea0f3",
+    "project_id": "20261201-7c41e938-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3-packing.txt",
+    "run": "python example.py",
+    "batch_id": "20261201-7c41e938",
+    "path": "volume-crate--7c41--p05"
+  },
+  {
     "title": "Vowel Glass · 出窑以后",
     "summary": "逐采样插值声源、基频与三个复数谐振器的中心频率",
     "category": "A",
@@ -8350,6 +8575,21 @@
     "run": "python -B wavecue.py info examples/flute-g6.wav",
     "batch_id": "20261201-fe49a5ab",
     "path": "wavecue--fe49a5ab--p14"
+  },
+  {
+    "title": "Wax Ova · 蜡层星卵",
+    "summary": "从最终色反推首次保护轮次，由独立正演逐格复核，输出套准印样",
+    "category": "D",
+    "status": "已完成",
+    "source": "wax-ova--7c41--p10/project.json",
+    "source_sha256": "73fa2437c6ec37cbb1cd05a0b04da6d73f43e3ba9fb5224db0e160b0a353a9dd",
+    "project_id": "20261201-7c41e938-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/solar-proof.svg",
+    "run": "python -m http.server 8100 --bind 127.0.0.1",
+    "batch_id": "20261201-7c41e938",
+    "path": "wax-ova--7c41--p10"
   },
   {
     "title": "感光楔账本",

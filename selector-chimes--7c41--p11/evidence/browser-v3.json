@@ -1,0 +1,40 @@
+{
+  "actualPlaybackRMS": 0.07615108073394639,
+  "defaultSHA256": "c980f618049756de234c1d21d1d436e36c6cea1dd9160b19b3e3b17c22d94f71",
+  "decoded": {
+    "frames": 330312,
+    "channels": 2,
+    "sampleRate": 24000
+  },
+  "monitor": [
+    "3 equal-duration PCM stems",
+    "counterfactual silence from isolated mechanical lanes during dial tone",
+    "pause and playing state preserved",
+    "master restored byte-for-byte"
+  ],
+  "mobileReadouts": [
+    [
+      "hunt",
+      "\u7fa4\u9009\u5c42\n04\n\u5e72\u7ebf\n02 \u5fd9\n\u672b\u7ea7\u5c42\n\u2014\n\u89e6\u70b9\n\u2014",
+      "\u8bd5\u9a8c\u5e72\u7ebf\u3000\u5e72\u7ebf 2 \u00b7 \u5fd9"
+    ],
+    [
+      "return",
+      "\u7fa4\u9009\u5c42\n04\n\u5e72\u7ebf\n03 \u5df2\u63a5\n\u672b\u7ea7\u5c42\n09\n\u89e6\u70b9\n\u2014",
+      "\u590d\u95ed\u3000\u7b2c 2 \u4f4d / \u6b65 9"
+    ]
+  ],
+  "tested": [
+    "loopback server, bundled offline assets",
+    "mobile and desktop play/pause",
+    "seek",
+    "byte-identical WAV download",
+    "exact score download",
+    "congestion",
+    "terminal busy",
+    "unanswered",
+    "invalid input",
+    "mobile overflow"
+  ],
+  "pageErrors": []
+}
