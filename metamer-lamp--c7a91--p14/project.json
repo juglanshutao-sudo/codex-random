@@ -1,0 +1,32 @@
+{
+  "id": "20261202-c7a91-P14",
+  "project_id": "20261202-c7a91-P14",
+  "slot": "P14",
+  "name": "同色异谱灯箱 · Metamer Lamp",
+  "category": "D",
+  "description": "可切换照明、导出并独立复算的教学同色异谱灯箱。",
+  "core_mechanism": "正交投影到参考光 XYZ 映射的零空间，构造物理有界的对称反射谱，并在第二光源下比较 CIE Lab 色差。",
+  "main_user_action": "在 D65 与 A 间切换同一组样片，测量色差、探查反射率并导出或恢复实验。",
+  "entrypoint": "index.html",
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "test": "node tests/v0.mjs && python tests/independent.py && python tests/browser.py",
+  "project_path": "metamer-lamp--c7a91--p14",
+  "owner": "/root/p14",
+  "version": "1.0.0",
+  "status": "review",
+  "type": "offline-browser-workbench",
+  "license": "MIT (source); CC BY-SA 4.0 (CIE data and exported spectral CSV)",
+  "evidence": [
+    "evidence/browser.json",
+    "evidence/default-experiment.json",
+    "evidence/demo-reopen.json",
+    "evidence/demo-spectra.csv",
+    "evidence/design.md",
+    "evidence/desktop-match.png",
+    "evidence/desktop.png",
+    "evidence/independent.json",
+    "evidence/mobile-spectrum.png",
+    "evidence/mobile.png",
+    "evidence/v0.json"
+  ]
+}
