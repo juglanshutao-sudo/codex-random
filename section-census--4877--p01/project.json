@@ -9,7 +9,10 @@
   "input_output": "球心种子和测量协议 → 原始计数与偏差表",
   "path": "section-census--4877--p01",
   "owner": "/root/p01",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "V1 已冻结，独立审查中",
+  "version": "V1",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "432b0b4738ef52de1b89bfaf3f43da7024366a7b",
+  "demo": "evidence/registered/summary.csv",
+  "run": "python3 section_census.py run examples/registered.json --out results"
 }

@@ -9,7 +9,10 @@
   "input_output": "REST JSON 与 DOI → 可追溯审读卷",
   "path": "notice-trails--4877--p06",
   "owner": "/root/p06",
-  "status": "已登记，待研发验收",
-  "version": "立项",
-  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb"
+  "status": "V1 已冻结，独立审查中",
+  "version": "V1",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "c236a425887b3ac2293ef84815ab57207f65f665",
+  "demo": "evidence/dossier.txt",
+  "run": "python3 notice_trails.py audit examples/bibliography.txt examples/snapshots/*.json"
 }
