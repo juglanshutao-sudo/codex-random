@@ -65,6 +65,12 @@ function audit(spec){
 }
 assert.deepEqual(O.signature(O.geometry(["?"]),"/"),[3,2,1,0]);
 assert.deepEqual(O.signature(O.geometry(["?"]),"\\"),[1,0,3,2]);
+const single=O.geometry(["?"]);
+const ray=O.hypothesis(single,"/",0);
+assert.equal(ray.exit,3);
+assert.deepEqual(ray.steps,[{x:0,y:0,incoming:2,outgoing:3}]);
+assert.throws(()=>O.hypothesis(single,"?",0));
+assert.throws(()=>O.hypothesis(single,"/",9));
 const interior=O.geometry(["??","??"]);
 assert(O.walk(interior,O.materialize(interior,"/\\\\/"),0,0,0).cycle);
 for(const rows of [[],["?","??"],["x"],["."],["?????????????"]])assert.throws(()=>O.geometry(rows));

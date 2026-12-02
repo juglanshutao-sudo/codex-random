@@ -8,7 +8,7 @@ try {
   if (saved && Number.isInteger(saved.level) && saved.level>=0 && saved.level<plates.length &&
       saved.pages && typeof saved.pages === "object") shelf = saved;
 } catch { storageWorks = false; }
-let state, last, hint;
+let state, last, hint, trace;
 function save() {
   shelf.pages[shelf.level] = {ports:state.log.map(p=>p.port), draft:state.draft.join(""), solved:state.solved};
   try { localStorage.setItem(key, JSON.stringify(shelf)); storageWorks=true; } catch { storageWorks=false; }
@@ -26,6 +26,7 @@ function loadChamber(index) {
       if (page.solved) Optics.guess(state,state.draft.join(""));
     } catch { state = Optics.start(plates[index]); }
   }
+  trace = null;
   last = state.log.at(-1);
   hint = null;
   byId("feedback").textContent="";
@@ -63,6 +64,7 @@ function board() {
     btn.setAttribute("aria-label","Probe port "+portId(port)+(observed.has(port)?", recorded":""));
     const label=document.createElement("span"); label.textContent=portId(port); btn.append(label);
     btn.onclick=()=>{
+      trace=null;
       last=Optics.probe(state,port); hint=null; byId("advice").hidden=true;
       byId("feedback").textContent=last.repeated ? "This pair is already in the log. Its reverse gives the same evidence." : "";
       render(); save(); byId("p"+port).focus({preventScroll:true});
@@ -81,6 +83,7 @@ function board() {
       const id=document.createElement("span");id.className="letter";id.textContent=letter;button.append(id);
       if (value==="?") { const q=document.createElement("span");q.className="q";q.textContent="?";button.append(q); }
       button.onclick=()=>{
+        trace=null;
         state.draft[i]=({"?":"/","/":"\\","\\":"?"})[value];
         byId("feedback").textContent="";render();save();byId("s"+i).focus({preventScroll:true});
       };
@@ -89,6 +92,23 @@ function board() {
     else {
       const mirror=document.createElement("span");mirror.className="fixedmirror"+(ch==="\\"?" back":"");
       mirror.setAttribute("role","img");mirror.setAttribute("aria-label","Fixed "+(ch==="/"?"slash":"backslash")+" mirror, row "+(y+1)+", column "+(x+1));cell.append(mirror);
+    }
+    if (trace) {
+      const steps=trace.steps.filter(step=>step.x===x && step.y===y);
+      if (steps.length) {
+        const ns="http://www.w3.org/2000/svg", tips=["50,0","100,50","50,100","0,50"];
+        const overlay=document.createElementNS(ns,"svg");
+        overlay.setAttribute("viewBox","0 0 100 100");
+        overlay.setAttribute("preserveAspectRatio","none");
+        overlay.setAttribute("aria-hidden","true");
+        overlay.classList.add("ray");
+        for (const step of steps) {
+          const path=document.createElementNS(ns,"polyline");
+          path.setAttribute("points",[tips[(step.incoming+2)%4],"50,50",tips[step.outgoing]].join(" "));
+          overlay.append(path);
+        }
+        cell.append(overlay);
+      }
     }
     positioned(cell,x+1,y+1);
   }));
@@ -121,7 +141,18 @@ function render() {
     const pair=document.createElement("b");pair.append(portId(p.port)+" ");
     const arrow=document.createElement("em");arrow.textContent="↔";pair.append(arrow," "+portId(p.exit));
     const count=document.createElement("small");count.textContent=p.count+" left";
-    line.append(ordinal,pair,count);entries.append(line);
+    const test=document.createElement("button");
+    test.className="trace-btn";test.textContent="Trace";
+    test.setAttribute("aria-label","Trace your layout from port "+portId(p.port));
+    test.disabled=state.draft.includes("?");
+    test.onclick=()=>{
+      trace=Optics.hypothesis(model.g,state.draft.join(""),p.port);
+      board();
+      const steps=trace.steps.map(s=>"("+[s.y+1,s.x+1].join(",")+")").join(" → ");
+      byId("feedback").textContent="Your layout: "+portId(p.port)+" → "+portId(trace.exit)+
+        ". Recorded exit: "+portId(p.exit)+". Cells (row,column): "+steps+".";
+    };
+    line.append(ordinal,pair,count,test);entries.append(line);
   });
   board();
 }

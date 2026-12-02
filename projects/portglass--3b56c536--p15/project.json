@@ -8,9 +8,22 @@
   "mechanism": "Discrete mirror tracing, exhaustive optical equivalence classes and minimax boundary probes.",
   "summary": "Deduce concealed mirror orientations in three original chambers and an optically ambiguous bonus. The live hints select experiments from surviving hypotheses.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "index.html",
-  "verify_argv": ["python3", "-B", "scripts/verify.py"],
-  "evidence": ["evidence/v0.json", "evidence/trials.json", "evidence/first-light.txt", "evidence/vanishing-point.txt", "ITERATIONS.md", "evidence/desktop.png", "evidence/mobile.png"],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "scripts/verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/trials.json",
+    "evidence/first-light.txt",
+    "evidence/vanishing-point.txt",
+    "ITERATIONS.md",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/hypothesis.png"
+  ],
   "screenshot": "evidence/desktop.png"
 }

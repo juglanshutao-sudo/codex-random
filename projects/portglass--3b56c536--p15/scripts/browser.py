@@ -44,7 +44,12 @@ with sync_playwright() as playwright:
     page.locator("#s2").click()
     page.locator("#submit").click()
     expect(page.locator("#feedback")).to_contain_text("recorded exit")
+    page.locator(".trace-btn").first.click()
+    expect(page.locator("#feedback")).to_contain_text("Cells (row,column)")
+    assert page.locator(".ray polyline").count()>0
+    page.screenshot(path=ROOT/"evidence/hypothesis.png",full_page=True)
     page.locator("#s1").click()
+    assert page.locator(".ray").count()==0
     page.locator("#submit").click()
     expect(page.locator("#feedback")).to_contain_text("Layout confirmed")
     page.locator("#submit").click()
@@ -76,7 +81,8 @@ with sync_playwright() as playwright:
     phone.screenshot(path=ROOT/"evidence/mobile.png",full_page=True)
     for w in (320,360,390,768,1280):
         phone.set_viewport_size({"width":w,"height":844})
-        assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"overflow at {w}"
+        assert phone.evaluate("document.documentElement.scrollWidth") <= w, f"overflow at {w}"
+        assert phone.locator("#help").bounding_box()["x"]+phone.locator("#help").bounding_box()["width"] <= w
     assert not crashes, crashes
     print("Desktop keyboard, native rules dialog, repeat probe, persistence, wrong/unique/equivalent guesses, progression and reset passed.")
     print("Touch probes, mirror input, mobile hint and width checks 320/360/390/768/1280 passed.")

@@ -63,3 +63,7 @@ The trial artifact stores each layout, its complete zero-based exit array, and t
 - Pyrosphere describes dragging laser-interacting blocks to reach targets. Its hint moves a block to a correct position. Portglass asks the player to design measurements, and a hint reveals a port and a bound while leaving each mirror orientation open. [Lazors](https://store.steampowered.com/app/341290/Lazors/)
 
 These existing releases establish an audience for solo optics and deduction games. This project has no player study. The chambers, engine, line icon, CSS and capture files are original. The reference products retain their respective rights. No source code, level data, fonts or images were imported from them. Playwright (Apache-2.0) and Chromium (BSD-style with separately licensed components) were used as external test tools. The visual design used the Codex Designer native workflow and its design methodology, consulted 2026-12-01. The project carries the [MIT license](LICENSE).
+
+## Follow your own ray
+
+After recording a pair and setting every lettered socket, select **Trace** beside a reading. The dashed path shows how the mirrors you entered would steer that ray. The text lists every visited cell in order and compares your predicted exit with the recorded exit. Changing a mirror clears the overlay. In the terminal use `trace PORT DIAGONALS` after probing that port. [Example on a conflicting layout](evidence/hypothesis.png)

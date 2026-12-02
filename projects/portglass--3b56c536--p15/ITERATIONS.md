@@ -17,3 +17,11 @@
 **Visual inspection.** Played both unique and equivalent endings in Chromium, with a desktop keyboard run, touch probes on the 5 × 4 plate, reload persistence, reset/cancel and 320–1280 px width checks. Opened the actual 1280 × 900 and 390 px full-page captures. The mobile selector truncated the chamber title and a transient touch highlight obscured the hint control. Widened the responsive selector and replaced the tap highlight with a brief pressed-state treatment. Repeated the browser run and saved the new captures.
 
 **Remaining.** The log names a conflicting port, but a player cannot yet see how a proposed mirror layout routes that ray. Black Box offers evidence-linked error feedback. A useful next step would let a player trace their own hypothesis against any recorded observation while keeping the true interior concealed.
+
+## V2 · Fit the actual 320-pixel viewport
+
+The independent touch playthrough found that the top bar extended to 333 px in a 320 px capture. Under 361 px the selector and Rules now move onto a second row. Browser tests compare against the requested device width and measure the Rules button's right edge. All five widths from 320 through 1280 pass.
+
+## V3 · Make a conflicting deduction inspectable
+
+Added a geometry-only ray walk on the player's own complete orientation string. The browser draws its successive turns and gives an ordered row/column transcript against an already recorded port pair. The CLI supports the same hypothesis comparison, including reverse observations. The new routine takes only geometry, a proposed layout and an entry port. Tests trace a known one-cell reflection, reject invalid inputs and exercise the visible overlay followed by a draft edit. The remaining authoring scope is the finite mirror-only chamber family. [Actual browser capture](evidence/hypothesis.png)

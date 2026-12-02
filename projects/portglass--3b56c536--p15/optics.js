@@ -23,17 +23,26 @@ const Optics = (() => {
     g.sockets.forEach((pos,i) => cells[pos] = layout[i]);
     return cells;
   }
-  function walk(g, cells, x, y, d) {
+  function walk(g, cells, x, y, d, steps) {
     const visited = new Set();
     while (x >= 0 && x < g.w && y >= 0 && y < g.h) {
       const pos = y*g.w+x, state = pos*4+d;
       if (visited.has(state)) return {cycle:true};
       visited.add(state);
-      d = reflected[cells[pos]][d];
+      const outgoing = reflected[cells[pos]][d];
+      if (steps) steps.push({x,y,incoming:d,outgoing});
+      d = outgoing;
       x += dx[d]; y += dy[d];
     }
     const exit = y < 0 ? x : x >= g.w ? g.w+y : y >= g.h ? 2*g.w+g.h-1-x : 2*(g.w+g.h)-1-y;
     return {cycle:false, exit};
+  }
+  function hypothesis(g, layout, port) {
+    if (!Number.isInteger(port) || !g.ports[port]) throw new Error("Choose a numbered perimeter port.");
+    const steps = [];
+    const result = walk(g,materialize(g,layout),...g.ports[port],steps);
+    if (result.cycle) throw new Error("A boundary ray entered a cycle.");
+    return {port,exit:result.exit,steps};
   }
   function signature(g, layout) {
     const cells = materialize(g, layout);
@@ -90,6 +99,6 @@ const Optics = (() => {
     state.draft = [...layout];
     return {kind:state.survivors.length>1 ? "equivalent" : "exact"};
   }
-  return {geometry,materialize,walk,signature,compile,rankings,behaviorCount,start,probe,guess};
+  return {geometry,materialize,walk,hypothesis,signature,compile,rankings,behaviorCount,start,probe,guess};
 })();
 if (typeof module !== "undefined") module.exports = Optics;

@@ -8,7 +8,7 @@ const portName = p => String(p+1).padStart(2,"0");
 const usage = `Portglass — probe a hidden mirror box
   node cli.cjs [1|2|3|4|--file chamber.json]
   node cli.cjs 1 < evidence/first-light.commands
-Commands: board, probe PORT, hint, guess DIAGONALS, next, help, quit
+Commands: board, probe PORT, trace PORT DIAGONALS, hint, guess DIAGONALS, next, help, quit
 Number ports clockwise from the top left. Sockets are lettered in reading order.
 Enter literal / and backslash characters on stdin (without quotes).
 A guess needs a complete proof that all survivors behave identically.`;
@@ -52,6 +52,15 @@ async function main() {
         if (!/^\d+$/.test(args[0])) throw new Error("Port must be an integer.");
         const p=Optics.probe(state,Number(args[0])-1);
         console.log(portName(p.port)+" ↔ "+portName(p.exit)+(p.repeated?" (repeat)":"")+"; "+state.survivors.length+" left.");
+      }
+      else if(cmd==="trace" && args.length===2) {
+        const port=Number(args[0])-1;
+        const observation=state.log.find(row=>row.port===port || row.exit===port);
+        if (!observation) throw new Error("Probe this port first to record its exit.");
+        const result=Optics.hypothesis(state.model.g,args[1],port);
+        const recorded=port===observation.port ? observation.exit : observation.port;
+        console.log("Hypothesis "+portName(port)+" → "+portName(result.exit)+"; recorded "+
+          portName(recorded)+". Cells (row,column): "+result.steps.map(s=>"("+[s.y+1,s.x+1].join(",")+")").join(" → ")+".");
       }
       else if(cmd==="guess" && args.length===1) {
         const result=Optics.guess(state,args[0]);

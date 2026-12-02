@@ -769,3 +769,8 @@ button:disabled {
   cursor:default;
 }
 
+
+.cell{position:relative}.ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.ray polyline{fill:none;stroke:#ffd168;stroke-width:3;stroke-dasharray:6 3;vector-effect:non-scaling-stroke}
+.logline{grid-template-columns:auto 1fr auto auto}.trace-btn{border:0;border-bottom:1px solid currentColor;background:transparent;padding:2px 3px;font-size:.8rem}.trace-btn:disabled{opacity:.5}
+@media(max-width:360px){.mast-inner{flex-wrap:wrap;gap:4px 12px;padding-block:8px}.nav{flex:1 1 100%;justify-content:space-between}.nav select{max-width:190px}}
