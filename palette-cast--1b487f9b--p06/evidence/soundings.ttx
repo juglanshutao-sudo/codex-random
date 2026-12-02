@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ttFont sfntVersion="\x00\x01\x00\x00" ttLibVersion="4.61">
+
+  <COLR>
+    <version value="0"/>
+    <ColorGlyph name="sound">
+      <layer colorID="0" name="plate"/>
+      <layer colorID="1" name="notch"/>
+      <layer colorID="65535" name="rivet"/>
+    </ColorGlyph>
+    <ColorGlyph name="shoal">
+      <layer colorID="1" name="notch"/>
+      <layer colorID="65535" name="rivet"/>
+      <layer colorID="2" name="flare"/>
+    </ColorGlyph>
+    <ColorGlyph name="beacon">
+      <layer colorID="0" name="mast"/>
+      <layer colorID="1" name="lamp"/>
+    </ColorGlyph>
+  </COLR>
+
+  <CPAL>
+    <version value="1"/>
+    <numPaletteEntries value="5"/>
+    <palette index="0" label="256" type="1">
+      <!-- Estuary -->
+      <color index="0" value="#1B4F60FF"/>
+      <color index="1" value="#DD963ACC"/>
+      <color index="2" value="#1B4F60FF"/>
+      <color index="3" value="#647D7DFF"/>
+      <color index="4" value="#E7DDBCFF"/>
+    </palette>
+    <palette index="1" label="257" type="2">
+      <!-- Night fog -->
+      <color index="0" value="#E7DDBCFF"/>
+      <color index="1" value="#95CAEADC"/>
+      <color index="2" value="#B84D3DFF"/>
+      <color index="3" value="#506086FF"/>
+      <color index="4" value="#F0E6D6FF"/>
+    </palette>
+    <paletteEntryLabels>
+      <label index="0" value="258"/><!-- Body -->
+      <label index="1" value="259"/><!-- Lens -->
+      <label index="2" value="260"/><!-- Spark -->
+      <label index="3" value="261"/><!-- Reserve -->
+      <label index="4" value="262"/><!-- Paper -->
+    </paletteEntryLabels>
+  </CPAL>
+
+</ttFont>

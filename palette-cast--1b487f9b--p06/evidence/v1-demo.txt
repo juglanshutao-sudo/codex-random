@@ -1,0 +1,24 @@
+COLR v0 · CPAL v1 | 3 基字 / 6 层记录 / 8 处层引用
+色板  P0 Estuary (起始记录 0)  P1 Night fog (起始记录 4)
+
+基字 → 层 → 槽位（自底向上，序号从 0 起）
+sound  gid:1  U+E700  层区间 [0, 3)
+  0  记录 0  plate (gid:4)  槽 0  P0=#1B4F60FF[色记录0]  P1=#E7DDBCFF[色记录4]
+  1  记录 1  notch (gid:5)  槽 1  P0=#DD963ACC[色记录1]  P1=#95CAEADC[色记录5]
+  2  记录 2  rivet (gid:6)  应用前景 0xFFFF
+shoal  gid:2  U+E701  层区间 [1, 4)
+  0  记录 1  notch (gid:5)  槽 1  P0=#DD963ACC[色记录1]  P1=#95CAEADC[色记录5]
+  1  记录 2  rivet (gid:6)  应用前景 0xFFFF
+  2  记录 3  flare (gid:7)  槽 2  P0=#1B4F60FF[色记录2]  P1=#B84D3DFF[色记录6]
+beacon  gid:3  U+E702  层区间 [4, 6)
+  0  记录 4  mast (gid:8)  槽 0  P0=#1B4F60FF[色记录0]  P1=#E7DDBCFF[色记录4]
+  1  记录 5  lamp (gid:9)  槽 1  P0=#DD963ACC[色记录1]  P1=#95CAEADC[色记录5]
+
+槽位 → 全字体受影响层（与基字筛选无关）
+  0 Body  sound@0, beacon@0  P0=#1B4F60FF[色记录0]  P1=#E7DDBCFF[色记录4]
+  1 Lens  sound@1, shoal@0, beacon@1  P0=#DD963ACC[色记录1]  P1=#95CAEADC[色记录5]
+  2 Spark  shoal@2  P0=#1B4F60FF[色记录2]  P1=#B84D3DFF[色记录6]
+  3 Reserve  无引用  P0=#647D7DFF[色记录3]  P1=#506086FF[色记录7]
+  4 Paper  无引用  P0=#E7DDBCFF[色记录4]  P1=#F0E6D6FF[色记录8]
+全字体应用前景  sound@2, shoal@1
+全字体 v0 层未引用槽位  3, 4

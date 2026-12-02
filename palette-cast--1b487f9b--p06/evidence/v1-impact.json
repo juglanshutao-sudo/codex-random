@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "scope": "standalone SFNT / COLR v0 static layer references",
+  "colr_version": 0,
+  "cpal_version": 1,
+  "counts": {
+    "base_glyphs": 3,
+    "layer_records": 6,
+    "layer_references": 8,
+    "slots": 5,
+    "palettes": 2,
+    "color_records": 9
+  },
+  "selection": {
+    "glyph": null,
+    "palette": 1,
+    "slot": 1
+  },
+  "palettes": [
+    {
+      "index": 1,
+      "first_record": 4,
+      "name": "Night fog",
+      "type_flags": 2
+    }
+  ],
+  "glyphs": [
+    {
+      "gid": 1,
+      "name": "sound",
+      "unicode": [
+        "U+E700"
+      ],
+      "first_record": 0,
+      "layer_count": 3,
+      "layers": [
+        {
+          "order": 1,
+          "record": 1,
+          "layer_gid": 5,
+          "layer": "notch",
+          "slot": 1,
+          "source": "CPAL",
+          "colors": [
+            {
+              "palette": 1,
+              "record": 5,
+              "rgba": "#95CAEADC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gid": 2,
+      "name": "shoal",
+      "unicode": [
+        "U+E701"
+      ],
+      "first_record": 1,
+      "layer_count": 3,
+      "layers": [
+        {
+          "order": 0,
+          "record": 1,
+          "layer_gid": 5,
+          "layer": "notch",
+          "slot": 1,
+          "source": "CPAL",
+          "colors": [
+            {
+              "palette": 1,
+              "record": 5,
+              "rgba": "#95CAEADC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gid": 3,
+      "name": "beacon",
+      "unicode": [
+        "U+E702"
+      ],
+      "first_record": 4,
+      "layer_count": 2,
+      "layers": [
+        {
+          "order": 1,
+          "record": 5,
+          "layer_gid": 9,
+          "layer": "lamp",
+          "slot": 1,
+          "source": "CPAL",
+          "colors": [
+            {
+              "palette": 1,
+              "record": 5,
+              "rgba": "#95CAEADC"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "name": "Lens",
+      "colors": [
+        {
+          "palette": 1,
+          "record": 5,
+          "rgba": "#95CAEADC"
+        }
+      ],
+      "uses": [
+        {
+          "base_gid": 1,
+          "base": "sound",
+          "order": 1,
+          "record": 1,
+          "layer_gid": 5
+        },
+        {
+          "base_gid": 2,
+          "base": "shoal",
+          "order": 0,
+          "record": 1,
+          "layer_gid": 5
+        },
+        {
+          "base_gid": 3,
+          "base": "beacon",
+          "order": 1,
+          "record": 5,
+          "layer_gid": 9
+        }
+      ]
+    }
+  ],
+  "foreground_uses": [
+    {
+      "base_gid": 1,
+      "base": "sound",
+      "order": 2,
+      "record": 2,
+      "layer_gid": 6
+    },
+    {
+      "base_gid": 2,
+      "base": "shoal",
+      "order": 1,
+      "record": 2,
+      "layer_gid": 6
+    }
+  ],
+  "unused_slots": [
+    3,
+    4
+  ],
+  "unreachable_layer_records": []
+}
