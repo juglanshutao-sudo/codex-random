@@ -1,0 +1,41 @@
+{
+  "scope": "Old roster only. Accepted scopes are not deep checks of all projects in a batch.",
+  "review_base": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "rows": [
+    {
+      "batch": "20261201-228c491e5f",
+      "scope": "P10 Blocking Folio stale save",
+      "candidate": "b54b0a97ab428b8d611d97a266bc2a119585fb67",
+      "state": "scoped-repair-delivered",
+      "pr": 16,
+      "merge": "436ec0b8cd312866dffca63d97bc39883b2d591d",
+      "evidence": "Independent baseline/candidate transaction harness reproduced loss and preserved A, stale rejection, legacy migrations, export codec, aborted writes and 10 one-winner races; 13 existing Node checks. Owner Chromium and Firefox. Main app.js and archive.js blobs match. No independent browser runtime."
+    },
+    {
+      "batch": "20261201-a93e6c",
+      "scope": "P16 Graft Table corrupt-primary recovery",
+      "candidate": "b9e567eb8682da169b7ac5849441ce4f446aa3a8",
+      "state": "scoped-repair-delivered",
+      "pr": 17,
+      "merge": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+      "evidence": "Independent baseline/candidate action handlers reproduced lost four-move mirror and verified candidate exact bytes, opened recovery, fifth move, aborted sixth, legacy and normal play. Existing Node test counts 5+960+960 per pin. Owner Chromium. Main UI and entry blobs match. No independent browser runtime."
+    },
+    {
+      "batch": "20261201-88bbedb1",
+      "scope": "P09 Counterseal four-step proof",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original owner Chromium generated PNG 760×540, hash a19e0ddc57f86862a821caaf4ee3be74d1a7b50d767c1abc501ad96923f03617. Independent real app handlers and Canvas model assert symbols, ordering and PNG download wiring. Browser raster independently untested."
+    },
+    {
+      "batch": "20261201-b50fa832",
+      "scope": "P09 Orpheum alternate cast",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original owner Chromium imports and replays case 03. Independent Node and direct fixture replay agree 46 commands/18 GO, Yu 18/18 and 3/3, Li 12/18 and 1/3. Mobile and independent browser runtime not verified."
+    },
+    {
+      "batch": "20261201-6e0609a3",
+      "scope": "P10 Cushion Run scoped verification",
+      "state": "owner-received-running"
+    }
+  ]
+}
