@@ -1,0 +1,24 @@
+{
+  "revision": 6,
+  "mode": "Dot sole coordinator",
+  "instruction": "For the twelve original sessions with the mistaken role prompt, reuse their existing per-batch review reports, reproducible findings, candidate commits and merges. Independently verify the delta and decide whether to accept, retest a gap, or issue a concrete continuation from its checkpoint. No role reactivation, no duplicate development, no rollback. Remaining 58 original batches use Dot-led independent review before scoped orders.",
+  "prioritization": "For already merged changes independently verify code/readback; for published candidates start with final review; if only reproducible evidence exists send a narrowly scoped order; if merely possible, recheck, don't order work.",
+  "coverage_c": [
+    {
+      "batch": "20261202-bcb7c28963",
+      "project": "Interval Mass P01",
+      "evidence": "23,040 regenerated observations and main raw/replicate/summary checked against published blobs; 240 default fits, 480 sensitivity fits. Independent CLI silently takes the last duplicate R CSV header instead of rejecting it, which changes inferred interval.",
+      "scope": "Pending scoped repair intent on CSV data integrity only; do not expand into outputs or scientific claims without separate evidence/authorization."
+    },
+    {
+      "batch": "20261201-atlas-6e2fc8",
+      "project": "P12 collation",
+      "evidence": "Reused existing independent terminal receipt; pinned code matches merged candidate. Independent 8 focused tests and exact proof reproducibility; no new order on tested scope, physical print unverified."
+    },
+    {
+      "batch": "20261202-7e32a9",
+      "project": "P01 Hankel Decay",
+      "evidence": "Pinned candidate, merge code blobs match. Independently reran 7 non-filesystem tests and 1,536 synthetic trials (768 default + 768 fresh); reused prior real-filesystem suite evidence. No new order on reviewed scope; no independent real filesystem and no real signals/out-of-family claim."
+    }
+  ]
+}
