@@ -59,3 +59,32 @@ for (name,h,deg,px,py),rows in groups.items():
 print('verified poses',len(groups),'H2 counterexamples',reversal,'max truth error/truncation bound',worst_truth_ratio)
 for k,vs in sorted(datasets.items()): print(k,len(vs),round(sum(vs)/len(vs),4),round(max(vs),4))
 ```
+
+## V3 最终方法复验
+
+评审 `/root/methods`，冻结 SHA `6140b4f0a9786efeeb64f2500e346594c2e57c34`。**通过；P03-M01、P03-M02 均已关闭。** 在冻结目录运行 `python3 -B -m unittest -v`，11 项通过。以 `python3 -B gauge.py measure rectangle --width 10 --height 4 --angle=-1e-15` 重试旧失败输入，成功测得 55 像素，四向交叉 (10,22,30,30)；再附 `--phase -0.000000000000000000001 0` 同结果。用 `python3 -B analyze.py /tmp/review-60-methods-p03/moved` 核查初评保留的 1.125 错位副本，退出 2，准确指出未登记的键。原上节 oracle.py 在 V3 的 `evidence/study` 重算通过全部 1,920 个姿态，仍有 462 个 H2 反例。
+
+新 `--explain` 以有限法向的连续投影分离方向采样和格点采样的有符号贡献。在冻结目录运行 `python3 -B gauge.py measure ellipse --width 32 --height 8 --angle 45 --pitch 2 --explain`，最大逆转的二向贡献为 +6.7707% 与 −6.0601%，四向为 −0.8371% 与 −6.7271%。独立用连续边界顶点投影的最大值减最小值构造方向宽度，验证圆、两种颠倒长短轴的椭圆和矩形，在 7 个角度（含负角和越过整圈）共 84 个方向极限值。椭圆与圆各取 65,536 个周界点，最大相对差 8.20×10⁻¹⁰。运行下列脚本的命令为 `OPENBLAS_NUM_THREADS=1 python3 -B /tmp/review-60-methods-p03/final.py /workspace/review60/V3-P03`。
+
+```python
+import math,sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0,sys.argv[1])
+from geometry import Shape
+from diagnostics import directional_limits
+t=np.arange(65536)*2*np.pi/65536
+n=np.radians([0,90,45,135]); normals=np.stack([np.cos(n),np.sin(n)])
+mx=0.0; count=0
+for kind,w,h in [('circle',17,17),('ellipse',31,3),('ellipse',4,23),('rectangle',19,5)]:
+    pts=(np.array([[-w/2,-h/2],[-w/2,h/2],[w/2,h/2],[w/2,-h/2]]) if kind=='rectangle' else np.stack([w*np.cos(t)/2,h*np.sin(t)/2],axis=1))
+    for a in [-45.2,-1e-15,0,13,105.3,278,721]:
+        c,s=math.cos(math.radians(a)),math.sin(math.radians(a))
+        widths=np.ptp(pts@np.array([[c,s],[-s,c]])@normals,axis=0)
+        truth=[2*sum(widths[:2]),np.pi/2*sum(widths[:2]),np.pi/4*sum(widths)]
+        obs=directional_limits(Shape(kind,w,h),a)
+        for f,v in zip(('edges','crofton2','crofton4'),truth):
+            mx=max(mx,abs(v-obs[f])/obs[f]); count+=1
+assert mx<2e-9
+print('sampled boundary projection, outputs',count,'max relative delta',mx)
+```

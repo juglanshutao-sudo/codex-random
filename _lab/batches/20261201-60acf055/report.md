@@ -27,7 +27,7 @@
 | P13 | [Binder Trace · 自由变量去了哪里？](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/binder-trace--60acf055--p13/) | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | V1 审查中 | [快照](receipts/V1-P13.json) |
 | P14 | [Shannon Ledger · 布尔模型账本](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/shannon-ledger--60acf055--p14/) | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | V1 审查中 | [快照](receipts/V1-P14.json) |
 | P15 | [Lift Pyramid · 可逆整数图像金字塔](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/lift-pyramid--60acf055--p15/) | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | V1 审查中 | [快照](receipts/V1-P15.json) |
-| P16 | hemisphere-topology | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | 开发中 | 见所属工作分支 |
+| P16 | [半边验面台 · Hemisphere Topology](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/hemisphere-topology--60acf055--p16/) | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | V1 审查中 | [快照](receipts/V1-P16.json) |
 
 ## 复原
 
