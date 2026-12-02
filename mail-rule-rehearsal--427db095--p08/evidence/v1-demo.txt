@@ -1,0 +1,31 @@
+before.sieve → after.sieve   2/7 changed
+
+CHANGED '01-folded.eml'
+  old  if@3 hit | fileinto@4 'Weekly'
+  new  if@3 hit | fileinto@4 'Print'
+
+CHANGED '02-repeated.eml'
+  old  if@3 hit | fileinto@4 'Weekly'
+  new  if@3 hit | fileinto@4 'Print'
+
+same    '03-weekly.eml'
+  old  if@3 hit | fileinto@4 'Weekly'
+  new  if@3 miss, elsif@5 hit | fileinto@6 'Weekly'
+
+same    '04-print.eml'
+  old  if@3 miss, elsif@5 hit | fileinto@6 'Print'
+  new  if@3 hit | fileinto@4 'Print'
+
+same    '05-hold.eml'
+  old  if@3 miss, elsif@5 miss, elsif@7 hit | keep@8 'INBOX' | stop@9
+  new  if@3 miss, elsif@5 miss, elsif@7 hit | keep@8 'INBOX' | stop@9
+
+same    '06-body.eml'
+  old  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 miss | implicit keep@end 'INBOX'
+  new  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 miss | implicit keep@end 'INBOX'
+
+same    '07-cpython.eml'
+  old  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 hit | fileinto@11 'Receipts'
+  new  if@3 miss, elsif@5 miss, elsif@7 miss, elsif@10 hit | fileinto@11 'Receipts'
+
+Changed files: '01-folded.eml', '02-repeated.eml'
