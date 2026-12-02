@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blazon Block · Proof desk</title><link rel="stylesheet" href="desk.css"><script defer src="compiler.js"></script><script defer src="desk.js"></script></head>
+<body><header class="mast"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 1H39V18Q38 30 20 39Q2 30 1 18Z" fill="currentColor"/><path d="M9 10h4v16H9zm9 0h4v19h-4zm9 0h4v16h-4z" fill="#f3eddc"/></svg><h1>Blazon Block</h1></div>
+<div class="mast-actions"><label class="open">Open roll<input type="file" id="open" accept=".blz,.svg,text/plain,image/svg+xml"></label><button id="save">Save source</button><button id="export" class="primary">Export atlas</button></div></header>
+<main>
+<nav id="register" aria-label="Plate register"><div class="rubric"><h2>Plate register</h2><span id="total"></span></div><div id="plates"></div></nav>
+<section class="proofpane" aria-labelledby="proof-name"><div class="folio"><span id="plate-no"></span><span>Artist’s proof</span></div><h2 id="proof-name"></h2>
+<div class="stock"><span class="corner tl"></span><span class="corner tr"></span><div id="proof"></div><span class="corner bl"></span><span class="corner br"></span></div>
+<div class="proof-foot"><strong>Printing inks</strong><ul id="inks"></ul></div></section>
+<section class="editor" aria-label="Source editor"><div class="rubric"><h2><label for="source">Source galley</label></h2><span>.BLZ</span></div><div id="editbox"><pre aria-hidden="true" id="numbers"></pre><textarea id="source" wrap="off" spellcheck="false" aria-describedby="status">plate "The Alder House"
+  divide pale
+    part dexter
+      field vert
+      charge sprig or at heart
+    part sinister
+      field gules
+      charge sprig argent at heart reversed
+  ordinary chief or
+  charge mullet vert at chief
+
+plate "Soundings"
+  field azure
+  ordinary chevron sable
+  charge tern or at heart
+  charge lozenge argent at base
+
+plate "Moon Gate"
+  divide fess
+    part chief
+      field sable
+      charge crescent or at heart
+    part base
+      field or
+  charge key counterchanged at heart reversed
+</textarea></div>
+<p id="status" role="status"></p><button hidden id="error-jump">Go to error</button><section class="locate"><label for="layer">Locate a layer</label><select id="layer" aria-label="Locate a layer"></select><small>Choose a layer or click its ink on the proof to select its source.</small></section>
+<details><summary>Language reference</summary><div><p>Use two spaces per level. Set a field, then add layers in painting order.</p><code>field vert<br>ordinary fess or<br>charge tern argent at heart reversed</code><p>Split a field with <b>divide pale</b> (dexter, sinister) or <b>divide fess</b> (chief, base). A <b>part</b> takes its own field or division and layers.</p><p>Dexter is on the viewer’s left. Reversed reflects left/right. Inverted turns through 180°.</p><p>Charges: sprig, tern, key, mullet, crescent, lozenge. Positions: heart, chief, base, dexter, sinister. Ordinaries: chief, fess, pale, bend, chevron.</p><p>Use <b>counterchanged</b> on an ordinary or charge to swap the two background inks at every partition it crosses. The containing plate or part must have exactly two field inks.</p><p>Inks: vert, sable, azure, gules, argent, or, purpure.</p></div></details></section>
+</main><footer><span>Blazon Block</span><span>Heraldic proof desk</span></footer>
+</body></html>

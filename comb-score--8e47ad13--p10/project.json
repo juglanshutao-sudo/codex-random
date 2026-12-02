@@ -9,15 +9,23 @@
   "project_path": "comb-score--8e47ad13--p10",
   "inputs_outputs": "自编乐谱→立体声PCM乐曲与分章试听",
   "owner": "/root/p10",
-  "status": "独立评审中",
+  "status": "已完成",
   "claim_sequence": 971,
   "exploratory": false,
-  "version": "53e9b5d362b30c3f40e88ce5bcffc9cfa2192fac",
+  "version": "fc66239b421d09ef45d54ff8cde41fe045cd094e",
   "title": "上水 · 拨弦乐谱",
   "run": "./verify.sh",
   "demo": "examples/take/master.wav",
   "review": "reviews/p12.md",
   "review_files": [
     "reviews/p12.md"
+  ],
+  "main_user_action": "编辑拨弦乐谱，渲染分章立体声音轨",
+  "technical_form": "Python 和 NumPy 音频合成器及 WAV",
+  "keywords": [
+    "Karplus–Strong",
+    "乐谱",
+    "拾音点",
+    "PCM"
   ]
 }

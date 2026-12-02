@@ -9,16 +9,25 @@
   "project_path": "bdf-kerntable--8e47ad13--p05",
   "inputs_outputs": "TFM文件与字符代码→逐步间距解释和字偶清单",
   "owner": "/root/p05",
-  "status": "V3复验中",
+  "status": "已完成",
   "claim_sequence": 966,
   "exploratory": false,
-  "version": "227441e6ca29e37317fc8c5238ddf7a20a6ca2fc",
+  "version": "69f6a35a7bdff9482f8700f318b6ffe14abe9751",
   "run": "./verify.sh",
   "demo": "evidence/changed-kern7.csv",
   "title": "TeX 字偶账",
-  "review": "reviews/p07.md",
+  "review": "reviews/",
   "review_files": [
-    "reviews/p07.md"
+    "reviews/p07.md",
+    "reviews/p09-retest.md"
   ],
-  "demand_evidence": "README.md"
+  "demand_evidence": "README.md",
+  "main_user_action": "查询一对字符的排字路径，或比较两个字库的字偶变化",
+  "technical_form": "Python TFM 命令行工具",
+  "keywords": [
+    "TeX",
+    "TFM",
+    "字偶距",
+    "联字"
+  ]
 }

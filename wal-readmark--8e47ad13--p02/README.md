@@ -39,11 +39,23 @@ python3 wal_readmark.py report /tmp/my-readmarks.json
 | 实际查阅的资料 | 实验借用的能力 | 本次覆盖的边界 |
 |---|---|---|
 | [SQLite WAL 工作原理](https://sqlite.org/wal.html) | 读者维持自己的快照，写者可以继续追加版本 | 以三个连接和相反释放顺序测量；生产中的进程调度和并发写竞争另需实验 |
-| [SQLite 检查点 API](https://sqlite.org/c3ref/wal_checkpoint_v2.html) | 区分累计回填帧、有效帧和实际截断 | 通过标准库实际运行 PASSIVE 和 TRUNCATE；未测 FULL/RESTART 的等待时间 |
+| [SQLite 检查点 API](https://sqlite.org/c3ref/wal_checkpoint_v2.html) | 区分累计回填帧、有效帧和实际截断 | V1 测 PASSIVE 和 TRUNCATE，V3 实测四种模式在零等待时的返回值；等待时长超出本实验范围 |
 | [Litestream 的工作原理](https://litestream.io/how-it-works/) | 真实复制系统会持有读事务以协调 WAL 生命周期 | 查阅其设计；测量均来自实际 SQLite，本项目未运行 Litestream 或测量复制延迟 |
 
-P02 负责人为本批次 wal-readmark 项目作者。工具为 Python 标准库 sqlite3、unittest 和本地 SQLite；查阅三份一手文档，未复制其代码或素材。源码、探针与本地合成数据由本项目生成。研究难点是把真正取得的读快照与仅打开的连接分开，以及将已回填进度与文件字节分别观测。独立审查与阶段记录见 [STAGES.md](STAGES.md)。
+工具为 Python 标准库 sqlite3、unittest 和本地 SQLite。三份一手文档作为方法参照，源码、探针和本地合成数据均由本项目生成。
 
 ## 同一页已经回填，为什么还不能缩小文件？
 
 扩展实验用八个独立的新库，交叉比较四种检查点与“取快照后是否再写一次”。读者读完但事务仍持有快照，写端的 busy timeout 为零。若没有后续写入，FULL 返回成功，RESTART 与 TRUNCATE 则返回 busy，此时三者都报告 1/1 帧已回填。若写端追加新版本，PASSIVE 返回成功且仅回填 1/2 帧，其他三种模式均返回 busy。释放读事务后，四种模式都成功，只有 TRUNCATE 当即把文件长度清零。逐格重做可运行 `python3 checkpoint_modes.py`。[八组观测](evidence/modes.json)
+
+## 阶段归属与复验入口
+
+| 阶段 | 实施与交接 | 如何复验 |
+|---|---|---|
+| V0、V1 | 原作者 `/root/p02` 完成探针、释放顺序实验与基线，交由三位独立评审检查。V1 受审提交 `af39ec08`。 | 运行 `python3 probe.py`，按上文的 run 和 report 命令重做三分支实验。 |
+| V2 | `/root/research_l` 发现缺失帧数的 SQLite 哨兵值可误计为支持。主智能体 `/root` 在 `e1555776` 修正报告输入校验。三份评审记录均包含 V2 复验。 | 运行 `python3 -m unittest test_readmark.ReadMarkTests.test_invalid_checkpoint_cannot_support_prediction`；问题与已有工作评审还记录了有效反驳如何让 H3 从 3/3 降至 2/3。 |
+| V3 | 主智能体 `/root` 在 `1b8c98f9` 增加四种检查点模式的八组实测。问题与已有工作、方法与实现两份评审记录覆盖该扩展。 | 运行 `python3 checkpoint_modes.py` 查看十六次调用结果。`./verify.sh` 同时重跑六项测试、V0 探针及八组 V3 条件，并与留档逐项对照。 |
+
+三项预注册假设适用于已取得不同 WAL 快照的双读者主实验及其无长读者对照。V3 另行检验回填和释放文件所需的条件。原作者交接后另用两个读者同时读取版本 1：若取得快照前已经 FULL 回填，两个读事务仍打开时 TRUNCATE 即成功；若先取得快照，须结束两个读事务才可截断。两组都使用 4096 字节页和零等待，读者读到的行值相同。
+
+[阶段记录](STAGES.md) · [问题与已有工作评审](reviews/research_l.md) · [方法与实现评审](reviews/research_m.md) · [复现与反例评审](reviews/research_r.md)
