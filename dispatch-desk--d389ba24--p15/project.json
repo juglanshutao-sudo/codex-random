@@ -1,0 +1,53 @@
+{
+  "project_id": "20261201-d389ba24-P15",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "path": "dispatch-desk--d389ba24--p15",
+  "title": "来函分拣台",
+  "category": "E",
+  "purpose": "利用有标签的既往来函给出有依据的分拣建议并支持人工订正",
+  "main_user_action": "训练本地来函路由器、复核低把握结果并更新样本",
+  "core_mechanism": "对已标注来函训练多项式朴素贝叶斯，拆解前两类分差和词项出处，低置信送审后按版本吸收订正。",
+  "inputs_outputs": "带类文本→带出处预测和修订模型",
+  "technology": "Python 标准库、JSONL、多项式朴素贝叶斯",
+  "keywords": [
+    "人工复核",
+    "意图分类",
+    "拒识"
+  ],
+  "run": "python desk.py train data/train.jsonl model.json && python desk.py predict model.json data/inbox.jsonl queue.jsonl",
+  "demo": "evidence/inbox-predictions.jsonl",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/D.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "最终复验中",
+  "research": false,
+  "demand": true,
+  "quota": {
+    "research": false,
+    "demand": true,
+    "basis": "公开文档归档与预标注流程提供需求依据。四类 Banking77 留出集自动接纳的 151/160 条全对。同一阈值在另 73 个域外样本中误收 34 条。",
+    "evidence": [
+      "README.md",
+      "data/SOURCES.md",
+      "evidence/risk-curve.json"
+    ]
+  },
+  "evidence": [
+    "evidence/held-out.json",
+    "evidence/inbox-predictions.jsonl",
+    "evidence/revised-predictions.jsonl",
+    "evidence/risk-curve.json",
+    "evidence/v1-tests.txt",
+    "evidence/v3-tests.txt",
+    "README.md",
+    "data/SOURCES.md"
+  ],
+  "limitations": "训练只覆盖四个英语银行意图，结果受领域和接纳阈值影响。",
+  "demand_evidence": "README.md",
+  "audience": "文本资料管理员"
+}

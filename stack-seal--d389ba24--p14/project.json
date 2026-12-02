@@ -2,26 +2,52 @@
   "project_id": "20261201-d389ba24-P14",
   "batch_id": "20261201-d389ba24",
   "slot": "P14",
-  "name": "栈合同",
   "owner": "/root/p14",
-  "category": "G",
-  "purpose": "小语言作者",
-  "main_user_action": "为拼接语言定义函数并推导输入输出栈类型",
-  "core_mechanism": "符号栈尾与一阶类型合一，在控制分支统一效应",
   "path": "stack-seal--d389ba24--p14",
-  "version": "V3",
-  "status": "待独立复验",
-  "run": "python seal.py trace examples/choose.seal",
-  "review": "reviews/B.md",
-  "demo": "evidence/choose-trace.json",
-  "format": "Python CLI",
+  "title": "栈合同",
+  "category": "G",
+  "purpose": "推断小型后缀语言的栈效应并在执行前定位类型错误",
+  "main_user_action": "为拼接语言定义函数并推导输入输出栈类型",
+  "core_mechanism": "以共享栈尾和一阶类型合一推断无注解词的输入输出，静态检查分支汇合并逐步导出推断轨迹。",
+  "inputs_outputs": "程序→推断签名、定位类型错误及执行",
+  "technology": "Python 标准库、后缀语言与解释器",
   "keywords": [
     "行多态",
     "栈效应",
     "解释器"
   ],
+  "run": "python seal.py trace examples/choose.seal",
+  "demo": "evidence/choose-trace.json",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/B.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "最终复验中",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "同一个 choose 先处理整数、再处理布尔值，入口结果为 [13, true]。刻意写出栈高不同的两条分支，可在执行前得到带位置的诊断。",
+    "evidence": []
+  },
   "evidence": [
     "evidence/v3-tests.txt",
-    "evidence/choose-trace.json"
-  ]
+    "evidence/choose-trace.json",
+    "evidence/rejected-v3.txt",
+    "evidence/rejected.txt",
+    "evidence/signatures.txt",
+    "evidence/v0.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-sha256.txt",
+    "examples/choose.seal"
+  ],
+  "limitations": "词体支持整数、布尔值及静态分支，递归和高阶词超出语义范围。",
+  "name": "栈合同",
+  "format": "Python CLI",
+  "audience": "小语言作者"
 }

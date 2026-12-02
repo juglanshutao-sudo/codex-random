@@ -30,6 +30,14 @@ cat my-report/balance.csv
 
 按块读写，默认边长 512，可传 `--tile 256`。内存还依赖行数与观测到的类别对数量，适于有限分类字典。输出目录须为新路径，父目录须已存在；处理失败不会留下半套账表。
 
+## 用账表检验边界
+
+V2 修正了纬度位于第一数据轴时的面积误算。北纬 60–61° 的一度方格按两种经纬轴序计算，均约为 61.23 亿平方米。V3 增加单期可见地类的见证和面积。附带的真实样本两期均有效，所以 `unpaired.csv` 只有表头。要检验这一分账，可运行下列独立用例。该用例构造两期有效区域完全不重叠且包含类别 0 的输入，核对四条单期记录、见证位置和审计总额。[轴序修正记录](evidence/design.md) · [V3 测试](evidence/v3-tests.txt)
+
+```sh
+/usr/bin/python3 -m unittest -v test_cover.CoverTest.test_only_one_year_is_observed
+```
+
 ## 需求、参照与取舍
 
 用于核查土地覆盖分类产品的分析员常要比较两期地图。GRASS 的公开操作例直接演示从多图统计类组合、面积和数量。Esri 工具说明有自动处理未对齐栅格的路径。terra 的文档演示球面坐标及非等面积投影的面积差异。本工具从这些公开流程推断出可检验的需求：让操作者在读表时区分缺测与地类流失，重找到任意转移的见证格，并看见所用的面积语义。未进行用户访谈。
@@ -42,3 +50,5 @@ cat my-report/balance.csv
 | [ESA WorldCover](https://esa-worldcover.org/en/data-access) | 使用官方两期实数分类，不将标签差异自动归因于地表变化 |
 
 代码独立实现，依赖 GDAL（MIT 风格）、NumPy（BSD-3-Clause）。数据的署名和许可单列于 sample/SOURCE.md。核心验证、假设和处理边界见 [设计及阶段证据](evidence/design.md)。
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

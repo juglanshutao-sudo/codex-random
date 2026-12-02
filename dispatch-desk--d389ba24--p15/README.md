@@ -30,11 +30,28 @@ V0 以两类手算检验先验、词频和平滑能否追溯，四词词表下 f
 
 上游按 train/test 分开；对四个预选类保留全部训练 677 条与留出 160 条，各类留出 40 条。评估按 ID 与规范化词元序列剔除泄漏，本次剔除 0 条。最高分命中 159/160；151 条自动路由全部命中，另有 9 条交给复核。这个结果只涵盖已选的四个意图，并且没有在其他机构或真实业务中部署测试。固定规则仍可能接受域外输入。JSON 报告保存逐条决定、混淆计数和模型版本，可核实各分母。[留出结果](evidence/held-out.json) · [四封演示来函的证据](evidence/inbox-predictions.jsonl) · [修订后的证据](evidence/revised-predictions.jsonl)
 
+## 自动路由会放过多少类目外来函
+
+V3 从 Banking77 的其余 73 种意图各取一条英文测试来函，和原有 160 条四类留出样本一起评分。运行 `python curve.py work/risk-curve.json` 可复算 1、2、4、8、16、32、64 倍七档阈值。各档始终要求至少两个已知词、已知词占比至少 35%。下表的“倍数”指模型前两类对数分差的指数。[完整曲线和误收 ID](evidence/risk-curve.json) · [类目外来函](data/other-intents.jsonl) · [来源和许可](data/SOURCES.md)
+
+| 前两类最低倍数 | 四类留出自动路由 | 其中错分 | 类目外被误收 |
+| ---: | ---: | ---: | ---: |
+| 1 | 160/160 | 1 | 73/73 |
+| 4（分拣默认） | 151/160 | 0 | 34/73 |
+| 16 | 142/160 | 0 | 15/73 |
+| 64 | 123/160 | 0 | 9/73 |
+
+在默认阈值下，类目外的 34 封被送入了四类队列。即使把阈值提高到 64 倍，仍误收 9 封，同时又有 28 封四类留出样本需要转人工。这 73 条均来自同一银行业研究数据集，每类仅一条，实际来函中各类的频率也可能不同。表中比例只描述交付样本。[七项测试记录](evidence/v3-tests.txt)
+
+V2 修复了打开损坏模型时的错误处理。读取 `null`、缺字段或结构损坏的快照时，CLI 以退出码 2 报告模型错误，并保留已有输出。预测前还校验快照摘要。可用 `python -m unittest -v test_desk.Tests.test_malformed_models_fail_cleanly` 单独重演。[初次复现](reviews/D.md) · [测试源码](test_desk.py)
+
 ## 需求、参照及差距
 
 * Paperless-ngx 的 Automatic matching 文档描述用现有标注自动匹配文档的具体流程。这里取其“历史人工归档帮助处理新文档”这一需求；本项目面向需要检查每次路由理由的文本管理员。实际查阅其文档源码；未运行完整文档管理服务器，也不提供 OCR 和归档存储。[Paperless-ngx 文档](https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/advanced_usage.md#automatic-matching-automatic-matching)
 * 实际阅读 scikit-learn 的 MultinomialNB 文档，以带平滑的离散计数模型为对照。这里输出前两类的逐项差值、未识别词与来源编号；训练全量重算，适用可存入内存的档案批次。[scikit-learn](https://scikit-learn.org/stable/modules/naive_bayes.html#multinomial-naive-bayes)
 * 实际阅读 Label Studio 的预测模型与人工预标注流程，保留“建议与确认分开”，用带版本的 JSONL 交接人工决策。本工具不提供多人标注界面及一致性裁决。[Label Studio](https://labelstud.io/guide/ml.html)
-* 实际检查 Banking77 的代码仓库、数据表、许可及两套原始分割。来源是公开意图研究任务，不能推断用户量。此处限于四个类而非完整 77 类。[数据说明](data/SOURCES.md)
+* 实际检查 Banking77 的代码仓库、数据表、许可及两套原始分割。来源是公开意图研究任务，不能推断用户量。其中四类用于训练和类内评估，另外 73 类各有一个测试样本用于测量误收。[数据说明](data/SOURCES.md)
 
-负责人 /root/p15，批次 20261201-d389ba24。实现、测试与四条演示来函为本项目原创，模型在本地用随附样本实训。V1 等待独立评审。
+负责人 /root/p15，批次 20261201-d389ba24。实现、测试与四条演示来函为本项目原创，模型在本地用随附样本实训。
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

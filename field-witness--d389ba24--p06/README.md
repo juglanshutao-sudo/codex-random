@@ -66,3 +66,5 @@ python witness.py markers evidence/v3-long-window.json
 ```
 
 示例标记为零起始帧 49（1.96 秒，顶场）到帧 50（2.00 秒，底场）。第 55 帧（2.20 秒）才取得六帧连续、运动量足够且一致的底场判断。若中间有静止或方向摇摆，`unresolved_frames` 表示两端之间无法确定的帧数，建议从前端一直回看到后端。短于六帧的反转可能漏过，长段稳定误投也可能形成假标记。旧版报告只保留窗口计数，要使用本项定位须重新解码原片。[实际标记](evidence/v3-markers.csv) · [新版本测试输出](evidence/v3-tests.txt) · [独立评审](reviews/D.md)
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

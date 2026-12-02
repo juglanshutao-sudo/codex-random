@@ -58,3 +58,5 @@ python -B frontier.py examples/fieldnote.txt examples/fieldnote-revised.txt --wi
 ```
 
 原创灯塔笔记把 “one dark gap” 改为 “another dark gap”。在 32 列找到了七个无法同时改善两个指标的方案。若只允变一个断点，最佳余宽代价为 534；预算五个时为 350；放宽至十五个时为 122。输出给出各方案的确切断点，实验只对这篇原创样稿作实例说明。80 组随机小实例的全部可行布局经过独立枚举，核对了完整前沿及返回的行边界。[前沿输出](evidence/fieldnote-frontier.txt) · [完整测试](test_frontier.py)
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

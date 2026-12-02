@@ -1,14 +1,15 @@
 {
-  "batch_id": "20261201-d389ba24",
   "project_id": "20261201-d389ba24-P06",
+  "batch_id": "20261201-d389ba24",
   "slot": "P06",
   "owner": "/root/p06",
-  "name": "场序见证",
+  "path": "field-witness--d389ba24--p06",
+  "title": "场序见证",
   "category": "C",
-  "project_path": "field-witness--d389ba24--p06",
   "purpose": "数字化录像的场序接收质检",
   "main_user_action": "解码录像后重新打开逐时间窗复核清单",
-  "core_mechanism": "按源帧呈现时刻分窗，以运动量筛选单帧场序观测，与头部显示顺序对照并保留拒判",
+  "core_mechanism": "逐帧解码，按运动量筛选 idet 场序票，再用时间窗和连续帧定位需人工分场回看的位置。",
+  "inputs_outputs": "档案视频→时间窗、证据数、复核清单",
   "technology": "Python CLI, FFmpeg, ffprobe",
   "keywords": [
     "场序",
@@ -16,9 +17,27 @@
     "质检",
     "FFmpeg"
   ],
+  "run": "python demo.py demo-run",
+  "demo": "evidence/v3-markers.csv",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/D.md"
+  ],
   "version": "V3",
-  "status": "in_review",
-  "demand_evidence": "README.md",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "最终复验中",
+  "research": false,
+  "demand": true,
+  "quota": {
+    "research": false,
+    "demand": true,
+    "basis": "EBU QC 0041B 和 QCTools 描述了档案接收时核查场序的操作。合成片在 2.00 秒翻转，六帧连续证据到 2.20 秒确认。真实 Foreman 样本五窗中三窗证据不足。",
+    "evidence": [
+      "README.md",
+      "evidence/foreman.json",
+      "evidence/fixture-report.json"
+    ]
+  },
   "evidence": [
     "evidence/fixture-report.json",
     "evidence/foreman.json",
@@ -26,8 +45,16 @@
     "evidence/worklist.csv",
     "evidence/v2-same-name.csv",
     "evidence/v3-markers.csv",
-    "evidence/v3-tests.txt"
+    "evidence/v3-tests.txt",
+    "evidence/v1-code.sha256",
+    "evidence/v2-legacy.csv",
+    "evidence/v3-code.sha256",
+    "evidence/v3-long-window.json",
+    "README.md"
   ],
-  "run": "python demo.py demo-run",
-  "review": "reviews/D.md"
+  "limitations": "依赖画面运动和纹理，静止画面及短于六帧的反转需要人工复看。",
+  "name": "场序见证",
+  "project_path": "field-witness--d389ba24--p06",
+  "demand_evidence": "README.md",
+  "audience": "视频数字化验收员"
 }

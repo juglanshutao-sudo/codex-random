@@ -44,3 +44,5 @@ python -m unittest -v
 ![操作中的播棋盘](evidence/board-desktop.png)
 
 V2 修复已结束棋谱另存时没有输出的问题，增加终局跨入口往返回归。V3 增加本地棋盘、续局持久化、撤回、提示与 CLI 文件互通。Chromium 实际操作验证连走、导出、导入、刷新、撤回和终局；390 像素宽度下也完成了同一棋谱导入。[窄屏实测](evidence/board-mobile.png) · [操作结果](evidence/browser-check.txt) · [设计比较](table/design.md)
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

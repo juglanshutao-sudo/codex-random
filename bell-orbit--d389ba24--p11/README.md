@@ -2,7 +2,7 @@
 
 在一个调式中写出旋律，让另外一到八个声部按指定方向与距离，从三和弦中各选一音。把短句倒影、倒序、移调并排列成曲，再把独立音轨交给演奏者或 DAW。作品《After the threshold》用四个乐段演示同一动机如何离开和返回。
 
-[观看 27 秒有声动态谱](demo/after-the-threshold.mp4) · [下载 MIDI](demo/threshold/score.mid) · [打开全谱图](demo/threshold/score.svg) · [逐音核对](demo/threshold/events.csv)
+[观看 27 秒有声动态谱](demo/after-the-threshold.mp4) · [下载 MIDI](demo/threshold/score.mid) · [下载 MusicXML 总谱](demo/threshold/score.musicxml) · [打开全谱图](demo/threshold/score.svg) · [逐音核对](demo/threshold/events.csv)
 
 ![After the threshold 的三声部谱图](demo/threshold/score.svg)
 
@@ -36,7 +36,7 @@ python -m unittest -v
 创作者常须在规则变化后重新配和声并试奏，再将结果转给谱面或音序工具。music21 的使用文档实际演示了从乐谱数据选择不同导出格式的工作流；LilyPond 文档另以乐谱产生 MIDI 试听。由这些公开工作流推断的窄需求是，保留可改写的规则，同时把每次排列快速导出并逐音检查。未做用户访谈。2026-12-02 查阅了以下资料。
 
 - Arvo Pärt Centre 的《The Sound of Spirit》借《Für Alina》解释两条线及下方最近三和弦音关系。本项目采用逐音映射，并开放多个方向和次序；作品和旋律为原创，未摘录原作。[原文](https://www.arvopart.ee/en/arvo-part/article/the-sound-of-spirit/)
-- music21 用户指南第 8 章展示 Stream 写出 MIDI 与 MusicXML，再在外部软件中打开。这里选择事件表与 MIDI 逐音往返核对。成熟谱面交换和编辑功能仍以专门工具为准。[指南](https://music21.org/music21docs/usersGuide/usersGuide_08_installingMusicXML.html)
+- music21 用户指南第 8 章展示 Stream 写出 MIDI 与 MusicXML，再在外部软件中打开。这里选择事件表与 MIDI 逐音往返核对。V3 另用 music21 回读 MusicXML，与同一份事件表核对演奏音高和时值。[指南](https://music21.org/music21docs/usersGuide/usersGuide_08_installingMusicXML.html)
 - LilyPond 的 Creating MIDI files 一节说明同一音乐描述可用于排谱和试听。这里从同一事件序列绘制音高时间图、生成独立音轨，未实现出版级五线谱。[手册](https://lilypond.org/doc/v2.24/Documentation/notation/creating-midi-files)
 
 ## 验证与试听
@@ -53,6 +53,22 @@ python render.py my-first-cut/score.mid /usr/share/sounds/sf2/TimGM6mb.sf2 my-fi
 
 速度轨、音色设置、段落标记和音高输出构成可移植作品；不同 GM 音源的具体钟声、延音与余响会不同。所有音线共享主旋律节奏，此版本聚焦严格相对音级关系。未实现可变速、踏板、自由对位或实时演奏录入。
 
+## 交给乐谱编辑器
+
+V2 修正了首轮评审发现的标题字符问题。标题、段名、声部名和动机名必须是可写入 XML 的单行文本。输入含 U+FFFF 的标题时，编译器会在创建成品目录前报错。合法名称中的 `<`、`&` 等字符可在 SVG 和 MusicXML 中还原。[首轮复现](reviews/C.md) · [字符边界及跨小节测试](evidence/v3-tests.txt)
+
+V3 在每次编曲时生成 MusicXML 4.0 的 `score.musicxml`。用乐谱编辑器打开它，可以分声部阅读休止、跨小节连音、速度和乐段记号。输出按 4/4 分小节，末小节可不足四拍。低于 C0 的音在谱面升八度标记，并用移调信息还原实音。同一声部跨越低于 C0 与极高音区时，各声部在必须切换写谱音域的位置同步拆小节。配方中的分数拍必须能用每四分音符 480 刻度精确表示。五线谱的分页和布局由接收软件决定。[MusicXML 总谱](demo/threshold/score.musicxml)
+
+如需逐音验证，在安装了 music21 9.9.1 的 Python 环境从本目录执行以下命令。检查器会合并跨小节连音，并按实际发声音高逐条核对。随附示例的 3 个声部共 96 音，起音、时长和音高全部吻合。在新目录重新生成的配方、事件表、MIDI、SVG 和 MusicXML 与随附样例分别逐字节相同。[回读脚本](verify/read_score.py) · [事件表](demo/threshold/events.csv)
+
+```sh
+python verify/read_score.py demo/threshold
+```
+
+终验中发现 music21 9.9.1 读取低音八度移调时需要显式自然音阶移调步数；同一小节内频繁切换移调还可能让邻音误降八度。现已补足步数并按音域保持统一写谱位置。一个含三连休止、跨小节连音、MIDI 11 和 13 的两声部样例，以及三种小节内高低音交替，都经外部解析器核对实际发声音高。
+
 ## 来源与归属
 
-负责人 /root/p11，批次 20261201-d389ba24。代码、曲调、谱图均为本批原创。渲染依赖的 FluidSynth 使用 LGPL，所用 TimGM6mb 音色库由 Debian 以 GPL-2 打包；仓库仅含渲染结果，无第三方音色库文件。方法参考资料仅链接。V1 待独立评审，评审闭环与之后版本以实际报告为准。
+负责人 /root/p11，批次 20261201-d389ba24。代码、曲调、谱图均为本批原创。渲染依赖的 FluidSynth 使用 LGPL，所用 TimGM6mb 音色库由 Debian 以 GPL-2 打包；仓库仅含渲染结果，无第三方音色库文件。方法参考资料仅链接。
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

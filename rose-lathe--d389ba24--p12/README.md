@@ -69,3 +69,5 @@ python proof.py prints/two-tides.svg pen.svg
 | 种匣 | 14335.9205 | 18.4713 | 13.0615 |
 
 [V3 原始输出](evidence/two-tides-travel.json) 记录测量结果。最初尝试逐刀就近起笔，在《夜螺》上将抬笔距离升至 37.8021 mm，故改用跨刀动态规划。距离改善限于这些配方和候选位置，尚无实机节时测量。
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

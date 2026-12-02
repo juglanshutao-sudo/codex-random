@@ -1,0 +1,58 @@
+{
+  "project_id": "20261201-d389ba24-P05",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "path": "cover-ledger--d389ba24--p05",
+  "title": "地类流转账",
+  "category": "C",
+  "purpose": "核算两期分类地图的类别转移并追溯像元",
+  "main_user_action": "对齐两期分类栅格后核算类别迁移",
+  "core_mechanism": "对齐两期分类栅格，按有效掩膜分四类账。对有观测的地类组合累计像元和面积，留下见证坐标。",
+  "inputs_outputs": "两期同格栅格→转移表、分类增减和见证",
+  "technology": "系统 Python、GDAL、NumPy",
+  "keywords": [
+    "栅格面积",
+    "地类转移",
+    "掩膜"
+  ],
+  "run": "/usr/bin/python3 cover.py sample/2020.tif sample/2021.tif my-report",
+  "demo": "evidence/worldcover/transitions.csv",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/A.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "最终复验中",
+  "research": false,
+  "demand": true,
+  "quota": {
+    "research": false,
+    "demand": true,
+    "basis": "GRASS r.stats 和 ArcGIS Tabulate Area 记录了分析员比对分类图的工作流程。ESA 两期样本中，12,288 个成对有效像元有 2,537 个标签发生变化。",
+    "evidence": [
+      "sample/SOURCE.md",
+      "README.md",
+      "evidence/worldcover/audit.json"
+    ]
+  },
+  "evidence": [
+    "evidence/design.md",
+    "evidence/v1-sha256.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-sha256.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-sha256.txt",
+    "evidence/v3-tests.txt",
+    "evidence/worldcover/audit.json",
+    "evidence/worldcover/balance.csv",
+    "evidence/worldcover/transitions.csv",
+    "evidence/worldcover/unpaired.csv",
+    "sample/SOURCE.md",
+    "README.md"
+  ],
+  "limitations": "两年分类算法有别。地表是否真实变化需独立调查。",
+  "demand_evidence": "README.md",
+  "audience": "土地覆盖数据分析员"
+}

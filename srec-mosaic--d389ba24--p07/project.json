@@ -1,0 +1,53 @@
+{
+  "project_id": "20261201-d389ba24-P07",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "path": "srec-mosaic--d389ba24--p07",
+  "title": "地址拼片",
+  "category": "C",
+  "purpose": "审计和合并带稀疏地址的 S-record 文件",
+  "main_user_action": "无设备离线校验并合并 Motorola S-record 交付文件",
+  "core_mechanism": "为稀疏绝对地址上的每个字节保留文件和行号，列出冲突，并以独立于记录宽度的地址签名核对重编码。",
+  "inputs_outputs": "S-record 文件→合并记录、冲突地址与清单",
+  "technology": "Python 标准库，可选 GNU objcopy 互操作验证",
+  "keywords": [
+    "Motorola S-record",
+    "稀疏地址",
+    "来源追溯"
+  ],
+  "run": "python mosaic.py audit examples/lower.s19 examples/upper.s28",
+  "demo": "evidence/reframe-proof.txt",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/D.md"
+  ],
+  "version": "V3",
+  "source_commit": "61afe625692af72ea6b0cd543125c3253c0c5e91",
+  "status": "最终复验中",
+  "research": false,
+  "demand": true,
+  "quota": {
+    "research": false,
+    "demand": true,
+    "basis": "SRecord 的公开合并实例展示过同地址不同值的交接问题。示例将 64 KiB 边界两侧的字节重新分帧，回读后稀疏地址图的 SHA-256 相同。",
+    "evidence": [
+      "README.md",
+      "evidence/conflict.json",
+      "evidence/merge.json"
+    ]
+  },
+  "evidence": [
+    "evidence/conflict.json",
+    "evidence/merge.json",
+    "evidence/reframe-proof.txt",
+    "evidence/reframe.json",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v3-tests.txt",
+    "README.md"
+  ],
+  "limitations": "接收 Motorola S-record。逐字节保存来源的规模受内存约束，验证限于文件交接。",
+  "demand_evidence": "README.md",
+  "audience": "嵌入式制造文件维护者"
+}

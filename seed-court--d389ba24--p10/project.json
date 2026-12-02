@@ -1,18 +1,50 @@
 {
   "project_id": "20261201-d389ba24-P10",
+  "batch_id": "20261201-d389ba24",
   "slot": "P10",
-  "name": "种盘法庭",
   "owner": "/root/p10",
+  "path": "seed-court--d389ba24--p10",
+  "title": "种盘法庭",
   "category": "B",
-  "project_path": "seed-court--d389ba24--p10",
-  "version": "V1",
-  "status": "in_review",
   "purpose": "播棋对局与分支复盘",
-  "core_mechanism": "连续播种、空坑夺子、即时终局与可解释的变方搜索",
+  "main_user_action": "按 Kalah 规则播种、夺子、争取连走，挑战电脑并复盘",
+  "core_mechanism": "按 Kalah 规则连续播种、捕获及清扫终盘，用限深搜索逐手解释候选变招，浏览器与命令行交换同一棋谱。",
+  "inputs_outputs": "走子序列→比分与复盘",
+  "technology": "Python 标准库、本地 Web 棋盘、JSON 棋谱",
+  "keywords": [
+    "Kalah",
+    "播棋",
+    "对局复盘"
+  ],
   "run": "python court.py play --out match.json",
+  "demo": "evidence/board-desktop.png",
+  "review": "reviews/final.md",
+  "review_sources": [
+    "reviews/B.md"
+  ],
+  "version": "V4",
+  "source_commit": "4dde55cf52b6453553471e1b6932b24ee3680a78",
+  "status": "最终复验中",
+  "research": false,
+  "demand": false,
+  "quota": {
+    "research": false,
+    "demand": false,
+    "basis": "示例完整对局共 50 手，北方以 26 比 22 胜。浏览器可撤回、提示和导出，命令行可重开同一局的第 4 手研究不同走法。",
+    "evidence": []
+  },
   "evidence": [
     "evidence/match.json",
     "evidence/v1-analysis.txt",
-    "evidence/v0-tests.txt"
-  ]
+    "evidence/v0-tests.txt",
+    "evidence/board-desktop.png",
+    "evidence/board-mobile.png",
+    "evidence/browser-check.txt",
+    "evidence/test-final.txt",
+    "evidence/v1-game.txt"
+  ],
+  "limitations": "采用六坑 Kalah 规则。搜索有深度限制，局面估值随搜索深度而变。",
+  "name": "种盘法庭",
+  "project_path": "seed-court--d389ba24--p10",
+  "audience": "播棋玩家"
 }

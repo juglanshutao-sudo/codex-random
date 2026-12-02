@@ -65,3 +65,5 @@ python spatial_check.py --out replay
 - V2：按三名独立评审的实测，核对中心与两环的得失，加入同正则、同延迟的单标量训练对照，保留原实验数据。
 - V3：在新房间扩展至六个半径、八个方向及评审的横轴反例。新增增益解析解与增广最小二乘校验、采样去重及排除校准点的检查。七项测试通过。[独立评审 A](reviews/A.md) · [B](reviews/B.md) · [C](reviews/C.md)
 - 项目负责人 /root/p01，批次 20261201-d389ba24，P01。目录 seatfield--d389ba24--p01。
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)

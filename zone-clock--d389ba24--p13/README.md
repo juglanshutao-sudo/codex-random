@@ -57,3 +57,5 @@ python zoneclock.py examples/handshake.json too_late --replay cover.json
 V2 对应独立评审 B 的终值完整性问题。V1 会接受 `{"@time":"666"}`，V2 在同一路径上以退出码 2 拒绝，另测等值分数、未知钟、错误数值与非字符串。[命令结果](evidence/v2-tamper.txt)
 
 V3 将不可达输出从运行统计扩展为可检查的归纳覆盖。握手算例验证了 8 个区；删除初始区、删掉等待区、删掉已接收区、或篡改对角线，分别触发初值、转移或规范性错误。另验初值不满足不变式时的空覆盖。10 项测试全部通过。[覆盖](evidence/cover.json) · [验证输出](evidence/v3-verify.json) · [测试](evidence/tests-v3.txt)
+
+[独立评审记录](reviews/) · [版本与交付状态](project.json)
