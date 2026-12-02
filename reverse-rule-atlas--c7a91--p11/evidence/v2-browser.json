@@ -1,0 +1,74 @@
+{
+  "subjects": {
+    "source": {
+      "rule": 90,
+      "rows": [
+        "0101101",
+        "1011000"
+      ],
+      "action": "Save source pair",
+      "reopened": true
+    },
+    "plate": {
+      "rule": 30,
+      "rows": [
+        "0101101",
+        "1010000"
+      ],
+      "action": "Save fork pair",
+      "reopened": true
+    },
+    "difference": {
+      "rule": 30,
+      "rows": [
+        "0101101",
+        "1010000"
+      ],
+      "action": "Save fork pair",
+      "reopened": true
+    }
+  },
+  "mobileTransport": [
+    {
+      "width": 320,
+      "rewindY": 550.40625,
+      "originY": 550.40625
+    },
+    {
+      "width": 390,
+      "rewindY": 554,
+      "originY": 554
+    }
+  ],
+  "http": [
+    [
+      "/",
+      200
+    ],
+    [
+      "/favicon.svg",
+      200
+    ],
+    [
+      "/src/app.mjs",
+      200
+    ],
+    [
+      "/src/engine.mjs",
+      200
+    ],
+    [
+      "/src/model.mjs",
+      200
+    ],
+    [
+      "/src/proof.mjs",
+      200
+    ],
+    [
+      "/style.css",
+      200
+    ]
+  ],
+  "errors": []
+}

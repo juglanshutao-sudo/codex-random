@@ -22,12 +22,20 @@ export function newAtlas(){
 export function checkpoint(plate, time) {
   return {anchor:time,rule:plate.rule,pair:travel(plate.pair,plate.rule,time-plate.anchor)};
 }
+export function endpointSubject(atlas) {
+  const plate=atlas.plates[atlas.active];
+  return atlas.view==='source' ? plate.reference : plate;
+}
+export function portablePair(subject,time) {
+  return {format:'reverse-rule-pair',version:1,...checkpoint(subject,time)};
+}
 export function createFork(atlas) {
   if(atlas.plates.length>=MAX_PLATES) throw Error('The atlas holds 12 plates. Save this atlas and start another.');
   const old=atlas.plates[atlas.active];
-  const reference=checkpoint(old,atlas.probe);
+  const reference=checkpoint(endpointSubject(atlas),atlas.probe);
+  const sourcePlate=atlas.view==='source' ? old.source.plate : atlas.active;
   const fork={...reference,name:'Fork '+String(atlas.plates.length).padStart(2,'0'),pair:[reference.pair[0],flip(reference.pair[1],atlas.cell)],reference,
-    source:{plate:atlas.active,cell:atlas.cell,time:atlas.probe}};
+    source:{plate:sourcePlate,cell:atlas.cell,time:atlas.probe}};
   atlas.plates.push(fork);
   atlas.active=atlas.plates.length-1;
   atlas.time=atlas.probe;

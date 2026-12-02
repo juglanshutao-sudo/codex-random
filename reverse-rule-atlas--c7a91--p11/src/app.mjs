@@ -1,5 +1,6 @@
 import {flip} from './engine.mjs';
-import {palettes,studies,newAtlas,createPlate,createFork,checkpoint,readAtlas,LIMIT,MAX_PLATES} from './model.mjs';
+import {palettes,studies,newAtlas,createPlate,createFork,portablePair,endpointSubject,readAtlas,LIMIT,MAX_PLATES} from './model.mjs';
+import {makeWitness,readEndpoint} from './recovery.mjs';
 import {proof,printSVG} from './proof.mjs';
 const $=id=>document.getElementById(id);
 let state=newAtlas(), page=0, timer=null, direction=0, toastTimer, mark=false, fileRequest=0;
@@ -59,21 +60,30 @@ function draw(){
   $('differenceCount').textContent=state.view==='difference'?p.changed+' differing cells within this print.':'The source is frozen at the moment of forking.';
 }
 function render(){
-  const p=plate(),[past,future,paper]=palettes[state.palette],width=p.pair[0].length;
+  const p=plate(),subject=endpointSubject(state),frozen=state.view==='source',diff=state.view==='difference';
+  const [past,future,paper]=palettes[state.palette],width=subject.pair[0].length;
+  const sourceName=p.source?state.plates[p.source.plate].name:'';
+  $('settingsTitle').textContent=frozen?'Frozen source':p.reference?'Fork settings':'Plate settings';
+  $('sourceInfo').textContent=p.source?'Source · '+sourceName+' · R. '+p.reference.rule+' · t '+fmt(p.source.time):'';
+  $('editLabel').textContent=frozen?'Inspect cells':'Edit cells';
+  $('pairLabel').textContent=frozen?'Save source pair':p.reference?'Save fork pair':'Save current pair';
+  $('forkLabel').textContent=frozen?'Fork source':diff?'Fork active plate':'Fork at probe';
+  $('ruleHint').textContent=frozen?'Rule and seeds are frozen. Select Fork plate to edit the branch.':'Tap a triplet to change its output bit.';
+  $('rule').disabled=frozen;
   for(const [k,v] of Object.entries({past,future,paper}))document.documentElement.style.setProperty('--'+k,v);
-  $('title').textContent=p.name;
-  $('folio').textContent='CELLULAR STUDIES   /   PLATE '+number(state.active+1);
-  $('ruleStamp').textContent='R. '+String(state.view==='source'?p.reference.rule:p.rule).padStart(3,'0');
+  $('title').textContent=frozen?sourceName:p.name;
+  $('folio').textContent='CELLULAR STUDIES   /   PLATE '+number(state.active+1)+(frozen?'   /   SOURCE':diff?'   /   DIFFERENCE':'');
+  $('ruleStamp').textContent='R. '+String(subject.rule).padStart(3,'0');
   $('plateCount').textContent=state.plates.length+' '+(state.plates.length===1?'PLATE':'PLATES');
-  $('rule').value=p.rule;$('radius').value=state.radius;$('time').textContent=fmt(state.time);
+  $('rule').value=subject.rule;$('radius').value=state.radius;$('time').textContent=fmt(state.time);
   $('cell').max=width-1;$('cell').value=state.cell;$('probeTime').value=state.probe;
   $('compareSection').hidden=!p.reference;$('compare').value=state.view;
   const legend=$('legend');legend.replaceChildren(element('i','','ink past'),document.createTextNode(state.view==='difference'?'Removed':'Past'),element('i','','ink future'),document.createTextNode(state.view==='difference'?'Added':'Future'));
   $('paletteName').textContent=state.palette;
   [...$('inks').children].forEach(b=>setPressed(b,b.title===state.palette));
-  [...$('truth').children].forEach((b,i)=>{const bit=(p.rule>>(7-i))&1;b.lastChild.textContent=bit;setPressed(b,Boolean(bit));});
+  [...$('truth').children].forEach((b,i)=>{b.disabled=frozen;const bit=(subject.rule>>(7-i))&1;b.lastChild.textContent=bit;setPressed(b,Boolean(bit));});
   const strips=$('strips');strips.replaceChildren();
-  p.pair.forEach((row,i)=>{
+  subject.pair.forEach((row,i)=>{
     const s=element('div','','strip'),r=element('div');s.append(element('label',fmt(p.anchor-1+i)),r);strips.append(s);
     for(const bit of row)r.append(element('i','',bit==='1'?'on':''));
   });
@@ -127,9 +137,9 @@ function dialog(title){
 $('close').onclick=()=>$('dialog').close();
 $('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close();}});
 function seeds(){
-  const body=dialog('Edit seed cells'),p=plate(),w=p.pair[0].length,max=Math.ceil(w/8)-1;
+  const frozen=state.view==='source',body=dialog(frozen?'Frozen seed cells':'Edit seed cells'),p=endpointSubject(state),w=p.pair[0].length,max=Math.ceil(w/8)-1;
   page=Math.max(0,Math.min(page,max));
-  body.append(element('p','Toggle either seed row. Evolution is recalculated in both time directions.'));
+  body.append(element('p',frozen?'These are the two frozen source rows. Highlighted cells are 1.':'Toggle either seed row. Evolution is recalculated in both time directions.'));
   const pager=element('div','','pager'),prev=button('←',()=>{page--;seeds();}),next=button('→',()=>{page++;seeds();});
   prev.setAttribute('aria-label','Previous seed cells');next.setAttribute('aria-label','Next seed cells');prev.disabled=page===0;next.disabled=page===max;
   pager.append(prev,element('output','Cells '+(page*8)+'–'+Math.min(w-1,page*8+7)+' of '+w),next);body.append(pager);
@@ -138,7 +148,7 @@ function seeds(){
     const group=element('div','','seedrow');body.append(group);
     for(let x=page*8;x<Math.min(w,page*8+8);x++){
       const b=button(x,()=>{p.pair[i]=flip(p.pair[i],x);setPressed(b,p.pair[i][x]==='1');render();});
-      b.setAttribute('aria-label','Generation '+(p.anchor-1+i)+' cell '+x);setPressed(b,row[x]==='1');group.append(b);
+      b.disabled=frozen;b.setAttribute('aria-label','Generation '+(p.anchor-1+i)+' cell '+x);setPressed(b,row[x]==='1');group.append(b);
     }
   });
 }
@@ -166,6 +176,7 @@ function notes(){
     ['Write a rule','The eight triplets run from 111 to 000. A pale square is 1. The number below each triplet is the output of that neighbourhood. Tap to invert it or enter a rule from 0 to 255.'],
     ['Reverse a run','At each cell, the next bit equals the previous-generation bit XOR the rule output for the current neighbourhood. The same operation reconstructs the earlier bit from the next one. Rewind runs this inverse.'],
     ['Branch a proof','Click the print, use its arrow keys, or enter a probe generation and cell. Fork at probe flips that single cell. Use Compare with source to inspect the preserved source, fork, or changed cells.'],
+    ['Recover an earlier pair','Open a standalone endpoint, choose Recover earlier pair and enter a target generation. Load a separately saved checkpoint to compare both rows bit by bit. Save witness keeps inputs and the computed result for command-line replay.'],
     ['Keep your work','Save atlas stores every plate, fork and its source. Save current pair stores only two rows and the rule at the displayed generation. Open accepts either JSON file. Export print produces a vector SVG of the current view.']
   ])body.append(element('h3',head),element('p',txt));
 }
@@ -173,8 +184,72 @@ $('notes').onclick=notes;$('footNotes').onclick=notes;
 function download(name,content,type){
   const url=URL.createObjectURL(new Blob([content],{type}));const a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function recovery(){
+  const endpoint=portablePair(endpointSubject(state),state.time);
+  const body=dialog('Recover a state pair');
+  const info=element('p','Start from the two rows at t '+fmt(endpoint.anchor)+' · rule '+endpoint.rule+' · '+endpoint.pair[0].length+' cells.');
+  const target=element('input');target.type='number';target.min=-LIMIT;target.max=LIMIT;
+  target.value=Math.max(-LIMIT,endpoint.anchor-24);target.id='recoveryTime';
+  const label=element('label','Target generation');label.htmlFor=target.id;
+  const controls=element('div','','recoverycontrols');controls.append(label,target);
+  const upload=element('input');upload.type='file';upload.accept='.json,application/json';upload.id='compareFile';upload.hidden=true;
+  const compare=button('Compare saved pair…',()=>upload.click());
+  controls.append(compare,upload);
+  const output=element('section','','recoveryoutput'), actions=element('div','','dialogactions');
+  const use=button('Use recovered plate',()=>{
+    if(!reconstructed||state.plates.length>=MAX_PLATES)return;
+    state.plates.push({name:'Recovery '+fmt(reconstructed.anchor),anchor:reconstructed.anchor,rule:reconstructed.rule,pair:[...reconstructed.pair],source:null,reference:null});
+    choosePlate(state.plates.length-1);$('dialog').close();
+  });
+  use.id='useRecovered';
+  const save=button('Save witness',()=>{if(witness)download('recovery-witness.json',JSON.stringify(witness,null,2),'application/json');});
+  save.id='saveWitness';actions.append(use,save);
+  body.append(info,controls,output,actions);
+  let observed=null,reconstructed=null,witness=null,attempt=0;
+  const fail=message=>{
+    output.replaceChildren(element('p',message));output.setAttribute('role','alert');use.disabled=save.disabled=true;
+    reconstructed=witness=null;
+  };
+  function show(){
+    const t=target.valueAsNumber;
+    if(!Number.isInteger(t)||Math.abs(t)>LIMIT){fail('Enter a whole target generation from −1024 to +1024.');return;}
+    witness=observed?makeWitness(endpoint,observed):null;
+    reconstructed=portablePair(endpoint,t);
+    const steps=t-endpoint.anchor;
+    output.removeAttribute('role');
+    output.replaceChildren(element('h3',steps===0?'At the endpoint':Math.abs(steps)+' steps '+(steps<0?'backward':'forward')));
+    const detail=witness?(witness.result.matched?'Every bit matches the saved pair.':witness.result.mismatches.flat().length+' mismatched bits in the saved pair.'):'Load a checkpoint from this generation to compare both rows.';
+    const result=element('p',detail);result.id='recoveryVerdict';output.append(result);
+    reconstructed.pair.forEach((row,i)=>{
+      const line=element('div','','recoveryrow');
+      line.append(element('div','RECONSTRUCTED · T '+fmt(t-1+i),'seedlabel'));
+      const bits=element('code'),miss=new Set(witness?.result.mismatches[i]||[]);
+      for(let x=0;x<row.length;x++){
+        const bit=miss.has(x)?element('mark',row[x]):document.createTextNode(row[x]);bits.append(bit);
+        if((x+1)%8===0)bits.append(document.createTextNode(' '));
+      }
+      line.append(bits);
+      if(miss.size)line.append(element('p','Different at cells '+[...miss].join(', ')+'.'));
+      output.append(line);
+    });
+    use.disabled=state.plates.length>=MAX_PLATES;save.disabled=!witness;
+  }
+  target.oninput=()=>{attempt++;observed=null;show();};
+  upload.onchange=async()=>{
+    const file=upload.files[0];upload.value='';if(!file)return;
+    const id=++attempt;
+    try{
+      if(file.size>256000)throw Error('File exceeds the 256 KB limit.');
+      const fileData=readEndpoint(JSON.parse(await file.text()));
+      if(id!==attempt)return;
+      observed=fileData;target.value=observed.anchor;show();
+    }catch(err){if(id===attempt){observed=null;fail('Cannot compare. '+err.message);}}
+  };
+  show();
+}
+$('recover').onclick=recovery;
 $('save').onclick=()=>download('reverse-rule-atlas.json',JSON.stringify(state,null,2),'application/json');
-$('pair').onclick=()=>download('state-pair-'+state.time+'.json',JSON.stringify({format:'reverse-rule-pair',version:1,...checkpoint(plate(),state.time)},null,2),'application/json');
+$('pair').onclick=()=>download((state.view==='source'?'source':plate().reference?'fork':'state')+'-pair-'+state.time+'.json',JSON.stringify(portablePair(endpointSubject(state),state.time),null,2),'application/json');
 $('export').onclick=()=>download('plate-'+number(state.active+1)+'-'+state.view+'-t'+state.time+'.svg',printSVG(state),'image/svg+xml');
 $('open').onclick=()=>{stop();$('file').click();};
 $('file').onchange=async e=>{
