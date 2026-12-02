@@ -90,8 +90,9 @@ def solve(function, lo, hi, *, method="hybrid", tolerance=1e-8, budget=128):
             y = float(function(x))
             if not isfinite(y):
                 raise ValueError("nonfinite function value")
-        except (ArithmeticError, ValueError, TypeError) as exc:
-            event.update(error=str(exc), bracket=certificate(bracket))
+        except Exception as exc:
+            # An ordinary callback failure is still a charged observation.
+            event.update(error=str(exc), error_type=type(exc).__name__, bracket=certificate(bracket))
             return finish("evaluation_error")
         event["fx"] = y
         point = (x, y)
