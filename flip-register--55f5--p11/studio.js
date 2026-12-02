@@ -31,6 +31,14 @@ const seconds=ms=>(ms/1000).toFixed(2)+" s";
 const status=t=>{$("status").textContent=t};
 const safeName=()=>project.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"") || "clip";
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
+function inkInfo(index) {
+  if(index === 0) return {name:"Transparent", description:"Transparent", button:"Transparent"};
+  const hex=project.palette[index].toUpperCase();
+  const stock=Flip.inks.indexOf(hex,1);
+  const name=stock>=1 ? Flip.names[stock] : "Ink "+pad(index);
+  const description=name+" · "+hex;
+  return {name,description,button:stock>=1 ? name+" ink" : description};
+}
 function raster(pixels, context, ghost=null) {
   const image=context.createImageData(W,H), colors=project.palette.map(rgb);
   for(let i=0;i<pixels.length;i++){
@@ -90,12 +98,12 @@ function render(){
   $("state").textContent=playing?"Playing":"Edit mode";
   icon($("play").querySelector("i"),playing?"pause":"play");
   $("play").querySelector("span").textContent=playing?"Pause":"Play loop";
-  $("ink-name").textContent=erase?"Transparent":Flip.names[ink];
-  $("hex").textContent=erase?"ALPHA 0":p.palette[ink];
+  $("ink-name").textContent=inkInfo(erase?0:ink).name;
+  $("hex").textContent=erase?"ALPHA 0":p.palette[ink].toUpperCase();
   Array.from($("palette").children).forEach((b,i)=>{
     b.style.setProperty("--color",p.palette[i+1]);
     b.setAttribute("aria-pressed",String(i+1===ink && !erase));
-    b.title=Flip.names[i+1]+" · "+p.palette[i+1];
+    const info=inkInfo(i+1); b.title=info.description; b.setAttribute("aria-label",info.button);
   });
   syncStrip();drawBoard();
 }
@@ -108,7 +116,7 @@ function reveal(){
 function edited(message){dirty=true;status(message)}
 for(let i=1;i<Flip.inks.length;i++){
   const b=document.createElement("button");b.className="swatch";
-  b.setAttribute("aria-label",Flip.names[i]+" ink");b.onclick=()=>selectInk(i);$("palette").append(b);
+  b.onclick=()=>selectInk(i);$("palette").append(b);
 }
 function stop(){
   if(!playing) return;playing=false;cancelAnimationFrame(raf);render();
@@ -169,7 +177,7 @@ board.onkeydown=e=>{
     if(paint(...cursor,["Delete","Backspace"].includes(e.key)||erase?0:ink)) edited("Frame "+pad(selected+1)+" edited");
     thumb(selected);
   }
-  drawBoard();board.setAttribute("aria-label","Pixel drawing board, X "+cursor[0]+", Y "+cursor[1]+", "+Flip.names[frame().pixels[cursor[1]*W+cursor[0]]]+". Arrows move, Enter draws, Delete erases.");
+  drawBoard();board.setAttribute("aria-label","Pixel drawing board, X "+cursor[0]+", Y "+cursor[1]+", "+inkInfo(frame().pixels[cursor[1]*W+cursor[0]]).description+". Arrows move, Enter draws, Delete erases.");
 };
 function changeHold(n){
   if(!Number.isInteger(n) || n<20 || n>5000){status("Enter a whole exposure from 20 to 5000 ms.");render();return}
