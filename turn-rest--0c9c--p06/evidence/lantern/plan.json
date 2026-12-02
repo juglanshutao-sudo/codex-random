@@ -4,6 +4,7 @@
   "layout": "single",
   "capacity": 6,
   "required_s": 1.5,
+  "tempo_percent": 100.0,
   "measures": 12,
   "duration_s": 34.0,
   "tempo": [
@@ -77,11 +78,10 @@
       "at": 2.857142857142857,
       "before": 0.0,
       "after": 0.0,
-      "start": 2.857142857142857,
-      "end": 2.857142857142857,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / G5",
         "谱表 2 / 声部 2 / E3"
@@ -90,6 +90,13 @@
         "谱表 1 / 声部 1 / E5",
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 2.857142857142857,
+      "end": 2.857142857142857,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -99,17 +106,25 @@
       "at": 5.714285714285714,
       "before": 0.0,
       "after": 0.0,
-      "start": 5.714285714285714,
-      "end": 5.714285714285714,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "跨小节延音：谱表 2 / 声部 2 / C3",
+      "caveats": [],
+      "held": [
+        "谱表 2 / 声部 2 / C3"
+      ],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 2 / 声部 2 / C3"
       ],
       "attack": [
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 5.714285714285714,
+      "end": 5.714285714285714,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "跨小节延音：谱表 2 / 声部 2 / C3",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -119,11 +134,10 @@
       "at": 8.571428571428571,
       "before": 0.0,
       "after": 0.0,
-      "start": 8.571428571428571,
-      "end": 8.571428571428571,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / G3"
@@ -132,6 +146,13 @@
         "谱表 1 / 声部 1 / G5",
         "谱表 2 / 声部 2 / G3"
       ],
+      "start": 8.571428571428571,
+      "end": 8.571428571428571,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -141,11 +162,10 @@
       "at": 11.428571428571429,
       "before": 1.4285714285714286,
       "after": 0.7142857142857143,
-      "start": 10.0,
-      "end": 12.142857142857142,
-      "seconds": 2.142857142857143,
-      "status": "fits",
-      "reason": "可在所列区间完成翻页",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / G5",
         "谱表 2 / 声部 2 / G3"
@@ -154,6 +174,13 @@
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 10.0,
+      "end": 12.142857142857142,
+      "seconds": 2.142857142857143,
+      "status": "fits",
+      "reason": "可在所列区间完成翻页",
+      "physical_turn": true,
+      "max_tempo_percent": 142.85714285714286,
       "exact_seconds": "15/7"
     },
     {
@@ -163,11 +190,10 @@
       "at": 14.285714285714286,
       "before": 0.0,
       "after": 0.0,
-      "start": 14.285714285714286,
-      "end": 14.285714285714286,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / E5",
         "谱表 2 / 声部 2 / C3"
@@ -176,6 +202,13 @@
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 14.285714285714286,
+      "end": 14.285714285714286,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -185,11 +218,10 @@
       "at": 17.142857142857142,
       "before": 0.0,
       "after": 0.0,
-      "start": 17.142857142857142,
-      "end": 17.142857142857142,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / F5",
         "谱表 2 / 声部 2 / D3"
@@ -198,6 +230,13 @@
         "谱表 1 / 声部 1 / D5",
         "谱表 2 / 声部 2 / D3"
       ],
+      "start": 17.142857142857142,
+      "end": 17.142857142857142,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -207,17 +246,23 @@
       "at": 20.0,
       "before": 0.7142857142857143,
       "after": 0.5,
-      "start": 19.285714285714285,
-      "end": 20.5,
-      "seconds": 1.2142857142857142,
-      "status": "short",
-      "reason": "可分配空窗不足，还差 0.286 秒",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 2 / 声部 2 / D3"
       ],
       "attack": [
         "谱表 2 / 声部 2 / F3"
       ],
+      "start": 19.285714285714285,
+      "end": 20.5,
+      "seconds": 1.2142857142857142,
+      "status": "short",
+      "reason": "翻页时段还差 0.286 秒",
+      "physical_turn": false,
+      "max_tempo_percent": 80.95238095238095,
       "exact_seconds": "17/14"
     },
     {
@@ -227,11 +272,10 @@
       "at": 22.0,
       "before": 0.0,
       "after": 0.0,
-      "start": 22.0,
-      "end": 22.0,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / G5",
         "谱表 2 / 声部 2 / F3"
@@ -240,6 +284,13 @@
         "谱表 1 / 声部 1 / F5",
         "谱表 2 / 声部 2 / F3"
       ],
+      "start": 22.0,
+      "end": 22.0,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -249,11 +300,10 @@
       "at": 24.0,
       "before": 0.0,
       "after": 0.0,
-      "start": 24.0,
-      "end": 24.0,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / F3"
@@ -262,6 +312,13 @@
         "谱表 1 / 声部 1 / G5",
         "谱表 2 / 声部 2 / G3"
       ],
+      "start": 24.0,
+      "end": 24.0,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     },
     {
@@ -271,11 +328,10 @@
       "at": 26.0,
       "before": 0.5,
       "after": 1.0,
-      "start": 25.5,
-      "end": 27.0,
-      "seconds": 1.5,
-      "status": "fits",
-      "reason": "可在所列区间完成翻页",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / G3"
@@ -284,6 +340,13 @@
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 25.5,
+      "end": 27.0,
+      "seconds": 1.5,
+      "status": "fits",
+      "reason": "可在所列区间完成翻页",
+      "physical_turn": true,
+      "max_tempo_percent": 100.0,
       "exact_seconds": "3/2"
     },
     {
@@ -293,11 +356,10 @@
       "at": 30.0,
       "before": 0.0,
       "after": 0.0,
-      "start": 30.0,
-      "end": 30.0,
-      "seconds": 0.0,
-      "status": "short",
-      "reason": "线前需奏至小节末，线后立即接音",
+      "caveats": [],
+      "held": [],
+      "left_all_rest": false,
+      "right_all_rest": false,
       "release": [
         "谱表 1 / 声部 1 / E5",
         "谱表 2 / 声部 2 / C3"
@@ -306,6 +368,13 @@
         "谱表 1 / 声部 1 / C5",
         "谱表 2 / 声部 2 / C3"
       ],
+      "start": 30.0,
+      "end": 30.0,
+      "seconds": 0.0,
+      "status": "short",
+      "reason": "线前需奏至小节末，线后立即接音",
+      "physical_turn": false,
+      "max_tempo_percent": 0.0,
       "exact_seconds": "0"
     }
   ],

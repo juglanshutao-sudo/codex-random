@@ -42,10 +42,44 @@ class Rehearsal(unittest.TestCase):
         self.assertEqual([p['action'] for p in d['pages']],['turn','spread','turn','end'])
         self.assertEqual(sum(e['status']=='fits' for e in d['boundaries']),0)
 
+    def test_full_window_and_shared_rest(self):
+        source = ROOT / 'examples/only-turn.musicxml'
+        d,_ = plan(source,1,F('2.5'),'single',F(96))
+        self.assertEqual(d['result']['trouble'],0)
+        self.assertEqual(d['boundaries'][0]['exact_seconds'],'3')
+        tree = ET.parse(source)
+        middle = ET.fromstring('<measure number="rest"><note><rest/><duration>4</duration></note></measure>')
+        tree.find('part').insert(1,middle)
+        with tempfile.TemporaryDirectory() as td:
+            three = Path(td)/'three.musicxml'
+            tree.write(three)
+            d,_ = plan(three,1,F('2.5'),'single',F(96))
+            first, second = d['boundaries']
+            self.assertEqual([first['exact_seconds'],second['exact_seconds']],['5','2'])
+            self.assertEqual(first['end'],second['start'])
+            self.assertEqual(d['result']['trouble'],1)
+            book,_ = plan(three,1,F('2.5'),'book',F(96))
+            self.assertEqual(book['boundaries'][0]['exact_seconds'],'7')
+            self.assertEqual(book['result']['trouble'],0)
+
     def test_short_score(self):
         d,_ = plan(LANTERN,12,F(1),'single',F(96))
         self.assertEqual(d['result']['turns'],0)
         self.assertEqual(d['result']['trouble'],0)
+
+    def test_rehearsal_speed_and_unmatched_tie(self):
+        normal,_ = plan(LANTERN,6,F('1.5'),'single',F(96))
+        fast,_ = plan(LANTERN,6,F('1.5'),'single',F(96),F(110))
+        self.assertEqual(fast['boundaries'][9]['exact_seconds'],'15/11')
+        self.assertEqual(fast['boundaries'][9]['max_tempo_percent'],100)
+        self.assertEqual(normal['result']['trouble'],0)
+        self.assertGreater(fast['result']['trouble'],0)
+        tree = ET.parse(LANTERN)
+        note = tree.find('.//note[tie]')
+        note.remove(note.find('tie'))
+        bars,_,warnings = read_score(tree.getroot(),F(96))
+        self.assertTrue(any('配对' in x for x in warnings))
+        self.assertTrue(any('配对' in x for x in bars[2].caveats))
 
     def test_offset_uses_sound_attribute(self):
         r = ET.parse(LANTERN).getroot()

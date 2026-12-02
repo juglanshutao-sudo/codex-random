@@ -48,7 +48,7 @@ def report(data):
     for p in data['pages']:
         if p['action'] == 'turn':
             e = edges[p['last']-1]
-            detail = f'{badge(e)} {h(e["reason"])}<br><small>时段 {timing(e)} · 末音 {h("、".join(e["release"]) or "全小节休止")} · 入口 {h("、".join(e["attack"]) or "全小节休止")}</small>'
+            detail = f'{badge(e)} {h(e["reason"])}<br><small>时段 {timing(e)} · 时长门限对应原速 {e["max_tempo_percent"]:.1f}% · 末音 {h("、".join(e["release"]) or "全小节休止")} · 入口 {h("、".join(e["attack"]) or "全小节休止")}</small>'
             duration = f'{e["seconds"]:.3f} s'
         else:
             detail = '同一跨页，可继续读下一页' if p['action']=='spread' else '终曲'
@@ -61,10 +61,10 @@ def report(data):
     m, b = data['result'], data['fixed_fill']
     warnings = ''.join(f'<p>{h(v)}</p>' for v in data['warnings'])
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(data["title"])} · 谱隙翻页单</title><style>{CSS}</style><main>
-<header><div class="brand">TURN REST ／ 演奏翻页单</div><h1 class="title">{h(data["title"])}</h1><div class="meta">{h(data["part"])}　·　{data["measures"]} 小节　·　{layout}　·　每页至多 {data["capacity"]} 小节</div></header>
+<header><div class="brand">TURN REST ／ 演奏翻页单</div><h1 class="title">{h(data["title"])}</h1><div class="meta">{h(data["part"])}　·　{data["measures"]} 小节　·　{layout}　·　每页至多 {data["capacity"]} 小节　·　原速 {data["tempo_percent"]:g}%</div></header>
 <div class="stats"><span><b>{m["pages"]}</b> 页</span><span><b>{m["turns"]}</b> 次翻页</span><span><b>{m["trouble"]}</b> 处需处理</span><span><b>{data["required_s"]:g}</b> 秒动作时间</span></div>
 <h2>排版与排练</h2><div class="scroll"><table class="wide"><thead><tr><th>页</th><th>谱上小节</th><th>可用时长</th><th>页末动作与依据</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p>每页装满的对照方案共 {b["pages"]} 页，{b["trouble"]} 处需处理。排版谱 <b>marked.musicxml</b> 已写入建议断页。导入记谱软件时启用原分页，打印前检查实际行距与装订起始面。</p>
-<div class="notes"><p>时段为从谱首起、按速度记号推算的秒数。先在原谱认清末音与下一个入口，再试翻。每个相邻小节仅分配靠近小节线的一半实时时长，以免两次翻页占用同一段休止。</p>{warnings}</div>
+<div class="notes"><p>时段为从谱首起、按速度记号推算的秒数。速度百分比仅用于本单计时。先在原谱认清末音与下一个入口，再试翻。可用时段覆盖小节线两侧的实际休止。相邻两次物理翻页共同占用一个整休止小节时，各分一半。未选边界的逐线表数值表示单独在该处翻的机会。</p>{warnings}</div>
 <details><summary>逐线核对（{len(edges)} 处）</summary><div class="scroll"><table class="wide"><thead><tr><th>顺序 · 摆位</th><th>线前 + 线后原始休止 / s</th><th>分配时段</th><th>判断</th></tr></thead><tbody>{''.join(ledger)}</tbody></table></div></details>
 </main></html>"""

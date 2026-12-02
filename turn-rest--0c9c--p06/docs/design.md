@@ -12,7 +12,7 @@ W3C MusicXML 4.0 核心时序：duration（divisions），chord 不移动游标�
 https://www.w3.org/2021/06/musicxml40/tutorial/midi-compatible-part/
 https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/sound/
 与库内 MeterWalk 最接近。其结果为逐小节时值核对。此处需从多谱表音占用和空窗边缘建立分秒证据、给出单双页安排和可导入谱。固定每页分组是对照。
-V0：跨线连音、60→120 的手算反例。/tmp/0c9-p06/spike.py。
+V0：跨线连音、60→120 的手算反例。evidence/v0_spike.py。
 V1：标准库 Python CLI；单演奏分谱，MXL、XML，两变量分页路径，导出标记谱、HTML、JSON及所有边界。危险页保留原因，错输入纠正后重试。保留原创连线练习和外部 CC0 舒曼实谱。
 V2：由负责人转交独立评审，根据复现修复，以保留输入复验。
 V3：通过实谱与手算、固定分页对比和打印核对缩小实用差距。重点是识别双面同展开页、避免误报翻页、在原谱落实分页与复验。

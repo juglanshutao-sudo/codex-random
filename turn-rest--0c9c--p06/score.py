@@ -1,5 +1,6 @@
 """Measure-aligned note occupancy and a piecewise-constant quarter-note clock."""
 from bisect import bisect_right
+from collections import defaultdict
 from dataclasses import dataclass, field
 from fractions import Fraction as F
 import copy
@@ -188,6 +189,32 @@ def read_score(root, fallback):
     if F(0) not in tempo:
         warnings.add(f'开头缺少速度标记，使用指定的每分钟 {fallback} 个四分音符。')
         tempo[F(0)] = fallback
+    # Pair sounding ties at exact quarter positions. A hand or staff may
+    # change across the barline, so a unique cross-staff pitch also qualifies.
+    endpoints = defaultdict(list)
+    for bar in bars:
+        for note in bar.notes:
+            if 'stop' in note.ties:
+                endpoints[note.start, note.key[-1]].append(note)
+    uncertain = set()
+    for i, bar in enumerate(bars):
+        for note in bar.notes:
+            if 'start' not in note.ties:
+                continue
+            matches = endpoints[note.end, note.key[-1]]
+            target = next((n for n in matches if n.key == note.key), None)
+            if target is None and len(matches) == 1:
+                target = matches[0]
+            if target:
+                matches.remove(target)
+            else:
+                uncertain.add(i)
+    unmatched_stops = {id(n) for notes in endpoints.values() for n in notes}
+    uncertain.update(i for i,b in enumerate(bars) if any(id(n) in unmatched_stops for n in b.notes))
+    for i in sorted(uncertain):
+        bars[i].caveats.append('延音起止无法逐项配对，请查原谱')
+    if uncertain:
+        warnings.add('延音配对待核的小节：' + '、'.join(bars[i].label for i in sorted(uncertain)) + '。')
     return bars, Clock(tempo), sorted(warnings)
 
 
