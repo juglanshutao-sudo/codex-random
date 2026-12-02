@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>押色 · 可裁切牌组与晒架</title><link rel="stylesheet" href="paper.css"><main id="sheets"></main><script src="../src/prints.js"></script><script>
+const owners={A:'炭黑',B:'朱砂'};
+const plate=v=>`<article class="card plate"><div class="top"><span>版 单 · PLATE</span><span>CE / 0${v}</span></div><div class="image">${landscape(v)}</div><div class="name"><strong>${PLATES[v][0]}</strong><b>${v}</b></div><div class="latin">${PLATES[v][1]}</div><div class="base"><span>入库 +${v}</span><span>押中 +${v*2}</span></div></article>`;
+function bid(owner,v){
+ let s='',c=owner==='A'?'#242923':'#b9432b';
+ for(let i=0;i<v;i++){
+  const x=14+i*30;
+  if(owner==='A')s+=`<g fill="${c}"><rect x="${x}" y="22" width="15" height="73"/><rect x="${x+2}" y="16" width="11" height="6"/></g>`;
+  else s+=`<path d="M${x} 94 l17 -66 8 0 -17 66z M${x+15} 31 l3 -10 5 0 -3 10z" fill="${c}"/>`;
+ }
+ return `<article class="card bid ${owner}"><div class="top"><span>竞 价 · BID</span><span>${owner} / ${owners[owner]}</span></div><div class="index"><h2>${v}</h2><h3>${owners[owner]}</h3></div><svg class="mark" viewBox="0 0 210 115"><path d="M5 96H205" stroke="${c}" stroke-width=".8"/>${s}</svg><div class="base"><span>${owner==='A'?'CARBON':'VERMILION'}</span><b>${owner} / 0${v}</b></div></article>`;
+}
+function tool(t,head,glyph,body,base){return `<article class="card tool"><div class="top"><span>桌面标记</span><span>${t}</span></div><h2>${head}</h2><strong class="seal">${glyph}</strong><p>${body}</p><div class="base">${base}</div></article>`;}
+const marks=[tool('REGISTER','套准印','⊕','面朝上放在持印者一侧。平价时持印者获版，再将此印移交。','只在平价后交换'),tool('FORECAST A','押炭黑','A','挂版时盖在版角，表示预测下一轮炭黑获得新牌。','即使预测对手，挂版者仍可押中'),tool('FORECAST B','押朱砂','B','挂版时盖在版角，表示预测下一轮朱砂获得新牌。','即使预测对手，挂版者仍可押中')];
+const range=[1,2,3,4,5,6];
+function page(n,title,content){return `<section class="page"><header><div><strong>押色</strong><em>Carbon Escrow</em></div><span>${title}　 /　${n} OF 3</span></header>${content}<footer><span>单面 · A4 · 实际大小 100% · 沿虚线裁切</span><span>50 mm 校尺 <i class="gauge"></i></span></footer></section>`;}
+const grid=items=>'<div class="grid">'+items.join('')+'</div>';
+const mat=`<div class="ticket"><div class="rack"><div>DRYING RACK</div><b>晒架</b><small>搁一张未结的版。靠挂版者摆放，上压预测牌。揭晓后先清空。</small></div><div class="ledger"><h2>印次账</h2><p>持印者（圈）：A 炭黑 / B 朱砂<br>每笔入分只记一次。动作填「收、押A、押B」。</p><table><thead><tr>${['轮','版','A价','B价','赢家','动作','A累计','B累计'].map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${range.map(n=>'<tr><td>'+n+'</td>'+('<td>　</td>'.repeat(7))+'</tr>').join('')}</tbody></table></div></div><div class="stub"><h2>每轮依次</h2><p>① 同时亮价。平价先看套准印，再传印。　② 清旧架。押中归原主双倍，押错给挂版者的对手原值。<br>③ 新版归本轮赢家。立刻入库，或公开押下一轮赢家。末轮强制入库。　④ 补版单至三张。</p><p>游戏结束，累计分高者胜，同分和局。整桌核账：最终总分 = 21 + 各押中版的原值总和。</p></div>`;
+document.getElementById('sheets').innerHTML=page(1,'版单与标记',grid([...range.map(plate),...marks]))+page(2,'双方竞价牌',grid([...range.map(v=>bid('A',v)),...[1,2,3].map(v=>bid('B',v))]))+page(3,'余牌与桌面',grid([4,5,6].map(v=>bid('B',v)))+mat);
+</script></html>
