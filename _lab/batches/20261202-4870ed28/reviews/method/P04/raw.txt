@@ -1,0 +1,12 @@
+reviewer=/root/review_method batch=20261202-4870ed28 project=P04
+version=e76e7897c0bc32ccfa8e318399656c3a7278f71f python=3.12.14
+numpy= 2.3.5
+counterfactual spike on FIRST 4 cyclic conditional omitted bias 0.0
+counterfactual spike on FIRST 4 williams conditional omitted bias 0.25
+counterfactual spike on FIRST 5 cyclic conditional omitted bias 0.0
+counterfactual spike on FIRST 5 williams conditional omitted bias 0.2
+raw planned rows= 41984 trials= 1024 estimate rows= 4096 estimability disagreements= 0 largest metric error= 3.042011087472929e-14
+independent 32 summary rows match
+risk=.2 spike adjusted common estimable repetitions 4 96 RMSE cyclic/Williams 1.35996836 0.74273019
+risk=.2 spike adjusted common estimable repetitions 5 111 RMSE cyclic/Williams 1.40037885 0.67876121
+all 16 cells with risk=1 correctly report unidentifiable contrast for both trials
