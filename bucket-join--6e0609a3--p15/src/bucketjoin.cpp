@@ -49,7 +49,7 @@ struct Part { fs::path path; U64 cost=0; };
 struct Both { std::array<Part,2> sides; U64 smaller() const { return std::min(sides[0].cost,sides[1].cost); } };
 struct Stats {
     U64 input_bytes=0, input_rows=0, nulls=0, written=0, probes=0, pairs=0;
-    U64 splits=0, skew=0, scans=0, chunks=0;
+    U64 splits=0, skew=0, scans=0, chunks=0, folded=0, additions=0;
     U32 depth=0;
 };
 // At most two spill writers and one input per partitioning pass.
@@ -110,16 +110,22 @@ class Join {
         log("split depth="+std::to_string(depth)+" batch="+id+" spill_bytes_total="+std::to_string(stats.written));
         return children;
     }
+    void add_matches(U32 n) {
+        if (n > std::numeric_limits<U64>::max()-stats.pairs) throw Error("pair count overflow");
+        if (n) ++stats.additions;
+        stats.pairs += n;
+    }
     void build_probe(const Both& node, bool replay) {
         const int build=node.sides[0].cost<=node.sides[1].cost ? 0 : 1;
         const Part& small=node.sides[build];
         File build_input(small.path,O_RDONLY);
+        const bool compact = config.output.empty();
         U64 consumed=0;
         while (consumed<small.cost) {
             arena.reset();
             Row r{};
             while (read_row(build_input,arena.scratch(),arena.record_max,r)) {
-                if (!arena.insert(r)) { build_input.rewind_frame(r.size); break; }
+                if (!arena.insert(r,compact,stats.folded)) { build_input.rewind_frame(r.size); break; }
                 consumed+=r.size+8;
             }
             ++stats.chunks;
@@ -127,9 +133,12 @@ class Join {
             File probe(node.sides[1-build].path,O_RDONLY);
             while (read_row(probe,arena.scratch(),arena.record_max,r)) {
                 ++stats.probes;
+                if (compact) {
+                    add_matches(arena.multiplicity(r));
+                    continue;
+                }
                 arena.matches(r,[&](Row other){
-                    if (stats.pairs==std::numeric_limits<U64>::max()) throw Error("pair count overflow");
-                    ++stats.pairs;
+                    add_matches(1);
                     if (build==0) out.pair(other,r);
                     else out.pair(r,other);
                 });
@@ -197,6 +206,7 @@ int main(int argc, char** argv) {
         auto& a=join.arena;
         std::cout<<"{\"pairs\":"<<s.pairs<<",\"input_rows\":"<<s.input_rows<<",\"input_bytes\":"<<s.input_bytes
                  <<",\"null_rows\":"<<s.nulls<<",\"split_passes\":"<<s.splits<<",\"max_split_depth\":"<<s.depth
+                 <<",\"folded_build_rows\":"<<s.folded<<",\"match_additions\":"<<s.additions
                  <<",\"hash_probes\":"<<s.probes<<",\"skew_fallbacks\":"<<s.skew<<",\"replay_scans\":"<<s.scans
                  <<",\"build_chunks\":"<<s.chunks<<",\"spill_written_bytes\":"<<s.written<<",\"budget_bytes\":"<<a.budget
                  <<",\"record_max\":"<<a.record_max<<",\"head_bytes\":"<<a.head_size()<<",\"arena_capacity_bytes\":"

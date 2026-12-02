@@ -1,0 +1,21 @@
+mkdir -p .build
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic src/bucketjoin.cpp -o .build/bucketjoin
+python3 tests/check.py
+test_cancel_incomplete_fifo (__main__.Check.test_cancel_incomplete_fifo) ... ok
+test_codec_roundtrip (__main__.Check.test_codec_roundtrip) ... ok
+test_compact_hot_count (__main__.Check.test_compact_hot_count) ... ok
+test_count_multiple_chunks_in_same_partition (__main__.Check.test_count_multiple_chunks_in_same_partition) ... ok
+test_empty_and_disjoint (__main__.Check.test_empty_and_disjoint) ... ok
+test_explicit_tmp_overrides_invalid_environment (__main__.Check.test_explicit_tmp_overrides_invalid_environment) ... ok
+test_fd_and_large_input (__main__.Check.test_fd_and_large_input) ... pressure {"arena_capacity_bytes": 360, "budget_bytes": 480, "build_chunks": 288, "folded_build_rows": 1289, "hash_probes": 3700, "head_bytes": 32, "input_bytes": 118780, "input_rows": 5500, "managed_peak_used_bytes": 134, "match_additions": 3700, "max_split_depth": 3, "null_rows": 0, "owned_io_fds_peak": 3, "pairs": 13092, "process_vm_hwm_kib": 1888, "record_max": 88, "replay_scans": 0, "reserved_bytes": 480, "skew_fallbacks": 0, "spill_written_bytes": 263704, "split_passes": 39}
+ok
+test_full_output_filesystem (__main__.Check.test_full_output_filesystem) ... ok
+test_hot_replay (__main__.Check.test_hot_replay) ... ok
+test_invalid_frame_after_valid_buffer (__main__.Check.test_invalid_frame_after_valid_buffer) ... ok
+test_mixed_randomized (__main__.Check.test_mixed_randomized) ... ok
+test_wrong_budget_and_source_alias (__main__.Check.test_wrong_budget_and_source_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.846s
+
+OK

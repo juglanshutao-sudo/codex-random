@@ -86,13 +86,33 @@ class Check(unittest.TestCase):
         self.assertGreater(r["skew_fallbacks"], 0)
         self.assertGreater(r["replay_scans"], 1)
 
+    def test_compact_hot_count(self):
+        left = [("hot", "L"+str(i)) for i in range(61)]
+        right = [("hot", "R"+str(i)) for i in range(79)]
+        self.inputs(left,right)
+        r = self.join()
+        self.assertEqual(r["pairs"], sum(sqlite_pairs(left,right).values()))
+        self.assertEqual(r["hash_probes"],79)
+        self.assertEqual(r["build_chunks"],1)
+        self.assertEqual(r["folded_build_rows"],60)
+        self.assertEqual(r["match_additions"],79)
+
+    def test_count_multiple_chunks_in_same_partition(self):
+        left = [(i % 75, str(i)) for i in range(313)]
+        right = [(i % 119, str(i)) for i in range(419)]
+        self.inputs(left,right)
+        r = self.join("--max-depth",1,"--fanout",2)
+        self.assertEqual(r["pairs"],sum(sqlite_pairs(left,right).values()))
+        self.assertGreater(r["replay_scans"],2)
+
     def test_mixed_randomized(self):
         keys = [None, "", "x|x", "a\x00b", "a\nb", "7", 7, 0, -(2**63), 2**63-1, "🍎"]
         for seed in (719, 2809, 71616):
             rng = random.Random(seed)
             left = [(rng.choice(keys), str(rng.randrange(3))) for _ in range(67)]
             right = [(rng.choice(keys), str(rng.randrange(4))) for _ in range(51)]
-            self.diff(left, right)
+            streamed = self.diff(left, right)
+            self.assertEqual(self.join()["pairs"], streamed["pairs"])
         self.diff([("x", "s")]*40, [("x", "r")]*31, "--max-depth", 1)
 
     def test_empty_and_disjoint(self):
