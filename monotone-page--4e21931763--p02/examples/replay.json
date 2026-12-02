@@ -1,0 +1,62 @@
+{
+  "book": "rs3",
+  "policy": "maximin",
+  "steps": [
+    {
+      "step": 1,
+      "request": 0,
+      "before": "000",
+      "after": "000",
+      "read": 0,
+      "flips": 0,
+      "accepted": true
+    },
+    {
+      "step": 2,
+      "request": 1,
+      "before": "000",
+      "after": "100",
+      "read": 1,
+      "flips": 1,
+      "accepted": true
+    },
+    {
+      "step": 3,
+      "request": 1,
+      "before": "100",
+      "after": "100",
+      "read": 1,
+      "flips": 0,
+      "accepted": true
+    },
+    {
+      "step": 4,
+      "request": 2,
+      "before": "100",
+      "after": "101",
+      "read": 2,
+      "flips": 1,
+      "accepted": true
+    },
+    {
+      "step": 5,
+      "request": 0,
+      "before": "101",
+      "after": "111",
+      "read": 0,
+      "flips": 1,
+      "accepted": true
+    },
+    {
+      "step": 6,
+      "request": 3,
+      "before": "111",
+      "after": null,
+      "read": null,
+      "flips": 0,
+      "accepted": false
+    }
+  ],
+  "accepted": 5,
+  "flips": 3
+}
