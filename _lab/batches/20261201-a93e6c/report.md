@@ -76,3 +76,13 @@ python3 _lab/batches/20261201-a93e6c/check_downloads.py
 | P16 | /root/p16 | [bf8320526e](https://github.com/juglanshutao-sudo/codex-random/commit/bf8320526e6711fcfdca7a6f999106e547afa811) | /root/visual_c | [复跑原始输出](verification/P16.txt) |
 
 [全仓分类索引](../../catalog/README.md) · [选题与开工记录](run.md) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-a93e6c)
+
+## 远端保存回执
+
+| 可重建的记录 | 已回读的提交 | 核对结果 |
+|---|---|---|
+| 批次源码、评审和发布回归 | [68b72ba7c6c1](https://github.com/juglanshutao-sudo/codex-random/commit/68b72ba7c6c189a302b69d21bfcf23e2ede496a4) | 16 份规范元数据、24 份独立终审、16 份源码复跑输出、5 个可操作下载包 |
+| 默认分支首次包含全部验收成果 | [af4c8a2f1bd1](https://github.com/juglanshutao-sudo/codex-random/commit/af4c8a2f1bd19628c85db54fb7b62c234e638571) | 本批 16 个完整项目目录与发布提交一致，共同索引当时有 824 项 |
+| 独立共同登记分支 | [58a71bc05f34](https://github.com/juglanshutao-sudo/codex-random/commit/58a71bc05f343f4603a43fc125cc294d50f874b2) | 序号 65–80 均为 delivered，各槽指向已核验的默认分支提交 |
+
+本回执追加在上述首次完整保存之后，后续其他批次仍可正常推进分支。
