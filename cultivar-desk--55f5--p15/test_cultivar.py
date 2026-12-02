@@ -59,6 +59,18 @@ class DeskTest(unittest.TestCase):
         self.model["alpha"] = 0.001
         self.assertEqual(prediction(self.model, d.data[0])["width"], 3)
 
+    def test_queue_orders_and_reopens_actual_decisions(self):
+        batch = self.call("predict", csv=FIXTURE, source="UCI queue fixture")
+        def queue(resolved=False):
+            return json.loads(self.call("queue", batch=batch, include_resolved=resolved))["queue"]
+        self.assertEqual(queue()[0]["sample_id"], "wine-162")
+        self.assertIn("empty-set", queue()[0]["reasons"])
+        self.call("review", batch=batch, sample="wine-162", decision="defer", reviewer="demo", note="check source")
+        self.assertIn("deferred", queue()[0]["reasons"])
+        self.call("review", batch=batch, sample="wine-162", decision="class_2", reviewer="demo", note="source confirmed")
+        self.assertNotIn("wine-162", [r["sample_id"] for r in queue()])
+        self.assertEqual(queue(True)[0]["decision"], "class_2")
+
     def test_frozen_import_review_export(self):
         args = dict(csv=FIXTURE, source="UCI replay")
         batch = self.call("predict", **args)

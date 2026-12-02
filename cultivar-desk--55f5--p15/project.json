@@ -8,6 +8,19 @@
   "project_id": "20261201-55f5acddbf-P15",
   "entry": "cultivar.py",
   "run": "python evidence/workflow.py",
-  "evidence": ["evidence/stages.md", "evidence/probe.txt", "evidence/holdout.json", "evidence/review-replay.json", "evidence/test-v1.txt"],
-  "facts": ["178 UCI Wine observations split 106/36/36 into training, calibration and held-out testing.", "33/36 sets covered the true label; class_2 covered 7/10 and had three empty sets.", "Seven CLI processes trained, imported, inspected, reviewed twice, reopened and exported a batch."]
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/probe.txt",
+    "evidence/holdout.json",
+    "evidence/review-replay.json",
+    "evidence/test-v1.txt",
+    "evidence/v3-queue.json"
+  ],
+  "facts": [
+    "178 UCI Wine observations split 106/36/36 into training, calibration and held-out testing.",
+    "33/36 sets covered the true label; class_2 covered 7/10 and had three empty sets.",
+    "Seven CLI processes trained, imported, inspected, reviewed twice, reopened and exported a batch."
+  ],
+  "status": "candidate for independent retest",
+  "version": "V3"
 }

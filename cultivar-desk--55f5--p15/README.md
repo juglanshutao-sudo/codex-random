@@ -64,3 +64,7 @@ python cultivar.py report desk.sqlite --rows
 ```
 
 [阶段记录](evidence/stages.md) · [回归测试输出](evidence/test-v1.txt)
+
+## 打开复核队列
+
+导入后运行 `python cultivar.py queue desk.sqlite "$batch"`。空预测集合、多个品种候选、超训练单变量范围、人工暂缓、普通单候选依次优先；同类按来源行排序，每一条都列出实际触发的理由。来源样本 wine-162 首先显示为空集。人工复核后默认队列移除已决定的样本，添加 --include-resolved 可核查其原候选、最新人选和修订号。排序是资料复核的操作规则，没有将次序解释为外部样本的错误概率。[真实队列示例](evidence/v3-queue.json)

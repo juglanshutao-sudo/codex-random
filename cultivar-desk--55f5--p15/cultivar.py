@@ -161,6 +161,34 @@ def records(db, batch, model, sample=None):
     return results
 
 
+def review_queue(samples, include_resolved=False):
+    """Keep source order for ties. A human decision never overwrites the saved prediction."""
+    entries = []
+    for sample in samples:
+        current = sample["decision"]
+        if current not in ("unreviewed", "defer") and not include_resolved:
+            continue
+        pred = sample["prediction"]
+        reasons = []
+        if pred["width"] == 0:
+            reasons.append("empty-set")
+        elif pred["width"] > 1:
+            reasons.append("multiple-candidates")
+        if pred["outside_train_range"]:
+            reasons.append("outside-training-range")
+        if current == "defer":
+            reasons.append("deferred")
+        if not reasons:
+            reasons.append("singleton")
+        entries.append({"sample_id": sample["sample_id"], "csv_line": sample["csv_line"],
+                        "decision": current, "reasons": reasons, "set": pred["set"],
+                        "outside_train_range": pred["outside_train_range"],
+                        "latest_revision": sample["history"][-1]["revision"] if sample["history"] else None})
+    priorities = {"empty-set": 0, "multiple-candidates": 1, "outside-training-range": 2,
+                  "deferred": 3, "singleton": 4}
+    return sorted(entries, key=lambda row: (min(priorities[r] for r in row["reasons"]), row["csv_line"]))
+
+
 def run(args):
     if args.cmd == "train":
         return initialize(args)
@@ -179,6 +207,9 @@ def run(args):
         db.execute("BEGIN")
         batch = batch_info(db, args.batch)
         samples = records(db, args.batch, model, getattr(args, "sample", None))
+        if args.cmd == "queue":
+            return present({"batch_id": batch["id"], "model_id": model_id, "source": batch["source"],
+                            "queue": review_queue(samples, args.include_resolved)})
         if args.cmd == "show":
             return present({"batch": batch, "samples": samples})
         document = {"format": "cultivar-desk/export-1", "batch": batch, "model": model,
@@ -200,6 +231,7 @@ def main():
         ("report", "read held-out coverage and set widths"),
         ("predict", "import a measurement CSV and print its batch ID"),
         ("batches", "list saved batch IDs and sources"), ("show", "reopen saved predictions and history"),
+        ("queue", "prioritize samples needing review with explicit reasons"),
         ("review", "append a human decision to a saved sample"), ("export", "save a complete batch as new JSON"),
     ]:
         commands[name] = sub.add_parser(name, help=help_text)
@@ -209,8 +241,9 @@ def main():
     commands["report"].add_argument("--rows", action="store_true", help="include every held-out prediction")
     commands["predict"].add_argument("csv")
     commands["predict"].add_argument("--source", required=True, help="measurement source or teaching fixture provenance")
-    for name in ["show", "review", "export"]:
+    for name in ["show", "review", "export", "queue"]:
         commands[name].add_argument("batch")
+    commands["queue"].add_argument("--include-resolved", action="store_true", help="also display resolved samples")
     commands["show"].add_argument("--sample")
     commands["review"].add_argument("sample")
     commands["review"].add_argument("decision", help="class_0, class_1, class_2, or defer")
