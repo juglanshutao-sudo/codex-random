@@ -8,7 +8,7 @@
 
 16 项均已在共同登记分支获得先后顺序。首次十二项见 `85ea44a`，补充四项见 `369d2f4`。跨团队撞题曾涉及 APNG 处置、VCD 驻留、定量时序约束与形式概念格，重选后均已远端回读核对。目录调研初次覆盖 63 个历史作品，整合时从最新 main 的规范元数据重建公共索引。
 
-当前 2/16 项已完成研发与独立复验，其中探索 0/4，需求 2/4。当前有 2 项已回读主分支并取得[交付回执](delivery.json)。完整测试与缺陷复验见[评审](reviews/)，各次被审版本见[回执](receipts/)。
+当前 3/16 项已完成研发与独立复验，其中探索 0/4，需求 3/4。当前有 2 项已回读主分支并取得[交付回执](delivery.json)。完整测试与缺陷复验见[评审](reviews/)，各次被审版本见[回执](receipts/)。
 
 | 槽位 | 项目与源码 | 类别 | 主要操作 | 状态 | 证据 |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | P04 | [报警游程实验室](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/alarm-runlength--60acf055--p04/) | F | 设基线缺陷率、变化幅值、持续长度、阈值，查看积累分数和连续异常规则在期限内报警的概率。 | V3 待复验 | [快照](receipts/V3-P04.json) |
 | P05 | [Epoch Ribbon · 测站历元覆盖审计](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/epoch-ribbon--60acf055--p05/) | C | 输入观测文件、名义采样周期及可选计划窗口，导出逐段观测覆盖和缺测区间。 | 已合入 main，远端已核对 | [演示](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/epoch-ribbon--60acf055--p05/evidence/cli.txt) · [复验](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/epoch-ribbon--60acf055--p05/REVIEW.md) |
 | P06 | [井旁气压补偿 · Wellhead Compass](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/wellhead-compass--60acf055--p06/) | C | 为两份 CSV 指定时间和压力列、原始单位、最大可插值间隔及水密度，导出补偿后的水柱及缺测理由。 | 已合入 main，远端已核对 | [演示](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/wellhead-compass--60acf055--p06/evidence/demo/heads.csv) · [复验](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/wellhead-compass--60acf055--p06/REVIEW.md) |
-| P07 | [量雨罐账本 · Catch-can Ledger](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/catchcan-ledger--60acf055--p07/) | C | 按分区导入接水罐编号、容积、罐口面积与试灌时间，查看最低四分之一或最低一半样本，比较分区及预设水深所需运行时间。 | V3 待复验 | [快照](receipts/V3-P07.json) |
+| P07 | [量雨罐账本 · Catch-can Ledger](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/catchcan-ledger--60acf055--p07/) | C | 按分区导入接水罐编号、容积、罐口面积与试灌时间，查看最低四分之一或最低一半样本，比较分区及预设水深所需运行时间。 | 研发通过 | [演示](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/catchcan-ledger--60acf055--p07/evidence/nursery.zip) · [复验](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/catchcan-ledger--60acf055--p07/REVIEW.md) |
 | P08 | [Strata Witness · 地层关系复核台](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/strata-witness--60acf055--p08/) | C | 读取层位编号及带出处的早于、晚于、明确等同记录，定位矛盾并在可靠部分导出简化矩阵和证据链。 | V1 审查中 | [快照](receipts/V1-P08.json) |
 | P09 | [押色 · Carbon Escrow](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/carbon-escrow--60acf055--p09/) | B | 每轮看公开版单，各自暗选一张未用的竞价牌，同时翻开。胜者可收下版值，或把这版放上晒架，预测下一轮赢家以赚取倍值，也可能把版送给对手。 | V1 审查中 | [快照](receipts/V1-P09.json) |
 | P10 | [缝光乐团 · Slit Orchestra](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/slit-orchestra--60acf055--p10/) | A | 听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。 | V1 审查中 | [快照](receipts/V1-P10.json) |
@@ -26,7 +26,7 @@
 | P12 | [灯芯账 · Candle Invoice](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/candle-invoice--60acf055--p12/) | B | 每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。 | V1 审查中 | [快照](receipts/V1-P12.json) |
 | P13 | [Binder Trace · 自由变量去了哪里？](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/binder-trace--60acf055--p13/) | G | 输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。 | V1 审查中 | [快照](receipts/V1-P13.json) |
 | P14 | [Shannon Ledger · 布尔模型账本](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/shannon-ledger--60acf055--p14/) | G | 给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。 | V1 审查中 | [快照](receipts/V1-P14.json) |
-| P15 | Lift Pyramid · 可逆整数图像金字塔 | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | 开发中 | 见所属工作分支 |
+| P15 | [Lift Pyramid · 可逆整数图像金字塔](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-60acf055/lift-pyramid--60acf055--p15/) | G | 分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。 | V1 审查中 | [快照](receipts/V1-P15.json) |
 | P16 | hemisphere-topology | G | 读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。 | 开发中 | 见所属工作分支 |
 
 ## 复原
