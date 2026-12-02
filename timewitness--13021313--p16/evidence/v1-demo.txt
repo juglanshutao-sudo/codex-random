@@ -1,0 +1,105 @@
+{
+  "status": "feasible",
+  "origin": "open",
+  "schedule": {
+    "open": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 6,
+    "courier": 6
+  },
+  "windows": {
+    "open": {
+      "min": 0,
+      "max": 0
+    },
+    "proof": {
+      "min": 2,
+      "max": 6
+    },
+    "press": {
+      "min": 5,
+      "max": 9
+    },
+    "archive": {
+      "min": 6,
+      "max": null
+    },
+    "courier": {
+      "min": null,
+      "max": null
+    }
+  }
+}
+{
+  "verified": true,
+  "status": "feasible"
+}
+{
+  "status": "feasible",
+  "origin": "beta4",
+  "schedule": {
+    "beta4": 0,
+    "rc1": 14,
+    "rc2": 37,
+    "rc3": 72,
+    "final": 91
+  },
+  "windows": {
+    "beta4": {
+      "min": 0,
+      "max": 0
+    },
+    "rc1": {
+      "min": 14,
+      "max": 14
+    },
+    "rc2": {
+      "min": 37,
+      "max": 37
+    },
+    "rc3": {
+      "min": 72,
+      "max": 72
+    },
+    "final": {
+      "min": 91,
+      "max": 91
+    }
+  }
+}
+{
+  "verified": true,
+  "status": "feasible"
+}
+{
+  "status": "infeasible",
+  "cycle": [
+    {
+      "label": "edit-proof",
+      "side": "min",
+      "start": "proof",
+      "end": "edit",
+      "weight": -3
+    },
+    {
+      "label": "press-cutoff",
+      "side": "max",
+      "start": "edit",
+      "end": "press",
+      "weight": 4
+    },
+    {
+      "label": "proof-press",
+      "side": "min",
+      "start": "press",
+      "end": "proof",
+      "weight": -2
+    }
+  ],
+  "sum": -1
+}
+{
+  "verified": true,
+  "status": "infeasible"
+}

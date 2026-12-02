@@ -1,0 +1,33 @@
+{
+  "status": "feasible",
+  "origin": "open",
+  "schedule": {
+    "open": 0,
+    "proof": 2,
+    "press": 5,
+    "archive": 6,
+    "courier": 6
+  },
+  "windows": {
+    "open": {
+      "min": 0,
+      "max": 0
+    },
+    "proof": {
+      "min": 2,
+      "max": 6
+    },
+    "press": {
+      "min": 5,
+      "max": 9
+    },
+    "archive": {
+      "min": 6,
+      "max": null
+    },
+    "courier": {
+      "min": null,
+      "max": null
+    }
+  }
+}
