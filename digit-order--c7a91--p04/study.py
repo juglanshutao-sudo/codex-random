@@ -3,7 +3,9 @@ import argparse
 import csv
 import hashlib
 import json
-import sys
+import shutil
+import tempfile
+from contextlib import contextmanager
 import platform
 from pathlib import Path
 
@@ -13,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import scipy
 
-from quadrature import D, EQUAL, SCHEMES, WEIGHTS, exact_iid_rmse, paired_intervals, rmse, sample_rows
+from quadrature import D, EQUAL, SCHEMES, WEIGHTS, exact_iid_rmse, paired_intervals, rmse, sample_rows, variance_profile
 
 ROOT = Path(__file__).resolve().parent
 REGISTRATION = ROOT / "docs/preregistration.json"
@@ -38,15 +40,21 @@ def load_errors(path):
     repetitions = CONFIG["replicates"]
     errors = {key: np.full((repetitions, len(SCHEMES)), np.nan) for key in grid}
     with path.open(newline="") as f:
-        reader = csv.DictReader(f)
+        reader = csv.DictReader(f, strict=True)
         if reader.fieldnames != list(FIELDS):
             raise ValueError(f"Raw CSV columns must be {list(FIELDS)}")
         for row in reader:
-            key = row["case"], int(row["m"])
-            r = int(row["replicate"])
-            if key not in grid or not 0 <= r < repetitions or int(row["n"]) != 2**key[1]:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"Expected {len(FIELDS)} fields at row {reader.line_num}")
+            try:
+                key = row["case"], int(row["m"])
+                r = int(row["replicate"])
+                n = int(row["n"])
+                values = np.array([float(row[s]) for s in SCHEMES])
+            except ValueError as exc:
+                raise ValueError(f"Invalid number at row {reader.line_num}: {exc}") from exc
+            if key not in grid or not 0 <= r < repetitions or n != 2**key[1]:
                 raise ValueError(f"Unexpected design at row {reader.line_num}")
-            values = np.array([float(row[s]) for s in SCHEMES])
             if not np.isfinite(values).all() or np.isfinite(errors[key][r]).any():
                 raise ValueError(f"Nonfinite or duplicated replicate at row {reader.line_num}")
             errors[key][r] = values
@@ -116,15 +124,39 @@ def draw(grouped, path):
     plt.close(fig)
 
 
-def report(raw, out):
+@contextmanager
+def new_bundle(out):
+    """Publish a complete set or leave the previous output untouched."""
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError(f"Choose a new or empty output directory: {out}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as temp:
+        stage = Path(temp) / "bundle"
+        stage.mkdir()
+        yield stage
+        stage.rename(out)
+
+
+def runtime_versions():
+    return {"numpy":np.__version__, "scipy":scipy.__version__, "matplotlib":matplotlib.__version__}
+
+
+def validate_registration():
+    if digest(REGISTRATION) != (ROOT/"docs/preregistration.sha256").read_text().split()[0]:
+        raise ValueError("Registration digest mismatch")
+
+
+def build_results(out, kind):
+    raw = out / "trials.csv"
     grouped = load_errors(raw)
     stats, result = summarize(grouped)
-    out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "statistics.csv", stats, list(stats[0]))
     (out/"primary.json").write_text(json.dumps(result, indent=2) + "\n")
     draw(grouped, out / "accuracy.png")
     texts = {"support":"支持", "contradict":"与预期矛盾", "inconclusive":"证据不确定"}
-    lines = ["# 重要输入的坐标顺序改变了多少误差？", "",
+    provenance = "冻结方案生成的原始试验" if kind == "generated" else "导入误差表的再分析，输入值由提供者给出"
+    lines = ["# 重要输入的坐标顺序改变了多少误差？", "", provenance + "。", "",
+             f"[本次分析输入](trials.csv) SHA-256 为 `{digest(raw)}`。", "",
              "主判据使用 256 组独立随机化，在每个方案恰好 1,024 次求值后与解析积分 1 比较。两个 Sobol 方案对同一组点调整权重映射，普通蒙特卡洛使用独立随机流。", "",
              "| 对照 | 早序 / 对照 RMSE | 配对 97.5% 区间 | 预设上界 | 分项结论 |",
              "|---|---:|---:|---:|---|"]
@@ -143,26 +175,45 @@ def report(raw, out):
     lines += ["", "等权乘积保持主设计的权重平方和，倒序逐点保持原值。加法对照保留各坐标一阶项，删除交互项。两项均为描述性对照。",
               "", "六个预算共享每一组点的前缀，不能合并成更多独立重复。区间以整组为重抽样单位，分别采用 1.25% 和 98.75% 分位数。", "",
               "主结果仅回答这个乘积、方向数表、置换和预算下的问题。所有预算、三种方案的误差分位数及最坏观测见 [统计表](statistics.csv)。"]
+    lines += ["", "## 解析有效维度", "",
+              "令 bⱼ = aⱼ²/3。乘积展开中每个非空坐标子集 u 是正交项，方差为 ∏ⱼ∈ᵤ bⱼ。前 k 坐标解释的方差为 ∏ⱼ≤ₖ(1+bⱼ)−1；"
+              "乘积 ∏ⱼ(1+bⱼz) 中 zʳ 的系数为 r 阶交互方差。下表对两种累积解释比例取首次达到 99% 的维度。", "",
+              "| 赋权映射 | 截断维度 | 前四坐标解释比例 | 叠加维度 | 一阶解释比例 |", "|---|---:|---:|---:|---:|"]
+    for name, weights in (("早序", WEIGHTS), ("倒序", WEIGHTS[::-1])):
+        p = variance_profile(weights)
+        lines.append(f"| {name} | {p['truncation']} | {p['prefix'][3]:.8f} | {p['superposition']} | {p['by_order'][0]:.6f} |")
+    lines += ["", "倒序改变重要变量落在哪些坐标上，保留了每阶交互的方差。给定预算的误差还受到这些坐标的联合投影质量影响。"]
     (out / "report.md").write_text("\n".join(lines) + "\n")
 
 
+    manifest = {"kind": kind, "python":platform.python_version(), "packages":runtime_versions(),
+                "dimension":D, "registration_sha256":digest(REGISTRATION),
+                "raw_sha256":digest(raw), "n_raw_rows":sum(len(rows) for rows in grouped.values()),
+                "derived_sha256":{name:digest(out/name) for name in
+                                  ("statistics.csv","primary.json","report.md","accuracy.png")}}
+    if kind == "generated":
+        manifest["scrambler"] = "SciPy LMS+digital shift; Joe-Kuo search criterion 6; 30 bits"
+        manifest["stream_scheme"] = "SeedSequence([427104, replicate, 1 or 2]); net and IID use disjoint generators"
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+
+def report(raw, out):
+    validate_registration()
+    with new_bundle(out) as stage:
+        shutil.copyfile(raw, stage/"trials.csv")
+        build_results(stage, "reanalysis")
+
+
 def run(out):
-    installed = {"numpy":np.__version__, "scipy":scipy.__version__, "matplotlib":matplotlib.__version__}
+    installed = runtime_versions()
     if installed != CONFIG["pinned"]:
         raise ValueError(f"Install requirements.txt to reproduce the study. Found {installed}")
-    if digest(REGISTRATION) != (ROOT/"docs/preregistration.sha256").read_text().split()[0]:
-        raise ValueError("Registration digest mismatch")
-    out.mkdir(parents=True, exist_ok=True)
-    raw = out / "trials.csv"
-    rows = (row for r in range(CONFIG["replicates"]) for row in sample_rows(CONFIG["seed"], r, CONFIG["powers"], CONFIG["primary_power"]))
-    write_csv(raw, rows, FIELDS)
-    report(raw, out)
-    manifest = {"python":platform.python_version(), "packages":installed, "dimension":D,
-                "registration_sha256":digest(REGISTRATION), "raw_sha256":digest(raw),
-                "scrambler":"SciPy LMS+digital shift; Joe-Kuo search criterion 6; 30 bits",
-                "stream_scheme":"SeedSequence([427104, replicate, 1 or 2]); net and IID use disjoint generators",
-                "n_raw_rows":sum(1 for _ in raw.open())-1}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    validate_registration()
+    with new_bundle(out) as stage:
+        rows = (row for r in range(CONFIG["replicates"]) for row in
+                sample_rows(CONFIG["seed"], r, CONFIG["powers"], CONFIG["primary_power"]))
+        write_csv(stage/"trials.csv", rows, FIELDS)
+        build_results(stage, "generated")
 
 
 def main():
@@ -179,7 +230,7 @@ def main():
             run(args.out)
         else:
             report(args.raw, args.out)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, csv.Error) as error:
         parser.exit(2, f"Study error: {error}\n")
     print(f"Report: {args.out/'report.md'}")
 

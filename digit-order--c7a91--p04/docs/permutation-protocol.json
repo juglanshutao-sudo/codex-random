@@ -1,0 +1,11 @@
+{
+  "stage": "V3 descriptive follow-up, specified after observing the primary study and before collecting these diagnostic trials",
+  "seed": 427106,
+  "replicates": 128,
+  "power": 10,
+  "dimension_fraction": 0.99,
+  "mappings": ["early", "swap_adjacent", "rotate_right_8", "reverse"],
+  "assignment": "Each vector lists 1-based weight ranks assigned to Sobol columns 1..32. Adjacent swap exchanges ranks inside every pair. Rotation moves the last eight ranks to the front.",
+  "comparison": "Within each scramble every mapping uses the identical complete 1024-point net. Report RMSE, RMSE divided by early, absolute-error 95th percentile, largest single squared-error share, and exact truncation/superposition dimensions.",
+  "interpretation": "No additional confirmatory tests, thresholds or optimization. Report all four assignments."
+}

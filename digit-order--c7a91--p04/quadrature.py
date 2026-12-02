@@ -61,3 +61,25 @@ def paired_intervals(errors, draws, seed, alpha):
 def exact_iid_rmse(weights, n, *, additive=False):
     variance = np.sum(weights**2 / 3) if additive else np.expm1(np.log1p(weights**2 / 3).sum())
     return math.sqrt(variance / n)
+
+
+def variance_profile(weights, fraction=0.99):
+    """Prefix and interaction-order fractions of the analytic product variance."""
+    if not 0 < fraction < 1:
+        raise ValueError("Expected a variance fraction between 0 and 1")
+    b = np.square(weights) / 3
+    if np.ndim(b) != 1 or not np.all(np.isfinite(b)) or not np.any(b > 0):
+        raise ValueError("Finite, nonconstant product weights required")
+    prefix_mass = np.expm1(np.cumsum(np.log1p(b)))
+    coeff = np.array([1.0])
+    for term in b:
+        coeff = np.convolve(coeff, [1, term])
+    total = prefix_mass[-1]
+    order_mass = coeff[1:]
+    if not np.isclose(total, order_mass.sum(), rtol=5e-14, atol=0):
+        raise ArithmeticError("ANOVA variance sum mismatch")
+    prefix = prefix_mass / total
+    by_order = order_mass / total
+    return {"variance":float(total), "prefix":prefix, "by_order":by_order,
+            "truncation":int(np.searchsorted(prefix, fraction))+1,
+            "superposition":int(np.searchsorted(np.cumsum(by_order),fraction))+1}

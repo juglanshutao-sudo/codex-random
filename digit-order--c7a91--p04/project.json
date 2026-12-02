@@ -21,14 +21,14 @@
   "project_path": "digit-order--c7a91--p04",
   "work_branch": "lab/batch-20261202-c7a91",
   "status": "review",
-  "last_material_progress_at": "2026-12-01T18:16:26.543932+00:00",
+  "last_material_progress_at": "2026-12-02T02:35:47.848790+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "负责人执行核心验证",
+  "blocker_or_next_action": "已完成三项独立审查反馈修正及追加试验，待批次验收。",
   "id": "20261202-c7a91-P04",
   "description": "具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。",
   "entrypoint": "study.py",
   "run": "python study.py run --out reproduction",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "technical_form": "reproducible CPU experiment / CLI",
   "keywords": [
     "RQMC",
@@ -38,10 +38,38 @@
     "effective dimension"
   ],
   "license": "MIT",
-  "evidence": {
-    "registration": "docs/preregistration.json",
-    "raw": "evidence/main/trials.csv",
-    "report": "evidence/main/report.md",
-    "verification": "evidence/validation.txt"
+  "evidence": [
+    "docs/preregistration.json",
+    "evidence/pilot.csv",
+    "evidence/main/trials.csv",
+    "evidence/main/primary.json",
+    "evidence/main/report.md",
+    "evidence/main/manifest.json",
+    "docs/permutation-protocol.json",
+    "evidence/permutations/trials.csv",
+    "evidence/permutations/profiles.csv",
+    "evidence/permutations/report.md",
+    "evidence/permutations/manifest.json",
+    "evidence/revision-validation.txt",
+    "docs/stages.md"
+  ],
+  "stage": "V3",
+  "type": "research",
+  "demo": "evidence/permutations/permutations.png",
+  "review": "reviews/review_method.md",
+  "reviews": [
+    "reviews/review_literature.md",
+    "reviews/review_method.md",
+    "reviews/review_replay.md"
+  ],
+  "test": "python -m unittest -v",
+  "source_sha256": {
+    "study.py": "00c244f4f84955d6bb7e367d5f4a91061fde9b8e71872f0e14586cc71202a44e",
+    "quadrature.py": "2a897c1daaabef7aaeaf04c16b3df7769e802c993eca9675af9e8fff6e3b20c4",
+    "permutation_study.py": "e0bec90eff0df13aa7d6e8132006fca5e025875deb3a9af7b4b6a58ff5298843",
+    "test_review.py": "069d7212235f0e8964459f262f308be58e23affca4e4592cc5eee16eeec31631",
+    "test_study.py": "e807b4568a99a37164dccd1718e02f721e470c044675c8ba574cdca404fe1e9d",
+    "docs/preregistration.json": "afe3b24fe188e9f077489cb46cc522f0e1fa936fd9308c536851f898b35602a4",
+    "docs/permutation-protocol.json": "b38478f422783ff4a61ca01ddcb45d85a04b0efa3c80b2e4d0afc0254d6aa00f"
   }
 }
