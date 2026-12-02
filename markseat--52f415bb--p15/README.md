@@ -88,3 +88,5 @@ python -B markseat.py train evidence/run/workfont.ttf my-calibrated --review-tol
 留出样本中，优先队列覆盖 72.7% 的超差字，检查工作量为全部字形的 54.9%。到 Serif 后，对应比例为 67.5% 和 37.5%。两种条件下几何法的整体平均误差仍更低；排队帮助集中校样注意力，低优先级仍会漏掉超差字。放宽至 0.08 em 后，本批样本的队列相同，Sans 和 Serif 的低优先级样本分别仍有 5、9 字超差。切换真实任务的字族或容差，应阅读新的留出结果。[留出审计](evidence/v3/training/priority-heldout-summary.json) · [跨字族审计](evidence/v3/training/priority-style-summary.json)
 
 样例队列依次为 J、q、F。决定文件支持 recommended 表示使用校准建议的方法，仅对低优先级字形生效。J 若直接使用该选项，导出会返回需明确选点的错误。示例从原字体单独读取其作者坐标 (137,714)，用 correct 录入；q 和 F 确认采用几何法。导出的裁剪字体中，三者均经重新开档和 HarfBuzz 排字复核。指纹绑定、人工修改或跳过的方式与 V1 一致。[实际工作流及重新排字结果](evidence/v3/workflow.json) · [校样字体](evidence/v3/final/proof.ttf)
+
+[独立验收与修正复验](reviews/acceptance.md)

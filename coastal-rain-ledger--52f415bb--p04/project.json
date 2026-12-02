@@ -11,9 +11,19 @@
   "owner": "/root/p04",
   "research": true,
   "demand_evidence": null,
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "7c3eb1c4f12eb783ab41a1a767e6674562cd2553",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "9c2ea2ddb01747f9024d25e7e9dcc49fa62c2c82",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "7c3eb1c4f12eb783ab41a1a767e6674562cd2553",
+  "verified_code": "9c2ea2ddb01747f9024d25e7e9dcc49fa62c2c82",
+  "demo": "evidence/coastal-error.png",
+  "run": "python -B ledger.py examples/coastal-rain.json --region examples/region.json --out results",
+  "review": "reviews/",
+  "review_reports": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/reproduction.md"
+  ]
 }

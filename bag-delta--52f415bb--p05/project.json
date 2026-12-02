@@ -11,9 +11,17 @@
   "owner": "/root/p05",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p05.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "0cb3e0ec49e3111f32e5d05c4506ee945076de8e",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "71f75911305e36ee7924cae51aa9337abc1751e8",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "0cb3e0ec49e3111f32e5d05c4506ee945076de8e",
+  "verified_code": "71f75911305e36ee7924cae51aa9337abc1751e8",
+  "demo": "evidence/v3-report.json",
+  "run": "python -B bag_delta.py examples/loc-basic examples/loc-basic --json",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ]
 }

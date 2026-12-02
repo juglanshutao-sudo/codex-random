@@ -11,9 +11,17 @@
   "owner": "/root/p12",
   "research": false,
   "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p12.md",
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "ba9d16cb4f1a67469c55b3d39810a9ba49dac6e5",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "e68f09a46df45e8a4c5f8e650f776915fa79e12d",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "ba9d16cb4f1a67469c55b3d39810a9ba49dac6e5",
+  "verified_code": "e68f09a46df45e8a4c5f8e650f776915fa79e12d",
+  "demo": "evidence/v3-trace.json",
+  "run": "python -B ledger.py diff examples/before.json examples/after.json -o migration.json",
+  "review": "reviews/acceptance.md",
+  "review_reports": [
+    "reviews/acceptance.md"
+  ]
 }

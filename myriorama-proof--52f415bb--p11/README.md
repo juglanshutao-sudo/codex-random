@@ -73,3 +73,5 @@ python verify_pdf.py
 该三卡例中，灯塔与柏树林在标称位置始终齐平。独立检查左右裁刀的 17×17 个偏移组合，证实 ±0.8 mm 裁偏下最大错位从 1.44 mm 降到 0.72 mm；切向差同时从 6.34° 增至 32.95°。在该工程的 60° 角度上限和 0.75 mm 错位上限下，整组失败接缝从 2/6 减至 0/6。只把错位上限改成 0.7 mm，失败数又升到 1/6。独立测量使用电子坐标；上述数字没有经过实体裁刀试验。
 
 [桌面修改对照](evidence/revision-1280.png) · [小屏修改对照](evidence/revision-390.png) · [应用导出的双侧证据](evidence/revision-delta.json) · [V3 浏览器复测](evidence/v3-browser.json)
+
+[独立验收与修正复验](reviews/acceptance.md)

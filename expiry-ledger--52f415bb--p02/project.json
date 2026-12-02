@@ -11,9 +11,19 @@
   "owner": "/root/p02",
   "research": true,
   "demand_evidence": null,
-  "version": "V1",
-  "status": "独立评审中",
+  "version": "V3",
+  "status": "复验中",
   "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697",
-  "review_version": "93add1d948142ff145b84c23f53d7581096bd25b",
-  "next_action": "独立评审提出可复现问题后修正并复验。"
+  "review_version": "5b44a857599d8a78ab72e3e7a239d98417bef6cf",
+  "next_action": "核对默认分支及全库索引中的项目交付。",
+  "initial_review_version": "93add1d948142ff145b84c23f53d7581096bd25b",
+  "verified_code": "5b44a857599d8a78ab72e3e7a239d98417bef6cf",
+  "demo": "evidence/cost-gaps.png",
+  "run": "python -B experiment.py batch --out results",
+  "review": "reviews/",
+  "review_reports": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/reproduction.md"
+  ]
 }
