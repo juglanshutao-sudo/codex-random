@@ -1,0 +1,17 @@
+{
+  "batch": "20261201-7f42d6a9",
+  "round": "V4 原批次群发 r1",
+  "revision": 1,
+  "task_id": "7f42-r1-pilot-audit",
+  "mode": "audit_existing",
+  "projects": [
+    "P07"
+  ],
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "target": "/root/dot_trace_audit",
+  "allowed_writes": "独立证据目录。评审者只读项目",
+  "acceptance": "从固定 main 的实测 GPX 执行 scan、review、apply、重开；检查原承诺及遗漏，交付可复现输入、前后期望和严重度；不制造改动。",
+  "dispatch": "待投递",
+  "owner_mapping": "本会话即原批次主会话，原提交及项目元数据对应 /root/p07。已查中央 fanout 档、本批登记和 GitHub 工单。此次只审 P07。",
+  "coordination": "由中央 Dot 的原批次群发派单进入本会话；本地原负责人协作是会话内续做，不能推断可访问其他独立历史云会话。"
+}
