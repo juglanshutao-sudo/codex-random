@@ -22,7 +22,10 @@ ZERO = Fraction(0)
 
 
 def xml(data):
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except LookupError as err:
+        raise ValueError(f"XML 声明的编码不可用：{err}") from err
     for node in root.iter():
         node.tag = node.tag.split("}", 1)[-1]
     return root
@@ -63,6 +66,7 @@ def amount(text, field, positive=False):
 class Bar:
     number: str
     extent: Fraction
+    nominal: Fraction | None
     attacks: set
     sounding: bool
     marks: list
@@ -70,7 +74,7 @@ class Bar:
 
 def read_part(node):
     bars = []
-    divisions = None
+    divisions = meter = None
     for index, measure in enumerate(node.findall("measure")):
         number = measure.get("number")
         if number is None:
@@ -83,6 +87,13 @@ def read_part(node):
             tag = item.tag
             if tag == "attributes" and item.find("divisions") is not None:
                 divisions = amount(item.findtext("divisions"), "divisions", True)
+            if tag == "attributes" and item.find("time") is not None:
+                time = item.find("time")
+                beats, units = time.findall("beats"), time.findall("beat-type")
+                meter = None
+                if beats and len(beats) == len(units):
+                    meter = sum(4 * sum(amount(n,"beats",True) for n in (beat.text or "").split("+"))
+                                / amount(unit.text,"beat-type",True) for beat,unit in zip(beats,units))
             if tag not in ("direction", "note", "backup", "forward"):
                 continue
             if tag == "direction":
@@ -122,13 +133,13 @@ def read_part(node):
                 sounding = True
                 if item.find("tie[@type='stop']") is None:
                     attacks.add(onset)
-        bars.append(Bar(number, extent, attacks, sounding, marks))
+        bars.append(Bar(number, extent, meter if measure.get("implicit") != "yes" else None, attacks, sounding, marks))
     if not bars:
         raise ValueError(f"{node.get('id')} 没有小节")
     return bars
 
 
-def analyze(root, selected=None):
+def analyze(root, selected=None, timing=False):
     if root.tag != "score-partwise":
         raise ValueError("需要 score-partwise 总谱")
     names = {}
@@ -152,7 +163,19 @@ def analyze(root, selected=None):
     count = len(first)
     if any(len(bars) != count for bars in parts.values()):
         raise ValueError("总谱声部小节数量不同，无法按书写位置对齐")
-    widths = [max(b.extent for b in column) for column in zip(*parts.values())]
+    widths = []
+    for column in zip(*parts.values()):
+        written = max(b.extent for b in column)
+        nominal = {b.nominal for b in column if b.nominal is not None}
+        if not written and len(nominal) > 1:
+            raise ValueError("空小节有多个拍号，无法确定全谱公共时长")
+        width = written or next(iter(nominal), ZERO)
+        if timing and not width:
+            raise ValueError("空小节缺少可确定的时长，无法生成精确等待时值")
+        widths.append(width)
+    offsets = [ZERO]
+    for width in widths:
+        offsets.append(offsets[-1] + width)
     marks = defaultdict(list)
     for bars in parts.values():
         for i, bar in enumerate(bars):
@@ -192,6 +215,9 @@ def analyze(root, selected=None):
                 entry_bar=entry[0]+1 if entry else None,
                 entry_measure=bars[entry[0]].number if entry else None,
                 entry_q=str(entry[1]) if entry else None, silent_bars=rests))
+            if timing:
+                rows[-1]["wait_q"] = (str(offsets[entry[0]] + entry[1] - offsets[start[0]] - start[1])
+                                      if entry else None)
     return rows
 
 
@@ -199,7 +225,7 @@ def encode(rows, fmt):
     if fmt == "json":
         return json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, FIELDS, lineterminator="\n")
+    writer = csv.DictWriter(stream, (*FIELDS, "wait_q") if rows and "wait_q" in rows[0] else FIELDS, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return stream.getvalue()
@@ -224,9 +250,10 @@ def main(argv=None):
     parser.add_argument("--part", action="append", help="按声部 ID 筛选，可重复")
     parser.add_argument("--format", choices=("csv", "json"), default="csv")
     parser.add_argument("-o", "--output", type=Path, help="UTF-8 输出文件，默认标准输出")
+    parser.add_argument("--timing", action="store_true", help="另加从排练号到首次起音的精确四分音符时长")
     args = parser.parse_args(argv)
     try:
-        rows = analyze(read_score(args.score), list(dict.fromkeys(args.part)) if args.part else None)
+        rows = analyze(read_score(args.score), list(dict.fromkeys(args.part)) if args.part else None, timing=args.timing)
         data = encode(rows, args.format)
         if args.output:
             save(args.output, data, args.score)

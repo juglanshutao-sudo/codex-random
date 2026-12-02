@@ -99,3 +99,18 @@ class Entrances(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class SparseTiming(unittest.TestCase):
+    def test_cue_inside_empty_metered_bar(self):
+        out = run(DEMO.with_name("sparse.musicxml"), "--format", "json", "--timing")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        row = json.loads(out.stdout)[-1]
+        self.assertEqual((row['mark'], row['entry_bar'], row['wait_q']), ('A', 2, '2'))
+
+    def test_bad_encoding_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'bad.musicxml'
+            p.write_bytes(b'<?xml version="1.0" encoding="NotAnEncoding"?><x/>')
+            result = run(p)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn('Traceback', result.stderr)

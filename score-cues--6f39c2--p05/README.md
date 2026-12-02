@@ -68,3 +68,7 @@ python3 -B evidence/check_public.py /tmp/ActorPreludeSample.mxl
 验收要求为手算用例逐行一致、重复标记不丢失、缺失进场能表达、错误路径保留已有输出、公开样本重跑的 44 行与保存结果逐字节一致。[实测记录](evidence/public-check.txt) · [迭代记录](ITERATIONS.md)
 
 P05 负责人为本批次 score-cues 项目代理，目录为 `score-cues--6f39c2--p05/`。实现、微型谱例和测试均为本项目原创；外部程序与商业样谱均未打包。使用工具为 Python 标准库、命令行及上列资料。
+
+## 从标记数拍至首次起音
+
+`python3 score_cues.py examples/duo.musicxml --timing` 增加 `wait_q`，单位为四分音符，以最简分数给出。它累计书写的小节时长，扣除标记偏移，再加进入小节内的起音偏移。没有新起音的栏位留空。各声部都省略休止符的整小节使用当前拍号，弱起优先使用实际书写时长；空小节的时长无法确定时命令报告诊断。此数值用于读谱数拍，实际演奏中的速度与延长号由指挥决定。[带时值的排练表](evidence/duo-timing.csv)
