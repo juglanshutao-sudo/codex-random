@@ -20,10 +20,25 @@
   ],
   "project_path": "projects/noisy-compass--3eeb--p02",
   "work_branch": "lab/batch-20261202-3eeb2655",
-  "status": "reviewed",
-  "last_material_progress_at": "2026-12-02T02:53:28.378660+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T03:02:37.474523+00:00",
   "replaces_claim_event": null,
   "risks": "证据重用与预算配平",
   "validation": "配对种子与小树枚举",
-  "blocker_or_next_action": "独立验收 e3e2beb，由 p01, p04, p11, p14 复核；批次 3df88125 已启动十六项干净源码复验。"
+  "blocker_or_next_action": "已获独立评审，通过整批干净源码复验，已合入默认分支并回读完整项目目录。",
+  "delivery_evidence": {
+    "reviewed_version": "e3e2beb",
+    "tested_source": "3df881250a6c9a11537d3e4db022e7a43f8ddfb7",
+    "project_tree": "0b5da9b2a4c344959674bb5e5074b3f122f3c788",
+    "batch_source": "811fa24074ae733a2dfa49fb67fdef3c01f8b023",
+    "integrated_commit": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+    "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/bddf472ba94c9882b94c97df0d1263a7db343fe7/projects/noisy-compass--3eeb--p02",
+    "verification_url": "https://github.com/juglanshutao-sudo/codex-random/blob/bddf472ba94c9882b94c97df0d1263a7db343fe7/_lab/batches/20261202-3eeb2655/verification.json",
+    "independent_reviews": [
+      "reviews/p01.md",
+      "reviews/p04.md",
+      "reviews/p11.md",
+      "reviews/p14.md"
+    ]
+  }
 }

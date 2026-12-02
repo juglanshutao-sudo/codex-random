@@ -20,10 +20,22 @@
   ],
   "project_path": "projects/loop-ledger--3eeb--p08",
   "work_branch": "lab/batch-20261202-3eeb2655",
-  "status": "reviewed",
-  "last_material_progress_at": "2026-12-02T02:53:28.381034+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T03:02:37.476884+00:00",
   "replaces_claim_event": null,
   "risks": "奇数块对齐与结束点惯例",
   "validation": "合成音频回读逐字节核对",
-  "blocker_or_next_action": "独立验收 0eb0268，由 p07 复核；批次 3df88125 已启动十六项干净源码复验。"
+  "blocker_or_next_action": "已获独立评审，通过整批干净源码复验，已合入默认分支并回读完整项目目录。",
+  "delivery_evidence": {
+    "reviewed_version": "0eb0268",
+    "tested_source": "3df881250a6c9a11537d3e4db022e7a43f8ddfb7",
+    "project_tree": "0205fbb38571c05bf67cd46e5ef8f4973328ae70",
+    "batch_source": "811fa24074ae733a2dfa49fb67fdef3c01f8b023",
+    "integrated_commit": "bddf472ba94c9882b94c97df0d1263a7db343fe7",
+    "source_url": "https://github.com/juglanshutao-sudo/codex-random/tree/bddf472ba94c9882b94c97df0d1263a7db343fe7/projects/loop-ledger--3eeb--p08",
+    "verification_url": "https://github.com/juglanshutao-sudo/codex-random/blob/bddf472ba94c9882b94c97df0d1263a7db343fe7/_lab/batches/20261202-3eeb2655/verification.json",
+    "independent_reviews": [
+      "reviews/p07.md"
+    ]
+  }
 }
