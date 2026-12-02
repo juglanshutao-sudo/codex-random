@@ -1,0 +1,297 @@
+{
+  "spec": {
+    "free": "ABC",
+    "generators": {
+      "D": "ABC"
+    },
+    "effects": {
+      "1": 5,
+      "AB": 0.5,
+      "CD": 1.5
+    },
+    "target": "AB",
+    "sigma": 0,
+    "seed": 17,
+    "flip": "ABCD"
+  },
+  "terms": [
+    "1",
+    "A",
+    "B",
+    "C",
+    "D",
+    "AB",
+    "AC",
+    "AD",
+    "BC",
+    "BD",
+    "CD"
+  ],
+  "chosen_flip": "ABCD",
+  "candidates": [
+    {
+      "flip": "A",
+      "estimable": true,
+      "cross_sum": 0,
+      "rank": 11
+    },
+    {
+      "flip": "B",
+      "estimable": true,
+      "cross_sum": 0,
+      "rank": 11
+    },
+    {
+      "flip": "C",
+      "estimable": true,
+      "cross_sum": 0,
+      "rank": 11
+    },
+    {
+      "flip": "D",
+      "estimable": true,
+      "cross_sum": 0,
+      "rank": 11
+    }
+  ],
+  "before": {
+    "runs": 8,
+    "rank": 8,
+    "terms": 11,
+    "estimable": [
+      "1",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "signed_aliases": [
+      [
+        "+AB",
+        "+CD"
+      ],
+      [
+        "+AC",
+        "+BD"
+      ],
+      [
+        "+AD",
+        "+BC"
+      ]
+    ],
+    "partial_inner_products": [],
+    "marginal_contrast": {
+      "1": 5.0,
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0,
+      "AB": 2.0,
+      "AC": 0.0,
+      "AD": 0.0,
+      "BC": 0.0,
+      "BD": 0.0,
+      "CD": 2.0
+    },
+    "estimable_ols": {
+      "1": 5.0,
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    }
+  },
+  "after": {
+    "runs": 16,
+    "rank": 8,
+    "terms": 11,
+    "estimable": [
+      "1",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "signed_aliases": [
+      [
+        "+AB",
+        "+CD"
+      ],
+      [
+        "+AC",
+        "+BD"
+      ],
+      [
+        "+AD",
+        "+BC"
+      ]
+    ],
+    "partial_inner_products": [],
+    "marginal_contrast": {
+      "1": 5.0,
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0,
+      "AB": 2.0,
+      "AC": 0.0,
+      "AD": 0.0,
+      "BC": 0.0,
+      "BD": 0.0,
+      "CD": 2.0
+    },
+    "estimable_ols": {
+      "1": 5.0,
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    }
+  },
+  "run_sheet": [
+    {
+      "run": 1,
+      "block": "base",
+      "A": -1,
+      "B": -1,
+      "C": -1,
+      "D": -1,
+      "y": 7.0
+    },
+    {
+      "run": 2,
+      "block": "base",
+      "A": -1,
+      "B": -1,
+      "C": 1,
+      "D": 1,
+      "y": 7.0
+    },
+    {
+      "run": 3,
+      "block": "base",
+      "A": -1,
+      "B": 1,
+      "C": -1,
+      "D": 1,
+      "y": 3.0
+    },
+    {
+      "run": 4,
+      "block": "base",
+      "A": -1,
+      "B": 1,
+      "C": 1,
+      "D": -1,
+      "y": 3.0
+    },
+    {
+      "run": 5,
+      "block": "base",
+      "A": 1,
+      "B": -1,
+      "C": -1,
+      "D": 1,
+      "y": 3.0
+    },
+    {
+      "run": 6,
+      "block": "base",
+      "A": 1,
+      "B": -1,
+      "C": 1,
+      "D": -1,
+      "y": 3.0
+    },
+    {
+      "run": 7,
+      "block": "base",
+      "A": 1,
+      "B": 1,
+      "C": -1,
+      "D": -1,
+      "y": 7.0
+    },
+    {
+      "run": 8,
+      "block": "base",
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 1,
+      "y": 7.0
+    },
+    {
+      "run": 9,
+      "block": "append",
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 1,
+      "y": 7.0
+    },
+    {
+      "run": 10,
+      "block": "append",
+      "A": 1,
+      "B": 1,
+      "C": -1,
+      "D": -1,
+      "y": 7.0
+    },
+    {
+      "run": 11,
+      "block": "append",
+      "A": 1,
+      "B": -1,
+      "C": 1,
+      "D": -1,
+      "y": 3.0
+    },
+    {
+      "run": 12,
+      "block": "append",
+      "A": 1,
+      "B": -1,
+      "C": -1,
+      "D": 1,
+      "y": 3.0
+    },
+    {
+      "run": 13,
+      "block": "append",
+      "A": -1,
+      "B": 1,
+      "C": 1,
+      "D": -1,
+      "y": 3.0
+    },
+    {
+      "run": 14,
+      "block": "append",
+      "A": -1,
+      "B": 1,
+      "C": -1,
+      "D": 1,
+      "y": 3.0
+    },
+    {
+      "run": 15,
+      "block": "append",
+      "A": -1,
+      "B": -1,
+      "C": 1,
+      "D": 1,
+      "y": 7.0
+    },
+    {
+      "run": 16,
+      "block": "append",
+      "A": -1,
+      "B": -1,
+      "C": -1,
+      "D": -1,
+      "y": 7.0
+    }
+  ]
+}
