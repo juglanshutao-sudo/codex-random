@@ -1,0 +1,4 @@
+{"input_sha256": "ea9429244e5c58b9e71118b8dd18fdb71b14c964c38c0324f36e07099b199c3f", "audit": {"layout": "contiguous", "marker": "row_size", "instance_dimension": "station", "sample_dimension": "obs", "stations": 4, "samples": 24, "counts": [3, 7, 5, 9], "sample_variables": ["humidity", "time"], "has_inverse": false, "warnings": []}}
+{"output": "indexed.nc", "report": {"layout": "indexed", "marker": "station_index", "instance_dimension": "station", "sample_dimension": "obs", "stations": 4, "samples": 24, "counts": [3, 7, 5, 9], "sample_variables": ["humidity", "time"], "has_inverse": true, "warnings": []}}
+{"output": "restored.nc", "report": {"layout": "contiguous", "marker": "row_size", "instance_dimension": "station", "sample_dimension": "obs", "stations": 4, "samples": 24, "counts": [3, 7, 5, 9], "sample_variables": ["humidity", "time"], "has_inverse": false, "warnings": []}}
+{"verify": {"equivalent": true, "variables": 7}}
