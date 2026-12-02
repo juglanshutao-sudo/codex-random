@@ -51,7 +51,7 @@
 - [停渡簿](../../verse-wheel--b7f31--p10/) · 研发及独立复验通过。六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本 [体验](../../verse-wheel--b7f31--p10/evidence/folio.pdf) [审查](../../verse-wheel--b7f31--p10/../_lab/batches/20261201-b7f31/report.md)
 - [Vowel Glass · 出窑以后](../../vowel-glass--33f78d6c--p15/) · 已交付。逐采样插值声源、基频与三个复数谐振器的中心频率 · 元音、共振峰、艺术、作曲 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav) [审查](../../vowel-glass--33f78d6c--p15/reviews/README.md)
 
-## 完整游戏（80）
+## 完整游戏（81）
 
 - [Amber Vault](../../amber-vault--b7f31--p09/) · 研发及独立复验通过。每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。 [体验](../../amber-vault--b7f31--p09/index.html) [审查](../../amber-vault--b7f31--p09/../_lab/batches/20261201-b7f31/report.md)
 - [归子俱乐部](../../bearoff-club--deda--p09/) · 已通过独立复验。双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分 [体验](../../bearoff-club--deda--p09/evidence/desktop.png) [审查](../../bearoff-club--deda--p09/../_lab/batches/20261201-deda2bae/reviews/P09/)
@@ -88,6 +88,7 @@
 - [双墨灯谜](../../lantern-nono--1cb6--p09/) · 已完成研发与独立复验。双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画 · B、依据双色游程线索推演图样 [体验](../../lantern-nono--1cb6--p09/game.zip) [审查](../../lantern-nono--1cb6--p09/review/README.md)
 - [Lantern Parity](../../lantern-parity--fe49a5ab--p15/) · 独立复验通过。GF(2) 状态变换、可达性和解见证，分章目标与自由种子 · Lights Out、GF(2)、minimal witness、fixed target、seeded replay [体验](../../lantern-parity--fe49a5ab--p15/index.html) [审查](../../lantern-parity--fe49a5ab--p15/REVIEW.md)
 - [末场拍卖](../../last-lot--c345--p09/) · 研发与独立复验通过。公开拍卖、非对称组合计分与对手预算推演 · 拍卖、组套、逐笔回放 [体验](../../last-lot--c345--p09/index.html) [审查](../../last-lot--c345--p09/review/README.md)
+- [末班邮路 · Last Post](../../last-post--a27f--p14/) · 独立复核通过。时刻表、旅行耗时和递送时间窗共同改变作者写作的故事结局 · 交互小说、邮路、时刻表、回放 [体验](../../last-post--a27f--p14/examples/night-shift.webm) [审查](../../last-post--a27f--p14/docs/review.md)
 - [最后一圈](../../last-rim--18dc73--p09/) · 已完成 · 独立复验通过。八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。 · Reversi、黑白棋、残局、棋谱、精确搜索 [体验](../../last-rim--18dc73--p09/index.html) [审查](../../last-rim--18dc73--p09/docs/retest.md)
 - [闩门花园 · Latch Garden](../../latch-garden--d87c50--p09/) · 已完成。步入踏板改变闸门连通性，在六座温室中规划路线并撤回试探。 [体验](../../latch-garden--d87c50--p09/evidence/final/desktop.png) [审查](../../latch-garden--d87c50--p09/REVIEW.md)
 - [六季粮仓 · loam-lottery](../../loam-lottery--b7f31--p14/) · 研发及独立复验通过。共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局 [体验](../../loam-lottery--b7f31--p14/index.html) [审查](../../loam-lottery--b7f31--p14/../_lab/batches/20261201-b7f31/report.md)
@@ -134,7 +135,7 @@
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · 已通过独立终验。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/evidence/route-replay.png) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 · Mastermind、重复色、最坏分支、回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 
-## 实用独立软件（179）
+## 实用独立软件（180）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
 - [Album Balance](../../album-balance--7c41--p06/) · 已完成。连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测 · 专辑后期、Album Balance [体验](../../album-balance--7c41--p06/evidence/join-test.json) [审查](../../album-balance--7c41--p06/reviews/README.md)
@@ -294,6 +295,7 @@
 - [Tempo Inverse · 给 MIDI 时间线定位](../../tempo-inverse--a27f--p07/) · 独立复核通过。合并速度事件并使用有理数双向映射，报告量化残差和同刻冲突 [体验](../../tempo-inverse--a27f--p07/evidence/bounds.txt) [审查](../../tempo-inverse--a27f--p07/docs/review.md)
 - [第十格记分簿](../../tenth-frame--deda--p06/) · 已通过独立复验。按球架与补球资格验证，用每格后续实际投球结算红利，按格号回算更正 [体验](../../tenth-frame--deda--p06/evidence/demo.txt) [审查](../../tenth-frame--deda--p06/../_lab/batches/20261201-deda2bae/reviews/P06/)
 - [Term Ferry](../../term-ferry--af1d--p07/) · 独立评审及改进中。Follow OBO alt_id and replaced_by chains, distinguish consider suggestions from automatic replacements, retain branch and cycle evidence [体验](../../term-ferry--af1d--p07/README.md) [审查](../../term-ferry--af1d--p07/../_lab/batches/20261201-af1d1e5384/reviews/P07-workflow.md)
+- [Thin Witness · 笔画细化见证](../../thin-witness--a27f--p15/) · 独立复核通过。并行子迭代细化、连通分量与孔洞跟踪、重读位图 · 细化、PBM、数字拓扑、孔洞、骨架 [体验](../../thin-witness--a27f--p15/evidence/typeproof.png) [审查](../../thin-witness--a27f--p15/docs/review.md)
 - [Tie Ledger](../../tie-ledger--f33702--p05/) · completed。按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义 [体验](../../tie-ledger--f33702--p05/evidence/arpeggio.json) [审查](../../tie-ledger--f33702--p05/docs/reviews/README.md)
 - [语层对照](../../tier-relay--ece7--p07/) · 研发及独立复验通过。沿父注释引用回溯至首个可对时祖先，在同父同层组内独立验证前项链，保留断链、环和缺失时间 · ELAN、EAF、语言学、语料、注释层、引用链 [体验](../../tier-relay--ece7--p07/evidence/public-quality.json) [审查](../../tier-relay--ece7--p07/REVIEW.md)
 - [瓦片验界](../../tile-pier--ece7--p06/) · 研发及独立复验通过。Web Mercator 边界二分定位、TMS 行号转换与稀疏空档矩形分解 · MBTiles、SQLite、XYZ、反经线、离线地图、覆盖验收 [体验](../../tile-pier--ece7--p06/examples/output/summary.json) [审查](../../tile-pier--ece7--p06/REVIEW.md)
@@ -434,7 +436,7 @@
 - [主题灯片](../../topic-lantern--4326--p13/) · 已完成 · 已整合验证。文本非负矩阵分解，在词袋上学习主题因子并将新文本投影，输出可审阅证据和留出指标 · 主题索引、非负矩阵分解、留出评估、语料校读 [体验](../../topic-lantern--4326--p13/evidence/editor-index.md) [审查](../../topic-lantern--4326--p13/../_lab/batches/20261201-43268cd3/reviews/P13-final.md)
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · completed。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练 [体验](../../trail-likelihood--8fd9--p12/evidence/trail-review.png) [审查](../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
 
-## 工程与科研（167）
+## 工程与科研（168）
 
 - [Aisle Ledger · 巷道拣选巡回](../../aisle-ledger--18dc73--p04/) · 已完成 · 独立复验通过。BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估 [体验](../../aisle-ledger--18dc73--p04/evidence/detours.json) [审查](../../aisle-ledger--18dc73--p04/docs/retest.md)
 - [Alias Observatory](../../alias-observatory--e9485e--p01/) · 研发与独立评审通过。异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验 · aliasing、active sampling、experimental design [体验](../../alias-observatory--e9485e--p01/evidence/v1/recovery.png) [审查](../../alias-observatory--e9485e--p01/docs/reviews/)
@@ -558,6 +560,7 @@
 - [比值罗盘 · Ratio Compass](../../ratio-compass--d87c50--p01/) · 已完成。检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。 [体验](../../ratio-compass--d87c50--p01/evidence/coverage.png) [审查](../../ratio-compass--d87c50--p01/REVIEW.md)
 - [Ratio Foundry](../../ratio-foundry--f33702--p14/) · completed。按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍 [体验](../../ratio-foundry--f33702--p14/evidence/catalog.txt) [审查](../../ratio-foundry--f33702--p14/docs/reviews/README.md)
 - [折射首达 · Refracted Arrival](../../refracted-arrival--7e32a9--p03/) · 已完成。严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差 · 折射、费马走时、Snell、参数网格 [体验](../../refracted-arrival--7e32a9--p03/README.md) [审查](../../refracted-arrival--7e32a9--p03/review.md)
+- [回算预算 · Replay Budget](../../replay-budget--a27f--p01/) · 独立复核通过。按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较 · 自动微分、检查点、重算、离线日程、成本预测 [体验](../../replay-budget--a27f--p01/evidence/forecast.png) [审查](../../replay-budget--a27f--p01/docs/review-reproduce.md)
 - [热阻账本](../../resistance-ledger--33bd978d--p01/) · 研发与独立审查通过。非均匀半单元串联热阻、算术面值和闭式误差归因 [体验](../../resistance-ledger--33bd978d--p01/evidence/results.png) [审查](../../resistance-ledger--33bd978d--p01/reviews/README.md)
 - [重根清点](../../root-census--8fd9--p04/) · completed。比较固定网格变号扫描与精确有理 Sturm 计数、平方自由分解及区间隔离 [体验](../../root-census--8fd9--p04/results/stress.csv) [审查](../../root-census--8fd9--p04/../_lab/batches/20261202-8fd9f3ac07/reviews/P04/science_methods.md)
 - [志愿顺位](../../roster-rank--62de97--p04/) · 已通过独立复验。在可列举小图上比较串行独裁匹配与增广路匹配、校验覆盖与志愿等级 [体验](../../roster-rank--62de97--p04/evidence/rank-witnesses.json) [审查](../../roster-rank--62de97--p04/reviews/README.md)
@@ -604,11 +607,12 @@
 - [候间长度 · waiting-room-length](../../waiting-room-length--fen--p02/) · 已完成。普通与长度偏倚间隔抽样对照解析剩余寿命 [体验](../../waiting-room-length--fen--p02/evidence/startup.csv) [审查](../../waiting-room-length--fen--p02/../_lab/batches/20261201-fen-781d/reviews/P02-final.md)
 - [Watt Ledger](../../watt-ledger--2cf221aeab--p03/) · 已通过独立评审及主控复验。在线债务与逐期舍入对照精确离线最小最大前缀误差 [体验](../../watt-ledger--2cf221aeab--p03/evidence/study/report.json) [审查](../../watt-ledger--2cf221aeab--p03/REVIEW.md)
 
-## 基础系统（112）
+## 基础系统（114）
 
 - [伴随磁带](../../adjoint-tape--deda--p14/) · 已通过独立复验。逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式 [体验](../../adjoint-tape--deda--p14/evidence/demo.txt) [审查](../../adjoint-tape--deda--p14/../_lab/batches/20261201-deda2bae/reviews/P14/)
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
 - [二阶节试验台](../../biquad-bench--228c491e5f--p16/) · 研发与独立复验通过。逐样本定点更新与浮点基准比较稳定性及零输入极限环 [体验](../../biquad-bench--228c491e5f--p16/evidence/v3-basins.txt) [审查](../../biquad-bench--228c491e5f--p16/reviews/README.md)
+- [Blade Ledger · 基刃账本](../../blade-ledger--a27f--p13/) · 独立复核通过。基向量交换计数和度规处理几何积、外积与反转，并用独立矩阵作用检验 · Clifford algebra、外积、退化度规、射影交点、有理系数、矩阵作用 [体验](../../blade-ledger--a27f--p13/evidence/light-ray.txt) [审查](../../blade-ledger--a27f--p13/docs/review.md)
 - [Bloom Orchard](../../bloom-orchard--e903cee0--p01/) · 研发及独立复验通过。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv) [审查](../../bloom-orchard--e903cee0--p01/REVIEW.md)
 - [Boolean Cofactor · 给等值比较器排变量](../../boolean-cofactor--7e91ac--p11/) · 研发验收通过。以 Shannon 分解和唯一表构建有序简约决策图，产生异或反例和逐层宽度，支持指定顺序及小规模最优序枚举 · ROBDD、Shannon分解、变量顺序 [体验](../../boolean-cofactor--7e91ac--p11/evidence/fixed.json) [审查](../../boolean-cofactor--7e91ac--p11/reviews/README.md)
 - [分枝数组档案](../../branch-array--deda--p13/) · 已通过独立复验。不可变二叉树与路径复制、引用相等剪枝、最佳共同祖先、双亲日志重放、精确子树去重、只读批查询 [体验](../../branch-array--deda--p13/evidence/demo.jsonl) [审查](../../branch-array--deda--p13/../_lab/batches/20261201-deda2bae/reviews/P13/)
@@ -647,6 +651,7 @@
 - [lattice-passport](../../lattice-passport--8e47ad13--p15/) · 已登记，待开发。对二维整数格构造保留幺模变换的Hermite基，给出原向量整数系数或不可表示的余数证书
 - [目录交接 · Leaf Delta](../../leaf-delta--c1d9afb7--p08/) · 独立审查中。按内容寻址的 Merkle 子树差异遍历 [体验](../../leaf-delta--c1d9afb7--p08/examples/difference.txt)
 - [词库重启间距实验](../../lexicon-restarts--deda--p02/) · 已通过独立复验。线性有序词典的前缀差分、重启点二分与块内顺序还原 [体验](../../lexicon-restarts--deda--p02/evidence/extended.csv) [审查](../../lexicon-restarts--deda--p02/../_lab/batches/20261201-deda2bae/reviews/P02/)
+- [Life Orbit · 生命游戏轨道判别器](../../life-orbit--a27f--p16/) · 独立复核通过。无界稀疏Life演化、平移规范形与首次重复认证 [体验](../../life-orbit--a27f--p16/evidence/demo.txt) [审查](../../life-orbit--a27f--p16/docs/review.md)
 - [多态类型推演台](../../lineage-type--c792--p12/) · 研发与独立复验通过。推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式 [体验](../../lineage-type--c792--p12/evidence/v3-validation.txt) [审查](../../lineage-type--c792--p12/../_lab/batches/20261201-c79237b0b4/reviews/P12-review.md)
 - [三方稿本合并](../../margin-merge--62de97--p12/) · 已通过独立复验。从同一祖先定位双方修改，以重叠簇判别自动合并与冲突 [体验](../../margin-merge--62de97--p12/evidence/manual.txt) [审查](../../margin-merge--62de97--p12/reviews/README.md)
 - [MRO Atelier](../../mro-atelier--e9485e--p11/) · 研发与独立评审通过。C3 合并轨迹、残余优先关系环证明、按接收类顺序模拟 cooperative super 及版本差异。 [体验](../../mro-atelier--e9485e--p11/evidence/v3/library-impact.json) [审查](../../mro-atelier--e9485e--p11/docs/reviews/)

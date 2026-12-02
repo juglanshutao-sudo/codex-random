@@ -447,6 +447,29 @@
     "path": "biquad-bench--228c491e5f--p16"
   },
   {
+    "title": "Blade Ledger · 基刃账本",
+    "summary": "基向量交换计数和度规处理几何积、外积与反转，并用独立矩阵作用检验",
+    "category": "G",
+    "status": "独立复核通过",
+    "source": "blade-ledger--a27f--p13/project.json",
+    "source_sha256": "caa75c356b142614d88bb098aaaa9ff709be29f048a50757bc4b9c38e359c7c1",
+    "project_id": "20261201-a27f6d49-P13",
+    "version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+    "review": "docs/review.md",
+    "demo": "evidence/light-ray.txt",
+    "run": "python blade_ledger.py examples/light-ray.json --trace --verify",
+    "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "Clifford algebra",
+      "外积",
+      "退化度规",
+      "射影交点",
+      "有理系数",
+      "矩阵作用"
+    ],
+    "path": "blade-ledger--a27f--p13"
+  },
+  {
     "title": "纹章印版工坊",
     "summary": "编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌",
     "category": "D",
@@ -2376,9 +2399,9 @@
     "category": "C",
     "status": "独立复核通过",
     "source": "dxf-arcbook--a27f--p08/project.json",
-    "source_sha256": "a3610b5cef54bf11acd79b65a64ba42b7930479c03bd9914a2cdcc1b50e8ede4",
+    "source_sha256": "156e9ba3df237a73be82694fac4ce06267a1daa385f0e4e0633d3fc8e05eb9b9",
     "project_id": "20261201-a27f6d49-P08",
-    "version": "68034219eeeba73b51a94f262c371e2fb5f45c35",
+    "version": "91d4fd6502cdc7682cd1cfbf61f183df5ac83cb0",
     "review": "docs/review.md",
     "demo": "evidence/workshop.png",
     "run": "python arcbook.py examples/workshop.dxf",
@@ -4573,6 +4596,27 @@
     "path": "last-lot--c345--p09"
   },
   {
+    "title": "末班邮路 · Last Post",
+    "summary": "时刻表、旅行耗时和递送时间窗共同改变作者写作的故事结局",
+    "category": "B",
+    "status": "独立复核通过",
+    "source": "last-post--a27f--p14/project.json",
+    "source_sha256": "ef900e9abef2fc5007eba6c424d86d2db436fd2292be90b53c5b98485be8f751",
+    "project_id": "20261201-a27f6d49-P14",
+    "version": "1f79fbd2d9d7411f885634d035616e3d52017d1e",
+    "review": "docs/review.md",
+    "demo": "examples/night-shift.webm",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "交互小说",
+      "邮路",
+      "时刻表",
+      "回放"
+    ],
+    "path": "last-post--a27f--p14"
+  },
+  {
     "title": "最后一圈",
     "summary": "八向包夹与强制跳过，穷举残局精确净差，按行动力与腾挪整理三个原创可达局面。",
     "category": "B",
@@ -4757,6 +4801,21 @@
     "run": "python3 study.py",
     "batch_id": "20261201-deda2bae",
     "path": "lexicon-restarts--deda--p02"
+  },
+  {
+    "title": "Life Orbit · 生命游戏轨道判别器",
+    "summary": "无界稀疏Life演化、平移规范形与首次重复认证",
+    "category": "G",
+    "status": "独立复核通过",
+    "source": "life-orbit--a27f--p16/project.json",
+    "source_sha256": "76990cd485525f3cf10d50a666752b670347f89098431ee47e0f5ea46f604956",
+    "project_id": "20261201-a27f6d49-P16",
+    "version": "f691f7941301666775005e07fd9e1546cc0ba3ba",
+    "review": "docs/review.md",
+    "demo": "evidence/demo.txt",
+    "run": "python3 orbit.py classify examples/glider.rle",
+    "batch_id": "20261201-a27f6d49",
+    "path": "life-orbit--a27f--p16"
   },
   {
     "title": "磁臂日程 · Lift Calendar",
@@ -8427,6 +8486,28 @@
     "path": "rendezvous-rings--993475da--p02"
   },
   {
+    "title": "回算预算 · Replay Budget",
+    "summary": "按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较",
+    "category": "F",
+    "status": "独立复核通过",
+    "source": "replay-budget--a27f--p01/project.json",
+    "source_sha256": "3c4a1323f700e26e3ad5ede85f828e1c696c9a1811364ddabc64aaf1a76a34ee",
+    "project_id": "20261201-a27f6d49-P01",
+    "version": "585eb0a46e6454ce7cd03f78804deb99889b8c18",
+    "review": "docs/review-reproduce.md",
+    "demo": "evidence/forecast.png",
+    "run": "python replay.py",
+    "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "自动微分",
+      "检查点",
+      "重算",
+      "离线日程",
+      "成本预测"
+    ],
+    "path": "replay-budget--a27f--p01"
+  },
+  {
     "title": "离线副本册 · Replica Folio",
     "summary": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
     "category": "G",
@@ -10875,6 +10956,28 @@
     "run": "python -B study.py fit evidence/v1/example.csv --sigma .012",
     "batch_id": "20261202-52f415bb",
     "path": "thermal-twin-design--52f415bb--p01"
+  },
+  {
+    "title": "Thin Witness · 笔画细化见证",
+    "summary": "并行子迭代细化、连通分量与孔洞跟踪、重读位图",
+    "category": "C",
+    "status": "独立复核通过",
+    "source": "thin-witness--a27f--p15/project.json",
+    "source_sha256": "3b1bdaf9620d6851b2bc0e5870e70f76becb0d535270cdd5ee53dd670d5728dd",
+    "project_id": "20261201-a27f6d49-P15",
+    "version": "1350308e977c7a687d04744793d352d0889a8306",
+    "review": "docs/review.md",
+    "demo": "evidence/typeproof.png",
+    "run": "python thinwitness.py examples/typeproof.pbm my-proof",
+    "batch_id": "20261201-a27f6d49",
+    "keywords": [
+      "细化",
+      "PBM",
+      "数字拓扑",
+      "孔洞",
+      "骨架"
+    ],
+    "path": "thin-witness--a27f--p15"
   },
   {
     "title": "封钉续绕台 · 弦像",
