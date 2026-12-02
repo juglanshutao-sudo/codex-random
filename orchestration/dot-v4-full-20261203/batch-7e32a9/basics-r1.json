@@ -1,0 +1,354 @@
+{
+  "task_id": "dot-v4-full-20261203-batch-7e32a9-basics",
+  "revision": 1,
+  "baseline": "abd80ab3a1d67ae71c59b75522767fde233e58b2",
+  "mode": "audit_existing",
+  "scope": "Original batch 20261202-7e32a9",
+  "depth": "Read-only structural check; per-item runtime not repeated by this screen",
+  "remote_catalog_coordination": "Index-only pointers deferred to the shared Dot owner; no regeneration by this batch",
+  "results": [
+    {
+      "slot": "P01",
+      "project_id": "20261202-7e32a9-P01",
+      "path": "hankel-decay--7e32a9--p01",
+      "readme": true,
+      "review": true,
+      "example": "evidence/summary.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261202-7e32a9-P02",
+      "path": "projection-offset--7e32a9--p02",
+      "readme": true,
+      "review": true,
+      "example": "evidence/hand.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261202-7e32a9-P03",
+      "path": "refracted-arrival--7e32a9--p03",
+      "readme": true,
+      "review": true,
+      "example": "README.md",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261202-7e32a9-P04",
+      "path": "inspection-clock--7e32a9--p04",
+      "readme": true,
+      "review": true,
+      "example": "evidence/baseline.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261202-7e32a9-P05",
+      "path": "join-quota--7e32a9--p05",
+      "readme": true,
+      "review": true,
+      "example": "evidence/example.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261202-7e32a9-P06",
+      "path": "drill-register--7e32a9--p06",
+      "readme": true,
+      "review": true,
+      "example": "evidence/sample.svg",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261202-7e32a9-P07",
+      "path": "label-weave--7e32a9--p07",
+      "readme": true,
+      "review": true,
+      "example": "evidence/desktop.png",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261202-7e32a9-P08",
+      "path": "svg-viewport-lens--7e32a9--p08",
+      "readme": true,
+      "review": true,
+      "example": "evidence/desktop.png",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261202-7e32a9-P09",
+      "path": "form-collision-ledger--7e32a9--p09",
+      "readme": true,
+      "review": true,
+      "example": "evidence/merge.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261202-7e32a9-P10",
+      "path": "double-bastion--7e32a9--p10",
+      "readme": true,
+      "review": true,
+      "example": "README.md",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261202-7e32a9-P11",
+      "path": "tether-depot--7e32a9--p11",
+      "readme": true,
+      "review": true,
+      "example": "evidence/desktop.png",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261202-7e32a9-P12",
+      "path": "bridge-resonance--7e32a9--p12",
+      "readme": true,
+      "review": true,
+      "example": "evidence/demo.ogg",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261202-7e32a9-P13",
+      "path": "letter-review--7e32a9--p13",
+      "readme": true,
+      "review": true,
+      "example": "evidence/synthetic.json",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261202-7e32a9-P14",
+      "path": "reverse-leaf--7e32a9--p14",
+      "readme": true,
+      "review": true,
+      "example": "evidence/cli.txt",
+      "example_tracked": true,
+      "catalog_example_link_present": false,
+      "status": "已完成"
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261202-7e32a9-P15",
+      "path": "cavity-catalog--7e32a9--p15",
+      "readme": true,
+      "review": true,
+      "example": "evidence/courtyard.json",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261202-7e32a9-P16",
+      "path": "spectral-void--7e32a9--p16",
+      "readme": true,
+      "review": true,
+      "example": "evidence/edited-demo.wav",
+      "example_tracked": true,
+      "catalog_example_link_present": true,
+      "status": "已完成"
+    }
+  ],
+  "core_test_smoke": [
+    {
+      "path": "bridge-resonance--7e32a9--p12",
+      "command": "node --test model.test.cjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    },
+    {
+      "path": "cavity-catalog--7e32a9--p15",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 7 tests in 0.065s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "double-bastion--7e32a9--p10",
+      "command": "node --test model.test.mjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 6",
+        "ℹ pass 6",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    },
+    {
+      "path": "drill-register--7e32a9--p06",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 11 tests in 0.267s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "form-collision-ledger--7e32a9--p09",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 9 tests in 2.611s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "hankel-decay--7e32a9--p01",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 12 tests in 0.042s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "inspection-clock--7e32a9--p04",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 9 tests in 0.315s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "join-quota--7e32a9--p05",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 5 tests in 0.574s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "label-weave--7e32a9--p07",
+      "command": "node --test model.test.cjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    },
+    {
+      "path": "letter-review--7e32a9--p13",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 5 tests in 0.002s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "projection-offset--7e32a9--p02",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 8 tests in 0.230s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "refracted-arrival--7e32a9--p03",
+      "command": "python3 -B -m unittest -q",
+      "exit_code": 0,
+      "summary": [
+        "Ran 11 tests in 0.022s",
+        "OK"
+      ],
+      "error": ""
+    },
+    {
+      "path": "reverse-leaf--7e32a9--p14",
+      "command": "go test -count=1 ./...",
+      "exit_code": 0,
+      "summary": [
+        "ok  \treverse-leaf\t0.016s"
+      ],
+      "error": ""
+    },
+    {
+      "path": "spectral-void--7e32a9--p16",
+      "command": "node --test core.test.cjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 3",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    },
+    {
+      "path": "svg-viewport-lens--7e32a9--p08",
+      "command": "node --test core-test.cjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 4",
+        "ℹ pass 4",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    },
+    {
+      "path": "tether-depot--7e32a9--p11",
+      "command": "node --test core.test.cjs",
+      "exit_code": 0,
+      "summary": [
+        "ℹ tests 6",
+        "ℹ pass 6",
+        "ℹ fail 0"
+      ],
+      "error": ""
+    }
+  ]
+}
