@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction as F
 import json
+import html
 import math
 from pathlib import Path
 import re
@@ -130,6 +131,9 @@ def compile_sheet(sheet):
     doc = json.loads(sheet.read_text(encoding='utf-8'))
     if not isinstance(doc, dict) or doc.get('schema') != 1:
         raise ValueError('expected a schema 1 JSON sheet')
+    language = doc.get('language', 'und')
+    if not isinstance(language, str) or not re.fullmatch(r'[a-z]{3}', language):
+        raise ValueError('language must be a three-letter lowercase ISO 639-2 code')
     source = resolve(sheet.parent, doc['video'])
     fps, n, w, h, audio = picture_info(source)
     captions = read_vtt(resolve(sheet.parent, doc['captions']))
@@ -143,6 +147,7 @@ def compile_sheet(sheet):
             raise ValueError('protected ranges must have positive length')
         locked.append((a,b))
     cues, tracks = [], []
+    recordings = {}
     holds = Counter()
     occupied_end = 0
     seen = set()
@@ -157,7 +162,12 @@ def compile_sheet(sheet):
             raise ValueError(f'{ident}: overlapping or out-of-order source cue window')
         if item['mode'] not in ('inline','extend') or not isinstance(item['text'],str) or not item['text'].strip():
             raise ValueError(f'{ident}: specify mode inline/extend and spoken text')
-        samples = decode_audio(resolve(sheet.parent,item['clip']))
+        # Empty lines terminate a WebVTT block. Preserve intentional line breaks within one cue.
+        text = '\n'.join(line.strip() for line in item['text'].splitlines() if line.strip())
+        clip = resolve(sheet.parent, item['clip'])
+        if clip not in recordings:
+            recordings[clip] = decode_audio(clip)
+        samples = recordings[clip]
         if not len(samples) or np.max(np.abs(samples)) < 1e-5:
             raise ValueError(f'{ident}: empty or silent narration')
         start = a+shift
@@ -174,7 +184,7 @@ def compile_sheet(sheet):
             raise ValueError(f'{ident}: narration or hold intersects a protected interval')
         cues.append(dict(id=ident, mode=item['mode'], start_frame=a, end_frame=b,
                          output_start_frame=start, output_start_sample=sample0,
-                         voice_samples=len(samples), hold_frames=hold, text=item['text']))
+                         voice_samples=len(samples), hold_frames=hold, text=text))
         tracks.append(samples)
         holds[b] += hold
         shift += hold
@@ -187,7 +197,7 @@ def compile_sheet(sheet):
     for cue in cues:
         s = cue['output_start_sample']
         output_caps.append(Caption(round(F(s*1000,RATE)),round(F((s+cue['voice_samples'])*1000,RATE)),
-                                   '[Audio description] '+cue['text']))
+                                   '[Audio description] '+html.escape(cue['text'], quote=False)))
     segments = []
     last=cursor=0
     for at, amount in sorted(holds.items()):
@@ -201,7 +211,7 @@ def compile_sheet(sheet):
         last = at
     if last<n:
         segments.append(dict(kind='source', source=last, output=cursor, frames=n-last))
-    ledger = dict(fps=str(fps), source_frames=n, output_frames=n+shift, width=w, height=h,
+    ledger = dict(language=language, fps=str(fps), source_frames=n, output_frames=n+shift, width=w, height=h,
                   rate=RATE, cues=cues, segments=segments, source_has_audio=audio)
     return source, ledger, tracks, output_caps
 
@@ -260,7 +270,9 @@ def render(source, plan, work):
                plan['fps'],'-i','pipe:0','-i',str(work/'mix.wav'),'-i',str(work/'captions.vtt'),
                '-map','0:v','-map','1:a','-map','2:s?','-c:v','libx264','-threads','2','-crf','16',
                '-preset','fast','-c:a','aac','-b:a','192k','-c:s','mov_text',
-               '-metadata:s:a:0','title=Audio-described mix','-movflags','+faststart',str(work/'described.mp4')]
+               '-metadata:s:a:0', 'title=Audio-described mix',
+               '-metadata:s:a:0', f"language={plan['language']}",
+               '-metadata:s:s:0', f"language={plan['language']}", '-movflags','+faststart',str(work/'described.mp4')]
     holds=Counter()
     for cue in plan['cues']:
         holds[cue['end_frame']]+=cue['hold_frames']
@@ -286,6 +298,32 @@ def render(source, plan, work):
                 enc.kill()
 
 
+
+def locate_frame(plan, index):
+    """Explain a frame in a rendered edition using its absolute sample clock."""
+    if not 0 <= index < plan['output_frames']:
+        raise ValueError(f"output frame must be in [0,{plan['output_frames']})")
+    fps, rate = F(plan['fps']), plan['rate']
+    segment = next((row for row in plan['segments']
+                    if row['output'] <= index < row['output'] + row['frames']), None)
+    if segment is None:
+        raise ValueError('timing map has no segment for this frame')
+    source = segment['source']
+    if segment['kind'] == 'source':
+        source += index-segment['output']
+    start = round(index*rate/fps)
+    end = round((index+1)*rate/fps)
+    voices = []
+    for cue in plan['cues']:
+        cue_start = cue['output_start_sample']
+        overlap_start = max(start, cue_start)
+        overlap_end = min(end, cue_start+cue['voice_samples'])
+        if overlap_start < overlap_end:
+            voices.append(dict(id=cue['id'], clip_samples=[overlap_start-cue_start, overlap_end-cue_start]))
+    return dict(output_frame=index, output_seconds=str(index/fps), source_frame=source,
+                source_seconds=str(source/fps), kind=segment['kind'], output_samples=[start,end], voices=voices)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     cmd=parser.add_subparsers(dest='action',required=True)
@@ -294,8 +332,15 @@ def main():
         p.add_argument('sheet',type=Path)
         if name=='render':
             p.add_argument('--out',type=Path,required=True,help='new edition directory')
+    position=cmd.add_parser('locate',help='identify the source picture and active recording at one output frame')
+    position.add_argument('timing',type=Path,help='rendered timing.json')
+    position.add_argument('frame',type=int,help='zero-based output frame')
     args=parser.parse_args()
     try:
+        if args.action == 'locate':
+            result = locate_frame(json.loads(args.timing.read_text(encoding='utf-8')),args.frame)
+            print(json.dumps(result,indent=2))
+            return
         source,plan,tracks,captions=compile_sheet(args.sheet)
         if args.action=='plan':
             print(json.dumps(plan,indent=2))

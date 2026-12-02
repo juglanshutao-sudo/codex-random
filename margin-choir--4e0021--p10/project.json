@@ -11,7 +11,7 @@
   "inputs_outputs": "Video, timestamped description audio/text and captions → rendered edition plus traceable extension/caption plan.",
   "project_path": "margin-choir--4e0021--p10",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "keywords": [
     "audio description",
     "extended video",
@@ -29,7 +29,14 @@
     "evidence/decoded-film.json",
     "evidence/tests.txt",
     "evidence/v0.txt",
-    "LICENSE.md"
+    "LICENSE.md",
+    "evidence/revisions.md",
+    "evidence/lamp-340.png",
+    "evidence/fractional/results.json",
+    "evidence/fractional/clock-24000.mp4",
+    "evidence/fractional/clock-30000.mp4"
   ],
-  "review": []
+  "review": [
+    "reviews/independent.md"
+  ]
 }

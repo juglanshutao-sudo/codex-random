@@ -1,4 +1,4 @@
-"""Regenerate Second Light, an original four-shot cut-paper animation and score."""
+"""Regenerate Second Light, an original cut-paper animation and score."""
 import argparse
 import json
 import math
@@ -108,6 +108,23 @@ def frame(i):
             f=(t-6)/1.75
             for r in [int(10+f*34),int(20+f*34)]:
                 d.arc((486-r,67-r,486+r,67+r),225,315,fill=FOAM,width=1)
+    elif 10.5<=t<12.65:
+        # Cut in on the fold. Its light sits above the lower caption/controller region.
+        im,d=background(t,'#243a44')
+        sea(d,t,219,1.6)
+        cx,cy=324,108
+        d.polygon([(-52,102),(201,78),(355,142),(672,55),(532,197),(96,225)],fill=PAPER)
+        d.polygon([(-52,102),(201,78),(355,142),(96,225)],fill='#c8aa88')
+        d.polygon([(201,78),(299,4),(355,142)],fill=CORAL)
+        d.polygon([(311,0),(425,84),(390,74),(407,94),(355,130)],fill='#b96751')
+        d.line((307,10,352,136),fill=NAVY,width=4)
+        d.polygon([(281,124),(352,138),(415,118),(359,150)],fill='#876851')
+        d.arc((cx-11,cy-20,cx+11,cy+5),180,360,fill=INK,width=3)
+        d.rounded_rectangle((cx-13,cy-9,cx+13,cy+15),radius=4,fill=INK)
+        d.rounded_rectangle((cx-8,cy-6,cx+8,cy+10),radius=2,fill=GOLD)
+        d.line((cx,cy-5,cx,cy+9),fill='#fff0bd',width=4)
+        for dx,dy in [(-28,-12),(-20,-24),(12,-27),(25,-17),(31,-2)]:
+            d.line((cx+dx*.72,cy+dy*.72,cx+dx,cy+dy),fill=GOLD,width=3)
     elif t<15.5:
         im,d=background(t,'#283a43')
         sea(d,t,245,1.12)
@@ -202,7 +219,7 @@ def make(out):
         # Captions protect original audible events. The radio is a different speaker.
         radio_end=13+len(radio)/rate
         (out/'source.vtt').write_text('WEBVTT\n\nbell\n00:00:06.000 --> 00:00:07.750\n[Two notes from the lighthouse bell]\n\nradio\n00:00:13.000 --> 00:00:%06.3f\n[Boat radio] We see you.\n'%radio_end)
-        (out/'edition.json').write_text(json.dumps(dict(schema=1,video='second-light.mp4',captions='source.vtt',
+        (out/'edition.json').write_text(json.dumps(dict(schema=1,language='eng',video='second-light.mp4',captions='source.vtt',
                                                        protected=[[312,352]],cues=cues),indent=2)+'\n')
     return out
 

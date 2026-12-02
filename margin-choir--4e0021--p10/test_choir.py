@@ -65,6 +65,17 @@ class Reel(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
+    def test_locate_identifies_hold_and_resumed_source(self):
+        def locate(frame):
+            result=run_cli('locate',self.ed/'timing.json',frame)
+            self.assertEqual(result.returncode,0,result.stderr)
+            return json.loads(result.stdout)
+        held=locate(11)
+        self.assertEqual((held['source_frame'],held['kind'],held['output_samples'],held['voices']),
+                         (5,'hold',[44000,48000],[{'id':'two','clip_samples':[4000,8000]}]))
+        self.assertEqual((locate(16)['source_frame'],locate(16)['kind']), (8,'source'))
+        self.assertEqual(run_cli('locate',self.ed/'timing.json',32).returncode,2)
+
     def test_decoded_frame_labels_through_three_edits(self):
         video=decode(self.ed/'described.mp4','video')
         labels=[sum(int(f[24,8+16*j]>128)*(1<<j) for j in range(5)) for f in video]
@@ -92,6 +103,38 @@ class Reel(unittest.TestCase):
         ledger=json.loads((self.ed/'timing.json').read_text())
         self.assertEqual([c['hold_frames'] for c in ledger['cues']],[4,3,1])
         self.assertEqual(ledger['output_frames'],32)
+
+
+    def test_paragraphs_survive_embedded_export_with_later_dialogue(self):
+        # Field mutation matches the reviewer's counterexample, including CRLF and a whitespace-only line.
+        spec=json.loads((ROOT/'sample/edition.json').read_text())
+        for field in ('video','captions'):
+            spec[field]=str(ROOT/'sample'/spec[field])
+        for cue in spec['cues']:
+            cue['clip']=str(ROOT/'sample'/cue['clip'])
+        spec['cues'][1]['text']='The lantern opens.\r\n \t\r\nA gold beam finds a torn red sail.'
+        sheet=self.work/'paragraph.json'
+        sheet.write_text(json.dumps(spec))
+        out=self.work/'paragraph-edition'
+        result=run_cli('render',sheet,'--out',out)
+        self.assertEqual(result.returncode,0,result.stderr)
+        embedded=subprocess.check_output([*FF,'-i',str(out/'described.mp4'),'-map','0:s:0','-f','webvtt','-'],text=True)
+        def events(text):
+            result=[]
+            for block in text.strip().split('\n\n')[1:]:
+                rows=block.splitlines()
+                i=next(i for i,row in enumerate(rows) if '-->' in row)
+                times=[t.removeprefix('00:') if t.count(':')==2 else t for t in rows[i].split(' --> ')]
+                result.append((times,'\n'.join(rows[i+1:])))
+            return result
+        recovered=events(embedded)
+        expected=events((ROOT/'edition/captions.vtt').read_text())
+        expected[2]=(expected[2][0],'[Audio description] The lantern opens.\nA gold beam finds a torn red sail.')
+        self.assertEqual(len(recovered),6)
+        self.assertEqual(recovered,expected)
+        self.assertEqual(events((out/'captions.vtt').read_text()),recovered)
+        streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(out/'described.mp4')]))['streams']
+        self.assertEqual([s['tags']['language'] for s in streams if s['codec_type'] in ('audio','subtitle')],['eng','eng'])
 
     def test_illegal_inputs_and_existing_output(self):
         from copy import deepcopy
