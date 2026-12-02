@@ -32,6 +32,16 @@ class LineageTests(unittest.TestCase):
         self.assertEqual(event["status"], "modified")
         self.assertEqual(event["shared"], [["5","urn:uuid:3eef374e-7179-4196-a914-27358c3e6527"]])
 
+    def test_transitive_ambiguity_has_direct_line_witnesses(self):
+        a = card("EMAIL;PID=1.1,2.1:left", "CLIENTPIDMAP:1;urn:x:y")
+        b = card("EMAIL;PID=1.2:right1", "EMAIL;PID=2.2:right2", "CLIENTPIDMAP:2;urn:x:y")
+        report = compare(a, b)
+        event, = report["events"]
+        self.assertEqual(event["status"], "ambiguous")
+        self.assertEqual([(w["pid"], w["left"], w["right"]) for w in event["identity_witnesses"]],
+                         [("1", [5], [5]), ("2", [5], [6])])
+        self.assertIn("right lines [6]", lg.render(report))
+
     def test_number_collision_does_not_match(self):
         a=card("EMAIL;PID=1.1:equal","CLIENTPIDMAP:1;urn:example:a")
         b=a.replace(b"urn:example:a",b"urn:example:b")

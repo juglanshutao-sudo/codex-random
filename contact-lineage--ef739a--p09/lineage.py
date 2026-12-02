@@ -341,7 +341,14 @@ def compare_fields(uid, left, right):
             status="unresolved"
         else:
             status="left-only" if lrows else "right-only"
-        events.append({"uid":uid[1],"uid_type":uid[0],"property":rows[indices[0]]["name"],
+        witnesses = defaultdict(lambda: {"left": [], "right": []})
+        for side, members in (("left", lrows), ("right", rrows)):
+            for member in members:
+                for identity in member["identities"]:
+                    witnesses[identity][side].append(member["line"])
+        provenance = [{"pid": local, "source": source, **sides}
+                      for (local, source), sides in sorted(witnesses.items())]
+        events.append({"identity_witnesses": provenance, "uid":uid[1],"uid_type":uid[0],"property":rows[indices[0]]["name"],
                        "status":status,"left":lrows,"right":rrows,
                        "shared":[list(k) for k in sorted(a&b)]})
     return events
@@ -368,11 +375,16 @@ def safe_text(value):
 
 def render(report):
     out=[]
+    by_contact = defaultdict(list)
+    for event in report["events"]:
+        by_contact[(event["uid"], event["uid_type"])].append(event)
     for c in report["cards"]:
         out.append(f"UID {safe_text(c['uid'])} ({', '.join(c['sides'])})")
-        for e in report["events"]:
-            if (e["uid"],e["uid_type"])!=(c["uid"],c["uid_type"]):
-                continue
+        for e in by_contact[(c["uid"], c["uid_type"])]:
+            if e["status"] == "ambiguous":
+                for witness in e["identity_witnesses"]:
+                    out.append(f"  match {witness['pid']}@{witness['source']} "
+                               f"left lines {witness['left']} / right lines {witness['right']}")
             out.append(f"  {e['status']:<11} {e['property']}")
             for side in ("left","right"):
                 for r in e[side]:
