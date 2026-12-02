@@ -1,0 +1,104 @@
+{
+  "status": "ambiguous",
+  "header_zero_means": "retained",
+  "declarations": [
+    {
+      "line": 2,
+      "key": "unit",
+      "value": "mm",
+      "command": "METRIC"
+    }
+  ],
+  "survivors": [
+    "G001",
+    "G002"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C002",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": "G002",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "references": [
+    {
+      "kind": "distance",
+      "lines": [
+        7,
+        8
+      ],
+      "mm": "0.55",
+      "tolerance_mm": "0.45",
+      "source": "模拟容差较宽的外部记录，用于同时命中区间两端"
+    }
+  ],
+  "groups": {
+    "G001": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "0.55",
+          "tolerance_mm": "0.45",
+          "source": "模拟容差较宽的外部记录，用于同时命中区间两端",
+          "actual_mm": "1",
+          "error_mm": "0.45",
+          "passed": true
+        }
+      ],
+      "candidates": [
+        "C001"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G001-holes.csv",
+      "svg": "G001.svg"
+    },
+    "G002": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "0.55",
+          "tolerance_mm": "0.45",
+          "source": "模拟容差较宽的外部记录，用于同时命中区间两端",
+          "actual_mm": "0.1",
+          "error_mm": "0.45",
+          "passed": true
+        }
+      ],
+      "candidates": [
+        "C002"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G002-holes.csv",
+      "svg": "G002.svg"
+    }
+  }
+}
