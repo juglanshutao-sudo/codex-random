@@ -1,0 +1,214 @@
+{
+  "schema": "sandcone-archive/1",
+  "input_sha256": "6093cb3d8c42a9a710d886431fcbfa9d2d4476048cee88e095925133cd573da1",
+  "input": {
+    "schema": "sandcone/1",
+    "description": "SDDOT 2024 Materials Manual，SD 105 图 1、2。未载的砂批、器具号以逐表占位绑定（非实物编号），有效期只取表上当天。原表含水盒皮空白；按已有干基报告值转录。",
+    "calibrations": [
+      {
+        "id": "DOT41-reported-fig1",
+        "cone_id": "unreported:fig1",
+        "plate_id": "unreported:fig1",
+        "sand_lot": "unreported:fig1",
+        "mode": "reported",
+        "from": "2021-06-21",
+        "to": "2021-06-21",
+        "mass_unit": "lb",
+        "density_unit": "lb/ft3",
+        "sand_density": "96.4",
+        "cone_plate": "3.66",
+        "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=182"
+      },
+      {
+        "id": "DOT41-reported-fig2",
+        "cone_id": "unreported:fig2",
+        "plate_id": "unreported:fig2",
+        "sand_lot": "unreported:fig2",
+        "mode": "reported",
+        "from": "2021-06-21",
+        "to": "2021-06-21",
+        "mass_unit": "lb",
+        "density_unit": "lb/ft3",
+        "sand_density": "96.4",
+        "cone_plate": "3.66",
+        "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=183"
+      }
+    ],
+    "holes": [
+      {
+        "id": "2204846",
+        "cone_id": "unreported:fig1",
+        "plate_id": "unreported:fig1",
+        "sand_lot": "unreported:fig1",
+        "date": "2021-06-21",
+        "calibration_id": "DOT41-reported-fig1",
+        "conditions": "unreported",
+        "material": "base course",
+        "mass_unit": "lb",
+        "sand": {
+          "before": "16.96",
+          "after": "5.35"
+        },
+        "soil": {
+          "net": "11.98"
+        },
+        "moisture": {
+          "mode": "reported",
+          "hole_id": "2204846",
+          "basis": "dry",
+          "percent": "8.8",
+          "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=182",
+          "transcription_g": {
+            "wet_gross": "829.9",
+            "dry_gross": "762.7",
+            "tare": null,
+            "water": "67.2",
+            "dry_net": "762.7"
+          }
+        },
+        "reference": {
+          "id": "Ohio-d",
+          "material": "base course",
+          "density": "133.0",
+          "unit": "lb/ft3"
+        }
+      },
+      {
+        "id": "2204843",
+        "cone_id": "unreported:fig2",
+        "plate_id": "unreported:fig2",
+        "sand_lot": "unreported:fig2",
+        "date": "2021-06-21",
+        "calibration_id": "DOT41-reported-fig2",
+        "conditions": "unreported",
+        "material": "embankment",
+        "mass_unit": "lb",
+        "sand": {
+          "before": "13.68",
+          "after": "6.86"
+        },
+        "soil": {
+          "net": "3.91"
+        },
+        "moisture": {
+          "mode": "reported",
+          "hole_id": "2204843",
+          "basis": "dry",
+          "percent": "21.1",
+          "source": "https://dot.sd.gov/media/23qptrdf/2024-sddot-materials-manual.pdf#page=183",
+          "transcription_g": {
+            "wet_gross": "156.4",
+            "dry_gross": "129.2",
+            "tare": null,
+            "water": "27.2",
+            "dry_net": "129.2"
+          }
+        },
+        "reference": {
+          "id": "Ohio-Q",
+          "material": "embankment",
+          "density": "102.4",
+          "unit": "lb/ft3"
+        }
+      }
+    ]
+  },
+  "report": {
+    "calibrations": [
+      {
+        "id": "DOT41-reported-fig1",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "reported_calibration"
+        ],
+        "sha256": "131885f99db96f6ede2ececf6f6d96dd2f8c315073cb87b7937e61aeb6e26f50",
+        "summary": {},
+        "correction_kg": "1.6601480742",
+        "density_kg_m3": "1544.179869249757455478748811"
+      },
+      {
+        "id": "DOT41-reported-fig2",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "reported_calibration"
+        ],
+        "sha256": "ea08723e77c922970163f614773144b68ce49531d24740b84e57bda0b6968e48",
+        "summary": {},
+        "correction_kg": "1.6601480742",
+        "density_kg_m3": "1544.179869249757455478748811"
+      }
+    ],
+    "holes": [
+      {
+        "id": "2204846",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "reported_calibration",
+          "conditions_unreported",
+          "reported_moisture"
+        ],
+        "quantities": {
+          "sand_released_kg": "5.2662074157",
+          "cone_plate_kg": "1.6601480742",
+          "sand_density_kg_m3": "1544.179869249757455478748811",
+          "hole_sand_kg": "3.6060593415",
+          "volume_m3": "0.002335258614174273858921161826",
+          "soil_wet_kg": "5.4340365926",
+          "wet_kg_m3": "2326.95280925938293291011456",
+          "moisture_dry_pct": "8.8",
+          "dry_kg_m3": "2138.743390863403430983561176",
+          "reference_kg_m3": "2130.455628736698564094124396",
+          "compaction_pct": "100.3890135994815006439517217"
+        },
+        "calibration_id": "DOT41-reported-fig1",
+        "calibration_sha256": "131885f99db96f6ede2ececf6f6d96dd2f8c315073cb87b7937e61aeb6e26f50",
+        "reference_id": "Ohio-d",
+        "dot41": {
+          "volume_ft3": "0.0825",
+          "moisture_pct": "8.8",
+          "wet_pcf": "145.2",
+          "dry_pcf": "133.5",
+          "compaction_pct": "100"
+        },
+        "status": "review"
+      },
+      {
+        "id": "2204843",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "reported_calibration",
+          "conditions_unreported",
+          "reported_moisture"
+        ],
+        "quantities": {
+          "sand_released_kg": "3.0934999634",
+          "cone_plate_kg": "1.6601480742",
+          "sand_density_kg_m3": "1544.179869249757455478748811",
+          "hole_sand_kg": "1.4333518892",
+          "volume_m3": "0.0009282285812315352697095435685",
+          "soil_wet_kg": "1.7735461667",
+          "wet_kg_m3": "1910.678255938782168013261978",
+          "moisture_dry_pct": "21.1",
+          "dry_kg_m3": "1577.768997472157033867268355",
+          "reference_kg_m3": "1640.290649493518292956679235",
+          "compaction_pct": "96.18837966060061252861428465"
+        },
+        "calibration_id": "DOT41-reported-fig2",
+        "calibration_sha256": "ea08723e77c922970163f614773144b68ce49531d24740b84e57bda0b6968e48",
+        "reference_id": "Ohio-Q",
+        "dot41": {
+          "volume_ft3": "0.0328",
+          "moisture_pct": "21.1",
+          "wet_pcf": "119.2",
+          "dry_pcf": "98.4",
+          "compaction_pct": "96"
+        },
+        "status": "review"
+      }
+    ]
+  }
+}
