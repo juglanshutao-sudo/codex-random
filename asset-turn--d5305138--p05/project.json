@@ -4,13 +4,13 @@
   "slot": "P05",
   "title": "周转器材台 · Asset Turn",
   "category": "C",
-  "core_mechanism": "逐件清洁区间排他、事务套件借还、故障隔离和候补重新分配",
+  "core_mechanism": "合并各成员不可开始区间以解释共同空档，版本化计划与预约事务重验，含清洁、借还、维修及候补",
   "path": "asset-turn--d5305138--p05",
   "owner": "/root/p05",
   "status": "implemented_pending_review",
-  "version": "1.0.0",
-  "run": "python desk.py --help",
-  "demo": "examples/demo.py",
+  "version": "3.0.0",
+  "run": "python examples/planning.py",
+  "demo": "examples/planning.py",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": [
@@ -30,6 +30,8 @@
   "references": [
     "https://snipe-it.readme.io/docs/overview",
     "https://librebooking.readthedocs.io/en/latest/ADMINISTRATION.html",
-    "https://knowledge.cheqroom.com/helpcenter/how-to-create-and-manage-check-outs-and-check-ins"
+    "https://knowledge.cheqroom.com/helpcenter/how-to-create-and-manage-check-outs-and-check-ins",
+    "https://sqlite.org/lang_transaction.html",
+    "https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1"
   ]
 }

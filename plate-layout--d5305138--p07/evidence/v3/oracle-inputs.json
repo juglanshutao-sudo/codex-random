@@ -1,0 +1,6724 @@
+[
+  {
+    "name": "Oracle 000",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 001",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A5"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 002",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 003",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B4",
+      "B3",
+      "B2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 004",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [
+      "A3",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 005",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 4,
+        "well": "A5"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 006",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "C1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 007",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [
+      "A3",
+      "A1",
+      "B4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 008",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 009",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A5"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 010",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "C2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 011",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B3",
+      "B2",
+      "A1",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 012",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [
+      "A3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 013",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "A6"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 014",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 015",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B3",
+      "A2",
+      "B4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 016",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 2,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 017",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A5"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 018",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 019",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 020",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 021",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 022",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "C2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 023",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B3",
+      "A1",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 024",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 025",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A5"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 026",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 027",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B1",
+      "B4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 028",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 029",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 030",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 031",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "A2",
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 032",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 033",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A6"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 034",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 035",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 036",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 037",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 038",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "C2",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 039",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A4",
+      "B4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 040",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 041",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 042",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "C1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 043",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A1",
+      "A3",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 044",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 045",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [
+      "A4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 046",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 047",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 048",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 049",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 050",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 051",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A4",
+      "B1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 052",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 053",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s3",
+        "technical_replicate": 1,
+        "well": "A5"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 054",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 055",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      },
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "B4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 056",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 057",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A5"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 058",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "C1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 059",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "B3",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 060",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 061",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 062",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "C1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 063",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B4"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 064",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 065",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 066",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "C1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 067",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "B2",
+      "B4",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 068",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 069",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A4"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 070",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 071",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 072",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 073",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 074",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 075",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A2",
+      "A3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 2,
+        "well": "A1"
+      },
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 076",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 3,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 077",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 5
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 078",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 079",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A4",
+      "B2",
+      "B4",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 080",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 081",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 082",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "C2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 083",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A2",
+      "A1",
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 084",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 085",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A6"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 086",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [],
+    "reserved": [
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 087",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "A2",
+      "B2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 088",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 089",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A6"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 090",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 091",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [],
+    "reserved": [
+      "A3",
+      "B4",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 092",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 093",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 094",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "C1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 095",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A3",
+      "B3",
+      "B4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 096",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 097",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 098",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 099",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [
+      "A2",
+      "B1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 3,
+        "well": "A1"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 100",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 101",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A6"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 102",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 103",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [],
+    "reserved": [
+      "B2",
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 104",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 105",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 5
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 106",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [],
+    "reserved": [
+      "C1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 107",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A3",
+      "B4",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 108",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 109",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 110",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "C1"
+      },
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 111",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A3",
+      "A4",
+      "B4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 112",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 113",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 114",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 115",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A2",
+      "B3",
+      "B4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 116",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 117",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 118",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 2,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 119",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "A1",
+      "A3",
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      },
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 120",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 121",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 122",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "C2",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 123",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 124",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 125",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 126",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A2"
+      },
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 127",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [],
+    "reserved": [
+      "B2",
+      "A2",
+      "A3",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 128",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 129",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [
+      "A3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A5"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 130",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 131",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "A2",
+      "B2",
+      "B4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 132",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 2,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 133",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 134",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B2",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "C2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 135",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B4",
+      "B3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 136",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A3",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 137",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 138",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 139",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 140",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2",
+      "B3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 141",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 3,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 142",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "C1"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 143",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A4",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 144",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 145",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A5"
+      },
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A6"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 146",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "B2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 147",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "B4"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 148",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 149",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A6"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 150",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "C1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 151",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A4",
+      "B4",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 152",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 153",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A6"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 154",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 155",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [
+      "A4",
+      "B4",
+      "B1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 156",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 3,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 157",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [
+      "A1",
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 158",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 3,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 159",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 4
+      }
+    ],
+    "reserved": [
+      "A2",
+      "B1",
+      "B2"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B3"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 160",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 161",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A5",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 162",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 163",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B3",
+      "B4",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A2"
+      },
+      {
+        "sample_id": "s3",
+        "technical_replicate": 1,
+        "well": "A4"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 164",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "B1",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 165",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A6"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A1"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 166",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 2,
+      "max_treatment_per_column": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 167",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A1",
+      "A4",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_column": 3
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 168",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 169",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [
+      "A6"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "A4"
+      },
+      {
+        "sample_id": "s1",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 170",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s2",
+        "technical_replicate": 1,
+        "well": "A2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 171",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [],
+    "reserved": [
+      "B3"
+    ],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "B2"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 172",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [],
+    "reserved": [
+      "A2"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 173",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [],
+    "reserved": [
+      "A1",
+      "A4"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 1,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 174",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_treatment_per_row": 3,
+      "max_treatment_per_column": 2,
+      "max_biological_per_row": 3,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 3,
+        "well": "C2"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 175",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B1",
+        "technical_replicates": 2
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s2",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s3",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "A2",
+      "B1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": false,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 3
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 1,
+        "well": "B4"
+      },
+      {
+        "sample_id": "s3",
+        "technical_replicate": 1,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 176",
+    "plate": {
+      "rows": 2,
+      "columns": 3
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T2",
+        "biological_replicate": "B0",
+        "technical_replicates": 2
+      }
+    ],
+    "reserved": [
+      "B2",
+      "A1"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": false,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A3"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 177",
+    "plate": {
+      "rows": 1,
+      "columns": 6
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 3
+      }
+    ],
+    "reserved": [],
+    "controls": [
+      {
+        "control_id": "Q",
+        "kind": "reference",
+        "wells": [
+          "A1"
+        ]
+      }
+    ],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 2,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 2,
+        "well": "A5"
+      }
+    ]
+  },
+  {
+    "name": "Oracle 178",
+    "plate": {
+      "rows": 3,
+      "columns": 2
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      },
+      {
+        "sample_id": "s1",
+        "label": "same display label",
+        "treatment": "T0",
+        "biological_replicate": "B1",
+        "technical_replicates": 1
+      }
+    ],
+    "reserved": [],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": true,
+      "no_adjacent_biological": true,
+      "max_treatment_per_column": 1,
+      "max_biological_per_row": 1,
+      "max_biological_per_column": 2
+    },
+    "fixed_samples": []
+  },
+  {
+    "name": "Oracle 179",
+    "plate": {
+      "rows": 2,
+      "columns": 4
+    },
+    "samples": [
+      {
+        "sample_id": "s0",
+        "label": "same display label",
+        "treatment": "T1",
+        "biological_replicate": "B0",
+        "technical_replicates": 5
+      }
+    ],
+    "reserved": [
+      "A1",
+      "B4",
+      "A3"
+    ],
+    "controls": [],
+    "constraints": {
+      "no_adjacent_treatment": false,
+      "no_adjacent_biological": true,
+      "max_treatment_per_row": 1,
+      "max_biological_per_row": 2,
+      "max_biological_per_column": 1
+    },
+    "fixed_samples": [
+      {
+        "sample_id": "s0",
+        "technical_replicate": 5,
+        "well": "B2"
+      },
+      {
+        "sample_id": "s0",
+        "technical_replicate": 3,
+        "well": "A4"
+      }
+    ]
+  }
+]

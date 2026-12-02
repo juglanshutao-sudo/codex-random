@@ -1,0 +1,44 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/v3/infeasible-parity-10.json --method heuristic --out tmp/v3/infeasible-parity-10 --failure-report evidence/v3/infeasible-parity-10.json
+STDOUT
+
+STDERR
+{
+  "status": "proven_infeasible",
+  "message": "Constructive feasibility search proved infeasibility: component_orientation_conflict",
+  "details": [
+    {
+      "schema_version": 1,
+      "method": "bipartite_components",
+      "status": "infeasible",
+      "reason": "complete_proof",
+      "node_limit": 20000,
+      "work_limit": 5000000,
+      "grouping": "treatment",
+      "effective_groups": 2,
+      "components": 1,
+      "proof": {
+        "kind": "component_orientation_conflict",
+        "wells": [
+          0,
+          1,
+          5,
+          2,
+          6,
+          3,
+          7,
+          4,
+          8,
+          9
+        ],
+        "detail": "Both orientations contradict fixed groups or within-component row/column caps."
+      },
+      "nodes": 0,
+      "work": 53,
+      "backtracks": 0,
+      "prunes": 0
+    }
+  ]
+}
+
+EXIT: 2
+SECONDS: 0.065345

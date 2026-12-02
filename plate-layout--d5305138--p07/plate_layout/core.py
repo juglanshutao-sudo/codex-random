@@ -436,8 +436,10 @@ def _exact(p,seed):
             "settings":{"candidates":1,"iterations":0,"exact_eligible_limit":8}}
 
 
-def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto"):
+def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto",initializer="hybrid",feasibility_nodes=20000,feasibility_work=5000000):
     integer(seed,"seed",0,2**63-1); integer(candidates,"candidates",1,64); integer(iterations,"iterations",0,2000000)
+    integer(feasibility_nodes,"feasibility_nodes",0,10000000); integer(feasibility_work,"feasibility_work",0,1000000000)
+    if initializer not in {"hybrid","csp","random"}: raise DesignError("initializer must be hybrid, csp or random.")
     if method not in {"auto","exact","heuristic"}: raise DesignError("method must be auto, exact or heuristic.")
     spec=normalize_spec(spec); p=Problem(spec); checks=explain(spec)
     if checks["proofs"]: raise DesignError("Design is provably infeasible. "+checks["proofs"][0],"proven_infeasible",checks["proofs"])
@@ -452,6 +454,18 @@ def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto"):
         layout=[-1]*p.size
         for pos,u in p.fixed.items(): layout[pos]=u
         for pos,u in zip(p.movable,values): layout[pos]=u
+        init={"schema_version":1,"method":"random","status":"not_requested","reason":"explicit_random_baseline",
+              "node_limit":feasibility_nodes,"work_limit":feasibility_work,"nodes":0,"work":0,"backtracks":0,"prunes":0}
+        if initializer!="random":
+            from .feasibility import initialize
+            init=initialize(p,cs,feasibility_nodes,feasibility_work,"csp" if initializer=="csp" else "auto")
+            initial_witness=init.pop("layout")
+            if init["status"]=="infeasible":
+                raise DesignError("Constructive feasibility search proved infeasibility: "+init["proof"]["kind"],"proven_infeasible",[init])
+            if init["status"]=="feasible":
+                if initial_witness is None or violation_details(p,initial_witness): raise RuntimeError("Initializer supplied an invalid hard-constraint witness.")
+                layout=initial_witness
+        initial_layout=list(layout)
         state=SearchState(p,layout); initial_obj,initial_hard=state.objective(),state.hard()
         best=list(layout) if initial_hard==0 else None
         best_score=initial_obj if best is not None else math.inf
@@ -476,12 +490,14 @@ def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto"):
         if metrics and metrics["hard_violations"]: raise RuntimeError("Internal solver invariant failed: invalid feasible incumbent.")
         results.append({"candidate":candidate_id,"seed":cs,"feasible":best is not None,"objective":metrics["objective"] if metrics else None,
                         "initial_objective":initial_obj,"initial_hard_violations":initial_hard,"best_hard_violations":best_hard,
+                        "initialization":init,"initial_layout":initial_layout,
                         "attempted_swaps":steps,"evaluated":evaluated,"accepted":accepted,"trace":trace,"metrics":metrics,"layout":best})
     feasible=[c for c in results if c["feasible"]]
     if not feasible:
         raise DesignError(f"No feasible layout found within {candidates} candidates × {iterations} swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.","search_exhausted",
-                          [{k:v for k,v in c.items() if k not in {"layout","metrics","trace"}} for c in results])
+                          [{k:v for k,v in c.items() if k not in {"layout","initial_layout","metrics","trace"}} for c in results])
     selected=min(feasible,key=lambda c:(c["objective"],c["candidate"]))
-    return {"method":"annealed_swaps","optimality":"best_feasible_found_not_proven","layout":selected["layout"],"metrics":selected["metrics"],
+    return {"method":"annealed_swaps" if initializer=="random" else "structured_annealed_swaps","solver_version":"annealed-swaps-1" if initializer=="random" else "structured-swaps-2",
+            "initialization_schema_version":1,"optimality":"best_feasible_found_not_proven","layout":selected["layout"],"metrics":selected["metrics"],
             "selected_candidate":selected["candidate"],"candidates":results,"seed":seed,
-            "settings":{"candidates":candidates,"iterations":iterations,"exact_eligible_limit":8}}
+            "settings":{"candidates":candidates,"iterations":iterations,"exact_eligible_limit":8,"initializer":initializer,"feasibility_nodes":feasibility_nodes,"feasibility_work":feasibility_work}}

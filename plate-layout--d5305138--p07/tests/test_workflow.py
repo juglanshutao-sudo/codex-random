@@ -116,7 +116,7 @@ class ConstraintTests(unittest.TestCase):
         s=spec(4,4)
         for sample in s["samples"]: sample["technical_replicates"]=8
         s["constraints"]={"no_adjacent_treatment":True}
-        with self.assertRaises(DesignError) as caught: solve(normalize_spec(s),seed=0,candidates=1,iterations=0,method="heuristic")
+        with self.assertRaises(DesignError) as caught: solve(normalize_spec(s),seed=0,candidates=1,iterations=0,method="heuristic",initializer="random")
         self.assertEqual(caught.exception.code,"search_exhausted"); self.assertIn("not an infeasibility proof",str(caught.exception))
 
     def test_empty_and_fully_reserved_plate(self):

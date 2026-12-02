@@ -1,0 +1,3951 @@
+{
+  "stage": "V3 actual execution; historical V1 evidence retained",
+  "version": "1.1.0",
+  "python": "3.12.16",
+  "protocol": "docs/v3-validation-protocol.md",
+  "checkerboard_runs": [
+    {
+      "size": 96,
+      "seed": 0,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 16661448856320875481,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.029166666666667,
+          "initial_hard_violations": 88,
+          "best_hard_violations": 13,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5123
+        },
+        {
+          "candidate": 1,
+          "seed": 8280121434648769943,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.7208333333333332,
+          "initial_hard_violations": 72,
+          "best_hard_violations": 11,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 4899
+        }
+      ],
+      "elapsed_seconds": 0.45600714400006837
+    },
+    {
+      "size": 96,
+      "seed": 0,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.4543052990002252
+    },
+    {
+      "size": 96,
+      "seed": 1,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 180726376236181903,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.5843749999999999,
+          "initial_hard_violations": 86,
+          "best_hard_violations": 3,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 4998
+        },
+        {
+          "candidate": 1,
+          "seed": 1025447113151001579,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.0552083333333333,
+          "initial_hard_violations": 78,
+          "best_hard_violations": 4,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5057
+        }
+      ],
+      "elapsed_seconds": 0.45125342099981935
+    },
+    {
+      "size": 96,
+      "seed": 1,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.4684209010001723
+    },
+    {
+      "size": 96,
+      "seed": 2,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 10714606029737581431,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9442708333333334,
+          "initial_hard_violations": 79,
+          "best_hard_violations": 5,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5059
+        },
+        {
+          "candidate": 1,
+          "seed": 10981379223355065363,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9291666666666665,
+          "initial_hard_violations": 72,
+          "best_hard_violations": 10,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5010
+        }
+      ],
+      "elapsed_seconds": 0.4510104640003192
+    },
+    {
+      "size": 96,
+      "seed": 2,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 172,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.4528695819999484
+    },
+    {
+      "size": 384,
+      "seed": 0,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 16661448856320875481,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.3348958333333334,
+          "initial_hard_violations": 356,
+          "best_hard_violations": 79,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5319
+        },
+        {
+          "candidate": 1,
+          "seed": 8280121434648769943,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.133072916666667,
+          "initial_hard_violations": 346,
+          "best_hard_violations": 89,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5277
+        }
+      ],
+      "elapsed_seconds": 0.6705089960005353
+    },
+    {
+      "size": 384,
+      "seed": 0,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.5414498259997345
+    },
+    {
+      "size": 384,
+      "seed": 1,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 180726376236181903,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.4678385416666666,
+          "initial_hard_violations": 379,
+          "best_hard_violations": 68,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5412
+        },
+        {
+          "candidate": 1,
+          "seed": 1025447113151001579,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9986979166666667,
+          "initial_hard_violations": 370,
+          "best_hard_violations": 92,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5228
+        }
+      ],
+      "elapsed_seconds": 0.5898867560008512
+    },
+    {
+      "size": 384,
+      "seed": 1,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.5101839830003883
+    },
+    {
+      "size": 384,
+      "seed": 2,
+      "initializer": "random",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "search_exhausted",
+      "details": [
+        {
+          "candidate": 0,
+          "seed": 10714606029737581431,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.222916666666667,
+          "initial_hard_violations": 336,
+          "best_hard_violations": 92,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5277
+        },
+        {
+          "candidate": 1,
+          "seed": 10981379223355065363,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.2273437499999997,
+          "initial_hard_violations": 358,
+          "best_hard_violations": 86,
+          "initialization": {
+            "schema_version": 1,
+            "method": "random",
+            "status": "not_requested",
+            "reason": "explicit_random_baseline",
+            "node_limit": 20000,
+            "work_limit": 5000000,
+            "nodes": 0,
+            "work": 0,
+            "backtracks": 0,
+            "prunes": 0
+          },
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5311
+        }
+      ],
+      "elapsed_seconds": 0.4868898900003842
+    },
+    {
+      "size": 384,
+      "seed": 2,
+      "initializer": "hybrid",
+      "candidates": 2,
+      "soft_swaps_per_candidate": 10000,
+      "feasibility_nodes_per_candidate": 20000,
+      "feasibility_work_per_candidate": 5000000,
+      "known_witness_valid": true,
+      "physical_edges_checked": 728,
+      "status": "feasible",
+      "objective": 0.0,
+      "independently_valid": true,
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "elapsed_seconds": 0.5164913040007377
+    }
+  ],
+  "cases": [
+    {
+      "name": "strict-96",
+      "bundle": "examples/v3/output-strict-96",
+      "formats": "csv,svg,pdf",
+      "plan_sha256": "0c7dd5038bf0d1d6ea38f0442202e5c700bb0e6bd74be58e828787ca58bd07b3",
+      "spec_sha256": "cd1c38cdef2f59dc34d74014806d545cf37dfbe22050486b93ed2b99d88adcb2",
+      "metrics": {
+        "objective": 0.0,
+        "row_loss": 0.0,
+        "column_loss": 0.0,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B"
+        ],
+        "technical_units": 96,
+        "biological_units": 2,
+        "eligible_wells": 96,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "column_capacity": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "row_targets": [
+          [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ]
+        ],
+        "column_targets": [
+          [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 7,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 96,
+          "occupied_levels": 8,
+          "table": [
+            [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          ],
+          "axis_totals": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 11,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 96,
+          "occupied_levels": 12,
+          "table": [
+            [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "axis_totals": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "audit.svg",
+          "identical": true,
+          "sha256": "f54eef346c0e92fb973f2acf591ea0bc60438d5117380f8c690eec05af995a55"
+        },
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "9c09b9d0955be3c999474adf11f02ccb9326613bc5ce49b2a87128891b219361"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "4ba1c3babe21940a58e7d289faee7d5bd684f0aa841808ef678a0fe6950ccafd"
+        },
+        {
+          "file": "feasibility.svg",
+          "identical": true,
+          "sha256": "6e99e6064bef3d0d32434f58010bd702f5082695680aab951bc1e614aa30f7b1"
+        },
+        {
+          "file": "manifest-01.svg",
+          "identical": true,
+          "sha256": "e61190d9a44b879a87b5e6b58e7b75706916092b7cf0b50534004fb5503925ad"
+        },
+        {
+          "file": "manifest-02.svg",
+          "identical": true,
+          "sha256": "667a5e4ff2bac6cdf14d1836851949ff3f880b1e9d6cdaf60db72b2b3b71f787"
+        },
+        {
+          "file": "manifest-03.svg",
+          "identical": true,
+          "sha256": "01568af57808e981dfe2d6d98485ca6b924ce4a2ff24e8b4b4c2266ef9e62519"
+        },
+        {
+          "file": "manifest-04.svg",
+          "identical": true,
+          "sha256": "67ea838799229230399426b230969bdb53e56cc4b249ea44ba715d5baa4b8e9b"
+        },
+        {
+          "file": "manifest-05.svg",
+          "identical": true,
+          "sha256": "c29e6796f26de699c1de0719308782c1f0ad37a86738f2296f5966cb88747410"
+        },
+        {
+          "file": "manifest-06.svg",
+          "identical": true,
+          "sha256": "9ee21d20b8aa92d1bc009cd8752a777f979c99e2c37e9ed0a745be67cad4e094"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "84630670c5ee5f4ba6777700d4bccee9889e3067c769513aa1f4bc6f6fc52719"
+        },
+        {
+          "file": "plate-atlas.pdf",
+          "identical": true,
+          "sha256": "a3bd008b4275042288b0b5f219d1df3da154ff4ef894e918735e6313461563ed"
+        },
+        {
+          "file": "plate.svg",
+          "identical": true,
+          "sha256": "b9d2a2dcf8aa14f04dfb5f88af40286d99d9909da5979797e4ebca62498513b7"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "bbfa0d51340a39449410460edf55acfb5f85afc01e4812a25b2f695b54fc1314"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "dac26de46bc7f47a151ef7f3d0841c39b3608c881aa64acb3294251a8e16f1b7"
+        }
+      ]
+    },
+    {
+      "name": "strict-384",
+      "bundle": "examples/v3/output-strict-384",
+      "formats": "csv,svg,pdf",
+      "plan_sha256": "e50b21703d81b6e4750e20004992c0deaad0408f7f92d455538188d277bad923",
+      "spec_sha256": "0c6ac7f8375fe0631098a841d512061948ae7a1230e6219ae8ce74a133ceef2f",
+      "metrics": {
+        "objective": 0.0,
+        "row_loss": 0.0,
+        "column_loss": 0.0,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B"
+        ],
+        "technical_units": 384,
+        "biological_units": 2,
+        "eligible_wells": 384,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "column_capacity": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "row_targets": [
+          [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ]
+        ],
+        "column_targets": [
+          [
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0
+          ],
+          [
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 15,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 384,
+          "occupied_levels": 16,
+          "table": [
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            [
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12
+            ]
+          ],
+          "axis_totals": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 23,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 384,
+          "occupied_levels": 24,
+          "table": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "axis_totals": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "audit.svg",
+          "identical": true,
+          "sha256": "544395dfdeef9339128edd0ede8de7536b476f82d2d8e8e50488f375eafb4fdc"
+        },
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "b1d01d07b5e40d8a73b80452072ee3b62913c5c54aa0544237707ea47ac7bd09"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "7c663be5b214dd9dff02b7ce5eac384c5ae33fa27bf020ca67634a87032d3b2b"
+        },
+        {
+          "file": "feasibility.svg",
+          "identical": true,
+          "sha256": "f5e044c79bee2319e61e6b6f98eeefb5c179fd44036b1191d51d264616da161b"
+        },
+        {
+          "file": "manifest-01.svg",
+          "identical": true,
+          "sha256": "b79bdd933b659e6a4b7a918a0f7bf16ea2238dd22b1ef0ddb004cccb37d945ea"
+        },
+        {
+          "file": "manifest-02.svg",
+          "identical": true,
+          "sha256": "56d60403c8b222c749db0624d876eea037eb8958da6dca10037e5a3a9e339f5a"
+        },
+        {
+          "file": "manifest-03.svg",
+          "identical": true,
+          "sha256": "b6ed043992508aa488467086aaf0e55f1808d68babe239b7c6768b30fc818b8e"
+        },
+        {
+          "file": "manifest-04.svg",
+          "identical": true,
+          "sha256": "d4fab50b7f0a769d61a4e9918a399cb19c74e14b5a32385a1ecc87015fd5263e"
+        },
+        {
+          "file": "manifest-05.svg",
+          "identical": true,
+          "sha256": "acf5b520c03afb5bc3f6022527ad96a8b107fbf36b87a35c2ae313e7f97214ca"
+        },
+        {
+          "file": "manifest-06.svg",
+          "identical": true,
+          "sha256": "e0788e50bcf40b676ad701738f36d0870ee5446c0e052da740f23f05ec1ecdf8"
+        },
+        {
+          "file": "manifest-07.svg",
+          "identical": true,
+          "sha256": "e82a41ff298edd04347cf1f0d8e6b7deef93c09b91ed8d2d86eba5888da53c83"
+        },
+        {
+          "file": "manifest-08.svg",
+          "identical": true,
+          "sha256": "d2874ec85afcb460ff44c220f7bc6ca4e28a5acec722d1b3d8420f03259ece6c"
+        },
+        {
+          "file": "manifest-09.svg",
+          "identical": true,
+          "sha256": "f0269371e1cd4dadc84224f8ba29b23daf0619d9371f9e9335915e16def904ff"
+        },
+        {
+          "file": "manifest-10.svg",
+          "identical": true,
+          "sha256": "7bc35962f57557c580bda2eb40d63bbf0bf02f9da924b4934ffd31bc169fcbbb"
+        },
+        {
+          "file": "manifest-11.svg",
+          "identical": true,
+          "sha256": "a0a87638b5d459e353917720dc9d997e0a0d97899285a3cb46d85f20958dcbfd"
+        },
+        {
+          "file": "manifest-12.svg",
+          "identical": true,
+          "sha256": "4b9048c6baef692db1fa74f0648625a2b852cae8d67e64d281ca6cbfbc920cfd"
+        },
+        {
+          "file": "manifest-13.svg",
+          "identical": true,
+          "sha256": "43af15f281cc1d7a723e6ba44fd2d4cfc5d0bb781b1f40f8eb81ec6e175e8f8d"
+        },
+        {
+          "file": "manifest-14.svg",
+          "identical": true,
+          "sha256": "34acd004cb0037ba60fcb1eb45f1f3781951fc3c93a00c05913b3672d44705a1"
+        },
+        {
+          "file": "manifest-15.svg",
+          "identical": true,
+          "sha256": "c55d51dd0858c5f38866fd51f65bd16c2b5734978aa7270f57fc4f88ecb49b25"
+        },
+        {
+          "file": "manifest-16.svg",
+          "identical": true,
+          "sha256": "0c742491abdfa7c7c546fbdaab63b1aaf979e50662b81e50def9d21f39340405"
+        },
+        {
+          "file": "manifest-17.svg",
+          "identical": true,
+          "sha256": "4e01f2e463626064ec16ecb9fcdcb265e53127c5d601ab6c22c7576ccc54531e"
+        },
+        {
+          "file": "manifest-18.svg",
+          "identical": true,
+          "sha256": "4ea0a270dd76d42e38919006eb4f16c759940cfbf4a0d87eb013fc891d53b35a"
+        },
+        {
+          "file": "manifest-19.svg",
+          "identical": true,
+          "sha256": "bbb9e7d1c5d8719bcffbe10d40f8f473493c6f1d354b5a98995e7d7c5d45451e"
+        },
+        {
+          "file": "manifest-20.svg",
+          "identical": true,
+          "sha256": "36e7be41897d0824a173e4d64d24560efdfb104bb7912e97ed1fd3399d7d6727"
+        },
+        {
+          "file": "manifest-21.svg",
+          "identical": true,
+          "sha256": "99aa8939bb94c61855b22c4094be93e1ab0f576ed29a273f15ab546cc09d868a"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "986df372fed9f541ab3ec6107a5520220c4176ccd5024a7f53581e49d240ca92"
+        },
+        {
+          "file": "plate-atlas.pdf",
+          "identical": true,
+          "sha256": "22c9b9e112c1251676b8030db831f395f9cd8caa09c68dc962460388c38916a5"
+        },
+        {
+          "file": "plate-detail-01.svg",
+          "identical": true,
+          "sha256": "8b767130171769c6c966c60deb155cedd37775527675e58212bce92e036d305d"
+        },
+        {
+          "file": "plate-detail-02.svg",
+          "identical": true,
+          "sha256": "716aad74041a87d43025db9d876ce08c5a1ef29c2b753effe5bc79ee7f5520a6"
+        },
+        {
+          "file": "plate-detail-03.svg",
+          "identical": true,
+          "sha256": "cb1afd4d182c7aa6336ee39b673f43e786fb5ef7534ec6d7560abcad15cdabd1"
+        },
+        {
+          "file": "plate-detail-04.svg",
+          "identical": true,
+          "sha256": "35c18525d6036eec8d6e4759184fb2be21de47d7712450fd0d4630fc7227c3ff"
+        },
+        {
+          "file": "plate.svg",
+          "identical": true,
+          "sha256": "45f1e2af62c8eeca126e1601e5391744187e2cac534eaeba94aea2f24004efd8"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "2484f025e9afaa20833f89190043be6218b4bb83e1aa77269b902bf8bf7efd3d"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "bb5d67d7f5e9d239e68f1ac1d4516fd707c9fab38f065ac331aaab08b84df448"
+        }
+      ]
+    },
+    {
+      "name": "holes-96",
+      "bundle": "examples/v3/output-holes-96",
+      "formats": "csv,svg,pdf",
+      "plan_sha256": "b0109296934773f18094cf9451ab23fee898b11a740e931eccbceeb05493385a",
+      "spec_sha256": "680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557",
+      "metrics": {
+        "objective": 0.038265306122449,
+        "row_loss": 0.013666180758017486,
+        "column_loss": 0.024599125364431516,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B"
+        ],
+        "technical_units": 56,
+        "biological_units": 2,
+        "eligible_wells": 56,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          0,
+          10,
+          9,
+          9,
+          9,
+          9,
+          10,
+          0
+        ],
+        "column_capacity": [
+          0,
+          6,
+          5,
+          5,
+          6,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          0
+        ],
+        "row_targets": [
+          [
+            0.0,
+            4.642857142857143,
+            4.178571428571429,
+            4.178571428571429,
+            4.178571428571429,
+            4.178571428571429,
+            4.642857142857143,
+            0.0
+          ],
+          [
+            0.0,
+            5.357142857142857,
+            4.821428571428571,
+            4.821428571428571,
+            4.821428571428571,
+            4.821428571428571,
+            5.357142857142857,
+            0.0
+          ]
+        ],
+        "column_targets": [
+          [
+            0.0,
+            2.7857142857142856,
+            2.3214285714285716,
+            2.3214285714285716,
+            2.7857142857142856,
+            2.3214285714285716,
+            2.3214285714285716,
+            2.7857142857142856,
+            2.7857142857142856,
+            2.7857142857142856,
+            2.7857142857142856,
+            0.0
+          ],
+          [
+            0.0,
+            3.2142857142857144,
+            2.6785714285714284,
+            2.6785714285714284,
+            3.2142857142857144,
+            2.6785714285714284,
+            2.6785714285714284,
+            3.2142857142857144,
+            3.2142857142857144,
+            3.2142857142857144,
+            3.2142857142857144,
+            0.0
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.15954415954415946,
+          "degrees_of_freedom": 5,
+          "cramers_v": 0.05337605126836236,
+          "defined": true,
+          "sample_count": 56,
+          "occupied_levels": 6,
+          "table": [
+            [
+              0,
+              5,
+              4,
+              4,
+              4,
+              4,
+              5,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              0
+            ]
+          ],
+          "axis_totals": [
+            0,
+            10,
+            9,
+            9,
+            9,
+            9,
+            10,
+            0
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.5169230769230776,
+          "degrees_of_freedom": 9,
+          "cramers_v": 0.09607689228305234,
+          "defined": true,
+          "sample_count": 56,
+          "occupied_levels": 10,
+          "table": [
+            [
+              0,
+              3,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              0
+            ]
+          ],
+          "axis_totals": [
+            0,
+            6,
+            5,
+            5,
+            6,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            0
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 379,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 379,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "audit.svg",
+          "identical": true,
+          "sha256": "80d652cedd91817a86f2f6ab15fff67002906662b837eb69283666adb1145668"
+        },
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "17646f25e3cc4a5d4221c39b69b199bda022c17754e188a277705f071fcc81ca"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "0324e9bb749ed16229139977ddfaf85e038cc14f14580ad8e2a4093e162793e4"
+        },
+        {
+          "file": "feasibility.svg",
+          "identical": true,
+          "sha256": "ea9e43f817e7a33cb625ef7ff160b3af29adf57f131867eaeead4270f0c2bb45"
+        },
+        {
+          "file": "manifest-01.svg",
+          "identical": true,
+          "sha256": "a3926cff975956547019fc2aa9b154b9065acff3eec194ae4e93dbdf8f72e115"
+        },
+        {
+          "file": "manifest-02.svg",
+          "identical": true,
+          "sha256": "b89c3412da0a4c71258f3203dfed11385c2b888827e69c1f43b160429eb47b60"
+        },
+        {
+          "file": "manifest-03.svg",
+          "identical": true,
+          "sha256": "b83b7912b566f078642e7c9fdb0b6d6b64d87325136f78b30e545b5c5f2c3376"
+        },
+        {
+          "file": "manifest-04.svg",
+          "identical": true,
+          "sha256": "83c61f4a5598e1ac243b5cd25f8dc8eac6d0812e410b14edb48b8dea118d8e39"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "1ead56fceaea01b2bb39a48a33bd48c45ac490e3c158d1a632ac7995960704c8"
+        },
+        {
+          "file": "plate-atlas.pdf",
+          "identical": true,
+          "sha256": "e67857e9bea63a443c8bed89d6081ab9ced829d8aa7cb18de065d3116d7359a7"
+        },
+        {
+          "file": "plate.svg",
+          "identical": true,
+          "sha256": "c2ee56da702670eeeb4f358bb9dcc88df5bc4e33ef8a3fd75f36bbab7c1737b4"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "1c3b8031dd82d68742f72420b424175e25f3bc2c469f2669cdfbd9960a5fe77d"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "f187e8ee52c32e364cdd573a41294036c355a805aa629efe3cd6fefed9bc7213"
+        }
+      ]
+    },
+    {
+      "name": "multicolor-24",
+      "bundle": "examples/v3/output-multicolor-24",
+      "formats": "csv,svg,pdf",
+      "plan_sha256": "e9c8da5d93fde1412cd1cd1f8f6143e62072886a07b7e787ca9807565f951bd3",
+      "spec_sha256": "09901476b345ebc40828257de71c157aca34e236c25beb9b1fafa5386b9e4409",
+      "metrics": {
+        "objective": 0.16666666666666666,
+        "row_loss": 0.0,
+        "column_loss": 0.16666666666666666,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B",
+          "C"
+        ],
+        "technical_units": 24,
+        "biological_units": 3,
+        "eligible_wells": 24,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "column_capacity": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "row_targets": [
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "column_targets": [
+          [
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333
+          ],
+          [
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333
+          ],
+          [
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333,
+            1.3333333333333333
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 6,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 24,
+          "occupied_levels": 4,
+          "table": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "axis_totals": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 3.000000000000001,
+          "degrees_of_freedom": 10,
+          "cramers_v": 0.25,
+          "defined": true,
+          "sample_count": 24,
+          "occupied_levels": 6,
+          "table": [
+            [
+              1,
+              2,
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1,
+              1,
+              1,
+              2
+            ]
+          ],
+          "axis_totals": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "nodes": 9,
+          "work": 1395,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "nodes": 14,
+          "work": 1826,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "audit.svg",
+          "identical": true,
+          "sha256": "fffcfcd3e6bae217b15a63abb9d1658741f17c4823a8b8ea2cd98fbfb1600671"
+        },
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "829524c9fb5ea76ce00c892967bd55ed04d1fb52943753e9efe71b229c24a1e7"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "691db14590ff0909c7176cb0bf87a3187d9527d4690c8fe2621eb5efeef0f435"
+        },
+        {
+          "file": "feasibility.svg",
+          "identical": true,
+          "sha256": "3f1edd72f26d86a05b4ce9f37f1d32115538c1ca6c32280cd7acc1f1bfccf6fe"
+        },
+        {
+          "file": "manifest-01.svg",
+          "identical": true,
+          "sha256": "23e499a10e494160f5ef770a0a5bdda3491fb1089e88bda3880123b01db2bf94"
+        },
+        {
+          "file": "manifest-02.svg",
+          "identical": true,
+          "sha256": "85fd253df3d91b359e03e165e1d3365cada35f95bc850ce4b4534513e83a9f60"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "e7ca11c5062051613f86cae4869dc47dc5761e917f2b7b8de19fb601289d0086"
+        },
+        {
+          "file": "plate-atlas.pdf",
+          "identical": true,
+          "sha256": "fb8bfff3dadf4df33b7e4c801f227ed5bfa9c75ab1afb59aee5bc2f5e15cff5e"
+        },
+        {
+          "file": "plate.svg",
+          "identical": true,
+          "sha256": "815c20b38b6f2a6067b9937ca7373e8a40ed5d64f3074a09dc8b0d74271b7f97"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "b04a38e9f1d6ea46e4d55507de8257b5eeb06d5d3f706df1802fec6419bddd7e"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "1d3223ea5d1e3668a7857e1cba456246e401602ca387ecea5eec2842311f402d"
+        }
+      ]
+    },
+    {
+      "name": "biological-16",
+      "bundle": "examples/v3/output-biological-16",
+      "formats": "csv",
+      "plan_sha256": "3ad5c31bb9618884c96d6e136d2e12a85015f34ba92aa9534cc5511269a2b17d",
+      "spec_sha256": "977326825884cfe52a67d38038b602a9de6094c3904e0b935feab33cd6c1e104",
+      "metrics": {
+        "objective": 0.5249999999999999,
+        "row_loss": 0.0,
+        "column_loss": 0.0,
+        "adjacent_treatment_pairs": 24,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "Shared treatment"
+        ],
+        "technical_units": 16,
+        "biological_units": 4,
+        "eligible_wells": 16,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "column_capacity": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "row_targets": [
+          [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ]
+        ],
+        "column_targets": [
+          [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 0,
+          "cramers_v": null,
+          "defined": false,
+          "sample_count": 16,
+          "occupied_levels": 4,
+          "table": [
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "axis_totals": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 0,
+          "cramers_v": null,
+          "defined": false,
+          "sample_count": 16,
+          "occupied_levels": 4,
+          "table": [
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "axis_totals": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 4,
+          "nodes": 7,
+          "work": 900,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 4,
+          "nodes": 7,
+          "work": 897,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "3337e82fef534517dde016beee847e4dfbfcb5a45fc1fe63c10ba751fa5e2365"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "b2b79571b238e2bab9da5145bdbf099d1807f88125040d75e057f1c19d9e9a8f"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "058991fe09d938bf61ea5f8a1401e9d0072f0f037a5881459f0ddba037b3e1b6"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "f06e07703e3a18a5943388db80332f0366318e79a9c069f69baf939fc37b978f"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "92236d5b9f113ee88439869c79fdcf9e48772ff722a0994c3423587ae3ecbb84"
+        }
+      ]
+    },
+    {
+      "name": "mixed-24",
+      "bundle": "examples/v3/output-mixed-24",
+      "formats": "csv",
+      "plan_sha256": "32214cc1a2c41a41f5cadf63d9ae48e3667b8339a4a38bf9d5203ead2e865180",
+      "spec_sha256": "9c5e6e3bdf8aa7d2e4de61ca714c5a6c827bbe872a493e4afa5a00642044bf8e",
+      "metrics": {
+        "objective": 0.2585034013605442,
+        "row_loss": 0.006802721088435372,
+        "column_loss": 0.25170068027210885,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B",
+          "C"
+        ],
+        "technical_units": 12,
+        "biological_units": 6,
+        "eligible_wells": 21,
+        "unused_eligible_wells": 9,
+        "row_capacity": [
+          5,
+          5,
+          6,
+          5
+        ],
+        "column_capacity": [
+          3,
+          4,
+          3,
+          4,
+          4,
+          3
+        ],
+        "row_targets": [
+          [
+            0.9523809523809523,
+            0.9523809523809523,
+            1.1428571428571428,
+            0.9523809523809523
+          ],
+          [
+            0.9523809523809523,
+            0.9523809523809523,
+            1.1428571428571428,
+            0.9523809523809523
+          ],
+          [
+            0.9523809523809523,
+            0.9523809523809523,
+            1.1428571428571428,
+            0.9523809523809523
+          ]
+        ],
+        "column_targets": [
+          [
+            0.5714285714285714,
+            0.7619047619047619,
+            0.5714285714285714,
+            0.7619047619047619,
+            0.7619047619047619,
+            0.5714285714285714
+          ],
+          [
+            0.5714285714285714,
+            0.7619047619047619,
+            0.5714285714285714,
+            0.7619047619047619,
+            0.7619047619047619,
+            0.5714285714285714
+          ],
+          [
+            0.5714285714285714,
+            0.7619047619047619,
+            0.5714285714285714,
+            0.7619047619047619,
+            0.7619047619047619,
+            0.5714285714285714
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 6,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 12,
+          "occupied_levels": 4,
+          "table": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "axis_totals": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 6,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 12,
+          "occupied_levels": 4,
+          "table": [
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "axis_totals": [
+            3,
+            3,
+            0,
+            3,
+            3,
+            0
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "nodes": 19,
+          "work": 3091,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "nodes": 19,
+          "work": 3076,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "166709aaff5626ce12807e7bf759e8ae014bb45c812147644a1a2adc55841388"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "574913f08380e8ac41a901a420b198b2e0a3e7e695057827c9093dd4ad98ef8b"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "cc3d4b81c8124edb0280740cbe72f86b75aa1e4592d01e308e33894032418866"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "39ce7f755a1727bc59139c01b7a3bef4822f2f10dc08d1383c5a2b50e8d803ad"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "5f07c8b78d19daffa24af26b17bf42f5ad23b645d76ec54a50ed1acd1d282d08"
+        }
+      ]
+    },
+    {
+      "name": "disconnected-9",
+      "bundle": "examples/v3/output-disconnected-9",
+      "formats": "csv",
+      "plan_sha256": "eabdc3ef5a5af857e5c03da24e5b0372da91fb64a6c7d1c5f5183b66b49cb883",
+      "spec_sha256": "6f3b3eed82523df0c1385fe9c5cabbd6920b3324752ff953361c12dec2c97c0a",
+      "metrics": {
+        "objective": 0.40816326530612246,
+        "row_loss": 0.0,
+        "column_loss": 0.40816326530612246,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B"
+        ],
+        "technical_units": 7,
+        "biological_units": 2,
+        "eligible_wells": 7,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          7
+        ],
+        "column_capacity": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "row_targets": [
+          [
+            5.0
+          ],
+          [
+            2.0
+          ]
+        ],
+        "column_targets": [
+          [
+            0.7142857142857143,
+            0.7142857142857143,
+            0.7142857142857143,
+            0.0,
+            0.7142857142857143,
+            0.7142857142857143,
+            0.7142857142857143,
+            0.0,
+            0.7142857142857143
+          ],
+          [
+            0.2857142857142857,
+            0.2857142857142857,
+            0.2857142857142857,
+            0.0,
+            0.2857142857142857,
+            0.2857142857142857,
+            0.2857142857142857,
+            0.0,
+            0.2857142857142857
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 0,
+          "cramers_v": null,
+          "defined": false,
+          "sample_count": 7,
+          "occupied_levels": 1,
+          "table": [
+            [
+              5
+            ],
+            [
+              2
+            ]
+          ],
+          "axis_totals": [
+            7
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 6.999999999999999,
+          "degrees_of_freedom": 6,
+          "cramers_v": 0.9999999999999999,
+          "defined": true,
+          "sample_count": 7,
+          "occupied_levels": 7,
+          "table": [
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "axis_totals": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 3,
+          "nodes": 3,
+          "work": 53,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 3,
+          "nodes": 3,
+          "work": 53,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "be5434301f4e18e887808514762fb1a52fc27341c207bbba5b28580628bca069"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "fd4b6324cadc749b72a544c5857141d1bd9c6f6fc2085e218f1fc596868e57f1"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "e6862be3470c5749536f5aeefd407e104b995097b23e00d675e1388d10eca07e"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "f038f1913eab0440e6593f814baec90dd549ff7dd3d3ad42ede814eff5fc4154"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "4fa0799c3462b409c1db4a0e23531f798331f090a3ba5016a2974396f6bd47a7"
+        }
+      ]
+    },
+    {
+      "name": "odd-25",
+      "bundle": "examples/v3/output-odd-25",
+      "formats": "csv",
+      "plan_sha256": "adf19993a4dd3fef78edd586d3c2c669804e926a80d3d11029a8bff88be843b1",
+      "spec_sha256": "2fcef1e38d3eb7dc283f4d71edb9e56741cb150c5e080e0477da903bd1befe55",
+      "metrics": {
+        "objective": 0.192,
+        "row_loss": 0.096,
+        "column_loss": 0.096,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B"
+        ],
+        "technical_units": 25,
+        "biological_units": 2,
+        "eligible_wells": 25,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "column_capacity": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "row_targets": [
+          [
+            2.6,
+            2.6,
+            2.6,
+            2.6,
+            2.6
+          ],
+          [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ]
+        ],
+        "column_targets": [
+          [
+            2.6,
+            2.6,
+            2.6,
+            2.6,
+            2.6
+          ],
+          [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.9615384615384615,
+          "degrees_of_freedom": 4,
+          "cramers_v": 0.19611613513818402,
+          "defined": true,
+          "sample_count": 25,
+          "occupied_levels": 5,
+          "table": [
+            [
+              3,
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3,
+              2
+            ]
+          ],
+          "axis_totals": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.9615384615384615,
+          "degrees_of_freedom": 4,
+          "cramers_v": 0.19611613513818402,
+          "defined": true,
+          "sample_count": 25,
+          "occupied_levels": 5,
+          "table": [
+            [
+              3,
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3,
+              2
+            ]
+          ],
+          "axis_totals": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 178,
+          "backtracks": 0,
+          "prunes": 0
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "components": 1,
+          "nodes": 1,
+          "work": 178,
+          "backtracks": 0,
+          "prunes": 0
+        }
+      ],
+      "reopen": [
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "f73dae5d9a45b9d94b3bd2db15dfd0597bd6c7faa1f7ccdc0cc1b90297c1d613"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "f35ed9665bd967202b8d827cba55d077c58a61a4555ea3c2d1acae5dbdb27aa1"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "36bb9fb0a6be36a99593d1fdff34bdf4792c559b56fccd25d739c35be64053ff"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "006c92d69f3dd80a51d3dd6f0613452b4a4b07cac03507a3fb5d6b9f060d3265"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "c9a746a19be010071e1cdc8650138f62c15a1dea0d89c9c56c46ef94c5b1f733"
+        }
+      ]
+    },
+    {
+      "name": "four-color-96",
+      "bundle": "examples/v3/output-four-color-96",
+      "formats": "csv",
+      "plan_sha256": "cbb00778d78c05b1a72438d5199a982b734e02f59e5d41d893b23bf1e1926819",
+      "spec_sha256": "afbf9185c447c1a54f9b69d15e7e297e5177e4c3d3b0deb8005def6259faf72e",
+      "metrics": {
+        "objective": 0.0,
+        "row_loss": 0.0,
+        "column_loss": 0.0,
+        "adjacent_treatment_pairs": 0,
+        "adjacent_biological_pairs": 0,
+        "treatments": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "technical_units": 96,
+        "biological_units": 4,
+        "eligible_wells": 96,
+        "unused_eligible_wells": 0,
+        "row_capacity": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "column_capacity": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "row_targets": [
+          [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ]
+        ],
+        "column_targets": [
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "row_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 21,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 96,
+          "occupied_levels": 8,
+          "table": [
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "axis_totals": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "column_association": {
+          "chi_square": 0.0,
+          "degrees_of_freedom": 33,
+          "cramers_v": 0.0,
+          "defined": true,
+          "sample_count": 96,
+          "occupied_levels": 12,
+          "table": [
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "axis_totals": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "interpretation": "descriptive only; technical units are not independent biological replicates"
+        },
+        "hard_violations": []
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 4,
+          "nodes": 122,
+          "work": 43494,
+          "backtracks": 26,
+          "prunes": 32
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 4,
+          "nodes": 55,
+          "work": 25638,
+          "backtracks": 1,
+          "prunes": 3
+        }
+      ],
+      "reopen": [
+        {
+          "file": "candidates.csv",
+          "identical": true,
+          "sha256": "22e86ec38e38c49b5291da19416f79989874b60cb3d17841de9f0215af01d1d1"
+        },
+        {
+          "file": "exports.json",
+          "identical": true,
+          "sha256": "dfec2755da17851b1764b5bb733174f9b2e9cfd2eb34e78f6543b64eb0343425"
+        },
+        {
+          "file": "plan.json",
+          "identical": true,
+          "sha256": "92217022b918ac5af3472bfe79017f27ec9153dee42e36cd5a2f2f6b0ca417b0"
+        },
+        {
+          "file": "validation.json",
+          "identical": true,
+          "sha256": "bb1dabfbb44296eec4ade69e0fdfc988388d3e63a1a9a00258686a2dae1130d8"
+        },
+        {
+          "file": "wells.csv",
+          "identical": true,
+          "sha256": "f6bc7cb371cefbe4e2db292338a7cbe2bd7977df757e94be5855d5f21e464352"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "plan-strict-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/strict-96.json",
+        "--seed",
+        "0",
+        "--candidates",
+        "2",
+        "--iterations",
+        "10000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-strict-96",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.6401643350000086,
+      "log": "evidence/v3/plan-strict-96.txt"
+    },
+    {
+      "name": "validate-strict-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-strict-96/plan.json",
+        "--csv",
+        "examples/v3/output-strict-96/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.0708717940005954,
+      "log": "evidence/v3/validate-strict-96.txt"
+    },
+    {
+      "name": "reopen-strict-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-strict-96/plan.json",
+        "--out",
+        "tmp/v3/reopened-strict-96",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.2697672000003877,
+      "log": "evidence/v3/reopen-strict-96.txt"
+    },
+    {
+      "name": "plan-strict-384",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/strict-384.json",
+        "--seed",
+        "0",
+        "--candidates",
+        "2",
+        "--iterations",
+        "10000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-strict-384",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 1.0834290610000608,
+      "log": "evidence/v3/plan-strict-384.txt"
+    },
+    {
+      "name": "validate-strict-384",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-strict-384/plan.json",
+        "--csv",
+        "examples/v3/output-strict-384/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.06730569899991679,
+      "log": "evidence/v3/validate-strict-384.txt"
+    },
+    {
+      "name": "reopen-strict-384",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-strict-384/plan.json",
+        "--out",
+        "tmp/v3/reopened-strict-384",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.5365358520002701,
+      "log": "evidence/v3/reopen-strict-384.txt"
+    },
+    {
+      "name": "plan-holes-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/holes-96.json",
+        "--seed",
+        "7",
+        "--candidates",
+        "2",
+        "--iterations",
+        "5000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-holes-96",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.5403680469999017,
+      "log": "evidence/v3/plan-holes-96.txt"
+    },
+    {
+      "name": "validate-holes-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-holes-96/plan.json",
+        "--csv",
+        "examples/v3/output-holes-96/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.13287457499973243,
+      "log": "evidence/v3/validate-holes-96.txt"
+    },
+    {
+      "name": "reopen-holes-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-holes-96/plan.json",
+        "--out",
+        "tmp/v3/reopened-holes-96",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.21047397699931025,
+      "log": "evidence/v3/reopen-holes-96.txt"
+    },
+    {
+      "name": "plan-multicolor-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/multicolor-24.json",
+        "--seed",
+        "17",
+        "--candidates",
+        "2",
+        "--iterations",
+        "5000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-multicolor-24",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.46880434200011223,
+      "log": "evidence/v3/plan-multicolor-24.txt"
+    },
+    {
+      "name": "validate-multicolor-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-multicolor-24/plan.json",
+        "--csv",
+        "examples/v3/output-multicolor-24/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.10896104400035256,
+      "log": "evidence/v3/validate-multicolor-24.txt"
+    },
+    {
+      "name": "reopen-multicolor-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-multicolor-24/plan.json",
+        "--out",
+        "tmp/v3/reopened-multicolor-24",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.18160663599974214,
+      "log": "evidence/v3/reopen-multicolor-24.txt"
+    },
+    {
+      "name": "plan-biological-16",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/biological-16.json",
+        "--seed",
+        "5",
+        "--candidates",
+        "2",
+        "--iterations",
+        "3000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-biological-16",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.2974085220002962,
+      "log": "evidence/v3/plan-biological-16.txt"
+    },
+    {
+      "name": "validate-biological-16",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-biological-16/plan.json",
+        "--csv",
+        "examples/v3/output-biological-16/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.17484198100009962,
+      "log": "evidence/v3/validate-biological-16.txt"
+    },
+    {
+      "name": "reopen-biological-16",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-biological-16/plan.json",
+        "--out",
+        "tmp/v3/reopened-biological-16",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.21458113200060325,
+      "log": "evidence/v3/reopen-biological-16.txt"
+    },
+    {
+      "name": "plan-mixed-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/mixed-24.json",
+        "--seed",
+        "31",
+        "--candidates",
+        "2",
+        "--iterations",
+        "5000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-mixed-24",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.7010798479996083,
+      "log": "evidence/v3/plan-mixed-24.txt"
+    },
+    {
+      "name": "validate-mixed-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-mixed-24/plan.json",
+        "--csv",
+        "examples/v3/output-mixed-24/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.09638587799963716,
+      "log": "evidence/v3/validate-mixed-24.txt"
+    },
+    {
+      "name": "reopen-mixed-24",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-mixed-24/plan.json",
+        "--out",
+        "tmp/v3/reopened-mixed-24",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.15433561699956044,
+      "log": "evidence/v3/reopen-mixed-24.txt"
+    },
+    {
+      "name": "plan-disconnected-9",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/disconnected-9.json",
+        "--seed",
+        "11",
+        "--candidates",
+        "2",
+        "--iterations",
+        "1000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-disconnected-9",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.11997223100024712,
+      "log": "evidence/v3/plan-disconnected-9.txt"
+    },
+    {
+      "name": "validate-disconnected-9",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-disconnected-9/plan.json",
+        "--csv",
+        "examples/v3/output-disconnected-9/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.0906789150003533,
+      "log": "evidence/v3/validate-disconnected-9.txt"
+    },
+    {
+      "name": "reopen-disconnected-9",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-disconnected-9/plan.json",
+        "--out",
+        "tmp/v3/reopened-disconnected-9",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.09928421699987666,
+      "log": "evidence/v3/reopen-disconnected-9.txt"
+    },
+    {
+      "name": "plan-odd-25",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/odd-25.json",
+        "--seed",
+        "25",
+        "--candidates",
+        "2",
+        "--iterations",
+        "1000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-odd-25",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.12691155199991044,
+      "log": "evidence/v3/plan-odd-25.txt"
+    },
+    {
+      "name": "validate-odd-25",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-odd-25/plan.json",
+        "--csv",
+        "examples/v3/output-odd-25/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.05738365300021542,
+      "log": "evidence/v3/validate-odd-25.txt"
+    },
+    {
+      "name": "reopen-odd-25",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-odd-25/plan.json",
+        "--out",
+        "tmp/v3/reopened-odd-25",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.14088576799986186,
+      "log": "evidence/v3/reopen-odd-25.txt"
+    },
+    {
+      "name": "plan-four-color-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/four-color-96.json",
+        "--seed",
+        "96",
+        "--candidates",
+        "2",
+        "--iterations",
+        "1000",
+        "--method",
+        "heuristic",
+        "--out",
+        "examples/v3/output-four-color-96",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.1610842189993491,
+      "log": "evidence/v3/plan-four-color-96.txt"
+    },
+    {
+      "name": "validate-four-color-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-four-color-96/plan.json",
+        "--csv",
+        "examples/v3/output-four-color-96/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.06810804100041423,
+      "log": "evidence/v3/validate-four-color-96.txt"
+    },
+    {
+      "name": "reopen-four-color-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/v3/output-four-color-96/plan.json",
+        "--out",
+        "tmp/v3/reopened-four-color-96",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.08648432400059392,
+      "log": "evidence/v3/reopen-four-color-96.txt"
+    },
+    {
+      "name": "infeasible-parity-10",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/infeasible-parity-10.json",
+        "--method",
+        "heuristic",
+        "--out",
+        "tmp/v3/infeasible-parity-10",
+        "--failure-report",
+        "evidence/v3/infeasible-parity-10.json"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.06534457700036,
+      "log": "evidence/v3/infeasible-parity-10.txt"
+    },
+    {
+      "name": "infeasible-counts-25",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/infeasible-counts-25.json",
+        "--method",
+        "heuristic",
+        "--out",
+        "tmp/v3/infeasible-counts-25",
+        "--failure-report",
+        "evidence/v3/infeasible-counts-25.json"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.08229517600011604,
+      "log": "evidence/v3/infeasible-counts-25.txt"
+    },
+    {
+      "name": "bounded-unknown",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/multicolor-24.json",
+        "--seed",
+        "0",
+        "--method",
+        "heuristic",
+        "--candidates",
+        "1",
+        "--iterations",
+        "0",
+        "--feasibility-nodes",
+        "0",
+        "--out",
+        "tmp/v3/bounded-unknown",
+        "--failure-report",
+        "evidence/v3/bounded-unknown.json"
+      ],
+      "exit": 2,
+      "expected_exit": 2,
+      "elapsed_seconds": 0.06854835500053014,
+      "log": "evidence/v3/bounded-unknown.txt"
+    },
+    {
+      "name": "replay-strict-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/v3/strict-96.json",
+        "--seed",
+        "0",
+        "--candidates",
+        "2",
+        "--iterations",
+        "10000",
+        "--method",
+        "heuristic",
+        "--out",
+        "tmp/v3/replayed-strict-96",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.5371051160000206,
+      "log": "evidence/v3/replay-strict-96.txt"
+    },
+    {
+      "name": "compare",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "compare",
+        "examples/v3/output-strict-96/plan.json",
+        "tmp/v3/replayed-strict-96/plan.json",
+        "--out",
+        "evidence/v3/candidate-comparison.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.06833284300046216,
+      "log": "evidence/v3/compare.txt"
+    },
+    {
+      "name": "manual-select",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "select",
+        "examples/v3/output-strict-96/plan.json",
+        "--candidate",
+        "1",
+        "--reason",
+        "Review alternate feasible initial witness",
+        "--out",
+        "tmp/v3/manual-selected"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.2584494020002239,
+      "log": "evidence/v3/manual-select.txt"
+    },
+    {
+      "name": "manual-validate",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "tmp/v3/manual-selected/plan.json",
+        "--csv",
+        "tmp/v3/manual-selected/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.07103156899938767,
+      "log": "evidence/v3/manual-validate.txt"
+    },
+    {
+      "name": "legacy-reexport",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "export",
+        "examples/output-96/plan.json",
+        "--out",
+        "tmp/v3/legacy-reexport",
+        "--formats",
+        "csv,svg,pdf"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.2622999029999846,
+      "log": "evidence/v3/legacy-reexport.txt"
+    },
+    {
+      "name": "plan-original-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/kinase-96.json",
+        "--seed",
+        "20261202",
+        "--candidates",
+        "6",
+        "--iterations",
+        "20000",
+        "--out",
+        "examples/v3/output-original-96",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 6.863064230999953,
+      "log": "evidence/v3/plan-original-96.txt"
+    },
+    {
+      "name": "validate-original-96",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-original-96/plan.json",
+        "--csv",
+        "examples/v3/output-original-96/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.0897085420001531,
+      "log": "evidence/v3/validate-original-96.txt"
+    },
+    {
+      "name": "plan-original-384",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "examples/screen-384.json",
+        "--seed",
+        "384",
+        "--candidates",
+        "6",
+        "--iterations",
+        "30000",
+        "--out",
+        "examples/v3/output-original-384",
+        "--formats",
+        "csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 13.487732607999533,
+      "log": "evidence/v3/plan-original-384.txt"
+    },
+    {
+      "name": "validate-original-384",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "examples/v3/output-original-384/plan.json",
+        "--csv",
+        "examples/v3/output-original-384/wells.csv"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.1575440200003868,
+      "log": "evidence/v3/validate-original-384.txt"
+    }
+  ],
+  "same_seed_identical": true,
+  "legacy_frozen_plans": [
+    {
+      "case": "96",
+      "plan_sha256": "2c56a504bfdb7d80f2e330ef80c38817f72dedae3046d52c2383964ff0b55a06",
+      "valid": true
+    },
+    {
+      "case": "384",
+      "plan_sha256": "34a348e60be7a60026a372111255e961fb1dce32d3658f5dfbc8a521326f366f",
+      "valid": true
+    },
+    {
+      "case": "custom",
+      "plan_sha256": "a1d8d4d3e32d3a766a845dd6eab79f0130fb94cf2d0776ee2db3ccc017d499c4",
+      "valid": true
+    },
+    {
+      "case": "empty",
+      "plan_sha256": "92e6f9cf1d3a8aff45a4a747a15897c957c9a36a611b31f978d97d71642f2279",
+      "valid": true
+    },
+    {
+      "case": "unicode",
+      "plan_sha256": "d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41",
+      "valid": true
+    }
+  ],
+  "additional_stress_file": "evidence/v3/extra-four-color-stress.json",
+  "initialization_attacks_rejected": 4
+}

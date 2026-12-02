@@ -31,6 +31,10 @@ def parser():
         'quarantine': ('remove an item from service', ['serial', 'reason']),
         'repair': ('release a repaired item', ['serial']),
         'tick': ('advance time and reconcile waiting/overdue bookings', []),
+        'find-slot': ('find all whole-kit start ranges for a duration', ['target','duration','start','end']),
+        'plan': ('save a named availability snapshot; revise with --revision N', ['name','target','duration','start','end']),
+        'show-plan': ('reopen a saved snapshot without recomputing it', ['name']),
+        'book-plan': ('reserve the saved earliest slot after revalidation', ['name','revision','key','person']),
         'report': ('show holdings, repair, reservations and wait reasons', []),
         'audit': ('show committed operations and their consequences', []),
         'export': ('export a versioned JSON backup to a new file', ['file']),
@@ -42,7 +46,9 @@ def parser():
             if field.endswith('+'):
                 cmd.add_argument(field[:-1], nargs='+')
             else:
-                cmd.add_argument(field)
+                cmd.add_argument(field, type=int if field in ('duration', 'revision') else str)
+        if op == 'plan':
+            cmd.add_argument('--revision', type=int, default=0, help='expected current revision (0 creates)')
         if op == 'asset':
             cmd.add_argument('--clean', type=int, default=0, help="post-return turnaround in minutes")
         if op == 'reserve':
@@ -83,7 +89,7 @@ def backup(path, rows):
 def execute(options):
     args = vars(options).copy()
     db, op, at = (args.pop(field) for field in ('db','op','at'))
-    if op in ('audit','report','export','import'):
+    if op in ('audit','report','export','import','find-slot','show-plan'):
         need(at is None, "use tick to advance time before reporting or exporting")
     with Journal(db) as ledger:
         rows = ledger.records()
@@ -96,6 +102,12 @@ def execute(options):
                 ledger.append(record)
             return dict(restored=len(data['records']))
         counter = replay(rows)
+        if op == 'find-slot':
+            return counter.find_slot(**args)
+        if op == 'show-plan':
+            name = args['name']
+            need(name in counter.plans, f'unknown plan: {name}')
+            return counter.plans[name]
         if op == 'report':
             return counter.report()
         if op == 'audit':

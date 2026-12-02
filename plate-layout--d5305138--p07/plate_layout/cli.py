@@ -38,7 +38,7 @@ def export_bundle(plan,directory,formats=("csv","svg","pdf"),order="row",force=F
         previous=read_json(manifest_path)
         if not isinstance(previous,dict) or previous.get("schema_version")!=1 or not isinstance(previous.get("files"),list):
             raise DesignError("Existing exports.json is malformed; choose a fresh output folder.")
-        pattern=r"(?:plan\.json|validation\.json|candidates\.csv|wells\.csv|plate-atlas\.pdf|plate\.svg|audit\.svg|manifest-[0-9]+\.svg|plate-detail-[0-9]+\.svg)"
+        pattern=r"(?:plan\.json|validation\.json|candidates\.csv|wells\.csv|plate-atlas\.pdf|plate\.svg|audit\.svg|feasibility\.svg|manifest-[0-9]+\.svg|plate-detail-[0-9]+\.svg)"
         for item in previous["files"]:
             name=item.get("name") if isinstance(item,dict) else None
             if not isinstance(name,str) or not re.fullmatch(pattern,name): raise DesignError("Existing exports.json has an unsafe or unknown artifact name; choose a fresh output folder.")
@@ -87,6 +87,9 @@ def parser():
     run.add_argument("spec"); run.add_argument("--seed",type=int,default=20261202)
     run.add_argument("--candidates",type=int,default=6); run.add_argument("--iterations",type=int,default=20000)
     run.add_argument("--method",choices=["auto","exact","heuristic"],default="auto")
+    run.add_argument("--initializer",choices=["hybrid","csp","random"],default="hybrid",help="Construct a hard-feasible start, force general CSP, or retain the V1 random baseline")
+    run.add_argument("--feasibility-nodes",type=int,default=20000,help="Initializer decision alternatives per candidate; 0 disables constructive search")
+    run.add_argument("--feasibility-work",type=int,default=5000000,help="Initializer propagation/graph operation limit per candidate")
     run.add_argument("--out",required=True); run.add_argument("--formats",type=_formats,default=["csv","svg","pdf"])
     run.add_argument("--csv-order",choices=["row","column"],default="row"); run.add_argument("--force",action="store_true")
     run.add_argument("--failure-report",help="Save structured infeasibility or bounded-search failure evidence")
@@ -114,7 +117,7 @@ def main(argv=None):
             if args.out: write_json(args.out,report,args.force)
             print(json.dumps(report,ensure_ascii=False,indent=2)); return 2 if report["status"]=="proven_infeasible" else 0
         elif args.command=="plan":
-            spec=read_spec(args.spec); result=solve(spec,args.seed,args.candidates,args.iterations,args.method); plan=freeze(spec,result)
+            spec=read_spec(args.spec); result=solve(spec,args.seed,args.candidates,args.iterations,args.method,args.initializer,args.feasibility_nodes,args.feasibility_work); plan=freeze(spec,result)
             files=export_bundle(plan,args.out,args.formats,args.csv_order,args.force); m=result["metrics"]
             print(f"FROZEN {plan['plan_sha256']}\n{len(files)} files written to {args.out}\n{m['technical_units']} sample units; objective {m['objective']:.6f}; hard constraints satisfied.\nMethod: {result['method']}; optimality: {result['optimality']}.\nIndependent verifier: passed; reopen with validate.")
         elif args.command=="validate":

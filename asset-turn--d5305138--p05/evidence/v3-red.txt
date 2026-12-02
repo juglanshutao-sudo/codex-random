@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_exhaustive_minute_sets (test_planner.EarliestOracle.test_exhaustive_minute_sets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/tests/test_planner.py", line 27, in test_exhaustive_minute_sets
+    result = desk.find_slot('K',duration,t(0),t(8))
+             ^^^^^^^^^^^^^^
+AttributeError: 'Counter' object has no attribute 'find_slot'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

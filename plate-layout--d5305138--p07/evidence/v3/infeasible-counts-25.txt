@@ -1,0 +1,37 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/v3/infeasible-counts-25.json --method heuristic --out tmp/v3/infeasible-counts-25 --failure-report evidence/v3/infeasible-counts-25.json
+STDOUT
+
+STDERR
+{
+  "status": "proven_infeasible",
+  "message": "Constructive feasibility search proved infeasibility: component_cardinality",
+  "details": [
+    {
+      "schema_version": 1,
+      "method": "bipartite_components",
+      "status": "infeasible",
+      "reason": "complete_proof",
+      "node_limit": 20000,
+      "work_limit": 5000000,
+      "grouping": "treatment",
+      "effective_groups": 2,
+      "components": 1,
+      "proof": {
+        "kind": "component_cardinality",
+        "required_group_0": 12,
+        "component_possible_counts": [
+          [
+            13
+          ]
+        ]
+      },
+      "nodes": 0,
+      "work": 157,
+      "backtracks": 0,
+      "prunes": 0
+    }
+  ]
+}
+
+EXIT: 2
+SECONDS: 0.082295

@@ -40,3 +40,11 @@
 补充的 [Lab Automation 社区讨论](https://labautomation.io/t/making-a-free-tool-to-lay-out-plates-and-make-worklists-picklists/5258) 之前实际读过工具作者与回复中的排板/工作单需求，属于个别公开讨论，不是用户调研，也不作为技术结论的主要来源。
 
 原创部分是本项目的规格、独立校验器、约束/评分实现、候选审计及图册。ReportLab 为唯一运行时外部依赖（PDF），Pillow/Poppler/Inkscape 仅用于实际视觉证据；它们各自的许可证不由本项目的 MIT 覆盖。
+
+## V3 新增实际技术阅读（2026-12-02）
+
+- [UC Berkeley CS188 — Solving CSPs](https://inst.eecs.berkeley.edu/~cs188/textbook/csp/solving.html)、[Filtering](https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html)、[Ordering](https://inst.eecs.berkeley.edu/~cs188/textbook/csp/ordering.html)：实际阅读回溯、前向删域、弧一致性、MRV/LCV 的语义与额外计算代价。V3 自行实现显式栈、计数域传播与 MRV；值序结合剩余数量压力和局部排除数，不能冒称完整 AC-3 或通用 all-different 求解器。
+- [NetworkX 官方 bipartite.basic 源码](https://networkx.org/documentation/stable/_modules/networkx/algorithms/bipartite/basic.html)：实际读 `color` 的连通分量遍历、相邻点异色检查、孤立点处理，以及 `sets` 对断开图的方向歧义说明。V3 依同一基本图论性质，另做分量方向的全局数量可达性和行列上限搜索；没有依赖或复制 NetworkX 源码。
+- [Google OR-Tools — CP-SAT Solver](https://developers.google.com/optimization/cp/cp_solver)：实际阅读整数约束模型与 FEASIBLE / INFEASIBLE / UNKNOWN 状态定义。V3 沿用“找到见证 / 完整证明 / 预算未知”的严格区别，但使用自行实现的标准库 CSP，没有安装或调用 CP-SAT，也不宣称达到其传播和规模能力。
+
+以上是已知算法与状态语义的技术参照，不是本项目提出的新理论。技术来源只作链接与简要概括，未复制文档插图、示例程序或许可资产。

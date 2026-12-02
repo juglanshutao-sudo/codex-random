@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/v3/odd-25.json --seed 25 --candidates 2 --iterations 1000 --method heuristic --out examples/v3/output-odd-25 --formats csv
+STDOUT
+FROZEN adf19993a4dd3fef78edd586d3c2c669804e926a80d3d11029a8bff88be843b1
+5 files written to examples/v3/output-odd-25
+25 sample units; objective 0.192000; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.126912

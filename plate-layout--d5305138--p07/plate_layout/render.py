@@ -102,7 +102,7 @@ def base(plan, section, subtitle, page=None):
     d.text(48, 109, subtitle, 12, MUTED)
     d.line(48, 126, 1142, 126)
     d.line(48, 781, 1142, 781)
-    d.text(48, 802, f"PLAN {plan['plan_sha256'][:16]}   /   SEED {plan['result']['seed']}   /   v{__version__}", 10, MUTED)
+    d.text(48, 802, f"PLAN {plan['plan_sha256'][:16]}   /   SEED {plan['result']['seed']}   /   v{plan['software']['version']}", 10, MUTED)
     d.text(1142, 802, "DESIGN RECORD  •  A1 AT TOP LEFT" + (f"  /  {page}" if page else ""), 10, MUTED, False, "end")
     d.text(48, 821, "Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.", 9, MUTED)
     return d
@@ -190,7 +190,7 @@ def audit_page(plan):
     d.text(48,424,f"ROW V  {fmt(m['row_association']['cramers_v'])}     COLUMN V  {fmt(m['column_association']['cramers_v'])}",14,INK,True)
     d.text(48,463,"03  /  REPLAY AND SELECTION",13,TEAL,True)
     policy=result.get("selection_policy","minimum_objective")
-    d.paragraph(48,488,f"Method: {result['method']}. Recorded candidates: {len(result['candidates'])}; selected: {result['selected_candidate']}. Policy: {policy}. Iterations per candidate: {result['settings']['iterations']}. Seeded optimization is reproducible; it is not uniform random sampling of feasible layouts. START H counts initial hard violations, so an invalid start is not a valid baseline.",515,12)
+    d.paragraph(48,488,f"Method: {result['method']}. Candidates: {len(result['candidates'])}; selected: {result['selected_candidate']}. Policy: {policy}. Soft-swap budget: {result['settings']['iterations']} per candidate. Reproducible optimization does not uniformly sample feasible layouts. START H counts initial hard violations; an invalid start is not a valid baseline.",515,11.5)
     weights=spec["weights"]
     d.paragraph(48,620,f"Objective weights  /  row {weights['row']:g}; column {weights['column']:g}; adjacent treatment {weights['adjacent_treatment']:g}; adjacent biological {weights['adjacent_biological']:g}. Adjacency means an orthogonal pair of occupied sample wells.",515,11,MUTED)
     d.line(593,151,593,674)
@@ -221,6 +221,34 @@ def audit_page(plan):
     d.paragraph(626,sy+25,rules,516,11,MUTED,1.5)
     d.rect(48,697,1094,64,"#f1f5f5",radius=6)
     d.paragraph(65,720,"INTERPRETATION  /  Balance controls allocation geometry, not unmeasured biology. A low score cannot guarantee a successful assay. Preserve the frozen plan, sample manifest and exported CSV together; independently validate again after transfer.",1058,12,INK,1.5)
+    return d
+
+
+def feasibility_page(plan):
+    result=plan["result"]; settings=result["settings"]
+    d=base(plan,"FEASIBILITY SEARCH","Constructive initialization  /  bounded search accounting  /  independently checked initial witnesses")
+    d.text(48,165,"CONSTRUCT, THEN OPTIMIZE",14,TEAL,True)
+    d.paragraph(48,192,"A fully occupied graph with two effective groups is colored by connected components. General cases use a counted constraint search over treatments or biological groups, including empty wells. Fixed units and row/column caps remain hard constraints.",510,13)
+    d.text(628,165,"WHAT THE STATUS MEANS",14,TEAL,True)
+    d.paragraph(628,192,"FEASIBLE means a concrete initial witness was found and independently checked. UNKNOWN means a search budget ended; ordinary swaps may still find a feasible final candidate. Only completed proofs are called infeasible, and those inputs are not exported as usable layouts.",514,13)
+    d.text(48,306,f"MODE {settings['initializer']}   /   PER-CANDIDATE LIMITS: {settings['feasibility_nodes']:,} decision alternatives + {settings['feasibility_work']:,} work units",12,INK,True)
+    for x,label in [(48,"ID"),(93,"INITIALIZER"),(285,"INITIAL STATUS"),(428,"DECISIONS"),(589,"WORK"),(786,"START H"),(919,"START SCORE"),(1065,"FINAL VALID")]:
+        d.text(x,348,label,10,MUTED,True)
+    d.line(48,363,1142,363)
+    names={"bipartite_components":"2-color components","counted_csp":"Counted CSP","unconstrained_shuffle":"Unconstrained shuffle","random":"Random baseline"}
+    for i,c in enumerate(result["candidates"][:6]):
+        init=c["initialization"]; y=391+i*39
+        if c["candidate"]==result["selected_candidate"]: d.rect(41,y-22,1101,33,"#eaf4ef",radius=4)
+        d.text(48,y,c["candidate"],12,INK,True); d.text(93,y,names[init["method"]],11)
+        status=init["status"].upper().replace("_"," ")
+        d.text(285,y,status,10,TEAL if status=="FEASIBLE" else MUTED,True)
+        d.text(428,y,f"{init['nodes']:,}",12); d.text(589,y,f"{init['work']:,}",12)
+        d.text(786,y,c["initial_hard_violations"],12); d.text(919,y,f"{c['initial_objective']:.5f}",12)
+        d.text(1065,y,"YES" if c["feasible"] else "NO",11,TEAL if c["feasible"] else "#a54431",True)
+    if len(result["candidates"])>6: d.text(48,638,f"{len(result['candidates'])-6} further candidates are recorded in plan.json and candidates.csv.",11,MUTED)
+    d.paragraph(48,663,"Decision and propagation work budgets are additional to the soft-swap budget. Work units count graph/domain/cap inspections and DP words; they are not milliseconds. Candidate seeds, full initial layouts and final layouts are frozen in plan.json.",1094,12,MUTED)
+    d.rect(48,720,1094,40,"#f1f5f5",radius=6)
+    d.text(65,745,"AUDIT LIMIT  /  The independent verifier recalculates witness validity and scores; it does not re-execute the search trace or certify randomness.",11,INK)
     return d
 
 
@@ -266,6 +294,7 @@ def atlas_pages(plan):
             for c in range(0,nc,12):
                 n+=1; pages.append((f"plate-detail-{n:02d}",map_page(plan,(r,min(nr,r+8),c,min(nc,c+12)))))
     pages.append(("audit",audit_page(plan)))
+    if plan["result"].get("initialization_schema_version")==1: pages.append(("feasibility",feasibility_page(plan)))
     return pages+manifest_pages(plan)
 
 

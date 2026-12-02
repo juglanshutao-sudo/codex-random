@@ -1,0 +1,93 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/pure/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/pure"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.5245513170002596
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.975_rho--0.8/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.975_rho--0.8"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.8480403109997496
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.975_rho-0/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.975_rho-0"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.3744377530001657
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.975_rho-0.8/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.975_rho-0.8"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.3042666809997172
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.9_rho--0.8/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.9_rho--0.8"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.5227956139997332
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.9_rho-0/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.9_rho-0"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.146927142000095
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "evidence/calibration/out-0.9_rho-0.8/input.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/calibration/out-0.9_rho-0.8"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.0680450949994338
+  }
+]

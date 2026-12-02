@@ -1,0 +1,52 @@
+challenge 96 seed 0 random: search_exhausted
+challenge 96 seed 0 hybrid: feasible
+challenge 96 seed 1 random: search_exhausted
+challenge 96 seed 1 hybrid: feasible
+challenge 96 seed 2 random: search_exhausted
+challenge 96 seed 2 hybrid: feasible
+challenge 384 seed 0 random: search_exhausted
+challenge 384 seed 0 hybrid: feasible
+challenge 384 seed 1 random: search_exhausted
+challenge 384 seed 1 hybrid: feasible
+challenge 384 seed 2 random: search_exhausted
+challenge 384 seed 2 hybrid: feasible
+plan-strict-96: exit 0, 0.640s
+validate-strict-96: exit 0, 0.071s
+reopen-strict-96: exit 0, 0.270s
+plan-strict-384: exit 0, 1.083s
+validate-strict-384: exit 0, 0.067s
+reopen-strict-384: exit 0, 0.537s
+plan-holes-96: exit 0, 0.540s
+validate-holes-96: exit 0, 0.133s
+reopen-holes-96: exit 0, 0.210s
+plan-multicolor-24: exit 0, 0.469s
+validate-multicolor-24: exit 0, 0.109s
+reopen-multicolor-24: exit 0, 0.182s
+plan-biological-16: exit 0, 0.297s
+validate-biological-16: exit 0, 0.175s
+reopen-biological-16: exit 0, 0.215s
+plan-mixed-24: exit 0, 0.701s
+validate-mixed-24: exit 0, 0.096s
+reopen-mixed-24: exit 0, 0.154s
+plan-disconnected-9: exit 0, 0.120s
+validate-disconnected-9: exit 0, 0.091s
+reopen-disconnected-9: exit 0, 0.099s
+plan-odd-25: exit 0, 0.127s
+validate-odd-25: exit 0, 0.057s
+reopen-odd-25: exit 0, 0.141s
+plan-four-color-96: exit 0, 0.161s
+validate-four-color-96: exit 0, 0.068s
+reopen-four-color-96: exit 0, 0.086s
+infeasible-parity-10: exit 2, 0.065s
+infeasible-counts-25: exit 2, 0.082s
+bounded-unknown: exit 2, 0.069s
+replay-strict-96: exit 0, 0.537s
+compare: exit 0, 0.068s
+manual-select: exit 0, 0.258s
+manual-validate: exit 0, 0.071s
+legacy-reexport: exit 0, 0.262s
+plan-original-96: exit 0, 6.863s
+validate-original-96: exit 0, 0.090s
+plan-original-384: exit 0, 13.488s
+validate-original-384: exit 0, 0.158s
+V3 primary CLI matrix, seeded replay, independent witnesses, reopening, legacy compatibility and falsification passed.

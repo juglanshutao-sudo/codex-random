@@ -1,6 +1,7 @@
 """Deterministic bounded roster repair, Python standard library."""
 from datetime import datetime
 from time import monotonic
+from relaxation import evaluate
 import math
 import re
 
@@ -49,6 +50,28 @@ def prepare(p):
     return times
 
 
+def rejection(e, slot, history, times, base, locks, p):
+    n, sid = e['id'], slot['id']
+    start = times[sid][0]
+    if sid in locks and base[sid]!=n:
+        return 'locked to ' + base[sid]
+    if slot['skill'] not in e['skills']:
+        return 'missing skill ' + slot['skill']
+    if sid not in e['available']:
+        return 'unavailable'
+    h = history[n]
+    if h:
+        prev, streak = h[-1]
+        days = (start.date()-times[prev][0].date()).days
+        if not days:
+            return 'same start day as ' + prev
+        if (start-times[prev][1]).total_seconds() < 60*p['rest_minutes']:
+            return 'overlap or insufficient rest after ' + prev
+        if days==1 and streak>=p['max_consecutive']:
+            return 'consecutive-day limit after ' + prev
+    return None
+
+
 def solve(p, nodes=200000, seconds=None):
     times = prepare(p)
     if type(nodes) is not int or nodes < 0 or (seconds is not None and (not math.isfinite(seconds) or seconds < 0)):
@@ -62,25 +85,7 @@ def solve(p, nodes=200000, seconds=None):
     base, locks = p['baseline'], set(p['locked'])
 
     def reject(e, slot):
-        n, sid = e['id'], slot['id']
-        start = times[sid][0]
-        if sid in locks and base[sid]!=n:
-            return 'locked to ' + base[sid]
-        if slot['skill'] not in e['skills']:
-            return 'missing skill ' + slot['skill']
-        if sid not in e['available']:
-            return 'unavailable'
-        h = history[n]
-        if h:
-            prev, streak = h[-1]
-            days = (start.date()-times[prev][0].date()).days
-            if not days:
-                return 'same start day as ' + prev
-            if (start-times[prev][1]).total_seconds() < 60*p['rest_minutes']:
-                return 'overlap or insufficient rest after ' + prev
-            if days==1 and streak>=p['max_consecutive']:
-                return 'consecutive-day limit after ' + prev
-        return None
+        return rejection(e, slot, history, times, base, locks, p)
 
     def visit(i, changes, squares):
         nonlocal visited, stopped, best, score, witness
@@ -92,6 +97,16 @@ def solve(p, nodes=200000, seconds=None):
             return
         if i==len(slots):
             best,score = dict(current),(changes,squares)
+            return
+        lower, conflict = evaluate(slots[i:], workers, history, times, base, changes, reject)
+        if deadline is not None and monotonic() >= deadline:
+            stopped = True
+            return
+        if conflict is not None:
+            if witness is None:
+                witness = dict(conflict, partial=dict(current))
+            return
+        if score is not None and lower >= score:
             return
         slot=slots[i]
         sid=slot['id']

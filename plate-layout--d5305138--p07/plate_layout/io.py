@@ -79,12 +79,14 @@ def freeze(spec,result):
     spec=normalize_spec(spec); result.setdefault("selection_policy","minimum_objective")
     claim="Best objective among the recorded feasible candidates." if result["selection_policy"]=="minimum_objective" else "Explicit recorded feasible candidate selected; see selection_reason."
     body={"schema_version":1,"document_type":"plate-ledger-frozen-plan",
-          "software":{"name":"Plate Ledger","version":__version__,"solver_version":"annealed-swaps-1","python_version":platform.python_version(),"python_implementation":platform.python_implementation()},
+          "software":{"name":"Plate Ledger","version":__version__,"solver_version":result.get("solver_version","exact-enumeration-1" if result["method"]=="exact" else "annealed-swaps-1"),"python_version":platform.python_version(),"python_implementation":platform.python_implementation()},
           "spec":spec,"spec_sha256":digest(spec),"units":expand_units(spec),"result":result,
           "audit_policy":{"ordering":"row-major; A1 is top left",
                           "rng":"Python random.Random MT19937; candidate seed = first 64 SHA256 bits of plate-ledger-v1:<seed>:<candidate>",
                           "claim":claim+" Constrained optimization is not uniform random sampling.",
                           "hash_scope":"canonical JSON body excluding plan_sha256; integrity check, not a signature"}}
+    if result.get("initialization_schema_version")==1:
+        body["audit_policy"]["initializer_rng"]="Separate random.Random; first 64 SHA256 bits of plate-ledger-initializer-2:<candidate_seed>. Node/work budgets separate from soft swaps."
     body["plan_sha256"]=digest(body)
     return body
 
@@ -116,9 +118,9 @@ def csv_text(plan,order="row"):
 
 def comparison_csv(plans):
     stream=io.StringIO(newline=""); writer=csv.writer(stream,lineterminator="\n")
-    writer.writerow(["plan","plan_sha256","spec_sha256","candidate","candidate_seed","feasible","initial_objective","initial_hard_violations","objective","row_loss","column_loss","adjacent_treatment_pairs","adjacent_biological_pairs","row_cramers_v","column_cramers_v"])
+    writer.writerow(["plan","plan_sha256","spec_sha256","candidate","candidate_seed","feasible","initial_objective","initial_hard_violations","initializer","initialization_status","initialization_nodes","initialization_work","objective","row_loss","column_loss","adjacent_treatment_pairs","adjacent_biological_pairs","row_cramers_v","column_cramers_v"])
     for name,plan in plans:
         for c in plan["result"]["candidates"]:
-            m=c.get("metrics") or {}
-            writer.writerow([name,plan["plan_sha256"],plan["spec_sha256"],c["candidate"],c["seed"],c["feasible"],c.get("initial_objective"),c.get("initial_hard_violations"),m.get("objective",""),m.get("row_loss",""),m.get("column_loss",""),m.get("adjacent_treatment_pairs",""),m.get("adjacent_biological_pairs",""),m.get("row_association",{}).get("cramers_v",""),m.get("column_association",{}).get("cramers_v","")])
+            m=c.get("metrics") or {}; init=c.get("initialization",{})
+            writer.writerow([name,plan["plan_sha256"],plan["spec_sha256"],c["candidate"],c["seed"],c["feasible"],c.get("initial_objective"),c.get("initial_hard_violations"),init.get("method",""),init.get("status",""),init.get("nodes",""),init.get("work",""),m.get("objective",""),m.get("row_loss",""),m.get("column_loss",""),m.get("adjacent_treatment_pairs",""),m.get("adjacent_biological_pairs",""),m.get("row_association",{}).get("cramers_v",""),m.get("column_association",{}).get("cramers_v","")])
     return stream.getvalue()

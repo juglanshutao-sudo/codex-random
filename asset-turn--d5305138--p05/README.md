@@ -5,12 +5,36 @@
 需要 Python 3.10+ 和其标准库 sqlite3。以下命令在本目录运行；无需安装依赖或启动服务。
 
 ```sh
-python desk.py --help
+python examples/planning.py
 python examples/demo.py
+python desk.py --help
 python -m unittest discover -s tests -v
 ```
 
 演示使用临时柜台并自动清理。每次操作都会启动一个新的 CLI 进程。示例通过断言核对冲突拒绝、部分归还、两次升迁、恢复后全部历史相等。可对照 [完整演练收据](evidence/demo.json)。
+
+## 找整套器材的第一个可用时段
+
+运行 `python examples/planning.py` 可看到一次从找空档、临时冲突、改期到维修归还的完整流程。摄像机要清洁 10 分钟，麦克风要清洁 5 分钟；在交错的预约间，15 分钟的现场拍摄最早能在 10:05 开始。另一位借用人抢先预约摄像机后，采纳原建议会被拒绝。重新计算后才得到 10:35 的新时段。[演练输出](evidence/v3-planning.json)
+
+对一个已有 FIELD 套件的柜台，下例查询 09:00–12:00 内能容纳 30 分钟使用的全部开始时间，再保存名为 shoot 的建议。下例和所有预约命令接受带时区的整分钟；请换为当前柜台之后的日期。
+
+```sh
+python desk.py --db lab.sqlite find-slot FIELD 30 2030-05-04T09:00Z 2030-05-04T12:00Z
+python desk.py --db lab.sqlite plan shoot FIELD 30 2030-05-04T09:00Z 2030-05-04T12:00Z
+python desk.py --db lab.sqlite show-plan shoot
+python desk.py --db lab.sqlite plan shoot FIELD 20 2030-05-04T09:30Z 2030-05-04T12:30Z --revision 1
+python desk.py --db lab.sqlite book-plan shoot 2 SHOOT-A Mina
+```
+
+| 结果字段 | 如何解读 |
+|---|---|
+| earliest、start_ranges | earliest 是最早使用时段，归还端点排除。每个 first、last 是固定时长的首末合法开始分钟，两个端点均可选择。使用必须在搜索窗口内结束，清洁允许延伸出窗口。 |
+| blockers | 指出具体成员、已有预约和被排除的开始分钟。另一笔预约前也要为本次归还留下清洁时间。 |
+| assumptions、unknown | 未到期的在借件按预计归还时间预测。已到期仍未还、维修无完成日期时列出具体成员、原因，整套 earliest 为空。 |
+| status | available 有可行时段；no-slot 为已知日程覆盖所有开始点；unknown 有未定解除的限制；too-short 表示使用时长已超过搜索窗口。 |
+
+`find-slot` 和 `show-plan` 不推进逻辑时间。命名计划是可重开的快照；同名编辑要传当前版本，可替换目标、时长和时间范围。已保存的快照不会自动更新，`book-plan` 在事务中只尝试当时保存的最早起点；如果已过时、修理中或有人先订，返回错误并保留原计划。固定套件成员在建立后不可修改。要替换器材可用新的套件名创建或修订计划。每个快照版本及采纳记录随审计导出，旧版无计划的备份也能导入。含 V3 计划的备份请使用本版或兼容版本恢复。
 
 ## 建自己的柜台
 

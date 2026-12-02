@@ -105,7 +105,7 @@ def verify_plan(plan,csv_path=None):
         rt=[[totals[g]*cap/max(1,len(eligible)) for cap in row_caps] for g in treatments]
         ct=[[totals[g]*cap/max(1,len(eligible)) for cap in col_caps] for g in treatments]
 
-        def evaluate(layout,context):
+        def evaluate(layout,context,require_hard=True):
             if not isinstance(layout,list) or len(layout)!=len(names) or any(type(u) is not int or u< -1 or u>=n for u in layout): raise ValueError(f"{context}: invalid layout length or unit index.")
             if sorted(u for u in layout if u>=0)!=list(range(n)): errors.append(f"{context}: lost or duplicated sample units.")
             for i,u in enumerate(layout):
@@ -130,8 +130,9 @@ def verify_plan(plan,csv_path=None):
                         same_t=a["treatment"]==b["treatment"]
                         same_b=same_t and a["biological_replicate"]==b["biological_replicate"]
                         te+=same_t; be+=same_b
-            if constraints["no_adjacent_treatment"] and te: errors.append(f"{context}: {te} forbidden same-treatment adjacent pairs.")
-            if constraints["no_adjacent_biological"] and be: errors.append(f"{context}: {be} forbidden same-biological-unit adjacent pairs.")
+            hard=int(constraints["no_adjacent_treatment"])*te+int(constraints["no_adjacent_biological"])*be
+            if require_hard and constraints["no_adjacent_treatment"] and te: errors.append(f"{context}: {te} forbidden same-treatment adjacent pairs.")
+            if require_hard and constraints["no_adjacent_biological"] and be: errors.append(f"{context}: {be} forbidden same-biological-unit adjacent pairs.")
             for grouping in ("treatment","biological"):
                 for axis in ("row","column"):
                     key=f"max_{grouping}_per_{axis}"; cap=constraints[key]
@@ -141,12 +142,15 @@ def verify_plan(plan,csv_path=None):
                         if u>=0:
                             group=units[u]["treatment"] if grouping=="treatment" else (units[u]["treatment"],units[u]["biological_replicate"])
                             counts[(group,i//cols if axis=="row" else i%cols)]+=1
-                    if any(count>cap for count in counts.values()): errors.append(f"{context}: {key} exceeded.")
-            return {"objective":weights["row"]*row_loss+weights["column"]*col_loss+(weights["adjacent_treatment"]*te+weights["adjacent_biological"]*be)/max(1,n),
+                    hard+=sum(max(0,count-cap) for count in counts.values())
+                    if require_hard and any(count>cap for count in counts.values()): errors.append(f"{context}: {key} exceeded.")
+            computed={"objective":weights["row"]*row_loss+weights["column"]*col_loss+(weights["adjacent_treatment"]*te+weights["adjacent_biological"]*be)/max(1,n),
                     "row_loss":row_loss,"column_loss":col_loss,"adjacent_treatment_pairs":te,"adjacent_biological_pairs":be,
                     "technical_units":n,"biological_units":len(bios),"eligible_wells":len(eligible),"unused_eligible_wells":len(eligible)-n,
                     "treatments":treatments,"row_capacity":row_caps,"column_capacity":col_caps,"row_targets":rt,"column_targets":ct,
                     "row_association":_statistics(row_table),"column_association":_statistics(col_table)}
+            if not require_hard: computed["initial_hard_violations"]=hard
+            return computed
 
         def compare_metrics(computed,saved,context):
             if not isinstance(saved,dict): errors.append(f"{context}: missing metrics."); return
@@ -158,6 +162,13 @@ def verify_plan(plan,csv_path=None):
             if saved.get("hard_violations")!=[]: errors.append(f"{context}: saved hard violations must be empty.")
 
         result=plan["result"]; metrics=evaluate(result["layout"],"selected")
+        initialization_schema=result.get("initialization_schema_version")
+        if initialization_schema not in (None,1) or (initialization_schema is not None and type(initialization_schema) is not int): raise ValueError("Unsupported initialization audit schema.")
+        if initialization_schema==1:
+            settings=result["settings"]
+            if settings.get("initializer") not in {"hybrid","csp","random"}: raise ValueError("Invalid initializer setting.")
+            for key in ("feasibility_nodes","feasibility_work"):
+                if type(settings.get(key)) is not int or settings[key]<0: raise ValueError("Invalid initialization budget.")
         compare_metrics(metrics,result["metrics"],"selected")
         checks.extend(["every expanded unit exactly once, fixed positions and every hard constraint","independent allocation losses, contingency statistics and adjacency counts"])
         candidate_ids,feasible_scores=set(),[]; selected=None
@@ -168,6 +179,20 @@ def verify_plan(plan,csv_path=None):
             seed=int(hashlib.sha256(f"plate-ledger-v1:{result['seed']}:{cid}".encode()).hexdigest()[:16],16)
             if candidate["seed"]!=seed: errors.append(f"Candidate {cid}: seed derivation mismatch.")
             if type(candidate["feasible"]) is not bool: raise ValueError("Candidate feasibility must be boolean.")
+            if initialization_schema==1:
+                init=candidate["initialization"]
+                if init.get("schema_version")!=1 or init.get("status") not in {"feasible","unknown","not_requested"}: raise ValueError("Invalid initialization result.")
+                if init.get("method") not in {"bipartite_components","counted_csp","unconstrained_shuffle","random"}: raise ValueError("Unknown initialization method.")
+                if (settings["initializer"]=="random")!=(init["status"]=="not_requested") or (init["method"]=="random")!=(init["status"]=="not_requested"): errors.append(f"Candidate {cid}: initializer setting/status mismatch.")
+                if settings["initializer"]=="csp" and init["method"] not in {"counted_csp","unconstrained_shuffle"}: errors.append(f"Candidate {cid}: forced CSP method mismatch.")
+                for field in ("node_limit","work_limit","nodes","work","backtracks","prunes"):
+                    if type(init.get(field)) is not int or init[field]<0: raise ValueError("Invalid initialization accounting.")
+                if init["node_limit"]!=settings["feasibility_nodes"] or init["work_limit"]!=settings["feasibility_work"]: errors.append(f"Candidate {cid}: initializer budget mismatch.")
+                if init["nodes"]>init["node_limit"] or init["work"]>init["work_limit"]: errors.append(f"Candidate {cid}: initializer exceeded recorded budget.")
+                start=evaluate(candidate["initial_layout"],f"candidate {cid} initial",False)
+                if not _near(start["objective"],candidate["initial_objective"]) or not _near(start["initial_hard_violations"],candidate["initial_hard_violations"]): errors.append(f"Candidate {cid}: initial objective or hard count mismatch.")
+                if init["status"]=="feasible" and start["initial_hard_violations"]!=0: errors.append(f"Candidate {cid}: claimed initialization witness violates hard constraints.")
+                if start["initial_hard_violations"]==0 and (not candidate["feasible"] or candidate["objective"]>start["objective"]+1e-9): errors.append(f"Candidate {cid}: feasible initial incumbent was lost or worsened.")
             if candidate["feasible"]:
                 cm=evaluate(candidate["layout"],f"candidate {cid}"); compare_metrics(cm,candidate["metrics"],f"candidate {cid}")
                 if not _near(cm["objective"],candidate["objective"]): errors.append(f"Candidate {cid}: objective mismatch.")
@@ -180,6 +205,7 @@ def verify_plan(plan,csv_path=None):
         if policy=="manual_candidate" and not result.get("selection_reason"): errors.append("Manual selection must preserve a reason.")
         if policy=="minimum_objective" and feasible_scores and metrics["objective"]>min(feasible_scores)+1e-9: errors.append("Selected candidate is not the best recorded objective.")
         checks.append("all feasible candidates and deterministic candidate seed derivation")
+        if initialization_schema==1: checks.append("independent initial witnesses, initial scores/hard counts, retained incumbents and initialization budget consistency; search path not re-executed")
         if csv_path is not None:
             expected_rows={}
             for i,well in enumerate(names):

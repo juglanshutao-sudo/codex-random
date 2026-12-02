@@ -23,6 +23,7 @@ class Counter:
         self.assets = {}
         self.kits = {}
         self.bookings = {}
+        self.plans = {}
         self.clock = None
         self.events = []
 
@@ -89,7 +90,7 @@ class Counter:
         handlers = {'asset': self.add_asset, 'kit': self.add_kit, 'reserve': self.reserve,
                     'adjust': self.adjust, 'checkout': self.checkout, 'return': self.checkin,
                     'quarantine': self.quarantine, 'repair': self.repair, 'cancel': self.cancel,
-                    'tick': self.tick}
+                    'tick': self.tick, 'plan': self.save_plan, 'book-plan': self.book_plan}
         need(op in handlers, f"unknown operation: {op}")
         handlers[op](**args)
         self.reconcile()
@@ -117,14 +118,43 @@ class Counter:
         need(self.clock <= lo < hi, "start must be at or after the counter time and before end")
         return lo, hi
 
+    def items_for(self, target):
+        if target in self.kits:
+            return self.kits[target]
+        self.item(target)
+        return [target]
+
+    def find_slot(self, target, duration, start, end):
+        from planner import availability
+        return availability(self, target, duration, start, end)
+
+    def save_plan(self, name, target, duration, start, end, revision=0):
+        need(isinstance(name, str) and name.strip(), "plan name required")
+        current = self.plans.get(name)
+        expected = current['revision'] if current else 0
+        need(type(revision) is int and revision == expected,
+             f"plan revision conflict: current revision {expected}")
+        result = self.find_slot(target, duration, start, end)
+        self.plans[name] = dict(revision=revision+1, result=result)
+        self.emit('plan-saved', name, **self.plans[name])
+
+    def book_plan(self, name, revision, key, person):
+        need(name in self.plans, f"unknown plan: {name}")
+        plan = self.plans[name]
+        need(type(revision) is int and revision == plan['revision'], "stale plan revision")
+        result = plan['result']
+        slot = result['earliest']
+        need(slot, "plan has no available start; revise it after conditions change")
+        try:
+            self.reserve(key, person, result['target'], **slot)
+        except ValueError as exc:
+            raise ValueError(f"plan could not be booked: {exc}") from exc
+        self.emit('plan-booked', name, revision=revision, booking=key)
+
     def reserve(self, key, person, target, start, end, wait=False):
         need(key.strip() and key not in self.bookings, "duplicate or empty booking ID")
         need(person.strip(), "borrower required")
-        if target in self.kits:
-            items = self.kits[target]
-        else:
-            self.item(target)
-            items = [target]
+        items = self.items_for(target)
         lo, hi = self.window(start, end)
         row = dict(person=person, target=target, items=list(items), start=lo, end=hi,
                    state='reserved', outstanding=[])

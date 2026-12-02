@@ -1,0 +1,101 @@
+{
+  "kind": "root-authored lossless repository transport verification, not independent project review",
+  "original_limit_failure": {
+    "http_status": 400,
+    "request_limit_bytes": 16777216,
+    "attempted_original_bytes": 17020636,
+    "tool_message": "MCP request body is invalid or exceeds the 16 MiB limit"
+  },
+  "part_bytes": 6291456,
+  "real_checkpoint_restorations": [
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0288.npz.parts.json",
+      "bytes": 17304433,
+      "sha256": "ee70da98c8300247f5f37afe9904d3b658463645462e4051aebf7aae24f51462",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0576.npz.parts.json",
+      "bytes": 17020636,
+      "sha256": "c6b27a5ec60bf2acb7ed40421809122b60cc654a253efdffec49bddaf7634c3f",
+      "full_file_identical": true,
+      "all_npz_arrays_byte_identical": [
+        "u",
+        "v",
+        "p",
+        "control_dye",
+        "conservative_dye",
+        "metadata"
+      ],
+      "second_restore": "already_present_and_verified"
+    }
+  ],
+  "deterministic_two_part_fixture_failure_cases": [
+    {
+      "case": "missing_part",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-b4gwdzlh/missing_part/pair-0001.npz.part-000.bin",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "corrupt_part",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Part SHA256 mismatch: /tmp/tidal-transport-verify-b4gwdzlh/corrupt_part/pair-0001.npz.part-000.bin",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "reordered_parts",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Part paths must be contiguous local basenames",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "path_traversal",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Part paths must be contiguous local basenames",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "false_full_hash",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Reassembled original-file integrity mismatch",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "boolean_size",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Invalid part byte count",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "foreign_destination",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Refusing to replace different existing checkpoint: /tmp/tidal-transport-verify-b4gwdzlh/foreign_destination/out/pair-0001.npz",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    },
+    {
+      "case": "symlink_destination",
+      "exit_code": 2,
+      "stderr": "checkpoint parts: Expected a regular, non-symlink file: /tmp/tidal-transport-verify-b4gwdzlh/symlink_destination/out/pair-0001.npz",
+      "foreign_bytes_unchanged": true,
+      "partial_output_not_published": true
+    }
+  ],
+  "simulation_source_or_original_checkpoint_bytes_modified": false
+}

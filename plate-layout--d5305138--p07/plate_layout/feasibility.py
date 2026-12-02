@@ -297,7 +297,9 @@ def initialize(p,seed,node_limit=20000,work_limit=5000000,strategy="auto"):
     info={"schema_version":1,"method":"counted_csp","status":"unknown","reason":"","node_limit":node_limit,"work_limit":work_limit,
           "grouping":"biological" if model.biological else "treatment","effective_groups":model.g,"layout":None}
     try:
-        if not any(value not in (None,False) for value in p.spec["constraints"].values()):
+        if p.n>model.m:
+            groups=None; proof={"kind":"eligible_capacity","required":p.n,"available":model.m}
+        elif not any(value not in (None,False) for value in p.spec["constraints"].values()):
             info["method"]="unconstrained_shuffle"
             free=[model.unit_group[u] for u in p.free_units]+([model.empty]*(model.m-p.n))
             model.rng.shuffle(free); groups=[model.fixed[v] if v in model.fixed else free.pop() for v in range(model.m)]; proof=None

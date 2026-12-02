@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/kinase-96.json --seed 20261202 --candidates 6 --iterations 20000 --out examples/v3/output-original-96 --formats csv
+STDOUT
+FROZEN cae1a7c39ab63f1eae973bc801af8c13a41819679ec5bf53e72b2e2c96b8aa78
+5 files written to examples/v3/output-original-96
+48 sample units; objective 0.130004; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 6.863064
