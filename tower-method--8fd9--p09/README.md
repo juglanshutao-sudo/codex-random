@@ -17,6 +17,8 @@ python3 tower.py render examples/classroom.json rehearsal
 
 ## 跟自己的钟排练
 
+可先打开 [6 号钟练习音频（MP3，68 秒）](examples/classroom/practice.mp3)。成品用 FluidSynth 2.4.4、TimGM6mb 1.3 将个人谱的 MIDI 合成为双声道 44.1 kHz，编码前统一提升 12 dB；回读 MP3 峰值为 −9.9 dBFS。
+
 听 [6 号钟练习 MIDI](examples/classroom/practice.mid)，同时打开 [6 号走位谱](examples/classroom/practice.tsv)。6 号用较响的钟琴声，其余五口钟保持较轻的管钟声。每遇到木鱼音，就按谱上的 `say` 喊出口令。第一个 single 提示在第 10 行第二击，此时先响的是 3 号钟，第二击是 1 号钟。你敲 6 号时排在第五位，紧随 2 号钟。第 12 行的 single 才改变段尾换位。
 
 导出另一口钟时替换最后一个参数。下面的命令生成普通排练三件套，外加 `practice.tsv` 和 `practice.mid`。
