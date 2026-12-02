@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const canvas=$("canvas"), ctx=canvas.getContext("2d");
 let project, original, scores, view="original", material="pigment", radius=3, pending=null;
 let cursor=null, busy=true, localChanges=false;
+let patch=null, marked=false, visited=new Set();
 for(const control of document.querySelectorAll("button, select, input[type=range]"))control.disabled=true;
 const colors={pigment:"#ec5b30",paper:"#24b5b5"};
 const active=()=>project.plates.find(p=>p.id===project.active);
@@ -46,6 +47,9 @@ function sync(){
   el.disabled=busy||(!m && el.dataset.view!=="original");
   el.setAttribute("aria-pressed",String(el.dataset.view===view));
  }
+ $("inspect").disabled=busy||!m;
+ for(const id of ["mark-pigment","mark-paper"])$(id).disabled=busy||!patch||marked;
+ $("patch-close").disabled=busy;
  for(const el of document.querySelectorAll(".plate"))el.disabled=busy;
  $("pigment").setAttribute("aria-pressed",String(material==="pigment"));
  $("paper").setAttribute("aria-pressed",String(material==="paper"));
@@ -73,7 +77,7 @@ async function loadPlate(next){
  const buffer=document.createElement("canvas");buffer.width=img.width;buffer.height=img.height;
  const bctx=buffer.getContext("2d");bctx.drawImage(img,0,0);
  const pixels=bctx.getImageData(0,0,buffer.width,buffer.height);
- project=next;original=pixels;scores=nextScores;pending=null;cursor=null;
+ resetInspector();project=next;original=pixels;scores=nextScores;pending=null;cursor=null;
  canvas.width=buffer.width;canvas.height=buffer.height;
  canvas.parentElement.style.setProperty("--ratio",buffer.width/buffer.height);
  $("threshold").value=Math.round(project.threshold*100);
@@ -119,10 +123,57 @@ function draw(){
   for(const s of active().strokes)renderStroke(s);
   if(pending)renderStroke(pending);
  }
+ if(patch){
+  const [l,t,r,b]=patch.bounds;
+  ctx.lineWidth=3;ctx.strokeStyle="#20261e";ctx.strokeRect(l+.5,t+.5,r-l-1,b-t-1);
+  ctx.lineWidth=1;ctx.strokeStyle="#fff1c7";ctx.strokeRect(l+.5,t+.5,r-l-1,b-t-1);
+  const [px,py]=patch.point;ctx.fillStyle="#a9381b";ctx.fillRect(px-2,py,5,1);ctx.fillRect(px,py-2,1,5);
+ }
  if(cursor && document.activeElement===canvas){
   const [x,y]=cursor;ctx.lineWidth=2;ctx.strokeStyle="#18211d";ctx.beginPath();
   ctx.arc(x+.5,y+.5,radius+2,0,Math.PI*2);ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle="white";ctx.stroke();
  }
+}
+function resetInspector(){
+ patch=null;marked=false;visited=new Set();$("patch-panel").hidden=true;
+ $("inspect").textContent="Inspect uncertain patches";$("patch-summary").textContent="";
+}
+function showPatch(item){
+ patch=item;marked=false;
+ const [l,t,r,b]=item.bounds,[x,y]=item.point;
+ const loupe=$("loupe"),size=96,scale=Math.min(size/(r-l),size/(b-t));
+ const w=(r-l)*scale,h=(b-t)*scale,dx=(size-w)/2,dy=(size-h)/2;
+ const lc=loupe.getContext("2d");lc.imageSmoothingEnabled=false;
+ const src=document.createElement("canvas");src.width=original.width;src.height=original.height;
+ src.getContext("2d").putImageData(original,0,0);lc.fillStyle="#d7d3c2";lc.fillRect(0,0,size,size);
+ lc.drawImage(src,l,t,r-l,b-t,dx,dy,w,h);
+ const cx=dx+(x-l+.5)*scale,cy=dy+(y-t+.5)*scale;
+ for(const [col,line] of [["#222",3],["white",1]]){
+  lc.strokeStyle=col;lc.lineWidth=line;lc.beginPath();
+  for(const [ax,ay,bx,by] of [[-10,0,-3,0],[3,0,10,0],[0,-10,0,-3],[0,3,0,10]]){
+   lc.moveTo(cx+ax,cy+ay);lc.lineTo(cx+bx,cy+by);
+  }
+  lc.stroke();
+ }
+ $("patch-coordinate").textContent="Original detail · x "+x+", y "+y;
+ $("patch-score").textContent="Pigment score "+item.score.toFixed(3)+" · tile uncertainty "+item.mean_uncertainty.toFixed(3);
+ $("patch-panel").hidden=false;$("inspect").textContent="Next uncertain patch →";
+}
+$("inspect").onclick=()=>action(async()=>{
+ const res=await api("patches",{project});
+ if(!res.regions.length){resetInspector();$("patch-summary").textContent="No unmarked uncertain patches.";return}
+ let next=res.regions.find(p=>!visited.has(p.bounds.join(",")));
+ if(!next){visited.clear();next=res.regions[0]}
+ visited.add(next.bounds.join(","));showPatch(next);
+ $("patch-summary").textContent=res.regions.length+" eligible patches";
+});
+$("patch-close").onclick=()=>{resetInspector();sync();draw()};
+for(const label of ["pigment","paper"]){
+ $("mark-"+label).onclick=()=>{
+  if(!patch||marked||active().strokes.length>=400){message("No mark added. Check the plate stroke limit.",true);return}
+  marked=true;material=label;commit({label,radius,points:[patch.point.slice()]});
+  $("patch-summary").textContent="Marked "+label+" · refit when ready";
+ };
 }
 function setView(v){view=v;sync();draw()}
 for(const b of document.querySelectorAll("[data-view]"))b.onclick=()=>setView(b.dataset.view);
@@ -213,7 +264,7 @@ $("file-session").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)
  if(f.size>32000000)throw new Error("Session exceeds 32 MB.");
  const next=JSON.parse(await f.text());await api("validate",{project:next});
  if(localChanges && !confirm("Open this session and replace unsaved edits?"))return;
- await loadPlate(next);$("mode").value=project.model?.mode||"texture";localChanges=false;
+ await loadPlate({...next,model:next.model??null});$("mode").value=project.model?.mode||"texture";localChanges=false;
  setView("original");message("Restored "+f.name+".");
 })};
 (async()=>{

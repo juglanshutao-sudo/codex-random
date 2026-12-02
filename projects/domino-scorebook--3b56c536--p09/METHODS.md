@@ -19,3 +19,11 @@ Test: `python3 tools/verify.py` compares exact score, ordered IDs, side, burns a
 Visual self-inspection: examined the opening, completed and mobile screenshots. Replaced an unavailable glyph on Replay desk and enlarged desktop bones for legibility. A horizontally scrollable chain accommodates the smaller phone table. The mobile controls follow the table in normal vertical flow.
 
 Remaining at handoff: independent functional and blind visual review. A substantive follow-up candidate is an optional branch comparison that explains the opportunity cost of alternative first moves from the exact current hand, using the verified solver.
+
+## V2 · Independent campaign replay
+
+The reviewer completed all three chapters at desktop and 320-pixel touch widths and independently enumerated their terminal routes. The UI remained operable, including horizontal movement inside the final chain. The review recorded no release defect. This phase was a verification of V1. See [the play record](reviews/review_creative/report.md).
+
+## V3 · What a sacrifice costs
+
+The V1 hint named a winning move without explaining the cost of its alternatives. The optional Compare moves sheet calculates the best achievable final total after each legal move at the current position. Burn, immediate gain, reachable finish and foregone points appear side by side. In the final chapter E-right gives one point but leaves 28 reachable; the strongest immediate reward of seven leaves at most 19. An independent fixed-deal oracle checks every branch at every reachable history of all three chapters, including ties and hands already below the chapter target. See [the comparison on a phone](evidence/comparison.png). The comparison is exact only on these authored, fully visible, deterministic racks.

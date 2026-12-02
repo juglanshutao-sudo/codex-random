@@ -126,5 +126,39 @@
     "band": 1500
   },
   "model": "held-pcm-radial-envelope-v1",
-  "index_convention": "zero-based turns and sectors, exclusive frame_stop; drawing labels one-based"
+  "index_convention": "zero-based turns and sectors, exclusive frame_stop; drawing labels one-based",
+  "inspection": {
+    "selection": "minimum_fixed_bound",
+    "cue": null,
+    "outer_turn": 14,
+    "inner_turn": 15,
+    "sector": 61,
+    "phase_start": 0.8472222222222222,
+    "phase_end": 0.8611111111111112,
+    "outer_start_s": 19.796296296296298,
+    "outer_end_s": 19.814814814814813,
+    "inner_start_s": 21.12962962962963,
+    "inner_end_s": 21.14814814814815,
+    "simultaneous_frame_intervals": 112,
+    "layouts": {
+      "fixed": {
+        "minimum_signed_land_um": -9.77923583984375,
+        "certified_land_um": -14.91937255859375,
+        "outer_frame": 118777,
+        "inner_frame": 126777,
+        "phase": 0.8472222222222222,
+        "edge": "included_start",
+        "clearance_margin_over_bound_um": 5.14013671875
+      },
+      "adaptive": {
+        "minimum_signed_land_um": 17.14013671875,
+        "certified_land_um": 12.0,
+        "outer_frame": 118777,
+        "inner_frame": 126777,
+        "phase": 0.8472222222222222,
+        "edge": "included_start",
+        "clearance_margin_over_bound_um": 5.14013671875
+      }
+    }
+  }
 }

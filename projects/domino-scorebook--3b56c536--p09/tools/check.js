@@ -10,6 +10,16 @@ for(const board of E.boards){
   const outcomes = [];
   function visit(state){
     const choices=E.moves(state);
+    const prefix=state.history.map(m=>[m.tile,m.side]);
+    const branches=E.compareMoves(state);
+    assert.equal(branches.length,choices.length);
+    for(const row of branches){
+      const route=[...prefix,[row.tile,row.side]];
+      const matching=expected.terminal_histories.filter(h=>
+        route.every(([tile,side],i)=>h.moves[i]?.[0]===tile && h.moves[i]?.[1]===side));
+      assert.equal(row.best,Math.max(...matching.map(h=>h.score)));
+      assert.equal(row.loss,Math.max(...branches.map(m=>m.best))-row.best);
+    }
     const open=E.ends(state);
     for(let i=1;i<state.chain.length;i++)assert.equal(state.chain[i-1].pips[1],state.chain[i].pips[0]);
     const burned=state.history.filter(m=>m.burned).length;

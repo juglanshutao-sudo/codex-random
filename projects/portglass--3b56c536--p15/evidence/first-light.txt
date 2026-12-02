@@ -1,0 +1,31 @@
+First light · exact mode
+       01  02  03
+12  |   .  A?   . | 04
+11  |  B?   .   / | 05
+10  |   .   .  C? | 06
+       09  08  07
+8 layouts; 8 exit patterns.
+       01  02  03
+12  |   .  A?   . | 04
+11  |  B?   .   / | 05
+10  |   .   .  C? | 06
+       09  08  07
+8 layouts; 8 exit patterns.
+Error: Choose a numbered perimeter port.
+Error: Port must be an integer.
+Try 01; at worst 4 layouts across 2 exits.
+01 ↔ 03; 4 left.
+03 ↔ 01 (repeat); 4 left.
+Try 02; at worst 2 layouts across 2 exits.
+02 ↔ 12; 2 left.
+Try 05; at worst 1 layouts across 2 exits.
+05 ↔ 10; 1 left.
+Conflict with recorded pair 01 ↔ 03.
+Solved: unique layout.
+Folded passage
+       01  02  03  04
+14  |  A?   .   /  B? | 05
+13  |   .  C?  D?   . | 06
+12  |  E?   .   .   \ | 07
+       11  10  09  08
+32 layouts; 32 exit patterns.

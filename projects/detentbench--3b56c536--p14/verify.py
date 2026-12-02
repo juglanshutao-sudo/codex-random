@@ -85,6 +85,38 @@ class Verify(unittest.TestCase):
                 self.assertEqual(run["sample_diagonals"], bad)
                 self.assertEqual({k: v["time_us"] for k, v in run["first"].items()}, expected_first)
 
+    def test_interrupt_blackouts(self):
+        report = json.loads(cli("synth", "--moves", "2", "--edge-us", "100",
+                                "--blackout", "100:500", "--json"))
+        irq = report["interrupt"]
+        self.assertEqual((irq["observed_edges"], irq["reference_edges"]), (4, 8))
+        self.assertEqual(irq["coalesced_changes"], 4)
+        self.assertEqual(irq["windows"][0]["changes"], 5)
+        clear = json.loads(cli("synth", "--moves", "2", "--blackout", "20:30", "--json"))
+        self.assertEqual(clear["interrupt"]["observed_edges"], 8)
+        for levels in itertools.product(range(4), repeat=4):
+            events = [db.Event(t, v, None) for t, v in zip((0, 2, 5, 9), levels)]
+            for lo, hi in [(0, 2), (1, 5), (2, 9), (4, 11), (10, 15)]:
+                observed = [levels[0]]
+                pending = []
+                for prev, event in zip(events, events[1:]):
+                    if prev.level == event.level:
+                        continue
+                    if lo <= event.us <= hi:
+                        pending.append(event.level)
+                    else:
+                        if pending and event.us > hi:
+                            observed.append(pending[-1])
+                            pending.clear()
+                        observed.append(event.level)
+                if pending:
+                    observed.append(pending[-1])
+                irq = db.interrupt_run(events, [(lo, hi)])
+                self.assertEqual(irq["observed_edges"], hand_decode(observed)[0])
+                self.assertEqual(irq["reference_edges"], hand_decode(levels)[0])
+        for bad in [["--blackout","50:50"], ["--blackout","50:100","--blackout","70:90"]]:
+            self.assertTrue(cli("synth", *bad, ok=False))
+
     def test_probe_and_complete_source_roundtrip(self):
         v0 = subprocess.check_output([sys.executable, "-B", str(ROOT / "evidence/v0_probe.py")])
         self.assertEqual(v0, (ROOT / "evidence/v0.csv").read_bytes())

@@ -2,6 +2,7 @@
 """Read two bank/ledger CSVs and export a reproducible allocation review."""
 import argparse
 from collections import defaultdict
+from contextlib import contextmanager
 import csv
 from datetime import date
 import json
@@ -104,9 +105,46 @@ def review(bank, ledger, result, limits, scales, default, locks):
 
 # Prefix spreadsheet-active text cells in operator-facing CSVs. JSON keeps raw IDs.
 def cell(value):
-    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r", "\n"):
+    if isinstance(value, str) and value[:1] in ("'", "=", "+", "-", "@", "\t", "\r", "\n"):
         return "'" + value
     return value
+
+
+ENCODING = "apostrophe-v1"
+
+
+def decode_lock_id(value):
+    decoded = value[1:] if value.startswith("'") else value
+    if cell(decoded) != value:
+        raise ValueError(f"malformed {ENCODING} lock ID {value!r}")
+    return decoded
+
+
+def read_locks(path):
+    locks = defaultdict(list)
+    for number, raw in read_csv(path, ["bank_id", "posting_id"]):
+        encoding = raw.get("id_encoding", "")
+        if encoding and encoding != ENCODING:
+            raise ValueError(f"{path}:{number}: unknown lock ID encoding {encoding!r}")
+        bank_id, posting_id = raw["bank_id"], raw["posting_id"]
+        if encoding:
+            bank_id, posting_id = decode_lock_id(bank_id), decode_lock_id(posting_id)
+        locks[bank_id].append(posting_id)
+    return {k: sorted(group) for k, group in sorted(locks.items())}
+
+
+@contextmanager
+def new_output(path):
+    if path.exists() or path.is_symlink():
+        raise ValueError(f"output path already exists: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".batch-balance-", dir=path.parent))
+    try:
+        yield stage
+        stage.rename(path)
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
 
 
 def write_outputs(path, report):
@@ -170,23 +208,11 @@ def main(argv=None):
             scales[match[1]] = int(match[2])
         bank = read_rows(args.bank, scales, args.default_scale)
         ledger = read_rows(args.ledger, scales, args.default_scale)
-        locks = defaultdict(list)
-        if args.locks:
-            for _, raw in read_csv(args.locks, ["bank_id", "posting_id"]):
-                locks[raw["bank_id"]].append(raw["posting_id"])
-        locks = {k: sorted(group) for k, group in sorted(locks.items())}
-        if args.out.exists() or args.out.is_symlink():
-            raise ValueError(f"output path already exists: {args.out}")
+        locks = read_locks(args.locks) if args.locks else {}
         result = solve(bank, ledger, limits, locks)
         report = review(bank, ledger, result, limits, scales, args.default_scale, locks)
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        stage = Path(tempfile.mkdtemp(prefix=".batch-balance-", dir=args.out.parent))
-        try:
+        with new_output(args.out) as stage:
             write_outputs(stage, report)
-            stage.rename(args.out)
-        finally:
-            if stage.exists():
-                shutil.rmtree(stage)
     except (ValueError, OSError, csv.Error) as error:
         print(f"batch-balance: {error}", file=sys.stderr)
         return 2

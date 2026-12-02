@@ -8,9 +8,20 @@
   "mechanism": "Two-ended domino placement burns the adjacent live rack tile in the direction determined by placement side.",
   "summary": "Three finite solitaire chapters with complete enumeration, point and sacrifice previews, and validated move-by-move replay.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "index.html",
-  "evidence": ["evidence/probe.json", "evidence/browser.json", "evidence/desktop.png", "evidence/mobile.png", "evidence/completed.png", "METHODS.md"],
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/completed.png",
+    "METHODS.md",
+    "evidence/comparison.png"
+  ],
   "screenshot": "evidence/desktop.png",
-  "verify_argv": ["python3", "tools/verify.py"]
+  "verify_argv": [
+    "python3",
+    "tools/verify.py"
+  ]
 }

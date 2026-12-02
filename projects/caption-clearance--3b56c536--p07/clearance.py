@@ -8,15 +8,16 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 import tempfile
 import unicodedata
 
 
 STAMP = r"(?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}"
 TIMES = re.compile(rf"^({STAMP})([ \t]+-->[ \t]+)({STAMP})([ \t].*)?$")
-PERCENT = re.compile(r"(?:\d+(?:\.\d+)?|\.\d+)%")
-ANCHORS = {"lower": 0.78, "upper": 0.08}
-WIDTH = 0.8
+PERCENT = re.compile(r"\d+(?:\.\d+)?%")
+SNAP = {"lower": "-1", "upper": "1"}
+WIDTH = 1.0
 PAD = 0.005
 ROW = 0.065
 STATE_LIMIT = 6000
@@ -127,7 +128,7 @@ def config(data, count):
 
 def rows_for(payload, width):
     # Long words, whitespace, fonts and bidi affect actual wrapping. Authors can override rows.
-    capacity = max(1, math.floor(40 * width / WIDTH))
+    capacity = max(1, math.floor(32 * width))
     total = 0
     for line in payload:
         words = html.unescape(re.sub(r"<[^>]*>", "", line)).split()
@@ -150,6 +151,30 @@ def predicted(x, y, width, rows):
             round(min(1, x + width / 2 + PAD), 6), round(y + ROW * rows + PAD, 6)]
 
 
+def snapped(x, line, width, rows):
+    # On the measured 360 px-high player one default line step is 21 px.
+    # The bottom snap hugs the frame edge, moving upward as new rows wrap.
+    if line == "-1":
+        top, bottom = 1 - rows * ROW - PAD, 1
+    else:
+        top, bottom = .05, .065 + rows * ROW + PAD
+    return [round(max(0, x - width / 2 - PAD), 6), round(top, 6),
+            round(min(1, x + width / 2 + PAD), 6), round(bottom, 6)]
+
+
+def generated_settings(pose):
+    return f"line:{SNAP[pose]} position:50%,center size:100%"
+
+
+def text_bounds(cue, width, override):
+    limit = max(1, math.floor(32 * width))
+    plain = html.unescape(re.sub(r"<[^>]*>", "", " ".join(cue.payload)))
+    if any(sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1
+               for c in word if not unicodedata.combining(c)) > limit for word in plain.split()):
+        return None, "long unbroken token requires a measured lock"
+    return max(rows_for(cue.payload, width), override.get("rows", 1)), None
+
+
 def options(cue, override, has_style):
     tokens = cue.settings.split()
     settings = dict(token.split(":", 1) for token in tokens if ":" in token)
@@ -157,6 +182,8 @@ def options(cue, override, has_style):
         return [], "track STYLE may change layout"
     if "locked_rect" in override:
         return [("locked", override["locked_rect"])], "editor-measured lock"
+    if any(re.search(r"<(?:\d{2,}:)?\d{2}:\d{2}\.\d{3}>", line) for line in cue.payload):
+        return [], "time-dependent cue text requires a measured lock covering its full interval"
     if any(re.search(r"<(?:ruby|rt)(?:[. >])", line, re.I) for line in cue.payload):
         return [], "ruby requires a measured lock"
     if len(settings) != len(tokens) or set(settings) - {"line", "position", "size", "align"}:
@@ -167,27 +194,40 @@ def options(cue, override, has_style):
         try:
             line = settings["line"].removesuffix(",start")
             x = pct(settings.get("position", "50%").removesuffix(",center"))
-            y, width = pct(line), pct(settings.get("size", "100%"))
+            y = None if settings["line"] in SNAP.values() else pct(line)
+            width = pct(settings.get("size", "100%"))
         except (KeyError, ValueError):
             return [], "authored geometry requires a measured lock"
         if width == 0 or x - width / 2 < -1e-9 or x + width / 2 > 1 + 1e-9:
             return [], "authored box relies on player clamping"
-        rows = override.get("rows", rows_for(cue.payload, width))
+        rows, reason = text_bounds(cue, width, override)
+        if reason:
+            return [], reason
+        if y is None:
+            return [("locked", snapped(x, line, width, rows))], "authored placement"
+        if any(rows_for([s], width) > 1 for s in cue.payload):
+            return [], "authored percentage line may clip wrapped text; supply a measured lock"
         return [("locked", predicted(x, y, width, rows))], "authored placement"
-    rows = override.get("rows", rows_for(cue.payload, WIDTH))
-    return [(name, predicted(0.5, line, WIDTH, rows)) for name, line in ANCHORS.items()], "automatic"
+    rows, reason = text_bounds(cue, WIDTH, override)
+    if reason:
+        return [], reason
+    return [(name, snapped(0.5, line, WIDTH, rows)) for name, line in SNAP.items()], "automatic"
 
 
-def prepare(cue, regions, override, has_style):
+def prepare(cue, regions, override, has_style, calibrated=None):
     placements, mode = options(cue, override, has_style)
     candidates = []
-    for pose, box in placements:
+    for pose, layout in placements:
+        observed = (calibrated or {}).get(pose)
+        box = observed["padded_paint"] if observed and observed["complete"] else layout
         conflicts = []
         for region in regions:
             start, end = max(cue.start, region["start_ms"]), min(cue.end, region["end_ms"])
             if start < end and overlaps(box, region["rect"]):
                 conflicts.append({"label": region["label"], "start_ms": start, "end_ms": end})
-        candidates.append({"pose": pose, "rect": box, "conflicts": conflicts, "outside": box[3] > 1})
+        candidates.append({"pose": pose, "rect": box, "layout_rect": layout, "conflicts": conflicts,
+                           "outside": layout[1] < 0 or layout[3] > 1,
+                           "native_complete": observed["complete"] if observed else None})
     return {"number": cue.index, "id": cue.identifier, "start_ms": cue.start, "end_ms": cue.end,
             "mode": mode, "candidates": candidates, "status": "review", "pose": None, "reason": None}
 
@@ -214,15 +254,17 @@ def solve(cues, decisions):
         failure = None
         for cue in group:
             decision = decisions[cue.index - 1]
-            valid = [c for c in decision["candidates"] if not c["conflicts"] and not c["outside"]]
+            valid = [c for c in decision["candidates"] if not c["conflicts"] and not c["outside"]
+                     and c["native_complete"] is not False]
             if not valid:
-                failure = f"cue {cue.index} has no individually admissible constant position"
+                failure = (f"cue {cue.index} has no individually admissible constant position" if decision["candidates"]
+                           else f"cue {cue.index}: {decision['mode']}")
                 break
             following = {}
             for (active, last), (cost, tail) in states.items():
                 live = tuple((n, b) for n, b in active if cues[n - 1].end > cue.start)
                 for candidate in valid:
-                    box, pose = candidate["rect"], candidate["pose"]
+                    box, pose = candidate["layout_rect"], candidate["pose"]
                     if any(overlaps(box, b) for n, b in live):
                         continue
                     band = "upper" if (box[1] + box[3]) / 2 < 0.5 else "lower"
@@ -253,10 +295,12 @@ def solve(cues, decisions):
     return cost
 
 
-def plan(source, data):
+def plan(source, data, native=None):
     lines, cues, has_style = parse(source)
     regions, overrides = config(data, len(cues))
-    decisions = [prepare(cue, regions, overrides.get(str(cue.index), {}), has_style) for cue in cues]
+    measurements = native["cues"] if native else {}
+    decisions = [prepare(cue, regions, overrides.get(str(cue.index), {}), has_style,
+                         measurements.get(str(cue.index))) for cue in cues]
     cost = solve(cues, decisions)
     live = []
     joint_conflicts = []
@@ -265,7 +309,7 @@ def plan(source, data):
         if d["status"] == "review":
             for p in live:
                 pairs = [[a["pose"], b["pose"]] for a in p["candidates"] for b in d["candidates"]
-                         if overlaps(a["rect"], b["rect"])]
+                         if overlaps(a["layout_rect"], b["layout_rect"])]
                 if pairs:
                     joint_conflicts.append({"cue_numbers": [p["number"], d["number"]],
                                             "start_ms": d["start_ms"],
@@ -276,11 +320,12 @@ def plan(source, data):
             line = lines[cue.line_index]
             clean = line.rstrip("\r\n")
             pose = decision["pose"]
-            suffix = f" line:{round(100 * ANCHORS[pose])}% position:50%,center size:80%"
+            suffix = " " + generated_settings(pose)
             if "align:center" not in cue.settings.split():
                 suffix += " align:center"
             lines[cue.line_index] = clean + suffix + line[len(clean):]
-    report = {"schema": 1, "profile": "horizontal-640x360-v1", "coordinates": "normalized xyxy",
+    report = {"schema": 2, "profile": "horizontal-640x360-snap", "coordinates": "normalized xyxy",
+              "native_renderer": native["renderer"] if native else None,
               "intervals": "start inclusive, end exclusive", "cost": cost, "regions": regions,
               "review_count": sum(d["status"] == "review" for d in decisions),
               "joint_conflicts": joint_conflicts, "cues": decisions}
@@ -295,6 +340,10 @@ def preview(report):
         if d["reason"]:
             rows.append("     " + d["reason"])
         for candidate in d["candidates"]:
+            if candidate["native_complete"] is False:
+                rows.append(f"     {candidate['pose']}: pixels differ from the complete wrapping reference")
+            if candidate["outside"]:
+                rows.append(f"     {candidate['pose']}: layout may extend outside the frame")
             for obstacle in candidate["conflicts"]:
                 rows.append(f"     {candidate['pose']}: {obstacle['label']} "
                             f"{obstacle['start_ms']}–{obstacle['end_ms']} ms")
@@ -307,9 +356,16 @@ def main():
     parser.add_argument("track", type=Path, help="JSON with normalized rectangles in millisecond intervals")
     parser.add_argument("--out", required=True, type=Path, help="new or empty output directory")
     parser.add_argument("--fail-on-review", action="store_true", help="return 3 after writing review items")
+    parser.add_argument("--native", action="store_true",
+                        help="measure painted cue bounds in local Chromium at 640×360 (requires render dependencies)")
     args = parser.parse_args()
     try:
-        result, report = plan(args.vtt.read_bytes().decode(), json.loads(args.track.read_text()))
+        source, data = args.vtt.read_bytes().decode(), json.loads(args.track.read_text())
+        native = None
+        if args.native:
+            from tools.native_profile import calibrate
+            native = calibrate(source, data)
+        result, report = plan(source, data, native)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=args.out.parent, prefix=".cc-") as tmp:
             work = Path(tmp) / "result"
@@ -317,10 +373,12 @@ def main():
             (work / "captions.vtt").write_bytes(result.encode())
             (work / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
             (work / "preview.txt").write_text(preview(report))
+            if native:
+                (work / "native-profile.json").write_text(json.dumps(native, indent=2) + "\n")
             os.rename(work, args.out)
         print(preview(report), end="")
         return 3 if args.fail_on_review and report["review_count"] else 0
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, ImportError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"caption-clearance: {exc}", file=sys.stderr)
         return 2
 

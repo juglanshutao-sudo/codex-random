@@ -70,3 +70,7 @@ A probe attached to two stationary-looking pins cannot distinguish an idle shaft
 - Wokwi documents which KY-040 pin goes low first in each direction, and recommends a CLK interrupt when loop polling becomes infrequent. Detentbench lets a maker replay one original waveform at several periods, with exact first-loss intervals and CSV trajectories. [Wokwi KY-040 reference](https://docs.wokwi.com/parts/wokwi-ky-040)
 
 Code, examples, and generated evidence are original to this project and distributed under the [MIT license](LICENSE). The linked manufacturer and firmware documentation is attributed to its respective maintainers. No upstream code or media is bundled.
+
+## Delayed interrupt service
+
+Run `python3 -B detentbench.py synth --moves 2 --periods 100 --blackout 100:500` to compare polling with a change interrupt that latches a single pending read during the five affected edges. Both readers use the same generated transitions. Add another disjoint `--blackout START:RESUME` to model several periods during which the handler cannot run. On captured input the electrical reference still applies and physical truth remains unknown. [Comparison](evidence/blackout.json) · [Boundary rules](METHODS.md)
