@@ -20,7 +20,16 @@ python3 scale_press.py inspect my.spress
 python3 scale_press.py render my.spress my.wav
 ```
 
-作品是带版本号的 UTF-8 JSON，内嵌完整音阶与原始谱稿。存档可以单独移动，执行 `render` 或 `inspect` 即可重开。保留源谱稿便于继续编曲。输出成功后以替换文件的方式保存，语法错误会报告谱行并保留已有目标文件。
+作品是带版本号的 UTF-8 JSON，内嵌完整音阶与谱稿。只有一份别人发来的 `.spress` 时，也可以直接接着写。以下示例把《三倍河岸》的首音从 120 Hz 改到约 200 Hz。
+
+```sh
+python3 scale_press.py unpack evidence/river.spress my-edition
+# 用文本编辑器打开 my-edition/piece.score，把「1 -1 0.56」改为「1 1 0.56」并保存
+python3 scale_press.py pack my-edition/scale.scl my-edition/piece.score my-edition/revised.spress
+python3 scale_press.py render my-edition/revised.spress my-edition/revised.wav
+```
+
+`unpack` 要求一个尚不存在的目录，以保护已编辑的内容。恢复的是档案中的两份文本，注释、行序与换行均保留，统一以 UTF-8 写出。导入时带 BOM 或采用 Latin-1 的文件，其原始编码已在首次打包时转换。谱稿或调律无效时，`pack` 会报告问题并保留原有输出文件。
 
 ```text
 title = 演示
@@ -35,6 +44,19 @@ tone = reed
 ```
 
 每行依次为拍数、音级、可选力度。逗号连接同时起止的音（逗号两侧不要留空格），点号表示休止。负音级从根音向下数。力度取 (0,1]，默认 0.76。起拍从 0 数；每行接续上一行，按累计分数拍计算采样边界。标题、根音、速度、音色可省略，默认无题、220 Hz、100 BPM、`sine`。另一款 `reed` 音色由前三个谐波合成。两者均有起音与释音包络。
+
+## 同一乐句换个调律会怎样
+
+先找想对照的乐句。事件编号从 1 开始，休止与整个和弦各占一个编号。下列命令包含第 3 至第 6 个事件；省略 `--events` 会导出整首的两遍录音。
+
+```sh
+python3 scale_press.py inspect evidence/river.spress --numbered
+python3 scale_press.py compare evidence/river.spress examples/river-variant.scl river-ab.wav --events 3 6
+```
+
+播放 [A/B 对照录音](evidence/river-ab.wav)。A 从第 0 秒开始，先听两个单音，再听一次休止和三音和弦。两遍间停半秒，B 从第 3 秒开始。第一个单音从 200 升到 202.5 Hz（+21.506 音分），第二个从 270 降到 252 Hz（−119.443 音分）。最后的和弦仅中间声部上移，另两音维持 120 与 360 Hz。逐个声部可查[原谱拍点与两遍频率表](evidence/river-ab-pitches.txt)。
+
+比较时根音、音色、力度、起释音和每个事件的帧数都取自作品。两份音阶可以有不同步数或周期，B 按候选音阶重新解释所选音级。若决定采用候选调律，执行 `python3 scale_press.py pack examples/river-variant.scl my-edition/piece.score my-edition/variant.spress` 即可连同谱稿保存。
 
 ## 音级如何决定频率
 
@@ -63,11 +85,16 @@ LMMS 社区的需求讨论明确提出导入 .scl，以及在作品范围内共�
 
 ```sh
 python3 verify.py
+python3 -B verify_session.py
 python3 evidence/v0.py /tmp/scale-press-v0.wav
 ```
 
 [V0 预定目标](evidence/intent.md) 和[原始结果](evidence/v0-results.json)保留首次三音实验。固定四音表可跨 3/1 周期，12 kHz 波形直接数过零点得到 540.0351 Hz，约偏 +0.112 音分，尚不能用这套测量证明 0.1 音分目标。V1 更换为从实际 PCM 全频段扫描基频的校验，并增加 SCL/文本谱导入、归档、独立回读、多音、分数拍与可交付声音文件。
 
 [逐次实测数据及错误回执](evidence/v1-results.json)来自验收命令。程序删除临时原稿后，从独立作品重开并重建样例，逐字节核对 195556 帧 WAV；零样本检查验证休止。另建等长的六个单音和一个三音和弦，以 Hann 窗与 Goertzel 法扫描测试信号所在 40–800 Hz，盲选最强谱峰，最后才比较手算值。九个读数相对于 60、120、180、200、270、540 Hz 的最大误差低于 0.001 音分。该精度限于所测长音与频率；极短打击音、音频设备和知觉音高尚无同类测量。命令还检查错误调律、坏谱、版本不兼容、失败保护和非升序音级。
+
+**V2 · 收件人续写。** 独立初审发现，收件人原先得手工解析 JSON 才能取回谱稿。现在用 `unpack` 还原源文，未经修改重打包会重建同一份样例档案。验收将首个音级从 −1 改成 1，删除编辑目录，从新档案重开并解码 WAV。实测首音从 120.000014 变为 199.999986 Hz，后续 177778 帧逐一相同。重复解包、坏谱重打包以及模拟第二个文件写入失败均检查了输出保护。[V2、V3 验收原始数据](evidence/v2-v3-results.json)
+
+**V3 · 在曲中选调律。** Scale Workshop 可试听所设计的音阶，Helio 支持用内置乐器演奏微分音作品。这里把试听放到同一段实际乐句中，让作者在相同演奏条件下比较候选音阶。样例对照的两遍各 80000 帧，间隔 16000 帧纯静音。A 与原录音对应片段逐帧相同，B 的两个单音和结尾三个声部均从解码波形测得，偏差均小于 0.001 音分。相同调律的整曲对照也逐帧一致。当前无声卡，音分与帧数来自信号测量，音色和可辨性有待实际听评。[Scale Workshop](https://github.com/xenharmonic-devs/scale-workshop) · [Helio 调律说明](https://github.com/helio-fm/helio-sequencer/blob/develop/Docs/microtonal-setup.md)
 
 实施用 CPython 3.12.14 标准库完成。用 FFmpeg 7.1.5 的 [ffprobe 解码信息](evidence/ffprobe.json)复核 WAV 容器；FFmpeg 仅用于开发检验。沙箱未暴露声卡，ffplay 的 [ALSA 记录](evidence/playback-device.txt)保留于此。试听感受待有声卡的使用者复核。附带示例、音阶、代码和录音由本项目生成，使用 [MIT 许可](LICENSE)。各参照仅提供链接，沿用原作者的许可。

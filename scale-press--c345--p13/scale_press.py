@@ -1,8 +1,8 @@
 """Compile Scala tuning and a degree score, inspect pitches and render a portable sketch."""
 import argparse
 import array
-from contextlib import contextmanager
-from dataclasses import dataclass
+from contextlib import contextmanager, ExitStack
+from dataclasses import dataclass, replace
 from fractions import Fraction
 import json
 import math
@@ -15,6 +15,7 @@ import wave
 
 
 RATE = 32000
+GAP_FRAMES = RATE // 2
 FORMAT = "scale-press/1"
 
 
@@ -70,6 +71,17 @@ class Piece:
     events: list
 
 
+def frequencies(degrees, root, ratios, period):
+    pitches = []
+    for degree in degrees:
+        q, r = divmod(degree, len(ratios))
+        freq = root * period ** q * ratios[r]
+        if not 10 <= freq < RATE / 2:
+            raise ValueError(f"音级 {degree} 越出 10–16000 Hz 合成范围")
+        pitches.append(freq)
+    return tuple(pitches)
+
+
 def compile_piece(scl, score):
     scale_name, ratios, period = parse_scale(scl)
     settings = {}
@@ -114,16 +126,10 @@ def compile_piece(scl, score):
             degrees = () if parts[1] == "." else tuple(int(d) for d in parts[1].split(","))
             if len(degrees) > 16:
                 raise ValueError("一个和弦至多 16 音")
-            freqs = []
-            for degree in degrees:
-                q, r = divmod(degree, len(ratios))
-                freq = root * period ** q * ratios[r]
-                if not 10 <= freq < RATE / 2:
-                    raise ValueError(f"音级 {degree} 越出 10–16000 Hz 合成范围")
-                freqs.append(freq)
+            freqs = frequencies(degrees, root, ratios, period)
         except (ValueError, ZeroDivisionError, OverflowError) as error:
             raise ValueError(f"谱稿第 {line_no} 行：{error}") from None
-        events.append(Event(start, end, beats, degrees, tuple(freqs), level))
+        events.append(Event(start, end, beats, degrees, freqs, level))
         start = end
     return Piece(title, scale_name, period, bpm, root, tone, events)
 
@@ -134,27 +140,64 @@ def oscillator(freqs, tone):
             for freq in freqs for n, gain in partials if freq * n < RATE / 2]
 
 
-def synthesize(piece, path):
+def write_events(wav, events, tone):
+    for event in events:
+        length = event.end - event.start
+        attack = max(1, min(round(0.012 * RATE), length // 4))
+        release = max(1, min(round(0.04 * RATE), length // 3))
+        waves = oscillator(event.freqs, tone)
+        for first in range(0, length, 8192):
+            last = min(first + 8192, length)
+            if not waves:
+                wav.writeframesraw(bytes(2 * (last - first)))
+                continue
+            samples = array.array("h")
+            for i in range(first, last):
+                env = min(1, i / attack, (length - i - 1) / release)
+                sound = sum(gain * math.sin(omega * i) for omega, gain in waves)
+                samples.append(round(29500 * event.level * env * sound))
+            if sys.byteorder != "little":
+                samples.byteswap()
+            wav.writeframesraw(samples.tobytes())
+
+
+def synthesize(piece, path, events=None, alternate=None):
     with wave.open(str(path), "wb") as wav:
         wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
-        for event in piece.events:
-            length = event.end - event.start
-            attack = max(1, min(round(0.012 * RATE), length // 4))
-            release = max(1, min(round(0.04 * RATE), length // 3))
-            waves = oscillator(event.freqs, piece.tone)
-            for first in range(0, length, 8192):
-                last = min(first + 8192, length)
-                if not waves:
-                    wav.writeframesraw(bytes(2 * (last - first)))
-                    continue
-                samples = array.array("h")
-                for i in range(first, last):
-                    env = min(1, i / attack, (length - i - 1) / release)
-                    sound = sum(gain * math.sin(omega * i) for omega, gain in waves)
-                    samples.append(round(29500 * event.level * env * sound))
-                if sys.byteorder != "little":
-                    samples.byteswap()
-                wav.writeframesraw(samples.tobytes())
+        write_events(wav, piece.events if events is None else events, piece.tone)
+        if alternate is not None:
+            wav.writeframesraw(bytes(2 * GAP_FRAMES))
+            write_events(wav, alternate, piece.tone)
+
+
+def compare(piece, project, tuning, target, selection):
+    first, last = selection or (1, len(piece.events))
+    if not 1 <= first <= last <= len(piece.events):
+        raise ValueError(f"事件范围须满足 1 ≤ 起始 ≤ 终止 ≤ {len(piece.events)}")
+    name, ratios, period = parse_scale(load_text(tuning, legacy=True))
+    events = piece.events[first - 1:last]
+    alternate = []
+    for index, event in enumerate(events, first):
+        try:
+            pitches = frequencies(event.degrees, piece.root, ratios, period)
+        except (ValueError, OverflowError) as err:
+            raise ValueError(f"候选调律在事件 {index} 越界：{err}") from None
+        alternate.append(replace(event, freqs=pitches))
+    with output_path(target, [project, tuning]) as path:
+        synthesize(piece, path, events=events, alternate=alternate)
+
+    frames = events[-1].end - events[0].start
+    print(f"《{piece.title}》事件 {first}–{last}，每遍 {frames / RATE:.6f} 秒 → {target}")
+    print(f"A 从 0 秒开始：{piece.scale}；B 从 {(frames + GAP_FRAMES) / RATE:.6f} 秒开始：{name}")
+    print("事件\t原谱起拍\t音级\tA Hz\tB Hz\t差值 (音分)")
+    beat = sum((event.beats for event in piece.events[:first - 1]), Fraction(0))
+    for index, (a, b) in enumerate(zip(events, alternate), first):
+        if not a.degrees:
+            print(f"{index}\t{beat}\t休止")
+        for degree, old, new in zip(a.degrees, a.freqs, b.freqs):
+            delta = 1200 * math.log2(new / old)
+            print(f"{index}\t{beat}\t{degree}\t{old:.4f}\t{new:.4f}\t{delta:+.3f}")
+        beat += a.beats
 
 
 def load_text(path, legacy=False):
@@ -180,13 +223,34 @@ def output_path(target, sources):
         path.unlink(missing_ok=True)
 
 
-def open_piece(path):
+def open_sources(path):
     data = json.loads(load_text(path))
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise ValueError("不支持的作品格式")
     if not all(isinstance(data.get(k), str) for k in ["scl", "score"]):
         raise ValueError("作品缺少音阶或谱稿")
-    return compile_piece(data["scl"], data["score"])
+    return data["scl"], data["score"]
+
+
+def open_piece(path):
+    return compile_piece(*open_sources(path))
+
+
+def unpack_sources(scl, score, directory):
+    # Exclusive creation also prevents two concurrent extractions from mixing editions.
+    sources = [("scale.scl", scl.encode("utf-8")), ("piece.score", score.encode("utf-8"))]
+    try:
+        directory.mkdir()
+    except FileExistsError:
+        raise ValueError(f"编辑目录已存在，请指定一个新目录：{directory}") from None
+    with ExitStack() as rollback:
+        rollback.callback(directory.rmdir)
+        for name, data in sources:
+            path = directory / name
+            with path.open("xb") as output:
+                rollback.callback(path.unlink)
+                output.write(data)
+        rollback.pop_all()
 
 
 def main():
@@ -196,11 +260,22 @@ def main():
     build.add_argument("scl", type=Path)
     build.add_argument("score", type=Path)
     build.add_argument("project", type=Path)
+    unpack = cmds.add_parser("unpack", help="把作品中的音阶、谱稿恢复到新编辑目录")
+    unpack.add_argument("project", type=Path)
+    unpack.add_argument("directory", type=Path, help="尚不存在的目录")
+    ab = cmds.add_parser("compare", help="将同一段乐句按作品调律与候选音阶先后写入 WAV，并列出音分差")
+    ab.add_argument("project", type=Path)
+    ab.add_argument("tuning", type=Path, help="候选 Scala 音阶")
+    ab.add_argument("wav", type=Path)
+    ab.add_argument("--events", type=int, nargs=2, metavar=("FIRST", "LAST"),
+                    help="从 1 起数的首尾事件编号，均含在内；省略时选整首")
     for name, help_text in [("inspect", "列出拍点与实际频率"), ("render", "从作品生成 WAV")]:
         sub = cmds.add_parser(name, help=help_text)
         sub.add_argument("project", type=Path)
         if name == "render":
             sub.add_argument("wav", type=Path)
+        else:
+            sub.add_argument("--numbered", action="store_true", help="显示 compare 所用的事件编号")
     args = parser.parse_args()
     try:
         if args.cmd == "pack":
@@ -212,15 +287,24 @@ def main():
                 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
             print(f"已保存《{piece.title}》 {args.project}")
             return
+        if args.cmd == "unpack":
+            scl, score = open_sources(args.project)
+            piece = compile_piece(scl, score)
+            unpack_sources(scl, score, args.directory)
+            print(f"已恢复《{piece.title}》 {args.directory / 'scale.scl'} 和 {args.directory / 'piece.score'}")
+            return
         piece = open_piece(args.project)
-        if args.cmd == "inspect":
+        if args.cmd == "compare":
+            compare(piece, args.project, args.tuning, args.wav, args.events)
+        elif args.cmd == "inspect":
             print(f"《{piece.title}》 | {piece.scale} | 周期 ×{piece.period:g} | 根音 {piece.root:g} Hz | {piece.bpm} BPM")
-            print("起拍\t时值\t音级\tHz")
+            print(("事件\t" if args.numbered else "") + "起拍\t时值\t音级\tHz")
             beat = Fraction(0)
-            for event in piece.events:
+            for number, event in enumerate(piece.events, 1):
                 deg = ",".join(map(str, event.degrees)) or "休止"
                 hz = ", ".join(f"{f:.4f}" for f in event.freqs)
-                print(f"{beat}\t{event.beats}\t{deg}\t{hz}")
+                prefix = f"{number}\t" if args.numbered else ""
+                print(f"{prefix}{beat}\t{event.beats}\t{deg}\t{hz}")
                 beat += event.beats
         else:
             with output_path(args.wav, [args.project]) as path:
