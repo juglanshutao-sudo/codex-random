@@ -1,0 +1,31 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P13",
+  "slot": "P13",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "压缩系统学习者",
+  "main_user_action": "把符号流编成可逆整数算术编码并追踪每次重整",
+  "core_mechanism": "固定精度 E1/E2/E3、累积频数、有限终止和码本封装",
+  "inputs_outputs": "字节输入 → 有界归档、可复核区间轨迹、原字节",
+  "project_path": "interval-press--6e2fc8--p13",
+  "claim_event_id": "20261201-atlas-6e2fc8-P13-1",
+  "claim_sequence": 827,
+  "title": "区间码印机",
+  "research": false,
+  "version": "V3",
+  "status": "完成",
+  "run": "python3 press.py pack examples/ticket.raw /tmp/ticket.ipr",
+  "demo": "examples/ticket-decoder.jsonl",
+  "demand_evidence": null,
+  "review": "REVIEW.md",
+  "verified_commit": "21973b7fe57e8c1c8e61e734a28b75c3f8982c96",
+  "reviewers": [
+    "/root/systems_accept_final"
+  ],
+  "evidence": [
+    "examples/ticket-decoder.jsonl",
+    "evidence/v3-tests.txt",
+    "evidence/measure.tsv"
+  ]
+}

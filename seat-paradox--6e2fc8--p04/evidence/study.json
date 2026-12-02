@@ -1,0 +1,262 @@
+{
+  "grid": {
+    "groups": [
+      3,
+      4
+    ],
+    "max_total": 32,
+    "first_house": 1,
+    "last_house": 30,
+    "primitive_vectors": {
+      "3": 792,
+      "4": 1972
+    }
+  },
+  "bands": {
+    "low": {
+      "pairs": 7470,
+      "eligible": 4135,
+      "excluded": 3335,
+      "hamilton_losses": 32,
+      "jefferson_losses": 0,
+      "webster_losses": 0,
+      "fixed_index_losses_all": 64,
+      "certain_losses_all": 41,
+      "possible_losses_all": 406,
+      "eligible_rate": "32/4135",
+      "tie_envelope_all": [
+        "41/7470",
+        "203/3735"
+      ]
+    },
+    "middle": {
+      "pairs": 16200,
+      "eligible": 11195,
+      "excluded": 5005,
+      "hamilton_losses": 204,
+      "jefferson_losses": 0,
+      "webster_losses": 0,
+      "fixed_index_losses_all": 374,
+      "certain_losses_all": 263,
+      "possible_losses_all": 1152,
+      "eligible_rate": "204/11195",
+      "tie_envelope_all": [
+        "263/16200",
+        "16/225"
+      ]
+    },
+    "high": {
+      "pairs": 59250,
+      "eligible": 44224,
+      "excluded": 15026,
+      "hamilton_losses": 1281,
+      "jefferson_losses": 0,
+      "webster_losses": 0,
+      "fixed_index_losses_all": 2595,
+      "certain_losses_all": 1757,
+      "possible_losses_all": 6502,
+      "eligible_rate": "1281/44224",
+      "tie_envelope_all": [
+        "1757/59250",
+        "3251/29625"
+      ]
+    }
+  },
+  "by_groups": {
+    "3": {
+      "low": {
+        "pairs": 3390,
+        "eligible": 2281,
+        "excluded": 1109,
+        "hamilton_losses": 16,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 22,
+        "certain_losses_all": 16,
+        "possible_losses_all": 75,
+        "eligible_rate": "16/2281",
+        "tie_envelope_all": [
+          "8/1695",
+          "5/226"
+        ]
+      },
+      "middle": {
+        "pairs": 5640,
+        "eligible": 4570,
+        "excluded": 1070,
+        "hamilton_losses": 74,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 95,
+        "certain_losses_all": 74,
+        "possible_losses_all": 230,
+        "eligible_rate": "37/2285",
+        "tie_envelope_all": [
+          "37/2820",
+          "23/564"
+        ]
+      },
+      "high": {
+        "pairs": 14730,
+        "eligible": 12368,
+        "excluded": 2362,
+        "hamilton_losses": 310,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 466,
+        "certain_losses_all": 310,
+        "possible_losses_all": 1050,
+        "eligible_rate": "155/6184",
+        "tie_envelope_all": [
+          "31/1473",
+          "35/491"
+        ]
+      }
+    },
+    "4": {
+      "low": {
+        "pairs": 4080,
+        "eligible": 1854,
+        "excluded": 2226,
+        "hamilton_losses": 16,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 42,
+        "certain_losses_all": 25,
+        "possible_losses_all": 331,
+        "eligible_rate": "8/927",
+        "tie_envelope_all": [
+          "5/816",
+          "331/4080"
+        ]
+      },
+      "middle": {
+        "pairs": 10560,
+        "eligible": 6625,
+        "excluded": 3935,
+        "hamilton_losses": 130,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 279,
+        "certain_losses_all": 189,
+        "possible_losses_all": 922,
+        "eligible_rate": "26/1325",
+        "tie_envelope_all": [
+          "63/3520",
+          "461/5280"
+        ]
+      },
+      "high": {
+        "pairs": 44520,
+        "eligible": 31856,
+        "excluded": 12664,
+        "hamilton_losses": 971,
+        "jefferson_losses": 0,
+        "webster_losses": 0,
+        "fixed_index_losses_all": 2129,
+        "certain_losses_all": 1447,
+        "possible_losses_all": 5452,
+        "eligible_rate": "971/31856",
+        "tie_envelope_all": [
+          "1447/44520",
+          "1363/11130"
+        ]
+      }
+    }
+  },
+  "high_minus_low": "3881767/182866240",
+  "minimum": {
+    "population": [
+      1,
+      3,
+      3
+    ],
+    "endpoints": [
+      {
+        "house": 3,
+        "floor": [
+          0,
+          1,
+          1
+        ],
+        "remainder": [
+          3,
+          2,
+          2
+        ],
+        "denominator": 7,
+        "hamilton": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "house": 4,
+        "floor": [
+          0,
+          1,
+          1
+        ],
+        "remainder": [
+          4,
+          5,
+          5
+        ],
+        "denominator": 7,
+        "hamilton": [
+          [
+            0,
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "before": [
+          1,
+          1,
+          1
+        ],
+        "after": [
+          0,
+          2,
+          2
+        ],
+        "losers_zero_based": [
+          0
+        ]
+      }
+    ],
+    "baseline_fixed_index": {
+      "jefferson": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "webster": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    }
+  }
+}

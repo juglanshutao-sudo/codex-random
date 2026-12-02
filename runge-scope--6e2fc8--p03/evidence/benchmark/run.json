@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "parameters": {
+    "nodes": [
+      9,
+      17,
+      33,
+      41
+    ],
+    "layouts": [
+      "uniform",
+      "lobatto"
+    ],
+    "functions": [
+      "runge",
+      "wave",
+      "cusp",
+      "affine"
+    ],
+    "degree": 3,
+    "seeds": [
+      7,
+      23,
+      101
+    ],
+    "noise": 1e-06,
+    "grid": 1001,
+    "edge_subdivisions": 1,
+    "precision": "auto"
+  },
+  "python": "3.12.14",
+  "precision_digits": 70,
+  "edge": "abs(x) >= 0.8",
+  "grid": "inclusive uniform base [-1,1], optional nested edge probes",
+  "actual_queries": 1001,
+  "tie_rule": "leftmost among exactly equal binary64 maxima"
+}

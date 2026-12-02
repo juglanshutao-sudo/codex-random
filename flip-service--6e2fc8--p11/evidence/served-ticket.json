@@ -1,0 +1,61 @@
+{
+  "format": "flip-service/1",
+  "ticket": 1,
+  "initial": [
+    -2,
+    3,
+    -1,
+    4
+  ],
+  "budget": 5,
+  "moves": [
+    1,
+    2,
+    3
+  ],
+  "final": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "result": "served",
+  "shortest": [
+    1,
+    2,
+    3
+  ],
+  "minimum": 3,
+  "strategy": [
+    {
+      "depth": 1,
+      "before": 3,
+      "after": 2,
+      "extra": 0,
+      "optimalDepths": [
+        1
+      ],
+      "immediateInverse": false
+    },
+    {
+      "depth": 2,
+      "before": 2,
+      "after": 1,
+      "extra": 0,
+      "optimalDepths": [
+        2
+      ],
+      "immediateInverse": false
+    },
+    {
+      "depth": 3,
+      "before": 1,
+      "after": 0,
+      "extra": 0,
+      "optimalDepths": [
+        3
+      ],
+      "immediateInverse": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Denominations 6 9 20
+Divide by gcd 1. Normalized residue modulus 6.
+Normalized Frobenius 43 | conductor 44 | genus 22
+Original units coincide with normalized units.
+residue   minimum   predecessor + weight   normalized gaps (step = modulus)
+      0         0   origin                 none
+      1        49   r5 + 20                1..43
+      2        20   r0 + 20                2..14
+      3         9   r0 + 9                 3..3
+      4        40   r2 + 20                4..34
+      5        29   r3 + 20                5..23
+VERIFIED 6 residue minima for denominations [6, 9, 20]
+-1  NO   negative target
+0  YES  0 (empty sum)
+43  NO   normalized target 43 below minimum 49 in residue 1
+44  YES  6 × 4 + 20 × 1
+1000000000000000000000000000001  YES  6 × 166666666666666666666666666662 + 9 × 1 + 20 × 1
+{"gcd": 2, "normalized_modulus": 6, "normalized": {"frobenius": 43, "conductor": 44, "genus": 22}, "ambient": {"cofinite": false, "frobenius": null, "conductor": null, "genus": null}}
+[{"target": 86, "member": false, "residue": 1, "normalized_target": 43, "normalized_threshold": 49, "reason": "below-residue-minimum"}, {"target": 87, "member": false, "reason": "off-lattice", "gcd": 2, "remainder": 1}, {"target": 88, "member": true, "residue": 2, "normalized_target": 44, "normalized_threshold": 20, "terms": [[12, 4], [40, 1]]}]
+test_command_roundtrip (__main__.MintTests.test_command_roundtrip) ... ok
+test_edges (__main__.MintTests.test_edges) ... ok
+test_exhaustive_oracle (__main__.MintTests.test_exhaustive_oracle) ... ok
+test_mutations (__main__.MintTests.test_mutations) ... ok
+test_reference_examples (__main__.MintTests.test_reference_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.999s
+
+OK
+Oracle: 793 generator sets; 143533 membership decisions, including witnesses.

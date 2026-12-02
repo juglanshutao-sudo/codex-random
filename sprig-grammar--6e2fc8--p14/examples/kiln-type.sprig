@@ -1,0 +1,41 @@
+// Letterless counters. Each vertical column is cut by a weighted series of movable dies.
+title Kiln Type
+paper 148 184 #e8cfa5
+ink clay #b9442f
+ink tar #222e32
+ink flax #ecce95
+ink pink #d78465
+shape seal M 0 0 L 22 .3 L 21.8 25 L .1 24.8 Z
+shape arch M 1 24 L 1 12 Q 1 1 11 1 Q 21 1 21 12 L 21 24 L 15 24 L 15 12 Q 15 7 11 7 Q 7 7 7 13 L 7 24 Z
+shape eye M 1 12 Q 11 -5 21 12 Q 11 29 1 12 Z M 8 12 Q 11 5 14 12 Q 11 19 8 12 Z
+shape comb M 2 2 L 20 2 L 20 7 L 9 7 L 9 11 L 17 11 L 17 15 L 9 15 L 9 22 L 2 22 Z
+shape jaw M 2 2 L 19 2 L 19 10 L 13 10 L 13 16 L 8 16 L 8 23 L 2 23 Z
+shape lint M 0 0 L 10 -.5 L 12 .2 L .7 .7 Z
+start chase
+limit sort 6
+rule chase 1
+  call sort 11 12 0 1.03 1
+  call sort 37 13 0 1.03 1
+  call sort 63 11 0 1.03 1
+  call sort 89 12 0 1.03 1
+  call sort 115 13 0 1.03 1
+rule sort 3
+  mark seal clay
+  mark arch tar
+  mark lint flax 3 18 -65 .58 .6
+  call sort 0 27 .3 1 1
+rule sort 3
+  mark seal tar
+  mark eye flax
+  mark lint pink 3 21 2 .8 .65
+  call sort 0 27 -.25 1 1
+rule sort 2
+  mark seal pink
+  mark comb tar
+  mark lint clay 12 20 -9 .56 .8
+  call sort 0 27 -.4 1 1
+rule sort 2
+  mark seal clay
+  mark jaw flax
+  mark lint tar 13 21 -62 .8 .9
+  call sort 0 27 .45 1 1

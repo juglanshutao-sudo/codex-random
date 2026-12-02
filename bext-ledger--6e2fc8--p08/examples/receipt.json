@@ -1,0 +1,104 @@
+{
+  "schema": "bext-ledger/audit-1",
+  "catalog_assets": 5,
+  "unresolved_candidates": [],
+  "readable_files": 6,
+  "read_errors": [],
+  "finding_counts": {
+    "duplicate_reference": 1,
+    "metadata_changed": 1,
+    "missing": 1,
+    "pcm_changed": 1,
+    "renamed": 1,
+    "unexpected": 1
+  },
+  "assets": [
+    {
+      "reference": "REEL-001",
+      "catalog_paths": [
+        "bell.wav"
+      ],
+      "observed_paths": [
+        "shelf-B/bell master.WAV"
+      ],
+      "differences": {
+        "path": {
+          "expected": "bell.wav",
+          "observed": "shelf-B/bell master.WAV"
+        }
+      },
+      "findings": [
+        "renamed"
+      ]
+    },
+    {
+      "reference": "REEL-002",
+      "catalog_paths": [
+        "gate.wav"
+      ],
+      "observed_paths": [
+        "gate.wav"
+      ],
+      "differences": {
+        "description": {
+          "expected": "Loading gate",
+          "observed": "Gate, catalog corrected"
+        }
+      },
+      "findings": [
+        "metadata_changed"
+      ]
+    },
+    {
+      "reference": "REEL-003",
+      "catalog_paths": [
+        "rope.wav"
+      ],
+      "observed_paths": [
+        "rope.wav"
+      ],
+      "differences": {
+        "pcm_sha256": {
+          "expected": "8e546d84d797adea40e4d54163455e38b7cfcf67b5070d666430c190de1954b4",
+          "observed": "dd49ce2508dad230aa5f2252cba97c18adad47eb21a3a16566e0e7caca70fd99"
+        }
+      },
+      "findings": [
+        "pcm_changed"
+      ]
+    },
+    {
+      "reference": "REEL-004",
+      "catalog_paths": [
+        "radio.wav"
+      ],
+      "observed_paths": [
+        "radio copy.wav",
+        "radio.wav"
+      ],
+      "findings": [
+        "duplicate_reference"
+      ]
+    },
+    {
+      "reference": "REEL-005",
+      "catalog_paths": [
+        "horn.wav"
+      ],
+      "observed_paths": [],
+      "findings": [
+        "missing"
+      ]
+    },
+    {
+      "reference": "REEL-TEST",
+      "catalog_paths": [],
+      "observed_paths": [
+        "test.wav"
+      ],
+      "findings": [
+        "unexpected"
+      ]
+    }
+  ]
+}

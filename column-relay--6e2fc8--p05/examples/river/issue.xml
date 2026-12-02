@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" OBJID="urn:column-relay:river-gazette:1912-04-07" TYPE="Newspaper">
+  <mets:fileSec><mets:fileGrp USE="Preservation"><mets:fileGrp USE="ALTO">
+    <mets:file ID="OCR_A" MIMETYPE="text/xml"><mets:FLocat LOCTYPE="URL" xlink:href="file://./alto/front.xml"/></mets:file>
+    <mets:file ID="OCR_D" MIMETYPE="text/xml"><mets:FLocat LOCTYPE="URL" xlink:href="alto/back.xml"/></mets:file>
+  </mets:fileGrp></mets:fileGrp></mets:fileSec>
+  <mets:structMap TYPE="PHYSICAL"><mets:div TYPE="issue">
+    <mets:div TYPE="page" ID="leaf1" ORDER="1" ORDERLABEL="I"><mets:fptr FILEID="OCR_A"/></mets:div>
+    <mets:div TYPE="page" ID="leaf4" ORDER="4" ORDERLABEL="IV"><mets:fptr><mets:par><mets:area FILEID="OCR_D" BETYPE="IDREF" BEGIN="back"/></mets:par></mets:fptr></mets:div>
+  </mets:div></mets:structMap>
+  <mets:structMap TYPE="LOGICAL"><mets:div TYPE="ISSUE" ID="river"><mets:div TYPE="SECTION" ID="town">
+    <mets:div TYPE="ARTICLE" ID="ferry" LABEL="The bell returns">
+      <mets:div TYPE="TITLE" ID="title"><mets:fptr><mets:area FILEID="OCR_A" BETYPE="IDREF" BEGIN="bell"/></mets:fptr></mets:div>
+      <mets:div TYPE="BODY" ID="body">
+        <mets:div TYPE="PARAGRAPH" ID="watch" ORDER="2"><mets:fptr><mets:area FILEID="OCR_D" BETYPE="IDREF" BEGIN="watch"/></mets:fptr></mets:div>
+        <mets:div TYPE="PARAGRAPH" ID="crossing" ORDER="1"><mets:div TYPE="TEXT" ID="crossing-text"><mets:fptr><mets:seq>
+          <mets:area FILEID="OCR_A" BETYPE="IDREF" BEGIN="lead"/>
+          <mets:area FILEID="OCR_D" BETYPE="IDREF" BEGIN="lead"/>
+        </mets:seq></mets:fptr></mets:div></mets:div>
+      </mets:div>
+    </mets:div>
+    <mets:div TYPE="ARTICLE" ID="market" LABEL="Market hours"><mets:fptr><mets:area FILEID="OCR_A" BETYPE="IDREF" BEGIN="market-block"/></mets:fptr></mets:div>
+  </mets:div></mets:div></mets:structMap>
+</mets:mets>

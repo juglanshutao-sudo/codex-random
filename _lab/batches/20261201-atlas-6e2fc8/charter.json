@@ -1,0 +1,662 @@
+{
+  "rule_blob": "b0985ad650e3dceb96f5523b872de2f1d4c533e8",
+  "registry_commit": "c924a7a5ef4486f29fd90c7ef7538a6399de2f78",
+  "base_main": "36bfbe02b95d71303c9b3cf0722eaac99f820d70",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "host_concurrent_capacity": 7,
+  "environment": "Codex Cloud / Linux x86-64, Python 3.12.14, Node 24.22.3, Chromium, ffmpeg, GCC, Go",
+  "primary": [
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P01",
+      "slot": "P01",
+      "name": "抽检停表",
+      "category": "F",
+      "owner": "/root/p01",
+      "claim_event_id": "20261201-atlas-6e2fc8-P01-1",
+      "attempt_id": "claim-atlas-37065bdd29-P01",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 815,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "抽检方案研究者",
+      "main_user_action": "比较固定、单边和双边提前停止的有限批抽样计划",
+      "core_mechanism": "无放回超几何路径概率递推与穷举决策等价证书",
+      "inputs_outputs": "批量/次品/样本量/接收数 → 停止位置分布、平均节省及决策概率",
+      "distinct_from_related_projects": [
+        "与 ballot-belt 的覆盖率研究分开，本研究计算不改变最终决策的停检工作量分布。"
+      ],
+      "project_path": "lot-curtail--6e2fc8--p01",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "枚举耗材随批次质量变化的幅度",
+          "无放回状态权重与双边吸收的联合事件"
+        ],
+        "uncertainty": "停止能否省下预设比例同时逐路径保持最终判定",
+        "verification": "小批穷举掩码对照联合 PMF，逐路径比对固定检验",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P02",
+      "slot": "P02",
+      "name": "缺货透镜",
+      "category": "F",
+      "owner": "/root/p02",
+      "claim_event_id": "20261201-atlas-6e2fc8-P02-1",
+      "attempt_id": "claim-atlas-37065bdd29-P02",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 816,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "库存分析研究者",
+      "main_user_action": "重演缺货遮蔽售量后的补货决策",
+      "core_mechanism": "离散删失 Kaplan–Meier 风险集、分位数可识别性与配对库存损失",
+      "inputs_outputs": "需求/库存帽种子 → 估计量、配对成本和尾部不可识别诊断",
+      "distinct_from_related_projects": [
+        "与 shelf-shadow 的删失泊松均值拟合不同，目标为非参数售罄风险集、可识别尾部与持出库存决策成本。"
+      ],
+      "project_path": "stockout-lens--6e2fc8--p02",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "缺货日风险集与售罄平局",
+          "识别有限支持和配对库存损失"
+        ],
+        "uncertainty": "在售罄独立且分位数可识别时，调整删失能否降低损失",
+        "verification": "定种子训练/留出、独立帽和信息性帽反例",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P03",
+      "slot": "P03",
+      "name": "端点勘测",
+      "category": "F",
+      "owner": "/root/p03",
+      "claim_event_id": "20261201-atlas-6e2fc8-P03-1",
+      "attempt_id": "claim-atlas-37065bdd29-P03",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 817,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "数值分析学习者",
+      "main_user_action": "比较节点密度与扰动如何改变边界重建",
+      "core_mechanism": "Floater–Hormann 有理重心插值与全局多项式、线性基线",
+      "inputs_outputs": "采样节点/函数/噪声 → 边缘误差、放大率、反例",
+      "distinct_from_related_projects": [
+        "node-verdict 对比全局多项式节点；本研究以局部次数可调的 Floater–Hormann 混合有理方法为处理组。"
+      ],
+      "project_path": "runge-scope--6e2fc8--p03",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "节点邻域可去奇点",
+          "高阶抵消和输入扰动放大"
+        ],
+        "uncertainty": "FH 短模板在何种区域优于全局及线性法",
+        "verification": "固定网格、噪声种子、高精度对照",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P04",
+      "slot": "P04",
+      "name": "席位悖论图谱",
+      "category": "F",
+      "owner": "/root/p04",
+      "claim_event_id": "20261201-atlas-6e2fc8-P04-1",
+      "attempt_id": "claim-atlas-37065bdd29-P04",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 818,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "选举数学研究者",
+      "main_user_action": "找出增加席位却丢席的最小证据并量化偏斜效应",
+      "core_mechanism": "原始人口格点枚举、精确商数比较与无平票筛选",
+      "inputs_outputs": "人口上界/席位区间 → 悖论证书和按偏斜分层频数",
+      "distinct_from_related_projects": [
+        "last-seat 固定席数扰动人口；本研究固定人口增加一个议席并按偏斜分层。"
+      ],
+      "project_path": "seat-paradox--6e2fc8--p04",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "精确商数与同分裁决",
+          "枚举消除人口缩放和重排重复"
+        ],
+        "uncertainty": "高偏斜是否提高无平票情况下丢席率",
+        "verification": "精确整数网格分层，证书独立重算",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P05",
+      "slot": "P05",
+      "name": "跨版读报",
+      "category": "C",
+      "owner": "/root/p05",
+      "claim_event_id": "20261201-atlas-6e2fc8-P05-1",
+      "attempt_id": "claim-atlas-37065bdd29-P05",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 819,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "数字报刊档案员",
+      "main_user_action": "从一份多版报纸重建指定文章并回溯 OCR 区域",
+      "core_mechanism": "METS 逻辑树到分页面 ALTO 引用解析及逐段来源",
+      "inputs_outputs": "METS/ALTO → 带来源文章文本、JSON 和错误报告",
+      "distinct_from_related_projects": [
+        "spread-ledger 输出页与文件对照；这里跨版拼合报刊文章文本并回指具体 OCR 区域。"
+      ],
+      "project_path": "column-relay--6e2fc8--p05",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "跨版逻辑与物理页关联",
+          "页面局部重复 ID 及缺损区块"
+        ],
+        "uncertainty": "真实馆藏数据是否明确给出文章顺序",
+        "verification": "样报续页、故障夹具与逐区来源",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P06",
+      "slot": "P06",
+      "name": "语料移轴",
+      "category": "C",
+      "owner": "/root/p06",
+      "claim_event_id": "20261201-atlas-6e2fc8-P06-1",
+      "attempt_id": "claim-atlas-37065bdd29-P06",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 820,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "语言标注研究者",
+      "main_user_action": "剪取同名层的多个 ELAN 片段后在新时间轴拼接",
+      "core_mechanism": "时间槽重映射与从属标注引用闭包",
+      "inputs_outputs": "EAF/片段映射 → 合并 EAF、标识映射和冲突",
+      "distinct_from_related_projects": [
+        "tier-relay 将祖先时间投影为记录；这里剪取合并并写回可重开的 EAF，保持引用闭包。"
+      ],
+      "project_path": "tier-splice--6e2fc8--p06",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "截断父区间后的从属注释",
+          "跨文件局部标识和时间重映射"
+        ],
+        "uncertainty": "新文件能否保留所承诺层级语义",
+        "verification": "双片段并回读、模式核验、冲突拒绝",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P07",
+      "slot": "P07",
+      "name": "渐变迁印",
+      "category": "D",
+      "owner": "/root/p07",
+      "claim_event_id": "20261201-atlas-6e2fc8-P07-1",
+      "attempt_id": "claim-atlas-37065bdd29-P07",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 821,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "跨软件使用渐变的插画作者",
+      "main_user_action": "将 GIMP 多段渐变迁移到 SVG 并核对采样误差",
+      "core_mechanism": "解释分段中点、曲线与 HSV 路径，自适应细分为 SVG 色标并评估导出误差",
+      "inputs_outputs": "GGR 文件和误差预算 → SVG 渐变、色标及误差校样",
+      "distinct_from_related_projects": [
+        "保留 GGR 曲线和方向性插值的跨格式转译，不是栅格配色或限制色板。"
+      ],
+      "project_path": "ramp-porter--6e2fc8--p07",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "曲线中点及极端短段",
+          "跨 0° 的色相与透明通道"
+        ],
+        "uncertainty": "SVG 线性色标能否在预算内重现非线性过渡",
+        "verification": "独立密集网格与重读 SVG 样本",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P08",
+      "slot": "P08",
+      "name": "声档台账",
+      "category": "C",
+      "owner": "/root/p08",
+      "claim_event_id": "20261201-atlas-6e2fc8-P08-1",
+      "attempt_id": "claim-atlas-37065bdd29-P08",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 822,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "音频档案管理员",
+      "main_user_action": "跨重命名核验音频档案与目录字段",
+      "core_mechanism": "RIFF 块流式解析、BEXT 身份匹配与 PCM 独立摘要",
+      "inputs_outputs": "BWF WAV/目录 CSV → 字段差异、音频改动、缺件报告",
+      "distinct_from_related_projects": [
+        "bwf-slice 与 splicemark 处理样本剪切和同步；这里以资产台账与音频数据摘要做交接核验。"
+      ],
+      "project_path": "bext-ledger--6e2fc8--p08",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "RIFF 对齐和分块顺序",
+          "重命名、重复身份及载荷差异"
+        ],
+        "uncertainty": "仅元数据变化是否会误报录音被改写",
+        "verification": "实录或独立工具写的 BWF 和受控修改",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P09",
+      "slot": "P09",
+      "name": "浴场熄灯以后",
+      "category": "A",
+      "owner": "/root/p09",
+      "claim_event_id": "20261201-atlas-6e2fc8-P09-1",
+      "attempt_id": "claim-atlas-37065bdd29-P09",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 823,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "动态版画读者",
+      "main_user_action": "移动栅片观看三幕逐相运动并打印配对栅片",
+      "core_mechanism": "列交织、物理节距与遮罩相位复原",
+      "inputs_outputs": "原创帧/物理尺寸 → 成对图版、可移动预览",
+      "distinct_from_related_projects": [
+        "Spindle Atlas 使用转盘；这里线性位移遮罩恢复原画列，可打印两层。"
+      ],
+      "project_path": "lido-shutter--6e2fc8--p09",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "相位间串扰",
+          "屏幕像素及打印物理节距"
+        ],
+        "uncertainty": "栅片滑动是否逐相恢复图版",
+        "verification": "逐列对照及实际截图，标注纸张实测边界",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner",
+          "Chromium"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P10",
+      "slot": "P10",
+      "name": "玻璃港三景",
+      "category": "A",
+      "owner": "/root/p10",
+      "claim_event_id": "20261201-atlas-6e2fc8-P10-1",
+      "attempt_id": "claim-atlas-37065bdd29-P10",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 824,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "电子室内乐听众",
+      "main_user_action": "听一组可重演的玻璃杯擦奏三重奏并更改水位与手势谱",
+      "core_mechanism": "由摩擦包络、非整数模态和可调失谐生成三个相连场景",
+      "inputs_outputs": "水位和手势乐谱 → 可播放立体声 WAV、声部事件与谱页",
+      "distinct_from_related_projects": [
+        "tower-method 验证钟行；这里由持续擦奏与模态变化构成原创声部。"
+      ],
+      "project_path": "glass-harbor--6e2fc8--p10",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "原创三段音色/结构区分",
+          "非整数模态、声像与无削波混音"
+        ],
+        "uncertainty": "擦奏包络的层次能否清晰辨认",
+        "verification": "逐段真实渲染、峰值和持续时间与试听",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P11",
+      "slot": "P11",
+      "name": "翻盘夜班",
+      "category": "B",
+      "owner": "/root/p11",
+      "claim_event_id": "20261201-atlas-6e2fc8-P11-1",
+      "attempt_id": "claim-atlas-37065bdd29-P11",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 825,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "单人顺序谜题玩家",
+      "main_user_action": "通过翻转一摞双面餐盘的前缀，按限定步数完成订单",
+      "core_mechanism": "带符号排列的前缀翻转与精确最短路、逐单挑战和回放",
+      "inputs_outputs": "初始盘组、翻盘动作 → 可核验的出餐顺序及解证书",
+      "distinct_from_related_projects": [
+        "pinbreak 删除并分裂棋列；本游戏对带朝向的整段前缀翻转，生成最短出餐解。"
+      ],
+      "project_path": "flip-service--6e2fc8--p11",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "精确最短路与可解释提示",
+          "可重玩订单及双面符号反馈"
+        ],
+        "uncertainty": "提示能否导向步数上限内的完成局",
+        "verification": "独立短序列枚举、真实通关及失败重试",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner",
+          "Chromium"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P12",
+      "slot": "P12",
+      "name": "空房间的两份清单",
+      "category": "D",
+      "owner": "/root/p12",
+      "claim_event_id": "20261201-atlas-6e2fc8-P12-1",
+      "attempt_id": "claim-atlas-37065bdd29-P12",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 826,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "实验诗歌作者",
+      "main_user_action": "在搬家记忆与遗物清单间可逆改写同一组句子",
+      "core_mechanism": "标记槽位的循环词库置换与受保护字面量",
+      "inputs_outputs": "带标记原作/词库 → 双联作品、还原证明与印刷文件",
+      "distinct_from_related_projects": [
+        "Forkbook 用叙事分支，作品采用可逆词类置换并导出互读的双联文本。"
+      ],
+      "project_path": "room-inventory--6e2fc8--p12",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "词类与循环映射",
+          "字面量、标记转义及中文语感"
+        ],
+        "uncertainty": "两种叙事能否在机械可逆的同时独立可读",
+        "verification": "文本 round trip、完整双联导出及样章",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P13",
+      "slot": "P13",
+      "name": "区间码印机",
+      "category": "G",
+      "owner": "/root/p13",
+      "claim_event_id": "20261201-atlas-6e2fc8-P13-1",
+      "attempt_id": "claim-atlas-37065bdd29-P13",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 827,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "压缩系统学习者",
+      "main_user_action": "把符号流编成可逆整数算术编码并追踪每次重整",
+      "core_mechanism": "固定精度 E1/E2/E3、累积频数、有限终止和码本封装",
+      "inputs_outputs": "字节输入 → 有界归档、可复核区间轨迹、原字节",
+      "distinct_from_related_projects": [
+        "其他压缩实验研究 PNG 预测或 LZ 字典，此系统实现定点区间重整与反解。"
+      ],
+      "project_path": "interval-press--6e2fc8--p13",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "下溢延期位处理",
+          "码流终止与截断辨认"
+        ],
+        "uncertainty": "长延迟是否仍可精确解码",
+        "verification": "随机/穷举/极偏分布与损坏输入",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P14",
+      "slot": "P14",
+      "name": "枝谱版画机",
+      "category": "D",
+      "owner": "/root/p14",
+      "claim_event_id": "20261201-atlas-6e2fc8-P14-1",
+      "attempt_id": "claim-atlas-37065bdd29-P14",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 828,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "程序版画作者",
+      "main_user_action": "从可编辑的规则生成并重印一组版画",
+      "core_mechanism": "加权递归形状文法、仿射组合与有界展开",
+      "inputs_outputs": "规则/种子 → 可复现 SVG 及展开统计",
+      "distinct_from_related_projects": [
+        "roulette-press 用轮系轨迹；此处递归形状文法展开带权规则生成图形。"
+      ],
+      "project_path": "sprig-grammar--6e2fc8--p14",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "组合变换方向",
+          "加权递归终止与跨次再现"
+        ],
+        "uncertainty": "截断预算能否给可解释的有界作品",
+        "verification": "几何真值、有限树深、相同种子再版",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P15",
+      "slot": "P15",
+      "name": "余数铸局",
+      "category": "G",
+      "owner": "/root/p15",
+      "claim_event_id": "20261201-atlas-6e2fc8-P15-1",
+      "attempt_id": "claim-atlas-37065bdd29-P15",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 829,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "离散数学学习者",
+      "main_user_action": "分析给定生成元能表示哪些整数，检验最大缺口并还原表示",
+      "core_mechanism": "余数图最短路求 Apéry 集、前驱证书与缺口计数",
+      "inputs_outputs": "面额集合/查询 → Frobenius 数、缺口数量和构造性表示",
+      "distinct_from_related_projects": [
+        "找零最少枚数与此不同，本工具求整个数值半群的余数最短路基底和不可达整数证书。"
+      ],
+      "project_path": "residue-mint--6e2fc8--p15",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "剩余类距离与非互质集合",
+          "前驱恢复及一般大目标表示"
+        ],
+        "uncertainty": "大面额下证据能否独立检查",
+        "verification": "与简单 DP 小区间全比及数学不变量",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "batch_id": "20261201-atlas-6e2fc8",
+      "project_id": "20261201-atlas-6e2fc8-P16",
+      "slot": "P16",
+      "name": "重建账簿",
+      "category": "G",
+      "owner": "/root/p16",
+      "claim_event_id": "20261201-atlas-6e2fc8-P16-1",
+      "attempt_id": "claim-atlas-37065bdd29-P16",
+      "transaction_id": "claim-atlas-37065bdd29",
+      "claim_sequence": 830,
+      "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+      "purpose": "本地构建工具使用者",
+      "main_user_action": "按依赖重建派生资产并解释触发原因",
+      "core_mechanism": "声明式 DAG、规则和内容散列、失败后的状态提交",
+      "inputs_outputs": "本地清单/输入 → 产物、可追踪重建理由",
+      "distinct_from_related_projects": [
+        "leaf-delta 对比树内容；这里声明动作执行、故障恢复、依赖变更与净构建等价。"
+      ],
+      "project_path": "rebuild-trace--6e2fc8--p16",
+      "work_branch": "lab/20261201-atlas-6e2fc8",
+      "status": "registered",
+      "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+      "blocker_or_next_action": "负责人 V0 核心验证",
+      "design": {
+        "difficulties": [
+          "规则和内容失效的传播",
+          "共享子图与中断后的一致性"
+        ],
+        "uncertainty": "热构建是否逐产物等价于净构建",
+        "verification": "菱形图、修改输入/删除产物/执行失败后重试",
+        "requirements": [
+          "CPU, Python or Node; illustrative samples from owner"
+        ]
+      }
+    }
+  ],
+  "alternates": [
+    [
+      "分位数排序修复",
+      "对交叉预测做加权 PAVA，与排序的离样本 pinball 损失比较",
+      "平局块；配对校准",
+      "噪声偏置可能改变优劣；用预设偏置/独立噪声网格对照",
+      "同类加权保序校准登记密集"
+    ],
+    [
+      "陈旧快照派工",
+      "比较突发负载下采两个滞后队长和随机路由",
+      "相同服务轨迹；快照时序",
+      "批次是否导致拥挤反转；以离散事件共同随机数验证",
+      "本批优先有限总体与数值课题"
+    ],
+    [
+      "书帖装帧",
+      "从页序到双面版位及折叠证书",
+      "爬移；不完整书帖",
+      "翻面政策不一致；用逐面纸模核对",
+      "已有同机制登记"
+    ],
+    [
+      "套色工房",
+      "逐次削减印版并逐层叠印原创海报",
+      "嵌套掩模；色序约束",
+      "是否能回推还原样图；独立重组校样",
+      "保留作艺术备选"
+    ],
+    [
+      "跨版页码重建",
+      "比对 EPUB 页表、内容锚点与纸本页次",
+      "重复页号；spine 与纸本次序冲突",
+      "自动修复可能误删例外；重读 EPUB 并对照 CSV",
+      "同期 page-crosswalk 已登记"
+    ],
+    [
+      "拼块普查",
+      "带孔棋盘精确覆盖与保持约束的对称去重",
+      "反射；重复拼块",
+      "对称等价是否重算；与 6×10 五格骨牌计数对照",
+      "同期 orbit-cover 已登记"
+    ],
+    [
+      "六钟晨曲",
+      "合规换位序列驱动钟组音乐并生成演奏谱",
+      "行列约束；打击混音",
+      "与方法鸣钟重合；核对行序和乐段",
+      "同期 tower-method、sundial-choir 相近"
+    ],
+    [
+      "退潮种子棋",
+      "潮汐触发的播种捕获与残局解",
+      "终局检测；平衡",
+      "是否足够区别种子棋；小盘求解",
+      "同期 seed-court、cairn-pass 相近"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Tidal ink / context study",
+  "input_sha256": "9e0c10f78e04566b6c444e10ab4b62d249f03e9a2c8c3ec90bb2dbc2c23f225a",
+  "svg_sha256": "da1f99d47d5c4037cafa6eeb070e09a9b83faab6fec606462a47b1856c8d4f28",
+  "requested_error_codes": 1,
+  "stop_count": 23,
+  "segment_count": 2,
+  "audit": {
+    "max_error_codes": 0.8115170327597732,
+    "worst_offset": 0.5345458984375,
+    "worst_segment": 2,
+    "distinct_positions": 8885
+  },
+  "context_srgb": {
+    "foreground": "#075985",
+    "background": "#e7ad62"
+  },
+  "metric": "max absolute straight sRGB or alpha component difference times 255",
+  "scope": "finite sample grid plus each stop interval and both sides of boundaries"
+}

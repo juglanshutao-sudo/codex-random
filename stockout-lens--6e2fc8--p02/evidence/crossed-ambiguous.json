@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "sold_out": 5,
+  "naive": 1,
+  "sample_quantile_bounds": {
+    "rank": 5,
+    "lower": 1,
+    "upper": null
+  },
+  "km": 2,
+  "status": "crossed",
+  "final_cdf": "1",
+  "risk_table": [
+    {
+      "t": 1,
+      "risk": 1,
+      "exact": 0,
+      "censored": 5,
+      "cdf": "0"
+    },
+    {
+      "t": 2,
+      "risk": 1,
+      "exact": 1,
+      "censored": 0,
+      "cdf": "1"
+    }
+  ]
+}

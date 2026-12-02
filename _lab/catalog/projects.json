@@ -660,6 +660,21 @@
     "path": "berger-desk--af1d--p05"
   },
   {
+    "title": "声档台账",
+    "summary": "RIFF 块流式解析、BEXT 身份匹配与 PCM 独立摘要",
+    "category": "C",
+    "status": "完成",
+    "source": "bext-ledger--6e2fc8--p08/project.json",
+    "source_sha256": "841782e882031f8dc5bd1502dd77329670843511f0f0c3d198c7ae20546b851d",
+    "project_id": "20261201-atlas-6e2fc8-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/receipt.json",
+    "run": "python3 ledger.py audit examples/pier.csv examples/pier/delivery",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "bext-ledger--6e2fc8--p08"
+  },
+  {
     "title": "引文行囊 · Bib Portage",
     "summary": "引用闭包、crossref 父链及循环与缺失诊断，按原文保留条目",
     "category": "C",
@@ -2493,6 +2508,21 @@
       "比较两种频次草图更新策略"
     ],
     "path": "collision-counter--1cb6--p03"
+  },
+  {
+    "title": "跨版读报",
+    "summary": "METS 逻辑树到分页面 ALTO 引用解析及逐段来源",
+    "category": "C",
+    "status": "完成",
+    "source": "column-relay--6e2fc8--p05/project.json",
+    "source_sha256": "7ba961c6833209334ad6fadcb753380c599c948f1b297e6e53db6d499f629270",
+    "project_id": "20261201-atlas-6e2fc8-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/ferry/reading.txt",
+    "run": "python3 relay.py extract examples/river/issue.xml ferry --out ferry-output",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "column-relay--6e2fc8--p05"
   },
   {
     "title": "上水 · 拨弦乐谱",
@@ -4659,6 +4689,21 @@
     "path": "flip-register--55f5--p11"
   },
   {
+    "title": "翻盘夜班",
+    "summary": "带符号排列的前缀翻转与精确最短路、逐单挑战和回放",
+    "category": "B",
+    "status": "完成",
+    "source": "flip-service--6e2fc8--p11/project.json",
+    "source_sha256": "dd9b9b646d60d4a9c38b5e1cf140c62c7b588ea0061ac44152fa15cf61ee26fe",
+    "project_id": "20261201-atlas-6e2fc8-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000，打开 http://localhost:8000/",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "flip-service--6e2fc8--p11"
+  },
+  {
     "title": "浮墨 · Float Ink",
     "summary": "在同一个落点先滴朱砂，再滴米白，看第一滴退成一圈红边。用针从环心向外拉，红边会跟着伸出尖端；换成七齿梳，一笔就能同时拉出七束纹路。最后揭起一张 1800 × 1200 的 PNG，可当书籍环衬、拼贴素材或桌面背景。",
     "category": "历史",
@@ -5468,6 +5513,21 @@
     "run": "python3 core.py sample examples/drift-ridge.csv 2 4",
     "batch_id": "20261201-a9e47c31",
     "path": "glacier-core--a9e47c31--p14"
+  },
+  {
+    "title": "玻璃港三景",
+    "summary": "由摩擦包络、非整数模态和可调失谐生成三个相连场景",
+    "category": "A",
+    "status": "完成",
+    "source": "glass-harbor--6e2fc8--p10/project.json",
+    "source_sha256": "74de5e306b6a9d0a3f320d7d9232ae2424900dec8a57ae0c048f4b4145c33965",
+    "project_id": "20261201-atlas-6e2fc8-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "release/02-chain-ferry.wav",
+    "run": "播放 release/02-chain-ferry.wav",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "glass-harbor--6e2fc8--p10"
   },
   {
     "title": "Glaze Balance",
@@ -6479,6 +6539,21 @@
     "run": "python3 -B interval_mass.py data/overlap.csv --times 1 1.5 2",
     "batch_id": "20261202-bcb7c28963",
     "path": "interval-mass--bcb7c28963--p01"
+  },
+  {
+    "title": "区间码印机",
+    "summary": "固定精度 E1/E2/E3、累积频数、有限终止和码本封装",
+    "category": "G",
+    "status": "完成",
+    "source": "interval-press--6e2fc8--p13/project.json",
+    "source_sha256": "93a75a6975706890bc17280b02b66f6327d69ceae71ccfe63bb6c008c2570f41",
+    "project_id": "20261201-atlas-6e2fc8-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/ticket-decoder.jsonl",
+    "run": "python3 press.py pack examples/ticket.raw /tmp/ticket.ipr",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "interval-press--6e2fc8--p13"
   },
   {
     "title": "时段语法",
@@ -7558,6 +7633,21 @@
     "path": "license-fork--55f5--p08"
   },
   {
+    "title": "浴场熄灯以后",
+    "summary": "列交织、物理节距与遮罩相位复原",
+    "category": "A",
+    "status": "完成",
+    "source": "lido-shutter--6e2fc8--p09/project.json",
+    "source_sha256": "ab20c9a41da7805f1e9c2d0eb256bdd8ccdadf67ae4ac964014a55b9144df569",
+    "project_id": "20261201-atlas-6e2fc8-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "打开 index.html",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "lido-shutter--6e2fc8--p09"
+  },
+  {
     "title": "Life Orbit · 生命游戏轨道判别器",
     "summary": "无界稀疏Life演化、平移规范形与首次重复认证",
     "category": "G",
@@ -7794,6 +7884,21 @@
       "校验证书"
     ],
     "path": "lost-bit--d389ba24--p16"
+  },
+  {
+    "title": "抽检停表",
+    "summary": "无放回超几何路径概率递推与穷举决策等价证书",
+    "category": "F",
+    "status": "完成",
+    "source": "lot-curtail--6e2fc8--p01/project.json",
+    "source_sha256": "4de145840a98ed809ed831dac79c567cf143c926b03230fadb8e729164a75d3d",
+    "project_id": "20261201-atlas-6e2fc8-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "preview.svg",
+    "run": "python3 curtail.py --lot 40 --defects 6 --sample 15 --accept 2",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "lot-curtail--6e2fc8--p01"
   },
   {
     "title": "双列观察站 · Lotline",
@@ -12773,6 +12878,21 @@
     "path": "raking-bench--c792--p01"
   },
   {
+    "title": "渐变迁印",
+    "summary": "解释分段中点、曲线与 HSV 路径，自适应细分为 SVG 色标并评估导出误差",
+    "category": "D",
+    "status": "完成",
+    "source": "ramp-porter--6e2fc8--p07/project.json",
+    "source_sha256": "fac06045785480cf18a2ac273858f0c82958f82bf3ec4066fae8cd50820dd5eb",
+    "project_id": "20261201-atlas-6e2fc8-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/proof-quayside.png",
+    "run": "python3 ramp_porter.py examples/quayside.ggr proof",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "ramp-porter--6e2fc8--p07"
+  },
+  {
     "title": "上升沿之后",
     "summary": "比较瞬时阶跃与有限斜坡卷积核恢复 Maxwell 支路权重",
     "category": "F",
@@ -12940,6 +13060,21 @@
     "demo": "examples/shift.hex",
     "batch_id": "20261201-c7149f02",
     "path": "rds-typesetter--c714--p08"
+  },
+  {
+    "title": "重建账簿",
+    "summary": "声明式 DAG、规则和内容散列、失败后的状态提交",
+    "category": "G",
+    "status": "完成",
+    "source": "rebuild-trace--6e2fc8--p16/project.json",
+    "source_sha256": "389b0b3024136bdcc08b52abcc32c2a3ef79c03a9900ac5bc825070b5a0f275c",
+    "project_id": "20261201-atlas-6e2fc8-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/rebuild-trace-source.zip",
+    "run": "python3 -B demo.py",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "rebuild-trace--6e2fc8--p16"
   },
   {
     "title": "Reciprocal Log",
@@ -13295,6 +13430,21 @@
     "path": "replygrove--fe49a5ab--p12"
   },
   {
+    "title": "余数铸局",
+    "summary": "余数图最短路求 Apéry 集、前驱证书与缺口计数",
+    "category": "G",
+    "status": "完成",
+    "source": "residue-mint--6e2fc8--p15/project.json",
+    "source_sha256": "80061bb31a3fd55c7086b82f3cbe08bb5946b59c3413108ca463a9e967a6b374",
+    "project_id": "20261201-atlas-6e2fc8-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/parcels.json",
+    "run": "python3 mint.py query examples/parcels.json 43 44",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "residue-mint--6e2fc8--p15"
+  },
+  {
     "title": "热阻账本",
     "summary": "非均匀半单元串联热阻、算术面值和闭式误差归因",
     "category": "F",
@@ -13579,6 +13729,21 @@
     "path": "rollover-gauge--a91b87--p02"
   },
   {
+    "title": "空房间的两份清单",
+    "summary": "标记槽位的循环词库置换与受保护字面量",
+    "category": "D",
+    "status": "完成",
+    "source": "room-inventory--6e2fc8--p12/project.json",
+    "source_sha256": "46fa0331be7c44720da48884cde1b4ed56ab7de3e29bf99e1117c7fcf14797c0",
+    "project_id": "20261201-atlas-6e2fc8-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "edition/diptych.pdf",
+    "run": "python3 inventory.py read room.json --by 1",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "room-inventory--6e2fc8--p12"
+  },
+  {
     "title": "RoomRotor 稳定搭档配对与反证",
     "summary": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
     "category": "G",
@@ -13816,6 +13981,21 @@
       "runfold"
     ],
     "path": "runfold--33f78d6c--p05"
+  },
+  {
+    "title": "端点勘测",
+    "summary": "Floater–Hormann 有理重心插值与全局多项式、线性基线",
+    "category": "F",
+    "status": "完成",
+    "source": "runge-scope--6e2fc8--p03/project.json",
+    "source_sha256": "6cf8163c01265acbab53f6968e6b3316c5b805a6efb809aae8deb27aa8225cef",
+    "project_id": "20261201-atlas-6e2fc8-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "preview.png",
+    "run": "python3 runge_scope.py --out replay",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "runge-scope--6e2fc8--p03"
   },
   {
     "title": "走针格谱",
@@ -14236,6 +14416,21 @@
     "run": "python seatforge.py examples/crossing.json",
     "batch_id": "20261201-55f5acddbf",
     "path": "seat-forge--55f5--p04"
+  },
+  {
+    "title": "席位悖论图谱",
+    "summary": "原始人口格点枚举、精确商数比较与无平票筛选",
+    "category": "F",
+    "status": "完成",
+    "source": "seat-paradox--6e2fc8--p04/project.json",
+    "source_sha256": "879d93698ae1650cb669c3ca7bb69f15c460434746a58413cf59171c886c2b36",
+    "project_id": "20261201-atlas-6e2fc8-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-tie-atlas.json",
+    "run": "python3 seat.py show 3 1 3 3",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "seat-paradox--6e2fc8--p04"
   },
   {
     "title": "听位之间",
@@ -15639,6 +15834,21 @@
     "path": "spore-toll--2cf221aeab--p09"
   },
   {
+    "title": "枝谱版画机",
+    "summary": "加权递归形状文法、仿射组合与有界展开",
+    "category": "D",
+    "status": "完成",
+    "source": "sprig-grammar--6e2fc8--p14/project.json",
+    "source_sha256": "ff3b93edd844468bbf6ba42791edd03cc961798561f4fcaba2e0b72e87db43fe",
+    "project_id": "20261201-atlas-6e2fc8-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "prints/proof.jpg",
+    "run": "python3 sprig.py examples/kiln-type.sprig my-press --seeds 23 --separate",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "sprig-grammar--6e2fc8--p14"
+  },
+  {
     "title": "Sprite Quilt",
     "summary": "透明边界裁剪、消除重复帧、装箱和带偏移还原",
     "category": "D",
@@ -16090,6 +16300,21 @@
       "print"
     ],
     "path": "stitchround--13021313--p13"
+  },
+  {
+    "title": "缺货透镜",
+    "summary": "离散删失 Kaplan–Meier 风险集、分位数可识别性与配对库存损失",
+    "category": "F",
+    "status": "完成",
+    "source": "stockout-lens--6e2fc8--p02/project.json",
+    "source_sha256": "9b9b2be190190e9f7bde62a2f31122310eec63d6f35e1c0c7b3efd807dd26a7b",
+    "project_id": "20261201-atlas-6e2fc8-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/summary.csv",
+    "run": "python3 stockout.py fit fixtures/ties.csv",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "stockout-lens--6e2fc8--p02"
   },
   {
     "title": "随停置信带 · Stopping Ledger",
@@ -17179,6 +17404,21 @@
       "引用链"
     ],
     "path": "tier-relay--ece7--p07"
+  },
+  {
+    "title": "语料移轴",
+    "summary": "时间槽重映射与从属标注引用闭包",
+    "category": "C",
+    "status": "完成",
+    "source": "tier-splice--6e2fc8--p06/project.json",
+    "source_sha256": "2b3360ce16d21a06e862870236b25850ec2e090d110aa0b988ba8757f947e66e",
+    "project_id": "20261201-atlas-6e2fc8-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/example/merged.eaf",
+    "run": "python3 splice.py examples/harbour.json harbour-result",
+    "batch_id": "20261201-atlas-6e2fc8",
+    "path": "tier-splice--6e2fc8--p06"
   },
   {
     "title": "冷热页迁移实验",

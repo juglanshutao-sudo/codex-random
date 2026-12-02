@@ -1,0 +1,25 @@
+Denominations 12 18 40
+Divide by gcd 2. Normalized residue modulus 6.
+Normalized Frobenius 43 | conductor 44 | genus 22
+Original nonnegative integers have infinitely many gaps and no finite conductor or Frobenius.
+Every multiple of 2 from 88 onward is representable.
+VERIFIED 6 residue minima for denominations [12, 18, 40]
+{"domain": "ambient", "start": 0, "end": 100, "count": 72, "off_lattice": 50, "on_lattice": 22, "rank_before": 0, "rank_through": 72}
+{"domain": "normalized", "index": 22, "value": 43, "reason": "below-residue-minimum", "rank_before": 21, "rank_through": 22}
+{"domain": "ambient", "index": 1000000000000000000000000000000, "value": 1999999999999999999999999999955, "reason": "off-lattice", "rank_before": 999999999999999999999999999999, "rank_through": 1000000000000000000000000000000}
+test_command_roundtrip (__main__.MintTests.test_command_roundtrip) ... ok
+test_edges (__main__.MintTests.test_edges) ... ok
+test_exhaustive_oracle (__main__.MintTests.test_exhaustive_oracle) ... ok
+test_failed_write_preserves_receipt (__main__.MintTests.test_failed_write_preserves_receipt) ... ok
+test_gap_order_against_enumeration (__main__.MintTests.test_gap_order_against_enumeration) ... ok
+test_json_table (__main__.MintTests.test_json_table) ... ok
+test_large_gap_order_and_boundaries (__main__.MintTests.test_large_gap_order_and_boundaries) ... ok
+test_mutations (__main__.MintTests.test_mutations) ... ok
+test_reference_examples (__main__.MintTests.test_reference_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.908s
+
+OK
+Oracle: 793 generator sets; 143533 membership decisions, including witnesses.
+Gap order: 1750 bounded counts and 3502 inverse ranks versus direct enumeration.
