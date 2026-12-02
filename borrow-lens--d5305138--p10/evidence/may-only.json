@@ -1,0 +1,274 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 0,
+    "fixed_inputs": {},
+    "input_assignments_checked": 2,
+    "input_assignments_total": 2,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "inputs": {
+          "moved_path": false
+        },
+        "outcome": "return",
+        "steps": 6
+      },
+      {
+        "inputs": {
+          "moved_path": true
+        },
+        "outcome": "return",
+        "steps": 6
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 12,
+    "truncations": [],
+    "witnesses": []
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "examples/may_only.own",
+    "sha256": "bf3ab2b6d6a81d073e873cd874d093e73dc8f98dcea34ffc028c59ce642fb1b2"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "static_may",
+        "code": "BL001",
+        "facts": {
+          "owner": "original",
+          "possible_states": [
+            "moved"
+          ]
+        },
+        "file": "examples/may_only.own",
+        "id": "D001",
+        "loan": null,
+        "message": "owner 'original' may be unavailable",
+        "node": 6,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 20
+        },
+        "subject": "original",
+        "witness_ids": [],
+        "witness_status": "not_observed_before_first_error"
+      }
+    ],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 7,
+        "converged": true,
+        "worklist_visits": 9
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 9
+      }
+    },
+    "loan_regions": [],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [
+          "moved_path"
+        ],
+        "live_out": [
+          "moved_path",
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 10
+        },
+        "successors": [
+          1
+        ],
+        "text": "new original"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "moved_path",
+          "original"
+        ],
+        "live_out": [
+          "moved_path",
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 35,
+          "line": 11
+        },
+        "successors": [
+          2,
+          4
+        ],
+        "text": "branch moved_path ? transfer : keep"
+      },
+      {
+        "block": "transfer",
+        "id": 2,
+        "live_in": [
+          "moved_path",
+          "original"
+        ],
+        "live_out": [
+          "moved_path",
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 28,
+          "line": 13
+        },
+        "successors": [
+          3
+        ],
+        "text": "move transferred <- original"
+      },
+      {
+        "block": "transfer",
+        "id": 3,
+        "live_in": [
+          "moved_path",
+          "original"
+        ],
+        "live_out": [
+          "moved_path",
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 14
+        },
+        "successors": [
+          5
+        ],
+        "text": "jump joined"
+      },
+      {
+        "block": "keep",
+        "id": 4,
+        "live_in": [
+          "moved_path",
+          "original"
+        ],
+        "live_out": [
+          "moved_path",
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 11,
+          "line": 16
+        },
+        "successors": [
+          5
+        ],
+        "text": "jump joined"
+      },
+      {
+        "block": "joined",
+        "id": 5,
+        "live_in": [
+          "moved_path",
+          "original"
+        ],
+        "live_out": [
+          "original"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 31,
+          "line": 18
+        },
+        "successors": [
+          8,
+          6
+        ],
+        "text": "branch moved_path ? done : read"
+      },
+      {
+        "block": "read",
+        "id": 6,
+        "live_in": [
+          "original"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 12,
+          "line": 20
+        },
+        "successors": [
+          7
+        ],
+        "text": "use original"
+      },
+      {
+        "block": "read",
+        "id": 7,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 21
+        },
+        "successors": [],
+        "text": "return"
+      },
+      {
+        "block": "done",
+        "id": 8,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 3,
+          "length": 6,
+          "line": 23
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "static_may_only",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 0,
+    "confirmed_diagnostics": 0,
+    "saved_witnesses": 0,
+    "static_diagnostics": 1
+  },
+  "version": "1.0.0"
+}

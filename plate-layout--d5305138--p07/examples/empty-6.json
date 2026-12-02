@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Reserved preparation plate",
+  "plate": {
+    "rows": 2,
+    "columns": 3
+  },
+  "samples": [],
+  "reserved": [
+    "A1"
+  ],
+  "controls": [
+    {
+      "control_id": "BLANK",
+      "kind": "blank",
+      "wells": [
+        "B3"
+      ]
+    }
+  ],
+  "notes": "Empty sample manifest is valid; degenerate association is undefined."
+}

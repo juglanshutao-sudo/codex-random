@@ -1,0 +1,34 @@
+{
+  "frame_count": 18,
+  "chain_samples": 72,
+  "checks": {
+    "complete_pose_structure": true,
+    "fixed_bone_lengths": true,
+    "joint_angle_limits": true,
+    "rig_attachment": true,
+    "source_targets_consistent": true,
+    "honest_residuals": true,
+    "reported_angles_consistent": true,
+    "contact_lock": true,
+    "frame_continuity": false
+  },
+  "passed": false,
+  "max_bone_length_error": 2.220446049250313e-16,
+  "max_angle_violation_degrees": 0.0,
+  "max_anchor_error": 4.577566798522237e-16,
+  "max_source_target_error": 0.0,
+  "max_contact_error": 7.108895957933346e-16,
+  "max_residual_report_error": 2.220446049250313e-16,
+  "max_reported_angle_error_degrees": 5.684341886080802e-14,
+  "max_joint_step": 0.28269443073560996,
+  "step_threshold": 0.18,
+  "worst_joint_step": {
+    "time": 2.0,
+    "chain": "right_arm",
+    "joint": 2
+  },
+  "max_root_correction": 0.0,
+  "unresolved_chain_samples": 0,
+  "structure_errors": [],
+  "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."
+}

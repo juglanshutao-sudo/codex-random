@@ -1,0 +1,98 @@
+{
+  "legacy_runs": 288,
+  "legacy_accepted_steps": 9090,
+  "legacy_failures": 4,
+  "legacy_hypotheses": {
+    "raw": {
+      "paired_ratios": [
+        0.4911342206138406,
+        0.4911342206138406,
+        91.54151584931974,
+        91.54151584931974,
+        2.0448003423907406,
+        2.0448003423907406,
+        128.60261652010573,
+        128.60261652010573
+      ],
+      "median_ratio": 46.79315809585524,
+      "metric": "cov",
+      "threshold": 10
+    },
+    "normalized": {
+      "paired_ratios": [
+        5.933245280352808,
+        3.020565797995558,
+        62.633630501605396,
+        100.59171926108228,
+        5.933245280352808,
+        3.020565797995558,
+        62.633630501605396,
+        100.59171926108228
+      ],
+      "median_ratio": 34.2834378909791,
+      "metric": "state",
+      "threshold": 2
+    }
+  },
+  "attribution_cases": 36,
+  "attribution_raw_steps": 560,
+  "independent_batch_metric_comparisons": 636,
+  "independent_batch_precision_digits": 110,
+  "invalid_initial_cases": [
+    {
+      "case": "singular-prior",
+      "method": "joseph",
+      "dtype": "float32",
+      "selected_steps": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "actual_P0_PSD": {
+        "valid": false,
+        "minor": [
+          0,
+          1
+        ],
+        "exact_determinant": "-488217/1125899906842624"
+      },
+      "represented_model_equals_desired": null,
+      "accepted": 16,
+      "production_failure": null
+    },
+    {
+      "case": "singular-prior",
+      "method": "subtractive",
+      "dtype": "float32",
+      "selected_steps": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "actual_P0_PSD": {
+        "valid": false,
+        "minor": [
+          0,
+          1
+        ],
+        "exact_determinant": "-488217/1125899906842624"
+      },
+      "represented_model_equals_desired": null,
+      "accepted": 16,
+      "production_failure": null
+    }
+  ],
+  "invalid_initial_comparisons_total_only": 24,
+  "max_signed_closure": 0.0,
+  "dyadic_max_input": 0.0,
+  "dyadic_float32_median_covariance_error": {
+    "qr": 7.803400553051094e-08,
+    "joseph": 6.89417490234396e-08,
+    "subtractive": 5.438480953749136e-07
+  },
+  "QR_not_universally_best_counterexample_retained": true,
+  "raw_trajectory_sha256": "bffcc6e51c37b419917950874f283978c2ec22bca5ae6cbe9c90b8c55be6d82f",
+  "verdict": "pass"
+}

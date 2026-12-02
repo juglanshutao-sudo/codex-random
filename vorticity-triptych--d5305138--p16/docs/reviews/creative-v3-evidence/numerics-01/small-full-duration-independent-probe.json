@@ -1,0 +1,159 @@
+{
+  "study": {
+    "schema": "tidal-transport-study-1",
+    "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+    "nx": 40,
+    "ny": 24,
+    "dye_scale": 2,
+    "dye_dtype": "float64",
+    "scalar_velocity": "rt0",
+    "transport_cfl": 0.57,
+    "frames": 1728,
+    "fps": 24,
+    "video_size": [
+      1920,
+      1080
+    ],
+    "methods": [
+      "bounded-maccormack",
+      "fct-mc-ssp2"
+    ],
+    "sample_seconds": [
+      1,
+      8,
+      16,
+      23,
+      25,
+      32,
+      40,
+      47,
+      49,
+      56,
+      64,
+      71
+    ],
+    "print_seconds": [
+      20,
+      42,
+      63
+    ],
+    "protocol": "docs/transport-v3-protocol.md"
+  },
+  "frames": 1728,
+  "seconds": 72,
+  "rows": 3456,
+  "max_independent_flow_divergence": 3.2057689836051395e-15,
+  "max_independent_longdouble_mass_vs_input_minus_sinks": 1.3877787807814457e-16,
+  "open_boundaries": [
+    {
+      "frame": 576,
+      "gap": 0.0,
+      "components": 2
+    },
+    {
+      "frame": 577,
+      "gap": 0.065,
+      "components": 1
+    },
+    {
+      "frame": 588,
+      "gap": 0.065,
+      "components": 1
+    },
+    {
+      "frame": 589,
+      "gap": 0.13,
+      "components": 1
+    },
+    {
+      "frame": 600,
+      "gap": 0.13,
+      "components": 1
+    },
+    {
+      "frame": 601,
+      "gap": 0.195,
+      "components": 1
+    },
+    {
+      "frame": 660,
+      "gap": 0.455,
+      "components": 1
+    },
+    {
+      "frame": 661,
+      "gap": 0.52,
+      "components": 1
+    }
+  ],
+  "final_physical_sha256": "ab8205d33d4595c5bea60503cfc82c7a62a11355f386e0d0a4a342878e59b4d1",
+  "ledger": {
+    "bounded-maccormack": {
+      "expected": [
+        0.0345196349276128,
+        0.03454454925566847
+      ],
+      "deposited": [
+        0.07874154675377185,
+        0.07879376173589178
+      ],
+      "decay_sink": [
+        0.044221911826159074,
+        0.04424921248022321
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        0.04057863535325179,
+        0.039876388902263936
+      ],
+      "max_abs_residual": [
+        0.02755677877169621,
+        0.027971316557842595
+      ],
+      "transport_seconds": 3.4812102639662044,
+      "scalar_subcycles": 1728
+    },
+    "fct-mc-ssp2": {
+      "expected": [
+        0.0345196349276128,
+        0.03454454925566847
+      ],
+      "deposited": [
+        0.07874154675377185,
+        0.07879376173589178
+      ],
+      "decay_sink": [
+        0.044221911826159074,
+        0.04424921248022321
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        -1.5265566588595902e-16,
+        1.3183898417423734e-16
+      ],
+      "max_abs_residual": [
+        9.71445146547012e-17,
+        1.1102230246251565e-16
+      ],
+      "transport_seconds": 4.021502152932953,
+      "scalar_subcycles": 1728
+    }
+  },
+  "max_scalar_cfl": 0.25946274143108916,
+  "max_fine_divergence": 3.2057689836051395e-15,
+  "scope": "complete new numerical trajectory at a declared smaller grid, no film encoding; not a replacement for rerendering the expensive primary grid"
+}

@@ -1,0 +1,144 @@
+{
+  "bounds": {
+    "max_depth": 40,
+    "max_group": 3,
+    "max_nodes": 50000,
+    "max_seconds": 30,
+    "max_states": 100000,
+    "radius": 6
+  },
+  "clipped": {
+    "depth": 0,
+    "radius": 0
+  },
+  "discovered": 5996,
+  "elapsed_seconds": 1.386368,
+  "expanded": 1172,
+  "first_release": {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "expanded": 6,
+    "minimum_level": 3,
+    "minimum_proven": true,
+    "reason": "certificate_found",
+    "scope": "declared integer axial move set/group-size bound; unrestricted spatial minimum only when minimum_proven is true",
+    "status": "solved",
+    "witness": [
+      {
+        "axis": "z",
+        "distance": -1,
+        "kind": "prepare",
+        "pieces": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "axis": "z",
+        "distance": -1,
+        "kind": "prepare",
+        "pieces": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "axis": "y",
+        "distance": 5,
+        "kind": "remove",
+        "pieces": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "frontier": 4823,
+  "initial_group_moves": 2,
+  "initial_single_moves": 0,
+  "metrics": {
+    "group_preparations": 2,
+    "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+    "level_profile": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "preparation_unit_moves": 2,
+    "recursive_prefix_depth": 0,
+    "removal_order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  "motion_model": "integer axial translations, no rotation; extracted parts set aside",
+  "moves": [
+    {
+      "axis": "z",
+      "distance": -1,
+      "kind": "prepare",
+      "pieces": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "axis": "z",
+      "distance": -1,
+      "kind": "prepare",
+      "pieces": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "axis": "y",
+      "distance": 5,
+      "kind": "remove",
+      "pieces": [
+        "B"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 4,
+      "kind": "remove",
+      "pieces": [
+        "A"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 5,
+      "kind": "remove",
+      "pieces": [
+        "C"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 2,
+      "kind": "remove",
+      "pieces": [
+        "D"
+      ]
+    }
+  ],
+  "partial": false,
+  "reason": "certificate_found",
+  "recipe_hash": "d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f",
+  "schema": 1,
+  "solver": "integer-axial-bfs-v1.0.1",
+  "status": "solved",
+  "targets": {
+    "first_key": "B",
+    "min_first_level": 3,
+    "recursive_depth": 0,
+    "removal_order": []
+  },
+  "targets_met": true
+}

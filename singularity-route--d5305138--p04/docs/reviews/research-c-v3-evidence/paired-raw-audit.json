@@ -1,0 +1,1694 @@
+[
+  {
+    "case": "known",
+    "method": "pinv",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "known",
+    "method": "pinv",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.04955554071761917,
+            0.04955554071761917,
+            0.04970970365241778,
+            0.04970970365241778,
+            0.04981801774883005,
+            0.04981801774883005
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.04955554071761917
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.025371029509662246,
+    "final_m": 0.00042850170379524644,
+    "max_error_m": 0.05812825902223292,
+    "peak_rad_s2": 32.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.220726574538934,
+    "saturated_fraction": 0.1,
+    "executed_rad": 0.6491320760794305,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "known",
+    "method": "fixed-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "known",
+    "method": "fixed-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.04955554071761917,
+            0.04955554071761917,
+            0.04970970365241778,
+            0.04970970365241778,
+            0.04981801774883005,
+            0.04981801774883005
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.04955554071761917
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.02494918817233494,
+    "final_m": 0.00041755890880333207,
+    "max_error_m": 0.056469693402071156,
+    "peak_rad_s2": 32.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.1524128832739966,
+    "saturated_fraction": 0.1,
+    "executed_rad": 0.6485534250824982,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "known",
+    "method": "adaptive-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "known",
+    "method": "adaptive-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.04955554071761917,
+            0.04955554071761917,
+            0.04970970365241778,
+            0.04970970365241778,
+            0.04981801774883005,
+            0.04981801774883005
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.04955554071761917
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.025371029509662246,
+    "final_m": 0.00042850170379524644,
+    "max_error_m": 0.05812825902223292,
+    "peak_rad_s2": 32.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.220726574538934,
+    "saturated_fraction": 0.1,
+    "executed_rad": 0.6491320760794305,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 2
+  },
+  {
+    "case": "rotated",
+    "method": "pinv",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.030000000000000058,
+    "final_m": 0.030000000000000058,
+    "max_error_m": 0.030000000000000058,
+    "peak_rad_s2": 3.5204633552755217e-15,
+    "peak_velocity": 1.760231677637761e-16,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 5.4505041676204626e-17,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "rotated",
+    "method": "pinv",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.030000000000000058,
+          "baseline_distance": 0.030000000000000058,
+          "independent_candidate_distances": [
+            0.029555540721236465,
+            0.029555540721236548,
+            0.02970970365242513,
+            0.029709703652425243,
+            0.029818017768281992,
+            0.029818017768282044
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.029555540721236465
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.014269339750440268,
+    "final_m": 0.00020477921361992764,
+    "max_error_m": 0.03822423887996213,
+    "peak_rad_s2": 32.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.3020458309278884,
+    "saturated_fraction": 0.05,
+    "executed_rad": 0.49980256871031997,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "rotated",
+    "method": "fixed-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 3,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.024330424262635035,
+    "final_m": 0.0026643860046854937,
+    "max_error_m": 0.036206029922722156,
+    "peak_rad_s2": 30.342805291214507,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.206577979259776,
+    "saturated_fraction": 0.05,
+    "executed_rad": 0.4881765606317394,
+    "nonzero_motion_intervals": 19,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "rotated",
+    "method": "fixed-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.030000000000000058,
+          "baseline_distance": 0.030000000000000044,
+          "independent_candidate_distances": [
+            0.029555540721236465,
+            0.029555540721236548,
+            0.02970970365242513,
+            0.029709703652425243,
+            0.029818017768281992,
+            0.029818017768282044
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.029555540721236465
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.01430013236369637,
+    "final_m": 0.00020725042648452955,
+    "max_error_m": 0.03822423887996213,
+    "peak_rad_s2": 32.0,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 2.3010183102041353,
+    "saturated_fraction": 0.05,
+    "executed_rad": 0.49974346015250815,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "rotated",
+    "method": "adaptive-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 10,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.029999999809676627,
+    "final_m": 0.0299999964358937,
+    "max_error_m": 0.030000000000000124,
+    "peak_rad_s2": 0.026631054256097453,
+    "peak_velocity": 0.001780937162742596,
+    "travel_ratio": 1.508442351812672e-06,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.00016989762554530765,
+    "nonzero_motion_intervals": 16,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "rotated",
+    "method": "adaptive-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "ca4a851c0b448a5ff67d7bf795095f97e8ea207cb959e4f9d3b4728e1baedfc5",
+      "initial_and_limits": "1a04e30062bbe3177fa57bdd3185ece7140ad694625ea9c20db7ddef45e4ec34"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 7
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 6,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.030000000000000058,
+          "baseline_distance": 0.02999999999999997,
+          "independent_candidate_distances": [
+            0.029555540721236465,
+            0.029555540721236548,
+            0.02970970365242513,
+            0.029709703652425243,
+            0.029818017768281992,
+            0.029818017768282044
+          ],
+          "accepted": 1,
+          "direction": 1,
+          "minimum_candidate_distance": 0.029555540721236465
+        }
+      ],
+      "remaining_budget": 6
+    },
+    "stationary": 1,
+    "attempts": 6,
+    "skips": 0,
+    "probe_fk": 6,
+    "comparison_fk": 1,
+    "extra_svd": 0,
+    "rejected": 5,
+    "accepted": 1,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.010484470810656865,
+    "final_m": 0.00012210329254594627,
+    "max_error_m": 0.029555540721236465,
+    "peak_rad_s2": 22.72138188761952,
+    "peak_velocity": 2.0000000000000004,
+    "travel_ratio": 1.1000149618874886,
+    "saturated_fraction": 0.05,
+    "executed_rad": 0.49550760648791786,
+    "nonzero_motion_intervals": 20,
+    "active_adaptive_damping_steps": 3
+  },
+  {
+    "case": "outward",
+    "method": "pinv",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "outward",
+    "method": "pinv",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "outward",
+    "method": "fixed-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "outward",
+    "method": "fixed-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "outward",
+    "method": "adaptive-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "outward",
+    "method": "adaptive-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "5a9464ad386d277d917a4a9acd79718b58987a2565f2a73ec8e44df1187f466c",
+      "initial_and_limits": "b466e6a829e4cd7f6067d35c47b498ff05447b2cede9b56bfb5350f1c985d668"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.050444459292978,
+            0.050444459292978,
+            0.050290296347603944,
+            0.050290296347603944,
+            0.05018198230896187,
+            0.05018198230896187
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.05018198230896187
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "tight",
+    "method": "pinv",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "tight",
+    "method": "pinv",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "tight",
+    "method": "fixed-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "tight",
+    "method": "fixed-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "tight",
+    "method": "adaptive-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 20,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "tight",
+    "method": "adaptive-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "55dc1ddce7a6d729978f607664de7815c8874144b93e5bce8552e3192dfc8c24",
+      "initial_and_limits": "5665ab52529c0cc100e558f7f0c33653c51e0fbcde1d88ee483f8e40a84bd201"
+    },
+    "actual_cost": {
+      "base_fk": 40,
+      "jacobian": 20,
+      "svd": 20,
+      "extra_fk": 14
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 12,
+      "events": [
+        {
+          "step": 1,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        },
+        {
+          "step": 2,
+          "current_distance": 0.050000000000000044,
+          "baseline_distance": 0.050000000000000044,
+          "independent_candidate_distances": [
+            0.0500000000095,
+            0.050000000004350044,
+            0.05000000000225002,
+            0.05000000001360002,
+            0.050000000000300124,
+            0.050000000021249935
+          ],
+          "accepted": 0,
+          "direction": 0,
+          "minimum_candidate_distance": 0.050000000000300124
+        }
+      ],
+      "remaining_budget": 0
+    },
+    "stationary": 20,
+    "attempts": 12,
+    "skips": 0,
+    "probe_fk": 12,
+    "comparison_fk": 2,
+    "extra_svd": 0,
+    "rejected": 12,
+    "accepted": 0,
+    "budget_exhausted_steps": 18,
+    "rms_m": 0.05000000000000004,
+    "final_m": 0.050000000000000044,
+    "max_error_m": 0.050000000000000044,
+    "peak_rad_s2": 0.0,
+    "peak_velocity": 0.0,
+    "travel_ratio": 0.0,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.0,
+    "nonzero_motion_intervals": 0,
+    "active_adaptive_damping_steps": 20
+  },
+  {
+    "case": "ordinary",
+    "method": "pinv",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "ordinary",
+    "method": "pinv",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.0,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "ordinary",
+    "method": "fixed-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 6.141813967571078e-05,
+    "final_m": 4.356257147389481e-05,
+    "max_error_m": 9.698744216103527e-05,
+    "peak_rad_s2": 7.296601498792299,
+    "peak_velocity": 0.4366134278235023,
+    "travel_ratio": 0.9999616562147936,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6808714139650683,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "case": "ordinary",
+    "method": "fixed-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.008,
+      0.14
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 6.141813967571078e-05,
+    "final_m": 4.356257147389481e-05,
+    "max_error_m": 9.698744216103527e-05,
+    "peak_rad_s2": 7.296601498792299,
+    "peak_velocity": 0.4366134278235023,
+    "travel_ratio": 0.9999616562147936,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6808714139650683,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 80
+  },
+  {
+    "case": "ordinary",
+    "method": "adaptive-dls",
+    "mode": "observe",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  },
+  {
+    "case": "ordinary",
+    "method": "adaptive-dls",
+    "mode": "poll",
+    "policy": {
+      "step_rad": 0.05,
+      "budget": 12
+    },
+    "parameters": [
+      0.025,
+      0.05
+    ],
+    "input_hashes": {
+      "path": "48386425b1ea6385c6f010af2c6237f4da24765039e34e34906f89121d827dc8",
+      "initial_and_limits": "db7b222680bed191f06ac53f4007915278bf8a38e7c9ca1a2aa679452f690dff"
+    },
+    "actual_cost": {
+      "base_fk": 160,
+      "jacobian": 80,
+      "svd": 80
+    },
+    "poll_audit": {
+      "independently_checked_candidate_FK": 0,
+      "events": [],
+      "remaining_budget": 12
+    },
+    "stationary": 0,
+    "attempts": 0,
+    "skips": 0,
+    "probe_fk": 0,
+    "comparison_fk": 0,
+    "extra_svd": 0,
+    "rejected": 0,
+    "accepted": 0,
+    "budget_exhausted_steps": 0,
+    "rms_m": 5.823486648635235e-05,
+    "final_m": 4.3610219806410734e-05,
+    "max_error_m": 8.257405442206939e-05,
+    "peak_rad_s2": 7.308922516086724,
+    "peak_velocity": 0.43675437718172283,
+    "travel_ratio": 1.0001529609593265,
+    "saturated_fraction": 0.0,
+    "executed_rad": 0.6810791968690965,
+    "nonzero_motion_intervals": 80,
+    "active_adaptive_damping_steps": 0
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "removed_duplicate_segments": [
+    {
+      "path": "outputs/v3/segments/comparison-0000-0288.mp4",
+      "bytes": 709057,
+      "sha256": "3506665f88854014cc6d3a70ff67f0d8f6bf306fc4725621f355a860a25c5630",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-0000-0288.mp4",
+      "bytes": 771382,
+      "sha256": "b90a3169b72a23ae4b80c50660e4116901e1a5b4b28822adbbe56886b432dd97",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/comparison-0288-0576.mp4",
+      "bytes": 919506,
+      "sha256": "13fecbe8cc33e2fe6a8d43082491195143ea2caff48a8256cb653f6548115a22",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-0288-0576.mp4",
+      "bytes": 1145337,
+      "sha256": "be37f0fc750bbdb6adcf8a70503c3e21905f7e780926c1462f1b02538d49bc4d",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/comparison-0576-0864.mp4",
+      "bytes": 1015184,
+      "sha256": "4f05ad12ffb8b780610e6d5f5449804313f4d6dd3405dbbd08398ace5a8b286a",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-0576-0864.mp4",
+      "bytes": 1373784,
+      "sha256": "0beaf77de4c575556bb3cbc078ba75ba1225931513bea88d1f04082a3ec01418",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/comparison-0864-1152.mp4",
+      "bytes": 1200772,
+      "sha256": "3fa76cc7c2ba9a37eaebd89875195557f9d8f9c88461bad93b3cae1d850ec0a8",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-0864-1152.mp4",
+      "bytes": 1550884,
+      "sha256": "a58b6e996c85fa9fbda700654468653955585fe7d11343f9daa941df83553166",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/comparison-1152-1440.mp4",
+      "bytes": 1203992,
+      "sha256": "4602e4adb3ffe96d96b2075a095ed6a610a37c65336556c4a859f86dca8ff09d",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-1152-1440.mp4",
+      "bytes": 1468145,
+      "sha256": "255a073a776b96fbe68b3801111fc3c70f48f44784222e9bf5dc7e8a317699a3",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/comparison-1440-1728.mp4",
+      "bytes": 1030107,
+      "sha256": "0f91316c0c8f4031b2b4d1b478dca515f42b2225d13b5c711defbaf6af1e5834",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    },
+    {
+      "path": "outputs/v3/segments/conservative-1440-1728.mp4",
+      "bytes": 1259463,
+      "sha256": "91ba0fd929de499b9e3ba9cb93e1664f75e47b951d3960a4a13b8f3974446b36",
+      "reason": "Duplicate encoded segment; preserved losslessly in the verified full 72-second movie. Segment JSON/CSV/log and checkpoint retained."
+    }
+  ],
+  "removed_bytes": 13647613,
+  "final_movies_unchanged": true,
+  "original_v1_files_modified": false,
+  "checkpoint_storage": "Six original NPZ byte streams retained as 18 lossless 6 MiB-or-smaller parts plus six manifests. Raw NPZ are ignored, reconstructable local caches.",
+  "excluded": "outputs/scratch, Python caches and the raw V3 pair NPZ; no broken movie is a deliverable.",
+  "rebuild": "Use a fresh output directory to regenerate segments. The completed matching final movie is reused by compare-transport."
+}

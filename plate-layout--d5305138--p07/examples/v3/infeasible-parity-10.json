@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "Conflicting distant fixed wells",
+  "plate": {
+    "rows": 2,
+    "columns": 5,
+    "plate_id": "CONFLICTING-DISTANT-FIXED-WELL"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 5
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 5
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay.",
+  "fixed_samples": [
+    {
+      "sample_id": "A",
+      "technical_replicate": 1,
+      "well": "A1"
+    },
+    {
+      "sample_id": "A",
+      "technical_replicate": 2,
+      "well": "A4"
+    }
+  ]
+}

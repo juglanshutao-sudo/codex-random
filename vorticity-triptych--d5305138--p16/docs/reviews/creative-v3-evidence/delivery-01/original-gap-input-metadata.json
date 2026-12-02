@@ -1,0 +1,440 @@
+{
+  "before": {
+    "version": "mac-rk2-bounded-maccormack-1",
+    "config": {
+      "nx": 320,
+      "ny": 180,
+      "dye_scale": 3,
+      "fps": 24,
+      "time_scale": 0.38,
+      "viscosity": 1.6e-05,
+      "drag": 0.085,
+      "cfl": 0.75
+    },
+    "score": {
+      "schema": "tidal-score-1",
+      "title": "潮痕三联 / TIDEMARKS",
+      "seed": 1139,
+      "duration": 72,
+      "fps": 24,
+      "direction": "seam",
+      "chapters": [
+        {
+          "name": "分离",
+          "english": "SEPARATION",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "name": "交换",
+          "english": "EXCHANGE",
+          "start": 24,
+          "end": 48
+        },
+        {
+          "name": "余韵",
+          "english": "AFTERIMAGE",
+          "start": 48,
+          "end": 72
+        }
+      ],
+      "geometry": {
+        "kind": "seam",
+        "gate_x": 0.5,
+        "gate_width": 0.018
+      },
+      "apertures": [
+        {
+          "frame": 0,
+          "gap": 0.0
+        },
+        {
+          "frame": 576,
+          "gap": 0.065
+        },
+        {
+          "frame": 588,
+          "gap": 0.13
+        },
+        {
+          "frame": 600,
+          "gap": 0.195
+        },
+        {
+          "frame": 612,
+          "gap": 0.26
+        },
+        {
+          "frame": 624,
+          "gap": 0.325
+        },
+        {
+          "frame": 636,
+          "gap": 0.39
+        },
+        {
+          "frame": 648,
+          "gap": 0.455
+        },
+        {
+          "frame": 660,
+          "gap": 0.52
+        }
+      ],
+      "forces": [
+        {
+          "kind": "vortex",
+          "start": 0,
+          "end": 24,
+          "x": 0.305,
+          "y": 0.46,
+          "radius": 0.19,
+          "strength": 0.071,
+          "ramp": 3.0,
+          "phase": 0.03883752483750441
+        },
+        {
+          "kind": "vortex",
+          "start": 0,
+          "end": 24,
+          "x": 0.695,
+          "y": 0.54,
+          "radius": 0.19,
+          "strength": 0.064,
+          "ramp": 3.0,
+          "phase": -0.03883752483750441
+        },
+        {
+          "kind": "vortex",
+          "start": 21,
+          "end": 45,
+          "x": 0.5,
+          "y": 0.5,
+          "radius": 0.26,
+          "strength": 0.085,
+          "ramp": 3.0,
+          "phase": 0.0
+        },
+        {
+          "kind": "jet",
+          "start": 24,
+          "end": 39,
+          "x": 0.48,
+          "y": 0.43,
+          "radius": 0.16,
+          "strength": 0.026,
+          "angle": -0.3,
+          "ramp": 4.0
+        },
+        {
+          "kind": "jet",
+          "start": 28,
+          "end": 43,
+          "x": 0.53,
+          "y": 0.59,
+          "radius": 0.15,
+          "strength": 0.026,
+          "angle": 2.84,
+          "ramp": 4.0
+        }
+      ],
+      "emitters": [
+        {
+          "start": 0,
+          "end": 22,
+          "colour": 0,
+          "x": 0.285,
+          "y": 0.36,
+          "orbit_x": 0.048,
+          "orbit_y": 0.075,
+          "period": 16,
+          "phase": 0.03883752483750441,
+          "radius_x": 0.018,
+          "radius_y": 0.049,
+          "rate": 1.1,
+          "ramp": 1.2
+        },
+        {
+          "start": 0,
+          "end": 22,
+          "colour": 1,
+          "x": 0.715,
+          "y": 0.64,
+          "orbit_x": 0.048,
+          "orbit_y": 0.075,
+          "period": 17,
+          "phase": 3.1027524751624953,
+          "radius_x": 0.018,
+          "radius_y": 0.049,
+          "rate": 1.1,
+          "ramp": 1.2
+        },
+        {
+          "start": 25,
+          "end": 43,
+          "colour": 0,
+          "x": 0.395,
+          "y": 0.39,
+          "orbit_x": 0.026,
+          "orbit_y": 0.052,
+          "period": 13,
+          "phase": 0.4,
+          "radius_x": 0.015,
+          "radius_y": 0.035,
+          "rate": 0.88,
+          "ramp": 3
+        },
+        {
+          "start": 25,
+          "end": 43,
+          "colour": 1,
+          "x": 0.605,
+          "y": 0.61,
+          "orbit_x": 0.026,
+          "orbit_y": 0.052,
+          "period": 13,
+          "phase": 3.54,
+          "radius_x": 0.015,
+          "radius_y": 0.035,
+          "rate": 0.88,
+          "ramp": 3
+        }
+      ],
+      "material": {
+        "name": "mineral-on-bone",
+        "paper_seed": 2039,
+        "dye_decay": 0.012,
+        "afterimage_decay": 0.075
+      },
+      "print_seconds": [
+        20.0,
+        42.0,
+        63.0
+      ],
+      "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+    },
+    "frame": 864,
+    "gap": 0.52,
+    "score_hash": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+    "state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723"
+  },
+  "after": {
+    "version": "mac-rk2-bounded-maccormack-1",
+    "config": {
+      "nx": 320,
+      "ny": 180,
+      "dye_scale": 3,
+      "fps": 24,
+      "time_scale": 0.38,
+      "viscosity": 1.6e-05,
+      "drag": 0.085,
+      "cfl": 0.75
+    },
+    "score": {
+      "schema": "tidal-score-1",
+      "title": "潮痕三联 / TIDEMARKS",
+      "seed": 1139,
+      "duration": 72,
+      "fps": 24,
+      "direction": "seam",
+      "chapters": [
+        {
+          "name": "分离",
+          "english": "SEPARATION",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "name": "交换",
+          "english": "EXCHANGE",
+          "start": 24,
+          "end": 48
+        },
+        {
+          "name": "余韵",
+          "english": "AFTERIMAGE",
+          "start": 48,
+          "end": 72
+        }
+      ],
+      "geometry": {
+        "kind": "seam",
+        "gate_x": 0.5,
+        "gate_width": 0.018
+      },
+      "apertures": [
+        {
+          "frame": 0,
+          "gap": 0.0
+        },
+        {
+          "frame": 576,
+          "gap": 0.065
+        },
+        {
+          "frame": 588,
+          "gap": 0.13
+        },
+        {
+          "frame": 600,
+          "gap": 0.195
+        },
+        {
+          "frame": 612,
+          "gap": 0.26
+        },
+        {
+          "frame": 624,
+          "gap": 0.325
+        },
+        {
+          "frame": 636,
+          "gap": 0.39
+        },
+        {
+          "frame": 648,
+          "gap": 0.455
+        },
+        {
+          "frame": 660,
+          "gap": 0.52
+        }
+      ],
+      "forces": [
+        {
+          "kind": "vortex",
+          "start": 0,
+          "end": 24,
+          "x": 0.305,
+          "y": 0.46,
+          "radius": 0.19,
+          "strength": 0.071,
+          "ramp": 3.0,
+          "phase": 0.03883752483750441
+        },
+        {
+          "kind": "vortex",
+          "start": 0,
+          "end": 24,
+          "x": 0.695,
+          "y": 0.54,
+          "radius": 0.19,
+          "strength": 0.064,
+          "ramp": 3.0,
+          "phase": -0.03883752483750441
+        },
+        {
+          "kind": "vortex",
+          "start": 21,
+          "end": 45,
+          "x": 0.5,
+          "y": 0.5,
+          "radius": 0.26,
+          "strength": 0.085,
+          "ramp": 3.0,
+          "phase": 0.0
+        },
+        {
+          "kind": "jet",
+          "start": 24,
+          "end": 39,
+          "x": 0.48,
+          "y": 0.43,
+          "radius": 0.16,
+          "strength": 0.026,
+          "angle": -0.3,
+          "ramp": 4.0
+        },
+        {
+          "kind": "jet",
+          "start": 28,
+          "end": 43,
+          "x": 0.53,
+          "y": 0.59,
+          "radius": 0.15,
+          "strength": 0.026,
+          "angle": 2.84,
+          "ramp": 4.0
+        }
+      ],
+      "emitters": [
+        {
+          "start": 0,
+          "end": 22,
+          "colour": 0,
+          "x": 0.285,
+          "y": 0.36,
+          "orbit_x": 0.048,
+          "orbit_y": 0.075,
+          "period": 16,
+          "phase": 0.03883752483750441,
+          "radius_x": 0.018,
+          "radius_y": 0.049,
+          "rate": 1.1,
+          "ramp": 1.2
+        },
+        {
+          "start": 0,
+          "end": 22,
+          "colour": 1,
+          "x": 0.715,
+          "y": 0.64,
+          "orbit_x": 0.048,
+          "orbit_y": 0.075,
+          "period": 17,
+          "phase": 3.1027524751624953,
+          "radius_x": 0.018,
+          "radius_y": 0.049,
+          "rate": 1.1,
+          "ramp": 1.2
+        },
+        {
+          "start": 25,
+          "end": 43,
+          "colour": 0,
+          "x": 0.395,
+          "y": 0.39,
+          "orbit_x": 0.026,
+          "orbit_y": 0.052,
+          "period": 13,
+          "phase": 0.4,
+          "radius_x": 0.015,
+          "radius_y": 0.035,
+          "rate": 0.88,
+          "ramp": 3
+        },
+        {
+          "start": 25,
+          "end": 43,
+          "colour": 1,
+          "x": 0.605,
+          "y": 0.61,
+          "orbit_x": 0.026,
+          "orbit_y": 0.052,
+          "period": 13,
+          "phase": 3.54,
+          "radius_x": 0.015,
+          "radius_y": 0.035,
+          "rate": 0.88,
+          "ramp": 3
+        }
+      ],
+      "material": {
+        "name": "mineral-on-bone",
+        "paper_seed": 2039,
+        "dye_decay": 0.012,
+        "afterimage_decay": 0.075
+      },
+      "print_seconds": [
+        20.0,
+        42.0,
+        63.0
+      ],
+      "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+    },
+    "frame": 864,
+    "gap": 0.0,
+    "score_hash": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+    "state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723"
+  }
+}

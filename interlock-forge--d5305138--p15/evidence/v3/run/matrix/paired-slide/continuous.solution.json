@@ -1,0 +1,210 @@
+{
+  "active_expansion": true,
+  "active_phase": "complete",
+  "bounds": {
+    "max_depth": 40,
+    "max_group": 3,
+    "max_nodes": 50000,
+    "max_seconds": 120,
+    "max_states": 100000,
+    "max_work": 5000000,
+    "radius": 6
+  },
+  "clipped": {
+    "depth": 0,
+    "radius": 0
+  },
+  "discovered": 287,
+  "discovery_digest_sha256": "d69757f1a135244e7ed396b904d1eb3d48da12454fca13ad61a9356f8e640d6e",
+  "elapsed_seconds": 0.057715,
+  "expanded": 47,
+  "finished": true,
+  "first_release": {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "expanded": 2,
+    "minimum_level": 2,
+    "minimum_proven": true,
+    "reason": "certificate_found",
+    "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+    "status": "solved",
+    "witness": [
+      {
+        "axis": "z",
+        "distance": -1,
+        "kind": "prepare",
+        "pieces": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "axis": "x",
+        "distance": 4,
+        "kind": "remove",
+        "pieces": [
+          "A"
+        ]
+      }
+    ]
+  },
+  "frontier": 239,
+  "initial_group_moves": 2,
+  "initial_single_moves": 0,
+  "metrics": {
+    "group_preparations": 1,
+    "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+    "level_profile": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "preparation_unit_moves": 1,
+    "recursive_prefix_depth": 0,
+    "removal_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "motion_model": "integer axial translations, no rotation; extracted parts set aside",
+  "moves": [
+    {
+      "axis": "z",
+      "distance": -1,
+      "kind": "prepare",
+      "pieces": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 4,
+      "kind": "remove",
+      "pieces": [
+        "A"
+      ]
+    },
+    {
+      "axis": "y",
+      "distance": 5,
+      "kind": "remove",
+      "pieces": [
+        "B"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 4,
+      "kind": "remove",
+      "pieces": [
+        "C"
+      ]
+    },
+    {
+      "axis": "x",
+      "distance": 2,
+      "kind": "remove",
+      "pieces": [
+        "D"
+      ]
+    }
+  ],
+  "parent_digest_sha256": "d8a691a59f6159edda46f08487ce1dc7ce2443718cef970fec374acdd8b78f89",
+  "partial": false,
+  "pending_admission": false,
+  "reason": "certificate_found",
+  "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+  "resumable": false,
+  "runtime": {
+    "checkpoint_loads": 0,
+    "geometry_rebuilds": 1,
+    "parent_edges_validated": 0,
+    "policy_states_validated": 0,
+    "setup_seconds": 0.0024300829991261708
+  },
+  "schema": 1,
+  "search_tasks": [
+    {
+      "active_expansion": true,
+      "discovered": 287,
+      "discovery_digest_sha256": "d69757f1a135244e7ed396b904d1eb3d48da12454fca13ad61a9356f8e640d6e",
+      "expanded": 47,
+      "frontier": 239,
+      "kind": "full_disassembly",
+      "parent_digest_sha256": "d8a691a59f6159edda46f08487ce1dc7ce2443718cef970fec374acdd8b78f89",
+      "pending_admission": false,
+      "reason": "certificate_found",
+      "status": "solved",
+      "work": {
+        "admissions": 286,
+        "blocked": 2386,
+        "candidate_queries": 3655,
+        "depth_clips": 0,
+        "duplicates": 983,
+        "expanded": 47,
+        "group_queries": 3264,
+        "radius_clips": 0,
+        "ray_queries": 391,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 3988
+      }
+    },
+    {
+      "active_expansion": true,
+      "discovered": 3,
+      "discovery_digest_sha256": "d59d8964559135595dc1c290b601cd7b0a5b8a76934431826c00ea6dd42bcf18",
+      "expanded": 2,
+      "frontier": 0,
+      "kind": "first_release",
+      "parent_digest_sha256": "68a61722e27fb193aa48699f73b47f73caa255ffb8b8d7baa3a6617b9d37c9cf",
+      "pending_admission": false,
+      "reason": "certificate_found",
+      "status": "solved",
+      "work": {
+        "admissions": 2,
+        "blocked": 88,
+        "candidate_queries": 91,
+        "depth_clips": 0,
+        "duplicates": 1,
+        "expanded": 2,
+        "group_queries": 84,
+        "radius_clips": 0,
+        "ray_queries": 7,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 95
+      }
+    }
+  ],
+  "session_work_units": 4083,
+  "solver": "integer-axial-fifo-2",
+  "status": "solved",
+  "targets": {
+    "first_key": "A",
+    "min_first_level": 2,
+    "recursive_depth": 0,
+    "removal_order": []
+  },
+  "targets_met": true,
+  "work": {
+    "admissions": 286,
+    "blocked": 2386,
+    "candidate_queries": 3655,
+    "depth_clips": 0,
+    "duplicates": 983,
+    "expanded": 47,
+    "group_queries": 3264,
+    "radius_clips": 0,
+    "ray_queries": 391,
+    "strict_checks": 0,
+    "strict_rejections": 0,
+    "units": 3988
+  }
+}

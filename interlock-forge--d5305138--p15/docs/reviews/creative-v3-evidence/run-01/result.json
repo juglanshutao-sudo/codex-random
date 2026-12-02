@@ -1,0 +1,1123 @@
+{
+  "search_matrix": {
+    "apprentice": {
+      "split_equals_all_logical_fields": true,
+      "logical_sha256": "4fe43e4c4e3b8dd240299feba50b70156221c7cc5dfff37eb705c8f97b1aaf35",
+      "cuts": [
+        {
+          "requested_additional_work": 0,
+          "work_units": 0,
+          "phase": 0,
+          "current": [
+            null,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "44db61af19525615410485c4474df9c18f1cf29b8fe050bf51c0b0068702783c",
+          "logical_sha256": "44ac6798037a7f302ff96c87182158b4ffb19befdbcba81af2058e3dca547784"
+        },
+        {
+          "requested_additional_work": 1,
+          "work_units": 1,
+          "phase": 0,
+          "current": [
+            0,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "47528fcf10d84c2a586f7121a05e91b4d84d2f1f46ccdeeab8740e45854424e4",
+          "logical_sha256": "982acb7546cbda87195fa3125cda579bade551b807e612ec9bc77aef7539a7f6"
+        },
+        {
+          "requested_additional_work": 7,
+          "work_units": 8,
+          "phase": 0,
+          "current": [
+            null,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "ef3b4d54091cce9a41d7346a35de41a471f2afe3cf3c9ac45a5e0b28307fe055",
+          "logical_sha256": "2a6fbfcf4e9efd0a15146328eab483651495485595f438b56eb6e654dce8e65e"
+        },
+        {
+          "requested_additional_work": 59,
+          "work_units": 47,
+          "phase": 2,
+          "current": [
+            1,
+            6
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "6978a3fcbaa2d4e1e3b8bf2847dd1fc53bec4089e2e61de01f15f782f38f118e",
+          "logical_sha256": "4fe43e4c4e3b8dd240299feba50b70156221c7cc5dfff37eb705c8f97b1aaf35"
+        }
+      ],
+      "session_work_units": 47,
+      "first_level": 1,
+      "recursive_prefix_depth": 1,
+      "independent_whole_segment_sweep": {
+        "full_motion_intervals_including_reverse": 6,
+        "voxel_pair_intervals_checked": 2456,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "legacy_certificate_sweep": {
+        "full_motion_intervals_including_reverse": 6,
+        "voxel_pair_intervals_checked": 2456,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "independent_first_graph": {
+        "nodes": 2,
+        "expanded": 1,
+        "units": 8,
+        "level": 1,
+        "full_discovery_parent_action_queue_equality": true
+      },
+      "independent_full_graph": {
+        "nodes": 6,
+        "expanded": 3,
+        "units": 39,
+        "full_discovery_parent_action_queue_equality": true
+      }
+    },
+    "paired-slide": {
+      "split_equals_all_logical_fields": true,
+      "logical_sha256": "5adf7bf055e952b2e61c5caa70cf6ab18bc7d467b34a7c695c181cbe9251a021",
+      "cuts": [
+        {
+          "requested_additional_work": 0,
+          "work_units": 0,
+          "phase": 0,
+          "current": [
+            null,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "3f895c4ea051090cc061d000173a5d2f40413d3d9e70360209756b05fa268320",
+          "logical_sha256": "7e7f43c37fb034a50a35c4d419cc8d5e0ac04b52068fa862abd66e58f528a038"
+        },
+        {
+          "requested_additional_work": 1,
+          "work_units": 1,
+          "phase": 0,
+          "current": [
+            0,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "caafaf886f966ea4a91f51746860027e5b1b3398833a6bd37cebf2c8c39dd62e",
+          "logical_sha256": "8a6ce5b69d612eb7530974202bf01b172fdcf3e88a5857d47b0489b9406ab3c9"
+        },
+        {
+          "requested_additional_work": 7,
+          "work_units": 8,
+          "phase": 0,
+          "current": [
+            7,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "84a9ba1d416864a80bd8f58daa74b17acb36337e892f0c1c1fc85ef6d639c2aa",
+          "logical_sha256": "702614b8f04b583418d514ba66c6993ec561313f72e80520d86f3bf90bced3fb"
+        },
+        {
+          "requested_additional_work": 59,
+          "work_units": 67,
+          "phase": 0,
+          "current": [
+            65,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "1d59a16131d3c60d100192f019239092549491a4a206c4de2ac38eb0dc43f6da",
+          "logical_sha256": "64ded07d1f5c4e5d5543409d487140acc9a1c9fbe99f08a4de5a55fb625fa6c5"
+        },
+        {
+          "requested_additional_work": 131,
+          "work_units": 198,
+          "phase": 0,
+          "current": [
+            7,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "fa3ac60574ba482682eab9cd8fe58883c21f74eddf16ab0a72e84849520e7d80",
+          "logical_sha256": "ae4f9890ce2eb66e4870059c879510967b87730122180d6bf008cc076bb37a7c"
+        },
+        {
+          "requested_additional_work": 1301,
+          "work_units": 1499,
+          "phase": 0,
+          "current": [
+            37,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "93c4702e01d9ba747b87a8020dd9717c4bedbfe82a306f5ed03adefd205e6e86",
+          "logical_sha256": "3b340e7b1edad2c813c0795ccb521d6eff29eb322b0a73305c7f5b1a7dfb323a"
+        },
+        {
+          "requested_additional_work": 5003,
+          "work_units": 4083,
+          "phase": 2,
+          "current": [
+            1,
+            1
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "f50b68b39d43b3bed2c02888ef0294009c7894f77f264bf18bbac3876b1eb6f8",
+          "logical_sha256": "5adf7bf055e952b2e61c5caa70cf6ab18bc7d467b34a7c695c181cbe9251a021"
+        }
+      ],
+      "session_work_units": 4083,
+      "first_level": 2,
+      "recursive_prefix_depth": 0,
+      "independent_whole_segment_sweep": {
+        "full_motion_intervals_including_reverse": 10,
+        "voxel_pair_intervals_checked": 4752,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "legacy_certificate_sweep": {
+        "full_motion_intervals_including_reverse": 10,
+        "voxel_pair_intervals_checked": 4752,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "independent_first_graph": {
+        "nodes": 3,
+        "expanded": 2,
+        "units": 95,
+        "level": 2,
+        "full_discovery_parent_action_queue_equality": true
+      },
+      "independent_full_graph": {
+        "nodes": 287,
+        "expanded": 47,
+        "units": 3988,
+        "full_discovery_parent_action_queue_equality": true
+      }
+    },
+    "changed-key": {
+      "split_equals_all_logical_fields": true,
+      "logical_sha256": "fcd4aa17b5480d848f64c93ff038bd2967403a45a107be8ea6b6e7d4b2362c55",
+      "cuts": [
+        {
+          "requested_additional_work": 0,
+          "work_units": 0,
+          "phase": 0,
+          "current": [
+            null,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "caf66247c4f699fdd5e3f036469735d19fe2b0b67b3b3197ea795bb7f844956b",
+          "logical_sha256": "84d941e8d18dbeba468d63641c09059c83c39b633936ce54b3a40cc91bf68e44"
+        },
+        {
+          "requested_additional_work": 1,
+          "work_units": 1,
+          "phase": 0,
+          "current": [
+            0,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "282de2a011c1f637bb5a4e410791db85797868297208e025b0ccf4543448b0a0",
+          "logical_sha256": "cd215247c36cde661573624766ff7851a1166b9335b399eb43b90b6ace6cb4bc"
+        },
+        {
+          "requested_additional_work": 7,
+          "work_units": 8,
+          "phase": 0,
+          "current": [
+            7,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "0099c6fbef3e85c88416b19dc441d01196ddba1f3eef18b18bf507e36648da98",
+          "logical_sha256": "d01812840f63257c3dbd3791b23ad94d111ee7bd8533577ce0aba0fdbd52d834"
+        },
+        {
+          "requested_additional_work": 59,
+          "work_units": 67,
+          "phase": 0,
+          "current": [
+            65,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "ee877727317d1a4596182fca0e5d37d3e8f1b46c734d085bd37d226266682eb7",
+          "logical_sha256": "0b1b48ae979e2d44e64ade12fc0157250021c225843612a500c3b7e987823b20"
+        },
+        {
+          "requested_additional_work": 131,
+          "work_units": 198,
+          "phase": 0,
+          "current": [
+            9,
+            null
+          ],
+          "pending": [
+            true,
+            false
+          ],
+          "checkpoint_sha256": "53e5a462b53045ef7e6584ba27a8a92a69fdfcbe453b470e7b8a8d2145b2cc1f",
+          "logical_sha256": "7ee8757461b6aeca24fcf05a601f139a2665873887d6d565c0e1ea89f1f319a4"
+        },
+        {
+          "requested_additional_work": 1301,
+          "work_units": 1499,
+          "phase": 0,
+          "current": [
+            19,
+            null
+          ],
+          "pending": [
+            true,
+            false
+          ],
+          "checkpoint_sha256": "d47bf7a2c32cc506341946f1a622e31a47062b9399aa270460e792d4ab294402",
+          "logical_sha256": "ffec32c171d811181b957ff28796cc80d39f9319c36f9f86c9860e2169532a6a"
+        },
+        {
+          "requested_additional_work": 5003,
+          "work_units": 6502,
+          "phase": 0,
+          "current": [
+            82,
+            null
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "9f25b9197e6943cc6872c66678d5958500e9dda7307e1bf4c407264855f144b0",
+          "logical_sha256": "decf310b49731f5c465c52c123d3c89ded40146d212d00c0c9fb444b6f21db64"
+        },
+        {
+          "requested_additional_work": 1000000,
+          "work_units": 108190,
+          "phase": 2,
+          "current": [
+            1,
+            3
+          ],
+          "pending": [
+            false,
+            false
+          ],
+          "checkpoint_sha256": "f634f2de3d393943f869ef34cad5e776d382fcd549334534d482477feb5efac4",
+          "logical_sha256": "fcd4aa17b5480d848f64c93ff038bd2967403a45a107be8ea6b6e7d4b2362c55"
+        }
+      ],
+      "session_work_units": 108190,
+      "first_level": 3,
+      "recursive_prefix_depth": 0,
+      "independent_whole_segment_sweep": {
+        "full_motion_intervals_including_reverse": 12,
+        "voxel_pair_intervals_checked": 6798,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "legacy_certificate_sweep": {
+        "full_motion_intervals_including_reverse": 12,
+        "voxel_pair_intervals_checked": 6798,
+        "returned_exactly": true,
+        "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+      },
+      "independent_first_graph": {
+        "nodes": 28,
+        "expanded": 6,
+        "units": 486,
+        "level": 3,
+        "full_discovery_parent_action_queue_equality": true
+      }
+    },
+    "asymmetric_small": {
+      "nodes": 125,
+      "units": 753,
+      "full_discovery_and_parent_equality": true
+    }
+  },
+  "budgets_and_checkpoint_negatives": {
+    "pending_admission": {
+      "before_work": 43,
+      "after_work": 44,
+      "candidate_not_repeated": true,
+      "saved_pending_became_exact_node": true,
+      "cursor_unchanged": true
+    },
+    "node_work": {
+      "intermediate_work": 92,
+      "final_work": 4083,
+      "counts_not_reset": true
+    },
+    "time_budget": {
+      "initial_units": 0,
+      "final_units": 4083,
+      "elapsed_cumulative": true
+    },
+    "single_only": {
+      "status": "unknown",
+      "finished": true,
+      "reason": "frontier_exhausted",
+      "minimum_proven": false
+    },
+    "depth_one": {
+      "status": "unknown",
+      "finished": true,
+      "reason": "frontier_exhausted",
+      "minimum_proven": false
+    },
+    "radius_zero": {
+      "status": "unknown",
+      "finished": true,
+      "reason": "frontier_exhausted",
+      "minimum_proven": false
+    },
+    "full_done_first_pending": {
+      "units": 39,
+      "status": "unknown",
+      "finished": false,
+      "active_phase": "first_release"
+    },
+    "stale_writer": "checkpoint changed since loading; save this branch to a new path",
+    "resealed_structural_damage": {
+      "queue-missing": "frontier missing, duplicated or out of FIFO order",
+      "cursor-outside": "candidate cursor out of range",
+      "parent-self": "invalid parent index or depth relation",
+      "work-reset": "inconsistent accumulated search work",
+      "version": "incompatible checkpoint engine/software version"
+    },
+    "integrity_boundary": "checksum and structural invariants are not authentication or a proof against deliberately resealed omitted history"
+  },
+  "new_process_workflow": {
+    "initial_work": 43,
+    "after_admission": 44,
+    "after_cursor": 117,
+    "final_work": 108190,
+    "all_search_tasks_equal_continuous": true,
+    "first_level": 3,
+    "independent_whole_segment_sweep": {
+      "full_motion_intervals_including_reverse": 12,
+      "voxel_pair_intervals_checked": 6798,
+      "returned_exactly": true,
+      "method": "strict intersection of open collision-time intervals over each entire move, forward and reverse; independent of unit-substep production validator"
+    },
+    "invalid_edit_unchanged": true,
+    "wrong_config_and_identity_rejected": true
+  },
+  "actual_signals": {
+    "SIGINT": {
+      "paused_work": 1582,
+      "final_work": 108190,
+      "same_full_result": true
+    },
+    "SIGTERM": {
+      "paused_work": 1720,
+      "final_work": 108190,
+      "same_full_result": true
+    }
+  },
+  "manufacturing": {
+    "count": 19,
+    "meshes": [
+      {
+        "design": "apprentice",
+        "piece": "A",
+        "path": "examples/exports/apprentice/A.stl",
+        "sha256": "d1e3a513fc45773d7a3b38143d4a48b88ebb235ca56cdcd917d1f177b675739a",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 184,
+        "triangles": 364,
+        "edges": 546,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 43795.11277129222,
+        "bounds_mm": [
+          [
+            12.119999885559082,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 43795.10937600001,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0033952922094613314
+      },
+      {
+        "design": "apprentice",
+        "piece": "B",
+        "path": "examples/exports/apprentice/B.stl",
+        "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 64,
+        "triangles": 128,
+        "edges": 192,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 13310.439529533205,
+        "bounds_mm": [
+          [
+            24.1200008392334,
+            0.11999999731779099,
+            24.1200008392334
+          ],
+          [
+            47.880001068115234,
+            35.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 13310.438400000005,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.001129533200582955
+      },
+      {
+        "design": "apprentice",
+        "piece": "D",
+        "path": "examples/exports/apprentice/D.stl",
+        "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 232,
+        "triangles": 460,
+        "edges": 690,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 50364.277241026386,
+        "bounds_mm": [
+          [
+            0.11999999731779099,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 50364.27417600001,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0030650263724965043
+      },
+      {
+        "design": "paired-slide",
+        "piece": "A",
+        "path": "examples/exports/paired-slide/A.stl",
+        "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 80,
+        "triangles": 156,
+        "edges": 234,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 16630.26105673855,
+        "bounds_mm": [
+          [
+            12.119999885559082,
+            24.1200008392334,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 16630.258176000007,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0028807385424443055
+      },
+      {
+        "design": "paired-slide",
+        "piece": "B",
+        "path": "examples/exports/paired-slide/B.stl",
+        "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 64,
+        "triangles": 128,
+        "edges": 192,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 13310.439529533205,
+        "bounds_mm": [
+          [
+            24.1200008392334,
+            0.11999999731779099,
+            24.1200008392334
+          ],
+          [
+            47.880001068115234,
+            35.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 13310.438400000005,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.001129533200582955
+      },
+      {
+        "design": "paired-slide",
+        "piece": "C",
+        "path": "examples/exports/paired-slide/C.stl",
+        "sha256": "9074f0300655246ccddeecbba52f6898975fae7053e02c42b670c63ff4465478",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 120,
+        "triangles": 236,
+        "edges": 354,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 26859.32804943811,
+        "bounds_mm": [
+          [
+            12.119999885559082,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            23.8799991607666
+          ]
+        ],
+        "independent_erosion_volume_mm3": 26859.32697600002,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.001073438092134893
+      },
+      {
+        "design": "paired-slide",
+        "piece": "D",
+        "path": "examples/exports/paired-slide/D.stl",
+        "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 232,
+        "triangles": 460,
+        "edges": 690,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 50364.277241026386,
+        "bounds_mm": [
+          [
+            0.11999999731779099,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 50364.27417600001,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0030650263724965043
+      },
+      {
+        "design": "changed-key",
+        "piece": "A",
+        "path": "examples/exports/changed-key/A.stl",
+        "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 80,
+        "triangles": 156,
+        "edges": 234,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 16630.26105673855,
+        "bounds_mm": [
+          [
+            12.119999885559082,
+            24.1200008392334,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 16630.258176000007,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0028807385424443055
+      },
+      {
+        "design": "changed-key",
+        "piece": "B",
+        "path": "examples/exports/changed-key/B.stl",
+        "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 64,
+        "triangles": 128,
+        "edges": 192,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 13310.439529533205,
+        "bounds_mm": [
+          [
+            24.1200008392334,
+            0.11999999731779099,
+            24.1200008392334
+          ],
+          [
+            47.880001068115234,
+            35.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 13310.438400000005,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.001129533200582955
+      },
+      {
+        "design": "changed-key",
+        "piece": "C",
+        "path": "examples/exports/changed-key/C.stl",
+        "sha256": "6a4647efa3053964ee8747c04ba44273dd41be955ba3687bade98155e44d5291",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 128,
+        "triangles": 252,
+        "edges": 378,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 28518.899267038978,
+        "bounds_mm": [
+          [
+            0.11999999731779099,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            23.8799991607666
+          ]
+        ],
+        "independent_erosion_volume_mm3": 28518.898176000017,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.0010910389610216953
+      },
+      {
+        "design": "changed-key",
+        "piece": "D",
+        "path": "examples/exports/changed-key/D.stl",
+        "sha256": "199682da1781103613ea6cbbbdc4507cf7f2ba9f0f12963ae9917c863341da58",
+        "pitch_mm": 12.0,
+        "inset_mm": 0.12,
+        "vertices": 224,
+        "triangles": 444,
+        "edges": 666,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 48670.83725570343,
+        "bounds_mm": [
+          [
+            0.11999999731779099,
+            0.11999999731779099,
+            0.11999999731779099
+          ],
+          [
+            47.880001068115234,
+            47.880001068115234,
+            47.880001068115234
+          ]
+        ],
+        "independent_erosion_volume_mm3": 48670.83417600001,
+        "max_bound_error_mm": 1.0681152318170462e-06,
+        "volume_error_mm3": 0.00307970341964392
+      },
+      {
+        "design": "author-v3",
+        "piece": "A",
+        "path": "evidence/v3/run/custom/parts/A.stl",
+        "sha256": "b647315d55bdc48dc2f57bedccd0a2605fce341579891a997d50c8c3a8d52100",
+        "pitch_mm": 10.0,
+        "inset_mm": 0.15,
+        "vertices": 80,
+        "triangles": 156,
+        "edges": 234,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 9438.971745008272,
+        "bounds_mm": [
+          [
+            10.149999618530273,
+            20.149999618530273,
+            0.15000000596046448
+          ],
+          [
+            39.849998474121094,
+            39.849998474121094,
+            39.849998474121094
+          ]
+        ],
+        "independent_erosion_volume_mm3": 9438.973000000004,
+        "max_bound_error_mm": 1.5258789076710855e-06,
+        "volume_error_mm3": 0.001254991731912014
+      },
+      {
+        "design": "author-v3",
+        "piece": "B",
+        "path": "evidence/v3/run/custom/parts/B.stl",
+        "sha256": "c7335ab8bef19a8dc20460451107c7a25eec1a4bc988e95644ebf52c038b9974",
+        "pitch_mm": 10.0,
+        "inset_mm": 0.15,
+        "vertices": 64,
+        "triangles": 128,
+        "edges": 192,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 7556.299754342679,
+        "bounds_mm": [
+          [
+            20.149999618530273,
+            0.15000000596046448,
+            20.149999618530273
+          ],
+          [
+            39.849998474121094,
+            29.850000381469727,
+            39.849998474121094
+          ]
+        ],
+        "independent_erosion_volume_mm3": 7556.300000000004,
+        "max_bound_error_mm": 1.5258789076710855e-06,
+        "volume_error_mm3": 0.0002456573247400229
+      },
+      {
+        "design": "author-v3",
+        "piece": "C",
+        "path": "evidence/v3/run/custom/parts/C.stl",
+        "sha256": "1816d7ba2dae41f102267db2bdd870aadd777c3cab49cf4e55ec76aacf76f66d",
+        "pitch_mm": 10.0,
+        "inset_mm": 0.15,
+        "vertices": 128,
+        "triangles": 252,
+        "edges": 378,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 16258.973160243519,
+        "bounds_mm": [
+          [
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448
+          ],
+          [
+            39.849998474121094,
+            39.849998474121094,
+            19.850000381469727
+          ]
+        ],
+        "independent_erosion_volume_mm3": 16258.972999999996,
+        "max_bound_error_mm": 1.5258789076710855e-06,
+        "volume_error_mm3": 0.00016024352225940675
+      },
+      {
+        "design": "author-v3",
+        "piece": "D",
+        "path": "evidence/v3/run/custom/parts/D.stl",
+        "sha256": "27ae839a011f0497e7d7095ea52d40807aa1c460e0b45c2ad256add0848591ed",
+        "pitch_mm": 10.0,
+        "inset_mm": 0.15,
+        "vertices": 224,
+        "triangles": 444,
+        "edges": 666,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 27753.47118370828,
+        "bounds_mm": [
+          [
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448
+          ],
+          [
+            39.849998474121094,
+            39.849998474121094,
+            39.849998474121094
+          ]
+        ],
+        "independent_erosion_volume_mm3": 27753.47299999997,
+        "max_bound_error_mm": 1.5258789076710855e-06,
+        "volume_error_mm3": 0.001816291689465288
+      },
+      {
+        "design": "reviewer-new",
+        "piece": "A",
+        "path": "docs/reviews/creative-v3-evidence/run-01/workflow/parts/A.stl",
+        "sha256": "b545b79aed09e0c6e7338e41f0ad483c6a9e29c307ae172516262aa6b941e48c",
+        "pitch_mm": 11.4,
+        "inset_mm": 0.17,
+        "vertices": 80,
+        "triangles": 156,
+        "edges": 234,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 13989.039078052854,
+        "bounds_mm": [
+          [
+            11.569999694824219,
+            22.969999313354492,
+            0.17000000178813934
+          ],
+          [
+            45.43000030517578,
+            45.43000030517578,
+            45.43000030517578
+          ]
+        ],
+        "independent_erosion_volume_mm3": 13989.037495999994,
+        "max_bound_error_mm": 6.866455102283453e-07,
+        "volume_error_mm3": 0.0015820528606127482
+      },
+      {
+        "design": "reviewer-new",
+        "piece": "B",
+        "path": "docs/reviews/creative-v3-evidence/run-01/workflow/parts/B.stl",
+        "sha256": "4ff35506afc63184fd52ac3b567e260a5062e7d5755c79944922becde8b54337",
+        "pitch_mm": 11.4,
+        "inset_mm": 0.17,
+        "vertices": 64,
+        "triangles": 128,
+        "edges": 192,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 11198.781132620468,
+        "bounds_mm": [
+          [
+            22.969999313354492,
+            0.17000000178813934,
+            22.969999313354492
+          ],
+          [
+            45.43000030517578,
+            34.029998779296875,
+            45.43000030517578
+          ]
+        ],
+        "independent_erosion_volume_mm3": 11198.780879999997,
+        "max_bound_error_mm": 1.2207031261368684e-06,
+        "volume_error_mm3": 0.00025262047165597323
+      },
+      {
+        "design": "reviewer-new",
+        "piece": "C",
+        "path": "docs/reviews/creative-v3-evidence/run-01/workflow/parts/C.stl",
+        "sha256": "480bd9d08c7bb9babd8ffa006dcdaa4b55c11c5feff248f87d5bf387551983a5",
+        "pitch_mm": 11.4,
+        "inset_mm": 0.17,
+        "vertices": 128,
+        "triangles": 252,
+        "edges": 378,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 24094.72573632993,
+        "bounds_mm": [
+          [
+            0.17000000178813934,
+            0.17000000178813934,
+            0.17000000178813934
+          ],
+          [
+            45.43000030517578,
+            45.43000030517578,
+            22.6299991607666
+          ]
+        ],
+        "independent_erosion_volume_mm3": 24094.727096000013,
+        "max_bound_error_mm": 8.392333974427402e-07,
+        "volume_error_mm3": 0.0013596700846392196
+      },
+      {
+        "design": "reviewer-new",
+        "piece": "D",
+        "path": "docs/reviews/creative-v3-evidence/run-01/workflow/parts/D.stl",
+        "sha256": "167b32013d559b9e05ae09c6d6e269eaa647561d73d88f469726dd7b7887234e",
+        "pitch_mm": 11.4,
+        "inset_mm": 0.17,
+        "vertices": 224,
+        "triangles": 444,
+        "edges": 666,
+        "closed_oriented_single_surface": true,
+        "all_vertex_links_single_cycle": true,
+        "volume_mm3": 41128.67581482313,
+        "bounds_mm": [
+          [
+            0.17000000178813934,
+            0.17000000178813934,
+            0.17000000178813934
+          ],
+          [
+            45.43000030517578,
+            45.43000030517578,
+            45.43000030517578
+          ]
+        ],
+        "independent_erosion_volume_mm3": 41128.675496,
+        "max_bound_error_mm": 3.051757815342171e-07,
+        "volume_error_mm3": 0.0003188231275998987
+      }
+    ],
+    "openscad_actual_readback": {
+      "vertices": 80,
+      "triangles": 156,
+      "edges": 234,
+      "closed_oriented_single_surface": true,
+      "all_vertex_links_single_cycle": true,
+      "volume_mm3": 13989.039078052854,
+      "bounds_mm": [
+        [
+          11.569999694824219,
+          22.969999313354492,
+          0.17000000178813934
+        ],
+        [
+          45.43000030517578,
+          45.43000030517578,
+          45.43000030517578
+        ]
+      ]
+    },
+    "method": "reviewer binary STL unpack, exact float vertex welding, opposite oriented edge incidence, connected face graph, every vertex link a single cycle, signed volume, independent orthogonal erosion arrangement integration"
+  },
+  "endpoint_safe_crossing_rejected": true,
+  "media": {
+    "paired-slide": {
+      "sha256": "6fd0a54142dbd1a97e69ebd075dc0e7aeadc3d9652a35bad730f07f0ac7e795b",
+      "bytes": 148706,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1100,
+            "height": 760,
+            "avg_frame_rate": "12/1",
+            "duration": "16.666667",
+            "nb_read_frames": "200"
+          }
+        ]
+      },
+      "full_decode_exit": 0
+    },
+    "changed-key": {
+      "sha256": "450c47e6e0ce3f2e0b58b46bb4e3c8a4f3f8cf5e4e686423a71feeb2ea4c3f24",
+      "bytes": 172249,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1100,
+            "height": 760,
+            "avg_frame_rate": "12/1",
+            "duration": "19.333333",
+            "nb_read_frames": "232"
+          }
+        ]
+      },
+      "full_decode_exit": 0
+    },
+    "author-v3": {
+      "sha256": "6c8aee4ca7851302c9d47ca835f629a79836699327674458f2a7ac6be0fa3086",
+      "bytes": 172801,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1100,
+            "height": 760,
+            "avg_frame_rate": "12/1",
+            "duration": "19.333333",
+            "nb_read_frames": "232"
+          }
+        ]
+      },
+      "full_decode_exit": 0
+    },
+    "reviewer-new": {
+      "sha256": "da856d3acbde813ef8877118c796dcfe27cfdfbd3839e055522f1f242068f5e2",
+      "bytes": 174180,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1100,
+            "height": 760,
+            "avg_frame_rate": "12/1",
+            "duration": "19.333333",
+            "nb_read_frames": "232"
+          }
+        ]
+      },
+      "full_decode_exit": 0
+    }
+  },
+  "complete": true
+}

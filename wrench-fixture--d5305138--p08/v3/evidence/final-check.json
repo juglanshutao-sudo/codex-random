@@ -1,0 +1,138 @@
+{
+  "checked_utc": "2026-12-02T15:14:26.692211+00:00",
+  "passed": true,
+  "version": "1.1.1",
+  "source_sha256": "621662aceab9450a978b1f7bf630bd4e78f6879557a6d27d13f651998c4573e7",
+  "artifact_sha256": "1e7c363dd6d4297ea8109405e131629be606708dfe3944c2409f9268ee35fbce",
+  "source_files_current": 42,
+  "artifact_files_current": 190,
+  "recorded_top_level_subprocesses_expected": 34,
+  "separately_recorded_original_probe_clis": 3,
+  "unit_tests_in_execution_record": 55,
+  "finite_json_files": 168,
+  "figures_structurally_checked": [
+    {
+      "path": "v3/demo/edited/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/budget-limit/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/bench/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/study-comparison",
+      "png_width": 2240,
+      "png_height": 960,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/evidence/ops-v3-001/render-green-200/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/evidence/ops-v3-001/render-green-subnormal/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    }
+  ],
+  "local_markdown_links_checked": [
+    {
+      "document": "README.md",
+      "target": "v3/demo/edited/adaptive.png"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/docs/ops-v3-001.md"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/docs/design.md"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/docs/references.md"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/study.csv"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/bad-scaling.json"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/demo/study-comparison.png"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/reproduce.json"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/workbench.png"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/comparison/comparison.png"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/friction-scan/scan.png"
+    },
+    {
+      "document": "README.md",
+      "target": "evidence/opposed-jaws/workbench.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/references.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/design.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/iterations.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/visual-check.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/owner-report.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/reviews/README.md"
+    },
+    {
+      "document": "v3/docs/results.md",
+      "target": "ops-v3-001.md"
+    },
+    {
+      "document": "v3/docs/references.md",
+      "target": "ops-v3-001.md"
+    }
+  ],
+  "manifest_metadata_independence_verified": true,
+  "study_nontiming_fields_unchanged": true,
+  "visual_inspection_note": "All six current PNGs were actually opened after the full run. These structural checks are additional, not substitutes for that visual inspection.",
+  "independent_review_completed": false,
+  "important_finding": "P08-OPS-V3-001 author repair pending original reviewer closure"
+}

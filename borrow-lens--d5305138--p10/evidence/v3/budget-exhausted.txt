@@ -1,0 +1,23 @@
+Borrow Lens 1.1.0 | INCONCLUSIVE: execution budget exhausted
+Source: examples/safe_cycle.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 0 | saved witnesses: 0
+Concrete inputs: 1/1 | states: 1 | complete: false
+Concrete scope: all_boolean_inputs | closed cycles: 0
+Budget limit: absence of a witness is NOT proof of safety or unreachability.
+  max_steps
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 4 start: new buffer
+      in={-} out={buffer} next=[1]
+  n1 line 5 start: jump repeat
+      in={buffer} out={buffer} next=[2]
+  n2 line 7 repeat: use buffer
+      in={buffer} out={buffer} next=[3]
+  n3 line 8 repeat: jump repeat
+      in={buffer} out={buffer} next=[2]
+
+Loan regions are CFG point sets, not source-line intervals.
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

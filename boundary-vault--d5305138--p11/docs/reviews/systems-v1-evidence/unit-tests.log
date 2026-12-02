@@ -1,0 +1,28 @@
+make: Entering directory '/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy'
+python3 -c "from boundary_vault.chunker import build_native; print(build_native())"
+{'executable': '/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy/boundary_vault/_bin/bv-chunker', 'compiler': 'g++', 'profile': 'bv-fastcdc-1'}
+python3 -m unittest discover -s tests -v
+test_empty_short_periodic_and_maximum (test_chunker.ChunkerOracle.test_empty_short_periodic_and_maximum) ... ok
+test_fixed_known_answers (test_chunker.ChunkerOracle.test_fixed_known_answers) ... ok
+test_frozen_known_answers (test_chunker.ChunkerOracle.test_frozen_known_answers) ... ok
+test_independent_polynomial_oracle_prefix_and_deletion (test_chunker.ChunkerOracle.test_independent_polynomial_oracle_prefix_and_deletion) ... ok
+test_parameter_validation_and_other_targets (test_chunker.ChunkerOracle.test_parameter_validation_and_other_targets) ... ok
+test_corruption_localization_and_restore_nonpublication (test_store.StoreContract.test_corruption_localization_and_restore_nonpublication) ... ok
+test_diff_content_metadata_types_added_and_removed (test_store.StoreContract.test_diff_content_metadata_types_added_and_removed) ... ok
+test_empty_directory_still_validates_read_buffer (test_store.StoreContract.test_empty_directory_still_validates_read_buffer) ... ok
+test_lock_contention_is_explicit_and_released (test_store.StoreContract.test_lock_contention_is_explicit_and_released) ... ok
+test_manifest_paths_cannot_escape_even_with_valid_hashes (test_store.StoreContract.test_manifest_paths_cannot_escape_even_with_valid_hashes) ... ok
+test_metadata_unicode_empty_and_hardlinks (test_store.StoreContract.test_metadata_unicode_empty_and_hardlinks) ... ok
+test_ordinary_source_mutation_aborts (test_store.StoreContract.test_ordinary_source_mutation_aborts) ... ok
+test_real_process_crash_at_all_publication_boundaries (test_store.StoreContract.test_real_process_crash_at_all_publication_boundaries) ... ok
+test_reconstruction_digest_is_independent_of_chunk_digest (test_store.StoreContract.test_reconstruction_digest_is_independent_of_chunk_digest) ... ok
+test_restore_refuses_existing_target_and_symlink_parent (test_store.StoreContract.test_restore_refuses_existing_target_and_symlink_parent) ... ok
+test_sources_reject_symlinks_fifo_and_repository_nesting (test_store.StoreContract.test_sources_reject_symlinks_fifo_and_repository_nesting) ... ok
+test_cli_reopen_roundtrip_and_no_duplicate_object_growth (test_v0.CoreContract.test_cli_reopen_roundtrip_and_no_duplicate_object_growth) ... ok
+test_native_zero_run_frames_and_buffer_invariance (test_v0.CoreContract.test_native_zero_run_frames_and_buffer_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.745s
+
+OK
+make: Leaving directory '/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/docs/reviews/systems-v1-evidence/frozen-copy'

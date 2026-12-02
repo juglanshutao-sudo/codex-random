@@ -1,0 +1,31 @@
+test_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok
+test_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok
+test_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok
+test_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok
+test_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok
+test_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok
+test_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok
+test_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok
+test_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok
+test_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok
+test_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok
+test_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok
+test_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok
+test_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok
+test_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok
+test_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok
+test_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok
+test_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok
+test_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok
+test_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok
+test_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok
+test_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok
+test_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok
+test_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok
+test_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok
+test_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.003s
+
+OK

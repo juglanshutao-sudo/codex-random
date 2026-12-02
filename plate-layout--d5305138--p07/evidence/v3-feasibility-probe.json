@@ -1,0 +1,269 @@
+{
+  "protocol": "docs/v3-feasibility-probe.md",
+  "stage": "restored V1 challenge, current execution",
+  "software_version": "1.0.1",
+  "python": "3.12.16",
+  "results": [
+    {
+      "rows": 8,
+      "columns": 12,
+      "seed": 0,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        48,
+        48
+      ],
+      "witness_edges_checked": 172,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 16661448856320875481,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.029166666666667,
+          "initial_hard_violations": 88,
+          "best_hard_violations": 13,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5123
+        },
+        {
+          "candidate": 1,
+          "seed": 8280121434648769943,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.7208333333333332,
+          "initial_hard_violations": 72,
+          "best_hard_violations": 11,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 4899
+        }
+      ],
+      "elapsed_seconds": 0.4160500169991792
+    },
+    {
+      "rows": 8,
+      "columns": 12,
+      "seed": 1,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        48,
+        48
+      ],
+      "witness_edges_checked": 172,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 180726376236181903,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.5843749999999999,
+          "initial_hard_violations": 86,
+          "best_hard_violations": 3,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 4998
+        },
+        {
+          "candidate": 1,
+          "seed": 1025447113151001579,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.0552083333333333,
+          "initial_hard_violations": 78,
+          "best_hard_violations": 4,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5057
+        }
+      ],
+      "elapsed_seconds": 0.3638963990006232
+    },
+    {
+      "rows": 8,
+      "columns": 12,
+      "seed": 2,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        48,
+        48
+      ],
+      "witness_edges_checked": 172,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 10714606029737581431,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9442708333333334,
+          "initial_hard_violations": 79,
+          "best_hard_violations": 5,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5059
+        },
+        {
+          "candidate": 1,
+          "seed": 10981379223355065363,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9291666666666665,
+          "initial_hard_violations": 72,
+          "best_hard_violations": 10,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5010
+        }
+      ],
+      "elapsed_seconds": 0.39017583999975614
+    },
+    {
+      "rows": 16,
+      "columns": 24,
+      "seed": 0,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        192,
+        192
+      ],
+      "witness_edges_checked": 728,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 16661448856320875481,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.3348958333333334,
+          "initial_hard_violations": 356,
+          "best_hard_violations": 79,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5319
+        },
+        {
+          "candidate": 1,
+          "seed": 8280121434648769943,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.133072916666667,
+          "initial_hard_violations": 346,
+          "best_hard_violations": 89,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5277
+        }
+      ],
+      "elapsed_seconds": 0.40451249599937
+    },
+    {
+      "rows": 16,
+      "columns": 24,
+      "seed": 1,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        192,
+        192
+      ],
+      "witness_edges_checked": 728,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 180726376236181903,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.4678385416666666,
+          "initial_hard_violations": 379,
+          "best_hard_violations": 68,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5412
+        },
+        {
+          "candidate": 1,
+          "seed": 1025447113151001579,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 1.9986979166666667,
+          "initial_hard_violations": 370,
+          "best_hard_violations": 92,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5228
+        }
+      ],
+      "elapsed_seconds": 0.4098340370001097
+    },
+    {
+      "rows": 16,
+      "columns": 24,
+      "seed": 2,
+      "candidates": 2,
+      "iterations_per_candidate": 10000,
+      "known_feasible_witness": "(row + column) mod 2",
+      "witness_counts": [
+        192,
+        192
+      ],
+      "witness_edges_checked": 728,
+      "witness_verified": true,
+      "status": "search_exhausted",
+      "message": "No feasible layout found within 2 candidates \u00d7 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+      "candidate_details": [
+        {
+          "candidate": 0,
+          "seed": 10714606029737581431,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.222916666666667,
+          "initial_hard_violations": 336,
+          "best_hard_violations": 92,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5277
+        },
+        {
+          "candidate": 1,
+          "seed": 10981379223355065363,
+          "feasible": false,
+          "objective": null,
+          "initial_objective": 2.2273437499999997,
+          "initial_hard_violations": 358,
+          "best_hard_violations": 86,
+          "attempted_swaps": 10000,
+          "evaluated": 10000,
+          "accepted": 5311
+        }
+      ],
+      "elapsed_seconds": 0.4025275829999373
+    }
+  ],
+  "feasible_runs": 0,
+  "total_runs": 6,
+  "interpretation": "Failures on known-feasible witnesses measure bounded heuristic limitations, not mathematical infeasibility."
+}

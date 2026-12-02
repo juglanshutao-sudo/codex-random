@@ -1,0 +1,445 @@
+{
+  "checked_utc": "2026-12-02T15:10:05.542632+00:00",
+  "old_evidence": "v3/evidence/ops-v3-001/prior-v1.1.0/study.json",
+  "current_evidence": "v3/evidence/study.json",
+  "rows_before": 36,
+  "rows_after": 36,
+  "changed_fields": [
+    "replay_seconds",
+    "seconds"
+  ],
+  "differences": [
+    {
+      "case": "opposed_zero",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.018305343000974972,
+      "after": 0.019665400999656413
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.007894180998846423,
+      "after": 0.0075207159970887005
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.02710626299995056,
+      "after": 0.035846621001837775
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 16,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.030292088000351214,
+      "after": 0.04209486900072079
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.007090240000252379,
+      "after": 0.008680497001478216
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.02425098700041417,
+      "after": 0.03946074399937061
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 32,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.05822487699879275,
+      "after": 0.08098983300078544
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.014340141000502626,
+      "after": 0.012337999000010313
+    },
+    {
+      "case": "opposed_zero",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.025326643000880722,
+      "after": 0.030659732001367956
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.01467898100054299,
+      "after": 0.017698162999295164
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.009204251999108237,
+      "after": 0.01950936900175293
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.026649614999769256,
+      "after": 0.03268755700264592
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 16,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.029593991999718128,
+      "after": 0.044669014001556206
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.012001654999039602,
+      "after": 0.015400152999063721
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.029699792999963393,
+      "after": 0.03838883700154838
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 32,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.059274230001392425,
+      "after": 0.07331617499949061
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.01180119299897342,
+      "after": 0.014204668001184473
+    },
+    {
+      "case": "opposed_torque",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.03490058900024451,
+      "after": 0.03838758800338837
+    },
+    {
+      "case": "rectangle",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.014480627000011737,
+      "after": 0.016268339997623116
+    },
+    {
+      "case": "rectangle",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.003969990999394213,
+      "after": 0.0038085829983174335
+    },
+    {
+      "case": "rectangle",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.04431768500035105,
+      "after": 0.014670641998236533
+    },
+    {
+      "case": "rectangle",
+      "budget": 16,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.03145061299983354,
+      "after": 0.04292710300069302
+    },
+    {
+      "case": "rectangle",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.0030504699989251094,
+      "after": 0.00385236800138955
+    },
+    {
+      "case": "rectangle",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.012710027000139235,
+      "after": 0.01647449600204709
+    },
+    {
+      "case": "rectangle",
+      "budget": 32,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.06103372299912735,
+      "after": 0.06815123499836773
+    },
+    {
+      "case": "rectangle",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.0032993379991239635,
+      "after": 0.004033023000374669
+    },
+    {
+      "case": "rectangle",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.010776035000162665,
+      "after": 0.01566017900040606
+    },
+    {
+      "case": "bench",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.017595565999727114,
+      "after": 0.015490685000258964
+    },
+    {
+      "case": "bench",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.026727583999672788,
+      "after": 0.027049087002524175
+    },
+    {
+      "case": "bench",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.053269927000656025,
+      "after": 0.0662037730035081
+    },
+    {
+      "case": "bench",
+      "budget": 16,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.032233485999313416,
+      "after": 0.03646362300059991
+    },
+    {
+      "case": "bench",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.13271379400066508,
+      "after": 0.16841537399886874
+    },
+    {
+      "case": "bench",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.1958975109992025,
+      "after": 0.3145483400003286
+    },
+    {
+      "case": "bench",
+      "budget": 32,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.061851622000176576,
+      "after": 0.10528176599837025
+    },
+    {
+      "case": "bench",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.20779115999903297,
+      "after": 0.2592930819992034
+    },
+    {
+      "case": "bench",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.2686606669994944,
+      "after": 0.2833146349985327
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.01842892799868423,
+      "after": 0.019933297000534367
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.024588506001236965,
+      "after": 0.02888089799671434
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.04625098999895272,
+      "after": 0.061334623002039734
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 16,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.04021617499893182,
+      "after": 0.03235748999941279
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.04589669300003152,
+      "after": 0.04547661000106018
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 16,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.06599060100052156,
+      "after": 0.08880922399839619
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 32,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.059965729000396095,
+      "after": 0.06441886600077851
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.04090703499969095,
+      "after": 0.04733205999946222
+    },
+    {
+      "case": "thin_rotated",
+      "budget": 32,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.0634740370005602,
+      "after": 0.0683408929980942
+    },
+    {
+      "case": "segment",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.016282585998851573,
+      "after": 0.01844275600160472
+    },
+    {
+      "case": "segment",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.0034174630000052275,
+      "after": 0.004099311998288613
+    },
+    {
+      "case": "segment",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.014450938000663882,
+      "after": 0.01755510800285265
+    },
+    {
+      "case": "disabled_point",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 6.985499931033701e-05,
+      "after": 0.00010225699952570722
+    },
+    {
+      "case": "disabled_point",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.00031357300031231716,
+      "after": 0.0003355859989824239
+    },
+    {
+      "case": "disabled_point",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.00034849300027417485,
+      "after": 0.0003578629984986037
+    },
+    {
+      "case": "outside_moment",
+      "budget": 8,
+      "method": "V1 fixed angles",
+      "key": "seconds",
+      "before": 0.00018375299987383187,
+      "after": 0.00010906800162047148
+    },
+    {
+      "case": "outside_moment",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "replay_seconds",
+      "before": 0.000387570000384585,
+      "after": 0.0004383609993965365
+    },
+    {
+      "case": "outside_moment",
+      "budget": 8,
+      "method": "V3 adaptive",
+      "key": "seconds",
+      "before": 0.0002588949992059497,
+      "after": 0.00026868000350077637
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-b-v1-evidence/independent_probe.py", line 70, in <module>
+    assert metrics(rows)==json.loads((demo/'metrics.json').read_text());print('reopened demo command/execution/time/linear/nonlinear residuals and metrics PASS',json.dumps(metrics(rows)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

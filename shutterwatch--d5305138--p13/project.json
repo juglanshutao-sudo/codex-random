@@ -1,0 +1,165 @@
+{
+  "project_id": "20261202-d5305138-P13",
+  "batch_id": "20261202-d5305138",
+  "slot": "P13",
+  "title": "闭馆之后 · Shutterwatch",
+  "category": "B",
+  "core_mechanism": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
+  "path": "shutterwatch--d5305138--p13",
+  "owner": "/root/p13",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.0",
+  "run": "python3 -m shutterwatch",
+  "demo": "evidence/v3/cooperation-preview.png",
+  "review": "docs/reviews/creative-v3.md",
+  "research": false,
+  "demand_evidence": {
+    "kind": "creative_experience_design",
+    "practical_demand_quota": false,
+    "statement": "依据三项一手设计参照与原生终端潜行体验目标；未声称用户访谈、市场验证或真实需求配额。",
+    "reading_record": "docs/references.md"
+  },
+  "reference_urls": [
+    "https://anaseto.itch.io/harmonist",
+    "https://github.com/anaseto/harmonist/blob/master/harmonist.6",
+    "https://www.klei.com/games/invisible-inc/",
+    "https://www.gamedeveloper.com/design/game-design-deep-dive-alarm-systems-in-klei-s-i-invisible-inc-i-",
+    "https://www.gridsagegames.com/cogmind/faq.html",
+    "https://www.gridsagegames.com/blog/2020/06/audio-accessibility-features-roguelikes/"
+  ],
+  "verification": {
+    "tests": "evidence/v3/unit-tests.txt",
+    "playthroughs": "evidence/v3/verification-summary.json",
+    "keyboard": "evidence/v3/keyboard-check.json",
+    "replay": "evidence/v3/campaign-replay.json",
+    "author_route": "examples/campaign.commands",
+    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
+    "cooperation": "evidence/v3/cooperation-timeline.json",
+    "source_scope": "evidence/v3/production-v1.1.0.json"
+  },
+  "recovery": {
+    "reason": "execution environment replacement removed unpushed original files",
+    "same_author_and_project": true,
+    "byte_identity_with_1_0_0": false,
+    "record": "docs/recovery.md"
+  },
+  "iterations": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "rules_version": 2,
+  "compatibility": {
+    "legacy_version": "1.0.1",
+    "legacy_rules": 1,
+    "legacy_entry": "python3 -m shutterwatch.legacy_v1",
+    "new_default_save": "campaign-r2.json",
+    "automatic_legacy_replay_dispatch": true,
+    "silent_save_migration": false
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "iterations": {
+      "V0": "current failure and passed probe retained",
+      "V1": "complete restored campaign with current verification",
+      "V2": "historical initial review reconstructed by original reviewer; current recheck pending",
+      "V3": "implemented: investigator/perimeter roles, evidence age/expiry, real branches and rules-version compatibility; author validation complete"
+    },
+    "verification": {
+      "independent_review": "pending_original_reviewer_recheck"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "视锥照明与材质加权声音驱动局部证据，调查者查落点、同伴守外围，证据年龄改变岗位并到期；完整原创终端战役",
+  "current_mechanism": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
+  "run_cwd": "shutterwatch--d5305138--p13",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/v3/cooperation-preview.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/creative-v3.json",
+        "reviewer": "/root/review_creative",
+        "role": "independent creative, actual terminal interaction, evidence-limited AI and persistence reviewer",
+        "verdict": "pass",
+        "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+        "reviewed_project_tree": "a673883384d31fdc5478ca70cf0c22b0278076d6",
+        "canonical_source_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+        "report_sha256": "0af05b39a0ff81df41f62d2e02948e4f1edc2e89af4980f1c14bfdadc0ff7367",
+        "findings": [
+          {
+            "id": "P13-CR-OBS-001",
+            "severity": "Minor",
+            "status": "closed",
+            "closed_by": "/root/review_creative (original reviewer)",
+            "closure": "Actual normal use lamp0 and cover lamp0 routes both immediately show the next door/peek hint; the other lamp stays on; cover alone consumes one cloth. Retoggle and repeat-cover neighbors checked. Real PTY also observed the corrected hint at t13."
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/creative-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/creative-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/verification-summary.json",
+    "evidence/v3/keyboard-check.json",
+    "evidence/v3/cooperation-timeline.json",
+    "docs/reviews/creative-v3.md"
+  ],
+  "verification_summary": "52 项作者测试经独立重跑；96 个自造声图、1440 反事实拍；4 个真实 80×40 PTY 含 t163→165 协作与45→46→45重放；规则2战役721动作/8关/1772拍，旧规则1的723动作另验；原 Minor 已原人关闭。",
+  "negative_results": [
+    "静态岗位可能被锁门或同伴挡住，线索过期后放弃；不会瞬移到岗位。",
+    "协作逃脱分支是返回入口并放弃任务，不能当第四关胜利；作者全状态辅助通关路线不是新玩家盲测。",
+    "原评审实际手动继续 walk 于 t27 被捕，随后真实 restart；没有把这段手动失败当成获胜。",
+    "评审自造 oracle 首轮错误读取 lamp id 而 KeyError；保留 oracles-01 失败，修正评审脚本后 oracles-02 全组通过，没有归因成生产缺陷。"
+  ],
+  "limitations": [
+    "Linux/POSIX PTY 已实测；Windows 即时按键及真实新手学习效果未验证；规则 1 存档须使用冻结旧入口，不静默迁移。",
+    "最终评审已熟悉旧地图，完整战役使用作者路线并验证 seed 13；未穷举所有种子和动作路径，也未实施新手玩家研究。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+    "reviewed_commits": [
+      "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:59:14.742584+00:00"
+}

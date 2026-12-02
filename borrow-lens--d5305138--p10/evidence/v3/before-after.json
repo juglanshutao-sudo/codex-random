@@ -1,0 +1,25 @@
+{
+  "concrete_witness_unchanged": true,
+  "static_path_is_not_execution_witness": true,
+  "v1_has_explicit_why_live_path": false,
+  "v1_report": "evidence/loop-conflict.json",
+  "v1_version": "1.0.0",
+  "v3_edges": 2,
+  "v3_next_use": {
+    "instruction": "use reader",
+    "node": 3,
+    "op": "use",
+    "span": {
+      "column": 3,
+      "length": 10,
+      "line": 12
+    }
+  },
+  "v3_report": "evidence/v3/loop-conflict.json",
+  "v3_shortest_path": [
+    5,
+    6,
+    3
+  ],
+  "v3_version": "1.1.0"
+}

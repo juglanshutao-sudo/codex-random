@@ -1,0 +1,9 @@
+# Independent C plan, before C reruns
+
+Reviewer `/root/research_c`, no implementation or A/B participation. Source binding is in source-manifest.json.
+
+Rerun the full frozen 288-run V1 study, 36-case V3 attribution study, and tests. Recalculate their aggregation from the newly emitted rows. For each of all 36 V3 cases, independently reconstruct the finite input model by inspecting a fresh actual Tracker, record output dtype bits, and compare steps 1, 4, 8, 16 (or the accepted subset) against a 110-decimal **batch joint-Gaussian conditional** built from unconditional time cross-covariances. This reference constructs the joint distribution of all observations up to t, not a Kalman recursion. Independently compute state, covariance, gain and signed input/arithmetic contributions. For the six common-dyadic controls, calculate every accepted step to test the QR-universality counterexample. Check exact rational PSD of actual dense P0 and suppress represented-Gaussian attribution for indefinite P0 without removing its production trajectory or total errors.
+
+This is a predeclared representative high-precision matrix; it covers all conditions, methods and precisions but not every step of every case. All production runs will still be executed in full. The raw/normalized cases in the legacy grid will remain labelled as duplicated where normalization erases the scale exponent.
+
+Initial visual observation from opening evidence/study/errors.png before code: four log-scale panels separate state/covariance and raw/normalized coordinates, with three line styles and a shared legend. The raw subtractive failure at step 1 is explicitly annotated; normalization does not eliminate all differences. One chosen trace cannot establish pooled grid claims, and these errors are numerical posterior deviations, not distances from the latent truth.

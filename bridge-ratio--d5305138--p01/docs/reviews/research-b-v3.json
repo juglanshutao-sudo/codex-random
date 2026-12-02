@@ -1,0 +1,214 @@
+{
+  "project_id": "20261202-d5305138-P01",
+  "reviewer": "/root/research_b",
+  "role": "B",
+  "review_type": "V3 independent delta review",
+  "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "remote_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "reviewed_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+  "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+  "implementation_participation": false,
+  "reviewed_at_utc": "2026-12-02T11:42:40.786588+00:00",
+  "verdict": "pass",
+  "commands": [
+    {
+      "label": "source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "bridge-ratio--d5305138--p01",
+        "initial"
+      ],
+      "started_at_utc": "2026-12-02T11:34:23.370701+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.2688579519999621,
+      "stdout": "docs/reviews/research-b-v3-evidence/source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/source-binding.stderr.txt"
+    },
+    {
+      "label": "manifest-summary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "python",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+        "eb665a5eafc64770f460865916af62aa43357839",
+        "bridge-ratio--d5305138--p01",
+        "--summary"
+      ],
+      "started_at_utc": "2026-12-02T11:36:16.371012+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.18257311500019568,
+      "stdout": "docs/reviews/research-b-v3-evidence/manifest-summary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/manifest-summary.stderr.txt"
+    },
+    {
+      "label": "v3-example",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "examples/affine-calibration.json",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/example"
+      ],
+      "started_at_utc": "2026-12-02T11:36:16.904574+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.6267319640001006,
+      "stdout": "docs/reviews/research-b-v3-evidence/v3-example.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/v3-example.stderr.txt"
+    },
+    {
+      "label": "seven-calibration-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "docs/reviews/research-b-v3-evidence/rerun_calibration.py"
+      ],
+      "started_at_utc": "2026-12-02T11:37:13.787720+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 9.853553339999962,
+      "stdout": "docs/reviews/research-b-v3-evidence/seven-calibration-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/seven-calibration-cli.stderr.txt"
+    },
+    {
+      "label": "independent-analytic-cubature",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONPATH=.",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "docs/reviews/research-b-v3-evidence/independent_calibration.py"
+      ],
+      "started_at_utc": "2026-12-02T11:37:52.805929+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.8961226059991532,
+      "stdout": "docs/reviews/research-b-v3-evidence/independent-analytic-cubature.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/independent-analytic-cubature.stderr.txt"
+    },
+    {
+      "label": "regression-tests",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-02T11:38:26.413787+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.6118761529996846,
+      "stdout": "docs/reviews/research-b-v3-evidence/regression-tests.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/regression-tests.stderr.txt"
+    },
+    {
+      "label": "legacy-study-regression",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "bridge_ratio",
+        "study",
+        "protocol.json",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/legacy-study"
+      ],
+      "started_at_utc": "2026-12-02T11:38:47.313175+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 3.658136301999548,
+      "stdout": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stderr.txt"
+    },
+    {
+      "label": "regression-and-interval-audit",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "python",
+        "docs/reviews/research-b-v3-evidence/regression_audit.py"
+      ],
+      "started_at_utc": "2026-12-02T11:39:22.705894+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.040471780999723705,
+      "stdout": "docs/reviews/research-b-v3-evidence/regression-and-interval-audit.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/regression-and-interval-audit.stderr.txt"
+    },
+    {
+      "label": "final-source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "bridge-ratio--d5305138--p01",
+        "final"
+      ],
+      "started_at_utc": "2026-12-02T11:39:23.364777+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.25952069600043615,
+      "stdout": "docs/reviews/research-b-v3-evidence/final-source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/final-source-binding.stderr.txt"
+    },
+    {
+      "label": "environment",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "command": [
+        "python",
+        "-c",
+        "import sys,platform,numpy,matplotlib; print(sys.version); print(platform.platform()); print(\"numpy\",numpy.__version__); print(\"matplotlib\",matplotlib.__version__)"
+      ],
+      "started_at_utc": "2026-12-02T11:41:30.661656+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.3835360260000016,
+      "stdout": "docs/reviews/research-b-v3-evidence/environment.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/environment.stderr.txt"
+    }
+  ],
+  "nested_commands": "docs/reviews/research-b-v3-evidence/calibration-commands.json",
+  "findings": [],
+  "report": "docs/reviews/research-b-v3.md",
+  "reproduction_paths": [
+    "docs/reviews/research-b-v3-evidence/independent_calibration.py",
+    "docs/reviews/research-b-v3-evidence/rerun_calibration.py",
+    "docs/reviews/research-b-v3-evidence/regression_audit.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/research-b-v3-evidence/"
+  ],
+  "prior_review": "docs/reviews/research-b-v1.md",
+  "source_binding": {
+    "checked_at_utc": "2026-12-02T11:39:23.616977+00:00",
+    "commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "project": "bridge-ratio--d5305138--p01",
+    "project_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+    "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+    "workspace_canonical_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+    "file_count": 57,
+    "workspace_mismatches": [],
+    "untracked_production_files": []
+  },
+  "limitations": [
+    "Verdict binds only this fixed commit/canonical source.",
+    "Calibration protocol was transparently reconstructed after earlier results, not blind preregistration.",
+    "New calibration mode uses fixed sample sizes; its confidence bands are per case and do not prove adaptive endpoint convergence.",
+    "Two deterministic quadrature orders provide numerical cross-checks, not rigorous global error bounds.",
+    "No physical instrument or unknown-noise-law validation."
+  ]
+}

@@ -1,0 +1,756 @@
+{
+  "audit_actor": "/root/release_audit",
+  "implementation_participation": false,
+  "created_at_utc": "2026-12-02T15:29:18.059307+00:00",
+  "fixed_commit": "37514cb3067627d259b7c2a6eb8f476641d7f3c2",
+  "repository": "juglanshutao-sudo/codex-random",
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ],
+  "projects": [
+    {
+      "slot": "P01",
+      "project": "bridge-ratio--d5305138--p01",
+      "owner": "/root/p01",
+      "category": "F",
+      "research": true,
+      "demand_selected": true,
+      "version": "3.0.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+      "source_file_count": 57,
+      "source_bytes": 314513,
+      "review_count_required": 3,
+      "matching_pass_distinct_reviewers": 3,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3.json",
+          "reviewer": "/root/research_a",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "bridge-ratio--d5305138--p01/docs/reviews/research-b-v3.json",
+          "reviewer": "/root/research_b",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3.json",
+          "reviewer": "/root/research_c",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "C-P01-001",
+              "severity": "informational",
+              "status": "verified_limit_retained"
+            },
+            {
+              "id": "C-P01-002",
+              "severity": "informational",
+              "status": "verified_boundary"
+            },
+            {
+              "id": "C-P01-003",
+              "severity": "informational",
+              "status": "verified_control"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": [
+        "bridge-ratio--d5305138--p01/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P02",
+      "project": "sqrt-observer--d5305138--p02",
+      "owner": "/root/p02",
+      "category": "F",
+      "research": true,
+      "demand_selected": false,
+      "version": "3.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+      "source_file_count": 32,
+      "source_bytes": 962212,
+      "review_count_required": 3,
+      "matching_pass_distinct_reviewers": 3,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3.json",
+          "reviewer": "/root/research_a",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "sqrt-observer--d5305138--p02/docs/reviews/research-b-v3.json",
+          "reviewer": "/root/research_b",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3.json",
+          "reviewer": "/root/research_c",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "C-P02-001",
+              "severity": "informational",
+              "status": "verified_boundary_retained"
+            },
+            {
+              "id": "C-P02-002",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P02-003",
+              "severity": "informational",
+              "status": "hypothesis_rejection_reproduced"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": [
+        "sqrt-observer--d5305138--p02/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P03",
+      "project": "constraint-rig--d5305138--p03",
+      "owner": "/root/p03",
+      "category": "F",
+      "research": true,
+      "demand_selected": true,
+      "version": "3.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+      "source_file_count": 65,
+      "source_bytes": 1704989,
+      "review_count_required": 3,
+      "matching_pass_distinct_reviewers": 3,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "constraint-rig--d5305138--p03/docs/reviews/research-a-v3.json",
+          "reviewer": "/root/research_a",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "constraint-rig--d5305138--p03/docs/reviews/research-b-v3.json",
+          "reviewer": "/root/research_b",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "constraint-rig--d5305138--p03/docs/reviews/research-c-v3.json",
+          "reviewer": "/root/research_c",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "C-P03-001",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P03-002",
+              "severity": "informational",
+              "status": "verified_signed_clock_and_failure_work"
+            },
+            {
+              "id": "C-P03-003",
+              "severity": "informational",
+              "status": "method_limit_reproduced"
+            },
+            {
+              "id": "C-P03-004",
+              "severity": "informational",
+              "status": "legacy_rejection_retained"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": [
+        "constraint-rig--d5305138--p03/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P04",
+      "project": "singularity-route--d5305138--p04",
+      "owner": "/root/p04",
+      "category": "F",
+      "research": true,
+      "demand_selected": true,
+      "version": "3.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+      "source_file_count": 85,
+      "source_bytes": 950566,
+      "review_count_required": 3,
+      "matching_pass_distinct_reviewers": 3,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "singularity-route--d5305138--p04/docs/reviews/research-a-v3.json",
+          "reviewer": "/root/research_a",
+          "verdict": "pass",
+          "reviewed_commit": "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+          "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "singularity-route--d5305138--p04/docs/reviews/research-b-v3.json",
+          "reviewer": "/root/research_b",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        },
+        {
+          "path": "singularity-route--d5305138--p04/docs/reviews/research-c-v3.json",
+          "reviewer": "/root/research_c",
+          "verdict": "pass",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "C-P04-001",
+              "severity": "informational",
+              "status": "counterexample_reproduced"
+            },
+            {
+              "id": "C-P04-002",
+              "severity": "informational",
+              "status": "nonmonotonicity_and_cost_verified"
+            },
+            {
+              "id": "C-P04-003",
+              "severity": "informational",
+              "status": "heldout_rejection_and_vacuous_damping_case_verified"
+            },
+            {
+              "id": "C-P04-004",
+              "severity": "informational",
+              "status": "fair_common_poll_verified"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": [
+        "singularity-route--d5305138--p04/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P05",
+      "project": "asset-turn--d5305138--p05",
+      "owner": "/root/p05",
+      "category": "C",
+      "research": false,
+      "demand_selected": true,
+      "version": "3.0.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "10d67315a6aa859f0bc93898445a48e59f92257f2b40a9c0e77cea98f957ed5b",
+      "source_file_count": 21,
+      "source_bytes": 66598,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "asset-turn--d5305138--p05/docs/reviews/ops-v3.json",
+          "reviewer": "/root/review_ops",
+          "verdict": "pass",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "reviewed_source_sha256": "10d67315a6aa859f0bc93898445a48e59f92257f2b40a9c0e77cea98f957ed5b",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": []
+    },
+    {
+      "slot": "P06",
+      "project": "roster-repair--d5305138--p06",
+      "owner": "/root/p06",
+      "category": "C",
+      "research": false,
+      "demand_selected": true,
+      "version": "V3",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+      "source_file_count": 77,
+      "source_bytes": 119320,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "roster-repair--d5305138--p06/docs/reviews/ops-v3.json",
+          "reviewer": "/root/review_ops",
+          "verdict": "pass",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "reviewed_source_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": []
+    },
+    {
+      "slot": "P07",
+      "project": "plate-layout--d5305138--p07",
+      "owner": "/root/p07",
+      "category": "C",
+      "research": false,
+      "demand_selected": true,
+      "version": "1.1.1",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+      "source_file_count": 578,
+      "source_bytes": 20949079,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "plate-layout--d5305138--p07/docs/reviews/ops-v3.json",
+          "reviewer": "/root/review_ops",
+          "verdict": "pass",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "reviewed_source_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "finding_id": "P07-OPS-001",
+              "severity": "Minor",
+              "status": "closed"
+            },
+            {
+              "finding_id": "P07-OPS-002",
+              "severity": "Minor",
+              "status": "closed"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "plate-layout--d5305138--p07/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "plate-layout--d5305138--p07/pyproject.toml",
+        "plate-layout--d5305138--p07/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P08",
+      "project": "wrench-fixture--d5305138--p08",
+      "owner": "/root/p08",
+      "category": "C",
+      "research": false,
+      "demand_selected": true,
+      "version": "1.1.1",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+      "source_file_count": 354,
+      "source_bytes": 9509202,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "wrench-fixture--d5305138--p08/docs/reviews/ops-v3.json",
+          "reviewer": "/root/review_ops",
+          "verdict": "pass",
+          "reviewed_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+          "reviewed_source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "P08-OPS-V3-001",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "wrench-fixture--d5305138--p08/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "wrench-fixture--d5305138--p08/pyproject.toml",
+        "wrench-fixture--d5305138--p08/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P09",
+      "project": "window-courier--d5305138--p09",
+      "owner": "/root/p09",
+      "category": "G",
+      "research": false,
+      "demand_selected": false,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+      "source_file_count": 789,
+      "source_bytes": 5953620,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "window-courier--d5305138--p09/docs/reviews/systems-v3.json",
+          "reviewer": "/root/review_systems",
+          "verdict": "pass",
+          "reviewed_commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+          "reviewed_source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "window-courier--d5305138--p09/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "window-courier--d5305138--p09/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P10",
+      "project": "borrow-lens--d5305138--p10",
+      "owner": "/root/p10",
+      "category": "G",
+      "research": false,
+      "demand_selected": false,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+      "source_file_count": 124,
+      "source_bytes": 891144,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "borrow-lens--d5305138--p10/docs/reviews/systems-v3.json",
+          "reviewer": "/root/review_systems",
+          "verdict": "pass",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "reviewed_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": []
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "borrow-lens--d5305138--p10/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "borrow-lens--d5305138--p10/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P11",
+      "project": "boundary-vault--d5305138--p11",
+      "owner": "/root/p11",
+      "category": "G",
+      "research": false,
+      "demand_selected": true,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+      "source_file_count": 77,
+      "source_bytes": 1405660,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3.json",
+          "reviewer": "/root/review_systems",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "P11-SYS-001",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "boundary-vault--d5305138--p11/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "boundary-vault--d5305138--p11/Makefile",
+        "boundary-vault--d5305138--p11/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P12",
+      "project": "history-witness--d5305138--p12",
+      "owner": "/root/p12",
+      "category": "G",
+      "research": false,
+      "demand_selected": false,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+      "source_file_count": 203,
+      "source_bytes": 1107219,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "history-witness--d5305138--p12/docs/reviews/systems-v3.json",
+          "reviewer": "/root/review_systems",
+          "verdict": "pass",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "reviewed_source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "P12-SYS-001",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "history-witness--d5305138--p12/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "history-witness--d5305138--p12/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P13",
+      "project": "shutterwatch--d5305138--p13",
+      "owner": "/root/p13",
+      "category": "B",
+      "research": false,
+      "demand_selected": false,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+      "source_file_count": 141,
+      "source_bytes": 6756773,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 0,
+      "fixed_review_gate_passes": false,
+      "reviews": [],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "shutterwatch--d5305138--p13/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "shutterwatch--d5305138--p13/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P14",
+      "project": "pinjoint-score--d5305138--p14",
+      "owner": "/root/p14",
+      "category": "D",
+      "research": false,
+      "demand_selected": true,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+      "source_file_count": 192,
+      "source_bytes": 33370616,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 1,
+      "fixed_review_gate_passes": true,
+      "reviews": [
+        {
+          "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v3.json",
+          "reviewer": "/root/review_creative",
+          "verdict": "pass",
+          "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+          "reviewed_source_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+          "source_matches": true,
+          "is_independent_by_declared_role": true,
+          "open_important": [],
+          "finding_statuses": [
+            {
+              "id": "P14-CR-001",
+              "severity": "Important",
+              "status": "closed"
+            },
+            {
+              "id": "P14-CR-002",
+              "severity": "Important",
+              "status": "closed"
+            }
+          ]
+        }
+      ],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "pinjoint-score--d5305138--p14/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "pinjoint-score--d5305138--p14/pyproject.toml",
+        "pinjoint-score--d5305138--p14/requirements.txt"
+      ]
+    },
+    {
+      "slot": "P15",
+      "project": "interlock-forge--d5305138--p15",
+      "owner": "/root/p15",
+      "category": "D",
+      "research": false,
+      "demand_selected": true,
+      "version": "1.1.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "a20cd23dd210afd23677f292c3bfa2399c80a741563840d7c9b1edc403f0d9f0",
+      "source_file_count": 328,
+      "source_bytes": 13619000,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 0,
+      "fixed_review_gate_passes": false,
+      "reviews": [],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [
+        "interlock-forge--d5305138--p15/LICENSE"
+      ],
+      "dependency_or_build_declarations": [
+        "interlock-forge--d5305138--p15/pyproject.toml"
+      ]
+    },
+    {
+      "slot": "P16",
+      "project": "vorticity-triptych--d5305138--p16",
+      "owner": "/root/p16",
+      "category": "A",
+      "research": false,
+      "demand_selected": false,
+      "version": "3.0.0",
+      "metadata_status": "implemented_pending_review",
+      "source_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+      "source_file_count": 283,
+      "source_bytes": 192875081,
+      "review_count_required": 1,
+      "matching_pass_distinct_reviewers": 0,
+      "fixed_review_gate_passes": false,
+      "reviews": [],
+      "missing_metadata_entry_paths": [],
+      "license_paths": [],
+      "dependency_or_build_declarations": [
+        "vorticity-triptych--d5305138--p16/requirements.txt"
+      ]
+    }
+  ],
+  "manual_triage_candidates": [],
+  "summary": {
+    "projects": 16,
+    "distinct_owners": 16,
+    "research": 4,
+    "selected_demand": 10,
+    "source_files": 3406,
+    "source_bytes": 290555592,
+    "fixed_review_gate_passes": 13,
+    "missing_metadata_entries": 0,
+    "markdown_missing_candidates": 0,
+    "runtime_reference_candidates": 0
+  }
+}

@@ -1,0 +1,5 @@
+# Initial visual inspection — before source or owner assessment
+
+Actual reviewer /root/research_b opened evidence/demo/frame.png and evidence/study/pareto.png with view_image, then extracted and opened actual MP4 frames 0,20,40,60,79. ffprobe gives 700×400 H.264, 80 frames at 40 fps, duration 2 s. The contact sheet shows an arm that moves and a target/trace advancing over time; the near-straight geometry and tracking loop are visible. The static frame clearly separates target and executed curves and initial/midpoint poses, although equal-aspect geometry leaves considerable whitespace.
+
+The three-panel held-out scatter labels near/far/unreachable groups, error in mm and peak acceleration in rad/s². The near group visibly trades increased adaptive error for slightly smaller acceleration. Far-group differences are very small despite local axis expansion; pinv/adaptive markers overlap. The unreachable group shows a larger separation. These are equal-weight case means, not case-level Pareto guarantees or independent uncertainty bounds. The plot alone does not establish speed fairness, initial conditions, region definitions or physical safety.

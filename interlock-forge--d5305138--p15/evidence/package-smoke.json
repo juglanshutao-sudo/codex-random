@@ -1,0 +1,150 @@
+{
+  "import_location_asserted_inside_install_target": true,
+  "isolated_python_flag": "-I",
+  "result": "passed",
+  "source_members_compared_byte_for_byte": [
+    "interlock_forge/__init__.py",
+    "interlock_forge/__main__.py",
+    "interlock_forge/blender_scene.py",
+    "interlock_forge/cli.py",
+    "interlock_forge/exporter.py",
+    "interlock_forge/mesh.py",
+    "interlock_forge/model.py",
+    "interlock_forge/presets/apprentice.json",
+    "interlock_forge/presets/changed-key.json",
+    "interlock_forge/presets/paired-slide.json",
+    "interlock_forge/render.py",
+    "interlock_forge/solver.py",
+    "interlock_forge/validator.py"
+  ],
+  "steps": [
+    {
+      "arguments": [
+        "init",
+        "apprentice.json",
+        "--preset",
+        "apprentice"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created apprentice.json / 9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76"
+    },
+    {
+      "arguments": [
+        "solve",
+        "apprentice.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "solved / key A / levels 1.1.1 / first minimum 1 (proven=True) / strict recursive prefix 1 / targets=True / expanded 3\nCertificate: apprentice.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "apprentice.json",
+        "apprentice.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 24,\n  \"box_pair_checks\": 12280,\n  \"reassembly_exact\": true,\n  \"removed_count\": 3,\n  \"removal_order\": [\n    \"A\",\n    \"B\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "init",
+        "paired-slide.json",
+        "--preset",
+        "paired-slide"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created paired-slide.json / 6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2"
+    },
+    {
+      "arguments": [
+        "solve",
+        "paired-slide.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "solved / key A / levels 2.1.1.1 / first minimum 2 (proven=True) / strict recursive prefix 0 / targets=True / expanded 47\nCertificate: paired-slide.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "paired-slide.json",
+        "paired-slide.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 32,\n  \"box_pair_checks\": 13816,\n  \"reassembly_exact\": true,\n  \"removed_count\": 4,\n  \"removal_order\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "init",
+        "changed-key.json",
+        "--preset",
+        "changed-key"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Created changed-key.json / d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f"
+    },
+    {
+      "arguments": [
+        "solve",
+        "changed-key.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "solved / key B / levels 3.1.1.1 / first minimum 3 (proven=True) / strict recursive prefix 0 / targets=True / expanded 1172\nCertificate: changed-key.solution.json"
+    },
+    {
+      "arguments": [
+        "validate",
+        "changed-key.json",
+        "changed-key.solution.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"substeps_checked_including_reverse\": 36,\n  \"box_pair_checks\": 17086,\n  \"reassembly_exact\": true,\n  \"removed_count\": 4,\n  \"removal_order\": [\n    \"B\",\n    \"A\",\n    \"C\",\n    \"D\"\n  ],\n  \"recipe_hash\": \"d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f\",\n  \"method\": \"continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay\"\n}"
+    },
+    {
+      "arguments": [
+        "solve",
+        "paired-slide.json",
+        "--states",
+        "1",
+        "-o",
+        "bounded.json"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "unknown / state_budget / expanded 1, discovered 1\nCertificate: bounded.json"
+    },
+    {
+      "arguments": [
+        "export",
+        "changed-key.json",
+        "--solution",
+        "changed-key.solution.json",
+        "--out-dir",
+        "parts"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Exported 4 closed parts to parts; motion certified=True; gap=0.24 mm"
+    },
+    {
+      "arguments": [
+        "mesh-check",
+        "parts/A.stl"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"watertight\": true,\n  \"surface_components\": 1,\n  \"bad_edges\": 0,\n  \"bad_winding_edges\": 0,\n  \"nonmanifold_vertices\": 0,\n  \"degenerate_triangles\": 0,\n  \"vertices\": 80,\n  \"triangles\": 156,\n  \"volume_mm3\": 16630.260587,\n  \"bounds_mm\": [\n    [\n      12.12,\n      24.120001,\n      0.12\n    ],\n    [\n      47.880001,\n      47.880001,\n      47.880001\n    ]\n  ],\n  \"euler_characteristic\": 2\n}"
+    }
+  ],
+  "version": "1.0.1",
+  "wheel": "evidence/wheel/interlock_forge-1.0.1-py3-none-any.whl",
+  "wheel_sha256": "8cd2f6a754639c8faf8d46228b72dfb952be0dd97d7e99b3c0982953aaaf7435"
+}

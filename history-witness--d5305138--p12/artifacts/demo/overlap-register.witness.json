@@ -1,0 +1,103 @@
+{
+  "dropped": [],
+  "final_state": 7,
+  "format": "history-witness-certificate/v1",
+  "history": [
+    {
+      "clock": "logical",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "cas-register",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "value": 7
+      },
+      "client": "write-7",
+      "id": "write-7",
+      "op": "write",
+      "time": 0,
+      "type": "invoke"
+    },
+    {
+      "args": {},
+      "client": "read-old",
+      "id": "read-old",
+      "op": "read",
+      "time": 1,
+      "type": "invoke"
+    },
+    {
+      "args": {},
+      "client": "read-new",
+      "id": "read-new",
+      "op": "read",
+      "time": 2,
+      "type": "invoke"
+    },
+    {
+      "client": "read-old",
+      "id": "read-old",
+      "result": 0,
+      "time": 3,
+      "type": "ok"
+    },
+    {
+      "client": "read-new",
+      "id": "read-new",
+      "result": 7,
+      "time": 5,
+      "type": "ok"
+    },
+    {
+      "args": {
+        "expected": 0,
+        "value": 8
+      },
+      "client": "cas-false",
+      "id": "cas-false",
+      "op": "cas",
+      "time": 6,
+      "type": "invoke"
+    },
+    {
+      "client": "write-7",
+      "id": "write-7",
+      "result": null,
+      "time": 7,
+      "type": "ok"
+    },
+    {
+      "client": "cas-false",
+      "id": "cas-false",
+      "result": false,
+      "time": 8,
+      "type": "ok"
+    }
+  ],
+  "history_sha256": "a4e62ee456a4382dce53485f3cda61a3b75d7e5cdf935f109f193475953996bc",
+  "model": "cas-register",
+  "order": [
+    {
+      "completion": "ok",
+      "id": "read-old",
+      "result": 0
+    },
+    {
+      "completion": "ok",
+      "id": "write-7",
+      "result": null
+    },
+    {
+      "completion": "ok",
+      "id": "read-new",
+      "result": 7
+    },
+    {
+      "completion": "ok",
+      "id": "cas-false",
+      "result": false
+    }
+  ]
+}

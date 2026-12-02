@@ -1,0 +1,129 @@
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                  PLATE MAP
+
+    孔板排布复核                                                                                                                                                                            中文板-01
+
+2 × 3 plate / 4 sample wells / 2 biological units / frozen allocation
+
+
+
+
+                                                                                                                                                           TREATMENT KEY
+
+                                                                                                                                                             T01     处理
+                                                                                                                                                                     2 technical wells
+
+                                                                                                                                                             T02     载体
+                                                                                                                                                                     2 technical wells
+
+
+
+
+                                                                               1                2                3
+
+
+
+                                                                             T01             T02
+                                                                 A                                               R
+                                                                            U0003            U0002
+                                                                                                                                                           READING THE MAP
+
+                                                                                                                                                           U0001 = sample unit
+                                                                 B
+                                                                             T02             T01              BLK
+                                                                                                                                                           BLK / POS / NEG / REF = control
+                                                                            U0001            U0004              B3
+                                                                                                                                                           R = reserved; × = excluded edge
+                                                                                                                                                           · = unused eligible well
+                                                                                                                                                           Corner marker = fixed sample
+                                                                                                                                                           Full identities: manifest pages
+
+
+
+
+    PLATE-WIDE ALLOCATION LOSS                                                       PLATE-WIDE SAME-GROUP PAIRS                        HARD CONSTRAINTS
+
+    ROW 0.000                  /     COLUMN 0.000                                    0 treatment                 /    0 biological      SATISFIED
+
+
+PLAN d7903e8ae7bb5c26 / SEED 7 / v1.0.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                     RANDOMIZATION AUDIT
+
+    孔板排布复核                                                                                                                                                                                             中文板-01
+
+Objective, observed row/column association, candidate provenance and declared constraints
+
+
+
+01 / CAPACITY-AWARE BALANCE                                                                                                       CANDIDATE LEDGER
+Each treatment targets its share of eligible capacity in every row                                                                ID     SEED END                 START   START H    BEST           VALID
+and column. Excluded, reserved and control wells do not contribute
+capacity. Squared deviations are divided by the number of technical                                                               0      176248194                —       —          0.000          YES
+sample wells.
+ROW LOSS 0.00000                        COLUMN LOSS 0.00000
+
+02 / OBSERVED ASSOCIATION
+Cramér's V uses occupied sample margins, separately for treatment ×
+row and treatment × column. It is descriptive; technical repeats are
+not independent observations. Degenerate tables report undefined. No
+hypothesis-test p-values are reported.
+
+ROW V 0.00000                     COLUMN V 0.00000
+                                                                                                                                  DECLARED RULES
+03 / REPLAY AND SELECTION
+                                                                                                                                  Edge exclusion: 0 ring(s)
+Method: exact. Recorded candidates: 1; selected: 0. Policy:                                                                       Reserved: 1; control wells: 1
+minimum_objective. Iterations per candidate: 0. Seeded optimization is                                                            Fixed sample units: 0
+reproducible; it is not uniform random sampling of feasible layouts. START                                                        no_adjacent_treatment: True
+H counts initial hard violations, so an invalid start is not a valid
+baseline.
+
+
+
+
+Objective weights / row 1; column 1; adjacent treatment 0.35; adjacent biological
+1. Adjacency means an orthogonal pair of occupied sample wells.
+
+
+
+
+   INTERPRETATION / Balance controls allocation geometry, not unmeasured biology. A low score cannot guarantee a successful assay. Preserve the frozen plan,
+   sample manifest and exported CSV together; independently validate again after transfer.
+
+
+
+
+PLAN d7903e8ae7bb5c26 / SEED 7 / v1.0.1                                                                                                                                             DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     孔板排布复核                                                                                                                                                                              中文板-01
+
+Complete sample identities / physical row-major order / manifest 1 of 1
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+A1              U0003             样本乙                                                             处理                                    生物一                                  1
+                                  共享显示名称
+
+A2              U0002             样本甲                                                             载体                                    生物一                                  2
+                                  共享显示名称
+
+B1              U0001             样本甲                                                             载体                                    生物一                                  1
+                                  共享显示名称
+
+B2              U0004             样本乙                                                             处理                                    生物一                                  2
+                                  共享显示名称
+
+B3              CTRL              空白                                                              BLANK                                 —                                    —
+                                  缓冲液空白
+
+
+
+
+PLAN d7903e8ae7bb5c26 / SEED 7 / v1.0.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M01
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+

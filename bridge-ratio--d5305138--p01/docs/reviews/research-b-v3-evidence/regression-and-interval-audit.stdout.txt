@@ -1,0 +1,103 @@
+{
+  "unchanged_legacy_modules_protocol": [
+    "bridge_ratio/model.py",
+    "bridge_ratio/propagate.py",
+    "bridge_ratio/moments.py",
+    "tests/test_core.py",
+    "protocol.json"
+  ],
+  "legacy_study_files_byte_identical": true,
+  "all_conditional_cubature_masses_inside_actual_reference_bands": true,
+  "comparisons": [
+    {
+      "case": "out-0.975_rho--0.8",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho--0.8",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho--0.8",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0.8",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0.8",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.975_rho-0.8",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho--0.8",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho--0.8",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho--0.8",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0.8",
+      "method": "mc",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0.8",
+      "method": "gum",
+      "cubature_mass_inside_actual_reference_band": true
+    },
+    {
+      "case": "out-0.9_rho-0.8",
+      "method": "diagonal",
+      "cubature_mass_inside_actual_reference_band": true
+    }
+  ]
+}

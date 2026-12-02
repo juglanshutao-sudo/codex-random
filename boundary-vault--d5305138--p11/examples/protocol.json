@@ -1,0 +1,19 @@
+{
+  "protocol": "bv-comparison-1",
+  "frozen_before_primary_run": true,
+  "purpose": "System demonstration, not reproduction of published FastCDC performance or a general benchmark",
+  "modes": ["fixed", "gear", "fastcdc"],
+  "chunker": {"min": 2048, "avg": 8192, "max": 65536, "normalization": 2},
+  "compression": "zlib6-if-smaller",
+  "digest": "SHA-256",
+  "repeats": 1,
+  "seed_recipe": "SHA256(UTF8(label + ':' + decimal counter)), concatenate",
+  "cases": [
+    {"name": "raw", "bytes": 1048576, "versions": ["base", "insert 137 bytes at offset 0", "delete first 401 bytes from base"]},
+    {"name": "csv", "rows": 20000, "versions": ["base", "insert one row after header", "append 400 rows to base"]},
+    {"name": "png", "width": 256, "height": 256, "versions": ["base RGB noise", "edit 32x32 pixel square", "change every pixel by a small deterministic offset"]},
+    {"name": "zip", "bytes": 524288, "versions": ["base compressed bundle", "prefix insert 137 bytes in payload before recompression", "rewrite payload using a distinct deterministic seed"]}
+  ],
+  "acceptance": ["same exact input history for all modes", "all snapshots reopened, verified, restored and compared with original bytes", "include raw/new-object/tree/snapshot byte costs", "retain negative or mixed deduplication results"],
+  "timing": "snapshot wall time and Python plus child CPU time; no throughput superiority claim"
+}

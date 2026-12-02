@@ -1,0 +1,47 @@
+{
+  "scope": "Owner final invariants and derived raw-ledger metrics; not independent review",
+  "historical_scope_files_unchanged": 64,
+  "frozen_producer_files_unchanged": 9,
+  "producer_fingerprint": "eb0f37590cb91f559b950143a2b7216f4f182ebecb7fadceb76efec259c8a91a",
+  "normalization": "abs(sum channel measured mass - sum channel expected source/decay/sink ledger mass) / cumulative sum channel deposited mass; not divided by final remaining mass",
+  "mass_summary": {
+    "bounded-maccormack": {
+      "max_total_relative_mass_residual": 0.045142556953307246,
+      "final_total_relative_mass_residual": 0.04313248653357877,
+      "final_signed_total_mass_residual": 0.007246535494305047,
+      "final_mass": 0.08090185623622875,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 600.0876738480247,
+      "scalar_subcycles": 2021,
+      "maximum_error_frame": 1574,
+      "maximum_error_film_seconds": 65.58333333333333,
+      "global_concentration_min": 0.0,
+      "global_concentration_max": 2.0679524886816574
+    },
+    "fct-mc-ssp2": {
+      "max_total_relative_mass_residual": 5.024215236220276e-15,
+      "final_total_relative_mass_residual": 1.8585610550936904e-15,
+      "final_signed_total_mass_residual": -3.122502256758253e-16,
+      "final_mass": 0.07365532074192341,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 1684.5928678349965,
+      "scalar_subcycles": 5300,
+      "maximum_error_frame": 838,
+      "maximum_error_film_seconds": 34.916666666666664,
+      "global_concentration_min": 0.0,
+      "global_concentration_max": 1.9861608002492748
+    }
+  },
+  "transport_wall_time_ratio_fct_over_control": 2.807244576501047,
+  "all_3456_rows_numeric_finite": true,
+  "movie_hashes": {
+    "transport-comparison.mp4": "5763a580e84da8c1def5ebd615cded1f432e90f3923a6874db49a83981825476",
+    "tidemarks-conservative.mp4": "b8ee94c38f162a1098383ac5ce200505e058b63235cb14a56f7cb7740d9078d3"
+  },
+  "scalar_outgoing_sum_cfl_max": 0.7998279544223482,
+  "fine_grid_divergence_linf_max": 1.1344284886471989e-11,
+  "historical_bytes_manifest_sha256": "1afca8bfedecea01087a20456e60ff5d8fc04d803ec33b6181e66935848eb118",
+  "playback_performed": false
+}

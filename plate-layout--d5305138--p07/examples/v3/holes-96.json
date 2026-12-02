@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "name": "Edges controls holes and fixed unit",
+  "plate": {
+    "rows": 8,
+    "columns": 12,
+    "plate_id": "EDGES-CONTROLS-HOLES-AND-FIXED"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 26
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 30
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true,
+    "max_treatment_per_row": 5,
+    "max_treatment_per_column": 3
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay.",
+  "edge_exclusion": 1,
+  "reserved": [
+    "D6",
+    "E7",
+    "F4"
+  ],
+  "controls": [
+    {
+      "control_id": "BLANK",
+      "label": "Buffer blank",
+      "kind": "blank",
+      "wells": [
+        "A1",
+        "H12",
+        "C3"
+      ]
+    }
+  ],
+  "fixed_samples": [
+    {
+      "sample_id": "A",
+      "technical_replicate": 1,
+      "well": "B2"
+    }
+  ]
+}

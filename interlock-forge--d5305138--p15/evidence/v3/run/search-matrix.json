@@ -1,0 +1,1878 @@
+{
+  "clock_scope": "graph work must match exactly; measured time and reconstruction overhead need not match",
+  "oracle_source": "tests/graph_oracle.py; only collections/itertools, no production imports",
+  "small_graphs": [
+    {
+      "cells": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "discovered": 9,
+      "discovery_sha256": "98d615cac7a9dae2f5ca25a827cfd29e78ea623ad1b3e28bb4abf9fe0efba71a",
+      "independent_match": true,
+      "moves": [
+        {
+          "axis": "x",
+          "distance": -1,
+          "kind": "remove",
+          "pieces": [
+            "A"
+          ]
+        },
+        {
+          "axis": "x",
+          "distance": 2,
+          "kind": "remove",
+          "pieces": [
+            "B"
+          ]
+        }
+      ],
+      "piece_count": 2,
+      "work_units": 35
+    },
+    {
+      "cells": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "discovered": 119,
+      "discovery_sha256": "05240f6718b31adedf23eebc80891c3bb7b91fd8f52afe88eb6012fe9c743011",
+      "independent_match": true,
+      "moves": [
+        {
+          "axis": "x",
+          "distance": -1,
+          "kind": "remove",
+          "pieces": [
+            "A"
+          ]
+        },
+        {
+          "axis": "x",
+          "distance": 2,
+          "kind": "remove",
+          "pieces": [
+            "B"
+          ]
+        },
+        {
+          "axis": "x",
+          "distance": 2,
+          "kind": "remove",
+          "pieces": [
+            "C"
+          ]
+        }
+      ],
+      "piece_count": 3,
+      "work_units": 965
+    }
+  ],
+  "studies": [
+    {
+      "continuous_checkpoint": {
+        "body_sha256": "8f9b6badfe42093d6be5c25d5143f27837c1d17351d124f0bfb1f75deececa02",
+        "bytes": 1228,
+        "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+        "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/continuous.checkpoint.gz",
+        "save_seconds": 0.002638,
+        "sha256": "b8f8f7843310571e7dfbcb464547db8af8976da14099d35a8c8bf028405ff299",
+        "uncompressed_bytes": 3321
+      },
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 1,
+        "minimum_level": 1,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -5,
+            "kind": "remove",
+            "pieces": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "independent_cell_set_oracle": {
+        "first_discovery_sha256": "2d638f0a9429cd728e624504166812e3d1ef323e168b605ea15605af87c65624",
+        "first_release_minimum": 1,
+        "first_states": 2,
+        "first_work_units": 8,
+        "full_discovery_match": true,
+        "full_states": 6,
+        "full_work_units": 39
+      },
+      "logical_state_sha256": "4fe43e4c4e3b8dd240299feba50b70156221c7cc5dfff37eb705c8f97b1aaf35",
+      "metrics": {
+        "group_preparations": 0,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 0,
+        "recursive_prefix_depth": 1,
+        "removal_order": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "recipe_hash": "9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76",
+      "same_segmented_logical_state": true,
+      "same_v1_actions": true,
+      "segmented_runtime": {
+        "checkpoint_loads": 5,
+        "geometry_rebuilds": 6,
+        "parent_edges_validated": 9,
+        "policy_states_validated": 8,
+        "setup_seconds": 0.028938118997757556
+      },
+      "stages": [
+        {
+          "actual_cumulative_work": 0,
+          "checkpoint": {
+            "body_sha256": "4c4b476b0ff17411e65229aaa85d3dc189dcc83917a5cec6f74b29231430ded7",
+            "bytes": 1077,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/stage-00.checkpoint.gz",
+            "save_seconds": 0.002202,
+            "sha256": "8269232aae3c1e7aef8ab8a18cfb586f3638c6bd5a9a6132546097bc021c19d8",
+            "uncompressed_bytes": 2875
+          },
+          "invocation_work_allowance": 0,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 1,
+          "checkpoint": {
+            "body_sha256": "b612dd6cd9a4b4288ad8d7123c2a7a4c080e11aa9ecb68cf58eb39645e0e6140",
+            "bytes": 1123,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/stage-01.checkpoint.gz",
+            "save_seconds": 0.002086,
+            "sha256": "ea7fc1f456ce75efcf1f5eae4127bc0fcb7afbf36c263ebc71ae1219f13f7ac0",
+            "uncompressed_bytes": 2980
+          },
+          "invocation_work_allowance": 1,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 1,
+                "strict_rejections": 0,
+                "units": 1
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 3,
+          "checkpoint": {
+            "body_sha256": "c372897ae98fccfca3c68fb033115efa18bfa40b9db77bbd0475cd8b36d4a2ed",
+            "bytes": 1140,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/stage-02.checkpoint.gz",
+            "save_seconds": 0.001868,
+            "sha256": "836a504dd0f969805e1545dff2dde516be26f6b5dea5bf63410e763e3424c407",
+            "uncompressed_bytes": 2981
+          },
+          "invocation_work_allowance": 2,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 2,
+                "candidate_queries": 2,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 2,
+                "strict_checks": 1,
+                "strict_rejections": 0,
+                "units": 3
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 20,
+          "checkpoint": {
+            "body_sha256": "5d240451742fb92464ed20d68386844ecf2b0b61349c3194356dbe05d68963ca",
+            "bytes": 1227,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/stage-03.checkpoint.gz",
+            "save_seconds": 0.001884,
+            "sha256": "e42947f18fda47661807e633031f97f56f625aca803fd07006dd36370582dbfb",
+            "uncompressed_bytes": 3245
+          },
+          "invocation_work_allowance": 17,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 3,
+              "discovery_digest_sha256": "1ff4dc751f301b7155b099bb599f9517c798140762ca4f31b8390c1ef5a5d94f",
+              "expanded": 2,
+              "frontier": 1,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "bf38beb55cd969f36d2cb309f88baf2e9bf570cb7145c42c6ebaf303e2210608",
+              "pending_admission": true,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 2,
+                "blocked": 13,
+                "candidate_queries": 16,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 2,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 16,
+                "strict_checks": 1,
+                "strict_rejections": 0,
+                "units": 20
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "4ef2ceea587a23e5ac0d630a03407fc61593e390e055dfd48b8aef4b746e480d",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 47,
+          "checkpoint": {
+            "body_sha256": "4d3ac6114aa97d55faab755dc992bae364ee9a82f70b6e4c80cacfba9b3f475a",
+            "bytes": 1234,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/apprentice/stage-04.checkpoint.gz",
+            "save_seconds": 0.002228,
+            "sha256": "01bf7cfb783dfd5b33ee481b0503479d4a0d05fa12c687e9c9c6c39322b1c77c",
+            "uncompressed_bytes": 3318
+          },
+          "invocation_work_allowance": 997,
+          "phase": "complete",
+          "reason": "certificate_found",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 6,
+              "discovery_digest_sha256": "790f023d33eab85daf30831d0bf74e5952fb8640d4136ffbb14d753bbca933ef",
+              "expanded": 3,
+              "frontier": 2,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "6d31a3b84e3348cd7918faed2b382faf72438dd12c5c93fde4602f4e7621f157",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 5,
+                "blocked": 25,
+                "candidate_queries": 31,
+                "depth_clips": 0,
+                "duplicates": 1,
+                "expanded": 3,
+                "group_queries": 12,
+                "radius_clips": 0,
+                "ray_queries": 19,
+                "strict_checks": 1,
+                "strict_rejections": 0,
+                "units": 39
+              }
+            },
+            {
+              "active_expansion": true,
+              "discovered": 2,
+              "discovery_digest_sha256": "9b6748d060372aebfa81e66641f29bb10fb8ee61195d9a3c93c058f549063917",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "first_release",
+              "parent_digest_sha256": "dd507acb0e85dbe88450e0ad0833d6fa29443356f1f958de11719b80d7352345",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 1,
+                "blocked": 5,
+                "candidate_queries": 6,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 6,
+                "strict_checks": 1,
+                "strict_rejections": 0,
+                "units": 8
+              }
+            }
+          ]
+        }
+      ],
+      "study": "apprentice",
+      "tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 6,
+          "discovery_digest_sha256": "790f023d33eab85daf30831d0bf74e5952fb8640d4136ffbb14d753bbca933ef",
+          "expanded": 3,
+          "frontier": 2,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "6d31a3b84e3348cd7918faed2b382faf72438dd12c5c93fde4602f4e7621f157",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 5,
+            "blocked": 25,
+            "candidate_queries": 31,
+            "depth_clips": 0,
+            "duplicates": 1,
+            "expanded": 3,
+            "group_queries": 12,
+            "radius_clips": 0,
+            "ray_queries": 19,
+            "strict_checks": 1,
+            "strict_rejections": 0,
+            "units": 39
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 2,
+          "discovery_digest_sha256": "9b6748d060372aebfa81e66641f29bb10fb8ee61195d9a3c93c058f549063917",
+          "expanded": 1,
+          "frontier": 0,
+          "kind": "first_release",
+          "parent_digest_sha256": "dd507acb0e85dbe88450e0ad0833d6fa29443356f1f958de11719b80d7352345",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 1,
+            "blocked": 5,
+            "candidate_queries": 6,
+            "depth_clips": 0,
+            "duplicates": 0,
+            "expanded": 1,
+            "group_queries": 0,
+            "radius_clips": 0,
+            "ray_queries": 6,
+            "strict_checks": 1,
+            "strict_rejections": 0,
+            "units": 8
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 12280,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76",
+        "removal_order": [
+          "A",
+          "B",
+          "D"
+        ],
+        "removed_count": 3,
+        "substeps_checked_including_reverse": 24,
+        "valid": true
+      },
+      "work_units": 47
+    },
+    {
+      "continuous_checkpoint": {
+        "body_sha256": "56f285146d576cd6c8eee0dea654c6a14e6144dfc0315f93441e7e83745f4f71",
+        "bytes": 4043,
+        "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+        "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/continuous.checkpoint.gz",
+        "save_seconds": 0.008297,
+        "sha256": "764d7273485e2edf71bc5a5861e00f2430c515e888c4ad01d842eca0f4cc422f",
+        "uncompressed_bytes": 18852
+      },
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 2,
+        "minimum_level": 2,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "x",
+            "distance": 4,
+            "kind": "remove",
+            "pieces": [
+              "A"
+            ]
+          }
+        ]
+      },
+      "independent_cell_set_oracle": {
+        "first_discovery_sha256": "e70e0c1bada9afa2d18eb3e45758f807d1715a7204e620b5407aa39ccec19114",
+        "first_release_minimum": 2,
+        "first_states": 3,
+        "first_work_units": 95,
+        "full_discovery_match": true,
+        "full_states": 287,
+        "full_work_units": 3988
+      },
+      "logical_state_sha256": "5adf7bf055e952b2e61c5caa70cf6ab18bc7d467b34a7c695c181cbe9251a021",
+      "metrics": {
+        "group_preparations": 1,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 1,
+        "recursive_prefix_depth": 0,
+        "removal_order": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+      "same_segmented_logical_state": true,
+      "same_v1_actions": true,
+      "segmented_runtime": {
+        "checkpoint_loads": 6,
+        "geometry_rebuilds": 7,
+        "parent_edges_validated": 369,
+        "policy_states_validated": 66,
+        "setup_seconds": 0.03736643899901537
+      },
+      "stages": [
+        {
+          "actual_cumulative_work": 0,
+          "checkpoint": {
+            "body_sha256": "d353516d8035b9d1b7ba232f1f59b489fe14bfba4a5437aa1e63b4337305fb55",
+            "bytes": 1094,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-00.checkpoint.gz",
+            "save_seconds": 0.001504,
+            "sha256": "fbd50ba72e0fae5552d19339df26c6d292aece408cd0d24595aea388dc3e1b48",
+            "uncompressed_bytes": 2908
+          },
+          "invocation_work_allowance": 0,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 1,
+          "checkpoint": {
+            "body_sha256": "a0547241989f0d9bf65894c4043a3e95bf27ffcab1e2e527b7855b03e39e1041",
+            "bytes": 1325,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-01.checkpoint.gz",
+            "save_seconds": 0.002394,
+            "sha256": "8cf11f86714ef0c71ae889b857263f5bc7e8902ff61c982a6e31af184e5772d3",
+            "uncompressed_bytes": 3717
+          },
+          "invocation_work_allowance": 1,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 1
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 3,
+          "checkpoint": {
+            "body_sha256": "f12aa7c0ffbd93295611944237f6b6a74d21414b2637368eac8b62449cdad0ac",
+            "bytes": 1341,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-02.checkpoint.gz",
+            "save_seconds": 0.00207,
+            "sha256": "c2817a729e00f06116fd969f9d16f2bfb5e9a233ca3ef9a0dc14db3b6a66a494",
+            "uncompressed_bytes": 3718
+          },
+          "invocation_work_allowance": 2,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 2,
+                "candidate_queries": 2,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 2,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 3
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 20,
+          "checkpoint": {
+            "body_sha256": "57ba3eb4ee5e385db8a992d30631eb742fd5fdb379f15e339de9669075dc55d0",
+            "bytes": 1347,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-03.checkpoint.gz",
+            "save_seconds": 0.002157,
+            "sha256": "12d23b652c45243ff3abb1667c78cf6d583d057be4f42a83d16b1c6f1a9e5632",
+            "uncompressed_bytes": 3721
+          },
+          "invocation_work_allowance": 17,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 19,
+                "candidate_queries": 19,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 13,
+                "radius_clips": 0,
+                "ray_queries": 6,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 20
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 1017,
+          "checkpoint": {
+            "body_sha256": "b05a588b6e94b5922a0e3b0a7e56ea0eb6ef51c011cfb7e75b479982c56be5fa",
+            "bytes": 2072,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-04.checkpoint.gz",
+            "save_seconds": 0.003013,
+            "sha256": "d766c2ef538cbdbaa201165883855b81d411a17b5c000334e4207004c7e796fa",
+            "uncompressed_bytes": 7466
+          },
+          "invocation_work_allowance": 997,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 82,
+              "discovery_digest_sha256": "cf9dad5175c8cbaf06abf602c5b7ae4280df098df06821a0b06e855b8cdae6bf",
+              "expanded": 15,
+              "frontier": 67,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "76e4d482b165b7fe7846665658074090d33a43977e470aae81a57853234e5b1f",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 81,
+                "blocked": 656,
+                "candidate_queries": 921,
+                "depth_clips": 0,
+                "duplicates": 184,
+                "expanded": 15,
+                "group_queries": 741,
+                "radius_clips": 0,
+                "ray_queries": 180,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 1017
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 4083,
+          "checkpoint": {
+            "body_sha256": "5a1138b4187be077f01c24bafc56b89e27ce33581a63abc726d07aa108490835",
+            "bytes": 4049,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/paired-slide/stage-05.checkpoint.gz",
+            "save_seconds": 0.007848,
+            "sha256": "a3415beadb0246a1e6dbd2ca5dcf0f221b6d4469c42d9697be5ebdd1951c6fbc",
+            "uncompressed_bytes": 18853
+          },
+          "invocation_work_allowance": 5000,
+          "phase": "complete",
+          "reason": "certificate_found",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 287,
+              "discovery_digest_sha256": "d69757f1a135244e7ed396b904d1eb3d48da12454fca13ad61a9356f8e640d6e",
+              "expanded": 47,
+              "frontier": 239,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "d8a691a59f6159edda46f08487ce1dc7ce2443718cef970fec374acdd8b78f89",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 286,
+                "blocked": 2386,
+                "candidate_queries": 3655,
+                "depth_clips": 0,
+                "duplicates": 983,
+                "expanded": 47,
+                "group_queries": 3264,
+                "radius_clips": 0,
+                "ray_queries": 391,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 3988
+              }
+            },
+            {
+              "active_expansion": true,
+              "discovered": 3,
+              "discovery_digest_sha256": "d59d8964559135595dc1c290b601cd7b0a5b8a76934431826c00ea6dd42bcf18",
+              "expanded": 2,
+              "frontier": 0,
+              "kind": "first_release",
+              "parent_digest_sha256": "68a61722e27fb193aa48699f73b47f73caa255ffb8b8d7baa3a6617b9d37c9cf",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 2,
+                "blocked": 88,
+                "candidate_queries": 91,
+                "depth_clips": 0,
+                "duplicates": 1,
+                "expanded": 2,
+                "group_queries": 84,
+                "radius_clips": 0,
+                "ray_queries": 7,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 95
+              }
+            }
+          ]
+        }
+      ],
+      "study": "paired-slide",
+      "tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 287,
+          "discovery_digest_sha256": "d69757f1a135244e7ed396b904d1eb3d48da12454fca13ad61a9356f8e640d6e",
+          "expanded": 47,
+          "frontier": 239,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "d8a691a59f6159edda46f08487ce1dc7ce2443718cef970fec374acdd8b78f89",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 286,
+            "blocked": 2386,
+            "candidate_queries": 3655,
+            "depth_clips": 0,
+            "duplicates": 983,
+            "expanded": 47,
+            "group_queries": 3264,
+            "radius_clips": 0,
+            "ray_queries": 391,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 3988
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 3,
+          "discovery_digest_sha256": "d59d8964559135595dc1c290b601cd7b0a5b8a76934431826c00ea6dd42bcf18",
+          "expanded": 2,
+          "frontier": 0,
+          "kind": "first_release",
+          "parent_digest_sha256": "68a61722e27fb193aa48699f73b47f73caa255ffb8b8d7baa3a6617b9d37c9cf",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 2,
+            "blocked": 88,
+            "candidate_queries": 91,
+            "depth_clips": 0,
+            "duplicates": 1,
+            "expanded": 2,
+            "group_queries": 84,
+            "radius_clips": 0,
+            "ray_queries": 7,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 95
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 13816,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+        "removal_order": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "removed_count": 4,
+        "substeps_checked_including_reverse": 32,
+        "valid": true
+      },
+      "work_units": 4083
+    },
+    {
+      "continuous_checkpoint": {
+        "body_sha256": "7ee6a1fe34bc69ab6d4f83c570f0da7f9f6d094fdb4aed3b5dcaaaec0077fc50",
+        "bytes": 53977,
+        "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+        "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/continuous.checkpoint.gz",
+        "save_seconds": 0.212223,
+        "sha256": "b02b1420a0977fd2f1d5f80b8313aebd680d396606c4c589c888969a837aca50",
+        "uncompressed_bytes": 338778
+      },
+      "first_release": {
+        "clipped": {
+          "depth": 0,
+          "radius": 0
+        },
+        "expanded": 6,
+        "minimum_level": 3,
+        "minimum_proven": true,
+        "reason": "certificate_found",
+        "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+        "status": "solved",
+        "witness": [
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "z",
+            "distance": -1,
+            "kind": "prepare",
+            "pieces": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "axis": "y",
+            "distance": 5,
+            "kind": "remove",
+            "pieces": [
+              "B"
+            ]
+          }
+        ]
+      },
+      "independent_cell_set_oracle": {
+        "first_discovery_sha256": "da6ea9ea94e85f0b5d60154124adf3dbba948a517a6f14e0c39f1a64f166d210",
+        "first_release_minimum": 3,
+        "first_states": 28,
+        "first_work_units": 486
+      },
+      "logical_state_sha256": "fcd4aa17b5480d848f64c93ff038bd2967403a45a107be8ea6b6e7d4b2362c55",
+      "metrics": {
+        "group_preparations": 2,
+        "level_definition": "unit preparatory translations plus one extraction per stage; complete path shortest in action count within searched bounds",
+        "level_profile": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "preparation_unit_moves": 2,
+        "recursive_prefix_depth": 0,
+        "removal_order": [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "recipe_hash": "d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f",
+      "same_segmented_logical_state": true,
+      "same_v1_actions": true,
+      "segmented_runtime": {
+        "checkpoint_loads": 8,
+        "geometry_rebuilds": 9,
+        "parent_edges_validated": 10053,
+        "policy_states_validated": 1810,
+        "setup_seconds": 0.33527713299736206
+      },
+      "stages": [
+        {
+          "actual_cumulative_work": 0,
+          "checkpoint": {
+            "body_sha256": "c02fbdddddd213f7bdbda45aa95366753537e9cc60683067a7ad165b87455249",
+            "bytes": 1096,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-00.checkpoint.gz",
+            "save_seconds": 0.002195,
+            "sha256": "a025429328805c10d8294b2545191471ad7a9df64678f565756b8fb67169155b",
+            "uncompressed_bytes": 2904
+          },
+          "invocation_work_allowance": 0,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 1,
+          "checkpoint": {
+            "body_sha256": "9b1362255c139fc7351773867157c584b1c9e1607b4bc40b0e6c26f7309a0c45",
+            "bytes": 1323,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-01.checkpoint.gz",
+            "save_seconds": 0.002939,
+            "sha256": "ad58f67b0abe54526b1e3a1b29f18c0065f16f5f351141027afa754f15b1ba7c",
+            "uncompressed_bytes": 3714
+          },
+          "invocation_work_allowance": 1,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 1
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 3,
+          "checkpoint": {
+            "body_sha256": "db112b4004e91c8382fac60bc4de8a6d998b0774271d98e8887665779cc7137c",
+            "bytes": 1340,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-02.checkpoint.gz",
+            "save_seconds": 0.006059,
+            "sha256": "ee409d3fdcc5d6ed056ff06c24ba2a9d719a0f19afaad347f0ad7623e8b95d1a",
+            "uncompressed_bytes": 3712
+          },
+          "invocation_work_allowance": 2,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 2,
+                "candidate_queries": 2,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 2,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 3
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 20,
+          "checkpoint": {
+            "body_sha256": "a5cf37026ec458628ee5a9d71f0866b4ff5f5d2031cc90e6e21f247e521ec127",
+            "bytes": 1347,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-03.checkpoint.gz",
+            "save_seconds": 0.002307,
+            "sha256": "ae7cde8711dc9a28cf4ac63aca2ab13d6360c21f39a25ae07608ca1a0e88845c",
+            "uncompressed_bytes": 3718
+          },
+          "invocation_work_allowance": 17,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 1,
+              "frontier": 0,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 19,
+                "candidate_queries": 19,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 1,
+                "group_queries": 13,
+                "radius_clips": 0,
+                "ray_queries": 6,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 20
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 1017,
+          "checkpoint": {
+            "body_sha256": "439d33c1b81b41d8641f977872ec8cc2f5264128144f4b87203e9452deb81374",
+            "bytes": 2142,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-04.checkpoint.gz",
+            "save_seconds": 0.003236,
+            "sha256": "05788abf925a9fad2696f15701bc1557789b6f7ecb6ded292526d0d20b6f83f3",
+            "uncompressed_bytes": 7846
+          },
+          "invocation_work_allowance": 997,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 81,
+              "discovery_digest_sha256": "9ea7a0b2eff5785756dfe4e76809150f8d2d670649414c869d9feb98039a28c1",
+              "expanded": 11,
+              "frontier": 70,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "86a2d84723c343beb18edb5616a749da71f4fa78e51d48c74e8bde17b76fde6a",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 80,
+                "blocked": 697,
+                "candidate_queries": 926,
+                "depth_clips": 0,
+                "duplicates": 149,
+                "expanded": 11,
+                "group_queries": 860,
+                "radius_clips": 0,
+                "ray_queries": 66,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 1017
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 6017,
+          "checkpoint": {
+            "body_sha256": "b9bdfeb3bff4cc5303434ecfa2f02491d01cacde44646cda27e627a82b295957",
+            "bytes": 5548,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-05.checkpoint.gz",
+            "save_seconds": 0.014376,
+            "sha256": "9e4ce7caa4c921bc1d6bdf9d6c8ef742069cef9e2d14543fae65350b07233831",
+            "uncompressed_bytes": 27937
+          },
+          "invocation_work_allowance": 5000,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 455,
+              "discovery_digest_sha256": "55fd2a440f3d69f6dda9f3af1c73fe6c9e58c24d841ba87551e5bc2ccf190894",
+              "expanded": 62,
+              "frontier": 393,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "170e1c6af1c1437a22b5f6779d6f8a0c7cdf6d9a1eab4648c82940ef587f0715",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 454,
+                "blocked": 3466,
+                "candidate_queries": 5501,
+                "depth_clips": 0,
+                "duplicates": 1581,
+                "expanded": 62,
+                "group_queries": 5105,
+                "radius_clips": 0,
+                "ray_queries": 396,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 6017
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 56017,
+          "checkpoint": {
+            "body_sha256": "ca5010c297e3c10445ded27efad937591eb74cf584b8137385465e85561748b2",
+            "bytes": 31281,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-06.checkpoint.gz",
+            "save_seconds": 0.11187,
+            "sha256": "a83239bd1222576c2b66029dba4c4d4e7c36a8d9af24b2aa4c8837cb8c3996f4",
+            "uncompressed_bytes": 197721
+          },
+          "invocation_work_allowance": 50000,
+          "phase": "full_disassembly",
+          "reason": "manual_pause",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 3498,
+              "discovery_digest_sha256": "078759519b03594dde8615fb8e0d62519a41b1a26b88f55d2766348db2d710e1",
+              "expanded": 603,
+              "frontier": 2895,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "eb6d313f8e23ca2d5a74334a7e54a348e84c10166c1a1bcf63ad70339c46289c",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 3497,
+                "blocked": 26743,
+                "candidate_queries": 51917,
+                "depth_clips": 0,
+                "duplicates": 21677,
+                "expanded": 603,
+                "group_queries": 47669,
+                "radius_clips": 0,
+                "ray_queries": 4248,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 56017
+              }
+            },
+            {
+              "active_expansion": false,
+              "discovered": 1,
+              "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+              "expanded": 0,
+              "frontier": 1,
+              "kind": "first_release",
+              "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+              "pending_admission": false,
+              "reason": "manual_pause",
+              "status": "unknown",
+              "work": {
+                "admissions": 0,
+                "blocked": 0,
+                "candidate_queries": 0,
+                "depth_clips": 0,
+                "duplicates": 0,
+                "expanded": 0,
+                "group_queries": 0,
+                "radius_clips": 0,
+                "ray_queries": 0,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 0
+              }
+            }
+          ]
+        },
+        {
+          "actual_cumulative_work": 108190,
+          "checkpoint": {
+            "body_sha256": "8a8cba000a4302a5cf50f48517d699071cbbf9441a200a80bf90eb294e0b287f",
+            "bytes": 53981,
+            "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+            "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/matrix/changed-key/stage-07.checkpoint.gz",
+            "save_seconds": 0.217499,
+            "sha256": "c19511de62b7d3da75f08d95750215985e0ce53685ef1367c1421f99ba60350b",
+            "uncompressed_bytes": 338782
+          },
+          "invocation_work_allowance": 200000,
+          "phase": "complete",
+          "reason": "certificate_found",
+          "tasks": [
+            {
+              "active_expansion": true,
+              "discovered": 5996,
+              "discovery_digest_sha256": "8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77",
+              "expanded": 1172,
+              "frontier": 4823,
+              "kind": "full_disassembly",
+              "parent_digest_sha256": "d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 5995,
+                "blocked": 50019,
+                "candidate_queries": 100537,
+                "depth_clips": 0,
+                "duplicates": 44523,
+                "expanded": 1172,
+                "group_queries": 92196,
+                "radius_clips": 0,
+                "ray_queries": 8341,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 107704
+              }
+            },
+            {
+              "active_expansion": true,
+              "discovered": 28,
+              "discovery_digest_sha256": "734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40",
+              "expanded": 6,
+              "frontier": 21,
+              "kind": "first_release",
+              "parent_digest_sha256": "a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da",
+              "pending_admission": false,
+              "reason": "certificate_found",
+              "status": "solved",
+              "work": {
+                "admissions": 27,
+                "blocked": 382,
+                "candidate_queries": 453,
+                "depth_clips": 0,
+                "duplicates": 44,
+                "expanded": 6,
+                "group_queries": 420,
+                "radius_clips": 0,
+                "ray_queries": 33,
+                "strict_checks": 0,
+                "strict_rejections": 0,
+                "units": 486
+              }
+            }
+          ]
+        }
+      ],
+      "study": "changed-key",
+      "tasks": [
+        {
+          "active_expansion": true,
+          "discovered": 5996,
+          "discovery_digest_sha256": "8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77",
+          "expanded": 1172,
+          "frontier": 4823,
+          "kind": "full_disassembly",
+          "parent_digest_sha256": "d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 5995,
+            "blocked": 50019,
+            "candidate_queries": 100537,
+            "depth_clips": 0,
+            "duplicates": 44523,
+            "expanded": 1172,
+            "group_queries": 92196,
+            "radius_clips": 0,
+            "ray_queries": 8341,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 107704
+          }
+        },
+        {
+          "active_expansion": true,
+          "discovered": 28,
+          "discovery_digest_sha256": "734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40",
+          "expanded": 6,
+          "frontier": 21,
+          "kind": "first_release",
+          "parent_digest_sha256": "a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da",
+          "pending_admission": false,
+          "reason": "certificate_found",
+          "status": "solved",
+          "work": {
+            "admissions": 27,
+            "blocked": 382,
+            "candidate_queries": 453,
+            "depth_clips": 0,
+            "duplicates": 44,
+            "expanded": 6,
+            "group_queries": 420,
+            "radius_clips": 0,
+            "ray_queries": 33,
+            "strict_checks": 0,
+            "strict_rejections": 0,
+            "units": 486
+          }
+        }
+      ],
+      "validation": {
+        "box_pair_checks": 17086,
+        "errors": [],
+        "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay",
+        "reassembly_exact": true,
+        "recipe_hash": "d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f",
+        "removal_order": [
+          "B",
+          "A",
+          "C",
+          "D"
+        ],
+        "removed_count": 4,
+        "substeps_checked_including_reverse": 36,
+        "valid": true
+      },
+      "work_units": 108190
+    }
+  ],
+  "version": "1.1.0"
+}

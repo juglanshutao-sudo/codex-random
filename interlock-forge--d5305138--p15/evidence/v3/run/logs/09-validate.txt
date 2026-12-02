@@ -1,0 +1,17 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-m", "interlock_forge", "validate", "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/recipe.json", "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/solution.json", "-o", "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/validation.json"]
+{
+  "valid": true,
+  "errors": [],
+  "substeps_checked_including_reverse": 36,
+  "box_pair_checks": 17086,
+  "reassembly_exact": true,
+  "removed_count": 4,
+  "removal_order": [
+    "B",
+    "A",
+    "C",
+    "D"
+  ],
+  "recipe_hash": "ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf",
+  "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay"
+}

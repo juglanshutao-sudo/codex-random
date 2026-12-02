@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "tidal",
+    "compare-transport",
+    "--segment-budget",
+    "0",
+    "--output",
+    "outputs/scratch/invalid-study"
+  ],
+  "returncode": 2,
+  "stderr": "tidal: ValueError: segment-budget must be positive.\n",
+  "output_directory_created": false
+}

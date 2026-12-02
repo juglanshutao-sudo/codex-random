@@ -1,0 +1,14 @@
+test_known_answer_last_use_releases_shared_borrow (__main__.LastUseProbe.test_known_answer_last_use_releases_shared_borrow) ... FAIL
+
+======================================================================
+FAIL: test_known_answer_last_use_releases_shared_borrow (__main__.LastUseProbe.test_known_answer_last_use_releases_shared_borrow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/experiments/probe_v0.py", line 21, in test_known_answer_last_use_releases_shared_borrow
+    self.assertIsNone(lexical_baseline(["shared", "use_shared", "exclusive"]),
+AssertionError: 'borrow_conflict' is not None : NLL must accept a mutable borrow after the last shared use
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

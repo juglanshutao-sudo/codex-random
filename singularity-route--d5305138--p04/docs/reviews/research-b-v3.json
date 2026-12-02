@@ -1,0 +1,386 @@
+{
+  "project_id": "20261202-d5305138-P04",
+  "reviewer": "/root/research_b",
+  "role": "B",
+  "review_type": "V3 independent delta review",
+  "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "remote_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "reviewed_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+  "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+  "implementation_participation": false,
+  "reviewed_at_utc": "2026-12-02T12:14:49.666133+00:00",
+  "verdict": "pass",
+  "commands": [
+    {
+      "label": "source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "singularity-route--d5305138--p04",
+        "initial"
+      ],
+      "started_at_utc": "2026-12-02T11:56:41.908472+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.4792826100001548,
+      "stdout": "docs/reviews/research-b-v3-evidence/source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/source-binding.stderr.txt"
+    },
+    {
+      "label": "manifest-summary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "python",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+        "eb665a5eafc64770f460865916af62aa43357839",
+        "singularity-route--d5305138--p04",
+        "--summary"
+      ],
+      "started_at_utc": "2026-12-02T11:59:40.207980+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.31991110099988873,
+      "stdout": "docs/reviews/research-b-v3-evidence/manifest-summary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/manifest-summary.stderr.txt"
+    },
+    {
+      "label": "full-escape-study",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "escape-study",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/escape"
+      ],
+      "started_at_utc": "2026-12-02T11:59:40.857046+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.2602424289998453,
+      "stdout": "docs/reviews/research-b-v3-evidence/full-escape-study.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/full-escape-study.stderr.txt"
+    },
+    {
+      "label": "restore-and-verify-v1-images",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONPATH=.",
+        "python",
+        "docs/reviews/research-b-v3-evidence/restore_v1_images.py"
+      ],
+      "started_at_utc": "2026-12-02T12:00:55.671266+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 2.083388340000056,
+      "stdout": "docs/reviews/research-b-v3-evidence/restore-and-verify-v1-images.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/restore-and-verify-v1-images.stderr.txt"
+    },
+    {
+      "label": "independent-poll-budget-boundary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONPATH=.",
+        "python",
+        "docs/reviews/research-b-v3-evidence/independent_poll.py"
+      ],
+      "started_at_utc": "2026-12-02T12:04:13.016706+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.0702696860007563,
+      "stdout": "docs/reviews/research-b-v3-evidence/independent-poll-budget-boundary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/independent-poll-budget-boundary.stderr.txt"
+    },
+    {
+      "label": "regression-tests",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-02T12:05:03.075221+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.9406119049999688,
+      "stdout": "docs/reviews/research-b-v3-evidence/regression-tests.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/regression-tests.stderr.txt"
+    },
+    {
+      "label": "legacy-study-regression",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "study",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/legacy-study"
+      ],
+      "started_at_utc": "2026-12-02T12:05:05.401100+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 4.231333453000843,
+      "stdout": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stderr.txt"
+    },
+    {
+      "label": "known-escape-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "docs/reviews/research-b-v3-evidence/escape/known/arm.json",
+        "docs/reviews/research-b-v3-evidence/escape/known/path.csv",
+        "--method",
+        "adaptive-dls",
+        "--amplitude",
+        ".025",
+        "--threshold",
+        ".05",
+        "--policy",
+        "docs/reviews/research-b-v3-evidence/escape/poll.json",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/escape-cli",
+        "--mp4"
+      ],
+      "started_at_utc": "2026-12-02T12:06:00.133217+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 2.5896285099988745,
+      "stdout": "docs/reviews/research-b-v3-evidence/known-escape-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/known-escape-cli.stderr.txt"
+    },
+    {
+      "label": "reachable-no-action-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "docs/reviews/research-b-v3-evidence/small-inward-arm.json",
+        "docs/reviews/research-b-v3-evidence/small-inward-path.csv",
+        "--method",
+        "adaptive-dls",
+        "--amplitude",
+        ".025",
+        "--threshold",
+        ".05",
+        "--policy",
+        "docs/reviews/research-b-v3-evidence/poll.json",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/small-inward-cli"
+      ],
+      "started_at_utc": "2026-12-02T12:07:43.702532+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.9352711079991423,
+      "stdout": "docs/reviews/research-b-v3-evidence/reachable-no-action-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/reachable-no-action-cli.stderr.txt"
+    },
+    {
+      "label": "invalid-policy-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "docs/reviews/research-b-v3-evidence/small-inward-arm.json",
+        "docs/reviews/research-b-v3-evidence/small-inward-path.csv",
+        "--policy",
+        "docs/reviews/research-b-v3-evidence/invalid-policy.json",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/invalid-policy-output"
+      ],
+      "started_at_utc": "2026-12-02T12:07:44.968539+00:00",
+      "returncode": 2,
+      "elapsed_seconds": 0.6168144010007381,
+      "stdout": "docs/reviews/research-b-v3-evidence/invalid-policy-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/invalid-policy-cli.stderr.txt"
+    },
+    {
+      "label": "persisted-data-and-media-audit",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONPATH=.",
+        "python",
+        "docs/reviews/research-b-v3-evidence/replay_audit.py"
+      ],
+      "started_at_utc": "2026-12-02T12:08:50.815016+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.2455866359996435,
+      "stdout": "docs/reviews/research-b-v3-evidence/persisted-data-and-media-audit.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/persisted-data-and-media-audit.stderr.txt"
+    },
+    {
+      "label": "environment",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-c",
+        "import json,platform,sys,subprocess,numpy,scipy,mpmath,matplotlib; print(json.dumps({\"python\":sys.version,\"platform\":platform.platform(),\"numpy\":numpy.__version__,\"scipy\":scipy.__version__,\"mpmath\":mpmath.__version__,\"matplotlib\":matplotlib.__version__,\"ffmpeg\":subprocess.check_output([\"ffmpeg\",\"-version\"],text=True).splitlines()[0]},indent=2))"
+      ],
+      "started_at_utc": "2026-12-02T12:11:32.771655+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.48364739200042095,
+      "stdout": "docs/reviews/research-b-v3-evidence/environment.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/environment.stderr.txt"
+    },
+    {
+      "label": "final-source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "singularity-route--d5305138--p04",
+        "final"
+      ],
+      "started_at_utc": "2026-12-02T12:11:33.632756+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.36848757499865314,
+      "stdout": "docs/reviews/research-b-v3-evidence/final-source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/final-source-binding.stderr.txt"
+    },
+    {
+      "label": "final-four-source-and-evidence",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "docs/reviews/research-b-v3-evidence/final_audit.py"
+      ],
+      "started_at_utc": "2026-12-02T12:16:06.376271+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.9968416900010197,
+      "stdout": "docs/reviews/research-b-v3-evidence/final-four-source-and-evidence.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/final-four-source-and-evidence.stderr.txt"
+    }
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "id": "P04-B-OBS-001",
+      "severity": "informational",
+      "classification": "historical_observation_recheck",
+      "location": "singularity_route/escape.py::decide; singularity_route/control.py::track",
+      "input": "docs/reviews/research-b-v3-evidence/escape/known/arm.json + path.csv; all three original calibration winners; poll/observe",
+      "expected": "At least 50% terminal-error improvement for the known 50 mm counterexample while obeying shared bounds and finite budget.",
+      "actual": "Observe remains stationary at 50 mm; poll accepts once, reaches 0.418-0.429 mm, spends six candidate FK plus one comparison FK and no extra SVD; full trajectory overshoots 50 mm and peaks at 2 rad/s, 32 rad/s^2.",
+      "evidence": [
+        "docs/reviews/research-b-v3-evidence/independent-poll-results.json",
+        "docs/reviews/research-b-v3-evidence/replay-audit.json",
+        "docs/reviews/research-b-v3-evidence/escape-cli/events.jsonl"
+      ],
+      "impact": "The targeted known case is improved, without a global actionability or monotonic-error claim.",
+      "recommendation": "Keep targeted-experiment and full-trajectory cost disclosures. No required source correction.",
+      "owner": "P04 author",
+      "status": "targeted_v3_recheck_passed",
+      "recheck_status": "independently rerun on fixed V3 commit; historical V1 report preserved"
+    },
+    {
+      "id": "P04-B-OBS-002",
+      "severity": "informational",
+      "classification": "method_boundary",
+      "location": "singularity_route/escape.py::decide; fixed step_rad=0.05 and whole-trajectory budget=12",
+      "input": "docs/reviews/research-b-v3-evidence/small-inward-arm.json + small-inward-path.csv + poll.json; target [0.99999,0]; all three methods",
+      "expected": "A reachable target above the trigger threshold may defeat this explicitly finite no-refinement poll, but must not be mislabeled unreachable and all failed attempt costs must be retained.",
+      "actual": "All three methods consume 12 attempts, accept zero, add 14 FK and zero SVD, remain completely stationary at 9.99999999995449e-6 m residual, and report 18 budget-exhausted steps. An in-bounds witness [-0.0044721396817777506,0.008944279363555501,0] has independent 80-digit FK residual 8.625814891306862e-22 m. The real adaptive CLI reproduces the no-action behavior.",
+      "evidence": [
+        "docs/reviews/research-b-v3-evidence/independent-poll-results.json",
+        "docs/reviews/research-b-v3-evidence/small-inward-reachable-pinv-poll.csv",
+        "docs/reviews/research-b-v3-evidence/small-inward-reachable-fixed-dls-poll.csv",
+        "docs/reviews/research-b-v3-evidence/small-inward-reachable-adaptive-dls-poll.csv",
+        "docs/reviews/research-b-v3-evidence/small-inward-cli/trace.csv",
+        "docs/reviews/research-b-v3-evidence/small-inward-cli/events.jsonl",
+        "docs/reviews/research-b-v3-evidence/small-inward-cli/frame.png"
+      ],
+      "impact": "Finite fixed-scale polling can fail even for reachable small radial targets; known-case success is not universal feasibility or convergence. Existing protocol explicitly scopes this limitation.",
+      "recommendation": "Preserve this regression boundary if future claims or step-refinement mechanisms are introduced. No required correction to current scoped implementation/claims.",
+      "owner": "P04 author",
+      "status": "confirmed_boundary_no_required_change",
+      "recheck_status": "new independent high-precision witness, all-three-controller traces and persisted CLI run completed on pinned V3"
+    }
+  ],
+  "report": "docs/reviews/research-b-v3.md",
+  "reproduction_paths": [
+    "docs/reviews/research-b-v3-evidence/independent_poll.py",
+    "docs/reviews/research-b-v3-evidence/replay_audit.py",
+    "docs/reviews/research-b-v3-evidence/restore_v1_images.py",
+    "docs/reviews/research-b-v3-evidence/escape/",
+    "docs/reviews/research-b-v3-evidence/legacy-study/",
+    "docs/reviews/research-b-v3-evidence/escape-cli/",
+    "docs/reviews/research-b-v3-evidence/small-inward-cli/"
+  ],
+  "evidence_paths": [
+    "docs/reviews/research-b-v3-evidence/"
+  ],
+  "prior_review": "docs/reviews/research-b-v1.md",
+  "source_binding": {
+    "checked_at_utc": "2026-12-02T12:11:33.991339+00:00",
+    "commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "project": "singularity-route--d5305138--p04",
+    "project_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+    "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+    "workspace_canonical_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+    "file_count": 85,
+    "workspace_mismatches": [],
+    "untracked_production_files": []
+  },
+  "limitations": [
+    "Targeted follow-up on a known B counterexample, not a blind holdout or population inference.",
+    "Fixed finite null-direction poll has no step refinement and can remain stationary at a reachable above-threshold target.",
+    "Shared velocity limits do not imply identical executed velocities or an acceleration limit; known success overshoots and reaches 32 rad/s^2.",
+    "Measured FK/SVD/joint-chain counts are not total elapsed cost or hardware-safety evidence.",
+    "Far-field H2 equivalence is confined to cases with inactive adaptive damping.",
+    "Kinematic discrete simulation does not test collision avoidance, actuator dynamics, latency or physical hardware.",
+    "Seven historical derived PNGs plus one extra missing still were newly regenerated at the documented current time; original PNG bytes were unavailable. Historical reports and conclusions were not changed."
+  ],
+  "key_results": {
+    "frozen_tracks": 30,
+    "instrumented_tracks": 39,
+    "independent_candidate_checks": 162,
+    "maximum_geometry_gap_m": 1.4094628242311558e-16,
+    "byte_identical_nonvideo_artifacts": 57,
+    "v3_video_all_20_decoded_frames_identical": true,
+    "original_calibration_72_and_holdout_48_replayed": true,
+    "regression_tests_passed": 6,
+    "new_reachable_no_action_case_confirmed": true,
+    "v1_newly_regenerated_pngs": 8
+  },
+  "historical_media_restoration": "docs/reviews/research-b-v3-evidence/v1-image-restoration.json",
+  "final_scope_and_evidence_audit": "docs/reviews/research-b-v3-evidence/final-four-source-audit.json"
+}

@@ -1,0 +1,8 @@
+owner parcel
+owner inbox
+entry begin
+begin:
+new parcel
+move inbox <- parcel
+use parcel
+return

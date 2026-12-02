@@ -1,0 +1,53 @@
+[
+  {
+    "label": "nan-residual",
+    "argv": [
+      "python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/evidence/v2/green/nan-residual"
+    ],
+    "exit": 2,
+    "incorrectly_passed": false
+  },
+  {
+    "label": "nan-rotation",
+    "argv": [
+      "python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/evidence/v2/green/nan-rotation"
+    ],
+    "exit": 2,
+    "incorrectly_passed": false
+  },
+  {
+    "label": "foreign-overwrite",
+    "argv": [
+      "python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/evidence/v2/green/foreign-directory",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "exit": 2,
+    "before": {
+      "manifest.json": "0d2094148fd0928d409b7a5ed9be112d4cc2bd592636cc8d715f812a11d60497",
+      "precious.txt": "1bca2d30322be79afbc9747e66ae7e2499b5edb95005be62ba75996694c262db"
+    },
+    "after": {
+      "manifest.json": "0d2094148fd0928d409b7a5ed9be112d4cc2bd592636cc8d715f812a11d60497",
+      "precious.txt": "1bca2d30322be79afbc9747e66ae7e2499b5edb95005be62ba75996694c262db"
+    },
+    "preserved": true
+  }
+]

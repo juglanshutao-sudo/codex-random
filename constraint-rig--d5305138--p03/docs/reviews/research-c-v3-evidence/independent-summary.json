@@ -1,0 +1,90 @@
+{
+  "regular_forward_reverse_pairs": 72,
+  "stress_attempts": 9,
+  "stress_failures": 9,
+  "all_actual_operation_counters_matched": true,
+  "tight_finest_composition_orders": [
+    4.000636414845275,
+    4.002430093374105,
+    4.002516530966711
+  ],
+  "loose_negative_branch_finest_composition_order": 0.2255014455945444,
+  "triple_beats_rattle_tight_pairs": 12,
+  "rk4_beats_triple_tight_pairs": 12,
+  "independent_oracle_max_refinement_gap_m": 3.8073730452129124e-15,
+  "max_endpoint_error_difference_from_author_reference_m": 7.660585914123471e-13,
+  "actual_driven_triple_clock_range": [
+    -0.0070241438391931525,
+    0.40702414383919316
+  ],
+  "actual_driven_triple_reverse_clock_range": [
+    -0.007024143839193139,
+    0.40702414383919316
+  ],
+  "analytic_discrete_max_difference": 3.652633751016765e-14,
+  "raw_fields": [
+    "time",
+    "bx",
+    "by",
+    "cx",
+    "cy",
+    "vbx",
+    "vby",
+    "vcx",
+    "vcy"
+  ],
+  "raw_trajectory_sha256": "38e5a10a3e4ed03d95f22d0729441f2082d78539415071a514e2b174078ac72b",
+  "verdict": "pass",
+  "legacy_independent_aggregation": {
+    "H1_pairs": [
+      {
+        "sign": -1,
+        "steps": 10,
+        "constraint_ratio": 19887249.0,
+        "endpoint_ratio": 0.999998738786476,
+        "H1_pass": true
+      },
+      {
+        "sign": -1,
+        "steps": 20,
+        "constraint_ratio": 43058.0,
+        "endpoint_ratio": 0.9999999780214754,
+        "H1_pass": true
+      },
+      {
+        "sign": -1,
+        "steps": 40,
+        "constraint_ratio": 1.0,
+        "endpoint_ratio": 1.0,
+        "H1_pass": false
+      },
+      {
+        "sign": 1,
+        "steps": 10,
+        "constraint_ratio": 15897316.0,
+        "endpoint_ratio": 0.9999995488305091,
+        "H1_pass": true
+      },
+      {
+        "sign": 1,
+        "steps": 20,
+        "constraint_ratio": 73866.5,
+        "endpoint_ratio": 0.9999999868458983,
+        "H1_pass": true
+      },
+      {
+        "sign": 1,
+        "steps": 40,
+        "constraint_ratio": 1.0,
+        "endpoint_ratio": 1.0,
+        "H1_pass": false
+      }
+    ],
+    "H1_all_pass": false,
+    "H2_medians_m": {
+      "rattle": 5.622308967078291e-14,
+      "rk4": 1.1311136936938952e-06
+    },
+    "H2_supported": true
+  }
+}

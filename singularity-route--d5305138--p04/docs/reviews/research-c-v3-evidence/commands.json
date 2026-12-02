@@ -1,0 +1,162 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 1.497969388961792,
+    "log": "tests.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "singularity_route",
+      "study",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/study"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 2.9179928302764893,
+    "log": "study.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "singularity_route",
+      "escape-study",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 1.8217270374298096,
+    "log": "escape.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "singularity_route",
+      "track",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/known/arm.json",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/known/path.csv",
+      "--method",
+      "adaptive-dls",
+      "--amplitude",
+      ".025",
+      "--threshold",
+      ".05",
+      "--policy",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/poll.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli",
+      "--mp4"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 2.6543617248535156,
+    "log": "escape-cli.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 1,
+    "log": "independent-attempt1.log",
+    "interpretation": "C evidence serialization encountered NumPy int64 after completed legacy recalculation; converted count to native int and reran full analysis"
+  },
+  {
+    "argv": [
+      "python3",
+      "singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "log": "independent.log"
+  },
+  {
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_entries",
+      "stream=codec_name,width,height,r_frame_rate,nb_frames,duration",
+      "-of",
+      "json",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4"
+    ],
+    "exit_code": 0,
+    "log": "video-command-0.log"
+  },
+  {
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "exit_code": 0,
+    "log": "video-command-1.log"
+  },
+  {
+    "argv": [
+      "ffmpeg",
+      "-y",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+      "-vf",
+      "select=eq(n\\,0)+eq(n\\,6)+eq(n\\,13)+eq(n\\,19)",
+      "-vsync",
+      "0",
+      "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/decoded-%02d.png"
+    ],
+    "exit_code": 0,
+    "log": "video-command-2.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+    "shared_command_for_all_four_projects": true
+  }
+]

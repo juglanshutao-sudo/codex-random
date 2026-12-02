@@ -1,0 +1,41 @@
+{
+  "project_id": "20261202-d5305138-P15",
+  "project_directory": "interlock-forge--d5305138--p15",
+  "reviewer": "/root/review_creative",
+  "role": "independent creative, interaction and manufacturing reviewer",
+  "implementation_participation": false,
+  "review_scope": "historical_initial_review_reconstructed_after_second_filesystem_loss",
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "bf520231f71635c66c8ab44ddff39895b9b7b873",
+  "reviewed_source_sha256": "cf21c6fdc724ee7d0a2fd99d2316fe0269fee8aa11ced84f00ccd50c99e81424",
+  "historical_verdict": "pass",
+  "verdict": "unable_to_verify",
+  "verdict_scope": "Current full restored delivery not yet reverified; historical verdict is recorded separately. P14 original blockers remain open.",
+  "historical_raw_evidence_available": false,
+  "historical_report_available": false,
+  "recovery_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "recovery_tree": "5d45eed74c14fe04b60350ef5c9bd476268ffe10",
+  "recovery_source_sha256": "1a943b6a6dd89fd92f5e2d2ec6e205bed61893455f0fd11d2af0023405b95810",
+  "current_full_reverification_pending": true,
+  "commands": [
+    {
+      "phase": "current recovery",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "interlock-forge--d5305138--p15"
+      ],
+      "exit_code": 0,
+      "result": "current files all match pinned commit"
+    }
+  ],
+  "findings": [],
+  "report": "docs/reviews/creative-v1.md",
+  "evidence_paths": [
+    "docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+    "docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+    "docs/reviews/creative-v1-evidence/recovery-working-tree-check.json"
+  ],
+  "historical_raw_warning": "Old command logs, scripts, replay files, reviewer images and independent results were lost; do not claim those paths exist."
+}

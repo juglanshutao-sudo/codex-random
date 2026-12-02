@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "Strict two-color 384",
+  "plate": {
+    "rows": 16,
+    "columns": 24,
+    "plate_id": "STRICT-TWO-COLOR-384"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 192
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 192
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay."
+}

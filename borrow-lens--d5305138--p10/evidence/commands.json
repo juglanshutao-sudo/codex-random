@@ -1,0 +1,334 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "experiments/probe_v0.py"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check_install.py"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/last_use.own",
+      "--details"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/last_use.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/last_use.own",
+      "--lifetime",
+      "lexical",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/last_use.own",
+      "--lifetime",
+      "lexical",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/borrow_conflict.own",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/borrow_conflict.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/may_only.own",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/may_only.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/loop_conflict.own",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/loop_conflict.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/safe_cycle.own",
+      "--details"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/safe_cycle.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/safe_cycle.own",
+      "--max-steps",
+      "1",
+      "--details"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/safe_cycle.own",
+      "--max-steps",
+      "1",
+      "--format",
+      "json"
+    ],
+    "exit_code": 3,
+    "expected_exit_code": 3
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/move_error.own",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/move_error.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/drop_order.own",
+      "--details"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/drop_order.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/user_template.own",
+      "--details"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/user_template.own",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "analyze",
+      "examples/loop_conflict.own",
+      "--format",
+      "json",
+      "--output",
+      "evidence/exported-report.json",
+      "--dot",
+      "evidence/loop-conflict.dot",
+      "--witness-dir",
+      "evidence/witnesses",
+      "--force"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "borrow_lens",
+      "replay",
+      "examples/loop_conflict.own",
+      "evidence/witnesses/W001.json",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "command": [
+      "dot",
+      "-Tpng",
+      "evidence/loop-conflict.dot",
+      "-o",
+      "evidence/loop-conflict.png"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0
+  }
+]

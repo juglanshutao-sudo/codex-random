@@ -1,0 +1,46 @@
+{
+  "captured_digest": "79e81b5a74f404e3b65a06cdb35f999378a7c60caf8fd442db16a59b868ed865",
+  "invalid_args_function_calls": [],
+  "actual_state": 1,
+  "records": [
+    {
+      "clock": "monotonic_ns",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "cas-register",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "value": 1
+      },
+      "client": "writer",
+      "id": "op0",
+      "op": "write",
+      "time": 10310,
+      "type": "invoke"
+    },
+    {
+      "client": "writer",
+      "id": "op0",
+      "reason": "response was not valid JSON data",
+      "time": 66955,
+      "type": "info"
+    },
+    {
+      "args": {},
+      "client": "observer",
+      "id": "op1",
+      "op": "read",
+      "time": 177913,
+      "type": "invoke"
+    },
+    {
+      "client": "observer",
+      "id": "op1",
+      "result": 1,
+      "time": 212972,
+      "type": "ok"
+    }
+  ]
+}

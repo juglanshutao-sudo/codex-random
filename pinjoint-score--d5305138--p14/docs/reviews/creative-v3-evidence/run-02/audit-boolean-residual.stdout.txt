@@ -1,0 +1,20 @@
+{
+  "frame_count": 1,
+  "chain_samples": 0,
+  "checks": {
+    "complete_pose_structure": false,
+    "fixed_bone_lengths": false,
+    "joint_angle_limits": false,
+    "rig_attachment": false,
+    "source_targets_consistent": false,
+    "honest_residuals": false,
+    "reported_angles_consistent": false,
+    "contact_lock": false,
+    "frame_continuity": false
+  },
+  "passed": false,
+  "structure_errors": [
+    "poses[0].chains.right_arm.residual: expected a finite number"
+  ],
+  "interpretation": "Input rejected before certification; geometric metrics are unavailable."
+}

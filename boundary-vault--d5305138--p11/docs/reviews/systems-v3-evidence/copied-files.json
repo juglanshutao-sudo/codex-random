@@ -1,0 +1,206 @@
+[
+  {
+    "path": "LICENSE",
+    "mode": "100644",
+    "sha256": "3b857fd8ea46d789c3da78db98aaa7e16c7491863175b6e845b686d872ee14ef",
+    "bytes": 1084
+  },
+  {
+    "path": "MANIFEST.in",
+    "mode": "100644",
+    "sha256": "4fb57ede290a9d5593bd97df955e40c5396a07bb680070dcb5850014be7f16c7",
+    "bytes": 272
+  },
+  {
+    "path": "Makefile",
+    "mode": "100644",
+    "sha256": "42aeb8a7047012941cb2d26c11161edcaa7bca0377cd019c7311a9191ac8f50d",
+    "bytes": 315
+  },
+  {
+    "path": "README.md",
+    "mode": "100644",
+    "sha256": "a0508ee12012f67328c0a1d1532cc57ba136f55dd913175b0757dca081a9ff90",
+    "bytes": 11551
+  },
+  {
+    "path": "boundary_vault/__init__.py",
+    "mode": "100644",
+    "sha256": "2ab4b5642acd01dd853a143d4a2bd9eec423b4542b51bb3d7b44279100fc0b4e",
+    "bytes": 85
+  },
+  {
+    "path": "boundary_vault/__main__.py",
+    "mode": "100644",
+    "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "bytes": 48
+  },
+  {
+    "path": "boundary_vault/chunker.py",
+    "mode": "100644",
+    "sha256": "4f5a59fb2f236bffc891124caae1d4523493fb9fcc60305ffe22936f91868e35",
+    "bytes": 3828
+  },
+  {
+    "path": "boundary_vault/cli.py",
+    "mode": "100644",
+    "sha256": "27990d97be9b91efdef7247dd57b18a187d46cfb72819e3106385e922e8b2264",
+    "bytes": 5195
+  },
+  {
+    "path": "boundary_vault/errors.py",
+    "mode": "100644",
+    "sha256": "1eb7d7829f421eb64403cc95ec57ad7942372b7fa1eaf644354c6eac90a0984c",
+    "bytes": 292
+  },
+  {
+    "path": "boundary_vault/format.py",
+    "mode": "100644",
+    "sha256": "2c8e43fc06924d3bf109d12e60033e98d22e3abf8052623f74088c226df8d5cf",
+    "bytes": 5541
+  },
+  {
+    "path": "boundary_vault/fs.py",
+    "mode": "100644",
+    "sha256": "029f4c882e3ff27cf3933b53abb7c0b38b66417ad691b011e2475aa3bdd58ea7",
+    "bytes": 5328
+  },
+  {
+    "path": "boundary_vault/native/fastcdc.cpp",
+    "mode": "100644",
+    "sha256": "a0a3169c7e757c57eb7790e5c144c4d6acfebc5dc4286be402fb9ab9fb5d903c",
+    "bytes": 6652
+  },
+  {
+    "path": "boundary_vault/recovery.py",
+    "mode": "100644",
+    "sha256": "23bad2347e39fccf045e9276e09f513e060ee402d6f7d5575b9f6e73d08d0f4a",
+    "bytes": 15931
+  },
+  {
+    "path": "boundary_vault/repository.py",
+    "mode": "100644",
+    "sha256": "f3e21e99594a12c28e9667bbd9da4e8f4693546f020ddeeb7776f3dcbd915762",
+    "bytes": 10276
+  },
+  {
+    "path": "boundary_vault/restore.py",
+    "mode": "100644",
+    "sha256": "5c773f0e1555414124b93cf07c8abda143c80bc4e742b909e86efba112a25010",
+    "bytes": 3080
+  },
+  {
+    "path": "boundary_vault/snapshots.py",
+    "mode": "100644",
+    "sha256": "4fe8414acc73be5199f166d40b8dedf78655ffc674040fc7c9d359c9717b8cec",
+    "bytes": 13583
+  },
+  {
+    "path": "examples/protocol.json",
+    "mode": "100644",
+    "sha256": "ee23cd0c69a46d432257cb72e0452ae6792844f828ef39061aef259843029bcd",
+    "bytes": 1408
+  },
+  {
+    "path": "pyproject.toml",
+    "mode": "100644",
+    "sha256": "a90634f292746b77b3b379923dfe7740ad1c6098d0a19576a32884d3c6c20a4b",
+    "bytes": 96
+  },
+  {
+    "path": "scripts/clean_build.py",
+    "mode": "100644",
+    "sha256": "f4ea55d25325c1e1141680a582f7976815472f035272530f7e7965b5dbbcc5d7",
+    "bytes": 342
+  },
+  {
+    "path": "scripts/common.py",
+    "mode": "100644",
+    "sha256": "43031db6269b18ae10acfaa217b6525e1afa6ca6a74ce755b1aaf07dcbefdd28",
+    "bytes": 1159
+  },
+  {
+    "path": "scripts/demo.py",
+    "mode": "100644",
+    "sha256": "b5e97f398ca9dbbac414ae9536a40dd39ec55d8cd3b6a7959434eb5cf577909b",
+    "bytes": 8429
+  },
+  {
+    "path": "scripts/failure_probes.py",
+    "mode": "100644",
+    "sha256": "123c0fbc288cefd7d2555815e6ea4acd75df99041412895c55105b935f9993da",
+    "bytes": 4129
+  },
+  {
+    "path": "scripts/manifest_cases.py",
+    "mode": "100644",
+    "sha256": "2a9cd2f80ef3af9becae1fafea5c97f1b5a44ad9745d3d73b20041a05d9524a1",
+    "bytes": 2300
+  },
+  {
+    "path": "scripts/package_check.py",
+    "mode": "100644",
+    "sha256": "fb5ae18be2e74471fc41e56852c6c63233e14ec137f570b963163ed081c96900",
+    "bytes": 5805
+  },
+  {
+    "path": "scripts/plot_results.py",
+    "mode": "100644",
+    "sha256": "ecffd6c00bc947306bea8144613fac3df1afd0e907c132c97ebe286f50167f8c",
+    "bytes": 5765
+  },
+  {
+    "path": "scripts/recovery_probes.py",
+    "mode": "100644",
+    "sha256": "d750a774b2d49ea4f1ac6355aa87effbb428f67300a5b87c40efc95a338c95c9",
+    "bytes": 11491
+  },
+  {
+    "path": "setup.py",
+    "mode": "100644",
+    "sha256": "a9b78bc92c2146e543a35dd4ddcb21069282edafdcef8df6d5b2e03ce0b8b403",
+    "bytes": 1586
+  },
+  {
+    "path": "tests/fixtures/known-answer.json",
+    "mode": "100644",
+    "sha256": "ca86c3ef95f643afd38d317013d57bdecce3186e8d5538b7467cd537878a891b",
+    "bytes": 1000
+  },
+  {
+    "path": "tests/oracle.py",
+    "mode": "100644",
+    "sha256": "65212fe7b13ca5f57656c33fafe686052c81ca60576d1b6b7c80e01cb48e1155",
+    "bytes": 1722
+  },
+  {
+    "path": "tests/test_chunker.py",
+    "mode": "100644",
+    "sha256": "d416dd95ee40c69bba381c421ca12fc6c79e0bb9d1984102175116aa14b86b9f",
+    "bytes": 2938
+  },
+  {
+    "path": "tests/test_paths.py",
+    "mode": "100644",
+    "sha256": "9d8e4324b6bd06edefaf748096a3a22bb6802d8b264f851fefcc719bf78c52cc",
+    "bytes": 3304
+  },
+  {
+    "path": "tests/test_recovery.py",
+    "mode": "100644",
+    "sha256": "3922774276ac6313f1dc6ae65a116131a2f7e3d9cb2a0e6178c702b9608d435b",
+    "bytes": 17122
+  },
+  {
+    "path": "tests/test_store.py",
+    "mode": "100644",
+    "sha256": "e7dd1d1d297accbb452b978ce98d83811dfa6a879d359a1cc867e35c9b128425",
+    "bytes": 9881
+  },
+  {
+    "path": "tests/test_v0.py",
+    "mode": "100644",
+    "sha256": "6bda2bad63ade1a98ac6d36c8e6019d18723a57229b898762637e8367ec50d2d",
+    "bytes": 2914
+  }
+]

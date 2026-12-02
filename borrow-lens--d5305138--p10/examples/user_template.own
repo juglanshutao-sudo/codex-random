@@ -1,0 +1,23 @@
+# Change the resource names and instructions, then analyze your own file.
+input edit
+owner draft
+owner archived
+ref handle
+entry start
+
+start:
+  new draft
+  branch edit ? change : archive
+change:
+  borrow handle = &mut draft
+  write handle
+  drop handle
+  jump finish
+archive:
+  move archived <- draft
+  use archived
+  drop archived
+  return
+finish:
+  drop draft
+  return

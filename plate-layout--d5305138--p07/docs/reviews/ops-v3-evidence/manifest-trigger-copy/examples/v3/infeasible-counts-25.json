@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "Incompatible component counts",
+  "plate": {
+    "rows": 5,
+    "columns": 5,
+    "plate_id": "INCOMPATIBLE-COMPONENT-COUNTS"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 12
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 13
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay.",
+  "fixed_samples": [
+    {
+      "sample_id": "A",
+      "technical_replicate": 1,
+      "well": "A1"
+    }
+  ]
+}

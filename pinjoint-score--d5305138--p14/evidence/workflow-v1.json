@@ -1,0 +1,56 @@
+{
+  "exact_pose_replay": true,
+  "exact_svg_replay": true,
+  "exported_frames": 48,
+  "input_preserved": true,
+  "commands": [
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint init <temporary-workspace>/draft.json --template wave",
+      "exit": 0,
+      "stdout": "Created <temporary-workspace>/draft.json; edit with `pinjoint key` or any JSON editor.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint key <temporary-workspace>/draft.json --track right_arm --time 2.5 --value 1.0 2.8 --curve smoother --out <temporary-workspace>/gesture.json",
+      "exit": 0,
+      "stdout": "Saved <temporary-workspace>/gesture.json; input unchanged unless you explicitly chose the same path with --force.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint stage <temporary-workspace>/gesture.json --palette blueprint --backdrop plain --grain 0.1 --title A newly authored greeting --out <temporary-workspace>/stage.json",
+      "exit": 0,
+      "stdout": "Saved <temporary-workspace>/stage.json; input unchanged unless you explicitly chose the same path with --force.\n",
+      "stderr": ""
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint render <temporary-workspace>/stage.json --out <temporary-workspace>/export --start 1 --end 3 --formats svg,sheet",
+      "exit": 0,
+      "stdout": "{\n  \"export\": \"<temporary-workspace>/export\",\n  \"frame_count\": 48,\n  \"duration\": 2.0,\n  \"audit_passed\": true,\n  \"files\": [\n    \"audit.json\",\n    \"contact-sheet.png\",\n    \"diagnostics.csv\",\n    \"poses.json\",\n    \"recipe.json\",\n    \"representative.svg\",\n    \"svg-frames.zip\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint replay <temporary-workspace>/export --out <temporary-workspace>/replay",
+      "exit": 0,
+      "stdout": "{\n  \"export\": \"<temporary-workspace>/replay\",\n  \"frame_count\": 48,\n  \"audit_passed\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint key <temporary-workspace>/draft.json --track right_arm --time 99 --value 1 2 --out <temporary-workspace>/invalid.json",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "pinjoint: targets.right_arm: key times must be unique, increasing and in [0, duration]\n"
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint key-delete <temporary-workspace>/draft.json --track root --time 0 --out <temporary-workspace>/invalid.json",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "pinjoint: tracks.root: first keyframe must be at time 0\n"
+    },
+    {
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m pinjoint render <temporary-workspace>/draft.json --out <temporary-workspace> --formats sheet --force",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "pinjoint: <temporary-workspace>: --force only replaces an existing Pinjoint export with manifest.json\n"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "case": "96",
+    "source": "examples/output-96/plate.svg",
+    "preview": "evidence/preview-96-svg.png",
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-96/plate.svg",
+      "--export-type=png",
+      "--export-width=1190",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/evidence/preview-96-svg.png"
+    ],
+    "exit": 0,
+    "stderr": "\n** (inkscape:4): WARNING **: 14:13:45.288: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:4): WARNING **: 14:13:45.442: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "image_type": "Inkscape SVG render; not browser screenshot"
+  },
+  {
+    "case": "384",
+    "source": "examples/output-384/plate.svg",
+    "preview": "evidence/preview-384-svg.png",
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-384/plate.svg",
+      "--export-type=png",
+      "--export-width=1190",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/evidence/preview-384-svg.png"
+    ],
+    "exit": 0,
+    "stderr": "\n** (inkscape:11): WARNING **: 14:13:45.602: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:11): WARNING **: 14:13:45.719: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "image_type": "Inkscape SVG render; not browser screenshot"
+  },
+  {
+    "case": "custom",
+    "source": "examples/output-custom/plate.svg",
+    "preview": "evidence/preview-custom-svg.png",
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-custom/plate.svg",
+      "--export-type=png",
+      "--export-width=1190",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/evidence/preview-custom-svg.png"
+    ],
+    "exit": 0,
+    "stderr": "\n** (inkscape:18): WARNING **: 14:13:45.941: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:18): WARNING **: 14:13:46.019: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "image_type": "Inkscape SVG render; not browser screenshot"
+  },
+  {
+    "case": "empty",
+    "source": "examples/output-empty/plate.svg",
+    "preview": "evidence/preview-empty-svg.png",
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-empty/plate.svg",
+      "--export-type=png",
+      "--export-width=1190",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/evidence/preview-empty-svg.png"
+    ],
+    "exit": 0,
+    "stderr": "\n** (inkscape:25): WARNING **: 14:13:46.162: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:25): WARNING **: 14:13:46.242: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "image_type": "Inkscape SVG render; not browser screenshot"
+  },
+  {
+    "case": "unicode",
+    "source": "examples/output-unicode/plate.svg",
+    "preview": "evidence/preview-unicode-svg.png",
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-unicode/plate.svg",
+      "--export-type=png",
+      "--export-width=1190",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/evidence/preview-unicode-svg.png"
+    ],
+    "exit": 0,
+    "stderr": "\n** (inkscape:32): WARNING **: 14:13:46.376: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:32): WARNING **: 14:13:46.452: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n",
+    "image_type": "Inkscape SVG render; not browser screenshot"
+  }
+]

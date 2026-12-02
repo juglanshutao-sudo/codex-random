@@ -1,0 +1,36 @@
+test_empty_short_periodic_and_maximum (test_chunker.ChunkerOracle.test_empty_short_periodic_and_maximum) ... ok
+test_fixed_known_answers (test_chunker.ChunkerOracle.test_fixed_known_answers) ... ok
+test_frozen_known_answers (test_chunker.ChunkerOracle.test_frozen_known_answers) ... ok
+test_independent_polynomial_oracle_prefix_and_deletion (test_chunker.ChunkerOracle.test_independent_polynomial_oracle_prefix_and_deletion) ... ok
+test_parameter_validation_and_other_targets (test_chunker.ChunkerOracle.test_parameter_validation_and_other_targets) ... ok
+test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) ... ok
+test_all_six_capture_residues_dry_run_apply_and_idempotence (test_recovery.RecoveryContract.test_all_six_capture_residues_dry_run_apply_and_idempotence) ... ok
+test_cleanup_crashes_leave_reachable_snapshots_and_resume (test_recovery.RecoveryContract.test_cleanup_crashes_leave_reachable_snapshots_and_resume) ... ok
+test_corrupt_live_chunk_refuses_all_deletions (test_recovery.RecoveryContract.test_corrupt_live_chunk_refuses_all_deletions) ... ok
+test_invalid_live_graph_and_tree_hash_refuse_all_deletions (test_recovery.RecoveryContract.test_invalid_live_graph_and_tree_hash_refuse_all_deletions) ... ok
+test_live_temporary_hardlink_does_not_claim_freed_inode_bytes (test_recovery.RecoveryContract.test_live_temporary_hardlink_does_not_claim_freed_inode_bytes) ... ok
+test_lock_modes_enforced_and_apply_requires_exclusive_handle (test_recovery.RecoveryContract.test_lock_modes_enforced_and_apply_requires_exclusive_handle) ... ok
+test_new_snapshot_invalidates_expected_plan_and_preserves_promoted_objects (test_recovery.RecoveryContract.test_new_snapshot_invalidates_expected_plan_and_preserves_promoted_objects) ... ok
+test_partial_repository_before_first_snapshot_can_be_cleaned (test_recovery.RecoveryContract.test_partial_repository_before_first_snapshot_can_be_cleaned) ... ok
+test_replaced_candidate_shard_and_lock_invalidate_plan (test_recovery.RecoveryContract.test_replaced_candidate_shard_and_lock_invalidate_plan) ... ok
+test_replacement_during_cleanup_stops_before_touching_replacement (test_recovery.RecoveryContract.test_replacement_during_cleanup_stops_before_touching_replacement) ... ok
+test_shard_symlink_is_never_followed (test_recovery.RecoveryContract.test_shard_symlink_is_never_followed) ... ok
+test_symlink_fifo_and_unknown_names_are_not_cleaned (test_recovery.RecoveryContract.test_symlink_fifo_and_unknown_names_are_not_cleaned) ... ok
+test_corruption_localization_and_restore_nonpublication (test_store.StoreContract.test_corruption_localization_and_restore_nonpublication) ... ok
+test_diff_content_metadata_types_added_and_removed (test_store.StoreContract.test_diff_content_metadata_types_added_and_removed) ... ok
+test_empty_directory_still_validates_read_buffer (test_store.StoreContract.test_empty_directory_still_validates_read_buffer) ... ok
+test_lock_contention_is_explicit_and_released (test_store.StoreContract.test_lock_contention_is_explicit_and_released) ... ok
+test_manifest_paths_cannot_escape_even_with_valid_hashes (test_store.StoreContract.test_manifest_paths_cannot_escape_even_with_valid_hashes) ... ok
+test_metadata_unicode_empty_and_hardlinks (test_store.StoreContract.test_metadata_unicode_empty_and_hardlinks) ... ok
+test_ordinary_source_mutation_aborts (test_store.StoreContract.test_ordinary_source_mutation_aborts) ... ok
+test_real_process_crash_at_all_publication_boundaries (test_store.StoreContract.test_real_process_crash_at_all_publication_boundaries) ... ok
+test_reconstruction_digest_is_independent_of_chunk_digest (test_store.StoreContract.test_reconstruction_digest_is_independent_of_chunk_digest) ... ok
+test_restore_refuses_existing_target_and_symlink_parent (test_store.StoreContract.test_restore_refuses_existing_target_and_symlink_parent) ... ok
+test_sources_reject_symlinks_fifo_and_repository_nesting (test_store.StoreContract.test_sources_reject_symlinks_fifo_and_repository_nesting) ... ok
+test_cli_reopen_roundtrip_and_no_duplicate_object_growth (test_v0.CoreContract.test_cli_reopen_roundtrip_and_no_duplicate_object_growth) ... ok
+test_native_zero_run_frames_and_buffer_invariance (test_v0.CoreContract.test_native_zero_run_frames_and_buffer_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 20.673s
+
+OK

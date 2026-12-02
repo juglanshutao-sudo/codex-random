@@ -1,0 +1,25 @@
+test_cli_complete_roundtrip_and_errors (test_dependencies.DependencyCLI.test_cli_complete_roundtrip_and_errors) ... FAIL
+test_budget_unknown_and_final_check_exact_cap (test_dependencies.DependencyReduction.test_budget_unknown_and_final_check_exact_cap) ... ok
+test_captured_set_before_after (test_dependencies.DependencyReduction.test_captured_set_before_after) ... ok
+test_empty_declaration_preserves_formal_result_with_distinct_claim (test_dependencies.DependencyReduction.test_empty_declaration_preserves_formal_result_with_distinct_claim) ... ok
+test_exhaustive_three_node_graphs_and_closed_subsets (test_dependencies.DependencyReduction.test_exhaustive_three_node_graphs_and_closed_subsets) ... ok
+test_persist_reopen_repeat_and_real_time (test_dependencies.DependencyReduction.test_persist_reopen_repeat_and_real_time) ... ok
+test_transitive_diamond_and_cycle (test_dependencies.DependencyReduction.test_transitive_diamond_and_cycle) ... ok
+test_validation_rejects_bad_declarations (test_dependencies.DependencyReduction.test_validation_rejects_bad_declarations) ... ok
+test_verification_rejects_false_claim_and_tampering (test_dependencies.DependencyReduction.test_verification_rejects_false_claim_and_tampering) ... ok
+
+======================================================================
+FAIL: test_cli_complete_roundtrip_and_errors (test_dependencies.DependencyCLI.test_cli_complete_roundtrip_and_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_dependencies.py", line 186, in test_cli_complete_roundtrip_and_errors
+    result = self.run_cli("minimize", "examples/set-lost-update.jsonl", "--dependencies", depfile,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/tests/test_dependencies.py", line 176, in run_cli
+    self.assertEqual(expected, r.returncode, (r.stdout,r.stderr))
+AssertionError: 0 != 2 : ('', 'usage: history-witness [-h] {check,replay,minimize,render,record} ...\nhistory-witness: error: unrecognized arguments: --dependencies /tmp/tmphjkcn9qw/deps.json --output-dependencies /tmp/tmphjkcn9qw/projected.json\n')
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.100s
+
+FAILED (failures=1)

@@ -1,0 +1,13 @@
+[
+  {
+    "case": "nonobject recipe import",
+    "returncode": 2,
+    "message": "Interlock Forge: recipe: JSON object required",
+    "output_created": false
+  },
+  {
+    "case": "nonobject render trace",
+    "error": "render requires a complete independently valid solution",
+    "output_created": false
+  }
+]

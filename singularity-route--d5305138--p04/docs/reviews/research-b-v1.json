@@ -1,0 +1,236 @@
+{
+  "project_id": "20261202-d5305138-P04",
+  "reviewer": "/root/research_b",
+  "role": "B",
+  "reviewed_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "remote_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "reviewed_tree": "4f718a32d52515cd80fc2e9fcfce473b6825025b",
+  "reviewed_source_sha256": "219617cd0c639bc5af1cf1f5cb3d211707625eb48c7ecc20e469360b38197e6c",
+  "implementation_participation": false,
+  "verdict": "pass",
+  "commands": [
+    {
+      "label": "source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_verify_source.py",
+        "singularity-route--d5305138--p04"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.09028816899990488,
+      "stdout": "docs/reviews/research-b-v1-evidence/source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/source-binding.stderr.txt"
+    },
+    {
+      "label": "manifest-summary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "python",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+        "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+        "singularity-route--d5305138--p04",
+        "--summary"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.10877440100011881,
+      "stdout": "docs/reviews/research-b-v1-evidence/manifest-summary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/manifest-summary.stderr.txt"
+    },
+    {
+      "label": "full-study",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "study",
+        "--out",
+        "docs/reviews/research-b-v1-evidence/study"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.1812227579994214,
+      "stdout": "docs/reviews/research-b-v1-evidence/full-study.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/full-study.stderr.txt"
+    },
+    {
+      "label": "complete-demo",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "examples/arm.json",
+        "examples/path.csv",
+        "--out",
+        "docs/reviews/research-b-v1-evidence/demo",
+        "--mp4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.348072840999521,
+      "stdout": "docs/reviews/research-b-v1-evidence/complete-demo.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/complete-demo.stderr.txt"
+    },
+    {
+      "label": "independent-probe",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONPATH=.",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "docs/reviews/research-b-v1-evidence/independent_probe.py"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 1.5796009990008315,
+      "stdout": "docs/reviews/research-b-v1-evidence/independent-probe.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/independent-probe.stderr.txt"
+    },
+    {
+      "label": "metric-roundtrip-diagnosis",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONPATH=.",
+        "python",
+        "-c",
+        "import json,csv;from pathlib import Path;from singularity_route.control import metrics;p=Path('docs/reviews/research-b-v1-evidence/demo');r=[{k:float(v) for k,v in x.items()} for x in csv.DictReader((p/'trace.csv').open())];a=metrics(r);b=json.loads((p/'metrics.json').read_text());print(json.dumps({'recomputed':a,'stored':b,'absolute_difference':{k:a[k]-b[k] for k in a}},indent=2))"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.17099414499898558,
+      "stdout": "docs/reviews/research-b-v1-evidence/metric-roundtrip-diagnosis.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/metric-roundtrip-diagnosis.stderr.txt"
+    },
+    {
+      "label": "independent-probe-roundtrip-tolerance",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "PYTHONPATH=.",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "docs/reviews/research-b-v1-evidence/independent_probe.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.704439421000643,
+      "stdout": "docs/reviews/research-b-v1-evidence/independent-probe-roundtrip-tolerance.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/independent-probe-roundtrip-tolerance.stderr.txt"
+    },
+    {
+      "label": "exact-radial-stagnation-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "docs/reviews/research-b-v1-evidence/stuck-arm.json",
+        "docs/reviews/research-b-v1-evidence/stuck-path.csv",
+        "--method",
+        "adaptive-dls",
+        "--out",
+        "docs/reviews/research-b-v1-evidence/stuck-output"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.648584425000081,
+      "stdout": "docs/reviews/research-b-v1-evidence/exact-radial-stagnation-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/exact-radial-stagnation-cli.stderr.txt"
+    },
+    {
+      "label": "invalid-path-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "python",
+        "-m",
+        "singularity_route",
+        "track",
+        "examples/arm.json",
+        "docs/reviews/research-b-v1-evidence/invalid-path.csv",
+        "--out",
+        "docs/reviews/research-b-v1-evidence/invalid-output"
+      ],
+      "returncode": 2,
+      "elapsed_seconds": 0.4778040070013958,
+      "stdout": "docs/reviews/research-b-v1-evidence/invalid-path-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/invalid-path-cli.stderr.txt"
+    },
+    {
+      "label": "shipped-tests",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.7256633310007601,
+      "stdout": "docs/reviews/research-b-v1-evidence/shipped-tests.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/shipped-tests.stderr.txt"
+    },
+    {
+      "label": "reopen-media-and-boundary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "command": [
+        "python",
+        "docs/reviews/research-b-v1-evidence/verify_media.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.6540025289996265,
+      "stdout": "docs/reviews/research-b-v1-evidence/reopen-media-and-boundary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v1-evidence/reopen-media-and-boundary.stderr.txt"
+    }
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "id": "P04-B-OBS-001",
+      "classification": "method_boundary",
+      "severity": "informational",
+      "status": "reproduced",
+      "location": "singularity_route/control.py::track; zero-secondary-motion local controller",
+      "input": "docs/reviews/research-b-v1-evidence/stuck-arm.json + stuck-path.csv",
+      "evidence": [
+        "docs/reviews/research-b-v1-evidence/independent-probe-roundtrip-tolerance.stdout.txt",
+        "docs/reviews/research-b-v1-evidence/exact-radial-stagnation-cli.stdout.txt",
+        "docs/reviews/research-b-v1-evidence/stuck-output/trace.csv"
+      ],
+      "impact": "A reachable radial target at exact straight posture yields zero movement, zero acceleration and 50 mm residual for all three methods; finite output/low acceleration does not imply tracking success.",
+      "recommendation": "For V3, expose a named stationary-response diagnostic/example; evaluate any escape policy fairly and separately.",
+      "owner": "/root/p04",
+      "recheck_status": "not a required correction; future V3 needs independent recheck"
+    }
+  ],
+  "report": "docs/reviews/research-b-v1.md",
+  "reproduction_paths": [
+    "docs/reviews/research-b-v1-evidence/independent_probe.py",
+    "docs/reviews/research-b-v1-evidence/verify_media.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/research-b-v1-evidence/"
+  ],
+  "limitations": [
+    "Local first-order control can remain stationary at a reachable exact-singularity target.",
+    "Same speed caps do not give matched executed speeds.",
+    "Far H2 comparison has inactive adaptive damping throughout.",
+    "Paired finite path/noise grid without population inference, dynamics or hardware validation.",
+    "SVG XML checked; browser animation not verified."
+  ],
+  "source_binding": {
+    "file_count": 26,
+    "workspace_mismatches": [],
+    "untracked_production_files": []
+  }
+}

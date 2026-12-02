@@ -1,0 +1,62 @@
+{
+  "gear_first_three": [
+    16294208416658607535,
+    7960286522194355700,
+    487617019471545679
+  ],
+  "input_sha256": "a8cc0e58fdb6ec117490426ecc06159bf2b27709efad86bba226dc317ae9f8b5",
+  "length": 131071,
+  "lengths": {
+    "fastcdc": [
+      12526,
+      8222,
+      5088,
+      4440,
+      14721,
+      4834,
+      8423,
+      9094,
+      9247,
+      4839,
+      9292,
+      9015,
+      8921,
+      8825,
+      13584
+    ],
+    "fixed": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8191
+    ],
+    "gear": [
+      12526,
+      8265,
+      5045,
+      2453,
+      2738,
+      17823,
+      7578,
+      10920,
+      33515,
+      12502,
+      9787,
+      7919
+    ]
+  },
+  "origin": "Independent polynomial oracle; frozen before native comparison.",
+  "recipe": "sha256(UTF8(\"boundary-vault-oracle:\" + decimal counter)), concatenated and truncated"
+}

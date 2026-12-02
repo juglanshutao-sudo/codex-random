@@ -1,0 +1,82 @@
+{
+  "stress_instrumentation": [
+    {
+      "epsilon": 1e-05,
+      "observed_calls": {
+        "force": 1,
+        "jacobian": 17,
+        "solve": 17
+      },
+      "reported": {
+        "initialization_solves": 2,
+        "substeps_attempted": 1,
+        "substeps_completed": 0,
+        "failed_substage": 1,
+        "failure_macro_endpoint": 0.02,
+        "method": "triple",
+        "status": "failed",
+        "reason": "newton_limit",
+        "failure_time": 0.027024143839193156,
+        "accepted_steps": 0,
+        "force": 1,
+        "constraint": 16,
+        "jacobian": 16,
+        "solve": 15,
+        "newton": 15,
+        "diagnostic_jacobians": 1,
+        "diagnostic_lengths": 1,
+        "cost": 48
+      },
+      "rows": 1
+    },
+    {
+      "epsilon": 0,
+      "observed_calls": {
+        "force": 0,
+        "jacobian": 0,
+        "solve": 0
+      },
+      "reported": {
+        "initialization_solves": 0,
+        "substeps_attempted": 0,
+        "substeps_completed": 0,
+        "failed_substage": 0,
+        "failure_macro_endpoint": null,
+        "method": "triple",
+        "status": "failed",
+        "reason": "tangent circle intersection",
+        "failure_time": 0,
+        "accepted_steps": 0,
+        "force": 0,
+        "constraint": 0,
+        "jacobian": 0,
+        "solve": 0,
+        "newton": 0,
+        "diagnostic_jacobians": 0,
+        "diagnostic_lengths": 0,
+        "cost": 0
+      },
+      "rows": 0
+    }
+  ],
+  "h1_passes": 4,
+  "h1_pairs": 6,
+  "h2_medians": {
+    "rattle": 5.622308967078291e-14,
+    "rk4": 1.1311136936938952e-06
+  },
+  "replayed_wall_range_seconds": {
+    "rattle": [
+      0.012803222999991704,
+      0.20006200999978319
+    ],
+    "rk4": [
+      0.008644181999898137,
+      0.0793243629996141
+    ],
+    "triple": [
+      0.011689085999933013,
+      0.1539195830000608
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "diagnostics": [
+    {
+      "deepest_prefix": [
+        "atomic-write"
+      ],
+      "exhausted_states": 2,
+      "rejection_depth": 1,
+      "rejection_samples": [
+        {
+          "legal_result": {
+            "a": 1,
+            "b": 1
+          },
+          "operation": "torn-snapshot",
+          "recorded": {
+            "a": 1,
+            "b": 0
+          },
+          "state": {
+            "a": 1,
+            "b": 1
+          }
+        }
+      ],
+      "samples_are_not_a_proof": true
+    }
+  ],
+  "history_sha256": "1954c5094f6e06285ee5c3f9ef93d6d842c0eea1d4877cec8f64dae965342bf2",
+  "partition": {
+    "groups": [
+      [
+        "atomic-write",
+        "torn-snapshot"
+      ]
+    ],
+    "strategy": "disjoint_key_components"
+  },
+  "reason": "search_exhausted",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000136,
+    "memo_peak_entries": 2,
+    "states": 2,
+    "transitions": 6
+  },
+  "status": "nonlinearizable"
+}

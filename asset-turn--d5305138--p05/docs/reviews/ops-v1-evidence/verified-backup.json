@@ -1,0 +1,343 @@
+{
+  "format": "asset-turn/1",
+  "records": [
+    {
+      "args": {
+        "clean": 10,
+        "serial": "A"
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "clean": 10,
+          "event": "asset-added",
+          "target": "A"
+        }
+      ],
+      "op": "asset"
+    },
+    {
+      "args": {
+        "clean": 5,
+        "serial": "B"
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "clean": 5,
+          "event": "asset-added",
+          "target": "B"
+        }
+      ],
+      "op": "asset"
+    },
+    {
+      "args": {
+        "items": [
+          "A",
+          "B"
+        ],
+        "name": "KIT"
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "event": "kit-added",
+          "items": [
+            "A",
+            "B"
+          ],
+          "target": "KIT"
+        }
+      ],
+      "op": "kit"
+    },
+    {
+      "args": {
+        "end": "2032-04-05T10:00Z",
+        "key": "LOAN",
+        "person": "independent-review",
+        "start": "2032-04-05T09:00Z",
+        "target": "KIT",
+        "wait": false
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "event": "reserved",
+          "items": [
+            "A",
+            "B"
+          ],
+          "reasons": [],
+          "target": "LOAN"
+        }
+      ],
+      "op": "reserve"
+    },
+    {
+      "args": {
+        "end": "2032-04-05T11:00Z",
+        "key": "KIT-WAIT",
+        "person": "independent-review",
+        "start": "2032-04-05T10:10Z",
+        "target": "KIT",
+        "wait": false
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "event": "reserved",
+          "items": [
+            "A",
+            "B"
+          ],
+          "reasons": [],
+          "target": "KIT-WAIT"
+        }
+      ],
+      "op": "reserve"
+    },
+    {
+      "args": {
+        "end": "2032-04-05T11:00Z",
+        "key": "B-ONLY",
+        "person": "independent-review",
+        "start": "2032-04-05T10:10Z",
+        "target": "B",
+        "wait": true
+      },
+      "at": "2032-04-05T08:00Z",
+      "events": [
+        {
+          "event": "waiting",
+          "items": [
+            "B"
+          ],
+          "reasons": [
+            "B: reserved by KIT-WAIT"
+          ],
+          "target": "B-ONLY"
+        }
+      ],
+      "op": "reserve"
+    },
+    {
+      "args": {
+        "key": "LOAN"
+      },
+      "at": "2032-04-05T09:00Z",
+      "events": [
+        {
+          "event": "checked-out",
+          "items": [
+            "A",
+            "B"
+          ],
+          "person": "independent-review",
+          "target": "LOAN"
+        }
+      ],
+      "op": "checkout"
+    },
+    {
+      "args": {
+        "damage": "broken mount",
+        "key": "LOAN",
+        "serial": "A"
+      },
+      "at": "2032-04-05T09:55Z",
+      "events": [
+        {
+          "damage": "broken mount",
+          "event": "returned",
+          "ready": "2032-04-05T10:05Z",
+          "serial": "A",
+          "target": "LOAN"
+        },
+        {
+          "event": "displaced",
+          "reasons": [
+            "A: repair (broken mount)"
+          ],
+          "target": "KIT-WAIT"
+        },
+        {
+          "event": "promoted",
+          "target": "B-ONLY"
+        }
+      ],
+      "op": "return"
+    },
+    {
+      "args": {
+        "damage": null,
+        "key": "LOAN",
+        "serial": "B"
+      },
+      "at": "2032-04-05T10:00Z",
+      "events": [
+        {
+          "event": "displaced",
+          "reasons": [
+            "B: overdue with LOAN"
+          ],
+          "target": "B-ONLY"
+        },
+        {
+          "damage": null,
+          "event": "returned",
+          "ready": "2032-04-05T10:05Z",
+          "serial": "B",
+          "target": "LOAN"
+        },
+        {
+          "event": "closed",
+          "target": "LOAN"
+        },
+        {
+          "event": "promoted",
+          "target": "B-ONLY"
+        }
+      ],
+      "op": "return"
+    },
+    {
+      "args": {
+        "serial": "A"
+      },
+      "at": "2032-04-05T10:05Z",
+      "events": [
+        {
+          "event": "repaired",
+          "reason": "broken mount",
+          "target": "A"
+        }
+      ],
+      "op": "repair"
+    },
+    {
+      "args": {
+        "key": "B-ONLY"
+      },
+      "at": "2032-04-05T10:10Z",
+      "events": [
+        {
+          "event": "checked-out",
+          "items": [
+            "B"
+          ],
+          "person": "independent-review",
+          "target": "B-ONLY"
+        }
+      ],
+      "op": "checkout"
+    },
+    {
+      "args": {
+        "damage": null,
+        "key": "B-ONLY",
+        "serial": "B"
+      },
+      "at": "2032-04-05T10:20Z",
+      "events": [
+        {
+          "damage": null,
+          "event": "returned",
+          "ready": "2032-04-05T10:25Z",
+          "serial": "B",
+          "target": "B-ONLY"
+        },
+        {
+          "event": "closed",
+          "target": "B-ONLY"
+        }
+      ],
+      "op": "return"
+    },
+    {
+      "args": {
+        "key": "KIT-WAIT"
+      },
+      "at": "2032-04-05T10:25Z",
+      "events": [
+        {
+          "event": "promoted",
+          "target": "KIT-WAIT"
+        },
+        {
+          "event": "checked-out",
+          "items": [
+            "A",
+            "B"
+          ],
+          "person": "independent-review",
+          "target": "KIT-WAIT"
+        }
+      ],
+      "op": "checkout"
+    },
+    {
+      "args": {
+        "damage": null,
+        "key": "KIT-WAIT",
+        "serial": "A"
+      },
+      "at": "2032-04-05T10:40Z",
+      "events": [
+        {
+          "damage": null,
+          "event": "returned",
+          "ready": "2032-04-05T10:50Z",
+          "serial": "A",
+          "target": "KIT-WAIT"
+        }
+      ],
+      "op": "return"
+    },
+    {
+      "args": {
+        "damage": null,
+        "key": "KIT-WAIT",
+        "serial": "B"
+      },
+      "at": "2032-04-05T10:41Z",
+      "events": [
+        {
+          "damage": null,
+          "event": "returned",
+          "ready": "2032-04-05T10:46Z",
+          "serial": "B",
+          "target": "KIT-WAIT"
+        },
+        {
+          "event": "closed",
+          "target": "KIT-WAIT"
+        }
+      ],
+      "op": "return"
+    },
+    {
+      "args": {
+        "end": "2032-04-05T12:00Z",
+        "key": "RACE-A",
+        "person": "race",
+        "start": "2032-04-05T11:00Z",
+        "target": "A",
+        "wait": false
+      },
+      "at": "2032-04-05T10:42Z",
+      "events": [
+        {
+          "event": "reserved",
+          "items": [
+            "A"
+          ],
+          "reasons": [],
+          "target": "RACE-A"
+        }
+      ],
+      "op": "reserve"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "sign": -1,
+    "drive": 0.0,
+    "method": "independent scalar closure + Lagrange/Radau",
+    "tolerances": [
+      [
+        8e-12,
+        8e-14
+      ],
+      [
+        5e-13,
+        5e-15
+      ]
+    ],
+    "endpoint": [
+      0.5933145960957549,
+      0.08931847546690053,
+      1.0864647661041575,
+      -0.9495765672687376
+    ],
+    "refinement_gap_m": 3.8073730452129124e-15,
+    "nfev": [
+      3006,
+      5960
+    ]
+  },
+  {
+    "sign": 1,
+    "drive": 0.0,
+    "method": "independent scalar closure + Lagrange/Radau",
+    "tolerances": [
+      [
+        8e-12,
+        8e-14
+      ],
+      [
+        5e-13,
+        5e-15
+      ]
+    ],
+    "endpoint": [
+      0.5930493391986987,
+      0.09106306208329873,
+      1.3035349357030435,
+      0.9953363709672143
+    ],
+    "refinement_gap_m": 3.06884301130794e-16,
+    "nfev": [
+      4516,
+      9179
+    ]
+  },
+  {
+    "sign": 1,
+    "drive": 2.0,
+    "method": "independent scalar closure + Lagrange/Radau",
+    "tolerances": [
+      [
+        8e-12,
+        8e-14
+      ],
+      [
+        5e-13,
+        5e-15
+      ]
+    ],
+    "endpoint": [
+      0.593290893843188,
+      0.08947578042549291,
+      1.3019496486970805,
+      0.9951814551172937
+    ],
+    "refinement_gap_m": 1.7607298008155975e-15,
+    "nfev": [
+      4710,
+      9365
+    ]
+  }
+]

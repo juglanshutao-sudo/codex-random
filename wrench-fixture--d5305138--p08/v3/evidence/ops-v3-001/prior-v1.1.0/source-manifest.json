@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0",
+  "kind": "stable listed source and frozen input models",
+  "owner_source_sha256": "8fa1405d8c7c2dd26d9bae76f27df8e7921bbb3914aec767fef844e35da5621b",
+  "excluded_mutable_records": [
+    "project.json",
+    "README.md",
+    "docs/owner-report.md",
+    "docs/iterations.md",
+    "docs/reviews/**",
+    "v3/docs/results.md",
+    "v3/docs/visual-check.md",
+    "execution logs",
+    "generated manifests themselves",
+    "historical evidence/*manifest.json"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1084,
+      "sha256": "403cfd6bd9515fa3c6eb14886be6500558ffc4f4de4d41d740cf8701b1b2b945"
+    },
+    {
+      "path": "examples/bench_fixture.json",
+      "bytes": 971,
+      "sha256": "dd0d30851c7b45de2987f0f92682f5c255302fbca2c15a18023a23c470d8bb4c"
+    },
+    {
+      "path": "examples/low_friction.json",
+      "bytes": 2052,
+      "sha256": "f4d7177a85777a4eaef598bc695077a9b43eab0080823da31aa5623d2430709d"
+    },
+    {
+      "path": "examples/opposed_jaws.json",
+      "bytes": 1342,
+      "sha256": "af27eca90cda9378bf0d0ac9d7701c71e5ed409c19b5ce4280153e3f33864ecd"
+    },
+    {
+      "path": "examples/single_contact.json",
+      "bytes": 370,
+      "sha256": "ae805f9cea306dfd5d7d59a52bd0f62831a314beea62f3852b849321012e73f8"
+    },
+    {
+      "path": "examples/support_missing.json",
+      "bytes": 2058,
+      "sha256": "fe66d098c91df9f5bac00995ea90090ba92cd3eb165a5aba3d8041396df07118"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 484,
+      "sha256": "15e6d49384f476d34f1d1d1fbca9a48704b1f7e629852b21c2f0586e410630fa"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "b73b102878a0d81b09a3cae8cc01c554f256aeeec5f9c6a83892633630eecfeb"
+    },
+    {
+      "path": "tests/test_adaptive.py",
+      "bytes": 12316,
+      "sha256": "7d1030f05097026c13c93b8d1b2bc5492b10deaedb77b34e7ad7f5c8eb14aedc"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 2540,
+      "sha256": "cd117acc063f375d4a0f62ada8a2a77ba37fe1b0e2ff88aa0d1e3a613439cfe5"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "bytes": 10930,
+      "sha256": "0182891aff964ad054551258edfa56714a1684e28acff883ff15aadfe93e065d"
+    },
+    {
+      "path": "tools/check_package.py",
+      "bytes": 1613,
+      "sha256": "65c1eb98b0f6d47a272a7f94dd3780f8147c76f9b8dbc1e36f65f786885e5d69"
+    },
+    {
+      "path": "tools/reproduce.py",
+      "bytes": 3117,
+      "sha256": "e17f2bceb1424160c08e9907b59ee39fde3fbd6a0f511178c541a211a0046d54"
+    },
+    {
+      "path": "tools/v0_probe.py",
+      "bytes": 2472,
+      "sha256": "161033518dfeab9d4004be0be6070d31fc51c010b4523516e941b59cf15ca5cf"
+    },
+    {
+      "path": "v3/docs/design.md",
+      "bytes": 10993,
+      "sha256": "54a8d707f123477ebf561ca1382566c3b9e4a5978c7b2168eac5c6a5775e56ec"
+    },
+    {
+      "path": "v3/docs/references.md",
+      "bytes": 4569,
+      "sha256": "05282595a8719ded75c29d22e30bf8e08589d89a0e91f3e83621613bc9a58678"
+    },
+    {
+      "path": "v3/examples/bench.json",
+      "bytes": 1543,
+      "sha256": "af469f482c4a43370cdc2f5071e2740d25b151b81829a73269e884d2c5f44b98"
+    },
+    {
+      "path": "v3/examples/disabled_point.json",
+      "bytes": 999,
+      "sha256": "c14cce18394593a7ecd2129b36fe3693efc24f33e45647d59074060c0211fac2"
+    },
+    {
+      "path": "v3/examples/edited_fixture.json",
+      "bytes": 2093,
+      "sha256": "1587afbaefdcf5d8a75f91cd54558c62b8e8c4d35c73007b898804fa125dc788"
+    },
+    {
+      "path": "v3/examples/opposed_torque.json",
+      "bytes": 997,
+      "sha256": "db637780ae7985dc50b4dea61ae47512f8957d8cb58b0770ba64ee1518e58ea9"
+    },
+    {
+      "path": "v3/examples/opposed_zero.json",
+      "bytes": 997,
+      "sha256": "be6d925c67b824e5a2d6da7f9716f077e94640946b60cf02b2e663c8134db57e"
+    },
+    {
+      "path": "v3/examples/outside_moment.json",
+      "bytes": 997,
+      "sha256": "017d371ebc077d41f0aec9b35988d917bcc5366ed9f3185681852b469a459959"
+    },
+    {
+      "path": "v3/examples/rectangle.json",
+      "bytes": 831,
+      "sha256": "672eddbaf2c37ddb6673f85cfff30f8344cba8239c206db78bbaac4146e1f050"
+    },
+    {
+      "path": "v3/examples/segment.json",
+      "bytes": 663,
+      "sha256": "44d4498c5f70b48eecded79820c4a77840adf8fbd0545a3d28138b2b0dd60797"
+    },
+    {
+      "path": "v3/examples/thin_rotated.json",
+      "bytes": 1123,
+      "sha256": "3a0a86dff423d1482681172e21915c3c009b8209118055181637a72bae982548"
+    },
+    {
+      "path": "v3/make_figures.py",
+      "bytes": 3433,
+      "sha256": "9082ada98ce34a4a8cea742f83fb708a87e238e4f0b6ca07e920a3caf2b760fa"
+    },
+    {
+      "path": "v3/manifests.py",
+      "bytes": 4651,
+      "sha256": "74ed5326f709f59e491273788b86f29a649ba82e112c742f63061b4972e61239"
+    },
+    {
+      "path": "v3/oracle.py",
+      "bytes": 3334,
+      "sha256": "410474a3c91b420898bd6ceb72b83893c3e32c303479e97066170b077f71bff4"
+    },
+    {
+      "path": "v3/reproduce.py",
+      "bytes": 7294,
+      "sha256": "3a1cc2c69546fb1e19491c6af325f4d5244bbef3bf25026b665fce10c942bdf3"
+    },
+    {
+      "path": "v3/study.py",
+      "bytes": 6194,
+      "sha256": "50c60c38547aaba836a9c941985f8ddadf1c643e76b9fb8385f9ef782a644f2c"
+    },
+    {
+      "path": "wrench_fixture/__init__.py",
+      "bytes": 161,
+      "sha256": "8956885f767cd94917b6f57a05076565ff4406c183d32ac3e93260c52eaf3837"
+    },
+    {
+      "path": "wrench_fixture/__main__.py",
+      "bytes": 47,
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "wrench_fixture/adaptive_render.py",
+      "bytes": 6832,
+      "sha256": "94b1a856df6287adc12a54bdef342cbb57701458880b16fca2851a0f1b8da5a2"
+    },
+    {
+      "path": "wrench_fixture/certified.py",
+      "bytes": 14022,
+      "sha256": "baff3d6ffaea184f19cc95e260801b03f5898b3c204905ff5068be3e09ae0ef0"
+    },
+    {
+      "path": "wrench_fixture/cli.py",
+      "bytes": 21447,
+      "sha256": "e1dd6b1f05317af06ed8c2f764b3e6868ca4956756e0de9d622be801fe210355"
+    },
+    {
+      "path": "wrench_fixture/model.py",
+      "bytes": 10661,
+      "sha256": "457fadfc28dd828cb1be45da900cdb05b8e9cf75e0894532845ca708c24e7534"
+    },
+    {
+      "path": "wrench_fixture/render.py",
+      "bytes": 14982,
+      "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd"
+    },
+    {
+      "path": "wrench_fixture/replay.py",
+      "bytes": 15973,
+      "sha256": "7ddb53244b3fe357c0ec3ac8b9be79f28769d4d098ba93cb40433fa0b2e1fa5b"
+    },
+    {
+      "path": "wrench_fixture/solver.py",
+      "bytes": 15060,
+      "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5"
+    },
+    {
+      "path": "wrench_fixture/verify.py",
+      "bytes": 5419,
+      "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876"
+    }
+  ],
+  "binding_note": "This is not a Git commit/tree. Root binds all final bytes and independent review separately."
+}

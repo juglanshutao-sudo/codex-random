@@ -1,0 +1,91 @@
+{
+  "history_sha256": "5fc8d25d0428f386c5eb4756e0b972482cbc5e53cf90a275247277456a3ddd73",
+  "partition": {
+    "groups": [
+      [
+        "op0",
+        "op1"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000378,
+    "memo_peak_entries": 0,
+    "states": 2,
+    "transitions": 4
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [],
+    "final_state": [],
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "monotonic_ns",
+        "format": "history-witness/v1",
+        "initial": [
+          "ticket"
+        ],
+        "model": "queue",
+        "type": "meta"
+      },
+      {
+        "args": {},
+        "client": "worker2",
+        "id": "op0",
+        "op": "dequeue",
+        "time": 452279,
+        "type": "invoke"
+      },
+      {
+        "client": "worker2",
+        "id": "op0",
+        "result": {
+          "empty": false,
+          "value": "ticket"
+        },
+        "time": 457397,
+        "type": "ok"
+      },
+      {
+        "args": {},
+        "client": "worker1",
+        "id": "op1",
+        "op": "dequeue",
+        "time": 517849,
+        "type": "invoke"
+      },
+      {
+        "client": "worker1",
+        "id": "op1",
+        "result": {
+          "empty": true
+        },
+        "time": 521053,
+        "type": "ok"
+      }
+    ],
+    "history_sha256": "5fc8d25d0428f386c5eb4756e0b972482cbc5e53cf90a275247277456a3ddd73",
+    "model": "queue",
+    "order": [
+      {
+        "completion": "ok",
+        "id": "op0",
+        "result": {
+          "empty": false,
+          "value": "ticket"
+        }
+      },
+      {
+        "completion": "ok",
+        "id": "op1",
+        "result": {
+          "empty": true
+        }
+      }
+    ]
+  }
+}

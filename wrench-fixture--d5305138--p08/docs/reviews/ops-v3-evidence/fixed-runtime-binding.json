@@ -1,0 +1,144 @@
+{
+  "commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+  "files": [
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha256": "403cfd6bd9515fa3c6eb14886be6500558ffc4f4de4d41d740cf8701b1b2b945",
+      "bytes": 1084
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "591dcf588378999c3bbe946aeeb0b467edd37a2fb666a3a4125fc6bf6a03820d",
+      "bytes": 23857
+    },
+    {
+      "path": "examples/bench_fixture.json",
+      "mode": "100644",
+      "sha256": "dd0d30851c7b45de2987f0f92682f5c255302fbca2c15a18023a23c470d8bb4c",
+      "bytes": 971
+    },
+    {
+      "path": "examples/low_friction.json",
+      "mode": "100644",
+      "sha256": "f4d7177a85777a4eaef598bc695077a9b43eab0080823da31aa5623d2430709d",
+      "bytes": 2052
+    },
+    {
+      "path": "examples/opposed_jaws.json",
+      "mode": "100644",
+      "sha256": "af27eca90cda9378bf0d0ac9d7701c71e5ed409c19b5ce4280153e3f33864ecd",
+      "bytes": 1342
+    },
+    {
+      "path": "examples/single_contact.json",
+      "mode": "100644",
+      "sha256": "ae805f9cea306dfd5d7d59a52bd0f62831a314beea62f3852b849321012e73f8",
+      "bytes": 370
+    },
+    {
+      "path": "examples/support_missing.json",
+      "mode": "100644",
+      "sha256": "fe66d098c91df9f5bac00995ea90090ba92cd3eb165a5aba3d8041396df07118",
+      "bytes": 2058
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "sha256": "5d87d0592f684dc5b3bf702d301bef8d78338692f15ac54e3a11739139cbf208",
+      "bytes": 484
+    },
+    {
+      "path": "tests/test_adaptive.py",
+      "mode": "100644",
+      "sha256": "7d1030f05097026c13c93b8d1b2bc5492b10deaedb77b34e7ad7f5c8eb14aedc",
+      "bytes": 12316
+    },
+    {
+      "path": "tests/test_core.py",
+      "mode": "100644",
+      "sha256": "cd117acc063f375d4a0f62ada8a2a77ba37fe1b0e2ff88aa0d1e3a613439cfe5",
+      "bytes": 2540
+    },
+    {
+      "path": "tests/test_rounding.py",
+      "mode": "100644",
+      "sha256": "37259564390e7fef4fc96bca73a29129f98f59f3c5f4d418429407fe28ac55e6",
+      "bytes": 8007
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "mode": "100644",
+      "sha256": "0182891aff964ad054551258edfa56714a1684e28acff883ff15aadfe93e065d",
+      "bytes": 10930
+    },
+    {
+      "path": "v3/oracle.py",
+      "mode": "100644",
+      "sha256": "410474a3c91b420898bd6ceb72b83893c3e32c303479e97066170b077f71bff4",
+      "bytes": 3334
+    },
+    {
+      "path": "wrench_fixture/__init__.py",
+      "mode": "100644",
+      "sha256": "401297a6cbe1cf113701ef419d76067ab12a7000f00a5ff4e48e09fab2589a5c",
+      "bytes": 161
+    },
+    {
+      "path": "wrench_fixture/__main__.py",
+      "mode": "100644",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "bytes": 47
+    },
+    {
+      "path": "wrench_fixture/adaptive_render.py",
+      "mode": "100644",
+      "sha256": "2e7ada7b9b4d0ec266af4a24f314b25f92be065d75ea43d46eb60e15d129cb74",
+      "bytes": 7581
+    },
+    {
+      "path": "wrench_fixture/certified.py",
+      "mode": "100644",
+      "sha256": "374b97af9ed37f969dd4951fa5d48c0590b261fd0b0190a07f1e59a55bae93ad",
+      "bytes": 15418
+    },
+    {
+      "path": "wrench_fixture/cli.py",
+      "mode": "100644",
+      "sha256": "e1dd6b1f05317af06ed8c2f764b3e6868ca4956756e0de9d622be801fe210355",
+      "bytes": 21447
+    },
+    {
+      "path": "wrench_fixture/model.py",
+      "mode": "100644",
+      "sha256": "457fadfc28dd828cb1be45da900cdb05b8e9cf75e0894532845ca708c24e7534",
+      "bytes": 10661
+    },
+    {
+      "path": "wrench_fixture/render.py",
+      "mode": "100644",
+      "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd",
+      "bytes": 14982
+    },
+    {
+      "path": "wrench_fixture/replay.py",
+      "mode": "100644",
+      "sha256": "7ddb53244b3fe357c0ec3ac8b9be79f28769d4d098ba93cb40433fa0b2e1fa5b",
+      "bytes": 15973
+    },
+    {
+      "path": "wrench_fixture/solver.py",
+      "mode": "100644",
+      "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5",
+      "bytes": 15060
+    },
+    {
+      "path": "wrench_fixture/verify.py",
+      "mode": "100644",
+      "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876",
+      "bytes": 5419
+    }
+  ]
+}

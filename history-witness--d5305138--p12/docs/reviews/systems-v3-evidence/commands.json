@@ -1,0 +1,830 @@
+[
+  {
+    "label": "targeted-dependency-recorder-tests",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "test_dependencies",
+      "test_record_snapshot",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "",
+    "stderr": "test_cli_complete_roundtrip_and_errors (test_dependencies.DependencyCLI.test_cli_complete_roundtrip_and_errors) ... ok\ntest_budget_unknown_and_final_check_exact_cap (test_dependencies.DependencyReduction.test_budget_unknown_and_final_check_exact_cap) ... ok\ntest_captured_set_before_after (test_dependencies.DependencyReduction.test_captured_set_before_after) ... ok\ntest_empty_declaration_preserves_formal_result_with_distinct_claim (test_dependencies.DependencyReduction.test_empty_declaration_preserves_formal_result_with_distinct_claim) ... ok\ntest_exhaustive_three_node_graphs_and_closed_subsets (test_dependencies.DependencyReduction.test_exhaustive_three_node_graphs_and_closed_subsets) ... ok\ntest_persist_reopen_repeat_and_real_time (test_dependencies.DependencyReduction.test_persist_reopen_repeat_and_real_time) ... ok\ntest_transitive_diamond_and_cycle (test_dependencies.DependencyReduction.test_transitive_diamond_and_cycle) ... ok\ntest_validation_rejects_bad_declarations (test_dependencies.DependencyReduction.test_validation_rejects_bad_declarations) ... ok\ntest_verification_rejects_false_claim_and_tampering (test_dependencies.DependencyReduction.test_verification_rejects_false_claim_and_tampering) ... ok\ntest_verifier_reexecutes_well_formed_but_false_minimality_claim (test_dependencies.DependencyReduction.test_verifier_reexecutes_well_formed_but_false_minimality_claim) ... ok\ntest_completed_request_reuse_cannot_change_history_or_verdict (test_record_snapshot.RecorderSnapshots.test_completed_request_reuse_cannot_change_history_or_verdict) ... ok\ntest_concurrent_prefixes_are_well_formed_and_stable (test_record_snapshot.RecorderSnapshots.test_concurrent_prefixes_are_well_formed_and_stable) ... ok\ntest_invocation_is_captured_before_function_reuses_nested_request (test_record_snapshot.RecorderSnapshots.test_invocation_is_captured_before_function_reuses_nested_request) ... ok\ntest_nested_initial_and_result_are_frozen (test_record_snapshot.RecorderSnapshots.test_nested_initial_and_result_are_frozen) ... ok\ntest_non_json_capture_cannot_fabricate_no_effect (test_record_snapshot.RecorderSnapshots.test_non_json_capture_cannot_fabricate_no_effect) ... ok\ntest_returned_histories_and_event_views_are_detached (test_record_snapshot.RecorderSnapshots.test_returned_histories_and_event_views_are_detached) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 2.375s\n\nOK\n"
+  },
+  {
+    "label": "formal",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": null, \"dependencies\": null, \"dependencies_sha256\": null, \"elapsed_seconds\": 0.369573, \"final_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"one_minimal\", \"minimality_scope\": \"single_operation\", \"mode\": \"formal\", \"operations\": 1, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": null, \"reason\": \"deletion_reduction\", \"reduced_sha256\": \"c525566b6586d78be955cc367748ce57c66a75798e8567e9de90234d0bcbe10f\", \"retained_ids\": [\"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 2, \"candidate_sha256\": \"b03f31a5cdc6b67d9cdfbfb86e1be94f8709b5c9ecd9e259d6db7f3185b78f82\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"search_exhausted\", \"removed\": \"one\", \"removed_ids\": [\"one\"], \"roots\": [\"one\"], \"status\": \"nonlinearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"c525566b6586d78be955cc367748ce57c66a75798e8567e9de90234d0bcbe10f\", \"from_operations\": 2, \"from_sha256\": \"b03f31a5cdc6b67d9cdfbfb86e1be94f8709b5c9ecd9e259d6db7f3185b78f82\", \"reason\": \"search_exhausted\", \"removed\": \"two\", \"removed_ids\": [\"two\"], \"roots\": [\"two\"], \"status\": \"nonlinearizable\"}, {\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"from_operations\": 1, \"from_sha256\": \"c525566b6586d78be955cc367748ce57c66a75798e8567e9de90234d0bcbe10f\", \"reason\": \"witness_found\", \"removed\": \"stale\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-formal",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"checks\": 2, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": null, \"elapsed_seconds\": 0.190274, \"minimality\": \"one_minimal\", \"mode\": \"formal\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"c525566b6586d78be955cc367748ce57c66a75798e8567e9de90234d0bcbe10f\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "closed",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": true, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.386462, \"final_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"dependency_closed_one_minimal\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"operations\": 3, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"reason\": \"dependency_closure_reduction\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"retained_ids\": [\"one\", \"two\", \"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"one\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"two\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"stale\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-closed",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.378456, \"minimality\": \"dependency_closed_one_minimal\", \"mode\": \"declared_dependencies\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"dependency_closed_one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "reopened",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": true, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.349532, \"final_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"dependency_closed_one_minimal\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"operations\": 3, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"reason\": \"dependency_closure_reduction\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"retained_ids\": [\"one\", \"two\", \"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"one\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"two\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"stale\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-reopened",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.34818, \"minimality\": \"dependency_closed_one_minimal\", \"mode\": \"declared_dependencies\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"dependency_closed_one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "render-closed",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "--svg",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.svg"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "{\"diagnostics\": [{\"deepest_prefix\": [\"one\", \"two\"], \"exhausted_states\": 3, \"rejection_depth\": 2, \"rejection_samples\": [{\"legal_result\": 2, \"operation\": \"stale\", \"recorded\": 1, \"state\": 2}], \"samples_are_not_a_proof\": true}], \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"partition\": {\"groups\": [[\"one\", \"two\", \"stale\"]], \"strategy\": \"whole_object\"}, \"reason\": \"search_exhausted\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000164, \"memo_peak_entries\": 3, \"states\": 3, \"transitions\": 6}, \"status\": \"nonlinearizable\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "cycle-two-checks",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-cycle.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.dependencies.json",
+      "--max-checks",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 2, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": true, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"one\": [\"stale\"], \"stale\": [\"two\"], \"two\": [\"one\"]}}, \"dependencies_sha256\": \"55c0dd46e0167229b1ccb159387eae9fe594f3c543ed94615133193744c29187\", \"elapsed_seconds\": 0.177735, \"final_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"dependency_closed_one_minimal\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"operations\": 3, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"one\": [\"stale\"], \"stale\": [\"two\"], \"two\": [\"one\"]}}, \"reason\": \"dependency_closure_reduction\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"retained_ids\": [\"one\", \"two\", \"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"one\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-cycle-two-checks",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+      "--max-checks",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"linearizable\"}], \"checks\": 2, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": \"55c0dd46e0167229b1ccb159387eae9fe594f3c543ed94615133193744c29187\", \"elapsed_seconds\": 0.169254, \"minimality\": \"dependency_closed_one_minimal\", \"mode\": \"declared_dependencies\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"dependency_closed_one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-cycle-one-check",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+      "--max-checks",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"reduction_budget\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"unknown\"}], \"checks\": 1, \"claimed_minimality\": \"dependency_closed_one_minimal\", \"elapsed_seconds\": 0.124444, \"mode\": \"declared_dependencies\", \"reason\": \"reduction_budget\", \"status\": \"unknown\", \"valid\": null}\n",
+    "stderr": ""
+  },
+  {
+    "label": "cycle-incomplete",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-cycle.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.dependencies.json",
+      "--max-checks",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "{\"checks\": 1, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": true, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"one\": [\"stale\"], \"stale\": [\"two\"], \"two\": [\"one\"]}}, \"dependencies_sha256\": \"55c0dd46e0167229b1ccb159387eae9fe594f3c543ed94615133193744c29187\", \"elapsed_seconds\": 0.099823, \"final_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"reason\": \"reduction_budget\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"unknown\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"incomplete\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"operations\": 3, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"one\": [\"stale\"], \"stale\": [\"two\"], \"two\": [\"one\"]}}, \"reason\": \"dependency_closure_reduction\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"retained_ids\": [\"one\", \"two\", \"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"af412c5822d44061d9a1ea53188c592f9be8c51cd13b2c6496693db8f2ee37d0\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"reduction_budget\", \"removed\": \"one\", \"removed_ids\": [\"one\", \"two\", \"stale\"], \"roots\": [\"one\", \"two\", \"stale\"], \"status\": \"unknown\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-incomplete",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.report.json",
+      "--max-checks",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [], \"checks\": 1, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": \"55c0dd46e0167229b1ccb159387eae9fe594f3c543ed94615133193744c29187\", \"elapsed_seconds\": 0.122934, \"minimality\": \"incomplete\", \"mode\": \"declared_dependencies\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"failing_closed_subhistory\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "invalid-unknown",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-unknown.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"unknown prerequisite IDs: missing\"}\n"
+  },
+  {
+    "label": "invalid-self",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-self.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"self dependency is not permitted for 'stale'\"}\n"
+  },
+  {
+    "label": "invalid-duplicate",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-duplicate.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"duplicate dependency for 'stale'\"}\n"
+  },
+  {
+    "label": "invalid-wrong-type",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-wrong-type.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"requires['stale'] must be an array of operation ID strings\"}\n"
+  },
+  {
+    "label": "invalid-stale",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-stale.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"dependency declaration belongs to a different history\"}\n"
+  },
+  {
+    "label": "invalid-extra",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-extra.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"dependency declaration must contain format, history_sha256 and requires only (optional description)\"}\n"
+  },
+  {
+    "label": "input-output-collision",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/collision.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"output paths must be distinct and must not overwrite an input\"}\n"
+  },
+  {
+    "label": "stale-output",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": true, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.329867, \"final_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"dependency_closed_one_minimal\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"operations\": 3, \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"projected_dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"reason\": \"dependency_closure_reduction\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"retained_ids\": [\"one\", \"two\", \"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"one\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"two\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"from_operations\": 3, \"from_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"witness_found\", \"removed\": \"stale\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "stale-output",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+      "--output-dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.dependencies.json",
+      "--max-states",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "{\"analysis\": {\"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"partition\": {\"groups\": [[\"one\", \"two\", \"stale\"]], \"strategy\": \"whole_object\"}, \"reason\": \"state_budget\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 9e-05, \"memo_peak_entries\": 0, \"states\": 0, \"transitions\": 0}, \"status\": \"unknown\"}, \"checks\": 1, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies\": {\"format\": \"history-witness-dependencies/v1\", \"history_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"requires\": {\"stale\": [\"one\", \"two\"]}}, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.089463, \"final_trials\": [], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"not_attempted\", \"minimality_scope\": \"single_root_dependency_closure\", \"mode\": \"declared_dependencies\", \"original_operations\": 3, \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reason\": \"requires_proven_failure\", \"status\": \"unknown\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "omitted-trial-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/omitted.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"final minimality audit omits or duplicates a removal closure\"}\n"
+  },
+  {
+    "label": "false-semantics-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/false-minimality.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"claimed minimality is false: removing ['one'] still fails\"}\n"
+  },
+  {
+    "label": "changed-event-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"reduced history is not the exact declared original event subsequence\"}\n"
+  },
+  {
+    "label": "plugin-denied",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-denied.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-denied.report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"history requests executable plugin code; pass --allow-plugin only for a trusted model\"}\n"
+  },
+  {
+    "label": "plugin-allowed",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "minimize",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json",
+      "--allow-plugin"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"closure_preserved\": null, \"dependencies\": null, \"dependencies_sha256\": null, \"elapsed_seconds\": 0.367607, \"final_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"cff4ed372eadaf1a2b5497190a15746200a51d1f3b450fea6de5388ea96ac280\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"format\": \"history-witness-reduction/v2\", \"minimality\": \"one_minimal\", \"minimality_scope\": \"single_operation\", \"mode\": \"formal\", \"operations\": 1, \"original_operations\": 3, \"original_sha256\": \"3421074b51ea69b984a50b0e8aa3f4a6431503ce37076dd36b6f58f91842065e\", \"projected_dependencies\": null, \"reason\": \"deletion_reduction\", \"reduced_sha256\": \"178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb\", \"retained_ids\": [\"stale\"], \"status\": \"nonlinearizable\", \"trials\": [{\"candidate_operations\": 2, \"candidate_sha256\": \"87d231e242395f6233288464bdb1db84093a3423136d1079858c49d23ecd9160\", \"from_operations\": 3, \"from_sha256\": \"3421074b51ea69b984a50b0e8aa3f4a6431503ce37076dd36b6f58f91842065e\", \"reason\": \"search_exhausted\", \"removed\": \"one\", \"removed_ids\": [\"one\"], \"roots\": [\"one\"], \"status\": \"nonlinearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb\", \"from_operations\": 2, \"from_sha256\": \"87d231e242395f6233288464bdb1db84093a3423136d1079858c49d23ecd9160\", \"reason\": \"search_exhausted\", \"removed\": \"two\", \"removed_ids\": [\"two\"], \"roots\": [\"two\"], \"status\": \"nonlinearizable\"}, {\"candidate_operations\": 0, \"candidate_sha256\": \"cff4ed372eadaf1a2b5497190a15746200a51d1f3b450fea6de5388ea96ac280\", \"from_operations\": 1, \"from_sha256\": \"178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb\", \"reason\": \"witness_found\", \"removed\": \"stale\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}]}\n",
+    "stderr": ""
+  },
+  {
+    "label": "verify-plugin-denied",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 3,
+    "expected_exit_code": 3,
+    "stdout": "",
+    "stderr": "{\"status\": \"error\", \"error\": \"history requests executable plugin code; pass --allow-plugin only for a trusted model\"}\n"
+  },
+  {
+    "label": "verify-plugin-allowed",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json",
+      "--allow-plugin"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 0, \"candidate_sha256\": \"cff4ed372eadaf1a2b5497190a15746200a51d1f3b450fea6de5388ea96ac280\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"checks\": 2, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": null, \"elapsed_seconds\": 0.188321, \"minimality\": \"one_minimal\", \"mode\": \"formal\", \"original_sha256\": \"3421074b51ea69b984a50b0e8aa3f4a6431503ce37076dd36b6f58f91842065e\", \"reduced_sha256\": \"178c8f24a50cd6fab0ae0a13d31192983a07f82606997c0e74622cab85de1ddb\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "retained-late-info-effect",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/late-info-effect.jsonl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"history_sha256\": \"7617ea5e69ed6af93f8fb7573c9e0c8fce886eafa3072714af45231d9d720418\", \"partition\": {\"groups\": [[\"uncertain\", \"completed\", \"observed\", \"irrelevant\"]], \"strategy\": \"whole_object\"}, \"reason\": \"witness_found\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000498, \"memo_peak_entries\": 2, \"states\": 5, \"transitions\": 12}, \"status\": \"linearizable\", \"witness\": {\"dropped\": [\"irrelevant\"], \"final_state\": 1, \"format\": \"history-witness-certificate/v1\", \"history\": [{\"clock\": \"logical\", \"format\": \"history-witness/v1\", \"initial\": 0, \"model\": \"cas-register\", \"type\": \"meta\"}, {\"args\": {\"value\": 1}, \"client\": \"uncertain\", \"id\": \"uncertain\", \"op\": \"write\", \"time\": 0, \"type\": \"invoke\"}, {\"client\": \"uncertain\", \"id\": \"uncertain\", \"time\": 1, \"type\": \"info\"}, {\"args\": {\"value\": 2}, \"client\": \"completed\", \"id\": \"completed\", \"op\": \"write\", \"time\": 2, \"type\": \"invoke\"}, {\"client\": \"completed\", \"id\": \"completed\", \"result\": null, \"time\": 3, \"type\": \"ok\"}, {\"args\": {}, \"client\": \"observed\", \"id\": \"observed\", \"op\": \"read\", \"time\": 4, \"type\": \"invoke\"}, {\"client\": \"observed\", \"id\": \"observed\", \"result\": 1, \"time\": 5, \"type\": \"ok\"}, {\"args\": {\"value\": 9}, \"client\": \"irrelevant\", \"id\": \"irrelevant\", \"op\": \"write\", \"time\": 6, \"type\": \"invoke\"}], \"history_sha256\": \"7617ea5e69ed6af93f8fb7573c9e0c8fce886eafa3072714af45231d9d720418\", \"model\": \"cas-register\", \"order\": [{\"completion\": \"ok\", \"id\": \"completed\", \"result\": null}, {\"completion\": \"inferred\", \"id\": \"uncertain\", \"result\": null}, {\"completion\": \"ok\", \"id\": \"observed\", \"result\": 1}]}}\n",
+    "stderr": ""
+  },
+  {
+    "label": "retained-guaranteed-no-effect",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/guaranteed-no-effect.jsonl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "{\"diagnostics\": [{\"deepest_prefix\": [\"uncertain\", \"completed\"], \"exhausted_states\": 3, \"rejection_depth\": 2, \"rejection_samples\": [{\"legal_result\": 2, \"operation\": \"observed\", \"recorded\": 1, \"state\": 2}], \"samples_are_not_a_proof\": true}], \"history_sha256\": \"3701070aea07d541428ef9c0e4a3961f61b921490e9262069d938685697bc0e5\", \"partition\": {\"groups\": [[\"uncertain\", \"completed\", \"observed\", \"irrelevant\"]], \"strategy\": \"whole_object\"}, \"reason\": \"search_exhausted\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000374, \"memo_peak_entries\": 3, \"states\": 3, \"transitions\": 6}, \"status\": \"nonlinearizable\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "retained-transitive-atomic-legal",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/transitive-atomic-legal.jsonl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"history_sha256\": \"4adf7aa2a28c29a3768b1353b595cb7c514c88a2df11a3c6e44ad9f828fa7b59\", \"partition\": {\"groups\": [[\"ab\", \"bc\", \"read\"], [\"d\"]], \"strategy\": \"disjoint_key_components\"}, \"reason\": \"witness_found\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000794, \"memo_peak_entries\": 2, \"states\": 6, \"transitions\": 16}, \"status\": \"linearizable\", \"witness\": {\"dropped\": [], \"final_state\": {\"a\": 1, \"b\": 1, \"c\": 2, \"d\": 0, \"untouched\": 37}, \"format\": \"history-witness-certificate/v1\", \"history\": [{\"clock\": \"logical\", \"format\": \"history-witness/v1\", \"initial\": {\"a\": 0, \"b\": 0, \"c\": 0, \"d\": 0, \"untouched\": 37}, \"model\": \"keyed-register\", \"type\": \"meta\"}, {\"args\": {\"values\": {\"a\": 1, \"b\": 1}}, \"client\": \"ab\", \"id\": \"ab\", \"op\": \"write_many\", \"time\": 0, \"type\": \"invoke\"}, {\"args\": {\"values\": {\"b\": 2, \"c\": 2}}, \"client\": \"bc\", \"id\": \"bc\", \"op\": \"write_many\", \"time\": 1, \"type\": \"invoke\"}, {\"args\": {\"key\": \"d\"}, \"client\": \"d\", \"id\": \"d\", \"op\": \"read\", \"time\": 2, \"type\": \"invoke\"}, {\"client\": \"d\", \"id\": \"d\", \"result\": 0, \"time\": 3, \"type\": \"ok\"}, {\"args\": {\"keys\": [\"a\", \"b\", \"c\"]}, \"client\": \"read\", \"id\": \"read\", \"op\": \"read_many\", \"time\": 4, \"type\": \"invoke\"}, {\"client\": \"read\", \"id\": \"read\", \"result\": {\"a\": 1, \"b\": 1, \"c\": 2}, \"time\": 5, \"type\": \"ok\"}, {\"client\": \"ab\", \"id\": \"ab\", \"result\": null, \"time\": 6, \"type\": \"ok\"}, {\"client\": \"bc\", \"id\": \"bc\", \"result\": null, \"time\": 7, \"type\": \"ok\"}], \"history_sha256\": \"4adf7aa2a28c29a3768b1353b595cb7c514c88a2df11a3c6e44ad9f828fa7b59\", \"model\": \"keyed-register\", \"order\": [{\"completion\": \"ok\", \"id\": \"bc\", \"result\": null}, {\"completion\": \"ok\", \"id\": \"ab\", \"result\": null}, {\"completion\": \"ok\", \"id\": \"d\", \"result\": 0}, {\"completion\": \"ok\", \"id\": \"read\", \"result\": {\"a\": 1, \"b\": 1, \"c\": 2}}]}}\n",
+    "stderr": ""
+  },
+  {
+    "label": "retained-witness-replay",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/keyed-witness.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"dropped\": 0, \"final_state\": {\"a\": 1, \"b\": 1, \"c\": 2, \"d\": 0, \"untouched\": 37}, \"history_sha256\": \"4adf7aa2a28c29a3768b1353b595cb7c514c88a2df11a3c6e44ad9f828fa7b59\", \"independent_builtin_evaluator\": true, \"steps\": 4, \"valid\": true}\n",
+    "stderr": ""
+  },
+  {
+    "label": "record-locked",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "cas",
+      "--implementation",
+      "locked",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"recorded\": \"/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl\", \"operations\": 2, \"clock\": \"monotonic_ns\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "check-recorded-locked",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl",
+      "--witness",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.witness.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"history_sha256\": \"75e38961874c38f0954c016f527b9946ec655806308374c83ee763e2d754508f\", \"partition\": {\"groups\": [[\"op0\", \"op1\"]], \"strategy\": \"whole_object\"}, \"reason\": \"witness_found\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000563, \"memo_peak_entries\": 0, \"states\": 2, \"transitions\": 4}, \"status\": \"linearizable\", \"witness\": {\"dropped\": [], \"final_state\": 2, \"format\": \"history-witness-certificate/v1\", \"history\": [{\"clock\": \"monotonic_ns\", \"format\": \"history-witness/v1\", \"initial\": 0, \"model\": \"cas-register\", \"type\": \"meta\"}, {\"args\": {\"expected\": 0, \"value\": 2}, \"client\": \"worker2\", \"id\": \"op0\", \"op\": \"cas\", \"time\": 467102, \"type\": \"invoke\"}, {\"client\": \"worker2\", \"id\": \"op0\", \"result\": true, \"time\": 549453, \"type\": \"ok\"}, {\"args\": {\"expected\": 0, \"value\": 1}, \"client\": \"worker1\", \"id\": \"op1\", \"op\": \"cas\", \"time\": 661147, \"type\": \"invoke\"}, {\"client\": \"worker1\", \"id\": \"op1\", \"result\": false, \"time\": 700669, \"type\": \"ok\"}], \"history_sha256\": \"75e38961874c38f0954c016f527b9946ec655806308374c83ee763e2d754508f\", \"model\": \"cas-register\", \"order\": [{\"completion\": \"ok\", \"id\": \"op0\", \"result\": true}, {\"completion\": \"ok\", \"id\": \"op1\", \"result\": false}]}}\n",
+    "stderr": ""
+  },
+  {
+    "label": "record-racy",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "record",
+      "--kind",
+      "cas",
+      "--implementation",
+      "racy",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"recorded\": \"/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl\", \"operations\": 2, \"clock\": \"monotonic_ns\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "check-recorded-racy",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "check",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl",
+      "--witness",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.witness.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "stdout": "{\"diagnostics\": [{\"deepest_prefix\": [\"op0\"], \"exhausted_states\": 3, \"rejection_depth\": 1, \"rejection_samples\": [{\"legal_result\": false, \"operation\": \"op1\", \"recorded\": true, \"state\": 2}, {\"legal_result\": false, \"operation\": \"op0\", \"recorded\": true, \"state\": 1}], \"samples_are_not_a_proof\": true}], \"history_sha256\": \"aea34dce306d4f8dde52c8ad9d02e44f9cfa1609dce922f8b2434729dc02c195\", \"partition\": {\"groups\": [[\"op0\", \"op1\"]], \"strategy\": \"whole_object\"}, \"reason\": \"search_exhausted\", \"stats\": {\"cache_hits\": 0, \"elapsed_seconds\": 0.000186, \"memo_peak_entries\": 3, \"states\": 3, \"transitions\": 8}, \"status\": \"nonlinearizable\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "replay-new-record",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "history_witness",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.witness.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"dropped\": 0, \"final_state\": 2, \"history_sha256\": \"75e38961874c38f0954c016f527b9946ec655806308374c83ee763e2d754508f\", \"independent_builtin_evaluator\": true, \"steps\": 2, \"valid\": true}\n",
+    "stderr": ""
+  },
+  {
+    "label": "offline-install",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-build-isolation",
+      "--no-deps",
+      "--no-cache-dir",
+      "--target",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/installed",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "Processing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: history-witness\n  Building wheel for history-witness (pyproject.toml): started\n  Building wheel for history-witness (pyproject.toml): finished with status 'done'\n  Created wheel for history-witness: filename=history_witness-1.1.0-py3-none-any.whl size=26299 sha256=c0727445fc5250e30909205378cece1de89b2299c7412c6b0fd212f6e637d23c\n  Stored in directory: /workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/tmp/pip-ephem-wheel-cache-as2liunu/wheels/35/35/61/e493d9fcd13b7654a0b6e6c413d6c77e7e11db5214467e0dfc\nSuccessfully built history-witness\nInstalling collected packages: history-witness\nSuccessfully installed history-witness-1.1.0\n",
+    "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3\n[notice] To update, run: pip install --upgrade pip\n"
+  },
+  {
+    "label": "installed-verify",
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/installed/bin/history-witness",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+      "--dependencies",
+      "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "{\"checked_trials\": [{\"candidate_operations\": 1, \"candidate_sha256\": \"21e96f58c860a3fbec31653d48d0087754c27c703de2f3fd1e190967ee420689\", \"reason\": \"witness_found\", \"removed_ids\": [\"one\", \"stale\"], \"roots\": [\"one\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 1, \"candidate_sha256\": \"6aa32b1478a003068a1497fb7913189870cad975144e3bd77eea21d3a1c32a8b\", \"reason\": \"witness_found\", \"removed_ids\": [\"two\", \"stale\"], \"roots\": [\"two\"], \"status\": \"linearizable\"}, {\"candidate_operations\": 2, \"candidate_sha256\": \"187c88b8a16f026e2454ddcae2b18f2b3106c7026df2c9188631ff492850b97c\", \"reason\": \"witness_found\", \"removed_ids\": [\"stale\"], \"roots\": [\"stale\"], \"status\": \"linearizable\"}], \"checks\": 4, \"claims_causal_replay\": false, \"claims_global_minimum\": false, \"dependencies_sha256\": \"244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1\", \"elapsed_seconds\": 0.417409, \"minimality\": \"dependency_closed_one_minimal\", \"mode\": \"declared_dependencies\", \"original_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"reduced_sha256\": \"fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747\", \"status\": \"verified\", \"valid\": true, \"verified_claim\": \"dependency_closed_one_minimal\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "installed-import",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-c",
+      "import history_witness;print(history_witness.__file__)"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/installed/history_witness/__init__.py\n",
+    "stderr": ""
+  }
+]

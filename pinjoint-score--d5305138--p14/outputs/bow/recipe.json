@@ -1,0 +1,388 @@
+{
+  "schema": "pinjoint-score/v1",
+  "title": "02 / An offering at dusk",
+  "author": "Original score / P14",
+  "duration": 5.0,
+  "fps": 24,
+  "contact_priority": "pins-first",
+  "rig": {
+    "name": "The Courier",
+    "silhouette": "paper",
+    "head_radius": 0.205,
+    "torso_height": 0.82,
+    "chains": {
+      "left_arm": {
+        "anchor": [
+          -0.27,
+          0.72
+        ],
+        "lengths": [
+          0.55,
+          0.5
+        ],
+        "rest": [
+          -155,
+          90
+        ],
+        "limits": [
+          [
+            -240,
+            90
+          ],
+          [
+            5,
+            155
+          ]
+        ],
+        "width": 0.145,
+        "tip": "hand",
+        "depth": -2,
+        "color": "far"
+      },
+      "right_arm": {
+        "anchor": [
+          0.27,
+          0.72
+        ],
+        "lengths": [
+          0.55,
+          0.5
+        ],
+        "rest": [
+          -25,
+          -90
+        ],
+        "limits": [
+          [
+            -110,
+            210
+          ],
+          [
+            -155,
+            -5
+          ]
+        ],
+        "width": 0.145,
+        "tip": "hand",
+        "depth": 2,
+        "color": "near"
+      },
+      "left_leg": {
+        "anchor": [
+          -0.17,
+          0
+        ],
+        "lengths": [
+          0.82,
+          0.83
+        ],
+        "rest": [
+          -120,
+          55
+        ],
+        "limits": [
+          [
+            -180,
+            -20
+          ],
+          [
+            2,
+            150
+          ]
+        ],
+        "width": 0.18,
+        "tip": "foot",
+        "depth": -1,
+        "color": "far"
+      },
+      "right_leg": {
+        "anchor": [
+          0.17,
+          0
+        ],
+        "lengths": [
+          0.82,
+          0.83
+        ],
+        "rest": [
+          -60,
+          -55
+        ],
+        "limits": [
+          [
+            -160,
+            0
+          ],
+          [
+            -150,
+            -2
+          ]
+        ],
+        "width": 0.18,
+        "tip": "foot",
+        "depth": 1,
+        "color": "near"
+      }
+    }
+  },
+  "tracks": {
+    "root": [
+      {
+        "time": 0,
+        "value": [
+          0,
+          1.57
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 1.4,
+        "value": [
+          0.06,
+          1.5
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 2.8,
+        "value": [
+          0.1,
+          1.36
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 3.6,
+        "value": [
+          0.1,
+          1.36
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 5,
+        "value": [
+          0,
+          1.57
+        ],
+        "curve": "smooth"
+      }
+    ],
+    "rotation": [
+      {
+        "time": 0,
+        "value": 0,
+        "curve": "smooth"
+      },
+      {
+        "time": 1.4,
+        "value": -5,
+        "curve": "smooth"
+      },
+      {
+        "time": 2.8,
+        "value": -22,
+        "curve": "smooth"
+      },
+      {
+        "time": 3.6,
+        "value": -22,
+        "curve": "smooth"
+      },
+      {
+        "time": 5,
+        "value": 0,
+        "curve": "smooth"
+      }
+    ],
+    "targets": {
+      "left_arm": [
+        {
+          "time": 0,
+          "value": [
+            -0.68,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 1.4,
+          "value": [
+            -0.25,
+            1.93
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.8,
+          "value": [
+            0.24,
+            1.85
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 3.6,
+          "value": [
+            0.24,
+            1.85
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5,
+          "value": [
+            -0.68,
+            1.67
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "right_arm": [
+        {
+          "time": 0,
+          "value": [
+            0.68,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 1.4,
+          "value": [
+            0.82,
+            2.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.8,
+          "value": [
+            1.03,
+            1.93
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 3.6,
+          "value": [
+            1.03,
+            1.93
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5,
+          "value": [
+            0.68,
+            1.67
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "left_leg": [
+        {
+          "time": 0,
+          "value": [
+            -0.38,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5.0,
+          "value": [
+            -0.38,
+            0.08
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "right_leg": [
+        {
+          "time": 0,
+          "value": [
+            0.38,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5.0,
+          "value": [
+            0.38,
+            0.08
+          ],
+          "curve": "smooth"
+        }
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "chain": "left_leg",
+      "start": 0,
+      "end": 5.0,
+      "point": [
+        -0.38,
+        0.08
+      ],
+      "label": "left planted"
+    },
+    {
+      "chain": "right_leg",
+      "start": 0,
+      "end": 5.0,
+      "point": [
+        0.38,
+        0.08
+      ],
+      "label": "right planted"
+    }
+  ],
+  "cues": [
+    {
+      "time": 0,
+      "label": "Gather"
+    },
+    {
+      "time": 1.4,
+      "label": "Offer"
+    },
+    {
+      "time": 2.8,
+      "label": "Bow"
+    },
+    {
+      "time": 3.6,
+      "label": "Rise"
+    }
+  ],
+  "stage": {
+    "width": 1000,
+    "height": 720,
+    "bounds": [
+      -2.7,
+      -0.45,
+      2.7,
+      3.7
+    ],
+    "palette": "shadow",
+    "backdrop": "sun",
+    "grain": 0.35,
+    "show_title": true,
+    "subtitle": "An offering, a bow, a held breath",
+    "props": [
+      {
+        "shape": "diamond",
+        "position": [
+          0,
+          0.13
+        ],
+        "size": 0.15,
+        "attach": "right_arm",
+        "color": "accent"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1900 @@
+{
+  "completed_utc": "2026-12-02T14:36:59.779688+00:00",
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "command_count": 78,
+  "installed_cli_invocations": 63,
+  "independently_checked_bundles": 13,
+  "reopened_files_equal": 90,
+  "rehash_attacks": 5,
+  "checkerboard_matrix": [
+    {
+      "size": 96,
+      "seed": 0,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 16661448856320875481,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.029166666666667,
+            "initial_hard_violations": 88,
+            "best_hard_violations": 13,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5123
+          },
+          {
+            "candidate": 1,
+            "seed": 8280121434648769943,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 1.7208333333333332,
+            "initial_hard_violations": 72,
+            "best_hard_violations": 11,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 4899
+          }
+        ]
+      }
+    },
+    {
+      "size": 96,
+      "seed": 1,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 180726376236181903,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 1.5843749999999999,
+            "initial_hard_violations": 86,
+            "best_hard_violations": 3,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 4998
+          },
+          {
+            "candidate": 1,
+            "seed": 1025447113151001579,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.0552083333333333,
+            "initial_hard_violations": 78,
+            "best_hard_violations": 4,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5057
+          }
+        ]
+      }
+    },
+    {
+      "size": 96,
+      "seed": 2,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 10714606029737581431,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 1.9442708333333334,
+            "initial_hard_violations": 79,
+            "best_hard_violations": 5,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5059
+          },
+          {
+            "candidate": 1,
+            "seed": 10981379223355065363,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 1.9291666666666665,
+            "initial_hard_violations": 72,
+            "best_hard_violations": 10,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5010
+          }
+        ]
+      }
+    },
+    {
+      "size": 384,
+      "seed": 0,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 16661448856320875481,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.3348958333333334,
+            "initial_hard_violations": 356,
+            "best_hard_violations": 79,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5319
+          },
+          {
+            "candidate": 1,
+            "seed": 8280121434648769943,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.133072916666667,
+            "initial_hard_violations": 346,
+            "best_hard_violations": 89,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5277
+          }
+        ]
+      }
+    },
+    {
+      "size": 384,
+      "seed": 1,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 180726376236181903,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.4678385416666666,
+            "initial_hard_violations": 379,
+            "best_hard_violations": 68,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5412
+          },
+          {
+            "candidate": 1,
+            "seed": 1025447113151001579,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 1.9986979166666667,
+            "initial_hard_violations": 370,
+            "best_hard_violations": 92,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5228
+          }
+        ]
+      }
+    },
+    {
+      "size": 384,
+      "seed": 2,
+      "hybrid_objective": 0.0,
+      "hybrid_extra_initialization": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ],
+      "random_failure": {
+        "status": "search_exhausted",
+        "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+        "details": [
+          {
+            "candidate": 0,
+            "seed": 10714606029737581431,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.222916666666667,
+            "initial_hard_violations": 336,
+            "best_hard_violations": 92,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5277
+          },
+          {
+            "candidate": 1,
+            "seed": 10981379223355065363,
+            "feasible": false,
+            "objective": null,
+            "initial_objective": 2.2273437499999997,
+            "initial_hard_violations": 358,
+            "best_hard_violations": 86,
+            "initialization": {
+              "schema_version": 1,
+              "method": "random",
+              "status": "not_requested",
+              "reason": "explicit_random_baseline",
+              "node_limit": 20000,
+              "work_limit": 5000000,
+              "nodes": 0,
+              "work": 0,
+              "backtracks": 0,
+              "prunes": 0,
+              "work_model": "not_requested",
+              "work_breakdown": {}
+            },
+            "attempted_swaps": 10000,
+            "evaluated": 10000,
+            "accepted": 5311
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "edited",
+      "plan_sha256": "53a725ac615200a7e0ad266a51360525491ba6a111bf4e4a34d6e161d8082593",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.008264462809917356,
+          "column_loss": 0.2396694214876033,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.24793388429752067,
+          "biological_units": 6
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.008264462809917356,
+          "column_loss": 0.2396694214876033,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.24793388429752067,
+          "biological_units": 6
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.008264462809917356,
+          "column_loss": 0.2396694214876033,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.24793388429752067,
+          "biological_units": 6
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 1000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 20,
+          "work": 1389,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 1088,
+            "support_popcount_words": 147,
+            "support_update_words": 154
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 20,
+          "work": 1393,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 1092,
+            "support_popcount_words": 147,
+            "support_update_words": 154
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-96-s0",
+      "plan_sha256": "3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-96-s1",
+      "plan_sha256": "cba518f19f6e0e6436244ef693562b69f38e4dce8e41b043c58c809fa741d69f",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-96-s2",
+      "plan_sha256": "5075d1882896a039c9efbf87017fdf02dca08c16e24a1a8b9b85cd56acf389d8",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 773,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 773
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-384-s0",
+      "plan_sha256": "ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-384-s1",
+      "plan_sha256": "44de7e390121c5576dbd20363e88a3ab574160fbe1edd14bef99757cb64e1454",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ]
+    },
+    {
+      "name": "strict-384-s2",
+      "plan_sha256": "5c39f1bd4822616305e4fda9ab0ad5b5a7045ff0ffa50a1e04d2501d00e00b43",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 10000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 3085,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 3085
+          }
+        }
+      ]
+    },
+    {
+      "name": "holes-96",
+      "plan_sha256": "9b7cbda8eadda43fd6f14f1177eafe44424af4fe8d307e588c653911b5f33f93",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.013666180758017493,
+          "column_loss": 0.024599125364431488,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.03826530612244898,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.013666180758017493,
+          "column_loss": 0.024599125364431488,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.03826530612244898,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.013666180758017493,
+          "column_loss": 0.024599125364431488,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.03826530612244898,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 5000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 379,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 379
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "bipartite_components",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 2,
+          "work_model": "support-bitsets-v2",
+          "components": 1,
+          "nodes": 1,
+          "work": 379,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "graph_domain_cap": 379
+          }
+        }
+      ]
+    },
+    {
+      "name": "multicolor",
+      "plan_sha256": "13d548bdf216c426211e23e410ff4eb5c2430c100d082ddd00387621952cd8f6",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.3333333333333333,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.3333333333333333,
+          "biological_units": 3
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.3333333333333333,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.3333333333333333,
+          "biological_units": 3
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.3333333333333333,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.3333333333333333,
+          "biological_units": 3
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 1000,
+        "exact_eligible_limit": 8,
+        "initializer": "csp",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "work_model": "support-bitsets-v2",
+          "nodes": 12,
+          "work": 1644,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 1,
+          "work_breakdown": {
+            "capacity_checks": 371,
+            "capacity_popcount_words": 370,
+            "capacity_union_words": 42,
+            "graph_domain_cap": 747,
+            "support_popcount_words": 42,
+            "support_update_words": 72
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "work_model": "support-bitsets-v2",
+          "nodes": 11,
+          "work": 1484,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 310,
+            "capacity_popcount_words": 310,
+            "capacity_union_words": 36,
+            "graph_domain_cap": 720,
+            "support_popcount_words": 36,
+            "support_update_words": 72
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "plan_sha256": "b8fb183b735822b21829ad94db808213987e9d967e3e394aadf945c973bf51c9",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.006802721088435374,
+          "column_loss": 0.25170068027210885,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.2585034013605442,
+          "biological_units": 6
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.006802721088435374,
+          "column_loss": 0.2834467120181406,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.29024943310657597,
+          "biological_units": 6
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.006802721088435374,
+          "column_loss": 0.25170068027210885,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.2585034013605442,
+          "biological_units": 6
+        }
+      ],
+      "settings": {
+        "candidates": 2,
+        "iterations": 1000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 19,
+          "work": 3916,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 1445,
+            "capacity_popcount_words": 956,
+            "capacity_union_words": 120,
+            "graph_domain_cap": 1108,
+            "support_popcount_words": 140,
+            "support_update_words": 147
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 19,
+          "work": 3862,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 1426,
+            "capacity_popcount_words": 941,
+            "capacity_union_words": 120,
+            "graph_domain_cap": 1088,
+            "support_popcount_words": 140,
+            "support_update_words": 147
+          }
+        }
+      ]
+    },
+    {
+      "name": "unicode",
+      "plan_sha256": "3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 2
+        }
+      ],
+      "settings": {
+        "candidates": 1,
+        "iterations": 0,
+        "exact_eligible_limit": 8
+      },
+      "initializations": [
+        null
+      ]
+    },
+    {
+      "name": "empty",
+      "plan_sha256": "b9f689def2fb36bc871d958e22065bb23719d886dfc751974ffc09b6588dffe5",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 0
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.0,
+          "column_loss": 0.0,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.0,
+          "biological_units": 0
+        }
+      ],
+      "settings": {
+        "candidates": 1,
+        "iterations": 0,
+        "exact_eligible_limit": 8
+      },
+      "initializations": [
+        null
+      ]
+    },
+    {
+      "name": "original-384",
+      "plan_sha256": "e53d2d82f6801222c7700c1ac1b17bac623762d31ba9ab2cb8568c5e66c9d889",
+      "independent_checks": [
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06590489381348107,
+          "column_loss": 0.0836218836565097,
+          "adjacent_treatment_pairs": 26,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.181123999692213,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.07284933825792551,
+          "column_loss": 0.0788704216682056,
+          "adjacent_treatment_pairs": 29,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.18696281548168667,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06371191135734072,
+          "column_loss": 0.0788704216682056,
+          "adjacent_treatment_pairs": 40,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.19119344413665743,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06809787626962142,
+          "column_loss": 0.0788704216682056,
+          "adjacent_treatment_pairs": 35,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.18950302016004922,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06590489381348107,
+          "column_loss": 0.0836218836565097,
+          "adjacent_treatment_pairs": 26,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.181123999692213,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06590489381348107,
+          "column_loss": 0.08581486611265005,
+          "adjacent_treatment_pairs": 37,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.1966850377039089,
+          "biological_units": 144
+        },
+        {
+          "valid": true,
+          "structural": true,
+          "hard": 0,
+          "row_loss": 0.06809787626962142,
+          "column_loss": 0.08581486611265005,
+          "adjacent_treatment_pairs": 27,
+          "adjacent_biological_pairs": 0,
+          "objective": 0.18672524238227148,
+          "biological_units": 144
+        }
+      ],
+      "settings": {
+        "candidates": 6,
+        "iterations": 30000,
+        "exact_eligible_limit": 8,
+        "initializer": "hybrid",
+        "feasibility_nodes": 20000,
+        "feasibility_work": 5000000
+      },
+      "initializations": [
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1495059,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 129782,
+            "capacity_popcount_words": 648910,
+            "graph_domain_cap": 275567,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1512426,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 132703,
+            "capacity_popcount_words": 663515,
+            "graph_domain_cap": 275408,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1522504,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 134336,
+            "capacity_popcount_words": 671680,
+            "graph_domain_cap": 275688,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1486456,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 128518,
+            "capacity_popcount_words": 642590,
+            "graph_domain_cap": 274548,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1554141,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 139659,
+            "capacity_popcount_words": 698295,
+            "graph_domain_cap": 275387,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        },
+        {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 144,
+          "work_model": "support-bitsets-v2",
+          "nodes": 303,
+          "work": 1494829,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 129916,
+            "capacity_popcount_words": 649580,
+            "graph_domain_cap": 274533,
+            "support_popcount_words": 220400,
+            "support_update_words": 220400
+          }
+        }
+      ]
+    }
+  ],
+  "old_findings_closed": [
+    "P07-OPS-001",
+    "P07-OPS-002"
+  ],
+  "full_visual_inspection_pending": false,
+  "outcome": "pass",
+  "visual_evidence": "final-visual-observations.json"
+}

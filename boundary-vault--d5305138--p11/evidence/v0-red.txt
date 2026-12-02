@@ -1,0 +1,26 @@
+test_cli_reopen_roundtrip_and_no_duplicate_object_growth (test_v0.CoreContract.test_cli_reopen_roundtrip_and_no_duplicate_object_growth) ... FAIL
+test_native_zero_run_frames_and_buffer_invariance (test_v0.CoreContract.test_native_zero_run_frames_and_buffer_invariance) ... FAIL
+
+======================================================================
+FAIL: test_cli_reopen_roundtrip_and_no_duplicate_object_growth (test_v0.CoreContract.test_cli_reopen_roundtrip_and_no_duplicate_object_growth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_v0.py", line 53, in test_cli_reopen_roundtrip_and_no_duplicate_object_growth
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 1 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: No module named boundary_vault
+
+
+======================================================================
+FAIL: test_native_zero_run_frames_and_buffer_invariance (test_v0.CoreContract.test_native_zero_run_frames_and_buffer_invariance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_v0.py", line 23, in test_native_zero_run_frames_and_buffer_invariance
+    self.assertTrue(NATIVE.is_file(), 'native chunker has not been implemented/built')
+AssertionError: False is not true : native chunker has not been implemented/built
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (failures=2)
+
+exit=1

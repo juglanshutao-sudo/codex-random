@@ -1,0 +1,40 @@
+{
+  "cases": 288,
+  "elapsed_seconds": 1.908088,
+  "failed": 0,
+  "failures": [],
+  "frozen_protocol_sha256": "42f729cf1e537e846d53030f7d06c370f235879560dd3623a6de5a4669314e69",
+  "matrix_sha256": "bdb4fe746b5c41a636039dd2b2730e00d2cd1cedb3b8800398f6493c951728bf",
+  "passed": 288,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "profiles": {
+    "aggressive_rto": {
+      "cases": 96,
+      "completion_ticks_max": 988,
+      "completion_ticks_min": 42,
+      "max_receiver_buffer": 8,
+      "passed": 96,
+      "retransmissions_total": 15875
+    },
+    "clean": {
+      "cases": 96,
+      "completion_ticks_max": 391,
+      "completion_ticks_min": 17,
+      "max_receiver_buffer": 8,
+      "passed": 96,
+      "retransmissions_total": 0
+    },
+    "impaired": {
+      "cases": 96,
+      "completion_ticks_max": 2805,
+      "completion_ticks_min": 127,
+      "max_receiver_buffer": 8,
+      "passed": 96,
+      "retransmissions_total": 3376
+    }
+  },
+  "python": "3.12.16",
+  "schema": "window-courier-matrix-v1",
+  "software_version": "1.0.1",
+  "source_sha256": "bee929ec98f860023191ea9c440db57f95cd14cf06ff05dfe097205e72fccd61"
+}

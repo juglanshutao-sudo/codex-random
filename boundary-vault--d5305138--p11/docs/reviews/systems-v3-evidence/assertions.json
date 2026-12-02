@@ -1,0 +1,205 @@
+[
+  {
+    "name": "4096-byte-UTF8-actual-file",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "4097-byte-UTF8-no-publication",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "only-two-published-roots",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "real-crash-residue",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "dry-run-no-byte-or-name-change",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "independent-live-graph-equals-plan",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "no-live-path-in-candidates",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "live-hardlink-not-reclaimed",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "stale-token-no-delete",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "unknown-directory-preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "symlink-not-followed",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "published-new-root-stops-old-plan",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "replan-protects-three-roots",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "new-root-plan-completes",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "new-root-all-roots-valid",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "new-root-bytes-0",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "ab89275e0069c31a75f759cfe41e01da9115289475e103ac4be75fbbe9f901d9",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "new-root-bytes-1",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "f971c9c89e43712990285ddd60b7cd1eea7b030b3f8c2f6467d41dbb583137d8",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "new-root-bytes-2",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "98d096b00777836115f4c0ab38407ee0776f823abe6cfcba52225ba2ba33efd4",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "corruption-blocks-all-deletions",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "busy-no-delete",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "exactly-one-unlink-before-exit",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "protected-bytes-survive-crash",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "after-crash-all-roots-valid",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "after-crash-bytes-0",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "ab89275e0069c31a75f759cfe41e01da9115289475e103ac4be75fbbe9f901d9",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "after-crash-bytes-1",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "f971c9c89e43712990285ddd60b7cd1eea7b030b3f8c2f6467d41dbb583137d8",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "resume-completes",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "idempotent-zero-delete",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "after-cleanup-all-roots-valid",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "after-cleanup-bytes-0",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "ab89275e0069c31a75f759cfe41e01da9115289475e103ac4be75fbbe9f901d9",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "after-cleanup-bytes-1",
+    "passed": true,
+    "detail": {
+      "zero": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload.bin": "f971c9c89e43712990285ddd60b7cd1eea7b030b3f8c2f6467d41dbb583137d8",
+      "notes.txt": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    }
+  },
+  {
+    "name": "protected-graph-unchanged",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "installed-dry-run-ok",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "installed-apply-ok",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "installed-verify-ok",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "installed-isolated",
+    "passed": true,
+    "detail": null
+  }
+]

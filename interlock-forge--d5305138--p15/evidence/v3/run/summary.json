@@ -1,0 +1,22 @@
+{
+  "blender": true,
+  "checkpoint_count": 38,
+  "custom_designs": 1,
+  "graph_oracle_source": "tests/graph_oracle.py",
+  "largest_checkpoint": {
+    "bytes": 54191,
+    "path": "custom/SIGINT.completed.gz",
+    "sha256": "472a2ae75b6a48245f194b817d54ef9361e3aef6600053a685a7e9ab9dbd72e2"
+  },
+  "original_designs": 3,
+  "physical_print_tested": false,
+  "render": true,
+  "resume_frontier_tested": true,
+  "signals_tested": [
+    "SIGINT",
+    "SIGTERM"
+  ],
+  "status": "owner verification passed; independent review pending",
+  "version": "1.1.0",
+  "video": true
+}

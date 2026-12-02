@@ -1,0 +1,203 @@
+{
+  "python": "3.12.16",
+  "cases": [
+    {
+      "case": "week",
+      "version": "V1",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        0,
+        26
+      ],
+      "nodes": 8753,
+      "wall_ms": [
+        23.8094,
+        22.3789,
+        23.4522
+      ],
+      "median_ms": 23.4522
+    },
+    {
+      "case": "week",
+      "version": "V3",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        0,
+        26
+      ],
+      "nodes": 26,
+      "wall_ms": [
+        0.8572,
+        0.8363,
+        0.7022
+      ],
+      "median_ms": 0.8363
+    },
+    {
+      "case": "illness",
+      "version": "V1",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        1,
+        28
+      ],
+      "nodes": 61,
+      "wall_ms": [
+        0.2301,
+        0.1758,
+        0.2
+      ],
+      "median_ms": 0.2
+    },
+    {
+      "case": "illness",
+      "version": "V3",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        1,
+        28
+      ],
+      "nodes": 23,
+      "wall_ms": [
+        0.6582,
+        0.6399,
+        0.7671
+      ],
+      "median_ms": 0.6582
+    },
+    {
+      "case": "contradictory_pin",
+      "version": "V1",
+      "budget": 12000,
+      "status": "infeasible",
+      "objective": null,
+      "nodes": 1,
+      "wall_ms": [
+        0.0531,
+        0.0399,
+        0.0368
+      ],
+      "median_ms": 0.0399
+    },
+    {
+      "case": "contradictory_pin",
+      "version": "V3",
+      "budget": 12000,
+      "status": "infeasible",
+      "objective": null,
+      "nodes": 1,
+      "wall_ms": [
+        0.0501,
+        0.0431,
+        0.0384
+      ],
+      "median_ms": 0.0431
+    },
+    {
+      "case": "partial_published",
+      "version": "V1",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        1,
+        26
+      ],
+      "nodes": 1548,
+      "wall_ms": [
+        4.3179,
+        3.7269,
+        3.5799
+      ],
+      "median_ms": 3.7269
+    },
+    {
+      "case": "partial_published",
+      "version": "V3",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        1,
+        26
+      ],
+      "nodes": 23,
+      "wall_ms": [
+        0.7897,
+        0.7788,
+        1.0462
+      ],
+      "median_ms": 0.7897
+    },
+    {
+      "case": "single",
+      "version": "V1",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        0,
+        1
+      ],
+      "nodes": 4,
+      "wall_ms": [
+        0.0319,
+        0.0183,
+        0.0164
+      ],
+      "median_ms": 0.0183
+    },
+    {
+      "case": "single",
+      "version": "V3",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        0,
+        1
+      ],
+      "nodes": 4,
+      "wall_ms": [
+        0.0259,
+        0.026,
+        0.0236
+      ],
+      "median_ms": 0.0259
+    },
+    {
+      "case": "ten_day_exploratory",
+      "version": "V1",
+      "budget": 12000,
+      "status": "unknown",
+      "objective": [
+        1,
+        100
+      ],
+      "nodes": 12000,
+      "wall_ms": [
+        32.1951,
+        31.7061,
+        31.4093
+      ],
+      "median_ms": 31.7061
+    },
+    {
+      "case": "ten_day_exploratory",
+      "version": "V3",
+      "budget": 12000,
+      "status": "optimal",
+      "objective": [
+        1,
+        100
+      ],
+      "nodes": 51,
+      "wall_ms": [
+        2.2909,
+        2.5179,
+        2.0088
+      ],
+      "median_ms": 2.2909
+    }
+  ]
+}

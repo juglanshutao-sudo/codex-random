@@ -1,0 +1,411 @@
+{
+  "auditor": "/root/release_audit",
+  "fixed_source_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "source_bytes_verified_before_and_after": true,
+  "production_files_each_pass": 3406,
+  "checked_after": 3406,
+  "commands": [
+    {
+      "slot": "P01",
+      "name": "P01-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "bridge_ratio",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "started_at_utc": "2026-12-02T15:28:22.289335+00:00",
+      "elapsed_seconds": 3.0726941489992896,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P01-help.stdout.txt",
+      "stderr": "P01-help.stderr.txt"
+    },
+    {
+      "slot": "P02",
+      "name": "P02-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "sqrt_observer",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+      "started_at_utc": "2026-12-02T15:28:22.290669+00:00",
+      "elapsed_seconds": 1.610796813001798,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P02-help.stdout.txt",
+      "stderr": "P02-help.stderr.txt"
+    },
+    {
+      "slot": "P03",
+      "name": "P03-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "constraint_rig",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "started_at_utc": "2026-12-02T15:28:22.292085+00:00",
+      "elapsed_seconds": 2.6382779129999108,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P03-help.stdout.txt",
+      "stderr": "P03-help.stderr.txt"
+    },
+    {
+      "slot": "P04",
+      "name": "P04-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "singularity_route",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "started_at_utc": "2026-12-02T15:28:23.901519+00:00",
+      "elapsed_seconds": 3.1585861060011666,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P04-help.stdout.txt",
+      "stderr": "P04-help.stderr.txt"
+    },
+    {
+      "slot": "P05",
+      "name": "P05-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "desk.py",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05",
+      "started_at_utc": "2026-12-02T15:28:24.930455+00:00",
+      "elapsed_seconds": 0.2060579200006032,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P05-help.stdout.txt",
+      "stderr": "P05-help.stderr.txt"
+    },
+    {
+      "slot": "P06",
+      "name": "P06-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "cli.py",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06",
+      "started_at_utc": "2026-12-02T15:28:25.136565+00:00",
+      "elapsed_seconds": 0.2543834380012413,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P06-help.stdout.txt",
+      "stderr": "P06-help.stderr.txt"
+    },
+    {
+      "slot": "P07",
+      "name": "P07-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "plate_layout",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07",
+      "started_at_utc": "2026-12-02T15:28:25.362245+00:00",
+      "elapsed_seconds": 0.3907355369992729,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P07-help.stdout.txt",
+      "stderr": "P07-help.stderr.txt"
+    },
+    {
+      "slot": "P08",
+      "name": "P08-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "wrench_fixture",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "started_at_utc": "2026-12-02T15:28:25.390990+00:00",
+      "elapsed_seconds": 2.2658304649994534,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P08-help.stdout.txt",
+      "stderr": "P08-help.stderr.txt"
+    },
+    {
+      "slot": "P09",
+      "name": "P09-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "window_courier",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09",
+      "started_at_utc": "2026-12-02T15:28:25.753028+00:00",
+      "elapsed_seconds": 0.28393025799960014,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P09-help.stdout.txt",
+      "stderr": "P09-help.stderr.txt"
+    },
+    {
+      "slot": "P10",
+      "name": "P10-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "borrow_lens",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10",
+      "started_at_utc": "2026-12-02T15:28:26.037006+00:00",
+      "elapsed_seconds": 0.37785180900027626,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P10-help.stdout.txt",
+      "stderr": "P10-help.stderr.txt"
+    },
+    {
+      "slot": "P11",
+      "name": "P11-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "boundary_vault",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+      "started_at_utc": "2026-12-02T15:28:26.414907+00:00",
+      "elapsed_seconds": 0.3028126449971751,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P11-help.stdout.txt",
+      "stderr": "P11-help.stderr.txt"
+    },
+    {
+      "slot": "P12",
+      "name": "P12-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "history_witness",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12",
+      "started_at_utc": "2026-12-02T15:28:26.717766+00:00",
+      "elapsed_seconds": 0.43370316900109174,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P12-help.stdout.txt",
+      "stderr": "P12-help.stderr.txt"
+    },
+    {
+      "slot": "P13",
+      "name": "P13-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "shutterwatch",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13",
+      "started_at_utc": "2026-12-02T15:28:27.060175+00:00",
+      "elapsed_seconds": 0.39769666500069434,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P13-help.stdout.txt",
+      "stderr": "P13-help.stderr.txt"
+    },
+    {
+      "slot": "P14",
+      "name": "P14-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "pinjoint",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+      "started_at_utc": "2026-12-02T15:28:27.151543+00:00",
+      "elapsed_seconds": 1.8361772550015303,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P14-help.stdout.txt",
+      "stderr": "P14-help.stderr.txt"
+    },
+    {
+      "slot": "P15",
+      "name": "P15-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "interlock_forge",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+      "started_at_utc": "2026-12-02T15:28:27.458085+00:00",
+      "elapsed_seconds": 0.3941123119984695,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P15-help.stdout.txt",
+      "stderr": "P15-help.stderr.txt"
+    },
+    {
+      "slot": "P16",
+      "name": "P16-help",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "-m",
+        "tidal",
+        "--help"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+      "started_at_utc": "2026-12-02T15:28:27.656887+00:00",
+      "elapsed_seconds": 1.4377283559988427,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P16-help.stdout.txt",
+      "stderr": "P16-help.stderr.txt"
+    },
+    {
+      "slot": "P05",
+      "name": "P05-whole-kit-workflow",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "examples/planning.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05",
+      "started_at_utc": "2026-12-02T15:28:29.095088+00:00",
+      "elapsed_seconds": 2.3252057999998215,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P05-whole-kit-workflow.stdout.txt",
+      "stderr": "P05-whole-kit-workflow.stderr.txt"
+    },
+    {
+      "slot": "P06",
+      "name": "P06-ten-day",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "cli.py",
+        "solve",
+        "examples/ten-day-repair.json",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/outputs/roster-ten-day",
+        "--nodes",
+        "12000"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06",
+      "started_at_utc": "2026-12-02T15:28:31.420375+00:00",
+      "elapsed_seconds": 0.18764755800293642,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P06-ten-day.stdout.txt",
+      "stderr": "P06-ten-day.stderr.txt"
+    },
+    {
+      "slot": "P06",
+      "name": "P06-reopen-verify",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-X",
+        "pycache_prefix=/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/pycache",
+        "cli.py",
+        "verify",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/outputs/roster-ten-day/session.json",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/release-audit/preflight-cb1977/entry-smoke/outputs/roster-ten-day/result.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06",
+      "started_at_utc": "2026-12-02T15:28:31.608078+00:00",
+      "elapsed_seconds": 0.1897803030005889,
+      "expected_exit": 0,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "P06-reopen-verify.stdout.txt",
+      "stderr": "P06-reopen-verify.stderr.txt"
+    }
+  ],
+  "all_expected_exits": true,
+  "scope": "16 source-tree CLI help entries and two bounded actual workflows; no fresh wheel install or full algorithm review claimed",
+  "completed_at_utc": "2026-12-02T15:28:32.350817+00:00"
+}

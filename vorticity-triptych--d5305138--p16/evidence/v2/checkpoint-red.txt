@@ -1,0 +1,90 @@
+test_boundary_inconsistent_state_cannot_be_saved (test_checkpoint_integrity.CheckpointIntegrity.test_boundary_inconsistent_state_cannot_be_saved) ... FAIL
+test_end_of_step_aperture_semantics_and_roundtrip (test_checkpoint_integrity.CheckpointIntegrity.test_end_of_step_aperture_semantics_and_roundtrip) ... ok
+test_geometry_changes_state_identity (test_checkpoint_integrity.CheckpointIntegrity.test_geometry_changes_state_identity) ... FAIL
+test_original_review_trigger_is_rejected (test_checkpoint_integrity.CheckpointIntegrity.test_original_review_trigger_is_rejected) ... FAIL
+test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) ... 
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0288.npz') ... FAIL
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0576.npz') ... FAIL
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0864.npz') ... FAIL
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1152.npz') ... FAIL
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1440.npz') ... FAIL
+  test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1728.npz') ... FAIL
+
+======================================================================
+FAIL: test_boundary_inconsistent_state_cannot_be_saved (test_checkpoint_integrity.CheckpointIntegrity.test_boundary_inconsistent_state_cannot_be_saved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 36, in test_boundary_inconsistent_state_cannot_be_saved
+    with self.assertRaisesRegex(ValueError,'boundary|closed'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_geometry_changes_state_identity (test_checkpoint_integrity.CheckpointIntegrity.test_geometry_changes_state_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 44, in test_geometry_changes_state_identity
+    self.assertNotEqual(before,sim.state_hash())
+AssertionError: '2c471a5260bd1e9f1e96e4d862d6d3c96354f28b5ba169adc8749f0998f458fa' == '2c471a5260bd1e9f1e96e4d862d6d3c96354f28b5ba169adc8749f0998f458fa'
+
+======================================================================
+FAIL: test_original_review_trigger_is_rejected (test_checkpoint_integrity.CheckpointIntegrity.test_original_review_trigger_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 28, in test_original_review_trigger_is_rejected
+    with self.assertRaisesRegex(ValueError,'aperture|geometry'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0288.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0576.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-0864.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1152.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1440.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+======================================================================
+FAIL: test_v1_files_migrate_without_changing_original_bytes (test_checkpoint_integrity.CheckpointIntegrity.test_v1_files_migrate_without_changing_original_bytes) (path='frame-1728.npz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/tests/test_checkpoint_integrity.py", line 69, in test_v1_files_migrate_without_changing_original_bytes
+    self.assertEqual(metadata.get('format'),'tidal-checkpoint-2')
+AssertionError: None != 'tidal-checkpoint-2'
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.573s
+
+FAILED (failures=9)

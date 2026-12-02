@@ -1,0 +1,5 @@
+{"type":"meta","format":"history-witness/v1","model":"python:examples.custom_counter:make_model","initial":0,"clock":"logical"}
+{"type":"invoke","id":"a","client":"a","time":0,"op":"add","args":{"delta":2}}
+{"type":"invoke","id":"b","client":"b","time":1,"op":"add","args":{"delta":3}}
+{"type":"ok","id":"b","client":"b","time":2,"result":2}
+{"type":"ok","id":"a","client":"a","time":3,"result":0}

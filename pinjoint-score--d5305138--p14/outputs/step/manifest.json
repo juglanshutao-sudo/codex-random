@@ -1,0 +1,67 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.0.0",
+  "title": "03 / Across the paper bridge",
+  "settings": {
+    "start": 0.0,
+    "end": 6.0,
+    "fps": 24,
+    "formats": [
+      "gif",
+      "mp4",
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 5.958333333333333,
+  "frame_count": 144,
+  "encoded_duration": 6.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "369f4c191f128cecb36479bcd4da5759411239fcba66a0e49683e6c361cbfd3e",
+  "audit_passed": true,
+  "files": {
+    "animation.gif": {
+      "bytes": 3309507,
+      "sha256": "2c9c2cd65f7233f1402537f69c733c4893f952db6271f3a2c11fb6e70c6ee458"
+    },
+    "animation.mp4": {
+      "bytes": 295218,
+      "sha256": "60b3c4c4642ab18a546bdcbef936a13b13c22267be792632bd936f92b30bbcb6"
+    },
+    "audit.json": {
+      "bytes": 1039,
+      "sha256": "a297bd1298b4c3d324fca4544cf4a0ea579473a24d4b785c1d839267b5e4ed46"
+    },
+    "contact-sheet.png": {
+      "bytes": 122473,
+      "sha256": "bd9aa8e412b59076ab2b56ce9f6150949fee9df5de3ec03b0060ebe20d245608"
+    },
+    "diagnostics.csv": {
+      "bytes": 82874,
+      "sha256": "042a8e1456de64e2fddf629ce4faf1ebdfc123ead654ec49e11a07af415710bd"
+    },
+    "poses.json": {
+      "bytes": 309523,
+      "sha256": "3eb97b04e2d34c4ee91e1cd382bf34581a555e215bb5e5da4204f89ea020cf40"
+    },
+    "recipe.json": {
+      "bytes": 8104,
+      "sha256": "369f4c191f128cecb36479bcd4da5759411239fcba66a0e49683e6c361cbfd3e"
+    },
+    "representative.svg": {
+      "bytes": 39975,
+      "sha256": "5b6e46ae0f790f849159db052857cd7ec506e66e0969182ebd4082275e108278"
+    },
+    "svg-frames.zip": {
+      "bytes": 881486,
+      "sha256": "37cd4db5696bf81a857ea1f9b798ef4b0011ae08bee18426a476a3137919d21c"
+    },
+    "video-probe.json": {
+      "bytes": 238,
+      "sha256": "765ac8ee2a9aae75afab0a58ba39d421e154132562b420972833b20b1b062606"
+    }
+  }
+}

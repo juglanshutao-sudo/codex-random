@@ -1,0 +1,8 @@
+owner original
+owner transferred
+entry start
+start:
+  new original
+  move transferred <- original
+  use original
+  return

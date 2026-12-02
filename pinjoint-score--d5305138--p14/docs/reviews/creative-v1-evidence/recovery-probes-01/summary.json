@@ -1,0 +1,94 @@
+{
+  "recovery_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewer": "/root/review_creative",
+  "historical_logs_reused": false,
+  "P14-CR-001": {
+    "reproduced": true,
+    "cases": [
+      {
+        "case": "nan-residual",
+        "exit_code": 0,
+        "passed": true,
+        "audit": {
+          "frame_count": 1,
+          "chain_samples": 4,
+          "checks": {
+            "complete_pose_structure": true,
+            "fixed_bone_lengths": true,
+            "joint_angle_limits": true,
+            "rig_attachment": true,
+            "source_targets_consistent": true,
+            "honest_residuals": true,
+            "contact_lock": true,
+            "frame_continuity": true
+          },
+          "passed": true,
+          "max_bone_length_error": 0.0,
+          "max_angle_violation_degrees": 0.0,
+          "max_anchor_error": 0.0,
+          "max_source_target_error": 0.0,
+          "max_contact_error": 3.4021815010030383e-16,
+          "max_residual_report_error": 0.0,
+          "max_joint_step": 0.0,
+          "step_threshold": 0.18,
+          "worst_joint_step": null,
+          "max_root_correction": 0.0,
+          "unresolved_chain_samples": 0,
+          "structure_errors": [],
+          "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+        }
+      },
+      {
+        "case": "nan-rotation",
+        "exit_code": 0,
+        "passed": true,
+        "audit": {
+          "frame_count": 1,
+          "chain_samples": 4,
+          "checks": {
+            "complete_pose_structure": true,
+            "fixed_bone_lengths": true,
+            "joint_angle_limits": true,
+            "rig_attachment": true,
+            "source_targets_consistent": true,
+            "honest_residuals": true,
+            "contact_lock": true,
+            "frame_continuity": true
+          },
+          "passed": true,
+          "max_bone_length_error": 0.0,
+          "max_angle_violation_degrees": 0.0,
+          "max_anchor_error": 0.0,
+          "max_source_target_error": 0.0,
+          "max_contact_error": 3.4021815010030383e-16,
+          "max_residual_report_error": 0.0,
+          "max_joint_step": 0.0,
+          "step_threshold": 0.18,
+          "worst_joint_step": null,
+          "max_root_correction": 0.0,
+          "unresolved_chain_samples": 0,
+          "structure_errors": [],
+          "interpretation": "Checks apply to these sampled poses only. Unresolved targets are reported, not hidden. Contact-first and authored continuity are evaluated separately from bone rigidity."
+        }
+      }
+    ]
+  },
+  "P14-CR-002": {
+    "reproduced": true,
+    "exit_code": 0,
+    "before": {
+      "manifest.json": "43dc5163d13718a9bab405476c6dfadb0e41998c442df575e0242621b08b2e8f",
+      "precious.txt": "0085afdf65ed84014f2fdd00d35a1907c3d8e1a626d37a636c4ec55ac42402ce"
+    },
+    "after": {
+      "manifest.json": "7a509ad594189f338d2aec41a6746e4a0a1868b35e82ad1009af4a46a9519df0",
+      "audit.json": "71604198da1362f567421426d3eb0a44c74860ca871b3dd96f62fabc177c5901",
+      "diagnostics.csv": "0202f22c0566040c562897d65fd502b3476591f5c21eca839162635b8e012258",
+      "poses.json": "2f8ae8599f53a85042466bb20a108641e893859c45391b43bb7a28d367dba8c8",
+      "contact-sheet.png": "f9dcfd1a47514d84691d87cedeb7fc1197d995178a47ec9028621de37ebd7728",
+      "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    "unrelated_user_file_deleted": true,
+    "expected": "Reject unrelated manifest before writing; preserve unrelated data."
+  }
+}

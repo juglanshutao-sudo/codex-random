@@ -1,0 +1,32 @@
+Borrow Lens 1.1.0 | WITNESSED ERROR: concrete input reaches a violation
+Source: examples/move_error.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 1 | saved witnesses: 1
+Concrete inputs: 1/1 | states: 3 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL001 [confirmed] examples/move_error.own:7:3
+  owner 'original' may be unavailable
+    use original
+    ^^^^^^^^^^^^
+  Possible states: moved
+  Replayable witness: W001
+
+W001 inputs: (no inputs)
+  Executed path: n0 -> n1 -> n2
+  First violation: BL001 at line 7
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 5 start: new original
+      in={-} out={original} next=[1]
+  n1 line 6 start: move transferred <- original
+      in={original} out={original} next=[2]
+  n2 line 7 start: use original
+      in={original} out={-} next=[3]
+  n3 line 8 start: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

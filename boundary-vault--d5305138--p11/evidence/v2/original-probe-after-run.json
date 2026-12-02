@@ -1,0 +1,8 @@
+{
+  "probe_sha256": "0d8194b130957ae14fc9a70cd432b1403eef65016b36b3711e1c5785d87e45f3",
+  "probe_exit": 1,
+  "expected_old_failure_assertion_now_fails": true,
+  "verify_exit": 3,
+  "restore_exit": 3,
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/evidence/v2/original-probe-copy/path_length_probe.py\", line 54, in <module>\n    assert verify['exit_code']==0 and json.loads(verify['stdout'])['ok'] is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

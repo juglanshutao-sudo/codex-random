@@ -1,0 +1,134 @@
+{
+  "covariance": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.012033333333333332,
+      0.01083
+    ],
+    [
+      0.0,
+      0.010830000000000001,
+      0.009747
+    ]
+  ],
+  "gradient": [
+    9.000000000000002,
+    -90000.00000000004,
+    100000.00000000004
+  ],
+  "nominal_ohm": 9000.000000000002,
+  "variance_budget_ohm2": {
+    "rref": 0.0,
+    "calibration_X": 0.0,
+    "calibration_Y": 0.0,
+    "vin": 0.0,
+    "vout": 0.0
+  },
+  "gum_variance": 0.0,
+  "physical_projection_variance": 0.0,
+  "naive_binary64_projection_variance": -2.9304336734981052e-09,
+  "diagonal_variance": 194940000.00000018,
+  "input": {
+    "rref": 1000,
+    "vin": 1,
+    "vout": 0.9,
+    "calibration": {
+      "gain_halfwidth": 0.19
+    }
+  },
+  "model": "affine-calibration-v1",
+  "domain": "bounded",
+  "invalid_probability": 0,
+  "gap_support_V": [
+    0.08099999999999999,
+    0.11899999999999997
+  ],
+  "output_support_V": [
+    0.729,
+    1.071
+  ],
+  "mc_calls": 131072,
+  "reference_calls": 524288,
+  "seeds": [
+    7321,
+    8821
+  ],
+  "gain_offset_covariance": 0.0,
+  "empirical_covariance": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.012029193219580682,
+      0.010826273897622607
+    ],
+    [
+      0.0,
+      0.010826273897622607,
+      0.009743646507860344
+    ]
+  ],
+  "intervals_ohm": {
+    "mc": [
+      9000.000000000002,
+      9000.000000000002
+    ],
+    "gum": [
+      9000.000000000002,
+      9000.000000000002
+    ],
+    "diagonal": [
+      -18365.196555225273,
+      36365.19655522528
+    ]
+  },
+  "endpoint_bands_ohm": [
+    [
+      9000.000000000002,
+      9000.000000000002
+    ],
+    [
+      9000.000000000002,
+      9000.000000000002
+    ]
+  ],
+  "reference": {
+    "mc": {
+      "count": 524288,
+      "mass": 1.0,
+      "band": [
+        0.9999908686258611,
+        1.0
+      ]
+    },
+    "gum": {
+      "count": 524288,
+      "mass": 1.0,
+      "band": [
+        0.9999908686258611,
+        1.0
+      ]
+    },
+    "diagonal": {
+      "count": 524288,
+      "mass": 1.0,
+      "band": [
+        0.9999908686258611,
+        1.0
+      ]
+    }
+  },
+  "reference_quantiles_ohm": [
+    9000.000000000002,
+    9000.000000000002
+  ],
+  "reference_literal_atom_max_roundoff_ohm": 1.0913936421275139e-11
+}

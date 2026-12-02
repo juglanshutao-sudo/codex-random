@@ -1,0 +1,130 @@
+{
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+  "started_utc": "2026-12-02T14:56:41.001658+00:00",
+  "completed_utc": "2026-12-02T14:58:12.665135+00:00",
+  "commands": 59,
+  "roundtrips": [
+    {
+      "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine",
+      "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-reopened",
+      "files": {
+        "adaptive.png": "da180e41ec09f269b3bd1ccffd243110ef91a84289b3ee22aac13c62d38866ea",
+        "adaptive.svg": "8deb76a4ad1975cfc0ec41805a1a02bae2fa9d2b7673ef83e7200ac908bb0b05",
+        "bounds.csv": "1e64b6cf6117aa7c895a790456baca45fa86bf146a88352974e1a5b7a60ca0c3",
+        "certificate.json": "71906365d48f01acd8a814ff7c30c0d22a93ec22543c9baf8c70596b2feb41ff",
+        "design.resolved.json": "0e65701467d78003145d5ed9aa2152f800a5db6379680457d6aec6945e09a88b",
+        "replay.json": "83a2755f88537538828ec1763e6fa9fb459a669dcc377bfc8ab08f20f6bfb03b",
+        "samples.csv": "8f8b9c34a94dc5a0cc670a9aeeb108040d9cb040e4d0405532f763237c438390"
+      }
+    },
+    {
+      "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+      "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-reopened",
+      "files": {
+        "adaptive.png": "a3716b50b9c368d5a3709b88f2e5f6db5521395b167fe97ad00ca25fdb9b482a",
+        "adaptive.svg": "9e70a84cf1cea06391bbbc5c9b1cfb5720e4f577f032184a5f0b967193d700bf",
+        "bounds.csv": "1a98dec1f8e8883aa2a6d5923029490b3db04bc4d31d2eea14ddd5880e793df8",
+        "certificate.json": "0cc399ff8877f7c8e4ab8701efb3f9ce7f4320c53ca2646d3bc1a61299713bfe",
+        "design.resolved.json": "7ec5f65f63f15707f3693c19fe0db98f2c3d9d905b3e7924cb3d17367eae7dc5",
+        "replay.json": "b03add1b30aac03dc85aa46b9a2ada53c91f5e6a38774b1435182c322a1194e5",
+        "samples.csv": "d11138c8b251c9d1b33cf22860e576940c2735496c517634b7cdae4ca64d898d"
+      }
+    },
+    {
+      "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-analysis",
+      "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-reopened",
+      "files": {
+        "contacts.csv": "56ef88a45cd11c14978ae7c0bd7b3d240fb33671049914804a8696f45fec6964",
+        "design.resolved.json": "7ec5f65f63f15707f3693c19fe0db98f2c3d9d905b3e7924cb3d17367eae7dc5",
+        "force-domain.csv": "90b67b91de3ae47334805c5db291c6f8db67a498fcab8d4aafabb64710a0e30c",
+        "report.json": "3eb098fac50038d5225586887d32810b1e26c7be945c737975c3d5c2ee7c25cd",
+        "report.md": "9f5214d11112b98c32fd0a8a901edc56a3342ac74dfc627d72e0c925dd378fc0",
+        "summary.csv": "44248a6187ada06fa5970b9d9d7351f80f1ef34ea2219291b9bc11e60c7fbade",
+        "workbench.png": "cfacaa698ef76787e299a3f94faddf59ae03c6ce55aab9bc1d2f6f2b14c6282b",
+        "workbench.svg": "f255cc5d38c4da506e488de6dd1cf0c8bc7588528807fbb975cf9ef933406376"
+      }
+    }
+  ],
+  "installed_wheel_sha256": "3cde8cb78d2556cd9d07e863fbf5885121e54a9824727a2c20aae635546065cb",
+  "rehashed_attacks": [
+    {
+      "name": "finite-cap-overrun",
+      "error": "exact allocation violates a contact triangle",
+      "command_index": 44
+    },
+    {
+      "name": "seed-moment",
+      "error": "exact allocation does not balance prescribed moment",
+      "command_index": 45
+    },
+    {
+      "name": "dual-upper",
+      "error": "support upper bound arithmetic mismatch",
+      "command_index": 46
+    },
+    {
+      "name": "dual-multiplier",
+      "error": "support upper bound arithmetic mismatch",
+      "command_index": 47
+    },
+    {
+      "name": "inner-point",
+      "error": "inner hull mismatch",
+      "command_index": 48
+    },
+    {
+      "name": "outer-point",
+      "error": "outer intersection mismatch",
+      "command_index": 49
+    },
+    {
+      "name": "outer-area",
+      "error": "area enclosure mismatch",
+      "command_index": 50
+    },
+    {
+      "name": "history-gap",
+      "error": "refinement history differs from independent replay",
+      "command_index": 51
+    },
+    {
+      "name": "query-count",
+      "error": "query count mismatch",
+      "command_index": 52
+    },
+    {
+      "name": "normal-model",
+      "error": "normal rounding disclosure mismatch",
+      "command_index": 53
+    },
+    {
+      "name": "raw-lp-residual",
+      "error": "LP residual evidence mismatch",
+      "command_index": 54
+    },
+    {
+      "name": "noncanonical-rational",
+      "error": "rational must be reduced and canonical",
+      "command_index": 55
+    },
+    {
+      "name": "inward-distance",
+      "error": "displayed distance rounds inward",
+      "command_index": 56
+    },
+    {
+      "name": "false-target",
+      "error": "target success flag differs from exact gap comparison",
+      "command_index": 57
+    }
+  ],
+  "unicode_edited_name": "夹具复核 — asymmetric jaws",
+  "standalone_site_packages_disabled_replay": true,
+  "finite_capacity_and_uncertainty_checked": true,
+  "invalid_edits_and_exports_unchanged": true,
+  "outcome": "pass",
+  "visual_review_pending": false,
+  "visual_evidence": "../final-visual-observations.json"
+}

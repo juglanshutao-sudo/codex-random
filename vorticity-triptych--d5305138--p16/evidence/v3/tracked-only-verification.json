@@ -1,0 +1,174 @@
+{
+  "kind": "owner verification of actual indexed bytes, not independent review or remote-commit attestation",
+  "started_utc": "2026-12-02T12:37:34.927484+00:00",
+  "index_command": [
+    "git",
+    "ls-files",
+    "--stage",
+    "-z",
+    "--",
+    "vorticity-triptych--d5305138--p16/"
+  ],
+  "index_entries_sha256": "d0607f2939261e925d6ea68537d2b11e252fe0045467a2c256d0854ae6e14227",
+  "indexed_files": 285,
+  "initial_raw_pair_count": 0,
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/checkpoint_parts.py",
+        "restore"
+      ],
+      "cwd": "/tmp/tidal-tracked-only-vv74y91t/vorticity-triptych--d5305138--p16",
+      "exit_code": 0,
+      "wall_seconds": 0.7203389740006969,
+      "stdout": "evidence/v3/tracked-only-restore.stdout.txt",
+      "stderr": "evidence/v3/tracked-only-restore.stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "\nimport hashlib,json\nfrom pathlib import Path\nimport numpy as np\nfrom tidal.comparison import Pair\nfrom tidal.comparison_render import source_binding\nfrom tidal.core import Fluid\nroot=Path('.')\nreport=json.loads((root/'outputs/v3/comparison-report.json').read_text())\nassert source_binding()==report['source_binding']\nrows=[]\nfor part in report['parts']:\n    frame=part['end_frame'];path=root/f'outputs/v3/checkpoints/pair-{frame:04d}.npz'\n    with path.open('rb') as f: file_hash=hashlib.file_digest(f,'sha256').hexdigest()\n    assert file_hash==part['checkpoint_sha256']\n    pair=Pair.load(path)\n    assert pair.frame==frame\n    assert pair.physical_hash()==part['final_physical_sha256']\n    assert pair.state_hash()==part['complete_pair_sha256']\n    old=Fluid.load(root/f'outputs/master/checkpoints/frame-{frame:04d}.npz')\n    equality={k:bool(np.array_equal(getattr(old,k),getattr(pair.control,k))) for k in ('u','v','p')}\n    assert all(equality.values())\n    rows.append({'frame':frame,'sha256':file_hash,'physical_sha256':pair.physical_hash(),\n                 'complete_envelope_sha256':pair.state_hash(),'original_v1_flow_arrays_equal':equality})\nassert len(rows)==6\nresult={'source_binding_matches':True,'strictly_loaded_pairs':rows}\n(root/'evidence/v3/tracked-copy-pair-load.json').write_text(json.dumps(result,indent=2)+'\\n')\nprint(json.dumps(result,indent=2))\n"
+      ],
+      "cwd": "/tmp/tidal-tracked-only-vv74y91t/vorticity-triptych--d5305138--p16",
+      "exit_code": 0,
+      "wall_seconds": 13.588059034000253,
+      "stdout": "evidence/v3/tracked-only-pair-load.stdout.txt",
+      "stderr": "evidence/v3/tracked-only-pair-load.stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tidal",
+        "verify-comparison",
+        "--output",
+        "outputs/v3"
+      ],
+      "cwd": "/tmp/tidal-tracked-only-vv74y91t/vorticity-triptych--d5305138--p16",
+      "exit_code": 0,
+      "wall_seconds": 33.17512967100083,
+      "stdout": "evidence/v3/tracked-only-verify-comparison.stdout.txt",
+      "stderr": "evidence/v3/tracked-only-verify-comparison.stderr.txt"
+    }
+  ],
+  "indexed_bytes": 192826434,
+  "restored_raw_pair_count": 6,
+  "pair_validation": {
+    "source_binding_matches": true,
+    "strictly_loaded_pairs": [
+      {
+        "frame": 288,
+        "sha256": "ee70da98c8300247f5f37afe9904d3b658463645462e4051aebf7aae24f51462",
+        "physical_sha256": "755b8fc9d71d4fad61481f1cf6b69c6e887111e868084ef814596af006070fb9",
+        "complete_envelope_sha256": "81487423d3f501a40e5d9831e6da41986305c4b941bba5c595a8af5fd444500c",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      },
+      {
+        "frame": 576,
+        "sha256": "c6b27a5ec60bf2acb7ed40421809122b60cc654a253efdffec49bddaf7634c3f",
+        "physical_sha256": "d520d1e20029b50ef7b7e6d4ee6e0de28ad2c13ee28b80fd762927f1ddc00a5c",
+        "complete_envelope_sha256": "b4826c8988385f9f4ff81da376692580f4c270208eb94eb51a1085804fa7e948",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      },
+      {
+        "frame": 864,
+        "sha256": "a8cde40c88033227618d103fe90539a14b354059eca372cfabfa28f287d36865",
+        "physical_sha256": "894accb691b2aaf4be65ff162d52291d8c4e9d2e5b4922b5dd6be6c5c7397d7c",
+        "complete_envelope_sha256": "3338790a87e5118861c483a2255ba01b3734b3e0713e969a12651154f9ec4866",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      },
+      {
+        "frame": 1152,
+        "sha256": "d089c8f9b6d973cd9a5faed4c59b10cd1968311fc1d44fc3f240abd08b92de8c",
+        "physical_sha256": "c6338d9283afd605bee6600d48bb74abb0700306764c2eefeb4108456a55cce5",
+        "complete_envelope_sha256": "5029a9844df7bcc3569a915d99a2de90a75b0c91ec5ff4a78ed39d5b4b31253e",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      },
+      {
+        "frame": 1440,
+        "sha256": "e5e3eeab2bd1330be8a4c3564664c4086bc928809a496e16ae81f8fc342a5aa5",
+        "physical_sha256": "1710b74cf51eeb7e8739e93cddbd3d531ca5fdea8fcf9a9e15d81f50be283b20",
+        "complete_envelope_sha256": "4bb31cb809c4af57e7148b2819c22e16d3ace9b3749d5ad28b03b0e92cee87e2",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      },
+      {
+        "frame": 1728,
+        "sha256": "be69e374347b803f66b7520524c80b18fce3f35e9b27ac0083aeb9e010eb177a",
+        "physical_sha256": "29e7ce653c9c2e8475840fc70ab5b8f16785e02564bbaa2ee1fbf8169efdb673",
+        "complete_envelope_sha256": "a330eacde30de247a56ea8ad4916326d13d8319eea9cd0b40b9e38da8a3da661",
+        "original_v1_flow_arrays_equal": {
+          "u": true,
+          "v": true,
+          "p": true
+        }
+      }
+    ]
+  },
+  "media_validation": {
+    "transport-comparison.mp4": {
+      "sha256": "5763a580e84da8c1def5ebd615cded1f432e90f3923a6874db49a83981825476",
+      "frames": 1728,
+      "seconds": 72.0,
+      "full_decode_exit_code": 0,
+      "full_decode_stderr": ""
+    },
+    "tidemarks-conservative.mp4": {
+      "sha256": "b8ee94c38f162a1098383ac5ce200505e058b63235cb14a56f7cb7740d9078d3",
+      "frames": 1728,
+      "seconds": 72.0,
+      "full_decode_exit_code": 0,
+      "full_decode_stderr": ""
+    }
+  },
+  "mass_summary": {
+    "bounded-maccormack": {
+      "max_total_relative_mass_residual": 0.045142556953307246,
+      "final_total_relative_mass_residual": 0.04313248653357877,
+      "final_signed_total_mass_residual": 0.007246535494305047,
+      "final_mass": 0.08090185623622875,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 600.0876738480247,
+      "scalar_subcycles": 2021
+    },
+    "fct-mc-ssp2": {
+      "max_total_relative_mass_residual": 5.024215236220276e-15,
+      "final_total_relative_mass_residual": 1.8585610550936904e-15,
+      "final_signed_total_mass_residual": -3.122502256758253e-16,
+      "final_mass": 0.07365532074192341,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 1684.5928678349965,
+      "scalar_subcycles": 5300
+    }
+  },
+  "rows": 3456,
+  "completed_utc": "2026-12-02T12:38:24.248695+00:00",
+  "status": "passed",
+  "working_tree_raw_cache_read": false,
+  "simulation_source_modified": false,
+  "temporary_copy_removed": true,
+  "playback_performed": false
+}

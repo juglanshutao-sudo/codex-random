@@ -1,0 +1,63 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.0",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "16acb13c2dfa3594eb0be81aa562ff7cea39328651dabd5587ebedd0b3386c19",
+  "external_moment_nm": 5.000000000000001,
+  "contact_moment_exact": "-5629499534213121/1125899906842624",
+  "tolerance_n": 1e-08,
+  "tolerance_squared_exact": "9134385233318143621002491584329/91343852333181432387730302044767688728495783936",
+  "budget": 8,
+  "contact_ids": [
+    "left",
+    "right"
+  ],
+  "contact_moment_interval_exact": [
+    "-5",
+    "5"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "-40",
+      "-40"
+    ],
+    [
+      "40",
+      "-40"
+    ],
+    [
+      "40",
+      "40"
+    ],
+    [
+      "-40",
+      "40"
+    ]
+  ],
+  "trace": [],
+  "status": "empty",
+  "target_met": false,
+  "enclosure_valid": true,
+  "dimension_inner": -1,
+  "seed_coefficients_exact": null,
+  "seed_point_exact": null,
+  "inner_vertices_exact": [],
+  "outer_vertices_exact": [],
+  "inner_vertices_n": [],
+  "outer_vertices_n": [],
+  "area_inner_exact": "0",
+  "area_outer_exact": "0",
+  "area_gap_exact": "0",
+  "hausdorff_squared_upper_exact": null,
+  "hausdorff_upper_n": null,
+  "query_count": 0,
+  "lp_calls": 0,
+  "exact_candidates_checked": 0,
+  "lp_nonoptimal_calls": 0,
+  "reason": "requested contact moment lies outside the exact attainable interval",
+  "report_sha256": "347a56d8733c5bc68cee18e2f010ab5549f8ac288cff22e181f206c6e2dc07d6"
+}

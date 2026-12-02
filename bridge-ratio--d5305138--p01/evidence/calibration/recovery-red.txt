@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_calibration (unittest.loader._FailedTest.test_calibration)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_calibration
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/tests/test_calibration.py", line 2, in <module>
+    from bridge_ratio.calibration import evaluate
+ModuleNotFoundError: No module named 'bridge_ratio.calibration'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

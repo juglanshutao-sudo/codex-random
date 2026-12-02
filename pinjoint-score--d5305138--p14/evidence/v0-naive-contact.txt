@@ -1,0 +1,15 @@
+{
+  "method": "translate_then_snap_rejected_baseline",
+  "lengths": [
+    1.0,
+    1.6124515496597098
+  ],
+  "max_length_error": 0.6124515496597098,
+  "required_tolerance": 1e-09,
+  "expected_failure": true
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/tests/v0_probe.py", line 11, in <module>
+    assert error < 1e-9, "Naive contact enforcement stretches the calf; solve root and joint configuration together."
+           ^^^^^^^^^^^^
+AssertionError: Naive contact enforcement stretches the calf; solve root and joint configuration together.

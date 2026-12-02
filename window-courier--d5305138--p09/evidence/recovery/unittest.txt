@@ -1,0 +1,26 @@
+test_existing_output_and_invalid_window_do_not_overwrite (test_cli.CliWorkflowTests.test_existing_output_and_invalid_window_do_not_overwrite) ... ok
+test_failure_bundle_is_saved_and_independently_rejected (test_cli.CliWorkflowTests.test_failure_bundle_is_saved_and_independently_rejected) ... ok
+test_real_file_simulate_reopen_verify_replay_inspect_render (test_cli.CliWorkflowTests.test_real_file_simulate_reopen_verify_replay_inspect_render) ... ok
+test_tampered_bundle_blocks_replay (test_cli.CliWorkflowTests.test_tampered_bundle_blocks_replay) ... ok
+test_old_epoch_cannot_become_new_payload (test_protocol.ReceiverBoundaryTests.test_old_epoch_cannot_become_new_payload) ... ok
+test_ack_arrival_at_rto_precedes_timeout (test_simulation.EndToEndTests.test_ack_arrival_at_rto_precedes_timeout) ... ok
+test_all_loss_stops_at_time_bound_with_honest_failure (test_simulation.EndToEndTests.test_all_loss_stops_at_time_bound_with_honest_failure) ... ok
+test_channel_quiescence_excludes_obsolete_timer_deadlines (test_simulation.EndToEndTests.test_channel_quiescence_excludes_obsolete_timer_deadlines) ... ok
+test_empty_single_binary_and_many_wraps (test_simulation.EndToEndTests.test_empty_single_binary_and_many_wraps) ... ok
+test_event_bound_is_independent_of_time_bound (test_simulation.EndToEndTests.test_event_bound_is_independent_of_time_bound) ... ok
+test_exhausted_epoch_refuses_before_sending (test_simulation.EndToEndTests.test_exhausted_epoch_refuses_before_sending) ... ok
+test_lifetime_boundary_is_inclusive (test_simulation.EndToEndTests.test_lifetime_boundary_is_inclusive) ... ok
+test_lost_final_ack_requires_duplicate_fin_ack (test_simulation.EndToEndTests.test_lost_final_ack_requires_duplicate_fin_ack) ... ok
+test_mixed_faults_recover_and_exercise_all_faults (test_simulation.EndToEndTests.test_mixed_faults_recover_and_exercise_all_faults) ... ok
+test_modulo_only_counterexample_and_explicit_epoch_fix (test_simulation.EndToEndTests.test_modulo_only_counterexample_and_explicit_epoch_fix) ... ok
+test_old_ack_alias_is_visible_to_oracle (test_simulation.EndToEndTests.test_old_ack_alias_is_visible_to_oracle) ... ok
+test_oracle_detects_output_and_event_mutations (test_simulation.EndToEndTests.test_oracle_detects_output_and_event_mutations) ... ok
+test_replay_missing_extra_modified_or_wrong_type_rejected (test_simulation.EndToEndTests.test_replay_missing_extra_modified_or_wrong_type_rejected) ... ok
+test_seed_reproducibility_and_exact_replay (test_simulation.EndToEndTests.test_seed_reproducibility_and_exact_replay) ... ok
+test_invalid_config_and_rules_fail_clearly (test_simulation.WireAndValidationTests.test_invalid_config_and_rules_fail_clearly) ... ok
+test_wire_roundtrip_and_no_absolute_number (test_simulation.WireAndValidationTests.test_wire_roundtrip_and_no_absolute_number) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.889s
+
+OK

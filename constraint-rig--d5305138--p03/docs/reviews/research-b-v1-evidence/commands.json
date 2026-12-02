@@ -1,0 +1,185 @@
+[
+  {
+    "label": "source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_verify_source.py",
+      "constraint-rig--d5305138--p03"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.1499136959992029,
+    "stdout": "docs/reviews/research-b-v1-evidence/source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/source-binding.stderr.txt"
+  },
+  {
+    "label": "manifest-summary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+      "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+      "constraint-rig--d5305138--p03",
+      "--summary"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.12736665199918207,
+    "stdout": "docs/reviews/research-b-v1-evidence/manifest-summary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/manifest-summary.stderr.txt"
+  },
+  {
+    "label": "full-study",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "constraint_rig",
+      "study",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/study"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 3.0271427480001876,
+    "stdout": "docs/reviews/research-b-v1-evidence/full-study.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/full-study.stderr.txt"
+  },
+  {
+    "label": "example-simulate",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "constraint_rig",
+      "simulate",
+      "examples/rig.json",
+      "--method",
+      "rattle",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/demo"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.5716134770009376,
+    "stdout": "docs/reviews/research-b-v1-evidence/example-simulate.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/example-simulate.stderr.txt"
+  },
+  {
+    "label": "independent-probe",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "env",
+      "PYTHONPATH=.",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "docs/reviews/research-b-v1-evidence/independent_probe.py"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.044945743999051,
+    "stdout": "docs/reviews/research-b-v1-evidence/independent-probe.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/independent-probe.stderr.txt"
+  },
+  {
+    "label": "replay-export",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "constraint_rig",
+      "replay",
+      "docs/reviews/research-b-v1-evidence/demo",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/replayed.gif"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 10.362049971001397,
+    "stdout": "docs/reviews/research-b-v1-evidence/replay-export.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/replay-export.stderr.txt"
+  },
+  {
+    "label": "newton-failure-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "-m",
+      "constraint_rig",
+      "simulate",
+      "docs/reviews/research-b-v1-evidence/newton-failure.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/newton-output"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 0.6360809980014892,
+    "stdout": "docs/reviews/research-b-v1-evidence/newton-failure-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/newton-failure-cli.stderr.txt"
+  },
+  {
+    "label": "exact-tangency-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "-m",
+      "constraint_rig",
+      "simulate",
+      "docs/reviews/research-b-v1-evidence/exact-tangent.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/tangent-output"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 0.5586266320005961,
+    "stdout": "docs/reviews/research-b-v1-evidence/exact-tangency-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/exact-tangency-cli.stderr.txt"
+  },
+  {
+    "label": "invalid-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "-m",
+      "constraint_rig",
+      "simulate",
+      "docs/reviews/research-b-v1-evidence/invalid-rig.json",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/invalid-output"
+    ],
+    "returncode": 2,
+    "elapsed_seconds": 0.43977128799997445,
+    "stdout": "docs/reviews/research-b-v1-evidence/invalid-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/invalid-cli.stderr.txt"
+  },
+  {
+    "label": "shipped-tests",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.48948720900079934,
+    "stdout": "docs/reviews/research-b-v1-evidence/shipped-tests.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/shipped-tests.stderr.txt"
+  },
+  {
+    "label": "reopen-animation-and-failures",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+    "command": [
+      "python",
+      "docs/reviews/research-b-v1-evidence/verify_replay.py"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.43089560299995355,
+    "stdout": "docs/reviews/research-b-v1-evidence/reopen-animation-and-failures.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/reopen-animation-and-failures.stderr.txt"
+  }
+]

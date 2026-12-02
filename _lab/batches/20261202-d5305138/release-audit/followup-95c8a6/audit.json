@@ -1,0 +1,1302 @@
+{
+  "auditor": "/root/release_audit",
+  "implementation_participation": false,
+  "checked_at_utc": "2026-12-02T15:49:32.146414+00:00",
+  "fixed_commit": "95c8a6a93df8ccce39e3c556e40dfd35f6e82e46",
+  "byte_audited_baseline_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "production_file_count": 3406,
+  "production_changes": [],
+  "production_equivalence_method": "exact path/mode/kind/Git blob identity against fully SHA-256-audited baseline",
+  "projects": [
+    {
+      "slot": "P01",
+      "owner": "/root/p01",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 3,
+      "reports": [
+        {
+          "path": "docs/reviews/research-a-v3.json",
+          "report_sha256": "15ebafd261f3c14fac2ac5c314fb572b9318114df6bf79b4542284fba6d9bde6",
+          "reviewer": "/root/research_a",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-b-v3.json",
+          "report_sha256": "93488c51ce161e454b04dd7b11fd32d33ab4f46f167702403a73ba58a1fecc70",
+          "reviewer": "/root/research_b",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-c-v3.json",
+          "report_sha256": "b136d9cc9fdf28200eb079dc98a7ba39e458df160e4b1c83305e37c275ca7fdd",
+          "reviewer": "/root/research_c",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P02",
+      "owner": "/root/p02",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 3,
+      "reports": [
+        {
+          "path": "docs/reviews/research-a-v3.json",
+          "report_sha256": "5abe8976256513dfccfae99d6eca5441b89e853c0f307a1d068c0a3718da77d9",
+          "reviewer": "/root/research_a",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-b-v3.json",
+          "report_sha256": "c9bfa8deec3ef4089794fb216137eb119323077aceb7f437dd079fe323c3d43e",
+          "reviewer": "/root/research_b",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-c-v3.json",
+          "report_sha256": "05b580bd3853dfe1e684013ba4c4e75d7c4304965cb15e6de9998dfbb8a134bb",
+          "reviewer": "/root/research_c",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P03",
+      "owner": "/root/p03",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 3,
+      "reports": [
+        {
+          "path": "docs/reviews/research-a-v3.json",
+          "report_sha256": "86aa3eae964f4fb62adde3cb0f1ce1f0da5641b0566040a6d44089219380c4be",
+          "reviewer": "/root/research_a",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-b-v3.json",
+          "report_sha256": "15f35cfb5fdf761880a04dd5110a9d79d285cb043fd72f20f091848b6128fdb6",
+          "reviewer": "/root/research_b",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-c-v3.json",
+          "report_sha256": "91e1136df924f293c9091861e472a74b3466e2b11a981736b4292921acb4b304",
+          "reviewer": "/root/research_c",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P04",
+      "owner": "/root/p04",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 3,
+      "reports": [
+        {
+          "path": "docs/reviews/research-a-v3.json",
+          "report_sha256": "2d4d96004cc9991b8596ec4efec72cf8d3cc24b5b40925d636babd955e516315",
+          "reviewer": "/root/research_a",
+          "reviewed_commit": "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+          "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-b-v3.json",
+          "report_sha256": "571186be755792dc92862fc40adf0a16769a59f94531b8f06859723a472e66da",
+          "reviewer": "/root/research_b",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "verdict": "pass"
+        },
+        {
+          "path": "docs/reviews/research-c-v3.json",
+          "report_sha256": "55126d533c0d7d7e670a7fb128de263dfd5659ba2b49ba714fc2a1450c4b910a",
+          "reviewer": "/root/research_c",
+          "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+          "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P05",
+      "owner": "/root/p05",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/ops-v3.json",
+          "report_sha256": "2887311fa1553a11a88741e340f2d2d9e65d20905cc7f2bfbbb301ac8b085b69",
+          "reviewer": "/root/review_ops",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "source_sha256": "10d67315a6aa859f0bc93898445a48e59f92257f2b40a9c0e77cea98f957ed5b",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P06",
+      "owner": "/root/p06",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/ops-v3.json",
+          "report_sha256": "c4fcce17cdabbc542ea44c9de10f7ed76159a2f01fd23a96f2dfb56bacba99c0",
+          "reviewer": "/root/review_ops",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "source_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    },
+    {
+      "slot": "P07",
+      "owner": "/root/p07",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/ops-v3.json",
+          "report_sha256": "944fa91da4a5184a57a037af95a0701ec3e4e7ac894386e5241ce0e2c1f81177",
+          "reviewer": "/root/review_ops",
+          "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+          "source_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P08",
+      "owner": "/root/p08",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/ops-v3.json",
+          "report_sha256": "006f17da53e49dcf2d41aa7ff5496303f4c91b14abd7c4498b90e337cb4460ca",
+          "reviewer": "/root/review_ops",
+          "reviewed_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+          "source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P09",
+      "owner": "/root/p09",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/systems-v3.json",
+          "report_sha256": "001864b72fea3aee0ba246f8a70d3d710adbb5035ea8584cd319b9528b9d3d91",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+          "source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P10",
+      "owner": "/root/p10",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/systems-v3.json",
+          "report_sha256": "68868f4ba982d0a190634a0c4beae027ea3695d14f235807c9f7fdb446eadb19",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+          "source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P11",
+      "owner": "/root/p11",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/systems-v3.json",
+          "report_sha256": "0862aa4aa48ea2369fa5f2c083ef1974f0d4f4204e79cdfce4e866d3f3234ef4",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P12",
+      "owner": "/root/p12",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/systems-v3.json",
+          "report_sha256": "ec96b2b1a6653323079a162e4f4d7044e191478f786084ae08fcb3adb933828f",
+          "reviewer": "/root/review_systems",
+          "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+          "source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P13",
+      "owner": "/root/p13",
+      "metadata_status": "implemented_pending_review",
+      "review_status": "pending_final_independent_review",
+      "required_reviewers": 1,
+      "reports": [],
+      "passed": false,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P14",
+      "owner": "/root/p14",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/creative-v3.json",
+          "report_sha256": "de7e724364ad7bd657958c249f7f5a7e99c65cfbaa2efea48bc2ae7856b33ad0",
+          "reviewer": "/root/review_creative",
+          "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+          "source_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P15",
+      "owner": "/root/p15",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/creative-v3.json",
+          "report_sha256": "7544161e86a4c1bb7181e2a10ad81bd2b2d50fd4a3b59baf349865396dbc6c37",
+          "reviewer": "/root/review_creative",
+          "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+          "source_sha256": "a20cd23dd210afd23677f292c3bfa2399c80a741563840d7c9b1edc403f0d9f0",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [
+          "LICENSE"
+        ],
+        "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+      }
+    },
+    {
+      "slot": "P16",
+      "owner": "/root/p16",
+      "metadata_status": "reviewed_pending_integration",
+      "review_status": "pass",
+      "required_reviewers": 1,
+      "reports": [
+        {
+          "path": "docs/reviews/creative-v3.json",
+          "report_sha256": "2dab059b58ff03673e3a902eb05c2189642b6e9fededbd67f148eca90cfc3f6d",
+          "reviewer": "/root/review_creative",
+          "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+          "source_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+          "verdict": "pass"
+        }
+      ],
+      "passed": true,
+      "delivery": {
+        "status": "pending_remote_integration",
+        "delivered": false,
+        "main_commit": null,
+        "remote_readback": null,
+        "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+      },
+      "license_record": {
+        "files": [],
+        "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+      }
+    }
+  ],
+  "important_findings": [
+    {
+      "slot": "P08",
+      "reviewer": "/root/review_ops",
+      "report": "wrench-fixture--d5305138--p08/docs/reviews/ops-v3.json",
+      "id": "P08-OPS-V3-001",
+      "severity": "Important",
+      "status": "closed"
+    },
+    {
+      "slot": "P11",
+      "reviewer": "/root/review_systems",
+      "report": "boundary-vault--d5305138--p11/docs/reviews/systems-v3.json",
+      "id": "P11-SYS-001",
+      "severity": "Important",
+      "status": "closed"
+    },
+    {
+      "slot": "P12",
+      "reviewer": "/root/review_systems",
+      "report": "history-witness--d5305138--p12/docs/reviews/systems-v3.json",
+      "id": "P12-SYS-001",
+      "severity": "Important",
+      "status": "closed"
+    },
+    {
+      "slot": "P14",
+      "reviewer": "/root/review_creative",
+      "report": "pinjoint-score--d5305138--p14/docs/reviews/creative-v3.json",
+      "id": "P14-CR-001",
+      "severity": "Important",
+      "status": "closed"
+    },
+    {
+      "slot": "P14",
+      "reviewer": "/root/review_creative",
+      "report": "pinjoint-score--d5305138--p14/docs/reviews/creative-v3.json",
+      "id": "P14-CR-002",
+      "severity": "Important",
+      "status": "closed"
+    },
+    {
+      "slot": "P16",
+      "reviewer": "/root/review_creative",
+      "report": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.json",
+      "id": "P16-CR-001",
+      "severity": "Important",
+      "status": "closed"
+    }
+  ],
+  "P16_final_evidence_inventory": {
+    "files": 116,
+    "bytes": 6065339,
+    "all_fixed_git_blob_hashes_match": true,
+    "files_manifest": [
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout-final-index.json",
+        "bytes": 47456,
+        "sha256": "d18703e0869e3643f35ae72990eafd5a4ddc592f7dbb9c994120da573beee106"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout-preparation.json",
+        "bytes": 56791,
+        "sha256": "307cb14b37f97e8428c29f95c08eea4a585ea922e91a0b06099e5e57fff06f02"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-preparation.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-preparation.stdout.txt",
+        "bytes": 802,
+        "sha256": "dceb0b378a73cd37871405eb3f281df982d28dd90f49051a59c86f6e788de6b7"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/commands.json",
+        "bytes": 15500,
+        "sha256": "53d480a1838dc2e07de74330052264370b53398ff8fe089a4dca452d94a66f7a"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s-frame.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s-frame.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s.png",
+        "bytes": 592154,
+        "sha256": "5c83c53ac2923ce8a6caccbb0c4e80b7fb83a228246fe68fffc917b4303c0c91"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s-frame.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s-frame.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s.png",
+        "bytes": 719769,
+        "sha256": "b3be67d3ade02fec164582a1710e3d19d4234930161824ec3599578754ca6d6c"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s-frame.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s-frame.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s.png",
+        "bytes": 813597,
+        "sha256": "a57cb3b5d178d0ef53a7ba32ad18ad2540ee7627660d7bf6864c4c04b1244286"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.png",
+        "bytes": 464887,
+        "sha256": "3527b1a360f62865818b72513ae8b371c7ffacf33c93bcf8a4eef19260eab0f0"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-ffprobe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-ffprobe.stdout.txt",
+        "bytes": 271,
+        "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-full-decode.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-full-decode.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.png",
+        "bytes": 818007,
+        "sha256": "1332879200df8c4b4d4f71021e9ff5347f53ea6bebfc6a018a88e91c30e49398"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-ffprobe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-ffprobe.stdout.txt",
+        "bytes": 271,
+        "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-full-decode.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-full-decode.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/corrupt-part/pair-0864.npz.parts.json",
+        "bytes": 805,
+        "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/default-clean-restore.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/default-clean-restore.stdout.txt",
+        "bytes": 1869,
+        "sha256": "60e199a5dd522511374df1a5f72deb69daac381c9107bc2a739f15e24e51b1ba"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/derived-checkpoint-index.json",
+        "bytes": 304,
+        "sha256": "3fec8a34abfc9af150b9998e1934a446d068c7da888cd04889baadaddd401f32"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/environment.json",
+        "bytes": 311,
+        "sha256": "0733462c6b4d4bc23119f0d99001163d78b55e205fce36483896a12dc8075942"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/foreign-target/pair-0864.npz",
+        "bytes": 44,
+        "sha256": "47b5b3db5eca10ad64adb7d7069f4f804120abd54bd79b8c04a88bff9c148e22"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/foreign-target/pair-0864.npz.parts.json",
+        "bytes": 805,
+        "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.png",
+        "bytes": 838700,
+        "sha256": "edfe851252c560a96db8e40385744324175cf5b2251197a8016ecfbfd128f329"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-ffprobe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-ffprobe.stdout.txt",
+        "bytes": 271,
+        "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-full-decode.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-full-decode.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-valid-migration.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-valid-migration.stdout.txt",
+        "bytes": 611,
+        "sha256": "2e986c14fdf69a364efba34efdfb71abe872b0ea3577c73bdf5b8a41fe5d6b55"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/missing-part/pair-0864.npz.parts.json",
+        "bytes": 805,
+        "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-input-metadata.json",
+        "bytes": 9561,
+        "sha256": "e6b45b51268489830e795dc31469b7c9bf98a8c5851eef74d1338889e60001ff"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-rejected.stderr.txt",
+        "bytes": 82,
+        "sha256": "5eb147c27e0f70f93c7658d1ca4d9a7dc24e6ac62939f1c796b48cf7a39508da"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-rejected.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-corrupt-part.stderr.txt",
+        "bytes": 205,
+        "sha256": "92082b7c660beff66566918ed9c73386728d0bd0cb64a3c8af82440054580dfb"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-corrupt-part.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-foreign-target.stderr.txt",
+        "bytes": 223,
+        "sha256": "d2e20e4ec99f685b462d47d666a77f4fc93804dcdde9e280055ba624960333dd"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-foreign-target.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-missing-part.stderr.txt",
+        "bytes": 221,
+        "sha256": "c88d940bf3380b0f7baf08db5622a71cc5bcf46cd48076192349cd92c5beacea"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-missing-part.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-path-traversal.stderr.txt",
+        "bytes": 64,
+        "sha256": "bdfa2abcf17cbf334f670ade02bb1c008f4f1df813a709bbd353e2e87aaf5dee"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-path-traversal.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-reordered-parts.stderr.txt",
+        "bytes": 64,
+        "sha256": "bdfa2abcf17cbf334f670ade02bb1c008f4f1df813a709bbd353e2e87aaf5dee"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-reordered-parts.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-symlink-part.stderr.txt",
+        "bytes": 221,
+        "sha256": "68e820aa0c27fa3f192dc102cdb31c2b405055f1fe05ad56ba66ae0f5be59b42"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-symlink-part.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/path-traversal/pair-0864.npz.parts.json",
+        "bytes": 808,
+        "sha256": "853a917ade04751584d14c72b3a1b8bd03e2dd44fa96c862bacc31db0cf92373"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/protected-output.npz",
+        "bytes": 34,
+        "sha256": "8b096bc3036cfaf25bea1598f8378ee02c989b3255ffb0c5b65c859d4dc72c8c"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/reordered-parts/pair-0864.npz.parts.json",
+        "bytes": 805,
+        "sha256": "f51c7332afdd7ec3e1f7dcd2d52b7c373dbc85fe4d1de43d2a5ee47dfe4c5ad1"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/restore-idempotent.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/restore-idempotent.stdout.txt",
+        "bytes": 1899,
+        "sha256": "3c7f9ea500567b21382d764a6686373ce905b2125967aacd344890f4e9a0c7e1"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/result.json",
+        "bytes": 34886,
+        "sha256": "f0d97fde89dd6de75ef8b560cc72ca98f5364ef78f92df002785be4aeff14ece"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/symlink-part/pair-0864.npz.parts.json",
+        "bytes": 805,
+        "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01-driver.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01-driver.stdout.txt",
+        "bytes": 688,
+        "sha256": "0b6967e7a2005010a55e92ea85d44ce57a938214d62a40555c31887f60a7b6f0"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stdout.txt",
+        "bytes": 10096,
+        "sha256": "e7ecc5b8e72822b69ef1d8cc135df4395e46e36d2c0ef6851dff601d2780d681"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/changed-study.json",
+        "bytes": 604,
+        "sha256": "464184cab3e8fe3fc70b271229ed8c84cafbde05fa84ca78cc5217771db5fd44"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/commands.json",
+        "bytes": 1746,
+        "sha256": "4a224ffccdd2f2329b65667987f705e23f97db53a67f805754845dda83ee3ea6"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stderr.txt",
+        "bytes": 52,
+        "sha256": "3ce3820e4efeb37191a37bcbcc6530e6eb805f5d399a2af9b9a543c50f133893"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/result.json",
+        "bytes": 16458,
+        "sha256": "2dec16f74f22996b7014b3ae2d9baf5fd2559eed8bb62060250efe370ffd338b"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01-driver.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01-driver.stdout.txt",
+        "bytes": 116,
+        "sha256": "948c511be3f61f77f1c38b59f8cb4e73cd07f96f0d0f803df1a1eef99f36157e"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-visual-observations.json",
+        "bytes": 2377,
+        "sha256": "a3c6086b9be0408b8064a1c3c0e94c3df858582fa496526db7fd26848ea15ca5"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/finalize_p16_review.py",
+        "bytes": 18264,
+        "sha256": "8e487114c7a45b771fef32167cc68cb3c9984912e3d1017db8ac009cba1e51de"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/initial-visual-observations.json",
+        "bytes": 803,
+        "sha256": "ab7da74fea695eb42bf4c0ee29598d5364282249047f5d66c0f8bde990389d27"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/all-owner-tests.stderr.txt",
+        "bytes": 2345,
+        "sha256": "aefd778176bab5381c0c85370f2b417e0e2d16d1f780f8e4ac73cbd645bd09cb"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/all-owner-tests.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-translation/analytic-translation.png",
+        "bytes": 130384,
+        "sha256": "fbb545f347f442e4d89a63cf074671ce3ef25e96b134a5be480ffbd3a9de0908"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-translation/result.json",
+        "bytes": 3292,
+        "sha256": "0b4381ace6d8b2d2a9d516a76c7e4f2d9ca30a836fe717cf2b611d7fd9f38828"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-transport-matrix.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-transport-matrix.stdout.txt",
+        "bytes": 3056,
+        "sha256": "b3c5f5ecf6f47afdd61591e9b4b1189d3394a8fcc356920d79a5481d0ce9d2c5"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/closed-flow-conservation-oracle.json",
+        "bytes": 812,
+        "sha256": "d7487c1f32aad287044bcd7552ffb05c829a144672dc5daf54956b7e235f306d"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/commands.json",
+        "bytes": 5631,
+        "sha256": "32384f0a1f6e2910f9854f36d894ebbec9ecf8264f355982c49441a3b7fe4cd6"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/derived-array-index.json",
+        "bytes": 33685,
+        "sha256": "edaa354b44ef4593882aacf59a16821433babe49c634db6b1edc8629c6782b50"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/environment.json",
+        "bytes": 225,
+        "sha256": "4d26fd806770f2c19722b4b69aab83b95eba04a3348072910a4bac3f8e8a775a"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/independent-small-full-trajectory.csv",
+        "bytes": 1290442,
+        "sha256": "94aeac605f92b62c25431eb26090811988a8399bc1158ad4ade056f010e1f955"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/legacy-12-real-resume.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/legacy-12-real-resume.stdout.txt",
+        "bytes": 605,
+        "sha256": "868da77d16db0fb372f9c88845bf5250e9ca1bf42aa40707ab7d5e4c3b934cfd"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-first.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-first.stdout.txt",
+        "bytes": 467,
+        "sha256": "fa9c190f2f7ec0c47d55853efcfd44d92ce5b6f2b88e5b41ac19292cbee0b86f"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-second.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-second.stdout.txt",
+        "bytes": 467,
+        "sha256": "e7c46b75a3da2d7870de1e567157c0322a7438079b926dd987d4caa34d22b4b7"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-24-direct.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-24-direct.stdout.txt",
+        "bytes": 468,
+        "sha256": "1d50f1a4c497c413a582ac9127f5db0f6ff608d321f985c6ba0f71e42382d195"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/primary-ledger-difference.json",
+        "bytes": 4241,
+        "sha256": "eb6e71804959824adf56c2f5ac5ca00ffc9c920208551ce77366a724944a8715"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/release-manifest-verify.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/release-manifest-verify.stdout.txt",
+        "bytes": 195,
+        "sha256": "05c9a5ca61bc679bb833d7b2357f5e7f59013e8ee761121976854af10625ea4b"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/result.json",
+        "bytes": 10365,
+        "sha256": "838810698ed24014a59c916d2de9112b21542333577b9e699515870af3049e6b"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/small-full-duration-independent-probe.json",
+        "bytes": 3246,
+        "sha256": "aec33e94498e79d1e25a6b5648567a10eeab95a37a688952bff613a32abc841e"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01-driver.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01-driver.stdout.txt",
+        "bytes": 370,
+        "sha256": "b41d7eb52f2e1ed1bc7c18a8452050d4320b849620856e72d584d643c0a8f965"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/prepare_clean.py",
+        "bytes": 1676,
+        "sha256": "02577f880f00170cdb4d0563c309ba651b9867da7c32868bd92f59b2524c5a9d"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/production-byte-check-final.json",
+        "bytes": 12838,
+        "sha256": "19cbff8de0bd9a657c9608828069389087903a1e1bd8556b86f3d00a08e5d855"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_delivery.py",
+        "bytes": 11923,
+        "sha256": "fe699d9e30cb0886979b19481e82633f3d9c62cdebf37a34d294d363c83c094a"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_final_cli.py",
+        "bytes": 1977,
+        "sha256": "b54ddc213ae71c98b0cf7cde3349c3e6916391f9d18c259cc4faca5f2c28f701"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_numerics.py",
+        "bytes": 14516,
+        "sha256": "4865f0269a385ba5414139309d27dbd9002dfc308708c2ad0a9c2178bedb7788"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/source-binding.json",
+        "bytes": 408,
+        "sha256": "16b8b256bddaa2f6420d0b5b1cc8ed5a7d0dc0d4bcd96331eff78f612e18c903"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/source-payload.json",
+        "bytes": 55820,
+        "sha256": "75d85db6a2decd0d9ecca05964ae0a348fd417c410c6455d259744ccb9efc070"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/working-tree-check.json",
+        "bytes": 340,
+        "sha256": "53195abdfc4c086acca574ccd235d07d680923464a7f3ba8db4d13491153afb0"
+      },
+      {
+        "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review-cache-cleanup.json",
+        "bytes": 433,
+        "sha256": "f7fe68b0979fa760dc5a158d41a585e3a556e8a670f8fb78f33ec5151a88f3da"
+      }
+    ],
+    "report_json_sha256": "2dab059b58ff03673e3a902eb05c2189642b6e9fededbd67f148eca90cfc3f6d",
+    "report_markdown_sha256": "12b3d79e68904cebc10933bb9980928b4341a20347fac61b74ee80fa641c8cd0"
+  },
+  "gallery_and_release_links": {
+    "links_checked": 239,
+    "missing": [],
+    "images": [
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "bridge-ratio--d5305138--p01/evidence/study/map.png",
+        "sha256": "0a84a657deccdf57c0ca96a2b17e16427d170b815a50e18d077aa0df4570d1e8",
+        "bytes": 81149
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "sqrt-observer--d5305138--p02/evidence/study/errors.png",
+        "sha256": "ad3c9e071859b08a12916fb8217733ec2e29dd17b23c00ffadef5f2dabcccf26",
+        "bytes": 132913
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "constraint-rig--d5305138--p03/evidence/composition/convergence.png",
+        "sha256": "00484b68d0c2c98812252d7edc8c12eaafcf96e0810771b94bdb09d91908e512",
+        "bytes": 104285
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "singularity-route--d5305138--p04/evidence/escape/radial.png",
+        "sha256": "0cd19dbdc1d03205d286972788ee124d479620683f4d5cc2514a275ffe1393c5",
+        "bytes": 60022
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "plate-layout--d5305138--p07/evidence/preview-384-detail.png",
+        "sha256": "89eb5dcacbb6165599eac34f5feafaf8d4f86a46b1c1e979141d4993c216d32f",
+        "bytes": 195728
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "wrench-fixture--d5305138--p08/v3/demo/edited/adaptive.png",
+        "sha256": "c08ae62c19fb72fd542d03daefc47544885f126c34975f8cb3a0f695dbcbc39a",
+        "bytes": 294112
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "window-courier--d5305138--p09/evidence/v3/workflow/reduction-preview.png",
+        "sha256": "10bb949a5fadd596ef58ccd5281191e684aad211a8866edffcc634c2d1f06f66",
+        "bytes": 186738
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "borrow-lens--d5305138--p10/evidence/v3/loop-conflict.png",
+        "sha256": "1cd3db5688ebb789a4ce45f8cabfd1b0a097fdb8dbf822d214dd108f01603244",
+        "bytes": 80500
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "boundary-vault--d5305138--p11/evidence/demo/boundaries.png",
+        "sha256": "ca884d0b22dfcbea197d90add6389a8e473e451472dd9e17f8dba3b9891cc7c9",
+        "bytes": 122855
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "history-witness--d5305138--p12/artifacts/v3/closed.preview.png",
+        "sha256": "823647ba30f29155c3d6e84893bbdaf7edd30bda11d10f56647c31674fd49486",
+        "bytes": 79126
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "shutterwatch--d5305138--p13/evidence/v3/cooperation-preview.png",
+        "sha256": "012416966ff8a46dafd956c58701ab04da42eaa285e9fd88b5ad70b5c554e71c",
+        "bytes": 126687
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "pinjoint-score--d5305138--p14/outputs/v3/performance/contact-sheet.png",
+        "sha256": "d2f96b6b8de73176995a74faa39bd91a7b62ccc6fcfd7c29abfdcbc6ba0d6427",
+        "bytes": 140150
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "interlock-forge--d5305138--p15/evidence/v3/run/custom/media/poster.png",
+        "sha256": "f5dc85e317fd5ba13ec55139d80b749e3779a0e44e6706d219a6805d16af62f5",
+        "bytes": 851034
+      },
+      {
+        "document": "_lab/batches/20261202-d5305138/gallery.md",
+        "path": "vorticity-triptych--d5305138--p16/outputs/v3/conservative-print-preview.png",
+        "sha256": "2c80fcf7376c85434f170beace12bd5b0e9db1907650934ff5c3269622300238",
+        "bytes": 619885
+      }
+    ]
+  },
+  "RA-M001": {
+    "severity": "Minor",
+    "status": "closed",
+    "closed_by": "/root/release_audit",
+    "resolution": "Actual saved batch license policy explicitly grants no additional reuse permission for P01-P06/P16; project metadata agrees; existing and third-party licenses retain their scopes.",
+    "policy_file": "_lab/batches/20261202-d5305138/release-notes.md",
+    "policy_sha256": "a70391e98d8812dae48a7a374e220e81193f85398a4acc4d607064afab1ac79e",
+    "commit": "95c8a6a93df8ccce39e3c556e40dfd35f6e82e46"
+  },
+  "summary": {
+    "projects": 16,
+    "matching_final_pass_projects": 15,
+    "final_report_count": 23,
+    "required_final_report_count": 24,
+    "closed_important_findings": 6,
+    "pending_projects": [
+      "P13"
+    ],
+    "delivered": 0,
+    "source_files_unchanged": 3406,
+    "gallery_images": 14,
+    "RA-M001": "closed",
+    "final_release_gate": "pending"
+  }
+}

@@ -1,0 +1,13 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/unicode-6.json --seed 7 --candidates 1 --iterations 0 --out examples/output-unicode --force
+
+STDOUT
+FROZEN d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41
+9 files written to examples/output-unicode
+4 sample units; objective 0.000000; hard constraints satisfied.
+Method: exact; optimality: global_for_declared_objective.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 0.180604

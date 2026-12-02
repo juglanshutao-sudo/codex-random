@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="857" viewBox="0 0 1120 857" role="img" aria-labelledby="title desc">
+<title id="title">Window Courier observed packet timeline</title>
+<desc id="desc">Arrows link actual sends and arrivals. Vertical spacing is event order; printed ticks are time. Drops and expirations are retained.</desc>
+<rect width="1120" height="857" fill="#f7f5ee"/>
+<style>text{font-family:ui-monospace,Consolas,monospace;fill:#242926}.small{font-size:12px}.label{font-size:13px}</style>
+<text x="30" y="37" font-size="24" font-weight="700">WINDOW COURIER / OBSERVED EVENTS</text>
+<text x="30" y="61" class="small">12 source bytes · 3 seq wraps · 0 retransmits · drained</text>
+<text x="30" y="90" class="small">TICK / EVENT</text><text x="270" y="90" class="label">SENDER</text><text x="760" y="90" class="label">RECEIVER</text>
+<path d="M300 105V802 M800 105V802" stroke="#8c9690" stroke-width="1"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<text x="30" y="129" class="small">     0 /     2</text>
+<circle cx="300" cy="125" r="3.5" fill="#1a716c"/>
+<text x="835" y="129" class="small">tx 1: DATA e0:s0</text>
+<text x="30" y="152" class="small">     0 /     4</text>
+<circle cx="300" cy="148" r="3.5" fill="#1a716c"/>
+<text x="835" y="152" class="small">tx 2: DATA e0:s1</text>
+<text x="30" y="175" class="small">     1 /     6</text>
+<path d="M300 125L800 171" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="175" class="small">arrive tx 1.0</text>
+<text x="30" y="198" class="small">     1 /     9</text>
+<circle cx="800" cy="194" r="3.5" fill="#a16325"/>
+<text x="835" y="198" class="small">tx 3: ACK e0:s0</text>
+<text x="30" y="221" class="small">     1 /    12</text>
+<path d="M300 148L800 217" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="221" class="small">arrive tx 2.0</text>
+<text x="30" y="244" class="small">     1 /    15</text>
+<circle cx="800" cy="240" r="3.5" fill="#a16325"/>
+<text x="835" y="244" class="small">tx 4: ACK e0:s1</text>
+<text x="30" y="267" class="small">     2 /    18</text>
+<path d="M800 194L300 263" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="267" class="small">arrive tx 3.0</text>
+<text x="30" y="290" class="small">     2 /    21</text>
+<circle cx="300" cy="286" r="3.5" fill="#1a716c"/>
+<text x="835" y="290" class="small">tx 5: DATA e0:s2</text>
+<text x="30" y="313" class="small">     2 /    23</text>
+<path d="M800 240L300 309" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="313" class="small">arrive tx 4.0</text>
+<text x="30" y="336" class="small">     2 /    26</text>
+<circle cx="300" cy="332" r="3.5" fill="#1a716c"/>
+<text x="835" y="336" class="small">tx 6: DATA e0:s3</text>
+<text x="30" y="359" class="small">     3 /    28</text>
+<path d="M300 286L800 355" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="359" class="small">arrive tx 5.0</text>
+<text x="30" y="382" class="small">     3 /    31</text>
+<circle cx="800" cy="378" r="3.5" fill="#a16325"/>
+<text x="835" y="382" class="small">tx 7: ACK e0:s2</text>
+<text x="30" y="405" class="small">     3 /    34</text>
+<path d="M300 332L800 401" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="405" class="small">arrive tx 6.0</text>
+<text x="30" y="428" class="small">     3 /    37</text>
+<circle cx="800" cy="424" r="3.5" fill="#a16325"/>
+<text x="835" y="428" class="small">tx 8: ACK e0:s3</text>
+<text x="30" y="451" class="small">     4 /    41</text>
+<path d="M800 378L300 447" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="451" class="small">arrive tx 7.0</text>
+<text x="30" y="474" class="small">     4 /    44</text>
+<circle cx="300" cy="470" r="3.5" fill="#1a716c"/>
+<text x="835" y="474" class="small">tx 9: DATA e0:s0</text>
+<text x="30" y="497" class="small">     4 /    46</text>
+<path d="M800 424L300 493" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="497" class="small">arrive tx 8.0</text>
+<text x="30" y="520" class="small">     4 /    49</text>
+<circle cx="300" cy="516" r="3.5" fill="#1a716c"/>
+<text x="835" y="520" class="small">tx 10: DATA e0:s1</text>
+<text x="30" y="543" class="small">     5 /    51</text>
+<path d="M300 125L800 539" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="543" class="small">arrive tx 1.1</text>
+<text x="30" y="566" class="small">     5 /    54</text>
+<circle cx="800" cy="562" r="3.5" fill="#a16325"/>
+<text x="835" y="566" class="small">tx 11: ACK e0:s0</text>
+<text x="30" y="589" class="small">     5 /    57</text>
+<path d="M300 470L800 585" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="589" class="small">arrive tx 9.0</text>
+<text x="30" y="612" class="small">     5 /    60</text>
+<circle cx="800" cy="608" r="3.5" fill="#a16325"/>
+<text x="835" y="612" class="small">tx 12: ACK e0:s0</text>
+<text x="30" y="635" class="small">     5 /    61</text>
+<path d="M300 516L800 631" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="635" class="small">arrive tx 10.0</text>
+<text x="30" y="658" class="small">     5 /    64</text>
+<circle cx="800" cy="654" r="3.5" fill="#a16325"/>
+<text x="835" y="658" class="small">tx 13: ACK e0:s1</text>
+<text x="30" y="681" class="small">     6 /    67</text>
+<path d="M800 562L300 677" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="681" class="small">arrive tx 11.0</text>
+<text x="30" y="704" class="small">     6 /    70</text>
+<circle cx="300" cy="700" r="3.5" fill="#1a716c"/>
+<text x="835" y="704" class="small">tx 14: DATA e0:s2</text>
+<text x="30" y="727" class="small">     6 /    72</text>
+<path d="M800 608L300 723" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="727" class="small">arrive tx 12.0</text>
+<text x="30" y="750" class="small">     6 /    74</text>
+<path d="M800 654L300 746" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="750" class="small">arrive tx 13.0</text>
+<text x="30" y="773" class="small">     7 /    79</text>
+<path d="M300 700L800 769" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="773" class="small">arrive tx 14.0</text>
+<text x="30" y="837" class="small">First 14 transmissions. Event-order vertical scale, not a time-proportional or browser screenshot.</text></svg>

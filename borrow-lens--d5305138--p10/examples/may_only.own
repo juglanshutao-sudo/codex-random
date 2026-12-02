@@ -1,0 +1,23 @@
+# The same immutable flag correlates both branches.
+# Static union loses that relation: it reports a possible use-after-move.
+# The interpreter exhausts both flag values and finds no executable error.
+input moved_path
+owner original
+owner transferred
+entry start
+
+start:
+  new original
+  branch moved_path ? transfer : keep
+transfer:
+  move transferred <- original
+  jump joined
+keep:
+  jump joined
+joined:
+  branch moved_path ? done : read
+read:
+  use original
+  return
+done:
+  return

@@ -1,0 +1,127 @@
+{
+  "project_id": "20261202-d5305138-P14",
+  "project_directory": "pinjoint-score--d5305138--p14",
+  "reviewer": "/root/review_creative",
+  "role": "independent creative, interaction and manufacturing reviewer",
+  "implementation_participation": false,
+  "review_scope": "current frozen V1 defect reproduction plus explicitly labelled historical full review",
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "96a20c7a563a9ae9ee06f258d6d58a74f3a3060f",
+  "reviewed_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+  "historical_verdict": "changes_required",
+  "verdict": "changes_required",
+  "verdict_scope": "Two Important defects freshly reproduced on restored immutable source; historical whole-workflow logs remain lost; full later V3 revalidation still required.",
+  "historical_raw_evidence_available": false,
+  "historical_report_available": false,
+  "recovery_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "recovery_tree": "96a20c7a563a9ae9ee06f258d6d58a74f3a3060f",
+  "recovery_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+  "current_full_reverification_pending": true,
+  "commands": [
+    {
+      "phase": "current recovery",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "pinjoint-score--d5305138--p14"
+      ],
+      "exit_code": 0,
+      "result": "current files all match pinned commit"
+    },
+    {
+      "name": "nan-residual",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pinjoint",
+        "audit",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+      "exit_code": 0,
+      "seconds": 1.0919398389996786
+    },
+    {
+      "name": "nan-rotation",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pinjoint",
+        "audit",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+      "exit_code": 0,
+      "seconds": 0.8995330849998027
+    },
+    {
+      "name": "foreign-manifest-overwrite",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pinjoint",
+        "render",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory",
+        "--fps",
+        "1",
+        "--formats",
+        "sheet",
+        "--force"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+      "exit_code": 0,
+      "seconds": 0.8457356140002048
+    }
+  ],
+  "findings": [
+    {
+      "id": "P14-CR-001",
+      "severity": "Important",
+      "status": "open",
+      "evidence_status": "freshly_reproduced_after_recovery",
+      "title": "Audit accepts NaN residual and rotation",
+      "correction_owner": "/root/p14",
+      "reproduced_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+      "recheck": "awaiting corrected owner version; issue remains open",
+      "evidence": [
+        "docs/reviews/creative-v1-evidence/recovery_probes.py",
+        "docs/reviews/creative-v1-evidence/recovery-probes-01/nonfinite-audit-results.json"
+      ]
+    },
+    {
+      "id": "P14-CR-002",
+      "severity": "Important",
+      "status": "open",
+      "evidence_status": "freshly_reproduced_after_recovery",
+      "title": "Force export deletes unrelated directory contents with a generic manifest",
+      "correction_owner": "/root/p14",
+      "reproduced_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+      "recheck": "awaiting corrected owner version; issue remains open",
+      "evidence": [
+        "docs/reviews/creative-v1-evidence/recovery_probes.py",
+        "docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory-overwrite.json"
+      ]
+    }
+  ],
+  "report": "docs/reviews/creative-v1.md",
+  "evidence_paths": [
+    "docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+    "docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+    "docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+    "docs/reviews/creative-v1-evidence/recovery_probes.py",
+    "docs/reviews/creative-v1-evidence/recovery-probes-01/commands.json",
+    "docs/reviews/creative-v1-evidence/recovery-probes-01/summary.json"
+  ],
+  "historical_raw_warning": "Old command logs, scripts, replay files, reviewer images and independent results were lost; do not claim those paths exist.",
+  "historical_review": {
+    "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+    "reviewed_tree": "96a20c7a563a9ae9ee06f258d6d58a74f3a3060f",
+    "reviewed_source_sha256": "9c41d9b021247018779ccc04178378786c18b279497083bc512915e42126e0e2",
+    "historical_verdict": "changes_required"
+  },
+  "reviewed_remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "current_reproduction_summary": "Both original Important defects confirmed again by real CLI execution on a5fb; all three triggering commands exited 0, which is the undesired behavior."
+}

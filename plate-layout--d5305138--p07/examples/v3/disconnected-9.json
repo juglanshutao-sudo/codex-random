@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "Disconnected components and isolate",
+  "plate": {
+    "rows": 1,
+    "columns": 9,
+    "plate_id": "DISCONNECTED-COMPONENTS-AND-IS"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 5
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 2
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay.",
+  "reserved": [
+    "A8"
+  ],
+  "controls": [
+    {
+      "control_id": "Q",
+      "kind": "blank",
+      "wells": [
+        "A4"
+      ]
+    }
+  ],
+  "fixed_samples": [
+    {
+      "sample_id": "A",
+      "technical_replicate": 1,
+      "well": "A9"
+    },
+    {
+      "sample_id": "A",
+      "technical_replicate": 2,
+      "well": "A1"
+    }
+  ]
+}

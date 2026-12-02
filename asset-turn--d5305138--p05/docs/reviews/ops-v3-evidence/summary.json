@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "completed": "2026-12-02T14:24:51.548475+00:00",
+  "minute_calendar_cases": 576,
+  "custody_cases": 84,
+  "cli_commands": 50,
+  "command_count": 53,
+  "assertion_failures": 0,
+  "concurrent_races": 2,
+  "isolated_runtime_modules": [
+    "counter.py",
+    "desk.py",
+    "journal.py",
+    "planner.py"
+  ],
+  "fresh_process_reopen": true,
+  "backup_restore_audit_and_state_equal": true,
+  "invalid_input_rollbacks": true,
+  "forged_derived_plan_rejected": true,
+  "outcome": "pass"
+}

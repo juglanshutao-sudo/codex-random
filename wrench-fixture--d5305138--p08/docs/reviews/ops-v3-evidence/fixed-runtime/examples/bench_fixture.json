@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "Four-contact machining fixture",
+  "description": "Synthetic teaching example, not hardware measurements. All enabled contacts are assumed present.",
+  "units": {"position": "mm", "force": "N", "moment": "N*m"},
+  "reference_origin": [0, 0],
+  "outline": [[-60,-25],[60,-25],[60,35],[-60,35]],
+  "contacts": [
+    {"id":"left_jaw","position":[-60,0],"normal":[1,0],"mu":0.45,"normal_cap":80},
+    {"id":"right_jaw","position":[60,0],"normal":[-1,0],"mu":0.45,"normal_cap":80},
+    {"id":"support_A","position":[-35,-25],"normal":[0,1],"mu":0.25,"normal_cap":90},
+    {"id":"support_B","position":[35,-25],"normal":[0,1],"mu":0.25,"normal_cap":90}
+  ],
+  "load_cases": [
+    {"id":"drilling","wrench":[35,-90,3.2],"tolerance":[5,8,0.3]},
+    {"id":"milling","wrench":[70,-50,4.5],"tolerance":[8,8,0.4]},
+    {"id":"uplift","wrench":[0,50,1],"tolerance":[3,4,0.1]},
+    {"id":"overturn","wrench":[100,-180,15],"tolerance":[0,0,0]}
+  ]
+}

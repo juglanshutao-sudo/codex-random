@@ -1,0 +1,112 @@
+test_duplicate_report_does_not_renew_expiry (tests.test_cooperation.CorridorCaseContract.test_duplicate_report_does_not_renew_expiry) ... ok
+test_equal_quality_tie_and_multiple_roster_slots_are_deterministic (tests.test_cooperation.CorridorCaseContract.test_equal_quality_tie_and_multiple_roster_slots_are_deterministic) ... ok
+test_listener_moves_to_different_fresh_and_aged_posts (tests.test_cooperation.CorridorCaseContract.test_listener_moves_to_different_fresh_and_aged_posts) ... ok
+test_local_evidence_quality_assigns_one_investigator (tests.test_cooperation.CorridorCaseContract.test_local_evidence_quality_assigns_one_investigator) ... ok
+test_narrow_crossing_wins_over_open_floor_without_actor_input (tests.test_cooperation.CorridorCaseContract.test_narrow_crossing_wins_over_open_floor_without_actor_input) ... FAIL
+test_new_local_sighting_replaces_borrowed_perimeter_task (tests.test_cooperation.CorridorCaseContract.test_new_local_sighting_replaces_borrowed_perimeter_task) ... ok
+test_report_age_boundary_and_expiry_cannot_be_extended (tests.test_cooperation.CorridorCaseContract.test_report_age_boundary_and_expiry_cannot_be_extended) ... ok
+test_report_never_relays_and_completed_search_cannot_reopen (tests.test_cooperation.CorridorCaseContract.test_report_never_relays_and_completed_search_cannot_reopen) ... ok
+test_actual_report_transport_respects_closed_door (tests.test_cooperation.IndependentAcoustics.test_actual_report_transport_respects_closed_door) ... ERROR
+test_eighty_maps_against_bellman_ford_model (tests.test_cooperation.IndependentAcoustics.test_eighty_maps_against_bellman_ford_model) ... ok
+test_all_observations_precede_guard_updates (tests.test_cooperation.InformationBoundary.test_all_observations_precede_guard_updates) ... ok
+test_eight_hidden_positions_leave_active_cooperation_identical (tests.test_cooperation.InformationBoundary.test_eight_hidden_positions_leave_active_cooperation_identical) ... ok
+test_intel_does_not_track_unheard_hidden_assignments (tests.test_cooperation.InformationBoundary.test_intel_does_not_track_unheard_hidden_assignments) ... ok
+test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) ... 
+  test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='use lamp0') ... ERROR
+  test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='cover lamp0') ... ERROR
+test_frozen_legacy_files_match_before_change_manifest (tests.test_cooperation.VersionBoundary.test_frozen_legacy_files_match_before_change_manifest) ... ok
+test_rules_one_is_refused_before_touching_current_session (tests.test_cooperation.VersionBoundary.test_rules_one_is_refused_before_touching_current_session) ... ERROR
+
+======================================================================
+ERROR: test_actual_report_transport_respects_closed_door (tests.test_cooperation.IndependentAcoustics.test_actual_report_transport_respects_closed_door)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 162, in test_actual_report_transport_respects_closed_door
+    s.command('start 0')
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 580, in command
+    self.history.append(dict(command=" ".join(words), digest=self.digest(), public=self.public_summary()))
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 597, in public_summary
+    map=["".join(row) for row in map_cells(self)], remembered_guards=deepcopy(w["memory"]),
+                                 ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/render.py", line 81, in map_cells
+    cells[y][x] = "X" if o["main"] else "o"
+    ~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='use lamp0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 40, in test_extinguished_or_covered_lamp_advances_the_lesson
+    self.assertTrue(s.command(action).ok)
+                    ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 580, in command
+    self.history.append(dict(command=" ".join(words), digest=self.digest(), public=self.public_summary()))
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 597, in public_summary
+    map=["".join(row) for row in map_cells(self)], remembered_guards=deepcopy(w["memory"]),
+                                 ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/render.py", line 81, in map_cells
+    cells[y][x] = "X" if o["main"] else "o"
+    ~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='cover lamp0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 40, in test_extinguished_or_covered_lamp_advances_the_lesson
+    self.assertTrue(s.command(action).ok)
+                    ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 580, in command
+    self.history.append(dict(command=" ".join(words), digest=self.digest(), public=self.public_summary()))
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 597, in public_summary
+    map=["".join(row) for row in map_cells(self)], remembered_guards=deepcopy(w["memory"]),
+                                 ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/render.py", line 81, in map_cells
+    cells[y][x] = "X" if o["main"] else "o"
+    ~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_rules_one_is_refused_before_touching_current_session (tests.test_cooperation.VersionBoundary.test_rules_one_is_refused_before_touching_current_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 225, in test_rules_one_is_refused_before_touching_current_session
+    current.command('start 0')
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 580, in command
+    self.history.append(dict(command=" ".join(words), digest=self.digest(), public=self.public_summary()))
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/engine.py", line 597, in public_summary
+    map=["".join(row) for row in map_cells(self)], remembered_guards=deepcopy(w["memory"]),
+                                 ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/shutterwatch/render.py", line 81, in map_cells
+    cells[y][x] = "X" if o["main"] else "o"
+    ~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_narrow_crossing_wins_over_open_floor_without_actor_input (tests.test_cooperation.CorridorCaseContract.test_narrow_crossing_wins_over_open_floor_without_actor_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 86, in test_narrow_crossing_wins_over_open_floor_without_actor_input
+    self.assertEqual(posts[0], ((7, 3), 'e'))
+AssertionError: Tuples differ: ((6, 5), 's') != ((7, 3), 'e')
+
+First differing element 0:
+(6, 5)
+(7, 3)
+
+- ((6, 5), 's')
+?   ^  ^    ^
+
++ ((7, 3), 'e')
+?   ^  ^    ^
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.599s
+
+FAILED (failures=1, errors=4)

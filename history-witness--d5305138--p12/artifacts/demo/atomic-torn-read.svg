@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" role="img" aria-labelledby="title description">
+<title id="title">History Witness — invocation intervals</title>
+<desc id="description">Calls and actual responses in recorded event order. Dashed open intervals are pending or uncertain; numbered circles show a valid witness order, not measured linearization timestamps. Summarized operation details follow; complete data remains in the JSON history.</desc>
+<rect width="1240" height="620" fill="#f5f3ec"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="42.00" font-size="13" fill="#59645d" font-weight="700" text-anchor="start">HISTORY WITNESS</text>
+<text x="32.00" y="84.00" font-size="29" fill="#182a24" font-weight="700" text-anchor="start">Concurrent operations, one exact question</text>
+<text x="32.00" y="118.00" font-size="15" fill="#26332f" font-weight="400" text-anchor="start">keyed-register  /  2 operations  /  logical</text>
+<text x="1208.00" y="42.00" font-size="16" fill="#a93d27" font-weight="700" text-anchor="end">NONLINEARIZABLE</text>
+<text x="1208.00" y="118.00" font-size="13" fill="#a93d27" font-weight="400" text-anchor="end">search_exhausted</text>
+<line x1="32" x2="1208" y1="142" y2="142" stroke="#c9cfc2"/>
+<text x="32.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">OPERATION / CLIENT</text>
+<text x="272.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">RECORDED EVENT ORDER   →</text>
+<line x1="272.00" x2="272.00" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="272.00" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">0</text>
+<line x1="455.20" x2="455.20" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="455.20" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">1</text>
+<line x1="638.40" x2="638.40" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="638.40" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">2</text>
+<line x1="821.60" x2="821.60" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="821.60" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">3</text>
+<line x1="1004.80" x2="1004.80" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="1004.80" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">4</text>
+<line x1="1188.00" x2="1188.00" y1="180" y2="322" stroke="#dbe0d5"/>
+<text x="1188.00" y="346.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">5</text>
+<text x="32.00" y="210.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">atomic-write</text>
+<text x="32.00" y="230.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write_many / ok</text>
+<g><title>atomic-write write_many {&quot;values&quot;:{&quot;a&quot;:1,&quot;b&quot;:1}} — ok null</title>
+<line x1="455.20" x2="1004.80" y1="212" y2="212" stroke="#a93d27" stroke-width="10" stroke-linecap="round"/>
+<line x1="455.20" x2="455.20" y1="200" y2="224" stroke="#a93d27" stroke-width="2"/>
+<line x1="1004.80" x2="1004.80" y1="200" y2="224" stroke="#a93d27" stroke-width="2"/>
+</g>
+<text x="32.00" y="274.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">torn-snapshot</text>
+<text x="32.00" y="294.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">read_many / ok</text>
+<g><title>torn-snapshot read_many {&quot;keys&quot;:[&quot;a&quot;,&quot;b&quot;]} — ok {&quot;a&quot;:1,&quot;b&quot;:0}</title>
+<line x1="638.40" x2="821.60" y1="276" y2="276" stroke="#a93d27" stroke-width="10" stroke-linecap="round"/>
+<line x1="638.40" x2="638.40" y1="264" y2="288" stroke="#a93d27" stroke-width="2"/>
+<line x1="821.60" x2="821.60" y1="264" y2="288" stroke="#a93d27" stroke-width="2"/>
+</g>
+<text x="32.00" y="366.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">READING THIS EVIDENCE</text>
+<text x="272.00" y="366.00" font-size="12" fill="#26332f" font-weight="400" text-anchor="start">Caps = call / response. Dashed = unresolved; diamond = info event. Circles = witness order, not time.</text>
+<line x1="32" x2="1208" y1="386" y2="386" stroke="#c9cfc2"/>
+<text x="32.00" y="414.00" font-size="13" fill="#a93d27" font-weight="700" text-anchor="start">—  atomic-write</text>
+<text x="272.00" y="414.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write_many({&quot;values&quot;:{&quot;a&quot;:1,&quot;b&quot;:1}})</text>
+<text x="272.00" y="435.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ null</text>
+<text x="32.00" y="476.00" font-size="13" fill="#a93d27" font-weight="700" text-anchor="start">—  torn-snapshot</text>
+<text x="272.00" y="476.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">read_many({&quot;keys&quot;:[&quot;a&quot;,&quot;b&quot;]})</text>
+<text x="272.00" y="497.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ {&quot;a&quot;:1,&quot;b&quot;:0}</text>
+<text x="32.00" y="594.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="start">SHA-256 1954c5094f6e06285ee5c3f9ef93d6d842c0eea1d4877cec8f64dae965342bf2  ·  Rendered SVG, no browser capture</text>
+</g></svg>

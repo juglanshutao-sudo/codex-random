@@ -1,0 +1,184 @@
+{
+  "fingerprint": "eb0f37590cb91f559b950143a2b7216f4f182ebecb7fadceb76efec259c8a91a",
+  "start_frame": 1152,
+  "end_frame": 1440,
+  "frames": 288,
+  "initial_physical_sha256": "c6338d9283afd605bee6600d48bb74abb0700306764c2eefeb4108456a55cce5",
+  "final_physical_sha256": "1710b74cf51eeb7e8739e93cddbd3d531ca5fdea8fcf9a9e15d81f50be283b20",
+  "complete_pair_sha256": "4bb31cb809c4af57e7148b2819c22e16d3ace9b3749d5ad28b03b0e92cee87e2",
+  "checkpoint_sha256": "e5e3eeab2bd1330be8a4c3564664c4086bc928809a496e16ae81f8fc342a5aa5",
+  "movie_sha256": {
+    "comparison": "4602e4adb3ffe96d96b2075a095ed6a610a37c65336556c4a859f86dca8ff09d",
+    "conservative": "255a073a776b96fbe68b3801111fc3c70f48f44784222e9bf5dc7e8a317699a3"
+  },
+  "movie_bytes": {
+    "comparison": 1203992,
+    "conservative": 1468145
+  },
+  "ffprobe": {
+    "comparison": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_read_frames": "288"
+        }
+      ]
+    },
+    "conservative": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_read_frames": "288"
+        }
+      ]
+    }
+  },
+  "encoder_commands": {
+    "comparison": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-y",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-s",
+      "1920x1080",
+      "-r",
+      "24",
+      "-i",
+      "-",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "outputs/v3/segments/comparison-1152-1440.mp4"
+    ],
+    "conservative": [
+      "ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-y",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "rgb24",
+      "-s",
+      "1920x1080",
+      "-r",
+      "24",
+      "-i",
+      "-",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-threads",
+      "2",
+      "outputs/v3/segments/conservative-1152-1440.mp4"
+    ]
+  },
+  "wall_seconds": 444.7770477690001,
+  "ledger": {
+    "bounded-maccormack": {
+      "expected": [
+        0.05184451812065431,
+        0.05184451812049337
+      ],
+      "deposited": [
+        0.0840032198082868,
+        0.08400321980802417
+      ],
+      "decay_sink": [
+        0.03215870168763229,
+        0.032158701687530884
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        0.005276489577888302,
+        0.003971376247040345
+      ],
+      "max_abs_residual": [
+        0.0040090551507263525,
+        0.0031783144791833473
+      ],
+      "transport_seconds": 511.36999882602504,
+      "scalar_subcycles": 1733
+    },
+    "fct-mc-ssp2": {
+      "expected": [
+        0.05184451812065431,
+        0.05184451812049337
+      ],
+      "deposited": [
+        0.0840032198082868,
+        0.08400321980802417
+      ],
+      "decay_sink": [
+        0.03215870168763229,
+        0.032158701687530884
+      ],
+      "saturation_sink": [
+        0.0,
+        0.0
+      ],
+      "geometry_sink": [
+        0.0,
+        0.0
+      ],
+      "advection_defect_sum": [
+        4.163336342344337e-17,
+        -1.3877787807814457e-16
+      ],
+      "max_abs_residual": [
+        5.134781488891349e-16,
+        3.7470027081099033e-16
+      ],
+      "transport_seconds": 1568.280861319011,
+      "scalar_subcycles": 4982
+    }
+  },
+  "max_fine_divergence": 1.1344284886471989e-11,
+  "max_scalar_cfl": 0.7998279544223482,
+  "flow_chain": "50abe92e5a9aeeede21b3cb400acf108538335e88d1f9f72cd6c350b0f9765e9",
+  "historical_v1_velocity_pressure_array_equality": {
+    "u": true,
+    "v": true,
+    "p": true
+  },
+  "structure": {}
+}

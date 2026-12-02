@@ -1,0 +1,1375 @@
+[
+  {
+    "file": "legacy-0588.npz",
+    "bytes": 3626604,
+    "sha256": "ea73a11fdd8e2606062e6f1234eea01e92c9e445a6cdd184b08228954c69750d",
+    "metadata": {
+      "format": "tidal-checkpoint-2",
+      "version": "mac-rk2-transport-2",
+      "geometry_version": "cell-centre-mask-end-of-step-1",
+      "config": {
+        "nx": 320,
+        "ny": 180,
+        "dye_scale": 3,
+        "fps": 24,
+        "time_scale": 0.38,
+        "viscosity": 1.6e-05,
+        "drag": 0.085,
+        "cfl": 0.75,
+        "dye_dtype": "float32",
+        "dye_scheme": "bounded-maccormack",
+        "scalar_velocity": "bilinear",
+        "transport_cfl": 0.8
+      },
+      "score": {
+        "schema": "tidal-score-1",
+        "title": "潮痕三联 / TIDEMARKS",
+        "seed": 1139,
+        "duration": 72,
+        "fps": 24,
+        "direction": "seam",
+        "chapters": [
+          {
+            "name": "分离",
+            "english": "SEPARATION",
+            "start": 0,
+            "end": 24
+          },
+          {
+            "name": "交换",
+            "english": "EXCHANGE",
+            "start": 24,
+            "end": 48
+          },
+          {
+            "name": "余韵",
+            "english": "AFTERIMAGE",
+            "start": 48,
+            "end": 72
+          }
+        ],
+        "geometry": {
+          "kind": "seam",
+          "gate_x": 0.5,
+          "gate_width": 0.018
+        },
+        "apertures": [
+          {
+            "frame": 0,
+            "gap": 0.0
+          },
+          {
+            "frame": 576,
+            "gap": 0.065
+          },
+          {
+            "frame": 588,
+            "gap": 0.13
+          },
+          {
+            "frame": 600,
+            "gap": 0.195
+          },
+          {
+            "frame": 612,
+            "gap": 0.26
+          },
+          {
+            "frame": 624,
+            "gap": 0.325
+          },
+          {
+            "frame": 636,
+            "gap": 0.39
+          },
+          {
+            "frame": 648,
+            "gap": 0.455
+          },
+          {
+            "frame": 660,
+            "gap": 0.52
+          }
+        ],
+        "forces": [
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.305,
+            "y": 0.46,
+            "radius": 0.19,
+            "strength": 0.071,
+            "ramp": 3.0,
+            "phase": 0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.695,
+            "y": 0.54,
+            "radius": 0.19,
+            "strength": 0.064,
+            "ramp": 3.0,
+            "phase": -0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 21,
+            "end": 45,
+            "x": 0.5,
+            "y": 0.5,
+            "radius": 0.26,
+            "strength": 0.085,
+            "ramp": 3.0,
+            "phase": 0.0
+          },
+          {
+            "kind": "jet",
+            "start": 24,
+            "end": 39,
+            "x": 0.48,
+            "y": 0.43,
+            "radius": 0.16,
+            "strength": 0.026,
+            "angle": -0.3,
+            "ramp": 4.0
+          },
+          {
+            "kind": "jet",
+            "start": 28,
+            "end": 43,
+            "x": 0.53,
+            "y": 0.59,
+            "radius": 0.15,
+            "strength": 0.026,
+            "angle": 2.84,
+            "ramp": 4.0
+          }
+        ],
+        "emitters": [
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 0,
+            "x": 0.285,
+            "y": 0.36,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 16,
+            "phase": 0.03883752483750441,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 1,
+            "x": 0.715,
+            "y": 0.64,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 17,
+            "phase": 3.1027524751624953,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 0,
+            "x": 0.395,
+            "y": 0.39,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 0.4,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 1,
+            "x": 0.605,
+            "y": 0.61,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 3.54,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          }
+        ],
+        "material": {
+          "name": "mineral-on-bone",
+          "paper_seed": 2039,
+          "dye_decay": 0.012,
+          "afterimage_decay": 0.075
+        },
+        "print_seconds": [
+          20.0,
+          42.0,
+          63.0
+        ],
+        "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+      },
+      "score_hash": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+      "frame": 588,
+      "gap": 0.065,
+      "geometry_sha256": "56788df065a579d728598520ea4243b907fc0c0d0b865552fe141dd87906fc36",
+      "state_hash": "4d4366c241eca1a185816b441311e64c27a4f2bbc482728227043aa585f34b35"
+    },
+    "arrays": {
+      "u": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          321
+        ],
+        "array_sha256": "05ca9d4422a8029623e56b2c1c1bcd3af416f64645986b1775b4fffa75c9ca5b"
+      },
+      "v": {
+        "dtype": "<f8",
+        "shape": [
+          181,
+          320
+        ],
+        "array_sha256": "22f0b006495aef957ddc4816077de201669862abc3b3067b2b270cde38a6952a"
+      },
+      "p": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          320
+        ],
+        "array_sha256": "f6e1fe574de28117ec81351a756d4f495355e993f6e8de306aa05dad448e97f9"
+      },
+      "dye": {
+        "dtype": "<f4",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "01d5269ec2cfadc2bcfd0d5882e35daad3ed814fd9a94ed35de2544eb026c021"
+      }
+    }
+  },
+  {
+    "file": "pair-split-0600.npz",
+    "bytes": 17034309,
+    "sha256": "0ef6f8fe3e816c6cb2ee926e5924fbf8f598b08098a170efec6f9d23cc9c54ac",
+    "metadata": {
+      "format": "tidal-pair-checkpoint-1",
+      "numerical_version": "mac-rk2-transport-2",
+      "study": {
+        "dye_dtype": "float64",
+        "dye_scale": 3,
+        "fps": 24,
+        "frames": 1728,
+        "methods": [
+          "bounded-maccormack",
+          "fct-mc-ssp2"
+        ],
+        "nx": 320,
+        "ny": 180,
+        "print_seconds": [
+          20,
+          42,
+          63
+        ],
+        "protocol": "docs/transport-v3-protocol.md",
+        "sample_seconds": [
+          1,
+          8,
+          16,
+          23,
+          25,
+          32,
+          40,
+          47,
+          49,
+          56,
+          64,
+          71
+        ],
+        "scalar_velocity": "rt0",
+        "schema": "tidal-transport-study-1",
+        "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+        "transport_cfl": 0.8,
+        "video_size": [
+          1920,
+          1080
+        ]
+      },
+      "score": {
+        "schema": "tidal-score-1",
+        "title": "潮痕三联 / TIDEMARKS",
+        "seed": 1139,
+        "duration": 72,
+        "fps": 24,
+        "direction": "seam",
+        "chapters": [
+          {
+            "name": "分离",
+            "english": "SEPARATION",
+            "start": 0,
+            "end": 24
+          },
+          {
+            "name": "交换",
+            "english": "EXCHANGE",
+            "start": 24,
+            "end": 48
+          },
+          {
+            "name": "余韵",
+            "english": "AFTERIMAGE",
+            "start": 48,
+            "end": 72
+          }
+        ],
+        "geometry": {
+          "kind": "seam",
+          "gate_x": 0.5,
+          "gate_width": 0.018
+        },
+        "apertures": [
+          {
+            "frame": 0,
+            "gap": 0.0
+          },
+          {
+            "frame": 576,
+            "gap": 0.065
+          },
+          {
+            "frame": 588,
+            "gap": 0.13
+          },
+          {
+            "frame": 600,
+            "gap": 0.195
+          },
+          {
+            "frame": 612,
+            "gap": 0.26
+          },
+          {
+            "frame": 624,
+            "gap": 0.325
+          },
+          {
+            "frame": 636,
+            "gap": 0.39
+          },
+          {
+            "frame": 648,
+            "gap": 0.455
+          },
+          {
+            "frame": 660,
+            "gap": 0.52
+          }
+        ],
+        "forces": [
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.305,
+            "y": 0.46,
+            "radius": 0.19,
+            "strength": 0.071,
+            "ramp": 3.0,
+            "phase": 0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.695,
+            "y": 0.54,
+            "radius": 0.19,
+            "strength": 0.064,
+            "ramp": 3.0,
+            "phase": -0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 21,
+            "end": 45,
+            "x": 0.5,
+            "y": 0.5,
+            "radius": 0.26,
+            "strength": 0.085,
+            "ramp": 3.0,
+            "phase": 0.0
+          },
+          {
+            "kind": "jet",
+            "start": 24,
+            "end": 39,
+            "x": 0.48,
+            "y": 0.43,
+            "radius": 0.16,
+            "strength": 0.026,
+            "angle": -0.3,
+            "ramp": 4.0
+          },
+          {
+            "kind": "jet",
+            "start": 28,
+            "end": 43,
+            "x": 0.53,
+            "y": 0.59,
+            "radius": 0.15,
+            "strength": 0.026,
+            "angle": 2.84,
+            "ramp": 4.0
+          }
+        ],
+        "emitters": [
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 0,
+            "x": 0.285,
+            "y": 0.36,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 16,
+            "phase": 0.03883752483750441,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 1,
+            "x": 0.715,
+            "y": 0.64,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 17,
+            "phase": 3.1027524751624953,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 0,
+            "x": 0.395,
+            "y": 0.39,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 0.4,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 1,
+            "x": 0.605,
+            "y": 0.61,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 3.54,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          }
+        ],
+        "material": {
+          "name": "mineral-on-bone",
+          "paper_seed": 2039,
+          "dye_decay": 0.012,
+          "afterimage_decay": 0.075
+        },
+        "print_seconds": [
+          20.0,
+          42.0,
+          63.0
+        ],
+        "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+      },
+      "frame": 600,
+      "gap": 0.13,
+      "flow_chain": "a9b6c1542175e62da087e10e516fad7d885db748d4391e1441c496f7a8196e34",
+      "ledger": {
+        "bounded-maccormack": {
+          "expected": [
+            0.058679302735115096,
+            0.05867930273364255
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0038507040691388977,
+            0.00385070406913205
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            2.677706566177329e-05,
+            1.4517412067129032e-05
+          ],
+          "max_abs_residual": [
+            2.6662772511690247e-05,
+            1.4502747423726647e-05
+          ],
+          "transport_seconds": 187.3757901659983,
+          "scalar_subcycles": 600
+        },
+        "fct-mc-ssp2": {
+          "expected": [
+            0.058679302735115096,
+            0.05867930273364255
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0038507040691388977,
+            0.00385070406913205
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            0.0,
+            -4.163336342344337e-17
+          ],
+          "max_abs_residual": [
+            2.8449465006019636e-16,
+            1.8041124150158794e-16
+          ],
+          "transport_seconds": 516.4242957240012,
+          "scalar_subcycles": 1538
+        }
+      },
+      "max_fine_divergence": 1.1344284886471989e-11,
+      "max_scalar_cfl": 0.7996084302398941,
+      "control_state": "c10416e32916413be1bf1477d22eff859f53c9047d63529fe5910b8da7597bc7",
+      "conservative_state": "4a3cd624507ce81f91c5c04ff0ddfc4949548f807c12e5b96248b7fdc1ed32ad",
+      "pair_sha256": "8abd4ffb20996d0fb5a922080c9b63290c8a6fa9c43fa21757386d9f2c8e1fc6"
+    },
+    "arrays": {
+      "u": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          321
+        ],
+        "array_sha256": "704cd92695a4ee2125ac0447646bd6a6174bb1cede92d61d659f61051e2fb92a"
+      },
+      "v": {
+        "dtype": "<f8",
+        "shape": [
+          181,
+          320
+        ],
+        "array_sha256": "545b271acb8b1f5f7f6d526ec558e2e8cc2bb64f973caced625dd3c645e9a909"
+      },
+      "p": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          320
+        ],
+        "array_sha256": "2ac7cf346e14600a5d512f55e0463113081dbffa43037e2b57d493bbcd769f0c"
+      },
+      "control_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "0ec469b6b2af24156c0247c210cef38b1736ec5783e083a69faa80d7efc2154a"
+      },
+      "conservative_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "0f0a966a3b3c6377ad406dc84f84b6181e08f056b331d38f8ee6967c2c164d7a"
+      }
+    }
+  },
+  {
+    "file": "pair-split-0588.npz",
+    "bytes": 17021537,
+    "sha256": "26b8718746dab958310e216c5f7bcf6f802341d01a6b78257939346d982b2b05",
+    "metadata": {
+      "format": "tidal-pair-checkpoint-1",
+      "numerical_version": "mac-rk2-transport-2",
+      "study": {
+        "dye_dtype": "float64",
+        "dye_scale": 3,
+        "fps": 24,
+        "frames": 1728,
+        "methods": [
+          "bounded-maccormack",
+          "fct-mc-ssp2"
+        ],
+        "nx": 320,
+        "ny": 180,
+        "print_seconds": [
+          20,
+          42,
+          63
+        ],
+        "protocol": "docs/transport-v3-protocol.md",
+        "sample_seconds": [
+          1,
+          8,
+          16,
+          23,
+          25,
+          32,
+          40,
+          47,
+          49,
+          56,
+          64,
+          71
+        ],
+        "scalar_velocity": "rt0",
+        "schema": "tidal-transport-study-1",
+        "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+        "transport_cfl": 0.8,
+        "video_size": [
+          1920,
+          1080
+        ]
+      },
+      "score": {
+        "schema": "tidal-score-1",
+        "title": "潮痕三联 / TIDEMARKS",
+        "seed": 1139,
+        "duration": 72,
+        "fps": 24,
+        "direction": "seam",
+        "chapters": [
+          {
+            "name": "分离",
+            "english": "SEPARATION",
+            "start": 0,
+            "end": 24
+          },
+          {
+            "name": "交换",
+            "english": "EXCHANGE",
+            "start": 24,
+            "end": 48
+          },
+          {
+            "name": "余韵",
+            "english": "AFTERIMAGE",
+            "start": 48,
+            "end": 72
+          }
+        ],
+        "geometry": {
+          "kind": "seam",
+          "gate_x": 0.5,
+          "gate_width": 0.018
+        },
+        "apertures": [
+          {
+            "frame": 0,
+            "gap": 0.0
+          },
+          {
+            "frame": 576,
+            "gap": 0.065
+          },
+          {
+            "frame": 588,
+            "gap": 0.13
+          },
+          {
+            "frame": 600,
+            "gap": 0.195
+          },
+          {
+            "frame": 612,
+            "gap": 0.26
+          },
+          {
+            "frame": 624,
+            "gap": 0.325
+          },
+          {
+            "frame": 636,
+            "gap": 0.39
+          },
+          {
+            "frame": 648,
+            "gap": 0.455
+          },
+          {
+            "frame": 660,
+            "gap": 0.52
+          }
+        ],
+        "forces": [
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.305,
+            "y": 0.46,
+            "radius": 0.19,
+            "strength": 0.071,
+            "ramp": 3.0,
+            "phase": 0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.695,
+            "y": 0.54,
+            "radius": 0.19,
+            "strength": 0.064,
+            "ramp": 3.0,
+            "phase": -0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 21,
+            "end": 45,
+            "x": 0.5,
+            "y": 0.5,
+            "radius": 0.26,
+            "strength": 0.085,
+            "ramp": 3.0,
+            "phase": 0.0
+          },
+          {
+            "kind": "jet",
+            "start": 24,
+            "end": 39,
+            "x": 0.48,
+            "y": 0.43,
+            "radius": 0.16,
+            "strength": 0.026,
+            "angle": -0.3,
+            "ramp": 4.0
+          },
+          {
+            "kind": "jet",
+            "start": 28,
+            "end": 43,
+            "x": 0.53,
+            "y": 0.59,
+            "radius": 0.15,
+            "strength": 0.026,
+            "angle": 2.84,
+            "ramp": 4.0
+          }
+        ],
+        "emitters": [
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 0,
+            "x": 0.285,
+            "y": 0.36,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 16,
+            "phase": 0.03883752483750441,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 1,
+            "x": 0.715,
+            "y": 0.64,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 17,
+            "phase": 3.1027524751624953,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 0,
+            "x": 0.395,
+            "y": 0.39,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 0.4,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 1,
+            "x": 0.605,
+            "y": 0.61,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 3.54,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          }
+        ],
+        "material": {
+          "name": "mineral-on-bone",
+          "paper_seed": 2039,
+          "dye_decay": 0.012,
+          "afterimage_decay": 0.075
+        },
+        "print_seconds": [
+          20.0,
+          42.0,
+          63.0
+        ],
+        "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+      },
+      "frame": 588,
+      "gap": 0.065,
+      "flow_chain": "5a493d760e735e195218b8c1845f0a7572822be17bb405dba558b951e90789fd",
+      "ledger": {
+        "bounded-maccormack": {
+          "expected": [
+            0.058813244180575604,
+            0.05881324417909968
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0037167626236783995,
+            0.0037167626236749123
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            2.6138068851086493e-05,
+            1.08316104400763e-05
+          ],
+          "max_abs_residual": [
+            2.6145467509515463e-05,
+            1.0846277510252744e-05
+          ],
+          "transport_seconds": 183.46755149500223,
+          "scalar_subcycles": 588
+        },
+        "fct-mc-ssp2": {
+          "expected": [
+            0.058813244180575604,
+            0.05881324417909968
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0037167626236783995,
+            0.0037167626236749123
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            1.3877787807814457e-17,
+            -5.551115123125783e-17
+          ],
+          "max_abs_residual": [
+            2.8449465006019636e-16,
+            1.8041124150158794e-16
+          ],
+          "transport_seconds": 500.81301468700167,
+          "scalar_subcycles": 1490
+        }
+      },
+      "max_fine_divergence": 9.598298718327403e-12,
+      "max_scalar_cfl": 0.7996084302398941,
+      "control_state": "2f1e5b844166b8a67add4a6595863f7e45a5e9c6bae1acc5bc65d091b5c3d877",
+      "conservative_state": "f96903b431eae9224a8d4dd08b5f782048cf09c0f706e43b2f680ce59228ac52",
+      "pair_sha256": "29cc58af58c438b867afd85d5804c365cef54f169515af30e58657ae23372289"
+    },
+    "arrays": {
+      "u": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          321
+        ],
+        "array_sha256": "05ca9d4422a8029623e56b2c1c1bcd3af416f64645986b1775b4fffa75c9ca5b"
+      },
+      "v": {
+        "dtype": "<f8",
+        "shape": [
+          181,
+          320
+        ],
+        "array_sha256": "22f0b006495aef957ddc4816077de201669862abc3b3067b2b270cde38a6952a"
+      },
+      "p": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          320
+        ],
+        "array_sha256": "f6e1fe574de28117ec81351a756d4f495355e993f6e8de306aa05dad448e97f9"
+      },
+      "control_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "70651dce0c1ea8fe24ec2dc22feb09f57107fcab27c1c7ea0c88f1db0bd2ce5e"
+      },
+      "conservative_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "fb41ef5c0f102a28ebad854e87c1a80c5f490ac7ddb5a8b3227b94c2757cb6e8"
+      }
+    }
+  },
+  {
+    "file": "pair-direct-0600.npz",
+    "bytes": 17034307,
+    "sha256": "9ce83242aeaf096e8d6f9a9d9182cc001de52bb5989631ce9d7c244c3fb3ad09",
+    "metadata": {
+      "format": "tidal-pair-checkpoint-1",
+      "numerical_version": "mac-rk2-transport-2",
+      "study": {
+        "dye_dtype": "float64",
+        "dye_scale": 3,
+        "fps": 24,
+        "frames": 1728,
+        "methods": [
+          "bounded-maccormack",
+          "fct-mc-ssp2"
+        ],
+        "nx": 320,
+        "ny": 180,
+        "print_seconds": [
+          20,
+          42,
+          63
+        ],
+        "protocol": "docs/transport-v3-protocol.md",
+        "sample_seconds": [
+          1,
+          8,
+          16,
+          23,
+          25,
+          32,
+          40,
+          47,
+          49,
+          56,
+          64,
+          71
+        ],
+        "scalar_velocity": "rt0",
+        "schema": "tidal-transport-study-1",
+        "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+        "transport_cfl": 0.8,
+        "video_size": [
+          1920,
+          1080
+        ]
+      },
+      "score": {
+        "schema": "tidal-score-1",
+        "title": "潮痕三联 / TIDEMARKS",
+        "seed": 1139,
+        "duration": 72,
+        "fps": 24,
+        "direction": "seam",
+        "chapters": [
+          {
+            "name": "分离",
+            "english": "SEPARATION",
+            "start": 0,
+            "end": 24
+          },
+          {
+            "name": "交换",
+            "english": "EXCHANGE",
+            "start": 24,
+            "end": 48
+          },
+          {
+            "name": "余韵",
+            "english": "AFTERIMAGE",
+            "start": 48,
+            "end": 72
+          }
+        ],
+        "geometry": {
+          "kind": "seam",
+          "gate_x": 0.5,
+          "gate_width": 0.018
+        },
+        "apertures": [
+          {
+            "frame": 0,
+            "gap": 0.0
+          },
+          {
+            "frame": 576,
+            "gap": 0.065
+          },
+          {
+            "frame": 588,
+            "gap": 0.13
+          },
+          {
+            "frame": 600,
+            "gap": 0.195
+          },
+          {
+            "frame": 612,
+            "gap": 0.26
+          },
+          {
+            "frame": 624,
+            "gap": 0.325
+          },
+          {
+            "frame": 636,
+            "gap": 0.39
+          },
+          {
+            "frame": 648,
+            "gap": 0.455
+          },
+          {
+            "frame": 660,
+            "gap": 0.52
+          }
+        ],
+        "forces": [
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.305,
+            "y": 0.46,
+            "radius": 0.19,
+            "strength": 0.071,
+            "ramp": 3.0,
+            "phase": 0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 0,
+            "end": 24,
+            "x": 0.695,
+            "y": 0.54,
+            "radius": 0.19,
+            "strength": 0.064,
+            "ramp": 3.0,
+            "phase": -0.03883752483750441
+          },
+          {
+            "kind": "vortex",
+            "start": 21,
+            "end": 45,
+            "x": 0.5,
+            "y": 0.5,
+            "radius": 0.26,
+            "strength": 0.085,
+            "ramp": 3.0,
+            "phase": 0.0
+          },
+          {
+            "kind": "jet",
+            "start": 24,
+            "end": 39,
+            "x": 0.48,
+            "y": 0.43,
+            "radius": 0.16,
+            "strength": 0.026,
+            "angle": -0.3,
+            "ramp": 4.0
+          },
+          {
+            "kind": "jet",
+            "start": 28,
+            "end": 43,
+            "x": 0.53,
+            "y": 0.59,
+            "radius": 0.15,
+            "strength": 0.026,
+            "angle": 2.84,
+            "ramp": 4.0
+          }
+        ],
+        "emitters": [
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 0,
+            "x": 0.285,
+            "y": 0.36,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 16,
+            "phase": 0.03883752483750441,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 0,
+            "end": 22,
+            "colour": 1,
+            "x": 0.715,
+            "y": 0.64,
+            "orbit_x": 0.048,
+            "orbit_y": 0.075,
+            "period": 17,
+            "phase": 3.1027524751624953,
+            "radius_x": 0.018,
+            "radius_y": 0.049,
+            "rate": 1.1,
+            "ramp": 1.2
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 0,
+            "x": 0.395,
+            "y": 0.39,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 0.4,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "colour": 1,
+            "x": 0.605,
+            "y": 0.61,
+            "orbit_x": 0.026,
+            "orbit_y": 0.052,
+            "period": 13,
+            "phase": 3.54,
+            "radius_x": 0.015,
+            "radius_y": 0.035,
+            "rate": 0.88,
+            "ramp": 3
+          }
+        ],
+        "material": {
+          "name": "mineral-on-bone",
+          "paper_seed": 2039,
+          "dye_decay": 0.012,
+          "afterimage_decay": 0.075
+        },
+        "print_seconds": [
+          20.0,
+          42.0,
+          63.0
+        ],
+        "notes": "Original force/source choreography. The gate opens by clearing cells; no moving-wall displacement model."
+      },
+      "frame": 600,
+      "gap": 0.13,
+      "flow_chain": "a9b6c1542175e62da087e10e516fad7d885db748d4391e1441c496f7a8196e34",
+      "ledger": {
+        "bounded-maccormack": {
+          "expected": [
+            0.058679302735115096,
+            0.05867930273364255
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0038507040691388977,
+            0.00385070406913205
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            2.677706566177329e-05,
+            1.4517412067129032e-05
+          ],
+          "max_abs_residual": [
+            2.6662772511690247e-05,
+            1.4502747423726647e-05
+          ],
+          "transport_seconds": 187.69249112900707,
+          "scalar_subcycles": 600
+        },
+        "fct-mc-ssp2": {
+          "expected": [
+            0.058679302735115096,
+            0.05867930273364255
+          ],
+          "deposited": [
+            0.06253000680425397,
+            0.06253000680277454
+          ],
+          "decay_sink": [
+            0.0038507040691388977,
+            0.00385070406913205
+          ],
+          "saturation_sink": [
+            0.0,
+            0.0
+          ],
+          "geometry_sink": [
+            0.0,
+            0.0
+          ],
+          "advection_defect_sum": [
+            0.0,
+            -4.163336342344337e-17
+          ],
+          "max_abs_residual": [
+            2.8449465006019636e-16,
+            1.8041124150158794e-16
+          ],
+          "transport_seconds": 517.4424416400061,
+          "scalar_subcycles": 1538
+        }
+      },
+      "max_fine_divergence": 1.1344284886471989e-11,
+      "max_scalar_cfl": 0.7996084302398941,
+      "control_state": "c10416e32916413be1bf1477d22eff859f53c9047d63529fe5910b8da7597bc7",
+      "conservative_state": "4a3cd624507ce81f91c5c04ff0ddfc4949548f807c12e5b96248b7fdc1ed32ad",
+      "pair_sha256": "ecd17287ec0f66fdb3e2fbaf2da0f7ecaaad972c5b9d70e708e49b6ec81ec3b9"
+    },
+    "arrays": {
+      "u": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          321
+        ],
+        "array_sha256": "704cd92695a4ee2125ac0447646bd6a6174bb1cede92d61d659f61051e2fb92a"
+      },
+      "v": {
+        "dtype": "<f8",
+        "shape": [
+          181,
+          320
+        ],
+        "array_sha256": "545b271acb8b1f5f7f6d526ec558e2e8cc2bb64f973caced625dd3c645e9a909"
+      },
+      "p": {
+        "dtype": "<f8",
+        "shape": [
+          180,
+          320
+        ],
+        "array_sha256": "2ac7cf346e14600a5d512f55e0463113081dbffa43037e2b57d493bbcd769f0c"
+      },
+      "control_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "0ec469b6b2af24156c0247c210cef38b1736ec5783e083a69faa80d7efc2154a"
+      },
+      "conservative_dye": {
+        "dtype": "<f8",
+        "shape": [
+          2,
+          540,
+          960
+        ],
+        "array_sha256": "0f0a966a3b3c6377ad406dc84f84b6181e08f056b331d38f8ee6967c2c164d7a"
+      }
+    }
+  }
+]

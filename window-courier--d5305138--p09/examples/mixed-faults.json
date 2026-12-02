@@ -1,0 +1,11 @@
+{
+  "schema": "window-courier-faults-v1",
+  "rules": [
+    {"label": "lose first DATA", "match": {"kind": "DATA", "epoch": 0, "seq": 0, "nth": 1}, "copies": []},
+    {"label": "reorder and duplicate DATA", "match": {"kind": "DATA", "epoch": 0, "seq": 1, "nth": 1}, "copies": [{"delay": 9}, {"delay": 2}]},
+    {"label": "lose first ACK", "match": {"kind": "ACK", "epoch": 0, "seq": 2, "nth": 1}, "copies": []},
+    {"label": "duplicate ACK", "match": {"kind": "ACK", "epoch": 0, "seq": 3, "nth": 1}, "copies": [{"delay": 1}, {"delay": 18}]},
+    {"label": "corrupt DATA", "match": {"kind": "DATA", "epoch": 1, "seq": 0, "nth": 1}, "copies": [{"delay": 3, "flip_byte": -1}]},
+    {"label": "expire retained copy", "match": {"kind": "DATA", "epoch": 1, "seq": 1, "nth": 1}, "copies": [{"delay": 1}, {"delay": 101}]}
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.1.0",
+  "title": "Reviewer: visitor returns a greeting",
+  "settings": {
+    "start": 1.1,
+    "end": 3.3,
+    "fps": 24,
+    "formats": [
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": true
+  },
+  "first_score_time": 1.125,
+  "last_score_time": 3.2916666666666665,
+  "frame_count": 53,
+  "encoded_duration": 2.2083333333333335,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "460c06607d64fb33af9af9a161395ec8ca803c7f2fadf1d1bd721fbbbc58d35a",
+  "audit_passed": false,
+  "files": {
+    "audit.json": {
+      "bytes": 1136,
+      "sha256": "6c506e17ed8f2c69ea3e7ee6276e28c7bbf1b97edeec9d85eaa7e9af4d8d61ef"
+    },
+    "contact-sheet.png": {
+      "bytes": 142308,
+      "sha256": "8adb4d944c238305f05a46d1d07732a5bc2e9bf10f8f0f0bb1ad7bfdd5fc9316"
+    },
+    "diagnostics.csv": {
+      "bytes": 32580,
+      "sha256": "bf20eb3968be8fd94e54c481d3b7e55fe58233789c57f7fa08c526f7ba8a002d"
+    },
+    "poses.json": {
+      "bytes": 121025,
+      "sha256": "141991b97b95c372a03fc00f3f02269ba53cc4d3bbb78027b143476a84ccef5a"
+    },
+    "recipe.json": {
+      "bytes": 782228,
+      "sha256": "460c06607d64fb33af9af9a161395ec8ca803c7f2fadf1d1bd721fbbbc58d35a"
+    },
+    "svg/frame-000000.svg": {
+      "bytes": 25385,
+      "sha256": "90743b3e67bbeac01fd0cc05e9b7d12b7a139b6bdf7b156cc20ac2f49c474fcd"
+    },
+    "svg/frame-000001.svg": {
+      "bytes": 25385,
+      "sha256": "1c6d18990b01b367791d032673dc9d560bfa0e8460fbdf07a79d093e1b0d21f7"
+    },
+    "svg/frame-000002.svg": {
+      "bytes": 25385,
+      "sha256": "9d4e7069fa87deeaf09faa742d9df3b6f3450d808f91b30d43ea037dc3a2e860"
+    },
+    "svg/frame-000003.svg": {
+      "bytes": 25385,
+      "sha256": "8137ad2c4e27fbf93feccebab4009212cc0dde6173d5be7615415f10b2334abe"
+    },
+    "svg/frame-000004.svg": {
+      "bytes": 25385,
+      "sha256": "53ed14e18b608a8ee4ee3cdfba925a53eedaabde04af99202bdf12093bca6902"
+    },
+    "svg/frame-000005.svg": {
+      "bytes": 25385,
+      "sha256": "2eef9dc1415486c5273119aab2f1a565fedae9069bcc643e2ee687057cbfb1b3"
+    },
+    "svg/frame-000006.svg": {
+      "bytes": 25385,
+      "sha256": "913a5ec66226fe9b91b475cd63206f23cdbb11ee28c70aa2bce485fee459fde3"
+    },
+    "svg/frame-000007.svg": {
+      "bytes": 25385,
+      "sha256": "6144f1092e9758965e3495ceab4195c60ffec1c1c218a4608ec47e42230e8bce"
+    },
+    "svg/frame-000008.svg": {
+      "bytes": 25385,
+      "sha256": "4ceab5ca55f340e5064807e3b75a819fe4fdbc1d1b05d9c8fe1b608066059bc5"
+    },
+    "svg/frame-000009.svg": {
+      "bytes": 25385,
+      "sha256": "eb3d2a6fc4aa09f582495d0299cf76279b8804c262980380fd2d6fdaa8d2f72e"
+    },
+    "svg/frame-000010.svg": {
+      "bytes": 25385,
+      "sha256": "a18939b27cbba4016bd48ee9e141d871a0de3336707b63d97cbad7bd62ab460f"
+    },
+    "svg/frame-000011.svg": {
+      "bytes": 25385,
+      "sha256": "56ba826a6a2a28043bb45151a0dcca60562df0140717fff40994ba85ee9f7d5a"
+    },
+    "svg/frame-000012.svg": {
+      "bytes": 25385,
+      "sha256": "70585958133d620521fe94420a159aec9639c18735b9f5c2ab30c19aa7ac519d"
+    },
+    "svg/frame-000013.svg": {
+      "bytes": 25385,
+      "sha256": "44c6feab3a74a99e7d58272de4ca9ee964bc2f5991c0f706fc28d5c08142046a"
+    },
+    "svg/frame-000014.svg": {
+      "bytes": 25385,
+      "sha256": "2bbdc2634f4b7d79dbd84a8ff94ab59813247094bf0a9e4460d320a00d95cd1d"
+    },
+    "svg/frame-000015.svg": {
+      "bytes": 25385,
+      "sha256": "bda7643747cb29409e13cc40e7422d1ce31e05beb7be218407f20d898ca2fe68"
+    },
+    "svg/frame-000016.svg": {
+      "bytes": 25385,
+      "sha256": "c44cf1214a9438574ad0ffdb041a60e313e9cc671fd4c668bf96dce45abaa436"
+    },
+    "svg/frame-000017.svg": {
+      "bytes": 25385,
+      "sha256": "966d857c9d29365efb7e7ce8ce43d264ac975e8c3c9257dc16faf40fc8ed7a22"
+    },
+    "svg/frame-000018.svg": {
+      "bytes": 25385,
+      "sha256": "06852544ee665bf2c5a32d1a5093057eaff3dffd0f48c6a7d8aa547b834a7653"
+    },
+    "svg/frame-000019.svg": {
+      "bytes": 25385,
+      "sha256": "fe4533366b04bd01cc653c0cd2b9ebf107dc382d9e6f2825fd56ca7dc6884c19"
+    },
+    "svg/frame-000020.svg": {
+      "bytes": 25385,
+      "sha256": "f16541adedccb8dfb455ec282e5e55a4693c04a9857dd3240dbaddc989c213ef"
+    },
+    "svg/frame-000021.svg": {
+      "bytes": 25385,
+      "sha256": "9ffb80658f7a5947a10255aedbed70d917f71a204fa199d638d5ca5b5da30aa4"
+    },
+    "svg/frame-000022.svg": {
+      "bytes": 25385,
+      "sha256": "e0961a1f5100f261b2bc7b8a05d7b303ad9a74617148d5d1a5f50a3a9d412428"
+    },
+    "svg/frame-000023.svg": {
+      "bytes": 25385,
+      "sha256": "079504bb0d5935a2f303c88d7604b63d6d41401a23756998f9c1560d64ebf3ea"
+    },
+    "svg/frame-000024.svg": {
+      "bytes": 25385,
+      "sha256": "d5125e944e8426dba148a01949857c5e174d7802c3f19961b32ebb2c42404f83"
+    },
+    "svg/frame-000025.svg": {
+      "bytes": 25385,
+      "sha256": "b8e542da92d8374c22eb1ce51ef09388dfb685eceef1ae0a0de8054f5949b8ec"
+    },
+    "svg/frame-000026.svg": {
+      "bytes": 25385,
+      "sha256": "6e53480d4efcf899fe891572b497798d1b7e1614f754803683cc2a825d2300fe"
+    },
+    "svg/frame-000027.svg": {
+      "bytes": 25385,
+      "sha256": "0c38617c3f398509e46b8c4dda3dd28e8e0fd339fbf1d66461eaa86367c68e8b"
+    },
+    "svg/frame-000028.svg": {
+      "bytes": 25385,
+      "sha256": "cd3d505f614007aa3cd322789f228f65d07b28a302e6c16806e014a948cb0f6b"
+    },
+    "svg/frame-000029.svg": {
+      "bytes": 25385,
+      "sha256": "c342b4c620271298216dbf4a479f17ba5a9a96032e8856bafc592468ae1282ed"
+    },
+    "svg/frame-000030.svg": {
+      "bytes": 25385,
+      "sha256": "0ce50debae963633e4a1206bed5b08340cd69faf196e8cfb86b2c49dd46b1647"
+    },
+    "svg/frame-000031.svg": {
+      "bytes": 25385,
+      "sha256": "27b823bb769ff7413b2c279a3461d79f77ca6aaafcc56aa5067c9684313c4946"
+    },
+    "svg/frame-000032.svg": {
+      "bytes": 25385,
+      "sha256": "4e221de0bf816143ad5b1a6de87ccb7f33713d38b463cc31e541bfb15769a76d"
+    },
+    "svg/frame-000033.svg": {
+      "bytes": 25385,
+      "sha256": "e3ebe6a9d3b7fcb8caf36dff3981c49233059061cd1e3fcdc7065645746ffdae"
+    },
+    "svg/frame-000034.svg": {
+      "bytes": 25385,
+      "sha256": "088a2167b6d5eaa14f7a5c81b6a3d325e7a67bd1fc319c6e14e729d316cf56ee"
+    },
+    "svg/frame-000035.svg": {
+      "bytes": 25385,
+      "sha256": "8d70a299f6b5015d8087f6b801ab13375db84af81c8a72f5368177bc9a11306e"
+    },
+    "svg/frame-000036.svg": {
+      "bytes": 25385,
+      "sha256": "a65923f909d5340be1de0d1306e0de8099373a61ae6c348d0203a39ce62bbd95"
+    },
+    "svg/frame-000037.svg": {
+      "bytes": 25385,
+      "sha256": "cc110da3ad1062c2ef9829fca457403b73dca3d29d3aa334285cd3bfd86ae0fd"
+    },
+    "svg/frame-000038.svg": {
+      "bytes": 25385,
+      "sha256": "0b291906883bb0d592ead7c59b1363d5c1a1cae58a56bd45fb3e5fff3f35d2ce"
+    },
+    "svg/frame-000039.svg": {
+      "bytes": 25385,
+      "sha256": "939c51edf6b27a8fbaaba6b71e89c3c3a8b0287c0b50538d6af4845e82d1339d"
+    },
+    "svg/frame-000040.svg": {
+      "bytes": 25385,
+      "sha256": "b1b5cc73456d06b17c3d82641a433dce182cfd13b779cfbb1d093f58f747b2c6"
+    },
+    "svg/frame-000041.svg": {
+      "bytes": 25385,
+      "sha256": "76f6e02ae3edf16f72bc13e167c78d418c2bd131827f2f358d82e3c0deadc8c6"
+    },
+    "svg/frame-000042.svg": {
+      "bytes": 25385,
+      "sha256": "af0e7129e55bdc18dd9787aecd46279573bd74e36ccc2cce2af082c410d3d5ed"
+    },
+    "svg/frame-000043.svg": {
+      "bytes": 25385,
+      "sha256": "efe39f33dea9068b539a33fd56118b63c02b476985da933edbf4e12e30d70eaa"
+    },
+    "svg/frame-000044.svg": {
+      "bytes": 25385,
+      "sha256": "ca82fe8ade399c0f8c827d486c233269c748f5a4ccea8fc398c4c46ff256220f"
+    },
+    "svg/frame-000045.svg": {
+      "bytes": 25385,
+      "sha256": "29b998669b7fea9bbefd382b8a6912f9ab94e2e34c093ce699d8498e5388ca18"
+    },
+    "svg/frame-000046.svg": {
+      "bytes": 25385,
+      "sha256": "6a4423692eda1280c91730e92643b1a9c61e10084f0f40de83187eb8c1d06f56"
+    },
+    "svg/frame-000047.svg": {
+      "bytes": 25385,
+      "sha256": "417bb2e55428fd670b2a63dd66052a6ef81b49e6ade9e7598eb59a95d6a38ae3"
+    },
+    "svg/frame-000048.svg": {
+      "bytes": 25385,
+      "sha256": "46a3a3665e20358da8482965bcf47b317b4f5843c7885c5160c9301644f9adc2"
+    },
+    "svg/frame-000049.svg": {
+      "bytes": 25385,
+      "sha256": "ae80f4f51a88de69edcdea96ec095c1700f1de35248f828adb5cf3d20cfcc87d"
+    },
+    "svg/frame-000050.svg": {
+      "bytes": 25385,
+      "sha256": "7c97cb506be1f9514f9a69217c4d679b1f6e03e51747c8ebeefa4f53f756ddd6"
+    },
+    "svg/frame-000051.svg": {
+      "bytes": 25385,
+      "sha256": "e69133148b3e3a3f0648c9dd8fa4638ed6368be629eb72259307a367850e3c59"
+    },
+    "svg/frame-000052.svg": {
+      "bytes": 25385,
+      "sha256": "cc9eaacfd441515bb8e8c6e2b26aba67b065c3c0b245f2bec0281c754b50a40a"
+    }
+  }
+}

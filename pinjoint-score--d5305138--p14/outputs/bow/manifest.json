@@ -1,0 +1,67 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.0.0",
+  "title": "02 / An offering at dusk",
+  "settings": {
+    "start": 0.0,
+    "end": 5.0,
+    "fps": 24,
+    "formats": [
+      "gif",
+      "mp4",
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 4.958333333333333,
+  "frame_count": 120,
+  "encoded_duration": 5.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "d5446d592e52d83c9dfd8e8c8b4826f061bcc0b44ac8c6528c37cff1552517d5",
+  "audit_passed": true,
+  "files": {
+    "animation.gif": {
+      "bytes": 2536848,
+      "sha256": "503c240bb034e4429a5577555bdbc1aac0d4174adfc6d3d953d0ee35c07d0e1b"
+    },
+    "animation.mp4": {
+      "bytes": 207078,
+      "sha256": "13813912e3a4df7b637a898fe7d261a24aca22caf1107385991852e0646a2800"
+    },
+    "audit.json": {
+      "bytes": 1038,
+      "sha256": "d18a1eeae8e7ae6b0aefc8f3ba0f871b3db4753749561f2a8d47ecc435c0d5c4"
+    },
+    "contact-sheet.png": {
+      "bytes": 129003,
+      "sha256": "9464e4b954a4e830c9e3718cbbb77cc628975f2b56414bd2776a4d8b5d54f85f"
+    },
+    "diagnostics.csv": {
+      "bytes": 69508,
+      "sha256": "88dc1be0fc695957b71f5a32c95c8c3b3e1e418f117dd4f603b187f53ffa9927"
+    },
+    "poses.json": {
+      "bytes": 259614,
+      "sha256": "c3d3bb0099f19cea0b58ae4df2258e7d7177ae2a55399078b7f197cc4d7a9505"
+    },
+    "recipe.json": {
+      "bytes": 6355,
+      "sha256": "d5446d592e52d83c9dfd8e8c8b4826f061bcc0b44ac8c6528c37cff1552517d5"
+    },
+    "representative.svg": {
+      "bytes": 39002,
+      "sha256": "d98f86d1273942786be93b0b1e3e4aa754bfad0d153d6164feebb7c46b495b2a"
+    },
+    "svg-frames.zip": {
+      "bytes": 730739,
+      "sha256": "329f9ec2b6e23488d0ccae6e54bd7c54b04be9163cf5958aa0e68e6ed7f101b3"
+    },
+    "video-probe.json": {
+      "bytes": 238,
+      "sha256": "5c55adb1eefb0994806e8906f659b56e4f0c52636d97d7fa7989c22d8e60d1fb"
+    }
+  }
+}

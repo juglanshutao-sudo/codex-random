@@ -1,0 +1,41 @@
+Borrow Lens 1.0.0 | WITNESSED ERROR: concrete input reaches a violation
+Source: examples/loop_conflict.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 1 | saved witnesses: 1
+Concrete inputs: 2/2 | states: 12 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL004 [confirmed] examples/loop_conflict.own:15:3
+  write of 'buffer' may conflict with shared loan L1
+    write buffer
+    ^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &buffer
+  Replayable witness: W001
+
+W001 inputs: stop=false
+  Executed path: n0 -> n1 -> n2 -> n3 -> n4 -> n5
+  First violation: BL004 at line 15
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 8 start: new buffer
+      in={stop} out={buffer,stop} next=[1]
+  n1 line 9 start: borrow reader = &buffer
+      in={buffer,stop} out={buffer,reader,stop} next=[2]
+  n2 line 10 start: jump head
+      in={buffer,reader,stop} out={buffer,reader,stop} next=[3]
+  n3 line 12 head: use reader
+      in={buffer,reader,stop} out={buffer,reader,stop} next=[4]
+  n4 line 13 head: branch stop ? done : mutate
+      in={buffer,reader,stop} out={buffer,reader,stop} next=[7, 5]
+  n5 line 15 mutate: write buffer
+      in={buffer,reader,stop} out={buffer,reader,stop} next=[6]
+  n6 line 16 mutate: jump head
+      in={buffer,reader,stop} out={buffer,reader,stop} next=[3]
+  n7 line 18 done: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+  L1 shared buffer via reader: active on entry [2, 3, 4, 5, 6]; end edges [[4, 7]]
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

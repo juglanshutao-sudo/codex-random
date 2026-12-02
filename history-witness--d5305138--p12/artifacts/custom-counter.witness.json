@@ -1,0 +1,64 @@
+{
+  "dropped": [],
+  "final_state": 5,
+  "format": "history-witness-certificate/v1",
+  "history": [
+    {
+      "clock": "logical",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "python:examples.custom_counter:make_model",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "delta": 2
+      },
+      "client": "a",
+      "id": "a",
+      "op": "add",
+      "time": 0,
+      "type": "invoke"
+    },
+    {
+      "args": {
+        "delta": 3
+      },
+      "client": "b",
+      "id": "b",
+      "op": "add",
+      "time": 1,
+      "type": "invoke"
+    },
+    {
+      "client": "b",
+      "id": "b",
+      "result": 2,
+      "time": 2,
+      "type": "ok"
+    },
+    {
+      "client": "a",
+      "id": "a",
+      "result": 0,
+      "time": 3,
+      "type": "ok"
+    }
+  ],
+  "history_sha256": "34bae4fcf8bba8ce76358ed8d4849b80b52e7bffe569cfb2e918e0c3f2939673",
+  "model": "python:examples.custom_counter:make_model",
+  "order": [
+    {
+      "completion": "ok",
+      "id": "a",
+      "result": 0,
+      "state": 2
+    },
+    {
+      "completion": "ok",
+      "id": "b",
+      "result": 2,
+      "state": 5
+    }
+  ]
+}

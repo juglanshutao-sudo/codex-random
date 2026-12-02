@@ -1,0 +1,48 @@
+{
+  "analysis": {
+    "history_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+    "partition": {
+      "groups": [
+        [
+          "one",
+          "two",
+          "stale"
+        ]
+      ],
+      "strategy": "whole_object"
+    },
+    "reason": "state_budget",
+    "stats": {
+      "cache_hits": 0,
+      "elapsed_seconds": 9e-05,
+      "memo_peak_entries": 0,
+      "states": 0,
+      "transitions": 0
+    },
+    "status": "unknown"
+  },
+  "checks": 1,
+  "claims_causal_replay": false,
+  "claims_global_minimum": false,
+  "dependencies": {
+    "format": "history-witness-dependencies/v1",
+    "history_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+    "requires": {
+      "stale": [
+        "one",
+        "two"
+      ]
+    }
+  },
+  "dependencies_sha256": "244aaf4173741b9316d4508d5b1308056d3b83b8677de326cfb373bc84838df1",
+  "elapsed_seconds": 0.089463,
+  "final_trials": [],
+  "format": "history-witness-reduction/v2",
+  "minimality": "not_attempted",
+  "minimality_scope": "single_root_dependency_closure",
+  "mode": "declared_dependencies",
+  "original_operations": 3,
+  "original_sha256": "fea067ae9b8b6c1132ba8022ce5372578cc2c6e1084ff57fcadd76c3139b5747",
+  "reason": "requires_proven_failure",
+  "status": "unknown"
+}

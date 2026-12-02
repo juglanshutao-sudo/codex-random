@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "name": "Thin rotated jaws",
+  "description": "",
+  "units": {
+    "position": "m",
+    "force": "N",
+    "moment": "N*m"
+  },
+  "reference_origin": [
+    0.0,
+    0.0
+  ],
+  "outline": [
+    [
+      -0.05,
+      -0.025
+    ],
+    [
+      0.05,
+      -0.025
+    ],
+    [
+      0.05,
+      0.025
+    ],
+    [
+      -0.05,
+      0.025
+    ]
+  ],
+  "contacts": [
+    {
+      "id": "left",
+      "position": [
+        -0.04761667849428567,
+        -0.015252931822172175
+      ],
+      "normal": [
+        0.9523335698857134,
+        0.3050586364434435
+      ],
+      "mu": 0.015,
+      "normal_cap": 40.0,
+      "enabled": true
+    },
+    {
+      "id": "right",
+      "position": [
+        0.04761667849428567,
+        0.015252931822172175
+      ],
+      "normal": [
+        -0.9523335698857134,
+        -0.3050586364434435
+      ],
+      "mu": 0.015,
+      "normal_cap": 40.0,
+      "enabled": true
+    }
+  ],
+  "load_cases": [
+    {
+      "id": "slice",
+      "wrench": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.6967017650604248,
+    "log": "tests.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "study",
+      "protocol.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/study"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 4.22937798500061,
+    "log": "full-study.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho--0.8/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho--0.8"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.053476333618164,
+    "log": "calibration-out-0.975_rho--0.8.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho-0/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho-0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.2120957374572754,
+    "log": "calibration-out-0.975_rho-0.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho-0.8/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho-0.8"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.3704192638397217,
+    "log": "calibration-out-0.975_rho-0.8.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho--0.8/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho--0.8"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.2132923603057861,
+    "log": "calibration-out-0.9_rho--0.8.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho-0/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho-0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.2488954067230225,
+    "log": "calibration-out-0.9_rho-0.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho-0.8/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho-0.8"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.1768028736114502,
+    "log": "calibration-out-0.9_rho-0.8.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "bridge_ratio",
+      "calibration",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/pure/input.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/pure"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+    "exit_code": 0,
+    "seconds": 1.2346036434173584,
+    "log": "calibration-pure.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 1,
+    "log": "independent-attempt1.log",
+    "interpretation": "reviewer script incorrectly required an omitted optional calibration offset; corrected to documented default zero; not a product defect"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "independent.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+    "shared_command_for_all_four_projects": true
+  }
+]

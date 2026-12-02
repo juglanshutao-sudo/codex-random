@@ -1,0 +1,24 @@
+usage: __main__.py [-h] [--version] [--new] [--seed SEED]
+                   [--practice {0,1,2,3,4,5,6,7}] [--hub] [--save SAVE]
+                   [--no-save] [--keys] [--plain] [--script SCRIPT] [--quiet]
+                   [--export EXPORT]
+                   [--expect {active,won,captured,failed,retreated,campaign}]
+
+闭馆之后 / Shutterwatch · 原创终端潜行战役
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --new                 从新战役开始（指定保存路径会覆盖它，旧文件为 .bak）
+  --seed SEED           初始巡逻相位，默认 13
+  --practice {0,1,2,3,4,5,6,7}
+                        独立练习档，启动指定任务
+  --hub                 新档先停在任务间
+  --save SAVE           自动保存路径
+  --no-save             不读写自动存档；显式 save/load 仍可用
+  --keys                POSIX 即时键盘；默认行命令
+  --plain               禁用颜色（键盘模式仍使用清屏控制序列）
+  --script SCRIPT       执行行命令文件；错误即停止
+  --quiet               脚本模式只画最后一帧
+  --export EXPORT       结束后导出精确回放
+  --expect {active,won,captured,failed,retreated,campaign}

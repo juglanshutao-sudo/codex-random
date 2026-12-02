@@ -1,0 +1,48 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.1.0",
+  "title": "01 / A greeting through the window",
+  "settings": {
+    "start": 0,
+    "end": 5.0,
+    "fps": 2,
+    "formats": [
+      "sheet"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 4.5,
+  "frame_count": 10,
+  "encoded_duration": 5.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88",
+  "audit_passed": false,
+  "files": {
+    "audit.json": {
+      "bytes": 1117,
+      "sha256": "b91e3039f47f6f5818d903c3bfda3175e8437aff7f82cfb787b302a74f06b595"
+    },
+    "contact-sheet.png": {
+      "bytes": 122026,
+      "sha256": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a"
+    },
+    "diagnostics.csv": {
+      "bytes": 5090,
+      "sha256": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2"
+    },
+    "poses.json": {
+      "bytes": 20281,
+      "sha256": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01"
+    },
+    "recipe.json": {
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    "../foreign-directory/precious.txt": {
+      "bytes": 68,
+      "sha256": "0085afdf65ed84014f2fdd00d35a1907c3d8e1a626d37a636c4ec55ac42402ce"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{"type": "meta", "format": "history-witness/v1", "model": "keyed-register", "initial": {"a": 0, "b": 0, "c": 0, "d": 0, "untouched": 37}, "clock": "logical"}
+{"type": "invoke", "id": "ab", "client": "ab", "op": "write_many", "args": {"values": {"a": 1, "b": 1}}, "time": 0}
+{"type": "invoke", "id": "bc", "client": "bc", "op": "write_many", "args": {"values": {"b": 2, "c": 2}}, "time": 1}
+{"type": "invoke", "id": "d", "client": "d", "op": "read", "args": {"key": "d"}, "time": 2}
+{"type": "ok", "id": "d", "client": "d", "result": 0, "time": 3}
+{"type": "invoke", "id": "read", "client": "read", "op": "read_many", "args": {"keys": ["a", "b", "c"]}, "time": 4}
+{"type": "ok", "id": "read", "client": "read", "result": {"a": 1, "b": 1, "c": 2}, "time": 5}
+{"type": "ok", "id": "ab", "client": "ab", "result": null, "time": 6}
+{"type": "ok", "id": "bc", "client": "bc", "result": null, "time": 7}

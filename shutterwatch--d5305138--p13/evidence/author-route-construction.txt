@@ -1,0 +1,121 @@
+
+MISSION 0
+route (7, 6) use lamp0: 7 commands; 7 nodes; 0.2s
+  now 0 13 [6, 6] 8
+route (13, 8) take lesson: 10 commands; 17 nodes; 0.4s
+  now 0 34 [13, 7] 18
+route (2, 8) extract: 15 commands; 15 nodes; 0.3s
+  now 0 65 [2, 8] 33
+
+MISSION 1
+route (2, 13): 1 commands; 2 nodes; 0.0s
+  now 1 2 [2, 13] 35
+route (13, 11): 13 commands; 32 nodes; 1.0s
+  now 1 29 [13, 11] 48
+route (17, 11): 5 commands; 7 nodes; 0.2s
+  now 1 39 [17, 11] 53
+route (21, 12) use lamp2: 7 commands; 7 nodes; 0.1s
+  now 1 53 [20, 12] 60
+route (24, 11) take names: 5 commands; 5 nodes; 0.1s
+  now 1 63 [23, 11] 65
+route (23, 4) use lamp1: 7 commands; 7 nodes; 0.2s
+  now 1 80 [23, 5] 72
+route (25, 2) take register: 7 commands; 27 nodes; 0.9s
+  now 1 99 [24, 2] 79
+route (2, 12) extract: 33 commands; 38 nodes; 1.2s
+  now 1 180 [2, 12] 112
+
+MISSION 2
+route (15, 12) take carbon: 13 commands; 13 nodes; 0.4s
+  now 2 26 [14, 12] 126
+route (15, 7) use lamp0: 6 commands; 18 nodes; 0.9s
+  now 2 34 [15, 8] 132
+route (15, 2) take center: 7 commands; 21 nodes; 0.9s
+  now 2 51 [15, 3] 139
+route (2, 12) extract: 35 commands; 70 nodes; 2.1s
+  now 2 154 [2, 12] 193
+
+MISSION 3
+route (6, 11) use grid-west: 5 commands; 5 nodes; 0.1s
+  now 3 9 [5, 11] 199
+route (4, 2) use service-release: 10 commands; 10 nodes; 0.4s
+  now 3 38 [4, 3] 209
+route (23, 12) take minutes: 29 commands; 38 nodes; 1.3s
+  now 3 109 [23, 11] 238
+route (23, 3) take receipt: 12 commands; 12 nodes; 0.4s
+  now 3 140 [24, 3] 250
+route (2, 12) extract: 32 commands; 34 nodes; 1.1s
+  now 3 210 [2, 12] 282
+
+MISSION 4
+route (4, 3) take letter: 15 commands; 15 nodes; 0.5s
+  now 4 37 [5, 3] 298
+route (15, 14) take reply: 22 commands; 110 nodes; 3.8s
+  now 4 87 [15, 13] 320
+route (25, 13) use lamp2: 14 commands; 28 nodes; 0.9s
+  now 4 113 [25, 12] 334
+route (25, 3) use lamp1: 13 commands; 13 nodes; 0.4s
+  now 4 148 [24, 3] 347
+route (27, 2) take shift: 4 commands; 4 nodes; 0.1s
+  now 4 159 [26, 2] 351
+route (2, 14) extract: 38 commands; 359 nodes; 11.1s
+  now 4 230 [2, 14] 389
+
+MISSION 5
+route (3, 2) use emergency: 11 commands; 11 nodes; 0.4s
+  now 5 29 [2, 2] 401
+route (18, 7) take film: 24 commands; 102 nodes; 3.1s
+  now 5 93 [17, 7] 425
+route (27, 2) take voice: 15 commands; 23 nodes; 0.7s
+  now 5 133 [26, 2] 440
+route (2, 12) extract: 35 commands; 1779 nodes; 65.5s
+  now 5 228 [2, 12] 475
+
+MISSION 6
+route (10, 13): 8 commands; 9 nodes; 0.3s
+  now 6 16 [10, 13] 484
+route (26, 3) use return-release: 26 commands; 26 nodes; 1.2s
+  now 6 84 [25, 3] 510
+route (28, 3) take plates: 3 commands; 3 nodes; 0.1s
+  now 6 93 [27, 3] 513
+route (25, 9) use lamp1: 12 commands; 16 nodes; 0.7s
+  now 6 116 [25, 8] 525
+route (24, 12) take ledger: 5 commands; 5 nodes; 0.2s
+  now 6 129 [25, 12] 530
+route (25, 15): 3 commands; 17 nodes; 1.2s
+  now 6 141 [25, 15] 533
+route (19, 15): 6 commands; 76 nodes; 3.3s
+  now 6 166 [19, 15] 539
+route (19, 9): 6 commands; 86 nodes; 3.7s
+  now 6 192 [19, 9] 545
+route (14, 4) use lamp0: 10 commands; 16 nodes; 0.7s
+  now 6 216 [15, 4] 556
+route (19, 9) take ledger: 9 commands; 9 nodes; 0.4s
+  now 6 243 [19, 8] 565
+route (19, 9): 1 commands; 4 nodes; 0.1s
+  now 6 248 [19, 9] 566
+route (19, 1): 8 commands; 370 nodes; 24.4s
+  now 6 288 [19, 1] 574
+route (9, 1): 10 commands; 1556 nodes; 81.9s
+  now 6 338 [9, 1] 584
+route (9, 4): 3 commands; 19 nodes; 0.7s
+  now 6 353 [9, 4] 587
+Author search note: the final heavy-return search was interrupted because its cost heuristic explored avoidable alternatives. The author then tested three ordinary command sequences from the same verified checkpoint; all reached extraction. The walking sequence is used below. This is author assistance, not a blind test.
+Mission 6 manual ordinary-command return verified: 18 commands, tick 419, history 605
+
+MISSION 7
+route (6, 12) use archive-power: 6 commands; 6 nodes; 0.2s
+  now 7 11 [5, 12] 612
+route (5, 3) use copy-west: 17 commands; 19 nodes; 0.7s
+  now 7 62 [4, 3] 629
+route (17, 4) use copy-center: 15 commands; 69 nodes; 2.6s
+  now 7 108 [16, 4] 644
+route (29, 3) take original: 17 commands; 37 nodes; 1.7s
+  now 7 152 [28, 3] 661
+route (6, 12) use archive-power: 33 commands; 47 nodes; 1.8s
+  now 7 223 [7, 12] 694
+route (17, 13) use broadcast: 11 commands; 11 nodes; 0.4s
+  now 7 250 [17, 12] 705
+route (2, 14) extract: 18 commands; 18 nodes; 0.7s
+  now 7 286 [2, 14] 723
+COMPLETE 723 1457900843b1e2de43e6641c360552e241bf5499891a039894b759bb20b0ecc0 {'stock': {'coin': 6, 'cloth': 3, 'smoke': 2, 'wedge': 2}, 'credits': 28, 'support': 8, 'completed': [0, 1, 2, 3, 4, 5, 6, 7], 'archive': ['练习档案', '借阅总册', '夜校读者名单', '中柜·时间件', '东柜·运输件', '复写纸里的地址', '停电会议记录', '维修员留条', '甲班交班纸', '乙班回执', '值夜人的家信', '清运现场底片', '司机录音', '铅封账本', '备用印版', '馆藏原始誓词'], 'outcomes': [{'mission': 0, 'result': 'won', 'ticks': 65, 'main': 1, 'optional': [], 'support': 0, 'alerts': 0}, {'mission': 1, 'result': 'won', 'ticks': 180, 'main': 1, 'optional': ['names'], 'support': 1, 'alerts': 0}, {'mission': 2, 'result': 'won', 'ticks': 154, 'main': 2, 'optional': ['carbon'], 'support': 1, 'alerts': 0}, {'mission': 3, 'result': 'won', 'ticks': 210, 'main': 1, 'optional': ['receipt'], 'support': 1, 'alerts': 0}, {'mission': 4, 'result': 'won', 'ticks': 230, 'main': 2, 'optional': ['letter'], 'support': 1, 'alerts': 0}, {'mission': 5, 'result': 'won', 'ticks': 228, 'main': 1, 'optional': ['voice'], 'support': 1, 'alerts': 0}, {'mission': 6, 'result': 'won', 'ticks': 419, 'main': 1, 'optional': ['plates'], 'support': 1, 'alerts': 0}, {'mission': 7, 'result': 'won', 'ticks': 286, 'main': 0, 'optional': ['original'], 'support': 2, 'alerts': 0}], 'finished': True}

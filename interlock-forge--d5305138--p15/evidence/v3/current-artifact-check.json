@@ -1,0 +1,450 @@
+{
+  "checkpoint_count": 38,
+  "historical_manifest_unchanged": true,
+  "retained_films": [
+    {
+      "duration_seconds": 16.666667,
+      "frames": 200,
+      "full_decode_exit_code": 0,
+      "path": "media/paired-slide/assembly.mp4",
+      "sha256": "6fd0a54142dbd1a97e69ebd075dc0e7aeadc3d9652a35bad730f07f0ac7e795b",
+      "size": [
+        1100,
+        760
+      ]
+    },
+    {
+      "duration_seconds": 19.333333,
+      "frames": 232,
+      "full_decode_exit_code": 0,
+      "path": "media/changed-key/assembly.mp4",
+      "sha256": "450c47e6e0ce3f2e0b58b46bb4e3c8a4f3f8cf5e4e686423a71feeb2ea4c3f24",
+      "size": [
+        1100,
+        760
+      ]
+    }
+  ],
+  "scope": "current checkpoint invariants and full video decoding; no independent review verdict",
+  "snapshots": [
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/0.checkpoint.gz",
+      "phase": 0,
+      "sha256": "3b805ad9e2626784b2c5165ef4e7f4c768ec778c03f009348dbefc4a3fa581bb",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/1.checkpoint.gz",
+      "phase": 0,
+      "sha256": "237678ec590ea702724dd86faccc17e9949c995540d13ec6ea63f6590662f93b",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/2.checkpoint.gz",
+      "phase": 0,
+      "sha256": "8db9732928974246f8e6ad2cf995029a37c0a5c820d381c39cbc92b0352ca702",
+      "work_units": 43
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/3.checkpoint.gz",
+      "phase": 0,
+      "sha256": "4bb5403128193e0000cdc9631872d39cf5a32150bec70388d3131e4f01a11b7a",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        2,
+        2
+      ],
+      "path": "evidence/v3/run/boundaries/4.checkpoint.gz",
+      "phase": 2,
+      "sha256": "367f24d7c8150169e01e94c1bd6f4678ead10de6a56307ffbfafd2190ae24e73",
+      "work_units": 186
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/5.checkpoint.gz",
+      "phase": 2,
+      "sha256": "b03bbbc08b78e65e229cc42bb66dfa8d4eb3e1a10f2e4a33fe21bc9cfd238dcb",
+      "work_units": 182
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/boundaries/6.checkpoint.gz",
+      "phase": 2,
+      "sha256": "37e8c0673a5fbb0354905b605dc9e4ffe6b8a3115ac4b9dd826bc343d7eb282d",
+      "work_units": 62
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        129,
+        1
+      ],
+      "path": "evidence/v3/run/custom/SIGINT.checkpoint.gz",
+      "phase": 0,
+      "sha256": "5eeb8615f7b1d6a9257179cdfc2d7f463a9cfa95ab7de55e174c5e0bf22a3331",
+      "work_units": 1659
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/custom/SIGINT.completed.gz",
+      "phase": 2,
+      "sha256": "472a2ae75b6a48245f194b817d54ef9361e3aef6600053a685a7e9ab9dbd72e2",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        99,
+        1
+      ],
+      "path": "evidence/v3/run/custom/SIGTERM.checkpoint.gz",
+      "phase": 0,
+      "sha256": "3fc28a91a016a76587f9bacb093b5f2a4b4837c378be7b6c58e851a0f99d17cc",
+      "work_units": 1139
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/custom/SIGTERM.completed.gz",
+      "phase": 2,
+      "sha256": "1d62ea939a46ebb3323422ea94157009b06a2afbdfc91d13117d83588d502856",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/custom/budget.checkpoint.gz",
+      "phase": 0,
+      "sha256": "f716b76edb7cb28149e00c3e6ab8aa5878cea8587ff086ee4d44e3f121caa564",
+      "work_units": 43
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/custom/complete.checkpoint.gz",
+      "phase": 2,
+      "sha256": "c7eba0d0dbc56336380dc4e15c5c3cad1b66a9cdeaeb37fb39b31eaa10591af4",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        2,
+        1
+      ],
+      "path": "evidence/v3/run/custom/manual.checkpoint.gz",
+      "phase": 0,
+      "sha256": "c8e83b3948a94aa996b66b0783270f39b8ca6b6fb0d89a1e0d079086b40ff418",
+      "work_units": 44
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        389,
+        1
+      ],
+      "path": "evidence/v3/run/custom/progress.checkpoint.gz",
+      "phase": 0,
+      "sha256": "3cfbf5b56e46f9c120603f84b137436687b702654f44e06921161193cf14aa8e",
+      "work_units": 5044
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/custom/terminal-repeat.checkpoint.gz",
+      "phase": 2,
+      "sha256": "e03636ba4655236cc81cffbfdb7f0abc85fc87352544602a40824769a555ff51",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        6,
+        2
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/continuous.checkpoint.gz",
+      "phase": 2,
+      "sha256": "b8f8f7843310571e7dfbcb464547db8af8976da14099d35a8c8bf028405ff299",
+      "work_units": 47
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/stage-00.checkpoint.gz",
+      "phase": 0,
+      "sha256": "8269232aae3c1e7aef8ab8a18cfb586f3638c6bd5a9a6132546097bc021c19d8",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/stage-01.checkpoint.gz",
+      "phase": 0,
+      "sha256": "ea7fc1f456ce75efcf1f5eae4127bc0fcb7afbf36c263ebc71ae1219f13f7ac0",
+      "work_units": 1
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/stage-02.checkpoint.gz",
+      "phase": 0,
+      "sha256": "836a504dd0f969805e1545dff2dde516be26f6b5dea5bf63410e763e3424c407",
+      "work_units": 3
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        3,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/stage-03.checkpoint.gz",
+      "phase": 0,
+      "sha256": "e42947f18fda47661807e633031f97f56f625aca803fd07006dd36370582dbfb",
+      "work_units": 20
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        6,
+        2
+      ],
+      "path": "evidence/v3/run/matrix/apprentice/stage-04.checkpoint.gz",
+      "phase": 2,
+      "sha256": "01bf7cfb783dfd5b33ee481b0503479d4a0d05fa12c687e9c9c6c39322b1c77c",
+      "work_units": 47
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/continuous.checkpoint.gz",
+      "phase": 2,
+      "sha256": "b02b1420a0977fd2f1d5f80b8313aebd680d396606c4c589c888969a837aca50",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-00.checkpoint.gz",
+      "phase": 0,
+      "sha256": "a025429328805c10d8294b2545191471ad7a9df64678f565756b8fb67169155b",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-01.checkpoint.gz",
+      "phase": 0,
+      "sha256": "ad58f67b0abe54526b1e3a1b29f18c0065f16f5f351141027afa754f15b1ba7c",
+      "work_units": 1
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-02.checkpoint.gz",
+      "phase": 0,
+      "sha256": "ee409d3fdcc5d6ed056ff06c24ba2a9d719a0f19afaad347f0ad7623e8b95d1a",
+      "work_units": 3
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-03.checkpoint.gz",
+      "phase": 0,
+      "sha256": "ae7cde8711dc9a28cf4ac63aca2ab13d6360c21f39a25ae07608ca1a0e88845c",
+      "work_units": 20
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        81,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-04.checkpoint.gz",
+      "phase": 0,
+      "sha256": "05788abf925a9fad2696f15701bc1557789b6f7ecb6ded292526d0d20b6f83f3",
+      "work_units": 1017
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        455,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-05.checkpoint.gz",
+      "phase": 0,
+      "sha256": "9e4ce7caa4c921bc1d6bdf9d6c8ef742069cef9e2d14543fae65350b07233831",
+      "work_units": 6017
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        3498,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-06.checkpoint.gz",
+      "phase": 0,
+      "sha256": "a83239bd1222576c2b66029dba4c4d4e7c36a8d9af24b2aa4c8837cb8c3996f4",
+      "work_units": 56017
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        5996,
+        28
+      ],
+      "path": "evidence/v3/run/matrix/changed-key/stage-07.checkpoint.gz",
+      "phase": 2,
+      "sha256": "c19511de62b7d3da75f08d95750215985e0ce53685ef1367c1421f99ba60350b",
+      "work_units": 108190
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        287,
+        3
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/continuous.checkpoint.gz",
+      "phase": 2,
+      "sha256": "764d7273485e2edf71bc5a5861e00f2430c515e888c4ad01d842eca0f4cc422f",
+      "work_units": 4083
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-00.checkpoint.gz",
+      "phase": 0,
+      "sha256": "fbd50ba72e0fae5552d19339df26c6d292aece408cd0d24595aea388dc3e1b48",
+      "work_units": 0
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-01.checkpoint.gz",
+      "phase": 0,
+      "sha256": "8cf11f86714ef0c71ae889b857263f5bc7e8902ff61c982a6e31af184e5772d3",
+      "work_units": 1
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-02.checkpoint.gz",
+      "phase": 0,
+      "sha256": "c2817a729e00f06116fd969f9d16f2bfb5e9a233ca3ef9a0dc14db3b6a66a494",
+      "work_units": 3
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        1,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-03.checkpoint.gz",
+      "phase": 0,
+      "sha256": "12d23b652c45243ff3abb1667c78cf6d583d057be4f42a83d16b1c6f1a9e5632",
+      "work_units": 20
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        82,
+        1
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-04.checkpoint.gz",
+      "phase": 0,
+      "sha256": "d766c2ef538cbdbaa201165883855b81d411a17b5c000334e4207004c7e796fa",
+      "work_units": 1017
+    },
+    {
+      "input_unchanged": true,
+      "node_counts": [
+        287,
+        3
+      ],
+      "path": "evidence/v3/run/matrix/paired-slide/stage-05.checkpoint.gz",
+      "phase": 2,
+      "sha256": "a3415beadb0246a1e6dbd2ca5dcf0f221b6d4469c42d9697be5ebdd1951c6fbc",
+      "work_units": 4083
+    }
+  ],
+  "version": "1.1.0"
+}

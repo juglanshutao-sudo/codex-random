@@ -1,0 +1,195 @@
+{
+  "started_utc": "2026-12-02T06:28:50.078128+00:00",
+  "phase": "new post-replacement execution",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/v0_probe.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{'status': 'all_frozen_analytic_checks_passed', 'normal_n': 40.0, 'alpha': 2.0, 'rho': 5.0, 'area_n2': 3199.9999999999995, 'certificate_gap': 0.1499999999999999}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 5.003s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/bench_fixture.json",
+        "--out",
+        "demo",
+        "--case",
+        "drilling"
+      ],
+      "exit_code": 0,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=\u2014             alpha=0.47947 box=infeasible_certified\nReport: demo/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "demo/design.resolved.json",
+        "--out",
+        "evidence/reopened",
+        "--case",
+        "drilling",
+        "--no-render"
+      ],
+      "exit_code": 0,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=\u2014             alpha=0.47947 box=infeasible_certified\nReport: evidence/reopened/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/opposed_jaws.json",
+        "--out",
+        "evidence/opposed-jaws",
+        "--case",
+        "lever_overload"
+      ],
+      "exit_code": 0,
+      "stdout": "lift                   feasible                      normal=40 N          alpha=2 box=feasible\ntorque                 feasible                      normal=40 N          alpha=2 box=feasible\nlever_overload         infeasible_certified          normal=\u2014             alpha=0.869565 box=infeasible_certified\nReport: evidence/opposed-jaws/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/single_contact.json",
+        "--out",
+        "evidence/single-contact",
+        "--no-render"
+      ],
+      "exit_code": 0,
+      "stdout": "boundary               feasible                      normal=40 N          alpha=2.5 box=feasible\nfriction_failure       infeasible_certified          normal=\u2014             alpha=0 box=infeasible_certified\nmoment_failure         infeasible_certified          normal=\u2014             alpha=0 box=infeasible_certified\nReport: evidence/single-contact/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "examples/low_friction.json",
+        "--name",
+        "Reduced-friction jaws",
+        "--mu",
+        "left_jaw=0.2",
+        "--mu",
+        "right_jaw=0.2"
+      ],
+      "exit_code": 0,
+      "stdout": "Saved and reopened examples/low_friction.json; SHA-256 796d3834f527ab2ce15d4d5c7545bc74be1ba3703e43fa150f5c944dc30593e5\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "examples/support_missing.json",
+        "--name",
+        "Left support unavailable",
+        "--disable",
+        "support_A"
+      ],
+      "exit_code": 0,
+      "stdout": "Saved and reopened examples/support_missing.json; SHA-256 f33665062fb34543cdb89585e2f0a3bfa696d300ae91cd154d15c5ca0af1de52\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "compare",
+        "examples/bench_fixture.json",
+        "examples/low_friction.json",
+        "examples/support_missing.json",
+        "--out",
+        "demo/comparison"
+      ],
+      "exit_code": 0,
+      "stdout": "Compared 3 designs over 4 identical cases; demo/comparison/comparison.csv\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "examples/opposed_jaws.json",
+        "--case",
+        "lift",
+        "--parameter",
+        "mu",
+        "--contact",
+        "left",
+        "--values",
+        "0,0.1,0.2,0.25,0.3,0.5,0.75,1",
+        "--out",
+        "demo/friction-scan"
+      ],
+      "exit_code": 0,
+      "stdout": "Solved 8 scan points; demo/friction-scan/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "examples/bench_fixture.json",
+        "--case",
+        "drilling",
+        "--parameter",
+        "load",
+        "--values",
+        "0,0.5,1,1.5,1.7,1.8,2",
+        "--out",
+        "evidence/load-scan",
+        "--no-render"
+      ],
+      "exit_code": 0,
+      "stdout": "Solved 7 scan points; evidence/load-scan/scan.csv\n",
+      "stderr": ""
+    }
+  ],
+  "tests_run": 26,
+  "completed_utc": "2026-12-02T06:29:03.564135+00:00",
+  "saved_reopened_report_equal": true,
+  "design_sha256": "3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4",
+  "cli_workflows": 9
+}

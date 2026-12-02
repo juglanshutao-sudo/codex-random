@@ -1,0 +1,17 @@
+{
+  "bytes_equal": false,
+  "delivery_event_count": 0,
+  "errors": [
+    "recovered bytes differ from original at offset 0",
+    "delivery stream differs from original at offset 0",
+    "closure requires exactly one receiver FIN and sender completion; found 0/0",
+    "simulation did not complete and drain its channel"
+  ],
+  "first_mismatch": 0,
+  "ok": false,
+  "recovered_bytes": 0,
+  "recovered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_bytes": 1,
+  "source_sha256": "4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+  "trace_bytes_equal": false
+}

@@ -1,0 +1,52 @@
+{
+  "pending_admission": {
+    "before_work": 43,
+    "after_work": 44,
+    "candidate_not_repeated": true,
+    "saved_pending_became_exact_node": true,
+    "cursor_unchanged": true
+  },
+  "node_work": {
+    "intermediate_work": 92,
+    "final_work": 4083,
+    "counts_not_reset": true
+  },
+  "time_budget": {
+    "initial_units": 0,
+    "final_units": 4083,
+    "elapsed_cumulative": true
+  },
+  "single_only": {
+    "status": "unknown",
+    "finished": true,
+    "reason": "frontier_exhausted",
+    "minimum_proven": false
+  },
+  "depth_one": {
+    "status": "unknown",
+    "finished": true,
+    "reason": "frontier_exhausted",
+    "minimum_proven": false
+  },
+  "radius_zero": {
+    "status": "unknown",
+    "finished": true,
+    "reason": "frontier_exhausted",
+    "minimum_proven": false
+  },
+  "full_done_first_pending": {
+    "units": 39,
+    "status": "unknown",
+    "finished": false,
+    "active_phase": "first_release"
+  },
+  "stale_writer": "checkpoint changed since loading; save this branch to a new path",
+  "resealed_structural_damage": {
+    "queue-missing": "frontier missing, duplicated or out of FIFO order",
+    "cursor-outside": "candidate cursor out of range",
+    "parent-self": "invalid parent index or depth relation",
+    "work-reset": "inconsistent accumulated search work",
+    "version": "incompatible checkpoint engine/software version"
+  },
+  "integrity_boundary": "checksum and structural invariants are not authentication or a proof against deliberately resealed omitted history"
+}

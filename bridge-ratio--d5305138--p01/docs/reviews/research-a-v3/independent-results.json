@@ -1,0 +1,188 @@
+{
+  "reviewer": "/root/research_a",
+  "implementation_participation": false,
+  "source_mismatches": [],
+  "calibration": [
+    {
+      "name": "out-0.975_rho--0.8",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 8.673617379884035e-19,
+      "independent_variance": 41627173.66666652,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.9502200889292829,
+        0.9502381093998924
+      ],
+      "quadrature_difference": 1.8020470609503292e-05,
+      "reference_band": [
+        0.9492967834868336,
+        0.9507395597676563
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "out-0.975_rho-0",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 1.734723475976807e-18,
+      "independent_variance": 41627173.66666652,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.9502737854044987,
+        0.950286853527909
+      ],
+      "quadrature_difference": 1.3068123410286958e-05,
+      "reference_band": [
+        0.9493351906874166,
+        0.9507774459020889
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "out-0.975_rho-0.8",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 8.673617379884035e-19,
+      "independent_variance": 41627173.66666652,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.9500815497298565,
+        0.9500930901719798
+      ],
+      "quadrature_difference": 1.154044212337002e-05,
+      "reference_band": [
+        0.9491393151784971,
+        0.9505842254023632
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "out-0.9_rho--0.8",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 8.673617379884035e-19,
+      "independent_variance": 151693.6666666668,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.9504047561539641,
+        0.9504008008071687
+      ],
+      "quadrature_difference": 3.9553467954256405e-06,
+      "reference_band": [
+        0.9494830594973194,
+        0.9509233064319375
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "out-0.9_rho-0",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 1.734723475976807e-18,
+      "independent_variance": 151693.6666666668,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.9501311855115506,
+        0.9501254504449663
+      ],
+      "quadrature_difference": 5.735066584300341e-06,
+      "reference_band": [
+        0.9494062443153916,
+        0.9508475349438762
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "out-0.9_rho-0.8",
+      "rerun_identical": true,
+      "covariance_max_abs_error": 8.673617379884035e-19,
+      "independent_variance": 151693.6666666668,
+      "variance_relative_error": 0.0,
+      "mc_mass_quadrature_n20_n32": [
+        0.950258526443674,
+        0.9502503901790214
+      ],
+      "quadrature_difference": 8.13626465268058e-06,
+      "reference_band": [
+        0.9491469965141841,
+        0.9505918027336849
+      ],
+      "independent_mass_in_reference_band": true
+    },
+    {
+      "name": "pure",
+      "rerun_identical": true,
+      "independent_decimal_ratio_max_error_ohm": "0",
+      "full_variance": 0.0,
+      "diagonal_variance": 194940000.00000018,
+      "reported_mass": 1.0
+    }
+  ],
+  "pole_checks": [
+    {
+      "case": "single_uniform",
+      "endpoint_exponent": 1,
+      "reported_domain": "touch",
+      "reported_mean_variance_exist": [
+        false,
+        false
+      ],
+      "independent_expected": [
+        false,
+        false
+      ],
+      "agrees": true
+    },
+    {
+      "case": "two_uniform",
+      "endpoint_exponent": 2,
+      "reported_domain": "touch",
+      "reported_mean_variance_exist": [
+        true,
+        false
+      ],
+      "independent_expected": [
+        true,
+        false
+      ],
+      "agrees": true
+    },
+    {
+      "case": "uniform_triangular",
+      "endpoint_exponent": 3,
+      "reported_domain": "touch",
+      "reported_mean_variance_exist": [
+        true,
+        true
+      ],
+      "independent_expected": [
+        true,
+        true
+      ],
+      "agrees": true
+    },
+    {
+      "case": "crossing",
+      "endpoint_exponent": 1,
+      "reported_domain": "crossing",
+      "reported_mean_variance_exist": [
+        false,
+        false
+      ],
+      "independent_expected": [
+        false,
+        false
+      ],
+      "agrees": true
+    }
+  ],
+  "exact_bounded_single_voltage": {
+    "quantiles_ohm": [
+      2711.8644067796613,
+      7619.04761904762
+    ],
+    "mean_ohm": 4394.449154672439,
+    "sd_ohm": 1422.0231926139663
+  },
+  "notes": [
+    "Quadrature refinement is not a certified integration bound.",
+    "V3 bands are per case across three methods, not a joint seven-case guarantee.",
+    "Pure gain atom has mass 1; C2 does not apply."
+  ]
+}

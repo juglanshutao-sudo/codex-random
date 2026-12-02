@@ -1,0 +1,42 @@
+[
+  {
+    "name": "different-study-existing-target-rejected",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "tidal",
+      "compare-transport",
+      "--study",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/changed-study.json",
+      "--output",
+      "outputs/v3",
+      "--segment-budget",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:38:05.080184+00:00",
+    "duration_seconds": 0.9644219129986595,
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": "docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stdout.txt",
+    "stderr": "docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stderr.txt"
+  },
+  {
+    "name": "actual-verify-comparison-cli",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "tidal",
+      "verify-comparison",
+      "--output",
+      "outputs/v3"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:38:06.417526+00:00",
+    "duration_seconds": 47.68582255699948,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": "docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stdout.txt",
+    "stderr": "docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stderr.txt"
+  }
+]

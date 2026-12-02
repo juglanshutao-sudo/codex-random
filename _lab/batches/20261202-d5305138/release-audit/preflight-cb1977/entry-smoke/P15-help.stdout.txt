@@ -1,0 +1,34 @@
+usage: interlock-forge [-h] [--version]
+                       {init,import,inspect,edit,revise,solve,resume,checkpoint-info,compare,validate,export,mesh-check,render}
+                       ...
+
+Connected voxel joinery: author, solve, verify, manufacture and render.
+
+positional arguments:
+  {init,import,inspect,edit,revise,solve,resume,checkpoint-info,compare,validate,export,mesh-check,render}
+    init                start with an authored design or an editable slab
+                        partition
+    import              validate externally edited JSON and compute its
+                        content fingerprint
+    inspect             inspect identity, dimensions, goals and optional voxel
+                        layers
+    edit                atomically edit a design; invalid transactions leave
+                        the original intact
+    revise              branch a recipe and revise its design objectives
+    solve               bounded resumable BFS; resource exhaustion remains
+                        unknown
+    resume              continue the stored frontier; additions increase
+                        cumulative resource allowances
+    checkpoint-info     validate and inspect a checkpoint without advancing or
+                        saving
+    compare             solve multiple designs under identical budgets
+    validate            independently sweep every motion substep and reverse
+                        assembly
+    export              write audited STL/SCAD with dimensions and tolerances
+    mesh-check          audit a serialized binary STL independently
+    render              render exact geometry, numbered atlas and optional
+                        offline film
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

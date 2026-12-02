@@ -1,0 +1,148 @@
+{
+  "project_id": "20261202-d5305138-P07",
+  "batch_id": "20261202-d5305138",
+  "slot": "P07",
+  "title": "孔板排布册 / Plate Ledger",
+  "category": "C",
+  "core_mechanism": "真实孔位图的双色分量方向构造与通用有界计数 CSP，结合可回退支持 bitset、残余行列容量传播和软平衡交换；冻结初始见证并独立逐孔核验",
+  "path": "plate-layout--d5305138--p07",
+  "owner": "/root/p07",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.1",
+  "run": "python3 -m plate_layout plan examples/kinase-96.json --seed 20261202 --out output/my-plate",
+  "demo": "examples/v3-refinement/print-original-96/plate.svg",
+  "preview": "evidence/v3-refinement/preview-print-original-96.png",
+  "review": "docs/reviews/ops-v3.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "url": "https://github.com/ssi-dk/CD-MRG-PlatePlanner",
+      "read_date": "2026-12-02",
+      "scope": "官方 README、恢复前实际阅读 QC 配置与 Study 实现展示；恢复时重新读取 README",
+      "observation": "样本清单、分组随机化、QC 固定模式与运行列表是已有实际工作流"
+    },
+    {
+      "url": "https://bioconductor.org/packages/3.24/bioc/vignettes/OSAT/inst/doc/OSAT.pdf",
+      "read_date": "2026-12-02",
+      "scope": "第2节工作流与第3节目标函数、分块初始化和有限交换；恢复时重新阅读",
+      "observation": "不完整/不均衡样本需要容量比例目标，冻结分配需转交 CSV"
+    },
+    {
+      "url": "https://docs.opentrons.com/python-api/labware/",
+      "read_date": "2026-12-02",
+      "scope": "Custom labware、Well ordering 与 Accessor methods；恢复时重新阅读",
+      "observation": "孔位名称和行优先/列优先顺序必须显式保留，防止转交歧义"
+    }
+  ],
+  "references": [
+    "https://github.com/ssi-dk/CD-MRG-PlatePlanner",
+    "https://bioconductor.org/packages/release/bioc/html/OSAT.html",
+    "https://docs.opentrons.com/python-api/labware/",
+    "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html",
+    "https://networkx.org/documentation/stable/_modules/networkx/algorithms/bipartite/basic.html",
+    "https://developers.google.com/optimization/cp/cp_solver"
+  ],
+  "evidence": "evidence/v3-refinement/results-refinement.json",
+  "owner_report": "docs/owner-report.md",
+  "keywords": [
+    "plate layout",
+    "constrained randomization",
+    "96 well",
+    "384 well",
+    "audit",
+    "CSV",
+    "printable atlas"
+  ],
+  "recovery": "Same project and owner. Historical V1 raw review logs lost in the second environment loss are not recreated. V2 Minor corrections and V3 1.1.1 received a fresh final independent pass; see docs/reviews/ops-v3.md.",
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "实际可用孔图的分量方向构造与有界计数CSP，支持可回退域缓存和残余行列容量传播；保留软平衡交换、冻结初始见证和独立逐孔验算",
+  "current_mechanism": "真实孔位图的双色分量方向构造与通用有界计数 CSP，结合可回退支持 bitset、残余行列容量传播和软平衡交换；冻结初始见证并独立逐孔核验",
+  "run_cwd": "plate-layout--d5305138--p07",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/ops-v3.json",
+        "reviewer": "/root/review_ops",
+        "role": "independent_final_operations_and_visual",
+        "verdict": "pass",
+        "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+        "reviewed_project_tree": "6bde3118e50c3bb7d5212d31d66156945f146d36",
+        "canonical_source_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+        "report_sha256": "944fa91da4a5184a57a037af95a0701ec3e4e7ac894386e5241ce0e2c1f81177",
+        "findings": [
+          {
+            "severity": "Minor",
+            "status": "closed"
+          },
+          {
+            "severity": "Minor",
+            "status": "closed"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/ops-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/ops-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3-refinement/results-refinement.json",
+    "evidence/v3-refinement/extra-four-color-stress.json",
+    "docs/reviews/ops-v3.md"
+  ],
+  "verification_summary": "52 项测试；独立 99 输入、157,825 完整分配、198 auto/CSP 结果；63 安装后 CLI，六组重开 90 文件相同；38 页新 PDF 实际查看。",
+  "negative_results": [
+    "满 384 孔四色紧行列上限存在独立合法见证，但三种子均耗尽约 5,000,000 工作单位，保留 unknown。",
+    "原 384 孔软目标由 0.17745989 变为 0.181124；硬可行初始化改进不等于每次软优化更优。"
+  ],
+  "limitations": [
+    "单板启发式不是均匀随机采样或普遍全局最优；不推断真实生物独立性，不提供机器人、真实实验或物理打印验证。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+    "reviewed_commits": [
+      "41def9adb283d26b043b7d760696a442818f4b72"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

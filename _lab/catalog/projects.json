@@ -368,6 +368,21 @@
     "path": "asian-control--c7a91--p03"
   },
   {
+    "title": "周转器材台 · Asset Turn",
+    "summary": "按固定套件成员合并含清洁时长的禁止开始区间，解释共同空档；版本化计划与采纳事务重新核对真实借还、维修、逾期和候补状态",
+    "category": "C",
+    "status": "reviewed_pending_integration",
+    "source": "asset-turn--d5305138--p05/project.json",
+    "source_sha256": "f5c452407a3d3b57e98fd01b871584705fd6f9be28810f126d52762e74339d39",
+    "project_id": "20261202-d5305138-P05",
+    "version": "3.0.0",
+    "review": "docs/reviews/ops-v3.md",
+    "demo": "examples/planning.py",
+    "run": "python3 examples/planning.py",
+    "batch_id": "20261202-d5305138",
+    "path": "asset-turn--d5305138--p05"
+  },
+  {
     "title": "Axis Cabinet",
     "summary": "Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records",
     "category": "C",
@@ -1022,6 +1037,21 @@
     "path": "borrow-a-beat--891262b57f--p09"
   },
   {
+    "title": "借用路径镜 · Borrow Lens",
+    "summary": "自定义所有权 IR 上的 CFG 活跃性与 may 固定点，独立具体解释器交叉核验；新增最短 syntactic future-use 路径，严格区分静态解释与可执行错误见证",
+    "category": "G",
+    "status": "reviewed_pending_integration",
+    "source": "borrow-lens--d5305138--p10/project.json",
+    "source_sha256": "d0527a8fd3f139792459e27e90b66d46ae8c40bc7afdffeba2320b0d3307142a",
+    "project_id": "20261202-d5305138-P10",
+    "version": "1.1.0",
+    "review": "docs/reviews/systems-v3.md",
+    "demo": "evidence/v3/loop-conflict.png",
+    "run": "python3 -m borrow_lens analyze examples/last_use.own --details",
+    "batch_id": "20261202-d5305138",
+    "path": "borrow-lens--d5305138--p10"
+  },
+  {
     "title": "海洋瓶采质量清册",
     "summary": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
     "category": "C",
@@ -1041,6 +1071,21 @@
       "海洋水文"
     ],
     "path": "bottle-flags--8e47ad13--p06"
+  },
+  {
+    "title": "内容边界快照 · Boundary Vault",
+    "summary": "C++ FastCDC 与不可变内容寻址，逐块及整文件验证后原子发布恢复目录；全图可达性审计和排他锁下显式残留清理，旧计划或损坏项阻止删除",
+    "category": "G",
+    "status": "reviewed_pending_integration",
+    "source": "boundary-vault--d5305138--p11/project.json",
+    "source_sha256": "59474bd1c59a823c8111f238b024500dbdf0f71606ab34a8e9c322116e1aa5b5",
+    "project_id": "20261202-d5305138-P11",
+    "version": "1.1.0",
+    "review": "docs/reviews/systems-v3.md",
+    "demo": "evidence/demo/boundaries.png",
+    "run": "make demo",
+    "batch_id": "20261202-d5305138",
+    "path": "boundary-vault--d5305138--p11"
   },
   {
     "title": "夹逼求根账 · Bracket Ledger",
@@ -1296,6 +1341,21 @@
       "inventory"
     ],
     "path": "brickbill--fe49a5ab--p08"
+  },
+  {
+    "title": "Bridge Ratio · 桥路比值量测",
+    "summary": "由公共潜变量构造相关有界分压反演；完整协方差 GUM、自适应分位区间与独立概率参考；增加相关增益/偏置校准和精确公共增益抵消",
+    "category": "F",
+    "status": "reviewed_pending_integration",
+    "source": "bridge-ratio--d5305138--p01/project.json",
+    "source_sha256": "2dd553c730a2504dbd193b3a62434864a1992fb64615dc06fcabe39858e1eb2b",
+    "project_id": "20261202-d5305138-P01",
+    "version": "3.0.0",
+    "review": "docs/reviews/research-a-v3.md",
+    "demo": "evidence/study/map.png",
+    "run": "python3 -m bridge_ratio calibration examples/affine-calibration.json --out calibration-run",
+    "batch_id": "20261202-d5305138",
+    "path": "bridge-ratio--d5305138--p01"
   },
   {
     "title": "Bridge Resonance · 余弦琴桥",
@@ -2816,6 +2876,21 @@
     "run": "python3 kiln.py solve examples/periods.eq --explain",
     "batch_id": "20261201-fen-781d",
     "path": "congruence-kiln--fen--p11"
+  },
+  {
+    "title": "Constraint Rig · 闭链约束台",
+    "summary": "带物理有符号时钟的三子步 RATTLE 组合、普通 RATTLE 与双投影 RK4；独立约化动力学分离几何残差、轨迹误差和实际失败工作",
+    "category": "F",
+    "status": "reviewed_pending_integration",
+    "source": "constraint-rig--d5305138--p03/project.json",
+    "source_sha256": "9bd0c42f8f3b8596aa373d6e30c5d538f9bd9c6776d418d8aea42784e5adab36",
+    "project_id": "20261202-d5305138-P03",
+    "version": "3.0",
+    "review": "docs/reviews/research-a-v3.md",
+    "demo": "evidence/composed-motion.gif",
+    "run": "python3 -m constraint_rig simulate examples/rig.json --method triple --out composed-run",
+    "batch_id": "20261202-d5305138",
+    "path": "constraint-rig--d5305138--p03"
   },
   {
     "title": "蓝晒标本",
@@ -6188,6 +6263,21 @@
     "path": "hinge-lantern--7ef6--p14"
   },
   {
+    "title": "History Witness · 并发历史证词",
+    "summary": "事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性",
+    "category": "G",
+    "status": "reviewed_pending_integration",
+    "source": "history-witness--d5305138--p12/project.json",
+    "source_sha256": "2b5cb929d81998d1c95369b2358b12400afe05273f18e6791a1f4ef269387540",
+    "project_id": "20261202-d5305138-P12",
+    "version": "1.1.0",
+    "review": "docs/reviews/systems-v3.md",
+    "demo": "artifacts/pending-observed.preview.png",
+    "run": "python3 -m history_witness check examples/pending-observed.jsonl --model cas-register --output run/result.json --witness run/witness.json --svg run/history.svg",
+    "batch_id": "20261202-d5305138",
+    "path": "history-witness--d5305138--p12"
+  },
+  {
     "title": "Horner Witness",
     "summary": "用无误差变换补偿 Horner 递推，以精确二进有理数对照普通求值、补偿求值及高精度十进制舍入。",
     "category": "F",
@@ -6649,6 +6739,34 @@
       "自适应细分"
     ],
     "path": "interface-ledger--af1d--p04"
+  },
+  {
+    "title": "拆榫工坊 / Interlock Forge",
+    "summary": "编辑连通体素拼件，保存完整 FIFO/visited/父链/当前候选和 pending 准入，跨进程累积工作恢复轴向群组 BFS；独立连续扫掠与逆装配后导出整件侵蚀制造网格",
+    "category": "D",
+    "status": "reviewed_pending_integration",
+    "source": "interlock-forge--d5305138--p15/project.json",
+    "source_sha256": "36226932eb163074e28bc7e1cca69c02f30c9815d35749f33cc70d7416d6621c",
+    "project_id": "20261202-d5305138-P15",
+    "version": "1.1.0",
+    "review": "docs/reviews/creative-v3.md",
+    "demo": "evidence/v3/run/custom/media/poster.png",
+    "run": "python3 scripts/reproduce_v3.py --out-dir reproduced-v3 --render --blender --video",
+    "batch_id": "20261202-d5305138",
+    "keywords": [
+      "voxel puzzle",
+      "group motion",
+      "bounded BFS",
+      "continuous sweep",
+      "STL",
+      "OpenSCAD",
+      "Blender",
+      "creator workflow",
+      "resumable search",
+      "checkpoint",
+      "deterministic FIFO"
+    ],
+    "path": "interlock-forge--d5305138--p15"
   },
   {
     "title": "断续需求试验场",
@@ -10271,6 +10389,35 @@
     "path": "pinch-mean--789b--p02"
   },
   {
+    "title": "纸偶动作谱 · Pinjoint Score",
+    "summary": "可复用标准化任务空间动作片段，按层重定时/替换/叠加/渐变/保持，明确接触所有权后约束刚性 IK；自包含计划在相容骨架之间复用并精确导出重放",
+    "category": "D",
+    "status": "reviewed_pending_integration",
+    "source": "pinjoint-score--d5305138--p14/project.json",
+    "source_sha256": "82b5ad5bbe79215789253a994f119fa31af355e203b8afd9f01a13960595564d",
+    "project_id": "20261202-d5305138-P14",
+    "version": "1.1.0",
+    "review": "docs/reviews/creative-v3.md",
+    "demo": "outputs/v3/performance/animation.mp4",
+    "run": "python3 -m pinjoint render examples/v3/performance.json --out my-performance",
+    "batch_id": "20261202-d5305138",
+    "keywords": [
+      "cutout animation",
+      "CCD",
+      "inverse kinematics",
+      "foot locking",
+      "JSON score",
+      "SVG",
+      "MP4",
+      "creative tool",
+      "gesture composition",
+      "retiming",
+      "compatible-rig transfer",
+      "contact ownership"
+    ],
+    "path": "pinjoint-score--d5305138--p14"
+  },
+  {
     "title": "等和骰子的补集对偶与循环谱",
     "summary": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
     "category": "F",
@@ -10398,6 +10545,30 @@
       "交接清单"
     ],
     "path": "plate-key--7e91ac--p05"
+  },
+  {
+    "title": "孔板排布册 / Plate Ledger",
+    "summary": "真实孔位图的双色分量方向构造与通用有界计数 CSP，结合可回退支持 bitset、残余行列容量传播和软平衡交换；冻结初始见证并独立逐孔核验",
+    "category": "C",
+    "status": "reviewed_pending_integration",
+    "source": "plate-layout--d5305138--p07/project.json",
+    "source_sha256": "a6c8d46579d561d869a2bfd54ef37f9008f7356f60289a9f8bba03c9fe03aeaa",
+    "project_id": "20261202-d5305138-P07",
+    "version": "1.1.1",
+    "review": "docs/reviews/ops-v3.md",
+    "demo": "examples/v3-refinement/print-original-96/plate.svg",
+    "run": "python3 -m plate_layout plan examples/kinase-96.json --seed 20261202 --out output/my-plate",
+    "batch_id": "20261202-d5305138",
+    "keywords": [
+      "plate layout",
+      "constrained randomization",
+      "96 well",
+      "384 well",
+      "audit",
+      "CSV",
+      "printable atlas"
+    ],
+    "path": "plate-layout--d5305138--p07"
   },
   {
     "title": "Station Influence · 删站影响账本",
@@ -14252,6 +14423,21 @@
     "path": "roster-rank--62de97--p04"
   },
   {
+    "title": "班表修复器",
+    "summary": "严格先最少改动、再最小平方负荷的班表修复；前缀资格与每日容量检查、可保留承诺上界和受容量限制的凸工作量松弛用于安全剪枝",
+    "category": "C",
+    "status": "reviewed_pending_integration",
+    "source": "roster-repair--d5305138--p06/project.json",
+    "source_sha256": "7f89c94de1ba8307eeda6f7e3c470894e5a6ef196e2ec12b9c36d28a233a38ba",
+    "project_id": "20261202-d5305138-P06",
+    "version": "V3",
+    "review": "docs/reviews/ops-v3.md",
+    "demo": "evidence/v3/ten-day/brief.txt",
+    "run": "python3 cli.py solve examples/ten-day-repair.json repair10 --nodes 12000",
+    "batch_id": "20261202-d5305138",
+    "path": "roster-repair--d5305138--p06"
+  },
+  {
     "title": "回线印务所 · Roulette Press",
     "summary": "一间可以带走的滚圆制版工坊。选一张样版，挪动一个齿轮或笔孔，就能看到整张纹样如何改变。每次走线各占一个版层，最后可把一至四层套印为独立 SVG。",
     "category": "历史",
@@ -15547,6 +15733,21 @@
     "path": "shunting-puzzle-press"
   },
   {
+    "title": "闭馆之后 · Shutterwatch",
+    "summary": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
+    "category": "B",
+    "status": "reviewed_pending_integration",
+    "source": "shutterwatch--d5305138--p13/project.json",
+    "source_sha256": "d3d83ec10d177619ff6beebee0281b55553297b5b70cadbfbf61509d6d20a4a2",
+    "project_id": "20261202-d5305138-P13",
+    "version": "1.1.0",
+    "review": "docs/reviews/creative-v3.md",
+    "demo": "evidence/v3/cooperation-preview.png",
+    "run": "python3 -m shutterwatch",
+    "batch_id": "20261202-d5305138",
+    "path": "shutterwatch--d5305138--p13"
+  },
+  {
     "title": "梭谱 · Shuttle Atlas",
     "summary": "一间可以带走的四综织物打样室。在方格里改一根经纱，就能看到整块布的花纹如何变化。",
     "category": "历史",
@@ -15648,6 +15849,21 @@
     "run": "python3 sine_stack.py examples/bench.json",
     "batch_id": "20261201-68f0cdf3",
     "path": "sine-stack--68f0cdf3--p16"
+  },
+  {
+    "title": "Singularity Route · 奇异位形走线",
+    "summary": "平面 3R 机械臂的公平校准阻尼对照；在非零误差且局部响应停滞时，以同一有限预算搜索零空间方向并按真实正运动学下降接受",
+    "category": "F",
+    "status": "reviewed_pending_integration",
+    "source": "singularity-route--d5305138--p04/project.json",
+    "source_sha256": "518040be07f9470a041473b617c7106321f4b04ac10fd530a02fe514a29b15fe",
+    "project_id": "20261202-d5305138-P04",
+    "version": "3.0",
+    "review": "docs/reviews/research-a-v3.md",
+    "demo": "evidence/demo/replay.svg",
+    "run": "python3 -m singularity_route escape-study --out escape-run",
+    "batch_id": "20261202-d5305138",
+    "path": "singularity-route--d5305138--p04"
   },
   {
     "title": "寄存器普查",
@@ -16348,6 +16564,21 @@
     "run": "python3 examples/make_fixture.py demo.db && python3 btree_map.py demo.db --verify",
     "batch_id": "20261201-a9e47c31",
     "path": "sqlite-btree-map--a9e47c31--p08"
+  },
+  {
+    "title": "Sqrt Observer · 平方根观测器",
+    "summary": "QR 平方根、Joseph 与减法协方差滤波使用相同观测；以实际存储模型的高精度后验分离输入表示误差和递推误差，保留无效先验边界",
+    "category": "F",
+    "status": "reviewed_pending_integration",
+    "source": "sqrt-observer--d5305138--p02/project.json",
+    "source_sha256": "6ea16ef68251ac5373eb384512ad48c53b175a169948f23910c7d8d6ebd5f5bf",
+    "project_id": "20261202-d5305138-P02",
+    "version": "3.0",
+    "review": "docs/reviews/research-a-v3.md",
+    "demo": "evidence/study/errors.png",
+    "run": "python3 -m sqrt_observer attribution --out attribution-run",
+    "batch_id": "20261202-d5305138",
+    "path": "sqrt-observer--d5305138--p02"
   },
   {
     "title": "地址拼片",
@@ -19143,6 +19374,21 @@
     "path": "volume-ledger--7e91ac--p02"
   },
   {
+    "title": "潮痕三联 · TIDEMARKS",
+    "summary": "事件谱驱动二维 MAC 不可压流场和三章影像；同一流场上以共享面 FCT、增益/损失限制及 SSP RK2 守恒输运染料，对照 bounded MacCormack，逐帧独立质量账本与完整配对检查点",
+    "category": "A",
+    "status": "reviewed_pending_integration",
+    "source": "vorticity-triptych--d5305138--p16/project.json",
+    "source_sha256": "b73dbd3da91b9a66e56490e4a0fbd02e6588cbd0dd14270798b4ef46f614af10",
+    "project_id": "20261202-d5305138-P16",
+    "version": "3.0.0",
+    "review": "docs/reviews/creative-v3.md",
+    "demo": "outputs/v3/tidemarks-conservative.mp4",
+    "run": "python3 -m tidal compare-transport --study recipes/transport-study-v3.json --recipe recipes/tidal-seam.json --output outputs/my-comparison",
+    "batch_id": "20261202-d5305138",
+    "path": "vorticity-triptych--d5305138--p16"
+  },
+  {
     "title": "Vowel Glass · 出窑以后",
     "summary": "逐采样插值声源、基频与三个复数谐振器的中心频率",
     "category": "A",
@@ -19491,6 +19737,33 @@
     "path": "winding-census--4e0021--p04"
   },
   {
+    "title": "Window Courier · 有序信使",
+    "summary": "有限 epoch/seq Selective Repeat 真实字节传输；用完整 wire 字节及出现次数绑定干预，实际重执行缩减固定输入/配置/精确错误的见证，并复核单删除邻域 1-minimal",
+    "category": "G",
+    "status": "reviewed_pending_integration",
+    "source": "window-courier--d5305138--p09/project.json",
+    "source_sha256": "0e58c70438aed3e2aacf3488ad255be96839288d73ecee3c85f3a444ca6e7530",
+    "project_id": "20261202-d5305138-P09",
+    "version": "1.1.0",
+    "review": "docs/reviews/systems-v3.md",
+    "demo": "evidence/v3/workflow/reduction-preview.png",
+    "run": "python3 -m window_courier simulate examples/payload.bin --output out/demo --faults examples/mixed-faults.json --seq-bits 2 --window 2 --chunk-size 16 --seed 7",
+    "batch_id": "20261202-d5305138",
+    "keywords": [
+      "selective-repeat",
+      "finite-sequence",
+      "epoch",
+      "ARQ",
+      "replay",
+      "independent-oracle",
+      "protocol-simulation",
+      "fault-witness-reduction",
+      "one-minimal",
+      "bounded-verification"
+    ],
+    "path": "window-courier--d5305138--p09"
+  },
+  {
     "title": "Window Gauge",
     "summary": "跨时间层的有期限蓄水池与合并蓄水池、周期采样等槽位对照，以精确窗口秩核验",
     "category": "G",
@@ -19564,6 +19837,21 @@
     "run": "python3 atelier.py score evidence/demo-model.json data/heldout.tsv",
     "batch_id": "20261202-bcb7c28963",
     "path": "word-pair-atelier--bcb7c28963--p11"
+  },
+  {
+    "title": "夹持力域工作台 / Wrench Fixture",
+    "summary": "二维有限摩擦接触力矩截面；精确有理标量对偶与可行分配相等证据构成支持最优证书，自适应内外多边形和独立标准库重放；极端数值使用紧向上平方根和单位缩放",
+    "category": "C",
+    "status": "reviewed_pending_integration",
+    "source": "wrench-fixture--d5305138--p08/project.json",
+    "source_sha256": "52c2b3cf0db9586042e90fc0752c431dbe38aaec74a65046e4257865d395aeca",
+    "project_id": "20261202-d5305138-P08",
+    "version": "1.1.1",
+    "review": "docs/reviews/ops-v3.md",
+    "demo": "v3/demo/edited/adaptive.png",
+    "run": "python3 -m wrench_fixture refine examples/bench_fixture.json --case drilling --out output/my-force-slice --budget 32 --tolerance 0.05",
+    "batch_id": "20261202-d5305138",
+    "path": "wrench-fixture--d5305138--p08"
   },
   {
     "title": "色池试织 · Pooling Swatch",

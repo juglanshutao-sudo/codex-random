@@ -1,0 +1,7 @@
+variant,case,status,total_normal_n,load_factor,load_factor_status,tolerance_scale,tolerance_status,requested_box_status,requested_box_feasible,residual_fx_n,residual_fy_n,residual_tz_nm,limitation
+Opposed-jaw benchmark,lift,feasible,40.0,2.0,optimal,5.0,optimal,feasible,True,0.0,0.0,0.0,none
+Opposed-jaw benchmark,torque,feasible,40.0,2.0,optimal,,unbounded,feasible,True,0.0,0.0,0.0,none
+Opposed-jaw benchmark,lever_overload,infeasible_certified,,0.8695652173913043,optimal,,nominal_not_verified_feasible,infeasible_certified,False,,,,normal_cap_limited
+夹具复核 — asymmetric jaws,lift,feasible,46.45373908212261,1.9687500000000004,optimal,5.28409090909091,optimal,feasible,True,0.0,3.552713678800501e-15,0.0,none
+夹具复核 — asymmetric jaws,torque,feasible,32.716624795527814,2.8125000000000004,optimal,,unbounded,feasible,True,-1.0658141036401503e-14,-2.6645352591003757e-15,0.0,none
+夹具复核 — asymmetric jaws,lever_overload,feasible,77.27479176845291,1.1919642857142863,optimal,,unbounded,feasible,True,7.105427357601002e-15,0.0,4.440892098500626e-16,none

@@ -1,0 +1,133 @@
+{
+  "active_expansion": true,
+  "active_phase": "full_disassembly",
+  "bounds": {
+    "max_depth": 40,
+    "max_group": 3,
+    "max_nodes": 50000,
+    "max_seconds": 120.0,
+    "max_states": 100000,
+    "max_work": 5000000,
+    "radius": 6
+  },
+  "checkpoint": {
+    "body_sha256": "3832508f633eb357baa2f5ba56cad8d524156d590a70db1dcda80b71acf8fbe3",
+    "bytes": 1556,
+    "integrity_scope": "accidental corruption detection, not authentication or proof against deliberately resealed false search history",
+    "path": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/manual.checkpoint.gz",
+    "save_seconds": 0.002891,
+    "sha256": "c8e83b3948a94aa996b66b0783270f39b8ca6b6fb0d89a1e0d079086b40ff418",
+    "uncompressed_bytes": 4084
+  },
+  "clipped": {
+    "depth": 0,
+    "radius": 0
+  },
+  "discovered": 2,
+  "discovery_digest_sha256": "28a1dae7ee918db0195a92736cb1917d3b45a5fa5380767e675703ef2f78a45c",
+  "elapsed_seconds": 0.000539,
+  "expanded": 1,
+  "finished": false,
+  "first_release": {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "expanded": 0,
+    "minimum_level": null,
+    "minimum_proven": false,
+    "reason": "manual_pause",
+    "scope": "declared integer axial move set, goals and group-size bound; no spatial clipping before first release",
+    "status": "unknown",
+    "witness": []
+  },
+  "frontier": 1,
+  "initial_group_moves": 2,
+  "initial_single_moves": 0,
+  "motion_model": "integer axial translations, no rotation; extracted parts set aside",
+  "moves": [],
+  "parent_digest_sha256": "72f0350457b529aee8151710164050ca7665d4e0665776ad7d0711e2f92ab7c4",
+  "pending_admission": false,
+  "reason": "manual_pause",
+  "recipe_hash": "ea1a943af58a1fc4ad4016a41a902bf5b75daf4374805dfc1ed5c712b9e059cf",
+  "resumable": true,
+  "runtime": {
+    "checkpoint_loads": 1,
+    "geometry_rebuilds": 2,
+    "parent_edges_validated": 1,
+    "policy_states_validated": 1,
+    "setup_seconds": 0.009119813001234434
+  },
+  "schema": 1,
+  "search_tasks": [
+    {
+      "active_expansion": true,
+      "discovered": 2,
+      "discovery_digest_sha256": "28a1dae7ee918db0195a92736cb1917d3b45a5fa5380767e675703ef2f78a45c",
+      "expanded": 1,
+      "frontier": 1,
+      "kind": "full_disassembly",
+      "parent_digest_sha256": "72f0350457b529aee8151710164050ca7665d4e0665776ad7d0711e2f92ab7c4",
+      "pending_admission": false,
+      "reason": "manual_pause",
+      "status": "unknown",
+      "work": {
+        "admissions": 1,
+        "blocked": 41,
+        "candidate_queries": 42,
+        "depth_clips": 0,
+        "duplicates": 0,
+        "expanded": 1,
+        "group_queries": 36,
+        "radius_clips": 0,
+        "ray_queries": 6,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 44
+      }
+    },
+    {
+      "active_expansion": false,
+      "discovered": 1,
+      "discovery_digest_sha256": "1277f4b417124c09a48dad73fd41b019553c96b89169a460e1bcbeb9d54b3ece",
+      "expanded": 0,
+      "frontier": 1,
+      "kind": "first_release",
+      "parent_digest_sha256": "08947b82ae92be77f3f529e2c63b57525dd747f2dc4d65800a3f8da8a1c712f1",
+      "pending_admission": false,
+      "reason": "manual_pause",
+      "status": "unknown",
+      "work": {
+        "admissions": 0,
+        "blocked": 0,
+        "candidate_queries": 0,
+        "depth_clips": 0,
+        "duplicates": 0,
+        "expanded": 0,
+        "group_queries": 0,
+        "radius_clips": 0,
+        "ray_queries": 0,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 0
+      }
+    }
+  ],
+  "session_work_units": 44,
+  "solver": "integer-axial-fifo-2",
+  "status": "unknown",
+  "work": {
+    "admissions": 1,
+    "blocked": 41,
+    "candidate_queries": 42,
+    "depth_clips": 0,
+    "duplicates": 0,
+    "expanded": 1,
+    "group_queries": 36,
+    "radius_clips": 0,
+    "ray_queries": 6,
+    "strict_checks": 0,
+    "strict_rejections": 0,
+    "units": 44
+  }
+}

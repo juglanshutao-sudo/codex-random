@@ -1,0 +1,176 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.0",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "683b74c535febd6ba9e9a0c64f5d6043805cf2b2d658a4f17dff8387828b3d58",
+  "external_moment_nm": 1.96875,
+  "contact_moment_exact": "-63/32",
+  "tolerance_n": 1e-08,
+  "tolerance_squared_exact": "9134385233318143621002491584329/91343852333181432387730302044767688728495783936",
+  "budget": 1,
+  "contact_ids": [
+    "c0"
+  ],
+  "contact_moment_interval_exact": [
+    "-63/8",
+    "0"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [
+    {
+      "direction_exact": [
+        "1",
+        "0"
+      ],
+      "direction_n": [
+        1.0,
+        0.0
+      ],
+      "point_exact": [
+        "27/8",
+        "-9/2"
+      ],
+      "point_n": [
+        3.375,
+        -4.5
+      ],
+      "support_exact": "27/8",
+      "multiplier_exact": "-12/7",
+      "coefficients_exact": [
+        [
+          "0",
+          "9/2"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "-63/8",
+        "0"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 4,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "0",
+            "9/2"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "27/8",
+        "multiplier_guess_exact": "-12/7",
+        "candidate_support_difference_exact": "0"
+      }
+    }
+  ],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "-27/2",
+      "-18"
+    ],
+    [
+      "27/2",
+      "-18"
+    ],
+    [
+      "27/2",
+      "0"
+    ],
+    [
+      "-27/2",
+      "0"
+    ]
+  ],
+  "trace": [
+    {
+      "queries": 0,
+      "area_inner_exact": "0",
+      "area_outer_exact": "486",
+      "hausdorff_squared_upper_exact": "29889/64"
+    },
+    {
+      "queries": 1,
+      "area_inner_exact": "0",
+      "area_outer_exact": "1215/4",
+      "hausdorff_squared_upper_exact": "29889/64"
+    }
+  ],
+  "seed_coefficients_exact": [
+    [
+      "0",
+      "9/2"
+    ]
+  ],
+  "seed_point_exact": [
+    "27/8",
+    "-9/2"
+  ],
+  "status": "budget_exhausted",
+  "target_met": false,
+  "enclosure_valid": true,
+  "dimension_inner": 0,
+  "inner_vertices_exact": [
+    [
+      "27/8",
+      "-9/2"
+    ]
+  ],
+  "outer_vertices_exact": [
+    [
+      "-27/2",
+      "-18"
+    ],
+    [
+      "27/8",
+      "-18"
+    ],
+    [
+      "27/8",
+      "0"
+    ],
+    [
+      "-27/2",
+      "0"
+    ]
+  ],
+  "inner_vertices_n": [
+    [
+      3.375,
+      -4.5
+    ]
+  ],
+  "outer_vertices_n": [
+    [
+      -13.5,
+      -18.0
+    ],
+    [
+      3.375,
+      -18.0
+    ],
+    [
+      3.375,
+      0.0
+    ],
+    [
+      -13.5,
+      0.0
+    ]
+  ],
+  "area_inner_exact": "0",
+  "area_outer_exact": "1215/4",
+  "area_gap_exact": "1215/4",
+  "hausdorff_squared_upper_exact": "29889/64",
+  "hausdorff_upper_n": 21.610544301335867,
+  "query_count": 1,
+  "lp_calls": 1,
+  "exact_candidates_checked": 1,
+  "lp_nonoptimal_calls": 0,
+  "reason": "valid enclosure retained; requested distance target not established",
+  "report_sha256": "4b54fde48bcd5e22c94c86e9f2e9747da64e0132584b47d3b376b3318fd4c9f3"
+}

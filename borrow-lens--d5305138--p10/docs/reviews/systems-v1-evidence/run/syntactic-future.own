@@ -1,0 +1,14 @@
+owner x
+ref r
+bool no = false
+entry start
+start:
+new x
+borrow r = &x
+write x
+branch no ? use_it : done
+use_it:
+use r
+return
+done:
+return

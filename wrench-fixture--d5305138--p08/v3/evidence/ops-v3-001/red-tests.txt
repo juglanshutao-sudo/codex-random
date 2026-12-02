@@ -1,0 +1,134 @@
+test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) ... 
+  test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=1e-200) ... FAIL
+  test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=1e-300) ... FAIL
+  test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=2.2250738585072014e-308) ... FAIL
+
+======================================================================
+FAIL: test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=1e-200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 98, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    process = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=4)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-m', 'wrench_fixture', 'refine', '/tmp/tmpia9xa_ed/design.json', '--budget', '1', '--tolerance', '0', '--no-render', '--out', '/tmp/tmpia9xa_ed/out']' timed out after 4 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 100, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    self.fail(f'accepted capacity {cap} did not complete within 4 seconds')
+AssertionError: accepted capacity 1e-200 did not complete within 4 seconds
+
+======================================================================
+FAIL: test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=1e-300)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 98, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    process = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=4)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-m', 'wrench_fixture', 'refine', '/tmp/tmpia9xa_ed/design.json', '--budget', '1', '--tolerance', '0', '--no-render', '--out', '/tmp/tmpia9xa_ed/out']' timed out after 4 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 100, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    self.fail(f'accepted capacity {cap} did not complete within 4 seconds')
+AssertionError: accepted capacity 1e-300 did not complete within 4 seconds
+
+======================================================================
+FAIL: test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) (capacity=2.2250738585072014e-308)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 98, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    process = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=4)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-m', 'wrench_fixture', 'refine', '/tmp/tmpia9xa_ed/design.json', '--budget', '1', '--tolerance', '0', '--no-render', '--out', '/tmp/tmpia9xa_ed/out']' timed out after 4 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 100, in test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound
+    self.fail(f'accepted capacity {cap} did not complete within 4 seconds')
+AssertionError: accepted capacity 2.2250738585072014e-308 did not complete within 4 seconds
+
+----------------------------------------------------------------------
+Ran 1 test in 14.451s
+
+FAILED (failures=3)
+
+test_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite) ... ERROR
+
+======================================================================
+ERROR: test_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 65, in test_squared_input_may_overflow_float_while_its_root_is_finite
+    result = _sqrt_upper(value)
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/wrench_fixture/certified.py", line 91, in _sqrt_upper
+    result=math.sqrt(float(value))
+                     ^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/numbers.py", line 316, in __float__
+    return int(self.numerator) / int(self.denominator)
+           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: integer division result too large for a float
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (errors=1)
+
+test_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) ... 
+  test_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) (value=inf) ... ERROR
+
+======================================================================
+ERROR: test_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) (value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 80, in test_negative_and_nonfinite_inputs_are_rejected
+    _sqrt_upper(value)
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/wrench_fixture/certified.py", line 92, in _sqrt_upper
+    while _q(result)*_q(result)<value:result=math.nextafter(result,math.inf)
+          ^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/wrench_fixture/certified.py", line 23, in _q
+    return Q.from_float(float(x))
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py", line 303, in from_float
+    return cls._from_coprime_ints(*f.as_integer_ratio())
+                                   ^^^^^^^^^^^^^^^^^^^^
+OverflowError: cannot convert Infinity to integer ratio
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

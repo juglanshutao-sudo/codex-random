@@ -1,0 +1,32 @@
+test_bool_and_nonfinite_values_are_not_integer_state (tests.test_resume_matrix.CheckpointValidationTests.test_bool_and_nonfinite_values_are_not_integer_state) ... FAIL
+test_gzip_is_normalized_and_input_snapshot_is_read_only (tests.test_resume_matrix.CheckpointValidationTests.test_gzip_is_normalized_and_input_snapshot_is_read_only) ... ok
+test_resealed_structural_damage_is_rejected (tests.test_resume_matrix.CheckpointValidationTests.test_resealed_structural_damage_is_rejected) ... ok
+test_truncation_checksum_and_format_versions (tests.test_resume_matrix.CheckpointValidationTests.test_truncation_checksum_and_format_versions) ... ok
+test_wrong_recipe_and_problem_configuration (tests.test_resume_matrix.CheckpointValidationTests.test_wrong_recipe_and_problem_configuration) ... ok
+test_group_required_full_graph_matches_oracle (tests.test_resume_matrix.IndependentGraphTests.test_group_required_full_graph_matches_oracle) ... ok
+test_independent_known_small_graphs (tests.test_resume_matrix.IndependentGraphTests.test_independent_known_small_graphs) ... ok
+test_levels_one_two_three_match_independent_graphs (tests.test_resume_matrix.IndependentGraphTests.test_levels_one_two_three_match_independent_graphs) ... ok
+test_strict_apprentice_discovery_matches_oracle (tests.test_resume_matrix.IndependentGraphTests.test_strict_apprentice_discovery_matches_oracle) ... ok
+test_bounded_exhaustion_remains_unknown_and_finished (tests.test_resume_matrix.SplitSearchTests.test_bounded_exhaustion_remains_unknown_and_finished) ... ok
+test_completed_resume_and_duplicate_branch_are_idempotent (tests.test_resume_matrix.SplitSearchTests.test_completed_resume_and_duplicate_branch_are_idempotent) ... ok
+test_cumulative_time_budget_and_zero_work (tests.test_resume_matrix.SplitSearchTests.test_cumulative_time_budget_and_zero_work) ... ok
+test_full_done_first_pending_is_still_unknown (tests.test_resume_matrix.SplitSearchTests.test_full_done_first_pending_is_still_unknown) ... ok
+test_node_and_work_allowance_additions_do_not_reset_counts (tests.test_resume_matrix.SplitSearchTests.test_node_and_work_allowance_additions_do_not_reset_counts) ... ok
+test_split_complete_analysis_matches_all_original_designs (tests.test_resume_matrix.SplitSearchTests.test_split_complete_analysis_matches_all_original_designs) ... ok
+test_stale_writer_cannot_overwrite_an_advanced_checkpoint (tests.test_resume_matrix.SplitSearchTests.test_stale_writer_cannot_overwrite_an_advanced_checkpoint) ... ok
+
+======================================================================
+FAIL: test_bool_and_nonfinite_values_are_not_integer_state (tests.test_resume_matrix.CheckpointValidationTests.test_bool_and_nonfinite_values_are_not_integer_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/tests/test_resume_matrix.py", line 116, in test_bool_and_nonfinite_values_are_not_integer_state
+    self.reject_body(lambda b:b['tasks'][0]['expanded_ids'].__setitem__(0,False))
+  File "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/tests/test_resume_matrix.py", line 91, in reject_body
+    with self.assertRaises(ValueError):SearchSession.load(path,self.r)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.230s
+
+FAILED (failures=1)

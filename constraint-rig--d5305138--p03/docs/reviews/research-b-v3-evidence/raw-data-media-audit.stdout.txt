@@ -1,0 +1,95 @@
+{
+  "compared_nontiming_files": [
+    "composition/rk4-forward.csv",
+    "composition/orders.csv",
+    "composition/rattle-forward.csv",
+    "composition/stress-1e-05-triple.csv",
+    "composition/stress-0.01-rk4.csv",
+    "composition/stress-1e-05-rk4.csv",
+    "composition/regular.csv",
+    "composition/stress-0.01-triple.csv",
+    "composition/triple-backward.csv",
+    "composition/results.json",
+    "composition/convergence.png",
+    "composition/stress-0.01-rattle.csv",
+    "composition/pairs.csv",
+    "composition/triple-forward.csv",
+    "composition/rattle-backward.csv",
+    "composition/stress-1e-05-rattle.csv",
+    "composition/stress.csv",
+    "composition/rk4-backward.csv",
+    "legacy-study/stress-0.01-rk4.csv",
+    "legacy-study/stress-1e-05-rk4.csv",
+    "legacy-study/h1.csv",
+    "legacy-study/fixed.csv",
+    "legacy-study/frontier.csv",
+    "legacy-study/results.json",
+    "legacy-study/matched.csv",
+    "legacy-study/stress-0.01-rattle.csv",
+    "legacy-study/cost.png",
+    "legacy-study/stress-1e-05-rattle.csv",
+    "legacy-study/stress.csv",
+    "composed-demo/summary.json",
+    "composed-demo/rig.json",
+    "composed-demo/trajectory.csv"
+  ],
+  "regular_forward_calls": 32400,
+  "regular_backward_calls": 32400,
+  "regular_cells": 72,
+  "all_orders_pairs_budgets_recomputed": true,
+  "driven_trace_SI_audits": [
+    {
+      "method": "rattle",
+      "rows_forward": 61,
+      "rows_backward": 61,
+      "return_norm": 1.2524729914116734e-13,
+      "max_phase": 1.3302238836231586e-13
+    },
+    {
+      "method": "rk4",
+      "rows_forward": 31,
+      "rows_backward": 31,
+      "return_norm": 6.383413185597316e-07,
+      "max_phase": 6.383413185597316e-07
+    },
+    {
+      "method": "triple",
+      "rows_forward": 21,
+      "rows_backward": 21,
+      "return_norm": 1.907457904971142e-14,
+      "max_phase": 2.277602477586371e-14
+    }
+  ],
+  "loose_finest_triple": [
+    {
+      "sign": "-1",
+      "drive": "0.0",
+      "tolerance": "1e-08",
+      "method": "triple",
+      "fine_budget": "960",
+      "resolved": "True",
+      "order": "0.22538342508104586"
+    },
+    {
+      "sign": "1",
+      "drive": "0.0",
+      "tolerance": "1e-08",
+      "method": "triple",
+      "fine_budget": "960",
+      "resolved": "True",
+      "order": "3.6169541156224025"
+    },
+    {
+      "sign": "1",
+      "drive": "2.0",
+      "tolerance": "1e-08",
+      "method": "triple",
+      "fine_budget": "960",
+      "resolved": "True",
+      "order": "3.6001196424702693"
+    }
+  ],
+  "stress_failures": 9,
+  "boundary_prefix_rows": 1
+}
+{"frames": 90, "duration_ms": 5400, "unique_frames": 90, "all_pixels_durations_equal": true}

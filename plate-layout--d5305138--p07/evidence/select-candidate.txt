@@ -1,0 +1,9 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout select examples/output-96/plan.json --candidate 5 --reason Demonstrate explicitly recorded manual candidate choice --out tmp/manually-selected --force
+
+STDOUT
+Frozen candidate 5; recorded reason and parent hash. Output: tmp/manually-selected
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 0.205673

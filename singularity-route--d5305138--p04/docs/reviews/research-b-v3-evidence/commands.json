@@ -1,0 +1,280 @@
+[
+  {
+    "label": "source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+      "singularity-route--d5305138--p04",
+      "initial"
+    ],
+    "started_at_utc": "2026-12-02T11:56:41.908472+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.4792826100001548,
+    "stdout": "docs/reviews/research-b-v3-evidence/source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/source-binding.stderr.txt"
+  },
+  {
+    "label": "manifest-summary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "singularity-route--d5305138--p04",
+      "--summary"
+    ],
+    "started_at_utc": "2026-12-02T11:59:40.207980+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.31991110099988873,
+    "stdout": "docs/reviews/research-b-v3-evidence/manifest-summary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/manifest-summary.stderr.txt"
+  },
+  {
+    "label": "full-escape-study",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "singularity_route",
+      "escape-study",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/escape"
+    ],
+    "started_at_utc": "2026-12-02T11:59:40.857046+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.2602424289998453,
+    "stdout": "docs/reviews/research-b-v3-evidence/full-escape-study.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/full-escape-study.stderr.txt"
+  },
+  {
+    "label": "restore-and-verify-v1-images",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/restore_v1_images.py"
+    ],
+    "started_at_utc": "2026-12-02T12:00:55.671266+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 2.083388340000056,
+    "stdout": "docs/reviews/research-b-v3-evidence/restore-and-verify-v1-images.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/restore-and-verify-v1-images.stderr.txt"
+  },
+  {
+    "label": "independent-poll-budget-boundary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/independent_poll.py"
+    ],
+    "started_at_utc": "2026-12-02T12:04:13.016706+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.0702696860007563,
+    "stdout": "docs/reviews/research-b-v3-evidence/independent-poll-budget-boundary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/independent-poll-budget-boundary.stderr.txt"
+  },
+  {
+    "label": "regression-tests",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "started_at_utc": "2026-12-02T12:05:03.075221+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.9406119049999688,
+    "stdout": "docs/reviews/research-b-v3-evidence/regression-tests.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/regression-tests.stderr.txt"
+  },
+  {
+    "label": "legacy-study-regression",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "singularity_route",
+      "study",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/legacy-study"
+    ],
+    "started_at_utc": "2026-12-02T12:05:05.401100+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 4.231333453000843,
+    "stdout": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stderr.txt"
+  },
+  {
+    "label": "known-escape-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "singularity_route",
+      "track",
+      "docs/reviews/research-b-v3-evidence/escape/known/arm.json",
+      "docs/reviews/research-b-v3-evidence/escape/known/path.csv",
+      "--method",
+      "adaptive-dls",
+      "--amplitude",
+      ".025",
+      "--threshold",
+      ".05",
+      "--policy",
+      "docs/reviews/research-b-v3-evidence/escape/poll.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/escape-cli",
+      "--mp4"
+    ],
+    "started_at_utc": "2026-12-02T12:06:00.133217+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 2.5896285099988745,
+    "stdout": "docs/reviews/research-b-v3-evidence/known-escape-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/known-escape-cli.stderr.txt"
+  },
+  {
+    "label": "reachable-no-action-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "singularity_route",
+      "track",
+      "docs/reviews/research-b-v3-evidence/small-inward-arm.json",
+      "docs/reviews/research-b-v3-evidence/small-inward-path.csv",
+      "--method",
+      "adaptive-dls",
+      "--amplitude",
+      ".025",
+      "--threshold",
+      ".05",
+      "--policy",
+      "docs/reviews/research-b-v3-evidence/poll.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/small-inward-cli"
+    ],
+    "started_at_utc": "2026-12-02T12:07:43.702532+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.9352711079991423,
+    "stdout": "docs/reviews/research-b-v3-evidence/reachable-no-action-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/reachable-no-action-cli.stderr.txt"
+  },
+  {
+    "label": "invalid-policy-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "singularity_route",
+      "track",
+      "docs/reviews/research-b-v3-evidence/small-inward-arm.json",
+      "docs/reviews/research-b-v3-evidence/small-inward-path.csv",
+      "--policy",
+      "docs/reviews/research-b-v3-evidence/invalid-policy.json",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/invalid-policy-output"
+    ],
+    "started_at_utc": "2026-12-02T12:07:44.968539+00:00",
+    "returncode": 2,
+    "elapsed_seconds": 0.6168144010007381,
+    "stdout": "docs/reviews/research-b-v3-evidence/invalid-policy-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/invalid-policy-cli.stderr.txt"
+  },
+  {
+    "label": "persisted-data-and-media-audit",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/replay_audit.py"
+    ],
+    "started_at_utc": "2026-12-02T12:08:50.815016+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.2455866359996435,
+    "stdout": "docs/reviews/research-b-v3-evidence/persisted-data-and-media-audit.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/persisted-data-and-media-audit.stderr.txt"
+  },
+  {
+    "label": "environment",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-c",
+      "import json,platform,sys,subprocess,numpy,scipy,mpmath,matplotlib; print(json.dumps({\"python\":sys.version,\"platform\":platform.platform(),\"numpy\":numpy.__version__,\"scipy\":scipy.__version__,\"mpmath\":mpmath.__version__,\"matplotlib\":matplotlib.__version__,\"ffmpeg\":subprocess.check_output([\"ffmpeg\",\"-version\"],text=True).splitlines()[0]},indent=2))"
+    ],
+    "started_at_utc": "2026-12-02T12:11:32.771655+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.48364739200042095,
+    "stdout": "docs/reviews/research-b-v3-evidence/environment.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/environment.stderr.txt"
+  },
+  {
+    "label": "final-source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+      "singularity-route--d5305138--p04",
+      "final"
+    ],
+    "started_at_utc": "2026-12-02T12:11:33.632756+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.36848757499865314,
+    "stdout": "docs/reviews/research-b-v3-evidence/final-source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/final-source-binding.stderr.txt"
+  },
+  {
+    "label": "final-four-source-and-evidence",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "docs/reviews/research-b-v3-evidence/final_audit.py"
+    ],
+    "started_at_utc": "2026-12-02T12:16:06.376271+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.9968416900010197,
+    "stdout": "docs/reviews/research-b-v3-evidence/final-four-source-and-evidence.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/final-four-source-and-evidence.stderr.txt"
+  }
+]

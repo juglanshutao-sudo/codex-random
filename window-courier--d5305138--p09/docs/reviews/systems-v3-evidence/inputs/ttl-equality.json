@@ -1,0 +1,19 @@
+{
+  "rules": [
+    {
+      "copies": [
+        {
+          "delay": 5
+        },
+        {
+          "delay": 6
+        }
+      ],
+      "match": {
+        "kind": "DATA",
+        "nth": 1
+      }
+    }
+  ],
+  "schema": "window-courier-faults-v1"
+}

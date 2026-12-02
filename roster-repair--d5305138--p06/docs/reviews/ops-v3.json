@@ -1,0 +1,48 @@
+{
+  "project": "P06",
+  "reviewer": "/root/review_ops",
+  "review_type": "independent_final_operations",
+  "implementation_participation": false,
+  "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+  "reviewed_project_tree": "8713012cc16a4f5bb132baf51188ee16d37bf72f",
+  "reviewed_source_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+  "reviewed_file_count": 77,
+  "reviewed_remote_commit": null,
+  "remote_binding_status": "not yet independently verified for this final source",
+  "completed_utc": "2026-12-02T14:30:19.774306+00:00",
+  "verdict": "pass",
+  "findings": [],
+  "original_findings": [],
+  "checks": {
+    "reviewer": "/root/review_ops",
+    "implementation_participation": false,
+    "completed": "2026-12-02T14:28:34.742046+00:00",
+    "cases": 149,
+    "full_assignments_enumerated": 80991,
+    "full_assignments_feasible": 9795,
+    "optimal_cases": 100,
+    "infeasible_cases": 49,
+    "all_legal_prefixes": 16076,
+    "impossible_prefixes_detected": 485,
+    "impossible_prefixes_not_detected": 62,
+    "low_budget_runs": 745,
+    "bounded_unknown_with_incumbent": 111,
+    "cli_commands": 16,
+    "command_count": 18,
+    "outcome": "pass"
+  },
+  "proof": [
+    "Prefix rejection is necessary in every completion; adding duties cannot recover lost skill, availability, lock identity, same-day capacity, rest or a saturated adjacent-day streak.",
+    "Each day needs distinct eligible employees. Worker extra shifts are bounded by the number of distinct eligible remaining days.",
+    "Greedy merge of increasing 2k+1 marginal lists gives the exact convex minimum under those relaxed count capacities.",
+    "Distinct eligible (day, original employee) pairs bound the number of baseline promises that can be retained.",
+    "Independent component lower bounds form a valid lexicographic lower bound; no weighted blend replaces change-first priority."
+  ],
+  "raw_commands": "ops-v3-evidence/commands.json",
+  "limits": [
+    "Exact only within supplied horizon and declared start-day/streak rules.",
+    "Fairness counts shifts, not paid hours.",
+    "Prefix relaxation is intentionally incomplete; 62 independently enumerated impossible prefixes passed its necessary conditions.",
+    "Six synthetic benchmarks do not establish general runtime scaling; per-node lookahead can slow easy cases."
+  ]
+}

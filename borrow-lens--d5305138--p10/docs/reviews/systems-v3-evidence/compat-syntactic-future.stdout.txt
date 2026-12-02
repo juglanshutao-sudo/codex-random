@@ -1,0 +1,475 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 1,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "diagnostic": {
+          "code": "BL004",
+          "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+          "loan": 1,
+          "message": "access to 'x' conflicts with shared loan L1",
+          "node": 2,
+          "span": {
+            "column": 1,
+            "length": 7,
+            "line": 8
+          },
+          "subject": "x"
+        },
+        "inputs": {},
+        "outcome": "error",
+        "steps": 3
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 3,
+    "truncations": [],
+    "witnesses": [
+      {
+        "diagnostic": {
+          "code": "BL004",
+          "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+          "loan": 1,
+          "message": "access to 'x' conflicts with shared loan L1",
+          "node": 2,
+          "span": {
+            "column": 1,
+            "length": 7,
+            "line": 8
+          },
+          "subject": "x"
+        },
+        "id": "W001",
+        "inputs": {},
+        "lifetime_mode": "nll",
+        "node_path": [
+          0,
+          1,
+          2
+        ],
+        "schema": "borrow-lens-witness/v1",
+        "source_name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+        "source_sha256": "2b9d242a9db71659a50e49d4f408b5d9c615868894587a77115f581c0b8b3eba",
+        "trace": [
+          {
+            "after": {
+              "booleans": {
+                "no": false
+              },
+              "owners": {
+                "x": "alive"
+              },
+              "references": {
+                "r": "uninitialized"
+              }
+            },
+            "before": {
+              "booleans": {
+                "no": false
+              },
+              "owners": {
+                "x": "uninitialized"
+              },
+              "references": {
+                "r": "uninitialized"
+              }
+            },
+            "instruction": "new x",
+            "node": 0,
+            "span": {
+              "column": 1,
+              "length": 5,
+              "line": 6
+            },
+            "step": 0
+          },
+          {
+            "after": {
+              "booleans": {
+                "no": false
+              },
+              "owners": {
+                "x": "alive"
+              },
+              "references": {
+                "r": 1
+              }
+            },
+            "before": {
+              "booleans": {
+                "no": false
+              },
+              "owners": {
+                "x": "alive"
+              },
+              "references": {
+                "r": "uninitialized"
+              }
+            },
+            "instruction": "borrow r = &x",
+            "node": 1,
+            "span": {
+              "column": 1,
+              "length": 13,
+              "line": 7
+            },
+            "step": 1
+          },
+          {
+            "before": {
+              "booleans": {
+                "no": false
+              },
+              "owners": {
+                "x": "alive"
+              },
+              "references": {
+                "r": 1
+              }
+            },
+            "error": {
+              "code": "BL004",
+              "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+              "loan": 1,
+              "message": "access to 'x' conflicts with shared loan L1",
+              "node": 2,
+              "span": {
+                "column": 1,
+                "length": 7,
+                "line": 8
+              },
+              "subject": "x"
+            },
+            "instruction": "write x",
+            "node": 2,
+            "span": {
+              "column": 1,
+              "length": 7,
+              "line": 8
+            },
+            "step": 2
+          }
+        ]
+      }
+    ]
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+    "sha256": "2b9d242a9db71659a50e49d4f408b5d9c615868894587a77115f581c0b8b3eba"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "confirmed",
+        "code": "BL004",
+        "facts": {
+          "access": "exclusive",
+          "borrow_span": {
+            "column": 1,
+            "length": 13,
+            "line": 7
+          },
+          "owner": "x",
+          "reference": "r"
+        },
+        "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+        "id": "D001",
+        "loan": 1,
+        "message": "write of 'x' may conflict with shared loan L1",
+        "node": 2,
+        "span": {
+          "column": 1,
+          "length": 7,
+          "line": 8
+        },
+        "subject": "x",
+        "why_live": {
+          "branch_feasibility": "not_checked",
+          "edge_count": 2,
+          "edges": [
+            {
+              "branch_condition": null,
+              "branch_value": null,
+              "from": 2,
+              "successor_index": 0,
+              "to": 3
+            },
+            {
+              "branch_condition": "no",
+              "branch_value": true,
+              "from": 3,
+              "successor_index": 0,
+              "to": 4
+            }
+          ],
+          "evidence_level": "static_may_explanation",
+          "execution_witness": false,
+          "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/syntactic-future.own",
+          "kind": "syntactic_cfg_future_use",
+          "loan": 1,
+          "minimality": "minimum CFG edge count before a rebind; successor order breaks ties",
+          "node_path": [
+            2,
+            3,
+            4
+          ],
+          "owner": "x",
+          "reason": "A syntactic use-before-rebind path keeps this reference live. It may be infeasible for concrete booleans and is not a continuation of an error trace.",
+          "reference": "r",
+          "schema": "borrow-lens-liveness-explanation/v1",
+          "source_sha256": "2b9d242a9db71659a50e49d4f408b5d9c615868894587a77115f581c0b8b3eba",
+          "start_node": 2,
+          "steps": [
+            {
+              "block": "start",
+              "instruction": "write x",
+              "node": 2,
+              "span": {
+                "column": 1,
+                "length": 7,
+                "line": 8
+              }
+            },
+            {
+              "block": "start",
+              "instruction": "branch no ? use_it : done",
+              "node": 3,
+              "span": {
+                "column": 1,
+                "length": 25,
+                "line": 9
+              }
+            },
+            {
+              "block": "use_it",
+              "instruction": "use r",
+              "node": 4,
+              "span": {
+                "column": 1,
+                "length": 5,
+                "line": 11
+              }
+            }
+          ],
+          "target_use": {
+            "instruction": "use r",
+            "node": 4,
+            "op": "use",
+            "span": {
+              "column": 1,
+              "length": 5,
+              "line": 11
+            }
+          }
+        },
+        "witness_ids": [
+          "W001"
+        ],
+        "witness_status": "saved"
+      }
+    ],
+    "explanation_failures": [],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 5,
+        "converged": true,
+        "worklist_visits": 7
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 7
+      }
+    },
+    "loan_regions": [
+      {
+        "active_on_entry": [
+          2,
+          3,
+          4
+        ],
+        "ends_on_edges": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "issued_at": {
+          "column": 1,
+          "length": 13,
+          "line": 7
+        },
+        "kind": "shared",
+        "loan": 1,
+        "owner": "x",
+        "reference": "r"
+      }
+    ],
+    "nodes": [
+      {
+        "block": "start",
+        "id": 0,
+        "live_in": [
+          "no"
+        ],
+        "live_out": [
+          "no",
+          "x"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 5,
+          "line": 6
+        },
+        "successors": [
+          1
+        ],
+        "text": "new x"
+      },
+      {
+        "block": "start",
+        "id": 1,
+        "live_in": [
+          "no",
+          "x"
+        ],
+        "live_out": [
+          "no",
+          "r",
+          "x"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 13,
+          "line": 7
+        },
+        "successors": [
+          2
+        ],
+        "text": "borrow r = &x"
+      },
+      {
+        "block": "start",
+        "id": 2,
+        "live_in": [
+          "no",
+          "r",
+          "x"
+        ],
+        "live_out": [
+          "no",
+          "r"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 7,
+          "line": 8
+        },
+        "successors": [
+          3
+        ],
+        "text": "write x"
+      },
+      {
+        "block": "start",
+        "id": 3,
+        "live_in": [
+          "no",
+          "r"
+        ],
+        "live_out": [
+          "r"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 25,
+          "line": 9
+        },
+        "successors": [
+          4,
+          6
+        ],
+        "text": "branch no ? use_it : done"
+      },
+      {
+        "block": "use_it",
+        "id": 4,
+        "live_in": [
+          "r"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 5,
+          "line": 11
+        },
+        "successors": [
+          5
+        ],
+        "text": "use r"
+      },
+      {
+        "block": "use_it",
+        "id": 5,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 6,
+          "line": 12
+        },
+        "successors": [],
+        "text": "return"
+      },
+      {
+        "block": "done",
+        "id": 6,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 6,
+          "line": 14
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "witnessed_error",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 1,
+    "confirmed_diagnostics": 1,
+    "saved_witnesses": 1,
+    "static_diagnostics": 1
+  },
+  "version": "1.1.0"
+}

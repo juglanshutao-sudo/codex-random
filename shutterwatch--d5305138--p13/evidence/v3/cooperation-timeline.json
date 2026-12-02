@@ -1,0 +1,5524 @@
+{
+  "scope": "author diagnostic: hidden guard state from verified ordinary-command CLI replays",
+  "branches": {
+    "cooperation-capture": {
+      "replay": "cooperation-capture-replay.json",
+      "actions": 59,
+      "final_digest": "100deb7ba7c286d31e7e44f9b16e97e922befb5566bba56af7525ba5d14eaa7d",
+      "final_status": "captured",
+      "timeline": [
+        {
+          "action": 38,
+          "tick": 156,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                17,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": []
+        },
+        {
+          "action": 39,
+          "tick": 157,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                4
+              ],
+              "facing": "e",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [
+            {
+              "from": "A",
+              "origin": [
+                17,
+                4
+              ],
+              "target": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "kind": "coin",
+              "strength": 10,
+              "expires": 175,
+              "deliver": 159,
+              "formation": [
+                "B"
+              ],
+              "recipients": [
+                "B"
+              ]
+            }
+          ],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 40,
+          "tick": 158,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                4
+              ],
+              "facing": "e",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [
+            {
+              "from": "A",
+              "origin": [
+                17,
+                4
+              ],
+              "target": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "kind": "coin",
+              "strength": 10,
+              "expires": 175,
+              "deliver": 159,
+              "formation": [
+                "B"
+              ],
+              "recipients": [
+                "B"
+              ]
+            }
+          ],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 41,
+          "tick": 159,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "n",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 42,
+          "tick": 160,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 43,
+          "tick": 161,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 44,
+          "tick": 162,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 45,
+          "tick": 163,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "e",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "e",
+              "mode": "watch",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 46,
+          "tick": 164,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "e",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "e",
+              "mode": "watch",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 47,
+          "tick": 165,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 48,
+          "tick": 166,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 49,
+          "tick": 167,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "w",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                7
+              ],
+              "facing": "s",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 50,
+          "tick": 168,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "w",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                7
+              ],
+              "facing": "s",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 51,
+          "tick": 169,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 52,
+          "tick": 170,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 53,
+          "tick": 171,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                17,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 54,
+          "tick": 172,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                17,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 55,
+          "tick": 173,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 56,
+          "tick": 174,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                7
+              ],
+              "facing": "w",
+              "mode": "suspicious",
+              "role": "investigator",
+              "target": [
+                15,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "B:174:15,6",
+                "source": "B",
+                "origin": [
+                  16,
+                  7
+                ],
+                "anchor": [
+                  15,
+                  6
+                ],
+                "evidence_tick": 174,
+                "kind": "sight",
+                "strength": 10,
+                "expires": 198,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 57,
+          "tick": 175,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                6
+              ],
+              "facing": "n",
+              "mode": "suspicious",
+              "role": "investigator",
+              "target": [
+                15,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "B:175:15,6",
+                "source": "B",
+                "origin": [
+                  16,
+                  7
+                ],
+                "anchor": [
+                  15,
+                  6
+                ],
+                "evidence_tick": 175,
+                "kind": "sight",
+                "strength": 10,
+                "expires": 199,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 58,
+          "tick": 176,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                6
+              ],
+              "facing": "n",
+              "mode": "suspicious",
+              "role": "investigator",
+              "target": [
+                15,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "B:175:15,6",
+                "source": "B",
+                "origin": [
+                  16,
+                  7
+                ],
+                "anchor": [
+                  15,
+                  6
+                ],
+                "evidence_tick": 175,
+                "kind": "sight",
+                "strength": 10,
+                "expires": 199,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 59,
+          "tick": 177,
+          "player": [
+            15,
+            6
+          ],
+          "status": "captured",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                15,
+                6
+              ],
+              "facing": "w",
+              "mode": "suspicious",
+              "role": "investigator",
+              "target": [
+                15,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "B:175:15,6",
+                "source": "B",
+                "origin": [
+                  16,
+                  7
+                ],
+                "anchor": [
+                  15,
+                  6
+                ],
+                "evidence_tick": 175,
+                "kind": "sight",
+                "strength": 10,
+                "expires": 199,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        }
+      ]
+    },
+    "cooperation-escape": {
+      "replay": "cooperation-escape-replay.json",
+      "actions": 70,
+      "final_digest": "c162cd7913c8a0d2b8fda93984e1fc20e2279bfa2b17992cdba2966a42e655e9",
+      "final_status": "retreated",
+      "timeline": [
+        {
+          "action": 38,
+          "tick": 156,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                17,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": []
+        },
+        {
+          "action": 39,
+          "tick": 157,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                4
+              ],
+              "facing": "e",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [
+            {
+              "from": "A",
+              "origin": [
+                17,
+                4
+              ],
+              "target": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "kind": "coin",
+              "strength": 10,
+              "expires": 175,
+              "deliver": 159,
+              "formation": [
+                "B"
+              ],
+              "recipients": [
+                "B"
+              ]
+            }
+          ],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 40,
+          "tick": 158,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                4
+              ],
+              "facing": "e",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [
+            {
+              "from": "A",
+              "origin": [
+                17,
+                4
+              ],
+              "target": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "kind": "coin",
+              "strength": 10,
+              "expires": 175,
+              "deliver": 159,
+              "formation": [
+                "B"
+              ],
+              "recipients": [
+                "B"
+              ]
+            }
+          ],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 41,
+          "tick": 159,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "n",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 42,
+          "tick": 160,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 43,
+          "tick": 161,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "investigate",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 44,
+          "tick": 162,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 45,
+          "tick": 163,
+          "player": [
+            15,
+            6
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "e",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "e",
+              "mode": "watch",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                20,
+                6
+              ],
+              "phase": "fresh",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 46,
+          "tick": 166,
+          "player": [
+            15,
+            7
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                6
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 47,
+          "tick": 169,
+          "player": [
+            15,
+            8
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "search",
+              "role": "investigator",
+              "target": [
+                18,
+                6
+              ],
+              "post": null,
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            },
+            {
+              "id": "B",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 48,
+          "tick": 172,
+          "player": [
+            15,
+            9
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                17,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 49,
+          "tick": 174,
+          "player": [
+            15,
+            10
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                7
+              ],
+              "facing": "w",
+              "mode": "perimeter",
+              "role": "perimeter",
+              "target": [
+                18,
+                6
+              ],
+              "post": [
+                15,
+                8
+              ],
+              "phase": "aged",
+              "case": {
+                "id": "A:157:18,6",
+                "source": "A",
+                "origin": [
+                  17,
+                  4
+                ],
+                "anchor": [
+                  18,
+                  6
+                ],
+                "evidence_tick": 157,
+                "kind": "coin",
+                "strength": 10,
+                "expires": 175,
+                "slot": 0
+              }
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 50,
+          "tick": 176,
+          "player": [
+            15,
+            11
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                6
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 51,
+          "tick": 178,
+          "player": [
+            15,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                16,
+                5
+              ],
+              "facing": "n",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 52,
+          "tick": 180,
+          "player": [
+            15,
+            13
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                17,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                17,
+                5
+              ],
+              "facing": "e",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 53,
+          "tick": 182,
+          "player": [
+            15,
+            13
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                16,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "e",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 54,
+          "tick": 184,
+          "player": [
+            15,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                15,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                5
+              ],
+              "facing": "e",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 55,
+          "tick": 186,
+          "player": [
+            14,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                14,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                19,
+                6
+              ],
+              "facing": "s",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 56,
+          "tick": 188,
+          "player": [
+            13,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                13,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                20,
+                6
+              ],
+              "facing": "e",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 57,
+          "tick": 190,
+          "player": [
+            12,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                12,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "e",
+              "mode": "return",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 58,
+          "tick": 192,
+          "player": [
+            11,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                12,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                5
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 59,
+          "tick": 194,
+          "player": [
+            10,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                12,
+                5
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                22,
+                5
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 60,
+          "tick": 196,
+          "player": [
+            9,
+            12
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                12,
+                4
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                5
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 61,
+          "tick": 198,
+          "player": [
+            9,
+            13
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                13,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                6
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 62,
+          "tick": 200,
+          "player": [
+            9,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                14,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 63,
+          "tick": 202,
+          "player": [
+            8,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                15,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                22,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 64,
+          "tick": 204,
+          "player": [
+            7,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                16,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 65,
+          "tick": 206,
+          "player": [
+            6,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                17,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                6
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 66,
+          "tick": 208,
+          "player": [
+            5,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                4
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                21,
+                5
+              ],
+              "facing": "n",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 67,
+          "tick": 210,
+          "player": [
+            4,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                5
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                22,
+                5
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 68,
+          "tick": 212,
+          "player": [
+            3,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                6
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                5
+              ],
+              "facing": "e",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 69,
+          "tick": 214,
+          "player": [
+            2,
+            14
+          ],
+          "status": "active",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                18,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                6
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        },
+        {
+          "action": 70,
+          "tick": 215,
+          "player": [
+            2,
+            14
+          ],
+          "status": "retreated",
+          "guards": [
+            {
+              "id": "A",
+              "pos": [
+                17,
+                7
+              ],
+              "facing": "w",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            },
+            {
+              "id": "B",
+              "pos": [
+                23,
+                7
+              ],
+              "facing": "s",
+              "mode": "patrol",
+              "role": "patrol",
+              "target": null,
+              "post": null,
+              "phase": null,
+              "case": null
+            }
+          ],
+          "queued_reports": [],
+          "heard_reports": [
+            {
+              "tick": 157,
+              "speaker": "A",
+              "role": "investigator",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": null,
+              "kind": "coin"
+            },
+            {
+              "tick": 159,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                20,
+                6
+              ],
+              "kind": "coin"
+            },
+            {
+              "tick": 165,
+              "speaker": "B",
+              "role": "perimeter",
+              "anchor": [
+                18,
+                6
+              ],
+              "evidence_tick": 157,
+              "expires": 175,
+              "post": [
+                15,
+                8
+              ],
+              "kind": "coin"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

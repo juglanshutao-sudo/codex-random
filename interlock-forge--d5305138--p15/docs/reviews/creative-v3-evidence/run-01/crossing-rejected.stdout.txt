@@ -1,0 +1,13 @@
+{
+  "valid": false,
+  "errors": [
+    "move 1, substep 2: swept collision A/B at [1, 0, 0] -> [2, 0, 0]"
+  ],
+  "substeps_checked_including_reverse": 1,
+  "box_pair_checks": 2,
+  "reassembly_exact": false,
+  "removed_count": 0,
+  "removal_order": [],
+  "recipe_hash": "22b23cc9cefa52a72fdd999157b5f0d067134c091954dada8bf821d9e3cecf33",
+  "method": "continuous swept unit boxes per integer substep; strict overlap; removed pieces set aside until reverse replay"
+}

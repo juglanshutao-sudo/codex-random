@@ -1,0 +1,20 @@
+{
+  "auditor": "/root/release_audit",
+  "time_utc": "2026-12-02T15:34:27.497060+00:00",
+  "removed_only_own_runtime_caches": [
+    {
+      "path": "preflight-cb1977/entry-smoke/tmp",
+      "files": 0
+    },
+    {
+      "path": "preflight-cb1977/entry-smoke/mpl",
+      "files": 1
+    },
+    {
+      "path": "preflight-cb1977/entry-smoke/pycache",
+      "files": 0
+    }
+  ],
+  "production_files_changed": false,
+  "harness_rerun_note": "audit_entries.py now takes --label and defaults to a fresh timestamped owned directory, refusing an existing directory; original completed run remains entry-smoke."
+}

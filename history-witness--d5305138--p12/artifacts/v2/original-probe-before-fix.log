@@ -1,0 +1,95 @@
+{
+  "before_records": [
+    {
+      "type": "meta",
+      "format": "history-witness/v1",
+      "model": "cas-register",
+      "initial": 0,
+      "clock": "monotonic_ns"
+    },
+    {
+      "type": "invoke",
+      "id": "op0",
+      "client": "writer",
+      "time": 3986,
+      "op": "write",
+      "args": {
+        "value": 1
+      }
+    },
+    {
+      "type": "ok",
+      "id": "op0",
+      "client": "writer",
+      "time": 6300,
+      "result": null
+    },
+    {
+      "type": "invoke",
+      "id": "op1",
+      "client": "reader",
+      "time": 8854,
+      "op": "read",
+      "args": {}
+    },
+    {
+      "type": "ok",
+      "id": "op1",
+      "client": "reader",
+      "time": 9975,
+      "result": 1
+    }
+  ],
+  "after_records": [
+    {
+      "type": "meta",
+      "format": "history-witness/v1",
+      "model": "cas-register",
+      "initial": 0,
+      "clock": "monotonic_ns"
+    },
+    {
+      "type": "invoke",
+      "id": "op0",
+      "client": "writer",
+      "time": 3986,
+      "op": "write",
+      "args": {
+        "value": 2
+      }
+    },
+    {
+      "type": "ok",
+      "id": "op0",
+      "client": "writer",
+      "time": 6300,
+      "result": null
+    },
+    {
+      "type": "invoke",
+      "id": "op1",
+      "client": "reader",
+      "time": 8854,
+      "op": "read",
+      "args": {}
+    },
+    {
+      "type": "ok",
+      "id": "op1",
+      "client": "reader",
+      "time": 9975,
+      "result": 1
+    }
+  ],
+  "before_digest": "ba8417bd07574904099bb514e3d97fd3ee4ac48b22971468e9770a5855c20069",
+  "after_digest": "7b19aba23f5c716a4a579a411b816d8783255e6c24185dd0f071021537817066",
+  "before_status": "linearizable",
+  "after_status": "nonlinearizable",
+  "actual_register_value": 1,
+  "initial_after_external_mutation": {
+    "seed": 99
+  },
+  "response_after_external_mutation": {
+    "snapshot": 77
+  }
+}

@@ -2,6 +2,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[批次 d5305138：16 项作品、四项研究、实际运行与独立终审](_lab/batches/20261202-d5305138/gallery.md)
+
 [第 5abd1a 批交付报告与 16 项体验入口](_lab/batches/20261201-5abd1a/report.md)
 
 [研发批次 891262b57f：16 项作品、运行画面与独立复核](_lab/batches/20261201-891262b57f/report.md)

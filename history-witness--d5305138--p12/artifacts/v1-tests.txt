@@ -1,0 +1,36 @@
+test_blocked_plugin_wall_budget (test_system.CLITest.test_blocked_plugin_wall_budget) ... ok
+test_check_reopen_replay_render_minimize (test_system.CLITest.test_check_reopen_replay_render_minimize) ... ok
+test_output_collision_and_stale_witness (test_system.CLITest.test_output_collision_and_stale_witness) ... ok
+test_plugin_example (test_system.CLITest.test_plugin_example) ... ok
+test_unknown_and_error_exit_codes (test_system.CLITest.test_unknown_and_error_exit_codes) ... ok
+test_empty_history (test_system.InputAndBudgets.test_empty_history) ... ok
+test_long_sequential_no_recursion_error (test_system.InputAndBudgets.test_long_sequential_no_recursion_error) ... ok
+test_minimize_preserves_events_and_is_one_minimal (test_system.InputAndBudgets.test_minimize_preserves_events_and_is_one_minimal) ... ok
+test_parse_rejections (test_system.InputAndBudgets.test_parse_rejections) ... ok
+test_reducer_never_treats_unknown_as_failure (test_system.InputAndBudgets.test_reducer_never_treats_unknown_as_failure) ... ok
+test_replay_tampering (test_system.InputAndBudgets.test_replay_tampering) ... ok
+test_svg_escapes_untrusted_labels (test_system.InputAndBudgets.test_svg_escapes_untrusted_labels) ... ok
+test_three_distinct_budgets (test_system.InputAndBudgets.test_three_distinct_budgets) ... ok
+test_all_original_examples (test_system.OracleAgreement.test_all_original_examples) ... ok
+test_exhaustive_read_results_under_three_interval_patterns (test_system.OracleAgreement.test_exhaustive_read_results_under_three_interval_patterns) ... ok
+test_seeded_all_models_up_to_eight (test_system.OracleAgreement.test_seeded_all_models_up_to_eight) ... ok
+test_actual_recorded_races (test_system.Semantics.test_actual_recorded_races) ... ok
+test_boolean_not_integer (test_system.Semantics.test_boolean_not_integer) ... ok
+test_component_transitive_union_and_global_witness (test_system.Semantics.test_component_transitive_union_and_global_witness) ... ok
+test_cross_key_projection_would_hide_failure (test_system.Semantics.test_cross_key_projection_would_hide_failure) ... ok
+test_fail_vs_uncertain (test_system.Semantics.test_fail_vs_uncertain) ... ok
+test_nondeterministic_plugin_retains_exact_branch (test_system.Semantics.test_nondeterministic_plugin_retains_exact_branch) ... ok
+test_pending_queue_dequeue_can_enable_read (test_system.Semantics.test_pending_queue_dequeue_can_enable_read) ... ok
+test_queue_null_distinct_from_empty (test_system.Semantics.test_queue_null_distinct_from_empty) ... ok
+test_state_in_memo_key (test_system.Semantics.test_state_in_memo_key) ... ok
+test_atomic_snapshot_not_key_partitioned (test_v0.CoreProbe.test_atomic_snapshot_not_key_partitioned) ... ok
+test_double_success_cas (test_v0.CoreProbe.test_double_success_cas) ... ok
+test_equal_times_follow_event_order (test_v0.CoreProbe.test_equal_times_follow_event_order) ... ok
+test_pending_write_observed (test_v0.CoreProbe.test_pending_write_observed) ... ok
+test_stale_read (test_v0.CoreProbe.test_stale_read) ... ok
+test_unused_pending_can_be_deleted (test_v0.CoreProbe.test_unused_pending_can_be_deleted) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.861s
+
+OK

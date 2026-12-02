@@ -1,0 +1,617 @@
+{
+  "schema": "pinjoint-composition/v1",
+  "base": {
+    "schema": "pinjoint-score/v1",
+    "title": "Reviewer: visitor returns a greeting",
+    "author": "Original score / P14",
+    "duration": 9.0,
+    "fps": 24,
+    "contact_priority": "pins-first",
+    "rig": {
+      "name": "The Long-sleeved Visitor",
+      "silhouette": "paper",
+      "head_radius": 0.205,
+      "torso_height": 0.82,
+      "chains": {
+        "left_arm": {
+          "anchor": [
+            -0.2916,
+            0.72
+          ],
+          "lengths": [
+            0.64,
+            0.56
+          ],
+          "rest": [
+            -155,
+            90
+          ],
+          "limits": [
+            [
+              -240,
+              90
+            ],
+            [
+              5,
+              155
+            ]
+          ],
+          "width": 0.145,
+          "tip": "hand",
+          "depth": -2,
+          "color": "far"
+        },
+        "right_arm": {
+          "anchor": [
+            0.4,
+            0.8
+          ],
+          "lengths": [
+            0.7,
+            0.6
+          ],
+          "rest": [
+            -25,
+            -90
+          ],
+          "limits": [
+            [
+              -110,
+              210
+            ],
+            [
+              -155,
+              -5
+            ]
+          ],
+          "width": 0.145,
+          "tip": "hand",
+          "depth": 2,
+          "color": "near"
+        },
+        "left_leg": {
+          "anchor": [
+            -0.17,
+            0
+          ],
+          "lengths": [
+            0.82,
+            0.83
+          ],
+          "rest": [
+            -120,
+            55
+          ],
+          "limits": [
+            [
+              -180,
+              -20
+            ],
+            [
+              2,
+              150
+            ]
+          ],
+          "width": 0.18,
+          "tip": "foot",
+          "depth": -1,
+          "color": "far"
+        },
+        "right_leg": {
+          "anchor": [
+            0.17,
+            0
+          ],
+          "lengths": [
+            0.82,
+            0.83
+          ],
+          "rest": [
+            -60,
+            -55
+          ],
+          "limits": [
+            [
+              -160,
+              0
+            ],
+            [
+              -150,
+              -2
+            ]
+          ],
+          "width": 0.18,
+          "tip": "foot",
+          "depth": 1,
+          "color": "near"
+        }
+      }
+    },
+    "tracks": {
+      "root": [
+        {
+          "time": 0,
+          "value": [
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "time": 9,
+          "value": [
+            2.0,
+            3.0
+          ]
+        }
+      ],
+      "rotation": [
+        {
+          "time": 0,
+          "value": 30.0
+        },
+        {
+          "time": 9,
+          "value": 30.0
+        }
+      ],
+      "targets": {
+        "left_arm": [
+          {
+            "time": 0.0,
+            "value": [
+              -0.68,
+              1.67
+            ],
+            "curve": "linear"
+          },
+          {
+            "time": 9.0,
+            "value": [
+              -0.68,
+              1.67
+            ],
+            "curve": "linear"
+          }
+        ],
+        "right_arm": [
+          {
+            "time": 0,
+            "value": [
+              2.1889934640057525,
+              3.732653718043597
+            ]
+          },
+          {
+            "time": 9,
+            "value": [
+              2.1889934640057525,
+              3.732653718043597
+            ]
+          }
+        ],
+        "left_leg": [
+          {
+            "time": 0.0,
+            "value": [
+              -0.38,
+              0.08
+            ],
+            "curve": "linear"
+          },
+          {
+            "time": 9.0,
+            "value": [
+              -0.38,
+              0.08
+            ],
+            "curve": "linear"
+          }
+        ],
+        "right_leg": [
+          {
+            "time": 0.0,
+            "value": [
+              0.38,
+              0.08
+            ],
+            "curve": "linear"
+          },
+          {
+            "time": 9.0,
+            "value": [
+              0.38,
+              0.08
+            ],
+            "curve": "linear"
+          }
+        ]
+      }
+    },
+    "contacts": [],
+    "cues": [
+      {
+        "time": 0,
+        "label": "Ready"
+      }
+    ],
+    "stage": {
+      "width": 1000,
+      "height": 720,
+      "bounds": [
+        -2.0,
+        -0.45,
+        3.8,
+        3.7
+      ],
+      "palette": "paper",
+      "backdrop": "arch",
+      "grain": 0.18,
+      "show_title": true,
+      "subtitle": "Walk, wave, offer — a performance assembled from gestures",
+      "props": []
+    }
+  },
+  "layers": [
+    {
+      "name": "affine",
+      "clip": {
+        "schema": "pinjoint-clip/v1",
+        "title": "01 / A greeting through the window",
+        "duration": 2.0,
+        "sample_fps": 24,
+        "rig": {
+          "name": "The Courier",
+          "silhouette": "paper",
+          "head_radius": 0.205,
+          "torso_height": 0.82,
+          "chains": {
+            "left_arm": {
+              "anchor": [
+                -0.27,
+                0.72
+              ],
+              "lengths": [
+                0.55,
+                0.5
+              ],
+              "rest": [
+                -155,
+                90
+              ],
+              "limits": [
+                [
+                  -240,
+                  90
+                ],
+                [
+                  5,
+                  155
+                ]
+              ],
+              "width": 0.145,
+              "tip": "hand",
+              "depth": -2,
+              "color": "far"
+            },
+            "right_arm": {
+              "anchor": [
+                0.27,
+                0.72
+              ],
+              "lengths": [
+                0.55,
+                0.5
+              ],
+              "rest": [
+                -25,
+                -90
+              ],
+              "limits": [
+                [
+                  -110,
+                  210
+                ],
+                [
+                  -155,
+                  -5
+                ]
+              ],
+              "width": 0.145,
+              "tip": "hand",
+              "depth": 2,
+              "color": "near"
+            },
+            "left_leg": {
+              "anchor": [
+                -0.17,
+                0
+              ],
+              "lengths": [
+                0.82,
+                0.83
+              ],
+              "rest": [
+                -120,
+                55
+              ],
+              "limits": [
+                [
+                  -180,
+                  -20
+                ],
+                [
+                  2,
+                  150
+                ]
+              ],
+              "width": 0.18,
+              "tip": "foot",
+              "depth": -1,
+              "color": "far"
+            },
+            "right_leg": {
+              "anchor": [
+                0.17,
+                0
+              ],
+              "lengths": [
+                0.82,
+                0.83
+              ],
+              "rest": [
+                -60,
+                -55
+              ],
+              "limits": [
+                [
+                  -160,
+                  0
+                ],
+                [
+                  -150,
+                  -2
+                ]
+              ],
+              "width": 0.18,
+              "tip": "foot",
+              "depth": 1,
+              "color": "near"
+            }
+          }
+        },
+        "channels": {
+          "targets": {
+            "left_arm": [
+              {
+                "time": 0,
+                "value": [
+                  0.2,
+                  0.1
+                ],
+                "curve": "linear"
+              },
+              {
+                "time": 2,
+                "value": [
+                  0.6,
+                  0.5
+                ],
+                "curve": "linear"
+              }
+            ]
+          }
+        },
+        "contacts": [],
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "coordinates": "targets: anchor-relative torso coordinates / total chain length; root: initial torso-frame displacement / torso height; rotation: degrees from excerpt start"
+      },
+      "at": 1.0,
+      "duration": 4.0,
+      "weight": 0.6,
+      "fade_in": 1.0,
+      "fade_out": 0.0,
+      "mode": "replace",
+      "contacts": "ignore",
+      "hold": true,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mapping": {
+        "left_arm": "right_arm"
+      }
+    },
+    {
+      "name": "additive",
+      "clip": {
+        "schema": "pinjoint-clip/v1",
+        "title": "01 / A greeting through the window",
+        "duration": 2.0,
+        "sample_fps": 24,
+        "rig": {
+          "name": "The Courier",
+          "silhouette": "paper",
+          "head_radius": 0.205,
+          "torso_height": 0.82,
+          "chains": {
+            "left_arm": {
+              "anchor": [
+                -0.27,
+                0.72
+              ],
+              "lengths": [
+                0.55,
+                0.5
+              ],
+              "rest": [
+                -155,
+                90
+              ],
+              "limits": [
+                [
+                  -240,
+                  90
+                ],
+                [
+                  5,
+                  155
+                ]
+              ],
+              "width": 0.145,
+              "tip": "hand",
+              "depth": -2,
+              "color": "far"
+            },
+            "right_arm": {
+              "anchor": [
+                0.27,
+                0.72
+              ],
+              "lengths": [
+                0.55,
+                0.5
+              ],
+              "rest": [
+                -25,
+                -90
+              ],
+              "limits": [
+                [
+                  -110,
+                  210
+                ],
+                [
+                  -155,
+                  -5
+                ]
+              ],
+              "width": 0.145,
+              "tip": "hand",
+              "depth": 2,
+              "color": "near"
+            },
+            "left_leg": {
+              "anchor": [
+                -0.17,
+                0
+              ],
+              "lengths": [
+                0.82,
+                0.83
+              ],
+              "rest": [
+                -120,
+                55
+              ],
+              "limits": [
+                [
+                  -180,
+                  -20
+                ],
+                [
+                  2,
+                  150
+                ]
+              ],
+              "width": 0.18,
+              "tip": "foot",
+              "depth": -1,
+              "color": "far"
+            },
+            "right_leg": {
+              "anchor": [
+                0.17,
+                0
+              ],
+              "lengths": [
+                0.82,
+                0.83
+              ],
+              "rest": [
+                -60,
+                -55
+              ],
+              "limits": [
+                [
+                  -160,
+                  0
+                ],
+                [
+                  -150,
+                  -2
+                ]
+              ],
+              "width": 0.18,
+              "tip": "foot",
+              "depth": 1,
+              "color": "near"
+            }
+          }
+        },
+        "channels": {
+          "targets": {
+            "left_arm": [
+              {
+                "time": 0,
+                "value": [
+                  0.2,
+                  0.1
+                ],
+                "curve": "linear"
+              },
+              {
+                "time": 2,
+                "value": [
+                  0.6,
+                  0.5
+                ],
+                "curve": "linear"
+              }
+            ]
+          }
+        },
+        "contacts": [],
+        "source": {
+          "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+          "range": [
+            0.0,
+            5.0
+          ],
+          "reference_root": [
+            0.0,
+            1.57
+          ],
+          "reference_rotation": 0
+        },
+        "coordinates": "targets: anchor-relative torso coordinates / total chain length; root: initial torso-frame displacement / torso height; rotation: degrees from excerpt start"
+      },
+      "at": 1.0,
+      "duration": 4.0,
+      "weight": 0.25,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "mode": "additive",
+      "contacts": "ignore",
+      "hold": true,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mapping": {
+        "left_arm": "right_arm"
+      }
+    }
+  ],
+  "contact_policy": "reject"
+}

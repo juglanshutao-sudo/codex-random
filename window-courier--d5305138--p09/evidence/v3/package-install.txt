@@ -1,0 +1,13 @@
+argv: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-m", "pip", "install", "--no-deps", "--no-build-isolation", "--no-cache-dir", "--target", "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install", "."]
+exit: 0
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: window-courier
+  Building wheel for window-courier (pyproject.toml): started
+  Building wheel for window-courier (pyproject.toml): finished with status 'done'
+  Created wheel for window-courier: filename=window_courier-1.1.0-py3-none-any.whl size=30696 sha256=bd134ae320f495d04fb6e7baad2380143926dd5752a3093e077ebba311dac3c1
+  Stored in directory: /tmp/pip-ephem-wheel-cache-2juosg5v/wheels/c2/06/19/9f38cf65cf78cdeec22c07f298ce9dde5dd6572ef3bc57ffa1
+Successfully built window-courier
+Installing collected packages: window-courier
+Successfully installed window-courier-1.1.0

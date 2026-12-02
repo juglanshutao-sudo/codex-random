@@ -1,0 +1,295 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/week"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:32.808924+00:00",
+    "ended": "2026-12-02T14:28:32.918499+00:00",
+    "exit_code": 0,
+    "stdout": "optimal | 26 search nodes | 0 changed | squared workload 26\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/week/next-session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness",
+      "--absent",
+      "Jo",
+      "tech-4",
+      "--lock",
+      "desk-1",
+      "--lock",
+      "tech-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:32.918866+00:00",
+    "ended": "2026-12-02T14:28:32.973304+00:00",
+    "exit_code": 0,
+    "stdout": "optimal | 23 search nodes | 1 changed | squared workload 28\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness/result.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:32.973966+00:00",
+    "ended": "2026-12-02T14:28:33.093494+00:00",
+    "exit_code": 0,
+    "stdout": "verified feasible assignment and objective [1, 28]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.094657+00:00",
+    "ended": "2026-12-02T14:28:33.177933+00:00",
+    "exit_code": 0,
+    "stdout": "optimal | 23 search nodes | 1 changed | squared workload 28\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/week/next-session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/conflict",
+      "--absent",
+      "Jo",
+      "desk-1",
+      "--lock",
+      "desk-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.178711+00:00",
+    "ended": "2026-12-02T14:28:33.239593+00:00",
+    "exit_code": 3,
+    "stdout": "infeasible | 1 search nodes | blocked seat desk-1 (see result.json)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/cutoff",
+      "--nodes",
+      "12"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.240050+00:00",
+    "ended": "2026-12-02T14:28:33.300177+00:00",
+    "exit_code": 4,
+    "stdout": "unknown | 12 search nodes | 0 changed | squared workload 26\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/cutoff/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/cutoff/result.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.300581+00:00",
+    "ended": "2026-12-02T14:28:33.351267+00:00",
+    "exit_code": 0,
+    "stdout": "verified feasible assignment and objective [0, 26]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/zero-seconds",
+      "--seconds",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.351964+00:00",
+    "ended": "2026-12-02T14:28:33.495239+00:00",
+    "exit_code": 4,
+    "stdout": "unknown | 0 search nodes\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/ten-day-repair.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/ten-day",
+      "--nodes",
+      "12000"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.498315+00:00",
+    "ended": "2026-12-02T14:28:33.569599+00:00",
+    "exit_code": 0,
+    "stdout": "optimal | 51 search nodes | 1 changed | squared workload 100\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/ten-day/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/ten-day/result.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.570146+00:00",
+    "ended": "2026-12-02T14:28:33.736709+00:00",
+    "exit_code": 0,
+    "stdout": "verified feasible assignment and objective [1, 100]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.737338+00:00",
+    "ended": "2026-12-02T14:28:33.823177+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: output already exists: /workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness; choose a new directory\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/bad-budget",
+      "--nodes",
+      "-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.823716+00:00",
+    "ended": "2026-12-02T14:28:33.886693+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: budgets must be finite and nonnegative\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/bad-time",
+      "--seconds",
+      "nan"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.889027+00:00",
+    "ended": "2026-12-02T14:28:33.965843+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: budgets must be finite and nonnegative\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/bad-lock",
+      "--lock",
+      "missing"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:33.966654+00:00",
+    "ended": "2026-12-02T14:28:34.059907+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: locked seats require a baseline\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/examples/club-week.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/bad-absence",
+      "--absent",
+      "ghost",
+      "desk-1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:34.060454+00:00",
+    "ended": "2026-12-02T14:28:34.148666+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: unknown absence: ghost, desk-1\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable/cli.py",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/illness/session.json",
+      "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/forged-objective.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:28:34.149488+00:00",
+    "ended": "2026-12-02T14:28:34.217072+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "error: objective mismatch\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06",
+    "started": "2026-12-02T14:28:34.217511+00:00",
+    "ended": "2026-12-02T14:28:34.505646+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_precedence (test_roster.Risk.test_precedence) ... ok\ntest_unknown (test_roster.Risk.test_unknown) ... ok\ntest_capacity_and_cutoff (test_roster.Verification.test_capacity_and_cutoff) ... ok\ntest_lock_and_qualification (test_roster.Verification.test_lock_and_qualification) ... ok\ntest_oracle (test_roster.Verification.test_oracle) ... ok\ntest_overnight_minute (test_roster.Verification.test_overnight_minute) ... ok\ntest_daily_capacity_witness (test_v3.RelaxationRisk.test_daily_capacity_witness) ... ok\ntest_exhaustive_prefix_matrix (test_v3.RelaxationRisk.test_exhaustive_prefix_matrix) ... ok\ntest_skill_capacity_and_duplicate_promise (test_v3.RelaxationRisk.test_skill_capacity_and_duplicate_promise) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.181s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "experiments/benchmark.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/roster-repair--d5305138--p06",
+    "started": "2026-12-02T14:28:34.506505+00:00",
+    "ended": "2026-12-02T14:28:34.741198+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"python\": \"3.12.16\",\n  \"cases\": [\n    {\n      \"case\": \"week\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        0,\n        26\n      ],\n      \"nodes\": 8753,\n      \"wall_ms\": [\n        20.718,\n        21.0117,\n        21.6166\n      ],\n      \"median_ms\": 21.0117\n    },\n    {\n      \"case\": \"week\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        0,\n        26\n      ],\n      \"nodes\": 26,\n      \"wall_ms\": [\n        0.8816,\n        0.6585,\n        0.6406\n      ],\n      \"median_ms\": 0.6585\n    },\n    {\n      \"case\": \"illness\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        1,\n        28\n      ],\n      \"nodes\": 61,\n      \"wall_ms\": [\n        0.1992,\n        0.1777,\n        0.169\n      ],\n      \"median_ms\": 0.1777\n    },\n    {\n      \"case\": \"illness\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        1,\n        28\n      ],\n      \"nodes\": 23,\n      \"wall_ms\": [\n        0.5595,\n        0.6422,\n        0.6217\n      ],\n      \"median_ms\": 0.6217\n    },\n    {\n      \"case\": \"contradictory_pin\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"infeasible\",\n      \"objective\": null,\n      \"nodes\": 1,\n      \"wall_ms\": [\n        0.0511,\n        0.0397,\n        0.0393\n      ],\n      \"median_ms\": 0.0397\n    },\n    {\n      \"case\": \"contradictory_pin\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"infeasible\",\n      \"objective\": null,\n      \"nodes\": 1,\n      \"wall_ms\": [\n        0.0486,\n        0.0438,\n        0.0423\n      ],\n      \"median_ms\": 0.0438\n    },\n    {\n      \"case\": \"partial_published\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        1,\n        26\n      ],\n      \"nodes\": 1548,\n      \"wall_ms\": [\n        3.8898,\n        4.5955,\n        3.8671\n      ],\n      \"median_ms\": 3.8898\n    },\n    {\n      \"case\": \"partial_published\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        1,\n        26\n      ],\n      \"nodes\": 23,\n      \"wall_ms\": [\n        0.5689,\n        0.5531,\n        0.6137\n      ],\n      \"median_ms\": 0.5689\n    },\n    {\n      \"case\": \"single\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        0,\n        1\n      ],\n      \"nodes\": 4,\n      \"wall_ms\": [\n        0.0294,\n        0.0189,\n        0.0175\n      ],\n      \"median_ms\": 0.0189\n    },\n    {\n      \"case\": \"single\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        0,\n        1\n      ],\n      \"nodes\": 4,\n      \"wall_ms\": [\n        0.03,\n        0.025,\n        0.0229\n      ],\n      \"median_ms\": 0.025\n    },\n    {\n      \"case\": \"ten_day_exploratory\",\n      \"version\": \"V1\",\n      \"budget\": 12000,\n      \"status\": \"unknown\",\n      \"objective\": [\n        1,\n        100\n      ],\n      \"nodes\": 12000,\n      \"wall_ms\": [\n        30.9604,\n        32.028,\n        30.0714\n      ],\n      \"median_ms\": 30.9604\n    },\n    {\n      \"case\": \"ten_day_exploratory\",\n      \"version\": \"V3\",\n      \"budget\": 12000,\n      \"status\": \"optimal\",\n      \"objective\": [\n        1,\n        100\n      ],\n      \"nodes\": 51,\n      \"wall_ms\": [\n        2.3263,\n        2.4681,\n        2.1187\n      ],\n      \"median_ms\": 2.3263\n    }\n  ]\n}\n",
+    "stderr": ""
+  }
+]

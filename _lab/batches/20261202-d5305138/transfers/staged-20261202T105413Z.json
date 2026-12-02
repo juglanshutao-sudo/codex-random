@@ -1,0 +1,1534 @@
+{
+  "kind": "staged delta inventory; not an upload receipt",
+  "base_commit": "5bdc836fbf066693355b61b962acb1569fd9c6f5",
+  "payload_tree_before_this_ledger": "a9f945f1f3f3c1132ad0ad42c2187d0e467e93e5",
+  "created_utc": "20261202T105413Z",
+  "files": [
+    {
+      "path": "_lab/batches/20261202-d5305138/recovery-2-artifacts/p04-0.txt",
+      "mode": "100644",
+      "sha": "d96cfa862b32bf942e21ad1ffdb2f95284166a7b",
+      "bytes": 30,
+      "sha256": "6e882ed8dfd3e943afa4d1316f169a1257190acf5375eb3d5ccd4b542b5aafab"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/recovery-2-artifacts/p04-1.txt",
+      "mode": "100644",
+      "sha": "44b416e1c539109bfc3a2b2e60bf0ed7c5bfe673",
+      "bytes": 379,
+      "sha256": "ad8f234cb672f07a02e93063325e2261f4408696bb3a831390ab1658fc58c2ac"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/recovery-2-artifacts/p04.json",
+      "mode": "100644",
+      "sha": "d33c550312b399934d6f94dfdb7af3392ce500fc",
+      "bytes": 3637,
+      "sha256": "8dcbd722dfbf93be2bbfb55e0ebc6c0cdb4440e89bb28594c3c6cb9f0d7e73d2"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/save_delta_ledger.py",
+      "mode": "100644",
+      "sha": "c5a62454800742f28a6ba807ed771f80d29a211d",
+      "bytes": 2013,
+      "sha256": "89a7c83e6298e506301ce642ed47180d207ccad175e096140c1aeb9d328f8c44"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/state.json",
+      "mode": "100644",
+      "sha": "cc00d493bda64436f0aecc33878b4741e20a8138",
+      "bytes": 8367,
+      "sha256": "9a534b2b49b7c175ae736fcb4a52c45316ac8bad71de37f3fbd1e4720dd3834f"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/transfer_helpers.js",
+      "mode": "100644",
+      "sha": "03990d449bbfe17909b24871ae781b1ed8ce4637",
+      "bytes": 6862,
+      "sha256": "9126830c029ebf313a32df2476bdf634edb42a1c0035c083dd631e12eaeaba7d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/assertions.json",
+      "mode": "100644",
+      "sha": "898c114536ef3401ed61000b2ec87e5ad3cf783c",
+      "bytes": 4878,
+      "sha256": "5e94b577e42b930ceb787e829d0d18adc3aa0b8350ae6c79280e3a0b58ba1300"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/commands.json",
+      "mode": "100644",
+      "sha": "74ef4d956d0f2ba8d4301e7c402dd5c2a732a59b",
+      "bytes": 78717,
+      "sha256": "d566705bb5730f2c205f9702b3cacb160081f1eccd82cd1499658482cd426b46"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/copied-files.json",
+      "mode": "100644",
+      "sha": "19a3be5490d0b1888e159ac7b5fa443520101b72",
+      "bytes": 5702,
+      "sha256": "4fdfa9882868b1cea7718d6d6f92229b0841ad81f4b238fadc88e4f7e3ed49e0"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/evidence-files.json",
+      "mode": "100644",
+      "sha": "62e7a2fc082e0d6f00a2256000cd90c040a38e8f",
+      "bytes": 20966,
+      "sha256": "90b4e396d3de7ce9428d48d8a5a15ad197e36705fbc18677bf29b2fdbd24a955"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/new-root-plan-race.json",
+      "mode": "100644",
+      "sha": "660aeec5f17f1622dcf601fc01b594c84de3a50c",
+      "bytes": 11049,
+      "sha256": "5134339d484605b19fa93d768f1e1d42686ac1adcd228f90e042eb5157105795"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-path-probe.json",
+      "mode": "100644",
+      "sha": "ecb5fded0f62155d1aed671fe25e0e0ed351b2d4",
+      "bytes": 7031,
+      "sha256": "b1425f7630065ea4306eace558156d1b4cb8b5b33dc7080ddf746ddc413ae769"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-path_length_probe.py",
+      "mode": "100644",
+      "sha": "be1d1f5ab81ed1e5acdf7330ac767bec4bfefda7",
+      "bytes": 2502,
+      "sha256": "0d8194b130957ae14fc9a70cd432b1403eef65016b36b3711e1c5785d87e45f3"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-probe-copy.json",
+      "mode": "100644",
+      "sha": "f7faa629cdd35788a4399e0b8380dd0659d86222",
+      "bytes": 366,
+      "sha256": "091b6cd7febdf628fca24f3b6c565ea4e01960e7e5f46ed8c5475c4b11456af9"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-probe-run.json",
+      "mode": "100644",
+      "sha": "2ed69fcd916a7ba80e3afc8c2efa8981e6f29637",
+      "bytes": 759,
+      "sha256": "416e1e2fab3577340433a9a0cb0aaef7347e240c34fac0d4e15e146904ff465c"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-probe.stderr.txt",
+      "mode": "100644",
+      "sha": "c4c48fda8912ceed6d7eee0596d8d0b7c3a06c6d",
+      "bytes": 381,
+      "sha256": "aac691c6e879871ff1b4596480530009916ae46b0a3a9453c8b7c0c25676474a"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/original-probe.stdout.txt",
+      "mode": "100644",
+      "sha": "ecb5fded0f62155d1aed671fe25e0e0ed351b2d4",
+      "bytes": 7031,
+      "sha256": "b1425f7630065ea4306eace558156d1b4cb8b5b33dc7080ddf746ddc413ae769"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/path-byte-boundaries.json",
+      "mode": "100644",
+      "sha": "424667e5825ab3cd6f6ea6e10a50de70f094d6ca",
+      "bytes": 4936,
+      "sha256": "3ba2ac3901b17d0fe485d41623a8ad3aa83cc5ef6f9bd522b05dafa972db428b"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/protected-after.json",
+      "mode": "100644",
+      "sha": "69b8dffea167539f8915796b79053263461225e2",
+      "bytes": 2993,
+      "sha256": "b209134468250a3297fb845842b5df37b7e37de475852cecbba28846b2959072"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/protected-before.json",
+      "mode": "100644",
+      "sha": "69b8dffea167539f8915796b79053263461225e2",
+      "bytes": 2993,
+      "sha256": "b209134468250a3297fb845842b5df37b7e37de475852cecbba28846b2959072"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/recheck.log",
+      "mode": "100644",
+      "sha": "68f1a66304834877b007fdbf0262544713386dde",
+      "bytes": 806,
+      "sha256": "7b9419b9dcaf66b2b6889b42a76faa1b1ac182707542afb9bce6d2277fa13733"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/recheck.py",
+      "mode": "100644",
+      "sha": "4a9ebdf103ec7086da71447ccbddfcadadac4608",
+      "bytes": 13279,
+      "sha256": "11321e1063906bbfa8c8cb024dce5f9f045d48853e44699e9f2179db29623444"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/outside",
+      "mode": "100644",
+      "sha": "797697c31229a5e8408381209f27b856d417922c",
+      "bytes": 7,
+      "sha256": "31207a2065f46a5b948fce6fe5c13e85abaf5631e2f894b47dcd4fce14f6c57b"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/.lock",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/config.json",
+      "mode": "100644",
+      "sha": "b5fb4f0fa64ae755e854db87cab40aa589026efe",
+      "bytes": 242,
+      "sha256": "6c7078f09164b29b7dd4be12b8a4085345dc5c002ad54770f8081cf0ea63f746"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/snapshots/47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe.json",
+      "mode": "100644",
+      "sha": "7beadb6ec33c33b717012ad8038155367940cc5e",
+      "bytes": 451,
+      "sha256": "47f32560660f57dd0213a0f2a16c377b20c10f66fad43ec05896cf713a673bfe"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/16451bad6e6a0f5052179cb3c8c2de66fd85ae017c31f76d936eb6d86ef3f4d7.json",
+      "mode": "100644",
+      "sha": "bf3a9fae9828534f580801287ab076818fd305af",
+      "bytes": 403,
+      "sha256": "16451bad6e6a0f5052179cb3c8c2de66fd85ae017c31f76d936eb6d86ef3f4d7"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608.json",
+      "mode": "100644",
+      "sha": "92983fae220572e4a5d0e144c8b624f0297c6732",
+      "bytes": 197,
+      "sha256": "1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/1c1dbc026cfb5a451c20d6dd017e55045d81f5a371c56b0da7bdafa5c67f157e.json",
+      "mode": "100644",
+      "sha": "5c2c84875909ec23fc4d4b3cede0d0ee02c597dd",
+      "bytes": 403,
+      "sha256": "1c1dbc026cfb5a451c20d6dd017e55045d81f5a371c56b0da7bdafa5c67f157e"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/25dce0db556cdc77639e053be64cbde470bbb48f2f16ea6e7b6535f3a0188611.json",
+      "mode": "100644",
+      "sha": "9a1af8894617ca6b54c924b0f293f1a9162813b2",
+      "bytes": 403,
+      "sha256": "25dce0db556cdc77639e053be64cbde470bbb48f2f16ea6e7b6535f3a0188611"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/336a08f3201d00d09e4e7f627f7d3c2444c2585cfaa58f8c4b4dbb5ff71cc3b1.json",
+      "mode": "100644",
+      "sha": "536bbe3ff06194564230f1a4bf4ae7234a0e5cd1",
+      "bytes": 402,
+      "sha256": "336a08f3201d00d09e4e7f627f7d3c2444c2585cfaa58f8c4b4dbb5ff71cc3b1"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/3da66e07bdc3e69fd4aa02480669268df5471c57df90c6f511a5df4fdd97b78d.json",
+      "mode": "100644",
+      "sha": "fedb4fd2879b15fa91fe04b5945dc77c8035f381",
+      "bytes": 403,
+      "sha256": "3da66e07bdc3e69fd4aa02480669268df5471c57df90c6f511a5df4fdd97b78d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/441015cd1a9851906e9481e2fb25258ff0dada8d6f71b5233a4aea8f54717d5d.json",
+      "mode": "100644",
+      "sha": "022dad6c971a7f0dd189c5333ab2e0e6b81f8a2e",
+      "bytes": 403,
+      "sha256": "441015cd1a9851906e9481e2fb25258ff0dada8d6f71b5233a4aea8f54717d5d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/4a24cd5a0ccb4db66c87a07846b5bc64dc4da8564bd85c0c8222eb32418193a4.json",
+      "mode": "100644",
+      "sha": "72c76595bab35e8aaa206a3b6bd7d5d365fb4374",
+      "bytes": 403,
+      "sha256": "4a24cd5a0ccb4db66c87a07846b5bc64dc4da8564bd85c0c8222eb32418193a4"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/509c3b150041139aa1fce1c24486c940caeb83f5e0590010ae1f9ba894f0dbb0.json",
+      "mode": "100644",
+      "sha": "d400be873ea171aeeb46a58504b4ede35d1a0603",
+      "bytes": 403,
+      "sha256": "509c3b150041139aa1fce1c24486c940caeb83f5e0590010ae1f9ba894f0dbb0"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/5a334eb02b0123eccfa67e71a5706194e433f5d72a5c00b5259315996c6d34a6.json",
+      "mode": "100644",
+      "sha": "2f93d84708e044e068369def7fddc3e345979ba9",
+      "bytes": 403,
+      "sha256": "5a334eb02b0123eccfa67e71a5706194e433f5d72a5c00b5259315996c6d34a6"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/8d32adc73d8dd5d4c977fea4dce6dbf0300593e3388d10fcc11c02db0c9d447f.json",
+      "mode": "100644",
+      "sha": "b3fcafaf74b6c4335754d97d4999e211e98c8a1f",
+      "bytes": 403,
+      "sha256": "8d32adc73d8dd5d4c977fea4dce6dbf0300593e3388d10fcc11c02db0c9d447f"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/9de856d14c90a996a82e6817dd2298c4dba6bd4401c0c000d97f387b5c6bd8ef.json",
+      "mode": "100644",
+      "sha": "526477cfbd008375217f278461777fa0027c17af",
+      "bytes": 403,
+      "sha256": "9de856d14c90a996a82e6817dd2298c4dba6bd4401c0c000d97f387b5c6bd8ef"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/b1c5e54e4d8289d446d131cdedf106cda30ce7aea9fa0d41221b55191c6fc998.json",
+      "mode": "100644",
+      "sha": "c1852ccba7a5e8c777435c169c8ed82492da4a74",
+      "bytes": 403,
+      "sha256": "b1c5e54e4d8289d446d131cdedf106cda30ce7aea9fa0d41221b55191c6fc998"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/b46c56f92fd5e41b920518c6c939087413fd0d0f37a94e462fbbdea23f8a764f.json",
+      "mode": "100644",
+      "sha": "f2bc588831cbae7cc317ddb0efc5dba728c7641a",
+      "bytes": 403,
+      "sha256": "b46c56f92fd5e41b920518c6c939087413fd0d0f37a94e462fbbdea23f8a764f"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/bc713f6344c11de507b8a6565047337d3a3361dd09fbb5a48f8c2c46f5767787.json",
+      "mode": "100644",
+      "sha": "25b90da92ecc95158317f8412ad0d47533ff3dc0",
+      "bytes": 403,
+      "sha256": "bc713f6344c11de507b8a6565047337d3a3361dd09fbb5a48f8c2c46f5767787"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/eda0dc22f5fd1e387cc9cf3c79e2f580303d3cfb89d90d61f5790cfc96b2c629.json",
+      "mode": "100644",
+      "sha": "47cc618ebc32edb24bca55aa315bcbe6d449fada",
+      "bytes": 403,
+      "sha256": "eda0dc22f5fd1e387cc9cf3c79e2f580303d3cfb89d90d61f5790cfc96b2c629"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4096/trees/fc5035badb18fc7d6d00c1465563b9ca1a90cacfa7242ab73dfa0f91c1a9fe2d.json",
+      "mode": "100644",
+      "sha": "a4c7256814e170eb48edda0bf61c5f7bb9b7d231",
+      "bytes": 403,
+      "sha256": "fc5035badb18fc7d6d00c1465563b9ca1a90cacfa7242ab73dfa0f91c1a9fe2d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/.lock",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/config.json",
+      "mode": "100644",
+      "sha": "76e87b594492169150ac83a04c0b2e93c4fe00a0",
+      "bytes": 242,
+      "sha256": "39f7d4932c52019db4600eb2c356b3c8f2b8774504abbb9b3ea7e999f815e519"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/snapshots/9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88.json",
+      "mode": "100644",
+      "sha": "84725c78edc25e2688efb9b567e49f974105bd16",
+      "bytes": 451,
+      "sha256": "9abd31e999a6d117de1eda396cc69f4d295453083ace7fb9c44acab4ee0d8f88"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608.json",
+      "mode": "100644",
+      "sha": "92983fae220572e4a5d0e144c8b624f0297c6732",
+      "bytes": 197,
+      "sha256": "1a80fb18953b40d45bcf45859d73dca9101788337a0877e6da46358ca556b608"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/29674fe77268d7f70383fc9d4b26fa0eaa72b4364aef9586d7b2bbcd60988532.json",
+      "mode": "100644",
+      "sha": "9445cb4303dab69088c93bc6ed72ab683529ea5c",
+      "bytes": 403,
+      "sha256": "29674fe77268d7f70383fc9d4b26fa0eaa72b4364aef9586d7b2bbcd60988532"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/2ed4bb0c51d30ee5ec4d50219f4d279e7f7e667f5c2db22615fbf84ae986f421.json",
+      "mode": "100644",
+      "sha": "4094e38e5375e7cc3e95a1dbe631b7e4d8786fed",
+      "bytes": 403,
+      "sha256": "2ed4bb0c51d30ee5ec4d50219f4d279e7f7e667f5c2db22615fbf84ae986f421"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/55fb60dd4f0d00876c16ef6176edb42c8d57c647408ad6e146ec6a7213426396.json",
+      "mode": "100644",
+      "sha": "1482d4156db540e4c8cf84d4540a966080a474e5",
+      "bytes": 403,
+      "sha256": "55fb60dd4f0d00876c16ef6176edb42c8d57c647408ad6e146ec6a7213426396"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/5e9a93f63a9e9d12fe5019b6306f627320135fee2eb0be8bd00ee3465e147abf.json",
+      "mode": "100644",
+      "sha": "1714e5fe3372a5225c724fa9f6667691aa8bd0e1",
+      "bytes": 403,
+      "sha256": "5e9a93f63a9e9d12fe5019b6306f627320135fee2eb0be8bd00ee3465e147abf"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/84182639d81d95cd753970325c936a29ef0e9699da79ed397471e1c11cbe3803.json",
+      "mode": "100644",
+      "sha": "4cdcc052bc356e49ac74f11f59ffd2e15479b355",
+      "bytes": 403,
+      "sha256": "84182639d81d95cd753970325c936a29ef0e9699da79ed397471e1c11cbe3803"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/8a8c3e8bc43be052fc6acb3e7b78764c152f28744803ec7f7fac6eb86f1fdd44.json",
+      "mode": "100644",
+      "sha": "ea8edf42ef6ad1f01781002622fe04494fccc3ce",
+      "bytes": 403,
+      "sha256": "8a8c3e8bc43be052fc6acb3e7b78764c152f28744803ec7f7fac6eb86f1fdd44"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/9f488ae0aeeb49119f34110829f1e9634191afff0a67cc3f42c7c643d5edfd77.json",
+      "mode": "100644",
+      "sha": "d6c017f950a44227d39715e0e26faa1dcbcaf69c",
+      "bytes": 403,
+      "sha256": "9f488ae0aeeb49119f34110829f1e9634191afff0a67cc3f42c7c643d5edfd77"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/aa281ceaf472d86aed92d4c20a759f40f324376f91eca13372c2f3b68c8ff224.json",
+      "mode": "100644",
+      "sha": "a4816306e085fac88af876c98ba58105fd3f02ee",
+      "bytes": 403,
+      "sha256": "aa281ceaf472d86aed92d4c20a759f40f324376f91eca13372c2f3b68c8ff224"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/bb566e7144e6ad52e429b36788b38e9fea3476994369daf415d86c4be4455013.json",
+      "mode": "100644",
+      "sha": "86601bdf2a6212b7669ea5c51b92835848fac779",
+      "bytes": 403,
+      "sha256": "bb566e7144e6ad52e429b36788b38e9fea3476994369daf415d86c4be4455013"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/c4c5f1544bd7c35cc124115da4a8e4b48c1286f54b0909cda8a14018a7deeb84.json",
+      "mode": "100644",
+      "sha": "1dffd68ce87a7fd3f19d3e89eb23b2889e750c23",
+      "bytes": 403,
+      "sha256": "c4c5f1544bd7c35cc124115da4a8e4b48c1286f54b0909cda8a14018a7deeb84"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/c64a74d4c3de2452c4c5b145d892582758e269ce37eedec501501d1643db6d2d.json",
+      "mode": "100644",
+      "sha": "154136a052d2447bb233d1f6bed5064a1de12b96",
+      "bytes": 403,
+      "sha256": "c64a74d4c3de2452c4c5b145d892582758e269ce37eedec501501d1643db6d2d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/d43d8afe6651606763c7acc8f58e53f09b131908ead55898a676dd57c1d5e222.json",
+      "mode": "100644",
+      "sha": "5ada57477cfbd7a08784dd82e7591cd7d60b778a",
+      "bytes": 403,
+      "sha256": "d43d8afe6651606763c7acc8f58e53f09b131908ead55898a676dd57c1d5e222"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/e146f21b93f3f8c832eeece71fb73fea8891d5f68c9cfa7bcf53e1b15e1eeb09.json",
+      "mode": "100644",
+      "sha": "01b42786501e5e9b9328752b01dbfb96c73f98fa",
+      "bytes": 403,
+      "sha256": "e146f21b93f3f8c832eeece71fb73fea8891d5f68c9cfa7bcf53e1b15e1eeb09"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/e55c09e6cca344743b18e993d268e3b5e569ce53d48b15e38110e60b454dc1f4.json",
+      "mode": "100644",
+      "sha": "226d9937dcc8c7211d699a3732ef6d820a6131c0",
+      "bytes": 403,
+      "sha256": "e55c09e6cca344743b18e993d268e3b5e569ce53d48b15e38110e60b454dc1f4"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/e756d06e65d53bb15f757078c6071c9032c7dca962bb7f38cdd4fc24576d1637.json",
+      "mode": "100644",
+      "sha": "fae8e59813636aac72bfef97efccdc403e21c88c",
+      "bytes": 403,
+      "sha256": "e756d06e65d53bb15f757078c6071c9032c7dca962bb7f38cdd4fc24576d1637"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/path-4097/trees/f373b21eb3788a0057be3619a5069f191daaf94ede0d27f72ea40d228541cb24.json",
+      "mode": "100644",
+      "sha": "be0e02620884c5aa28c39832a52fa8d68309a8ee",
+      "bytes": 403,
+      "sha256": "f373b21eb3788a0057be3619a5069f191daaf94ede0d27f72ea40d228541cb24"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/.lock",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/config.json",
+      "mode": "100644",
+      "sha": "4490e5bd5350bff4d8693be6c0826a6c76ef45c3",
+      "bytes": 242,
+      "sha256": "eef78343c951ecdd39073955776520cdf68afabadb47436556e8557e0779dbe5"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/0e/0ea16744e4d020b2554359af0fbc9ab73c091694210a688815becd3618691cc0",
+      "mode": "100644",
+      "sha": "0151ae6b2724436e30d22befeb9ab4178c6a8cad",
+      "bytes": 5329,
+      "sha256": "cb8a26d671c8a3d969ba7e04d21b6beafa7c00fabca8c41756e7c2aa70708c66"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/22/22c39b98fed22fb068ff0ab89c2efd00ed2efbdd0dc5b4bfbdfeb9e36162066b",
+      "mode": "100644",
+      "sha": "cdfc001fdfb96202ee9aa448350664c479ffe305",
+      "bytes": 12528,
+      "sha256": "84e860e301f9ffe5da4978ff1b57553ee728e32748ba36e8cb71914656d0b338"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/29/29a1967c54f0329d4ed0e41e63bd00575d3a21663063d5c710c1ccd8bb218631",
+      "mode": "100644",
+      "sha": "3af8ad181389cc7cafd90c68b2d4775862ebd5db",
+      "bytes": 6576,
+      "sha256": "9bb8dec5506e4b3acf66b6b87e457438ce653ad0cd79de9ed2d8d41ee4649b4b"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/3b/3b2ba346f4c70630054a38eb09039413b12a01a771b9ca6fe4d6f5dc7753f8da",
+      "mode": "100644",
+      "sha": "30cd678743850657ad946c67eacba2e2a360579e",
+      "bytes": 8369,
+      "sha256": "de73060a0e11de653fef0422e72c62c38448f62a7d6a29fcf86e17cb12024487"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/c6/c697510e99381588d681e1d225033a432a524ab5f3915f9f523cb9398c3e33da",
+      "mode": "100644",
+      "sha": "36e32b3a02b9c0cf88619cf6a594296dc0df3cb9",
+      "bytes": 13138,
+      "sha256": "cace3a9343b5fa5d22b72c5717a2925222490f6f450cf9efcde8e62c51878690"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/da/da1ad1a0d81bdcaf22b7edcbbe5a2f4979b54ffbb12d5a12ff5e19744ece2208",
+      "mode": "100644",
+      "sha": "d5aa1c2a0f20e00738de12c35d30638de0d47d90",
+      "bytes": 6620,
+      "sha256": "1b65b8167600cd59c9bb08c5777055ea8250601815dc46b1dd4171eb05fc413b"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/e1/e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce",
+      "mode": "100644",
+      "sha": "c5dcc1e64eaea0d32984cbe4f02a789b373a7da8",
+      "bytes": 32,
+      "sha256": "d1175a0b5650ef9bc75fd72cec4264f7478cc8e1eaf585b6ead4e483a2fa59c6"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/objects/e8/e8bbb54eadc162159509f8fd0bad553e58a4b292ba0e98f7a0f8edb859418dec",
+      "mode": "100644",
+      "sha": "3e7e92e8d7d3744d83836fbe0ef27e7a127ec6a8",
+      "bytes": 14589,
+      "sha256": "1bc40947b3f95c7bac8a700726e0054d7ba9f983551e27bc1212ef8347a0220e"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/snapshots/1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2.json",
+      "mode": "100644",
+      "sha": "3b816dc41dda2d19d53d4da71bf0fae440faaf6e",
+      "bytes": 442,
+      "sha256": "1e087eb77f7e6df3ca7c9b2a4ea5321a02b9620baf743b0acaf2765a63f384b2"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/snapshots/b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76.json",
+      "mode": "100644",
+      "sha": "983862a2dcdab197d4864b1b664d34ef6ac045a2",
+      "bytes": 442,
+      "sha256": "b0f2cd56db2059cb319932e2a9f2f607aa66f19b733afefdd8b4811cc97eab76"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/trees/1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5.json",
+      "mode": "100644",
+      "sha": "c79493750e0d92f65210aaaafe8fba6bf9b5c20a",
+      "bytes": 1122,
+      "sha256": "1032a6d857c6ea9eb3de0e18929922c484768402f9f21a8c3b29fd1ca60bd2f5"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/trees/b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a.json",
+      "mode": "100644",
+      "sha": "fa58697b1ac35e36e0e2a394e088a20d4c1156a1",
+      "bytes": 1037,
+      "sha256": "b45775a42018061b4eed78438d1762d4cdc50f14307deaabf25caeb85b6c3e6a"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/repo/trees/c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d.json",
+      "mode": "100644",
+      "sha": "d5fe2fffbaae55ef6f100fc5b28ae63720347190",
+      "bytes": 68,
+      "sha256": "c7a5a5b4f05e8bcf746e6dd29d42a9c3e0b6e6b82f48e5456542b640e1336d0d"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source/notes.txt",
+      "mode": "100644",
+      "sha": "f2c547d5118e473c24e32ddf14155d663b815f9b",
+      "bytes": 19,
+      "sha256": "e1d4296171b43ded30666a785f41adff948865f1317281625cbaa80a43dd01ce"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source/payload.bin",
+      "mode": "100644",
+      "sha": "dff2ce6e2fe6a118a244403b5f88c78b6c392992",
+      "bytes": 39031,
+      "sha256": "98d096b00777836115f4c0ab38407ee0776f823abe6cfcba52225ba2ba33efd4"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/run/source/zero",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/runtime.json",
+      "mode": "100644",
+      "sha": "ef47653cda3951a42d7c24118439cb1bf6cc3c63",
+      "bytes": 125,
+      "sha256": "15fb7a3573ce2154e05736732587d50e01af748baccc180b3c845fa3b5c713a6"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/summary.json",
+      "mode": "100644",
+      "sha": "3e441879997618bbebe8f481e7f562c2c0da08c2",
+      "bytes": 114,
+      "sha256": "f478b8f5b41e8b4d301128a77edd75d9e607d5d815f99519a3afe07b181a07d9"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3-evidence/visual-notes.txt",
+      "mode": "100644",
+      "sha": "f12a5820bfcb94b2b6d18f52223998f2271332b0",
+      "bytes": 269,
+      "sha256": "3b974b241c7d71f24aa6dfef90b901e7006ea780c12eff73f62cbf7acd3be089"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3.json",
+      "mode": "100644",
+      "sha": "c0e1ffb599a98457b8b671c7b52b8511c1380196",
+      "bytes": 29944,
+      "sha256": "0862aa4aa48ea2369fa5f2c083ef1974f0d4f4204e79cdfce4e866d3f3234ef4"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/docs/reviews/systems-v3.md",
+      "mode": "100644",
+      "sha": "9ed1973850736d19a113c939cab32cdc728d13a8",
+      "bytes": 7819,
+      "sha256": "ac94d1aaf83a49184abaf3a3d138e00f3935b8f6356597d080deac0b302ce804"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3.json",
+      "mode": "100644",
+      "sha": "26c3979fd07466eaaa6fd3e2ce18cece8b4dc93e",
+      "bytes": 2550,
+      "sha256": "15ebafd261f3c14fac2ac5c314fb572b9318114df6bf79b4542284fba6d9bde6"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3.md",
+      "mode": "100644",
+      "sha": "917f05b8485edb8efdfa72df5de54d1dc2b638ab",
+      "bytes": 7271,
+      "sha256": "69c43bb3bd153430233ebd61ba0f9963e1246b5c0929271c2a185e0948c23aee"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/independent-results.json",
+      "mode": "100644",
+      "sha": "9facbed0f163712676988a8cba7872a5a7f302be",
+      "bytes": 4987,
+      "sha256": "0d1e9fb1a69972349d8200beac7658bb52c6c255e0d4695afec48488ca7bdb5d"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/independent.py",
+      "mode": "100644",
+      "sha": "e4524b7acaf0db71682d00125f7d8303c5231e30",
+      "bytes": 4714,
+      "sha256": "ecd713445656e2eb430641a476c08a9b71ada925e0a246435a655b369876502c"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/independent.stdout",
+      "mode": "100644",
+      "sha": "9facbed0f163712676988a8cba7872a5a7f302be",
+      "bytes": 4987,
+      "sha256": "0d1e9fb1a69972349d8200beac7658bb52c6c255e0d4695afec48488ca7bdb5d"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/initial-visual-observations.md",
+      "mode": "100644",
+      "sha": "a0fa630ba37d7af76544e5c7bd11d5032dd9069e",
+      "bytes": 506,
+      "sha256": "de9042a1cec87e67f013628502332b357e4db226f2ba6f4594061e9a2edf3799"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/legacy-audit.json",
+      "mode": "100644",
+      "sha": "e51262804344158deec7492adda0386938c841ff",
+      "bytes": 722,
+      "sha256": "5943cfd220650dd860badc0fe12725c6a7004f789cab3b454e728094e528f401"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/legacy-audit.py",
+      "mode": "100644",
+      "sha": "b504e709c5d9b7b9ad46aba53b00488694d47341",
+      "bytes": 1778,
+      "sha256": "3b0b824288d6f0957f1805038c1af6422fb61df20687d6471bc9db125359b2da"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/legacy-audit.stdout",
+      "mode": "100644",
+      "sha": "e51262804344158deec7492adda0386938c841ff",
+      "bytes": 722,
+      "sha256": "5943cfd220650dd860badc0fe12725c6a7004f789cab3b454e728094e528f401"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/docs/reviews/research-a-v3/source-manifest.json",
+      "mode": "100644",
+      "sha": "33007e06058c1a17b002eadc746a20414e8af20c",
+      "bytes": 11304,
+      "sha256": "582467adc345adaa4c7f71e01af01e51d3a9458fedd922aff3200c34a934edb7"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/assertions.json",
+      "mode": "100644",
+      "sha": "16651ff1b06f396e578e053fa9d56ea07c2552e4",
+      "bytes": 3413,
+      "sha256": "ad97b881b51c85c3492080845136b954351de7c50bdbfa57d7846e9e6b0cc04c"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/commands.json",
+      "mode": "100644",
+      "sha": "3729df3191c3313de3fc756890d3d83ab2f4f3a7",
+      "bytes": 76292,
+      "sha256": "d0e67ed1a08f9119ae2fa92c0a5a4be4e60ebf0e802178bb0d1be97ce2e16eac"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/copied-files.json",
+      "mode": "100644",
+      "sha": "ede6091dc132c187990460a1f694a8955f625fa3",
+      "bytes": 5193,
+      "sha256": "ad55b9a8eb8b3539557a7f8c7cbbb61eccbc8f3abca0238704564934513011fc"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/evidence-files.json",
+      "mode": "100644",
+      "sha": "c591f58f1488a4d6e78a91edcc04bb15b63d9b21",
+      "bytes": 10327,
+      "sha256": "87563fd1cbcdaf6d6b93536aba59285cb8a01edece35fb9609d88da697f73500"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/independent-matrix.json",
+      "mode": "100644",
+      "sha": "3c6f0a469763ceaab79ef6bc20c72b08f9ba50ef",
+      "bytes": 191992,
+      "sha256": "96ee40dfe8417e54d8f553303fda6d4ea8d0036478ffa96c7a5acb1265301398"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-probe-copy.json",
+      "mode": "100644",
+      "sha": "0bfa3365ffc7edb3eb0bc58cc94560067b48f2ea",
+      "bytes": 378,
+      "sha256": "9d9cf00fd236acc84daf685e268c159259311f84b639cde2e8d54cf449df392e"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-probe-run.json",
+      "mode": "100644",
+      "sha": "95e632987c793091b55e4e5fe423e021268a66c0",
+      "bytes": 765,
+      "sha256": "6cf84b3172f9fcbd7d4438cf4f4471b614ab001b67474fd193df27bb9b39a3b4"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-probe.stderr.txt",
+      "mode": "100644",
+      "sha": "2e4ee1c947d628db4ada54fd9da41c0df44c39bb",
+      "bytes": 332,
+      "sha256": "abb343ded426d27e2b2c2914035222666dc3a95593124389a7dc31c6e6e7e7ed"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-probe.stdout.txt",
+      "mode": "100644",
+      "sha": "87817240a766ab01dd6236b529bf74c898cdb6e5",
+      "bytes": 1841,
+      "sha256": "689d34e36fd27a1584bf8c0ee358c0245111cebdeadd36940f5d5a869ca0d359"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder-output/recorder-after.jsonl",
+      "mode": "100644",
+      "sha": "499196f03baa4a9fce2403e15438c5471ea02371",
+      "bytes": 414,
+      "sha256": "845e4acab8824f75ce9d1485f84d0370c16b4aab1b839a9300253c976f46a14f"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder-output/recorder-before.jsonl",
+      "mode": "100644",
+      "sha": "499196f03baa4a9fce2403e15438c5471ea02371",
+      "bytes": 414,
+      "sha256": "845e4acab8824f75ce9d1485f84d0370c16b4aab1b839a9300253c976f46a14f"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder-output/recorder-mutation-probe.json",
+      "mode": "100644",
+      "sha": "87817240a766ab01dd6236b529bf74c898cdb6e5",
+      "bytes": 1841,
+      "sha256": "689d34e36fd27a1584bf8c0ee358c0245111cebdeadd36940f5d5a869ca0d359"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder_mutation_probe.py",
+      "mode": "100644",
+      "sha": "ce0d8fc0d7475545e624d4876d7c70f7db5d567d",
+      "bytes": 2280,
+      "sha256": "9db74019cac44808e7215ed001e6f7af939209a5ccfbe5c50f4844bff848e6ce"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/recheck.log",
+      "mode": "100644",
+      "sha": "3d565537f78ac83d9d86f56e72fa6d0e3ab8711f",
+      "bytes": 865,
+      "sha256": "821f1c6f7bec29f7ecabe51f2d289f30cd34dc7dcc0454a5f78c14d9125be024"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/recheck.py",
+      "mode": "100644",
+      "sha": "0357dc4d5cfa802e7944373ce7a47a237ebf3120",
+      "bytes": 17054,
+      "sha256": "2fd8996dc78d2718d5d97c19e2151136e8c9386a1ddf6d04273f02a5d2397cb4"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/recorder-boundaries.json",
+      "mode": "100644",
+      "sha": "7245aa01635b3aae9663e0b7573d7d5a02db6512",
+      "bytes": 905,
+      "sha256": "60697fde68d7a6bc8f6e4107fdf0e0328af6727e141017f0da0c3a2838785a7c"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.jsonl",
+      "mode": "100644",
+      "sha": "1cc74df8d7c7d4a82466482d9367982016ef6878",
+      "bytes": 538,
+      "sha256": "bb1b1776bc770f8ed22a2ce01a5ca75b2f1933027212e2b91f90f4833620e4e8"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.report.json",
+      "mode": "100644",
+      "sha": "8001d39588f956f393b5246b7bbdf046791b0e7b",
+      "bytes": 2830,
+      "sha256": "93ca830fb89767e3738925895ac33d3b328afc9f0ddcaccef9decdfbe9fbbed2"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json",
+      "mode": "100644",
+      "sha": "070cbe6ca33d52b85e118cd08e4efc156d85d75e",
+      "bytes": 205,
+      "sha256": "64c2d9487bb9d574671e271619b982a29749fe25997b9cad412e1512994f19e1"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+      "mode": "100644",
+      "sha": "a87ebb5b8a1432d5d45a906ff9984b43a156b038",
+      "bytes": 538,
+      "sha256": "da3e02ecd51eddde628f926ae2a49997dc3d89413083b055aa35521afa6508ce"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+      "mode": "100644",
+      "sha": "4d164dafc50786ad095285634faab5860101b183",
+      "bytes": 3557,
+      "sha256": "beb8c7f4ed780c2e7c1d8dbc5cb75a87d9e7446b331a16e864ff6f81ce618568"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.svg",
+      "mode": "100644",
+      "sha": "e2180b2371b4070ad1217d720ce5b5bbe65238e9",
+      "bytes": 6257,
+      "sha256": "80c0d53d901ea4bfc1db8d313a2cebca9111d2210f05fecbb1592b80552b8af4"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.dependencies.json",
+      "mode": "100644",
+      "sha": "cd530b01371c9f0c3da96f035998afdc7837ce1a",
+      "bytes": 258,
+      "sha256": "aa3c035630fe78ca310f09bbe25fa6218b6dd0d6d28759c21c2e77eade147308"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.jsonl",
+      "mode": "100644",
+      "sha": "a87ebb5b8a1432d5d45a906ff9984b43a156b038",
+      "bytes": 538,
+      "sha256": "da3e02ecd51eddde628f926ae2a49997dc3d89413083b055aa35521afa6508ce"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.report.json",
+      "mode": "100644",
+      "sha": "1c607c658c723fc338247b753d2b01353e7f1eb2",
+      "bytes": 2268,
+      "sha256": "607c90a0b00e23a85cdb5f3871788a468185cf0f31fb49dd27ef427600c38bd4"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.dependencies.json",
+      "mode": "100644",
+      "sha": "cd530b01371c9f0c3da96f035998afdc7837ce1a",
+      "bytes": 258,
+      "sha256": "aa3c035630fe78ca310f09bbe25fa6218b6dd0d6d28759c21c2e77eade147308"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+      "mode": "100644",
+      "sha": "a87ebb5b8a1432d5d45a906ff9984b43a156b038",
+      "bytes": 538,
+      "sha256": "da3e02ecd51eddde628f926ae2a49997dc3d89413083b055aa35521afa6508ce"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+      "mode": "100644",
+      "sha": "1e41d01e6831ca055da0b47db5b7fb4147168dc7",
+      "bytes": 2291,
+      "sha256": "aa63c63b96afe56aa0ff8412d8443a35c2cd33b645fa5e65d4345357016e8e2f"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/false-minimality.json",
+      "mode": "100644",
+      "sha": "a388bd7943b65592ceebeed1fef417439ffcc2a3",
+      "bytes": 2370,
+      "sha256": "34858af06db0238b2cde45ce577b9d76c2251f48cf8453507e03cef800cc3e18"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/five-op-history.jsonl",
+      "mode": "100644",
+      "sha": "b28bdb075b1a4a683793e8cfb12d13c5fdde004c",
+      "bytes": 773,
+      "sha256": "5b549c64c320eee21b5d24bc710084d3603bbc00e6ad86d8c065521aa6917da1"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.jsonl",
+      "mode": "100644",
+      "sha": "5565c2cca9e07de950a6ad8ef5b08b1eae5f352f",
+      "bytes": 242,
+      "sha256": "742f074b7d78c1fcfe601f58ea6bea05fcc741732e5fcda0f1c03797efd089ee"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.report.json",
+      "mode": "100644",
+      "sha": "f8503a97cb54a8e064de1f0eae910eca697696cf",
+      "bytes": 2344,
+      "sha256": "94d73a3a27fc498b1b9b89b098c4badd22850e37022cdfb8b48f0ead73aad547"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-cycle.json",
+      "mode": "100644",
+      "sha": "fdf676d003d5deaaed85f45c0af1ecc0af4c60ac",
+      "bytes": 197,
+      "sha256": "e7ae5808c83288d90b238cbac25db4e08c9194596a9dd61a4c2fe1dd7c6eddbb"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+      "mode": "100644",
+      "sha": "d0bd26fd0decff67efc5a2b8f5f73159fe43c475",
+      "bytes": 170,
+      "sha256": "10ee03077ceb03449beb41f863bbe6c36d635aa81d3cde4773a09eaa470e18dd"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-duplicate.json",
+      "mode": "100644",
+      "sha": "d3ac0fcef5162f9c0888402fdd8beb22baf827b6",
+      "bytes": 170,
+      "sha256": "780bc33411d3e6ce28ff2ef8a1aafa572ba975b2cd0a92e9840e6ab92a56ca94"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-extra.json",
+      "mode": "100644",
+      "sha": "dc009ecab11b89a9f2a4d27ad2b5a8a92675fe28",
+      "bytes": 185,
+      "sha256": "5238146fe3c4c8266165f5d63cf92b32d340485aa433f5938df1cfdd4496b773"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-self.json",
+      "mode": "100644",
+      "sha": "57a916526b7381376dfdca3d3635d98d003e4a88",
+      "bytes": 165,
+      "sha256": "ff0ba4cce894fa21c822a1becf65a8404e87e633e6ed46c69c12464ff69f92e0"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-stale.json",
+      "mode": "100644",
+      "sha": "cc076fc30f445eb17491d42f9fb8e24154fc4282",
+      "bytes": 170,
+      "sha256": "fe65d3454deabd0347c688c9044f69c9d46e033edcf356e8e8005003825db9e2"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-unknown.json",
+      "mode": "100644",
+      "sha": "bca3404d027bfd0de8bc5042370dc1c8f8c03bda",
+      "bytes": 167,
+      "sha256": "f57aaa98b4677249d5b325035adf368f763525eac61e889609aa20298240b1c2"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-wrong-type.json",
+      "mode": "100644",
+      "sha": "558d42ce7ac6e5c412880868a26dfc685de38323",
+      "bytes": 161,
+      "sha256": "83761ecf23fc4fb9ba122479bd66cd298ea7a35f3d4ab7ee97e48a10616c33f3"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/omitted.json",
+      "mode": "100644",
+      "sha": "7e4b2a376517bc0c992bf204bad3fdce529b7496",
+      "bytes": 2614,
+      "sha256": "da0f74044ed4d186b0ab5e0aa268a0e29b9ced5226fd955144d194a7e252985a"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+      "mode": "100644",
+      "sha": "9204294994f7d7d37bbc84e7058fa20d03e1072c",
+      "bytes": 609,
+      "sha256": "12c30daea04e028cb0a5b4283076c2c105996b2a384741defd403f77524345ec"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+      "mode": "100644",
+      "sha": "c6f9aeab2d7209dda14b0c3c1859897eaee7a6d7",
+      "bytes": 261,
+      "sha256": "688adecdcc19ba5ed6166b3e14770c7cfc9cbba546dbf2b069561e1752c6a0aa"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json",
+      "mode": "100644",
+      "sha": "bebb13f994f0a701bc495107aec8b689f4cae34e",
+      "bytes": 2344,
+      "sha256": "0f2ffd8332a9eb44b3110c2e0a56d68783cf975c35b00190896ad99d1b688189"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-imported.txt",
+      "mode": "100644",
+      "sha": "fbd1832bfcdef7c33fbc603a0bf5e562ef048895",
+      "bytes": 8,
+      "sha256": "5f54227b74fbba7743c47cd286b4873f2e17331518d56facfc03e34cde4a0950"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+      "mode": "100644",
+      "sha": "de4c17b82574b936126d4e3483b98be6d1151c1c",
+      "bytes": 557,
+      "sha256": "c65eedc1f6b3c7dfa9b46fc95eec0093cfeb94992966c3441e8f765d96b2d498"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl",
+      "mode": "100644",
+      "sha": "78e9fd713432609c46bbcbcc4609863bef2b35ca",
+      "bytes": 459,
+      "sha256": "5d8ee1e27ef64515d15736a164b63e2364a24ad7b6ed55a18b7d268bbca7d68e"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.witness.json",
+      "mode": "100644",
+      "sha": "a7ff22fc87f574e75af5149b54a39d63b3bc51eb",
+      "bytes": 1175,
+      "sha256": "aa8355e11289de63618e4efaa56624659c1ef71ab3c778ac5464e03e8d351857"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl",
+      "mode": "100644",
+      "sha": "af9d3d489c32a86bbc17f00823bada4f3a788685",
+      "bytes": 458,
+      "sha256": "2df707d8db847d930c3f10c16d882946b3ce795a588b6c12e9e4fe4222a65b30"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.witness.json",
+      "mode": "100644",
+      "sha": "78583a2ff7fd9a25c4d8d272308d557958afa35d",
+      "bytes": 203,
+      "sha256": "287151973f3d47b0152eddbd0436475e9f9d0e8e51c4f1eb5e0e6ec1f09ed6fc"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.dependencies.json",
+      "mode": "100644",
+      "sha": "070cbe6ca33d52b85e118cd08e4efc156d85d75e",
+      "bytes": 205,
+      "sha256": "64c2d9487bb9d574671e271619b982a29749fe25997b9cad412e1512994f19e1"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.jsonl",
+      "mode": "100644",
+      "sha": "a87ebb5b8a1432d5d45a906ff9984b43a156b038",
+      "bytes": 538,
+      "sha256": "da3e02ecd51eddde628f926ae2a49997dc3d89413083b055aa35521afa6508ce"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.report.json",
+      "mode": "100644",
+      "sha": "82345c4645ceb71358ed0b04d96230f039b34c6f",
+      "bytes": 3557,
+      "sha256": "1a24f566795881323898a81d27759b1fdceef95ad6ed23b1cd6bce65d00c59ae"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/review_plugin.py",
+      "mode": "100644",
+      "sha": "abdceda1da411cd3c87748f31ea2d07e55cb9bbc",
+      "bytes": 180,
+      "sha256": "ef02557d52dfa3b80c0772409ec5128aa9da2799768ba15e0aeb2e9d03c5fa11"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.dependencies.json",
+      "mode": "100644",
+      "sha": "42c6aed73ce1e47f82279189c4d1a7b1e70ee3c3",
+      "bytes": 76,
+      "sha256": "8610a95b6032c02b8b14c4580d9fd82fbc932ea8720a7bd8701955c0b0bd2f66"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.jsonl",
+      "mode": "100644",
+      "sha": "b5e5cffda13e612d36d9eafd04e0853d3f42e754",
+      "bytes": 206,
+      "sha256": "3006c262704272d5e576d85f76d12760011c516dc9d9be382a195ac83f8fae4e"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.report.json",
+      "mode": "100644",
+      "sha": "4c5bcb9f10e7a52e8af04262fb3beb902425c149",
+      "bytes": 1292,
+      "sha256": "4958734f7bd7d102ba8a5e155e22a593b9d76c93c10c95adce25a4dad4071be0"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/unrecordable-response.jsonl",
+      "mode": "100644",
+      "sha": "ec71189f9479b270dfceab7696d36144cb95d5f6",
+      "bytes": 453,
+      "sha256": "d9ee149b19895b9fb33eab116793f616a5065dde43358c331be2666ff648aebb"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/runtime.json",
+      "mode": "100644",
+      "sha": "ef47653cda3951a42d7c24118439cb1bf6cc3c63",
+      "bytes": 125,
+      "sha256": "15fb7a3573ce2154e05736732587d50e01af748baccc180b3c845fa3b5c713a6"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/summary.json",
+      "mode": "100644",
+      "sha": "86bad8eb847553609841000d8c4244be11338356",
+      "bytes": 114,
+      "sha256": "d0f72592f086e4c0b8ecf12f97ec1953e03a456048a026905e36fe11ea94a705"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/visual-notes.txt",
+      "mode": "100644",
+      "sha": "84433ab8d535c9d69f8bc23762a9ca6f24120961",
+      "bytes": 349,
+      "sha256": "bd167fe6d91ebae6cf54c337cb61c43e177cf761e5773a784ebad0ebe535233f"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3.json",
+      "mode": "100644",
+      "sha": "dc139ee77690ca2451252281d4148eb7712519a4",
+      "bytes": 42877,
+      "sha256": "ec96b2b1a6653323079a162e4f4d7044e191478f786084ae08fcb3adb933828f"
+    },
+    {
+      "path": "history-witness--d5305138--p12/docs/reviews/systems-v3.md",
+      "mode": "100644",
+      "sha": "ce0fb05c2dc041d6c14a8a2626e009ad3363fce8",
+      "bytes": 9958,
+      "sha256": "d9ddb9770384459eb4bfe09cc2b290943bb9ed045d13374e12bf2ae5147b36a6"
+    },
+    {
+      "path": "interlock-forge--d5305138--p15/docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+      "mode": "100644",
+      "sha": "c60c94cd6f1060faf8057fba832e54ef2f5cab1f",
+      "bytes": 405,
+      "sha256": "67756b1012c9047dd0a68dcd47adf2049642ca6614b97f8ee1e2d1fba7bd7d3c"
+    },
+    {
+      "path": "interlock-forge--d5305138--p15/docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+      "mode": "100644",
+      "sha": "e2f91faff6745e5c1ed44bf1a6b7fa1329af6f45",
+      "bytes": 24609,
+      "sha256": "89b64a0f6a28dcf7aec1762770acfebcbaf350924ce6dd7a11f6c6648570a219"
+    },
+    {
+      "path": "interlock-forge--d5305138--p15/docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+      "mode": "100644",
+      "sha": "fc7c142ca15ab9d6d1927b88eebca02c2c4d4bf2",
+      "bytes": 103,
+      "sha256": "83869b6398468781e83d941ec676c719378da7bb36817c37e6c7060db5d74162"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/commands.json",
+      "mode": "100644",
+      "sha": "b9bb108a5d47ef7cbec43eaf1ae1f29a850f4a5d",
+      "bytes": 1658,
+      "sha256": "70d5f739f79331f0f3862036a42f2083c0f2577159e6c41f1dfaf1684450f2bd"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/derived-output-index.json",
+      "mode": "100644",
+      "sha": "a41cc4c731dab3475b12c3a97e0b142e960e1029",
+      "bytes": 822,
+      "sha256": "e14e96dde5b39980d8933ebef4f4e56fa0486e25b2618392e21d2481115eff3c"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/environment.json",
+      "mode": "100644",
+      "sha": "7f956dedd747797a841e45879422b5ab8c3d5fc6",
+      "bytes": 218,
+      "sha256": "7ac035986c69aea92a6f58c866c36301869b7df1ba6322c501547cf59cf90c81"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-before.json",
+      "mode": "100644",
+      "sha": "429b8510433cc870b9f3085cdec659d641d585c1",
+      "bytes": 372,
+      "sha256": "e7e86b3a46b4a57f8cdf91054b7bc4ccf4a776974976a45f9f1e9aba229b0b1b"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory-overwrite.json",
+      "mode": "100644",
+      "sha": "1d35433cd8e2a1b4fd0af3619f3695d4f022f015",
+      "bytes": 888,
+      "sha256": "776d34fa5b8b4b580831a98fb5b63d0a5c7cd2f5bc5d0b3e7bea7b540683da9f"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory/contact-sheet.png",
+      "mode": "100644",
+      "sha": "38b6230fb40e92811de18889b98c66081109e749",
+      "bytes": 91761,
+      "sha256": "f9dcfd1a47514d84691d87cedeb7fc1197d995178a47ec9028621de37ebd7728"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-directory/manifest.json",
+      "mode": "100644",
+      "sha": "f490847f1f706782ed62dd23c1b6c3381bcbe368",
+      "bytes": 1282,
+      "sha256": "7a509ad594189f338d2aec41a6746e4a0a1868b35e82ad1009af4a46a9519df0"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-manifest-overwrite.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/foreign-manifest-overwrite.stdout.txt",
+      "mode": "100644",
+      "sha": "e24f853f42f77a36c92522551ec82559cdb9c7a8",
+      "bytes": 348,
+      "sha256": "76528effdb2de545d4846bd1211d4fa40f575755bc846613d521249008df190c"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual.stdout.txt",
+      "mode": "100644",
+      "sha": "bc9f310458010178f3ade915fabb15d653f2d110",
+      "bytes": 910,
+      "sha256": "b93f0c6484c050ba84c1f847de01fd5c21af57fff741f4c375ae64ae27ab164a"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual/poses.json",
+      "mode": "100644",
+      "sha": "a21f2fb8c81204806fdf7a5cd78459e93e6d6fb1",
+      "bytes": 3581,
+      "sha256": "ca8dda499b52299a4a12d21c9346ec36a95b829e2def8c9cacdf0e0ab3aef702"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-residual/recipe.json",
+      "mode": "100644",
+      "sha": "fc0502507a69941c5c88f1090a2f5301279f32f6",
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation.stdout.txt",
+      "mode": "100644",
+      "sha": "bc9f310458010178f3ade915fabb15d653f2d110",
+      "bytes": 910,
+      "sha256": "b93f0c6484c050ba84c1f847de01fd5c21af57fff741f4c375ae64ae27ab164a"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation/poses.json",
+      "mode": "100644",
+      "sha": "03e6110ab14eb71a33130d2869f94ea6472dcfd5",
+      "bytes": 3581,
+      "sha256": "56e076a6864deed9973cae45f3f3a638bb967f2064d31742cab80e5b78e0acfa"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nan-rotation/recipe.json",
+      "mode": "100644",
+      "sha": "fc0502507a69941c5c88f1090a2f5301279f32f6",
+      "bytes": 5965,
+      "sha256": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/nonfinite-audit-results.json",
+      "mode": "100644",
+      "sha": "5f94fb9b36d5f6e7ae74990bd84080291ac83be5",
+      "bytes": 2219,
+      "sha256": "b92b05f45fc5366d69044866b0a485b1609e1148e83302f98b8d637116081f5f"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-probes-01/summary.json",
+      "mode": "100644",
+      "sha": "4481b893d7ab2ccf6ded044bb78dae5cfe78399a",
+      "bytes": 3650,
+      "sha256": "a3e847c99687bed58281faf5daea0f2c96d12a58160b1da0d0e90f1be6e8d11e"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+      "mode": "100644",
+      "sha": "f37176bb09979efeda26fef006918d7e6fec8a9c",
+      "bytes": 403,
+      "sha256": "fb51973054b0214df56a10e0db8ff03a9bf0715363274b60899b723c95d6ae1b"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+      "mode": "100644",
+      "sha": "d6e4c9c2d519922f74eb1482a3dfebe9a3b6feeb",
+      "bytes": 14743,
+      "sha256": "976c6d99dd4f03dd80500b59b95640a8a684a5d7a474137f87af2a3d0bb27841"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+      "mode": "100644",
+      "sha": "2a93c1fe2cefd933e46579557c2f1e6e10e7b6a1",
+      "bytes": 102,
+      "sha256": "f0ca009291ae3813e47155fe50aa365fe287b340633458f3931e5b8d4fc730e4"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1-evidence/recovery_probes.py",
+      "mode": "100644",
+      "sha": "6be3eab4a1d148c400a357b11a3ea0ffd62609ff",
+      "bytes": 3579,
+      "sha256": "fa1c9f701bef2bf196c9837878b20a47274790c806a30982103a671cf10eb563"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1.json",
+      "mode": "100644",
+      "sha": "b2167ed9547581e798cd34956920dbc46cb60a0a",
+      "bytes": 5786,
+      "sha256": "7c1644e05fa6f44d9ca27bb973baa9acefb136b116451b709529a8b15dc0a946"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/docs/reviews/creative-v1.md",
+      "mode": "100644",
+      "sha": "afcc2c7dfa116b61768f9a98b10ccceaffa9c06b",
+      "bytes": 7133,
+      "sha256": "f1e35acf587ba58924d46d24fb89232a5a880ee1c1244a0117489227085ae656"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+      "mode": "100644",
+      "sha": "4007edd8f6b156fd18d43dbab5e4003d33991d6f",
+      "bytes": 401,
+      "sha256": "eab06d9d8a87a00cdbee78a9a4ab5ee7eb9e8030793dc69fd08c4f8c1ca67943"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+      "mode": "100644",
+      "sha": "cc2c7d58e62ffb3f1446df7a91dd754d83cafb56",
+      "bytes": 10533,
+      "sha256": "bc87109504dde34d35945440073e376a035273cb243197cfe3cb8818c442441b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+      "mode": "100644",
+      "sha": "3efd996dfa678ca086ac65172e2d8a9d2a166eb6",
+      "bytes": 102,
+      "sha256": "defad1c5e514b45b55f32d24b8be1630c03d66002c7d159d9eb8a4ab435c3268"
+    },
+    {
+      "path": "singularity-route--d5305138--p04/evidence/escape-cli/frame.png",
+      "mode": "100644",
+      "sha": "be301aa4ca1405ea202122686d5c02b7c82eb328",
+      "bytes": 35408,
+      "sha256": "f1e1d96d5f6f1e8e26954d31be8be38db6c1a65310e65e7ad03b2895d0848c92"
+    },
+    {
+      "path": "singularity-route--d5305138--p04/evidence/escape-cli/replay.mp4",
+      "mode": "100644",
+      "sha": "de3fc0a764587d4ab4941b78a9d793319540472e",
+      "bytes": 17603,
+      "sha256": "b84016bdd0773c580241b01132c57484812474b2cf5b9a065a8d4e5a7d9a9af0"
+    },
+    {
+      "path": "singularity-route--d5305138--p04/evidence/escape/radial.png",
+      "mode": "100644",
+      "sha": "1ca58bda79fb92a8c5b06aee0df5d8516a194b86",
+      "bytes": 60022,
+      "sha256": "0cd19dbdc1d03205d286972788ee124d479620683f4d5cc2514a275ffe1393c5"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3.json",
+      "mode": "100644",
+      "sha": "b77276df2b5c9829d9817cc8466e3b5f0b244a9c",
+      "bytes": 2634,
+      "sha256": "5abe8976256513dfccfae99d6eca5441b89e853c0f307a1d068c0a3718da77d9"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3.md",
+      "mode": "100644",
+      "sha": "0148594539634e4c83cace3e4cc1e9f68a1cf552",
+      "bytes": 8092,
+      "sha256": "93d5ef0d279b5165d8a80753b346a67c0907d1b1dbf09befd3851a3bed99e4cd"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/independent-results.json",
+      "mode": "100644",
+      "sha": "06f58a4c1670b86fcc53cf29287094b6a04b5d58",
+      "bytes": 13682,
+      "sha256": "9a5af08cce7e9114d81bd3b3e8f1391ee9d097fd4e21fa8201eedff2864f244c"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/independent.py",
+      "mode": "100644",
+      "sha": "7d388d0ac3afd572386651959def911b8963a7ad",
+      "bytes": 6247,
+      "sha256": "b59183a69ef7fefd7eecc57c7490626ad568c9fa2465df3f525262245e391dfd"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/independent.stdout",
+      "mode": "100644",
+      "sha": "06f58a4c1670b86fcc53cf29287094b6a04b5d58",
+      "bytes": 13682,
+      "sha256": "9a5af08cce7e9114d81bd3b3e8f1391ee9d097fd4e21fa8201eedff2864f244c"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/initial-visual-observations.md",
+      "mode": "100644",
+      "sha": "5ce1234425d67003499a9bb3b54783c9d73ee935",
+      "bytes": 451,
+      "sha256": "bc47033b12b7b42715d7d320bc7b1693582df447848ff22e4a98c833b222b2a4"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay.stdout",
+      "mode": "100644",
+      "sha": "1340686de78007ffcfd1d897cc2c11febbb7b597",
+      "bytes": 200,
+      "sha256": "67bcb7af716ae1fa115afa1cdb326ad7cf284bf965a8d3ef1352b53f5172df9b"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay/attribution.csv",
+      "mode": "100644",
+      "sha": "7867bd19a93d408d7cba177a0a839f846e80fe5c",
+      "bytes": 187579,
+      "sha256": "47911d43a3c6ff60555818fc8f9f782d6379605f4e553570fffea75c3f6ea440"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay/cases.json",
+      "mode": "100644",
+      "sha": "f0b30dc3eaa3a5d7b343412aa3051f84d33b4213",
+      "bytes": 50571,
+      "sha256": "8ad7ebf92f1dc1613ae5057cd9891c1b8a4cfd6c0cfdd822757f5d814d586c46"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay/dominance.json",
+      "mode": "100644",
+      "sha": "08f11f7f5e0fe363c3dd6c019d48892e0848551a",
+      "bytes": 18399,
+      "sha256": "3be210ac9dd2efa312b3319e7d34c5a8572ce6552329e0c6706cf77d314f7316"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay/inputs.json",
+      "mode": "100644",
+      "sha": "19b1fe11faa6ccd7bed7bc58085f602319127c54",
+      "bytes": 10820,
+      "sha256": "1e907bcf6dbe795dae4310a0b8e9d50ef49440d4372a4ca77732acdb2d9ac7cb"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/replay/summary.json",
+      "mode": "100644",
+      "sha": "1340686de78007ffcfd1d897cc2c11febbb7b597",
+      "bytes": 200,
+      "sha256": "67bcb7af716ae1fa115afa1cdb326ad7cf284bf965a8d3ef1352b53f5172df9b"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/docs/reviews/research-a-v3/source-manifest.json",
+      "mode": "100644",
+      "sha": "ed21e1d19568e22ec09af3b97e2794f629d11548",
+      "bytes": 6250,
+      "sha256": "3918fbc596d1fd16cbf1213d25afc3fa576f1acc72e66a17d48d88509b1dbc30"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/checkpoint_integrity_probe.py",
+      "mode": "100644",
+      "sha": "2b0cb0cbb2f91a74c77b466cf20cb05fc1299e9c",
+      "bytes": 3432,
+      "sha256": "8828d913c1e13fda49486de88e4a9189bc867de1b4f269fdc1a75fe9f35975ae"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/derived-binary-index.json",
+      "mode": "100644",
+      "sha": "3f815efb03d6550a7b86f16e31ffda03e55554ad",
+      "bytes": 1418,
+      "sha256": "a6889f4eaa2e616779cf3c535f14d240d9b92a58a8955c6d30a898d7f13aaf50"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/environment.json",
+      "mode": "100644",
+      "sha": "c05f02b21132af7b59f01dea163f8893e5a82473",
+      "bytes": 145,
+      "sha256": "120302840f66340aadcd5362cc71e5ea998af52570fe365afd151ee1288176b5"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/result.json",
+      "mode": "100644",
+      "sha": "56f03fa3f168df65fd33004913a8799ad08ef7f0",
+      "bytes": 2539,
+      "sha256": "a64297dc436034e3bbc7ac12322a103bc8a5233f1de328d0818d49ece4510559"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-checkpoint-probe-01/stdout.txt",
+      "mode": "100644",
+      "sha": "71d486a1aad2ead37b53b6a6fd0a1f49455a6952",
+      "bytes": 295,
+      "sha256": "96994cc0c9ee4b1e914741d4cc8559616ff909e61cde67e4bae88718aa963f3d"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-movie-byte-check.json",
+      "mode": "100644",
+      "sha": "b6722d226727d52e5c8fb228955d576f012d832b",
+      "bytes": 400,
+      "sha256": "59931afd7e54eb63c3e0b83777193322703bb731df692245558767a7d5aa2c1d"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-source-binding.json",
+      "mode": "100644",
+      "sha": "b46354933ece87b3dac76d41203313522f28af8d",
+      "bytes": 408,
+      "sha256": "946fbbdbe3e325d2e3c01b28c5718e8e88c0514c55a4d0f7c4236c27d8d000e4"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-source-payload.json",
+      "mode": "100644",
+      "sha": "32c872e3cedcc7bd8628ff0557ddac50047ec309",
+      "bytes": 20116,
+      "sha256": "14371b4f1adc6e76cd753f8b937becce4a2a7d455db4fe0adfef6954f6333600"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1-evidence/recovery-working-tree-check.json",
+      "mode": "100644",
+      "sha": "3b096f72d3b0d162103d30b5cb711c03aa8060c3",
+      "bytes": 103,
+      "sha256": "bbcee892d65c5255d5643d9c3408fdd52d6904a7ed1b09abd35a7fcb0512900b"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1.json",
+      "mode": "100644",
+      "sha": "59eb20b35dae225efaf827f0f057235a24de8875",
+      "bytes": 6957,
+      "sha256": "d7250f32bc9eca83cea0a1234dce0e0e771dc72a3324c4e35e177179976dc698"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v1.md",
+      "mode": "100644",
+      "sha": "4c2f91264ad011ab73e62af884949a6cde8be7ff",
+      "bytes": 10098,
+      "sha256": "5976811e4c95353b419312d9ba5bc59c7d9162f5dfdb4256728e6925ac4f2c79"
+    }
+  ]
+}

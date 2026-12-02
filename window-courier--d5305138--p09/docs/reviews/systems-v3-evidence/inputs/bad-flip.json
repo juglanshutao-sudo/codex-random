@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "copies": [
+        {
+          "delay": 1,
+          "flip_byte": 999
+        }
+      ],
+      "match": {
+        "tx": 2
+      }
+    }
+  ],
+  "schema": "window-courier-faults-v1"
+}

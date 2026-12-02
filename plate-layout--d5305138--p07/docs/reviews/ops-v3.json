@@ -1,0 +1,67 @@
+{
+  "project": "P07",
+  "reviewer": "/root/review_ops",
+  "review_type": "independent_final_operations_and_visual",
+  "implementation_participation": false,
+  "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+  "reviewed_project_tree": "6bde3118e50c3bb7d5212d31d66156945f146d36",
+  "reviewed_source_sha256": "93d970503ac5dcdd9e2f4cbce61c5b2360c0ce524b6a15b121011adf96f33a4e",
+  "reviewed_file_count": 578,
+  "reviewed_remote_commit": null,
+  "remote_binding_status": "final equivalent not yet independently verified",
+  "completed_utc": "2026-12-02T14:44:04.486357+00:00",
+  "verdict": "pass",
+  "findings": [
+    {
+      "finding_id": "P07-OPS-001",
+      "severity": "Minor",
+      "status": "closed",
+      "observed": "Default stable production source check passes before/after new review; isolated real review and mutable metadata additions leave the same source manifest. Historical schema-1 bytes preserved.",
+      "source_manifest_sha256": "04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937"
+    },
+    {
+      "finding_id": "P07-OPS-002",
+      "severity": "Minor",
+      "status": "closed",
+      "observed": "Actual project.json category is exactly C."
+    }
+  ],
+  "open_findings": [],
+  "fresh_oracle": {
+    "cases": 99,
+    "assignments": 157825,
+    "feasible_cases": 87,
+    "infeasible_cases": 12,
+    "initialization_runs": 198,
+    "runs_with_backtracking": 0,
+    "total_prunes": 6,
+    "capacity_forced_domains": 26,
+    "outcome": "pass"
+  },
+  "checks": {
+    "completed_utc": "2026-12-02T14:36:59.779688+00:00",
+    "reviewer": "/root/review_ops",
+    "implementation_participation": false,
+    "command_count": 78,
+    "installed_cli_invocations": 63,
+    "independently_checked_bundles": 13,
+    "reopened_files_equal": 90,
+    "rehash_attacks": 5,
+    "old_findings_closed": [
+      "P07-OPS-001",
+      "P07-OPS-002"
+    ],
+    "full_visual_inspection_pending": false,
+    "outcome": "pass",
+    "visual_evidence": "final-visual-observations.json"
+  },
+  "visual_evidence": "ops-v3-evidence/final-visual-observations.json",
+  "historical_evidence_note": "V1 P07 raw reviewer artifacts were lost in an earlier environment incident. This review does not reconstruct or pretend those logs are present. Both historical Minor findings are newly retested and closed here.",
+  "limits": [
+    "General CSP remains bounded: three independently witnessed full four-color 384 examples exhaust 5,000,000 work units.",
+    "Work model support-bitsets-v2 differs from domain-scan-v1; their totals are not numerical speedup ratios.",
+    "Original 384 soft objective worsens from 0.1774598915050785 to 0.181123999692213 at equal soft-swap settings, with extra initializer work.",
+    "Independent verifier checks witness/metrics/counter consistency, not authentic search-path execution or random-sampling uniformity.",
+    "Local Poppler/Inkscape rendering verified; cross-platform fonts, real assays, robots and physical printers untested."
+  ]
+}

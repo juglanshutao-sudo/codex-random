@@ -1,0 +1,224 @@
+[
+  {
+    "bytes": 1084,
+    "mode": "100644",
+    "path": "LICENSE",
+    "sha256": "f3e0f8e885c28ddb06556668353cda87af8844ab0e5b1b1bdf03a1a634ef365d"
+  },
+  {
+    "bytes": 16891,
+    "mode": "100644",
+    "path": "README.md",
+    "sha256": "8dc29c2ca6948bfae7b305bc87efbc2a72d608d07e98e57dd6b5ce6a4f0ba48f"
+  },
+  {
+    "bytes": 259,
+    "mode": "100644",
+    "path": "examples/ack-alias.json",
+    "sha256": "f537dc7d3a716d7ab56cf2739ab5bd0103f37e7fdedcbb81ecc3f6291d0f9492"
+  },
+  {
+    "bytes": 12,
+    "mode": "100644",
+    "path": "examples/alias.bin",
+    "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+  },
+  {
+    "bytes": 820,
+    "mode": "100644",
+    "path": "examples/mixed-faults.json",
+    "sha256": "d25d636ebf995cef15a82de7ca00b28e0758c7881932c41d5fa0d60ed661fb4f"
+  },
+  {
+    "bytes": 513,
+    "mode": "100644",
+    "path": "examples/payload.bin",
+    "sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9"
+  },
+  {
+    "bytes": 644,
+    "mode": "100644",
+    "path": "examples/reducer-ack-noisy.json",
+    "sha256": "0994b531bd3515f41cbfe857ed50673b53b21f1cab6e68796f2d2d9da1ba3f58"
+  },
+  {
+    "bytes": 659,
+    "mode": "100644",
+    "path": "examples/reducer-data-noisy.json",
+    "sha256": "ea174baf62cb09c9eb82702ed447086f36a41b3a491ece9c2eb45c6706896299"
+  },
+  {
+    "bytes": 261,
+    "mode": "100644",
+    "path": "examples/wrap-alias.json",
+    "sha256": "ad398e53df3f42093c07b7e35caf02254451ce170997a84425bb571d9aa3b485"
+  },
+  {
+    "bytes": 986,
+    "mode": "100644",
+    "path": "experiments/v0_serial_alias.py",
+    "sha256": "b05d400ea95d0104a2c8cb4b9c69bc14ab756f836f252536d122f8140237b4ef"
+  },
+  {
+    "bytes": 1184,
+    "mode": "100644",
+    "path": "experiments/v3_tx_retarget.py",
+    "sha256": "22968e6e8d8f01ad66b57a063fff0935c6c60d443f6ecbec94ad797ec1911e31"
+  },
+  {
+    "bytes": 421,
+    "mode": "100644",
+    "path": "pyproject.toml",
+    "sha256": "58389ba5f7a93822dc685309ca701f512d62994471f33b5d2274afefe6dc5647"
+  },
+  {
+    "bytes": 17858,
+    "mode": "100644",
+    "path": "scripts/audit_reducer.py",
+    "sha256": "665804b2faa533d858fb90335c742382f68241179089a9e65a76ee315ee88e82"
+  },
+  {
+    "bytes": 338,
+    "mode": "100644",
+    "path": "scripts/make_examples.py",
+    "sha256": "fc68452616a35a2c2477d5b56eceb0c30b99bd947c80790db0d0e375e7b2eafa"
+  },
+  {
+    "bytes": 3430,
+    "mode": "100644",
+    "path": "scripts/render_preview.py",
+    "sha256": "35f551c7caec4640c12dd8a2a15565c3f5dbfacf7e18ab2ab0e32188b94d3548"
+  },
+  {
+    "bytes": 6544,
+    "mode": "100644",
+    "path": "scripts/render_reduction.py",
+    "sha256": "d1ddfc54bdf03a3498472298614bd194dd2088b3b88707da076ea8d809ffa97a"
+  },
+  {
+    "bytes": 3578,
+    "mode": "100644",
+    "path": "scripts/reproduce_demo.py",
+    "sha256": "558e8c816c19b2d1e82fa22c626eab35d9d185fc448e8d12f1166508afecf718"
+  },
+  {
+    "bytes": 7559,
+    "mode": "100644",
+    "path": "scripts/reproduce_reduction.py",
+    "sha256": "36b8790c2baa762e5c3e99325405fed75f08456a3717bf5085ff58f26534cbfb"
+  },
+  {
+    "bytes": 4169,
+    "mode": "100644",
+    "path": "scripts/run_matrix.py",
+    "sha256": "cac24dfeed96015a31122680acac7efadba3b71d332acf822e6a084327cc74e7"
+  },
+  {
+    "bytes": 4464,
+    "mode": "100644",
+    "path": "tests/test_cli.py",
+    "sha256": "1f4aaf2a0d5135ad200282a841e4d856d2fe0bb7b1d96b91462e8abc050655df"
+  },
+  {
+    "bytes": 859,
+    "mode": "100644",
+    "path": "tests/test_protocol.py",
+    "sha256": "0d47181a6139f421c552049d46a139c48ee5d3248367f2561de6a1a010ffaecf"
+  },
+  {
+    "bytes": 14404,
+    "mode": "100644",
+    "path": "tests/test_reducer.py",
+    "sha256": "a9723db4bf427dc3c656a74f4edcf946aa4867823e0dcbbe5d26644310be984c"
+  },
+  {
+    "bytes": 8794,
+    "mode": "100644",
+    "path": "tests/test_simulation.py",
+    "sha256": "e1135b7418ef768b34b5057b87458b0d5140976513945fc0c0f89365e215bdf3"
+  },
+  {
+    "bytes": 100,
+    "mode": "100644",
+    "path": "window_courier/__init__.py",
+    "sha256": "107380fcba3c6fa13486386d2b29da0cc4bd0b91dbcfde5dc26e81d85b6954d8"
+  },
+  {
+    "bytes": 47,
+    "mode": "100644",
+    "path": "window_courier/__main__.py",
+    "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+  },
+  {
+    "bytes": 4744,
+    "mode": "100644",
+    "path": "window_courier/bundle.py",
+    "sha256": "2fe2a3f84885c155b951ff0fa953d71f8ee2065386adaecdb5d111967aaf7095"
+  },
+  {
+    "bytes": 15844,
+    "mode": "100644",
+    "path": "window_courier/cli.py",
+    "sha256": "b9abc8df9f886dcc4ea7ed2c43d4649b62cf09b32817ac280ec80cde2c1e8a47"
+  },
+  {
+    "bytes": 3392,
+    "mode": "100644",
+    "path": "window_courier/config.py",
+    "sha256": "08f6d7dd32793d2bf7a2b5a1ceacac8d3fcbc134d030e1e546006900b29e1506"
+  },
+  {
+    "bytes": 6058,
+    "mode": "100644",
+    "path": "window_courier/faults.py",
+    "sha256": "f38c1ea13e03a20ead4e49e73115d0abee0923f35adce97a07ed800e84f2dc4c"
+  },
+  {
+    "bytes": 5544,
+    "mode": "100644",
+    "path": "window_courier/oracle.py",
+    "sha256": "5d8c86984d7f51765c17dff62c43a01623ee89bc8be6de2d3889244540975d8a"
+  },
+  {
+    "bytes": 6147,
+    "mode": "100644",
+    "path": "window_courier/protocol.py",
+    "sha256": "e8cc57300985566155699d83e1659fc95b30b8d16f80b47359dac1997051a8a7"
+  },
+  {
+    "bytes": 7031,
+    "mode": "100644",
+    "path": "window_courier/reduction.py",
+    "sha256": "7141b6517249e3044a96b6c08be6c6daedae18512da5ab080fa17eb7aa246d02"
+  },
+  {
+    "bytes": 8555,
+    "mode": "100644",
+    "path": "window_courier/reduction_verify.py",
+    "sha256": "8a1d625b998321ec6cf448179c6e9aacacaa359a5bdd4cc6cc793a51acc10142"
+  },
+  {
+    "bytes": 3646,
+    "mode": "100644",
+    "path": "window_courier/render.py",
+    "sha256": "2c4df3e90e655b5f6fc70bf68122171581a791d6be6f03c21315a9e4c33fb4c0"
+  },
+  {
+    "bytes": 6212,
+    "mode": "100644",
+    "path": "window_courier/simulation.py",
+    "sha256": "815db3419f33715bb42a125b8872fff85b99b81016105a5a43696f1471dce13c"
+  },
+  {
+    "bytes": 2717,
+    "mode": "100644",
+    "path": "window_courier/wire.py",
+    "sha256": "b4bc3e1abb31e6fe25f90cae5338dbf900660cb9b606c89829ee6f213f993080"
+  },
+  {
+    "bytes": 13622,
+    "mode": "100644",
+    "path": "window_courier/witness.py",
+    "sha256": "10c8e40250a45a4235bfc52dc4c07e04bc8a72eb8853ee34cd4e645c3e4fce6e"
+  }
+]

@@ -1,0 +1,19 @@
+test_resume_contract (unittest.loader._FailedTest.test_resume_contract) ... ERROR
+
+======================================================================
+ERROR: test_resume_contract (unittest.loader._FailedTest.test_resume_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_resume_contract
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/tests/test_resume_contract.py", line 6, in <module>
+    from interlock_forge.search import SearchSession
+ModuleNotFoundError: No module named 'interlock_forge.search'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

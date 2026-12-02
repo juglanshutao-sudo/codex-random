@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1190 842" role="img" aria-labelledby="title description">
+<title id="title">孔板排布复核 / audit</title>
+<desc id="description">Frozen plate allocation and audit. A1 is the top-left well. The manifest preserves complete sample identities.</desc>
+<g font-family="Arial, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1190" height="842" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="46" y="38" width="7" height="35" rx="0" fill="#166e66" stroke="none" stroke-width="1"/>
+<text x="67" y="49" font-size="11" fill="#166e66" font-weight="700" text-anchor="start">PLATE LEDGER  /  EXPERIMENT DESIGN</text>
+<text x="67" y="76" font-size="27" fill="#192e37" font-weight="700" text-anchor="start">孔板排布复核</text>
+<text x="1144" y="48" font-size="11" fill="#166e66" font-weight="700" text-anchor="end">RANDOMIZATION AUDIT</text>
+<text x="1144" y="75" font-size="16" fill="#192e37" font-weight="700" text-anchor="end">中文板-01</text>
+<text x="48" y="109" font-size="12" fill="#526773" font-weight="400" text-anchor="start">Objective, observed row/column association, candidate provenance and declared constraints</text>
+<line x1="48" y1="126" x2="1142" y2="126" stroke="#d8e1e4" stroke-width="1"/>
+<line x1="48" y1="781" x2="1142" y2="781" stroke="#d8e1e4" stroke-width="1"/>
+<text x="48" y="802" font-size="10" fill="#526773" font-weight="400" text-anchor="start">PLAN 3b143cd43d12302c   /   SEED 42   /   v1.1.1</text>
+<text x="1142" y="802" font-size="10" fill="#526773" font-weight="400" text-anchor="end">DESIGN RECORD  •  A1 AT TOP LEFT</text>
+<text x="48" y="821" font-size="9" fill="#526773" font-weight="400" text-anchor="start">Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.</text>
+<text x="48" y="164" font-size="13" fill="#166e66" font-weight="700" text-anchor="start">01  /  CAPACITY-AWARE BALANCE</text>
+<text x="48" y="189" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">Each treatment targets its share of eligible capacity in every row</text>
+<text x="48" y="207.85" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">and column. Excluded, reserved and control wells do not contribute</text>
+<text x="48" y="226.7" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">capacity. Squared deviations are divided by the number of technical</text>
+<text x="48" y="245.55" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">sample wells.</text>
+<text x="48" y="270" font-size="14" fill="#192e37" font-weight="700" text-anchor="start">ROW LOSS  0.00000     COLUMN LOSS  0.00000</text>
+<text x="48" y="307" font-size="13" fill="#166e66" font-weight="700" text-anchor="start">02  /  OBSERVED ASSOCIATION</text>
+<text x="48" y="332" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">Cramér&#x27;s V uses occupied sample margins, separately for treatment ×</text>
+<text x="48" y="350.85" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">row and treatment × column. It is descriptive; technical repeats are</text>
+<text x="48" y="369.7" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">not independent observations. Degenerate tables report undefined. No</text>
+<text x="48" y="388.55" font-size="13" fill="#192e37" font-weight="400" text-anchor="start">hypothesis-test p-values are reported.</text>
+<text x="48" y="424" font-size="14" fill="#192e37" font-weight="700" text-anchor="start">ROW V  0.00000     COLUMN V  0.00000</text>
+<text x="48" y="463" font-size="13" fill="#166e66" font-weight="700" text-anchor="start">03  /  REPLAY AND SELECTION</text>
+<text x="48" y="488" font-size="11.5" fill="#192e37" font-weight="400" text-anchor="start">Method: exact. Candidates: 1; selected: 0. Policy: minimum_objective.</text>
+<text x="48" y="504.675" font-size="11.5" fill="#192e37" font-weight="400" text-anchor="start">Soft-swap budget: 0 per candidate. Reproducible optimization does not</text>
+<text x="48" y="521.35" font-size="11.5" fill="#192e37" font-weight="400" text-anchor="start">uniformly sample feasible layouts. START H counts initial hard violations; an</text>
+<text x="48" y="538.025" font-size="11.5" fill="#192e37" font-weight="400" text-anchor="start">invalid start is not a valid baseline.</text>
+<text x="48" y="620" font-size="11" fill="#526773" font-weight="400" text-anchor="start">Objective weights / row 1; column 1; adjacent treatment 0.35; adjacent biological</text>
+<text x="48" y="635.95" font-size="11" fill="#526773" font-weight="400" text-anchor="start">1. Adjacency means an orthogonal pair of occupied sample wells.</text>
+<line x1="593" y1="151" x2="593" y2="674" stroke="#d8e1e4" stroke-width="1"/>
+<text x="626" y="164" font-size="13" fill="#166e66" font-weight="700" text-anchor="start">CANDIDATE LEDGER</text>
+<text x="626" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">ID</text>
+<text x="665" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">SEED END</text>
+<text x="792" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">START</text>
+<text x="878" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">START H</text>
+<text x="968" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">BEST</text>
+<text x="1062" y="195" font-size="10" fill="#526773" font-weight="700" text-anchor="start">VALID</text>
+<line x1="626" y1="207" x2="1142" y2="207" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="619" y="211" width="523" height="30" rx="3" fill="#eaf4ef" stroke="none" stroke-width="1"/>
+<text x="626" y="230" font-size="12" fill="#192e37" font-weight="700" text-anchor="start">0</text>
+<text x="665" y="230" font-size="11" fill="#526773" font-weight="400" text-anchor="start">671048504</text>
+<text x="792" y="230" font-size="11" fill="#192e37" font-weight="400" text-anchor="start">—</text>
+<text x="878" y="230" font-size="11" fill="#192e37" font-weight="400" text-anchor="start">—</text>
+<text x="968" y="230" font-size="11" fill="#192e37" font-weight="400" text-anchor="start">0.000</text>
+<text x="1062" y="230" font-size="11" fill="#166e66" font-weight="700" text-anchor="start">YES</text>
+<line x1="626" y1="430" x2="1142" y2="430" stroke="#d8e1e4" stroke-width="1"/>
+<text x="626" y="450" font-size="13" fill="#166e66" font-weight="700" text-anchor="start">DECLARED RULES</text>
+<text x="626" y="475" font-size="11" fill="#526773" font-weight="400" text-anchor="start">Edge exclusion: 0 ring(s)</text>
+<text x="626" y="491.5" font-size="11" fill="#526773" font-weight="400" text-anchor="start">Reserved: 1; control wells: 1</text>
+<text x="626" y="508" font-size="11" fill="#526773" font-weight="400" text-anchor="start">Fixed sample units: 0</text>
+<text x="626" y="524.5" font-size="11" fill="#526773" font-weight="400" text-anchor="start">no_adjacent_treatment: True</text>
+<rect x="48" y="697" width="1094" height="64" rx="6" fill="#f1f5f5" stroke="none" stroke-width="1"/>
+<text x="65" y="720" font-size="12" fill="#192e37" font-weight="400" text-anchor="start">INTERPRETATION / Balance controls allocation geometry, not unmeasured biology. A low score cannot guarantee a successful assay. Preserve the frozen plan,</text>
+<text x="65" y="738" font-size="12" fill="#192e37" font-weight="400" text-anchor="start">sample manifest and exported CSV together; independently validate again after transfer.</text>
+</g></svg>

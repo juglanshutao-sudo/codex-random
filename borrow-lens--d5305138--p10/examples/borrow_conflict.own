@@ -1,0 +1,12 @@
+owner document
+ref reader
+ref editor
+entry start
+
+start:
+  new document
+  borrow reader = &document
+  borrow editor = &mut document
+  use reader
+  write editor
+  return

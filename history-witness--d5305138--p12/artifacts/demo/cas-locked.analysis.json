@@ -1,0 +1,85 @@
+{
+  "history_sha256": "6c32a821d00a3baf1fbb40bb535f88a94cd046342cf63f5ee916e264e0a4400a",
+  "partition": {
+    "groups": [
+      [
+        "op0",
+        "op1"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000201,
+    "memo_peak_entries": 0,
+    "states": 2,
+    "transitions": 4
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [],
+    "final_state": 2,
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "monotonic_ns",
+        "format": "history-witness/v1",
+        "initial": 0,
+        "model": "cas-register",
+        "type": "meta"
+      },
+      {
+        "args": {
+          "expected": 0,
+          "value": 2
+        },
+        "client": "worker2",
+        "id": "op0",
+        "op": "cas",
+        "time": 338452,
+        "type": "invoke"
+      },
+      {
+        "client": "worker2",
+        "id": "op0",
+        "result": true,
+        "time": 342778,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "expected": 0,
+          "value": 1
+        },
+        "client": "worker1",
+        "id": "op1",
+        "op": "cas",
+        "time": 392208,
+        "type": "invoke"
+      },
+      {
+        "client": "worker1",
+        "id": "op1",
+        "result": false,
+        "time": 395403,
+        "type": "ok"
+      }
+    ],
+    "history_sha256": "6c32a821d00a3baf1fbb40bb535f88a94cd046342cf63f5ee916e264e0a4400a",
+    "model": "cas-register",
+    "order": [
+      {
+        "completion": "ok",
+        "id": "op0",
+        "result": true
+      },
+      {
+        "completion": "ok",
+        "id": "op1",
+        "result": false
+      }
+    ]
+  }
+}

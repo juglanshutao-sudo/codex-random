@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="872" viewBox="0 0 1240 872" role="img" aria-labelledby="title description">
+<title id="title">History Witness — invocation intervals</title>
+<desc id="description">Calls and actual responses in recorded event order. Dashed open intervals are pending or uncertain; numbered circles show a valid witness order, not measured linearization timestamps. Full operation details follow.</desc>
+<rect width="1240" height="872" fill="#f5f3ec"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="42.00" font-size="13" fill="#59645d" font-weight="700" text-anchor="start">HISTORY WITNESS</text>
+<text x="32.00" y="84.00" font-size="29" fill="#182a24" font-weight="700" text-anchor="start">Concurrent operations, one exact question</text>
+<text x="32.00" y="118.00" font-size="15" fill="#26332f" font-weight="400" text-anchor="start">keyed-register  /  4 operations  /  logical</text>
+<text x="1208.00" y="42.00" font-size="16" fill="#15746a" font-weight="700" text-anchor="end">LINEARIZABLE</text>
+<text x="1208.00" y="118.00" font-size="13" fill="#15746a" font-weight="400" text-anchor="end">witness_found</text>
+<line x1="32" x2="1208" y1="142" y2="142" stroke="#c9cfc2"/>
+<text x="32.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">OPERATION / CLIENT</text>
+<text x="272.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">RECORDED EVENT ORDER   →</text>
+<line x1="272.00" x2="272.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="272.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">0</text>
+<line x1="373.78" x2="373.78" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="373.78" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">1</text>
+<line x1="475.56" x2="475.56" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="475.56" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">2</text>
+<line x1="577.33" x2="577.33" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="577.33" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">3</text>
+<line x1="679.11" x2="679.11" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="679.11" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">4</text>
+<line x1="780.89" x2="780.89" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="780.89" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">5</text>
+<line x1="882.67" x2="882.67" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="882.67" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">6</text>
+<line x1="984.44" x2="984.44" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="984.44" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">7</text>
+<line x1="1086.22" x2="1086.22" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="1086.22" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">8</text>
+<line x1="1188.00" x2="1188.00" y1="180" y2="450" stroke="#dbe0d5"/>
+<text x="1188.00" y="474.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">9</text>
+<text x="32.00" y="210.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">wa  ·  wa</text>
+<text x="32.00" y="230.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write / ok</text>
+<g><title>wa write {&quot;key&quot;:&quot;a&quot;,&quot;value&quot;:1} — ok null</title>
+<line x1="373.78" x2="679.11" y1="212" y2="212" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="373.78" x2="373.78" y1="200" y2="224" stroke="#15746a" stroke-width="2"/>
+<line x1="679.11" x2="679.11" y1="200" y2="224" stroke="#15746a" stroke-width="2"/>
+<circle cx="526.44" cy="212" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="526.44" y="217.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">1</text>
+</g>
+<text x="32.00" y="274.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">wb  ·  wb</text>
+<text x="32.00" y="294.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">write / ok</text>
+<g><title>wb write {&quot;key&quot;:&quot;b&quot;,&quot;value&quot;:2} — ok null</title>
+<line x1="475.56" x2="577.33" y1="276" y2="276" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="475.56" x2="475.56" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<line x1="577.33" x2="577.33" y1="264" y2="288" stroke="#15746a" stroke-width="2"/>
+<circle cx="526.44" cy="276" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="526.44" y="281.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">2</text>
+</g>
+<text x="32.00" y="338.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">ra  ·  ra</text>
+<text x="32.00" y="358.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">read / ok</text>
+<g><title>ra read {&quot;key&quot;:&quot;a&quot;} — ok 1</title>
+<line x1="780.89" x2="882.67" y1="340" y2="340" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="780.89" x2="780.89" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<line x1="882.67" x2="882.67" y1="328" y2="352" stroke="#15746a" stroke-width="2"/>
+<circle cx="831.78" cy="340" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="831.78" y="345.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">3</text>
+</g>
+<text x="32.00" y="402.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">rb  ·  rb</text>
+<text x="32.00" y="422.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">read / ok</text>
+<g><title>rb read {&quot;key&quot;:&quot;b&quot;} — ok 2</title>
+<line x1="984.44" x2="1086.22" y1="404" y2="404" stroke="#15746a" stroke-width="10" stroke-linecap="round"/>
+<line x1="984.44" x2="984.44" y1="392" y2="416" stroke="#15746a" stroke-width="2"/>
+<line x1="1086.22" x2="1086.22" y1="392" y2="416" stroke="#15746a" stroke-width="2"/>
+<circle cx="1035.33" cy="404" r="15" fill="#f5f3ec" stroke="#15746a" stroke-width="2"/>
+<text x="1035.33" y="409.00" font-size="12" fill="#15746a" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="32.00" y="494.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">READING THIS EVIDENCE</text>
+<text x="272.00" y="494.00" font-size="12" fill="#26332f" font-weight="400" text-anchor="start">Caps = call / response. Dashed = unresolved. Circle number = witness order, not a measured time.</text>
+<line x1="32" x2="1208" y1="514" y2="514" stroke="#c9cfc2"/>
+<text x="32.00" y="542.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">1  wa</text>
+<text x="272.00" y="542.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write({&quot;key&quot;:&quot;a&quot;,&quot;value&quot;:1})</text>
+<text x="272.00" y="563.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ null</text>
+<text x="32.00" y="604.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">2  wb</text>
+<text x="272.00" y="604.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">write({&quot;key&quot;:&quot;b&quot;,&quot;value&quot;:2})</text>
+<text x="272.00" y="625.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ null</text>
+<text x="32.00" y="666.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">3  ra</text>
+<text x="272.00" y="666.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">read({&quot;key&quot;:&quot;a&quot;})</text>
+<text x="272.00" y="687.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ 1</text>
+<text x="32.00" y="728.00" font-size="13" fill="#15746a" font-weight="700" text-anchor="start">4  rb</text>
+<text x="272.00" y="728.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">read({&quot;key&quot;:&quot;b&quot;})</text>
+<text x="272.00" y="749.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ 2</text>
+<text x="32.00" y="846.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="start">SHA-256 2b04d0d17b7ad1c4e1e073d00b4dbb9f0c478ad2ac793af33a228c8938933105  ·  Rendered SVG, no browser capture</text>
+</g></svg>

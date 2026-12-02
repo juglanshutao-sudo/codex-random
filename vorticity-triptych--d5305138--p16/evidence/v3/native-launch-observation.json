@@ -1,0 +1,10 @@
+{
+  "attempt": "A separate POSIX session was requested with subprocess.Popen(start_new_session=True).",
+  "launcher_result": "native-launch.json records actual returned PID/SID=3 and launcher PID=2.",
+  "followup_observation": "A new exec invocation observed no driver-status.json and an empty native-driver.log; /proc/3/cmdline belonged to the new invocation itself (python3 -).",
+  "conclusion": "Cross-invocation native PIDs are not a usable shared process identity here; the detached child has not demonstrated persistence. Do not claim an active driver.",
+  "exact_termination_cause": "Not observed.",
+  "durable_completed_frames": 576,
+  "safe_execution": "Root launches the foreground driver in its own exec_command, retains its actual unified-exec session_id, and polls or reads durable logs. The project agent can then release its slot.",
+  "corrected_entry": "python3 -m examples.finish_comparison_v3"
+}

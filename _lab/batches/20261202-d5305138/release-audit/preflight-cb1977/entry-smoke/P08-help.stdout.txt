@@ -1,0 +1,25 @@
+usage: wrench-fixture [-h] [--version]
+                      {init,validate,edit,analyze,compare,scan,refine,replay}
+                      ...
+
+Bounded planar fixture LPs with independent equilibrium and infeasibility
+evidence.
+
+positional arguments:
+  {init,validate,edit,analyze,compare,scan,refine,replay}
+    init                create an opposed-jaw benchmark design
+    validate            validate strict JSON and print SI summary
+    edit                modify and save an SI design; reopen and verify its
+                        digest
+    analyze             solve all cases and tolerances; export
+                        JSON/CSV/SVG/PNG
+    compare             compare designs under identical SI scenarios
+    scan                sweep complete load, one contact mu, or one normal cap
+    refine              adaptive rational inner/outer force slice with
+                        replayable error bound
+    replay              independently audit a saved force-slice certificate;
+                        no LP solves
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

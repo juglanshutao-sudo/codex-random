@@ -1,0 +1,55 @@
+{
+  "attribution_files_byte_identical": [
+    "inputs.json",
+    "cases.json",
+    "attribution.csv",
+    "dominance.json",
+    "summary.json"
+  ],
+  "case_stored_bits_roundtrip": true,
+  "metric_rows": 1680,
+  "invalid_rows": 96,
+  "dominance_counts_recomputed": true,
+  "medians": [
+    {
+      "case": "near-r0.001-e4",
+      "method": "qr",
+      "steps": 16,
+      "total": 2.0706723919383295e-05,
+      "input": 3.506858407796149e-08,
+      "arithmetic": 2.073687998328948e-05
+    },
+    {
+      "case": "near-r0.001-e4",
+      "method": "joseph",
+      "steps": 16,
+      "total": 0.0027118446645138282,
+      "input": 5.4986207232298346e-08,
+      "arithmetic": 0.0027117926615057046
+    },
+    {
+      "case": "common-dyadic",
+      "method": "qr",
+      "steps": 16,
+      "total": 7.803400553051094e-08,
+      "input": 0.0,
+      "arithmetic": 7.803400553051094e-08
+    },
+    {
+      "case": "common-dyadic",
+      "method": "joseph",
+      "steps": 16,
+      "total": 6.89417490234396e-08,
+      "input": 0.0,
+      "arithmetic": 6.89417490234396e-08
+    }
+  ],
+  "unchanged_core": [
+    "sqrt_observer/core.py",
+    "sqrt_observer/reference.py",
+    "sqrt_observer/experiment.py",
+    "sqrt_observer/study.py",
+    "docs/design.md"
+  ],
+  "legacy_study_nontiming_fields_and_plot_identical": true
+}

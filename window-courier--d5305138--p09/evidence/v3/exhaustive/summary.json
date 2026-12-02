@@ -1,0 +1,81 @@
+{
+  "author_test_not_independent_review": true,
+  "cases": [
+    {
+      "case": "data",
+      "catalog_size": 6,
+      "exhaustive_small_instance_minimum_size": 1,
+      "neighbors": {
+        "d000001": "pass"
+      },
+      "outcome_counts": {
+        "pass": 32,
+        "target_failure": 32
+      },
+      "production_global_minimum_claimed": false,
+      "reducer_runs": 7,
+      "reducer_status": "one_minimal",
+      "retained": [
+        "d000001"
+      ],
+      "subsets_actually_executed": 64
+    },
+    {
+      "case": "ack",
+      "catalog_size": 6,
+      "exhaustive_small_instance_minimum_size": 2,
+      "neighbors": {
+        "d000003": "pass",
+        "d000009": "pass"
+      },
+      "outcome_counts": {
+        "pass": 48,
+        "target_failure": 16
+      },
+      "production_global_minimum_claimed": false,
+      "reducer_runs": 12,
+      "reducer_status": "one_minimal",
+      "retained": [
+        "d000003",
+        "d000009"
+      ],
+      "subsets_actually_executed": 64
+    },
+    {
+      "case": "bounded-ack",
+      "catalog_size": 2,
+      "exhaustive_small_instance_minimum_size": 2,
+      "neighbors": {
+        "d000003": "unknown",
+        "d000009": "pass"
+      },
+      "outcome_counts": {
+        "pass": 2,
+        "target_failure": 1,
+        "unknown": 1
+      },
+      "production_global_minimum_claimed": false,
+      "reducer_runs": 5,
+      "reducer_status": "unknown",
+      "retained": [
+        "d000003",
+        "d000009"
+      ],
+      "subsets_actually_executed": 4
+    }
+  ],
+  "cli_commands_executed": 147,
+  "elapsed_seconds": 21.855675,
+  "independent_model_imports_product": false,
+  "limitations": [
+    "small source <=64 bytes and sequence bits <=4",
+    "finite fixed-input subset neighborhoods only",
+    "temporary per-subset bundles are checked then discarded; rows retain byte/wire/event hashes and raw CLI stdout",
+    "not an independent reviewer verdict or a general protocol proof"
+  ],
+  "ok": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "script_sha256": "177c730a81e14972ccd9513a72b57c20dcf516380adb0adb185f6ad601917755",
+  "subsets_actually_executed": 132
+}

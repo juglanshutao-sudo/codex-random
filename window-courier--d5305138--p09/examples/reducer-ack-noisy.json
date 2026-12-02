@@ -1,0 +1,11 @@
+{
+  "schema": "window-courier-faults-v1",
+  "rules": [
+    {"match": {"tx": 3}, "copies": [{"delay": 1}, {"delay": 5}], "label": "old-ack-across-wrap"},
+    {"match": {"tx": 9}, "copies": [], "label": "lose-current-data"},
+    {"match": {"tx": 2}, "copies": [{"delay": 1}, {"delay": 101}], "label": "irrelevant-expired-copy"},
+    {"match": {"tx": 4}, "copies": [{"delay": 1}, {"delay": 101}], "label": "irrelevant-expired-copy"},
+    {"match": {"tx": 6}, "copies": [{"delay": 1}, {"delay": 101}], "label": "irrelevant-expired-copy"},
+    {"match": {"tx": 8}, "copies": [{"delay": 1}, {"delay": 101}], "label": "irrelevant-expired-copy"}
+  ]
+}

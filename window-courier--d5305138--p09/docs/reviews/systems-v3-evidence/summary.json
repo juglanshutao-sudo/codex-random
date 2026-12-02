@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "assertions": 91,
+  "commands": 237,
+  "new_execution_only": true,
+  "phases": [
+    {
+      "completed_utc": "2026-12-02T14:35:43.720459+00:00",
+      "passed": true,
+      "phase": "core"
+    },
+    {
+      "completed_utc": "2026-12-02T14:38:55.011407+00:00",
+      "passed": true,
+      "phase": "matrix"
+    },
+    {
+      "completed_utc": "2026-12-02T14:39:24.159743+00:00",
+      "passed": true,
+      "phase": "certificates"
+    },
+    {
+      "completed_utc": "2026-12-02T14:39:48.269295+00:00",
+      "passed": true,
+      "phase": "install"
+    }
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}

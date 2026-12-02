@@ -1,0 +1,5 @@
+{"clock":"monotonic_ns","format":"history-witness/v1","initial":0,"model":"cas-register","type":"meta"}
+{"args":{"expected":0,"value":2},"client":"worker2","id":"op0","op":"cas","time":338452,"type":"invoke"}
+{"client":"worker2","id":"op0","result":true,"time":342778,"type":"ok"}
+{"args":{"expected":0,"value":1},"client":"worker1","id":"op1","op":"cas","time":392208,"type":"invoke"}
+{"client":"worker1","id":"op1","result":false,"time":395403,"type":"ok"}

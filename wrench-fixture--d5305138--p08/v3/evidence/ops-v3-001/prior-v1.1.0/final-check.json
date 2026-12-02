@@ -1,0 +1,111 @@
+{
+  "checked_utc": "2026-12-02T12:34:47.957657+00:00",
+  "passed": true,
+  "version": "1.1.0",
+  "source_sha256": "8fa1405d8c7c2dd26d9bae76f27df8e7921bbb3914aec767fef844e35da5621b",
+  "artifact_sha256": "d05a4accf434f22290726e0dfdcd3ac4403606e99629ec3944c9448ddf6c2a13",
+  "source_files_current": 40,
+  "artifact_files_current": 152,
+  "recorded_subprocesses_expected": 29,
+  "unit_tests_in_execution_record": 47,
+  "finite_json_files": 123,
+  "figures_structurally_checked": [
+    {
+      "path": "v3/demo/edited/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/budget-limit/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/bench/adaptive",
+      "png_width": 2400,
+      "png_height": 1504,
+      "svg_xml_valid": true
+    },
+    {
+      "path": "v3/demo/study-comparison",
+      "png_width": 2240,
+      "png_height": 960,
+      "svg_xml_valid": true
+    }
+  ],
+  "local_markdown_links_checked": [
+    {
+      "document": "README.md",
+      "target": "v3/demo/edited/adaptive.png"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/docs/design.md"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/docs/references.md"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/study.csv"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/bad-scaling.json"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/demo/study-comparison.png"
+    },
+    {
+      "document": "README.md",
+      "target": "v3/evidence/reproduce.json"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/workbench.png"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/comparison/comparison.png"
+    },
+    {
+      "document": "README.md",
+      "target": "demo/friction-scan/scan.png"
+    },
+    {
+      "document": "README.md",
+      "target": "evidence/opposed-jaws/workbench.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/references.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/design.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/iterations.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/visual-check.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/owner-report.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/reviews/README.md"
+    }
+  ],
+  "manifest_metadata_independence_verified": true,
+  "visual_inspection_note": "Structural checks here complement the separately recorded actual opening of all four PNGs; this script is not a visual check.",
+  "independent_review_completed": false
+}

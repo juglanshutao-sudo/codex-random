@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "history-witness"
+version = "1.1.0"
+description = "Finite linearizability checking with independently replayable witnesses"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+history-witness = "history_witness.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["history_witness*"]

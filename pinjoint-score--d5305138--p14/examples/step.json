@@ -1,0 +1,490 @@
+{
+  "schema": "pinjoint-score/v1",
+  "title": "03 / Across the paper bridge",
+  "author": "Original score / P14",
+  "duration": 6.0,
+  "fps": 24,
+  "contact_priority": "pins-first",
+  "rig": {
+    "name": "The Courier",
+    "silhouette": "paper",
+    "head_radius": 0.205,
+    "torso_height": 0.82,
+    "chains": {
+      "left_arm": {
+        "anchor": [
+          -0.27,
+          0.72
+        ],
+        "lengths": [
+          0.55,
+          0.5
+        ],
+        "rest": [
+          -155,
+          90
+        ],
+        "limits": [
+          [
+            -240,
+            90
+          ],
+          [
+            5,
+            155
+          ]
+        ],
+        "width": 0.145,
+        "tip": "hand",
+        "depth": -2,
+        "color": "far"
+      },
+      "right_arm": {
+        "anchor": [
+          0.27,
+          0.72
+        ],
+        "lengths": [
+          0.55,
+          0.5
+        ],
+        "rest": [
+          -25,
+          -90
+        ],
+        "limits": [
+          [
+            -110,
+            210
+          ],
+          [
+            -155,
+            -5
+          ]
+        ],
+        "width": 0.145,
+        "tip": "hand",
+        "depth": 2,
+        "color": "near"
+      },
+      "left_leg": {
+        "anchor": [
+          -0.17,
+          0
+        ],
+        "lengths": [
+          0.82,
+          0.83
+        ],
+        "rest": [
+          -120,
+          55
+        ],
+        "limits": [
+          [
+            -180,
+            -20
+          ],
+          [
+            2,
+            150
+          ]
+        ],
+        "width": 0.18,
+        "tip": "foot",
+        "depth": -1,
+        "color": "far"
+      },
+      "right_leg": {
+        "anchor": [
+          0.17,
+          0
+        ],
+        "lengths": [
+          0.82,
+          0.83
+        ],
+        "rest": [
+          -60,
+          -55
+        ],
+        "limits": [
+          [
+            -160,
+            0
+          ],
+          [
+            -150,
+            -2
+          ]
+        ],
+        "width": 0.18,
+        "tip": "foot",
+        "depth": 1,
+        "color": "near"
+      }
+    }
+  },
+  "tracks": {
+    "root": [
+      {
+        "time": 0,
+        "value": [
+          -0.6,
+          1.57
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 0.6,
+        "value": [
+          -0.6,
+          1.52
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 2.1,
+        "value": [
+          -0.15,
+          1.54
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 2.7,
+        "value": [
+          -0.15,
+          1.57
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 4.3,
+        "value": [
+          0.45,
+          1.54
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 5,
+        "value": [
+          0.45,
+          1.57
+        ],
+        "curve": "smooth"
+      },
+      {
+        "time": 6,
+        "value": [
+          0.45,
+          1.57
+        ],
+        "curve": "smooth"
+      }
+    ],
+    "rotation": [
+      {
+        "time": 0,
+        "value": 0,
+        "curve": "smooth"
+      },
+      {
+        "time": 1.4,
+        "value": -5,
+        "curve": "smooth"
+      },
+      {
+        "time": 2.7,
+        "value": 0,
+        "curve": "smooth"
+      },
+      {
+        "time": 3.7,
+        "value": 5,
+        "curve": "smooth"
+      },
+      {
+        "time": 5,
+        "value": 0,
+        "curve": "smooth"
+      },
+      {
+        "time": 6,
+        "value": 0,
+        "curve": "smooth"
+      }
+    ],
+    "targets": {
+      "left_arm": [
+        {
+          "time": 0,
+          "value": [
+            -1.28,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 1.5,
+          "value": [
+            -1.12,
+            2.11
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.7,
+          "value": [
+            -0.83,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 3.8,
+          "value": [
+            -0.3,
+            2.0
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5,
+          "value": [
+            -0.23,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 6,
+          "value": [
+            -0.23,
+            1.67
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "right_arm": [
+        {
+          "time": 0,
+          "value": [
+            0.08,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 1.5,
+          "value": [
+            0.56,
+            2.1
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.7,
+          "value": [
+            0.53,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 3.8,
+          "value": [
+            1.1,
+            2.16
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 5,
+          "value": [
+            1.13,
+            1.67
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 6,
+          "value": [
+            1.13,
+            1.67
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "left_leg": [
+        {
+          "time": 0,
+          "value": [
+            -0.98,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 0.8,
+          "value": [
+            -0.98,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 1.4,
+          "value": [
+            -0.65,
+            0.38
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.1,
+          "value": [
+            -0.2,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 6,
+          "value": [
+            -0.2,
+            0.08
+          ],
+          "curve": "smooth"
+        }
+      ],
+      "right_leg": [
+        {
+          "time": 0,
+          "value": [
+            -0.22,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 2.7,
+          "value": [
+            -0.22,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 3.4,
+          "value": [
+            0.3,
+            0.4
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 4.3,
+          "value": [
+            0.92,
+            0.08
+          ],
+          "curve": "smooth"
+        },
+        {
+          "time": 6,
+          "value": [
+            0.92,
+            0.08
+          ],
+          "curve": "smooth"
+        }
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "chain": "left_leg",
+      "start": 0,
+      "end": 0.8,
+      "point": [
+        -0.98,
+        0.08
+      ],
+      "label": "left support"
+    },
+    {
+      "chain": "right_leg",
+      "start": 0,
+      "end": 2.7,
+      "point": [
+        -0.22,
+        0.08
+      ],
+      "label": "right support"
+    },
+    {
+      "chain": "left_leg",
+      "start": 2.1,
+      "end": 6,
+      "point": [
+        -0.2,
+        0.08
+      ],
+      "label": "left landing"
+    },
+    {
+      "chain": "right_leg",
+      "start": 4.3,
+      "end": 6,
+      "point": [
+        0.92,
+        0.08
+      ],
+      "label": "right landing"
+    }
+  ],
+  "cues": [
+    {
+      "time": 0,
+      "label": "Stand"
+    },
+    {
+      "time": 0.8,
+      "label": "Left release"
+    },
+    {
+      "time": 2.1,
+      "label": "Left landing"
+    },
+    {
+      "time": 2.7,
+      "label": "Right release"
+    },
+    {
+      "time": 4.3,
+      "label": "Right landing"
+    },
+    {
+      "time": 5,
+      "label": "Still"
+    }
+  ],
+  "stage": {
+    "width": 1000,
+    "height": 720,
+    "bounds": [
+      -2.7,
+      -0.45,
+      2.7,
+      3.7
+    ],
+    "palette": "blueprint",
+    "backdrop": "plain",
+    "grain": 0.35,
+    "show_title": true,
+    "subtitle": "Release, travel, land — one foot at a time",
+    "props": []
+  }
+}

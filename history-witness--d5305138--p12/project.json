@@ -1,0 +1,188 @@
+{
+  "project_id": "20261202-d5305138-P12",
+  "batch_id": "20261202-d5305138",
+  "slot": "P12",
+  "title": "History Witness · 并发历史证词",
+  "category": "G",
+  "core_mechanism": "事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性",
+  "path": "history-witness--d5305138--p12",
+  "owner": "/root/p12",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.0",
+  "run": "python3 -m history_witness check examples/pending-observed.jsonl --model cas-register --output run/result.json --witness run/witness.json --svg run/history.svg",
+  "demo": "artifacts/pending-observed.preview.png",
+  "review": "docs/reviews/systems-v3.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "url": "https://github.com/anishathalye/porcupine",
+      "kind": "official workflow documentation",
+      "read": "README Usage, model example, Users and recording caveats",
+      "finding": "项目自身记录其线性化检查及可视化用于etcd robustness tests等系统；本工具面向同类捕获、建模、检验和调试工作流。"
+    },
+    {
+      "url": "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+      "kind": "official API contract",
+      "read": "KV atomicity, strict serializability, linearizability and Watch distinctions",
+      "finding": "真实KV API对原子效果和实时总序作出契约；跨键原子操作不能按单键错误拆分。"
+    }
+  ],
+  "references": [
+    "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf",
+    "https://github.com/anishathalye/porcupine",
+    "https://github.com/anishathalye/porcupine/blob/master/model.go",
+    "https://github.com/jepsen-io/knossos",
+    "https://github.com/jepsen-io/knossos/blob/master/project.clj",
+    "https://etcd.io/docs/v3.7/learning/api_guarantees/"
+  ],
+  "validation": {
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "test_methods_passed": 47,
+    "oracle_histories": 188,
+    "oracle_search_modes": 3,
+    "eight_operation_seeded_histories": 16,
+    "real_cli_commands": 28,
+    "real_thread_recordings": 6,
+    "browser_tested": false,
+    "render_observation": "4 actual SVG rasterizations opened; author observation only",
+    "wheel": "artifacts/v3/package/history_witness-1.1.0-py3-none-any.whl",
+    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
+    "current_test_log": "artifacts/v3/all-tests.txt",
+    "v1_test_methods_passed": 31,
+    "v3_dependency_graphs": 64,
+    "v3_closed_subsets_across_graphs": 224,
+    "v3_closure_comparisons": 336,
+    "v3_real_cli_commands": 15,
+    "wheel_sha256": "a417e18afbe23c89d39182632e982f5fa81b433c97598541ca81e210c0d8ed5e",
+    "v2_finding": "P12-SYS-001 closed by original /root/review_systems on the final bound source; original trigger evidence retained."
+  },
+  "limits": [
+    "只检验给定模型与有限历史；需要可信单一事件序，不合并未同步机器时钟",
+    "默认2000操作/16MiB输入、200000搜索状态/1000000转移工作单元/10秒；超预算unknown",
+    "搜索/回放子进程有墙钟截止；输入读取与输出不计入搜索时间，无硬RSS字节上限",
+    "formal模式保留原形式失败子历史；声明依赖模式保证用户指定保留闭包和经决定的单根闭包删除极小性；均不保证因果重放或全局最小",
+    "插件是需显式允许的可信Python代码，插件回放复用其模型语义",
+    "依赖声明绑定历史SHA-256，限2MiB/20000边；用户声明真实性不由工具证明；返回History是隔离的JSON快照但不是只读对象图"
+  ],
+  "reference_urls": [
+    "https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf",
+    "https://github.com/anishathalye/porcupine",
+    "https://github.com/anishathalye/porcupine/blob/master/model.go",
+    "https://github.com/jepsen-io/knossos",
+    "https://github.com/jepsen-io/knossos/blob/master/project.clj",
+    "https://etcd.io/docs/v3.7/learning/api_guarantees/"
+  ],
+  "iterations": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "iterations": {
+      "V0": "core probes complete",
+      "V1": "implemented and independently reviewed: changes_required",
+      "V2": "P12-SYS-001 correction implemented, independent recheck pending",
+      "V3": "declared dependency closure reduction implemented and locally verified, independent recheck pending"
+    },
+    "validation": {
+      "independent_review": "V1 changes_required; V2 correction and V3 implementation awaiting independent recheck",
+      "v2_finding": "P12-SYS-001: author correction implemented, independent closure pending"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "完整JSONL事件读取；实时偏序下以(已线性化操作集合,完整模型状态)记忆化搜索和合法键足迹分区；事件时刻独立值快照；pending补全/删除；独立回放证人/穷尽否定/预算unknown；显式声明依赖下的闭包缩减与可复验局部极小性",
+  "current_mechanism": "事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性",
+  "run_cwd": "history-witness--d5305138--p12",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "artifacts/pending-observed.preview.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/systems-v3.json",
+        "reviewer": "/root/review_systems",
+        "role": "ordinary",
+        "verdict": "pass",
+        "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "reviewed_project_tree": "8f271f54d4304c0ac79ff075f9cabe60dae81d8a",
+        "canonical_source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+        "report_sha256": "ec96b2b1a6653323079a162e4f4d7044e191478f786084ae08fcb3adb933828f",
+        "findings": [
+          {
+            "id": "P12-SYS-001",
+            "severity": "Important",
+            "status": "closed",
+            "owner": "/root/p12",
+            "recheck_result": "Original byte-identical probe now yields before/after linearizable with same digest; old bug assertion exit1 expected."
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/systems-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/systems-v3.json"
+  ],
+  "final_evidence": [
+    "artifacts/v3/all-tests.txt",
+    "artifacts/v3/dependency-matrix.json",
+    "docs/reviews/systems-v3.md"
+  ],
+  "verification_summary": "47 项作者测试；64 声明依赖图/224 闭子集/336 删除闭包；独立 reviewer 13 图/121 闭集合/308 Warshall 比较，原可变载荷记录缺陷由原人复验关闭。",
+  "negative_results": [
+    "纯形式缩减可留下没有真实因果支撑的单个孤立 snapshot；显式依赖版保留三操作局部极小例。",
+    "依赖由用户声明，不证明真实因果关系；unknown 试验不能支持删除或最小性完成。"
+  ],
+  "limitations": [
+    "可信单一事件序和给定模型的有限历史；不合并不同时钟；指数搜索、无硬 RSS 上限；声明闭包极小不是全局最小。",
+    "只检验给定模型与有限历史；需要可信单一事件序，不合并未同步机器时钟",
+    "默认2000操作/16MiB输入、200000搜索状态/1000000转移工作单元/10秒；超预算unknown",
+    "搜索/回放子进程有墙钟截止；输入读取与输出不计入搜索时间，无硬RSS字节上限",
+    "formal模式保留原形式失败子历史；声明依赖模式保证用户指定保留闭包和经决定的单根闭包删除极小性；均不保证因果重放或全局最小",
+    "插件是需显式允许的可信Python代码，插件回放复用其模型语义",
+    "依赖声明绑定历史SHA-256，限2MiB/20000边；用户声明真实性不由工具证明；返回History是隔离的JSON快照但不是只读对象图"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+    "reviewed_commits": [
+      "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

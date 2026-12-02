@@ -1,0 +1,14 @@
+test_loop_conflict_explains_the_shortest_path_to_next_use (test_why_live.WhyLiveKnownAnswers.test_loop_conflict_explains_the_shortest_path_to_next_use) ... FAIL
+
+======================================================================
+FAIL: test_loop_conflict_explains_the_shortest_path_to_next_use (test_why_live.WhyLiveKnownAnswers.test_loop_conflict_explains_the_shortest_path_to_next_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/tests/test_why_live.py", line 17, in test_loop_conflict_explains_the_shortest_path_to_next_use
+    self.assertIsInstance(explanation, dict, "BL004 needs a separate why-live explanation")
+AssertionError: None is not an instance of <class 'dict'> : BL004 needs a separate why-live explanation
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

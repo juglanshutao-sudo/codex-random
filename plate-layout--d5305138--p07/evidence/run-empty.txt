@@ -1,0 +1,13 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/empty-6.json --seed 6 --candidates 1 --iterations 0 --out examples/output-empty --force
+
+STDOUT
+FROZEN 92e6f9cf1d3a8aff45a4a747a15897c957c9a36a611b31f978d97d71642f2279
+9 files written to examples/output-empty
+0 sample units; objective 0.000000; hard constraints satisfied.
+Method: exact; optimality: global_for_declared_objective.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 0.156441

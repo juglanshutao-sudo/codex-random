@@ -1,0 +1,50 @@
+{
+  "reviewer": "/root/review_creative",
+  "recorded_at_utc": "2026-12-02T15:44:15.043170+00:00",
+  "scope": "Actual tools.exec_command tty and write_stdin input, script(1) raw capture; known-map final review, not a fresh blind play",
+  "first_process_exit": 0,
+  "key_chunks": [
+    "cd\\x1b[Cddww",
+    "e",
+    "?",
+    " :intel\\n",
+    " q"
+  ],
+  "observations": [
+    "80×40 terminal initial full tutorial map and movement hint visible.",
+    "C changed creep to walk at zero elapsed ticks; d and right-arrow both moved east.",
+    "At (6,6), use E switched local lamp circuit off at t13; immediately changed hint to 课程2：灯已熄灭…门(10,6)…peek e…use annex.",
+    "Help rendered full controls; intel states no report heard, explicitly does not assert no guard communication.",
+    "Help/intel did not advance t13; Q saved and actual process exited 0.",
+    "A real second PTY process reopened precisely t13/(6,6)/walk with lamp off and the corrected next-step hint.",
+    "I deliberately continued in walk, not the recommended creep. At t23 the visible guard and threat cells appeared through the door. Running the remaining eastward movement without waiting produced an actual face-to-face capture at t27/(13,6). This is an observed failed player route, not a product test failure.",
+    "After capture, the screen explained the guard collision and offered restart/next/hub. A subsequent movement was rejected without advancing time. :restart reset to t0/(2,8)/creep with entry inventory and lamps restored; Q exited 0.",
+    "The route and maps were already known from earlier review and author documentation; no new blind-play claim."
+  ],
+  "frozen_state": {
+    "tick": 13,
+    "player": [
+      6,
+      6
+    ],
+    "stance": "walk",
+    "circuits": {
+      "house": true,
+      "lamp-16-2": true,
+      "lamp-7-6": false
+    },
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    }
+  },
+  "second_process_exit": 0,
+  "reopened_inputs": [
+    "ddd:peek e\\n",
+    "eddddsg",
+    ":restart\\n",
+    "q"
+  ]
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 0.8474264144897461,
+    "log": "tests.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "sqrt_observer",
+      "study",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/study"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 4.014413356781006,
+    "log": "study.log"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "sqrt_observer",
+      "attribution",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/attribution"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 2.1219589710235596,
+    "log": "attribution.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 1,
+    "log": "independent-attempt1.log",
+    "interpretation": "C oracle helper used an unsupported mpmath constructor form, producing zero differences; assertion caught it; corrected explicit element construction before full rerun"
+  },
+  {
+    "argv": [
+      "python3",
+      "sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/independent.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "log": "independent.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random",
+    "exit_code": 0,
+    "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+    "shared_command_for_all_four_projects": true
+  }
+]

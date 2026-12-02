@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_attribution (unittest.loader._FailedTest.test_attribution)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_attribution
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/tests/test_attribution.py", line 4, in <module>
+    from sqrt_observer.attribution import physical, posterior, represented, pieces, psd, boundary
+ModuleNotFoundError: No module named 'sqrt_observer.attribution'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

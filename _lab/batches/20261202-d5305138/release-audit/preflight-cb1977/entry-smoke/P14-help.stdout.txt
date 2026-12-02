@@ -1,0 +1,44 @@
+usage: pinjoint [-h] [--version]
+                {init,inspect,key,key-delete,contact,contact-delete,limit,rig,stage,check,audit,render,frame,replay,clip,clip-key,compose-init,layer,layer-delete,compose,plan-reopen}
+                ...
+
+Author paper puppets with readable scores, constrained IK and contact locks.
+
+positional arguments:
+  {init,inspect,key,key-delete,contact,contact-delete,limit,rig,stage,check,audit,render,frame,replay,clip,clip-key,compose-init,layer,layer-delete,compose,plan-reopen}
+    init                Create an editable original score
+    inspect             Show rig, tracks, contacts and frame range
+    key                 Add or replace a target/root/rotation key
+    key-delete          Delete a key (the mandatory time-zero key cannot be
+                        removed)
+    contact             Add/replace a contact interval at a chain/start pair
+    contact-delete      Remove a contact by its inspect index
+    limit               Set a joint limit and clamp its rest seed into that
+                        interval
+    rig                 Edit a chain's rigid dimensions or a character's
+                        silhouette
+    stage               Edit palette, paper texture and camera composition
+    check               Sample and independently audit score geometry
+    audit               Audit saved pose positions against their recipe
+    render              Export an animation range with exact recipe,
+                        diagnostics and evidence
+    frame               Render a single PNG or SVG at an exact score time
+    replay              Reopen an export and repeat its saved range/settings
+    clip                Extract reusable normalized target/root/rotation
+                        tracks
+    clip-key            Edit a local-time normalized goal or root/rotation key
+                        in a saved clip
+    compose-init        Start a self-contained performance from a frozen score
+                        pose
+    layer               Insert/update a named embedded clip, time map, blend
+                        and contact owner
+    layer-delete        Remove a named layer without changing other embedded
+                        clips
+    compose             Compile a layer plan to an ordinary score plus
+                        measured diagnostics
+    plan-reopen         Recover the editable embedded plan from a
+                        compiled/exported recipe
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

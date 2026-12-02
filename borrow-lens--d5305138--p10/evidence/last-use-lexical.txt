@@ -1,0 +1,58 @@
+Borrow Lens 1.0.0 | WITNESSED ERROR: concrete input reaches a violation
+Source: examples/last_use.own | lifetime: lexical
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 3 | saved witnesses: 1
+Concrete inputs: 1/1 | states: 4 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL004 [confirmed] examples/last_use.own:11:3
+  borrow of 'document' may conflict with shared loan L1
+    borrow editor = &mut document
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  Replayable witness: W001
+
+D002 BL004 [static_may] examples/last_use.own:12:3
+  write of 'editor' may conflict with shared loan L1
+    write editor
+    ^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+D003 BL004 [static_may] examples/last_use.own:14:3
+  drop of 'document' may conflict with shared loan L1
+    drop document
+    ^^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &document
+  No saved witness for this diagnostic; do not treat the may path as executable.
+
+Unmatched static diagnostics may involve infeasible combinations or paths after an earlier error.
+
+W001 inputs: (no inputs)
+  Executed path: n0 -> n1 -> n2 -> n3
+  First violation: BL004 at line 11
+
+CFG / liveness (all syntactic successors, including infeasible boolean paths)
+  n0 line 8 start: new document
+      in={-} out={document} next=[1]
+  n1 line 9 start: borrow reader = &document
+      in={document} out={document,reader} next=[2]
+  n2 line 10 start: use reader
+      in={document,reader} out={document} next=[3]
+  n3 line 11 start: borrow editor = &mut document
+      in={document} out={document,editor} next=[4]
+  n4 line 12 start: write editor
+      in={document,editor} out={document,editor} next=[5]
+  n5 line 13 start: drop editor
+      in={document,editor} out={document} next=[6]
+  n6 line 14 start: drop document
+      in={document} out={-} next=[7]
+  n7 line 15 start: return
+      in={-} out={-} next=[]
+
+Loan regions are CFG point sets, not source-line intervals.
+  L1 shared document via reader: active on entry [2, 3, 4, 5, 6, 7]; end edges []
+  L3 mutable document via editor: active on entry [4, 5]; end edges [[5, 6]]
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

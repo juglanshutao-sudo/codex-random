@@ -1,0 +1,294 @@
+{
+  "scenario": "Field kit handover",
+  "operations": 15,
+  "trace": [
+    {
+      "at": "08:00",
+      "command": "asset",
+      "events": [
+        {
+          "event": "asset-added",
+          "target": "CAM-7",
+          "clean": 15
+        }
+      ]
+    },
+    {
+      "at": "08:00",
+      "command": "asset",
+      "events": [
+        {
+          "event": "asset-added",
+          "target": "MIC-2",
+          "clean": 5
+        }
+      ]
+    },
+    {
+      "at": "08:00",
+      "command": "kit",
+      "events": [
+        {
+          "event": "kit-added",
+          "target": "FIELD",
+          "items": [
+            "CAM-7",
+            "MIC-2"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "08:01",
+      "command": "reserve",
+      "events": [
+        {
+          "event": "reserved",
+          "target": "A",
+          "items": [
+            "CAM-7",
+            "MIC-2"
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "at": "08:02",
+      "command": "reserve",
+      "events": [
+        {
+          "event": "reserved",
+          "target": "B",
+          "items": [
+            "CAM-7",
+            "MIC-2"
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "at": "08:03",
+      "command": "reserve",
+      "events": [
+        {
+          "event": "waiting",
+          "target": "C",
+          "items": [
+            "MIC-2"
+          ],
+          "reasons": [
+            "MIC-2: reserved by B"
+          ]
+        }
+      ]
+    },
+    {
+      "command": "adjust",
+      "rejected": "asset-turn: CAM-7: reserved by A"
+    },
+    {
+      "at": "09:00",
+      "command": "checkout",
+      "events": [
+        {
+          "event": "checked-out",
+          "target": "A",
+          "person": "Mina",
+          "items": [
+            "CAM-7",
+            "MIC-2"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "09:40",
+      "command": "return",
+      "events": [
+        {
+          "event": "returned",
+          "target": "A",
+          "serial": "CAM-7",
+          "ready": "2030-05-04T09:55Z",
+          "damage": "cracked mount"
+        },
+        {
+          "event": "displaced",
+          "target": "B",
+          "reasons": [
+            "CAM-7: repair (cracked mount)"
+          ]
+        },
+        {
+          "event": "promoted",
+          "target": "C"
+        }
+      ]
+    },
+    {
+      "at": "09:55",
+      "command": "return",
+      "events": [
+        {
+          "event": "returned",
+          "target": "A",
+          "serial": "MIC-2",
+          "ready": "2030-05-04T10:00Z",
+          "damage": null
+        },
+        {
+          "event": "closed",
+          "target": "A"
+        }
+      ]
+    },
+    {
+      "at": "10:01",
+      "command": "repair",
+      "events": [
+        {
+          "event": "repaired",
+          "target": "CAM-7",
+          "reason": "cracked mount"
+        }
+      ]
+    },
+    {
+      "at": "10:03",
+      "command": "cancel",
+      "events": [
+        {
+          "event": "cancelled",
+          "target": "C"
+        },
+        {
+          "event": "promoted",
+          "target": "B"
+        }
+      ]
+    },
+    {
+      "at": "10:15",
+      "command": "checkout",
+      "events": [
+        {
+          "event": "checked-out",
+          "target": "B",
+          "person": "Luis",
+          "items": [
+            "CAM-7",
+            "MIC-2"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "10:40",
+      "command": "return",
+      "events": [
+        {
+          "event": "returned",
+          "target": "B",
+          "serial": "MIC-2",
+          "ready": "2030-05-04T10:45Z",
+          "damage": null
+        }
+      ]
+    },
+    {
+      "at": "10:45",
+      "command": "return",
+      "events": [
+        {
+          "event": "returned",
+          "target": "B",
+          "serial": "CAM-7",
+          "ready": "2030-05-04T11:00Z",
+          "damage": null
+        },
+        {
+          "event": "closed",
+          "target": "B"
+        }
+      ]
+    },
+    {
+      "at": "11:00",
+      "command": "tick",
+      "events": [
+        {
+          "event": "clock",
+          "target": "2030-05-04T11:00Z"
+        }
+      ]
+    }
+  ],
+  "restored_equal": true,
+  "final": {
+    "at": "2030-05-04T11:00Z",
+    "assets": {
+      "CAM-7": {
+        "clean": 15,
+        "ready": "2030-05-04T11:00Z",
+        "repair": null,
+        "status": "available",
+        "holder": null
+      },
+      "MIC-2": {
+        "clean": 5,
+        "ready": "2030-05-04T10:45Z",
+        "repair": null,
+        "status": "available",
+        "holder": null
+      }
+    },
+    "kits": {
+      "FIELD": [
+        "CAM-7",
+        "MIC-2"
+      ]
+    },
+    "bookings": {
+      "A": {
+        "person": "Mina",
+        "target": "FIELD",
+        "items": [
+          "CAM-7",
+          "MIC-2"
+        ],
+        "start": "2030-05-04T09:00Z",
+        "end": "2030-05-04T10:00Z",
+        "state": "closed",
+        "outstanding": [],
+        "reasons": []
+      },
+      "B": {
+        "person": "Luis",
+        "target": "FIELD",
+        "items": [
+          "CAM-7",
+          "MIC-2"
+        ],
+        "start": "2030-05-04T10:15Z",
+        "end": "2030-05-04T11:00Z",
+        "state": "closed",
+        "outstanding": [],
+        "reasons": []
+      },
+      "C": {
+        "person": "Kai",
+        "target": "MIC-2",
+        "items": [
+          "MIC-2"
+        ],
+        "start": "2030-05-04T10:15Z",
+        "end": "2030-05-04T10:40Z",
+        "state": "cancelled",
+        "outstanding": [],
+        "reasons": []
+      }
+    }
+  }
+}

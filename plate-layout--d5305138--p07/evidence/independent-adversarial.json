@@ -1,0 +1,49 @@
+{
+  "source_plan_sha256": "2c56a504bfdb7d80f2e330ef80c38817f72dedae3046d52c2383964ff0b55a06",
+  "verifier": "plate_layout/verify.py, standard library only, no solver imports",
+  "results": [
+    {
+      "mutation": "selected score set to -1",
+      "plan_hash_recomputed": true,
+      "mutated_plan_sha256": "0a826f5e3e8a1ea29b689fcc1f57032497a8e4dd0cc27a726e3a3ba1ce276028",
+      "accepted": false,
+      "errors": [
+        "selected: metric objective mismatch."
+      ]
+    },
+    {
+      "mutation": "duplicate one selected sample unit and omit another",
+      "plan_hash_recomputed": true,
+      "mutated_plan_sha256": "2a9eb7ee744c07e0148f80564c184d3ed153b35367f4f0439c41c7714f773e0c",
+      "accepted": false,
+      "errors": [
+        "selected: lost or duplicated sample units.",
+        "selected: fixed unit moved from B2.",
+        "selected: 1 forbidden same-biological-unit adjacent pairs.",
+        "selected: max_biological_per_row exceeded.",
+        "selected: metric objective mismatch.",
+        "selected: metric row_loss mismatch.",
+        "selected: metric column_loss mismatch.",
+        "selected: metric adjacent_treatment_pairs mismatch.",
+        "selected: metric adjacent_biological_pairs mismatch.",
+        "selected: metric row_association.chi_square mismatch.",
+        "selected: metric row_association.cramers_v mismatch.",
+        "selected: metric row_association.table mismatch.",
+        "selected: metric column_association.chi_square mismatch.",
+        "selected: metric column_association.cramers_v mismatch.",
+        "selected: metric column_association.table mismatch.",
+        "Selected layout does not match selected feasible candidate.",
+        "Selected candidate is not the best recorded objective."
+      ]
+    },
+    {
+      "mutation": "candidate row chi-square forged",
+      "plan_hash_recomputed": true,
+      "mutated_plan_sha256": "438a8c0c14311e4d47ca8efd9d70c12f494a3d9111ea620880a2951142420a49",
+      "accepted": false,
+      "errors": [
+        "candidate 0: metric row_association.chi_square mismatch."
+      ]
+    }
+  ]
+}

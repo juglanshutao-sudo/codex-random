@@ -1,0 +1,13 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/custom-24.json --seed 2406 --candidates 6 --iterations 12000 --out examples/output-custom --force
+
+STDOUT
+FROZEN a1d8d4d3e32d3a766a845dd6eab79f0130fb94cf2d0776ee2db3ccc017d499c4
+9 files written to examples/output-custom
+12 sample units; objective 0.259259; hard constraints satisfied.
+Method: annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+ELAPSED_SECONDS: 1.311798

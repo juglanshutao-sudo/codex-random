@@ -1,0 +1,13 @@
+{
+  "all_workflow_assertions_passed": true,
+  "commands_completed": 39,
+  "oracle_cases": 96,
+  "oracle_search_comparisons": 288,
+  "oracle_verdict_counts": {
+    "linearizable": 49,
+    "nonlinearizable": 47
+  },
+  "equal_time_metamorphic_checks": 96,
+  "independent_builtin_replay_does_not_use_model_transitions": true,
+  "known_open_finding": "P12-SYS-001: recorder mutable-reference aliasing; separate probe"
+}

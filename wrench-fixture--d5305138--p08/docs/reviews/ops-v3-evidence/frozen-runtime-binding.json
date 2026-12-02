@@ -1,0 +1,86 @@
+{
+  "commit": "41def9adb283d26b043b7d760696a442818f4b72",
+  "purpose": "Immutable runtime copy for continued V3 review while original owner fixes finding; not a replacement canonical delivery manifest.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "403cfd6bd9515fa3c6eb14886be6500558ffc4f4de4d41d740cf8701b1b2b945"
+    },
+    {
+      "path": "examples/bench_fixture.json",
+      "sha256": "dd0d30851c7b45de2987f0f92682f5c255302fbca2c15a18023a23c470d8bb4c"
+    },
+    {
+      "path": "examples/low_friction.json",
+      "sha256": "f4d7177a85777a4eaef598bc695077a9b43eab0080823da31aa5623d2430709d"
+    },
+    {
+      "path": "examples/opposed_jaws.json",
+      "sha256": "af27eca90cda9378bf0d0ac9d7701c71e5ed409c19b5ce4280153e3f33864ecd"
+    },
+    {
+      "path": "examples/single_contact.json",
+      "sha256": "ae805f9cea306dfd5d7d59a52bd0f62831a314beea62f3852b849321012e73f8"
+    },
+    {
+      "path": "examples/support_missing.json",
+      "sha256": "fe66d098c91df9f5bac00995ea90090ba92cd3eb165a5aba3d8041396df07118"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "15e6d49384f476d34f1d1d1fbca9a48704b1f7e629852b21c2f0586e410630fa"
+    },
+    {
+      "path": "tests/test_adaptive.py",
+      "sha256": "7d1030f05097026c13c93b8d1b2bc5492b10deaedb77b34e7ad7f5c8eb14aedc"
+    },
+    {
+      "path": "tests/test_core.py",
+      "sha256": "cd117acc063f375d4a0f62ada8a2a77ba37fe1b0e2ff88aa0d1e3a613439cfe5"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "sha256": "0182891aff964ad054551258edfa56714a1684e28acff883ff15aadfe93e065d"
+    },
+    {
+      "path": "wrench_fixture/__init__.py",
+      "sha256": "8956885f767cd94917b6f57a05076565ff4406c183d32ac3e93260c52eaf3837"
+    },
+    {
+      "path": "wrench_fixture/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "path": "wrench_fixture/adaptive_render.py",
+      "sha256": "94b1a856df6287adc12a54bdef342cbb57701458880b16fca2851a0f1b8da5a2"
+    },
+    {
+      "path": "wrench_fixture/certified.py",
+      "sha256": "baff3d6ffaea184f19cc95e260801b03f5898b3c204905ff5068be3e09ae0ef0"
+    },
+    {
+      "path": "wrench_fixture/cli.py",
+      "sha256": "e1dd6b1f05317af06ed8c2f764b3e6868ca4956756e0de9d622be801fe210355"
+    },
+    {
+      "path": "wrench_fixture/model.py",
+      "sha256": "457fadfc28dd828cb1be45da900cdb05b8e9cf75e0894532845ca708c24e7534"
+    },
+    {
+      "path": "wrench_fixture/render.py",
+      "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd"
+    },
+    {
+      "path": "wrench_fixture/replay.py",
+      "sha256": "7ddb53244b3fe357c0ec3ac8b9be79f28769d4d098ba93cb40433fa0b2e1fa5b"
+    },
+    {
+      "path": "wrench_fixture/solver.py",
+      "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5"
+    },
+    {
+      "path": "wrench_fixture/verify.py",
+      "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876"
+    }
+  ]
+}

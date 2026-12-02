@@ -1,0 +1,86 @@
+{
+  "schema": "window-courier-faults-v1",
+  "rules": [
+    {
+      "label": "old DATA survives into reuse",
+      "match": {
+        "tx": 1
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 5
+        }
+      ]
+    },
+    {
+      "label": "hold genuine next-cycle DATA",
+      "match": {
+        "tx": 9
+      },
+      "copies": [
+        {
+          "delay": 15
+        }
+      ]
+    },
+    {
+      "match": {
+        "tx": 2
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "irrelevant-expired-copy"
+    },
+    {
+      "match": {
+        "tx": 4
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "irrelevant-expired-copy"
+    },
+    {
+      "match": {
+        "tx": 6
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "irrelevant-expired-copy"
+    },
+    {
+      "match": {
+        "tx": 8
+      },
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "irrelevant-expired-copy"
+    }
+  ]
+}

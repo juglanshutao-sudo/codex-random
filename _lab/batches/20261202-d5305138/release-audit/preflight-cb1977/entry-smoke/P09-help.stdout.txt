@@ -1,0 +1,34 @@
+usage: window-courier [-h] [--version]
+                      {simulate,replay,verify,inspect,render,witness-export,witness-edit,witness-run,reduce,verify-reduction}
+                      ...
+
+Finite-sequence Selective Repeat: real bytes, exact fault replay, independent
+oracle.
+
+positional arguments:
+  {simulate,replay,verify,inspect,render,witness-export,witness-edit,witness-run,reduce,verify-reduction}
+    simulate            transfer a real byte file through a faulted simulated
+                        link
+    replay              reexecute bundle with exactly recorded wire/decision
+                        trace
+    verify              independently reread original/recovered bytes, events
+                        and hashes
+    inspect             read compact actual-event ledger
+    render              export exact-event SVG diagram, not screenshot
+    witness-export      export a bound completed-byte-failure witness and wire
+                        guards
+    witness-edit        save a selection edit; immutable input/config/failure
+                        remain bound
+    witness-run         reopen, validate original and execute edited wire-
+                        guarded witness
+    reduce              delete interventions while preserving exact failure;
+                        bounded local certificate
+    verify-reduction    reexecute certificate wire decisions and final single-
+                        deletion neighbors
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+
+Simulation only. Default wire identity is explicit finite epoch + sequence;
+seq-only is an unsafe baseline.

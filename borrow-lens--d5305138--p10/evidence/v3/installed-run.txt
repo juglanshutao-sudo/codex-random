@@ -1,0 +1,9 @@
+Borrow Lens 1.1.0 | ACCEPTED in the declared IR model
+Source: /workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/last_use.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 0 | saved witnesses: 0
+Concrete inputs: 1/1 | states: 8 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

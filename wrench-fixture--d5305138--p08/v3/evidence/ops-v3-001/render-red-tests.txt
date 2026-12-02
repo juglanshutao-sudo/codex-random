@@ -1,0 +1,24 @@
+test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... 
+  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200) ... FAIL
+  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324) ... FAIL
+
+======================================================================
+FAIL: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 134, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible
+    self.assertTrue(all(y > 0 for y in values))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py", line 134, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible
+    self.assertTrue(all(y > 0 for y in values))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 2.120s
+
+FAILED (failures=2)

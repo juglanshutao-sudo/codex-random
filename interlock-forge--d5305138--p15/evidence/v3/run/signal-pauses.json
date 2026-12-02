@@ -1,0 +1,52 @@
+[
+  {
+    "active_expansion": true,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/recipe.json",
+      "--seconds",
+      "120",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/SIGINT.checkpoint.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/SIGINT.solution.json"
+    ],
+    "completed_work": 108190,
+    "elapsed_seconds": 2.2893819540004188,
+    "exact_search_tasks_and_path_match": true,
+    "pause_checkpoint_sha256": "5eeb8615f7b1d6a9257179cdfc2d7f463a9cfa95ab7de55e174c5e0bf22a3331",
+    "pause_work_units": 1659,
+    "pending_admission": false,
+    "phase": "full_disassembly",
+    "signal": "SIGINT",
+    "signal_sent_after_ready_seconds": 0.02
+  },
+  {
+    "active_expansion": true,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/recipe.json",
+      "--seconds",
+      "120",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/SIGTERM.checkpoint.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/SIGTERM.solution.json"
+    ],
+    "completed_work": 108190,
+    "elapsed_seconds": 3.9710280330000387,
+    "exact_search_tasks_and_path_match": true,
+    "pause_checkpoint_sha256": "3fc28a91a016a76587f9bacb093b5f2a4b4837c378be7b6c58e851a0f99d17cc",
+    "pause_work_units": 1139,
+    "pending_admission": false,
+    "phase": "full_disassembly",
+    "signal": "SIGTERM",
+    "signal_sent_after_ready_seconds": 0.02
+  }
+]

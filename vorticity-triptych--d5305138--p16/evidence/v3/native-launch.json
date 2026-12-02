@@ -1,0 +1,19 @@
+{
+  "status": "native_driver_launched",
+  "pid": 3,
+  "posix_session_id": 3,
+  "process_group_id": 3,
+  "launcher_pid": 2,
+  "started_utc": "2026-12-02T11:28:50.907054+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "examples.finish_comparison_v3"
+  ],
+  "project_directory": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16",
+  "log": "evidence/v3/native-driver.log",
+  "status_file": "evidence/v3/driver-status.json",
+  "completion_file": "evidence/v3/driver-completion.json",
+  "resume_command": "python3 -m examples.launch_comparison_v3",
+  "scope": "Full remaining frozen 72-second study; not a claim that media is complete."
+}

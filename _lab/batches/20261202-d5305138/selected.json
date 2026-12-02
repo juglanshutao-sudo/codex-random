@@ -1,0 +1,178 @@
+[
+  {
+    "slot": "P01",
+    "slug": "bridge-ratio",
+    "title": "桥路比值量测",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "bridge-ratio--d5305138--p01",
+    "core_mechanism": "以公共潜变量构造相关电压误差，比较完整协方差一阶GUM与自适应MC非线性反演区间及独立积分参考",
+    "owner": "/root/p01"
+  },
+  {
+    "slot": "P02",
+    "slug": "sqrt-observer",
+    "title": "平方根观测器",
+    "category": "F",
+    "research": true,
+    "demand": false,
+    "path": "sqrt-observer--d5305138--p02",
+    "core_mechanism": "QR平方根Kalman与相同物理无量纲缩放的Joseph滤波对照，分别量化状态与协方差舍入误差",
+    "owner": "/root/p02"
+  },
+  {
+    "slot": "P03",
+    "slug": "constraint-rig",
+    "title": "闭链约束台",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "constraint-rig--d5305138--p03",
+    "core_mechanism": "笛卡尔四杆RATTLE位置速度约束与RK4双投影，独立约化坐标参考分离长度残差与轨迹误差",
+    "owner": "/root/p03"
+  },
+  {
+    "slot": "P04",
+    "slug": "singularity-route",
+    "title": "奇异位形走线",
+    "category": "F",
+    "research": true,
+    "demand": true,
+    "path": "singularity-route--d5305138--p04",
+    "core_mechanism": "3R机械臂在相同速度限下的自适应DLS与经独立校准固定DLS和伪逆对照，在留出轨迹评价平滑误差交换",
+    "owner": "/root/p04"
+  },
+  {
+    "slot": "P05",
+    "slug": "asset-turn",
+    "title": "周转器材台",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "path": "asset-turn--d5305138--p05",
+    "core_mechanism": "按序列号与套件计算含清洁周转的预约区间，事务化借出/部分归还/维修隔离及候补重新分配",
+    "owner": "/root/p05"
+  },
+  {
+    "slot": "P06",
+    "slug": "roster-repair",
+    "title": "班表修复器",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "path": "roster-repair--d5305138--p06",
+    "core_mechanism": "多日带岗位资格、可用性、休息与连续班约束的排班，先最小改动既定排班再优化公平，并保留不可行约束见证",
+    "owner": "/root/p06"
+  },
+  {
+    "slot": "P07",
+    "slug": "plate-layout",
+    "title": "孔板排布册",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "path": "plate-layout--d5305138--p07",
+    "core_mechanism": "对多处理组和重复样本做固定种子的行列平衡分配，控制空白对照位置及相邻同组，给出随机化审计与可追溯孔位",
+    "owner": "/root/p07"
+  },
+  {
+    "slot": "P08",
+    "slug": "wrench-fixture",
+    "title": "夹持力域工作台",
+    "category": "C",
+    "research": false,
+    "demand": true,
+    "path": "wrench-fixture--d5305138--p08",
+    "core_mechanism": "把二维摩擦锥边界与接触力臂组成扳手矩阵，在法向载荷上限下求静力可行及最小夹紧量，输出平衡残差与不可行证据",
+    "owner": "/root/p08"
+  },
+  {
+    "slot": "P09",
+    "slug": "window-courier",
+    "title": "有序信使",
+    "category": "G",
+    "research": false,
+    "demand": false,
+    "path": "window-courier--d5305138--p09",
+    "core_mechanism": "有限序号Selective Repeat窗口协议在有损、乱序、复制链路重传与ACK，保持接收去重和连续交付，生成可重放故障见证",
+    "owner": "/root/p09"
+  },
+  {
+    "slot": "P10",
+    "slug": "borrow-lens",
+    "title": "借用路径镜",
+    "category": "G",
+    "research": false,
+    "demand": false,
+    "path": "borrow-lens--d5305138--p10",
+    "core_mechanism": "在自定义控制流IR上推导资源move/共享与可变借用的活跃区间和路径，输出冲突位置及可重放的生命周期见证",
+    "owner": "/root/p10"
+  },
+  {
+    "slot": "P11",
+    "slug": "boundary-vault",
+    "title": "内容边界快照",
+    "category": "G",
+    "research": false,
+    "demand": true,
+    "path": "boundary-vault--d5305138--p11",
+    "core_mechanism": "FastCDC内容定义分块与不可变内容寻址，把多版本目录快照原子发布并验证重组校验、损坏定位和受控恢复",
+    "owner": "/root/p11"
+  },
+  {
+    "slot": "P12",
+    "slug": "history-witness",
+    "title": "并发历史证词",
+    "category": "G",
+    "research": false,
+    "demand": false,
+    "path": "history-witness--d5305138--p12",
+    "core_mechanism": "将有调用和响应时间的并发操作按实时偏序约束做线性化搜索，以状态记忆化和合法分区产出顺序证人、反例或unknown",
+    "owner": "/root/p12"
+  },
+  {
+    "slot": "P13",
+    "slug": "shutterwatch",
+    "title": "闭馆之后",
+    "category": "B",
+    "research": false,
+    "demand": false,
+    "path": "shutterwatch--d5305138--p13",
+    "core_mechanism": "视锥照明与材质加权声音传播驱动局部证据警戒状态机，在完整原创终端潜行战役中改变巡逻、协作调查和撤离",
+    "owner": "/root/p13"
+  },
+  {
+    "slot": "P14",
+    "slug": "pinjoint-score",
+    "title": "纸偶动作谱",
+    "category": "D",
+    "research": false,
+    "demand": true,
+    "path": "pinjoint-score--d5305138--p14",
+    "core_mechanism": "用受角限和接触锁定的二维链IK求解末端关键帧，逐帧插值任务空间与关节状态，导出保持身体结构的矢量动画",
+    "owner": "/root/p14"
+  },
+  {
+    "slot": "P15",
+    "slug": "interlock-forge",
+    "title": "拆榫工坊",
+    "category": "D",
+    "research": false,
+    "demand": true,
+    "path": "interlock-forge--d5305138--p15",
+    "core_mechanism": "编辑连通体素拼件并对群组轴向平移做配置空间拆解搜索，以关键件及递归拆解目标产生制造网格和完整装配轨迹",
+    "owner": "/root/p15"
+  },
+  {
+    "slot": "P16",
+    "slug": "vorticity-triptych",
+    "title": "潮痕三联",
+    "category": "A",
+    "research": false,
+    "demand": false,
+    "path": "vorticity-triptych--d5305138--p16",
+    "core_mechanism": "由事件谱控制染料与障碍，在自平流和压力投影的自演化二维不可压流场中编排三章影像及同配方三联印作",
+    "owner": "/root/p16"
+  }
+]

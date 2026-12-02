@@ -1,0 +1,7 @@
+{"type": "meta", "format": "history-witness/v1", "model": "cas-register", "initial": 0, "clock": "logical"}
+{"type": "invoke", "id": "one", "client": "one", "op": "write", "args": {"value": 1}, "time": 0}
+{"type": "ok", "id": "one", "client": "one", "result": null, "time": 1}
+{"type": "invoke", "id": "two", "client": "two", "op": "write", "args": {"value": 2}, "time": 2}
+{"type": "ok", "id": "two", "client": "two", "result": null, "time": 3}
+{"type": "invoke", "id": "stale", "client": "stale", "op": "read", "args": {}, "time": 4}
+{"type": "ok", "id": "stale", "client": "stale", "result": 1, "time": 5}

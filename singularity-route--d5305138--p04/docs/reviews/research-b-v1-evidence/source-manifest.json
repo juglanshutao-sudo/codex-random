@@ -1,0 +1,170 @@
+{
+  "commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+  "project": "singularity-route--d5305138--p04",
+  "project_tree": "4f718a32d52515cd80fc2e9fcfce473b6825025b",
+  "source_sha256": "219617cd0c639bc5af1cf1f5cb3d211707625eb48c7ecc20e469360b38197e6c",
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "ae92c9213ac95f5d59c2f357f4234ec4dbe6d735ee08edfaf7434cfd24ca6dd9",
+      "bytes": 3337
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "9422a7dec978d6fc811c8f7ceedbd9102eb781a620ac497b3989abadfe561fe6",
+      "bytes": 4455
+    },
+    {
+      "path": "evidence/demo/frame.png",
+      "mode": "100644",
+      "sha256": "5a9afd0149f7932c4e8b36ccec1a9336c863d2bd0e83567758c479c23ce2199d",
+      "bytes": 41510
+    },
+    {
+      "path": "evidence/demo/metrics.json",
+      "mode": "100644",
+      "sha256": "3ac8d80372fea4c4509942eb3fc7a2c0f408330d6ebc04e652157ff2ab742d20",
+      "bytes": 138
+    },
+    {
+      "path": "evidence/demo/replay.mp4",
+      "mode": "100644",
+      "sha256": "3bb4744d2b113ce610cafe5960ff9777c36c7b68d5087997d90a2952854c1a28",
+      "bytes": 37410
+    },
+    {
+      "path": "evidence/demo/replay.svg",
+      "mode": "100644",
+      "sha256": "ec834f33d902bfcbdea10db8a76e492eb76110c05d333ac2a83e2628f996bc3d",
+      "bytes": 8548
+    },
+    {
+      "path": "evidence/demo/trace.csv",
+      "mode": "100644",
+      "sha256": "8d305ef03db816aadeeaf5bb5e05bee25626755c8b6b9b40dcc6e42a8c3fedd7",
+      "bytes": 41519
+    },
+    {
+      "path": "evidence/study/calibration.csv",
+      "mode": "100644",
+      "sha256": "bccab770a3cbf94975a4c68269202fcf3b02f9fa7e52fcadb24295b60d989f62",
+      "bytes": 7792
+    },
+    {
+      "path": "evidence/study/holdout.csv",
+      "mode": "100644",
+      "sha256": "302338390b6d89d45d57759f5431c6a2f923a3c72bec555999e3185c7e5e3a31",
+      "bytes": 5171
+    },
+    {
+      "path": "evidence/study/pareto.png",
+      "mode": "100644",
+      "sha256": "c2c7d62bc2898af34f2fc1ac296c9310e0d035ba86d7b4fa90765c31ea4593cc",
+      "bytes": 66975
+    },
+    {
+      "path": "evidence/study/results.json",
+      "mode": "100644",
+      "sha256": "341a47b9eabc5f88ea0b3a2188bdadd4faf03191294f09878857dc4bcfbedbae",
+      "bytes": 1827
+    },
+    {
+      "path": "evidence/study/selected.json",
+      "mode": "100644",
+      "sha256": "6a78bf47604f6e1188b673bdf43d9e683549ff151a0fd6543c5e2478b97f83c5",
+      "bytes": 125
+    },
+    {
+      "path": "evidence/test-results.txt",
+      "mode": "100644",
+      "sha256": "bb8a0505f4cf7a843411a10b567a7cbdb9ff3bf8873078e033b32a8b6327bd0a",
+      "bytes": 515
+    },
+    {
+      "path": "evidence/v0-green.txt",
+      "mode": "100644",
+      "sha256": "50123f26e6d30940556cc448291d77c1880d497121f6c91559a6a7bdb8620941",
+      "bytes": 98
+    },
+    {
+      "path": "evidence/v0-red.txt",
+      "mode": "100644",
+      "sha256": "7133591c013242a87fa77149ca74c2d5ae5d86da7b37e64007755334cbca47b4",
+      "bytes": 1038
+    },
+    {
+      "path": "examples/arm.json",
+      "mode": "100644",
+      "sha256": "1d92b835c32d7c8a0f73f01e0ccc2a5be73c9ec1c222390e31be0e689cf94435",
+      "bytes": 325
+    },
+    {
+      "path": "examples/path.csv",
+      "mode": "100644",
+      "sha256": "507442cb3f864cd84d1fc89980244b0b45d2ef19f4a1faa707a75f664863b80d",
+      "bytes": 3215
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "sha256": "bde68ffcfb53dd010e2ca394340aee83803b9f8e90ecfb32b1c600cd4d3db081",
+      "bytes": 28
+    },
+    {
+      "path": "singularity_route/__init__.py",
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "singularity_route/__main__.py",
+      "mode": "100644",
+      "sha256": "2dcc3ad919ed7c12a9dd10311b6d6f926c4ddddd5930118e478ad10d720a64bf",
+      "bytes": 2064
+    },
+    {
+      "path": "singularity_route/control.py",
+      "mode": "100644",
+      "sha256": "33efd3f352bcef40e41e5759395aac1f05dc3ed610c61e27c6ad854970b6bef1",
+      "bytes": 3641
+    },
+    {
+      "path": "singularity_route/model.py",
+      "mode": "100644",
+      "sha256": "187bdcc458c0a70d9a3cb84cb85cccf2088ca1a5e1d46895f27395aa4a4fa2e5",
+      "bytes": 517
+    },
+    {
+      "path": "singularity_route/study.py",
+      "mode": "100644",
+      "sha256": "7f3ea30e5d3537c5e4f27b090a81a817f31cad18b8242bc57f17bef64d68c377",
+      "bytes": 3545
+    },
+    {
+      "path": "singularity_route/visual.py",
+      "mode": "100644",
+      "sha256": "f9c4688850effe3468ed42a86fa28e0e127f0897dfd4f60ed694ee49300b924c",
+      "bytes": 4321
+    },
+    {
+      "path": "tests/test_control.py",
+      "mode": "100644",
+      "sha256": "48ea54474bdaf968412dd653ff95aafa4acebac56e16af14af73b5bad571e3f2",
+      "bytes": 2167
+    },
+    {
+      "path": "tests/test_model.py",
+      "mode": "100644",
+      "sha256": "e7f67dfa19d2342bb08bb22adc6c9ecdee68fafbdfcc8a7ec79ff96c820f3d4c",
+      "bytes": 504
+    }
+  ],
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ]
+}

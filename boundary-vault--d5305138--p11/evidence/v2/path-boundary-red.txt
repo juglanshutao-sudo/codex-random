@@ -1,0 +1,44 @@
+test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) ... 
+  test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) (bytes=4097, kind='file', multibyte=False) ... FAIL
+  test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) (bytes=4097, kind='file', multibyte=True) ... FAIL
+
+======================================================================
+FAIL: test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) (bytes=4097, kind='file', multibyte=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_paths.py", line 26, in test_ascii_and_utf8_file_and_directory_boundaries
+    self.assertEqual(check.returncode, expected, check.stdout + check.stderr)
+AssertionError: 0 != 3 : {
+  "checked_files": 1,
+  "checked_reference_bytes": 0,
+  "issues": [],
+  "ok": true,
+  "snapshots": 1,
+  "unique_chunks": 0,
+  "verified_files": 1
+}
+
+
+======================================================================
+FAIL: test_ascii_and_utf8_file_and_directory_boundaries (test_paths.CompletePathBoundary.test_ascii_and_utf8_file_and_directory_boundaries) (bytes=4097, kind='file', multibyte=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11/tests/test_paths.py", line 26, in test_ascii_and_utf8_file_and_directory_boundaries
+    self.assertEqual(check.returncode, expected, check.stdout + check.stderr)
+AssertionError: 0 != 3 : {
+  "checked_files": 1,
+  "checked_reference_bytes": 0,
+  "issues": [],
+  "ok": true,
+  "snapshots": 1,
+  "unique_chunks": 0,
+  "verified_files": 1
+}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.283s
+
+FAILED (failures=2)
+
+exit=1

@@ -1,0 +1,11 @@
+{"clock":"logical","format":"history-witness/v1","initial":0,"model":"cas-register","type":"meta"}
+{"args":{"value":1},"client":"a","id":"a","op":"write","time":0,"type":"invoke"}
+{"client":"a","id":"a","result":null,"time":1,"type":"ok"}
+{"args":{"value":2},"client":"b","id":"b","op":"write","time":2,"type":"invoke"}
+{"client":"b","id":"b","result":null,"time":3,"type":"ok"}
+{"args":{},"client":"r","id":"r","op":"read","time":4,"type":"invoke"}
+{"client":"r","id":"r","result":1,"time":5,"type":"ok"}
+{"args":{"value":1},"client":"c","id":"c","op":"write","time":6,"type":"invoke"}
+{"client":"c","id":"c","result":null,"time":7,"type":"ok"}
+{"args":{},"client":"z","id":"z","op":"read","time":8,"type":"invoke"}
+{"client":"z","id":"z","result":0,"time":9,"type":"ok"}

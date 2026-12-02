@@ -1,0 +1,107 @@
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.0,
+    "row_loss": 0.0,
+    "column_loss": 0.0,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 4,
+    "biological_units": 2,
+    "eligible_wells": 4,
+    "unused_eligible_wells": 0,
+    "treatments": [
+      "处理",
+      "载体"
+    ],
+    "row_capacity": [
+      2,
+      2
+    ],
+    "column_capacity": [
+      2,
+      2,
+      0
+    ],
+    "row_targets": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "column_targets": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 1,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 4,
+      "occupied_levels": 2,
+      "table": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "axis_totals": [
+        2,
+        2
+      ]
+    },
+    "column_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 1,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 4,
+      "occupied_levels": 2,
+      "table": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "axis_totals": [
+        2,
+        2,
+        0
+      ]
+    }
+  },
+  "plan_sha256": "d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41",
+  "spec_sha256": "127006b08b9836618d930d60366b20b1223159d8d834978eb95a5c992e7c68b4"
+}

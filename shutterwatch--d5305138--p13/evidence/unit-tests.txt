@@ -1,0 +1,38 @@
+test_ai_api_has_no_player_or_session (tests.test_core_probe.CoreProbe.test_ai_api_has_no_player_or_session) ... ok
+test_closed_door_absorbs_sound (tests.test_core_probe.CoreProbe.test_closed_door_absorbs_sound) ... ok
+test_no_diagonal_corner_peeking (tests.test_core_probe.CoreProbe.test_no_diagonal_corner_peeking) ... ok
+test_all_eight_authored_maps_and_targets_connected (tests.test_semantics.CampaignRules.test_all_eight_authored_maps_and_targets_connected) ... ok
+test_cannot_extract_without_main_evidence (tests.test_semantics.CampaignRules.test_cannot_extract_without_main_evidence) ... ok
+test_deadline_and_prepared_alternative_exit (tests.test_semantics.CampaignRules.test_deadline_and_prepared_alternative_exit) ... ok
+test_explicit_east_id_precedes_direction_alias (tests.test_semantics.CampaignRules.test_explicit_east_id_precedes_direction_alias) ... ok
+test_heavy_ledger_forbids_vent_until_dropped (tests.test_semantics.CampaignRules.test_heavy_ledger_forbids_vent_until_dropped) ... ok
+test_invalid_commands_are_atomic_and_cost_no_time (tests.test_semantics.CampaignRules.test_invalid_commands_are_atomic_and_cost_no_time) ... ok
+test_powered_door_waits_for_occupied_threshold (tests.test_semantics.CampaignRules.test_powered_door_waits_for_occupied_threshold) ... ok
+test_powered_exit_requires_shared_circuit (tests.test_semantics.CampaignRules.test_powered_exit_requires_shared_circuit) ... ok
+test_retreat_spends_stock_but_restart_rewinds_entry (tests.test_semantics.CampaignRules.test_retreat_spends_stock_but_restart_rewinds_entry) ... ok
+test_smoke_has_eight_ticks_after_deployment (tests.test_semantics.CampaignRules.test_smoke_has_eight_ticks_after_deployment) ... ok
+test_wedge_costs_four_guard_pushes_then_open (tests.test_semantics.CampaignRules.test_wedge_costs_four_guard_pushes_then_open) ... ok
+test_actual_engine_local_report_is_delayed_and_bounded (tests.test_semantics.Knowledge.test_actual_engine_local_report_is_delayed_and_bounded) ... ok
+test_hidden_door_does_not_leak_live_state (tests.test_semantics.Knowledge.test_hidden_door_does_not_leak_live_state) ... ok
+test_hidden_guard_has_no_live_map_marker (tests.test_semantics.Knowledge.test_hidden_guard_has_no_live_map_marker) ... ok
+test_investigation_search_then_patrol_recovery (tests.test_semantics.Knowledge.test_investigation_search_then_patrol_recovery) ... ok
+test_noise_nav_target_is_source_not_player (tests.test_semantics.Knowledge.test_noise_nav_target_is_source_not_player) ... ok
+test_obsolete_report_is_ignored (tests.test_semantics.Knowledge.test_obsolete_report_is_ignored) ... ok
+test_report_remembers_dated_coordinate (tests.test_semantics.Knowledge.test_report_remembers_dated_coordinate) ... ok
+test_unobserved_player_position_does_not_change_ai (tests.test_semantics.Knowledge.test_unobserved_player_position_does_not_change_ai) ... ok
+test_backup_preserves_previous_complete_state (tests.test_semantics.Persistence.test_backup_preserves_previous_complete_state) ... ok
+test_corruption_rejected_before_state_load (tests.test_semantics.Persistence.test_corruption_rejected_before_state_load) ... ok
+test_no_save_mode_stays_no_save_after_explicit_load (tests.test_semantics.Persistence.test_no_save_mode_stays_no_save_after_explicit_load) ... ok
+test_replay_checks_action_digest_and_public_map (tests.test_semantics.Persistence.test_replay_checks_action_digest_and_public_map) ... ok
+test_save_reopen_then_same_commands_same_digest (tests.test_semantics.Persistence.test_save_reopen_then_same_commands_same_digest) ... ok
+test_closed_door_face_visible_but_beyond_hidden (tests.test_semantics.Sensing.test_closed_door_face_visible_but_beyond_hidden) ... ok
+test_cone_geometry (tests.test_semantics.Sensing.test_cone_geometry) ... ok
+test_covering_light_changes_detection (tests.test_semantics.Sensing.test_covering_light_changes_detection) ... ok
+test_metal_carries_sound_carpet_absorbs (tests.test_semantics.Sensing.test_metal_carries_sound_carpet_absorbs) ... ok
+test_smoke_occludes_between_two_outside_actors (tests.test_semantics.Sensing.test_smoke_occludes_between_two_outside_actors) ... ok
+test_sound_takes_weighted_route_around_wall (tests.test_semantics.Sensing.test_sound_takes_weighted_route_around_wall) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.266s
+
+OK

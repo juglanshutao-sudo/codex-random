@@ -1,0 +1,313 @@
+{
+  "cases": 30,
+  "independent_metric_comparisons": 348,
+  "maximum_reference_relative_error": "3.24556751905019916e-86",
+  "maximum_exported_metric_relative_difference": 1.0996818225327679e-27,
+  "invalid_initial_cases": 2,
+  "all_passed": true,
+  "records": [
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float32",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float32",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "1700051873676260787445/75557863725914323419136",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float32",
+      "method": "subtractive",
+      "accepted": 0,
+      "failure": {
+        "step": 1,
+        "reason": "negative physical posterior eigenvalue"
+      },
+      "valid_initial": true,
+      "exact_initial_det": "1700051873676260787445/75557863725914323419136",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float64",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float64",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "32883786839945324942808143306918944602295927151/1461501637330902918203684832716283019655932542976",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "near-r0.001-e4",
+      "dtype": "float64",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "32883786839945324942808143306918944602295927151/1461501637330902918203684832716283019655932542976",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float32",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float32",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "1/4",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float32",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "1/4",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float64",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float64",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "1/4",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "common-dyadic",
+      "dtype": "float64",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "1/4",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float32",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float32",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": false,
+      "exact_initial_det": "-488217/1125899906842624",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float32",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": false,
+      "exact_initial_det": "-488217/1125899906842624",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float64",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float64",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "208967022709991/1298074214633706907132624082305024",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "singular-prior",
+      "dtype": "float64",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "208967022709991/1298074214633706907132624082305024",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float32",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float32",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "27058161689512328784019/151115727451828646838272",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float32",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "27058161689512328784019/151115727451828646838272",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float64",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float64",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "8374096765041448784984644431841305195790555038559/46768052394588893382517914646921056628989841375232",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "nonbinary-scale",
+      "dtype": "float64",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "8374096765041448784984644431841305195790555038559/46768052394588893382517914646921056628989841375232",
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float32",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float32",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "0",
+      "exact_temporary_Q_det": "-488217/1125899906842624"
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float32",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "0",
+      "exact_temporary_Q_det": "-488217/1125899906842624"
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float64",
+      "method": "qr",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": null,
+      "exact_temporary_Q_det": null
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float64",
+      "method": "joseph",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "0",
+      "exact_temporary_Q_det": "208967022709991/1298074214633706907132624082305024"
+    },
+    {
+      "case": "rank-one-process",
+      "dtype": "float64",
+      "method": "subtractive",
+      "accepted": 4,
+      "failure": null,
+      "valid_initial": true,
+      "exact_initial_det": "0",
+      "exact_temporary_Q_det": "208967022709991/1298074214633706907132624082305024"
+    }
+  ]
+}

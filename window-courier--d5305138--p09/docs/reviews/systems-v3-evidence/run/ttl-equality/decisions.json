@@ -1,0 +1,69 @@
+{
+  "decisions": [
+    {
+      "at": 0,
+      "copies": [
+        {
+          "delay": 5
+        },
+        {
+          "delay": 6
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 1,
+      "rule": "rule-1",
+      "seq": 0,
+      "tx": 1,
+      "wire_hex": "57430101000000000000000151174bf676"
+    },
+    {
+      "at": 0,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "FIN",
+      "nth": 1,
+      "rule": null,
+      "seq": 1,
+      "tx": 2,
+      "wire_hex": "574301020000000000010000bc6a238d"
+    },
+    {
+      "at": 1,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 1,
+      "tx": 3,
+      "wire_hex": "574301030000000000010000ab1137ce"
+    },
+    {
+      "at": 5,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 0,
+      "tx": 4,
+      "wire_hex": "574301030000000000000000aad35df9"
+    }
+  ],
+  "input_sha256": "4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+  "schema": "window-courier-decisions-v1"
+}

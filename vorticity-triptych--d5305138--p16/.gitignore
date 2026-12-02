@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+outputs/scratch/
+# Lossless parts and manifests are tracked; this original-byte cache is restored.
+outputs/v3/checkpoints/pair-*.npz
+evidence/v3/driver.lock

@@ -1,0 +1,16 @@
+E
+======================================================================
+ERROR: test_signed_clocks (tests.test_composition.Composition.test_signed_clocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/tests/test_composition.py", line 15, in test_signed_clocks
+    rows,info=simulate(rig,'triple')
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03/constraint_rig/solver.py", line 81, in simulate
+    raise ValueError('unknown method')
+ValueError: unknown method
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

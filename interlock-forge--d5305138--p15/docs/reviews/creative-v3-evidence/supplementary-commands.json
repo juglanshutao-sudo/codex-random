@@ -1,0 +1,75 @@
+[
+  {
+    "name": "compare-real",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "compare",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/source.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/comparison.json",
+      "--seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:24:29.436838+00:00",
+    "seconds": 2.753697224001371,
+    "exit_code": 0
+  },
+  {
+    "name": "stale-certificate-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/changed.json",
+      "--solution",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--out-dir",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/stale-parts"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:24:32.190578+00:00",
+    "seconds": 0.10162321099778637,
+    "exit_code": 2
+  },
+  {
+    "name": "unknown-solve",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/unknown-recipe.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/unknown.json",
+      "--work",
+      "0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:24:32.292230+00:00",
+    "seconds": 0.06377525700008846,
+    "exit_code": 0
+  },
+  {
+    "name": "unknown-export-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/unknown-recipe.json",
+      "--solution",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/unknown.json",
+      "--out-dir",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/unknown-parts"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:24:32.356040+00:00",
+    "seconds": 0.06306030199993984,
+    "exit_code": 2
+  }
+]

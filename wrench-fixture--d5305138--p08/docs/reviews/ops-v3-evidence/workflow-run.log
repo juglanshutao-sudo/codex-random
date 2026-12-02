@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow.py", line 164, in <module>
+    changed('seed-moment', lambda r: r['seed']['coefficients_exact'][0].__setitem__(0, '1'))
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow.py", line 161, in changed
+    r = deepcopy(base); fn(r); mutations[name] = rehash(r)
+                        ^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow.py", line 164, in <lambda>
+    changed('seed-moment', lambda r: r['seed']['coefficients_exact'][0].__setitem__(0, '1'))
+                                     ~^^^^^^^^
+KeyError: 'seed'

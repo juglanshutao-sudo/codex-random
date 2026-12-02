@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout plan examples/v3/strict-96.json --seed 0 --candidates 2 --iterations 10000 --method heuristic --out examples/v3-refinement/output-strict-96 --formats csv,svg,pdf
+STDOUT
+FROZEN 3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989
+15 files written to examples/v3-refinement/output-strict-96
+96 sample units; objective 0.000000; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.713671

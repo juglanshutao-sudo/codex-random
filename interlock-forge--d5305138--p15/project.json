@@ -1,0 +1,186 @@
+{
+  "project_id": "20261202-d5305138-P15",
+  "batch_id": "20261202-d5305138",
+  "slot": "P15",
+  "title": "拆榫工坊 / Interlock Forge",
+  "category": "D",
+  "core_mechanism": "编辑连通体素拼件，保存完整 FIFO/visited/父链/当前候选和 pending 准入，跨进程累积工作恢复轴向群组 BFS；独立连续扫掠与逆装配后导出整件侵蚀制造网格",
+  "path": "interlock-forge--d5305138--p15",
+  "owner": "/root/p15",
+  "claim": 1138,
+  "status": "reviewed_pending_integration",
+  "version": "1.1.0",
+  "run": "python3 scripts/reproduce_v3.py --out-dir reproduced-v3 --render --blender --video",
+  "demo": "evidence/v3/run/custom/media/poster.png",
+  "review": "docs/reviews/creative-v3.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "source": "https://burrtools.sourceforge.net/repos/stable-0.4/doc/node8.html",
+      "observation": "项目文档区分非重叠装配与可拆解方案，并提供保存、比较层级和反放动作的创作者工作流。",
+      "inference": "可重开设计和真实拆解证书是有实际工具依据的创作任务；未做用户调查。"
+    },
+    {
+      "source": "https://www.puzzlehub.org/tutorials/puzzle-modeling",
+      "observation": "作者教程面向自行建模、修改拼图和生成 STL，并解释毫米格距、单面内退与双面间隙。",
+      "inference": "把作者修改、运动验证与清楚公差的制造导出连起来具有工作流价值；不作市场规模推断。"
+    }
+  ],
+  "references": [
+    "https://burrtools.sourceforge.net/gui-doc/InspectingResults.html",
+    "https://burrtools.sourceforge.net/repos/stable-0.4/doc/node8.html",
+    "https://www.puzzlehub.org/tutorials/puzzle-modeling",
+    "https://github.com/aaron-siegel/puzzlecad",
+    "https://github.com/aaron-siegel/puzzlecad/blob/master/LICENSE",
+    "https://www.cse.cuhk.edu.hk/~cwfu/papers/recurpuzzle/download/paper.lowres.pdf",
+    "https://doi.org/10.1145/2366145.2366147"
+  ],
+  "keywords": [
+    "voxel puzzle",
+    "group motion",
+    "bounded BFS",
+    "continuous sweep",
+    "STL",
+    "OpenSCAD",
+    "Blender",
+    "creator workflow",
+    "resumable search",
+    "checkpoint",
+    "deterministic FIFO"
+  ],
+  "media": {
+    "poster": "media/paired-slide/poster.png",
+    "group_atlas": "media/paired-slide/assembly-atlas.png",
+    "changed_key_atlas": "media/changed-key/assembly-atlas.png",
+    "piece_catalog": "media/paired-slide/piece-catalog.png",
+    "group_film": "media/paired-slide/assembly.mp4",
+    "changed_key_film": "media/changed-key/assembly.mp4",
+    "decoded_contact": "media/changed-key/film-contact.png",
+    "v3_poster": "evidence/v3/run/custom/media/poster.png",
+    "v3_atlas": "evidence/v3/run/custom/media/assembly-atlas.png",
+    "v3_film": "evidence/v3/run/custom/media/assembly.mp4",
+    "v3_contact": "evidence/v3/run/custom/media/film-contact.png"
+  },
+  "verification": [
+    "evidence/recovery-v0-red.txt",
+    "evidence/recovery-v0-core.txt",
+    "evidence/recovery-tests-final.txt",
+    "evidence/recovery-verification.json",
+    "evidence/independent-oracle.json",
+    "evidence/search-boundaries.json",
+    "evidence/scad-roundtrip.json",
+    "evidence/video-inspection.json",
+    "evidence/package-smoke.json",
+    "evidence/source-manifest.json",
+    "evidence/v3/integration-green.txt",
+    "evidence/v3/run/search-matrix.json",
+    "evidence/v3/run/budget-boundaries.json",
+    "evidence/v3/run/custom-route.json",
+    "evidence/v3/run/signal-pauses.json",
+    "evidence/v3/run/fabrication.json",
+    "evidence/v3/run/video-inspection.json",
+    "evidence/v3/current-artifact-check.json",
+    "evidence/v3/package/package-smoke.json",
+    "evidence/current-manifest.json",
+    "evidence/v3/tests-final.txt"
+  ],
+  "physical_print_tested": false,
+  "browser_tested": false,
+  "stages": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "recovery": "Two environment losses. First recovery 1.0.1 actually regenerated original source/designs/outputs. Second recovery restored source and 28 missing artifacts byte-identically; three Blender heroes are fresh actual rerenders with distinct hashes. Original source-manifest remains historical; current-manifest binds current stable source and artifacts without review/owner/status cycles. A fresh complete V3 review is now pass in docs/reviews/creative-v3.md; the lost historical raw evidence is not relabeled restored.",
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "stages": {
+      "V0": "actual recovery red test, three core green probes and deterministic candidate regeneration completed",
+      "V1": "historical recovered 1.0.1 complete creator workflow; original 25-test evidence retained",
+      "V2": "historical independent creative pass; raw review evidence lost in second environment loss; reviewer report honestly current unable_to_verify",
+      "V3": "implemented 1.1.0 content/version-bound resumable FIFO with atomic cursor/pending state, cumulative work, real signal pauses and new creator/manufacturing/media route; pending independent full revalidation"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "编辑面连通体素拼件，以版本/内容绑定的完整搜索前沿跨进程恢复群组轴向BFS，保留关键件/层级/严格前缀，输出独立可逆轨迹与闭合制造网格",
+  "current_mechanism": "编辑连通体素拼件，保存完整 FIFO/visited/父链/当前候选和 pending 准入，跨进程累积工作恢复轴向群组 BFS；独立连续扫掠与逆装配后导出整件侵蚀制造网格",
+  "run_cwd": "interlock-forge--d5305138--p15",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/v3/run/custom/media/poster.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/creative-v3.json",
+        "reviewer": "/root/review_creative",
+        "role": "independent creative, workflow, search and digital manufacturing reviewer",
+        "verdict": "pass",
+        "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+        "reviewed_project_tree": "f25778207d0b2d112f0da23f74d105b31e318da2",
+        "canonical_source_sha256": "a20cd23dd210afd23677f292c3bfa2399c80a741563840d7c9b1edc403f0d9f0",
+        "report_sha256": "7544161e86a4c1bb7181e2a10ad81bd2b2d50fd4a3b59baf349865396dbc6c37",
+        "findings": []
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/creative-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/creative-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/run/search-matrix.json",
+    "evidence/v3/run/signal-pauses.json",
+    "evidence/v3/run/fabrication.json",
+    "docs/reviews/creative-v3.md"
+  ],
+  "verification_summary": "49 项测试；三套分段/连续图状态一致，累计工作 47/4083/108190；独立新图和真实 SIGINT/SIGTERM 恢复；19 件 STL 独立审计、OpenSCAD 往返及四片完整解码。",
+  "negative_results": [
+    "固定图深度/半径/群组边界耗尽仍是 unknown；增加资源不会偷偷改变搜索问题。",
+    "检查点 checksum 不认证发布者或完整拒绝历史；SIGKILL、断电及 ready 前初始化不保证保存进度。"
+  ],
+  "limitations": [
+    "有限整数轴向运动，不含旋转/斜移/弹性/摩擦；完成数字制造核验，尚未实体打印或测试实际配合。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "a20cd23dd210afd23677f292c3bfa2399c80a741563840d7c9b1edc403f0d9f0",
+    "reviewed_commits": [
+      "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

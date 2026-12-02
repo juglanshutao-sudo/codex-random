@@ -1,0 +1,4 @@
+variant,case,status,total_normal_n,load_factor,load_factor_status,tolerance_scale,tolerance_status,requested_box_status,requested_box_feasible,residual_fx_n,residual_fy_n,residual_tz_nm,limitation
+Single-contact diagnostic,boundary,feasible,40.0,2.5,optimal,,unbounded,feasible,True,0.0,0.0,0.0,none
+Single-contact diagnostic,friction_failure,infeasible_certified,,0.0,optimal,,nominal_not_verified_feasible,infeasible_certified,False,,,,friction_cone_limited
+Single-contact diagnostic,moment_failure,infeasible_certified,,0.0,optimal,,nominal_not_verified_feasible,infeasible_certified,False,,,,geometry_or_unilateral_normal_limited

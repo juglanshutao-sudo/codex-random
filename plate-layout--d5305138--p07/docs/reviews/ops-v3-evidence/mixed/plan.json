@@ -1,0 +1,1076 @@
+{
+  "schema_version": 1,
+  "document_type": "plate-ledger-frozen-plan",
+  "software": {
+    "name": "Plate Ledger",
+    "version": "1.1.1",
+    "solver_version": "structured-swaps-3",
+    "python_version": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "spec": {
+    "schema_version": 1,
+    "name": "Mixed biological and treatment caps",
+    "plate": {
+      "rows": 4,
+      "columns": 6,
+      "plate_id": "MIXED-BIOLOGICAL-AND-TREATMENT"
+    },
+    "samples": [
+      {
+        "sample_id": "A-1",
+        "label": "A-1",
+        "treatment": "A",
+        "biological_replicate": "1",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "A-2",
+        "label": "A-2",
+        "treatment": "A",
+        "biological_replicate": "2",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "B-1",
+        "label": "B-1",
+        "treatment": "B",
+        "biological_replicate": "1",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "B-2",
+        "label": "B-2",
+        "treatment": "B",
+        "biological_replicate": "2",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "C-1",
+        "label": "C-1",
+        "treatment": "C",
+        "biological_replicate": "1",
+        "technical_replicates": 2,
+        "metadata": {}
+      },
+      {
+        "sample_id": "C-2",
+        "label": "C-2",
+        "treatment": "C",
+        "biological_replicate": "2",
+        "technical_replicates": 2,
+        "metadata": {}
+      }
+    ],
+    "reserved": [
+      "B3"
+    ],
+    "edge_exclusion": 0,
+    "controls": [
+      {
+        "control_id": "BLANK",
+        "label": "BLANK",
+        "kind": "blank",
+        "wells": [
+          "A1",
+          "D6"
+        ]
+      }
+    ],
+    "fixed_samples": [
+      {
+        "sample_id": "A-1",
+        "technical_replicate": 1,
+        "well": "B2"
+      }
+    ],
+    "constraints": {
+      "no_adjacent_biological": true,
+      "no_adjacent_treatment": true,
+      "max_biological_per_column": 1,
+      "max_biological_per_row": 1,
+      "max_treatment_per_column": 1,
+      "max_treatment_per_row": 2
+    },
+    "weights": {
+      "row": 1.0,
+      "column": 1.0,
+      "adjacent_treatment": 0.35,
+      "adjacent_biological": 1.0
+    },
+    "notes": "Synthetic feasibility stress fixture; not an actual assay."
+  },
+  "spec_sha256": "9c5e6e3bdf8aa7d2e4de61ca714c5a6c827bbe872a493e4afa5a00642044bf8e",
+  "units": [
+    {
+      "unit_id": "U0001",
+      "sample_id": "A-1",
+      "label": "A-1",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0002",
+      "sample_id": "A-1",
+      "label": "A-1",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0003",
+      "sample_id": "A-2",
+      "label": "A-2",
+      "treatment": "A",
+      "biological_replicate": "2",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0004",
+      "sample_id": "A-2",
+      "label": "A-2",
+      "treatment": "A",
+      "biological_replicate": "2",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0005",
+      "sample_id": "B-1",
+      "label": "B-1",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0006",
+      "sample_id": "B-1",
+      "label": "B-1",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0007",
+      "sample_id": "B-2",
+      "label": "B-2",
+      "treatment": "B",
+      "biological_replicate": "2",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0008",
+      "sample_id": "B-2",
+      "label": "B-2",
+      "treatment": "B",
+      "biological_replicate": "2",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0009",
+      "sample_id": "C-1",
+      "label": "C-1",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0010",
+      "sample_id": "C-1",
+      "label": "C-1",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0011",
+      "sample_id": "C-2",
+      "label": "C-2",
+      "treatment": "C",
+      "biological_replicate": "2",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0012",
+      "sample_id": "C-2",
+      "label": "C-2",
+      "treatment": "C",
+      "biological_replicate": "2",
+      "technical_replicate": 2
+    }
+  ],
+  "result": {
+    "method": "structured_annealed_swaps",
+    "solver_version": "structured-swaps-3",
+    "initialization_schema_version": 1,
+    "optimality": "best_feasible_found_not_proven",
+    "layout": [
+      -1,
+      -1,
+      -1,
+      1,
+      9,
+      6,
+      8,
+      0,
+      -1,
+      7,
+      -1,
+      -1,
+      -1,
+      10,
+      -1,
+      -1,
+      4,
+      2,
+      -1,
+      5,
+      -1,
+      11,
+      3,
+      -1
+    ],
+    "metrics": {
+      "objective": 0.2585034013605442,
+      "row_loss": 0.006802721088435372,
+      "column_loss": 0.25170068027210885,
+      "adjacent_treatment_pairs": 0,
+      "adjacent_biological_pairs": 0,
+      "treatments": [
+        "A",
+        "B",
+        "C"
+      ],
+      "technical_units": 12,
+      "biological_units": 6,
+      "eligible_wells": 21,
+      "unused_eligible_wells": 9,
+      "row_capacity": [
+        5,
+        5,
+        6,
+        5
+      ],
+      "column_capacity": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        3
+      ],
+      "row_targets": [
+        [
+          0.9523809523809523,
+          0.9523809523809523,
+          1.1428571428571428,
+          0.9523809523809523
+        ],
+        [
+          0.9523809523809523,
+          0.9523809523809523,
+          1.1428571428571428,
+          0.9523809523809523
+        ],
+        [
+          0.9523809523809523,
+          0.9523809523809523,
+          1.1428571428571428,
+          0.9523809523809523
+        ]
+      ],
+      "column_targets": [
+        [
+          0.5714285714285714,
+          0.7619047619047619,
+          0.5714285714285714,
+          0.7619047619047619,
+          0.7619047619047619,
+          0.5714285714285714
+        ],
+        [
+          0.5714285714285714,
+          0.7619047619047619,
+          0.5714285714285714,
+          0.7619047619047619,
+          0.7619047619047619,
+          0.5714285714285714
+        ],
+        [
+          0.5714285714285714,
+          0.7619047619047619,
+          0.5714285714285714,
+          0.7619047619047619,
+          0.7619047619047619,
+          0.5714285714285714
+        ]
+      ],
+      "row_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 6,
+        "cramers_v": 0.0,
+        "defined": true,
+        "sample_count": 12,
+        "occupied_levels": 4,
+        "table": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "axis_totals": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "column_association": {
+        "chi_square": 3.0000000000000004,
+        "degrees_of_freedom": 8,
+        "cramers_v": 0.3535533905932738,
+        "defined": true,
+        "sample_count": 12,
+        "occupied_levels": 5,
+        "table": [
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        "axis_totals": [
+          1,
+          3,
+          0,
+          3,
+          3,
+          2
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "hard_violations": []
+    },
+    "selected_candidate": 1,
+    "candidates": [
+      {
+        "candidate": 0,
+        "seed": 8351542369109163014,
+        "feasible": true,
+        "objective": 0.29024943310657597,
+        "initial_objective": 0.9569160997732427,
+        "initial_hard_violations": 0,
+        "best_hard_violations": 0,
+        "initialization": {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 19,
+          "work": 3916,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 1445,
+            "capacity_popcount_words": 956,
+            "capacity_union_words": 120,
+            "graph_domain_cap": 1108,
+            "support_popcount_words": 140,
+            "support_update_words": 147
+          }
+        },
+        "initial_layout": [
+          -1,
+          -1,
+          10,
+          6,
+          9,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          8,
+          -1,
+          7,
+          11,
+          5,
+          3,
+          4,
+          -1,
+          1,
+          -1,
+          2,
+          -1
+        ],
+        "attempted_swaps": 1000,
+        "evaluated": 819,
+        "accepted": 129,
+        "trace": [
+          {
+            "iteration": 0,
+            "best_objective": 0.9569160997732427,
+            "best_hard": 0
+          },
+          {
+            "iteration": 100,
+            "best_objective": 0.4569160997732428,
+            "best_hard": 0
+          },
+          {
+            "iteration": 150,
+            "best_objective": 0.3537414965986396,
+            "best_hard": 0
+          },
+          {
+            "iteration": 200,
+            "best_objective": 0.3537414965986396,
+            "best_hard": 0
+          },
+          {
+            "iteration": 300,
+            "best_objective": 0.3537414965986396,
+            "best_hard": 0
+          },
+          {
+            "iteration": 350,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 400,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 450,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 500,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 550,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 600,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 650,
+            "best_objective": 0.3219954648526078,
+            "best_hard": 0
+          },
+          {
+            "iteration": 700,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 750,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 800,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 850,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 900,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 950,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          },
+          {
+            "iteration": 1000,
+            "best_objective": 0.2902494331065761,
+            "best_hard": 0
+          }
+        ],
+        "metrics": {
+          "objective": 0.29024943310657597,
+          "row_loss": 0.006802721088435372,
+          "column_loss": 0.2834467120181406,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [
+            "A",
+            "B",
+            "C"
+          ],
+          "technical_units": 12,
+          "biological_units": 6,
+          "eligible_wells": 21,
+          "unused_eligible_wells": 9,
+          "row_capacity": [
+            5,
+            5,
+            6,
+            5
+          ],
+          "column_capacity": [
+            3,
+            4,
+            3,
+            4,
+            4,
+            3
+          ],
+          "row_targets": [
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ],
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ],
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ]
+          ],
+          "column_targets": [
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ],
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ],
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ]
+          ],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 6,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 12,
+            "occupied_levels": 4,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "axis_totals": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 6.000000000000001,
+            "degrees_of_freedom": 10,
+            "cramers_v": 0.5,
+            "defined": true,
+            "sample_count": 12,
+            "occupied_levels": 6,
+            "table": [
+              [
+                1,
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "axis_totals": [
+              1,
+              3,
+              2,
+              2,
+              3,
+              1
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          -1,
+          8,
+          5,
+          -1,
+          3,
+          -1,
+          -1,
+          0,
+          -1,
+          7,
+          10,
+          -1,
+          -1,
+          6,
+          -1,
+          11,
+          -1,
+          2,
+          1,
+          -1,
+          9,
+          -1,
+          4,
+          -1
+        ]
+      },
+      {
+        "candidate": 1,
+        "seed": 2436090903544994099,
+        "feasible": true,
+        "objective": 0.2585034013605442,
+        "initial_objective": 0.8537414965986394,
+        "initial_hard_violations": 0,
+        "best_hard_violations": 0,
+        "initialization": {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "biological",
+          "effective_groups": 6,
+          "work_model": "support-bitsets-v2",
+          "nodes": 19,
+          "work": 3862,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 1426,
+            "capacity_popcount_words": 941,
+            "capacity_union_words": 120,
+            "graph_domain_cap": 1088,
+            "support_popcount_words": 140,
+            "support_update_words": 147
+          }
+        },
+        "initial_layout": [
+          -1,
+          -1,
+          8,
+          -1,
+          10,
+          4,
+          -1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          6,
+          -1,
+          1,
+          -1,
+          2,
+          11,
+          3,
+          -1,
+          7,
+          9,
+          5,
+          -1
+        ],
+        "attempted_swaps": 1000,
+        "evaluated": 804,
+        "accepted": 130,
+        "trace": [
+          {
+            "iteration": 0,
+            "best_objective": 0.8537414965986394,
+            "best_hard": 0
+          },
+          {
+            "iteration": 50,
+            "best_objective": 0.38548752834467087,
+            "best_hard": 0
+          },
+          {
+            "iteration": 100,
+            "best_objective": 0.3219954648526074,
+            "best_hard": 0
+          },
+          {
+            "iteration": 150,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 200,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 300,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 350,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 400,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 450,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 550,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 600,
+            "best_objective": 0.2902494331065755,
+            "best_hard": 0
+          },
+          {
+            "iteration": 700,
+            "best_objective": 0.25850340136054384,
+            "best_hard": 0
+          },
+          {
+            "iteration": 750,
+            "best_objective": 0.25850340136054384,
+            "best_hard": 0
+          },
+          {
+            "iteration": 950,
+            "best_objective": 0.25850340136054384,
+            "best_hard": 0
+          },
+          {
+            "iteration": 1000,
+            "best_objective": 0.25850340136054384,
+            "best_hard": 0
+          }
+        ],
+        "metrics": {
+          "objective": 0.2585034013605442,
+          "row_loss": 0.006802721088435372,
+          "column_loss": 0.25170068027210885,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [
+            "A",
+            "B",
+            "C"
+          ],
+          "technical_units": 12,
+          "biological_units": 6,
+          "eligible_wells": 21,
+          "unused_eligible_wells": 9,
+          "row_capacity": [
+            5,
+            5,
+            6,
+            5
+          ],
+          "column_capacity": [
+            3,
+            4,
+            3,
+            4,
+            4,
+            3
+          ],
+          "row_targets": [
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ],
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ],
+            [
+              0.9523809523809523,
+              0.9523809523809523,
+              1.1428571428571428,
+              0.9523809523809523
+            ]
+          ],
+          "column_targets": [
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ],
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ],
+            [
+              0.5714285714285714,
+              0.7619047619047619,
+              0.5714285714285714,
+              0.7619047619047619,
+              0.7619047619047619,
+              0.5714285714285714
+            ]
+          ],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 6,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 12,
+            "occupied_levels": 4,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "axis_totals": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 3.0000000000000004,
+            "degrees_of_freedom": 8,
+            "cramers_v": 0.3535533905932738,
+            "defined": true,
+            "sample_count": 12,
+            "occupied_levels": 5,
+            "table": [
+              [
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                1,
+                1,
+                0
+              ]
+            ],
+            "axis_totals": [
+              1,
+              3,
+              0,
+              3,
+              3,
+              2
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          -1,
+          -1,
+          -1,
+          1,
+          9,
+          6,
+          8,
+          0,
+          -1,
+          7,
+          -1,
+          -1,
+          -1,
+          10,
+          -1,
+          -1,
+          4,
+          2,
+          -1,
+          5,
+          -1,
+          11,
+          3,
+          -1
+        ]
+      }
+    ],
+    "seed": 31,
+    "settings": {
+      "candidates": 2,
+      "iterations": 1000,
+      "exact_eligible_limit": 8,
+      "initializer": "hybrid",
+      "feasibility_nodes": 20000,
+      "feasibility_work": 5000000
+    },
+    "selection_policy": "minimum_objective"
+  },
+  "audit_policy": {
+    "ordering": "row-major; A1 is top left",
+    "rng": "Python random.Random MT19937; candidate seed = first 64 SHA256 bits of plate-ledger-v1:<seed>:<candidate>",
+    "claim": "Best objective among the recorded feasible candidates. Constrained optimization is not uniform random sampling.",
+    "hash_scope": "canonical JSON body excluding plan_sha256; integrity check, not a signature",
+    "initializer_rng": "Separate random.Random; first 64 SHA256 bits of plate-ledger-initializer-2:<candidate_seed>. Node/work budgets separate from soft swaps."
+  },
+  "plan_sha256": "b8fb183b735822b21829ad94db808213987e9d967e3e394aadf945c973bf51c9"
+}

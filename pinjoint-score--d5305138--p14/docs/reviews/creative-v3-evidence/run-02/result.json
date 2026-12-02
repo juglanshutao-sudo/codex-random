@@ -1,0 +1,126 @@
+{
+  "P14-CR-001": {
+    "status": "closed",
+    "original_triggers": [
+      "nan-residual",
+      "nan-rotation"
+    ],
+    "cases": {
+      "nan-residual": {
+        "exit_code": 2,
+        "passed": null,
+        "stderr": "pinjoint: poses.json: forbidden JSON number NaN"
+      },
+      "nan-rotation": {
+        "exit_code": 2,
+        "passed": null,
+        "stderr": "pinjoint: poses.json: forbidden JSON number NaN"
+      },
+      "infinity-point": {
+        "exit_code": 2,
+        "passed": null,
+        "stderr": "pinjoint: poses.json: forbidden JSON number Infinity"
+      },
+      "boolean-residual": {
+        "exit_code": 1,
+        "passed": false,
+        "stderr": ""
+      },
+      "missing-rotation": {
+        "exit_code": 1,
+        "passed": false,
+        "stderr": ""
+      },
+      "finite-displaced-joint": {
+        "exit_code": 1,
+        "passed": false,
+        "stderr": ""
+      },
+      "valid-pose": {
+        "exit_code": 0,
+        "passed": true,
+        "stderr": ""
+      }
+    }
+  },
+  "P14-CR-002": {
+    "status": "closed",
+    "valid_owned_force_passed": true,
+    "cases": {
+      "original_foreign_manifest": {
+        "exit_code": 2,
+        "before": {
+          "manifest.json": "43dc5163d13718a9bab405476c6dfadb0e41998c442df575e0242621b08b2e8f",
+          "precious.txt": "0085afdf65ed84014f2fdd00d35a1907c3d8e1a626d37a636c4ec55ac42402ce"
+        },
+        "after": {
+          "manifest.json": "43dc5163d13718a9bab405476c6dfadb0e41998c442df575e0242621b08b2e8f",
+          "precious.txt": "0085afdf65ed84014f2fdd00d35a1907c3d8e1a626d37a636c4ec55ac42402ce"
+        }
+      },
+      "foreign-file": {
+        "exit_code": 2,
+        "unchanged": true,
+        "inventory": {
+          "audit.json": "b91e3039f47f6f5818d903c3bfda3175e8437aff7f82cfb787b302a74f06b595",
+          "contact-sheet.png": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a",
+          "diagnostics.csv": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2",
+          "manifest.json": "31c6086fbeac9b71df0bb3a3042d182a474de4b6a91cffb0833a9c6a53ade956",
+          "poses.json": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01",
+          "precious.txt": "4885ac8169b7ccc51fd3b6af4dfbf8c097330aa64d8b8789ad4903da6779d4fc",
+          "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+        }
+      },
+      "foreign-dir": {
+        "exit_code": 2,
+        "unchanged": true,
+        "inventory": {
+          "audit.json": "b91e3039f47f6f5818d903c3bfda3175e8437aff7f82cfb787b302a74f06b595",
+          "contact-sheet.png": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a",
+          "diagnostics.csv": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2",
+          "empty-personal-dir": "directory",
+          "manifest.json": "31c6086fbeac9b71df0bb3a3042d182a474de4b6a91cffb0833a9c6a53ade956",
+          "poses.json": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01",
+          "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+        }
+      },
+      "modified-owned-file": {
+        "exit_code": 2,
+        "unchanged": true,
+        "inventory": {
+          "audit.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "contact-sheet.png": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a",
+          "diagnostics.csv": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2",
+          "manifest.json": "31c6086fbeac9b71df0bb3a3042d182a474de4b6a91cffb0833a9c6a53ade956",
+          "poses.json": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01",
+          "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+        }
+      },
+      "symlink-entry": {
+        "exit_code": 2,
+        "unchanged": true,
+        "inventory": {
+          "audit.json": "b91e3039f47f6f5818d903c3bfda3175e8437aff7f82cfb787b302a74f06b595",
+          "contact-sheet.png": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a",
+          "diagnostics.csv": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2",
+          "manifest.json": "31c6086fbeac9b71df0bb3a3042d182a474de4b6a91cffb0833a9c6a53ade956",
+          "personal-link": "symlink:/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-02/foreign-directory/precious.txt",
+          "poses.json": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01",
+          "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+        }
+      },
+      "unsafe-path": {
+        "exit_code": 2,
+        "unchanged": true,
+        "inventory": {
+          "audit.json": "b91e3039f47f6f5818d903c3bfda3175e8437aff7f82cfb787b302a74f06b595",
+          "contact-sheet.png": "f4dcaaef09a7dca780b0a8bd6222ea23c793e824394e5e9ad9c619a1de6c939a",
+          "diagnostics.csv": "6bf47315b822f6eaa9b55962c288480c032907516cd7f0c375f0d0ebfd6f23e2",
+          "manifest.json": "9c66c748dd6b67a28e30b4f69104db35326a9a0b60b349c499030dafbeec1847",
+          "poses.json": "2643f9cb4476ca1d92cd7fb5b8b4f46fe689237abc8add67abcfc82707d48c01",
+          "recipe.json": "c554d034e7ad2326be6393c1edb38181ccb8862f7ecad426595920029ae8fe88"
+        }
+      }
+    }
+  }
+}

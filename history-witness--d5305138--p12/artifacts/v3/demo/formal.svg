@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="494" viewBox="0 0 1240 494" role="img" aria-labelledby="title description">
+<title id="title">History Witness — invocation intervals</title>
+<desc id="description">Calls and actual responses in recorded event order. Dashed open intervals are pending or uncertain; numbered circles show a valid witness order, not measured linearization timestamps. Summarized operation details follow; complete data remains in the JSON history.</desc>
+<rect width="1240" height="494" fill="#f5f3ec"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="42.00" font-size="13" fill="#59645d" font-weight="700" text-anchor="start">HISTORY WITNESS</text>
+<text x="32.00" y="84.00" font-size="29" fill="#182a24" font-weight="700" text-anchor="start">Concurrent operations, one exact question</text>
+<text x="32.00" y="118.00" font-size="15" fill="#26332f" font-weight="400" text-anchor="start">set  /  1 operations  /  monotonic_ns</text>
+<text x="1208.00" y="42.00" font-size="16" fill="#a93d27" font-weight="700" text-anchor="end">NONLINEARIZABLE</text>
+<text x="1208.00" y="118.00" font-size="13" fill="#a93d27" font-weight="400" text-anchor="end">search_exhausted</text>
+<line x1="32" x2="1208" y1="142" y2="142" stroke="#c9cfc2"/>
+<text x="32.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">OPERATION / CLIENT</text>
+<text x="272.00" y="168.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">RECORDED EVENT ORDER   →</text>
+<line x1="272.00" x2="272.00" y1="180" y2="258" stroke="#dbe0d5"/>
+<text x="272.00" y="282.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">0</text>
+<line x1="577.33" x2="577.33" y1="180" y2="258" stroke="#dbe0d5"/>
+<text x="577.33" y="282.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">1</text>
+<line x1="882.67" x2="882.67" y1="180" y2="258" stroke="#dbe0d5"/>
+<text x="882.67" y="282.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">2</text>
+<line x1="1188.00" x2="1188.00" y1="180" y2="258" stroke="#dbe0d5"/>
+<text x="1188.00" y="282.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="middle">3</text>
+<text x="32.00" y="210.00" font-size="13" fill="#26332f" font-weight="700" text-anchor="start">op2  ·  observer</text>
+<text x="32.00" y="230.00" font-size="12" fill="#59645d" font-weight="400" text-anchor="start">snapshot / ok</text>
+<g><title>op2 snapshot {} — ok [2]</title>
+<line x1="577.33" x2="882.67" y1="212" y2="212" stroke="#a93d27" stroke-width="10" stroke-linecap="round"/>
+<line x1="577.33" x2="577.33" y1="200" y2="224" stroke="#a93d27" stroke-width="2"/>
+<line x1="882.67" x2="882.67" y1="200" y2="224" stroke="#a93d27" stroke-width="2"/>
+</g>
+<text x="32.00" y="302.00" font-size="11" fill="#59645d" font-weight="700" text-anchor="start">READING THIS EVIDENCE</text>
+<text x="272.00" y="302.00" font-size="12" fill="#26332f" font-weight="400" text-anchor="start">Caps = call / response. Dashed = unresolved; diamond = info event. Circles = witness order, not time.</text>
+<line x1="32" x2="1208" y1="322" y2="322" stroke="#c9cfc2"/>
+<text x="32.00" y="350.00" font-size="13" fill="#a93d27" font-weight="700" text-anchor="start">—  op2</text>
+<text x="272.00" y="350.00" font-size="13" fill="#26332f" font-weight="400" text-anchor="start">snapshot({})</text>
+<text x="272.00" y="371.00" font-size="13" fill="#59645d" font-weight="400" text-anchor="start">→ [2]</text>
+<text x="32.00" y="468.00" font-size="11" fill="#59645d" font-weight="400" text-anchor="start">SHA-256 3c28ee5da9319512e26fb6549686d89ef6a9d5c88d47ae40032a7f9b845bc20d  ·  Rendered SVG, no browser capture</text>
+</g></svg>

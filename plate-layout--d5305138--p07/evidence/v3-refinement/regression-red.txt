@@ -1,0 +1,28 @@
+test_biological_only_latin_constraints (test_feasibility.ConstructiveTests.test_biological_only_latin_constraints) ... ok
+test_deterministic_initializer_replay (test_feasibility.ConstructiveTests.test_deterministic_initializer_replay) ... ok
+test_disconnected_unequal_components_with_control_and_isolate (test_feasibility.ConstructiveTests.test_disconnected_unequal_components_with_control_and_isolate) ... ok
+test_full_96_and_384_need_no_soft_swaps (test_feasibility.ConstructiveTests.test_full_96_and_384_need_no_soft_swaps) ... ok
+test_many_biological_groups_fit_default_initializer_budget (test_feasibility.ConstructiveTests.test_many_biological_groups_fit_default_initializer_budget) ... FAIL
+test_node_and_work_limits_produce_unknown (test_feasibility.ConstructiveTests.test_node_and_work_limits_produce_unknown) ... ok
+test_nonadjacent_fixed_component_conflict_is_proved (test_feasibility.ConstructiveTests.test_nonadjacent_fixed_component_conflict_is_proved) ... ok
+test_odd_geometry_unequal_counts_and_fixed_identity (test_feasibility.ConstructiveTests.test_odd_geometry_unequal_counts_and_fixed_identity) ... ok
+test_resealed_initial_witness_corruption_is_rejected (test_feasibility.ConstructiveTests.test_resealed_initial_witness_corruption_is_rejected) ... ok
+test_sparse_counted_empty_value_with_caps (test_feasibility.ConstructiveTests.test_sparse_counted_empty_value_with_caps) ... ok
+test_supported_maximum_size_without_recursion_failure (test_feasibility.ConstructiveTests.test_supported_maximum_size_without_recursion_failure) ... ok
+test_three_colors_with_joint_row_and_column_caps (test_feasibility.ConstructiveTests.test_three_colors_with_joint_row_and_column_caps) ... ok
+
+======================================================================
+FAIL: test_many_biological_groups_fit_default_initializer_budget (test_feasibility.ConstructiveTests.test_many_biological_groups_fit_default_initializer_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_feasibility.py", line 106, in test_many_biological_groups_fit_default_initializer_budget
+    self.assertEqual(self.run_init(raw,seed=0)["status"],"feasible")
+AssertionError: 'unknown' != 'feasible'
+- unknown
++ feasible
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.246s
+
+FAILED (failures=1)

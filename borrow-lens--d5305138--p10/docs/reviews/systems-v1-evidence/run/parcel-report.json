@@ -1,0 +1,284 @@
+{
+  "concrete": {
+    "budgets": {
+      "max_saved_witnesses": 32,
+      "max_states_total": 100000,
+      "max_steps_per_input": 10000
+    },
+    "closed_cycles": 0,
+    "complete": true,
+    "error_inputs": 1,
+    "fixed_inputs": {},
+    "input_assignments_checked": 1,
+    "input_assignments_total": 1,
+    "interpretation": "Each input stops at its first error. Closed cycles prove safety only in this finite IR, not termination.",
+    "outcomes": [
+      {
+        "diagnostic": {
+          "code": "BL001",
+          "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+          "loan": null,
+          "message": "owner 'parcel' is moved",
+          "node": 2,
+          "span": {
+            "column": 1,
+            "length": 10,
+            "line": 7
+          },
+          "subject": "parcel"
+        },
+        "inputs": {},
+        "outcome": "error",
+        "steps": 3
+      }
+    ],
+    "scope": "all_boolean_inputs",
+    "states_executed": 3,
+    "truncations": [],
+    "witnesses": [
+      {
+        "diagnostic": {
+          "code": "BL001",
+          "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+          "loan": null,
+          "message": "owner 'parcel' is moved",
+          "node": 2,
+          "span": {
+            "column": 1,
+            "length": 10,
+            "line": 7
+          },
+          "subject": "parcel"
+        },
+        "id": "W001",
+        "inputs": {},
+        "lifetime_mode": "nll",
+        "node_path": [
+          0,
+          1,
+          2
+        ],
+        "schema": "borrow-lens-witness/v1",
+        "source_name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+        "source_sha256": "3a5110507a8b15a58a1a3679ab3fe24312a23456921dc8662fbdb64f00446fb2",
+        "trace": [
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "inbox": "uninitialized",
+                "parcel": "alive"
+              },
+              "references": {}
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "inbox": "uninitialized",
+                "parcel": "uninitialized"
+              },
+              "references": {}
+            },
+            "instruction": "new parcel",
+            "node": 0,
+            "span": {
+              "column": 1,
+              "length": 10,
+              "line": 5
+            },
+            "step": 0
+          },
+          {
+            "after": {
+              "booleans": {},
+              "owners": {
+                "inbox": "alive",
+                "parcel": "moved"
+              },
+              "references": {}
+            },
+            "before": {
+              "booleans": {},
+              "owners": {
+                "inbox": "uninitialized",
+                "parcel": "alive"
+              },
+              "references": {}
+            },
+            "instruction": "move inbox <- parcel",
+            "node": 1,
+            "span": {
+              "column": 1,
+              "length": 20,
+              "line": 6
+            },
+            "step": 1
+          },
+          {
+            "before": {
+              "booleans": {},
+              "owners": {
+                "inbox": "alive",
+                "parcel": "moved"
+              },
+              "references": {}
+            },
+            "error": {
+              "code": "BL001",
+              "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+              "loan": null,
+              "message": "owner 'parcel' is moved",
+              "node": 2,
+              "span": {
+                "column": 1,
+                "length": 10,
+                "line": 7
+              },
+              "subject": "parcel"
+            },
+            "instruction": "use parcel",
+            "node": 2,
+            "span": {
+              "column": 1,
+              "length": 10,
+              "line": 7
+            },
+            "step": 2
+          }
+        ]
+      }
+    ]
+  },
+  "exit_code": 1,
+  "internal_unmatched_errors": [],
+  "lifetime_mode": "nll",
+  "schema": "borrow-lens-report/v1",
+  "scope_notice": "Custom finite ownership IR, not Rust. Static may diagnostics include syntactic CFG paths. Concrete execution stops at each input's first error.",
+  "source": {
+    "name": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+    "sha256": "3a5110507a8b15a58a1a3679ab3fe24312a23456921dc8662fbdb64f00446fb2"
+  },
+  "static": {
+    "diagnostics": [
+      {
+        "classification": "confirmed",
+        "code": "BL001",
+        "facts": {
+          "owner": "parcel",
+          "possible_states": [
+            "moved"
+          ]
+        },
+        "file": "/workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/docs/reviews/systems-v1-evidence/run/parcel.own",
+        "id": "D001",
+        "loan": null,
+        "message": "owner 'parcel' may be unavailable",
+        "node": 2,
+        "span": {
+          "column": 1,
+          "length": 10,
+          "line": 7
+        },
+        "subject": "parcel",
+        "witness_ids": [
+          "W001"
+        ],
+        "witness_status": "saved"
+      }
+    ],
+    "fixed_points": {
+      "liveness": {
+        "changed_nodes": 3,
+        "converged": true,
+        "worklist_visits": 4
+      },
+      "ownership": {
+        "converged": true,
+        "worklist_visits": 4
+      }
+    },
+    "loan_regions": [],
+    "nodes": [
+      {
+        "block": "begin",
+        "id": 0,
+        "live_in": [],
+        "live_out": [
+          "parcel"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 10,
+          "line": 5
+        },
+        "successors": [
+          1
+        ],
+        "text": "new parcel"
+      },
+      {
+        "block": "begin",
+        "id": 1,
+        "live_in": [
+          "parcel"
+        ],
+        "live_out": [
+          "parcel"
+        ],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 20,
+          "line": 6
+        },
+        "successors": [
+          2
+        ],
+        "text": "move inbox <- parcel"
+      },
+      {
+        "block": "begin",
+        "id": 2,
+        "live_in": [
+          "parcel"
+        ],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 10,
+          "line": 7
+        },
+        "successors": [
+          3
+        ],
+        "text": "use parcel"
+      },
+      {
+        "block": "begin",
+        "id": 3,
+        "live_in": [],
+        "live_out": [],
+        "reachable_in_syntactic_cfg": true,
+        "span": {
+          "column": 1,
+          "length": 6,
+          "line": 8
+        },
+        "successors": [],
+        "text": "return"
+      }
+    ],
+    "semantics": "syntactic_cfg_nll"
+  },
+  "status": "witnessed_error",
+  "summary": {
+    "concrete_complete": true,
+    "concrete_error_inputs": 1,
+    "confirmed_diagnostics": 1,
+    "saved_witnesses": 1,
+    "static_diagnostics": 1
+  },
+  "version": "1.0.0"
+}

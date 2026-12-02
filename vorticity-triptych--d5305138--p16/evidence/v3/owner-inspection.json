@@ -1,0 +1,90 @@
+{
+  "kind": "owner actual image inspection, not independent review",
+  "date_utc": "2026-12-02T12:38:27.192603+00:00",
+  "method": "Each listed existing raster was opened through view_image; no video player or browser was used.",
+  "images": [
+    {
+      "path": "outputs/v3/conservative-contact-sheet.png",
+      "bytes": 651137,
+      "sha256": "51bf4c2444720dfd452855c13377ceff3fb2c8617ae9a17594f553638ca450c9"
+    },
+    {
+      "path": "outputs/v3/comparison-contact-sheet.png",
+      "bytes": 567403,
+      "sha256": "497d9e1e31f4acf6e19d746dab2647dfd65213abdc2d0961ee81e70761d0f0f8"
+    },
+    {
+      "path": "outputs/v3/matched-print-sheet.png",
+      "bytes": 1859806,
+      "sha256": "7cec0e2afbacc536e0af1a7bf7dace27462d633b1cdeb117a3a365be1d3ca6ef"
+    },
+    {
+      "path": "outputs/v3/conservative-print-preview.png",
+      "bytes": 619885,
+      "sha256": "2c80fcf7376c85434f170beace12bd5b0e9db1907650934ff5c3269622300238"
+    },
+    {
+      "path": "outputs/v3/prints/01-separation.png",
+      "bytes": 1856399,
+      "sha256": "b5eb55102ee6bed19e65b32a18a45050395c879bbb989d023f4e701a540b4b16"
+    },
+    {
+      "path": "outputs/v3/prints/02-exchange.png",
+      "bytes": 2323049,
+      "sha256": "d9981808bd03165d2450d9933ddd22979092f8bc53dc14b785ae1f18e55e9d65"
+    },
+    {
+      "path": "outputs/v3/prints/03-afterimage.png",
+      "bytes": 2551578,
+      "sha256": "c893056b8faefae83431a7ea44517db2a20db638bb625c14c2faf71902af601f"
+    },
+    {
+      "path": "outputs/v3/mass-balance.png",
+      "bytes": 156714,
+      "sha256": "01a2d047dc3a7aefee73e66bbd99e84626c2c8ec30a50d764aec73038f9decd9"
+    },
+    {
+      "path": "outputs/v3/frames/conservative-boundary-01.png",
+      "bytes": 335157,
+      "sha256": "98b46a186fffb452878edfb8e6c9c1ad688973082cc093184ba15860661c1c08"
+    },
+    {
+      "path": "outputs/v3/frames/conservative-boundary-02.png",
+      "bytes": 1117089,
+      "sha256": "2864c59577db9aaf075db5fb0de207ed269467c40b169c470fce6dd73f2327d4"
+    },
+    {
+      "path": "outputs/v3/frames/comparison-07.jpg",
+      "bytes": 40013,
+      "sha256": "20048f8e79cc489f7a7c488330422978fa4c379715d84da6692fefbd222e96f5"
+    },
+    {
+      "path": "outputs/v3/frames/comparison-12.jpg",
+      "bytes": 45722,
+      "sha256": "02dcc4dc4736382e719b6e467f1dd15b437411691751dc3226fa90c233f29d18"
+    },
+    {
+      "path": "outputs/master/print-triptych-preview.png",
+      "bytes": 638487,
+      "sha256": "797af68d90655184e99af517f05967c5bcff1ac644cf6178b2e27662513bbd2c"
+    }
+  ],
+  "observations": {
+    "separation": "Two separated mineral curls remain legible and balanced. FCT keeps broad colour bodies but softens some early ring contrast and narrow inner bands relative to the matched control.",
+    "exchange": "Both schemes form two long horizontal bands with a common central negative space. The FCT bands look smoother and less internally striated; the matched control has more small-scale contrast.",
+    "afterimage": "The colours exchange sides and extend into long returning arcs. FCT gives a calmer outer contour in the matched plate; small ladder-like striations remain visible in the full print and final encoded frame, so artifact-free detail is not claimed.",
+    "layout": "The three full 4200x2800 pages have intact titles, captions and paper margins. Shapes are large and edge-near in the final plate without clipping at the artwork frame. The first encoded state is almost blank paper with a faint title and chapter label, consistent with the opening fade and initially empty dye.",
+    "mass_plot": "Control residual grows during exchange and afterimage, peaks near 65.58 s and remains positive. FCT overlays the source/decay ledger at this plot scale.",
+    "temporal_limit": "Cross-chapter sampled states show separation, exchange and settling. Real-time pacing, 24-second final rest and actual playback have not been assessed."
+  },
+  "selection": {
+    "preferred_v3_display": "outputs/v3/tidemarks-conservative.mp4",
+    "preferred_v3_prints": "outputs/v3/prints/",
+    "reason": "The smoother late returning contour and calmer broad material suit the existing afterimage composition. This is a local artistic preference, accepting lower peaks and lost inner texture, not an inference from conservation alone.",
+    "original_edition": "outputs/master/tidemarks.mp4 and all original prints remain complete and byte-identical.",
+    "comparison_retained": "outputs/v3/transport-comparison.mp4 and matched-print-sheet.png retain the opposing visual evidence."
+  },
+  "playback_performed": false,
+  "physical_print_proof": false,
+  "independent_review": "pending original reviewer recheck; P16-CR-001 not self-closed"
+}

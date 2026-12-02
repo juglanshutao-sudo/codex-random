@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "transport": "real POSIX PTY",
+  "terminal": {
+    "columns": 80,
+    "rows": 40
+  },
+  "inputs": [
+    "d",
+    "c",
+    "RIGHT ARROW",
+    ":save .runs/key-session.json",
+    "SPACE",
+    "?",
+    "SPACE",
+    "q"
+  ],
+  "player": [
+    4,
+    8
+  ],
+  "tick": 5,
+  "stance": "walk",
+  "saved_actions": 4,
+  "digest": "b58682e88593fe8a5f819052b44a3819e8a0e9325f6aa4a69027c1b1d02525e2",
+  "exit_code": 0
+}

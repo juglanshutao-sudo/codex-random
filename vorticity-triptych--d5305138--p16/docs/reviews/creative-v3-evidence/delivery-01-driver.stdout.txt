@@ -1,0 +1,23 @@
+default-clean-restore 0 0.827
+restore-idempotent 0 0.395
+parts-missing-part 2 0.085
+parts-corrupt-part 2 0.096
+parts-reordered-parts 2 0.048
+parts-path-traversal 2 0.049
+parts-foreign-target 2 0.042
+parts-symlink-part 2 0.046
+original-gap-rejected 2 1.413
+legacy-valid-migration 0 3.936
+legacy-ffprobe 0 7.37
+legacy-full-decode 0 3.696
+legacy-chapter-samples 0 4.432
+conservative-ffprobe 0 5.408
+conservative-full-decode 0 3.925
+conservative-chapter-samples 0 3.89
+comparison-ffprobe 0 8.319
+comparison-full-decode 0 4.84
+comparison-chapter-samples 0 3.882
+comparison-20s-frame 0 1.897
+comparison-42s-frame 0 2.498
+comparison-63s-frame 0 3.119
+P16 delivery/geometry/media probes complete

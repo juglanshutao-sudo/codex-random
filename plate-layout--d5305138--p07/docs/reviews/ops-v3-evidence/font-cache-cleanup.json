@@ -1,0 +1,183 @@
+{
+  "reviewer": "/root/review_ops",
+  "authorization": "Parent root explicitly requested cleaning or relocating confirmed reviewer-generated docs/var artifacts.",
+  "identified_generator": "Review command pdftoppm -r 90 -png unicode/plate-atlas.pdf, actual recorded interval 2026-12-02T14:36:57.593278Z–14:36:59.112545Z; every cache mtime falls inside this interval; fontconfig CACHEDIR.TAG confirms cache type.",
+  "performed_utc": "2026-12-02T15:05:19.715736+00:00",
+  "action": "Remove only 29 untracked generated fontconfig cache files and now-empty three directories; no product source or tracked file touched.",
+  "files": [
+    {
+      "path": "docs/var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-11",
+      "sha256": "ac3a3e43727dc0e94b55faec28f376c5c436f8682ed00eba2ad22080dceef352",
+      "bytes": 23640,
+      "mtime_utc": "2026-12-02T14:36:58.229580+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/bbd3eebb6912613e2596f2fd46535a95-le64.cache-11",
+      "sha256": "63d943e08e2a8b4b99db43659847356de73839983e955145e9ccdd424f904b07",
+      "bytes": 24320,
+      "mtime_utc": "2026-12-02T14:36:58.320220+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/d82eb4fd963d448e2fcb7d7b793b5df3-le64.cache-11",
+      "sha256": "abc5640d86bb76509694b8e1ec0e6d2c966362c96baf9f713bafde086ac53029",
+      "bytes": 224,
+      "mtime_utc": "2026-12-02T14:36:57.643392+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-11",
+      "sha256": "551bf03cf6fb9f349f9f7950d438c8f09a0b3c5e6b6a9d5b433571692ae042d8",
+      "bytes": 392,
+      "mtime_utc": "2026-12-02T14:36:57.643265+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/707971e003b4ae6c8121c3a920e507f5-le64.cache-11",
+      "sha256": "54877558e967cac6a5000bd31ee0e414cef72ff96587e1c6d2f2f452b1cc5953",
+      "bytes": 168,
+      "mtime_utc": "2026-12-02T14:36:57.902854+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/95530828ff6c81d309f8258d8d02a23e-le64.cache-11",
+      "sha256": "bc9e55201fb2d3594f1d4011bdfc345fb9c27d6ed15762079f31b6a58ca484a2",
+      "bytes": 120,
+      "mtime_utc": "2026-12-02T14:36:57.911164+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-11",
+      "sha256": "e818c7fa66c3d1a40818a1a779154178a133208cad2c31eb726cf03a88d74ac5",
+      "bytes": 112,
+      "mtime_utc": "2026-12-02T14:36:57.641180+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/57e423e26b20ab21d0f2f29c145174c3-le64.cache-11",
+      "sha256": "7fa5d51ec7962b1269eadcf40a7f93d73fd928e869ed9b8038ea1b85b201019e",
+      "bytes": 344,
+      "mtime_utc": "2026-12-02T14:36:57.641521+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-11",
+      "sha256": "b5ebb7b13992957a0c4949d09ae55697b4c967697343948ac8a9fd8bee9cd923",
+      "bytes": 52800,
+      "mtime_utc": "2026-12-02T14:36:58.223936+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-11",
+      "sha256": "6d81df0daaa982054f5d8a21c39be66ed8b0d2d5e1ca5d185b60ba3adde5d52d",
+      "bytes": 117976,
+      "mtime_utc": "2026-12-02T14:36:57.893571+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-11",
+      "sha256": "a2c73dc25e94155f4768557a531270ce5322ddd6835a45c49f5428f93202692d",
+      "bytes": 360,
+      "mtime_utc": "2026-12-02T14:36:57.640781+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/a4e60e8d1e10d2fdff3fe3037a1845fb-le64.cache-11",
+      "sha256": "ceb9310d2d1a056951f2bb75e6f7198e81f923e02a0ead1b049bc6805d096fc9",
+      "bytes": 55824,
+      "mtime_utc": "2026-12-02T14:36:58.468213+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/d3e5c4ee2ceb1fc347f91d4cefc53bc0-le64.cache-11",
+      "sha256": "af864e80e369de6c20fba3ec1773f40aef0f83c458344571090e70cb73b9cd64",
+      "bytes": 128,
+      "mtime_utc": "2026-12-02T14:36:57.916925+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/6333f38776742d18e214673cd2c24e34-le64.cache-11",
+      "sha256": "248489ef48e5219252fe43eba4bed90f79fe8baabb646cf293d338248a5ed7a1",
+      "bytes": 128,
+      "mtime_utc": "2026-12-02T14:36:58.476811+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/5d4427f94dd6de4274e26256ab6bdd24-le64.cache-11",
+      "sha256": "d9accbf1c8557c3442437ef853006c3c3047500312383c644b3225b65c40c5d9",
+      "bytes": 120,
+      "mtime_utc": "2026-12-02T14:36:57.643066+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/CACHEDIR.TAG",
+      "sha256": "05e7633fb31bf1f6f8d89020c16b9f24587fdf7638e951c9745b192f5fc3b682",
+      "bytes": 200,
+      "mtime_utc": "2026-12-02T14:36:57.640023+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/6cc790b63b123a6a96ee260fcdad32a9-le64.cache-11",
+      "sha256": "cce18642534d17bd0e8db1be33b5bcd6afde99a9a987c3ae3b1c5c5d713760c6",
+      "bytes": 63800,
+      "mtime_utc": "2026-12-02T14:36:58.097834+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/6aa41aa22e18b8fa06a12da28ea9c28b-le64.cache-11",
+      "sha256": "a5f1f4d03934c4a9e1d10bc46b3cd90d5000672e571b13bbbfd2ccd1d9508e6e",
+      "bytes": 19672,
+      "mtime_utc": "2026-12-02T14:36:58.334038+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/c57959a16110560c8d0fcea73374aeeb-le64.cache-11",
+      "sha256": "42125074aae632b82e12d1fb7daddc1ac2f73f655b07dd7632f02a5fbd2d015f",
+      "bytes": 19880,
+      "mtime_utc": "2026-12-02T14:36:58.232361+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/f1f2465696798768e9653f19e17ccdc8-le64.cache-11",
+      "sha256": "2ac15a5741e7dbb4d039f0e2c5485807042c603d6666383c0346241db77ef268",
+      "bytes": 128,
+      "mtime_utc": "2026-12-02T14:36:57.907975+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/fe547fea3a41b43a38975d292a2b19c7-le64.cache-11",
+      "sha256": "501f9726c59338007e72b627f0de655d8759f3cf9d6407dd6e3d4adea604830d",
+      "bytes": 120,
+      "mtime_utc": "2026-12-02T14:36:57.903925+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/573ec803664ed168555e0e8b6d0f0c7f-le64.cache-11",
+      "sha256": "76837c38457a164cb79a65a45819fb77a8517816255591337a971b36850a9bac",
+      "bytes": 208,
+      "mtime_utc": "2026-12-02T14:36:57.643188+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-11",
+      "sha256": "2bb332315973f5585d7b681876ee11dfeb1fcdbaacc1f0839eeae43ed9462929",
+      "bytes": 491960,
+      "mtime_utc": "2026-12-02T14:36:58.309662+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/12c5eb5b0d6d6fd1848053bcdafabe09-le64.cache-11",
+      "sha256": "5a40fc95fefd9fadeb58a630eca8caae7e36103bd45f26ff93cd0a215844e322",
+      "bytes": 6192,
+      "mtime_utc": "2026-12-02T14:36:58.321033+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-11",
+      "sha256": "6599198a7df65ec8c6c6c3a726e91ffdc8137395f4791d43fcebbb72b13a4934",
+      "bytes": 232,
+      "mtime_utc": "2026-12-02T14:36:57.640891+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/312e7b68057fe39ed76516d46d64fe7b-le64.cache-11",
+      "sha256": "86b276f012099d8da337e929f185796608ad5528a5c02dd07811e236d3bf6c96",
+      "bytes": 63904,
+      "mtime_utc": "2026-12-02T14:36:57.640180+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/e52a45a1c8c8fe895fc0fc8c4e6999b8-le64.cache-11",
+      "sha256": "c5f915e8caeb82fb94c30c633e6b9ef741f506471625c5f866f9e86f45d30e0a",
+      "bytes": 128,
+      "mtime_utc": "2026-12-02T14:36:57.917137+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/188ac73a183f12857f63bb60a4a6d603-le64.cache-11",
+      "sha256": "1a4a3ee606a38e4e618a7840b3370289449ddcf1b40f20cf058f828a06538865",
+      "bytes": 128,
+      "mtime_utc": "2026-12-02T14:36:57.919443+00:00"
+    },
+    {
+      "path": "docs/var/cache/fontconfig/9b89f8e3dae116d678bbf48e5f21f69b-le64.cache-11",
+      "sha256": "01b945072ed18153fef3414e7be27b69afdd05048457fb9bfda5b6d7b11bdbb0",
+      "bytes": 70248,
+      "mtime_utc": "2026-12-02T14:36:58.055890+00:00"
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+[
+  {
+    "case": "near-r0.1-e0",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e0",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e0",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e0",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e0",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e0",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.1-e4",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e0",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 0,
+    "production_failure": {
+      "step": 1,
+      "reason": "negative physical posterior eigenvalue"
+    }
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "near-r0.001-e4",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "common-dyadic",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "qr",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "joseph",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": false,
+      "minor": [
+        0,
+        1
+      ],
+      "exact_determinant": "-488217/1125899906842624"
+    },
+    "represented_model_equals_desired": null,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "subtractive",
+    "dtype": "float32",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": false,
+      "minor": [
+        0,
+        1
+      ],
+      "exact_determinant": "-488217/1125899906842624"
+    },
+    "represented_model_equals_desired": null,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "qr",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true,
+      "reason": "exact factor Gram"
+    },
+    "represented_model_equals_desired": true,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "joseph",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  },
+  {
+    "case": "singular-prior",
+    "method": "subtractive",
+    "dtype": "float64",
+    "selected_steps": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "actual_P0_PSD": {
+      "valid": true
+    },
+    "represented_model_equals_desired": false,
+    "accepted": 16,
+    "production_failure": null
+  }
+]

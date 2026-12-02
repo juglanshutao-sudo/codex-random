@@ -1,0 +1,61 @@
+{
+  "version": "1.0.1",
+  "rules": 1,
+  "reason": "Freeze unchanged runnable package before V3 edits; paths use relative imports.",
+  "files": [
+    {
+      "source": "shutterwatch/__init__.py",
+      "frozen": "shutterwatch/legacy_v1/__init__.py",
+      "sha256": "d245fefe73af934897262c53cdd70bd4d9d2c0ac8f2b91ebbdadd716ee366789",
+      "bytes": 118
+    },
+    {
+      "source": "shutterwatch/__main__.py",
+      "frozen": "shutterwatch/legacy_v1/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "source": "shutterwatch/ai.py",
+      "frozen": "shutterwatch/legacy_v1/ai.py",
+      "sha256": "ccba9750972d8717bfe533de2d3de1f322a236586bdc650e2165730c2f172ee8",
+      "bytes": 4146
+    },
+    {
+      "source": "shutterwatch/cli.py",
+      "frozen": "shutterwatch/legacy_v1/cli.py",
+      "sha256": "e772150096ad2b386313b1756da30762adcfc98ccb818deab70dbd5039d469db",
+      "bytes": 13336
+    },
+    {
+      "source": "shutterwatch/content.py",
+      "frozen": "shutterwatch/legacy_v1/content.py",
+      "sha256": "b18473f1dbe63458e8105658cb2c88113ad8739a2462eb0be3080d6564108a2b",
+      "bytes": 15181
+    },
+    {
+      "source": "shutterwatch/engine.py",
+      "frozen": "shutterwatch/legacy_v1/engine.py",
+      "sha256": "9f0c15f4d4dc6bc24a81c199d5ee019aeb9bf6f9ea5d589f179e885573cad030",
+      "bytes": 31696
+    },
+    {
+      "source": "shutterwatch/perception.py",
+      "frozen": "shutterwatch/legacy_v1/perception.py",
+      "sha256": "d2486f5dc3677baf4066a1861cdf8cc2f78d1a097f6db936d1c61bb85f0875a5",
+      "bytes": 4052
+    },
+    {
+      "source": "shutterwatch/render.py",
+      "frozen": "shutterwatch/legacy_v1/render.py",
+      "sha256": "24fe29986cda18509048c34dd2d92fe9baba329a8ed27caea9c5918dd2814e70",
+      "bytes": 14055
+    },
+    {
+      "source": "shutterwatch/storage.py",
+      "frozen": "shutterwatch/legacy_v1/storage.py",
+      "sha256": "48dc1b030313dbab1c79b77a0d615fd0920cd701c2e289bf560fb1c3af9349ea",
+      "bytes": 5922
+    }
+  ]
+}

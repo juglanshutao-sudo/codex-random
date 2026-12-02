@@ -1,0 +1,21 @@
+{
+  "rref": 1000,
+  "vin": 1,
+  "vout": 0.9,
+  "errors": {
+    "rref": {
+      "halfwidth": 1
+    },
+    "vin": {
+      "halfwidth": 0.005
+    },
+    "vout": {
+      "halfwidth": 0.005
+    }
+  },
+  "calibration": {
+    "gain_halfwidth": 0.12,
+    "offset_scale_V": 0.005,
+    "rho": -0.8
+  }
+}

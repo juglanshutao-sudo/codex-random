@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-12-02T15:00:50.991811+00:00",
+  "producer_sha256_before": "baff3d6ffaea184f19cc95e260801b03f5898b3c204905ff5068be3e09ae0ef0",
+  "float_of_exact_square": {
+    "1e-100": 1e-200,
+    "1e-200": 0.0,
+    "1e-300": 0.0
+  },
+  "cause": "float(exact_gap_squared) underflows to zero before sqrt; repeated nextafter starts at zero and walks the binary64 lattice rather than scaling the exact rational."
+}

@@ -1,0 +1,3 @@
+Blind visual inspection (before README/design/aesthetic rationale)
+Images opened with view_image: artifacts/pending-observed.preview.png and artifacts/atomic-torn-read.preview.png.
+Both timeline renders show verdict prominently, call/response caps, recorded event order, operation details and input fingerprint. Pending/info rows are dashed and explicitly mark inferred completion or deletion. Witness circles are labelled as order, not physical time, which reduces a likely misreading. The nonlinearizable example clearly displays a mixed cross-key read against an atomic write. Large whitespace does not obstruct comprehension; the footer fingerprint is very small but secondary. These are rendered SVG previews, not browser captures.

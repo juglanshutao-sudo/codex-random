@@ -1,0 +1,5 @@
+{"clock":"logical","format":"history-witness/v1","initial":[],"model":"queue","type":"meta"}
+{"args":{"value":null},"client":"put","id":"put","op":"enqueue","time":0,"type":"invoke"}
+{"client":"put","id":"put","result":null,"time":1,"type":"ok"}
+{"args":{},"client":"empty","id":"empty","op":"dequeue","time":2,"type":"invoke"}
+{"client":"empty","id":"empty","result":{"empty":true},"time":3,"type":"ok"}

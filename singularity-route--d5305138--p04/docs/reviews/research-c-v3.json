@@ -1,0 +1,394 @@
+{
+  "project_id": "P04",
+  "project_path": "singularity-route--d5305138--p04",
+  "reviewer": "/root/research_c",
+  "role": "C",
+  "implementation_participation": false,
+  "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+  "reviewed_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+  "reviewed_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+  "verdict": "pass",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 1.497969388961792,
+      "log": "tests.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "singularity_route",
+        "study",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/study"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 2.9179928302764893,
+      "log": "study.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "singularity_route",
+        "escape-study",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 1.8217270374298096,
+      "log": "escape.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "singularity_route",
+        "track",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/known/arm.json",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/known/path.csv",
+        "--method",
+        "adaptive-dls",
+        "--amplitude",
+        ".025",
+        "--threshold",
+        ".05",
+        "--policy",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape/poll.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli",
+        "--mp4"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "seconds": 2.6543617248535156,
+      "log": "escape-cli.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 1,
+      "log": "independent-attempt1.log",
+      "interpretation": "C evidence serialization encountered NumPy int64 after completed legacy recalculation; converted count to native int and reran full analysis"
+    },
+    {
+      "argv": [
+        "python3",
+        "singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "exit_code": 0,
+      "log": "independent.log"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_name,width,height,r_frame_rate,nb_frames,duration",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4"
+      ],
+      "exit_code": 0,
+      "log": "video-command-0.log"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "log": "video-command-1.log"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+        "-vf",
+        "select=eq(n\\,0)+eq(n\\,6)+eq(n\\,13)+eq(n\\,19)",
+        "-vsync",
+        "0",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/decoded-%02d.png"
+      ],
+      "exit_code": 0,
+      "log": "video-command-2.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+      "shared_command_for_all_four_projects": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-P04-001",
+      "severity": "informational",
+      "status": "counterexample_reproduced",
+      "location": "reachable-no-action-boundary.json",
+      "input": "straight arm, reachable radius .999995 m, 0.05-rad poll, budget12, all three methods",
+      "observed": "each method attempts12 directions and accepts0, then remains stationary; explicit feasible folded posture reaches target",
+      "expected": "no action/budget exhaustion must not become an unreachability assertion",
+      "impact": "finite fixed-step null polling has no global convergence/reachability certificate",
+      "correction_owner": null,
+      "retest": "pass",
+      "evidence": [
+        "reachable-no-action-boundary.json",
+        "independent.py"
+      ]
+    },
+    {
+      "id": "C-P04-002",
+      "severity": "informational",
+      "status": "nonmonotonicity_and_cost_verified",
+      "location": "known radial target, all methods",
+      "input": "20 intervals, common .05-rad/12-attempt policy and calibration winners",
+      "observed": "final errors .4176-.4285mm; later maximum56.47-58.13mm; peak velocity2rad/s and acceleration32rad/s2; actual extraFK7 and extraSVD0 each",
+      "expected": "report accepted local descent separately from later full-trajectory errors and actual work",
+      "impact": "single accepted step does not imply monotonic behavior or hardware safety",
+      "correction_owner": null,
+      "retest": "pass",
+      "evidence": [
+        "paired-raw-audit.json",
+        "independent-summary.json"
+      ]
+    },
+    {
+      "id": "C-P04-003",
+      "severity": "informational",
+      "status": "heldout_rejection_and_vacuous_damping_case_verified",
+      "location": "V1 independent calibration/holdout reconstruction",
+      "input": "72 calibration and48 holdout runs, separate input hashes",
+      "observed": "H1 fails both required thresholds; H2 passes with0 active adaptive-damping steps in far group",
+      "expected": "retain rejection and state why adaptive matches pinv on this far set",
+      "impact": "far equality does not demonstrate active damping quality",
+      "correction_owner": null,
+      "retest": "pass",
+      "evidence": [
+        "independent-tuner.json",
+        "input-isolation.json",
+        "legacy-raw-audit.json"
+      ]
+    },
+    {
+      "id": "C-P04-004",
+      "severity": "informational",
+      "status": "fair_common_poll_verified",
+      "location": "all30 V3 trajectories and candidate events",
+      "input": "five paired conditions times three controllers times two policies",
+      "observed": "same path/limits/speed/policy per condition; 108 candidate FK independently recomputed; I-JplusJ directions, clipped steps, true-FK acceptance and counted rejections/skips reconcile",
+      "expected": "common policy, no controller-specific tuning or uncounted extraSVD",
+      "impact": "observed effect is conditional on same bounded policy and selected controller inputs",
+      "correction_owner": null,
+      "retest": "pass",
+      "evidence": [
+        "paired-raw-audit.json",
+        "raw-trajectories.npz"
+      ]
+    }
+  ],
+  "summary": {
+    "legacy_calibration_runs": 72,
+    "legacy_holdout_runs": 48,
+    "selected_parameters": {
+      "pinv": [
+        0.0,
+        0.14
+      ],
+      "fixed-dls": [
+        0.008,
+        0.14
+      ],
+      "adaptive-dls": [
+        0.025,
+        0.05
+      ]
+    },
+    "calibration_holdout_path_sets_disjoint": true,
+    "all_methods_share_matched_inputs": true,
+    "legacy_groups": {
+      "near": {
+        "pinv": {
+          "rms_m": 0.0001563376287657873,
+          "peak_rad_s2": 17.560855265865573,
+          "travel_ratio": 0.999515362350589,
+          "saturated_fraction": 0.0
+        },
+        "fixed-dls": {
+          "rms_m": 0.00019747486836752882,
+          "peak_rad_s2": 16.34811491446022,
+          "travel_ratio": 0.9992030944435712,
+          "saturated_fraction": 0.0
+        },
+        "adaptive-dls": {
+          "rms_m": 0.00026518807831691304,
+          "peak_rad_s2": 16.19143636417165,
+          "travel_ratio": 0.999353461771033,
+          "saturated_fraction": 0.0
+        }
+      },
+      "far": {
+        "pinv": {
+          "rms_m": 7.868004131268924e-05,
+          "peak_rad_s2": 12.882952978163864,
+          "travel_ratio": 1.0001935504162638,
+          "saturated_fraction": 0.0
+        },
+        "fixed-dls": {
+          "rms_m": 8.286295513577216e-05,
+          "peak_rad_s2": 12.86123376611943,
+          "travel_ratio": 1.0000012041137014,
+          "saturated_fraction": 0.0
+        },
+        "adaptive-dls": {
+          "rms_m": 7.868004131268924e-05,
+          "peak_rad_s2": 12.882952978163864,
+          "travel_ratio": 1.0001935504162638,
+          "saturated_fraction": 0.0
+        }
+      },
+      "unreachable": {
+        "pinv": {
+          "rms_m": 0.054130297211035606,
+          "peak_rad_s2": 280.0,
+          "travel_ratio": 1.8210487905888169,
+          "saturated_fraction": 0.244375
+        },
+        "fixed-dls": {
+          "rms_m": 0.04098849500746688,
+          "peak_rad_s2": 280.0,
+          "travel_ratio": 1.490180714836749,
+          "saturated_fraction": 0.22749999999999998
+        },
+        "adaptive-dls": {
+          "rms_m": 0.010572858995037418,
+          "peak_rad_s2": 26.77305329641381,
+          "travel_ratio": 0.9559284910973068,
+          "saturated_fraction": 0.036250000000000004
+        }
+      }
+    },
+    "H1": false,
+    "H2": true,
+    "far_adaptive_active_damping_steps": 0,
+    "paired_V3_runs": 30,
+    "independent_candidate_FK_checks": 108,
+    "known_final_error_m": {
+      "pinv": 0.00042850170379524644,
+      "fixed-dls": 0.00041755890880333207,
+      "adaptive-dls": 0.00042850170379524644
+    },
+    "known_max_later_error_m": {
+      "pinv": 0.05812825902223292,
+      "fixed-dls": 0.056469693402071156,
+      "adaptive-dls": 0.05812825902223292
+    },
+    "known_peak_velocity_rad_s": {
+      "pinv": 2.0000000000000004,
+      "fixed-dls": 2.0000000000000004,
+      "adaptive-dls": 2.0000000000000004
+    },
+    "known_peak_acceleration_rad_s2": {
+      "pinv": 32.0,
+      "fixed-dls": 32.0,
+      "adaptive-dls": 32.0
+    },
+    "known_actual_extra_FK": {
+      "pinv": 7,
+      "fixed-dls": 7,
+      "adaptive-dls": 7
+    },
+    "known_actual_SVD": {
+      "pinv": 20,
+      "fixed-dls": 20,
+      "adaptive-dls": 20
+    },
+    "no_action_reachable_counterexample_all_three": true,
+    "boundary_candidate_FK_checks": 36,
+    "raw_columns": [
+      "t",
+      "q1",
+      "q2",
+      "q3",
+      "independent_x",
+      "independent_y",
+      "target_x",
+      "target_y",
+      "noise_x",
+      "noise_y"
+    ],
+    "raw_trajectory_sha256": "7525ac6a9e1f3934ed4733512159b4a491d7881af271cb6103003d747a218489",
+    "verdict": "pass"
+  },
+  "source_unchanged": true,
+  "evidence_root": "singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence",
+  "limits": [
+    "Known V3 escape case is targeted, not a blind heldout efficacy test.",
+    "Finite null polling is not a global convergence or reachability certificate.",
+    "Same speed clipping does not impose acceleration bounds or hardware safety.",
+    "Candidate geometry checked within1e-13m; sub-ulp symmetric tie uniqueness is not asserted.",
+    "MP4 inspection is decoded selected actual frames, not continuous playback.",
+    "No real robot, collisions, torque dynamics, delays or safety validation."
+  ],
+  "remote_source_equivalence": {
+    "remote_equivalent_commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "remote_project_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+    "source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+    "canonical_files": 85,
+    "source_equivalent": true,
+    "provenance": "Parent /root remote committed-production integrity check, independently read and matched by C; this is source-equivalence evidence, not C claiming a separate remote fetch or review-file publication.",
+    "root_record": "_lab/batches/20261202-d5305138/research-remote-recovery-binding.json",
+    "root_record_sha256": "7cf8d012b2643cbeee207f3698d3320c25c99b01a7babc59510a08d5ebb810d3"
+  },
+  "final_binding_audit": "research-c-v3-evidence/end-of-review-source-check.json"
+}

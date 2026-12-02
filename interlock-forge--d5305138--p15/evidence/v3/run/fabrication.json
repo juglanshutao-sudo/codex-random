@@ -1,0 +1,480 @@
+{
+  "count": 15,
+  "new_custom_parts": 4,
+  "openscad": {
+    "roundtrip_audit": {
+      "bad_edges": 0,
+      "bad_winding_edges": 0,
+      "bounds_mm": [
+        [
+          10.15,
+          20.15,
+          0.15
+        ],
+        [
+          39.849998,
+          39.849998,
+          39.849998
+        ]
+      ],
+      "degenerate_triangles": 0,
+      "euler_characteristic": 2,
+      "nonmanifold_vertices": 0,
+      "surface_components": 1,
+      "triangles": 156,
+      "vertices": 80,
+      "volume_mm3": 9438.970289,
+      "watertight": true
+    },
+    "same_bounds": true,
+    "source_audit": {
+      "bad_edges": 0,
+      "bad_winding_edges": 0,
+      "bounds_mm": [
+        [
+          10.15,
+          20.15,
+          0.15
+        ],
+        [
+          39.849998,
+          39.849998,
+          39.849998
+        ]
+      ],
+      "degenerate_triangles": 0,
+      "euler_characteristic": 2,
+      "nonmanifold_vertices": 0,
+      "surface_components": 1,
+      "triangles": 156,
+      "vertices": 80,
+      "volume_mm3": 9438.970289,
+      "watertight": true
+    },
+    "volume_difference_mm3": 0.0
+  },
+  "original_parts_rechecked": 11,
+  "physical_status": "digital validation only; no print or fit trial",
+  "serialized_parts": [
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            12.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 364,
+        "vertices": 184,
+        "volume_mm3": 43795.11206,
+        "watertight": true
+      },
+      "file": "examples/exports/apprentice/A.stl",
+      "sha256": "d1e3a513fc45773d7a3b38143d4a48b88ebb235ca56cdcd917d1f177b675739a"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            24.120001,
+            0.12,
+            24.120001
+          ],
+          [
+            47.880001,
+            35.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 13310.439108,
+        "watertight": true
+      },
+      "file": "examples/exports/apprentice/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 460,
+        "vertices": 232,
+        "volume_mm3": 50364.27644,
+        "watertight": true
+      },
+      "file": "examples/exports/apprentice/D.stl",
+      "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            12.12,
+            24.120001,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 156,
+        "vertices": 80,
+        "volume_mm3": 16630.260587,
+        "watertight": true
+      },
+      "file": "examples/exports/changed-key/A.stl",
+      "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            24.120001,
+            0.12,
+            24.120001
+          ],
+          [
+            47.880001,
+            35.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 13310.439108,
+        "watertight": true
+      },
+      "file": "examples/exports/changed-key/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            23.879999
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 252,
+        "vertices": 128,
+        "volume_mm3": 28518.898735,
+        "watertight": true
+      },
+      "file": "examples/exports/changed-key/C.stl",
+      "sha256": "6a4647efa3053964ee8747c04ba44273dd41be955ba3687bade98155e44d5291"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 444,
+        "vertices": 224,
+        "volume_mm3": 48670.83644,
+        "watertight": true
+      },
+      "file": "examples/exports/changed-key/D.stl",
+      "sha256": "199682da1781103613ea6cbbbdc4507cf7f2ba9f0f12963ae9917c863341da58"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            12.12,
+            24.120001,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 156,
+        "vertices": 80,
+        "volume_mm3": 16630.260587,
+        "watertight": true
+      },
+      "file": "examples/exports/paired-slide/A.stl",
+      "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            24.120001,
+            0.12,
+            24.120001
+          ],
+          [
+            47.880001,
+            35.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 13310.439108,
+        "watertight": true
+      },
+      "file": "examples/exports/paired-slide/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            12.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            23.879999
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 236,
+        "vertices": 120,
+        "volume_mm3": 26859.327535,
+        "watertight": true
+      },
+      "file": "examples/exports/paired-slide/C.stl",
+      "sha256": "9074f0300655246ccddeecbba52f6898975fae7053e02c42b670c63ff4465478"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.12,
+            0.12,
+            0.12
+          ],
+          [
+            47.880001,
+            47.880001,
+            47.880001
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 460,
+        "vertices": 232,
+        "volume_mm3": 50364.27644,
+        "watertight": true
+      },
+      "file": "examples/exports/paired-slide/D.stl",
+      "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            10.15,
+            20.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 156,
+        "vertices": 80,
+        "volume_mm3": 9438.970289,
+        "watertight": true
+      },
+      "file": "evidence/v3/run/custom/parts/A.stl",
+      "sha256": "b647315d55bdc48dc2f57bedccd0a2605fce341579891a997d50c8c3a8d52100"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            20.15,
+            0.15,
+            20.15
+          ],
+          [
+            39.849998,
+            29.85,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 0,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 128,
+        "vertices": 64,
+        "volume_mm3": 7556.298654,
+        "watertight": true
+      },
+      "file": "evidence/v3/run/custom/parts/B.stl",
+      "sha256": "c7335ab8bef19a8dc20460451107c7a25eec1a4bc988e95644ebf52c038b9974"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            19.85
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 252,
+        "vertices": 128,
+        "volume_mm3": 16258.971848,
+        "watertight": true
+      },
+      "file": "evidence/v3/run/custom/parts/C.stl",
+      "sha256": "1816d7ba2dae41f102267db2bdd870aadd777c3cab49cf4e55ec76aacf76f66d"
+    },
+    {
+      "audit": {
+        "bad_edges": 0,
+        "bad_winding_edges": 0,
+        "bounds_mm": [
+          [
+            0.15,
+            0.15,
+            0.15
+          ],
+          [
+            39.849998,
+            39.849998,
+            39.849998
+          ]
+        ],
+        "degenerate_triangles": 0,
+        "euler_characteristic": 2,
+        "nonmanifold_vertices": 0,
+        "surface_components": 1,
+        "triangles": 444,
+        "vertices": 224,
+        "volume_mm3": 27753.468919,
+        "watertight": true
+      },
+      "file": "evidence/v3/run/custom/parts/D.stl",
+      "sha256": "27ae839a011f0497e7d7095ea52d40807aa1c460e0b45c2ad256add0848591ed"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "project_id": "P09",
+  "reviewer": "/root/review_systems",
+  "role": "ordinary",
+  "implementation_participation": false,
+  "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+  "reviewed_tree": "0475a40ffa131bdde32760404586240d02a10de7",
+  "reviewed_source_sha256": "43482603f8c00feb61078d661a02f343809bf3848edbbc04765e66fd3147771e",
+  "binding_status": "historical binding recorded by this reviewer before filesystem loss; not newly recomputed here",
+  "verdict": "unable_to_verify",
+  "historical_verdict": "pass",
+  "review_status": "historical V1 completion summary; new raw evidence lost; final V3 full independent recheck required",
+  "evidence_status": "The V1 initial review actually completed, but its new scripts/reports/raw logs were lost before remote preservation. This recovery summary does not fabricate or link missing evidence.",
+  "current_reexecuted_P09_commands": 0,
+  "commands": [],
+  "findings": [],
+  "historical_open_important_or_critical_findings": 0,
+  "owner": "/root/p09",
+  "final_v3_recheck_required": true,
+  "report": "docs/reviews/systems-v1.md",
+  "v3_direction": "Fixed-input/config fault witness reduction using actual reruns and independent original-byte oracle, preserved failure class, explicit unknown handling, honest local minimality and original bundle retention."
+}

@@ -1,0 +1,72 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_name,width,height,r_frame_rate,nb_frames,duration",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4"
+      ],
+      "exit_code": 0,
+      "log": "video-command-0.log"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "log": "video-command-1.log"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/escape-cli/replay.mp4",
+        "-vf",
+        "select=eq(n\\,0)+eq(n\\,6)+eq(n\\,13)+eq(n\\,19)",
+        "-vsync",
+        "0",
+        "/workspace/scratch/d530513807aa/codex-random/singularity-route--d5305138--p04/docs/reviews/research-c-v3-evidence/decoded-%02d.png"
+      ],
+      "exit_code": 0,
+      "log": "video-command-2.log"
+    }
+  ],
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 700,
+        "height": 400,
+        "r_frame_rate": "20/1",
+        "duration": "1.000000",
+        "nb_frames": "20"
+      }
+    ]
+  },
+  "sha256": "b84016bdd0773c580241b01132c57484812474b2cf5b9a065a8d4e5a7d9a9af0",
+  "decoded_all_frames": true,
+  "selected_frame_indices": [
+    0,
+    6,
+    13,
+    19
+  ],
+  "inspection": "Selected actual decoded frames; no real-time playback claim."
+}

@@ -1,0 +1,29 @@
+{
+  "checks": 3,
+  "elapsed_seconds": 0.145515,
+  "minimality": "one_minimal",
+  "operations": 2,
+  "original_operations": 2,
+  "original_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+  "reason": "deletion_reduction",
+  "reduced_sha256": "a142db7d1db2fa16db2359baa285a4b4fdae0cd4a73b1dcdbd6fb2dc5d5abc7c",
+  "retained_ids": [
+    "op0",
+    "op1"
+  ],
+  "status": "nonlinearizable",
+  "trials": [
+    {
+      "from_operations": 2,
+      "reason": "witness_found",
+      "removed": "op0",
+      "status": "linearizable"
+    },
+    {
+      "from_operations": 2,
+      "reason": "witness_found",
+      "removed": "op1",
+      "status": "linearizable"
+    }
+  ]
+}

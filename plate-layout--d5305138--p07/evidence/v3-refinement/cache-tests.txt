@@ -1,0 +1,56 @@
+test_biological_only_latin_constraints (test_feasibility.ConstructiveTests.test_biological_only_latin_constraints) ... ok
+test_deterministic_initializer_replay (test_feasibility.ConstructiveTests.test_deterministic_initializer_replay) ... ok
+test_disconnected_unequal_components_with_control_and_isolate (test_feasibility.ConstructiveTests.test_disconnected_unequal_components_with_control_and_isolate) ... ok
+test_full_96_and_384_need_no_soft_swaps (test_feasibility.ConstructiveTests.test_full_96_and_384_need_no_soft_swaps) ... ok
+test_many_biological_groups_fit_default_initializer_budget (test_feasibility.ConstructiveTests.test_many_biological_groups_fit_default_initializer_budget) ... ok
+test_node_and_work_limits_produce_unknown (test_feasibility.ConstructiveTests.test_node_and_work_limits_produce_unknown) ... ok
+test_nonadjacent_fixed_component_conflict_is_proved (test_feasibility.ConstructiveTests.test_nonadjacent_fixed_component_conflict_is_proved) ... ok
+test_odd_geometry_unequal_counts_and_fixed_identity (test_feasibility.ConstructiveTests.test_odd_geometry_unequal_counts_and_fixed_identity) ... ok
+test_resealed_initial_witness_corruption_is_rejected (test_feasibility.ConstructiveTests.test_resealed_initial_witness_corruption_is_rejected) ... ok
+test_sparse_counted_empty_value_with_caps (test_feasibility.ConstructiveTests.test_sparse_counted_empty_value_with_caps) ... ok
+test_supported_maximum_size_without_recursion_failure (test_feasibility.ConstructiveTests.test_supported_maximum_size_without_recursion_failure) ... ok
+test_three_colors_with_joint_row_and_column_caps (test_feasibility.ConstructiveTests.test_three_colors_with_joint_row_and_column_caps) ... ok
+test_bookkeeping_changes_do_not_invalidate_source (test_manifest.StableManifestTests.test_bookkeeping_changes_do_not_invalidate_source) ... ok
+test_changed_source_is_rejected (test_manifest.StableManifestTests.test_changed_source_is_rejected) ... ok
+test_protocol_and_input_are_bound (test_manifest.StableManifestTests.test_protocol_and_input_are_bound) ... ok
+test_checkerboard_is_zero (test_v0.SemanticProbe.test_checkerboard_is_zero) ... ok
+test_exact_solver_against_independent_enumeration (test_v0.SemanticProbe.test_exact_solver_against_independent_enumeration) ... ok
+test_known_confounding (test_v0.SemanticProbe.test_known_confounding) ... ok
+test_sparse_degenerate_axis_is_not_false_zero (test_v0.SemanticProbe.test_sparse_degenerate_axis_is_not_false_zero) ... ok
+test_adjacency_independent_set_proof (test_workflow.ConstraintTests.test_adjacency_independent_set_proof) ... ok
+test_asymmetric_capacity_targets_known_answer (test_workflow.ConstraintTests.test_asymmetric_capacity_targets_known_answer) ... ok
+test_biological_identity_spans_aliquots (test_workflow.ConstraintTests.test_biological_identity_spans_aliquots) ... ok
+test_cap_upper_bound_proof (test_workflow.ConstraintTests.test_cap_upper_bound_proof) ... ok
+test_empty_and_fully_reserved_plate (test_workflow.ConstraintTests.test_empty_and_fully_reserved_plate) ... ok
+test_fixed_position_conflict_proof (test_workflow.ConstraintTests.test_fixed_position_conflict_proof) ... ok
+test_fixed_seed_entire_document_replay (test_workflow.ConstraintTests.test_fixed_seed_entire_document_replay) ... ok
+test_incremental_swaps_match_fresh_recomputation (test_workflow.ConstraintTests.test_incremental_swaps_match_fresh_recomputation) ... ok
+test_zero_budget_failure_not_called_infeasible (test_workflow.ConstraintTests.test_zero_budget_failure_not_called_infeasible) ... ok
+test_controls_on_edges_but_never_reserved (test_workflow.InputTests.test_controls_on_edges_but_never_reserved) ... ok
+test_csv_manifest_import_embeds_metadata (test_workflow.InputTests.test_csv_manifest_import_embeds_metadata) ... ok
+test_duplicate_display_names_are_not_duplicate_ids (test_workflow.InputTests.test_duplicate_display_names_are_not_duplicate_ids) ... ok
+test_duplicate_ids_fail (test_workflow.InputTests.test_duplicate_ids_fail) ... ok
+test_empty_identity_fails (test_workflow.InputTests.test_empty_identity_fails) ... ok
+test_extended_row_names_round_trip (test_workflow.InputTests.test_extended_row_names_round_trip) ... ok
+test_json_duplicate_keys_and_nan_rejected (test_workflow.InputTests.test_json_duplicate_keys_and_nan_rejected) ... ok
+test_noncanonical_wells_fail (test_workflow.InputTests.test_noncanonical_wells_fail) ... ok
+test_nonfinite_weight_and_boolean_replicates_fail (test_workflow.InputTests.test_nonfinite_weight_and_boolean_replicates_fail) ... ok
+test_overcapacity_proof (test_workflow.InputTests.test_overcapacity_proof) ... ok
+test_unknown_fields_fail (test_workflow.InputTests.test_unknown_fields_fail) ... ok
+test_candidate_corruption_detected_independently (test_workflow.PersistenceTests.test_candidate_corruption_detected_independently) ... ok
+test_changed_csv_fails (test_workflow.PersistenceTests.test_changed_csv_fails) ... ok
+test_cli_round_trip_and_error_exit (test_workflow.PersistenceTests.test_cli_round_trip_and_error_exit) ... ok
+test_csv_coordinate_indices_match_known_order (test_workflow.PersistenceTests.test_csv_coordinate_indices_match_known_order) ... ok
+test_forced_export_removes_only_previous_generated_artifacts (test_workflow.PersistenceTests.test_forced_export_removes_only_previous_generated_artifacts) ... ok
+test_hash_detects_unsealed_changes (test_workflow.PersistenceTests.test_hash_detects_unsealed_changes) ... ok
+test_no_unrequested_overwrite (test_workflow.PersistenceTests.test_no_unrequested_overwrite) ... ok
+test_saved_plan_and_both_csv_orders_reopen (test_workflow.PersistenceTests.test_saved_plan_and_both_csv_orders_reopen) ... ok
+test_semantic_verifier_catches_resealed_duplicate_unit (test_workflow.PersistenceTests.test_semantic_verifier_catches_resealed_duplicate_unit) ... ok
+test_semantic_verifier_catches_resealed_score (test_workflow.PersistenceTests.test_semantic_verifier_catches_resealed_score) ... ok
+test_unknown_and_missing_csv_wells_fail (test_workflow.PersistenceTests.test_unknown_and_missing_csv_wells_fail) ... ok
+test_unsafe_previous_bundle_manifest_rejected (test_workflow.PersistenceTests.test_unsafe_previous_bundle_manifest_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.404s
+
+OK

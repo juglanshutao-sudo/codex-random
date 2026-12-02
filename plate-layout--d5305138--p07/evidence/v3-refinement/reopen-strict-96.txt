@@ -1,0 +1,8 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout export examples/v3-refinement/output-strict-96/plan.json --out tmp/v3-refinement/reopened-strict-96 --formats csv,svg,pdf
+STDOUT
+Reopened frozen plan 3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989; regenerated 15 files in tmp/v3-refinement/reopened-strict-96.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.214272

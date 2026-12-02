@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/v3/four-color-96.json --seed 96 --candidates 2 --iterations 1000 --method heuristic --out examples/v3/output-four-color-96 --formats csv
+STDOUT
+FROZEN cbb00778d78c05b1a72438d5199a982b734e02f59e5d41d893b23bf1e1926819
+5 files written to examples/v3/output-four-color-96
+96 sample units; objective 0.000000; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.161084

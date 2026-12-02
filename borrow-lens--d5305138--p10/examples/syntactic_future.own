@@ -1,0 +1,17 @@
+# The use branch is false in concrete booleans, but still in the syntactic CFG.
+# The NLL model deliberately keeps the reference live at write document.
+owner document
+ref reader
+bool take_use = false
+entry start
+
+start:
+  new document
+  borrow reader = &document
+  write document
+  branch take_use ? read : done
+read:
+  use reader
+  return
+done:
+  return

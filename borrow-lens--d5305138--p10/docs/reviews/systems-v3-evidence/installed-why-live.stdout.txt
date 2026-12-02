@@ -1,0 +1,24 @@
+Borrow Lens 1.1.0 | WITNESSED ERROR: concrete input reaches a violation
+Source: /workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own | lifetime: nll
+Model: custom ownership IR; this is not a Rust compiler.
+Static may diagnostics: 1 | saved witnesses: 1
+Concrete inputs: 2/2 | states: 12 | complete: true
+Concrete scope: all_boolean_inputs | closed cycles: 0
+
+D001 BL004 [confirmed] /workspace/scratch/d530513807aa/codex-random/borrow-lens--d5305138--p10/examples/loop_conflict.own:15:3
+  write of 'buffer' may conflict with shared loan L1
+    write buffer
+    ^^^^^^^^^^^^
+  Loan L1 starts at line 9: borrow reader = &buffer
+  Why live [STATIC CFG; not an execution witness]: 'reader'
+  Shortest use-before-rebind path (2 edges): n5(line 15) -> n6(line 16) -> n3(line 12)
+  Next use at line 12: use reader
+  Branch feasibility is not checked; this is not continuation after the error.
+  Replayable witness: W001
+
+W001 inputs: stop=false
+  Executed path: n0 -> n1 -> n2 -> n3 -> n4 -> n5
+  First violation: BL004 at line 15
+
+Save evidence with --format json --output report.json --witness-dir witnesses.
+Replay a saved witness: python -m borrow_lens replay SOURCE witnesses/W001.json

@@ -1,0 +1,5 @@
+{"clock":"monotonic_ns","format":"history-witness/v1","initial":["ticket"],"model":"queue","type":"meta"}
+{"args":{},"client":"worker2","id":"op0","op":"dequeue","time":452279,"type":"invoke"}
+{"client":"worker2","id":"op0","result":{"empty":false,"value":"ticket"},"time":457397,"type":"ok"}
+{"args":{},"client":"worker1","id":"op1","op":"dequeue","time":517849,"type":"invoke"}
+{"client":"worker1","id":"op1","result":{"empty":true},"time":521053,"type":"ok"}

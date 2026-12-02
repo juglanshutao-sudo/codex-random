@@ -1,0 +1,81 @@
+{
+  "week": {
+    "status": "optimal",
+    "nodes": 8753,
+    "assignment": {
+      "desk-1": "Jo",
+      "tech-1": "Kai",
+      "desk-2": "Lin",
+      "tech-2": "Jo",
+      "desk-3": "Sam",
+      "tech-3": "Kai",
+      "desk-4": "Lin",
+      "tech-4": "Jo",
+      "desk-5": "Sam",
+      "tech-5": "Kai"
+    },
+    "objective": [
+      0,
+      26
+    ],
+    "dead_end": null
+  },
+  "illness": {
+    "status": "optimal",
+    "nodes": 61,
+    "assignment": {
+      "desk-1": "Jo",
+      "tech-1": "Kai",
+      "desk-2": "Lin",
+      "tech-2": "Jo",
+      "desk-3": "Sam",
+      "tech-3": "Kai",
+      "desk-4": "Lin",
+      "tech-4": "Kai",
+      "desk-5": "Sam",
+      "tech-5": "Kai"
+    },
+    "objective": [
+      1,
+      28
+    ],
+    "dead_end": null
+  },
+  "conflict": {
+    "status": "infeasible",
+    "nodes": 1,
+    "assignment": null,
+    "objective": null,
+    "dead_end": {
+      "slot": "desk-1",
+      "partial": {},
+      "exclusions": {
+        "Jo": "unavailable",
+        "Kai": "locked to Jo",
+        "Lin": "locked to Jo",
+        "Sam": "locked to Jo"
+      }
+    }
+  },
+  "cutoff": {
+    "status": "unknown",
+    "nodes": 12,
+    "assignment": {
+      "desk-1": "Jo",
+      "tech-1": "Kai",
+      "desk-2": "Lin",
+      "tech-2": "Jo",
+      "desk-3": "Sam",
+      "tech-3": "Kai",
+      "desk-4": "Lin",
+      "tech-4": "Jo",
+      "desk-5": "Sam",
+      "tech-5": "Kai"
+    },
+    "objective": [
+      0,
+      26
+    ],
+    "dead_end": null
+  }
+}

@@ -1,0 +1,20 @@
+test_resume_cannot_write_solution_over_input_checkpoint (tests.test_resume_cli.ResumeCliTests.test_resume_cannot_write_solution_over_input_checkpoint) ... FAIL
+
+======================================================================
+FAIL: test_resume_cannot_write_solution_over_input_checkpoint (tests.test_resume_cli.ResumeCliTests.test_resume_cannot_write_solution_over_input_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/tests/test_resume_cli.py", line 47, in test_resume_cannot_write_solution_over_input_checkpoint
+    self.cli('resume',self.recipe,self.checkpoint,'--checkpoint-out',branch,'-o',self.checkpoint,'--pause-after','1',code=2)
+  File "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/tests/test_resume_cli.py", line 24, in cli
+    self.assertEqual(run.returncode,code,run.stdout+'\n'+run.stderr)
+AssertionError: 0 != 2 : Search ready / analysis / checkpoint /workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/tmp9kt1f_iv/branch.gz
+unknown / manual_pause / full_disassembly / expanded 1, discovered 1 / total work 2 / resumable=True
+Certificate: /workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/tmp9kt1f_iv/search.gz
+
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.230s
+
+FAILED (failures=1)

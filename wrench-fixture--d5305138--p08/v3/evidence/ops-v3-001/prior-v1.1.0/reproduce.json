@@ -1,0 +1,557 @@
+{
+  "started_utc": "2026-12-02T12:15:45.345537+00:00",
+  "version": "1.1.0",
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_bad_scaling_still_has_exact_support_evidence (test_adaptive.AdaptiveAdversarialChecks.test_bad_scaling_still_has_exact_support_evidence) ... ok\ntest_exact_endpoint_is_a_point (test_adaptive.AdaptiveAdversarialChecks.test_exact_endpoint_is_a_point) ... ok\ntest_independent_product_edge_oracle_across_nonzero_slices (test_adaptive.AdaptiveAdversarialChecks.test_independent_product_edge_oracle_across_nonzero_slices) ... ok\ntest_invalid_budget_tolerance_and_geometry_are_rejected (test_adaptive.AdaptiveAdversarialChecks.test_invalid_budget_tolerance_and_geometry_are_rejected) ... ok\ntest_lp_runtime_failure_uses_proven_exact_fallback (test_adaptive.AdaptiveAdversarialChecks.test_lp_runtime_failure_uses_proven_exact_fallback) ... ok\ntest_origin_change_requires_moment_shear (test_adaptive.AdaptiveAdversarialChecks.test_origin_change_requires_moment_shear) ... ok\ntest_rehashed_lp_residual_and_target_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_lp_residual_and_target_tampering_rejected) ... ok\ntest_rehashed_polygon_history_and_count_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_polygon_history_and_count_tampering_rejected) ... ok\ntest_report_roundtrip_exact_and_replay_has_no_numeric_imports (test_adaptive.AdaptiveAdversarialChecks.test_report_roundtrip_exact_and_replay_has_no_numeric_imports) ... ok\ntest_rotation_matches_independent_geometry (test_adaptive.AdaptiveAdversarialChecks.test_rotation_matches_independent_geometry) ... ok\ntest_translated_coordinate_frame_preserves_exact_slice (test_adaptive.AdaptiveAdversarialChecks.test_translated_coordinate_frame_preserves_exact_slice) ... ok\ntest_geometry_edit_is_si_and_roundtrips (test_adaptive.AdaptivePersistenceChecks.test_geometry_edit_is_si_and_roundtrips) ... ok\ntest_real_refine_replay_cli_and_wrong_binding (test_adaptive.AdaptivePersistenceChecks.test_real_refine_replay_cli_and_wrong_binding) ... ok\ntest_budget_is_not_goal_success (test_adaptive.ExactAdaptiveChecks.test_budget_is_not_goal_success) ... ok\ntest_changed_design_rejects_old_report (test_adaptive.ExactAdaptiveChecks.test_changed_design_rejects_old_report) ... ok\ntest_diagonal_segment_requires_distance_check (test_adaptive.ExactAdaptiveChecks.test_diagonal_segment_requires_distance_check) ... ok\ntest_disabled_point_needs_no_lp (test_adaptive.ExactAdaptiveChecks.test_disabled_point_needs_no_lp) ... ok\ntest_empty_slice_tiny_outside_is_exact (test_adaptive.ExactAdaptiveChecks.test_empty_slice_tiny_outside_is_exact) ... ok\ntest_exact_diamond_enclosure_and_replay (test_adaptive.ExactAdaptiveChecks.test_exact_diamond_enclosure_and_replay) ... ok\ntest_rectangle_has_known_exact_area (test_adaptive.ExactAdaptiveChecks.test_rectangle_has_known_exact_area) ... ok\ntest_tamper_rehashed_support_and_allocation (test_adaptive.ExactAdaptiveChecks.test_tamper_rehashed_support_and_allocation) ... ok\ntest_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 8.176s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "v3/study.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "opposed_zero 8 fixed gap 0.0 adaptive gap 0.0 target_met\nopposed_zero 16 fixed gap 0.0 adaptive gap 0.0 target_met\nopposed_zero 32 fixed gap 0.0 adaptive gap 0.0 target_met\nopposed_torque 8 fixed gap 15.540573797716227 adaptive gap 0.0 budget_exhausted\nopposed_torque 16 fixed gap 0.0 adaptive gap 0.0 target_met\nopposed_torque 32 fixed gap 0.0 adaptive gap 0.0 target_met\nrectangle 8 fixed gap 0.0 adaptive gap 0.0 target_met\nrectangle 16 fixed gap 0.0 adaptive gap 0.0 target_met\nrectangle 32 fixed gap 0.0 adaptive gap 0.0 target_met\nbench 8 fixed gap 32.06100048226695 adaptive gap 6.255397995728755 budget_exhausted\nbench 16 fixed gap 6.022431835610677 adaptive gap 1.305248838312194 budget_exhausted\nbench 32 fixed gap 4.885178831284197e-11 adaptive gap 0.0 target_met\nthin_rotated 8 fixed gap 1.1999999999999993 adaptive gap 0.0 budget_exhausted\nthin_rotated 16 fixed gap 1.1999999999999993 adaptive gap 0.0 target_met\nthin_rotated 32 fixed gap 1.1999999999999993 adaptive gap 0.0 target_met\nsegment 8 fixed gap 0.0 adaptive gap 0.0 target_met\ndisabled_point 8 fixed gap 0.0 adaptive gap 0.0 target_met\noutside_moment 8 fixed gap 0.0 adaptive gap 0.0 empty\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/bench_fixture.json",
+        "--out",
+        "v3/evidence/v1-regression/bench",
+        "--case",
+        "drilling",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=—             alpha=0.47947 box=infeasible_certified\nReport: v3/evidence/v1-regression/bench/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "v3/evidence/v1-regression/bench/design.resolved.json",
+        "--out",
+        "v3/evidence/v1-regression/reopened",
+        "--case",
+        "drilling",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=—             alpha=0.47947 box=infeasible_certified\nReport: v3/evidence/v1-regression/reopened/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/opposed_jaws.json",
+        "--out",
+        "v3/evidence/v1-regression/opposed",
+        "--case",
+        "lever_overload",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "lift                   feasible                      normal=40 N          alpha=2 box=feasible\ntorque                 feasible                      normal=40 N          alpha=2 box=feasible\nlever_overload         infeasible_certified          normal=—             alpha=0.869565 box=infeasible_certified\nReport: v3/evidence/v1-regression/opposed/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "examples/single_contact.json",
+        "--out",
+        "v3/evidence/v1-regression/single",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "boundary               feasible                      normal=40 N          alpha=2.5 box=feasible\nfriction_failure       infeasible_certified          normal=—             alpha=0 box=infeasible_certified\nmoment_failure         infeasible_certified          normal=—             alpha=0 box=infeasible_certified\nReport: v3/evidence/v1-regression/single/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "v3/evidence/v1-regression/low.json",
+        "--name",
+        "Reduced-friction jaws",
+        "--mu",
+        "left_jaw=0.2",
+        "--mu",
+        "right_jaw=0.2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Saved and reopened v3/evidence/v1-regression/low.json; SHA-256 796d3834f527ab2ce15d4d5c7545bc74be1ba3703e43fa150f5c944dc30593e5\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "v3/evidence/v1-regression/missing.json",
+        "--name",
+        "Left support unavailable",
+        "--disable",
+        "support_A"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Saved and reopened v3/evidence/v1-regression/missing.json; SHA-256 f33665062fb34543cdb89585e2f0a3bfa696d300ae91cd154d15c5ca0af1de52\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "compare",
+        "examples/bench_fixture.json",
+        "v3/evidence/v1-regression/low.json",
+        "v3/evidence/v1-regression/missing.json",
+        "--out",
+        "v3/evidence/v1-regression/comparison",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Compared 3 designs over 4 identical cases; v3/evidence/v1-regression/comparison/comparison.csv\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "examples/opposed_jaws.json",
+        "--case",
+        "lift",
+        "--parameter",
+        "mu",
+        "--contact",
+        "left",
+        "--values",
+        "0,0.1,0.2,0.25,0.3,0.5,0.75,1",
+        "--out",
+        "v3/evidence/v1-regression/friction-scan",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Solved 8 scan points; v3/evidence/v1-regression/friction-scan/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "examples/bench_fixture.json",
+        "--case",
+        "drilling",
+        "--parameter",
+        "load",
+        "--values",
+        "0,0.5,1,1.5,1.7,1.8,2",
+        "--out",
+        "v3/evidence/v1-regression/load-scan",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Solved 7 scan points; v3/evidence/v1-regression/load-scan/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "v3/examples/edited_fixture.json",
+        "--name",
+        "Offset jaw / revised capacity",
+        "--position-m",
+        "left_jaw=-0.065,0.004",
+        "--normal",
+        "left_jaw=1,0.08",
+        "--mu",
+        "right_jaw=0.32",
+        "--cap",
+        "support_A=105"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Saved and reopened v3/examples/edited_fixture.json; SHA-256 517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "validate",
+        "v3/examples/edited_fixture.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"valid\": true,\n  \"name\": \"Offset jaw / revised capacity\",\n  \"contacts\": 4,\n  \"available_contacts\": 4,\n  \"cases\": 4,\n  \"sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"internal_units\": \"m, N, N*m\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/examples/edited_fixture.json",
+        "--case",
+        "drilling",
+        "--out",
+        "v3/demo/edited",
+        "--budget",
+        "32",
+        "--tolerance",
+        "0.05"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "target_met: 24/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved v3/demo/edited/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "replay",
+        "v3/demo/edited/design.resolved.json",
+        "v3/demo/edited/certificate.json",
+        "--out",
+        "v3/demo/edited/replay-command.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"0cb59186253c8f3c6adf5ab16a127fdabd93ad116fcd9056a0e0ffb842b90170\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture.replay",
+        "v3/demo/edited/design.resolved.json",
+        "v3/demo/edited/certificate.json",
+        "--out",
+        "v3/demo/edited/replay-standalone.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"0cb59186253c8f3c6adf5ab16a127fdabd93ad116fcd9056a0e0ffb842b90170\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "examples/bench_fixture.json",
+        "--case",
+        "drilling",
+        "--out",
+        "v3/demo/budget-limit",
+        "--budget",
+        "8",
+        "--tolerance",
+        "0.05"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "stdout": "budget_exhausted: 8/8 support LP calls; distance upper N=25.346878822192316; independent replay passed\nSaved v3/demo/budget-limit/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "examples/bench_fixture.json",
+        "--case",
+        "drilling",
+        "--out",
+        "v3/demo/bench",
+        "--budget",
+        "32",
+        "--tolerance",
+        "0.05"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "target_met: 22/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved v3/demo/bench/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/examples/segment.json",
+        "--case",
+        "slice",
+        "--out",
+        "v3/evidence/segment",
+        "--budget",
+        "16",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "target_met: 6/16 support LP calls; distance upper N=0.0; independent replay passed\nSaved v3/evidence/segment/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/examples/disabled_point.json",
+        "--case",
+        "slice",
+        "--out",
+        "v3/evidence/disabled_point",
+        "--budget",
+        "16",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "target_met: 0/16 support LP calls; distance upper N=0.0; independent replay passed\nSaved v3/evidence/disabled_point/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/examples/outside_moment.json",
+        "--case",
+        "slice",
+        "--out",
+        "v3/evidence/outside_moment",
+        "--budget",
+        "16",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "empty: 0/16 support LP calls; distance upper N=None; independent replay passed\nSaved v3/evidence/outside_moment/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "replay",
+        "examples/bench_fixture.json",
+        "v3/demo/edited/certificate.json",
+        "--out",
+        "v3/evidence/wrong-design-replay.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 4,
+      "exit_code": 4,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"design binding mismatch; a changed design needs a new analysis\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "examples/bench_fixture.json",
+        "--out",
+        "v3/evidence/invalid-edit.json",
+        "--position-m",
+        "left_jaw=oops"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "wrench-fixture: --position-m: expected two finite numbers\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "replay",
+        "v3/demo/edited/design.resolved.json",
+        "v3/evidence/tampered-certificate.json",
+        "--out",
+        "v3/evidence/tampered-replay.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 4,
+      "exit_code": 4,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"support upper bound arithmetic mismatch\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "v3/make_figures.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--no-build-isolation",
+        "--no-cache-dir",
+        "--upgrade",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out/v3-package-check",
+        "."
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Processing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: wrench-fixture\n  Building wheel for wrench-fixture (pyproject.toml): started\n  Building wheel for wrench-fixture (pyproject.toml): finished with status 'done'\n  Created wheel for wrench-fixture: filename=wrench_fixture-1.1.0-py3-none-any.whl size=48606 sha256=732ef86ebe6e68eceac9727cd2c0649037954649af2fab177f06eaf3bdbaefba\n  Stored in directory: /tmp/pip-ephem-wheel-cache-fadxevn_/wheels/55/5a/70/511819f4bca08e57eb3d92bbefcb6f6100ae43c1dc83a4781f\nSuccessfully built wrench-fixture\nInstalling collected packages: wrench-fixture\nSuccessfully installed wrench-fixture-1.1.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
+        "validate",
+        "../v3/examples/edited_fixture.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"valid\": true,\n  \"name\": \"Offset jaw / revised capacity\",\n  \"contacts\": 4,\n  \"available_contacts\": 4,\n  \"cases\": 4,\n  \"sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"internal_units\": \"m, N, N*m\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
+        "refine",
+        "../examples/opposed_jaws.json",
+        "--case",
+        "lift",
+        "--out",
+        "../v3/evidence/installed-refine",
+        "--budget",
+        "16",
+        "--no-render"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "target_met: 8/16 support LP calls; distance upper N=0.0; independent replay passed\nSaved ../v3/evidence/installed-refine/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture.replay as rp;assert Path(rp.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());result=rp.main(sys.argv[1:]);assert not any(n in sys.modules for n in ['numpy','scipy','matplotlib']);raise SystemExit(result)",
+        "../v3/evidence/installed-refine/design.resolved.json",
+        "../v3/evidence/installed-refine/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\",\n  \"report_sha256\": \"c369f68ca0218d178f3095468e8f0fa0773f8375133029bc0b00a1c5f015d0ee\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 8,\n  \"history_states_checked\": 9,\n  \"area_inner_exact\": \"3200\",\n  \"area_outer_exact\": \"3200\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "tests_passed": 47,
+  "v1_cli_workflows": 9,
+  "v1_reopened_report_equal": true,
+  "v3_cli_workflows": 13,
+  "bad_scaling_max_raw_support_difference_n": 480.00000000000006,
+  "installed_copy_checks": 3,
+  "completed_utc": "2026-12-02T12:16:30.515351+00:00"
+}

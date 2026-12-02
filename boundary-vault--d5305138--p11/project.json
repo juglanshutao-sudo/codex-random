@@ -1,0 +1,169 @@
+{
+  "project_id": "20261202-d5305138-P11",
+  "batch_id": "20261202-d5305138",
+  "slot": "P11",
+  "title": "内容边界快照 · Boundary Vault",
+  "category": "G",
+  "core_mechanism": "C++ FastCDC 与不可变内容寻址，逐块及整文件验证后原子发布恢复目录；全图可达性审计和排他锁下显式残留清理，旧计划或损坏项阻止删除",
+  "path": "boundary-vault--d5305138--p11",
+  "owner": "/root/p11",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.0",
+  "run": "make demo",
+  "demo": "evidence/demo/boundaries.png",
+  "review": "docs/reviews/systems-v3.md",
+  "research": false,
+  "interface": "Linux CLI with JSON output",
+  "technologies": [
+    "C++20",
+    "Python standard library",
+    "SHA-256",
+    "zlib",
+    "POSIX directory descriptors and fsync"
+  ],
+  "demand_evidence": [
+    {
+      "url": "https://restic.readthedocs.io/en/stable/040_backup.html",
+      "observed": "官方工作流包含目录快照、重复备份去重、输入与实际存储字节统计",
+      "inference": "版本化工程目录需要可复核的内容复用与存储账目；未做用户访谈或市场规模推断"
+    },
+    {
+      "url": "https://restic.readthedocs.io/en/stable/050_restore.html",
+      "observed": "官方恢复流程按快照ID指定目标，并说明原位恢复中断可留下不完整状态",
+      "inference": "本项目采用新目录暂存、校验后原子发布的明确恢复边界"
+    }
+  ],
+  "references": [
+    "https://files.usenix.org/s3fs-public/cdn/atc16-paper-xia.pdf",
+    "https://github.com/restic/restic/blob/master/doc/design.rst",
+    "https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html"
+  ],
+  "evidence": [
+    "evidence/v1-tests.txt",
+    "evidence/failure-probes.json",
+    "evidence/demo/results.json",
+    "evidence/package-check.json",
+    "evidence/v2/original-probe-before.json",
+    "evidence/v2/original-probe-after.json",
+    "evidence/v2/tests-green.txt",
+    "evidence/v3/all-tests.txt",
+    "evidence/v3/recovery-probes.json",
+    "evidence/v3/package-check.json",
+    "evidence/v3/source-manifest.json"
+  ],
+  "limitations": [
+    "Linux 本地普通文件目录，未加密未认证；源应用需静止；全库扫描未做长期负载或自动保留策略验证。",
+    "未加密且未认证，不称为安全备份系统",
+    "仅Linux本地普通文件与目录，符号链接和特殊文件拒收",
+    "非跨文件瞬时快照；源应用需静止",
+    "进程中断验证不等同物理断电验证",
+    "recover仅清理通过验证的无引用项；未知/损坏项阻止清理，不重建丢失快照或修复损坏",
+    "依赖正常写入者遵守flock；不保证抵抗恶意同用户在最后检查/unlink之间的并发替换",
+    "恢复清理执行全仓库扫描/哈希，尚无索引或自动保留策略"
+  ],
+  "reference_urls": [
+    "https://files.usenix.org/s3fs-public/cdn/atc16-paper-xia.pdf",
+    "https://github.com/restic/restic/blob/master/doc/design.rst",
+    "https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html"
+  ],
+  "review_status": "pass",
+  "iterations": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/systems-v1.md",
+    "review_status": "V1 changes_required; V2 correction and V3 recover implemented, pending independent recheck",
+    "iterations": {
+      "v1": "independently_reviewed_changes_required",
+      "v2": "P11-SYS-001_fixed_pending_independent_recheck",
+      "v3": "recover_implemented_pending_independent_recheck"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "C++ FastCDC内容定义分块、SHA-256不可变内容寻址、fsync原子快照发布与逐块/整文件校验的新目录恢复；全图可达性验证和排他锁下显式残留清理",
+  "current_mechanism": "C++ FastCDC 与不可变内容寻址，逐块及整文件验证后原子发布恢复目录；全图可达性审计和排他锁下显式残留清理，旧计划或损坏项阻止删除",
+  "run_cwd": "boundary-vault--d5305138--p11",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/demo/boundaries.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/systems-v3.json",
+        "reviewer": "/root/review_systems",
+        "role": "ordinary",
+        "verdict": "pass",
+        "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "reviewed_project_tree": "a6b3a82fc5bddd09e94135a4484ec456de39b126",
+        "canonical_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+        "report_sha256": "0862aa4aa48ea2369fa5f2c083ef1974f0d4f4204e79cdfce4e866d3f3234ef4",
+        "findings": [
+          {
+            "id": "P11-SYS-001",
+            "severity": "Important",
+            "status": "closed",
+            "owner": "/root/p11",
+            "recheck_result": "Byte-identical original trigger now verify3/restore3/target absent. Original assertion exit1 is expected. Independent UTF8 4096 succeeds,4097 rejects."
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/systems-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/systems-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/recovery-probes.json",
+    "evidence/v3/package-check.json",
+    "docs/reviews/systems-v3.md"
+  ],
+  "verification_summary": "31 项作者测试、148 条恢复 CLI、31 次恢复字节对照；独立 reviewer 原 4097 字节路径触发与相邻边界复验关闭 Important，真实 unlink 中断再续和旧计划拒绝通过。",
+  "negative_results": [
+    "未知或损坏残留会阻止清理；recover 不重建丢失快照或修复损坏。",
+    "进程退出探针不等于物理断电，合作 flock 不防恶意同用户在最后检查与 unlink 间替换。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+    "reviewed_commits": [
+      "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

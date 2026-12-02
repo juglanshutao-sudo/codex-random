@@ -1,0 +1,159 @@
+{
+  "project_id": "20261202-d5305138-P10",
+  "batch_id": "20261202-d5305138",
+  "slot": "P10",
+  "title": "借用路径镜 · Borrow Lens",
+  "category": "G",
+  "core_mechanism": "自定义所有权 IR 上的 CFG 活跃性与 may 固定点，独立具体解释器交叉核验；新增最短 syntactic future-use 路径，严格区分静态解释与可执行错误见证",
+  "path": "borrow-lens--d5305138--p10",
+  "owner": "/root/p10",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.0",
+  "run": "python3 -m borrow_lens analyze examples/last_use.own --details",
+  "demo": "evidence/v3/loop-conflict.png",
+  "preview_kind": "Graphviz render of actual exported CFG; not a browser screenshot",
+  "review": "docs/reviews/systems-v3.md",
+  "research": false,
+  "demand_evidence": [
+    {
+      "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+      "read_at": "2026-12-02",
+      "observation": "官方教程专门解释借用冲突与last-use结束借用，并说明学习者容易困惑",
+      "inference": "逐点状态与可重放实例适合所有权学习；学习效率尚未经用户实验验证"
+    },
+    {
+      "url": "https://github.com/rust-lang/polonius",
+      "read_at": "2026-12-02",
+      "observation": "官方仓库提供facts生成、算法选择和tuple输出的实验工作流",
+      "inference": "小型独立语言加JSON/解释器对照可支持可审计的编译器教学实验"
+    }
+  ],
+  "references": [
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "https://rustc-dev-guide.rust-lang.org/borrow-check.html",
+    "https://rust-lang.github.io/polonius/rules/loans.html",
+    "https://github.com/rust-lang/polonius"
+  ],
+  "validation": {
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "evidence_command": "python3 scripts/reproduce.py",
+    "unit_tests": 48,
+    "generated_cfgs": 180,
+    "evidence_cases": 13,
+    "offline_install_verified": true,
+    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
+    "explanation_cfgs": 96,
+    "explanation_queries": 1920
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "limitations": [
+    "自定义教学 IR，不兼容 Rust 或完整 Polonius；不含字段、函数、reborrow、泛型生命周期、析构、unsafe 或并发。",
+    "Custom IR, not Rust compatibility or a Polonius implementation",
+    "NLL uses syntactic CFG future-use; concrete branches do not refine lifetime reachability",
+    "Static unions lose correlations and continue after potential faults",
+    "Concrete execution stops at first error per input; incomplete budgets never prove safety",
+    "No fields, functions, reborrows, lifetime generics, destructors, unsafe or concurrency"
+  ],
+  "license": "MIT",
+  "review_history": [
+    {
+      "stage": "V2",
+      "version": "1.0.0",
+      "reviewer": "/root/review_systems",
+      "verdict": "pass",
+      "findings": 0,
+      "report": "docs/reviews/systems-v1.md",
+      "reviewed_source_sha256": "e42a5e03c829975f1bffc8da5e242e87da419375c7f8d7d0acd4cc110b27e416"
+    }
+  ],
+  "v3_evidence": "evidence/v3/summary.json",
+  "v3_report": "docs/v3-report.md",
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "phases": {
+      "V0": "completed: frozen lexical baseline fails a known NLL case",
+      "V1": "implemented and locally verified",
+      "V2": "completed: independent pass with no findings; no-change recheck, no fabricated fix",
+      "V3": "implemented: shortest syntactic future-use explanations, CLI/JSON/focused DOT, independent path enumeration; pending independent recheck"
+    },
+    "validation": {
+      "independent_review": "V1 independent pass; V3 new source pending independent recheck"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "自定义所有权IR、CFG liveness/may固定点、独立具体解释器、最短syntactic future-use解释与可重放错误见证分离",
+  "current_mechanism": "自定义所有权 IR 上的 CFG 活跃性与 may 固定点，独立具体解释器交叉核验；新增最短 syntactic future-use 路径，严格区分静态解释与可执行错误见证",
+  "run_cwd": "borrow-lens--d5305138--p10",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/v3/loop-conflict.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/systems-v3.json",
+        "reviewer": "/root/review_systems",
+        "role": "ordinary",
+        "verdict": "pass",
+        "reviewed_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+        "reviewed_project_tree": "7b0cfde81803229d65e8dd61578a4b774d635ae9",
+        "canonical_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+        "report_sha256": "68868f4ba982d0a190634a0c4beae027ea3695d14f235807c9f7fdb446eadb19",
+        "findings": []
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/systems-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/systems-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/summary.json",
+    "evidence/v3/before-after.json",
+    "docs/reviews/systems-v3.md"
+  ],
+  "verification_summary": "48 项测试；作者 96 CFG/8,504 简单路径前缀/1,920 查询，独立 reviewer 1,536 个 Bellman 距离查询；新旧 witness 与安装后入口通过。",
+  "negative_results": [
+    "may-only 示例可以有 why-live 路径但没有具体错误 witness；静态合流失去分支相关性。",
+    "状态闭包安全不等于程序终止，预算不足不证明安全。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+    "reviewed_commits": [
+      "232a981f5040e809bd32fcb35ebc4169e627021e"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

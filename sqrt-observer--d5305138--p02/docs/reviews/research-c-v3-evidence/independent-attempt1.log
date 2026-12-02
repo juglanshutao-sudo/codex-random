@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02/docs/reviews/research-c-v3-evidence/independent.py", line 126, in <module>
+    assert abs(value-other)<1e-9*max(abs(other),1e-25)+1e-65,(label,method,dtype,step,metric,key,value,other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('near-r0.1-e0', 'qr', 'float32', 1, 'state', 'total', 0.0, 6.191866518479576e-08)

@@ -1,0 +1,154 @@
+{
+  "tutorial": {
+    "actions": 35,
+    "status": "won",
+    "mission": 0,
+    "tick": 91,
+    "digest": "5c86dbbe0cd22f887ecb13b684b7c4be704ec00c62a925a9cfe26b78d5575192",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [
+      0
+    ],
+    "support": 0
+  },
+  "capture": {
+    "actions": 19,
+    "status": "captured",
+    "mission": 0,
+    "tick": 32,
+    "digest": "5b9448c30edb1e25b50ceccd82367273415e5b435c78828005f12f515f50475d",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "retreat": {
+    "actions": 3,
+    "status": "retreated",
+    "mission": 0,
+    "tick": 2,
+    "digest": "edbac9a2894834e816ba47ab043359610b38a730b6bf1e7943d80ae3c31b6a3b",
+    "inventory": {
+      "cloth": 3,
+      "coin": 5,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "campaign": {
+    "actions": 723,
+    "status": "won",
+    "mission": 7,
+    "tick": 286,
+    "digest": "1457900843b1e2de43e6641c360552e241bf5499891a039894b759bb20b0ecc0",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "support": 8
+  },
+  "chapters": [
+    {
+      "mission": 0,
+      "ticks": 65,
+      "carried": [
+        "lesson"
+      ],
+      "support": 0
+    },
+    {
+      "mission": 1,
+      "ticks": 180,
+      "carried": [
+        "register",
+        "names"
+      ],
+      "support": 1
+    },
+    {
+      "mission": 2,
+      "ticks": 154,
+      "carried": [
+        "center",
+        "east",
+        "carbon"
+      ],
+      "support": 2
+    },
+    {
+      "mission": 3,
+      "ticks": 210,
+      "carried": [
+        "minutes",
+        "receipt"
+      ],
+      "support": 3
+    },
+    {
+      "mission": 4,
+      "ticks": 230,
+      "carried": [
+        "shift",
+        "reply",
+        "letter"
+      ],
+      "support": 4
+    },
+    {
+      "mission": 5,
+      "ticks": 228,
+      "carried": [
+        "film",
+        "voice"
+      ],
+      "support": 5
+    },
+    {
+      "mission": 6,
+      "ticks": 419,
+      "carried": [
+        "ledger",
+        "plates"
+      ],
+      "support": 6
+    },
+    {
+      "mission": 7,
+      "ticks": 286,
+      "carried": [
+        "original"
+      ],
+      "support": 8
+    }
+  ],
+  "resume": {
+    "split_after_actions": 361,
+    "identical_actions": true,
+    "identical_final_digest": true,
+    "final_digest": "1457900843b1e2de43e6641c360552e241bf5499891a039894b759bb20b0ecc0",
+    "separate_processes": true
+  }
+}

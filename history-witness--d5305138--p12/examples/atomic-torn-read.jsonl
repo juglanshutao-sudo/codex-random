@@ -1,0 +1,5 @@
+{"clock":"logical","format":"history-witness/v1","initial":{"a":0,"b":0},"model":"keyed-register","type":"meta"}
+{"args":{"values":{"a":1,"b":1}},"client":"atomic-write","id":"atomic-write","op":"write_many","time":0,"type":"invoke"}
+{"args":{"keys":["a","b"]},"client":"torn-snapshot","id":"torn-snapshot","op":"read_many","time":1,"type":"invoke"}
+{"client":"torn-snapshot","id":"torn-snapshot","result":{"a":1,"b":0},"time":4,"type":"ok"}
+{"client":"atomic-write","id":"atomic-write","result":null,"time":5,"type":"ok"}

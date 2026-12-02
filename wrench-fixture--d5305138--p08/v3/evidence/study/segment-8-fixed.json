@@ -1,0 +1,128 @@
+{
+  "external_moment_nm": 0.0,
+  "moment_range_nm": [
+    0.0,
+    0.0
+  ],
+  "samples_requested": 8,
+  "vertices": [
+    [
+      -7.0710678119,
+      -7.0710678119
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "support_samples": [
+    {
+      "angle_rad": 0.0,
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "force_n": [
+        0.0,
+        0.0
+      ],
+      "support_n": 0.0,
+      "verified": true
+    },
+    {
+      "angle_rad": 0.7853981633974483,
+      "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "force_n": [
+        0.0,
+        0.0
+      ],
+      "support_n": 0.0,
+      "verified": true
+    },
+    {
+      "angle_rad": 1.5707963267948966,
+      "direction": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "force_n": [
+        0.0,
+        0.0
+      ],
+      "support_n": 0.0,
+      "verified": true
+    },
+    {
+      "angle_rad": 2.356194490192345,
+      "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "force_n": [
+        0.0,
+        0.0
+      ],
+      "support_n": 0.0,
+      "verified": true
+    },
+    {
+      "angle_rad": 3.141592653589793,
+      "direction": [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      "force_n": [
+        -7.071067811865475,
+        -7.071067811865475
+      ],
+      "support_n": 7.071067811865474,
+      "verified": true
+    },
+    {
+      "angle_rad": 3.9269908169872414,
+      "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+      ],
+      "force_n": [
+        -7.071067811865475,
+        -7.071067811865475
+      ],
+      "support_n": 10.0,
+      "verified": true
+    },
+    {
+      "angle_rad": 4.71238898038469,
+      "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      "force_n": [
+        -7.071067811865475,
+        -7.071067811865475
+      ],
+      "support_n": 7.0710678118654755,
+      "verified": true
+    },
+    {
+      "angle_rad": 5.497787143782138,
+      "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+      ],
+      "force_n": [
+        -7.071067811865475,
+        -7.071067811865475
+      ],
+      "support_n": 2.4599377051664425e-15,
+      "verified": true
+    }
+  ],
+  "area_n2": 0.0,
+  "approximation": "convex hull of sampled support maximizers; feasible inner polygon, not claimed complete",
+  "status": "feasible",
+  "dimension": 1
+}

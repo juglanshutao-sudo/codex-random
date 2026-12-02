@@ -1,0 +1,417 @@
+{
+  "decisions": [
+    {
+      "at": 0,
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 9
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 1,
+      "rule": "old-zero",
+      "seq": 0,
+      "tx": 1,
+      "wire_hex": "574301010000000000000001116197b7e6"
+    },
+    {
+      "at": 1,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 0,
+      "tx": 2,
+      "wire_hex": "574301030000000000000000aad35df9"
+    },
+    {
+      "at": 2,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 1,
+      "rule": null,
+      "seq": 1,
+      "tx": 3,
+      "wire_hex": "574301010000000000010001367c2165e8"
+    },
+    {
+      "at": 3,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 1,
+      "tx": 4,
+      "wire_hex": "574301030000000000010000ab1137ce"
+    },
+    {
+      "at": 4,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 1,
+      "rule": null,
+      "seq": 2,
+      "tx": 5,
+      "wire_hex": "5743010100000000000200015b5d97d7e3"
+    },
+    {
+      "at": 5,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 2,
+      "tx": 6,
+      "wire_hex": "574301030000000000020000a9578997"
+    },
+    {
+      "at": 6,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 1,
+      "rule": null,
+      "seq": 3,
+      "tx": 7,
+      "wire_hex": "57430101000000000003000180f42abbda"
+    },
+    {
+      "at": 7,
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": "late-DATA-choice",
+      "seq": 3,
+      "tx": 8,
+      "wire_hex": "574301030000000000030000a895e3a0"
+    },
+    {
+      "at": 8,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 2,
+      "rule": null,
+      "seq": 0,
+      "tx": 9,
+      "wire_hex": "574301010000000000000001a5ad9bc073"
+    },
+    {
+      "at": 9,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 2,
+      "rule": null,
+      "seq": 0,
+      "tx": 10,
+      "wire_hex": "574301030000000000000000aad35df9"
+    },
+    {
+      "at": 9,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 3,
+      "rule": null,
+      "seq": 0,
+      "tx": 11,
+      "wire_hex": "574301030000000000000000aad35df9"
+    },
+    {
+      "at": 10,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 2,
+      "rule": null,
+      "seq": 1,
+      "tx": 12,
+      "wire_hex": "574301010000000000010001cac82adbdf"
+    },
+    {
+      "at": 11,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 2,
+      "rule": null,
+      "seq": 1,
+      "tx": 13,
+      "wire_hex": "574301030000000000010000ab1137ce"
+    },
+    {
+      "at": 12,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 2,
+      "rule": null,
+      "seq": 2,
+      "tx": 14,
+      "wire_hex": "574301010000000000020001ef919ba076"
+    },
+    {
+      "at": 13,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 2,
+      "rule": null,
+      "seq": 2,
+      "tx": 15,
+      "wire_hex": "574301030000000000020000a9578997"
+    },
+    {
+      "at": 14,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 2,
+      "rule": null,
+      "seq": 3,
+      "tx": 16,
+      "wire_hex": "574301010000000000030001140348ec87"
+    },
+    {
+      "at": 15,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 2,
+      "rule": null,
+      "seq": 3,
+      "tx": 17,
+      "wire_hex": "574301030000000000030000a895e3a0"
+    },
+    {
+      "at": 16,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 3,
+      "rule": null,
+      "seq": 0,
+      "tx": 18,
+      "wire_hex": "5743010100000000000000013954221f1c"
+    },
+    {
+      "at": 17,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 4,
+      "rule": null,
+      "seq": 0,
+      "tx": 19,
+      "wire_hex": "574301030000000000000000aad35df9"
+    },
+    {
+      "at": 18,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 3,
+      "rule": null,
+      "seq": 1,
+      "tx": 20,
+      "wire_hex": "5743010100000000000100015e3f488c82"
+    },
+    {
+      "at": 19,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 3,
+      "rule": null,
+      "seq": 1,
+      "tx": 21,
+      "wire_hex": "574301030000000000010000ab1137ce"
+    },
+    {
+      "at": 20,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 3,
+      "rule": null,
+      "seq": 2,
+      "tx": 22,
+      "wire_hex": "57430101000000000002000183d59f8d05"
+    },
+    {
+      "at": 21,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 3,
+      "rule": null,
+      "seq": 2,
+      "tx": 23,
+      "wire_hex": "574301030000000000020000a9578997"
+    },
+    {
+      "at": 22,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "DATA",
+      "nth": 3,
+      "rule": null,
+      "seq": 3,
+      "tx": 24,
+      "wire_hex": "574301010000000000030001a8c19f1320"
+    },
+    {
+      "at": 23,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 3,
+      "rule": null,
+      "seq": 3,
+      "tx": 25,
+      "wire_hex": "574301030000000000030000a895e3a0"
+    },
+    {
+      "at": 24,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "FIN",
+      "nth": 1,
+      "rule": null,
+      "seq": 0,
+      "tx": 26,
+      "wire_hex": "574301020000000000000000bda849ba"
+    },
+    {
+      "at": 25,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 5,
+      "rule": null,
+      "seq": 0,
+      "tx": 27,
+      "wire_hex": "574301030000000000000000aad35df9"
+    }
+  ],
+  "input_sha256": "e0a51b03bb6ea46418c0bd3679f250fea8d09f1fafd4b86d5e868ec4c1eb1232",
+  "schema": "window-courier-decisions-v1"
+}

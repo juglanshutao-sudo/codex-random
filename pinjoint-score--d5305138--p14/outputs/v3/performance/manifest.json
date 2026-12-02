@@ -1,0 +1,67 @@
+{
+  "format": "pinjoint-export/v1",
+  "tool_version": "1.1.0",
+  "title": "A visitor at the paper bridge",
+  "settings": {
+    "start": 0,
+    "end": 9.0,
+    "fps": 24,
+    "formats": [
+      "gif",
+      "mp4",
+      "sheet",
+      "svg"
+    ],
+    "diagnostic": false,
+    "loose_svg": false
+  },
+  "first_score_time": 0.0,
+  "last_score_time": 8.958333333333334,
+  "frame_count": 216,
+  "encoded_duration": 9.0,
+  "range_semantics": "global frame grid, start inclusive/end exclusive; prefix solved for deterministic continuity",
+  "source_sha256": "95418ad2fbfeca5622c8690776211800f910366f76b323502c6c17d9e860ab29",
+  "audit_passed": true,
+  "files": {
+    "animation.gif": {
+      "bytes": 4936621,
+      "sha256": "4b684bf640f8068b72c5df2001bf348cb0393fff573616751eb50416806fe607"
+    },
+    "animation.mp4": {
+      "bytes": 435436,
+      "sha256": "41871db5b0067231422f7cc4e30b20d443a1be6eadb21b8ec1efeecc26d5aebb"
+    },
+    "audit.json": {
+      "bytes": 1138,
+      "sha256": "02c37a0213016f24e4227d6de98a540a2c6a733d3094a550526f783b180f4dd7"
+    },
+    "contact-sheet.png": {
+      "bytes": 140150,
+      "sha256": "d2f96b6b8de73176995a74faa39bd91a7b62ccc6fcfd7c29abfdcbc6ba0d6427"
+    },
+    "diagnostics.csv": {
+      "bytes": 129593,
+      "sha256": "a6848b0b0ef5102e5bb81577f5dd5acea8ad7d6468e307444864bac08b45ef0f"
+    },
+    "poses.json": {
+      "bytes": 482641,
+      "sha256": "64cbbdb01b78528a54e1c2e97221ba2cba8f821782419527d42faf9e942d45a7"
+    },
+    "recipe.json": {
+      "bytes": 870178,
+      "sha256": "95418ad2fbfeca5622c8690776211800f910366f76b323502c6c17d9e860ab29"
+    },
+    "representative.svg": {
+      "bytes": 25381,
+      "sha256": "020d408f5028aeecc2f1682edc011044765c77f1819ef0c0344dd44d3a635aa3"
+    },
+    "svg-frames.zip": {
+      "bytes": 999533,
+      "sha256": "f103f666df696f1156e51954e4e336e51e402c8959a57f5ddd1df525b9ca08d4"
+    },
+    "video-probe.json": {
+      "bytes": 238,
+      "sha256": "9f561d418c4f30e75334f2221659ee946142b0303c7ec4c48ecd1e990e75b30f"
+    }
+  }
+}

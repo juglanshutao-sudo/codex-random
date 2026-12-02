@@ -1,0 +1,9 @@
+{"clock":"logical","format":"history-witness/v1","initial":{"a":0,"b":0},"model":"keyed-register","type":"meta"}
+{"args":{"key":"a","value":1},"client":"wa","id":"wa","op":"write","time":0,"type":"invoke"}
+{"args":{"key":"b","value":2},"client":"wb","id":"wb","op":"write","time":1,"type":"invoke"}
+{"client":"wb","id":"wb","result":null,"time":3,"type":"ok"}
+{"client":"wa","id":"wa","result":null,"time":4,"type":"ok"}
+{"args":{"key":"a"},"client":"ra","id":"ra","op":"read","time":5,"type":"invoke"}
+{"client":"ra","id":"ra","result":1,"time":6,"type":"ok"}
+{"args":{"key":"b"},"client":"rb","id":"rb","op":"read","time":7,"type":"invoke"}
+{"client":"rb","id":"rb","result":2,"time":8,"type":"ok"}

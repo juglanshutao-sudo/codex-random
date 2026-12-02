@@ -1,0 +1,7 @@
+fixture,operations,mode,status,states,transitions,cache_hits,memo_peak_entries,elapsed_seconds,peak_traced_bytes,partitions,history_sha256
+repeated-writes,8,plain_dfs,nonlinearizable,13700,37478,0,0,0.735632,13756,1,127dcfe26bc15ea8fa4aca332ae31be9faf68967ba940c68026d76ddf4e412b0
+repeated-writes,8,memo_dfs,nonlinearizable,128,898,321,128,0.019291,21885,1,127dcfe26bc15ea8fa4aca332ae31be9faf68967ba940c68026d76ddf4e412b0
+repeated-writes,8,memo_components,nonlinearizable,128,898,321,128,0.017071,17861,1,127dcfe26bc15ea8fa4aca332ae31be9faf68967ba940c68026d76ddf4e412b0
+independent-keys,8,plain_dfs,nonlinearizable,13700,37478,0,0,1.282183,18124,1,46cd422f42226a68decf0d4212c306263ecdb82d19408241f0af99f93fb87e86
+independent-keys,8,memo_dfs,nonlinearizable,128,898,321,128,0.03565,29028,1,46cd422f42226a68decf0d4212c306263ecdb82d19408241f0af99f93fb87e86
+independent-keys,8,memo_components,nonlinearizable,8,16,0,2,0.000924,15940,7,46cd422f42226a68decf0d4212c306263ecdb82d19408241f0af99f93fb87e86

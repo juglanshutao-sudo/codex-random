@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "source_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+  "commands": 20,
+  "sqrt_properties": 283,
+  "original_inputs_complete": true,
+  "default_render_commands_complete": true,
+  "minimum_subnormal_complete": true,
+  "new_independent_oracle": {
+    "reviewer": "/root/review_ops",
+    "implementation_participation": false,
+    "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+    "started_utc": "2026-12-02T15:18:23.328176+00:00",
+    "completed_utc": "2026-12-02T15:18:26.144100+00:00",
+    "cases": 23,
+    "adaptive_runs": 69,
+    "independent_active_bases": 1371,
+    "independently_checked_supports": 332,
+    "largest_actual_highs_status0_support_difference_n": 480.00000000000006,
+    "largest_gap_direction": [
+      "7737125245533627/38685626227668133590597632",
+      "1"
+    ],
+    "bad_scaling_raw_moment_residual": "-3337080103675496844807388631297595819037/842498333348457493583344221469363458551160763204392890034487820288",
+    "bad_scaling_raw_triangle_violation": "0",
+    "outcome": "pass"
+  },
+  "visual_artist_review_pending": false,
+  "outcome": "pass",
+  "visual_evidence": "visual-observations.json",
+  "completed_utc": "2026-12-02T15:23:19.641377+00:00"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py", line 86, in <module>
+    c=raw['calibration']; g,b,rho=(c[k] for k in ('gain_halfwidth','offset_scale_V','rho'))
+                          ^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py", line 86, in <genexpr>
+    c=raw['calibration']; g,b,rho=(c[k] for k in ('gain_halfwidth','offset_scale_V','rho'))
+                                   ~^^^
+KeyError: 'offset_scale_V'

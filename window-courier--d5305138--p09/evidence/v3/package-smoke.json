@@ -1,0 +1,182 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "window-courier 1.1.0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-c",
+      "import window_courier, json, sys; print(json.dumps({\"version\":window_courier.__version__,\"module\":window_courier.__file__,\"sys_path\":sys.path}))"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"version\": \"1.1.0\", \"module\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/window_courier/__init__.py\", \"sys_path\": [\"\", \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload\", \"/home/agent/.local/lib/python3.12/site-packages\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages\"]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "simulate",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/original.bin",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer",
+      "--seq-bits",
+      "2",
+      "--window",
+      "2",
+      "--chunk-size",
+      "5",
+      "--seed",
+      "11",
+      "--data-loss",
+      ".2",
+      "--ack-loss",
+      ".2",
+      "--duplicate",
+      ".2",
+      "--corrupt",
+      ".05",
+      "--timeout",
+      "9",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"oracle\": {\"bytes_equal\": true, \"delivery_event_count\": 63, \"errors\": [], \"first_mismatch\": null, \"ok\": true, \"recovered_bytes\": 311, \"recovered_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"source_bytes\": 311, \"source_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"trace_bytes_equal\": true}, \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer\", \"stats\": {\"ack_transmissions\": 101, \"completion_tick\": 436, \"data_transmissions\": 108, \"delivered_frames\": 63, \"duplicate_copies\": 39, \"duplicate_data\": 37, \"expired_copies\": 0, \"fin_transmissions\": 1, \"goodput_bytes_per_tick\": 0.713302752293578, \"ignored_acks\": 31, \"input_bytes\": 311, \"invalid_packets\": 10, \"last_tick\": 440, \"log_events\": 1197, \"losses\": 43, \"max_receiver_buffer\": 2, \"out_of_order\": 14, \"peak_event_queue\": 10, \"processed_events\": 315, \"protocol_complete\": true, \"quiescence_tick\": 436, \"receiver_complete_tick\": 435, \"recovered_bytes\": 311, \"rejected_data\": 0, \"retransmissions\": 45, \"sequence_wraps\": 16, \"termination\": \"drained\", \"timeouts\": 45, \"wire_bytes_sent\": 3892}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "verify",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer",
+      "--source",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/original.bin",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"bytes_equal\": true, \"delivery_event_count\": 63, \"errors\": [], \"first_mismatch\": null, \"ok\": true, \"recovered_bytes\": 311, \"recovered_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"source_bytes\": 311, \"source_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"trace_bytes_equal\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer-replayed",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"oracle\": {\"bytes_equal\": true, \"delivery_event_count\": 63, \"errors\": [], \"first_mismatch\": null, \"ok\": true, \"recovered_bytes\": 311, \"recovered_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"source_bytes\": 311, \"source_sha256\": \"30628d9e68c1f01f755556f42124998ceabce2d097acb6bc96417d38cb2977e7\", \"trace_bytes_equal\": true}, \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/transfer-replayed\", \"replay_identical\": true, \"stats\": {\"ack_transmissions\": 101, \"completion_tick\": 436, \"data_transmissions\": 108, \"delivered_frames\": 63, \"duplicate_copies\": 39, \"duplicate_data\": 37, \"expired_copies\": 0, \"fin_transmissions\": 1, \"goodput_bytes_per_tick\": 0.713302752293578, \"ignored_acks\": 31, \"input_bytes\": 311, \"invalid_packets\": 10, \"last_tick\": 440, \"log_events\": 1197, \"losses\": 43, \"max_receiver_buffer\": 2, \"out_of_order\": 14, \"peak_event_queue\": 10, \"processed_events\": 315, \"protocol_complete\": true, \"quiescence_tick\": 436, \"receiver_complete_tick\": 435, \"recovered_bytes\": 311, \"rejected_data\": 0, \"retransmissions\": 45, \"sequence_wraps\": 16, \"termination\": \"drained\", \"timeouts\": 45, \"wire_bytes_sent\": 3892}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "witness-export",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/workflow/original",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/witness.json",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"binding_sha256\": \"695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833\", \"catalog\": [{\"copies\": [{\"delay\": 1}, {\"delay\": 5}], \"epoch\": 0, \"id\": \"d000001\", \"kind\": \"DATA\", \"origin_tx\": 1, \"seq\": 0, \"wire_hex\": \"574301010000000000000001000b279714\", \"wire_nth\": 1}, {\"copies\": [{\"delay\": 1}, {\"delay\": 101}], \"epoch\": 0, \"id\": \"d000002\", \"kind\": \"DATA\", \"origin_tx\": 2, \"seq\": 1, \"wire_hex\": \"57430101000000000001000101c49cc0e7\", \"wire_nth\": 1}, {\"copies\": [{\"delay\": 1}, {\"delay\": 101}], \"epoch\": 0, \"id\": \"d000004\", \"kind\": \"ACK\", \"origin_tx\": 4, \"seq\": 1, \"wire_hex\": \"574301030000000000010000ab1137ce\", \"wire_nth\": 1}, {\"copies\": [{\"delay\": 1}, {\"delay\": 101}], \"epoch\": 0, \"id\": \"d000006\", \"kind\": \"DATA\", \"origin_tx\": 6, \"seq\": 3, \"wire_hex\": \"57430101000000000003000103809b6940\", \"wire_nth\": 1}, {\"copies\": [{\"delay\": 1}, {\"delay\": 101}], \"epoch\": 0, \"id\": \"d000008\", \"kind\": \"ACK\", \"origin_tx\": 8, \"seq\": 3, \"wire_hex\": \"574301030000000000030000a895e3a0\", \"wire_nth\": 1}, {\"copies\": [{\"delay\": 15}], \"epoch\": 0, \"id\": \"d000009\", \"kind\": \"DATA\", \"origin_tx\": 9, \"seq\": 0, \"wire_hex\": \"574301010000000000000001040c4a530d\", \"wire_nth\": 1}], \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/witness.json\", \"selected\": [\"d000001\", \"d000002\", \"d000004\", \"d000006\", \"d000008\", \"d000009\"], \"target\": {\"actual_byte\": 0, \"expected_byte\": 4, \"failure_class\": \"byte_substitution\", \"first_mismatch\": 4, \"input_bytes\": 12, \"predicate\": \"exact-completed-output-v1\", \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\"}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "witness-edit",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/witness.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/edited.json",
+      "--disable",
+      "d000009",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"binding_sha256\": \"695f8aa4a234fcf6c484c5a1cc748abbb6ed98d797efc234dc4d6dff05dd0833\", \"execution_performed\": false, \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/edited.json\", \"selected\": [\"d000001\", \"d000002\", \"d000004\", \"d000006\", \"d000008\"]}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "witness-run",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/edited.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/fault-run",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"fingerprint\": {\"files\": {\"decisions.json\": \"62b22285c3a6d39a9821f07e5f7204dca51ca8462c28e4b2150f162e488703d3\", \"events.jsonl\": \"d87244fcf952aa504343d21b14aee60b45f32df71076b381bc24c57c5d1fad55\", \"input.bin\": \"fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2\", \"recovered.bin\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\"}, \"stats_sha256\": \"3089d574359e030c96111348d57925b6c16c90a8f097c7c57714a263ead0395a\"}, \"matches\": [{\"id\": \"d000001\", \"tx\": 1, \"wire_nth\": 1}, {\"id\": \"d000002\", \"tx\": 2, \"wire_nth\": 1}, {\"id\": \"d000004\", \"tx\": 4, \"wire_nth\": 1}, {\"id\": \"d000006\", \"tx\": 6, \"wire_nth\": 1}, {\"id\": \"d000008\", \"tx\": 8, \"wire_nth\": 1}], \"observation\": {\"oracle\": {\"bytes_equal\": false, \"delivery_event_count\": 12, \"errors\": [\"recovered bytes differ from original at offset 4\", \"delivery stream differs from original at offset 4\"], \"first_mismatch\": 4, \"ok\": false, \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\", \"source_bytes\": 12, \"source_sha256\": \"fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2\", \"trace_bytes_equal\": false}, \"outcome\": \"target_failure\", \"protocol_complete\": true, \"reason\": null, \"signature\": {\"actual_byte\": 0, \"expected_byte\": 4, \"failure_class\": \"byte_substitution\", \"first_mismatch\": 4, \"input_bytes\": 12, \"predicate\": \"exact-completed-output-v1\", \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\"}, \"termination\": \"drained\"}, \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/fault-run\", \"selected\": [\"d000001\", \"d000002\", \"d000004\", \"d000006\", \"d000008\"], \"simulations_executed\": 2, \"unmatched\": []}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/fault-run",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/fault-replayed",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 3,
+    "exit_code": 3,
+    "stdout": "{\"oracle\": {\"bytes_equal\": false, \"delivery_event_count\": 12, \"errors\": [\"recovered bytes differ from original at offset 4\", \"delivery stream differs from original at offset 4\"], \"first_mismatch\": 4, \"ok\": false, \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\", \"source_bytes\": 12, \"source_sha256\": \"fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2\", \"trace_bytes_equal\": false}, \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/fault-replayed\", \"replay_identical\": true, \"stats\": {\"ack_transmissions\": 14, \"completion_tick\": 14, \"data_transmissions\": 12, \"delivered_frames\": 12, \"duplicate_copies\": 5, \"duplicate_data\": 1, \"expired_copies\": 4, \"fin_transmissions\": 1, \"goodput_bytes_per_tick\": 0.8571428571428571, \"ignored_acks\": 1, \"input_bytes\": 12, \"invalid_packets\": 0, \"last_tick\": 103, \"log_events\": 172, \"losses\": 0, \"max_receiver_buffer\": 1, \"out_of_order\": 0, \"peak_event_queue\": 19, \"processed_events\": 45, \"protocol_complete\": true, \"quiescence_tick\": 103, \"receiver_complete_tick\": 13, \"recovered_bytes\": 12, \"rejected_data\": 0, \"retransmissions\": 0, \"sequence_wraps\": 3, \"termination\": \"drained\", \"timeouts\": 0, \"wire_bytes_sent\": 444}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "reduce",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/edited.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/reduced",
+      "--max-runs",
+      "100",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"best_selected\": [\"d000001\"], \"global_minimum_claimed\": false, \"initial_selected\": [\"d000001\", \"d000002\", \"d000004\", \"d000006\", \"d000008\"], \"max_runs\": 100, \"neighborhood\": \"remove-one-whole-intervention-to-clean-v1\", \"output\": \"/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/reduced\", \"reason\": null, \"runs_used\": 7, \"status\": \"one_minimal\", \"target\": {\"actual_byte\": 0, \"expected_byte\": 4, \"failure_class\": \"byte_substitution\", \"first_mismatch\": 4, \"input_bytes\": 12, \"predicate\": \"exact-completed-output-v1\", \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\"}}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-install/bin/window-courier",
+      "verify-reduction",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/reduced",
+      "--witness",
+      "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/evidence/v3/installed-workflow/edited.json",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/out/v3-installed-cwd",
+    "expected_exit": 0,
+    "exit_code": 0,
+    "stdout": "{\"certificate_status\": \"one_minimal\", \"global_minimum_claimed\": false, \"integrity_verified\": true, \"max_runs\": 100, \"neighborhood\": \"remove-one-whole-intervention-to-clean-v1\", \"one_minimal_verified\": true, \"reason\": null, \"retained_interventions\": 1, \"runs_executed\": 7, \"status\": \"one_minimal\", \"target\": {\"actual_byte\": 0, \"expected_byte\": 4, \"failure_class\": \"byte_substitution\", \"first_mismatch\": 4, \"input_bytes\": 12, \"predicate\": \"exact-completed-output-v1\", \"recovered_bytes\": 12, \"recovered_sha256\": \"39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891\"}, \"verified_evaluations\": 7}\n",
+    "stderr": ""
+  }
+]

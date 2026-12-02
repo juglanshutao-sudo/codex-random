@@ -1,0 +1,861 @@
+{
+  "project_id": "P12",
+  "reviewer": "/root/review_systems",
+  "role": "ordinary",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_remote_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "8f271f54d4304c0ac79ff075f9cabe60dae81d8a",
+  "reviewed_source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+  "equivalent_previous_remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+  "verdict": "pass",
+  "review_status": "final fresh post-loss rerun",
+  "data_loss_note": "Previous V3 raw logs/reports were lost. This report uses current new execution only; original V1 evidence preserved.",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder_mutation_probe.py",
+        "--code",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/original-recorder-output"
+      ],
+      "exit_code": 1,
+      "stdout": "original-probe.stdout.txt",
+      "stderr": "original-probe.stderr.txt",
+      "output": "original-recorder-output",
+      "note": "Original probe asserts obsolete buggy behavior; interpret actual behavior before classifying exit1.",
+      "result": "obsolete bug assertion exits1; before/after linearizable and digest equal"
+    },
+    {
+      "label": "targeted-dependency-recorder-tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "test_dependencies",
+        "test_record_snapshot",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "formal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.report.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-formal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/formal.report.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "closed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-closed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "reopened",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-reopened",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/reopened.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "render-closed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "--svg",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.svg"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "cycle-two-checks",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-cycle.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.dependencies.json",
+        "--max-checks",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-cycle-two-checks",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+        "--max-checks",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-cycle-one-check",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-two-checks.report.json",
+        "--max-checks",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "cycle-incomplete",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-cycle.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.dependencies.json",
+        "--max-checks",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-incomplete",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/cycle-incomplete.report.json",
+        "--max-checks",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-unknown",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-unknown.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-unknown.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-self",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-self.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-self.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-duplicate",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-duplicate.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-duplicate.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-wrong-type",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-wrong-type.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-wrong-type.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-stale",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-stale.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-stale.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "invalid-extra",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-invalid-extra.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/invalid-extra.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "input-output-collision",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/collision.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "stale-output",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "stale-output",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json",
+        "--output-dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/stale-output.dependencies.json",
+        "--max-states",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "omitted-trial-rejected",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/omitted.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "false-semantics-rejected",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/false-minimality.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "changed-event-rejected",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/changed.report.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "plugin-denied",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-denied.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-denied.report.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "plugin-allowed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "minimize",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+        "--report",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json",
+        "--allow-plugin"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-plugin-denied",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "verify-plugin-allowed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/plugin-allowed.report.json",
+        "--allow-plugin"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "retained-late-info-effect",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/late-info-effect.jsonl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "retained-guaranteed-no-effect",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/guaranteed-no-effect.jsonl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "retained-transitive-atomic-legal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/transitive-atomic-legal.jsonl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "retained-witness-replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v1-evidence/run/keyed-witness.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "record-locked",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "record",
+        "--kind",
+        "cas",
+        "--implementation",
+        "locked",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "check-recorded-locked",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.jsonl",
+        "--witness",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.witness.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "record-racy",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "record",
+        "--kind",
+        "cas",
+        "--implementation",
+        "racy",
+        "--output",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "check-recorded-racy",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "check",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.jsonl",
+        "--witness",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-racy.witness.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "replay-new-record",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "history_witness",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/recorded-locked.witness.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "offline-install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-build-isolation",
+        "--no-deps",
+        "--no-cache-dir",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/installed",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/code",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-verify",
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/installed/bin/history-witness",
+        "verify-reduction",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/original.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.jsonl",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/closed.report.json",
+        "--dependencies",
+        "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run/input-dependencies.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    },
+    {
+      "label": "installed-import",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-c",
+        "import history_witness;print(history_witness.__file__)"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/history-witness--d5305138--p12/docs/reviews/systems-v3-evidence/run",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "evidence": "systems-v3-evidence/commands.json"
+    }
+  ],
+  "validation_summary": {
+    "execution": "fresh post-filesystem-loss rerun",
+    "commands": 41,
+    "assertions": 35,
+    "all_passed": true
+  },
+  "targeted_tests": {
+    "tests": 16,
+    "seconds": 2.375,
+    "result": "OK",
+    "evidence": "systems-v3-evidence/commands.json#targeted-dependency-recorder-tests"
+  },
+  "independent_matrix": {
+    "seed": 122324,
+    "graph_count": 13,
+    "closed_subsets": 121,
+    "root_comparisons": 308,
+    "global_minimum_cardinality": 1
+  },
+  "findings": [
+    {
+      "id": "P12-SYS-001",
+      "severity": "Important",
+      "status": "closed",
+      "location": "record.py event snapshots/detached views; history.py snapshot_json",
+      "owner": "/root/p12",
+      "recheck_pending": false,
+      "impact": "Historical completed request reuse no longer rewrites captured evidence/digest or flips verdict.",
+      "recommendation": "Retain JSON value snapshots at event boundaries, detached views and info for already-executed unrecordable responses.",
+      "evidence": [
+        "systems-v3-evidence/original-probe-run.json",
+        "systems-v3-evidence/original-recorder-output/recorder-mutation-probe.json",
+        "systems-v3-evidence/recorder-boundaries.json"
+      ],
+      "recheck_result": "Original byte-identical probe now yields before/after linearizable with same digest; old bug assertion exit1 expected."
+    }
+  ],
+  "new_open_findings": [],
+  "report": "docs/reviews/systems-v3.md",
+  "reproduction": "docs/reviews/systems-v3-evidence/recheck.py",
+  "evidence": "docs/reviews/systems-v3-evidence"
+}

@@ -1,0 +1,151 @@
+{
+  "rho": 1.0,
+  "exact_quantiles_ohm": [
+    1177.016129032258,
+    1210.3260869565217
+  ],
+  "exact_mean_ohm": 1197.7829127943498,
+  "exact_variance_ohm2": 96.66012675592249,
+  "sample_mean_ohm": 1197.7883563019955,
+  "interval_masses": {
+    "mc": 0.9494463883831604,
+    "gum": 0.8894943617392107,
+    "diagonal": 1.0
+  },
+  "reported": {
+    "covariance": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.22140833333333335,
+        0.134475
+      ],
+      [
+        0.0,
+        0.13447499999999998,
+        0.08167499999999998
+      ]
+    ],
+    "gradient": [
+      1.4999999999999998,
+      -1500.0,
+      2499.9999999999995
+    ],
+    "nominal_ohm": 1200.0,
+    "variance_budget_ohm2": {
+      "rref": 0.0,
+      "calibration_X": 75.0,
+      "calibration_Y": 0.0,
+      "vin": 0.0,
+      "vout": 0.0
+    },
+    "gum_variance": 75.0,
+    "physical_projection_variance": 74.99999999999999,
+    "naive_binary64_projection_variance": 74.99999999996045,
+    "diagonal_variance": 1008637.4999999998,
+    "input": {
+      "rref": 800.0,
+      "vin": 2.0,
+      "vout": 1.2,
+      "calibration": {
+        "gain_halfwidth": 0.4,
+        "offset_scale_V": 0.015,
+        "rho": 1.0
+      }
+    },
+    "model": "affine-calibration-v1",
+    "domain": "bounded",
+    "invalid_probability": 0,
+    "gap_support_V": [
+      0.48,
+      1.12
+    ],
+    "output_support_V": [
+      0.705,
+      1.6949999999999998
+    ],
+    "mc_calls": 131072,
+    "reference_calls": 524288,
+    "seeds": [
+      7321,
+      8821
+    ],
+    "gain_offset_covariance": 0.002,
+    "empirical_covariance": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2213321569605532,
+        0.1344287333686795
+      ],
+      [
+        0.0,
+        0.1344287333686795,
+        0.08164689940797108
+      ]
+    ],
+    "intervals_ohm": {
+      "mc": [
+        1177.0442676317484,
+        1210.3230479502215
+      ],
+      "gum": [
+        1183.0262139888573,
+        1216.9737860111427
+      ],
+      "diagonal": [
+        -768.4103792801618,
+        3168.4103792801616
+      ]
+    },
+    "endpoint_bands_ohm": [
+      [
+        1176.9716261757658,
+        1177.1090723114828
+      ],
+      [
+        1210.3063524316299,
+        1210.3386556579353
+      ]
+    ],
+    "reference": {
+      "mc": {
+        "count": 497729,
+        "mass": 0.9493427276611328,
+        "band": [
+          0.9486131546505657,
+          0.9500651672396064
+        ]
+      },
+      "gum": {
+        "count": 466364,
+        "mass": 0.8895187377929688,
+        "band": [
+          0.8884782231011307,
+          0.8905530721303677
+        ]
+      },
+      "diagonal": {
+        "count": 524288,
+        "mass": 1.0,
+        "band": [
+          0.9999908686258611,
+          1.0
+        ]
+      }
+    },
+    "reference_quantiles_ohm": [
+      1177.0010540379258,
+      1210.3244339253922
+    ],
+    "reference_literal_atom_max_roundoff_ohm": null
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "analytic": [
+    {
+      "steps": 10,
+      "method": "rattle",
+      "exact_discrete_increment_rad": 0.07206235356820351,
+      "max_discrete_state_difference": 5.10702591327572e-15,
+      "physical_endpoint_error_m": 0.000881812603873805,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 10,
+        "substeps_completed": 10,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "rattle",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 10,
+        "force": 20,
+        "constraint": 40,
+        "jacobian": 50,
+        "solve": 40,
+        "newton": 30,
+        "diagnostic_jacobians": 11,
+        "diagnostic_lengths": 11,
+        "cost": 150
+      }
+    },
+    {
+      "steps": 10,
+      "method": "triple",
+      "exact_discrete_increment_rad": 0.07199922077393608,
+      "max_discrete_state_difference": 2.7755575615628914e-15,
+      "physical_endpoint_error_m": 1.1019920677863008e-05,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 30,
+        "substeps_completed": 30,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "triple",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 10,
+        "force": 60,
+        "constraint": 120,
+        "jacobian": 150,
+        "solve": 120,
+        "newton": 90,
+        "diagnostic_jacobians": 31,
+        "diagnostic_lengths": 11,
+        "cost": 450
+      }
+    },
+    {
+      "steps": 20,
+      "method": "rattle",
+      "exact_discrete_increment_rad": 0.03600778053846469,
+      "max_discrete_state_difference": 2.4091839634365897e-14,
+      "physical_endpoint_error_m": 0.00022006686014891964,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 20,
+        "substeps_completed": 20,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "rattle",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 20,
+        "force": 40,
+        "constraint": 80,
+        "jacobian": 100,
+        "solve": 80,
+        "newton": 60,
+        "diagnostic_jacobians": 21,
+        "diagnostic_lengths": 21,
+        "cost": 300
+      }
+    },
+    {
+      "steps": 20,
+      "method": "triple",
+      "exact_discrete_increment_rad": 0.035999975915755066,
+      "max_discrete_state_difference": 1.0436096431476471e-14,
+      "physical_endpoint_error_m": 6.812053090481609e-07,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 60,
+        "substeps_completed": 60,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "triple",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 20,
+        "force": 120,
+        "constraint": 240,
+        "jacobian": 300,
+        "solve": 240,
+        "newton": 180,
+        "diagnostic_jacobians": 61,
+        "diagnostic_lengths": 21,
+        "cost": 900
+      }
+    },
+    {
+      "steps": 40,
+      "method": "rattle",
+      "exact_discrete_increment_rad": 0.01800097214174494,
+      "max_discrete_state_difference": 3.652633751016765e-14,
+      "physical_endpoint_error_m": 5.4992641596791616e-05,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 40,
+        "substeps_completed": 40,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "rattle",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 40,
+        "force": 80,
+        "constraint": 120,
+        "jacobian": 160,
+        "solve": 120,
+        "newton": 80,
+        "diagnostic_jacobians": 41,
+        "diagnostic_lengths": 41,
+        "cost": 480
+      }
+    },
+    {
+      "steps": 40,
+      "method": "triple",
+      "exact_discrete_increment_rad": 0.017999999249425084,
+      "max_discrete_state_difference": 3.3861802251067274e-14,
+      "physical_endpoint_error_m": 4.2458939002665845e-08,
+      "outcome": {
+        "initialization_solves": 2,
+        "substeps_attempted": 120,
+        "substeps_completed": 120,
+        "failed_substage": null,
+        "failure_macro_endpoint": null,
+        "method": "triple",
+        "status": "ok",
+        "reason": "",
+        "failure_time": null,
+        "accepted_steps": 40,
+        "force": 240,
+        "constraint": 360,
+        "jacobian": 480,
+        "solve": 360,
+        "newton": 240,
+        "diagnostic_jacobians": 121,
+        "diagnostic_lengths": 41,
+        "cost": 1440
+      }
+    }
+  ],
+  "forced_failure": {
+    "outcome": {
+      "initialization_solves": 2,
+      "substeps_attempted": 1,
+      "substeps_completed": 0,
+      "failed_substage": 1,
+      "failure_macro_endpoint": 0.4,
+      "method": "triple",
+      "status": "failed",
+      "reason": "newton_limit",
+      "failure_time": 0.5404828767838631,
+      "accepted_steps": 0,
+      "force": 1,
+      "constraint": 2,
+      "jacobian": 2,
+      "solve": 1,
+      "newton": 1,
+      "diagnostic_jacobians": 1,
+      "diagnostic_lengths": 1,
+      "cost": 6
+    },
+    "audit": {
+      "actual_calls": {
+        "solve": 3,
+        "jacobian": 3,
+        "rods": 6,
+        "force": 1
+      },
+      "force_times": [
+        0.0
+      ],
+      "force_values": [
+        [
+          0.0,
+          -9.81,
+          0.0,
+          -15.696000000000002
+        ]
+      ]
+    },
+    "accepted_rows": 1
+  },
+  "derivation": "On the force-free parallelogram each point rotates on a unit circle at constant omega. RATTLE projection gives sin(delta)=h*omega and preserves the tangential speed; the symmetric composition sums the three signed asin increments. The continuous physical angle is theta0+omega*t."
+}

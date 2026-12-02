@@ -1,0 +1,11 @@
+{"clock":"logical","format":"history-witness/v1","initial":[],"model":"queue","type":"meta"}
+{"args":{"value":"same"},"client":"enq-a","id":"enq-a","op":"enqueue","time":0,"type":"invoke"}
+{"args":{"value":"same"},"client":"enq-b","id":"enq-b","op":"enqueue","time":1,"type":"invoke"}
+{"client":"enq-a","id":"enq-a","result":null,"time":3,"type":"ok"}
+{"client":"enq-b","id":"enq-b","result":null,"time":4,"type":"ok"}
+{"args":{},"client":"deq-a","id":"deq-a","op":"dequeue","time":5,"type":"invoke"}
+{"client":"deq-a","id":"deq-a","result":{"empty":false,"value":"same"},"time":6,"type":"ok"}
+{"args":{},"client":"deq-b","id":"deq-b","op":"dequeue","time":7,"type":"invoke"}
+{"client":"deq-b","id":"deq-b","result":{"empty":false,"value":"same"},"time":8,"type":"ok"}
+{"args":{},"client":"deq-empty","id":"deq-empty","op":"dequeue","time":9,"type":"invoke"}
+{"client":"deq-empty","id":"deq-empty","result":{"empty":true},"time":10,"type":"ok"}

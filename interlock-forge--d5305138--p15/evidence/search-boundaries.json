@@ -1,0 +1,86 @@
+[
+  {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "discovered": 1,
+    "expanded": 0,
+    "limits": {
+      "max_nodes": 0
+    },
+    "reason": "node_budget",
+    "status": "unknown"
+  },
+  {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "discovered": 2,
+    "expanded": 1,
+    "limits": {
+      "max_nodes": 1
+    },
+    "reason": "node_budget",
+    "status": "unknown"
+  },
+  {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "discovered": 1,
+    "expanded": 1,
+    "limits": {
+      "max_states": 1
+    },
+    "reason": "state_budget",
+    "status": "unknown"
+  },
+  {
+    "clipped": {
+      "depth": 1,
+      "radius": 0
+    },
+    "discovered": 2,
+    "expanded": 2,
+    "limits": {
+      "max_depth": 1
+    },
+    "reason": "frontier_exhausted",
+    "status": "unknown"
+  },
+  {
+    "clipped": {
+      "depth": 0,
+      "radius": 2
+    },
+    "discovered": 1,
+    "expanded": 1,
+    "limits": {
+      "radius": 0
+    },
+    "reason": "frontier_exhausted",
+    "status": "unknown"
+  },
+  {
+    "clipped": {
+      "depth": 0,
+      "radius": 0
+    },
+    "discovered": 1,
+    "expanded": 1,
+    "limits": {
+      "max_group": 1
+    },
+    "reason": "frontier_exhausted",
+    "status": "unknown"
+  },
+  {
+    "case": "group puzzle does not satisfy strict direct-key prefix",
+    "reason": "frontier_exhausted",
+    "recipe_hash": "0f680bfc12b0f3465300d17ccf1cdd4d4af8f68ffb88de92823006558ee323c4",
+    "status": "unknown"
+  }
+]

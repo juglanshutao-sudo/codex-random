@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "document_type": "plate-ledger-frozen-plan",
+  "software": {
+    "name": "Plate Ledger",
+    "version": "1.1.1",
+    "solver_version": "structured-swaps-3",
+    "python_version": "3.12.16",
+    "python_implementation": "CPython"
+  },
+  "spec": {
+    "schema_version": 1,
+    "name": "Three colors with both axis caps",
+    "plate": {
+      "rows": 4,
+      "columns": 6,
+      "plate_id": "THREE-COLORS-WITH-BOTH-AXIS-CA"
+    },
+    "samples": [
+      {
+        "sample_id": "A",
+        "label": "A",
+        "treatment": "A",
+        "biological_replicate": "1",
+        "technical_replicates": 8,
+        "metadata": {}
+      },
+      {
+        "sample_id": "B",
+        "label": "B",
+        "treatment": "B",
+        "biological_replicate": "1",
+        "technical_replicates": 8,
+        "metadata": {}
+      },
+      {
+        "sample_id": "C",
+        "label": "C",
+        "treatment": "C",
+        "biological_replicate": "1",
+        "technical_replicates": 8,
+        "metadata": {}
+      }
+    ],
+    "reserved": [],
+    "edge_exclusion": 0,
+    "controls": [],
+    "fixed_samples": [],
+    "constraints": {
+      "no_adjacent_biological": false,
+      "no_adjacent_treatment": true,
+      "max_biological_per_column": null,
+      "max_biological_per_row": null,
+      "max_treatment_per_column": 2,
+      "max_treatment_per_row": 2
+    },
+    "weights": {
+      "row": 1.0,
+      "column": 1.0,
+      "adjacent_treatment": 0.35,
+      "adjacent_biological": 1.0
+    },
+    "notes": "Synthetic feasibility stress fixture; not an actual assay."
+  },
+  "spec_sha256": "09901476b345ebc40828257de71c157aca34e236c25beb9b1fafa5386b9e4409",
+  "units": [
+    {
+      "unit_id": "U0001",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0002",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0003",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 3
+    },
+    {
+      "unit_id": "U0004",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 4
+    },
+    {
+      "unit_id": "U0005",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 5
+    },
+    {
+      "unit_id": "U0006",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 6
+    },
+    {
+      "unit_id": "U0007",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 7
+    },
+    {
+      "unit_id": "U0008",
+      "sample_id": "A",
+      "label": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicate": 8
+    },
+    {
+      "unit_id": "U0009",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0010",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0011",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 3
+    },
+    {
+      "unit_id": "U0012",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 4
+    },
+    {
+      "unit_id": "U0013",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 5
+    },
+    {
+      "unit_id": "U0014",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 6
+    },
+    {
+      "unit_id": "U0015",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 7
+    },
+    {
+      "unit_id": "U0016",
+      "sample_id": "B",
+      "label": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicate": 8
+    },
+    {
+      "unit_id": "U0017",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 1
+    },
+    {
+      "unit_id": "U0018",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 2
+    },
+    {
+      "unit_id": "U0019",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 3
+    },
+    {
+      "unit_id": "U0020",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 4
+    },
+    {
+      "unit_id": "U0021",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 5
+    },
+    {
+      "unit_id": "U0022",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 6
+    },
+    {
+      "unit_id": "U0023",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 7
+    },
+    {
+      "unit_id": "U0024",
+      "sample_id": "C",
+      "label": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicate": 8
+    }
+  ],
+  "result": {
+    "method": "structured_annealed_swaps",
+    "solver_version": "structured-swaps-3",
+    "initialization_schema_version": 1,
+    "optimality": "best_feasible_found_not_proven",
+    "layout": [
+      2,
+      16,
+      8,
+      18,
+      11,
+      1,
+      21,
+      15,
+      6,
+      9,
+      3,
+      19,
+      14,
+      23,
+      10,
+      5,
+      17,
+      7,
+      20,
+      12,
+      4,
+      22,
+      0,
+      13
+    ],
+    "metrics": {
+      "objective": 0.3333333333333333,
+      "row_loss": 0.0,
+      "column_loss": 0.3333333333333333,
+      "adjacent_treatment_pairs": 0,
+      "adjacent_biological_pairs": 0,
+      "treatments": [
+        "A",
+        "B",
+        "C"
+      ],
+      "technical_units": 24,
+      "biological_units": 3,
+      "eligible_wells": 24,
+      "unused_eligible_wells": 0,
+      "row_capacity": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "column_capacity": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "row_targets": [
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "column_targets": [
+        [
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333
+        ],
+        [
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333
+        ],
+        [
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333,
+          1.3333333333333333
+        ]
+      ],
+      "row_association": {
+        "chi_square": 0.0,
+        "degrees_of_freedom": 6,
+        "cramers_v": 0.0,
+        "defined": true,
+        "sample_count": 24,
+        "occupied_levels": 4,
+        "table": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "axis_totals": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "column_association": {
+        "chi_square": 6.0,
+        "degrees_of_freedom": 10,
+        "cramers_v": 0.3535533905932738,
+        "defined": true,
+        "sample_count": 24,
+        "occupied_levels": 6,
+        "table": [
+          [
+            1,
+            0,
+            2,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            0,
+            2,
+            1,
+            1
+          ]
+        ],
+        "axis_totals": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "interpretation": "descriptive only; technical units are not independent biological replicates"
+      },
+      "hard_violations": []
+    },
+    "selected_candidate": 0,
+    "candidates": [
+      {
+        "candidate": 0,
+        "seed": 4392214021444782629,
+        "feasible": true,
+        "objective": 0.3333333333333333,
+        "initial_objective": 0.3333333333333333,
+        "initial_hard_violations": 0,
+        "best_hard_violations": 0,
+        "initialization": {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "work_model": "support-bitsets-v2",
+          "nodes": 12,
+          "work": 1644,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 1,
+          "work_breakdown": {
+            "capacity_checks": 371,
+            "capacity_popcount_words": 370,
+            "capacity_union_words": 42,
+            "graph_domain_cap": 747,
+            "support_popcount_words": 42,
+            "support_update_words": 72
+          }
+        },
+        "initial_layout": [
+          2,
+          16,
+          8,
+          18,
+          11,
+          1,
+          21,
+          15,
+          6,
+          9,
+          3,
+          19,
+          14,
+          23,
+          10,
+          5,
+          17,
+          7,
+          20,
+          12,
+          4,
+          22,
+          0,
+          13
+        ],
+        "attempted_swaps": 1000,
+        "evaluated": 1000,
+        "accepted": 338,
+        "trace": [
+          {
+            "iteration": 0,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 50,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 100,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 150,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 200,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 250,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 300,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 350,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 400,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 450,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 500,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 550,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 600,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 650,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 700,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 750,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 800,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 850,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 900,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 950,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 1000,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          }
+        ],
+        "metrics": {
+          "objective": 0.3333333333333333,
+          "row_loss": 0.0,
+          "column_loss": 0.3333333333333333,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [
+            "A",
+            "B",
+            "C"
+          ],
+          "technical_units": 24,
+          "biological_units": 3,
+          "eligible_wells": 24,
+          "unused_eligible_wells": 0,
+          "row_capacity": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "column_capacity": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "row_targets": [
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "column_targets": [
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ],
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ],
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ]
+          ],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 6,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 24,
+            "occupied_levels": 4,
+            "table": [
+              [
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2
+              ]
+            ],
+            "axis_totals": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 6.0,
+            "degrees_of_freedom": 10,
+            "cramers_v": 0.3535533905932738,
+            "defined": true,
+            "sample_count": 24,
+            "occupied_levels": 6,
+            "table": [
+              [
+                1,
+                0,
+                2,
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                0,
+                2,
+                1,
+                1
+              ]
+            ],
+            "axis_totals": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          2,
+          16,
+          8,
+          18,
+          11,
+          1,
+          21,
+          15,
+          6,
+          9,
+          3,
+          19,
+          14,
+          23,
+          10,
+          5,
+          17,
+          7,
+          20,
+          12,
+          4,
+          22,
+          0,
+          13
+        ]
+      },
+      {
+        "candidate": 1,
+        "seed": 13479128320858412978,
+        "feasible": true,
+        "objective": 0.3333333333333333,
+        "initial_objective": 0.3333333333333333,
+        "initial_hard_violations": 0,
+        "best_hard_violations": 0,
+        "initialization": {
+          "schema_version": 1,
+          "method": "counted_csp",
+          "status": "feasible",
+          "reason": "concrete_witness",
+          "node_limit": 20000,
+          "work_limit": 5000000,
+          "grouping": "treatment",
+          "effective_groups": 3,
+          "work_model": "support-bitsets-v2",
+          "nodes": 11,
+          "work": 1484,
+          "backtracks": 0,
+          "prunes": 0,
+          "capacity_contradictions": 0,
+          "capacity_forced_domains": 0,
+          "work_breakdown": {
+            "capacity_checks": 310,
+            "capacity_popcount_words": 310,
+            "capacity_union_words": 36,
+            "graph_domain_cap": 720,
+            "support_popcount_words": 36,
+            "support_update_words": 72
+          }
+        },
+        "initial_layout": [
+          11,
+          20,
+          2,
+          13,
+          0,
+          16,
+          23,
+          6,
+          8,
+          3,
+          21,
+          12,
+          5,
+          14,
+          17,
+          9,
+          4,
+          18,
+          15,
+          22,
+          10,
+          7,
+          19,
+          1
+        ],
+        "attempted_swaps": 1000,
+        "evaluated": 1000,
+        "accepted": 304,
+        "trace": [
+          {
+            "iteration": 0,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 50,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 100,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 150,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 200,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 250,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 300,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 350,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 400,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 450,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 500,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 550,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 600,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 650,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 700,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 750,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 800,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 850,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 900,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 950,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          },
+          {
+            "iteration": 1000,
+            "best_objective": 0.3333333333333333,
+            "best_hard": 0
+          }
+        ],
+        "metrics": {
+          "objective": 0.3333333333333333,
+          "row_loss": 0.0,
+          "column_loss": 0.3333333333333333,
+          "adjacent_treatment_pairs": 0,
+          "adjacent_biological_pairs": 0,
+          "treatments": [
+            "A",
+            "B",
+            "C"
+          ],
+          "technical_units": 24,
+          "biological_units": 3,
+          "eligible_wells": 24,
+          "unused_eligible_wells": 0,
+          "row_capacity": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "column_capacity": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "row_targets": [
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ]
+          ],
+          "column_targets": [
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ],
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ],
+            [
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333,
+              1.3333333333333333
+            ]
+          ],
+          "row_association": {
+            "chi_square": 0.0,
+            "degrees_of_freedom": 6,
+            "cramers_v": 0.0,
+            "defined": true,
+            "sample_count": 24,
+            "occupied_levels": 4,
+            "table": [
+              [
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2
+              ]
+            ],
+            "axis_totals": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "column_association": {
+            "chi_square": 6.0,
+            "degrees_of_freedom": 10,
+            "cramers_v": 0.3535533905932738,
+            "defined": true,
+            "sample_count": 24,
+            "occupied_levels": 6,
+            "table": [
+              [
+                1,
+                1,
+                1,
+                2,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                2,
+                2,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                1,
+                0,
+                2,
+                2
+              ]
+            ],
+            "axis_totals": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "interpretation": "descriptive only; technical units are not independent biological replicates"
+          },
+          "hard_violations": []
+        },
+        "layout": [
+          11,
+          20,
+          2,
+          13,
+          0,
+          16,
+          23,
+          6,
+          8,
+          3,
+          21,
+          12,
+          5,
+          14,
+          17,
+          9,
+          4,
+          18,
+          15,
+          22,
+          10,
+          7,
+          19,
+          1
+        ]
+      }
+    ],
+    "seed": 5,
+    "settings": {
+      "candidates": 2,
+      "iterations": 1000,
+      "exact_eligible_limit": 8,
+      "initializer": "csp",
+      "feasibility_nodes": 20000,
+      "feasibility_work": 5000000
+    },
+    "selection_policy": "minimum_objective"
+  },
+  "audit_policy": {
+    "ordering": "row-major; A1 is top left",
+    "rng": "Python random.Random MT19937; candidate seed = first 64 SHA256 bits of plate-ledger-v1:<seed>:<candidate>",
+    "claim": "Best objective among the recorded feasible candidates. Constrained optimization is not uniform random sampling.",
+    "hash_scope": "canonical JSON body excluding plan_sha256; integrity check, not a signature",
+    "initializer_rng": "Separate random.Random; first 64 SHA256 bits of plate-ledger-initializer-2:<candidate_seed>. Node/work budgets separate from soft swaps."
+  },
+  "plan_sha256": "13d548bdf216c426211e23e410ff4eb5c2430c100d082ddd00387621952cd8f6"
+}

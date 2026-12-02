@@ -1,0 +1,9 @@
+owner buffer
+ref reader
+entry start
+start:
+  new buffer
+  borrow reader = &buffer
+  drop buffer
+  use reader
+  return

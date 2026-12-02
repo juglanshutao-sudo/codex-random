@@ -1,0 +1,32 @@
+{
+  "status": "search_exhausted",
+  "message": "No feasible layout found within 1 candidates × 0 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+  "details": [
+    {
+      "candidate": 0,
+      "seed": 16661448856320875481,
+      "feasible": false,
+      "objective": null,
+      "initial_objective": 1.8416666666666668,
+      "initial_hard_violations": 18,
+      "best_hard_violations": 18,
+      "initialization": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "unknown",
+        "reason": "decision_node_limit",
+        "node_limit": 0,
+        "work_limit": 5000000,
+        "grouping": "treatment",
+        "effective_groups": 3,
+        "nodes": 0,
+        "work": 0,
+        "backtracks": 0,
+        "prunes": 0
+      },
+      "attempted_swaps": 0,
+      "evaluated": 0,
+      "accepted": 0
+    }
+  ]
+}

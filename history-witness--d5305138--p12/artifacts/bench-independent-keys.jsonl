@@ -1,0 +1,17 @@
+{"clock":"logical","format":"history-witness/v1","initial":{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0},"model":"keyed-register","type":"meta"}
+{"args":{"key":"0","value":1},"client":"w0","id":"w0","op":"write","time":0,"type":"invoke"}
+{"args":{"key":"1","value":1},"client":"w1","id":"w1","op":"write","time":1,"type":"invoke"}
+{"args":{"key":"2","value":1},"client":"w2","id":"w2","op":"write","time":2,"type":"invoke"}
+{"args":{"key":"3","value":1},"client":"w3","id":"w3","op":"write","time":3,"type":"invoke"}
+{"args":{"key":"4","value":1},"client":"w4","id":"w4","op":"write","time":4,"type":"invoke"}
+{"args":{"key":"5","value":1},"client":"w5","id":"w5","op":"write","time":5,"type":"invoke"}
+{"args":{"key":"6","value":1},"client":"w6","id":"w6","op":"write","time":6,"type":"invoke"}
+{"client":"w0","id":"w0","result":null,"time":10,"type":"ok"}
+{"client":"w1","id":"w1","result":null,"time":11,"type":"ok"}
+{"client":"w2","id":"w2","result":null,"time":12,"type":"ok"}
+{"client":"w3","id":"w3","result":null,"time":13,"type":"ok"}
+{"client":"w4","id":"w4","result":null,"time":14,"type":"ok"}
+{"client":"w5","id":"w5","result":null,"time":15,"type":"ok"}
+{"client":"w6","id":"w6","result":null,"time":16,"type":"ok"}
+{"args":{"key":"6"},"client":"impossible-read","id":"impossible-read","op":"read","time":20,"type":"invoke"}
+{"client":"impossible-read","id":"impossible-read","result":9,"time":21,"type":"ok"}

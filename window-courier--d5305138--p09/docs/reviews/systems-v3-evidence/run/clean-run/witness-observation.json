@@ -1,0 +1,33 @@
+{
+  "fingerprint": {
+    "files": {
+      "decisions.json": "f348341f1dd0ed45844186407fbb8f824582207420f492bbd46f129b79c87c5d",
+      "events.jsonl": "d4059d60325af0fcab1d70b7b96afa00c4ae38593282f295ca7c0f3543a262e6",
+      "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "recovered.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    "stats_sha256": "5d663070a6c7a31b0a14f04080a8d567ab1ea8f7299e40c89f6ffe9e49976f53"
+  },
+  "matches": [],
+  "observation": {
+    "oracle": {
+      "bytes_equal": true,
+      "delivery_event_count": 12,
+      "errors": [],
+      "first_mismatch": null,
+      "ok": true,
+      "recovered_bytes": 12,
+      "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "source_bytes": 12,
+      "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "trace_bytes_equal": true
+    },
+    "outcome": "pass",
+    "protocol_complete": true,
+    "reason": null,
+    "signature": null,
+    "termination": "drained"
+  },
+  "selected": [],
+  "unmatched": []
+}

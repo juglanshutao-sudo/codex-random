@@ -1,0 +1,95 @@
+{
+  "project_id": "P03",
+  "reviewer": "/root/research_a",
+  "role": "A",
+  "implementation_participation": false,
+  "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "reviewed_tree": "972cbfa5cb6d8a53a8891fbaecdc8dbf79ff7bcb",
+  "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+  "verdict": "pass",
+  "review_date": "2026-12-02",
+  "source_file_count": 65,
+  "source_mismatches": [],
+  "findings": [],
+  "checks": [
+    {
+      "id": "P03-A3-C01",
+      "result": "pass",
+      "subject": "symmetric composition and actual signed force clocks"
+    },
+    {
+      "id": "P03-A3-C02",
+      "result": "pass",
+      "subject": "independent exact discrete free parallelogram"
+    },
+    {
+      "id": "P03-A3-C03",
+      "result": "pass",
+      "subject": "independent driven scalar model and trapezoidal work"
+    },
+    {
+      "id": "P03-A3-C04",
+      "result": "pass",
+      "subject": "72-cell replay, 9 failures, independent raw orders and real call counts"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python _lab/batches/20261202-d5305138/source_manifest.py a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c constraint-rig--d5305138--p03 --summary",
+      "outcome": "exit 0; 65 source files match current disk"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python -m constraint_rig composition-study --out docs/reviews/research-a-v3/replay",
+      "outcome": "exit 0; all 17 nontiming CSV/JSON byte equal"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python docs/reviews/research-a-v3/independent.py",
+      "outcome": "exit 0; analytic, driven scalar, clock and raw regrouping checks pass"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python docs/reviews/research-a-v3/failure-and-cost-audit.py",
+      "outcome": "exit 0; failed-stage force/jac/solve actual counts match"
+    }
+  ],
+  "limitations": [
+    "No numerical symplecticity proof",
+    "Branch guards sample stage endpoints only",
+    "All nine frozen near-toggle stress attempts fail",
+    "Work diagnostic remains trapezoidal second order",
+    "Single-machine elapsed timings are not speed superiority evidence",
+    "No fresh full V1 study rerun"
+  ],
+  "report": "docs/reviews/research-a-v3.md",
+  "evidence": [
+    "docs/reviews/research-a-v3/composed-midpoint.png",
+    "docs/reviews/research-a-v3/failure-and-cost-audit.py",
+    "docs/reviews/research-a-v3/failure-and-cost-results.json",
+    "docs/reviews/research-a-v3/failure-and-cost.stdout",
+    "docs/reviews/research-a-v3/force-clock.json",
+    "docs/reviews/research-a-v3/independent-results.json",
+    "docs/reviews/research-a-v3/independent.py",
+    "docs/reviews/research-a-v3/independent.stdout",
+    "docs/reviews/research-a-v3/initial-visual-observations.md",
+    "docs/reviews/research-a-v3/replay/convergence.png",
+    "docs/reviews/research-a-v3/replay/orders.csv",
+    "docs/reviews/research-a-v3/replay/pairs.csv",
+    "docs/reviews/research-a-v3/replay/rattle-backward.csv",
+    "docs/reviews/research-a-v3/replay/rattle-forward.csv",
+    "docs/reviews/research-a-v3/replay/regular.csv",
+    "docs/reviews/research-a-v3/replay/results.json",
+    "docs/reviews/research-a-v3/replay/rk4-backward.csv",
+    "docs/reviews/research-a-v3/replay/rk4-forward.csv",
+    "docs/reviews/research-a-v3/replay/stress-0.01-rattle.csv",
+    "docs/reviews/research-a-v3/replay/stress-0.01-rk4.csv",
+    "docs/reviews/research-a-v3/replay/stress-0.01-triple.csv",
+    "docs/reviews/research-a-v3/replay/stress-1e-05-rattle.csv",
+    "docs/reviews/research-a-v3/replay/stress-1e-05-rk4.csv",
+    "docs/reviews/research-a-v3/replay/stress-1e-05-triple.csv",
+    "docs/reviews/research-a-v3/replay/stress.csv",
+    "docs/reviews/research-a-v3/replay/timings.csv",
+    "docs/reviews/research-a-v3/replay/triple-backward.csv",
+    "docs/reviews/research-a-v3/replay/triple-forward.csv",
+    "docs/reviews/research-a-v3/replay.stdout",
+    "docs/reviews/research-a-v3/source-manifest.json"
+  ]
+}

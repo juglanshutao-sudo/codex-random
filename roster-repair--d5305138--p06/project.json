@@ -1,0 +1,104 @@
+{
+  "project_id": "20261202-d5305138-P06",
+  "batch_id": "20261202-d5305138",
+  "slot": "P06",
+  "title": "班表修复器",
+  "category": "C",
+  "core_mechanism": "严格先最少改动、再最小平方负荷的班表修复；前缀资格与每日容量检查、可保留承诺上界和受容量限制的凸工作量松弛用于安全剪枝",
+  "path": "roster-repair--d5305138--p06",
+  "owner": "/root/p06",
+  "status": "reviewed_pending_integration",
+  "version": "V3",
+  "run": "python3 cli.py solve examples/ten-day-repair.json repair10 --nodes 12000",
+  "demo": "evidence/v3/ten-day/brief.txt",
+  "review": "docs/reviews/ops-v3.md",
+  "research": false,
+  "demand_evidence": [
+    "Timefold planning and replanning FAQ documents actual illness, published shifts and protected assignments; see docs/references.md"
+  ],
+  "references": [
+    "https://developers.google.com/optimization/scheduling/employee_scheduling",
+    "https://docs.timefold.ai/employee-shift-scheduling/latest/faq/planning-and-replanning",
+    "https://mobiz.vives.be/inrc2/wp-content/uploads/2014/10/INRC2.pdf"
+  ],
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Lexicographic roster repair with prefix eligibility, daily capacity tests and capacity-capped convex workload lower bounds",
+  "current_mechanism": "严格先最少改动、再最小平方负荷的班表修复；前缀资格与每日容量检查、可保留承诺上界和受容量限制的凸工作量松弛用于安全剪枝",
+  "run_cwd": "roster-repair--d5305138--p06",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/ops-v3.json",
+        "reviewer": "/root/review_ops",
+        "role": "independent_final_operations",
+        "verdict": "pass",
+        "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+        "reviewed_project_tree": "8713012cc16a4f5bb132baf51188ee16d37bf72f",
+        "canonical_source_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+        "report_sha256": "c4fcce17cdabbc542ea44c9de10f7ed76159a2f01fd23a96f2dfb56bacba99c0",
+        "findings": []
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/ops-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/ops-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/bench.json",
+    "evidence/v3/prefix-oracle.json",
+    "docs/reviews/ops-v3.md"
+  ],
+  "verification_summary": "9 项测试；独立 149 输入/80,991 完整分配/16,076 合法前缀与 745 低预算运行；十天二十席位从 12,000 节点 unknown 到 51 节点证明 [1,100]。",
+  "negative_results": [
+    "独立复跑中简单缺勤例墙时由 0.178 ms 增至 0.622 ms；减少节点不保证所有输入更快。",
+    "62 个不可完成前缀未被松弛识别；预算不足带可行 incumbent 仍是 unknown。"
+  ],
+  "limitations": [
+    "输入窗口内固定偏移时间与按班次数公平；搜索指数复杂度、不保存搜索栈，不含合同工时或窗口外历史。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "06534168c6ebfb16a1df730895c9c35ddba3756a359ddb6f02cc03160f7306b9",
+    "reviewed_commits": [
+      "41def9adb283d26b043b7d760696a442818f4b72"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:43:24.988504+00:00"
+}

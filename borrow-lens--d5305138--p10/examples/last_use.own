@@ -1,0 +1,15 @@
+# Accepted by NLL, rejected by the single-scope lexical teaching baseline.
+owner document
+ref reader
+ref editor
+entry start
+
+start:
+  new document
+  borrow reader = &document
+  use reader
+  borrow editor = &mut document
+  write editor
+  drop editor
+  drop document
+  return

@@ -1,0 +1,172 @@
+[
+  {
+    "label": "source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_verify_source.py",
+      "sqrt-observer--d5305138--p02"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.09493968400056474,
+    "stdout": "docs/reviews/research-b-v1-evidence/source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/source-binding.stderr.txt"
+  },
+  {
+    "label": "manifest-summary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+      "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+      "sqrt-observer--d5305138--p02",
+      "--summary"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.08889988800001447,
+    "stdout": "docs/reviews/research-b-v1-evidence/manifest-summary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/manifest-summary.stderr.txt"
+  },
+  {
+    "label": "full-study",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "-m",
+      "sqrt_observer",
+      "study",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/study"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.7811569949999466,
+    "stdout": "docs/reviews/research-b-v1-evidence/full-study.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/full-study.stderr.txt"
+  },
+  {
+    "label": "independent-probe",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "PYTHONPATH=.",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "docs/reviews/research-b-v1-evidence/independent_probe.py"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 0.351400343000023,
+    "stdout": "docs/reviews/research-b-v1-evidence/independent-probe.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/independent-probe.stderr.txt"
+  },
+  {
+    "label": "independent-probe-corrected-harness",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "PYTHONPATH=.",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "docs/reviews/research-b-v1-evidence/independent_probe.py"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.38042573999973683,
+    "stdout": "docs/reviews/research-b-v1-evidence/independent-probe-corrected-harness.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/independent-probe-corrected-harness.stderr.txt"
+  },
+  {
+    "label": "example-case",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "sqrt_observer",
+      "run",
+      "examples/model.json",
+      "examples/observations.csv",
+      "--dtype",
+      "float32",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/example"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3037882520002313,
+    "stdout": "docs/reviews/research-b-v1-evidence/example-case.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/example-case.stderr.txt"
+  },
+  {
+    "label": "underflow-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "sqrt_observer",
+      "run",
+      "docs/reviews/research-b-v1-evidence/underflow-model.json",
+      "docs/reviews/research-b-v1-evidence/one-observation.csv",
+      "--method",
+      "joseph",
+      "--dtype",
+      "float32",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/underflow-output"
+    ],
+    "returncode": 1,
+    "elapsed_seconds": 0.2560500250001496,
+    "stdout": "docs/reviews/research-b-v1-evidence/underflow-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/underflow-cli.stderr.txt"
+  },
+  {
+    "label": "invalid-cli",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "-m",
+      "sqrt_observer",
+      "run",
+      "docs/reviews/research-b-v1-evidence/invalid-model.json",
+      "docs/reviews/research-b-v1-evidence/one-observation.csv",
+      "--out",
+      "docs/reviews/research-b-v1-evidence/invalid-output"
+    ],
+    "returncode": 2,
+    "elapsed_seconds": 0.36830861900034506,
+    "stdout": "docs/reviews/research-b-v1-evidence/invalid-cli.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/invalid-cli.stderr.txt"
+  },
+  {
+    "label": "shipped-tests",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3339505160001863,
+    "stdout": "docs/reviews/research-b-v1-evidence/shipped-tests.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/shipped-tests.stderr.txt"
+  },
+  {
+    "label": "reopen-outputs",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "-c",
+      "import json; from pathlib import Path; import numpy as np; p=Path('docs/reviews/research-b-v1-evidence'); rows=json.loads((p/'example/trajectory.json').read_text()); status=json.loads((p/'example/status.json').read_text()); assert status['accepted']==len(rows)==32; assert all(np.asarray(r['K']).shape==(3,2) for r in rows); assert all(np.linalg.eigvalsh(r['P']).min()>=0 for r in rows); assert json.loads((p/'underflow-output/trajectory.json').read_text())==[]; assert json.loads((p/'underflow-output/status.json').read_text())['failure']['step']==1; print('reopened complete state/covariance/gain/innovation trace and empty first-failure prefix PASS')"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.07027611600005912,
+    "stdout": "docs/reviews/research-b-v1-evidence/reopen-outputs.stdout.txt",
+    "stderr": "docs/reviews/research-b-v1-evidence/reopen-outputs.stderr.txt"
+  }
+]

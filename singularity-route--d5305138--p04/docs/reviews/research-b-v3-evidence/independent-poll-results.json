@@ -1,0 +1,992 @@
+{
+  "independent_candidate_checks": 162,
+  "maximum_geometry_gap_m": 1.4094628242311558e-16,
+  "records": [
+    {
+      "case": "known",
+      "method": "pinv",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "known",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.00042850170379524644,
+      "maximum_error_m": 0.058128259022232925,
+      "rms_m": 0.025371029509662253,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 32.0,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.050000000000000044,
+          "baseline": 0.050000000000000044,
+          "chosen": 0.04955554071761912
+        }
+      ]
+    },
+    {
+      "case": "known",
+      "method": "fixed-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "known",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.00041755890880338997,
+      "maximum_error_m": 0.05646969340207116,
+      "rms_m": 0.02494918817233495,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 32.0,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.050000000000000044,
+          "baseline": 0.050000000000000044,
+          "chosen": 0.04955554071761912
+        }
+      ]
+    },
+    {
+      "case": "known",
+      "method": "adaptive-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "known",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.00042850170379524644,
+      "maximum_error_m": 0.058128259022232925,
+      "rms_m": 0.025371029509662253,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 32.0,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.050000000000000044,
+          "baseline": 0.050000000000000044,
+          "chosen": 0.04955554071761912
+        }
+      ]
+    },
+    {
+      "case": "rotated",
+      "method": "pinv",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.030000000000000058,
+      "maximum_error_m": 0.030000000000000058,
+      "rms_m": 0.030000000000000058,
+      "peak_velocity": 3.5204633552755225e-16,
+      "peak_acceleration": 7.040926710551045e-15,
+      "accepted_distances": []
+    },
+    {
+      "case": "rotated",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.00020477921361992767,
+      "maximum_error_m": 0.03822423887996213,
+      "rms_m": 0.014269339750440273,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 32.0,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.030000000000000027,
+          "baseline": 0.030000000000000027,
+          "chosen": 0.029555540721236458
+        }
+      ]
+    },
+    {
+      "case": "rotated",
+      "method": "fixed-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.002664386004685713,
+      "maximum_error_m": 0.036206029922722156,
+      "rms_m": 0.024330424262635035,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 30.342805291214503,
+      "accepted_distances": []
+    },
+    {
+      "case": "rotated",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.00020725042648462916,
+      "maximum_error_m": 0.03822423887996213,
+      "rms_m": 0.014300132363696377,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 32.0,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.030000000000000027,
+          "baseline": 0.030000000000000027,
+          "chosen": 0.029555540721236458
+        }
+      ]
+    },
+    {
+      "case": "rotated",
+      "method": "adaptive-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.0299999964358937,
+      "maximum_error_m": 0.030000000000000124,
+      "rms_m": 0.02999999980967662,
+      "peak_velocity": 0.001780937162742596,
+      "peak_acceleration": 0.026631054256097453,
+      "accepted_distances": []
+    },
+    {
+      "case": "rotated",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.0001221032925459463,
+      "maximum_error_m": 0.029555540721236465,
+      "rms_m": 0.010484470810656874,
+      "peak_velocity": 2.0,
+      "peak_acceleration": 22.72138188761952,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.030000000000000027,
+          "baseline": 0.030000000000000027,
+          "chosen": 0.029555540721236458
+        }
+      ]
+    },
+    {
+      "case": "outward",
+      "method": "pinv",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "outward",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "outward",
+      "method": "fixed-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "outward",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "outward",
+      "method": "adaptive-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "outward",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "pinv",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "fixed-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "adaptive-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 0,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 60
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "tight",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 0.050000000000000044,
+      "maximum_error_m": 0.050000000000000044,
+      "rms_m": 0.05000000000000004,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "pinv",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.36102198063745e-05,
+      "maximum_error_m": 8.257405442206939e-05,
+      "rms_m": 5.8234866486346404e-05,
+      "peak_velocity": 0.4367543771817261,
+      "peak_acceleration": 7.308922516086664,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.36102198063745e-05,
+      "maximum_error_m": 8.257405442206939e-05,
+      "rms_m": 5.8234866486346404e-05,
+      "peak_velocity": 0.4367543771817261,
+      "peak_acceleration": 7.308922516086664,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "fixed-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.3562571473808034e-05,
+      "maximum_error_m": 9.698744216103527e-05,
+      "rms_m": 6.141813967570565e-05,
+      "peak_velocity": 0.4366134278235061,
+      "peak_acceleration": 7.296601498792242,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.3562571473808034e-05,
+      "maximum_error_m": 9.698744216103527e-05,
+      "rms_m": 6.141813967570565e-05,
+      "peak_velocity": 0.4366134278235061,
+      "peak_acceleration": 7.296601498792242,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "adaptive-dls",
+      "mode": "observe",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.36102198063745e-05,
+      "maximum_error_m": 8.257405442206939e-05,
+      "rms_m": 5.8234866486346404e-05,
+      "peak_velocity": 0.4367543771817261,
+      "peak_acceleration": 7.308922516086664,
+      "accepted_distances": []
+    },
+    {
+      "case": "ordinary",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 80,
+      "counts": {
+        "base_fk": 160,
+        "extra_fk": 0,
+        "jacobian": 80,
+        "svd": 80,
+        "joint_chain": 240
+      },
+      "attempts": 0,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 4.36102198063745e-05,
+      "maximum_error_m": 8.257405442206939e-05,
+      "rms_m": 5.8234866486346404e-05,
+      "peak_velocity": 0.4367543771817261,
+      "peak_acceleration": 7.308922516086664,
+      "accepted_distances": []
+    },
+    {
+      "case": "small-inward-reachable",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 9.99999999995449e-06,
+      "maximum_error_m": 9.99999999995449e-06,
+      "rms_m": 9.99999999995449e-06,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "small-inward-reachable",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 9.99999999995449e-06,
+      "maximum_error_m": 9.99999999995449e-06,
+      "rms_m": 9.99999999995449e-06,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "small-inward-reachable",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 14,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 74
+      },
+      "attempts": 12,
+      "skips": 0,
+      "accepted": 0,
+      "final_m": 9.99999999995449e-06,
+      "maximum_error_m": 9.99999999995449e-06,
+      "rms_m": 9.99999999995449e-06,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "zero-direction-budget",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 2,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 1,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 61
+      },
+      "attempts": 2,
+      "skips": 2,
+      "accepted": 0,
+      "final_m": 0.013000000000000012,
+      "maximum_error_m": 0.013000000000000012,
+      "rms_m": 0.013000000000000012,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "zero-direction-budget",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 2,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 1,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 61
+      },
+      "attempts": 2,
+      "skips": 2,
+      "accepted": 0,
+      "final_m": 0.013000000000000012,
+      "maximum_error_m": 0.013000000000000012,
+      "rms_m": 0.013000000000000012,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "zero-direction-budget",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 2,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 1,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 61
+      },
+      "attempts": 2,
+      "skips": 2,
+      "accepted": 0,
+      "final_m": 0.013000000000000012,
+      "maximum_error_m": 0.013000000000000012,
+      "rms_m": 0.013000000000000012,
+      "peak_velocity": 0.0,
+      "peak_acceleration": 0.0,
+      "accepted_distances": []
+    },
+    {
+      "case": "fixed-offset",
+      "method": "pinv",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.002309376500821449,
+      "maximum_error_m": 0.04955554071761917,
+      "rms_m": 0.024001652056409792,
+      "peak_velocity": 1.6,
+      "peak_acceleration": 24.000000000000004,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.04800000000000004,
+          "baseline": 0.04800000000000004,
+          "chosen": 0.04755554071784394
+        }
+      ]
+    },
+    {
+      "case": "fixed-offset",
+      "method": "fixed-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.0023148102107733606,
+      "maximum_error_m": 0.04955554071761917,
+      "rms_m": 0.024002721522124175,
+      "peak_velocity": 1.6,
+      "peak_acceleration": 24.000000000000004,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.04800000000000004,
+          "baseline": 0.04800000000000004,
+          "chosen": 0.04755554071784394
+        }
+      ]
+    },
+    {
+      "case": "fixed-offset",
+      "method": "adaptive-dls",
+      "mode": "poll",
+      "policy_budget": 12,
+      "steps": 20,
+      "counts": {
+        "base_fk": 40,
+        "extra_fk": 7,
+        "jacobian": 20,
+        "svd": 20,
+        "joint_chain": 67
+      },
+      "attempts": 6,
+      "skips": 0,
+      "accepted": 1,
+      "final_m": 0.002309376500821449,
+      "maximum_error_m": 0.04955554071761917,
+      "rms_m": 0.024001652056409792,
+      "peak_velocity": 1.6,
+      "peak_acceleration": 24.000000000000004,
+      "accepted_distances": [
+        {
+          "step": 1,
+          "current": 0.04800000000000004,
+          "baseline": 0.04800000000000004,
+          "chosen": 0.04755554071784394
+        }
+      ]
+    }
+  ],
+  "small_inward": {
+    "radius": 0.99999,
+    "witness": [
+      -0.0044721396817777506,
+      0.008944279363555501,
+      0.0
+    ],
+    "witness_residual_m": 8.625814891306862e-22,
+    "all_three_no_action": true
+  },
+  "units_with_fixed_measurement_offset": [
+    {
+      "method": "pinv",
+      "max_joint_difference": 3.3306690738754696e-16
+    },
+    {
+      "method": "fixed-dls",
+      "max_joint_difference": 3.3306690738754696e-16
+    },
+    {
+      "method": "adaptive-dls",
+      "max_joint_difference": 3.3306690738754696e-16
+    }
+  ],
+  "invalid_policy_rejections": 4,
+  "all_passed": true
+}

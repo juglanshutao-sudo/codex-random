@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m plate_layout plan examples/v3/biological-16.json --seed 5 --candidates 2 --iterations 3000 --method heuristic --out examples/v3/output-biological-16 --formats csv
+STDOUT
+FROZEN 3ad5c31bb9618884c96d6e136d2e12a85015f34ba92aa9534cc5511269a2b17d
+5 files written to examples/v3/output-biological-16
+16 sample units; objective 0.525000; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.297409

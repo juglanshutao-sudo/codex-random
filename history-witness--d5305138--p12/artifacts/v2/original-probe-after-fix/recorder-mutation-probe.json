@@ -1,0 +1,95 @@
+{
+  "before_records": [
+    {
+      "clock": "monotonic_ns",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "cas-register",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "value": 1
+      },
+      "client": "writer",
+      "id": "op0",
+      "op": "write",
+      "time": 5388,
+      "type": "invoke"
+    },
+    {
+      "client": "writer",
+      "id": "op0",
+      "result": null,
+      "time": 30186,
+      "type": "ok"
+    },
+    {
+      "args": {},
+      "client": "reader",
+      "id": "op1",
+      "op": "read",
+      "time": 65309,
+      "type": "invoke"
+    },
+    {
+      "client": "reader",
+      "id": "op1",
+      "result": 1,
+      "time": 78509,
+      "type": "ok"
+    }
+  ],
+  "after_records": [
+    {
+      "clock": "monotonic_ns",
+      "format": "history-witness/v1",
+      "initial": 0,
+      "model": "cas-register",
+      "type": "meta"
+    },
+    {
+      "args": {
+        "value": 1
+      },
+      "client": "writer",
+      "id": "op0",
+      "op": "write",
+      "time": 5388,
+      "type": "invoke"
+    },
+    {
+      "client": "writer",
+      "id": "op0",
+      "result": null,
+      "time": 30186,
+      "type": "ok"
+    },
+    {
+      "args": {},
+      "client": "reader",
+      "id": "op1",
+      "op": "read",
+      "time": 65309,
+      "type": "invoke"
+    },
+    {
+      "client": "reader",
+      "id": "op1",
+      "result": 1,
+      "time": 78509,
+      "type": "ok"
+    }
+  ],
+  "before_digest": "2022487fa35b9c3ef40439884381d7c6876d3ccef7aa2b091e54bd682b4fd783",
+  "after_digest": "2022487fa35b9c3ef40439884381d7c6876d3ccef7aa2b091e54bd682b4fd783",
+  "before_status": "linearizable",
+  "after_status": "linearizable",
+  "actual_register_value": 1,
+  "initial_after_external_mutation": {
+    "seed": 0
+  },
+  "response_after_external_mutation": {
+    "snapshot": 0
+  }
+}

@@ -1,0 +1,38 @@
+test_biological_only_latin_constraints (test_feasibility.ConstructiveTests.test_biological_only_latin_constraints) ... ok
+test_deterministic_initializer_replay (test_feasibility.ConstructiveTests.test_deterministic_initializer_replay) ... ok
+test_disconnected_unequal_components_with_control_and_isolate (test_feasibility.ConstructiveTests.test_disconnected_unequal_components_with_control_and_isolate) ... ok
+test_full_96_and_384_need_no_soft_swaps (test_feasibility.ConstructiveTests.test_full_96_and_384_need_no_soft_swaps) ... ERROR
+test_node_and_work_limits_produce_unknown (test_feasibility.ConstructiveTests.test_node_and_work_limits_produce_unknown) ... ok
+test_nonadjacent_fixed_component_conflict_is_proved (test_feasibility.ConstructiveTests.test_nonadjacent_fixed_component_conflict_is_proved) ... ok
+test_odd_geometry_unequal_counts_and_fixed_identity (test_feasibility.ConstructiveTests.test_odd_geometry_unequal_counts_and_fixed_identity) ... ok
+test_resealed_initial_witness_corruption_is_rejected (test_feasibility.ConstructiveTests.test_resealed_initial_witness_corruption_is_rejected) ... ERROR
+test_sparse_counted_empty_value_with_caps (test_feasibility.ConstructiveTests.test_sparse_counted_empty_value_with_caps) ... ok
+test_supported_maximum_size_without_recursion_failure (test_feasibility.ConstructiveTests.test_supported_maximum_size_without_recursion_failure) ... ok
+test_three_colors_with_joint_row_and_column_caps (test_feasibility.ConstructiveTests.test_three_colors_with_joint_row_and_column_caps) ... ok
+
+======================================================================
+ERROR: test_full_96_and_384_need_no_soft_swaps (test_feasibility.ConstructiveTests.test_full_96_and_384_need_no_soft_swaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_feasibility.py", line 51, in test_full_96_and_384_need_no_soft_swaps
+    result=solve(s,seed=0,candidates=1,iterations=0,method="heuristic")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/core.py", line 482, in solve
+    raise DesignError(f"No feasible layout found within {candidates} candidates × {iterations} swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.","search_exhausted",
+plate_layout.core.DesignError: No feasible layout found within 1 candidates × 0 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.
+
+======================================================================
+ERROR: test_resealed_initial_witness_corruption_is_rejected (test_feasibility.ConstructiveTests.test_resealed_initial_witness_corruption_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tests/test_feasibility.py", line 102, in test_resealed_initial_witness_corruption_is_rejected
+    s=normalize_spec(colored(4,6,{"A":8,"B":8,"C":8})); p=freeze(s,solve(s,candidates=1,iterations=10,method="heuristic"))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/core.py", line 482, in solve
+    raise DesignError(f"No feasible layout found within {candidates} candidates × {iterations} swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.","search_exhausted",
+plate_layout.core.DesignError: No feasible layout found within 1 candidates × 10 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.034s
+
+FAILED (errors=2)

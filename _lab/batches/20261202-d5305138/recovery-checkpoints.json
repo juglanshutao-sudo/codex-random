@@ -1,0 +1,61 @@
+{
+  "kind": "verified development checkpoints, not final delivery",
+  "checkpoints": [
+    {
+      "local_commit": "d69d2058231d55f4a2e7a39efa340c7617097b83",
+      "remote_commit": "06e2f982bd2ac5d1f4e19798a98997923869a902",
+      "tree": "626c32ac67dddde828fccbdd4bb74ccc2efcdf92",
+      "scope": "recovery record and P10/P14/P16 V0 source"
+    },
+    {
+      "local_commit": "e5aa3087c563d160e43674c7859f74d98a89e357",
+      "remote_commit": "232e67ba12b7fb8f5b0200c71c3e47723c502b0f",
+      "tree": "1e15e6fb32976b26929d7f327804924d0ad1d171",
+      "scope": "first runnable P10/P14/P16 source cores"
+    },
+    {
+      "local_commit": "4264309f2da5f0c8f6e0184d4f8e7c3f46f61a8f",
+      "remote_commit": "0545b0ff603b65e28c4e79260b7530c7e068ed30",
+      "tree": "a4434982cb6ed391240cb5d794fca8eaafea1f89",
+      "scope": "frozen 72-second fluid score before master render"
+    },
+    {
+      "local_commit": "0b637a8c5c8b910547c6bb8c70249bc3c24e953a",
+      "remote_commit": "3646bc0d34ff99aba9de9aed763fc7dcb64f0fb9",
+      "tree": "43c4581ae80a0aafafbb3dc46b32b32c28ab648e",
+      "scope": "Complete P10/P14 V1 artifacts and P11/P12 source cores; all 26 formerly pending artifact paths attached and full Git tree matched",
+      "readback_verified": true
+    },
+    {
+      "local_commit": "b2857924af470b21ab20b37121ee55477c05cf3e",
+      "remote_commit": "ddd10428c8d7a42657bc450044866d9b9a3cea34",
+      "tree": "ce74c6c4281626ded16a594b1f55d38ce950785f",
+      "scope": "Complete P11/P12 V1 artifacts, reconstructed P07 core, P16 resumable rendering source",
+      "readback_verified": true
+    }
+  ],
+  "coordination_recovery_commit": "54a9c143fb6e1a9331f63058ea22c4161d2e9e26",
+  "readback_verified": true,
+  "coordination_progress_commit": "e54f7003da7fb0ceb36f2df8a2deb1732e7dc0d2",
+  "partial_checkpoints": [
+    {
+      "local_commit": "232a981f5040e809bd32fcb35ebc4169e627021e",
+      "remote_commit": "3d52f04c32a92bd41324b67fe8599c7467603468",
+      "remote_tree": "d993de51fc0dc0ab1cb4a81e2a1f2bf99e83326e",
+      "expected_complete_tree": "967e458d5f628009a27e31568967a6149b8458bb",
+      "complete_project_slots": [
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P10",
+        "P11",
+        "P12",
+        "P14",
+        "P16"
+      ],
+      "readback_project_trees_verified": true,
+      "pending_artifact_paths_at_creation": 103
+    }
+  ]
+}

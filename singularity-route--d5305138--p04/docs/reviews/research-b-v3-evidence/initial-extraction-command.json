@@ -1,0 +1,12 @@
+[
+  "ffmpeg",
+  "-v",
+  "error",
+  "-i",
+  "singularity-route--d5305138--p04/evidence/escape-cli/replay.mp4",
+  "-vf",
+  "select=eq(n\\,0)+eq(n\\,5)+eq(n\\,10)+eq(n\\,15)+eq(n\\,19)",
+  "-vsync",
+  "vfr",
+  "singularity-route--d5305138--p04/docs/reviews/research-b-v3-evidence/initial-v3-frame-%02d.png"
+]

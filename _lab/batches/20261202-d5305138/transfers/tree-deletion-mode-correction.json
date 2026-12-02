@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-12-02T15:51:44.397841+00:00",
+  "attempt_base": "0f9382cd5722d61c506db3ebcacadc4ae293cb7b",
+  "target": "042e8b1608dac94b9b5b1dc62f2aadb8f19c6a10",
+  "request_result": "HTTP 422 Must supply a valid tree.mode before any tree group succeeded or ref update",
+  "cause": "Deletion entries supplied sha=null without original mode/type",
+  "correction": "Preserve exact base mode/type on deletion, keep expected tree unchanged",
+  "deletions_corrected": 356,
+  "expected_tree": "e708d50ce79741eedea19a19f28c1339091049b0"
+}

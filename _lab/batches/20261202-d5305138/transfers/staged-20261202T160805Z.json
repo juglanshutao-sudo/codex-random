@@ -1,0 +1,1191 @@
+{
+  "kind": "staged delta inventory; not an upload receipt",
+  "base_commit": "042e8b1608dac94b9b5b1dc62f2aadb8f19c6a10",
+  "payload_tree_before_this_ledger": "93fcbdfde8e7f1ce0e5f3301bfd872eee0a84fcb",
+  "created_utc": "20261202T160805Z",
+  "files": [
+    {
+      "path": "_lab/batches/20261202-d5305138/gallery.md",
+      "mode": "100644",
+      "sha": "427083821b59fad4214d0c8de80300bc23072463",
+      "bytes": 31579,
+      "sha256": "0ae6a13e536715270fa86a516e8127dd7ff812c72e68e165a85095731800495f"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/group_transfer.py",
+      "mode": "100644",
+      "sha": "be7d0ddedfcbf1d5282f702a8f655f456480ecf8",
+      "bytes": 1745,
+      "sha256": "893efa876a26695ba3e2a1eeeb9963a1dcd1cbd978593c183a82e4ec8348da64"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/prepare_transfer.py",
+      "mode": "100644",
+      "sha": "53d400b7ac92891a2e7d480c2401f64f98797e58",
+      "bytes": 4861,
+      "sha256": "ccd7ec5bc8f6ce6b4fd0fcb640a59a58ce80bf7a01c4b5500d84f4dd412879eb"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/progress.md",
+      "mode": "100644",
+      "sha": "6999e241bfe20cc8e8af31c9e83f2eba7ea3b57d",
+      "bytes": 2117,
+      "sha256": "a23a14825fd70d1a2d5c60f87468f92e07100e8cbf0680af302774d6373062dc"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/release-notes.md",
+      "mode": "100644",
+      "sha": "ed94e20ac7c482fddad619af6010ea10c7732c7f",
+      "bytes": 25958,
+      "sha256": "b00eb811d861c322e7934cab6d60a69f0048edeea405eb8e133d54f138ac1a3e"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/state.json",
+      "mode": "100644",
+      "sha": "ff65e2befa08464775ea124b00fc3b8585770a64",
+      "bytes": 38198,
+      "sha256": "5a90392e2a7168d10608bec68bc748c404344ba24a9e454522e5ea69c4f6fd43"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/transfer_helpers.js",
+      "mode": "100644",
+      "sha": "7b161b9173950b38ae95e0716a01a86c9bc51c19",
+      "bytes": 10440,
+      "sha256": "65521a1d8bfaf8546d308fa8ebea35e6f8b57345f21d12ec1813987c3e5b49f2"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/transfers/complete-source-checkpoint-54b14a.json",
+      "mode": "100644",
+      "sha": "bb5cfda98822d444bdd88646e88d4a8321b6954e",
+      "bytes": 620,
+      "sha256": "0eb93e171583c65147e793cf2b5fe9e94a18b4eae404b0169455284c1923728f"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/transfers/tree-deletion-mode-correction.json",
+      "mode": "100644",
+      "sha": "38803def198b62735b0ba9349e1a1b300d28efb4",
+      "bytes": 543,
+      "sha256": "27ae28be25024d501224481dfb612f3868c0d1ec41701b1bb901160d63b7f692"
+    },
+    {
+      "path": "_lab/batches/20261202-d5305138/transfers/tree-groups15-progress.json",
+      "mode": "100644",
+      "sha": "2c36d91ff0455817ba962c878bea42b8e448ee0a",
+      "bytes": 3399,
+      "sha256": "0671d3ceae97a1114f7f5fc644a919a4ad711ce5f33002c599b4f78aadae0959"
+    },
+    {
+      "path": "asset-turn--d5305138--p05/project.json",
+      "mode": "100644",
+      "sha": "e770cd069393b03738c5322a4163b8da618a2f4d",
+      "bytes": 5785,
+      "sha256": "f5c452407a3d3b57e98fd01b871584705fd6f9be28810f126d52762e74339d39"
+    },
+    {
+      "path": "borrow-lens--d5305138--p10/project.json",
+      "mode": "100644",
+      "sha": "d5b90c68fe0ab1582ef8491b5f53af28af014ec7",
+      "bytes": 8064,
+      "sha256": "d0527a8fd3f139792459e27e90b66d46ae8c40bc7afdffeba2320b0d3307142a"
+    },
+    {
+      "path": "boundary-vault--d5305138--p11/project.json",
+      "mode": "100644",
+      "sha": "3f441a5b28ee3ed66b7c9e4a4875014e40d8bc7d",
+      "bytes": 8769,
+      "sha256": "59474bd1c59a823c8111f238b024500dbdf0f71606ab34a8e9c322116e1aa5b5"
+    },
+    {
+      "path": "bridge-ratio--d5305138--p01/project.json",
+      "mode": "100644",
+      "sha": "2eafb4812fed7811c259db17d94b4da432446e65",
+      "bytes": 7671,
+      "sha256": "2dd553c730a2504dbd193b3a62434864a1992fb64615dc06fcabe39858e1eb2b"
+    },
+    {
+      "path": "constraint-rig--d5305138--p03/project.json",
+      "mode": "100644",
+      "sha": "bae7f7f75c5cb4a3a63b7bcf86ce552d1fc242b0",
+      "bytes": 7742,
+      "sha256": "9bd0c42f8f3b8596aa373d6e30c5d538f9bd9c6776d418d8aea42784e5adab36"
+    },
+    {
+      "path": "history-witness--d5305138--p12/project.json",
+      "mode": "100644",
+      "sha": "110f0c53098f5b38ba8424bb893f8184955f2757",
+      "bytes": 11053,
+      "sha256": "2b5cb929d81998d1c95369b2358b12400afe05273f18e6791a1f4ef269387540"
+    },
+    {
+      "path": "interlock-forge--d5305138--p15/project.json",
+      "mode": "100644",
+      "sha": "3b07d89727b316a7ae30c9984734e0eec7b587c8",
+      "bytes": 10281,
+      "sha256": "36226932eb163074e28bc7e1cca69c02f30c9815d35749f33cc70d7416d6621c"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/project.json",
+      "mode": "100644",
+      "sha": "eacd05ea7554e2ed0d4bc5e8ea2ce6bb15a3dcce",
+      "bytes": 9529,
+      "sha256": "82b5ad5bbe79215789253a994f119fa31af355e203b8afd9f01a13960595564d"
+    },
+    {
+      "path": "plate-layout--d5305138--p07/project.json",
+      "mode": "100644",
+      "sha": "310e5342a00eebc65cb5ae624f6f765737730bfe",
+      "bytes": 7591,
+      "sha256": "a6c8d46579d561d869a2bfd54ef37f9008f7356f60289a9f8bba03c9fe03aeaa"
+    },
+    {
+      "path": "roster-repair--d5305138--p06/project.json",
+      "mode": "100644",
+      "sha": "442d70f476cf506d14c2d83d0cea563682ad29bb",
+      "bytes": 5593,
+      "sha256": "7f89c94de1ba8307eeda6f7e3c470894e5a6ef196e2ec12b9c36d28a233a38ba"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/environment.json",
+      "mode": "100644",
+      "sha": "fc9798f8ac84dc9ce61f7239091c9d05406072b8",
+      "bytes": 357,
+      "sha256": "459ab9ccc9d793e63f5589019cdba09556744e925671b9ff321a04d41adc9d46"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/evidence-index.json",
+      "mode": "100644",
+      "sha": "9e673f4ae2e8ec46a30bca9fef2d7959bfe48583",
+      "bytes": 22855,
+      "sha256": "11fe4ea047859c13c393f642e71610ae3508a45a3f9fa087713e4e1a30218c8a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/finalize_p13_review.py",
+      "mode": "100644",
+      "sha": "8bc060731138b16a4db8db57d247b6de5a7e8d4f",
+      "bytes": 19585,
+      "sha256": "fcc422c27c3ab0183324f8fb966957cdda94babc398cdd6db4ab97815433d77b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01-driver.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01-driver.stdout.txt",
+      "mode": "100644",
+      "sha": "01310a84e08af76c001faa1ec6744adbcadb4881",
+      "bytes": 856,
+      "sha256": "838b59c494525b0837106b42222348927d7fb9e6769d2fdd259308895088f330"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/all-owner-tests.stderr.txt",
+      "mode": "100644",
+      "sha": "391f063bf7d8fe2ffd58f2520959f078869100d5",
+      "bytes": 7109,
+      "sha256": "7db712873150df04869d480c2a0053e903ff80a890670bac8347f3e51b6c4385"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/all-owner-tests.stdout.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint-frozen.json",
+      "mode": "100644",
+      "sha": "5f2840b9552aa5b2ee233f4d63b2249433db5337",
+      "bytes": 1106021,
+      "sha256": "79b31990d5dde47cfcccbc142b93699b700fa49ccd47b8a606dcfeb03723a3c8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint.json",
+      "mode": "100644",
+      "sha": "159626813f18a1bb37ec6ae99b8b963223193fa5",
+      "bytes": 2333376,
+      "sha256": "9ceff6e68c8cb6bb3edb5a7a93399d6b5f68a513522ea1b39950a88437f5b6c1"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint.json.bak",
+      "mode": "100644",
+      "sha": "c3ff84ce3b44c3b8e81f58b78f34d83ed51b01df",
+      "bytes": 2329211,
+      "sha256": "cbc30425a74ef3742446938061a52f27552e21025dedb66117b08baf23e3c535"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.commands",
+      "mode": "100644",
+      "sha": "6b08f9ddbba7475b4f8b3459398b88f9c39e2ddb",
+      "bytes": 2742,
+      "sha256": "c9201806ac889d686c5519c53d4b6b5f6f5faac1113c98bfbba71748e14bbb6a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.stdout.txt",
+      "mode": "100644",
+      "sha": "fa4c67b65b69c1e3f5c15257ef6c5b0ec84d099a",
+      "bytes": 1884,
+      "sha256": "4684f57fa208df26912d9c4688bf6bb599842e6ad3e73dc5600f6e11c617e431"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-replay.json",
+      "mode": "100644",
+      "sha": "7ac8627faae3a7bd5407bcf944314cdd6f19f71c",
+      "bytes": 2312248,
+      "sha256": "5f6e97a75eee796de0d1a4887ab96596424b3afb6e1fbbb8f1b866b9011cd062"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-resumed-replay.json",
+      "mode": "100644",
+      "sha": "7ac8627faae3a7bd5407bcf944314cdd6f19f71c",
+      "bytes": 2312248,
+      "sha256": "5f6e97a75eee796de0d1a4887ab96596424b3afb6e1fbbb8f1b866b9011cd062"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "eb57b3adf16fd01cdc45d148db15e423480379ca",
+      "bytes": 109,
+      "sha256": "739aee395dea0097e15923dee952b412247ca453c1e18cb174e085b2f3a4777f"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix-new-process.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix-new-process.stdout.txt",
+      "mode": "100644",
+      "sha": "bd57ed2715e0e2f76c71057f80fa9b5a09a297ae",
+      "bytes": 2256,
+      "sha256": "f382fe793d7a6c7bf6ad12f43faa833efd4714f236ea4c4afcee87250b71f587"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix.commands",
+      "mode": "100644",
+      "sha": "17bb4eeb9faaa625299fa6325b120e44c4f4e130",
+      "bytes": 2814,
+      "sha256": "9ecf6aae42feb994859b6dd053f6fc3708ba968105570c3fdf8d198125e79092"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign.stdout.txt",
+      "mode": "100644",
+      "sha": "bd57ed2715e0e2f76c71057f80fa9b5a09a297ae",
+      "bytes": 2256,
+      "sha256": "f382fe793d7a6c7bf6ad12f43faa833efd4714f236ea4c4afcee87250b71f587"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-replay.json",
+      "mode": "100644",
+      "sha": "1f04d159023484c6d962c36cae765781a383e726",
+      "bytes": 45796,
+      "sha256": "7dc6cd5a2c1be194242f094bc395a50a90fbba8cc3bcf3e501631f16e06da3d0"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "b78f06b8335493a95fb8bbd082f74cd4a0aebede",
+      "bytes": 108,
+      "sha256": "66e51560d11a91c28f4cdc75769b2e5f7801ab907d5b950efa7b6bb24ce17327"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture.stdout.txt",
+      "mode": "100644",
+      "sha": "48ca627f441df0cea1c88425aeef9c63e36e7edc",
+      "bytes": 1453,
+      "sha256": "77b23d42d5c559b2dadd954d88fbcac9339274fc3c4ab477f4592a097a324aa9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/commands.json",
+      "mode": "100644",
+      "sha": "d107fb6b6d063c254330b52a8f2f8be75d9bca34",
+      "bytes": 24369,
+      "sha256": "f14819f90f12d3fb69fe87442ea93b05b52507c9f361679459b5e111001f2fba"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-frozen.json",
+      "mode": "100644",
+      "sha": "7e9c7c2c4c4d9146dca8148015072795931121d0",
+      "bytes": 129415,
+      "sha256": "a9ac92cfb0ea43185e72da40b397d90e0bb92da3b0296133caad6136cf5a4784"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.commands",
+      "mode": "100644",
+      "sha": "5bf2a3743e3388df447c05157ab0e3bc45fccb85",
+      "bytes": 287,
+      "sha256": "db1aad787a6dada563732497a32cec7e1aafce19ae0dfd9f8b61bcbda8170588"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.stdout.txt",
+      "mode": "100644",
+      "sha": "d7499e063a3f44c7a863137b918fd56e8b6f8748",
+      "bytes": 1992,
+      "sha256": "ad4e16cf9fd14fb8724971f6c201dc228935b3b27b3a7e0bf9f8e378c6771f11"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-replay.json",
+      "mode": "100644",
+      "sha": "d0df766bb75bcefbdc33f058470ac07371b11cd7",
+      "bytes": 249378,
+      "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "314135be9a513f22f816c22f52969e2635903c0b",
+      "bytes": 108,
+      "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-save.json",
+      "mode": "100644",
+      "sha": "00898678952f02073aad5c03329477068a452c0a",
+      "bytes": 266289,
+      "sha256": "c9bb567f2125ba4bfd22e4c3e73cbc74cd33fba28f353c9fd648888cad0723b1"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-save.json.bak",
+      "mode": "100644",
+      "sha": "aae949c6bf4b115b0049d140fa57681b7be33cd5",
+      "bytes": 261461,
+      "sha256": "4827759826223623c2d7d68c3ceee5d6c981279c36eb7f13df9d5a406d17340d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix-new-process.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix-new-process.stdout.txt",
+      "mode": "100644",
+      "sha": "5360e93a52b463655e3602e3e7f3d3cb7540b128",
+      "bytes": 2085,
+      "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix.commands",
+      "mode": "100644",
+      "sha": "be7d576b598d6992e55cbc691606a1d573f6ed7a",
+      "bytes": 213,
+      "sha256": "0400e84f8082697febc0201172d0fdeaf114ffc110f3b0f9ed72d95c05f1bae9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-frozen.json",
+      "mode": "100644",
+      "sha": "6a4d9acedade40029e07b0e57546eb30e58ce072",
+      "bytes": 137678,
+      "sha256": "4ec0c8d06503b8ad2d618bdde2dda76eb3105a56247cb82612a626ca418b83ea"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.commands",
+      "mode": "100644",
+      "sha": "8b4465379738063df357da9bc91bb813bbbf4951",
+      "bytes": 297,
+      "sha256": "c7fcbcfe76da366b72d8082ced38927ceea43c3d532fc4ef0c2d2ad8d53fa0df"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.stdout.txt",
+      "mode": "100644",
+      "sha": "cbd27cb0ff4d5141ebfdc69e02e2f2ec9efd487a",
+      "bytes": 1899,
+      "sha256": "11e69c35c59444a7f592a96274c492567028808d1c0bffaa6ba0d5c5939caa5e"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-replay.json",
+      "mode": "100644",
+      "sha": "d0df766bb75bcefbdc33f058470ac07371b11cd7",
+      "bytes": 249378,
+      "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "314135be9a513f22f816c22f52969e2635903c0b",
+      "bytes": 108,
+      "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-save.json",
+      "mode": "100644",
+      "sha": "00898678952f02073aad5c03329477068a452c0a",
+      "bytes": 266289,
+      "sha256": "c9bb567f2125ba4bfd22e4c3e73cbc74cd33fba28f353c9fd648888cad0723b1"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-save.json.bak",
+      "mode": "100644",
+      "sha": "aae949c6bf4b115b0049d140fa57681b7be33cd5",
+      "bytes": 261461,
+      "sha256": "4827759826223623c2d7d68c3ceee5d6c981279c36eb7f13df9d5a406d17340d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix-new-process.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix-new-process.stdout.txt",
+      "mode": "100644",
+      "sha": "5360e93a52b463655e3602e3e7f3d3cb7540b128",
+      "bytes": 2085,
+      "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix.commands",
+      "mode": "100644",
+      "sha": "1e0dd8e47227e4cb4121680e055df31da66dcb63",
+      "bytes": 203,
+      "sha256": "d1b92da7296a73be3c4a7496787800448f8c4e60b7a6300cea111ab6b1b4811d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-replay.json",
+      "mode": "100644",
+      "sha": "31fc180bb484d4020118e634ca1f1899e51bc044",
+      "bytes": 205011,
+      "sha256": "ea06baa626b99c12a5f82d6c07b4a412bb5ddb34c5d9902269e8649043ea8f28"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "f78f41c62eac90e3c1cc850f83bc9f886c9352c8",
+      "bytes": 108,
+      "sha256": "fd679f38f01c1ebffa6b28caceec75ed3994c100486a5e66f3cf5dac6845c7ef"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture.stdout.txt",
+      "mode": "100644",
+      "sha": "e871ff1eecb631ee0855fe26f08135ebc0d8da45",
+      "bytes": 2120,
+      "sha256": "219d8384bdf3edcdac44e11ab2dd2b69b0fed5cb48d4de6793fc0c0dc170b023"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-replay.json",
+      "mode": "100644",
+      "sha": "d0df766bb75bcefbdc33f058470ac07371b11cd7",
+      "bytes": 249378,
+      "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "314135be9a513f22f816c22f52969e2635903c0b",
+      "bytes": 108,
+      "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape.stdout.txt",
+      "mode": "100644",
+      "sha": "5360e93a52b463655e3602e3e7f3d3cb7540b128",
+      "bytes": 2085,
+      "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/current-rejects-rule1-save.txt",
+      "mode": "100644",
+      "sha": "bc8c6ff7bab6406feaa505fc689fb561e738219b",
+      "bytes": 207,
+      "sha256": "c1bcbb0b835c8584576070550891fcc01350a28b5c6caecf8b08a60456404051"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-replay.json",
+      "mode": "100644",
+      "sha": "5ab806ef0df6641628d2e6b3278234a1f05e122b",
+      "bytes": 20430,
+      "sha256": "5dba5cad39a576397f5918a121bc1fda01af97e2fd4b07cbfebe2b022b27eb5b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "f7d6e47a67128afbef94b9ba310c14cfe564dd6d",
+      "bytes": 107,
+      "sha256": "e4a8dadd8dde617d6e6488b1a14d7fcb5bb40e7b97d479e8986ab4e6fecf47dc"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline.stdout.txt",
+      "mode": "100644",
+      "sha": "67a98244a00e4259a5b9cd36467fb31373ac3e68",
+      "bytes": 1849,
+      "sha256": "b848b46048ffdb738348d2f3c005cb2cd049e5392e85b848fc5d92a4a866fef3"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/legacy-rules-1-auto-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/legacy-rules-1-auto-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "7cf3b96f0277c8190a26f4922d484ff119bab860",
+      "bytes": 109,
+      "sha256": "344aa6bb80d70288e7835e812e5300d0f69d142df24f251319ec5be561777510"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-reopened-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-reopened-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "30fe028b0c5a3b64e8775be9d69a56db076ff42c",
+      "bytes": 108,
+      "sha256": "960e5d8d839ab0b799bc85e5a5fa095f60c013886b7d6ae6df9a90145388e386"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "ed3713e807b8f7fd5598ad4db2d70057ed82e1af",
+      "bytes": 107,
+      "sha256": "6917dcec7f057e29f76b90ea48ad011ef390b5eafff54dc2df8e80a405d40843"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/real-rule1-save.json",
+      "mode": "100644",
+      "sha": "4f319a1b496ecd82c677bbe07d9102feed5ff651",
+      "bytes": 13413,
+      "sha256": "b24531ba0e97ebcb63de28dd7db50adb3a839627bb7c977e814da8d21099aa0b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-replay-rejected.stderr.txt",
+      "mode": "100644",
+      "sha": "a5b53db9285da359a46b0559e5c48ee9952be69c",
+      "bytes": 64,
+      "sha256": "be469ee900aae6acffb463abebf31b4d69cfb84ba4d3fb6e258ace1c2e692a82"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-replay-rejected.stdout.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-tamper.json",
+      "mode": "100644",
+      "sha": "a736d3563756d416a3f6b54c2dc0cb8d1d8e6bcc",
+      "bytes": 86396,
+      "sha256": "d85740c0d4554c2d86c739b818d821c67655fab8deb4010757c06f1dd64c505e"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/result.json",
+      "mode": "100644",
+      "sha": "78ad190973fd16836d77df2f44815e06f267e2eb",
+      "bytes": 13453,
+      "sha256": "d15ebd5fc80f390d2d512893c8e9c939e78cafaca2c18fd524f6aae0a17588ed"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/result.partial.json",
+      "mode": "100644",
+      "sha": "3132f20a22efae0b2be04236665bd57531bae81c",
+      "bytes": 3680,
+      "sha256": "e9e9b88b876e4da2912cb33226b4e3a310c88fa8be9de8c45337b8eec2ead2bb"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-replay.json",
+      "mode": "100644",
+      "sha": "dc7324bb8550a05ae029cf7213f3c380881adf9c",
+      "bytes": 6771,
+      "sha256": "425a4325e47574f500e3ba55c1f6b2e096306ea543e116feb49d0bccae48120a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "5051fa0979f9dc66370793d2b8519be312a31b7a",
+      "bytes": 107,
+      "sha256": "e1b56e0795dd42e78bd91ff8e0b5ed19141297100e31e046e71ecae0d72a0244"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat.stdout.txt",
+      "mode": "100644",
+      "sha": "aa572c86fb2fcdec68b5c650549f90d4aad8e8f4",
+      "bytes": 1363,
+      "sha256": "6a84169547dc072f46f3a2509fa4425fb58e22f7a6c4e1485e9115afe4c6a58b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-replay.json",
+      "mode": "100644",
+      "sha": "5d94de9391658c4c04a0584da47cabbd361bdf04",
+      "bytes": 86396,
+      "sha256": "bc446fc468cdc70acf61075c30834ea3dac17d50cba5c3a31853cb5a5c3ec662"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-standalone-replay.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-standalone-replay.stdout.txt",
+      "mode": "100644",
+      "sha": "0f7a7e5bafc5cd4b810d6d054f52323c5995d61e",
+      "bytes": 108,
+      "sha256": "0b00c8d1d2b15c47d5b99d00faa17b63e6bb38681b2433a24a8a53ff740115d2"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial.stdout.txt",
+      "mode": "100644",
+      "sha": "3b5bd592268d669c3f1bc77505946bcee67d64e5",
+      "bytes": 1247,
+      "sha256": "a96ff1c8c8583a5f65e9d06f7fb0e6e29e8efa050789072b1927fa2c63e633e6"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/harness-corrections.json",
+      "mode": "100644",
+      "sha": "5913946e81c212125529c3e1466101a5ffd4abbd",
+      "bytes": 452,
+      "sha256": "123f2d17a8733911ad4bdafcc92df5636dfe5c24ae05e571e0538b4879b4d087"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actual.json",
+      "mode": "100644",
+      "sha": "c2a1603df7fa78ce02c133b7923abc4099f1bd56",
+      "bytes": 52591,
+      "sha256": "0fecd13f07881e788335a940dc3b232e7c07368f7e9021910dcaaeb9dc8659f8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actual.json.bak",
+      "mode": "100644",
+      "sha": "c2a1603df7fa78ce02c133b7923abc4099f1bd56",
+      "bytes": 52591,
+      "sha256": "0fecd13f07881e788335a940dc3b232e7c07368f7e9021910dcaaeb9dc8659f8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actually-observed-frame-excerpts.txt",
+      "mode": "100644",
+      "sha": "c4908f974150e47d838f4789d5c9eed2d7a58b61",
+      "bytes": 8438,
+      "sha256": "090fe3fdb109a1fb26018593fc41c74d2bb639cc5eef23fe60a45b76ffdfefa7"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/at-lamp-frozen.json",
+      "mode": "100644",
+      "sha": "36ec52fcde0f131c8781ff2653001a34670b78c7",
+      "bytes": 30492,
+      "sha256": "2350dd464ad8c6c933ba14f8e3ed992dcbdfd0b7516fd49d5895c0c5c09db920"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163-command.json",
+      "mode": "100644",
+      "sha": "129a8e1c9317c7ff6e0c879fa651a06ab16f20af",
+      "bytes": 627,
+      "sha256": "841003d852a83712a033d4f10b7e1cd8f42cb7c220707eebf04b46a41896f0d6"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.commands",
+      "mode": "100644",
+      "sha": "9ec2ae176bf0f093a377860c1c8c1fae8cea4d35",
+      "bytes": 317,
+      "sha256": "e20061b7956c3a9d6349d9329ff69f6a0b82f81ce6b88e105a8783eb6835ca9a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.stdout.txt",
+      "mode": "100644",
+      "sha": "b849626e7638c43265f67eb387e54460e6792e5a",
+      "bytes": 1857,
+      "sha256": "2e01d0a1fcb5ec2130dc01b32bdfc35e835d41760f06cd9724ebc48a23c45f63"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-pty-observations.json",
+      "mode": "100644",
+      "sha": "42bd52e33ce520a81465c4111418c448f3d25ceb",
+      "bytes": 15906,
+      "sha256": "1e8326bfd28bdfb7297ee502aced07c87f52be5678d9a209fd5df5e585b170a8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-raw.ans",
+      "mode": "100644",
+      "sha": "3c01b747b0091373e2476fd906f3a9047b910a77",
+      "bytes": 9548,
+      "sha256": "481f6cfd24a375bed81e9145bbcd6332bdca699f6349858d0095557b789ff93a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-replay.json",
+      "mode": "100644",
+      "sha": "b39ff391ac9025a69f5608d407cb899d59dce45e",
+      "bytes": 142621,
+      "sha256": "324ba6e19c7ba3680c9498ffce999af06624287c0b9f43a712af2b8d9a64d728"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative.json",
+      "mode": "100644",
+      "sha": "d33a9e6dd56cf7373e65502d7b8dd6eeb037e568",
+      "bytes": 161540,
+      "sha256": "8dd34ad653546115737dd36189c7acc8af49d92e6f33343ad9d9197d55f1c8cd"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative.json.bak",
+      "mode": "100644",
+      "sha": "d33a9e6dd56cf7373e65502d7b8dd6eeb037e568",
+      "bytes": 161540,
+      "sha256": "8dd34ad653546115737dd36189c7acc8af49d92e6f33343ad9d9197d55f1c8cd"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/manual-replay.json",
+      "mode": "100644",
+      "sha": "c9afc67d6e7aa9589e16fec32e0cd30b8d4a4421",
+      "bytes": 19864,
+      "sha256": "8def3e65b94c7b4851e4f1e9ace676a1c907992733d209ece37590b353efae14"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/manual-session-observations.json",
+      "mode": "100644",
+      "sha": "6aa199acb5a0ac57d310c09fe04c08e85c248e6c",
+      "bytes": 2080,
+      "sha256": "9d5c89c55852da2b28c4cb18aa4afe95b3750a204749bccc95895e0e496191ed"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/raw-pty-index.json",
+      "mode": "100644",
+      "sha": "7fe2b12b9050f283de13ddeb6b0958fbd14c9729",
+      "bytes": 10944,
+      "sha256": "55bc9f6bd4e2c199af5688afa5387d3e52b92537e4f3b846133eaec2a6d7dfe6"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/raw.ans",
+      "mode": "100644",
+      "sha": "33e51e33ee319c260d5bd8af1dca5032b57eab6d",
+      "bytes": 19107,
+      "sha256": "716273e975dde1bf8d0bf57f2d247fcd8a8f71156c639c5bd8556e2a1be63734"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/reopened-raw.ans",
+      "mode": "100644",
+      "sha": "f7478e617b1eb537072bd47704a265f6cd52d656",
+      "bytes": 17780,
+      "sha256": "bf0fc18d4e85e7966f18758d81008cb13ff90c3dafb5f2cc66bdde48a825a4d3"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/reopened-replay.json",
+      "mode": "100644",
+      "sha": "fa679637f5bc82c4d0804fef34402f282f584bd6",
+      "bytes": 43857,
+      "sha256": "951d64867b9049eadbff7c3b13ea6f0d93071f79042dc35ac22961368dcfda0b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/replay-watch-raw.ans",
+      "mode": "100644",
+      "sha": "d8fae214066dba15cf4bd3a0f400e6046f445153",
+      "bytes": 8302,
+      "sha256": "9650b7477bfdb805e06a7b8e16db1b9a3febf2c4a9e7ac60d5c8c370772517c9"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01-driver.stderr.txt",
+      "mode": "100644",
+      "sha": "826588543cb314c3fce293db0fffacb18584af68",
+      "bytes": 1168,
+      "sha256": "dce34be8dc38abdbc603c15fe6aedc08a4542bf38420274f700540f57da325d7"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01-driver.stdout.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01/commands.json",
+      "mode": "100644",
+      "sha": "ad573dcce9dfec947d3ca7189eb781d6b73f48d7",
+      "bytes": 198,
+      "sha256": "37b540ea1f93451b867d00f9b0ac14d8bf8c1d7fd2e2bd8d2ace4d2fb2c571ba"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01/use-lamp0-screen.txt",
+      "mode": "100644",
+      "sha": "0c77bacfe22c7c234d91cd76d4e87bb89d22ca44",
+      "bytes": 1294,
+      "sha256": "b352fbe6b167f4a19df8486a0b8ad8a570b6ff8d1cbfe7b2899fda58a39750a8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02-driver.stderr.txt",
+      "mode": "100644",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02-driver.stdout.txt",
+      "mode": "100644",
+      "sha": "f24d8d9acc78d8dedb0166f19770cc2dcb9836c9",
+      "bytes": 345,
+      "sha256": "ae8777feb967aa60af6ba052af7b624ba80b2f603d9e8f21d7e4a189cb7fdb15"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/actual-local-report-propagation.json",
+      "mode": "100644",
+      "sha": "11690322c4e4635ce8578f64852e9fbf1d83a68b",
+      "bytes": 2849,
+      "sha256": "6d26a40a598de2b1c1c9dc015d8aaa456ce8f2c2d5e95c553ab366ccc75dea10"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/commands.json",
+      "mode": "100644",
+      "sha": "98b733a8db6118e8516e178959bebb9fcd8a7706",
+      "bytes": 3551,
+      "sha256": "2bb8296e12156ad3b4ed213d7469b021520513b990a77bd287f0e1e02eefc063"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/cover-lamp0-screen.txt",
+      "mode": "100644",
+      "sha": "485cf63da37e36ca2ac44dbf637f2edefc258117",
+      "bytes": 1330,
+      "sha256": "3651f71ba7458743182bf76721d18bd05433e4c22686aadbb0cded52f8236e44"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/hidden-player-and-array-order-counterfactual.json",
+      "mode": "100644",
+      "sha": "c6d99cf79903969335e40f261b91fb9327b10558",
+      "bytes": 105550,
+      "sha256": "de34e2f29a65a02ab45b4c26a85a27236035294c9df8b45f2d184b3837e0d3a2"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/independent-evidence-age-and-post.json",
+      "mode": "100644",
+      "sha": "9e93a187ed9ac84bc6d61a2a1f68d619f795ddf5",
+      "bytes": 25476,
+      "sha256": "a62226578abbb05df7857ff7248fb0b12af9124d2006344f8ca83bbf96151480"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/independent-sound-graph.json",
+      "mode": "100644",
+      "sha": "99c50a4a8f3a1adf30aa1c8867c9cf01c9ac544a",
+      "bytes": 139746,
+      "sha256": "9c4ad01a910a6acd6b29366fe386016d3c0f952d445c446e2b0900c83c575321"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/invalid-input-atomicity.json",
+      "mode": "100644",
+      "sha": "3ca714d4312057d9e88b4b772d32deaa583686fd",
+      "bytes": 1748,
+      "sha256": "e3fec53abaf8809ddcf6ab97898d5230734f04ab447909216ebad6ace729b6e4"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/result.json",
+      "mode": "100644",
+      "sha": "8a1e750b1c5ef5d9e9e5368e5952fb7208d4ae38",
+      "bytes": 310923,
+      "sha256": "c368a8f65b7c9e585ba79e9cdedc2803c31411c405c5ce72d7da92615d617104"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/simultaneous-perception-door-opening.json",
+      "mode": "100644",
+      "sha": "12fbf328a6585aee3a1d7e5c325ecc5ee6376be7",
+      "bytes": 4452,
+      "sha256": "8372741ff7eb00db4d03c2891d69a1657e9d1b4e9e5d4f11720529daa4df8b6a"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/tutorial-switch-and-cover.json",
+      "mode": "100644",
+      "sha": "51ec75d5c1db0cb9be259316d4d26783ae7ea3a6",
+      "bytes": 1591,
+      "sha256": "db21b4421f1c716078c4ba67b062b4b9ae5b00def6a39c55bd0ad85626007528"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/use-lamp0-screen.txt",
+      "mode": "100644",
+      "sha": "0c77bacfe22c7c234d91cd76d4e87bb89d22ca44",
+      "bytes": 1294,
+      "sha256": "b352fbe6b167f4a19df8486a0b8ad8a570b6ff8d1cbfe7b2899fda58a39750a8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/production-byte-check-final.json",
+      "mode": "100644",
+      "sha": "85fedd95f7bbd5dffb02e1e4a888eba695a2edad",
+      "bytes": 5701,
+      "sha256": "e5a3e2b04419d8b4d6f4d0859a3cec3b942ad6fc42844206f3dfdcb650094bca"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/record_p13_pty.py",
+      "mode": "100644",
+      "sha": "45518f7b3c8a7e87bb7f4fdd2c134fad1a4a05cc",
+      "bytes": 2960,
+      "sha256": "3c094883d1ffc619985e61a7f4546df78d9ac1a52d2200fae749990d35948260"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_flows.py",
+      "mode": "100644",
+      "sha": "d4d551f662586367adc7a279594d797291c6cce6",
+      "bytes": 7605,
+      "sha256": "3b05ac3b1d04ae78135f6ed9c613cb0d51f44a997b253e5daffdaf8244c700f8"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles-attempt01.py",
+      "mode": "100644",
+      "sha": "80bf3b58f025b797b5eb43146bcbc02189b75230",
+      "bytes": 12805,
+      "sha256": "ee548b13da6cd433aae338316edd7fc3ed27baa96b8475a70807c19f0a07b532"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py",
+      "mode": "100644",
+      "sha": "121bb8416dd25054b695549848842f6f107d0492",
+      "bytes": 12803,
+      "sha256": "92262d484b3e92edb3b1f7e1d1990674421945b37c45628abadd20ce184d38cc"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/source-binding.json",
+      "mode": "100644",
+      "sha": "87e953fd1ba617180ca9b7bf954e8f5ddbf821f4",
+      "bytes": 402,
+      "sha256": "307403344717d5007022e4abe04e3529bc8899de980a3ef6016a640f20d8f15b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/source-payload.json",
+      "mode": "100644",
+      "sha": "f699a913ac302ad30325b3263fa79d7741ee6238",
+      "bytes": 27130,
+      "sha256": "8568bca38ea3b9b0b080b3b94640d4a91768509b28a3330e883bf383250c29a5"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/working-tree-check.json",
+      "mode": "100644",
+      "sha": "72e77b44a0e1d7316088bab6c8c11e5a00864365",
+      "bytes": 335,
+      "sha256": "84082d9b397fda85c88b105ba7d899fcd44bdc78a514213ffb80ab9bfa435bdf"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3.json",
+      "mode": "100644",
+      "sha": "40099a1dc13e8cc91872920628deb420b06ce972",
+      "bytes": 124698,
+      "sha256": "0af05b39a0ff81df41f62d2e02948e4f1edc2e89af4980f1c14bfdadc0ff7367"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3.md",
+      "mode": "100644",
+      "sha": "042287bdeab3f51b8c300e9c6fa9e2cbca66125f",
+      "bytes": 11956,
+      "sha256": "a1bfab51a2495ff2c7273ff751a8e095a295715eddda26536b00c9362421dc4b"
+    },
+    {
+      "path": "shutterwatch--d5305138--p13/project.json",
+      "mode": "100644",
+      "sha": "e538457426254154500d92c7879850abe77b9a0d",
+      "bytes": 9155,
+      "sha256": "d3d83ec10d177619ff6beebee0281b55553297b5b70cadbfbf61509d6d20a4a2"
+    },
+    {
+      "path": "singularity-route--d5305138--p04/project.json",
+      "mode": "100644",
+      "sha": "08f2925ee8c403a3da09b843b578fa18af92117f",
+      "bytes": 7827,
+      "sha256": "518040be07f9470a041473b617c7106321f4b04ac10fd530a02fe514a29b15fe"
+    },
+    {
+      "path": "sqrt-observer--d5305138--p02/project.json",
+      "mode": "100644",
+      "sha": "e41ca244ff16a997ec62c4990093bc93b7aa4f8a",
+      "bytes": 7638,
+      "sha256": "6ea16ef68251ac5373eb384512ad48c53b175a169948f23910c7d8d6ebd5f5bf"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/evidence-index.json",
+      "mode": "100644",
+      "sha": "b969ca903addb659e9237e83ba6d5866c37d3224",
+      "bytes": 20087,
+      "sha256": "8a0e0fa421d01b9b4983590d046c7345341bfb0f4390d25e8ea7ad8c520774ed"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/finalize_p16_review.py",
+      "mode": "100644",
+      "sha": "ca93995279001037af1f839139fdaaf60904b2ce",
+      "bytes": 19000,
+      "sha256": "98f3fe06e3fbfd2b5abe854ea4237b4dceebf4433ddb02fd05812dba3d2db9f1"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/scalar-grid-erratum.json",
+      "mode": "100644",
+      "sha": "98ffc195007c88ecceb05284c92e81178ae52392",
+      "bytes": 3036,
+      "sha256": "16c87c64ecf6fd48fac960733a3261df128efb7dc94bf2c90f4afdb33c75b94b"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.json",
+      "mode": "100644",
+      "sha": "bea59abb6f1bad149bd69cc9cb39f9542b2c9ba7",
+      "bytes": 109828,
+      "sha256": "0c744d02fb34d7e97a49970c5ef952294ba745967f8095485e88c5d4bd78a858"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.md",
+      "mode": "100644",
+      "sha": "ca8a128dba1c4c358669239b6d2d0b764d8770ff",
+      "bytes": 11844,
+      "sha256": "9300f89c25d2c10bbfa45093e6e1df0a6bfd734b5976f4533aab3206ffcb30d9"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/project.json",
+      "mode": "100644",
+      "sha": "5be9535d3c4740f1c0c59d6392b61ee925360263",
+      "bytes": 9655,
+      "sha256": "b73dbd3da91b9a66e56490e4a0fbd02e6588cbd0dd14270798b4ef46f614af10"
+    },
+    {
+      "path": "window-courier--d5305138--p09/project.json",
+      "mode": "100644",
+      "sha": "ade8bab9c430de9a341832e4ad6e37c4504e3d32",
+      "bytes": 7921,
+      "sha256": "0e58c70438aed3e2aacf3488ad255be96839288d73ecee3c85f3a444ca6e7530"
+    },
+    {
+      "path": "wrench-fixture--d5305138--p08/project.json",
+      "mode": "100644",
+      "sha": "f7c563e8e49bfdc32ca4340c5ecc9140458b8b2e",
+      "bytes": 12500,
+      "sha256": "52c2b3cf0db9586042e90fc0752c431dbe38aaec74a65046e4257865d395aeca"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/measure_initializer.py", line 55, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/measure_initializer.py", line 32, in main
+    raw=read_json(ROOT/source); p=Problem(normalize_spec(raw)); oracle=Oracle(raw)
+                                                                       ^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/check_v3_oracle.py", line 18, in __init__
+    self.raw=raw; self.rows=raw["plate"]["rows"]; self.cols=raw["plate"]["columns"]
+                            ~~~~~~~~~~~~^^^^^^^^
+KeyError: 'rows'

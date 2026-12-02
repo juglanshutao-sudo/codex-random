@@ -1,0 +1,438 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.1",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "f0444cac4955928b738c20327f763fb9390cf45b0bb938e38c848ee92c468abb",
+  "external_moment_nm": -0.875,
+  "contact_moment_exact": "7/8",
+  "tolerance_n": 1e-08,
+  "tolerance_squared_exact": "9134385233318143621002491584329/91343852333181432387730302044767688728495783936",
+  "budget": 8,
+  "contact_ids": [
+    "c0"
+  ],
+  "contact_moment_interval_exact": [
+    "0",
+    "7/2"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [
+    {
+      "direction_exact": [
+        "1",
+        "0"
+      ],
+      "direction_n": [
+        1.0,
+        0.0
+      ],
+      "point_exact": [
+        "3/4",
+        "1"
+      ],
+      "point_n": [
+        0.75,
+        1.0
+      ],
+      "support_exact": "3/4",
+      "multiplier_exact": "6/7",
+      "coefficients_exact": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "0",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 4,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "3/4",
+        "multiplier_guess_exact": "6/7",
+        "candidate_support_difference_exact": "0"
+      }
+    },
+    {
+      "direction_exact": [
+        "0",
+        "1"
+      ],
+      "direction_n": [
+        0.0,
+        1.0
+      ],
+      "point_exact": [
+        "-9/4",
+        "4"
+      ],
+      "point_n": [
+        -2.25,
+        4.0
+      ],
+      "support_exact": "4",
+      "multiplier_exact": "0",
+      "coefficients_exact": [
+        [
+          "1/2",
+          "7/2"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "1/2",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 3,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1/2",
+            "7/2"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "4",
+        "multiplier_guess_exact": "0",
+        "candidate_support_difference_exact": "0"
+      }
+    },
+    {
+      "direction_exact": [
+        "-1",
+        "0"
+      ],
+      "direction_n": [
+        -1.0,
+        0.0
+      ],
+      "point_exact": [
+        "-9/4",
+        "4"
+      ],
+      "point_n": [
+        -2.25,
+        4.0
+      ],
+      "support_exact": "9/4",
+      "multiplier_exact": "-2",
+      "coefficients_exact": [
+        [
+          "1/2",
+          "7/2"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "1/2",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 4,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1/2",
+            "7/2"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "9/4",
+        "multiplier_guess_exact": "-7881299347898367/3940649673949184",
+        "candidate_support_difference_exact": "0"
+      }
+    },
+    {
+      "direction_exact": [
+        "0",
+        "-1"
+      ],
+      "direction_n": [
+        0.0,
+        -1.0
+      ],
+      "point_exact": [
+        "3/4",
+        "1"
+      ],
+      "point_n": [
+        0.75,
+        1.0
+      ],
+      "support_exact": "-1",
+      "multiplier_exact": "-8/7",
+      "coefficients_exact": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "0",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 3,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "-1",
+        "multiplier_guess_exact": "-8/7",
+        "candidate_support_difference_exact": "0"
+      }
+    },
+    {
+      "direction_exact": [
+        "1",
+        "1"
+      ],
+      "direction_n": [
+        1.0,
+        1.0
+      ],
+      "point_exact": [
+        "3/4",
+        "1"
+      ],
+      "point_n": [
+        0.75,
+        1.0
+      ],
+      "support_exact": "7/4",
+      "multiplier_exact": "2",
+      "coefficients_exact": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "0",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 2,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "7/4",
+        "multiplier_guess_exact": "2",
+        "candidate_support_difference_exact": "0"
+      }
+    },
+    {
+      "direction_exact": [
+        "-1",
+        "-1"
+      ],
+      "direction_n": [
+        -1.0,
+        -1.0
+      ],
+      "point_exact": [
+        "3/4",
+        "1"
+      ],
+      "point_n": [
+        0.75,
+        1.0
+      ],
+      "support_exact": "-7/4",
+      "multiplier_exact": "-2",
+      "coefficients_exact": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "0",
+        "7/2"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 2,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "-7/4",
+        "multiplier_guess_exact": "-2",
+        "candidate_support_difference_exact": "0"
+      }
+    }
+  ],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "-3",
+      "0"
+    ],
+    [
+      "3",
+      "0"
+    ],
+    [
+      "3",
+      "4"
+    ],
+    [
+      "-3",
+      "4"
+    ]
+  ],
+  "trace": [
+    {
+      "queries": 0,
+      "area_inner_exact": "0",
+      "area_outer_exact": "24",
+      "hausdorff_squared_upper_exact": "369/16"
+    },
+    {
+      "queries": 1,
+      "area_inner_exact": "0",
+      "area_outer_exact": "15",
+      "hausdorff_squared_upper_exact": "369/16"
+    },
+    {
+      "queries": 2,
+      "area_inner_exact": "0",
+      "area_outer_exact": "15",
+      "hausdorff_squared_upper_exact": "361/32"
+    },
+    {
+      "queries": 3,
+      "area_inner_exact": "0",
+      "area_outer_exact": "12",
+      "hausdorff_squared_upper_exact": "8"
+    },
+    {
+      "queries": 4,
+      "area_inner_exact": "0",
+      "area_outer_exact": "9",
+      "hausdorff_squared_upper_exact": "9/2"
+    },
+    {
+      "queries": 5,
+      "area_inner_exact": "0",
+      "area_outer_exact": "9/2",
+      "hausdorff_squared_upper_exact": "9/2"
+    },
+    {
+      "queries": 6,
+      "area_inner_exact": "0",
+      "area_outer_exact": "0",
+      "hausdorff_squared_upper_exact": "0"
+    }
+  ],
+  "seed_coefficients_exact": [
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "seed_point_exact": [
+    "3/4",
+    "1"
+  ],
+  "status": "target_met",
+  "target_met": true,
+  "enclosure_valid": true,
+  "dimension_inner": 1,
+  "inner_vertices_exact": [
+    [
+      "-9/4",
+      "4"
+    ],
+    [
+      "3/4",
+      "1"
+    ]
+  ],
+  "outer_vertices_exact": [
+    [
+      "-9/4",
+      "4"
+    ],
+    [
+      "3/4",
+      "1"
+    ]
+  ],
+  "inner_vertices_n": [
+    [
+      -2.25,
+      4.0
+    ],
+    [
+      0.75,
+      1.0
+    ]
+  ],
+  "outer_vertices_n": [
+    [
+      -2.25,
+      4.0
+    ],
+    [
+      0.75,
+      1.0
+    ]
+  ],
+  "area_inner_exact": "0",
+  "area_outer_exact": "0",
+  "area_gap_exact": "0",
+  "hausdorff_squared_upper_exact": "0",
+  "hausdorff_upper_n": 0.0,
+  "query_count": 6,
+  "lp_calls": 6,
+  "exact_candidates_checked": 6,
+  "lp_nonoptimal_calls": 0,
+  "reason": "distance target proven by exact enclosure",
+  "report_sha256": "52bbd184516386ac7e245fe8b3bd5bd5e76da0153fe7368407d72cc94ceb8162"
+}

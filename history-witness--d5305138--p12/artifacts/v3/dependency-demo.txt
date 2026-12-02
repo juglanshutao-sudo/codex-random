@@ -1,0 +1,27 @@
+{
+  "source": "retained V1 real set-racy recording",
+  "original_sha256": "fdae11f88462985a1f5294899e1a9a08d30825d7ba4244c7c23915426ab9cd09",
+  "formal": {
+    "mode": "formal",
+    "minimality": "one_minimal",
+    "operations": 1,
+    "retained_ids": [
+      "op2"
+    ]
+  },
+  "declared_dependencies": {
+    "mode": "declared_dependencies",
+    "minimality": "dependency_closed_one_minimal",
+    "operations": 3,
+    "retained_ids": [
+      "op0",
+      "op1",
+      "op2"
+    ]
+  },
+  "actual_cli_commands": 15,
+  "all_expected_exit_codes": true,
+  "repeat_same_history_digest": true,
+  "causal_replay_claimed": false,
+  "globally_smallest_claimed": false
+}

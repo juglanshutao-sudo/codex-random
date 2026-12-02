@@ -1,0 +1,14 @@
+{
+  "findings": [
+    "P07-OPS-001",
+    "P07-OPS-002"
+  ],
+  "historical_manifest_path": "evidence/source-manifest.json",
+  "historical_file_sha256": "8db8e4b6dd4c20ccb2a17de4a9170074a915790e7e7b19f00498426c57b74d67",
+  "historical_scope_schema": 1,
+  "new_manifest_path": "evidence/source-manifest-current.json",
+  "new_scope_schema": 2,
+  "category": "C",
+  "tests": "evidence/v2/manifest-green.txt",
+  "independent_recheck": "pending"
+}

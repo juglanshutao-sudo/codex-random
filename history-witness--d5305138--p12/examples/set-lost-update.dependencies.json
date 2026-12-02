@@ -1,0 +1,11 @@
+{
+  "format": "history-witness-dependencies/v1",
+  "history_sha256": "315072fbd6f770012a6ae48d6995ca8cb3e949bc8038931140676e4d5cb61081",
+  "requires": {
+    "snapshot": [
+      "add-a",
+      "add-b"
+    ]
+  },
+  "description": "Explicit user constraint for this workload: keeping the snapshot requires retaining both adds. This is not an inferred unique read-from relation."
+}

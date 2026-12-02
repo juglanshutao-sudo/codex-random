@@ -1,0 +1,113 @@
+{
+  "history_sha256": "f5b0d7ded7cbdc8fdf84aa1f6f9ccf1fd15ecd30091e837b83540aa45dfa2afc",
+  "partition": {
+    "groups": [
+      [
+        "op0",
+        "op1",
+        "op2"
+      ]
+    ],
+    "strategy": "whole_object"
+  },
+  "reason": "witness_found",
+  "stats": {
+    "cache_hits": 0,
+    "elapsed_seconds": 0.000383,
+    "memo_peak_entries": 0,
+    "states": 3,
+    "transitions": 6
+  },
+  "status": "linearizable",
+  "witness": {
+    "dropped": [],
+    "final_state": [
+      1,
+      2
+    ],
+    "format": "history-witness-certificate/v1",
+    "history": [
+      {
+        "clock": "monotonic_ns",
+        "format": "history-witness/v1",
+        "initial": [],
+        "model": "set",
+        "type": "meta"
+      },
+      {
+        "args": {
+          "value": 2
+        },
+        "client": "worker2",
+        "id": "op0",
+        "op": "add",
+        "time": 396089,
+        "type": "invoke"
+      },
+      {
+        "client": "worker2",
+        "id": "op0",
+        "result": true,
+        "time": 403630,
+        "type": "ok"
+      },
+      {
+        "args": {
+          "value": 1
+        },
+        "client": "worker1",
+        "id": "op1",
+        "op": "add",
+        "time": 464096,
+        "type": "invoke"
+      },
+      {
+        "client": "worker1",
+        "id": "op1",
+        "result": true,
+        "time": 471337,
+        "type": "ok"
+      },
+      {
+        "args": {},
+        "client": "observer",
+        "id": "op2",
+        "op": "snapshot",
+        "time": 507798,
+        "type": "invoke"
+      },
+      {
+        "client": "observer",
+        "id": "op2",
+        "result": [
+          1,
+          2
+        ],
+        "time": 510312,
+        "type": "ok"
+      }
+    ],
+    "history_sha256": "f5b0d7ded7cbdc8fdf84aa1f6f9ccf1fd15ecd30091e837b83540aa45dfa2afc",
+    "model": "set",
+    "order": [
+      {
+        "completion": "ok",
+        "id": "op0",
+        "result": true
+      },
+      {
+        "completion": "ok",
+        "id": "op1",
+        "result": true
+      },
+      {
+        "completion": "ok",
+        "id": "op2",
+        "result": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

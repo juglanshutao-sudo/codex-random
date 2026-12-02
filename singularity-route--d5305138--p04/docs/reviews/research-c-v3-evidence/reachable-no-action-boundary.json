@@ -1,0 +1,281 @@
+{
+  "radius_m": 0.999995,
+  "feasible_posture_rad": [
+    -0.0031622789777959117,
+    0.006324557955591823,
+    0.0
+  ],
+  "independent_FK_m": [
+    0.999995,
+    -2.168404344971009e-19
+  ],
+  "joint_limits_rad": [
+    [
+      -3.141592653589793,
+      -3.141592653589793,
+      -3.141592653589793
+    ],
+    [
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793
+    ]
+  ],
+  "policy": {
+    "mode": "poll",
+    "step_rad": 0.05,
+    "budget": 12
+  },
+  "methods": [
+    {
+      "method": "pinv",
+      "metrics": {
+        "rms_m": 5.000000000032756e-06,
+        "final_m": 5.000000000032756e-06,
+        "max_error_m": 5.000000000032756e-06,
+        "peak_rad_s2": 0.0,
+        "peak_velocity": 0.0,
+        "travel_ratio": 0.0,
+        "saturated_fraction": 0.0,
+        "executed_rad": 0.0,
+        "nonzero_motion_intervals": 0,
+        "active_adaptive_damping_steps": 0
+      },
+      "actual_cost": {
+        "base_fk": 40,
+        "jacobian": 20,
+        "svd": 20,
+        "extra_fk": 14
+      },
+      "accepted": 0,
+      "attempts": 12,
+      "audit": {
+        "independently_checked_candidate_FK": 12,
+        "events": [
+          {
+            "step": 1,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          },
+          {
+            "step": 2,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          }
+        ],
+        "remaining_budget": 0
+      },
+      "decisions": [
+        "no_descent",
+        "no_descent",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ]
+    },
+    {
+      "method": "fixed-dls",
+      "metrics": {
+        "rms_m": 5.000000000032756e-06,
+        "final_m": 5.000000000032756e-06,
+        "max_error_m": 5.000000000032756e-06,
+        "peak_rad_s2": 0.0,
+        "peak_velocity": 0.0,
+        "travel_ratio": 0.0,
+        "saturated_fraction": 0.0,
+        "executed_rad": 0.0,
+        "nonzero_motion_intervals": 0,
+        "active_adaptive_damping_steps": 20
+      },
+      "actual_cost": {
+        "base_fk": 40,
+        "jacobian": 20,
+        "svd": 20,
+        "extra_fk": 14
+      },
+      "accepted": 0,
+      "attempts": 12,
+      "audit": {
+        "independently_checked_candidate_FK": 12,
+        "events": [
+          {
+            "step": 1,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          },
+          {
+            "step": 2,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          }
+        ],
+        "remaining_budget": 0
+      },
+      "decisions": [
+        "no_descent",
+        "no_descent",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ]
+    },
+    {
+      "method": "adaptive-dls",
+      "metrics": {
+        "rms_m": 5.000000000032756e-06,
+        "final_m": 5.000000000032756e-06,
+        "max_error_m": 5.000000000032756e-06,
+        "peak_rad_s2": 0.0,
+        "peak_velocity": 0.0,
+        "travel_ratio": 0.0,
+        "saturated_fraction": 0.0,
+        "executed_rad": 0.0,
+        "nonzero_motion_intervals": 0,
+        "active_adaptive_damping_steps": 20
+      },
+      "actual_cost": {
+        "base_fk": 40,
+        "jacobian": 20,
+        "svd": 20,
+        "extra_fk": 14
+      },
+      "accepted": 0,
+      "attempts": 12,
+      "audit": {
+        "independently_checked_candidate_FK": 12,
+        "events": [
+          {
+            "step": 1,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          },
+          {
+            "step": 2,
+            "current_distance": 5.000000000032756e-06,
+            "baseline_distance": 5.000000000032756e-06,
+            "independent_candidate_distances": [
+              0.00043945989052644594,
+              0.00043945989052644594,
+              0.00028529634948892374,
+              0.00028529634948892374,
+              0.00017699044338086452,
+              0.00017699044338086452
+            ],
+            "accepted": 0,
+            "direction": 0,
+            "minimum_candidate_distance": 0.00017699044338086452
+          }
+        ],
+        "remaining_budget": 0
+      },
+      "decisions": [
+        "no_descent",
+        "no_descent",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted",
+        "budget_exhausted"
+      ]
+    }
+  ],
+  "conclusion": "All three finite polls exhaust their budgets without moving although the target has an explicit feasible witness. No action is not an unreachability certificate."
+}

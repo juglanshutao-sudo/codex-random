@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "tidal",
+    "compare-transport",
+    "--study",
+    "examples/transport-study-small.json",
+    "--recipe",
+    "recipes/tidal-seam.json",
+    "--output",
+    "outputs/scratch/v3-edited-study",
+    "--segment-budget",
+    "1"
+  ],
+  "returncode": 0,
+  "actual_status": "render_pending",
+  "complete_frames": 288,
+  "target_frames": 1728,
+  "edited_parameters": {
+    "nx": 48,
+    "ny": 27,
+    "dye_scale": 2,
+    "transport_cfl": 0.4
+  },
+  "actual_max_scalar_cfl": 0.1527094176880757,
+  "actual_decoded_segment_frames": {
+    "comparison": "288",
+    "conservative": "288"
+  },
+  "actual_pair_sha256": "ba5fd81ab115254ea938086fcfa78969ff42d9ee9705e6314122a0021f90a98a",
+  "policy": "Successful parameter-edit and budget CLI test; partial sample media remains ignored scratch and is not a complete deliverable."
+}

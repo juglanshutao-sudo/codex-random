@@ -1,0 +1,49 @@
+actual V2 replay: 624/864
+actual V2 replay: 672/864
+actual V2 replay: 720/864
+actual V2 replay: 768/864
+actual V2 replay: 816/864
+actual V2 replay: 864/864
+{
+  "finding": "P16-CR-001",
+  "owner_status": "corrected_pending_independent_recheck",
+  "rejected_original_trigger": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume",
+      "--checkpoint",
+      "evidence/v2/probe-01/changed-gap.npz",
+      "--frames",
+      "0",
+      "--output",
+      "evidence/v2/probe-01/existing-output.npz"
+    ],
+    "returncode": 2,
+    "output_unchanged": true,
+    "error": "tidal: ValueError: Checkpoint aperture disagrees with score/end-of-step geometry.\n",
+    "input_sha256": "a1d9ef7ef498be6ce44fda51dca4ad268ea1e6dd913d4e4c261534de1b4d73d9"
+  },
+  "legacy_migration": {
+    "loaded_format": "tidal-checkpoint-1",
+    "written_format": "tidal-checkpoint-2",
+    "migrated": true,
+    "original_state_sha256": "4ff9743830b1038cfc7ec7a2301c15d9b661c076d3b7e975877af8743a424830"
+  },
+  "continued_frames": 288,
+  "start_frame": 576,
+  "end_frame": 864,
+  "array_bytes_equal_original_v1": {
+    "u": true,
+    "v": true,
+    "p": true,
+    "dye": true
+  },
+  "legacy_state_hash": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+  "current_state_hash": "105e47daee17ed01460a50d0ce052c5d2b79deccd38974194558c23ffe12012e",
+  "new_format_roundtrip_exact": true,
+  "historical_files_unchanged": 64,
+  "replay_wall_seconds": 209.94831166399945,
+  "migrated_checkpoint": "evidence/v2/probe-01/migrated-frame-0864.npz"
+}

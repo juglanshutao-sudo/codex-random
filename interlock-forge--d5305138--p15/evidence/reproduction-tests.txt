@@ -1,0 +1,30 @@
+test_adjacent_voxels_stay_one_closed_solid (tests.test_core_risks.CoreRisks.test_adjacent_voxels_stay_one_closed_solid) ... ok
+test_endpoint_clear_tunnel_rejected (tests.test_core_risks.CoreRisks.test_endpoint_clear_tunnel_rejected) ... ok
+test_zero_budget_is_unknown (tests.test_core_risks.CoreRisks.test_zero_budget_is_unknown) ... ok
+test_complete_command_line_authoring_loop (tests.test_workflow.AuthoringTests.test_complete_command_line_authoring_loop) ... ok
+test_external_mutation_requires_import (tests.test_workflow.AuthoringTests.test_external_mutation_requires_import) ... ok
+test_face_connectivity_and_disjointness (tests.test_workflow.AuthoringTests.test_face_connectivity_and_disjointness) ... ok
+test_eleven_manufactured_parts_roundtrip (tests.test_workflow.FabricationTests.test_eleven_manufactured_parts_roundtrip) ... ok
+test_l_shape_erosion_known_volume (tests.test_workflow.FabricationTests.test_l_shape_erosion_known_volume) ... ok
+test_open_and_disconnected_meshes_are_detected (tests.test_workflow.FabricationTests.test_open_and_disconnected_meshes_are_detected) ... ok
+test_pair_clearance_is_twice_inset (tests.test_workflow.FabricationTests.test_pair_clearance_is_twice_inset) ... ok
+test_all_studies_solve_and_reverse (tests.test_workflow.MotionTests.test_all_studies_solve_and_reverse) ... ok
+test_discovered_state_budget_is_a_hard_limit (tests.test_workflow.MotionTests.test_discovered_state_budget_is_a_hard_limit) ... ok
+test_exhausted_bounds_are_unknown (tests.test_workflow.MotionTests.test_exhausted_bounds_are_unknown) ... ok
+test_first_key_order_is_independently_enforced (tests.test_workflow.MotionTests.test_first_key_order_is_independently_enforced) ... ok
+test_group_motion_is_necessary (tests.test_workflow.MotionTests.test_group_motion_is_necessary) ... ok
+test_incomplete_trace_is_rejected (tests.test_workflow.MotionTests.test_incomplete_trace_is_rejected) ... ok
+test_independent_first_release_levels (tests.test_workflow.MotionTests.test_independent_first_release_levels) ... ok
+test_malformed_trace_is_a_clean_failure (tests.test_workflow.MotionTests.test_malformed_trace_is_a_clean_failure) ... ok
+test_minimum_target_cannot_be_satisfied_by_padding (tests.test_workflow.MotionTests.test_minimum_target_cannot_be_satisfied_by_padding) ... ok
+test_recursive_prefix_is_distinct_from_level (tests.test_workflow.MotionTests.test_recursive_prefix_is_distinct_from_level) ... ok
+test_remove_requires_separating_plane (tests.test_workflow.MotionTests.test_remove_requires_separating_plane) ... ok
+test_stale_trace_after_tolerance_edit (tests.test_workflow.MotionTests.test_stale_trace_after_tolerance_edit) ... ok
+test_strict_recursive_target_changes_search (tests.test_workflow.MotionTests.test_strict_recursive_target_changes_search) ... ok
+test_tampered_group_collides (tests.test_workflow.MotionTests.test_tampered_group_collides) ... ok
+test_validator_rejects_false_recursive_claim_on_loose_slabs (tests.test_workflow.MotionTests.test_validator_rejects_false_recursive_claim_on_loose_slabs) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 6.037s
+
+OK

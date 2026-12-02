@@ -1,0 +1,16 @@
+{
+  "error": {
+    "code": "INPUT_ERROR",
+    "file": "<input>",
+    "hint": null,
+    "message": "an export cannot overwrite its source program",
+    "span": {
+      "column": 1,
+      "length": 1,
+      "line": 1
+    }
+  },
+  "exit_code": 2,
+  "schema": "borrow-lens-error/v1",
+  "status": "input_error"
+}

@@ -1,0 +1,85 @@
+{
+  "version": "1.0.1",
+  "imported_module": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/install/plate_layout/__init__.py",
+  "source_tree_imported": false,
+  "installed_workflow_verified": true,
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import plate_layout; print(plate_layout.__file__)"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/installed-smoke-work",
+      "exit": 0,
+      "stdout": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/install/plate_layout/__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/installed-smoke-work",
+      "exit": 0,
+      "stdout": "1.0.1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "template",
+        "--format",
+        "96",
+        "--out",
+        "spec.json",
+        "--force"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/installed-smoke-work",
+      "exit": 0,
+      "stdout": "Wrote editable specification: spec.json\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "plan",
+        "spec.json",
+        "--formats",
+        "csv",
+        "--candidates",
+        "2",
+        "--iterations",
+        "1000",
+        "--out",
+        "bundle",
+        "--force"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/installed-smoke-work",
+      "exit": 0,
+      "stdout": "FROZEN 94ad8a60491533b3f9c68b3fe984bb8857fa3a71411ff5d12b9435c04f3f0bd2\n5 files written to bundle\n12 sample units; objective 1.149917; hard constraints satisfied.\nMethod: annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "plate_layout",
+        "validate",
+        "bundle/plan.json",
+        "--csv",
+        "bundle/wells.csv"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/tmp/installed-smoke-work",
+      "exit": 0,
+      "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 1.1499168975069252,\n    \"row_loss\": 0.4898614958448753,\n    \"column_loss\": 0.6600554016620499,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 12,\n    \"biological_units\": 6,\n    \"eligible_wells\": 95,\n    \"unused_eligible_wells\": 83,\n    \"treatments\": [\n      \"High dose\",\n      \"Low dose\",\n      \"Vehicle\"\n    ],\n    \"row_capacity\": [\n      11,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12\n    ],\n    \"column_capacity\": [\n      7,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8\n    ],\n    \"row_targets\": [\n      [\n        0.4631578947368421,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369\n      ],\n      [\n        0.4631578947368421,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369\n      ],\n      [\n        0.4631578947368421,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369,\n        0.5052631578947369\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.29473684210526313,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579\n      ],\n      [\n        0.29473684210526313,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579\n      ],\n      [\n        0.29473684210526313,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579,\n        0.3368421052631579\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 9.0,\n      \"degrees_of_freedom\": 12,\n      \"cramers_v\": 0.6123724356957945,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 7,\n      \"table\": [\n        [\n          0,\n          1,\n          0,\n          1,\n          1,\n          0,\n          0,\n          1\n        ],\n        [\n          0,\n          0,\n          0,\n          1,\n          0,\n          1,\n          1,\n          1\n        ],\n        [\n          0,\n          0,\n          1,\n          1,\n          0,\n          1,\n          1,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        1,\n        1,\n        3,\n        1,\n        2,\n        2,\n        2\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 12.000000000000002,\n      \"degrees_of_freedom\": 14,\n      \"cramers_v\": 0.7071067811865476,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 8,\n      \"table\": [\n        [\n          0,\n          0,\n          0,\n          0,\n          0,\n          1,\n          0,\n          0,\n          1,\n          1,\n          0,\n          1\n        ],\n        [\n          0,\n          1,\n          0,\n          0,\n          0,\n          1,\n          1,\n          0,\n          0,\n          0,\n          1,\n          0\n        ],\n        [\n          0,\n          0,\n          1,\n          0,\n          0,\n          0,\n          0,\n          0,\n          1,\n          1,\n          0,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        1,\n        1,\n        0,\n        0,\n        2,\n        1,\n        0,\n        2,\n        2,\n        1,\n        2\n      ]\n    }\n  },\n  \"plan_sha256\": \"94ad8a60491533b3f9c68b3fe984bb8857fa3a71411ff5d12b9435c04f3f0bd2\",\n  \"spec_sha256\": \"1c4e95a853004c8938217c00933d93b2ee4799e94889c7b74c6c6a391a7a8c7d\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

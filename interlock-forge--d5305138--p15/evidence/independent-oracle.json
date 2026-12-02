@@ -1,0 +1,58 @@
+[
+  {
+    "key": "A",
+    "oracle": {
+      "exhausted": false,
+      "level": 1,
+      "method": "explicit occupied sets; all proper groups; bounded preparatory BFS",
+      "states": 1
+    },
+    "recipe_hash": "9118851e4445fc872705b2b7ba8fd6fe555fac3abfa7cf99080eded1e4036f76",
+    "study": "apprentice"
+  },
+  {
+    "key": "A",
+    "oracle": {
+      "exhausted": false,
+      "level": 2,
+      "method": "explicit occupied sets; all proper groups; bounded preparatory BFS",
+      "states": 2
+    },
+    "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+    "study": "paired-slide"
+  },
+  {
+    "key": "B",
+    "oracle": {
+      "exhausted": false,
+      "level": 3,
+      "method": "explicit occupied sets; all proper groups; bounded preparatory BFS",
+      "states": 27
+    },
+    "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+    "study": "paired-slide"
+  },
+  {
+    "key": "B",
+    "oracle": {
+      "exhausted": false,
+      "level": 3,
+      "method": "explicit occupied sets; all proper groups; bounded preparatory BFS",
+      "states": 27
+    },
+    "recipe_hash": "d2f57477a988217fc97523b65a658cd43bbf6b60a997c0476e431e567cba2c8f",
+    "study": "changed-key"
+  },
+  {
+    "key": "A",
+    "max_group": 1,
+    "oracle": {
+      "exhausted": true,
+      "level": null,
+      "method": "explicit occupied sets; all proper groups; bounded preparatory BFS",
+      "states": 1
+    },
+    "recipe_hash": "6520ac141e08c823c12dcfe548b26fac0e100790019d053bb87b30e570b999f2",
+    "study": "paired-slide"
+  }
+]

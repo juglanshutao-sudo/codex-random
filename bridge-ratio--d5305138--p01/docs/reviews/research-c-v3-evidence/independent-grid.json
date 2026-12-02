@@ -1,0 +1,2189 @@
+[
+  {
+    "cell": 0,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "bf66edb49c58fa312eb09c84ef76bafd72bfcefa89952645094aa1b77e719b55",
+    "raw_inputs_sha256": "c2fd83183b55709b6c235ec032f33ed758e1d5c4df9855cd39b03422df040481",
+    "independent_reference_sha256": "6cdda65f1804b9ea9385e660d31c5fbd94d8c8bcdef6985e35ba4a7fc664eee3",
+    "independent_seed": 884477,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 131072,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          43137.41885491752,
+          135813.90092089758
+        ],
+        "bands": [
+          [
+            42742.47288803232,
+            43485.61268282043
+          ],
+          [
+            132607.2507444335,
+            140229.26589717227
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          43113.149102826406,
+          137317.69928633023
+        ],
+        "bands": [
+          [
+            42917.18562768616,
+            43339.010805603575
+          ],
+          [
+            135125.4715368937,
+            139657.6438393599
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 131072,
+        "quantiles": [
+          43101.39976402089,
+          136707.39449989217
+        ],
+        "bands": [
+          [
+            42998.892764259,
+            43204.066663690566
+          ],
+          [
+            135780.157255728,
+            137605.35500755542
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 1.0477378964424133e-09,
+    "methods": {
+      "mc": {
+        "count": 249093,
+        "n": 262144,
+        "mass": 0.9502143859863281,
+        "band": [
+          0.9487578422234975,
+          0.9516433899193485
+        ]
+      },
+      "gum": {
+        "count": 232464,
+        "n": 262144,
+        "mass": 0.88677978515625,
+        "band": [
+          0.8846669994025389,
+          0.8888689253520687
+        ]
+      },
+      "diagonal": {
+        "count": 232464,
+        "n": 262144,
+        "mass": 0.88677978515625,
+        "band": [
+          0.8846669994025389,
+          0.8888689253520687
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.24517963374508356
+  },
+  {
+    "cell": 1,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "e3e2df539247b5097fc9aaafa664d64efbcb5117c4fb0e696fa43c9663353b3c",
+    "raw_inputs_sha256": "d422698378571413fde79a4a6cf72376879dbbe952d5937fed53cadf5d9e0d18",
+    "independent_reference_sha256": "bc0d7cda10c468a3d84c246f576c627455c1e8380e8e09e89007ae623337d5c3",
+    "independent_seed": 884478,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          53312.43757782223,
+          85074.1146888765
+        ],
+        "bands": [
+          [
+            53047.594401130205,
+            53554.030709707244
+          ],
+          [
+            84511.73607636557,
+            85892.24401340455
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          53146.39966896613,
+          85467.58988702013
+        ],
+        "bands": [
+          [
+            53018.91726654022,
+            53277.13736485725
+          ],
+          [
+            85159.72067308312,
+            85892.24401340455
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 3.637978807091713e-10,
+    "methods": {
+      "mc": {
+        "count": 249153,
+        "n": 262144,
+        "mass": 0.9504432678222656,
+        "band": [
+          0.9489898595870021,
+          0.9518691221139005
+        ]
+      },
+      "gum": {
+        "count": 245551,
+        "n": 262144,
+        "mass": 0.9367027282714844,
+        "band": [
+          0.9350744024013496,
+          0.9383043461807032
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.04758960336730822
+  },
+  {
+    "cell": 2,
+    "domain": "crossing",
+    "raw_reconstructed_sha256": "fee36e66d4ea430e7cbeba0e711fd85612f65977980a3ce9fb5d6ba437373b76",
+    "raw_inputs_sha256": "62d9dd562b045d222b057396047076ee30923a7ebfc3618b33253e8276587cc3",
+    "independent_reference_sha256": "cf9842bdffffaa33b8fa899679d153d0b2ab0015469d8c2d3dd454792bbb5279",
+    "independent_seed": 884479,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.12520599365234375,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 7226,
+        "quantiles": [
+          25153.249214143307,
+          866943.6056419839
+        ],
+        "bands": [
+          [
+            24789.108933634092,
+            25497.63455520433
+          ],
+          [
+            681100.3319418255,
+            1062013.1329406635
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 28711,
+        "quantiles": [
+          25086.56746332991,
+          800264.0481056746
+        ],
+        "bands": [
+          [
+            24906.565939241635,
+            25294.1501401969
+          ],
+          [
+            727675.0758849203,
+            887044.8250842863
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 114720,
+        "quantiles": [
+          25095.578045504837,
+          802150.1081615193
+        ],
+        "bands": [
+          [
+            24989.5829600255,
+            25201.67099604007
+          ],
+          [
+            771251.5202745054,
+            840171.1870957712
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 6.6356733441352844e-09,
+    "methods": {
+      "mc": {
+        "count": 218046,
+        "n": 229322,
+        "mass": 0.9508289653849172,
+        "band": [
+          0.9492795278655006,
+          0.9523468740228426
+        ]
+      },
+      "gum": {
+        "count": 199376,
+        "n": 229322,
+        "mass": 0.8694150583022998,
+        "band": [
+          0.8670134761701711,
+          0.8717908239653493
+        ]
+      },
+      "diagonal": {
+        "count": 199376,
+        "n": 229322,
+        "mass": 0.8694150583022998,
+        "band": [
+          0.8670134761701711,
+          0.8717908239653493
+        ]
+      }
+    },
+    "gum_sd_relative_error": null
+  },
+  {
+    "cell": 3,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "554dde3a3dce7ca2b9f01653835540f0c801e487206a3288c3f2279eb7376ba2",
+    "raw_inputs_sha256": "f1a1c056a092c84cc64462ca1e3c2639fcba1455fa86a7f9e6bfafc893c79e39",
+    "independent_reference_sha256": "b12688e86be08dfaf41178f9ec657e6106054a5d5751efdfecfc8ee3ca1fd698",
+    "independent_seed": 884480,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          38679.92744021225,
+          210295.74223534364
+        ],
+        "bands": [
+          [
+            38230.60727806862,
+            39022.02029952889
+          ],
+          [
+            199278.22489739108,
+            227753.8779682211
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          38501.97210421091,
+          217804.8096483493
+        ],
+        "bands": [
+          [
+            38318.96819595786,
+            38734.94967802842
+          ],
+          [
+            210930.3184605308,
+            223930.69310038676
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 131072,
+        "quantiles": [
+          38553.84637893817,
+          216205.99558434775
+        ],
+        "bands": [
+          [
+            38451.652822766984,
+            38673.26790558377
+          ],
+          [
+            212875.24299765672,
+            219414.09963582706
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 1.1641532182693481e-09,
+    "methods": {
+      "mc": {
+        "count": 248730,
+        "n": 262144,
+        "mass": 0.9488296508789062,
+        "band": [
+          0.9473543150268932,
+          0.9502775322707882
+        ]
+      },
+      "gum": {
+        "count": 224941,
+        "n": 262144,
+        "mass": 0.8580818176269531,
+        "band": [
+          0.855757240044865,
+          0.8603845066911386
+        ]
+      },
+      "diagonal": {
+        "count": 249334,
+        "n": 262144,
+        "mass": 0.9511337280273438,
+        "band": [
+          0.949689830275737,
+          0.9525500292530533
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.49839608284419523
+  },
+  {
+    "cell": 4,
+    "domain": "crossing",
+    "raw_reconstructed_sha256": "bf3ffdc4d0c479de37ec19fb278767c4942b7ee08dcb4e5bd14d15d0266aa2df",
+    "raw_inputs_sha256": "ad68bf83d82dce010a8fab9cde1916a982f853aa9833e796a6fc1b3b473476fd",
+    "independent_reference_sha256": "6e0087cccacc34ac7c3ef4474d9d2f538eff9a16d8110af4864066d47c321b0d",
+    "independent_seed": 884481,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.308319091796875,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 5687,
+        "quantiles": [
+          13197.754108728865,
+          573423.0941257636
+        ],
+        "bands": [
+          [
+            12972.21781905608,
+            13423.487633261533
+          ],
+          [
+            468858.76779208647,
+            715279.5255185028
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 22686,
+        "quantiles": [
+          13238.606561559553,
+          629683.6155711565
+        ],
+        "bands": [
+          [
+            13112.095026860388,
+            13353.988158771874
+          ],
+          [
+            558819.8058823311,
+            699860.3742875359
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 90610,
+        "quantiles": [
+          13271.910576512726,
+          648037.8710254586
+        ],
+        "bands": [
+          [
+            13202.46230134017,
+            13330.724939293561
+          ],
+          [
+            610706.45565976,
+            682645.6540110704
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 1.7811544239521027e-08,
+    "methods": {
+      "mc": {
+        "count": 172315,
+        "n": 181320,
+        "mass": 0.9503364217957203,
+        "band": [
+          0.9485832567134654,
+          0.9520497453052447
+        ]
+      },
+      "gum": {
+        "count": 171825,
+        "n": 181320,
+        "mass": 0.9476340172071476,
+        "band": [
+          0.9458370469392999,
+          0.9493913871942694
+        ]
+      },
+      "diagonal": {
+        "count": 171825,
+        "n": 181320,
+        "mass": 0.9476340172071476,
+        "band": [
+          0.9458370469392999,
+          0.9493913871942694
+        ]
+      }
+    },
+    "gum_sd_relative_error": null
+  },
+  {
+    "cell": 5,
+    "domain": "crossing",
+    "raw_reconstructed_sha256": "df65eaed0b500c7283f51be49997481c5a266ac0ef00b89a84c7f900b90eddd2",
+    "raw_inputs_sha256": "b7fb9679dcef434b304fc85bfc7ca28ebc9e98adb713afbc2d8d1ed11c551db0",
+    "independent_reference_sha256": "4d7c3263960300dfc9c525d4bbae1ac1c4375e3b2a57b91fcfab787a0918e05a",
+    "independent_seed": 884482,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.13579559326171875,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 7050,
+        "quantiles": [
+          24505.57942650054,
+          740141.5346695575
+        ],
+        "bands": [
+          [
+            24181.357363852756,
+            24861.049595480716
+          ],
+          [
+            647206.958031969,
+            918017.3735023764
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 28362,
+        "quantiles": [
+          24510.218554508796,
+          755198.3341767768
+        ],
+        "bands": [
+          [
+            24321.98412998191,
+            24689.329549843864
+          ],
+          [
+            690699.7854046276,
+            848319.211273591
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 113325,
+        "quantiles": [
+          24353.312357322968,
+          796989.7748021223
+        ],
+        "bands": [
+          [
+            24242.661071111404,
+            24447.52107978951
+          ],
+          [
+            757339.2090090514,
+            846192.8877964292
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.8172507882118225e-08,
+    "methods": {
+      "mc": {
+        "count": 215411,
+        "n": 226546,
+        "mass": 0.9508488342323413,
+        "band": [
+          0.9492901163021055,
+          0.9523756351332407
+        ]
+      },
+      "gum": {
+        "count": 197771,
+        "n": 226546,
+        "mass": 0.8729838531688928,
+        "band": [
+          0.8705955637944389,
+          0.8753457566548715
+        ]
+      },
+      "diagonal": {
+        "count": 211347,
+        "n": 226546,
+        "mass": 0.9329098726086534,
+        "band": [
+          0.9311095608330152,
+          0.9346795457652337
+        ]
+      }
+    },
+    "gum_sd_relative_error": null
+  },
+  {
+    "cell": 6,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "60ba231e2012e325a5ea28742821922769286230722a9d8cc6c35b69d33a35ec",
+    "raw_inputs_sha256": "0f1530ceae291cf1e24b95f67b78a5696a7268eccf35f180dfefdee620c53d4c",
+    "independent_reference_sha256": "e81498ee2004cba5eaea9a43e400c2b4d92452cc17ed097c4c04a0005218fda4",
+    "independent_seed": 884483,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          20071.25804246752,
+          29800.092243937597
+        ],
+        "bands": [
+          [
+            19953.492954158097,
+            20151.80979814911
+          ],
+          [
+            29622.98082538679,
+            30021.351392482775
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          20035.736275520772,
+          29842.012653281094
+        ],
+        "bands": [
+          [
+            19993.470129392357,
+            20081.699509225487
+          ],
+          [
+            29740.96104421283,
+            29938.342454975904
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.9103830456733704e-11,
+    "methods": {
+      "mc": {
+        "count": 248478,
+        "n": 262144,
+        "mass": 0.9478683471679688,
+        "band": [
+          0.9463801408181526,
+          0.9493291583042377
+        ]
+      },
+      "gum": {
+        "count": 247563,
+        "n": 262144,
+        "mass": 0.9443778991699219,
+        "band": [
+          0.9428441062132442,
+          0.945884511919403
+        ]
+      },
+      "diagonal": {
+        "count": 247563,
+        "n": 262144,
+        "mass": 0.9443778991699219,
+        "band": [
+          0.9428441062132442,
+          0.945884511919403
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.03326032286057534
+  },
+  {
+    "cell": 7,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "805a8c0aab25f2bf78a06cb366e7ee1678232f8e8a60d3ddb5c40f9030e0e36c",
+    "raw_inputs_sha256": "05740423c2c7114079d823357bec8030ec0e020e54cc4e5edabcef61263c5cbb",
+    "independent_reference_sha256": "aa9c8f660b39d7129b87f5d116f22e1ccd01181c2797814e450f531e371fb69d",
+    "independent_seed": 884484,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          22077.27725242022,
+          26336.52416094031
+        ],
+        "bands": [
+          [
+            22019.21199665018,
+            22126.99464916292
+          ],
+          [
+            26275.12303681754,
+            26420.770959440702
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          22053.689454560972,
+          26327.434830756145
+        ],
+        "bands": [
+          [
+            22028.726737665176,
+            22073.601912704606
+          ],
+          [
+            26291.30097800122,
+            26363.34413364425
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 7.639755494892597e-11,
+    "methods": {
+      "mc": {
+        "count": 248895,
+        "n": 262144,
+        "mass": 0.9494590759277344,
+        "band": [
+          0.9479922444433972,
+          0.9508984141515019
+        ]
+      },
+      "gum": {
+        "count": 251153,
+        "n": 262144,
+        "mass": 0.9580726623535156,
+        "band": [
+          0.9567290080986842,
+          0.9593882916064461
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.004067466865997793
+  },
+  {
+    "cell": 8,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "6791fd5cc1115fcd02640e1099d590369d253ca60802c167fe63dea1b2709079",
+    "raw_inputs_sha256": "6b9739affbc2822167a7e90bbaf0d60e5c46262c953a2959495ed37a3d2c8faa",
+    "independent_reference_sha256": "8752ee8c30753a8077a5e4af42d1e95519d384ae95c6a27a36fc6e092e44063d",
+    "independent_seed": 884485,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          14956.20911331829,
+          59136.32801238708
+        ],
+        "bands": [
+          [
+            14833.585361599524,
+            15123.306305857977
+          ],
+          [
+            56342.06784187583,
+            61891.122032978215
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          14966.08004971005,
+          58211.71677152384
+        ],
+        "bands": [
+          [
+            14896.41131131176,
+            15038.341044855119
+          ],
+          [
+            57102.42441467311,
+            59273.312572203045
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 131072,
+        "quantiles": [
+          14961.175685236209,
+          58248.71206452561
+        ],
+        "bands": [
+          [
+            14924.983131889167,
+            14996.372605922174
+          ],
+          [
+            57655.372861896336,
+            58779.550911021295
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 6.548361852765083e-11,
+    "methods": {
+      "mc": {
+        "count": 249209,
+        "n": 262144,
+        "mass": 0.9506568908691406,
+        "band": [
+          0.9492064167815685,
+          0.9520797978393621
+        ]
+      },
+      "gum": {
+        "count": 229422,
+        "n": 262144,
+        "mass": 0.8751754760742188,
+        "band": [
+          0.8729725702801441,
+          0.8773554469594385
+        ]
+      },
+      "diagonal": {
+        "count": 229422,
+        "n": 262144,
+        "mass": 0.8751754760742188,
+        "band": [
+          0.8729725702801441,
+          0.8773554469594385
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.3227347321952777
+  },
+  {
+    "cell": 9,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "18de1704523565c9dc7b5e1f5bac5549d1defaa126705500e35b8a9e56ef0238",
+    "raw_inputs_sha256": "4437e8c59b8935da00ee4e04778b20ad233317019da4eaac2432f4d43e3ff284",
+    "independent_reference_sha256": "1523d2fa4293f80cea3232fdb024de46463590f7226b4b3cb39f5e4dee5a0840",
+    "independent_seed": 884486,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          18895.567106367234,
+          32583.762754718842
+        ],
+        "bands": [
+          [
+            18802.67003312246,
+            19052.082685140762
+          ],
+          [
+            32283.562230087053,
+            32988.827843595966
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          18933.593147127736,
+          32642.641945173375
+        ],
+        "bands": [
+          [
+            18876.603586349873,
+            18993.977967265386
+          ],
+          [
+            32501.975732569514,
+            32819.1461838048
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 5.093170329928398e-11,
+    "methods": {
+      "mc": {
+        "count": 248971,
+        "n": 262144,
+        "mass": 0.9497489929199219,
+        "band": [
+          0.9482860995257556,
+          0.9511843751795976
+        ]
+      },
+      "gum": {
+        "count": 244182,
+        "n": 262144,
+        "mass": 0.9314804077148438,
+        "band": [
+          0.9297917061392895,
+          0.9331427223198353
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.05847403188901079
+  },
+  {
+    "cell": 10,
+    "domain": "crossing",
+    "raw_reconstructed_sha256": "868721eb9671e14a3e3c86f53f1a2e579ef3a5a91e3871a71d5344ada1c49423",
+    "raw_inputs_sha256": "82a601e99e4e81354248d863a78e04b6e2e8dc32a56c0cc18d8d3d13cb25ac36",
+    "independent_reference_sha256": "3ecf54acd9339caa233b94eb44591b586e1e988f1010a0a3d1b141565ddea714",
+    "independent_seed": 884487,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.09176254272460938,
+    "mc_calls": 131072,
+    "stop": "cap",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 7450,
+        "quantiles": [
+          9759.485113087096,
+          276046.05963875103
+        ],
+        "bands": [
+          [
+            9628.059780673955,
+            9894.199202314378
+          ],
+          [
+            231500.89289529287,
+            334337.0233151053
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 29777,
+        "quantiles": [
+          9784.523585091978,
+          268204.97222029447
+        ],
+        "bands": [
+          [
+            9711.456634047032,
+            9871.766296231712
+          ],
+          [
+            246322.76445812022,
+            294249.27173102123
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 119076,
+        "quantiles": [
+          9809.894275837114,
+          281365.2862395761
+        ],
+        "bands": [
+          [
+            9767.546869167632,
+            9844.788840678675
+          ],
+          [
+            269729.9292435902,
+            292681.08158869966
+          ]
+        ],
+        "converged": false
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 4.132743924856186e-09,
+    "methods": {
+      "mc": {
+        "count": 226092,
+        "n": 238089,
+        "mass": 0.9496112798155312,
+        "band": [
+          0.948073485682473,
+          0.9511187898672978
+        ]
+      },
+      "gum": {
+        "count": 204025,
+        "n": 238089,
+        "mass": 0.8569274514992293,
+        "band": [
+          0.8544794372318324,
+          0.859351442203506
+        ]
+      },
+      "diagonal": {
+        "count": 204025,
+        "n": 238089,
+        "mass": 0.8569274514992293,
+        "band": [
+          0.8544794372318324,
+          0.859351442203506
+        ]
+      }
+    },
+    "gum_sd_relative_error": null
+  },
+  {
+    "cell": 11,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "b34f99381b5bddd632c8f7e525d7b0f795c21e000b47c1cfd167c9c86a61c486",
+    "raw_inputs_sha256": "4aed343e02c81a35ae1d049dd3fac982fce0f061d0ce18dead9cc3b4071cffe7",
+    "independent_reference_sha256": "8f9555d797b51cb526ce1d1efb7188af5f784c727b74b9a7b80a88b1228f98ef",
+    "independent_seed": 884488,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 131072,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          14745.245194488478,
+          62830.989464273785
+        ],
+        "bands": [
+          [
+            14581.027121546456,
+            14889.779147663301
+          ],
+          [
+            59969.19286744583,
+            65640.67907221758
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          14734.192465816675,
+          62457.31412452326
+        ],
+        "bands": [
+          [
+            14660.894893856934,
+            14817.948651950395
+          ],
+          [
+            61133.63279454351,
+            64029.05723619359
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 131072,
+        "quantiles": [
+          14702.887120657808,
+          62108.02500830396
+        ],
+        "bands": [
+          [
+            14667.706120159,
+            14742.61914542044
+          ],
+          [
+            61521.37895512724,
+            62671.97178409439
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.1827872842550278e-10,
+    "methods": {
+      "mc": {
+        "count": 249142,
+        "n": 262144,
+        "mass": 0.9504013061523438,
+        "band": [
+          0.9489473224367196,
+          0.9518277385119408
+        ]
+      },
+      "gum": {
+        "count": 228459,
+        "n": 262144,
+        "mass": 0.8715019226074219,
+        "band": [
+          0.8692718122530543,
+          0.8737093229687214
+        ]
+      },
+      "diagonal": {
+        "count": 253565,
+        "n": 262144,
+        "mass": 0.9672737121582031,
+        "band": [
+          0.966078841689094,
+          0.968439987355649
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.3563274124579231
+  },
+  {
+    "cell": 12,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "c55356d6ddd9f2560e56cb9f972976f7fa31ccf0fa713f35acf4bce5c352ff78",
+    "raw_inputs_sha256": "2353bdc58357cc79dbd4706af9ddb6169bc6e72ac497404be80f6f8a4fade57a",
+    "independent_reference_sha256": "f828f95e2e2e61291aa50c70f8ea1ba97913aea96723509dcc73fc00fc52942d",
+    "independent_seed": 884489,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          8319.518589076444,
+          9803.565158080768
+        ],
+        "bands": [
+          [
+            8303.297080512759,
+            8334.434756961056
+          ],
+          [
+            9777.635130689052,
+            9830.024211729264
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          8318.849893472983,
+          9799.762244814228
+        ],
+        "bands": [
+          [
+            8309.97523612994,
+            8327.193749510316
+          ],
+          [
+            9787.334330838128,
+            9813.565157147726
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 3.637978807091713e-12,
+    "methods": {
+      "mc": {
+        "count": 248562,
+        "n": 262144,
+        "mass": 0.9481887817382812,
+        "band": [
+          0.946704849893537,
+          0.949645298622231
+        ]
+      },
+      "gum": {
+        "count": 251098,
+        "n": 262144,
+        "mass": 0.9578628540039062,
+        "band": [
+          0.9565160343037252,
+          0.9591816616740949
+        ]
+      },
+      "diagonal": {
+        "count": 251098,
+        "n": 262144,
+        "mass": 0.9578628540039062,
+        "band": [
+          0.9565160343037252,
+          0.9591816616740949
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.005432041399941245
+  },
+  {
+    "cell": 13,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "fb566dcb95fb2248c973de8bbe85201ebe09b61dbff3fe7cdb1b59ccd72497ff",
+    "raw_inputs_sha256": "76c61b9d0d1dfdaf1a20aa0ef06f76a2938ae1c5925a0f2d83514877df7bc28d",
+    "independent_reference_sha256": "25e28298feee9b5a71a3e2822fb1e015536c2a18bbd3b73388d5642d319c6db9",
+    "independent_seed": 884490,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          8672.380355059035,
+          9347.241291798064
+        ],
+        "bands": [
+          [
+            8663.110489245324,
+            8682.046646935503
+          ],
+          [
+            9337.744734139167,
+            9356.999035796285
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          8676.072829936555,
+          9346.016204678552
+        ],
+        "bands": [
+          [
+            8671.204226080297,
+            8679.91282762201
+          ],
+          [
+            9341.750520919895,
+            9351.239422617295
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 5.4569682106375694e-12,
+    "methods": {
+      "mc": {
+        "count": 249389,
+        "n": 262144,
+        "mass": 0.9513435363769531,
+        "band": [
+          0.9499025440861673,
+          0.9527569192007851
+        ]
+      },
+      "gum": {
+        "count": 251655,
+        "n": 262144,
+        "mass": 0.9599876403808594,
+        "band": [
+          0.9586733048169997,
+          0.9612738324891048
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": 0.00017908275493527803
+  },
+  {
+    "cell": 14,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "ae260314a69d9db4c3500581edf1afdd7de4e4878d6f5c4acbd36f99f03051e4",
+    "raw_inputs_sha256": "9530a1b60be8fc890a1844e8a49352d765f729a4032e0d0a9426964fa251bfa7",
+    "independent_reference_sha256": "7138eb8fc7822a9ad46543ad7c3d10287e59554dfab9d9da0a3f3b309352beb8",
+    "independent_seed": 884491,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          7184.91673241491,
+          11875.846613004735
+        ],
+        "bands": [
+          [
+            7152.478193309728,
+            7235.514590031439
+          ],
+          [
+            11792.560942618273,
+            11953.122209618161
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          7213.226900069126,
+          11902.614726359285
+        ],
+        "bands": [
+          [
+            7191.365429696958,
+            7233.159596372473
+          ],
+          [
+            11863.094453323261,
+            11958.569558360608
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 7.275957614183426e-12,
+    "methods": {
+      "mc": {
+        "count": 248735,
+        "n": 262144,
+        "mass": 0.9488487243652344,
+        "band": [
+          0.9473736453149376,
+          0.9502963477797238
+        ]
+      },
+      "gum": {
+        "count": 245438,
+        "n": 262144,
+        "mass": 0.9362716674804688,
+        "band": [
+          0.9346382443244469,
+          0.9378784091799346
+        ]
+      },
+      "diagonal": {
+        "count": 245438,
+        "n": 262144,
+        "mass": 0.9362716674804688,
+        "band": [
+          0.9346382443244469,
+          0.9378784091799346
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.05037056212182056
+  },
+  {
+    "cell": 15,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "6d55e9f7f5af884f5117f6e8f67353974a35795f72f59cfde7da3d2abf271325",
+    "raw_inputs_sha256": "d12c84eb6346ad727f2b805faa8535c87368fd5909558b29d395abdbbcdecf5e",
+    "independent_reference_sha256": "8eacaadf18f6ccd06ff5533a0dce836b0b4d472d7a2dd6a0147083cd1eb1c709",
+    "independent_seed": 884492,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          8097.878866453675,
+          10108.901472853468
+        ],
+        "bands": [
+          [
+            8071.967461422489,
+            8125.234617104605
+          ],
+          [
+            10073.170317512899,
+            10159.171455745953
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          8093.581725905195,
+          10114.257909966787
+        ],
+        "bands": [
+          [
+            8080.523719141628,
+            8105.85532016612
+          ],
+          [
+            10095.335625644373,
+            10131.771268097096
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 9.094947017729282e-12,
+    "methods": {
+      "mc": {
+        "count": 249069,
+        "n": 262144,
+        "mass": 0.9501228332519531,
+        "band": [
+          0.948665037641793,
+          0.9515530946775765
+        ]
+      },
+      "gum": {
+        "count": 250535,
+        "n": 262144,
+        "mass": 0.9557151794433594,
+        "band": [
+          0.9543364630369022,
+          0.9570660165414021
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.008689732197320832
+  },
+  {
+    "cell": 16,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "d4bce6ea1318698656d4b99273d59919b9486131f6f78047e0bde5cc8ab88cba",
+    "raw_inputs_sha256": "bbd9bab839a812e5d969c5a5bec9bb15962e7a4afb543d89bd2754992d14f7c2",
+    "independent_reference_sha256": "58227e4f66a638b00e782035bdef2ff754cb0d80bde198775225b7b06009ff03",
+    "independent_seed": 884493,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 131072,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          5651.61972217547,
+          20392.94533989823
+        ],
+        "bands": [
+          [
+            5599.50080506523,
+            5685.764527924913
+          ],
+          [
+            19720.000885232246,
+            21125.0830398384
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          5648.508470409838,
+          20491.295710057868
+        ],
+        "bands": [
+          [
+            5616.141088340708,
+            5675.180226453334
+          ],
+          [
+            20158.895663104104,
+            20822.92127665405
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 131072,
+        "valid": 131072,
+        "quantiles": [
+          5653.140609938759,
+          20321.374362554656
+        ],
+        "bands": [
+          [
+            5636.351248782297,
+            5666.012404299459
+          ],
+          [
+            20162.053936695498,
+            20481.150515961246
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.546585164964199e-11,
+    "methods": {
+      "mc": {
+        "count": 249054,
+        "n": 262144,
+        "mass": 0.9500656127929688,
+        "band": [
+          0.9486070354616607,
+          0.9514966594679629
+        ]
+      },
+      "gum": {
+        "count": 231247,
+        "n": 262144,
+        "mass": 0.8821372985839844,
+        "band": [
+          0.8799876668736981,
+          0.8842635690754886
+        ]
+      },
+      "diagonal": {
+        "count": 231247,
+        "n": 262144,
+        "mass": 0.8821372985839844,
+        "band": [
+          0.8799876668736981,
+          0.8842635690754886
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.2752095423706524
+  },
+  {
+    "cell": 17,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "462b37d3d44b7e5cd179bbd361989c395bdd7ac7166765f91d880ceedad307dd",
+    "raw_inputs_sha256": "aa21814800566db95f4b53aae7ab067f76e5ec3d7e6e4690febfe1d1613d6b67",
+    "independent_reference_sha256": "8f5ddfa7ead33f32edfdf4e349dd94ebab5714c95234704032f82b617fded61a",
+    "independent_seed": 884494,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          7140.805475243463,
+          12009.831139614425
+        ],
+        "bands": [
+          [
+            7101.324918200565,
+            7168.855616922279
+          ],
+          [
+            11911.279035644202,
+            12147.713869208963
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          7127.754703876813,
+          12036.105833647549
+        ],
+        "bands": [
+          [
+            7106.411113387983,
+            7146.139341987259
+          ],
+          [
+            11991.070054973305,
+            12082.206130708923
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 9.094947017729282e-12,
+    "methods": {
+      "mc": {
+        "count": 248145,
+        "n": 262144,
+        "mass": 0.9465980529785156,
+        "band": [
+          0.9450930522895519,
+          0.9480757367223288
+        ]
+      },
+      "gum": {
+        "count": 245480,
+        "n": 262144,
+        "mass": 0.936431884765625,
+        "band": [
+          0.934800353700203,
+          0.938036724523518
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.05111974535148589
+  },
+  {
+    "cell": 18,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "a9fd51d157266d92c5262cced93e8af84ffca599a36b28a8b4042509ce8d9de1",
+    "raw_inputs_sha256": "bdf974a82c644e166ec685ae4e35c7f8ced8431eca87b276ce1cc18f95e61779",
+    "independent_reference_sha256": "aaba5068561b6987463dba8b5807e07476d92ae37f98a69e71e75c21ad9c740e",
+    "independent_seed": 884495,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          976.5130730539081,
+          1023.7598514437389
+        ],
+        "bands": [
+          [
+            975.9536927788064,
+            977.122991221684
+          ],
+          [
+            1023.0617416687057,
+            1024.3571358930856
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          976.664324910608,
+          1024.1552095376346
+        ],
+        "bands": [
+          [
+            976.3614772899679,
+            976.9844442298312
+          ],
+          [
+            1023.8575863064373,
+            1024.5039584269634
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 248986,
+        "n": 262144,
+        "mass": 0.9498062133789062,
+        "band": [
+          0.9483440988132655,
+          0.951240813282142
+        ]
+      },
+      "gum": {
+        "count": 254817,
+        "n": 262144,
+        "mass": 0.9720497131347656,
+        "band": [
+          0.970941395914631,
+          0.9731291375696367
+        ]
+      },
+      "diagonal": {
+        "count": 254817,
+        "n": 262144,
+        "mass": 0.9720497131347656,
+        "band": [
+          0.970941395914631,
+          0.9731291375696367
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.0029210246679306495
+  },
+  {
+    "cell": 19,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "b7f1896e17a072440aad670388117ea2c4c12778d39ca8c3035fa2256d23c686",
+    "raw_inputs_sha256": "41abe2b0007a0dfeb047f498ffc41d3d02e02031767872afcd56f841b64d2d83",
+    "independent_reference_sha256": "a69a263c0991d5a86fa8c597b2a8b8d6fced73ea847368ab71e24e438041842f",
+    "independent_seed": 884496,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          985.3430656221992,
+          1015.0800215464826
+        ],
+        "bands": [
+          [
+            984.6979958317911,
+            985.8034384202674
+          ],
+          [
+            1014.557126403496,
+            1015.4373706709896
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          985.3266287955939,
+          1015.1118999339174
+        ],
+        "bands": [
+          [
+            985.1081709235683,
+            985.5859848218231
+          ],
+          [
+            1014.858500170794,
+            1015.3329945295092
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 249197,
+        "n": 262144,
+        "mass": 0.9506111145019531,
+        "band": [
+          0.9491600110438533,
+          0.9520346536657103
+        ]
+      },
+      "gum": {
+        "count": 250808,
+        "n": 262144,
+        "mass": 0.956756591796875,
+        "band": [
+          0.9553932287333449,
+          0.9580920112090983
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.0010621186618480216
+  },
+  {
+    "cell": 20,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "94c2c051bc1928cd39399c2bdbe22444d7b6bde0ebc0c0762f043be3905f9728",
+    "raw_inputs_sha256": "ed67e3d7b7a4410a64621885d2364c01db374148d963e0216a4a0e2d66b05c9d",
+    "independent_reference_sha256": "8384629c330b15b25c0dc1582d3ed00fd9947bd1b26bbaad950477c441a6d8c3",
+    "independent_seed": 884497,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          932.1951869494784,
+          1073.9227932590293
+        ],
+        "bands": [
+          [
+            930.6721148663125,
+            933.4282603449288
+          ],
+          [
+            1071.6631961248936,
+            1075.857779125195
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          932.2721580363524,
+          1074.2992811222134
+        ],
+        "bands": [
+          [
+            931.637729310363,
+            932.9411692602213
+          ],
+          [
+            1073.3909531367863,
+            1075.2443136445313
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 248815,
+        "n": 262144,
+        "mass": 0.9491539001464844,
+        "band": [
+          0.9476829376061477,
+          0.9505973882393954
+        ]
+      },
+      "gum": {
+        "count": 254548,
+        "n": 262144,
+        "mass": 0.9710235595703125,
+        "band": [
+          0.9698959991568084,
+          0.972122291239155
+        ]
+      },
+      "diagonal": {
+        "count": 254548,
+        "n": 262144,
+        "mass": 0.9710235595703125,
+        "band": [
+          0.9698959991568084,
+          0.972122291239155
+        ]
+      }
+    },
+    "gum_sd_relative_error": 0.00017165966495880092
+  },
+  {
+    "cell": 21,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "ea9225566e4caac1e91fa0cd02ae061fb548bc838bf62541aed1285c2ff95677",
+    "raw_inputs_sha256": "08314491370c9fe62edddb1902998540199030be36c52e4a5654552b93315eeb",
+    "independent_reference_sha256": "cf96897c0dcb798463bfef333d2e43ea6089531040c5951cac885277bf802761",
+    "independent_seed": 884498,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          956.071071366214,
+          1044.92022333379
+        ],
+        "bands": [
+          [
+            954.2711051464839,
+            957.708507342862
+          ],
+          [
+            1043.6024503151339,
+            1047.2680699381676
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          956.3825806162135,
+          1045.044375630608
+        ],
+        "bands": [
+          [
+            955.5708432331589,
+            957.0822736266099
+          ],
+          [
+            1044.3181683274986,
+            1045.9003430670678
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 248816,
+        "n": 262144,
+        "mass": 0.94915771484375,
+        "band": [
+          0.9476868038515789,
+          0.9506011511533408
+        ]
+      },
+      "gum": {
+        "count": 250864,
+        "n": 262144,
+        "mass": 0.95697021484375,
+        "band": [
+          0.9556100273228477,
+          0.9583024455115765
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.00022270648920397207
+  },
+  {
+    "cell": 22,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "0d6f457cc192f935e9f49efe5325b89dbcb6558f4bbbdd638572f143a9c19b14",
+    "raw_inputs_sha256": "5825dddeb64c899faf405dc6f7d8375c12e0325f502246fe07685a102e3507dc",
+    "independent_reference_sha256": "13c26ee62024f6e81c9d97224433882f41fe7ed4a8fe9545f438b9ed69826f66",
+    "independent_seed": 884499,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          847.4120132507448,
+          1183.5421378347241
+        ],
+        "bands": [
+          [
+            844.405852086455,
+            850.555445632773
+          ],
+          [
+            1178.503563705171,
+            1189.6105991864442
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          849.5186071897934,
+          1185.5001522609841
+        ],
+        "bands": [
+          [
+            847.8677906379424,
+            851.2040615223495
+          ],
+          [
+            1183.0218318703246,
+            1188.2921883711167
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 249340,
+        "n": 262144,
+        "mass": 0.9511566162109375,
+        "band": [
+          0.9497130350643918,
+          0.9525725994198732
+        ]
+      },
+      "gum": {
+        "count": 253224,
+        "n": 262144,
+        "mass": 0.965972900390625,
+        "band": [
+          0.9647556840847632,
+          0.9671616022447582
+        ]
+      },
+      "diagonal": {
+        "count": 253224,
+        "n": 262144,
+        "mass": 0.965972900390625,
+        "band": [
+          0.9647556840847632,
+          0.9671616022447582
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.00941077550175995
+  },
+  {
+    "cell": 23,
+    "domain": "bounded",
+    "raw_reconstructed_sha256": "cba1095a222b935c9e9eb1b80f6b970d6294abcf28d2b7743c11dc5b65354161",
+    "raw_inputs_sha256": "2cfc0d2d937b554493a7d6272a08ee2f37eba349f8d09fff36174815c65e346a",
+    "independent_reference_sha256": "ce4deab036580faa2ddebf5844e25b0b66ab36ec3e0047c4aad27d3d57b11be3",
+    "independent_seed": 884500,
+    "independent_generator": "PCG64DXSM",
+    "independent_attempts": 262144,
+    "independent_invalid_probability": 0.0,
+    "mc_calls": 32768,
+    "stop": "tolerance",
+    "history": [
+      {
+        "calls": 8192,
+        "valid": 8192,
+        "quantiles": [
+          899.6638362700292,
+          1106.9312944835003
+        ],
+        "bands": [
+          [
+            896.9356919676908,
+            902.4214687077332
+          ],
+          [
+            1104.2744946291393,
+            1110.135635514209
+          ]
+        ],
+        "converged": false
+      },
+      {
+        "calls": 32768,
+        "valid": 32768,
+        "quantiles": [
+          900.0753114303187,
+          1107.485729712139
+        ],
+        "bands": [
+          [
+            898.59212933277,
+            901.3497973513769
+          ],
+          [
+            1106.1175420274617,
+            1108.8938361460368
+          ]
+        ],
+        "converged": true
+      }
+    ],
+    "max_endpoint_difference_from_production_ohm": 2.2737367544323206e-13,
+    "methods": {
+      "mc": {
+        "count": 248902,
+        "n": 262144,
+        "mass": 0.9494857788085938,
+        "band": [
+          0.9480193094878494,
+          0.9509247532225451
+        ]
+      },
+      "gum": {
+        "count": 250774,
+        "n": 262144,
+        "mass": 0.9566268920898438,
+        "band": [
+          0.955261605403141,
+          0.9579642431400541
+        ]
+      },
+      "diagonal": {
+        "count": 262144,
+        "n": 262144,
+        "mass": 1.0,
+        "band": [
+          0.9999696143167371,
+          1.0
+        ]
+      }
+    },
+    "gum_sd_relative_error": -0.0014996049588438254
+  }
+]

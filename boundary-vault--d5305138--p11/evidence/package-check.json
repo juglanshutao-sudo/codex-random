@@ -1,0 +1,160 @@
+{
+  "artifacts": [
+    {
+      "bytes": 55009,
+      "path": "releases/boundary_vault-1.0.0.tar.gz",
+      "sha256": "0e06979b31a9b30959451829a25cbbfd5a4fcdac5556ddd24d8877afc9df5a47"
+    },
+    {
+      "bytes": 40400,
+      "path": "releases/boundary_vault-1.0.0-py3-none-linux_x86_64.whl",
+      "sha256": "36635ed24e9214a1ced5a681ad7fcbad577751f4b6992f12a4723cc3b0bfd19b"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "setup.py",
+        "sdist",
+        "--dist-dir",
+        "<work>/sdist"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+      "exit": 0,
+      "stderr": "warning: no previously-included files matching '*.pyc' found anywhere in distribution\nno previously-included directories found matching 'boundary_vault/_bin'\n",
+      "stdout": "running sdist\nrunning egg_info\nwriting boundary_vault.egg-info/PKG-INFO\nwriting dependency_links to boundary_vault.egg-info/dependency_links.txt\nwriting entry points to boundary_vault.egg-info/entry_points.txt\nwriting requirements to boundary_vault.egg-info/requires.txt\nwriting top-level names to boundary_vault.egg-info/top_level.txt\nreading manifest file 'boundary_vault.egg-info/SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nadding license file 'LICENSE'\nwriting manifest file 'boundary_vault.egg-info/SOURCES.txt'\nrunning check\ncreating boundary_vault-1.0.0\ncreating boundary_vault-1.0.0/boundary_vault\ncreating boundary_vault-1.0.0/boundary_vault.egg-info\ncreating boundary_vault-1.0.0/boundary_vault/native\ncreating boundary_vault-1.0.0/docs\ncreating boundary_vault-1.0.0/docs/reviews\ncreating boundary_vault-1.0.0/examples\ncreating boundary_vault-1.0.0/scripts\ncreating boundary_vault-1.0.0/tests\ncreating boundary_vault-1.0.0/tests/fixtures\ncopying files to boundary_vault-1.0.0...\ncopying LICENSE -> boundary_vault-1.0.0\ncopying MANIFEST.in -> boundary_vault-1.0.0\ncopying Makefile -> boundary_vault-1.0.0\ncopying README.md -> boundary_vault-1.0.0\ncopying pyproject.toml -> boundary_vault-1.0.0\ncopying setup.py -> boundary_vault-1.0.0\ncopying boundary_vault/__init__.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/__main__.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/chunker.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/cli.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/errors.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/format.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/fs.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/repository.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/restore.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault/snapshots.py -> boundary_vault-1.0.0/boundary_vault\ncopying boundary_vault.egg-info/PKG-INFO -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault.egg-info/SOURCES.txt -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault.egg-info/dependency_links.txt -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault.egg-info/entry_points.txt -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault.egg-info/requires.txt -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault.egg-info/top_level.txt -> boundary_vault-1.0.0/boundary_vault.egg-info\ncopying boundary_vault/native/fastcdc.cpp -> boundary_vault-1.0.0/boundary_vault/native\ncopying docs/design.md -> boundary_vault-1.0.0/docs\ncopying docs/format.md -> boundary_vault-1.0.0/docs\ncopying docs/iterations.md -> boundary_vault-1.0.0/docs\ncopying docs/owner-report.md -> boundary_vault-1.0.0/docs\ncopying docs/plan.md -> boundary_vault-1.0.0/docs\ncopying docs/references.md -> boundary_vault-1.0.0/docs\ncopying docs/visual-decisions.md -> boundary_vault-1.0.0/docs\ncopying docs/reviews/README.md -> boundary_vault-1.0.0/docs/reviews\ncopying examples/protocol.json -> boundary_vault-1.0.0/examples\ncopying scripts/clean_build.py -> boundary_vault-1.0.0/scripts\ncopying scripts/common.py -> boundary_vault-1.0.0/scripts\ncopying scripts/demo.py -> boundary_vault-1.0.0/scripts\ncopying scripts/failure_probes.py -> boundary_vault-1.0.0/scripts\ncopying scripts/package_check.py -> boundary_vault-1.0.0/scripts\ncopying scripts/plot_results.py -> boundary_vault-1.0.0/scripts\ncopying tests/oracle.py -> boundary_vault-1.0.0/tests\ncopying tests/test_chunker.py -> boundary_vault-1.0.0/tests\ncopying tests/test_store.py -> boundary_vault-1.0.0/tests\ncopying tests/test_v0.py -> boundary_vault-1.0.0/tests\ncopying tests/fixtures/known-answer.json -> boundary_vault-1.0.0/tests/fixtures\nWriting boundary_vault-1.0.0/setup.cfg\ncreating <work>/sdist\nCreating tar archive\nremoving 'boundary_vault-1.0.0' (and everything under it)\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--no-cache-dir",
+        "--wheel-dir",
+        "<work>/wheels",
+        "<work>/sdist/boundary_vault-1.0.0.tar.gz"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Processing ./evidence/work/tmpp8mr6mtq/sdist/boundary_vault-1.0.0.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: boundary-vault\n  Building wheel for boundary-vault (pyproject.toml): started\n  Building wheel for boundary-vault (pyproject.toml): finished with status 'done'\n  Created wheel for boundary-vault: filename=boundary_vault-1.0.0-py3-none-linux_x86_64.whl size=40400 sha256=36635ed24e9214a1ced5a681ad7fcbad577751f4b6992f12a4723cc3b0bfd19b\n  Stored in directory: <work>/tmp/pip-ephem-wheel-cache-e2jv1wfu/wheels/27/de/5c/ad594390d42ae7751ae5e7b2a0001fc09f5894a8ab3305b8ab\nSuccessfully built boundary-vault\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "venv",
+        "<work>/venv"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/boundary-vault--d5305138--p11",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "<work>/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "<work>/wheels/boundary_vault-1.0.0-py3-none-linux_x86_64.whl"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Processing ./wheels/boundary_vault-1.0.0-py3-none-linux_x86_64.whl\nInstalling collected packages: boundary-vault\nSuccessfully installed boundary-vault-1.0.0\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/python",
+        "-c",
+        "import boundary_vault; print(boundary_vault.__file__)"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "<work>/venv/lib/python3.12/site-packages/boundary_vault/__init__.py\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/boundary-vault",
+        "--version"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "1.0.0\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/boundary-vault",
+        "init",
+        "<work>/repo"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"chunker\": {\n    \"avg\": 8192,\n    \"max\": 65536,\n    \"min\": 2048,\n    \"mode\": \"fastcdc\",\n    \"normalization\": 2,\n    \"profile\": \"bv-fastcdc-1\"\n  },\n  \"encrypted\": false,\n  \"format\": 1,\n  \"message\": \"Local unencrypted snapshot repository initialized.\",\n  \"repository\": \"<work>/repo\"\n}\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/boundary-vault",
+        "snapshot",
+        "<work>/repo",
+        "<work>/source"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"average_chunk_bytes\": 8404.92,\n  \"bytes\": 210123,\n  \"chunk_references\": 25,\n  \"compression_cpu_seconds\": 0.004295623000000026,\n  \"cpu_seconds\": 0.01565907300000001,\n  \"directories\": 1,\n  \"elapsed_seconds\": 0.05894945399995777,\n  \"files\": 1,\n  \"new_object_bytes\": 210448,\n  \"new_objects\": 25,\n  \"new_raw_bytes\": 210123,\n  \"new_snapshot_bytes\": 444,\n  \"new_tree_bytes\": 2405,\n  \"reused_bytes\": 0,\n  \"snapshot\": \"ae49612b97db2f81d559a1caf0333ef8ebeeafaa443b9d8c95826c63a6cfbb8e\",\n  \"tree\": \"433dff55f2e8c5cfef17cb2d0b2c45724325e0f6e286dad3935649e8b5e171ca\"\n}\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/boundary-vault",
+        "verify",
+        "<work>/repo",
+        "--all"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"checked_files\": 1,\n  \"checked_reference_bytes\": 210123,\n  \"issues\": [],\n  \"ok\": true,\n  \"snapshots\": 1,\n  \"unique_chunks\": 25,\n  \"verified_files\": 1\n}\n"
+    },
+    {
+      "command": [
+        "<work>/venv/bin/boundary-vault",
+        "restore",
+        "<work>/repo",
+        "ae49612b97db2f81d559a1caf0333ef8ebeeafaa443b9d8c95826c63a6cfbb8e",
+        "--into",
+        "<work>/target"
+      ],
+      "cwd": "<work>",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"bytes\": 210123,\n  \"files\": 1,\n  \"published\": true,\n  \"snapshot\": \"ae49612b97db2f81d559a1caf0333ef8ebeeafaa443b9d8c95826c63a6cfbb8e\",\n  \"target\": \"<work>/target\",\n  \"verified\": true\n}\n"
+    }
+  ],
+  "input_sha256": "bce80c14fad00e0feca87696a3eaf4e690e7a02b819f00c4f12d5df93b0e7c13",
+  "installed_import": "<work>/venv/lib/python3.12/site-packages/boundary_vault/__init__.py",
+  "method": "sdist -> wheel -> clean venv -> CLI from non-source cwd",
+  "ok": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "restored_sha256": "bce80c14fad00e0feca87696a3eaf4e690e7a02b819f00c4f12d5df93b0e7c13",
+  "verified": {
+    "checked_files": 1,
+    "checked_reference_bytes": 210123,
+    "issues": [],
+    "ok": true,
+    "snapshots": 1,
+    "unique_chunks": 25,
+    "verified_files": 1
+  }
+}

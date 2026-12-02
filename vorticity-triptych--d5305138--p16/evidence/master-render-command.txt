@@ -1,0 +1,594 @@
+BEGIN segment-0000-0288 from zero state from the frozen recipe
+72/1728 frames; segment 27.6s; div=2.2e-12
+144/1728 frames; segment 55.1s; div=2.2e-12
+216/1728 frames; segment 82.4s; div=2.2e-12
+288/1728 frames; segment 110.1s; div=2.3e-12
+CLOSED segment-0000-0288: 288 decoded frames; state de1235619a4a18015bbec11011cac34c4ba92db7afc0daec07a3e2ae7cccd277
+BEGIN segment-0288-0576 from outputs/master/checkpoints/frame-0288.npz
+360/1728 frames; segment 27.7s; div=3.1e-12
+432/1728 frames; segment 55.2s; div=4e-12
+504/1728 frames; segment 90.2s; div=4.9e-12
+576/1728 frames; segment 118.5s; div=9.6e-12
+CLOSED segment-0288-0576: 288 decoded frames; state 4ff9743830b1038cfc7ec7a2301c15d9b661c076d3b7e975877af8743a424830
+{
+  "status": "render_pending",
+  "completed_frames": 576,
+  "target_frames": 1728,
+  "complete_segments": 2,
+  "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+  "next_command": "Repeat the same render command to continue; no film-length change."
+}
+REUSED segment-0000-0288: 288 closed frames
+REUSED segment-0288-0576: 288 closed frames
+BEGIN segment-0576-0864 from outputs/recovery/frame-0576-original.npz
+648/1728 frames; segment 28.9s; div=1.3e-11
+720/1728 frames; segment 58.3s; div=1.3e-11
+792/1728 frames; segment 91.3s; div=1.3e-11
+864/1728 frames; segment 141.7s; div=1.3e-11
+CLOSED segment-0576-0864: 288 decoded frames; state 4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723
+BEGIN segment-0864-1152 from outputs/master/checkpoints/frame-0864.npz
+936/1728 frames; segment 50.4s; div=7.2e-12
+1008/1728 frames; segment 108.0s; div=7.3e-12
+1080/1728 frames; segment 152.7s; div=9.7e-12
+1152/1728 frames; segment 179.6s; div=9.7e-12
+CLOSED segment-0864-1152: 288 decoded frames; state 328a79b105ccdbafe8a5efd3a6df491a588380234edeb5cfa0d56481273012a8
+{
+  "status": "render_pending",
+  "completed_frames": 1152,
+  "target_frames": 1728,
+  "complete_segments": 4,
+  "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+  "next_command": "Repeat the same render command to continue; no film-length change."
+}
+REUSED segment-0000-0288: 288 closed frames
+REUSED segment-0288-0576: 288 closed frames
+REUSED segment-0576-0864: 288 closed frames
+REUSED segment-0864-1152: 288 closed frames
+BEGIN segment-1152-1440 from outputs/master/checkpoints/frame-1152.npz
+1224/1728 frames; segment 26.8s; div=6.6e-12
+1296/1728 frames; segment 53.6s; div=6.6e-12
+1368/1728 frames; segment 79.8s; div=6.6e-12
+1440/1728 frames; segment 107.3s; div=6.6e-12
+CLOSED segment-1152-1440: 288 decoded frames; state e8f4be5f508f671f878a295779bc2fca7f1537f9cc30eea17653a16c8783a445
+BEGIN segment-1440-1728 from outputs/master/checkpoints/frame-1440.npz
+1512/1728 frames; segment 34.1s; div=9.8e-13
+1584/1728 frames; segment 60.6s; div=9.8e-13
+1656/1728 frames; segment 86.3s; div=9.8e-13
+1728/1728 frames; segment 112.1s; div=9.8e-13
+CLOSED segment-1440-1728: 288 decoded frames; state f5bce1b284ba8c7ac5bc20aa6eb461af55d45c2352528825f52216a28e65a1c4
+{
+  "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+  "config": {
+    "nx": 320,
+    "ny": 180,
+    "dye_scale": 3,
+    "fps": 24,
+    "time_scale": 0.38,
+    "viscosity": 1.6e-05,
+    "drag": 0.085,
+    "cfl": 0.75
+  },
+  "size": [
+    1920,
+    1080
+  ],
+  "numerical_version": "mac-rk2-bounded-maccormack-1",
+  "material_version": "mineral-plate-1",
+  "encoding": "libx264-medium-crf18-yuv420p-24fps",
+  "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+  "state_sha256": "f5bce1b284ba8c7ac5bc20aa6eb461af55d45c2352528825f52216a28e65a1c4",
+  "frames": 1728,
+  "duration_seconds": 72.0,
+  "fps": 24,
+  "flow_grid": [
+    320,
+    180
+  ],
+  "dye_grid": [
+    960,
+    540
+  ],
+  "wall_seconds": 780.4881954390012,
+  "peak_projected_divergence_linf": 1.318117490156645e-11,
+  "peak_speed": 0.30410917434741735,
+  "peak_closed_face_flux": 0.0,
+  "final": {
+    "frame": 1728,
+    "seconds": 72.0,
+    "gap": 0.52,
+    "substeps": 1,
+    "divergence_before_rms": 0.00018494890745455173,
+    "divergence_after_rms": 6.942538520393521e-16,
+    "divergence_after_linf": 1.608478975012595e-13,
+    "closed_face_max": 0.0,
+    "speed_max": 0.032520729561749125,
+    "dye_min": 0.0,
+    "dye_max": 0.7326639890670776,
+    "dye_mass": 0.08094964340063444,
+    "energy": 8.949805750613892e-05,
+    "fluid_components": 1,
+    "blue_right_fraction": 0.5782642960548401,
+    "ochre_left_fraction": 0.7300362586975098
+  },
+  "silent": true,
+  "concat_command": [
+    "ffmpeg",
+    "-xerror",
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "1",
+    "-i",
+    "outputs/master/segments/concat.txt",
+    "-c",
+    "copy",
+    "-movflags",
+    "+faststart",
+    "outputs/master/tidemarks.mp4"
+  ],
+  "movie_bytes": 7760914,
+  "movie_sha256": "6c126cb2f92ca1ccaeb7901be7c90956fc5b01406a742df5517f8f19fe4a3358",
+  "segments": [
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 0,
+      "end_frame": 288,
+      "frames": 288,
+      "state_origin": "zero state from the frozen recipe",
+      "initial_state_sha256": "c14a3a9eb85bdab2ee877162195fa776479f669b018d2ced9d8b95647e2ce56e",
+      "final_state_sha256": "de1235619a4a18015bbec11011cac34c4ba92db7afc0daec07a3e2ae7cccd277",
+      "peak_projected_divergence_linf": 2.341681536177642e-12,
+      "peak_speed": 0.14919166248408092,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 288,
+        "seconds": 12.0,
+        "gap": 0.0,
+        "substeps": 1,
+        "divergence_before_rms": 0.007164392072616965,
+        "divergence_after_rms": 1.0065279011617216e-14,
+        "divergence_after_linf": 2.341681536177642e-12,
+        "closed_face_max": 0.0,
+        "speed_max": 0.14919166248408092,
+        "dye_min": 0.0,
+        "dye_max": 1.5559204816818237,
+        "dye_mass": 0.06678618505658437,
+        "energy": 0.002459178571024058,
+        "fluid_components": 2,
+        "blue_right_fraction": 6.485440466418611e-25,
+        "ochre_left_fraction": 1.2965777988856573e-24
+      },
+      "wall_seconds": 111.60459188500045,
+      "movie_bytes": 766217,
+      "movie_sha256": "fc79b13f2f0d0386ba83a2ee8a71d9f6ca4c7d787ea64e780a337ecd1627efa7",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-0000-0288.mp4"
+      ]
+    },
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 288,
+      "end_frame": 576,
+      "frames": 288,
+      "state_origin": "outputs/master/checkpoints/frame-0288.npz",
+      "initial_state_sha256": "de1235619a4a18015bbec11011cac34c4ba92db7afc0daec07a3e2ae7cccd277",
+      "final_state_sha256": "4ff9743830b1038cfc7ec7a2301c15d9b661c076d3b7e975877af8743a424830",
+      "peak_projected_divergence_linf": 9.60224087742656e-12,
+      "peak_speed": 0.2331206194061931,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 576,
+        "seconds": 24.0,
+        "gap": 0.0,
+        "substeps": 1,
+        "divergence_before_rms": 0.018231198704805655,
+        "divergence_after_rms": 5.084509943531911e-14,
+        "divergence_after_linf": 9.598181624492774e-12,
+        "closed_face_max": 0.0,
+        "speed_max": 0.22267726576282051,
+        "dye_min": 0.0,
+        "dye_max": 1.905930995941162,
+        "dye_mass": 0.11794493205589851,
+        "energy": 0.006043321073793809,
+        "fluid_components": 2,
+        "blue_right_fraction": 3.831054865690625e-24,
+        "ochre_left_fraction": 4.420036166899e-24
+      },
+      "wall_seconds": 120.41392216099939,
+      "movie_bytes": 1159574,
+      "movie_sha256": "44458c30e75dd25c8b24a3643e706a177c0f79dc966c17c2acd437285aa693e2",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-0288-0576.mp4"
+      ]
+    },
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 576,
+      "end_frame": 864,
+      "frames": 288,
+      "state_origin": "outputs/recovery/frame-0576-original.npz",
+      "initial_state_sha256": "4ff9743830b1038cfc7ec7a2301c15d9b661c076d3b7e975877af8743a424830",
+      "final_state_sha256": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+      "peak_projected_divergence_linf": 1.318117490156645e-11,
+      "peak_speed": 0.2979518757783811,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 864,
+        "seconds": 36.0,
+        "gap": 0.52,
+        "substeps": 2,
+        "divergence_before_rms": 0.04153915933345112,
+        "divergence_after_rms": 2.0888071965234474e-14,
+        "divergence_after_linf": 4.9529911422263595e-12,
+        "closed_face_max": 0.0,
+        "speed_max": 0.2979518757783811,
+        "dye_min": 0.0,
+        "dye_max": 1.7727657556533813,
+        "dye_mass": 0.13844999839248973,
+        "energy": 0.005355892001708517,
+        "fluid_components": 1,
+        "blue_right_fraction": 0.07377871125936508,
+        "ochre_left_fraction": 0.03758871927857399
+      },
+      "wall_seconds": 143.50531357300042,
+      "movie_bytes": 1391938,
+      "movie_sha256": "e98a2484adc75b58b07912eeda3addd1329f14763fbc95a692c2bccc9ed2f0e6",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-0576-0864.mp4"
+      ]
+    },
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 864,
+      "end_frame": 1152,
+      "frames": 288,
+      "state_origin": "outputs/master/checkpoints/frame-0864.npz",
+      "initial_state_sha256": "4ca8c53f2f3a8d30b15a92638201cc7aafafe95e8b643f4977219e2deb882723",
+      "final_state_sha256": "328a79b105ccdbafe8a5efd3a6df491a588380234edeb5cfa0d56481273012a8",
+      "peak_projected_divergence_linf": 9.734049503939968e-12,
+      "peak_speed": 0.30410917434741735,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 1152,
+        "seconds": 48.0,
+        "gap": 0.52,
+        "substeps": 1,
+        "divergence_before_rms": 0.011338460709559186,
+        "divergence_after_rms": 2.7848779576177456e-14,
+        "divergence_after_linf": 6.623120021170825e-12,
+        "closed_face_max": 0.0,
+        "speed_max": 0.23487219514057758,
+        "dye_min": 0.0,
+        "dye_max": 1.5674033164978027,
+        "dye_mass": 0.1502623724708505,
+        "energy": 0.003977061365650215,
+        "fluid_components": 1,
+        "blue_right_fraction": 0.4782086908817291,
+        "ochre_left_fraction": 0.6402349472045898
+      },
+      "wall_seconds": 181.61790965,
+      "movie_bytes": 1594185,
+      "movie_sha256": "8b2b7d41187673306dbecbd7d5bee4d5cd8a8c8a24b6b1d2cc72ae21cf823ad1",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-0864-1152.mp4"
+      ]
+    },
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 1152,
+      "end_frame": 1440,
+      "frames": 288,
+      "state_origin": "outputs/master/checkpoints/frame-1152.npz",
+      "initial_state_sha256": "328a79b105ccdbafe8a5efd3a6df491a588380234edeb5cfa0d56481273012a8",
+      "final_state_sha256": "e8f4be5f508f671f878a295779bc2fca7f1537f9cc30eea17653a16c8783a445",
+      "peak_projected_divergence_linf": 6.593670921761774e-12,
+      "peak_speed": 0.23419629740043316,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 1440,
+        "seconds": 60.0,
+        "gap": 0.52,
+        "substeps": 1,
+        "divergence_before_rms": 0.0011814634640687296,
+        "divergence_after_rms": 4.171267018079736e-15,
+        "divergence_after_linf": 9.88323192816637e-13,
+        "closed_face_max": 0.0,
+        "speed_max": 0.0833737772326508,
+        "dye_min": 0.0,
+        "dye_max": 1.0412222146987915,
+        "dye_mass": 0.11093351471407752,
+        "energy": 0.0005789690515164857,
+        "fluid_components": 1,
+        "blue_right_fraction": 0.5682917833328247,
+        "ochre_left_fraction": 0.7263186573982239
+      },
+      "wall_seconds": 109.46173065900075,
+      "movie_bytes": 1542180,
+      "movie_sha256": "f7ded1b7acbc6d2714dcb93a1ca3795b5582905b4c7ee61957fc52a005766180",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-1152-1440.mp4"
+      ]
+    },
+    {
+      "render_fingerprint": "00f2a116ab53468bffd2c383ca934ac3683f6cb43724423ef8151f6f101955fb",
+      "start_frame": 1440,
+      "end_frame": 1728,
+      "frames": 288,
+      "state_origin": "outputs/master/checkpoints/frame-1440.npz",
+      "initial_state_sha256": "e8f4be5f508f671f878a295779bc2fca7f1537f9cc30eea17653a16c8783a445",
+      "final_state_sha256": "f5bce1b284ba8c7ac5bc20aa6eb461af55d45c2352528825f52216a28e65a1c4",
+      "peak_projected_divergence_linf": 9.81509795314195e-13,
+      "peak_speed": 0.0830954345635579,
+      "peak_closed_face_flux": 0.0,
+      "final": {
+        "frame": 1728,
+        "seconds": 72.0,
+        "gap": 0.52,
+        "substeps": 1,
+        "divergence_before_rms": 0.00018494890745455173,
+        "divergence_after_rms": 6.942538520393521e-16,
+        "divergence_after_linf": 1.608478975012595e-13,
+        "closed_face_max": 0.0,
+        "speed_max": 0.032520729561749125,
+        "dye_min": 0.0,
+        "dye_max": 0.7326639890670776,
+        "dye_mass": 0.08094964340063444,
+        "energy": 8.949805750613892e-05,
+        "fluid_components": 1,
+        "blue_right_fraction": 0.5782642960548401,
+        "ochre_left_fraction": 0.7300362586975098
+      },
+      "wall_seconds": 113.88472751100016,
+      "movie_bytes": 1310623,
+      "movie_sha256": "13b6644bb993586edf27e26ecc65a37502f4305d4a173abbd3a40c9eee5bd425",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "nb_read_frames": "288"
+          }
+        ]
+      },
+      "ffmpeg_command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "1920x1080",
+        "-r",
+        "24",
+        "-i",
+        "-",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-threads",
+        "2",
+        "outputs/master/segments/segment-1440-1728.mp4"
+      ]
+    }
+  ],
+  "recovery_checkpoint": "outputs/recovery/frame-0576-original.npz",
+  "regenerated_prefix_matches_recovery": true
+}

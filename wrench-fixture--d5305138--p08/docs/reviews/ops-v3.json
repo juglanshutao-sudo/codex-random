@@ -1,0 +1,2851 @@
+{
+  "project_id": "20261202-d5305138-P08",
+  "reviewer": "/root/review_ops",
+  "role": "independent practical software reviewer",
+  "implementation_participation": false,
+  "reviewed_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "reviewed_tree": "75c85ab6c9a391a550ff9cb93843465aaad7780b",
+  "reviewed_source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+  "reviewed_source_file_count": 354,
+  "reviewed_remote_commit": null,
+  "verdict": "pass",
+  "updated_utc": "2026-12-02T15:24:43.612544+00:00",
+  "findings": [
+    {
+      "id": "P08-OPS-V3-001",
+      "severity": "Important",
+      "status": "closed",
+      "title": "Exact positive squared gap underflows before square root and enters effectively nonterminating nextafter loop",
+      "location": "wrench_fixture/certified.py::_sqrt_upper",
+      "input": "Single origin contact, normal [1,0], mu=0, cap=1e-200 or 1e-300, zero wrench; refine budget=1 tolerance=0",
+      "observed": "Both real subprocesses were killed by reviewer after 4 seconds; cap=1e-100 returned expected budget_exhausted exit 3",
+      "expected": "Bounded arithmetic produces tight upward binary64 sqrt and returns honest budget_exhausted with a replayable certificate",
+      "impact": "Accepted finite input cannot complete or export despite one-query budget",
+      "owner": "/root/p08",
+      "evidence": [
+        "ops-v3-evidence/underflow_probe.py",
+        "ops-v3-evidence/underflow-commands.json",
+        "ops-v3-evidence/underflow-probe.log",
+        "ops-v3-evidence/fixed-source-binding.json",
+        "ops-v3-evidence/fixed-recheck/commands.json",
+        "ops-v3-evidence/fixed-recheck/sqrt-properties.json",
+        "ops-v3-evidence/fixed-recheck/render-recheck-commands.json",
+        "ops-v3-evidence/fixed-recheck/visual-observations.json",
+        "ops-v3-evidence/fixed-recheck/regression-invariance.json"
+      ],
+      "reviewer_recheck": {
+        "commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+        "source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+        "source_file_count": 354,
+        "source_tree": "75c85ab6c9a391a550ff9cb93843465aaad7780b",
+        "original_capacities": [
+          1e-100,
+          1e-200,
+          1e-300
+        ],
+        "extra_minimum_subnormal": 5e-324,
+        "all_returned_expected_exit_3": true,
+        "all_positive_bounds_replayed": true,
+        "new_query_8_completion_actual_queries": 3,
+        "independent_sqrt_tightness_checks": 283,
+        "fresh_author_test_count": 55,
+        "fresh_independent_adaptive_runs": 69,
+        "separate_renderer_red_reproduction": true,
+        "default_render_artist_and_image_review": true,
+        "commands": "docs/reviews/ops-v3-evidence/fixed-recheck/commands.json",
+        "summary": "docs/reviews/ops-v3-evidence/fixed-recheck/summary.json",
+        "render_commands": "docs/reviews/ops-v3-evidence/fixed-recheck/render-recheck-commands.json",
+        "visual_evidence": "docs/reviews/ops-v3-evidence/fixed-recheck/visual-observations.json"
+      },
+      "initial_status": "open",
+      "closed_by": "/root/review_ops",
+      "closed_utc": "2026-12-02T15:24:43.612544+00:00"
+    }
+  ],
+  "commands": [
+    {
+      "stage": "original accepted-input reproduction",
+      "input": {
+        "schema_version": 1,
+        "name": "Tiny finite capacity 100",
+        "units": {
+          "position": "m",
+          "force": "N",
+          "moment": "N*m"
+        },
+        "contacts": [
+          {
+            "id": "single",
+            "position": [
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "mu": 0,
+            "normal_cap": 1e-100
+          }
+        ],
+        "load_cases": [
+          {
+            "id": "zero",
+            "wrench": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100-out"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+      },
+      "started": "2026-12-02T14:40:55.025299+00:00",
+      "ended": "2026-12-02T14:40:56.065997+00:00",
+      "wall_seconds": 1.04071114099861,
+      "exit_code": 3,
+      "reviewer_killed_after_4s": false,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-100; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100-out/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "original accepted-input reproduction",
+      "input": {
+        "schema_version": 1,
+        "name": "Tiny finite capacity 200",
+        "units": {
+          "position": "m",
+          "force": "N",
+          "moment": "N*m"
+        },
+        "contacts": [
+          {
+            "id": "single",
+            "position": [
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "mu": 0,
+            "normal_cap": 1e-200
+          }
+        ],
+        "load_cases": [
+          {
+            "id": "zero",
+            "wrench": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200-out"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+      },
+      "started": "2026-12-02T14:40:56.066655+00:00",
+      "ended": "2026-12-02T14:41:00.087311+00:00",
+      "wall_seconds": 4.020729746000143,
+      "exit_code": -9,
+      "reviewer_killed_after_4s": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "original accepted-input reproduction",
+      "input": {
+        "schema_version": 1,
+        "name": "Tiny finite capacity 300",
+        "units": {
+          "position": "m",
+          "force": "N",
+          "moment": "N*m"
+        },
+        "contacts": [
+          {
+            "id": "single",
+            "position": [
+              0,
+              0
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "mu": 0,
+            "normal_cap": 1e-300
+          }
+        ],
+        "load_cases": [
+          {
+            "id": "zero",
+            "wrench": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-300.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-300-out"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+      },
+      "started": "2026-12-02T14:41:00.091721+00:00",
+      "ended": "2026-12-02T14:41:04.106486+00:00",
+      "wall_seconds": 4.0147854079987155,
+      "exit_code": -9,
+      "reviewer_killed_after_4s": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 1,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/wheels",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:41.001658+00:00",
+      "completed_utc": "2026-12-02T14:56:42.409166+00:00",
+      "wall_seconds": 1.407526147999306,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Processing /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: wrench-fixture\n  Building wheel for wrench-fixture (pyproject.toml): started\n  Building wheel for wrench-fixture (pyproject.toml): finished with status 'done'\n  Created wheel for wrench-fixture: filename=wrench_fixture-1.1.0-py3-none-any.whl size=48606 sha256=3cde8cb78d2556cd9d07e863fbf5885121e54a9824727a2c20aae635546065cb\n  Stored in directory: /tmp/pip-ephem-wheel-cache-ocvx6nzs/wheels/0d/22/02/24c6beb923c94b8807be0ea099628d48f10fe536ff70584dd2\nSuccessfully built wrench-fixture\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 2,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/wheels/wrench_fixture-1.1.0-py3-none-any.whl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:42.410114+00:00",
+      "completed_utc": "2026-12-02T14:56:42.963362+00:00",
+      "wall_seconds": 0.5532613069990475,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Processing ./wheels/wrench_fixture-1.1.0-py3-none-any.whl\nInstalling collected packages: wrench-fixture\nSuccessfully installed wrench-fixture-1.1.0\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 3,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:42.964089+00:00",
+      "completed_utc": "2026-12-02T14:56:43.947648+00:00",
+      "wall_seconds": 0.9835733820000314,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "1.1.0\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 4,
+      "argv": [
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed/bin/wrench-fixture",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:43.948365+00:00",
+      "completed_utc": "2026-12-02T14:56:44.721808+00:00",
+      "wall_seconds": 0.7734592170018004,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "1.1.0\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 5,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:44.722600+00:00",
+      "completed_utc": "2026-12-02T14:56:45.878641+00:00",
+      "wall_seconds": 1.1560553679992154,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Created /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json; normalized units m, N, N*m\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 6,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "init",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:45.880036+00:00",
+      "completed_utc": "2026-12-02T14:56:46.804841+00:00",
+      "wall_seconds": 0.9248171179970086,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: refusing to overwrite existing '/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json'\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 7,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "validate",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:46.805874+00:00",
+      "completed_utc": "2026-12-02T14:56:48.322753+00:00",
+      "wall_seconds": 1.516888777998247,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "{\n  \"valid\": true,\n  \"name\": \"Opposed-jaw benchmark\",\n  \"contacts\": 2,\n  \"available_contacts\": 2,\n  \"cases\": 3,\n  \"sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\",\n  \"internal_units\": \"m, N, N*m\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 8,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--name",
+        "夹具复核 — asymmetric jaws",
+        "--position-m",
+        "left=-0.06,0.003",
+        "--position-m",
+        "right=0.055,-0.002",
+        "--normal",
+        "left=1,0.1",
+        "--mu",
+        "left=0.4",
+        "--cap",
+        "left=55",
+        "--cap",
+        "right=45"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:48.323457+00:00",
+      "completed_utc": "2026-12-02T14:56:49.305231+00:00",
+      "wall_seconds": 0.9817895810010668,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Saved and reopened /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json; SHA-256 7308f7fe6f8b4fb364c782fd8c63126a244fff6d894651bcf32d3306452624e0\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 9,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "validate",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:49.306444+00:00",
+      "completed_utc": "2026-12-02T14:56:50.105802+00:00",
+      "wall_seconds": 0.7993715009979496,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "{\n  \"valid\": true,\n  \"name\": \"\\u5939\\u5177\\u590d\\u6838 \\u2014 asymmetric jaws\",\n  \"contacts\": 2,\n  \"available_contacts\": 2,\n  \"cases\": 3,\n  \"sha256\": \"7308f7fe6f8b4fb364c782fd8c63126a244fff6d894651bcf32d3306452624e0\",\n  \"internal_units\": \"m, N, N*m\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 10,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/disabled.json",
+        "--disable",
+        "right",
+        "--name",
+        "Disabled control"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:50.106805+00:00",
+      "completed_utc": "2026-12-02T14:56:51.000457+00:00",
+      "wall_seconds": 0.893659794000996,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Saved and reopened /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/disabled.json; SHA-256 8f649aa54d0e37647427c04c25416fcf02c76730b47b07228d17e4143947ce58\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 11,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/disabled.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/enabled.json",
+        "--enable",
+        "right",
+        "--name",
+        "夹具复核 — asymmetric jaws"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:51.001488+00:00",
+      "completed_utc": "2026-12-02T14:56:51.814225+00:00",
+      "wall_seconds": 0.8127518729997973,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Saved and reopened /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/enabled.json; SHA-256 7308f7fe6f8b4fb364c782fd8c63126a244fff6d894651bcf32d3306452624e0\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 12,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--case",
+        "lift",
+        "--budget",
+        "32",
+        "--tolerance",
+        "0.000001",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:51.815121+00:00",
+      "completed_utc": "2026-12-02T14:56:54.162369+00:00",
+      "wall_seconds": 2.347263990999636,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "target_met: 12/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 13,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine/certificate.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-audit.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:54.163578+00:00",
+      "completed_utc": "2026-12-02T14:56:55.162849+00:00",
+      "wall_seconds": 0.9992842489991745,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"7308f7fe6f8b4fb364c782fd8c63126a244fff6d894651bcf32d3306452624e0\",\n  \"report_sha256\": \"b98f959513068bf6a9111c9293328002ed2fecbc3619d1cfc29948a5bbb6da67\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 12,\n  \"history_states_checked\": 13,\n  \"area_inner_exact\": \"5864991992123455929316249002810166299460414517800489225355147390038242297320886417765379318966334871634920462479773155571592385253478050811604534500934428544444883296204758370713603125/1434813106659838921181620440968531358891185987469218460505692809652396409483450039718546826328150687267918167967298711221830856946487111984610795799199212809297469286251183904653312\",\n  \"area_outer_exact\": \"5864991992123455929316249002810166299460414517800489225355147390038242297320886417765379318966334871634920462479773155571592385253478050811604534500934428544444883296204758370713603125/1434813106659838921181620440968531358891185987469218460505692809652396409483450039718546826328150687267918167967298711221830856946487111984610795799199212809297469286251183904653312\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 14,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine/design.resolved.json",
+        "--case",
+        "lift",
+        "--budget",
+        "32",
+        "--tolerance",
+        "0.000001",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-reopened"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:55.163829+00:00",
+      "completed_utc": "2026-12-02T14:56:57.688895+00:00",
+      "wall_seconds": 2.5250783400006185,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "target_met: 12/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-reopened/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 15,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--case",
+        "drilling",
+        "--budget",
+        "32",
+        "--tolerance",
+        ".05",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:56:57.693203+00:00",
+      "completed_utc": "2026-12-02T14:57:00.118418+00:00",
+      "wall_seconds": 2.42525251600091,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "target_met: 22/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 16,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "--case",
+        "drilling",
+        "--budget",
+        "32",
+        "--tolerance",
+        ".05",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-reopened"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:00.119769+00:00",
+      "completed_utc": "2026-12-02T14:57:02.706902+00:00",
+      "wall_seconds": 2.587149289000081,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "target_met: 22/32 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-reopened/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 17,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/budget-one"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:02.713603+00:00",
+      "completed_utc": "2026-12-02T14:57:04.927750+00:00",
+      "wall_seconds": 2.2142893800009915,
+      "exit_code": 3,
+      "timeout_kill": false,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=56.568542494923804; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/budget-one/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 18,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/empty.json",
+        "--case",
+        "lift",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/empty-refine"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:04.942206+00:00",
+      "completed_utc": "2026-12-02T14:57:06.755097+00:00",
+      "wall_seconds": 1.8129015430022264,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "empty: 0/48 support LP calls; distance upper N=None; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/empty-refine/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 19,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--disable",
+        "left",
+        "--disable",
+        "right",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/disabled-point"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:06.757750+00:00",
+      "completed_utc": "2026-12-02T14:57:08.608865+00:00",
+      "wall_seconds": 1.851124210999842,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "target_met: 0/48 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/disabled-point/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 20,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--samples",
+        "16",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-analysis"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:08.610189+00:00",
+      "completed_utc": "2026-12-02T14:57:10.561674+00:00",
+      "wall_seconds": 1.9514951009987271,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=—             alpha=0.47947 box=infeasible_certified\nReport: /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-analysis/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 21,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-analysis/design.resolved.json",
+        "--samples",
+        "16",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-reopened"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:10.563230+00:00",
+      "completed_utc": "2026-12-02T14:57:12.582485+00:00",
+      "wall_seconds": 2.0192676009974093,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=—             alpha=0.47947 box=infeasible_certified\nReport: /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-reopened/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 22,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--samples",
+        "8",
+        "--require-feasible",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/require-feasible"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:12.586740+00:00",
+      "completed_utc": "2026-12-02T14:57:13.496525+00:00",
+      "wall_seconds": 0.9099460069992347,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "drilling               feasible                      normal=98.7037 N     alpha=1.70295 box=feasible\nmilling                feasible                      normal=128.002 N     alpha=1.32722 box=feasible\nuplift                 feasible                      normal=148.148 N     alpha=1.08 box=infeasible_certified\noverturn               infeasible_certified          normal=—             alpha=0.47947 box=infeasible_certified\nReport: /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/require-feasible/report.json; effective design: design.resolved.json\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 23,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "compare",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/comparison"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:13.512357+00:00",
+      "completed_utc": "2026-12-02T14:57:14.979393+00:00",
+      "wall_seconds": 1.4670445769988874,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Compared 2 designs over 3 identical cases; /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/comparison/comparison.csv\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 24,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "compare",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bad-comparison"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:14.988049+00:00",
+      "completed_utc": "2026-12-02T14:57:16.614017+00:00",
+      "wall_seconds": 1.6259788530005608,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: comparison requires identical case IDs, SI external wrenches and tolerance radii\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 25,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--case",
+        "lift",
+        "--parameter",
+        "load",
+        "--values",
+        "0,1,3",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-load"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:16.615356+00:00",
+      "completed_utc": "2026-12-02T14:57:18.940654+00:00",
+      "wall_seconds": 2.3253129229997285,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Solved 3 scan points; /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-load/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 26,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--case",
+        "lift",
+        "--parameter",
+        "mu",
+        "--values",
+        "0,0.25,0.75",
+        "--contact",
+        "left",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-mu"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:18.941849+00:00",
+      "completed_utc": "2026-12-02T14:57:20.573274+00:00",
+      "wall_seconds": 1.6314412939973408,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Solved 3 scan points; /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-mu/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 27,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--case",
+        "lift",
+        "--parameter",
+        "cap",
+        "--values",
+        "0,20,60",
+        "--contact",
+        "left",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-cap"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:20.574726+00:00",
+      "completed_utc": "2026-12-02T14:57:22.025794+00:00",
+      "wall_seconds": 1.4510816170004546,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "Solved 3 scan points; /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/scan-cap/scan.csv\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 28,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--normal",
+        "left=0,0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:22.027076+00:00",
+      "completed_utc": "2026-12-02T14:57:22.784328+00:00",
+      "wall_seconds": 0.7572667509994062,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: normal: nonzero direction into object is required\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 29,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--position-m",
+        "ghost=1,2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:22.786244+00:00",
+      "completed_utc": "2026-12-02T14:57:23.521105+00:00",
+      "wall_seconds": 0.7348730270023225,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: unknown contact(s): ghost\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 30,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--cap",
+        "left=-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:23.522534+00:00",
+      "completed_utc": "2026-12-02T14:57:24.402698+00:00",
+      "wall_seconds": 0.8799617320000834,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: friction and normal caps must be nonnegative\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 31,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--mu",
+        "left=nan"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:24.405039+00:00",
+      "completed_utc": "2026-12-02T14:57:25.177342+00:00",
+      "wall_seconds": 0.7723286039981758,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: --mu: expected a finite number with magnitude <= 1e12\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 32,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--normal",
+        "left=1,2,3"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:25.179230+00:00",
+      "completed_utc": "2026-12-02T14:57:26.018570+00:00",
+      "wall_seconds": 0.8393518240009143,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: --normal: expected X,Y\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 33,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "edit",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited.json",
+        "--mu",
+        "left=0.5",
+        "--mu",
+        "left=0.6"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:26.020870+00:00",
+      "completed_utc": "2026-12-02T14:57:26.922074+00:00",
+      "wall_seconds": 0.9012154289994214,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: --mu: duplicate contact 'left'\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 34,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "--budget",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:26.928777+00:00",
+      "completed_utc": "2026-12-02T14:57:27.770861+00:00",
+      "wall_seconds": 0.8420939710013045,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: query budget must be an integer from 1 to 128\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 35,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "--budget",
+        "129"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:27.773527+00:00",
+      "completed_utc": "2026-12-02T14:57:28.761851+00:00",
+      "wall_seconds": 0.9883367889997317,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: query budget must be an integer from 1 to 128\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 36,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "--tolerance",
+        "-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:28.765096+00:00",
+      "completed_utc": "2026-12-02T14:57:29.634277+00:00",
+      "wall_seconds": 0.8691954749992874,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: distance tolerance must be nonnegative\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 37,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "--tolerance",
+        "nan"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:29.637591+00:00",
+      "completed_utc": "2026-12-02T14:57:30.567036+00:00",
+      "wall_seconds": 0.9294591240031878,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: distance tolerance in N: expected a finite number with magnitude <= 1e12\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 38,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "--case",
+        "absent"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:30.570625+00:00",
+      "completed_utc": "2026-12-02T14:57:31.520520+00:00",
+      "wall_seconds": 0.9499072639991937,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: unknown case 'absent'; available: drilling, milling, uplift, overturn\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 39,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "analyze",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime/examples/bench_fixture.json",
+        "--samples",
+        "0",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/invalid-samples"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:31.523442+00:00",
+      "completed_utc": "2026-12-02T14:57:32.522292+00:00",
+      "wall_seconds": 0.9988625820005836,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: domain samples must be an integer from 8 to 720\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 40,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "scan",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "--parameter",
+        "load",
+        "--values",
+        "1,1",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/invalid-scan"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:32.524005+00:00",
+      "completed_utc": "2026-12-02T14:57:33.338228+00:00",
+      "wall_seconds": 0.8142344570005662,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: --values: provide 1–200 distinct nonnegative values\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 41,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "validate",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/duplicate-design.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:33.341049+00:00",
+      "completed_utc": "2026-12-02T14:57:34.203645+00:00",
+      "wall_seconds": 0.8626780329977919,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture: duplicate JSON key 'schema_version'\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 42,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:34.208290+00:00",
+      "completed_utc": "2026-12-02T14:57:34.501249+00:00",
+      "wall_seconds": 0.2928818619984668,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\",\n  \"report_sha256\": \"526c2c2f93b2b8d4475f8cc6881ecb52e04324ef1dda51bb5e5c160729174db9\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 22,\n  \"history_states_checked\": 23,\n  \"area_inner_exact\": \"29038158481547334246247959257310142332665785027159510620572871689257964619389892229137491308727633757624239230231506928765271705/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448\",\n  \"area_outer_exact\": \"29038158481547334246247959257310142332665785027159510620572871689257964619389892229137491308727633757624239230231506928765271705/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 43,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/initial.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:57:34.504244+00:00",
+      "completed_utc": "2026-12-02T14:57:35.552759+00:00",
+      "wall_seconds": 1.04852511900026,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"design binding mismatch; a changed design needs a new analysis\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 44,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/finite-cap-overrun.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:00.298360+00:00",
+      "completed_utc": "2026-12-02T14:58:00.375884+00:00",
+      "wall_seconds": 0.07753282499834313,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"exact allocation violates a contact triangle\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 45,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/seed-moment.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:00.379328+00:00",
+      "completed_utc": "2026-12-02T14:58:00.455640+00:00",
+      "wall_seconds": 0.07633005600291654,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"exact allocation does not balance prescribed moment\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 46,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/dual-upper.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:00.459746+00:00",
+      "completed_utc": "2026-12-02T14:58:00.524991+00:00",
+      "wall_seconds": 0.06524764899950242,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"support upper bound arithmetic mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 47,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/dual-multiplier.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:00.527908+00:00",
+      "completed_utc": "2026-12-02T14:58:00.607414+00:00",
+      "wall_seconds": 0.07951028200113797,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"support upper bound arithmetic mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 48,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/inner-point.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:00.610754+00:00",
+      "completed_utc": "2026-12-02T14:58:01.017788+00:00",
+      "wall_seconds": 0.407070493001811,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"inner hull mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 49,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/outer-point.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.022342+00:00",
+      "completed_utc": "2026-12-02T14:58:01.293475+00:00",
+      "wall_seconds": 0.27114205500038224,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"outer intersection mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 50,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/outer-area.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.297143+00:00",
+      "completed_utc": "2026-12-02T14:58:01.555904+00:00",
+      "wall_seconds": 0.2587713739994797,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"area enclosure mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 51,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/history-gap.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.560494+00:00",
+      "completed_utc": "2026-12-02T14:58:01.814694+00:00",
+      "wall_seconds": 0.2542124799983867,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"refinement history differs from independent replay\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 52,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/query-count.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.819633+00:00",
+      "completed_utc": "2026-12-02T14:58:01.918349+00:00",
+      "wall_seconds": 0.09871921299782116,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"query count mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 53,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/normal-model.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.922974+00:00",
+      "completed_utc": "2026-12-02T14:58:01.979603+00:00",
+      "wall_seconds": 0.05662932099949103,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"normal rounding disclosure mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 54,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/raw-lp-residual.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:01.982805+00:00",
+      "completed_utc": "2026-12-02T14:58:02.081473+00:00",
+      "wall_seconds": 0.09867322400168632,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"LP residual evidence mismatch\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 55,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/noncanonical-rational.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:02.085197+00:00",
+      "completed_utc": "2026-12-02T14:58:02.147036+00:00",
+      "wall_seconds": 0.0618402789987158,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"rational must be reduced and canonical\",\n  \"design_sha256\": \"3dc2874f188ea26ce58d93be1d631fa564fac9dd5bcc6ebedad12cfb308b1bb4\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 56,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/budget-one/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/inward-distance.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:02.149136+00:00",
+      "completed_utc": "2026-12-02T14:58:02.214684+00:00",
+      "wall_seconds": 0.06555992699941271,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"displayed distance rounds inward\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 57,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/budget-one/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/tamper/false-target.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:02.216517+00:00",
+      "completed_utc": "2026-12-02T14:58:02.296375+00:00",
+      "wall_seconds": 0.07986070600236417,
+      "exit_code": 4,
+      "timeout_kill": false,
+      "stdout": "{\n  \"passed\": false,\n  \"method\": \"independent standard-library rational replay\",\n  \"error\": \"target success flag differs from exact gap comparison\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 58,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/duplicate-certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/installed",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:02.298637+00:00",
+      "completed_utc": "2026-12-02T14:58:02.385093+00:00",
+      "wall_seconds": 0.0864642050000839,
+      "exit_code": 2,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "wrench-fixture replay: duplicate certificate JSON key\n"
+    },
+    {
+      "stage": "installed complete workflow and author regressions",
+      "index": 59,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T14:58:02.386635+00:00",
+      "completed_utc": "2026-12-02T14:58:12.662633+00:00",
+      "wall_seconds": 10.276007919001131,
+      "exit_code": 0,
+      "timeout_kill": false,
+      "stdout": "",
+      "stderr": "test_bad_scaling_still_has_exact_support_evidence (test_adaptive.AdaptiveAdversarialChecks.test_bad_scaling_still_has_exact_support_evidence) ... ok\ntest_exact_endpoint_is_a_point (test_adaptive.AdaptiveAdversarialChecks.test_exact_endpoint_is_a_point) ... ok\ntest_independent_product_edge_oracle_across_nonzero_slices (test_adaptive.AdaptiveAdversarialChecks.test_independent_product_edge_oracle_across_nonzero_slices) ... ok\ntest_invalid_budget_tolerance_and_geometry_are_rejected (test_adaptive.AdaptiveAdversarialChecks.test_invalid_budget_tolerance_and_geometry_are_rejected) ... ok\ntest_lp_runtime_failure_uses_proven_exact_fallback (test_adaptive.AdaptiveAdversarialChecks.test_lp_runtime_failure_uses_proven_exact_fallback) ... ok\ntest_origin_change_requires_moment_shear (test_adaptive.AdaptiveAdversarialChecks.test_origin_change_requires_moment_shear) ... ok\ntest_rehashed_lp_residual_and_target_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_lp_residual_and_target_tampering_rejected) ... ok\ntest_rehashed_polygon_history_and_count_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_polygon_history_and_count_tampering_rejected) ... ok\ntest_report_roundtrip_exact_and_replay_has_no_numeric_imports (test_adaptive.AdaptiveAdversarialChecks.test_report_roundtrip_exact_and_replay_has_no_numeric_imports) ... ok\ntest_rotation_matches_independent_geometry (test_adaptive.AdaptiveAdversarialChecks.test_rotation_matches_independent_geometry) ... ok\ntest_translated_coordinate_frame_preserves_exact_slice (test_adaptive.AdaptiveAdversarialChecks.test_translated_coordinate_frame_preserves_exact_slice) ... ok\ntest_geometry_edit_is_si_and_roundtrips (test_adaptive.AdaptivePersistenceChecks.test_geometry_edit_is_si_and_roundtrips) ... ok\ntest_real_refine_replay_cli_and_wrong_binding (test_adaptive.AdaptivePersistenceChecks.test_real_refine_replay_cli_and_wrong_binding) ... ok\ntest_budget_is_not_goal_success (test_adaptive.ExactAdaptiveChecks.test_budget_is_not_goal_success) ... ok\ntest_changed_design_rejects_old_report (test_adaptive.ExactAdaptiveChecks.test_changed_design_rejects_old_report) ... ok\ntest_diagonal_segment_requires_distance_check (test_adaptive.ExactAdaptiveChecks.test_diagonal_segment_requires_distance_check) ... ok\ntest_disabled_point_needs_no_lp (test_adaptive.ExactAdaptiveChecks.test_disabled_point_needs_no_lp) ... ok\ntest_empty_slice_tiny_outside_is_exact (test_adaptive.ExactAdaptiveChecks.test_empty_slice_tiny_outside_is_exact) ... ok\ntest_exact_diamond_enclosure_and_replay (test_adaptive.ExactAdaptiveChecks.test_exact_diamond_enclosure_and_replay) ... ok\ntest_rectangle_has_known_exact_area (test_adaptive.ExactAdaptiveChecks.test_rectangle_has_known_exact_area) ... ok\ntest_tamper_rehashed_support_and_allocation (test_adaptive.ExactAdaptiveChecks.test_tamper_rehashed_support_and_allocation) ... ok\ntest_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 8.766s\n\nOK\n"
+    },
+    {
+      "stage": "actual SVG reopening",
+      "argv": [
+        "inkscape",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine/adaptive.svg",
+        "--export-type=png",
+        "--export-filename=/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/edited-svg-render.png"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T14:59:26.850985+00:00",
+      "completed_utc": "2026-12-02T14:59:27.604004+00:00",
+      "wall_seconds": 0.7530287339977804,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "\n** (inkscape:12): WARNING **: 22:59:26.995: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:12): WARNING **: 22:59:27.424: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n"
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 1,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/wheels",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:50.267138+00:00",
+      "completed_utc": "2026-12-02T15:17:52.010364+00:00",
+      "wall_seconds": 1.7432286129987915,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "Processing /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: wrench-fixture\n  Building wheel for wrench-fixture (pyproject.toml): started\n  Building wheel for wrench-fixture (pyproject.toml): finished with status 'done'\n  Created wheel for wrench-fixture: filename=wrench_fixture-1.1.1-py3-none-any.whl size=49739 sha256=6f977bbbc87fad51509caa2df333e033a69b00caeab0a93dc986ea001b9834c7\n  Stored in directory: /tmp/pip-ephem-wheel-cache-39kpus3c/wheels/23/f1/d6/e28948afca4ed4dd72d2ce1d33e3ff367279101e483c9dad85\nSuccessfully built wrench-fixture\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 2,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--no-index",
+        "--no-compile",
+        "--target",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/wheels/wrench_fixture-1.1.1-py3-none-any.whl"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:52.011307+00:00",
+      "completed_utc": "2026-12-02T15:17:52.516233+00:00",
+      "wall_seconds": 0.504938210000546,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "Processing ./wheels/wrench_fixture-1.1.1-py3-none-any.whl\nInstalling collected packages: wrench-fixture\nSuccessfully installed wrench-fixture-1.1.1\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 3,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:52.517026+00:00",
+      "completed_utc": "2026-12-02T15:17:53.411162+00:00",
+      "wall_seconds": 0.8941527260030853,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "1.1.1\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 4,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/sqrt_properties_worker.py",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:53.412766+00:00",
+      "completed_utc": "2026-12-02T15:17:54.062619+00:00",
+      "wall_seconds": 0.6498653329981607,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"checks\": 283,\n  \"max_call_seconds\": 1.7207999917445704e-05,\n  \"completed_utc\": \"2026-12-02T15:17:53.977418+00:00\",\n  \"definition\": \"r^2 >= q and previous finite float squared < q\",\n  \"outcome\": \"pass\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 5,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:54.063977+00:00",
+      "completed_utc": "2026-12-02T15:17:54.977632+00:00",
+      "wall_seconds": 0.9136702670002705,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-100; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-0/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 6,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-0/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-0/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:54.978321+00:00",
+      "completed_utc": "2026-12-02T15:17:55.051239+00:00",
+      "wall_seconds": 0.07292821200098842,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"7bada913ee4a7ad17e9b61ae17ab083a72fafce83a46638b3fe64f2c92a30a50\",\n  \"report_sha256\": \"cf8cbdbb3815c9ad9140ea245953558b43e4187ad1e59550bd45581fb51fe4d9\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"242580951921985780816336214761/24258095192198577111702804507226602425888844017448384549047688094157046135724638848919975137947601217976370792142673018846430938189293974866316988672518455300069609000325779774222895087993725700394734362401819824232700732090875904\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 7,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-1"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:55.052113+00:00",
+      "completed_utc": "2026-12-02T15:17:55.883354+00:00",
+      "wall_seconds": 0.8312546540000767,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-200; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-1/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 8,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-1/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-1/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:55.884272+00:00",
+      "completed_utc": "2026-12-02T15:17:55.968472+00:00",
+      "wall_seconds": 0.08420704799937084,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"6aefc683d51075ed0e898bc94f5623c69f9cd25718998296ee6fa6fb67fc7087\",\n  \"report_sha256\": \"fe929e9a95c0c3e871841f5ef482dd020b666bd420f1ecb5c09bc762421ccffc\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"2970939442134968069332467635641/29709394421349681756905405205037586945354674513912105456990149419762540397671940778635883047714723700728034044609018752580415440512016810013465897133206448300711141298321469941942634945325767773765421229628542537582252150006480921810886453035790547064356084841643824896876723654308149038286624561491907987580592908849198747021761397708460162416672701998639294621902395908857155973689670912922569526518216726075721818986257605197824\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 9,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-300.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-2"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:55.969216+00:00",
+      "completed_utc": "2026-12-02T15:17:57.146093+00:00",
+      "wall_seconds": 1.1768924469979538,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-300; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-2/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 10,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-2/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-2/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:57.148191+00:00",
+      "completed_utc": "2026-12-02T15:17:57.224568+00:00",
+      "wall_seconds": 0.07638235400008853,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"eb7a3e705895405893b859da4bd72092f79249259117100a398231773cc9dab0\",\n  \"report_sha256\": \"664464b306d9d53c876c92f11579e2edb9cf1f3371394bb5775fd65ddb4b33d3\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"36385714125121579164058463114481/36385714125121577340472559612332662432202360514804264086486396913687339219056310314802402804686114227796345399889718936593868775978512167324436429730443356955858289604780191384152549553460039399638713473064124938506225491602920797497875260619022114919931995496736354510800687165312052937084956272975837936169069826073497791360760922931692675051743219887727049160106334730392823329142139967711280283332016783042675309991998958803170596042220367848770430207344043747362706492991623664266224835069035192448520444449092785886821951870935096343833664917106220533285165348610764686913870900786035472501641804305888567549659025932596281344\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 11,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/tiny-min-subnormal.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-3"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:57.225210+00:00",
+      "completed_utc": "2026-12-02T15:17:58.157180+00:00",
+      "wall_seconds": 0.931982997997693,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=5e-324; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-3/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 12,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-3/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/original-input-3/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:58.158379+00:00",
+      "completed_utc": "2026-12-02T15:17:58.247834+00:00",
+      "wall_seconds": 0.08952924400000484,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"4ad8de31a546997be73e681d87e73c952b91acb8d89e915005848902b2e091db\",\n  \"report_sha256\": \"00d0a565bba65cb47e8cd9979802231d02b88e501e527dc38d9961b5bbaa791a\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"1/40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206656\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 13,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:17:58.249195+00:00",
+      "completed_utc": "2026-12-02T15:18:00.813400+00:00",
+      "wall_seconds": 2.5642189680002048,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-200; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 14,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:00.814473+00:00",
+      "completed_utc": "2026-12-02T15:18:00.888416+00:00",
+      "wall_seconds": 0.07394973199916421,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"6aefc683d51075ed0e898bc94f5623c69f9cd25718998296ee6fa6fb67fc7087\",\n  \"report_sha256\": \"fe929e9a95c0c3e871841f5ef482dd020b666bd420f1ecb5c09bc762421ccffc\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"2970939442134968069332467635641/29709394421349681756905405205037586945354674513912105456990149419762540397671940778635883047714723700728034044609018752580415440512016810013465897133206448300711141298321469941942634945325767773765421229628542537582252150006480921810886453035790547064356084841643824896876723654308149038286624561491907987580592908849198747021761397708460162416672701998639294621902395908857155973689670912922569526518216726075721818986257605197824\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 15,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200.json",
+        "--budget",
+        "8",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/complete-tiny"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:00.889513+00:00",
+      "completed_utc": "2026-12-02T15:18:01.789076+00:00",
+      "wall_seconds": 0.8997610779988463,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "target_met: 3/8 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/complete-tiny/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 16,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/tiny-min-subnormal.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:01.790395+00:00",
+      "completed_utc": "2026-12-02T15:18:04.651666+00:00",
+      "wall_seconds": 2.8612839929992333,
+      "exit_code": 3,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=5e-324; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 17,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-S",
+        "-m",
+        "wrench_fixture.replay",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:04.652763+00:00",
+      "completed_utc": "2026-12-02T15:18:04.735376+00:00",
+      "wall_seconds": 0.08261990799655905,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"4ad8de31a546997be73e681d87e73c952b91acb8d89e915005848902b2e091db\",\n  \"report_sha256\": \"00d0a565bba65cb47e8cd9979802231d02b88e501e527dc38d9961b5bbaa791a\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"1/40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206656\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 18,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/tiny-min-subnormal.json",
+        "--budget",
+        "8",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/complete-subnormal"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/installed",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:04.736296+00:00",
+      "completed_utc": "2026-12-02T15:18:05.493230+00:00",
+      "wall_seconds": 0.7569595570021193,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "target_met: 3/8 support LP calls; distance upper N=0.0; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/complete-subnormal/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 19,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:05.494178+00:00",
+      "completed_utc": "2026-12-02T15:18:22.630256+00:00",
+      "wall_seconds": 17.13609431399891,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "",
+      "stderr": "test_bad_scaling_still_has_exact_support_evidence (test_adaptive.AdaptiveAdversarialChecks.test_bad_scaling_still_has_exact_support_evidence) ... ok\ntest_exact_endpoint_is_a_point (test_adaptive.AdaptiveAdversarialChecks.test_exact_endpoint_is_a_point) ... ok\ntest_independent_product_edge_oracle_across_nonzero_slices (test_adaptive.AdaptiveAdversarialChecks.test_independent_product_edge_oracle_across_nonzero_slices) ... ok\ntest_invalid_budget_tolerance_and_geometry_are_rejected (test_adaptive.AdaptiveAdversarialChecks.test_invalid_budget_tolerance_and_geometry_are_rejected) ... ok\ntest_lp_runtime_failure_uses_proven_exact_fallback (test_adaptive.AdaptiveAdversarialChecks.test_lp_runtime_failure_uses_proven_exact_fallback) ... ok\ntest_origin_change_requires_moment_shear (test_adaptive.AdaptiveAdversarialChecks.test_origin_change_requires_moment_shear) ... ok\ntest_rehashed_lp_residual_and_target_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_lp_residual_and_target_tampering_rejected) ... ok\ntest_rehashed_polygon_history_and_count_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_polygon_history_and_count_tampering_rejected) ... ok\ntest_report_roundtrip_exact_and_replay_has_no_numeric_imports (test_adaptive.AdaptiveAdversarialChecks.test_report_roundtrip_exact_and_replay_has_no_numeric_imports) ... ok\ntest_rotation_matches_independent_geometry (test_adaptive.AdaptiveAdversarialChecks.test_rotation_matches_independent_geometry) ... ok\ntest_translated_coordinate_frame_preserves_exact_slice (test_adaptive.AdaptiveAdversarialChecks.test_translated_coordinate_frame_preserves_exact_slice) ... ok\ntest_geometry_edit_is_si_and_roundtrips (test_adaptive.AdaptivePersistenceChecks.test_geometry_edit_is_si_and_roundtrips) ... ok\ntest_real_refine_replay_cli_and_wrong_binding (test_adaptive.AdaptivePersistenceChecks.test_real_refine_replay_cli_and_wrong_binding) ... ok\ntest_budget_is_not_goal_success (test_adaptive.ExactAdaptiveChecks.test_budget_is_not_goal_success) ... ok\ntest_changed_design_rejects_old_report (test_adaptive.ExactAdaptiveChecks.test_changed_design_rejects_old_report) ... ok\ntest_diagonal_segment_requires_distance_check (test_adaptive.ExactAdaptiveChecks.test_diagonal_segment_requires_distance_check) ... ok\ntest_disabled_point_needs_no_lp (test_adaptive.ExactAdaptiveChecks.test_disabled_point_needs_no_lp) ... ok\ntest_empty_slice_tiny_outside_is_exact (test_adaptive.ExactAdaptiveChecks.test_empty_slice_tiny_outside_is_exact) ... ok\ntest_exact_diamond_enclosure_and_replay (test_adaptive.ExactAdaptiveChecks.test_exact_diamond_enclosure_and_replay) ... ok\ntest_rectangle_has_known_exact_area (test_adaptive.ExactAdaptiveChecks.test_rectangle_has_known_exact_area) ... ok\ntest_tamper_rehashed_support_and_allocation (test_adaptive.ExactAdaptiveChecks.test_tamper_rehashed_support_and_allocation) ... ok\ntest_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_between_adjacent_floats_rounds_to_the_upper_one (test_rounding.UpwardSquareRoot.test_between_adjacent_floats_rounds_to_the_upper_one) ... ok\ntest_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... ok\ntest_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) ... ok\ntest_no_finite_bound_is_an_explicit_overflow (test_rounding.UpwardSquareRoot.test_no_finite_bound_is_an_explicit_overflow) ... ok\ntest_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite) ... ok\ntest_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) ... ok\ntest_value_below_the_smallest_subnormal_square_stays_positive (test_rounding.UpwardSquareRoot.test_value_below_the_smallest_subnormal_square_stays_positive) ... ok\ntest_zero_and_exact_squares_across_binary64_range (test_rounding.UpwardSquareRoot.test_zero_and_exact_squares_across_binary64_range) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 55 tests in 16.308s\n\nOK\n"
+    },
+    {
+      "stage": "fixed frozen installed CLI, original trigger and independent oracle rerun",
+      "index": 20,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "from pathlib import Path; import exact_oracle as o; o.E=Path('/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/independent-oracle'); o.run()"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence:/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "P08_RUNTIME": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime"
+      },
+      "started_utc": "2026-12-02T15:18:22.632596+00:00",
+      "completed_utc": "2026-12-02T15:18:26.222580+00:00",
+      "wall_seconds": 3.58999446800226,
+      "exit_code": 0,
+      "reviewer_killed_after_seconds": null,
+      "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"source_runtime\": \"/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime\",\n  \"started_utc\": \"2026-12-02T15:18:23.328176+00:00\",\n  \"completed_utc\": \"2026-12-02T15:18:26.144100+00:00\",\n  \"cases\": 23,\n  \"adaptive_runs\": 69,\n  \"independent_active_bases\": 1371,\n  \"independently_checked_supports\": 332,\n  \"largest_actual_highs_status0_support_difference_n\": 480.00000000000006,\n  \"largest_gap_direction\": [\n    \"7737125245533627/38685626227668133590597632\",\n    \"1\"\n  ],\n  \"bad_scaling_raw_moment_residual\": \"-3337080103675496844807388631297595819037/842498333348457493583344221469363458551160763204392890034487820288\",\n  \"bad_scaling_raw_triangle_violation\": \"0\",\n  \"outcome\": \"pass\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "independent old/new actual saved figure artist inspection",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-old-tiny",
+        "--expect-old"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T15:20:37.918847+00:00",
+      "completed_utc": "2026-12-02T15:20:40.065126+00:00",
+      "wall_seconds": 2.1462819560001662,
+      "exit_code": 0,
+      "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": true,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"old renderer defect reproduced with a valid certificate made by corrected producer\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    0.0,\n    0.0\n  ],\n  \"history_label\": \"upper distance [N]\",\n  \"history_height_canvas_pixels\": 0.0,\n  \"force_points\": [\n    [\n      -1e-200,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 0.0,\n  \"force_x_label\": \"external Fx [N]\",\n  \"force_y_label\": \"external Fy [N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Tiny finite capacity 200\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 1e-200\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "independent old/new actual saved figure artist inspection",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-tiny"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T15:20:40.065660+00:00",
+      "completed_utc": "2026-12-02T15:20:42.341824+00:00",
+      "wall_seconds": 2.2761801420019765,
+      "exit_code": 0,
+      "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": false,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"pass\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    1.0,\n    1.0\n  ],\n  \"history_label\": \"upper distance [× 1e-200 N]\",\n  \"history_height_canvas_pixels\": 120.85714299757029,\n  \"force_points\": [\n    [\n      -1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 192.69999999999993,\n  \"force_x_label\": \"external Fx [× 1e-200 N]\",\n  \"force_y_label\": \"external Fy [× 1e-200 N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Tiny finite capacity 200\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 1e-200\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "independent old/new actual saved figure artist inspection",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/design.resolved.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/certificate.json",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-subnormal"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+      "environment_override": {
+        "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_utc": "2026-12-02T15:20:42.342433+00:00",
+      "completed_utc": "2026-12-02T15:20:44.332217+00:00",
+      "wall_seconds": 1.9897732130011718,
+      "exit_code": 0,
+      "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": false,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"pass\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    1.0,\n    1.0\n  ],\n  \"history_label\": \"upper distance [× 4.94066e-324 N]\",\n  \"history_height_canvas_pixels\": 120.85714299757029,\n  \"force_points\": [\n    [\n      -1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 192.69999999999993,\n  \"force_x_label\": \"external Fx [× 4.94066e-324 N]\",\n  \"force_y_label\": \"external Fy [× 4.94066e-324 N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Minimum positive binary64 cap\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 5e-324\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "new SVG actual reopening",
+      "argv": [
+        "inkscape",
+        "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/adaptive.svg",
+        "--export-type=png",
+        "--export-filename=/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/subnormal-svg-render.png"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-sandbox/deep/work",
+      "started_utc": "2026-12-02T15:21:51.813887+00:00",
+      "completed_utc": "2026-12-02T15:21:52.414189+00:00",
+      "wall_seconds": 0.6003092680002737,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "\n** (inkscape:4): WARNING **: 23:21:51.987: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:4): WARNING **: 23:21:52.262: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n"
+    },
+    {
+      "stage": "final canonical source binding",
+      "argv": [
+        "python3",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+        "wrench-fixture--d5305138--p08"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T15:17:24.899739+00:00",
+      "completed_utc": "2026-12-02T15:17:26.579300+00:00",
+      "wall_seconds": 1.6795847989997128,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_evidence": "docs/reviews/ops-v3-evidence/fixed-source-binding.json"
+    }
+  ],
+  "independent_checks": {
+    "exact-oracle-summary": {
+      "reviewer": "/root/review_ops",
+      "implementation_participation": false,
+      "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+      "started_utc": "2026-12-02T14:49:02.797483+00:00",
+      "completed_utc": "2026-12-02T14:49:05.907721+00:00",
+      "cases": 23,
+      "adaptive_runs": 69,
+      "independent_active_bases": 1371,
+      "independently_checked_supports": 332,
+      "largest_actual_highs_status0_support_difference_n": 480.00000000000006,
+      "largest_gap_direction": [
+        "7737125245533627/38685626227668133590597632",
+        "1"
+      ],
+      "bad_scaling_raw_moment_residual": "-3337080103675496844807388631297595819037/842498333348457493583344221469363458551160763204392890034487820288",
+      "bad_scaling_raw_triangle_violation": "0",
+      "outcome": "pass"
+    },
+    "physical-oracle-summary": {
+      "reviewer": "/root/review_ops",
+      "implementation_participation": false,
+      "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+      "started_utc": "2026-12-02T14:51:22.125464+00:00",
+      "completed_utc": "2026-12-02T14:51:23.749232+00:00",
+      "cases": 120,
+      "feasible": 9,
+      "independently_verified_separation_certificates": 111,
+      "ray_oracles": 120,
+      "rotated_translated_cases": 12,
+      "closed_form_box_oracles": 4,
+      "unit_conversion": true,
+      "closure_is_not_capacity": true,
+      "nominal_is_not_robust": true,
+      "outcome": "pass"
+    },
+    "study-rerun-summary": {
+      "reviewer": "/root/review_ops",
+      "implementation_participation": false,
+      "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+      "started_utc": "2026-12-02T15:00:20.781673+00:00",
+      "completed_utc": "2026-12-02T15:00:23.659217+00:00",
+      "pairs": 18,
+      "retained_rows": 36,
+      "baseline_first_one_pass_not_confidence_intervals": true,
+      "reviewer_independent_truth": true,
+      "negative_signed_area_rows": [
+        {
+          "case": "bench",
+          "budget": 32,
+          "method": "V1 fixed",
+          "queries": 32,
+          "status": "feasible",
+          "seconds": 0.07058242299899575,
+          "replay_seconds": null,
+          "true_area_exact": "29038158481547334246247959257310142332665785027159510620572871689257964619389892229137491308727633757624239230231506928765271705/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448",
+          "missing_area_exact": "-3814662231329988129082942875304114020886261429775060127568776703605563497969493762972517371008755485608580423760449/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448",
+          "missing_distance_n": 4.885178831284197e-11,
+          "outside_distance_n": 4.6489312516438954e-11,
+          "certified_distance_n": null
+        }
+      ],
+      "max_contact_analytic_oracle": true,
+      "outcome": "pass"
+    }
+  },
+  "workflow_summary": {
+    "reviewer": "/root/review_ops",
+    "implementation_participation": false,
+    "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+    "started_utc": "2026-12-02T14:56:41.001658+00:00",
+    "completed_utc": "2026-12-02T14:58:12.665135+00:00",
+    "commands": 59,
+    "roundtrips": [
+      {
+        "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-refine",
+        "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/edited-reopened",
+        "files": {
+          "adaptive.png": "da180e41ec09f269b3bd1ccffd243110ef91a84289b3ee22aac13c62d38866ea",
+          "adaptive.svg": "8deb76a4ad1975cfc0ec41805a1a02bae2fa9d2b7673ef83e7200ac908bb0b05",
+          "bounds.csv": "1e64b6cf6117aa7c895a790456baca45fa86bf146a88352974e1a5b7a60ca0c3",
+          "certificate.json": "71906365d48f01acd8a814ff7c30c0d22a93ec22543c9baf8c70596b2feb41ff",
+          "design.resolved.json": "0e65701467d78003145d5ed9aa2152f800a5db6379680457d6aec6945e09a88b",
+          "replay.json": "83a2755f88537538828ec1763e6fa9fb459a669dcc377bfc8ab08f20f6bfb03b",
+          "samples.csv": "8f8b9c34a94dc5a0cc670a9aeeb108040d9cb040e4d0405532f763237c438390"
+        }
+      },
+      {
+        "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-refine",
+        "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/bench-reopened",
+        "files": {
+          "adaptive.png": "a3716b50b9c368d5a3709b88f2e5f6db5521395b167fe97ad00ca25fdb9b482a",
+          "adaptive.svg": "9e70a84cf1cea06391bbbc5c9b1cfb5720e4f577f032184a5f0b967193d700bf",
+          "bounds.csv": "1a98dec1f8e8883aa2a6d5923029490b3db04bc4d31d2eea14ddd5880e793df8",
+          "certificate.json": "0cc399ff8877f7c8e4ab8701efb3f9ce7f4320c53ca2646d3bc1a61299713bfe",
+          "design.resolved.json": "7ec5f65f63f15707f3693c19fe0db98f2c3d9d905b3e7924cb3d17367eae7dc5",
+          "replay.json": "b03add1b30aac03dc85aa46b9a2ada53c91f5e6a38774b1435182c322a1194e5",
+          "samples.csv": "d11138c8b251c9d1b33cf22860e576940c2735496c517634b7cdae4ca64d898d"
+        }
+      },
+      {
+        "first": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-analysis",
+        "second": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/workflow/legacy-reopened",
+        "files": {
+          "contacts.csv": "56ef88a45cd11c14978ae7c0bd7b3d240fb33671049914804a8696f45fec6964",
+          "design.resolved.json": "7ec5f65f63f15707f3693c19fe0db98f2c3d9d905b3e7924cb3d17367eae7dc5",
+          "force-domain.csv": "90b67b91de3ae47334805c5db291c6f8db67a498fcab8d4aafabb64710a0e30c",
+          "report.json": "3eb098fac50038d5225586887d32810b1e26c7be945c737975c3d5c2ee7c25cd",
+          "report.md": "9f5214d11112b98c32fd0a8a901edc56a3342ac74dfc627d72e0c925dd378fc0",
+          "summary.csv": "44248a6187ada06fa5970b9d9d7351f80f1ef34ea2219291b9bc11e60c7fbade",
+          "workbench.png": "cfacaa698ef76787e299a3f94faddf59ae03c6ce55aab9bc1d2f6f2b14c6282b",
+          "workbench.svg": "f255cc5d38c4da506e488de6dd1cf0c8bc7588528807fbb975cf9ef933406376"
+        }
+      }
+    ],
+    "installed_wheel_sha256": "3cde8cb78d2556cd9d07e863fbf5885121e54a9824727a2c20aae635546065cb",
+    "rehashed_attacks": [
+      {
+        "name": "finite-cap-overrun",
+        "error": "exact allocation violates a contact triangle",
+        "command_index": 44
+      },
+      {
+        "name": "seed-moment",
+        "error": "exact allocation does not balance prescribed moment",
+        "command_index": 45
+      },
+      {
+        "name": "dual-upper",
+        "error": "support upper bound arithmetic mismatch",
+        "command_index": 46
+      },
+      {
+        "name": "dual-multiplier",
+        "error": "support upper bound arithmetic mismatch",
+        "command_index": 47
+      },
+      {
+        "name": "inner-point",
+        "error": "inner hull mismatch",
+        "command_index": 48
+      },
+      {
+        "name": "outer-point",
+        "error": "outer intersection mismatch",
+        "command_index": 49
+      },
+      {
+        "name": "outer-area",
+        "error": "area enclosure mismatch",
+        "command_index": 50
+      },
+      {
+        "name": "history-gap",
+        "error": "refinement history differs from independent replay",
+        "command_index": 51
+      },
+      {
+        "name": "query-count",
+        "error": "query count mismatch",
+        "command_index": 52
+      },
+      {
+        "name": "normal-model",
+        "error": "normal rounding disclosure mismatch",
+        "command_index": 53
+      },
+      {
+        "name": "raw-lp-residual",
+        "error": "LP residual evidence mismatch",
+        "command_index": 54
+      },
+      {
+        "name": "noncanonical-rational",
+        "error": "rational must be reduced and canonical",
+        "command_index": 55
+      },
+      {
+        "name": "inward-distance",
+        "error": "displayed distance rounds inward",
+        "command_index": 56
+      },
+      {
+        "name": "false-target",
+        "error": "target success flag differs from exact gap comparison",
+        "command_index": 57
+      }
+    ],
+    "unicode_edited_name": "夹具复核 — asymmetric jaws",
+    "standalone_site_packages_disabled_replay": true,
+    "finite_capacity_and_uncertainty_checked": true,
+    "invalid_edits_and_exports_unchanged": true,
+    "outcome": "pass",
+    "visual_review_pending": false,
+    "visual_evidence": "../final-visual-observations.json"
+  },
+  "historical_raw_review_loss": "Earlier V1 raw review files were lost before persistence; all current evidence is freshly executed, no fabricated restoration.",
+  "report": "docs/reviews/ops-v3.md",
+  "reproduction": [
+    "docs/reviews/ops-v3-evidence/exact_oracle.py",
+    "docs/reviews/ops-v3-evidence/physical_oracle.py",
+    "docs/reviews/ops-v3-evidence/workflow.py",
+    "docs/reviews/ops-v3-evidence/workflow_resume.py",
+    "docs/reviews/ops-v3-evidence/study_review.py",
+    "docs/reviews/ops-v3-evidence/underflow_probe.py",
+    "docs/reviews/ops-v3-evidence/final_recheck.py",
+    "docs/reviews/ops-v3-evidence/render_recheck.py"
+  ],
+  "evidence_path": "docs/reviews/ops-v3-evidence",
+  "limitations": [
+    "Exact claims bind canonical binary64 rational generator model, not uncertain physical hardware.",
+    "V1 numerical alpha/rho/min-normal optima are not independently exact upper-bound certificates.",
+    "Current host/dependencies tested, not every supported Python/dependency version.",
+    "Same LP query cap is not equal wall time; negative exact-arithmetic cost retained.",
+    "No remotely equivalent complete tree claimed pending read-only verification."
+  ],
+  "initial_review": {
+    "verdict": "changes_required",
+    "reviewed_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+    "reviewed_tree": "53d8533c47781115d9e20c852825f5489bc154b4",
+    "reviewed_source_sha256": "79c67e538836ec4661349821a4df99cfdb8a39c51d478122ae95e54ff29ff8f1",
+    "reviewed_source_file_count": 276,
+    "updated_utc": "2026-12-02T15:04:22.410775+00:00",
+    "preserved_markdown": "docs/reviews/ops-v3-evidence/initial-review-bound-to-41def9.md",
+    "preserved_json": "docs/reviews/ops-v3-evidence/initial-review-bound-to-41def9.json"
+  },
+  "reviewed_version": "1.1.1",
+  "final_recheck": {
+    "reviewer": "/root/review_ops",
+    "implementation_participation": false,
+    "source_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+    "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+    "commands": 20,
+    "sqrt_properties": 283,
+    "original_inputs_complete": true,
+    "default_render_commands_complete": true,
+    "minimum_subnormal_complete": true,
+    "new_independent_oracle": {
+      "reviewer": "/root/review_ops",
+      "implementation_participation": false,
+      "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+      "started_utc": "2026-12-02T15:18:23.328176+00:00",
+      "completed_utc": "2026-12-02T15:18:26.144100+00:00",
+      "cases": 23,
+      "adaptive_runs": 69,
+      "independent_active_bases": 1371,
+      "independently_checked_supports": 332,
+      "largest_actual_highs_status0_support_difference_n": 480.00000000000006,
+      "largest_gap_direction": [
+        "7737125245533627/38685626227668133590597632",
+        "1"
+      ],
+      "bad_scaling_raw_moment_residual": "-3337080103675496844807388631297595819037/842498333348457493583344221469363458551160763204392890034487820288",
+      "bad_scaling_raw_triangle_violation": "0",
+      "outcome": "pass"
+    },
+    "visual_artist_review_pending": false,
+    "outcome": "pass",
+    "visual_evidence": "visual-observations.json",
+    "completed_utc": "2026-12-02T15:23:19.641377+00:00"
+  },
+  "regression_invariance": {
+    "reviewer": "/root/review_ops",
+    "old_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+    "new_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+    "unchanged_modules": [
+      {
+        "path": "wrench_fixture/model.py",
+        "sha256": "457fadfc28dd828cb1be45da900cdb05b8e9cf75e0894532845ca708c24e7534"
+      },
+      {
+        "path": "wrench_fixture/solver.py",
+        "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5"
+      },
+      {
+        "path": "wrench_fixture/verify.py",
+        "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876"
+      },
+      {
+        "path": "wrench_fixture/cli.py",
+        "sha256": "e1dd6b1f05317af06ed8c2f764b3e6868ca4956756e0de9d622be801fe210355"
+      },
+      {
+        "path": "wrench_fixture/replay.py",
+        "sha256": "7ddb53244b3fe357c0ec3ac8b9be79f28769d4d098ba93cb40433fa0b2e1fa5b"
+      },
+      {
+        "path": "wrench_fixture/render.py",
+        "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd"
+      },
+      {
+        "path": "v3/study.py",
+        "sha256": "50c60c38547aaba836a9c941985f8ddadf1c643e76b9fb8385f9ef782a644f2c"
+      },
+      {
+        "path": "v3/oracle.py",
+        "sha256": "410474a3c91b420898bd6ceb72b83893c3e32c303479e97066170b077f71bff4"
+      }
+    ],
+    "independent_rerun_certificates_equal_except_version_and_report_hash": [
+      "case-00-budget-1.json",
+      "case-00-budget-32.json",
+      "case-00-budget-8.json",
+      "case-01-budget-1.json",
+      "case-01-budget-32.json",
+      "case-01-budget-8.json",
+      "case-02-budget-1.json",
+      "case-02-budget-32.json",
+      "case-02-budget-8.json",
+      "case-03-budget-1.json",
+      "case-03-budget-32.json",
+      "case-03-budget-8.json",
+      "case-04-budget-1.json",
+      "case-04-budget-32.json",
+      "case-04-budget-8.json",
+      "case-05-budget-1.json",
+      "case-05-budget-32.json",
+      "case-05-budget-8.json",
+      "case-06-budget-1.json",
+      "case-06-budget-32.json",
+      "case-06-budget-8.json",
+      "case-07-budget-1.json",
+      "case-07-budget-32.json",
+      "case-07-budget-8.json",
+      "case-08-budget-1.json",
+      "case-08-budget-32.json",
+      "case-08-budget-8.json",
+      "case-09-budget-1.json",
+      "case-09-budget-32.json",
+      "case-09-budget-8.json",
+      "case-10-budget-1.json",
+      "case-10-budget-32.json",
+      "case-10-budget-8.json",
+      "case-11-budget-1.json",
+      "case-11-budget-32.json",
+      "case-11-budget-8.json",
+      "case-12-budget-1.json",
+      "case-12-budget-32.json",
+      "case-12-budget-8.json",
+      "case-13-budget-1.json",
+      "case-13-budget-32.json",
+      "case-13-budget-8.json",
+      "case-14-budget-1.json",
+      "case-14-budget-32.json",
+      "case-14-budget-8.json",
+      "case-15-budget-1.json",
+      "case-15-budget-32.json",
+      "case-15-budget-8.json",
+      "case-16-budget-1.json",
+      "case-16-budget-32.json",
+      "case-16-budget-8.json",
+      "case-17-budget-1.json",
+      "case-17-budget-32.json",
+      "case-17-budget-8.json",
+      "case-18-budget-1.json",
+      "case-18-budget-32.json",
+      "case-18-budget-8.json",
+      "case-19-budget-1.json",
+      "case-19-budget-32.json",
+      "case-19-budget-8.json",
+      "case-20-budget-1.json",
+      "case-20-budget-32.json",
+      "case-20-budget-8.json",
+      "case-21-budget-1.json",
+      "case-21-budget-32.json",
+      "case-21-budget-8.json",
+      "case-22-budget-1.json",
+      "case-22-budget-32.json",
+      "case-22-budget-8.json"
+    ],
+    "owner_frozen_study_records_equal_except_timing": 36,
+    "scope": "The 69 certificate comparisons use reviewer fresh final runs. The 36-row comparison is a read-only check of both immutable author records; it is not described as an additional reviewer timing rerun."
+  },
+  "verification_skill": "verification-before-completion read and applied; actual full commands, exits and output reviewed before closing."
+}

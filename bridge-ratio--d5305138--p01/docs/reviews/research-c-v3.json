@@ -1,0 +1,280 @@
+{
+  "project_id": "P01",
+  "project_path": "bridge-ratio--d5305138--p01",
+  "reviewer": "/root/research_c",
+  "role": "C",
+  "implementation_participation": false,
+  "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+  "reviewed_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+  "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+  "verdict": "pass",
+  "scope": "Full frozen 24-cell study and seven V3 cases; new independent random references, raw adaptive sample reconstruction, high-precision physical derivatives, six boundary checks",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.6967017650604248,
+      "log": "tests.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "study",
+        "protocol.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/study"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 4.22937798500061,
+      "log": "full-study.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho--0.8/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho--0.8"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.053476333618164,
+      "log": "calibration-out-0.975_rho--0.8.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho-0/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.2120957374572754,
+      "log": "calibration-out-0.975_rho-0.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.975_rho-0.8/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.975_rho-0.8"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.3704192638397217,
+      "log": "calibration-out-0.975_rho-0.8.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho--0.8/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho--0.8"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.2132923603057861,
+      "log": "calibration-out-0.9_rho--0.8.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho-0/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho-0"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.2488954067230225,
+      "log": "calibration-out-0.9_rho-0.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/out-0.9_rho-0.8/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/out-0.9_rho-0.8"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.1768028736114502,
+      "log": "calibration-out-0.9_rho-0.8.log"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "bridge_ratio",
+        "calibration",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/evidence/calibration/pure/input.json",
+        "--out",
+        "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/calibration/pure"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/bridge-ratio--d5305138--p01",
+      "exit_code": 0,
+      "seconds": 1.2346036434173584,
+      "log": "calibration-pure.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 1,
+      "log": "independent-attempt1.log",
+      "interpretation": "reviewer script incorrectly required an omitted optional calibration offset; corrected to documented default zero; not a product defect"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/independent.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "log": "independent.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.py"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "exit_code": 0,
+      "log": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence/complete-binding-audit.log",
+      "shared_command_for_all_four_projects": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-P01-001",
+      "severity": "informational",
+      "status": "verified_limit_retained",
+      "location": "study/cells.json, cells 2,3,4,5,8,10",
+      "input": "full frozen 24-cell protocol",
+      "observed": "six cells hit endpoint cap; independent reconstruction reproduces every stop flag; H1 witnesses 3 and 8 also remain capped",
+      "expected": "a mass witness must not be relabelled endpoint convergence",
+      "impact": "H1 model-mass support does not establish endpoint precision for capped cells",
+      "evidence": [
+        "independent-grid.json",
+        "independent-summary.json"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    },
+    {
+      "id": "C-P01-002",
+      "severity": "informational",
+      "status": "verified_boundary",
+      "location": "bridge_ratio/model.py analyze and propagate.py simulate",
+      "input": "five exact-contact laws plus crossing case with tolerance 1e-12",
+      "observed": "mean/variance existence agrees with independently derived endpoint exponent; crossing retains invalid mass; enforced cap remains nonconverged",
+      "expected": "no finite-moment claim or silently discarded invalid-input probability",
+      "impact": "domain and precision boundaries remain visible",
+      "evidence": [
+        "boundary-checks.json",
+        "independent.py"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    },
+    {
+      "id": "C-P01-003",
+      "severity": "informational",
+      "status": "verified_control",
+      "location": "calibration command and physical uncertainty budget",
+      "input": "pure gain and six gain/offset correlation cases",
+      "observed": "pure gain has exact 9000-ohm physical atom and zero derivative variance; literal arithmetic residual 1.2733e-11 ohm retained; all six fresh MC mass bands inside [.94,.96]",
+      "expected": "common gain cancellation and physical/latent covariance agreement",
+      "impact": "does not extrapolate to instrument calibration or nonbounded inputs",
+      "evidence": [
+        "independent-calibration.json"
+      ],
+      "correction_owner": null,
+      "retest": "pass"
+    }
+  ],
+  "source_unchanged": true,
+  "evidence_root": "bridge-ratio--d5305138--p01/docs/reviews/research-c-v3-evidence",
+  "limits": [
+    "Model probability under specified bounded knowledge laws; no real instrument validation.",
+    "C independent finite-sample probability bands are simultaneous per declared set, not proof of arbitrary-law coverage.",
+    "Raw arrays kept as reproducible seeds/scripts/hashes, not duplicated as large binary files.",
+    "Fixed local Git object was available; remote-equivalent mapping is handled separately by parent."
+  ],
+  "summary": {
+    "grid_cells": 24,
+    "independent_grid_draws": 6291456,
+    "adaptive_calls": 1671168,
+    "cap_cells": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      10
+    ],
+    "h1_witnesses_new_independent_stream": [
+      0,
+      3,
+      8,
+      11,
+      16
+    ],
+    "h2_cells": [
+      18,
+      19
+    ],
+    "h2_relative_sd_errors": [
+      -0.0029210246679306495,
+      -0.0010621186618480216
+    ],
+    "h2_supported": true,
+    "calibration_cases": 7,
+    "calibration_draws": 1835008,
+    "mixed_calibration_MC_mass_bands_inside_94_96": true,
+    "boundary_checks": 6,
+    "verdict": "pass"
+  },
+  "remote_source_equivalence": {
+    "remote_equivalent_commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "remote_project_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+    "source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+    "canonical_files": 57,
+    "source_equivalent": true,
+    "provenance": "Parent /root remote committed-production integrity check, independently read and matched by C; this is source-equivalence evidence, not C claiming a separate remote fetch or review-file publication.",
+    "root_record": "_lab/batches/20261202-d5305138/research-remote-recovery-binding.json",
+    "root_record_sha256": "7cf8d012b2643cbeee207f3698d3320c25c99b01a7babc59510a08d5ebb810d3"
+  },
+  "final_binding_audit": "research-c-v3-evidence/end-of-review-source-check.json"
+}

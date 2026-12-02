@@ -1,0 +1,26 @@
+{
+  "finding": "P12-SYS-001",
+  "author_validation_only": true,
+  "independent_recheck": "pending",
+  "original_probe_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "docs/reviews/systems-v1-evidence/recorder_mutation_probe.py",
+    "--code",
+    ".",
+    "--out",
+    "artifacts/v2/original-probe-after-fix"
+  ],
+  "original_probe_exit": 1,
+  "exit_explanation": "Unmodified old probe asserts the known defect must occur; that final assertion now fails, after writing stable before/after evidence.",
+  "stable_records": true,
+  "stable_digest": true,
+  "before_status": "linearizable",
+  "after_status": "linearizable",
+  "initial_after_external_mutation": {
+    "seed": 0
+  },
+  "response_after_external_mutation": {
+    "snapshot": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "name": "Four-contact machining fixture",
+  "description": "Synthetic teaching example, not hardware measurements. All enabled contacts are assumed present.",
+  "units": {
+    "position": "m",
+    "force": "N",
+    "moment": "N*m"
+  },
+  "reference_origin": [
+    0.0,
+    0.0
+  ],
+  "outline": [
+    [
+      -0.06,
+      -0.025
+    ],
+    [
+      0.06,
+      -0.025
+    ],
+    [
+      0.06,
+      0.035
+    ],
+    [
+      -0.06,
+      0.035
+    ]
+  ],
+  "contacts": [
+    {
+      "id": "left_jaw",
+      "position": [
+        -0.06,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0
+      ],
+      "mu": 0.45,
+      "normal_cap": 80.0,
+      "enabled": true
+    },
+    {
+      "id": "right_jaw",
+      "position": [
+        0.06,
+        0.0
+      ],
+      "normal": [
+        -1.0,
+        0.0
+      ],
+      "mu": 0.45,
+      "normal_cap": 80.0,
+      "enabled": true
+    },
+    {
+      "id": "support_A",
+      "position": [
+        -0.035,
+        -0.025
+      ],
+      "normal": [
+        0.0,
+        1.0
+      ],
+      "mu": 0.25,
+      "normal_cap": 90.0,
+      "enabled": true
+    },
+    {
+      "id": "support_B",
+      "position": [
+        0.035,
+        -0.025
+      ],
+      "normal": [
+        0.0,
+        1.0
+      ],
+      "mu": 0.25,
+      "normal_cap": 90.0,
+      "enabled": true
+    }
+  ],
+  "load_cases": [
+    {
+      "id": "slice",
+      "wrench": [
+        0.0,
+        0.0,
+        3.2
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

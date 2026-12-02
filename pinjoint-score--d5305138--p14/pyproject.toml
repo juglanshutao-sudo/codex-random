@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinjoint-score"
+version = "1.1.0"
+description = "Reusable paper-puppet gesture composition with constrained IK, explicit contact ownership and reproducible vector/video export"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10"]
+license = "MIT"
+
+[project.scripts]
+pinjoint = "pinjoint.cli:main"
+
+[tool.setuptools]
+packages = ["pinjoint"]

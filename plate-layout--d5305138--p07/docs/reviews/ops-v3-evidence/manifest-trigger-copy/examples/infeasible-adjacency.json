@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Known impossible adjacency",
+  "plate": {
+    "rows": 2,
+    "columns": 3
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 4
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true
+  }
+}

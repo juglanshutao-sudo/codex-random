@@ -1,0 +1,219 @@
+{
+  "tutorial": {
+    "actions": 35,
+    "status": "won",
+    "mission": 0,
+    "tick": 91,
+    "digest": "32b80de7c52ee4486cef4edbf6e737c4f961fa761a2d7c199f5d19cd227b1d64",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [
+      0
+    ],
+    "support": 0
+  },
+  "capture": {
+    "actions": 19,
+    "status": "captured",
+    "mission": 0,
+    "tick": 32,
+    "digest": "3669f275b00f5934bfff80427d67d12a692d1924a2cb31146fa43a44557c60a2",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "retreat": {
+    "actions": 3,
+    "status": "retreated",
+    "mission": 0,
+    "tick": 2,
+    "digest": "9f944cdecb95bb5e96903392e2ec0f66a59a1bffafbb12186a7a3c809a958ca8",
+    "inventory": {
+      "cloth": 3,
+      "coin": 5,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "campaign": {
+    "actions": 721,
+    "status": "won",
+    "mission": 7,
+    "tick": 286,
+    "digest": "aacfaf02e53e1e939d37ed72f50d0b435d32e2f7aad65a68063124eaf6b1789f",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "support": 8
+  },
+  "cooperation-capture": {
+    "actions": 59,
+    "status": "captured",
+    "mission": 4,
+    "tick": 177,
+    "digest": "100deb7ba7c286d31e7e44f9b16e97e922befb5566bba56af7525ba5d14eaa7d",
+    "inventory": {
+      "cloth": 3,
+      "coin": 5,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "cooperation-escape": {
+    "actions": 70,
+    "status": "retreated",
+    "mission": 4,
+    "tick": 215,
+    "digest": "c162cd7913c8a0d2b8fda93984e1fc20e2279bfa2b17992cdba2966a42e655e9",
+    "inventory": {
+      "cloth": 3,
+      "coin": 5,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "deadline": {
+    "actions": 7,
+    "status": "failed",
+    "mission": 5,
+    "tick": 180,
+    "digest": "0a3de1d7d19e973338b9e89941cbb1db7b36d174da91f1c5c7971c19f83af08c",
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "completed": [],
+    "support": 0
+  },
+  "chapters": [
+    {
+      "mission": 0,
+      "ticks": 65,
+      "carried": [
+        "lesson"
+      ],
+      "support": 0
+    },
+    {
+      "mission": 1,
+      "ticks": 180,
+      "carried": [
+        "register",
+        "names"
+      ],
+      "support": 1
+    },
+    {
+      "mission": 2,
+      "ticks": 154,
+      "carried": [
+        "center",
+        "east",
+        "carbon"
+      ],
+      "support": 2
+    },
+    {
+      "mission": 3,
+      "ticks": 210,
+      "carried": [
+        "minutes",
+        "receipt"
+      ],
+      "support": 3
+    },
+    {
+      "mission": 4,
+      "ticks": 230,
+      "carried": [
+        "shift",
+        "reply",
+        "letter"
+      ],
+      "support": 4
+    },
+    {
+      "mission": 5,
+      "ticks": 228,
+      "carried": [
+        "film",
+        "voice"
+      ],
+      "support": 5
+    },
+    {
+      "mission": 6,
+      "ticks": 419,
+      "carried": [
+        "ledger",
+        "plates"
+      ],
+      "support": 6
+    },
+    {
+      "mission": 7,
+      "ticks": 286,
+      "carried": [
+        "original"
+      ],
+      "support": 8
+    }
+  ],
+  "resume": {
+    "split_after_actions": 360,
+    "identical_actions": true,
+    "identical_final_digest": true,
+    "final_digest": "aacfaf02e53e1e939d37ed72f50d0b435d32e2f7aad65a68063124eaf6b1789f",
+    "separate_processes": true
+  },
+  "cooperation_resume": [
+    {
+      "tick": 157,
+      "split_after_actions": 39,
+      "queued_report": true,
+      "active_perimeter": false,
+      "identical_actions": true,
+      "identical_final_digest": true,
+      "separate_processes": true
+    },
+    {
+      "tick": 159,
+      "split_after_actions": 41,
+      "queued_report": false,
+      "active_perimeter": true,
+      "identical_actions": true,
+      "identical_final_digest": true,
+      "separate_processes": true
+    }
+  ]
+}

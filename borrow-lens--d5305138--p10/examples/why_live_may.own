@@ -1,0 +1,27 @@
+# Correlated conditions ensure bind and write never occur in the same run.
+# A why-live explanation exists for the static union; there is no error witness.
+input selected
+owner document
+ref reader
+entry start
+
+start:
+  new document
+  branch selected ? bind : skip
+bind:
+  borrow reader = &document
+  jump joined
+skip:
+  jump joined
+joined:
+  branch selected ? read : write
+write:
+  write document
+  jump decision
+decision:
+  branch selected ? read : done
+read:
+  use reader
+  return
+done:
+  return

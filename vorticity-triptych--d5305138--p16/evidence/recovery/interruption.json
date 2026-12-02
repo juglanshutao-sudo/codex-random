@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-02T05:43:11.097498+00:00",
+  "session_id": 25218,
+  "poll_result": "Unknown process id 25218 in the original owner session as well as root.",
+  "cause": "Execution session lost; exact termination cause is not available. No final render report was written.",
+  "last_progress_line": "1008/1728 frames; 477.3s wall; div=1.3e-11",
+  "last_csv_frame": "999",
+  "partial_movie_bytes": 3407920,
+  "partial_movie_sha256": "f65f8ffb87b6a5a5338d7309a63db3898b40a9ca8c6f51f403ff914586e0ca57",
+  "ffprobe_returncode": 1,
+  "ffprobe_stderr": "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5622c158b040] moov atom not found\noutputs/master/tidemarks.mp4: Invalid data found when processing input\n",
+  "recovery_frame": 576,
+  "recovery_state_sha256": "4ff9743830b1038cfc7ec7a2301c15d9b661c076d3b7e975877af8743a424830",
+  "recovery_score_seed": 1139,
+  "recovery_path": "outputs/recovery/frame-0576-original.npz"
+}

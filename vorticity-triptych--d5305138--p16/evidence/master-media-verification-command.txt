@@ -1,0 +1,240 @@
+{
+  "ffprobe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1088,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 884736,
+        "duration": "72.000000",
+        "bit_rate": "859916",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "1728",
+        "nb_read_frames": "1728",
+        "extradata_size": 47,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      }
+    ],
+    "format": {
+      "filename": "outputs/master/tidemarks.mp4",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "72.000000",
+      "size": "7760914",
+      "bit_rate": "862323",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  },
+  "full_decode_returncode": 0,
+  "numerical_trace": {
+    "rows": 1728,
+    "contiguous_frames": true,
+    "continuous_state_chain": true,
+    "peak_projected_divergence_linf": 1.318117490156645e-11,
+    "closed_face_max": 0.0,
+    "dye_bounds": [
+      0.0,
+      2.0616390705108643
+    ],
+    "chapter_end_states": [
+      {
+        "frame": "576",
+        "seconds": "24.0",
+        "gap": "0.0",
+        "substeps": "1",
+        "divergence_before_rms": "0.018231198704805655",
+        "divergence_after_rms": "5.084509943531911e-14",
+        "divergence_after_linf": "9.598181624492774e-12",
+        "closed_face_max": "0.0",
+        "speed_max": "0.22267726576282051",
+        "dye_min": "0.0",
+        "dye_max": "1.905930995941162",
+        "dye_mass": "0.11794493205589851",
+        "energy": "0.006043321073793809",
+        "fluid_components": "2",
+        "blue_right_fraction": "3.831054865690625e-24",
+        "ochre_left_fraction": "4.420036166899e-24"
+      },
+      {
+        "frame": "1152",
+        "seconds": "48.0",
+        "gap": "0.52",
+        "substeps": "1",
+        "divergence_before_rms": "0.011338460709559186",
+        "divergence_after_rms": "2.7848779576177456e-14",
+        "divergence_after_linf": "6.623120021170825e-12",
+        "closed_face_max": "0.0",
+        "speed_max": "0.23487219514057758",
+        "dye_min": "0.0",
+        "dye_max": "1.5674033164978027",
+        "dye_mass": "0.1502623724708505",
+        "energy": "0.003977061365650215",
+        "fluid_components": "1",
+        "blue_right_fraction": "0.4782086908817291",
+        "ochre_left_fraction": "0.6402349472045898"
+      },
+      {
+        "frame": "1728",
+        "seconds": "72.0",
+        "gap": "0.52",
+        "substeps": "1",
+        "divergence_before_rms": "0.00018494890745455173",
+        "divergence_after_rms": "6.942538520393521e-16",
+        "divergence_after_linf": "1.608478975012595e-13",
+        "closed_face_max": "0.0",
+        "speed_max": "0.032520729561749125",
+        "dye_min": "0.0",
+        "dye_max": "0.7326639890670776",
+        "dye_mass": "0.08094964340063444",
+        "energy": "8.949805750613892e-05",
+        "fluid_components": "1",
+        "blue_right_fraction": "0.5782642960548401",
+        "ochre_left_fraction": "0.7300362586975098"
+      }
+    ]
+  },
+  "full_decode_stderr": "",
+  "prints": {
+    "01-separation.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "02-exchange.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "03-afterimage.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  },
+  "observed_frames_origin": "Extracted from the encoded MP4, after complete decoding.",
+  "frame_extraction_command": [
+    "ffmpeg",
+    "-xerror",
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    "outputs/master/tidemarks.mp4",
+    "-vf",
+    "select=eq(n\\,23)+eq(n\\,191)+eq(n\\,383)+eq(n\\,551)+eq(n\\,599)+eq(n\\,767)+eq(n\\,959)+eq(n\\,1127)+eq(n\\,1175)+eq(n\\,1343)+eq(n\\,1535)+eq(n\\,1703),scale=960:540",
+    "-fps_mode",
+    "vfr",
+    "-q:v",
+    "2",
+    "outputs/master/frames/decoded-%02d.jpg"
+  ],
+  "sample_seconds": [
+    1,
+    8,
+    16,
+    23,
+    25,
+    32,
+    40,
+    47,
+    49,
+    56,
+    64,
+    71
+  ],
+  "boundary_frame_extraction_command": [
+    "ffmpeg",
+    "-xerror",
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    "outputs/master/tidemarks.mp4",
+    "-vf",
+    "select=eq(n\\,0)+eq(n\\,1727)",
+    "-fps_mode",
+    "vfr",
+    "outputs/master/frames/boundary-%02d.png"
+  ],
+  "boundary_frame_numbers": [
+    0,
+    1727
+  ],
+  "movie_bytes": 7760914,
+  "sha256": "6c126cb2f92ca1ccaeb7901be7c90956fc5b01406a742df5517f8f19fe4a3358"
+}
