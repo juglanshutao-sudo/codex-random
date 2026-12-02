@@ -125,6 +125,70 @@ class TraceTests(unittest.TestCase):
                     '24:00:00+01:60','24:00:60Z','24:00:00.Z','25:00:00Z']:
             self.assertEqual(instant('2025-01-01T'+bad)[1], 'invalid-or-unzoned-time', bad)
 
+    def test_garmin_strict_decimal_policy(self):
+        below = "48.999999999999999"
+        self.cli('scan',DRIVE,'--seconds',below,'--meters',999999,'-o','scan')
+        report = self.doc('scan')
+        self.assertEqual([(e['id'], e['elapsed_s']) for e in report['candidates']], [('T1.S1.P73','49')])
+        self.assertEqual(report['policy']['seconds'], below)
+        self.cli('scan',DRIVE,'--seconds','49','--meters',999999,'-o','equal')
+        self.assertEqual(self.doc('equal')['candidates'], [])
+        self.cli('review','scan','--cut','T1.S1.P73','-o','decided')
+        self.cli('apply',DRIVE,'decided','-o','split.gpx')
+        segments = ET.parse(self.work/'split.gpx').iter(NS+'trkseg')
+        self.assertEqual([len(seg.findall(NS+'trkpt')) for seg in segments], [72,32])
+        self.cli('apply',DRIVE,HERE/'evidence/drive-decisions.json','-o','legacy.gpx')
+        self.assertEqual((self.work/'legacy.gpx').read_bytes(),(HERE/'evidence/drive-split.gpx').read_bytes())
+        self.cli('apply',DRIVE,HERE/'evidence/v4/baseline-garmin.json','-o','legacy-equal.gpx')
+        self.assertEqual((self.work/'legacy-equal.gpx').read_bytes(),DRIVE.read_bytes())
+        tampered = self.doc('decided')
+        for value in ['49',float('nan'),True,{},'1_2','-1','Infinity']:
+            with self.subTest(value=value):
+                tampered['policy']['seconds'] = value
+                (self.work/'bad.json').write_text(json.dumps(tampered))
+                self.cli('apply',DRIVE,'bad.json','-o','unwritten',ok=False)
+                self.assertFalse((self.work/'unwritten').exists())
+
+    def test_simple_time_content(self):
+        before = b'2020-12-18T06:21:26Z'
+        self.assertEqual(DRIVE.read_bytes().count(before), 1)
+        marked = b'2020-12-18<!-- field note -->T06:<?clock verified?>21:26Z'
+        source = self.work/'marked.gpx'
+        source.write_bytes(DRIVE.read_bytes().replace(before,marked))
+        # Use 48.9 so this probes the XML text independently of decimal input.
+        self.cli('scan',source,'--seconds','48.9','--meters',999999,'-o','scan')
+        report = self.doc('scan')
+        self.assertEqual(report['warnings'],[])
+        self.assertEqual([(e['id'], e['after']['time']) for e in report['candidates']],
+                         [('T1.S1.P73',before.decode())])
+        self.cli('review','scan','--cut','T1.S1.P73','-o','decided')
+        self.cli('apply',source,'decided','-o','split.gpx')
+        self.assertIn(marked,(self.work/'split.gpx').read_bytes())
+
+    def test_fractional_times_end_to_end(self):
+        source = HERE/'samples/fractional-crossing.gpx'
+        self.cli('scan',source,'--seconds','300','-o','scan')
+        edges = self.doc('scan')['candidates']
+        self.assertEqual([(e['id'], Decimal(e['elapsed_s']), e['reasons']) for e in edges], [
+            ('T1.S1.P2', Decimal('-1e-19'), ['clock-reversed']),
+            ('T1.S1.P3', Decimal('300.0000000000000000001'), ['time-gap'])])
+        self.cli('review','scan','--cut','T1.S1.P2','T1.S1.P3','-o','decided')
+        self.cli('apply',source,'decided','-o','split.gpx')
+        segs = ET.parse(self.work/'split.gpx').iter(NS+'trkseg')
+        self.assertEqual([len(seg.findall(NS+'trkpt')) for seg in segs], [1,1,2])
+        self.cli('scan','split.gpx','--seconds','300','-o','reopened')
+        self.assertEqual(self.doc('reopened')['candidates'], [])
+
+    def test_precision_across_epoch(self):
+        zeros = '0' * 40
+        raw = (f'<gpx xmlns="{NS[1:-1]}" version="1.1" creator="test"><trk><trkseg>'
+               f'<trkpt lat="0" lon="0"><time>1969-12-31T23:59:59.{"9" * 41}Z</time></trkpt>'
+               f'<trkpt lat="0" lon="0"><time>1970-01-01T00:00:00.{zeros}1Z</time></trkpt>'
+               f'</trkseg></trk></gpx>').encode()
+        below = analyze(parse(raw),raw,'1e-41',1)
+        self.assertEqual(Decimal(below['candidates'][0]['elapsed_s']), Decimal('2e-41'))
+        self.assertEqual(analyze(parse(raw),raw,'2e-41',1)['candidates'], [])
+
     def test_reject_damaged_and_unreviewed(self):
         self.cli('scan',FIELD,'-o','a')
         self.assertIn('required',self.cli('apply',FIELD,'a','-o','absent',ok=False))

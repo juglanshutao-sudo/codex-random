@@ -1,0 +1,53 @@
+$ python -B trace_breaks.py scan samples/upstream-around-visnjan-with-car.gpx --seconds 48.999999999999999 --meters 999999 -o evidence/v4/below.json
+1 tracks / 1 segments / 104 points
+1 candidate edges / 0 timestamp warnings
+T1.S1.P73  3.11 m  49 s  time-gap  [undecided]
+  before 45.2763222624, 13.7198120914  2020-12-18T06:20:37Z
+  after  45.2763158921, 13.7197734509  2020-12-18T06:21:26Z
+Review saved to evidence/v4/below.json
+$ python -B trace_breaks.py scan samples/upstream-around-visnjan-with-car.gpx --seconds 49 --meters 999999 -o evidence/v4/equal.json
+1 tracks / 1 segments / 104 points
+0 candidate edges / 0 timestamp warnings
+Review saved to evidence/v4/equal.json
+$ python -B trace_breaks.py review evidence/v4/below.json --cut T1.S1.P73 -o evidence/v4/decided.json
+Saved evidence/v4/decided.json · 1 cut / 0 keep / 0 undecided
+$ python -B trace_breaks.py apply samples/upstream-around-visnjan-with-car.gpx evidence/v4/decided.json -o evidence/v4/garmin-split.gpx
+Exported evidence/v4/garmin-split.gpx · 1 cuts · 1 → 2 segments
+Reopened segment lengths: [72, 32]
+$ python -B trace_breaks.py scan samples/fractional-crossing.gpx --seconds 300 -o evidence/v4/fraction.json
+1 tracks / 1 segments / 4 points
+2 candidate edges / 0 timestamp warnings
+T1.S1.P2  0.00 m  -1E-19 s  clock-reversed  [undecided]
+  before 0, 0  2025-01-01T00:00:00.1000000000000000001Z
+  after  0, 0  2025-01-01T00:00:00.1000000000000000000Z
+T1.S1.P3  0.00 m  300.0000000000000000001 s  time-gap  [undecided]
+  before 0, 0  2025-01-01T00:00:00.1000000000000000000Z
+  after  0, 0  2025-01-01T00:05:00.1000000000000000001Z
+Review saved to evidence/v4/fraction.json
+$ python -B trace_breaks.py review evidence/v4/fraction.json --cut T1.S1.P2 T1.S1.P3 -o evidence/v4/fraction-decided.json
+Saved evidence/v4/fraction-decided.json · 2 cut / 0 keep / 0 undecided
+$ python -B trace_breaks.py apply samples/fractional-crossing.gpx evidence/v4/fraction-decided.json -o evidence/v4/fraction-split.gpx
+Exported evidence/v4/fraction-split.gpx · 2 cuts · 1 → 3 segments
+Reopened segment lengths: [1, 1, 2]
+$ python -B trace_breaks.py scan /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked.gpx --seconds 48.999999999999999 --meters 999999 -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked.json
+1 tracks / 1 segments / 104 points
+1 candidate edges / 0 timestamp warnings
+T1.S1.P73  3.11 m  49 s  time-gap  [undecided]
+  before 45.2763222624, 13.7198120914  2020-12-18T06:20:37Z
+  after  45.2763158921, 13.7197734509  2020-12-18T06:21:26Z
+Review saved to /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked.json
+$ python -B trace_breaks.py review /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked.json --cut T1.S1.P73 -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked-decided.json
+Saved /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked-decided.json · 1 cut / 0 keep / 0 undecided
+$ python -B trace_breaks.py apply /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked.gpx /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked-decided.json -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked-split.gpx
+Exported /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/marked-split.gpx · 1 cuts · 1 → 2 segments
+XML comment and PI preserved: True
+$ python -B trace_breaks.py apply samples/upstream-around-visnjan-with-car.gpx evidence/drive-decisions.json -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/old.gpx
+Exported /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/old.gpx · 1 cuts · 1 → 2 segments
+Legacy split equivalent by bytes: True
+$ python -B trace_breaks.py apply samples/upstream-around-visnjan-with-car.gpx evidence/v4/baseline-garmin.json -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/old-equal.gpx
+Exported /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/old-equal.gpx · 0 cuts · 1 → 1 segments
+Old stored 49.0 replays to input bytes: True
+$ python -B trace_breaks.py apply samples/upstream-around-visnjan-with-car.gpx /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/tampered.json -o /workspace/dot7/work/trace-breaks--7f42--p07/evidence/v4/replay-c4tyadtf/must-not-exist.gpx
+trace-breaks: candidate list differs from a fresh scan
+exit 2
+Output exists after failure: False

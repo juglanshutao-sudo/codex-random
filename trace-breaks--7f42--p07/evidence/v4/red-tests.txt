@@ -1,0 +1,61 @@
+test_clocks_and_distance (test_trace.TraceTests.test_clocks_and_distance) ... ok
+test_field_review_and_preservation (test_trace.TraceTests.test_field_review_and_preservation) ... ok
+test_fractional_times_end_to_end (test_trace.TraceTests.test_fractional_times_end_to_end) ... FAIL
+test_garmin_strict_decimal_policy (test_trace.TraceTests.test_garmin_strict_decimal_policy) ... FAIL
+test_joint_evidence_and_v1_replay (test_trace.TraceTests.test_joint_evidence_and_v1_replay) ... ok
+test_midnight_date_time (test_trace.TraceTests.test_midnight_date_time) ... ok
+test_preserve_measured_drive (test_trace.TraceTests.test_preserve_measured_drive) ... ok
+test_reject_damaged_and_unreviewed (test_trace.TraceTests.test_reject_damaged_and_unreviewed) ... ok
+test_simple_time_content (test_trace.TraceTests.test_simple_time_content) ... FAIL
+test_split_preserves_qname_scopes_and_aliases (test_trace.TraceTests.test_split_preserves_qname_scopes_and_aliases) ... ok
+
+======================================================================
+FAIL: test_fractional_times_end_to_end (test_trace.TraceTests.test_fractional_times_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/dot7/work/trace-breaks--7f42--p07/tests/test_trace.py", line 170, in test_fractional_times_end_to_end
+    self.assertEqual([(e['id'], Decimal(e['elapsed_s']), e['reasons']) for e in edges], [
+AssertionError: Lists differ: [] != [('T1.S1.P2', Decimal('-1E-19'), ['clock-r[70 chars]p'])]
+
+Second list contains 2 additional elements.
+First extra element 0:
+('T1.S1.P2', Decimal('-1E-19'), ['clock-reversed'])
+
+- []
++ [('T1.S1.P2', Decimal('-1E-19'), ['clock-reversed']),
++  ('T1.S1.P3', Decimal('300.0000000000000000001'), ['time-gap'])]
+
+======================================================================
+FAIL: test_garmin_strict_decimal_policy (test_trace.TraceTests.test_garmin_strict_decimal_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/dot7/work/trace-breaks--7f42--p07/tests/test_trace.py", line 132, in test_garmin_strict_decimal_policy
+    self.assertEqual([(e['id'], e['elapsed_s']) for e in report['candidates']], [('T1.S1.P73','49')])
+AssertionError: Lists differ: [] != [('T1.S1.P73', '49')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('T1.S1.P73', '49')
+
+- []
++ [('T1.S1.P73', '49')]
+
+======================================================================
+FAIL: test_simple_time_content (test_trace.TraceTests.test_simple_time_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/dot7/work/trace-breaks--7f42--p07/tests/test_trace.py", line 159, in test_simple_time_content
+    self.assertEqual(report['warnings'],[])
+AssertionError: Lists differ: [{'point': 'T1.S1.P73', 'reason': 'invalid-or-unzoned-time'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'point': 'T1.S1.P73', 'reason': 'invalid-or-unzoned-time'}
+
+- [{'point': 'T1.S1.P73', 'reason': 'invalid-or-unzoned-time'}]
++ []
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.674s
+
+FAILED (failures=3)
