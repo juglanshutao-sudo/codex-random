@@ -7,11 +7,11 @@
   "path": "projects/lens-contact--8c7d55fa--p01",
   "purpose": "计算近外切圆盘的遮挡交叠面积并区分输入量化和求值误差",
   "owner": "/root/p01",
-  "status": "awaiting_independent_review",
+  "status": "已通过独立验收",
   "version": "V3-author",
   "run": "python study.py run && python study.py sensitivity && python plot.py",
   "demo": "results/diagnostic.png",
-  "review": [],
+  "review": "reviews/README.md",
   "tests": "python -m unittest -v",
   "demo_command": "python study.py case --ratio 1/2 --k 44"
 }

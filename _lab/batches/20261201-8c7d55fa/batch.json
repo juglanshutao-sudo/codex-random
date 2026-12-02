@@ -9,14 +9,38 @@
       "category": "F",
       "owner": "/root/p01",
       "path": "projects/lens-contact--8c7d55fa--p01",
-      "status": "in_review",
+      "status": "accepted",
       "research": true,
       "demand": null,
       "evidence": [
-        "results/summary.json"
+        "results/summary.json",
+        "results/sweep.csv"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P02",
@@ -25,11 +49,37 @@
       "category": "F",
       "owner": "/root/p02",
       "path": "projects/saddle-gap--8c7d55fa--p02",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/primary.json",
+        "evidence/full.csv"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P03",
@@ -38,11 +88,37 @@
       "category": "G",
       "owner": "/root/p03",
       "path": "projects/edit-witness--8c7d55fa--p03",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "results/summary.json",
+        "results/registered_cases.json"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "a9443621fd3c5734c7e2caa4ef7ed5f3293b4fb1"
     },
     {
       "slot": "P04",
@@ -51,11 +127,37 @@
       "category": "F",
       "owner": "/root/p04",
       "path": "projects/tile-light--8c7d55fa--p04",
-      "status": "in_development",
+      "status": "accepted",
       "research": true,
       "demand": null,
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "evidence/conditions.csv",
+        "evidence/tile-light.png"
+      ],
+      "reviews": [
+        {
+          "role": "question",
+          "agent": "/root/research_question",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/question.md",
+          "result": "pass"
+        },
+        {
+          "role": "method",
+          "agent": "/root/research_method",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/method.md",
+          "result": "pass"
+        },
+        {
+          "role": "reproduction",
+          "agent": "/root/research_reproduce",
+          "commit": "651835e631111b36228ecdf9d647b9a7a0a34d45",
+          "report": "reviews/reproduction.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "651835e631111b36228ecdf9d647b9a7a0a34d45"
     },
     {
       "slot": "P05",

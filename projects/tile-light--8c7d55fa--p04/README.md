@@ -69,3 +69,5 @@ python -B run_study.py --out reproduced
 ## 来源与使用
 
 代码、图样和报告均由本项目编写，项目素材没有外部图片。研究借鉴及相关标准在预注册文档中列明。代码与本项目生成的数据、图表采用 [MIT 许可](LICENSE)。
+
+[独立评审、问题处理与复验](reviews/README.md)

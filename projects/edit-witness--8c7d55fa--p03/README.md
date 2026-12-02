@@ -71,3 +71,5 @@ OSA 的前缀矩阵只为最后两个相反次序的字符添加一次跨两格�
 - Chunchun Zhao 与 Sartaj Sahni（2019）解释非受限换位，并用 `CA → AC → ABC` 说明两步路径。他们研究空间效率，本文沿用这个公开的例子，并检验它是否改变候选优先级。[String Correction Using the Damerau-Levenshtein Distance](https://doi.org/10.1186/s12859-019-2819-0)
 
 本项目的程序、示例编号、合成词表、原始计数由本次实现生成。只链接论文，未随包分发论文正文、作者代码、第三方语料或人名记录。运行仅使用本机 Python 标准库。
+
+[独立评审、问题处理与复验](reviews/README.md)

@@ -1,6 +1,6 @@
 # 批次 20261201-8c7d55fa
 
-本批 16 个槽位，独立验收通过 8 项，已验收探索 0 项，有需求依据且通过验收 5 项。远端保存以对应提交和分支为准。
+本批 16 个槽位，独立验收通过 12 项，已验收探索 4 项，有需求依据且通过验收 5 项。远端保存以对应提交和分支为准。
 
 工作环境为 Linux x86-64。协调分支的 16 项登记序号为 497–512。项目负责人分波工作，主智能体串行保存。本批将源码、演示和逐项评审放在项目目录，审阅者与版本记录可由批次核查器检查。
 
@@ -8,10 +8,10 @@
 
 | 槽位 | 项目 | 类别 | 体验及机制 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| P01 | [擦边透光](../../../projects/lens-contact--8c7d55fa--p01/README.md) | F | 圆透镜解析基线与稳定弓形级数对照，用独立高精度积分复算掠触极限 | 待独立评审或复验 | [体验样本](../../../projects/lens-contact--8c7d55fa--p01/results/diagnostic.png) · [验证](../../../projects/lens-contact--8c7d55fa--p01/results/summary.json) |
-| P02 | 摆顶余角 | F | 同工 RK4 配对两套坐标及两种过零定位，与算术几何平均精确周期核查 | 开发中 | [共享登记](https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-8c7d55fa/P02.json) |
-| P03 | 换位证词 | G | 受限编辑与非受限 Damerau 距离交叉比较，显式编辑图广搜为独立裁判 | 开发中 | [共享登记](https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-8c7d55fa/P03.json) |
-| P04 | 一格光量 | F | 固定网格和调色板，交叉平均空间与分配空间，独立全色样核算 | 开发中 | [共享登记](https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-8c7d55fa/P04.json) |
+| P01 | [擦边透光](../../../projects/lens-contact--8c7d55fa--p01/README.md) | F | 圆透镜解析基线与稳定弓形级数对照，用独立高精度积分复算掠触极限 | 独立评审通过 | [体验样本](../../../projects/lens-contact--8c7d55fa--p01/results/diagnostic.png) · [验证](../../../projects/lens-contact--8c7d55fa--p01/results/summary.json) · [评审](../../../projects/lens-contact--8c7d55fa--p01/reviews/README.md) |
+| P02 | [摆顶余角](../../../projects/saddle-gap--8c7d55fa--p02/README.md) | F | 同工 RK4 配对两套坐标及两种过零定位，与算术几何平均精确周期核查 | 独立评审通过 | [体验样本](../../../projects/saddle-gap--8c7d55fa--p02/evidence/period-and-stall.png) · [验证](../../../projects/saddle-gap--8c7d55fa--p02/evidence/primary.json) · [评审](../../../projects/saddle-gap--8c7d55fa--p02/reviews/README.md) |
+| P03 | [换位证词](../../../projects/edit-witness--8c7d55fa--p03/README.md) | G | 受限编辑与非受限 Damerau 距离交叉比较，显式编辑图广搜为独立裁判 | 独立评审通过 | [体验样本](../../../projects/edit-witness--8c7d55fa--p03/results/registered_cases.json) · [验证](../../../projects/edit-witness--8c7d55fa--p03/results/summary.json) · [评审](../../../projects/edit-witness--8c7d55fa--p03/reviews/README.md) |
+| P04 | [一格光量](../../../projects/tile-light--8c7d55fa--p04/README.md) | F | 固定网格和调色板，交叉平均空间与分配空间，独立全色样核算 | 独立评审通过 | [体验样本](../../../projects/tile-light--8c7d55fa--p04/evidence/tile-light.png) · [验证](../../../projects/tile-light--8c7d55fa--p04/evidence/conditions.csv) · [评审](../../../projects/tile-light--8c7d55fa--p04/reviews/README.md) |
 | P05 | [补帧交接单](../../../projects/frame-hold--8c7d55fa--p05/README.md) | C | 区间缺口检测、前帧保持或指定供图、物化无覆盖的连续编号序列 | 独立评审通过 | [体验样本](../../../projects/frame-hold--8c7d55fa--p05/examples/review/manifest.json) · [验证](../../../projects/frame-hold--8c7d55fa--p05/evidence/shot014.txt) · [评审](../../../projects/frame-hold--8c7d55fa--p05/reviews/README.md) |
 | P06 | [有址表窗](../../../projects/ods-slice--8c7d55fa--p06/README.md) | C | 按重复行列跨距跳过并核对合并覆盖，区分公式缓存及空单元格 | 独立评审通过 | [体验样本](../../../projects/ods-slice--8c7d55fa--p06/evidence/example.txt) · [验证](../../../projects/ods-slice--8c7d55fa--p06/evidence/v3-tests.txt) · [评审](../../../projects/ods-slice--8c7d55fa--p06/reviews/README.md) |
 | P07 | [磁带翻面单](../../../projects/side-break--8c7d55fa--p07/README.md) | C | 保持曲序和不可拆曲组，在不同面长与间隙下寻找可行分界并报告最均衡余量或超时见证 | 独立评审通过 | [体验样本](../../../projects/side-break--8c7d55fa--p07/evidence/recording-sheet.txt) · [验证](../../../projects/side-break--8c7d55fa--p07/evidence/recording-sheet.txt) · [评审](../../../projects/side-break--8c7d55fa--p07/reviews/README.md) |
