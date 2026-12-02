@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "revision": 1,
+  "task_id": "dot-v4-atlas-p12-collation-01",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "mode": "deepen_existing",
+  "writer": "/root/p12",
+  "work_branch": "lab/v4-atlas-r1",
+  "allowed": [
+    "room-inventory--6e2fc8--p12/"
+  ],
+  "evidence": "Original project owner followed up via collaboration.followup_task. Returned r1, exact baseline, confirmed no outstanding edits or other work orders, and first action: read saved order and fixtures before adding a failing regression.",
+  "capability": "This original Atlas conversation is the batch owner. Reached its own original P12 project worker. This verifies reachability of this worker, not arbitrary historical cloud conversations.",
+  "state": {
+    "dispatch": "accepted and running",
+    "development": "baseline regression investigation",
+    "review": "actual baseline failure; independent final pending",
+    "storage": "baseline on main"
+  }
+}

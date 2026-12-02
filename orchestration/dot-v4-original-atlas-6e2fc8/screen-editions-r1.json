@@ -1,0 +1,26 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "revision": 1,
+  "task_id": "dot-v4-atlas-screen-editions",
+  "mode": "audit_existing",
+  "target_role": "independent read-only worker /root/screen_editions",
+  "slots": [
+    "P09",
+    "P10",
+    "P13",
+    "P14",
+    "P15",
+    "P16"
+  ],
+  "implementation_write_scope": [],
+  "gate": "Dispatch only after P12 pilot closes. P11 remains accepted PR #8. P12 has its own independent review.",
+  "goal": "Independent first-use checks of digital editions and foundation tools, including final P14/P16 releases. Inspect actual outputs, focus on saved artefacts that open, and report boundaries.",
+  "output": "per-slot command, observed result, scope and triage; author versus new independent evidence. All experiments in /tmp, no writes to products.",
+  "state": {
+    "dispatch": "conditional intent, not delivered",
+    "development": "no implementation work",
+    "review": "not started",
+    "storage": "source on main"
+  }
+}
