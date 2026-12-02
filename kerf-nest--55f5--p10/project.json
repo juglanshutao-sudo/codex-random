@@ -1,0 +1,3 @@
+{
+  "name":"KerfNest","category":"tool","mechanism":"Face-owned 3D shell partition with alternating edge segments, half-kerf contour offsets and dimensioned SVG sheet export","summary":"从盒体内尺寸与实测板厚生成六块相配的指接板，预览排版和爆炸装配图，以毫米比例导出切割轮廓。","slot":"P10","batch_id":"20261201-55f5acddbf","project_id":"20261201-55f5acddbf-P10","entry":"index.html","run":"python -m http.server 8000 --bind 127.0.0.1","evidence":["evidence/v0-plan.md","evidence/v0-solid.json","evidence/v1-browser.json","evidence/desktop.png","evidence/mobile.png","evidence/assembly.png","STAGES.md"],"facts":{"panels":6,"seams":12,"corner_cells":8,"layout_spacing_mm":8,"layout_margin_mm":5,"svg_units":"mm"}
+}

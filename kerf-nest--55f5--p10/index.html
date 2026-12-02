@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#192923"><title>KerfNest · Box workbench</title><link rel="stylesheet" href="workbench.css"></head>
+<body>
+<header><div class="head-inner"><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="m20 2 17 9-17 9-17-9zM3 13l16 9v16L3 29zM21 22l16-9v16l-16 9z" fill="currentColor"/><path d="M8 15v5l5 2.7v-5M26 20v5l5-2.8v-5M13 7l6 3 5-2.5" fill="none" stroke="#20322a" stroke-width="2.2"/></svg>KerfNest</div><span class="head-type">Parametric box designer</span><span class="local" id="storage" role="status">Local workspace</span></div></header>
+<main><div class="intro"><div><h1>Box workbench<span>.</span></h1><p>Design a six-panel finger-joint box from its inside dimensions.</p></div><button id="download" class="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export cut SVG</button></div>
+<div class="workspace">
+<section class="drawing" aria-label="Drawing area"><div class="drawing-head"><h2>Drawing board</h2><div class="switch" aria-label="Drawing view"><button id="cutview" aria-pressed="true">Cut sheet</button><button id="assemblyview" aria-pressed="false">Assembly</button></div></div>
+<div class="mat"><div class="mat-head"><span id="view-title">PLAN VIEW</span><span id="sheet-size"></span></div><svg id="canvas" role="img" aria-labelledby="canvas-title" preserveAspectRatio="xMidYMid meet"></svg><div class="mat-foot"><span id="legend"><i></i>Selected panel</span><span id="unit">Dimensions in mm</span></div></div>
+<div class="selection"><div><div class="kicker">PANEL INSPECTOR</div><label for="panel" class="sr">Selected panel</label><select id="panel"></select></div><div><div class="kicker">CUT BOUNDS</div><b id="extent"></b></div><div><div class="kicker">EDGE SEGMENTS</div><b id="segments"></b></div></div>
+</section>
+<section class="settings" aria-label="Box settings"><div class="settings-head"><h2>Box settings</h2><button type="button" id="reset" title="Restore default dimensions">Reset</button></div><form novalidate><fieldset><legend>Inside dimensions</legend><div class="sizes" id="sizes"></div></fieldset><fieldset><legend>Material &amp; joints</legend><div id="material"></div><p class="hint">Enter the full width of material removed by the beam. Each contour is offset by half the kerf.</p></fieldset><div class="error" id="error" role="alert" hidden></div></form>
+<div class="outer"><svg viewBox="0 0 74 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 21 38 5 68 20 36 37zM6 21v24l30 15 32-16V20M36 37v23"/><path d="m15 25 0 5 7 4v-5m21 4v5l8-4v-5M23 13l7 4 7-4-7-4"/></g></svg><div><div class="kicker">ASSEMBLED OUTSIDE</div><b id="outside"></b></div></div></section>
+</div><div id="feedback" aria-live="polite"></div>
+<footer><span>KerfNest / fabrication tools</span><span>SVG · 1 drawing unit = 1 mm</span></footer>
+</main><script type="module" src="app.mjs"></script></body></html>
