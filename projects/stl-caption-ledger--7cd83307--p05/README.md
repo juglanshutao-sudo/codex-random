@@ -40,3 +40,17 @@ cat archive.stl | python3 spool.py --format json -
 ## 复现
 
 `python3 examples/make_fixture.py` 重建示例原卷。`python3 experiments/v0.py` 重跑边界重音试验。见[版本检查记录](history.md)。V1 使用自编输入及编码边界测试；独立档案库样本、完整显示重建和多卷合并仍在验证范围之外。
+
+## 从字节反查字幕 · V3
+
+```sh
+python3 spool.py --at 0x47f examples/night-quay.stl
+python3 spool.py --at 1296 examples/night-quay.stl
+python3 experiments/compare_irt.py > /tmp/irt-check.json
+```
+
+两个地址都对应字幕 513 的 é。在本例中它从文字索引 110 开始，源文件偏移为 1151、1296。[实测反查](evidence/byte-1151.json)。`--at` 接受十进制或十六进制，输出 JSON；它也能定位 GSI 字段、TTI 时码、控制码、私有负载或填充。保留输入的原始诊断和退出状态。文件内但尚未解码的尾块标为 undecoded，越界地址以状态 2 退出。
+
+数字字段仅容忍首尾 ASCII 空格填充。原始字段与解析值并列输出，空白或嵌入空格会触发 invalid_count。逻辑字幕号按整卷检查，跨组重复和序列跳变都会给出偏移。原始 ttconv 0056 样本含四条字幕，其 TNB 声明为 1；真实差异仍会导致状态 2。[审查复现结果](evidence/v2-0056.json)
+
+与 IRT 的六个 CCT 00 字表列测试、三个扩展块测试逐项比对。V1 命中 8/9，V3 命中 9/9。差异是字节 CC 的下方横线：与 b 组合应为 ḇ（U+1E07）。对照包括 FF 合并、FE 负载字节与保留块排除；其余四个字表依旧只有自编样例。以上范围之外的编码实现和真实节目归档并未经过此组独立测试。[原样本和断言](examples/irt/README.md) · [V1 比对](evidence/irt-v1.json) · [V3 比对](evidence/irt-v3.json)

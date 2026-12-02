@@ -57,7 +57,7 @@ class SpoolTests(unittest.TestCase):
         self.assertIsNone(inspect(bad)['cues'][0]['time_in']['frame'])
 
     def test_reserved_and_other_group_do_not_merge(self):
-        data = header(3, 2) + block(1, 0, b'A') + block(1, 240, b'private') + block(1, 255, b'B', group=2)
+        data = header(3, 2) + block(1, 0, b'A') + block(1, 240, b'private') + block(2, 255, b'B', group=2)
         doc = inspect(data)
         self.assertEqual([c['text'] for c in doc['cues']], ['A', 'B'])
         self.assertEqual(set(codes(doc)), {'reserved_extension', 'missing_final'})
@@ -75,8 +75,45 @@ class SpoolTests(unittest.TestCase):
         self.assertEqual([d['offset'] for d in doc['diagnostics']], [1041, 1043, 1044, 1045])
 
     def test_detects_order_and_duplicate(self):
-        doc = inspect(header(3, 1) + block(2, 3, b'1') + block(2, 255, b'2') + block(2, 255, b'3'))
+        doc = inspect(header(3, 2) + block(2, 3, b'1') + block(2, 255, b'2') + block(2, 255, b'3'))
         self.assertEqual(codes(doc), ['extension_order', 'duplicate_cue'])
+
+    def test_legacy_counts_keep_raw_digits(self):
+        for field, expected in [(b'1    ', []), (b'    1', []), (b' 1  0', ['invalid_count']),
+                                (b'     ', ['invalid_count']), (b' 2   ', ['count_mismatch'])]:
+            data = bytearray(one(b'x'))
+            data[238:243] = field
+            doc = inspect(data)
+            self.assertEqual(doc['header']['declared_blocks_raw'], field.decode())
+            self.assertEqual(codes(doc), expected)
+
+    def test_duplicate_across_groups_and_discontinuous_numbering(self):
+        for n, expected in [(1, 'duplicate_cue'), (94, 'number_sequence')]:
+            file = header(2, 2) + block(1, 255, b'first') + block(n, 255, b'next', group=2)
+            doc = inspect(file)
+            self.assertEqual([c['text'] for c in doc['cues']], ['first', 'next'])
+            self.assertEqual([(d['code'], d['offset']) for d in doc['diagnostics']], [(expected, 1153)])
+
+    def test_byte_lookup_through_cli(self):
+        root = Path(__file__).resolve().parents[1]
+        for address, expected in [('0x47f', {'glyph': 'é', 'source_offsets': [1151, 1296]}),
+                                  ('1296', {'glyph': 'é', 'text_index': 110}),
+                                  ('1041', {'field': 'TF', 'block_role': 'continuation'}),
+                                  ('1168', {'block_role': 'private', 'field': 'TF'}),
+                                  ('12', {'section': 'GSI', 'field': 'CCT'}),
+                                  ('1307', {'unused': 'padding'})]:
+            run = subprocess.run([sys.executable, '-B', root / 'spool.py', '--at', address, '-'],
+                                 input=sample(), capture_output=True, check=True)
+            byte = json.loads(run.stdout)['byte']
+            self.assertEqual({key: byte[key] for key in expected}, expected)
+
+    def test_irt_source_expectations(self):
+        from experiments.compare_irt import compare, CORPUS, ROOT
+        files = sorted(CORPUS.glob('*.stl'))
+        self.assertEqual(len(files), 9)
+        for path in files:
+            with self.subTest(path=path.name):
+                self.assertTrue(compare(ROOT / 'spool.py', path)['pass'])
 
     def test_cli_emits_parsable_recoverable_output(self):
         root = Path(__file__).resolve().parents[1]

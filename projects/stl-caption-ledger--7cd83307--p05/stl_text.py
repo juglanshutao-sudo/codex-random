@@ -13,7 +13,7 @@ UPPER = {
 }
 MARKS = {0xC1: '\u0300', 0xC2: '\u0301', 0xC3: '\u0302', 0xC4: '\u0303',
          0xC5: '\u0304', 0xC6: '\u0306', 0xC7: '\u0307', 0xC8: '\u0308',
-         0xCA: '\u030a', 0xCB: '\u0327', 0xCC: '\u0332', 0xCD: '\u030b',
+         0xCA: '\u030a', 0xCB: '\u0327', 0xCC: '\u0331', 0xCD: '\u030b',
          0xCE: '\u0328', 0xCF: '\u030c'}
 SPACING = dict(zip(MARKS, '`´^~¯˘˙¨˚¸_˝˛ˇ'))
 TELETEXT = ('alpha black;alpha red;alpha green;alpha yellow;alpha blue;alpha magenta;'
@@ -47,13 +47,14 @@ def character(value, table):
         return None
 
 
-def extract(stream, table, display, report):
+def extract(stream, table, display, report, trace=None):
     """Stream of (byte, absolute offset). Tokens index the Unicode projection."""
     text, controls, accents = [], [], []
     if table not in TABLES:
         return None, [], []
     i = index = 0
     while i < len(stream):
+        start = i
         value, offset = stream[i]
         i += 1
         if value == 0x8a:
@@ -61,7 +62,10 @@ def extract(stream, table, display, report):
         elif value < 0x20 or 0x80 <= value <= 0x85:
             is_teletext = value < 0x20
             name = TELETEXT[value] if is_teletext else OPEN[value - 0x80]
-            controls.append({'offset': offset, 'at': index, 'hex': f'{value:02x}', 'name': name})
+            control = {'offset': offset, 'at': index, 'hex': f'{value:02x}', 'name': name}
+            controls.append(control)
+            if trace is not None and trace['offset'] == offset:
+                trace.update(control=control)
             if display == '0' and is_teletext or display in ('1', '2') and not is_teletext:
                 report('control_mode', offset, f'{name} conflicts with display mode {display}.')
             continue
@@ -84,6 +88,10 @@ def extract(stream, table, display, report):
             if glyph is None:
                 report('unassigned_character', offset, f'{value:02x} is unassigned in CCT {table}.')
                 glyph = '�'
+        if trace is not None:
+            offsets = [pos for _, pos in stream[start:i]]
+            if trace['offset'] in offsets:
+                trace.update(glyph=glyph, text_index=index, source_offsets=offsets)
         text.append(glyph)
         index += len(glyph)
     return ''.join(text), controls, accents

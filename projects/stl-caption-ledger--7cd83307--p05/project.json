@@ -2,11 +2,25 @@
   "id": "20261201-7cd83307-P05",
   "title": "Subtitle Spool",
   "category": "C",
-  "status": "v1-review-ready",
-  "version": "1.0.0",
+  "status": "awaiting-independent-retest",
+  "version": "3.0.0",
   "summary": "Read legacy EBU STL as a cue manifest and a frame-labelled editorial transcript.",
   "mechanism": "Join physical TTI text ranges, preserve private block provenance, decode the declared CCT and interpret first-block timing using the DFC.",
   "entrypoint": "python3 spool.py examples/night-quay.stl",
-  "evidence": ["evidence/v0.json", "evidence/night-quay.json", "evidence/night-quay.txt", "tests/test_spool.py"],
-  "review": ["history.md"]
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/night-quay.json",
+    "evidence/night-quay.txt",
+    "tests/test_spool.py",
+    "evidence/v2-0056.json",
+    "evidence/irt-v1.json",
+    "evidence/irt-v3.json",
+    "evidence/byte-1151.json",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256"
+  ],
+  "review": [
+    "reviews/p09-v1.md",
+    "history.md"
+  ]
 }

@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from stl_text import TABLES, extract
 
-VERSION = '1.0.0'
+VERSION = '3.0.0'
 RATES = {'STL25.01': 25, 'STL30.01': 30}
 DISPLAYS = {' ': 'undefined', '0': 'open', '1': 'level-1 teletext', '2': 'level-2 teletext'}
 
@@ -30,7 +30,7 @@ def timecode(raw, offset, fps, usable, report):
     return {'label': label, 'frame': frames, 'offset': offset}
 
 
-def inspect(data):
+def inspect(data, trace=None):
     result = {'schema': 'subtitle-spool/1', 'sha256': hashlib.sha256(data).hexdigest(),
               'size': len(data), 'header': None, 'blocks': [], 'cues': [], 'diagnostics': []}
 
@@ -75,9 +75,13 @@ def inspect(data):
         key = (first['group'], first['number'])
         start = first['offset']
         raw = data[start:start + 16]
-        if key in seen:
-            report('duplicate_cue', start + 1, f'Repeated cue identity {key}.')
-        seen.add(key)
+        number = first['number']
+        if number in seen:
+            report('duplicate_cue', start + 1, f'Subtitle number {number} already occurred on this disk.')
+        elif result['cues'] and number != result['cues'][-1]['number'] + 1:
+            previous = result['cues'][-1]['number']
+            report('number_sequence', start + 1, f'Subtitle {number} follows {previous}; expected {previous + 1}.')
+        seen.add(number)
         stream = []
         for order, item in enumerate(chain):
             offset, ebn = item['offset'], item['extension']
@@ -88,7 +92,7 @@ def inspect(data):
         complete = chain[-1]['extension'] == 255
         if not complete:
             report('missing_final', chain[-1]['offset'] + 3, 'Subtitle chain has no FF final block.')
-        text, controls, accents = extract(stream, cct, dsc, report)
+        text, controls, accents = extract(stream, cct, dsc, report, trace)
         tin = timecode(raw[5:9], start + 5, fps, tcs == '1', report)
         tout = timecode(raw[9:13], start + 9, fps, tcs == '1', report)
         if tin['frame'] is not None and tout['frame'] is not None and tout['frame'] < tin['frame']:
@@ -136,10 +140,14 @@ def inspect(data):
     if pending:
         close_chain(pending)
 
-    for name, pos, count in [('declared_blocks', 238, blocks), ('declared_subtitles', 243, len(seen))]:
+    for name, pos, count in [('declared_blocks', 238, blocks), ('declared_subtitles', 243, len(result['cues']))]:
         value = data[pos:pos + 5]
-        header[name] = int(value) if value.isdigit() else None
-        if header[name] != count:
+        header[name + '_raw'] = field(data, pos, 5)
+        digits = value.strip(b' ')
+        header[name] = int(digits) if digits.isdigit() else None
+        if header[name] is None:
+            report('invalid_count', pos, f'{name} contains invalid digits: {value!r}.')
+        elif header[name] != count:
             report('count_mismatch', pos, f'{name} is {value!r}; observed {count}.')
     return result
 
@@ -165,17 +173,66 @@ def readable(result):
     return '\n'.join(lines).strip('\n')
 
 
+
+# Inclusive start positions in the GSI and TTI field directories of Tech 3264.
+GSI = [(0, 'CPN'), (3, 'DFC'), (11, 'DSC'), (12, 'CCT'), (14, 'LC'), (16, 'OPT'),
+       (48, 'OET'), (80, 'TPT'), (112, 'TET'), (144, 'TN'), (176, 'TCD'), (208, 'SLR'),
+       (224, 'CD'), (230, 'RD'), (236, 'RN'), (238, 'TNB'), (243, 'TNS'), (248, 'TNG'),
+       (251, 'MNC'), (253, 'MNR'), (255, 'TCS'), (256, 'TCP'), (264, 'TCF'), (272, 'TND'),
+       (273, 'DSN'), (274, 'CO'), (277, 'PUB'), (309, 'EN'), (341, 'ECD'), (373, 'spare'),
+       (448, 'UDA')]
+TTI = [(0, 'SGN'), (1, 'SN'), (3, 'EBN'), (4, 'CS'), (5, 'TCI'), (9, 'TCO'),
+       (13, 'VP'), (14, 'JC'), (15, 'CF'), (16, 'TF')]
+
+
+def locate(result, data, trace):
+    offset = trace['offset']
+    trace.update(byte_hex=f'{data[offset]:02x}')
+    if offset < 1024:
+        section, start, fields = 'GSI', 0, GSI
+    else:
+        block_index = (offset - 1024) // 128
+        if block_index >= len(result['blocks']):
+            trace['section'] = 'undecoded'
+            return
+        block = result['blocks'][block_index]
+        section, start, fields = 'TTI', block['offset'], TTI
+        trace.update(group=block['group'], number=block['number'], block_role=block['role'])
+    pos, name = next(pair for pair in reversed(fields) if pair[0] <= offset - start)
+    trace.update(section=section, field=name, field_start=start + pos)
+    if name == 'TF' and 'text_range' in block and offset >= block['text_range'][1]:
+        trace['unused'] = 'padding' if data[offset] == 0x8f else 'after-padding'
+
+
+def address(value):
+    try:
+        return int(value, 16 if value.lower().startswith('0x') else 10)
+    except ValueError:
+        raise argparse.ArgumentTypeError('use a decimal or 0x-prefixed byte offset') from None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', help='EBU Tech 3264 binary file, or - for stdin')
     parser.add_argument('--format', choices=['json', 'text'], default='text')
+    parser.add_argument('--at', type=address, metavar='BYTE', help='trace one absolute source byte (decimal or hex); outputs JSON')
     parser.add_argument('--version', action='version', version=VERSION)
     args = parser.parse_args()
     try:
         data = sys.stdin.buffer.read() if args.file == '-' else Path(args.file).read_bytes()
     except OSError as exc:
         parser.exit(1, f'spool: {exc}\n')
-    result = inspect(data)
+    trace = None
+    if args.at is not None:
+        if not 0 <= args.at < len(data):
+            parser.exit(2, f'spool: byte offset outside input of {len(data)} bytes\n')
+        trace = {'offset': args.at}
+    result = inspect(data, trace)
+    if trace is not None:
+        locate(result, data, trace)
+        print(json.dumps({'sha256': result['sha256'], 'byte': trace,
+                          'diagnostics': result['diagnostics']}, indent=2, ensure_ascii=False))
+        return 2 if result['diagnostics'] else 0
     print(json.dumps(result, indent=2, ensure_ascii=False) if args.format == 'json' else readable(result))
     return 2 if result['diagnostics'] else 0
 
