@@ -28,3 +28,7 @@ python3 -B experiment.py --out /tmp/census-results --repeats 5
 ~~~
 
 从结果目录查看 [逐配置原始数据](evidence/samples.csv)、[主检验逐种子效应](evidence/primary.csv)、[所有并列最小读量阈值](evidence/thresholds.csv) 和 [实验环境与判定](evidence/summary.json)。[研究报告](docs/research.md) 解释基线、测量口径、反例和已知边界。[测试记录](evidence/tests.txt) 包含独立工作量手算、损坏输入与 CLI 路径。[阶段记录](docs/stages.md) 区分作者验证与独立评审。
+
+### 稀疏目录与阈值翻转
+
+运行 `python3 -B sparse_queries.py sparse.csv` 可以复核后续的 48 组对照。固定索引有 128 个分片，查询有 16 个。两个阈值在没有共享分片时都读 0 个载荷字节，依然需要定位目录。四片相交、针在连续数据之内时，T1024 与 T4096 分别读 192 和 1,672 字节；将针移到各片数据上界以外而保持查询基数不变，两者分别读 192 和 96 字节。这个翻转限定了主实验的推广范围。逐次用时另存于 [timings.csv](evidence/timings.csv)，新实验的目录尺寸、实际命中和读取量见 [sparse_queries.csv](evidence/sparse_queries.csv)。

@@ -65,6 +65,11 @@ class PostingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 encode([bad], 1)
 
+    def test_equal_numeric_values_do_not_hide_invalid_types(self):
+        for values in ([1, True], [True, 1], [1, 1.0], [1.0, 1]):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                encode(iter(values), 2)
+
     def test_directory_corruption_and_content(self):
         valid = encode([2, 4], WIDTH)
         h = HEADER.size

@@ -21,9 +21,12 @@ def encode(ids, universe, mode="hybrid", threshold=4096):
     """Encode unique IDs in [0, universe). An empty universe is allowed."""
     if not 0 <= universe <= 2**32 or mode not in TYPES or not 0 <= threshold <= WIDTH:
         raise ValueError("invalid universe, layout or threshold")
-    values = sorted(set(ids))
-    if any(type(x) is not int or not 0 <= x < universe for x in values):
-        raise ValueError("document IDs must be integers inside the declared universe")
+    distinct = set()
+    for value in ids:
+        if type(value) is not int or not 0 <= value < universe:
+            raise ValueError("document IDs must be integers inside the declared universe")
+        distinct.add(value)
+    values = sorted(distinct)
     if mode != "hybrid":
         payload = (make_bits(values, universe) if mode == "bitset" else
                    b"".join(U32.pack(x) for x in values))

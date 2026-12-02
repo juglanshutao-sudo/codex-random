@@ -54,6 +54,7 @@ def experiment(out, repeats):
         raise ValueError("repeats must be positive")
     out.mkdir(parents=True, exist_ok=True)
     rows = []
+    timings = []
     universe = WIDTH*4
     for seed in SEEDS:
         for scope in ("medium", "mixed"):
@@ -78,11 +79,15 @@ def experiment(out, repeats):
                             start = perf_counter_ns()
                             intersection(left, right)
                             samples.append(perf_counter_ns() - start)
+                        timings.extend(dict(seed=seed, scope=scope, shape=shape, query=family,
+                                            layout=layout, threshold=t, trial=i, query_ns=elapsed)
+                                       for i, elapsed in enumerate(samples, 1))
                         rows.append(dict(seed=seed, scope=scope, shape=shape, query=family,
                                          layout=layout, threshold=t, index_ids=len(source), query_ids=len(query),
                                          index_bytes=len(left.data), query_bytes=len(right.data), cardinality=count,
                                          oracle=truth, **work.metrics(), median_query_ns=int(median(samples))))
     write_table(out/"samples.csv", rows)
+    write_table(out/"timings.csv", timings)
     focus = [r for r in rows if r["scope"] == "medium" and r["layout"] == "hybrid"]
     outcomes = []
     for seed in SEEDS:
