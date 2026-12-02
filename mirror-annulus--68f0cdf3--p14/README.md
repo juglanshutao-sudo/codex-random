@@ -50,8 +50,23 @@ python -m unittest -v
 
 ## 如何知道镜像确实来自纸样
 
-纸样逐像素求纸点经镜壁到眼睛的可见最短光路；镜像用另一套算法，从眼位向有限圆柱求交再追踪反射到纸面的射线。可用 `verify.py` 让 PyMuPDF 重新打开成品 PDF，按照其实际毫米大小重新栅格化，核对输出文件和源图的对应关系。它会拒绝错误的源图指纹或纸张尺寸。
+纸样逐像素求纸点经镜壁到眼睛的可见最短光路；镜像用另一套算法，从眼位向有限圆柱求交再追踪反射到纸面的射线。可用 `verify.py` 让 PyMuPDF 重新打开成品 PDF，按照其实际毫米大小重新栅格化，核对输出文件和源图的对应关系。新版生成时把纸样 PDF 指纹写入报告，复核首先核对源图和 PDF，再独立测量印件中的圆心、圆直径及 20 mm 刻度尺。程序还从渲染像素确认定位虚线与刻度尺可见。同尺寸空白页、被遮住的尺和局部抹白等错误都会给出原因并以状态码 2 结束。旧格式报告仍可进行几何及图像复核，结果中的 `pdf_identity: legacy_unrecorded` 表示缺少历史 PDF 指纹。报告与文件应成套保留。
 
-《翠鸟》样例的 341620 个目标采样全部可见，独立比较 783 个路点，最大画框坐标残差 1.75×10⁻⁷ mm。180 dpi 渲染最终 PDF 后，可见区域 RGB 平均绝对误差约 0.75（满量程 255）。光路几何正确仍会受纸面像素分辨率影响，实际打印、镜膜曲率、表面光泽和双眼视差均未经实体实验。两张精选样图均已查看最终图像。详见[复核原始数据](evidence/kingfisher-verify.json)、[需求与方法](docs/design.md)、[阶段记录](docs/iterations.md)及[测试输出](evidence/v1-tests.txt)。
+默认印前质量门槛是可见区域平均绝对色差不超过 12/255、8×8 分区中最差分区不超过 45/255。这两个值是本项目的可调印前标准。精细图案可提高出图 dpi 再比较；可通过 `--max-mae`、`--max-tile-mae` 明确调整。全部看不见时复核失败；需要一幅完整图时使用 `--min-visible 1`。通过时退出 0，并列出本次门槛、实测值及 `verdict: pass`。例如：
+
+```bash
+python verify.py evidence/a3-nautilus examples/nautilus.png --min-visible 1
+```
+
+| 成品实测 | 可见目标点 | 最差分区色差（0–255） | 复核 |
+| --- | ---: | ---: | --- |
+| A4 翠鸟 / 外径 54 mm | 341620 / 341620 | 2.62 | [全页与光路](evidence/kingfisher-verify.json) |
+| A3 鹦鹉螺 / 外径 60 mm | 341620 / 341620 | 2.61 | [A3 纸样](evidence/a3-nautilus/plate.pdf) · [数据](evidence/a3-nautilus-verify.json) |
+| Letter 翠鸟 / 外径 48 mm、筒轴偏心 | 341608 / 341620 | 3.58 | [Letter 纸样](evidence/letter-kingfisher/plate.pdf) · [满幅门槛拒绝记录](evidence/letter-strict.txt) |
+| A4 宽幅翠鸟 / 外径 54 mm | 333996 / 341620 | 3.60 | [宽幅数据](evidence/wide-verify.json) |
+
+
+
+《翠鸟》样例的 341620 个目标采样全部可见，独立比较 783 个路点，最大画框坐标残差 1.75×10⁻⁷ mm。180 dpi 渲染最终 PDF 后，可见区域 RGB 平均绝对误差约 0.75（满量程 255）。光路几何正确仍会受纸面像素分辨率影响，实际打印、镜膜曲率、表面光泽和双眼视差均未经实体实验。两张精选样图均已查看最终图像。详见[复核原始数据](evidence/kingfisher-verify.json)、[需求与方法](docs/design.md)、[阶段记录](docs/iterations.md)及[最终测试](evidence/v3-tests.txt)与[错误样本的实际退出状态](evidence/v3-challenges.json)。
 
 代码、原创 SVG 和示例图按 [MIT](LICENSE) 提供。打印件使用的 Vera 字体子集另遵 [Bitstream Vera 许可](docs/Vera-license.txt)。运行无需账号或外部服务。

@@ -1,0 +1,40 @@
+{
+  "permutations": 720,
+  "row_quota": {
+    "1": "1/12",
+    "2": "1/6",
+    "3": "1/4",
+    "5": "5/12",
+    "6": "1/2",
+    "7": "7/12"
+  },
+  "selected_group": [
+    "1",
+    "5",
+    "7"
+  ],
+  "variance_order_counts": {
+    "11/144": "360",
+    "35/144": "12",
+    "59/144": "120",
+    "83/144": "108",
+    "107/144": "72",
+    "131/144": "48"
+  },
+  "minimum_example": {
+    "order": "1 2 3 5 7 6",
+    "variance": "11/144",
+    "baseline_group_error": "-1/12",
+    "baseline_ss_error": "25/36",
+    "systematic_mean_ss_error": "41/36",
+    "group_distribution": "{\"1\": \"11/12\", \"2\": \"1/12\"}"
+  },
+  "maximum_example": {
+    "order": "1 2 3 7 6 5",
+    "variance": "131/144",
+    "baseline_group_error": "-1/12",
+    "baseline_ss_error": "25/36",
+    "systematic_mean_ss_error": "41/36",
+    "group_distribution": "{\"0\": \"5/12\", \"1\": \"1/12\", \"2\": \"1/2\"}"
+  }
+}

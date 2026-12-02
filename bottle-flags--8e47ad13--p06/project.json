@@ -9,8 +9,16 @@
   "project_path": "bottle-flags--8e47ad13--p06",
   "inputs_outputs": "CCHDO Exchange瓶采CSV→按站质量账与可复核样本",
   "owner": "/root/p06",
-  "status": "开发中",
+  "status": "V3复验中",
   "claim_sequence": 967,
   "exploratory": false,
-  "version": "立项"
+  "version": "6f8a331b3b234e3979ccd19c61a93553334b6f8c",
+  "run": "./verify.sh",
+  "demo": "examples/salinity-joint.csv",
+  "title": "海洋瓶采质量清册",
+  "review": "reviews/p08.md",
+  "review_files": [
+    "reviews/p08.md"
+  ],
+  "demand_evidence": "README.md"
 }

@@ -1,0 +1,48 @@
+{
+  "equivalent": false,
+  "word": [
+    "tap",
+    "tap",
+    "turn"
+  ],
+  "left_trace": [
+    {
+      "from": "idle",
+      "input": "tap",
+      "out": "beep",
+      "to": "one"
+    },
+    {
+      "from": "one",
+      "input": "tap",
+      "out": "beep",
+      "to": "two"
+    },
+    {
+      "from": "two",
+      "input": "turn",
+      "out": "open",
+      "to": "idle"
+    }
+  ],
+  "right_trace": [
+    {
+      "from": "idle",
+      "input": "tap",
+      "out": "beep",
+      "to": "one"
+    },
+    {
+      "from": "one",
+      "input": "tap",
+      "out": "beep",
+      "to": "two"
+    },
+    {
+      "from": "two",
+      "input": "turn",
+      "out": "locked",
+      "to": "idle"
+    }
+  ]
+}

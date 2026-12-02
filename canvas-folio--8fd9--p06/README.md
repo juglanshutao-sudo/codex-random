@@ -91,3 +91,5 @@ python evidence/mirador.py /tmp/folio-mirador.js --screenshot /tmp/folio-west.pn
 ## 来源和许可
 
 项目代码为原创，采用 [MIT](LICENSE)。示例清单、模拟观测文本和三幅新绘的记录页图像由本项目按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。示例字形使用 DejaVu Sans/Serif 字体栅格化，[DejaVu 字体授权](https://dejavu-fonts.github.io/License.html)。Pillow（HPND）、Python（PSF）、iiif-prezi3 与 Mirador（Apache-2.0，验证依赖）均由使用方独立安装。项目没有复制 IIIF 规范、Cookbook 或馆藏图像。来源与具体借鉴见立项文档。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P06/)

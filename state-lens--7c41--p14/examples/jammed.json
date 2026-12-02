@@ -1,0 +1,59 @@
+{
+  "alphabet": [
+    "turn",
+    "tap"
+  ],
+  "initial": "idle",
+  "states": {
+    "idle": {
+      "tap": {
+        "next": "one",
+        "out": "beep"
+      },
+      "turn": {
+        "next": "idle_alt",
+        "out": "locked"
+      }
+    },
+    "idle_alt": {
+      "tap": {
+        "next": "one",
+        "out": "beep"
+      },
+      "turn": {
+        "next": "idle",
+        "out": "locked"
+      }
+    },
+    "one": {
+      "tap": {
+        "next": "two",
+        "out": "beep"
+      },
+      "turn": {
+        "next": "idle",
+        "out": "locked"
+      }
+    },
+    "two": {
+      "tap": {
+        "next": "two",
+        "out": "beep"
+      },
+      "turn": {
+        "next": "idle",
+        "out": "locked"
+      }
+    },
+    "retired": {
+      "tap": {
+        "next": "retired",
+        "out": "offline"
+      },
+      "turn": {
+        "next": "retired",
+        "out": "offline"
+      }
+    }
+  }
+}

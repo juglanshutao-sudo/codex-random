@@ -39,6 +39,10 @@ def render():
                       f"**{STATES[p['status']]}**　{link('项目与运行说明', path + '/')}"]
             if p.get("demo"):
                 lines[-1] += " · " + link("演示", path + "/" + p["demo"])
+            if p.get("preview"):
+                lines[-1] += " · " + link("实图", path + "/" + p["preview"])
+            if p.get("comparison_document"):
+                lines[-1] += " · " + link("参照与依据", path + "/" + p["comparison_document"])
             if p.get("review"):
                 lines[-1] += " · " + link("评审记录", path + "/" + p["review"])
             if p.get("run"):

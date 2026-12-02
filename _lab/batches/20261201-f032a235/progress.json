@@ -39,6 +39,12 @@
           "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
         },
         {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
+          "audited_final": "c7a2166059cb923950ca6099c47e547d1a29a765"
+        },
+        {
           "reviewer": "/root/science_r",
           "role": "早期独立复现",
           "path": "reviews/science_r.md"
@@ -141,6 +147,12 @@
           "reviewer": "/root/science_final",
           "role": "独立复现与反例",
           "path": "reviews/final_reproduction.md",
+          "audited_final": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "终版方法复核",
+          "path": "reviews/method_final.md",
           "audited_final": "58d5e9f8171f93b1639471bc679d4bb57b8f3e17"
         }
       ],
@@ -308,7 +320,7 @@
       "distinct_from_related_projects": "历史木轮项目做图样配准，此题操作标准档案格式的逐年换算与无损观测值回读",
       "claim_sequence": 535,
       "research": false,
-      "status": "awaiting_retest",
+      "status": "awaiting_final_retest",
       "reviews": [
         {
           "reviewer": "/root/exchange_finish",
@@ -318,7 +330,8 @@
       ],
       "versions": {
         "V1": "91f82734311489a4b789759ee268c8ec5eec02ee",
-        "V2": "907bc0455cc5d148865d25765c250ae5674026a7"
+        "V2": "907bc0455cc5d148865d25765c250ae5674026a7",
+        "V3": "c16aa898a3554ab4c99e877b7297912625253283"
       },
       "demo": "artifacts/TP_BELE-annual.csv",
       "run": "python3 decade_strip.py unpack samples/TP_BELE.rwl ledger",
@@ -380,7 +393,7 @@
       "distinct_from_related_projects": "区别于已有竞价与车场，控制信息的邻接路径和到达时机；269的宾客更新意见，本题两条消息各仅转发一次并要求某人永不知情",
       "claim_sequence": 537,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
@@ -408,7 +421,8 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_games"
-      ]
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
     },
     {
       "slot": "P10",
@@ -495,7 +509,7 @@
       "distinct_from_related_projects": "相近活字游戏处理库存，此题实际读取字体并检查字对定位；登记152比较子集前后字形，本题同一字体内切换字距功能测字对位置",
       "claim_sequence": 540,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root/visual",
@@ -523,7 +537,8 @@
       "documented_demand": true,
       "additional_implementation": [
         "/root"
-      ]
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
     },
     {
       "slot": "P13",
@@ -582,12 +597,18 @@
       "distinct_from_related_projects": "有骰子登记仅用于游戏决策，此题学习不可见面概率及核验总和卷积，不做竞技策略；区别于按两两胜负学习偏好",
       "claim_sequence": 542,
       "research": false,
-      "status": "awaiting_final_retest",
+      "status": "accepted",
       "reviews": [
         {
           "reviewer": "/root",
           "role": "实现与证书初审",
           "path": "reviews/lead.md"
+        },
+        {
+          "reviewer": "/root",
+          "role": "独立工程终验",
+          "path": "reviews/final.md",
+          "audited_final": "6c17cf2d8da425e40624913cee5b333021c71c23"
         }
       ],
       "versions": {
@@ -604,7 +625,8 @@
       "documented_demand": false,
       "additional_implementation": [
         "/root/polish_systems"
-      ]
+      ],
+      "next_action": "独立终验通过，登记并核对远端交付"
     },
     {
       "slot": "P15",
@@ -655,7 +677,7 @@
       "distinct_from_related_projects": "区别于版本化数值账本和可逆解释机，此题处理并发序列的合并语义",
       "claim_sequence": 544,
       "research": false,
-      "status": "awaiting_independent_review",
+      "status": "awaiting_retest",
       "reviews": [
         {
           "reviewer": "/root/exchange_finish",
@@ -664,7 +686,8 @@
         }
       ],
       "versions": {
-        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51",
+        "V2": "78fa9402243f0b335b9891b1b9c9cdb3bb4d1a2c"
       },
       "demo": "evidence/v1-demo.txt",
       "run": "sh examples/exchange.sh draft",

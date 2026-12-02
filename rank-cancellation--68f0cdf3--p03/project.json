@@ -11,9 +11,9 @@
   "inputs_outputs": "矩阵零型及非零填值族 → 匹配、精确秩、失败比例与反例",
   "exploratory": true,
   "version": "V3",
-  "status": "深化版本待复验",
-  "release_ready": false,
-  "verified_commit": null,
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "b5222d747eb40535b51b6e9f7437d5d66dc2d5a0",
   "code_commits": {
     "V1": "d0fe6318c091d35e716593effedc12669cf1e030",
     "final": "b5222d747eb40535b51b6e9f7437d5d66dc2d5a0"
@@ -22,5 +22,10 @@
   "run": "python3 ledger.py verify evidence/cancel-certificate.json",
   "verified_result": "同一全非零二阶支撑在 F₅ 的 256 种赋值中有 64 种降秩。",
   "demand_evidence": null,
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/audit_sources",
+    "/root/audit_method",
+    "/root/audit_replication"
+  ]
 }

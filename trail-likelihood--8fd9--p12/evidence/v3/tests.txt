@@ -1,0 +1,16 @@
+test_broken_model_and_duplicates_in_test_refused (test_generalization.EvidenceTests.test_broken_model_and_duplicates_in_test_refused) ... ok
+test_end_to_end_holdout_partitions_and_error_counts (test_generalization.EvidenceTests.test_end_to_end_holdout_partitions_and_error_counts) ... ok
+test_model_schema_and_legacy_holdout (test_generalization.EvidenceTests.test_model_schema_and_legacy_holdout) ... ok
+test_unseen_routes_paired_noise_and_review_coverage (test_generalization.EvidenceTests.test_unseen_routes_paired_noise_and_review_coverage) ... ok
+test_copied_observations_cannot_be_hidden_by_renaming_or_relabeling (test_trail.TrailTests.test_copied_observations_cannot_be_hidden_by_renaming_or_relabeling) ... ok
+test_group_holdout_and_baseline (test_trail.TrailTests.test_group_holdout_and_baseline) ... ok
+test_hashes_and_invalid_observations (test_trail.TrailTests.test_hashes_and_invalid_observations) ... ok
+test_holdout_cannot_be_corrected_or_used_as_training (test_trail.TrailTests.test_holdout_cannot_be_corrected_or_used_as_training) ... ok
+test_retraining_changes_both_parameters_and_model_reopens (test_trail.TrailTests.test_retraining_changes_both_parameters_and_model_reopens) ... ok
+test_training_review_flags_disputed_label_without_showing_test_answers (test_trail.TrailTests.test_training_review_flags_disputed_label_without_showing_test_answers) ... ok
+test_unlabeled_inference_and_exact_margins (test_trail.TrailTests.test_unlabeled_inference_and_exact_margins) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.720s
+
+OK

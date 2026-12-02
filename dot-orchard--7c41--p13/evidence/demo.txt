@@ -1,0 +1,67 @@
+$ python orchard.py run examples/partition.orchard --store "$session"
+  2  replicas west east hill
+  3  add west '梨'
+     live {"梨": [["west", 1]]}  clock {"west": 1}
+  4  send west basket
+     live {"梨": [["west", 1]]}  clock {"west": 1}
+  5  deliver basket east
+     live {"梨": [["west", 1]]}  clock {"west": 1}
+     learned [["梨", "west", 1]]
+  6  remove west '梨'
+     live {}  clock {"west": 1}
+  7  send west harvest
+     live {}  clock {"west": 1}
+  8  add east '梨'
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+  9  send east bloom
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+ 10  checkpoint east
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+ 11  expect west
+     live {}  clock {"west": 1}
+ 12  expect hill
+     live {}  clock {}
+
+$ python orchard.py run examples/reunion.orchard --store "$session"
+  2  deliver harvest hill
+     live {}  clock {"west": 1}
+  3  deliver basket hill
+     live {}  clock {"west": 1}
+     stale [["梨", "west", 1]]
+  4  deliver basket hill
+     live {}  clock {"west": 1}
+     stale [["梨", "west", 1]]
+  5  expect hill
+     live {}  clock {"west": 1}
+  6  deliver bloom hill
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+     learned [["梨", "east", 1]]
+  7  expect hill '梨'
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+  8  restore east
+     live {"梨": [["east", 1]]}  clock {"east": 1, "west": 1}
+  9  remove east '梨'
+     live {}  clock {"east": 1, "west": 1}
+ 10  add east '梨'
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+ 11  send east graft
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+ 12  deliver graft west
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+     learned [["梨", "east", 2]]
+ 13  deliver harvest east
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+ 14  deliver graft hill
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+     learned [["梨", "east", 2]]
+     retired [["梨", "east", 1]]
+ 15  deliver basket west
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+     stale [["梨", "west", 1]]
+ 16  deliver bloom west
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+     stale [["梨", "east", 1]]
+ 17  expect west '梨'
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}
+ 18  converged
+     live {"梨": [["east", 2]]}  clock {"east": 2, "west": 1}

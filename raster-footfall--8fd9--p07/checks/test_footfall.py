@@ -74,6 +74,19 @@ class FootfallTests(unittest.TestCase):
             self.assertEqual(rejected.returncode, 2)
             self.assertEqual(rejected.stdout, "")
 
+    def test_cropped_files_reopen_at_extreme_supported_scales(self):
+        for scale, shift in [("1e-100", 1), ("9e100", 20)]:
+            with self.subTest(scale=scale):
+                self.world.write_text(f"{scale}\n0\n0\n-{scale}\n0\n0\n")
+                parent = Grid.load(self.world, (40, 40))
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "footfall.py"), "--size", "40", "40",
+                     "--world", str(self.world), "window", str(shift), str(shift), "2", "2"],
+                    text=True, capture_output=True, check=True)
+                self.world.write_text(result.stdout)
+                child = Grid.load(self.world, (2, 2))
+                self.assertEqual(child.xy(1, 1), parent.xy(shift + 1, shift + 1))
+
     def test_half_open_edges_exact(self):
         for col, row, cell in [
             ("-0.5","-0.5",[0,0]), ("0.5","1.5",[1,2]),

@@ -54,6 +54,17 @@ python3 docs/v0_probe.py
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-负责人为批次 P07。源码采用 MIT，外部数据采用 CC0。命令入口在 `decade_strip.py`，实测及合成输入在 `samples/`，保存的运行产物在 `artifacts/`。迭代目标、真实结果与余项见[版本记录](docs/iterations.md)。
+负责人为批次 P07。源码采用 MIT，HF407 数据采用 CC0，NOAA 样例另列来源。命令入口在 `decade_strip.py`，实测及合成输入在 `samples/`，保存的运行产物在 `artifacts/`。迭代目标、真实结果与余项见[版本记录](docs/iterations.md)。
 
 已有年度的三列来源必须与原件逐字对应。新增首尾年份时，source_line 和 source_column 留空，source_token 填入 `(new)`。错改来源会指出 CSV 行、年份及第一个不一致的字段。八字符系列名以连字符结尾、年份为三位或更短时，可按现有列宽完整往返。连续形如 `-1200` 的第 8–12 列可能表示五列年份，默认报告歧义。
+
+## 五列古年份的档案
+
+CA667 的第一支芯 SS004B 在第 8–12 列写有 −2649 等年份。对这一明确的来源使用以下命令。新工作包会保存选定方言，pack 与 verify 会使用同一解释。若有档号 FOREST1-、四位正年份 1980，则选择 `--year-layout four`；默认 strict 会指出这类字节布局的歧义。bce 模式允许最多七个字符的档号携带 −9999 至 −1000 的年份，普通行仍可用八字符档号。按资料自身的整数年份计数。站点头包含全站时间范围，示例仅含其中一支芯。
+
+```sh
+python3 decade_strip.py unpack samples/CA667-SS004B.rwl "$work/bce" --header-lines 3 --year-layout bce
+python3 docs/bce_check.py
+```
+
+[独立按原始字段重新计数的程序](docs/bce_check.py) · [196 个年度结果的往返复验](artifacts/v3-bce.txt)

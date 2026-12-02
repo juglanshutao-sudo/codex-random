@@ -1,0 +1,8 @@
+Departure · late evening | LIGHTING CALLS
+Universe 1 | times in milliseconds
+
+       0 ms   LX12 GO   Last passenger steps on deck   [leave, 2000 ms]
+    gangway.dimmer       fade  180 -> 0   source LX12   motion 0 ms   ends 2000 ms
+    sky.blue             fade  0 -> 240   source LX12   motion 3000 ms   ends 7000 ms
+    departure.sign       snap  0 -> 200   source LX12   motion 1000 ms   ends 1000 ms
+

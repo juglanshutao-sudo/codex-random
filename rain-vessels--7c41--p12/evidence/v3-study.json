@@ -1,0 +1,114 @@
+{
+  "within_dense_segment": {
+    "source_master_sha256": "415784c9deffdad6b55e1456de8dbbe33198a5d988c61013b64af04f576d2b81",
+    "source_seed": 24617,
+    "rate": 24000,
+    "source_frames": [
+      354000,
+      360000
+    ],
+    "source_interval_s": [
+      14.75,
+      15.0
+    ],
+    "source_onsets": 6,
+    "max_reconstruction_error_lsb": 0.499972458462392,
+    "panel_gain": 1,
+    "fade_ms": 10,
+    "panels": [
+      {
+        "component": "full",
+        "start_frame": 0,
+        "end_frame": 6000,
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "rms": 0.11132384947533813
+      },
+      {
+        "component": "ring",
+        "start_frame": 16080,
+        "end_frame": 22080,
+        "start_s": 0.67,
+        "end_s": 0.92,
+        "rms": 0.06301475098424941
+      },
+      {
+        "component": "bubble",
+        "start_frame": 32160,
+        "end_frame": 38160,
+        "start_s": 1.34,
+        "end_s": 1.59,
+        "rms": 0.0940211700931571
+      },
+      {
+        "component": "spray",
+        "start_frame": 48240,
+        "end_frame": 54240,
+        "start_s": 2.01,
+        "end_s": 2.26,
+        "rms": 0.014223369187484368
+      }
+    ],
+    "study_sha256": "fe7c9ed03a03c3378de0228779b13fba83e9deaf833ee0cc2fba563c34337ffe"
+  },
+  "last_silent_second": {
+    "source_master_sha256": "415784c9deffdad6b55e1456de8dbbe33198a5d988c61013b64af04f576d2b81",
+    "source_seed": 24617,
+    "rate": 24000,
+    "source_frames": [
+      744000,
+      768000
+    ],
+    "source_interval_s": [
+      31.0,
+      32.0
+    ],
+    "source_onsets": 0,
+    "max_reconstruction_error_lsb": 0.0,
+    "panel_gain": 1,
+    "fade_ms": 10,
+    "panels": [
+      {
+        "component": "full",
+        "start_frame": 0,
+        "end_frame": 24000,
+        "start_s": 0.0,
+        "end_s": 1.0,
+        "rms": 0.0
+      },
+      {
+        "component": "ring",
+        "start_frame": 34080,
+        "end_frame": 58080,
+        "start_s": 1.42,
+        "end_s": 2.42,
+        "rms": 0.0
+      },
+      {
+        "component": "bubble",
+        "start_frame": 68160,
+        "end_frame": 92160,
+        "start_s": 2.84,
+        "end_s": 3.84,
+        "rms": 0.0
+      },
+      {
+        "component": "spray",
+        "start_frame": 102240,
+        "end_frame": 126240,
+        "start_s": 4.26,
+        "end_s": 5.26,
+        "rms": 0.0
+      }
+    ],
+    "study_sha256": "0e3a00d1bb9a62784ce7e93f0389da91db95c20d193c77cc2253593d68ae7e01"
+  },
+  "study_playback": {
+    "player": "ffplay / SDL disk audio driver",
+    "returncode": 0,
+    "audio_frames_captured": 319488,
+    "first_to_last_nonzero_frames_matched": 318101,
+    "device_padding_frames": 1024,
+    "capture_sha256": "98ee3d21bfbf5cba181a68bbc5781cc46594bc2ef47358f8df6b99141a34045a"
+  }
+}

@@ -50,6 +50,19 @@ python lantern.py build my-show/show.json my-print --size 960x600 --fps 25
 - [操作谱](demo/print/operator.txt)可直接打印。OPEN 起灯，DISSOLVE 同步交叉变光，ADVANCE 要求指定的熄灯机走一孔，CLOSE 收末灯，END 为全黑。前台可同步读出 [cues.csv](demo/print/cues.csv)，检查 [windows.csv](demo/print/windows.csv) 的完成时刻、期限和余量。
 - 预演先将 sRGB 解到线性光强，以 `(1−u)L前 + uL后` 叠加两幅原图，最后编码为 sRGB。因此黑白等光混合的输出约为 188/255。假设两灯光轴一致、白场等亮、每个托盘只向前走一孔，换片期间本机全暗。设备实际灯丝响应、配准偏移、机构磨损和控制音轨未做实机验证。
 
+## 用一次排练检查换片晚点
+
+导出目录中包含[空白换片记录表](demo/print/rehearsal.csv)。开演时统一计时。每次指定机位走片时，在对应目标孔的 `observed_start_ms` 填入开始步进时刻，在 `observed_ready_ms` 填入片门就绪的时刻。两列都是从开演起算的整数毫秒。其余列保留原值。换过片序或时长后，用新的导出表重测。
+
+```sh
+python lantern.py rehearse demo/show.json demo/simulated-take.csv
+python lantern.py rehearse demo/show.json demo/simulated-take.csv --json
+```
+
+这两条命令用的是[刻意设置两个冲突的模拟记录](demo/simulated-take.csv)，预期退出码为 1。A01 在灯完全熄灭前 50 ms 开始走片；B02 在 8.701 秒才就绪，距下一次亮灯晚了 101 ms。B03 恰好赶上。可将示例复制到新文件，分别把 A02 行的开始改为 3700、B02 行的完成改为 8600，再运行同一命令，预期退出码为 0。[示例核对结果](evidence/v3-rehearsal.txt)
+
+记录表中的 `latest_nominal_start_ms` 是按机型预设走片用时反推的最晚启动时刻。复核使用本次实际开始和就绪时刻，同时检查是否提前在亮灯时走片、是否在下一次亮灯前就绪。报告还给出机械实耗和剩余余量，可区分发令晚与机构慢。退出码 0 表示所有记录落在各自窗口内，1 表示时间冲突，2 表示清单、数据完整性或版本检查未通过。该流程假设实际灯光按同一演出时钟准点执行；若控制台也发生漂移，应先对齐记录时钟。
+
 ## 验证与来源
 
 ```sh
@@ -58,6 +71,6 @@ python -m unittest -v
 python tools/make_demo.py
 ```
 
-最后一条重画演示的六张原图并重建演示清单；要保留修改，请先在另一个作品目录编辑。[V0/V1 迭代记录](docs/stages.md) · [测试原始输出](evidence/v1-tests.txt) · [视频探测](evidence/v1-video.json) · [从预演解码的第 12 秒画面](evidence/v1-screen-12s.jpg)
+最后一条重画演示的六张原图并重建演示清单；要保留修改，请先在另一个作品目录编辑。[V0–V3 迭代记录](docs/stages.md) · [15 项测试输出](evidence/v3-tests.txt) · [视频逐帧计数](evidence/v3-video.json) · [从预演解码的第 12 秒画面](evidence/v1-screen-12s.jpg)
 
-选题源于博物馆同步幻灯作品的再演记录。三组参照的查阅范围、假设、取舍和验收条件见[立项与参照](docs/design.md)。六幅版画、生成器、示范谱与项目代码均为本项目原创，按 [MIT 许可](LICENSE)提供。Pillow、NumPy、FFmpeg 的安装包及第三方资料均由原作者按各自许可证提供。产品没有自建图形界面，输出图片是实际印样或注明时间的解码帧。
+选题源于博物馆同步幻灯作品的再演记录。三组参照的查阅范围、假设、取舍和验收条件见[立项与参照](docs/design.md)。六幅版画、生成器、示范谱与项目代码均为本项目原创，按 [MIT 许可](LICENSE)提供。中文印样包含 Noto Sans CJK SC 的小型静态标签子集，按 [SIL OFL 1.1](fonts/LICENSE.txt) 提供。Pillow、NumPy、FFmpeg 的安装包及第三方资料均由原作者按各自许可证提供。产品没有自建图形界面，输出图片是实际印样或注明时间的解码帧。

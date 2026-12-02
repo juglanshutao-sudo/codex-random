@@ -4,3 +4,5 @@
 
 - [closure](../_lab/batches/20261201-68f0cdf3/reviews/P05/closure.md)
 - [workflow-v1](../_lab/batches/20261201-68f0cdf3/reviews/P05/workflow-v1.md)
+
+[终版使用入口及需求交叉抽核](../_lab/batches/20261201-68f0cdf3/practical-crosscheck.md)

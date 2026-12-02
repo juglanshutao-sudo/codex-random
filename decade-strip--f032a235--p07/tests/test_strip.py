@@ -46,6 +46,16 @@ class Records(unittest.TestCase):
         self.assertEqual([(r['series'],r['year']) for r in rows],[('FOREST1-',980)])
         compare(meta,{'FOREST1-':[(980,120)]},encode(meta,{'FOREST1-':[(980,120)]}))
 
+    def test_explicit_column_eight_and_bce_boundary(self):
+        raw=record(1980,7,999,core='FOREST1-').encode()
+        meta,rows=decode(raw,year_layout='four')
+        self.assertEqual(rows[0]['series'],'FOREST1-')
+        self.assertEqual(rows[0]['year'],1980)
+        compare(meta,{'FOREST1-':[(1980,7)]},raw)
+        data={'A':[(y,3) for y in range(-1002,-983)]}
+        meta={'headers':[],'series':{'A':{'stop':999,'step_mm':'0.01'}},'year_layout':'bce'}
+        compare(meta,data,encode(meta,data))
+
     def test_bad_sources(self):
         for raw, reason in [
             (record(1950,10,999,25,999), 'column 19: interior 999'),

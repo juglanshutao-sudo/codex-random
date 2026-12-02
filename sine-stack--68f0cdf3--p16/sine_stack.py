@@ -2,7 +2,7 @@
 """Plan a finite gauge-block stack for a simple sine bar."""
 import argparse
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR, localcontext
 from functools import reduce
 import json
 import math
@@ -11,6 +11,8 @@ import sys
 
 NM_PER_MM = 10**6
 FM_PER_NM = 10**6
+MAX_COST_STATES = 240_000
+MAX_BAND_HEIGHTS = 60_000
 PI = Decimal("3.14159265358979323846264338327950288419716939937510582097494")
 
 
@@ -77,10 +79,10 @@ def read_spec(cfg):
     return length, angle, center_bound, joint_bound, limit, inventory
 
 
-def target_height_fm(length, angle):
-    """Round the theoretical height to the nearest femtometre, ties to even."""
+def height_at_angle(length, angle):
+    """Return the theoretical height in nanometres at working precision."""
     with localcontext() as ctx:
-        ctx.prec = 55
+        ctx.prec = 70
         x = PI * angle / 180
         if angle == 90:
             sine = Decimal(1)
@@ -91,9 +93,15 @@ def target_height_fm(length, angle):
             for j in range(1, 60):
                 term *= -x*x / ((2*j)*(2*j+1))
                 sine += term
-                if abs(term) < Decimal('1e-55'):
+                if abs(term) < Decimal('1e-66'):
                     break
-        return int((sine * length * FM_PER_NM).to_integral_value())
+        return sine * length
+
+
+def target_height_fm(length, angle):
+    with localcontext() as ctx:
+        ctx.prec = 55
+        return int((height_at_angle(length, angle) * FM_PER_NM).to_integral_value())
 
 
 class Reachability:
@@ -107,6 +115,8 @@ class Reachability:
         self.limit = min(limit, len(stock))
         self.dense = (cap + 1) * (len(blocks)+1) * (self.limit+1) <= 8*40*1024**2
         self.blocks = blocks
+        self.uniform_bounds = len({b.bound for b in blocks}) <= 1
+        self.minima = {}
         self.tables = [None] * (len(blocks)+1)
         last = [0 if self.dense else frozenset() for _ in range(self.limit+1)]
         last[0] = 1 if self.dense else frozenset([0])
@@ -139,23 +149,23 @@ class Reachability:
         if not values:
             return []
         scale = self.step * FM_PER_NM
-        pivot = min(target_fm // scale, self.cap)
+        # Strict lower/upper neighbors remain meaningful even for an exact hit.
+        low_end = min((target_fm-1)//scale, self.cap)
+        high_start = min(target_fm//scale+1, self.cap+1)
+        middle, rem = divmod(target_fm, scale)
         if self.dense:
-            lower = (values & ((1 << (pivot+1))-1)).bit_length()-1
-            above = values >> (pivot+1)
-            upper = pivot + (above & -above).bit_length() if above else None
+            lower = (values & ((1 << (low_end+1))-1)).bit_length()-1
+            above = values >> high_start
+            upper = high_start+(above & -above).bit_length()-1 if above else None
+            matched = not rem and middle <= self.cap and (values >> middle) & 1
         else:
-            lower = max((v for v in values if v <= pivot), default=-1)
-            upper = min((v for v in values if v > pivot), default=None)
-        return [v for v in (lower, upper) if v is not None and v >= 0]
+            lower = max((v for v in values if v <= low_end), default=-1)
+            upper = min((v for v in values if v >= high_start), default=None)
+            matched = not rem and middle in values
+        return [v for v in (lower, middle if matched else None, upper)
+                if v is not None and v >= 0]
 
-    def stacks(self, i, k, units):
-        if k == 0:
-            if units == 0:
-                yield ()
-            return
-        if i == len(self.blocks):
-            return
+    def transitions(self, i, k, units):
         b = self.blocks[i]
         step = b.nm // self.step
         for take in range(min(b.qty, k, units//step), -1, -1):
@@ -163,26 +173,119 @@ class Reachability:
             possibilities = self.tables[i+1][k-take]
             exists = ((possibilities >> rest) & 1) if self.dense else rest in possibilities
             if exists:
-                for tail in self.stacks(i+1, k-take, rest):
-                    yield (b,)*take + tail
+                yield take, rest
+
+    def stacks(self, i, k, units):
+        if k == 0:
+            if units == 0:
+                yield ()
+            return
+        for take, rest in self.transitions(i, k, units):
+            for tail in self.stacks(i+1, k-take, rest):
+                yield (self.blocks[i],)*take + tail
+
+    def minimum_bound(self, i, k, units):
+        if k == 0:
+            return (0, 0)
+        key = (i, k, units)
+        if key in self.minima:
+            return self.minima[key]
+        best = None
+        for take, rest in self.transitions(i, k, units):
+            tail_cost, _ = self.minimum_bound(i+1, k-take, rest)
+            cost = self.blocks[i].bound*take + tail_cost
+            if best is None or cost < best[0]:
+                best = (cost, take)
+        if len(self.minima) >= MAX_COST_STATES:
+            raise ValueError(f'公差择优搜索超过 {MAX_COST_STATES} 个子问题，请缩小库存或 max_blocks')
+        self.minima[key] = best
+        return best
+
+    def tightest(self, k, units):
+        if self.uniform_bounds:
+            return next(self.stacks(0, k, units))
+        parts = []
+        for i, b in enumerate(self.blocks):
+            if k == 0:
+                break
+            _, take = self.minimum_bound(i, k, units)
+            parts.extend([b]*take)
+            units -= take*(b.nm//self.step)
+            k -= take
+        return tuple(parts)
+
+    def heights_in_band(self, k, low_nm, high_nm):
+        low = max(0, (low_nm+self.step-1)//self.step)
+        high = min(self.cap, high_nm//self.step)
+        if low > high:
+            return
+        values = self.tables[0][k]
+        if self.dense:
+            # Stream bytes so visiting a high set bit does not copy the whole grid.
+            width = high-low+1
+            band = (values >> low) & ((1 << width)-1)
+            for index, byte in enumerate(band.to_bytes((band.bit_length()+7)//8, 'little')):
+                while byte:
+                    first = byte & -byte
+                    yield low + index*8 + first.bit_length()-1
+                    byte ^= first
+        else:
+            yield from (v for v in values if low <= v <= high)
 
 
 def describe_stack(stack, h, length, angle, center_bound, joint_bound):
     bound = sum(b.bound for b in stack) + max(0, len(stack)-1) * joint_bound
     low_ratio = (h-bound)/(length+center_bound)
     high_ratio = (h+bound)/(length-center_bound)
-    nominal = math.degrees(math.asin(h/length))
-    lo = math.degrees(math.asin(max(0, low_ratio)))
-    hi = math.degrees(math.asin(min(1, high_ratio)))
+    nominal = 30.0 if 2*h == length else math.degrees(math.asin(h/length))
+    lo = 30.0 if 2*(h-bound) == length+center_bound else math.degrees(math.asin(max(0, low_ratio)))
+    hi = 30.0 if 2*(h+bound) == length-center_bound else math.degrees(math.asin(min(1, high_ratio)))
     return {'pieces': [b.name for b in stack], 'height_nm': h, 'height_bound_nm': bound,
             'angle_deg': nominal, 'signed_angle_error_arcsec': (nominal-float(angle))*3600,
             'angle_interval_deg': [lo, hi],
+            'worst_angle_error_arcsec': max(abs(lo-float(angle)), abs(hi-float(angle)))*3600,
             'interval_domain_clipped': low_ratio < 0 or high_ratio > 1}
 
 
-def plan(cfg, samples=4):
+def within_tolerance(table, length, angle, cb, jb, tolerance):
+    # The whole input box must be physically valid, including at the 90° endpoint.
+    with localcontext() as ctx:
+        ctx.prec = 55
+        low_angle = max(Decimal(0), angle-tolerance/3600)
+        high_angle = min(Decimal(90), angle+tolerance/3600)
+        low = int(height_at_angle(length+cb, low_angle).to_integral_value(rounding=ROUND_CEILING))
+        high = int(height_at_angle(length-cb, high_angle).to_integral_value(rounding=ROUND_FLOOR))
+        if low_angle > 0:
+            low = max(1, low)
+        if high_angle < 90:
+            high = min(length-cb-1, high)
+    report = {'requested_arcsec': str(tolerance), 'height_box_nm':[low, high],
+              'heights_examined': 0, 'status':'unattainable', 'stack': None}
+    for k in range(table.limit+1):
+        best = None
+        for units in table.heights_in_band(k, low, high):
+            report['heights_examined'] += 1
+            if report['heights_examined'] > MAX_BAND_HEIGHTS:
+                raise ValueError(f'允差带搜索超过 {MAX_BAND_HEIGHTS} 个可达高度，请缩小允差或 max_blocks')
+            h = units*table.step
+            s = describe_stack(table.tightest(k, units), h, length, angle, cb, jb)
+            b = s['height_bound_nm']
+            if h-b < low or h+b > high:
+                continue
+            score = (s['worst_angle_error_arcsec'], abs(s['signed_angle_error_arcsec']), h)
+            if best is None or score < best[0]:
+                best = (score, s)
+        if best is not None:
+            report.update(status='met', stack=best[1])
+            break
+    return report
+
+
+def plan(cfg, samples=4, tolerance_arcsec=None):
     integer(samples, 'samples', 1, 200)
     length, angle, cb, jb, limit, blocks = read_spec(cfg)
+    tolerance = (None if tolerance_arcsec is None else
+                 number(tolerance_arcsec, 'tolerance_arcsec', 0, 324000))
     target = target_height_fm(length, angle)
     table = Reachability(blocks, length, limit)
     rows = []
@@ -196,17 +299,33 @@ def plan(cfg, samples=4):
             max_below_target = False
         error = min(residuals.values())
         best = [u for u in candidates if residuals[u] == error]
-        choices = []
-        more = False
+        bracket = []
+        representatives = {}
+        for units in candidates:
+            h = units * table.step
+            delta = h*FM_PER_NM-target
+            side = 'below' if delta < 0 else 'above' if delta > 0 else 'matched'
+            parts = table.tightest(k, units)
+            representatives[units] = parts
+            bracket.append(dict(describe_stack(parts, h, length, angle, cb, jb),
+                                side=side, signed_height_error_fm=delta))
+
+        # Reserve the first positions for minimum-error-bound witnesses, even
+        # when many earlier inventory entries build the same nominal height.
+        choices = [describe_stack(representatives[u], u*table.step, length, angle, cb, jb)
+                   for u in best[:samples]]
+        more = len(best) > samples
         for units in best:
+            if more:
+                break
             for parts in table.stacks(0, k, units):
+                if parts == representatives[units]:
+                    continue
                 if len(choices) == samples:
                     more = True
                     break
                 choices.append(describe_stack(parts, units*table.step, length, angle, cb, jb))
-            if more:
-                break
-        rows.append({'count': k, 'abs_height_error_fm': error,
+        rows.append({'count': k, 'bracket': bracket, 'abs_height_error_fm': error,
                      'nearest_heights_nm':[u*table.step for u in best],
                      'stacks': choices, 'more_stacks': more})
     pick = min(rows, key=lambda r: (r['abs_height_error_fm'], r['count']))
@@ -218,7 +337,12 @@ def plan(cfg, samples=4):
         status = 'above_available_height'
     else:
         status = 'between_reachable_heights'
-    return {'status': status, 'target_height_fm': target, 'recommended_count': pick['count'],
+    options = [s for row in rows for s in row['bracket']]
+    height_choice = min(options, key=lambda s: (abs(s['signed_height_error_fm']), len(s['pieces'])))
+    angle_choice = min(options, key=lambda s: (abs(s['signed_angle_error_arcsec']), len(s['pieces'])))
+    tolerance_report = (None if tolerance is None else
+                        within_tolerance(table, length, angle, cb, jb, tolerance))
+    return {'tolerance': tolerance_report, 'height_choice': height_choice, 'angle_choice': angle_choice, 'status': status, 'target_height_fm': target, 'recommended_count': pick['count'],
             'search': 'bitset' if table.dense else 'sparse', 'by_count': rows}
 
 
@@ -242,6 +366,28 @@ def render(result):
         if row['more_stacks']:
             print('       仍有并列组合。使用 --samples 展开更多。')
     print('* 为最小堆高偏差下的最少块数。')
+    print('逐块数的目标邻域（堆高 mm，名义角差 ″）')
+    labels = {'below':'下侧', 'above':'上侧', 'matched':'命中'}
+    for row in result['by_count']:
+        parts = [f"{labels[s['side']]} {s['height_nm']/NM_PER_MM:.6f} ({s['signed_angle_error_arcsec']:+.4f}″)"
+                 for s in row['bracket']]
+        print(f"  {row['count']} 块  " + '  /  '.join(parts))
+    for key, label in [('height_choice','按堆高最近'), ('angle_choice','按名义角最近')]:
+        s = result[key]
+        print(f"{label}  {s['height_nm']/NM_PER_MM:.6f} mm  {s['angle_deg']:.8f}°  "
+              + (' + '.join(s['pieces']) or '空堆'))
+
+
+    tol = result['tolerance']
+    if tol:
+        print(f"目标角允差 ±{tol['requested_arcsec']}″，检查 {tol['heights_examined']} 个可达高度。")
+        if tol['stack'] is None:
+            print('给定库存及块数限制内，没有整个误差区间都满足允差的组合。')
+        else:
+            s = tol['stack']
+            pieces = ' + '.join(s['pieces']) or '空堆'
+            print(f"允差内最少 {len(s['pieces'])} 块  {pieces}  "
+                  f"最坏角差 {s['worst_angle_error_arcsec']:.5f}″")
 
 
 def unique_keys(items):
@@ -258,11 +404,12 @@ def main():
     parser.add_argument('input', type=Path, help='UTF-8 JSON 设置与库存')
     parser.add_argument('--json', action='store_true', help='输出结构化报告')
     parser.add_argument('--samples', type=int, default=4, help='各块数最多展示的并列组合（1–200）')
+    parser.add_argument('--tolerance-arcsec', metavar='角秒', help='筛选整个误差区间均在目标角允差内的配组')
     args = parser.parse_args()
     try:
         settings = json.loads(args.input.read_text(encoding='utf-8'), parse_float=Decimal,
                               object_pairs_hook=unique_keys)
-        result = plan(settings, args.samples)
+        result = plan(settings, args.samples, args.tolerance_arcsec)
     except (ValueError, OSError, RecursionError) as err:
         parser.exit(2, f'输入或搜索失败：{err}\n')
     if args.json:

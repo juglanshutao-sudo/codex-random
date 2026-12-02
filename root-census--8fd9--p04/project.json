@@ -31,7 +31,7 @@
   ],
   "v1_commit": "ee215ba428be62bf6ec8bf9e4d6e8b40817cbfbf",
   "verified_code_commit": "ee37e5d9c66c749c4855d4bcd57ff21a19352a25",
-  "run": "python3 -B census.py --coeffs=9,-6,1",
+  "run": "python3 -B census.py --coeffs=9,-6,1 --left=0 --right=1",
   "demo": "results/stress.csv",
   "reviews": [
     "_lab/batches/20261202-8fd9f3ac07/reviews/P04/science_methods.md",
@@ -42,5 +42,6 @@
     "/root/science_methods",
     "/root/science_repro",
     "/root/science_sources"
-  ]
+  ],
+  "comparison_document": "CHARTER.md"
 }

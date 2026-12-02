@@ -1,0 +1,14 @@
+# SCORM package route inspection
+
+Prepared 2026-12-01 UTC. A course author preparing to import a local course ZIP needs to know which activities resolve from the package's declared organizations into playable local entries, how shared assets are referenced, and where invalid exports break that chain. Moodle's own test suite checks real package regressions. Time saved by this proposed tool has not been measured.
+
+| Studied source | Observation | Upstream blob |
+|---|---|---|
+| [Moodle package validation tests](https://github.com/moodle/moodle/blob/main/public/mod/scorm/tests/validatepackage_test.php) | Moodle tests failed imports when imsmanifest.xml is missing or placed under a subdirectory. | 04f266bf7de16cd627d89c951b229abe8ce63165 |
+| [Moodle manifest parser](https://github.com/moodle/moodle/blob/main/public/mod/scorm/datamodels/scormlib.php) | Core importer maps IDs to resources and parses organizations. | 4b52e540661953600e7574a89ff3b4dd9794380c |
+| [Adapt Learning SCORM 1.2 exporter](https://github.com/adaptlearning/adapt-contrib-spoor/blob/master/scorm/1.2/imsmanifest.xml) | Real template uses default organization, items and resource res1 with href index_lms.html. | a8f90695c353c0f5a6a2a24a33975055f98190d8 |
+| [pipwerks SCORM API wrapper](https://github.com/pipwerks/scorm-api-wrapper/blob/master/readme.md) | Documents LMS API abstraction and exit-state handling; launch-file availability does not validate learner tracking. | 7d67dbbe37f7e2bd0cf05ca37dddabdfa13c10d9 |
+
+Proposed core: read a SCORM package ZIP, resolve each organization and nested activity to its resource, compute transitive dependency closure and local file witnesses using applicable xml:base, distinguish containers, SCOs, assets and external URLs, and output JSON/CSV or readable launch list. Do not extract or execute content. Reject duplicate identifiers and ZIP ambiguities, report cycles, missing file paths, unreadable data and incorrect manifest placement. Unicode, directory-vs-file hrefs, query/fragment separation and base inheritance need explicit tests; map each local entry to the archive's actual case-sensitive name. External launches receive a distinct status. No claims of LMS API communication or 2004 sequencing conformance from a static result. Conditions: Python stdlib zipfile and XML parser, authentic export or cited template as the external sample, locally constructed malformed/control fixtures.
+
+Differentiation: not a generic package checksum or EPUB-link checker. The unit of work is a course organization; a resource shared by multiple SCOs must preserve all referring activities. Verify using Moodle's criteria and an independent traversal of an Adapt-style fixture. Claims checked against 528 and earlier shared registry records using SCORM/IMS, course-package and import concepts; refresh on registration.

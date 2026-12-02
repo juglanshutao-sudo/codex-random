@@ -50,3 +50,5 @@ python -B tools/oracle.py
 首条使用标准库。后两条为独立复验，需要 FreeType 及其 Python 绑定 freetype-py（Debian 可安装 python3-freetype 并使用 /usr/bin/python3）。[校样](evidence/panel.json)、[独立像素核对](evidence/oracle.txt)、[阶段记录](docs/stages.md)及[11 项测试结果](evidence/v3-tests.txt)已随项目保存。
 
 目录 `glyph-ration--8fd9--p08`。项目负责人为本批 P08。应用与自编材料采用 MIT 许可，原字库随附上游[公有领域声明](examples/COPYING)。
+
+[独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P08/)

@@ -1,6 +1,8 @@
 """Exact CNF chart parsing and 1-based random access to witnesses."""
 from collections import defaultdict
 from dataclasses import dataclass, field
+from itertools import chain, product
+from operator import attrgetter
 import json
 
 
@@ -29,7 +31,7 @@ class Grammar:
         if not symbol(self.start) or not isinstance(rules, list) or not rules:
             raise ValueError("开始符须为标识符，rules 须为非空数组")
         self.lexicon = defaultdict(list)
-        self.binary = []
+        self.by_pair = defaultdict(list)
         self.epsilon = None
         self.duplicates = []
         seen, declared = set(), set()
@@ -56,17 +58,33 @@ class Grammar:
             if kind == "token":
                 self.lexicon[rhs[0]].append(rule)
             elif kind == "pair":
-                self.binary.append(rule)
+                self.by_pair[rhs].append(rule)
             else:
                 self.epsilon = rule
         if self.start not in declared:
             raise ValueError("开始符缺少产生式")
-        for rule in self.binary:
+        for rule in chain.from_iterable(self.by_pair.values()):
             for name in rule.rhs:
                 if name not in declared:
                     raise ValueError(f"规则 #{rule.number} 引用了未定义的非终结符 {name}")
                 if self.epsilon and name == self.start:
                     raise ValueError(f"规则 #{rule.number} 引用了可空开始符 {name}")
+
+    def matching_rules(self, left, right):
+        """Return rule-number-ordered matches and the number of pair candidates tried."""
+        pair_count = len(left) * len(right)
+        if pair_count == 1:
+            pair = next(iter(left)), next(iter(right))
+            return self.by_pair.get(pair, ()), 1
+        if pair_count <= len(self.by_pair):
+            buckets = [self.by_pair[pair] for pair in product(left, right) if pair in self.by_pair]
+            probes = pair_count
+        else:
+            buckets = [rules for (a,b), rules in self.by_pair.items() if a in left and b in right]
+            probes = len(self.by_pair)
+        if len(buckets) == 1:
+            return buckets[0], probes
+        return sorted(chain.from_iterable(buckets), key=attrgetter("number")), probes
 
     def parse(self, tokens):
         if not isinstance(tokens, list) or not all(token(t) for t in tokens):
@@ -97,6 +115,7 @@ class Forest:
         self.cells = {}
         self.node_count = 0
         self.family_count = 0
+        self.pair_probes = 0
         n = len(tokens)
         if n == 0 and grammar.epsilon:
             self._add(0, 0, grammar.epsilon)
@@ -109,10 +128,11 @@ class Forest:
                 for cut in range(begin + 1, end):
                     left, right = self.cells.get((begin, cut)), self.cells.get((cut, end))
                     if left and right:
-                        for rule in grammar.binary:
+                        rules, probes = grammar.matching_rules(left, right)
+                        self.pair_probes += probes
+                        for rule in rules:
                             a, b = rule.rhs
-                            if a in left and b in right:
-                                self._add(begin, end, rule, left[a], right[b])
+                            self._add(begin, end, rule, left[a], right[b])
         self.root = self.cells.get((0, n), {}).get(grammar.start)
         self.count = self.root.count if self.root else 0
 
@@ -163,6 +183,27 @@ class Forest:
         return {"rank": str(rank), "tree": "".join(brackets), "steps": steps}
 
 
+    def compare(self, first, second):
+        # In this grammar every step in one tree has a distinct token span.
+        left, right = (self.witness(rank) for rank in (first, second))
+        by_span = [{tuple(step["span"]): step for step in w["steps"]} for w in (left, right)]
+        differences, choices = [], []
+        spans = sorted(by_span[0].keys() | by_span[1].keys(), key=lambda s: (s[0], -s[1]))
+        for span in spans:
+            a, b = (index.get(span) for index in by_span)
+            if a == b:
+                continue
+            differences.append({"span": list(span), "first": a, "second": b})
+            if a and b and a["lhs"] == b["lhs"]:
+                choices.append(span)
+        # Common tree spans are nested or disjoint. In preorder a changed parent
+        # contains a smaller changed choice iff its next listed choice starts inside.
+        minimal = [list(span) for i, span in enumerate(choices)
+                   if i + 1 == len(choices) or choices[i + 1][0] >= span[1]]
+        return {"ranks": [str(first), str(second)], "minimal_choices": minimal,
+                "differences": differences}
+
+
 def unique_object(pairs):
     data = {}
     for key, value in pairs:
@@ -170,6 +211,14 @@ def unique_object(pairs):
             raise ValueError(f"JSON 对象字段重复 {key!r}")
         data[key] = value
     return data
+
+
+def rule_text(step):
+    rhs = " ".join(step["rhs"])
+    if step["kind"] == "token":
+        rhs = json.dumps(rhs, ensure_ascii=False)
+    cut = f'　切分 {step["split"]}' if "split" in step else ""
+    return f'{step["lhs"]} → {rhs or "ε"}{cut}'
 
 
 def human_report(data):
@@ -188,11 +237,23 @@ def human_report(data):
         lines.extend(["", f'树 #{item["rank"]}　{item["tree"]}', "最左推导　按下列顺序展开"])
         for step in item["steps"]:
             i, j = step["span"]
-            rhs = " ".join(step["rhs"])
-            if step["kind"] == "token":
-                rhs = json.dumps(rhs, ensure_ascii=False)
-            cut = f'　切分 {step["split"]}' if "split" in step else ""
-            lines.append(f'  #{step["rule"]:<3} [{i},{j})　{step["lhs"]} → {rhs or "ε"}{cut}')
+            lines.append(f'  #{step["rule"]:<3} [{i},{j})　{rule_text(step)}')
+    if "comparison" in data:
+        diff = data["comparison"]
+        a, b = diff["ranks"]
+        lines.append(f"\n见证差异　树 #{a} 与 #{b}")
+        if not diff["differences"]:
+            lines.append("两棵树的全部规则与切分一致")
+        for i, j in diff["minimal_choices"]:
+            excerpt = json.dumps(data["tokens"][i:j], ensure_ascii=False)
+            lines.append(f"最小共同选择区间 [{i},{j})　{excerpt}")
+        for row in diff["differences"]:
+            i, j = row["span"]
+            lines.append(f"  [{i},{j})")
+            for side, rank in zip(("first", "second"), (a, b)):
+                step = row[side]
+                detail = f'规则 #{step["rule"]}　{rule_text(step)}' if step else "无此区间"
+                lines.append(f"    树 #{rank}　{detail}")
     return "\n".join(lines)
 
 
@@ -206,6 +267,8 @@ def main():
     cli.add_argument("tokens", help="JSON token 数组，或 - 从标准输入读取")
     cli.add_argument("--tree", metavar="K", type=int, action="append", default=[],
                      help="提取从 1 开始的第 K 棵树，可重复")
+    cli.add_argument("--compare", metavar=("A", "B"), type=int, nargs=2,
+                     help="按词元区间对比两棵指定序号的树，标出最小共同选择区间")
     cli.add_argument("--chart", action="store_true", help="列出所有非空图表格")
     cli.add_argument("--json", action="store_true", help="输出 JSON，计数和树序号为十进制字符串")
     args = cli.parse_args()
@@ -219,6 +282,8 @@ def main():
                   "accepted": bool(forest.count), "nodes": forest.node_count,
                   "families": forest.family_count, "duplicate_rules": grammar.duplicates,
                   "witnesses": [forest.witness(rank) for rank in args.tree]}
+        if args.compare:
+            report["comparison"] = forest.compare(*args.compare)
         if args.chart:
             report["chart"] = forest.chart()
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else human_report(report))

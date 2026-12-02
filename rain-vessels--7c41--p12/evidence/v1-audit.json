@@ -1,0 +1,69 @@
+{
+  "seed": 24617,
+  "sha256": "415784c9deffdad6b55e1456de8dbbe33198a5d988c61013b64af04f576d2b81",
+  "frames": 768000,
+  "rate": 24000,
+  "drops": 223,
+  "vessels": {
+    "glaze": {
+      "drops": 52,
+      "left_rms_lsb": 1263.4997179585162,
+      "right_rms_lsb": 301.5939353930802,
+      "max_fill": 1.0
+    },
+    "zinc": {
+      "drops": 116,
+      "left_rms_lsb": 1578.3583595240425,
+      "right_rms_lsb": 1484.7223208810447,
+      "max_fill": 1.0
+    },
+    "jar": {
+      "drops": 55,
+      "left_rms_lsb": 265.6685383239956,
+      "right_rms_lsb": 1187.3822242549206,
+      "max_fill": 1.0
+    }
+  },
+  "sections": [
+    {
+      "name": "初试",
+      "rms_dbfs": -32.86284422550174,
+      "drops": 3
+    },
+    {
+      "name": "瓦缝",
+      "rms_dbfs": -25.89539469087348,
+      "drops": 38
+    },
+    {
+      "name": "檐流",
+      "rms_dbfs": -19.774320879998506,
+      "drops": 172
+    },
+    {
+      "name": "退水",
+      "rms_dbfs": -29.962456178093632,
+      "drops": 7
+    },
+    {
+      "name": "余滴",
+      "rms_dbfs": -35.634019980797454,
+      "drops": 3
+    }
+  ],
+  "max_stem_sum_error_lsb": 1,
+  "boundary": {
+    "first_overflow": 2.49,
+    "level_after_four_seconds": 6.14421235332821e-06
+  },
+  "identical_recipe_files": 7,
+  "zero_arrivals_pcm_nonzero": 0,
+  "playback": {
+    "player": "ffplay / SDL disk audio driver",
+    "returncode": 0,
+    "audio_frames_captured": 768000,
+    "first_to_last_nonzero_frames_matched": 713345,
+    "device_padding_frames": 1024,
+    "capture_sha256": "8290f48215d4f0f3cc27184389ae93ad7d47c85f9de2fde5c934847d52a4db77"
+  }
+}
