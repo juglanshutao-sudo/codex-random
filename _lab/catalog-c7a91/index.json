@@ -1,5 +1,5 @@
 {
-  "project_tree_digest_sha256": "bfcf606e578bb728a16120ceab4e04b6a1038fff4f386f9e535bd9bb11b02749",
+  "project_tree_digest_sha256": "ae60d83df6e93a40b09017ce4df919cce2cfc43a61faa6af0b2638e048f2b49e",
   "projects": [
     {
       "batch": "",
@@ -36,6 +36,62 @@
       "title": "弯心 · 雁岭能量赛"
     },
     {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "asian-control--c7a91--p03",
+      "git_tree": "df79dd8ea0464a2d667ce964f2635dc86cfecf51",
+      "links": {
+        "evidence": "asian-control--c7a91--p03/evidence/v0-batches.csv",
+        "guide": "asian-control--c7a91--p03/README.md",
+        "review": "asian-control--c7a91--p03/reviews/review_literature.md",
+        "run": "asian-control--c7a91--p03/study.py"
+      },
+      "manifest": {
+        "category": "F",
+        "core_mechanism": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
+        "description": "用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。",
+        "entrypoint": "study.py",
+        "evidence": [
+          "evidence/v0-batches.csv",
+          "evidence/study/summary.json",
+          "evidence/study/trials.csv",
+          "evidence/study/reference.csv",
+          "evidence/study/diagnostic.png"
+        ],
+        "id": "20261202-c7a91-P03",
+        "keywords": [
+          "Monte Carlo",
+          "Asian option",
+          "variance reduction",
+          "control variate"
+        ],
+        "license": "MIT",
+        "main_user_action": "重放预登记实验或改变先导预算，检查原始重复、区间及效率。",
+        "name": "路径平均的控制变量",
+        "owner": "/root/p03",
+        "project_id": "20261202-c7a91-P03",
+        "project_path": "asian-control--c7a91--p03",
+        "run": "python -B study.py --out my-study",
+        "slot": "P03",
+        "source_sha256": {
+          "asian.py": "c65d64af18257c837e24103375b48516b21bdf49f754b7b03c35d5d711f611ec",
+          "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2",
+          "study.py": "05c9bd5553df664760313a7463c07abc5d58e380e71f8e44b6d46bf3351c30f2"
+        },
+        "status": "review",
+        "test": "python -B -m unittest -v",
+        "type": "research",
+        "version": "1.0.0"
+      },
+      "sources": {
+        "README.md": "88e34663102da87e65b186a12954a0d52228eef4",
+        "project.json": "a0328f653a8459466a23cc2c5c11d926178499ad"
+      },
+      "status": "review",
+      "summary": "用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。",
+      "title": "路径平均的控制变量"
+    },
+    {
       "batch": "",
       "category": "物理与测量",
       "directory": "chladni-sand-lab",
@@ -70,6 +126,65 @@
       "title": "悬衡 · Counterpoise"
     },
     {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "coverage-shift--c7a91--p02",
+      "git_tree": "90b81821b54d03cf35e11c027fbdbd42327d2947",
+      "links": {
+        "evidence": "coverage-shift--c7a91--p02/protocol.json",
+        "guide": "coverage-shift--c7a91--p02/README.md",
+        "review": "coverage-shift--c7a91--p02/reviews/review_literature.md",
+        "run": "coverage-shift--c7a91--p02/study.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "F",
+        "core_mechanism": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
+        "description": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
+        "entrypoint": "study.py",
+        "evidence": [
+          "protocol.json",
+          "evidence/v0_quantiles.csv",
+          "evidence/study/blocks.csv",
+          "evidence/study/report.json",
+          "evidence/study/coverage.png",
+          "evidence/demo/targets.csv",
+          "evidence/tests.txt"
+        ],
+        "id": "20261202-c7a91-P02",
+        "keywords": [
+          "covariate shift",
+          "split conformal",
+          "block bootstrap"
+        ],
+        "main_user_action": "运行受控迁移实验，自定义迁移强度，再回放单个校准块的目标预测",
+        "name": "迁移分布的覆盖率",
+        "owner": "/root/p02",
+        "project_id": "20261202-c7a91-P02",
+        "project_path": "coverage-shift--c7a91--p02",
+        "purpose": "研究者量化校准迁移对预测区间可靠性的影响",
+        "result": "在声明范围内获得支持",
+        "run": "python study.py run --out my-study",
+        "schema_version": "1.0",
+        "slot": "P02",
+        "status": "review",
+        "technology": [
+          "Python",
+          "NumPy",
+          "SciPy",
+          "Matplotlib"
+        ],
+        "version": "V1"
+      },
+      "sources": {
+        "README.md": "2fbd60ab1c8274c19f12358b286a8882b10efa7a",
+        "project.json": "e6cdf5590401f7e55f23b1f57e77e0ff0a0b8198"
+      },
+      "status": "review",
+      "summary": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
+      "title": "迁移分布的覆盖率"
+    },
+    {
       "batch": "",
       "category": "铁路与调车",
       "directory": "crossing-lines",
@@ -87,6 +202,59 @@
       "title": "交会线 · Crossing Lines"
     },
     {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "cue-parts--c7a91--p07",
+      "git_tree": "3a874ff63bf33aab7f58d2dd47e9db6eac3f30fc",
+      "links": {
+        "demo": "cue-parts--c7a91--p07/evidence/demo/part.html",
+        "evidence": "cue-parts--c7a91--p07/evidence/v0-observation.json",
+        "guide": "cue-parts--c7a91--p07/README.md",
+        "run": "cue-parts--c7a91--p07/cueparts.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "按 TEI 文档顺序构建场内发声、动作事件和归一化尾词索引，合并多人归属，定位接词歧义",
+        "demo": "evidence/demo/part.html",
+        "description": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
+        "entrypoint": "cueparts.py",
+        "evidence": [
+          "evidence/v0-observation.json",
+          "evidence/test-v1.txt",
+          "evidence/print-v1.json",
+          "evidence/print/part.pdf",
+          "evidence/stages.md"
+        ],
+        "id": "20261202-c7a91-P07",
+        "keywords": [
+          "TEI",
+          "戏剧",
+          "排练",
+          "接词",
+          "打印"
+        ],
+        "license": "MIT",
+        "main_user_action": "列出演员角色并按所选角色导出分场 HTML、打印版与接词数据",
+        "name": "角色排练分本",
+        "owner": "/root/p07",
+        "project_id": "20261202-c7a91-P07",
+        "project_path": "cue-parts--c7a91--p07",
+        "purpose": "戏剧教师与排练助理制作可分发的演员个人本",
+        "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
+        "slot": "P07",
+        "status": "review",
+        "version": "V1"
+      },
+      "sources": {
+        "README.md": "7aac42913896c44301d0c7037b43b0908719bb51",
+        "project.json": "9b5935c225df1ad654ff0aeea3ea01178d6d0ce5"
+      },
+      "status": "review",
+      "summary": "从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。",
+      "title": "角色排练分本"
+    },
+    {
       "batch": "",
       "category": "推理与叙事",
       "directory": "cutback-room",
@@ -102,6 +270,123 @@
       "status": "历史收录",
       "summary": "用场记还原五格底片的先后顺序，再把录音配回镜头。",
       "title": "倒片室 · Cutback Room"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "description-gap--c7a91--p05",
+      "git_tree": "abc67ff979ad02efb3e775c82b83263ba6df3fba",
+      "links": {
+        "demo": "description-gap--c7a91--p05/evidence/demo/session.txt",
+        "evidence": "description-gap--c7a91--p05/evidence/v0-trials.csv",
+        "guide": "description-gap--c7a91--p05/README.md",
+        "run": "description-gap--c7a91--p05/run.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。",
+        "demo": "evidence/demo/session.txt",
+        "description": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
+        "entrypoint": "run.py",
+        "evidence": [
+          "evidence/v0-trials.csv",
+          "evidence/v1-scale.csv",
+          "evidence/demo/plan.json",
+          "evidence/voice/map-description.mp3",
+          "evidence/tests-v1.txt",
+          "docs/stages.md"
+        ],
+        "id": "20261202-c7a91-P05",
+        "inputs_outputs": "WebVTT 与有时长的脚本输出为 TSV 录制单、WebVTT 描述轨、纯文本及 JSON 缺口诊断",
+        "license": "MIT",
+        "main_user_action": "导入对白保护区及候选口述片段并导出录制单",
+        "name": "口述影像留白排程",
+        "owner": "/root/p05",
+        "project_id": "20261202-c7a91-P05",
+        "project_path": "description-gap--c7a91--p05",
+        "purpose": "口述影像录制编辑",
+        "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
+        "schema_version": "1.0",
+        "slot": "P05",
+        "stage": "V1",
+        "status": "review",
+        "technology": "Python 3.10+ standard library",
+        "version": "1.0.0"
+      },
+      "sources": {
+        "README.md": "d54ab0b4e54ed1246d0edc5292cc80e7f2d70609",
+        "project.json": "018ba6e6f20bc7fb3b0e9a895198f206760fea02"
+      },
+      "status": "review",
+      "summary": "在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。",
+      "title": "口述影像留白排程"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "digit-order--c7a91--p04",
+      "git_tree": "afa6d2e8f5426f13e3bee198fea114d5196cb873",
+      "links": {
+        "evidence": "digit-order--c7a91--p04/evidence/main/report.md",
+        "guide": "digit-order--c7a91--p04/README.md",
+        "review": "digit-order--c7a91--p04/reviews/review_literature.md",
+        "run": "digit-order--c7a91--p04/study.py"
+      },
+      "manifest": {
+        "attempt_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+        "based_on_coordination_commit": "e307b5e714059a2ca488620822d0eac155ae456f",
+        "batch_id": "20261202-c7a91",
+        "blocker_or_next_action": "负责人执行核心验证",
+        "category": "F",
+        "claim_event_id": "20261202-c7a91/P04/1",
+        "claim_sequence": 436,
+        "core_mechanism": "随机化低差异序列与普通蒙特卡洛在有效维度变化下的配对误差实验",
+        "description": "具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。",
+        "distinct_from_related_projects": [
+          "已有窄峰求积采用一维区间细分，本项目测高维网点维序"
+        ],
+        "entrypoint": "study.py",
+        "evidence": {
+          "raw": "evidence/main/trials.csv",
+          "registration": "docs/preregistration.json",
+          "report": "evidence/main/report.md",
+          "verification": "evidence/validation.txt"
+        },
+        "id": "20261202-c7a91-P04",
+        "inputs_outputs": "维度排列、样本预算、随机化重复→RMSE、误差分布和敏感性",
+        "keywords": [
+          "RQMC",
+          "Sobol",
+          "coordinate order",
+          "RMSE",
+          "effective dimension"
+        ],
+        "last_material_progress_at": "2026-12-01T18:16:26.543932+00:00",
+        "license": "MIT",
+        "main_user_action": "置换同一函数的输入维序，按相同预算重复估计积分",
+        "name": "拟随机积分的坐标次序",
+        "owner": "/root/p04",
+        "project_id": "20261202-c7a91-P04",
+        "project_path": "digit-order--c7a91--p04",
+        "purpose": "高维积分算法研究者",
+        "replaces_claim_event": null,
+        "run": "python study.py run --out reproduction",
+        "schema_version": "1.0",
+        "slot": "P04",
+        "status": "review",
+        "technical_form": "reproducible CPU experiment / CLI",
+        "transaction_id": "9fb16edf-09e7-4a3c-a158-123730b3e10b",
+        "version": "1.0.0",
+        "work_branch": "lab/batch-20261202-c7a91"
+      },
+      "sources": {
+        "README.md": "de071cad22dd1e09029df061881da0c0cbc73a0c",
+        "project.json": "299ff9754c89ec62bbc532fe8dbb40b5fe45d7cf"
+      },
+      "status": "review",
+      "summary": "具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。",
+      "title": "拟随机积分的坐标次序"
     },
     {
       "batch": "",
@@ -599,6 +884,58 @@
       "title": "孔谱工房 · 纸带音乐盒"
     },
     {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "phase-watch--c7a91--p08",
+      "git_tree": "4ab4194df37d7505f8f1c83008faafbc673d2834",
+      "links": {
+        "evidence": "phase-watch--c7a91--p08/evidence/v0-circle.json",
+        "guide": "phase-watch--c7a91--p08/README.md",
+        "run": "phase-watch--c7a91--p08/phase_watch.py"
+      },
+      "manifest": {
+        "category": "C",
+        "core_mechanism": "有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。",
+        "description": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
+        "entrypoint": "phase_watch.py",
+        "evidence": [
+          "evidence/v0-circle.json",
+          "evidence/stripe82/phase.svg",
+          "evidence/stripe82/coverage.json",
+          "evidence/boundaries/coverage.json",
+          "STAGES.md"
+        ],
+        "id": "20261202-c7a91-P08",
+        "keywords": [
+          "AAVSO Extended",
+          "RR Lyrae",
+          "圆周空档",
+          "多波段测光",
+          "观测计划"
+        ],
+        "license": "MIT for original software; separately credited observational data",
+        "main_user_action": "导入本地 AAVSO Extended、选择目标和波段、指定星历和规划时刻，读取各带缺口并审计源行。",
+        "name": "变星观测空档图",
+        "project_id": "20261202-c7a91-P08",
+        "project_path": "phase-watch--c7a91--p08",
+        "purpose": "编制观测计划的变星观测者",
+        "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
+        "schema_version": "1.0",
+        "slot": "P08",
+        "status": "review",
+        "technical_form": "离线 Python 标准库 CLI，生成 JSON、TSV 和独立 SVG",
+        "test": "python3 -m unittest discover -s tests -v",
+        "version": "1.0.0"
+      },
+      "sources": {
+        "README.md": "21db6b2563ad5aef7dff687478317fa03e1048c6",
+        "project.json": "f11044366b948b2fc7084204889ca0fa7db86813"
+      },
+      "status": "review",
+      "summary": "用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。",
+      "title": "变星观测空档图"
+    },
+    {
       "batch": "",
       "category": "物理与测量",
       "directory": "polar-room",
@@ -767,6 +1104,65 @@
       "status": "历史收录",
       "summary": "由围巾实物和破损织谱找出错误穿综，恢复旧花纹。",
       "title": "梭间织样修复所 · Selvedge Repair"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "C",
+      "directory": "service-delta--c7a91--p06",
+      "git_tree": "01bca2622d4991c2af1eb767eea6976a10aa5f86",
+      "links": {
+        "demo": "service-delta--c7a91--p06/evidence/demo/report.json",
+        "evidence": "service-delta--c7a91--p06/evidence/v0.json",
+        "guide": "service-delta--c7a91--p06/README.md",
+        "run": "service-delta--c7a91--p06/service_delta.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "C",
+        "core_mechanism": "应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集",
+        "demo": "evidence/demo/report.json",
+        "description": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
+        "entrypoint": "service_delta.py",
+        "evidence": [
+          "evidence/v0.json",
+          "evidence/demo/summary.csv",
+          "evidence/demo/changes.csv",
+          "evidence/mbta-audit.json",
+          "evidence/mbta-boundaries/report.json",
+          "evidence/v1-tests.txt",
+          "docs/stages.md"
+        ],
+        "id": "20261202-c7a91-P06",
+        "inputs_outputs": "本地 GTFS 目录或 ZIP、含首尾日期区间，输出 CSV 和 JSON 审计表",
+        "keywords": [
+          "static GTFS",
+          "service day",
+          "calendar exceptions",
+          "transit",
+          "multiset"
+        ],
+        "license": "MIT (original code, fictional GTFS inputs and documentation)",
+        "main_user_action": "选择两版 GTFS 和日期范围，检查路线方向汇总与例外行",
+        "name": "公交服务日变动账",
+        "owner": "/root/p06",
+        "project_id": "20261202-c7a91-P06",
+        "project_path": "service-delta--c7a91--p06",
+        "purpose": "审查节假日和时刻表改点的公交数据编辑",
+        "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
+        "schema_version": "1.0",
+        "slot": "P06",
+        "stage": "V1",
+        "status": "review",
+        "technology": "Python 3.11+ standard library",
+        "version": "1.0.0"
+      },
+      "sources": {
+        "README.md": "f50d8d089e343a49f476b738d16e9b58a2153391",
+        "project.json": "292f9c256031beecf27c3c592e2c71fd56a32eb5"
+      },
+      "status": "review",
+      "summary": "核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。",
+      "title": "公交服务日变动账"
     },
     {
       "batch": "",
@@ -1056,6 +1452,65 @@
       "status": "历史收录",
       "summary": "按潮汐周期选择可通航路线，为群岛投递信件并规划返程。",
       "title": "潮汐邮局 · Tidepost"
+    },
+    {
+      "batch": "20261202-c7a91",
+      "category": "F",
+      "directory": "trace-budget--c7a91--p01",
+      "git_tree": "4c8d4e95157fd09986994715439d9213f901ed1b",
+      "links": {
+        "demo": "trace-budget--c7a91--p01/evidence/main/crossover.png",
+        "evidence": "trace-budget--c7a91--p01/docs/preregistration.json",
+        "guide": "trace-budget--c7a91--p01/README.md",
+        "review": "trace-budget--c7a91--p01/reviews/review_literature.md",
+        "run": "trace-budget--c7a91--p01/run.py"
+      },
+      "manifest": {
+        "batch_id": "20261202-c7a91",
+        "category": "F",
+        "core_mechanism": "比较随机迹估计与低秩投影残差估计的固定查询代价",
+        "demo": "evidence/main/crossover.png",
+        "description": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
+        "entrypoint": "run.py",
+        "evidence": [
+          "docs/preregistration.json",
+          "evidence/main/summary.json",
+          "evidence/main/trials.csv",
+          "evidence/main/crossover.png",
+          "evidence/v0-controls.json",
+          "evidence/tests-v1.txt",
+          "docs/stages.md"
+        ],
+        "id": "20261202-c7a91-P01",
+        "inputs_outputs": "矩阵隐式算子与查询预算→逐次估计、误差和反例",
+        "keywords": [
+          "随机数值线性代数",
+          "矩阵迹",
+          "Hutch++",
+          "配对试验"
+        ],
+        "license": "MIT",
+        "main_user_action": "在指定矩阵乘预算下切换谱形并重算误差",
+        "name": "迹估计的预算账本",
+        "owner": "/root/p01",
+        "project_id": "20261202-c7a91-P01",
+        "project_path": "trace-budget--c7a91--p01",
+        "purpose": "数值线性代数研究者",
+        "run": "python run.py --out reproduced",
+        "slot": "P01",
+        "stage": "V1",
+        "status": "review",
+        "study_id": "trace-spectrum-crossover",
+        "technology": "Python / NumPy / Matplotlib",
+        "version": "1.0.0"
+      },
+      "sources": {
+        "README.md": "c12abe38e85eda3d239c0846b86bafea21f7b1fa",
+        "project.json": "66f8c7c0ad3aa2ea270c0b6c37e00dd4b53e15c0"
+      },
+      "status": "review",
+      "summary": "在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。",
+      "title": "迹估计的预算账本"
     },
     {
       "batch": "",

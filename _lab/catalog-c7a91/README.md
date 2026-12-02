@@ -1,8 +1,58 @@
 # 项目浏览 · c7a91 批次备用入口
 
-共收录 63 个目录，其中 0 个属于本批。阅读每项的使用说明可找到启动命令或离线打开方式。历史收录表示项目已存在于所选交付树中。
+共收录 71 个目录，其中 8 个属于本批。阅读每项的使用说明可找到启动命令或离线打开方式。历史收录表示项目已存在于所选交付树中。
 
 [项目索引和内容版本](index.json) · [生成说明](BUILD.md)
+
+## 本批 · 20261202-c7a91（8）
+
+**[迹估计的预算账本](../../trace-budget--c7a91--p01/)** · review
+
+在相同矩阵向量乘预算下，对比两种隐式迹估计器的误差与 QR 开销，保存配对试验、置信区间和对角反例。
+
+[使用说明](../../trace-budget--c7a91--p01/README.md) · [运行文件](../../trace-budget--c7a91--p01/run.py) · [演示](../../trace-budget--c7a91--p01/evidence/main/crossover.png) · [验证](../../trace-budget--c7a91--p01/docs/preregistration.json) · [审查](../../trace-budget--c7a91--p01/reviews/review_literature.md) · [源码](../../trace-budget--c7a91--p01/) · [元数据](../../trace-budget--c7a91--p01/project.json)
+
+**[迁移分布的覆盖率](../../coverage-shift--c7a91--p02/)** · review
+
+在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。
+
+[使用说明](../../coverage-shift--c7a91--p02/README.md) · [运行文件](../../coverage-shift--c7a91--p02/study.py) · [验证](../../coverage-shift--c7a91--p02/protocol.json) · [审查](../../coverage-shift--c7a91--p02/reviews/review_literature.md) · [源码](../../coverage-shift--c7a91--p02/) · [元数据](../../coverage-shift--c7a91--p02/project.json)
+
+**[路径平均的控制变量](../../asian-control--c7a91--p03/)** · review
+
+用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。
+
+[使用说明](../../asian-control--c7a91--p03/README.md) · [运行文件](../../asian-control--c7a91--p03/study.py) · [验证](../../asian-control--c7a91--p03/evidence/v0-batches.csv) · [审查](../../asian-control--c7a91--p03/reviews/review_literature.md) · [源码](../../asian-control--c7a91--p03/) · [元数据](../../asian-control--c7a91--p03/project.json)
+
+**[拟随机积分的坐标次序](../../digit-order--c7a91--p04/)** · review
+
+具有解析真值的32维乘积积分研究，比较早序、倒序与独立均匀采样的误差。
+
+[使用说明](../../digit-order--c7a91--p04/README.md) · [运行文件](../../digit-order--c7a91--p04/study.py) · [验证](../../digit-order--c7a91--p04/evidence/main/report.md) · [审查](../../digit-order--c7a91--p04/reviews/review_literature.md) · [源码](../../digit-order--c7a91--p04/) · [元数据](../../digit-order--c7a91--p04/project.json)
+
+**[口述影像留白排程](../../description-gap--c7a91--p05/)** · review
+
+在教学视频的自然留白内为定长录音选择画面窗口，导出录制单、可交换的描述轨和带来源的改稿诊断。
+
+[使用说明](../../description-gap--c7a91--p05/README.md) · [运行文件](../../description-gap--c7a91--p05/run.py) · [演示](../../description-gap--c7a91--p05/evidence/demo/session.txt) · [验证](../../description-gap--c7a91--p05/evidence/v0-trials.csv) · [源码](../../description-gap--c7a91--p05/) · [元数据](../../description-gap--c7a91--p05/project.json)
+
+**[公交服务日变动账](../../service-delta--c7a91--p06/)** · review
+
+核查两个 GTFS 发布版本在指定服务日期的固定时刻首站发车增减，提供班次和日历行级溯源。
+
+[使用说明](../../service-delta--c7a91--p06/README.md) · [运行文件](../../service-delta--c7a91--p06/service_delta.py) · [演示](../../service-delta--c7a91--p06/evidence/demo/report.json) · [验证](../../service-delta--c7a91--p06/evidence/v0.json) · [源码](../../service-delta--c7a91--p06/) · [元数据](../../service-delta--c7a91--p06/project.json)
+
+**[角色排练分本](../../cue-parts--c7a91--p07/)** · review
+
+从 TEI 戏剧按角色生成带接词、场内重复提示和动作的排练本。
+
+[使用说明](../../cue-parts--c7a91--p07/README.md) · [运行文件](../../cue-parts--c7a91--p07/cueparts.py) · [演示](../../cue-parts--c7a91--p07/evidence/demo/part.html) · [验证](../../cue-parts--c7a91--p07/evidence/v0-observation.json) · [源码](../../cue-parts--c7a91--p07/) · [元数据](../../cue-parts--c7a91--p07/project.json)
+
+**[变星观测空档图](../../phase-watch--c7a91--p08/)** · review
+
+用已知星历诊断多波段实测的相位覆盖情况并给出下一次补测时间窗。
+
+[使用说明](../../phase-watch--c7a91--p08/README.md) · [运行文件](../../phase-watch--c7a91--p08/phase_watch.py) · [验证](../../phase-watch--c7a91--p08/evidence/v0-circle.json) · [源码](../../phase-watch--c7a91--p08/) · [元数据](../../phase-watch--c7a91--p08/project.json)
 
 ## 动作与关卡（1）
 
