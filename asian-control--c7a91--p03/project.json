@@ -13,7 +13,7 @@
   "project_path": "asian-control--c7a91--p03",
   "owner": "/root/p03",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "type": "research",
   "keywords": [
     "Monte Carlo",
@@ -47,5 +47,13 @@
   "demo": "evidence/bounded/diagnostic.png",
   "demo_data": "evidence/bounded/summary.json",
   "original_population_conclusion": "refuted: unrestricted estimator has infinite second moment and undefined mean in the continuous model",
-  "followup_scope": "post-review exploratory comparison; both revised estimators have finite variance"
+  "followup_scope": "post-review exploratory comparison; both revised estimators have finite variance",
+  "stage": "V3",
+  "batch_id": "20261202-c7a91",
+  "review": "reviews/README.md",
+  "independent_review_records": [
+    "reviews/final-literature.md",
+    "reviews/final-method.md",
+    "reviews/final-replay.md"
+  ]
 }
