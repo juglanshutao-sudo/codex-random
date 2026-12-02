@@ -20,14 +20,26 @@
   ],
   "project_path": "steady-slew--c1d9afb7--p03",
   "work_branch": "batch/20261201-c1d9afb7",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T02:23:24.261524+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:35:57.127435+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "完成独立终审并核对远端索引",
+  "blocker_or_next_action": "已核实默认分支、16 项目录、索引与审查链接。",
   "risks": [
     "非线性限幅；公平整定",
     "短时/长时饱和的结论是否相同"
   ],
   "validation": "核查解析阶跃与多条件配对试验",
-  "evidence": "V3 受审源码 34694228"
+  "evidence": "已在新 fetch 的 main 和批次分支核对源码、成品、审查与目录清单。",
+  "reviewed_source_commit": "3469422846a135309d0978886e00f828c7e91e5e",
+  "integrated_main_commit": "c32949dcf30b998c97d41ecddd161372cdbe8f7a",
+  "reviewers": [
+    "/root",
+    "/root/review_literature",
+    "/root/review_method",
+    "/root/review_reproduce"
+  ],
+  "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/c32949dcf30b998c97d41ecddd161372cdbe8f7a/steady-slew--c1d9afb7--p03",
+  "review_url": "https://github.com/juglanshutao-sudo/codex-random/blob/c32949dcf30b998c97d41ecddd161372cdbe8f7a/steady-slew--c1d9afb7--p03/REVIEW.md",
+  "batch_report": "https://github.com/juglanshutao-sudo/codex-random/blob/c32949dcf30b998c97d41ecddd161372cdbe8f7a/_lab/batches/20261201-c1d9afb7/report.md",
+  "demonstration": "https://github.com/juglanshutao-sudo/codex-random/blob/c32949dcf30b998c97d41ecddd161372cdbe8f7a/steady-slew--c1d9afb7--p03/evidence/sensitivity/map.png"
 }
