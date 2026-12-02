@@ -14,6 +14,7 @@ def preview(s):
 
 class Cursor:
     def __init__(self, certificate):
+        self.certificate = certificate
         self.machine = certificate["machine"]
         self.end = certificate["steps"]
         self.time = 0
@@ -32,8 +33,20 @@ class Cursor:
     def row(self):
         pc, data = self.state
         label = f"t={self.time}  pc={pc}  queue={preview(data)}"
-        if not data:
-            return label + "  [halt]"
+        if self.time == self.end:
+            limits = self.certificate["limits"]
+            outcome = self.certificate["outcome"]
+            if outcome == "halt":
+                reason = "halt: empty queue"
+            elif outcome == "repeat":
+                reason = f'repeat: same state as t={self.certificate["repeat_from"]}'
+            elif outcome == "step_limit":
+                reason = f'step_limit: {self.time}/{limits["steps"]} steps used; unknown'
+            else:
+                added = len(self.machine["program"][pc]) if data[0] == "1" else 0
+                needed = len(data) - 1 + added
+                reason = f'cell_limit: next queue needs {needed} bits, cap {limits["cells"]}; unknown'
+            return label + f"  [{reason}]"
         rule = self.machine["program"][pc]
         append = rule if data[0] == "1" else ""
         return label + f"  | head={data[0]}  rule={preview(rule)}  append={preview(append)}"
