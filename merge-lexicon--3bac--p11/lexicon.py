@@ -1,6 +1,7 @@
 """Deterministic word-bounded byte-pair training and replay."""
 from collections import Counter
 from dataclasses import asdict, dataclass
+import heapq
 import json
 import os
 from pathlib import Path
@@ -64,12 +65,13 @@ class Model:
         self.payload = [bytes([b]) for b in range(256)]
         if len(self.rules) > MAX_RULES:
             raise ValueError("too many rules")
-        pairs = set()
+        self.ranks = {}
+        self.uniform_rules = {}
         for rank, rule in enumerate(self.rules):
             pair = rule.left, rule.right
             if not all(integer(token, 0, 255 + rank) for token in pair):
                 raise ValueError(f"rule {rank} has invalid operand")
-            if pair in pairs or any(token in SPACE for token in pair if token < 256):
+            if pair in self.ranks or any(token in SPACE for token in pair if token < 256):
                 raise ValueError(f"rule {rank} repeats a pair or crosses whitespace")
             if not (type(rule.adjacent) is int and type(rule.replacements) is int
                     and 1 <= rule.replacements <= rule.adjacent <= 2 * rule.replacements):
@@ -79,8 +81,10 @@ class Model:
             payload = self.payload[rule.left] + self.payload[rule.right]
             if len(payload) > MAX_TOKEN_BYTES:
                 raise ValueError(f"rule {rank} exceeds the token length limit")
-            pairs.add(pair)
+            self.ranks[pair] = rank
             self.payload.append(payload)
+            if payload.count(payload[:1]) == len(payload):
+                self.uniform_rules.setdefault(payload[0], []).append((rank, pair))
 
     def save(self, path):
         record = {"format": FORMAT, "boundary": BOUNDARY,
@@ -108,20 +112,79 @@ class Model:
                 raise ValueError("malformed rule")
         return cls(Rule(**row) for row in rows)
 
+    def _uniform_ids(self, symbol, count):
+        # Until an odd remainder appears the entire sequence is one (ID, count).
+        ids = None
+        for rank, pair in self.uniform_rules.get(symbol, ()):
+            token = 256 + rank
+            if ids is not None:
+                ids = replace_pair(ids, pair, token)
+            elif pair == (symbol, symbol) and count > 1:
+                count, remainder = divmod(count, 2)
+                if remainder:
+                    ids = [token] * count + [symbol]
+                symbol = token
+        return [symbol] * count if ids is None else ids
+
+    def _piece_ids(self, piece):
+        # Maintain neighbors by original byte index. The left index survives a merge.
+        size = len(piece)
+        if size == 1 or not self.rules:
+            return piece
+        if piece[0] == piece[1] and piece.count(piece[:1]) == size:
+            return self._uniform_ids(piece[0], size)
+        pending = []
+        for left, pair in enumerate(zip(piece, piece[1:])):
+            rank = self.ranks.get(pair)
+            if rank is not None:
+                pending.append((rank, left, left + 1))
+        if not pending:
+            return piece
+        heapq.heapify(pending)
+        ids = list(piece)
+        previous = list(range(-1, size - 1))
+        following = list(range(1, size + 1))
+
+        def schedule(left, right):
+            if left >= 0 and right < size:
+                rank = self.ranks.get((ids[left], ids[right]))
+                if rank is not None:
+                    heapq.heappush(pending, (rank, left, right))
+
+        while pending:
+            rank, left, right = heapq.heappop(pending)
+            rule = self.rules[rank]
+            if following[left] != right or ids[left] != rule.left or ids[right] != rule.right:
+                continue
+            ids[left] = 256 + rank
+            ids[right] = -1
+            following[left] = following[right]
+            if following[left] < size:
+                previous[following[left]] = left
+            schedule(previous[left], left)
+            schedule(left, following[left])
+        return [token for token in ids if token >= 0]
+
     def encode(self, data):
         result = []
         for match in PIECES.finditer(data):
-            ids = list(match.group())
-            for rank, rule in enumerate(self.rules):
-                if len(ids) < 2:
-                    break
-                ids = replace_pair(ids, (rule.left, rule.right), 256 + rank)
             start = match.start()
-            for token in ids:
+            for token in self._piece_ids(match.group()):
                 end = start + len(self.payload[token])
                 result.append(Span(token, start, end))
                 start = end
         return result
+
+    def rule_usage(self, spans):
+        """Propagate root frequencies down the rule DAG in descending rank."""
+        counts = Counter(span.token for span in spans)
+        for rank in reversed(range(len(self.rules))):
+            frequency = counts[256 + rank]
+            if frequency:
+                rule = self.rules[rank]
+                counts[rule.left] += frequency
+                counts[rule.right] += frequency
+        return [counts[256 + rank] for rank in range(len(self.rules))]
 
     def decode(self, ids):
         if type(ids) is not list or any(not integer(i, 0, len(self.payload) - 1) for i in ids):

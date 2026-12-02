@@ -1,0 +1,68 @@
+{
+  "python": "3.12.14",
+  "results": [
+    {
+      "case": "harbor-heldout",
+      "merges": 64,
+      "bytes": 5400,
+      "input_sha256": "d1555f8d14b8373fbb2e7635269bc347d1bcf77eb0ac51b66dab88fe1be23704",
+      "tokens": 3520,
+      "spans_equal": true,
+      "seconds": {
+        "rank_scan": [
+          0.0236219,
+          0.0223928,
+          0.02503
+        ],
+        "ranked_neighbors": [
+          0.0217204,
+          0.0078903,
+          0.0048073
+        ]
+      },
+      "median_ratio_scan_over_ranked_neighbors": 2.99
+    },
+    {
+      "case": "synthetic-wide-vocab",
+      "merges": 512,
+      "bytes": 8157,
+      "input_sha256": "3249aef3a0cdd4d1b031c114970c020dbe97faa59d6969b699498b0ecc7ddbe7",
+      "tokens": 5438,
+      "spans_equal": true,
+      "seconds": {
+        "rank_scan": [
+          0.2536188,
+          0.6127011,
+          0.4637199
+        ],
+        "ranked_neighbors": [
+          0.0113203,
+          0.0138418,
+          0.0131386
+        ]
+      },
+      "median_ratio_scan_over_ranked_neighbors": 35.29
+    },
+    {
+      "case": "identical-byte-run",
+      "merges": 10,
+      "bytes": 4096,
+      "input_sha256": "c93eee2d0db02f10acc7460d9576e122dcf8cd53c4bf8dfcae1b3e74ebcfff5a",
+      "tokens": 4,
+      "spans_equal": true,
+      "seconds": {
+        "rank_scan": [
+          0.0009,
+          0.0010168,
+          0.0009065
+        ],
+        "ranked_neighbors": [
+          0.0001004,
+          0.0002173,
+          6.58e-05
+        ]
+      },
+      "median_ratio_scan_over_ranked_neighbors": 9.03
+    }
+  ]
+}
