@@ -10,6 +10,8 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
 
+from core import validate
+
 
 def one_minus_sinc_squared(cycles):
     z = math.pi * cycles
@@ -37,6 +39,7 @@ def average(width, frequency, harmonics, nx, ny, budget):
 
 
 def analyze(config, dest):
+    validate(config)
     dest.mkdir(parents=True, exist_ok=True)
     rows, roots = [], []
     for split in ("design", "holdout"):
@@ -77,4 +80,7 @@ if __name__ == "__main__":
     parser.add_argument("--protocol", type=Path, default=Path(__file__).with_name("protocol.json"))
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args()
-    analyze(json.loads(options.protocol.read_text()), options.out)
+    try:
+        analyze(json.loads(options.protocol.read_text()), options.out)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        parser.error(str(exc))

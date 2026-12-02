@@ -13,34 +13,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from core import METHODS, estimate, integral, samplers, square_side
+from core import METHODS, estimate, integral, samplers, square_side, validate
 
 DEFAULT = Path(__file__).with_name("protocol.json")
 COLORS = dict(zip(METHODS, ["#7b8590", "#087d78", "#b54523", "#4755a0"]))
 RAW = ["split", "budget", "frequency", "trial", "width_deg", "fine_axis", "local_deg", "world_deg",
        "phase1_rad", "phase3_rad", "truth", *METHODS]
-
-
-def validate(config):
-    for key in ("design_frequencies", "holdout_frequencies", "widths_deg", "budgets"):
-        values = config[key]
-        if not values or len(values) != len(set(values)) or not all(math.isfinite(v) for v in values):
-            raise ValueError(f"{key} must have distinct finite values")
-    for n in config["budgets"]:
-        square_side(n)
-    if config["trials"] < 2 or config["bootstrap"] < 199:
-        raise ValueError("need at least 2 trials and 199 bootstrap resamples")
-    widths = config["widths_deg"]
-    if widths != sorted(widths) or min(widths) < 0 or max(widths) > 90:
-        raise ValueError("widths must increase within [0,90]")
-    for split in ("design", "holdout"):
-        if min(config[f"{split}_frequencies"]) < 0:
-            raise ValueError("frequency in cycles per pixel must be nonnegative")
-        h = config[f"{split}_harmonics"]
-        if [order for order, _ in h] not in ([1], [1, 3]):
-            raise ValueError("supported harmonic orders are [1] or [1,3]")
-        if not all(math.isfinite(a) for _, a in h) or sum(abs(a) for _, a in h) > 0.5:
-            raise ValueError("total absolute amplitude must be finite and at most 0.5")
 
 
 def output_table(path, rows):
