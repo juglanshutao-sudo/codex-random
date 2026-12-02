@@ -6,6 +6,7 @@ const givenSeed=seedFromURL!==null && /^\d{1,10}$/.test(seedFromURL) && Number(s
 let state, saving=true, page=0, confirming=false;
 try{const loaded=JSON.parse(localStorage.getItem(key));if(C.saveValid(loaded) && (givenSeed===null || loaded.seed===givenSeed))state=loaded;}catch{}
 if(!state)state=C.newState(givenSeed??3179);
+let inspecting=false, counterIndex=0, rehearsal=null;
 function scene(){return C.scenes[state.act];}
 function save(){
   try{localStorage.setItem(key,JSON.stringify(state));saving=true;}catch{saving=false;}
@@ -57,12 +58,45 @@ function book(){
   }).join('');
   page=Math.min(Math.max(page,0),Math.ceil(accepted.length/6)-1);
   const joint=accepted.slice(page*6,page*6+6).map(w=>'<tr>'+w.map(r=>'<td>'+C.orders[r].map(k=>s.works[k]).join(' › ')+'</td>').join('')+'</tr>').join('');
-  return '<section class="paper"><div class="section-meta"><small class="eyebrow">The minutes</small><span class="index">'+accepted.length+' of '+C.pool.length+' profiles</span></div><h2>Evidence book</h2><p>Every surviving profile agrees with all public tallies. A profile gives one ranking for each ward.</p><ol class="log">'+(rows||'<li>No minutes recorded yet.</li>')+'</ol><h3>Possible rankings by ward</h3><p>Read each line from first to last. The number counts surviving profiles with that ranking.</p><div class="rankgrid">'+marginals+'</div><details><summary>Inspect complete profiles ('+accepted.length+')</summary><div class="tablewrap"><table><thead><tr>'+C.wards.map(w=>'<th>'+w+'</th>').join('')+'</tr></thead><tbody>'+joint+'</tbody></table></div><div class="pager"><button id="prev-page" '+(!page?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+Math.ceil(accepted.length/6)+'</span><button id="next-page" '+((page+1)*6>=accepted.length?'disabled':'')+'>Next →</button></div></details></section>';
+  return '<section class="paper"><div class="section-meta"><small class="eyebrow">The minutes</small><span class="index">'+accepted.length+' of '+C.pool.length+' profiles</span></div><h2>Evidence book</h2><p>Every surviving profile agrees with all public tallies. A profile gives one ranking for each ward.</p><ol class="log">'+(rows||'<li>No minutes recorded yet.</li>')+'</ol><section id="challenge" class="challenge" aria-label="Draft challenge">'+challengeView()+'</section><h3>Possible rankings by ward</h3><p>Read each line from first to last. The number counts surviving profiles with that ranking.</p><div class="rankgrid">'+marginals+'</div><details id="profiles"><summary>Inspect complete profiles ('+accepted.length+')</summary><div class="tablewrap"><table><thead><tr>'+C.wards.map(w=>'<th>'+w+'</th>').join('')+'</tr></thead><tbody>'+joint+'</tbody></table></div><div class="pager"><button id="prev-page" '+(!page?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+Math.ceil(accepted.length/6)+'</span><button id="next-page" '+((page+1)*6>=accepted.length?'disabled':'')+'>Next →</button></div></details></section>';
+}
+function challengeView(){
+  const works=scene().works;
+  const allocation=C.wards.map((w,i)=>w+' · '+works[state.draft[i]]).join(' / ');
+  const header='<small class="eyebrow">Draft challenge</small><h3 id="case-title" tabindex="-1">Can the wards overturn this draft?</h3><p class="allocation">'+allocation+'</p>';
+  const edit='<button class="textlink" data-nav="draft">Edit this allocation →</button>';
+  if(!inspecting)return header+'<p>Test your own allocation against the profiles still consistent with the minutes.</p><div class="actionrow"><button id="audit-open" class="action">Test this draft</button>'+edit+'</div>';
+  const log=C.evidence(state);
+  const {supports,counters}=C.challenge(log,state.draft);
+  const total=supports.length+counters.length;
+  const score='<p id="case-count"><b>'+supports.length+' of '+total+' profiles</b> give this draft a strong charter.</p>';
+  if(!counters.length)return header+score+'<p id="case-proof">Every remaining profile gives all three wards a first or second choice, including at least two first choices. The minutes prove your draft.</p>'+edit;
+  const world=counters[counterIndex], outcome=C.result(world,state.draft);
+  const chooser=counters.length>1?'<label>Counterexample <select id="counter-index">'+counters.map((_,i)=>'<option value="'+i+'" '+(i===counterIndex?'selected':'')+'>'+(i+1)+' of '+counters.length+'</option>').join('')+'</select></label>':'<b>One counterexample remains</b>';
+  const witness='<ul class="witness">'+world.map((order,i)=>'<li><b>'+C.wards[i]+'</b><span>'+C.orders[order].map(j=>works[j]).join(' › ')+'</span><small>'+works[state.draft[i]]+' ranks '+outcome.ranks[i]+' of 3</small></li>').join('')+'</ul>';
+  const why='<p id="case-why"><b>'+labels[outcome.level]+'.</b> Signatures: '+outcome.signatures+' of 3. First choices: '+outcome.first+'. A strong charter needs all three signatures and two first choices.</p>';
+  const receipts=log.length?'<details><summary>Check this example against the minutes</summary><ul class="receipts">'+log.map((item,i)=>{
+    const predicted=C.tally(world,item.id);
+    return '<li><b>'+String(i+1).padStart(2,'0')+' · '+groupLine(item.id)+'</b> Example '+predicted+'–'+(2-predicted)+' · recorded '+item.left+'–'+(2-item.left)+'</li>';
+  }).join('')+'</ul></details>':'<p>The book has no minutes yet. The public feasibility rule admits this example.</p>';
+  const unasked=Array.from({length:9},(_,i)=>i).filter(id=>!log.some(item=>item.id===id));
+  let experiment='';
+  if(supports.length && unasked.length && C.remaining(state)>0){
+    const options=unasked.map(id=>'<option value="'+id+'" '+(id===rehearsal?'selected':'')+'>'+groupLine(id)+'</option>').join('');
+    experiment='<div class="rehearse"><h4>Try a possible comparison</h4><p>Compare this counterexample with one surviving profile that supports your draft. Choose a question to predict their tallies. Other profiles can give a different count.</p><label>Two wards and two works <select id="rehearsal"><option value="">Choose a comparison</option>'+options+'</select></label>';
+    if(rehearsal!==null){
+      const supporting=supports[0], a=C.tally(world,rehearsal), b=C.tally(supporting,rehearsal);
+      const ranks=supporting.map((o,i)=>C.wards[i]+': '+C.orders[o].map(v=>works[v]).join(' › ')).join('. ');
+      experiment+='<p id="rehearsal-result">Counterexample <b>'+a+'–'+(2-a)+'</b> · Supporting example <b>'+b+'–'+(2-b)+'</b>. '+(a===b?'These two profiles predict the same vote.':'These two profiles predict different votes.')+'</p><details><summary>Read the supporting example</summary><p>'+ranks+'.</p></details><button class="textlink" id="prepare-motion">Prepare this comparison on the floor →</button>';
+    }
+    experiment+='</div>';
+  } else if(!supports.length){experiment='<p>Every surviving profile defeats this allocation. Changing the allocation can change the result.</p>';}
+  return header+score+chooser+witness+why+receipts+experiment+edit;
 }
 function draft(){
   const s=scene(), works=s.works, selectors=C.wards.map((w,i)=>'<label class="assignment"><span><small>Ward '+roman[i]+'</small><b>'+w+'</b></span><select id="ward-'+i+'" data-ward="'+i+'" aria-label="Work for '+w+'">'+works.map((v,j)=>'<option value="'+j+'" '+(state.draft[i]===j?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('');
   const controls=confirming?'<div class="confirm"><b>Read this allocation into the permanent minutes?</b><div class="actionrow"><button class="action" id="confirm-file">File this charter</button><button class="textlink" id="revise">Keep editing</button></div></div>':'<button class="action" id="file">Review filing <b>→</b></button>';
-  return '<div class="columns"><section class="working"><small class="eyebrow">Binding proposal</small><h2>Draft the charter</h2><p>Give each ward one work. Changing a selection swaps it with the ward currently holding that work.</p><div class="assignments">'+selectors+'</div>'+controls+'</section><aside class="division"><small class="eyebrow">Terms of passage</small><h2>Three signatures</h2><p>All wards sign for a first or second choice. A strong charter also gives at least two wards their first choice.</p><ul class="works">'+works.map((w,i)=>'<li><b>'+w+'</b><span>'+s.uses[i]+'</span></li>').join('')+'</ul><button class="textlink" data-nav="evidence">Check your evidence →</button></aside></div>';
+  return '<div class="columns"><section class="working"><small class="eyebrow">Binding proposal</small><h2>Draft the charter</h2><p>Give each ward one work. Changing a selection swaps it with the ward currently holding that work.</p><div class="assignments">'+selectors+'</div>'+controls+'</section><aside class="division"><small class="eyebrow">Terms of passage</small><h2>Three signatures</h2><p>All wards sign for a first or second choice. A strong charter also gives at least two wards their first choice.</p><ul class="works">'+works.map((w,i)=>'<li><b>'+w+'</b><span>'+s.uses[i]+'</span></li>').join('')+'</ul><button class="textlink" id="audit-draft">Challenge this draft →</button></aside></div>';
 }
 function verdict(){
   const r=state.history.at(-1), s=scene();
@@ -79,7 +113,7 @@ function render(resetFocus){
   if(state.ended)app.innerHTML=archive();
   else app.innerHTML=hero()+(state.filed?verdict():nav()+({hearing,evidence:book,draft}[state.tab])());
   drawHarbour(document.getElementById('plate'),state.act);
-  if(resetFocus==='profiles')app.querySelector('details').open=true;
+  if(resetFocus==='profiles')document.getElementById('profiles').open=true;
   if(resetFocus==='keep'&&active)document.getElementById(active)?.focus({preventScroll:true});
   if(resetFocus==='profiles'&&opened){
     const pressed=document.getElementById(active);
@@ -96,7 +130,7 @@ function start(seed){
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.nav){
-    state.tab=b.dataset.nav;page=0;confirming=false;render();
+    state.tab=b.dataset.nav;page=0;confirming=false;inspecting=false;render();
     const navBtn=document.getElementById('nav-'+state.tab);navBtn.focus({preventScroll:true});navBtn.scrollIntoView({block:'nearest'});return;
   }
   if(b.dataset.group!==undefined){state.picked[Number(b.dataset.group)]=Number(b.dataset.value);render('keep');return;}
@@ -109,6 +143,19 @@ app.addEventListener('click',e=>{
       document.querySelector('.division').setAttribute('tabindex','-1');document.querySelector('.division').focus({preventScroll:true});
       if(matchMedia('(max-width:780px)').matches)document.querySelector('.division').scrollIntoView({block:'start'});
     }break;}
+    case 'audit-draft':
+    case 'audit-open':
+      inspecting=true;counterIndex=0;rehearsal=null;state.tab='evidence';confirming=false;
+      render();
+      document.getElementById('case-title').focus({preventScroll:true});
+      document.getElementById('challenge').scrollIntoView({block:'start'});
+      break;
+    case 'prepare-motion':
+      if(rehearsal!==null && C.remaining(state)>0 && !C.evidence(state).some(v=>v.id===rehearsal)){
+        state.picked=[Math.floor(rehearsal/3),rehearsal%3];state.tab='hearing';inspecting=false;render();
+        document.getElementById('ask').focus();note('Comparison prepared. Calling it costs one motion.');
+      }
+      break;
     case 'next-page':page++;render('profiles');break;
     case 'prev-page':page--;render('profiles');break;
     case 'file':confirming=true;render();document.getElementById('confirm-file').focus();break;
@@ -121,6 +168,15 @@ app.addEventListener('click',e=>{
   }
 });
 app.addEventListener('change',e=>{
+  if(e.target.id==='counter-index'||e.target.id==='rehearsal'){
+    const id=e.target.id;
+    if(id==='counter-index') counterIndex=Number(e.target.value);
+    else rehearsal=e.target.value===''?null:Number(e.target.value);
+    document.getElementById('challenge').innerHTML=challengeView();
+    document.getElementById(id)?.focus({preventScroll:true});
+    note('Draft challenge updated.');
+    return;
+  }
   if(e.target.dataset.ward!==undefined){C.assign(state,Number(e.target.dataset.ward),Number(e.target.value));confirming=false;render('keep');note('Draft updated.');}
 });
 const rules=document.getElementById('rules');

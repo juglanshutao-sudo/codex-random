@@ -78,5 +78,145 @@
     "draft",
     "verdict",
     "archive"
+  ],
+  "counterexample_journeys": [
+    {
+      "device": "desktop",
+      "seed": 3179,
+      "clues": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "allocation": [
+        1,
+        0,
+        2
+      ],
+      "compatible": 21,
+      "support": 12,
+      "witness_rankings": [
+        "Crane \u203a Ferry \u203a Lamps",
+        "Lamps \u203a Ferry \u203a Crane",
+        "Crane \u203a Ferry \u203a Lamps"
+      ],
+      "forecasts": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          5,
+          0,
+          2
+        ],
+        [
+          6,
+          1,
+          1
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          1,
+          2
+        ]
+      ],
+      "paid_question": 2,
+      "observed": 2,
+      "posterior": 3,
+      "support_after": 3,
+      "zero_support_verified": true,
+      "proven_verified": true
+    },
+    {
+      "device": "mobile",
+      "seed": 16073,
+      "clues": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "allocation": [
+        1,
+        0,
+        2
+      ],
+      "compatible": 52,
+      "support": 10,
+      "witness_rankings": [
+        "Ferry \u203a Lamps \u203a Crane",
+        "Lamps \u203a Ferry \u203a Crane",
+        "Crane \u203a Ferry \u203a Lamps"
+      ],
+      "forecasts": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          2
+        ],
+        [
+          6,
+          1,
+          1
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          1,
+          2
+        ]
+      ],
+      "paid_question": 3,
+      "observed": 1,
+      "posterior": 28,
+      "support_after": 5,
+      "zero_support_verified": true,
+      "proven_verified": true
+    }
   ]
 }

@@ -89,6 +89,13 @@ def campaign(browser,device,folio,viewport):
         for ward,work in enumerate(assignment):
             page.locator(f'#ward-{ward}').select_option(str(work))
         assert [int(x.input_value()) for x in page.locator('.assignment select').all()]==list(assignment)
+        page.locator('#audit-draft').click()
+        assert 'minutes prove your draft' in page.locator('#case-proof').inner_text()
+        assert page.locator('#case-count').inner_text().startswith(f'{len(pool)} of {len(pool)} profiles')
+        assert page.locator('#counter-index').count() == 0
+        if act==0:
+            page.screenshot(path=str(out/(device+'-proof.png')))
+        page.locator('#nav-draft').click()
         page.locator('#file').click()
         page.locator('#revise').click()
         assert page.locator('#file').is_visible()

@@ -45,6 +45,14 @@
   function candidates(log) {
     return pool.filter(w => log.every(q => tally(w,q.id) === q.left));
   }
+  function challenge(log, charter) {
+    const supports=[], counters=[];
+    for(const world of candidates(log)){
+      const bucket=result(world,charter).level===2 ? supports : counters;
+      bucket.push(world);
+    }
+    return {supports,counters};
+  }
   function selectWorld(seed, act) {
     // Mix all seed bits before taking an index in the finite chamber.
     let hash = (seed ^ Math.imul(act + 1, 0x9e3779b9)) >>> 0;
@@ -98,6 +106,6 @@
           Array.isArray(h.ranks) && h.ranks.length===3 && h.ranks.every(x=>[1,2,3].includes(x)) &&
           Number.isInteger(h.strong) && Number.isInteger(h.compatible) && Number.isInteger(h.spent));
   }
-  const api={orders,pairs,wards,scenes,pool,tally,result,candidates,selectWorld,newState,evidence,remaining,ask,assign,filing,file,next,saveValid};
+  const api={orders,pairs,wards,scenes,pool,tally,result,candidates,challenge,selectWorld,newState,evidence,remaining,ask,assign,filing,file,next,saveValid};
   if (typeof module !== 'undefined') module.exports=api; else root.Council=api;
 })(globalThis);

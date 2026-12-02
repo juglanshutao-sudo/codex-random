@@ -64,3 +64,19 @@ dialog{max-width:min(90vw,620px);max-height:86dvh;padding:0;border:1px solid var
 @media(max-width:1000px){.mast,main,footer{width:calc(100% - 56px)}.columns{gap:30px}.division{padding:17px}.tallies{gap:12px}.hero{gap:28px}}
 @media(max-width:780px){.mast,main,footer{width:calc(100% - 34px)}.mast{padding:12px 0}.brand{font-size:25px}.emblem{width:29px;height:29px;font-size:29px}.hero{grid-template-columns:1fr;padding:20px 0 16px;gap:16px}.hero figure{max-width:none}.hero canvas{aspect-ratio:3.25;object-fit:cover;object-position:center 60%}h1{font-size:clamp(43px,9vw,64px);margin:9px 0 10px}.intro p{max-width:65ch}.sections{gap:17px;flex-wrap:wrap;min-height:43px}.sections button{font-size:13px}.budget{font-size:9px;letter-spacing:0}.columns{grid-template-columns:1fr;gap:20px;padding:21px 0}.working,.division{min-width:0}.rankgrid{grid-template-columns:1fr;gap:8px}.rankgrid>section{padding:9px 0}.options{gap:5px}.segment{min-height:43px}.tallies{max-width:390px}.rulesBtn{padding-left:4px;font-size:12px}.log li{gap:8px}.log li b{font-size:13px}.eyebrow{font-size:10px}.archive{padding-block:32px}}
 @media(max-width:440px){.budget{display:block;order:-1;width:100%;margin:0;padding-top:7px}.sections{column-gap:22px;row-gap:0}.sections button{padding-top:4px}.hero figure{padding-bottom:16px}.segment{font-size:12px}.hero{gap:13px}.archive-list summary b{float:none;display:block}.tablewrap table{font-size:12px}.tablewrap td,.tablewrap th{padding:4px 2px}.actionrow{gap:11px}.rulesBtn{gap:6px}}
+.challenge{border:1px solid var(--rule);border-left:3px solid var(--blue);padding:20px clamp(13px,2.5vw,28px);background:var(--paper-low);margin:0 0 26px;scroll-margin:10px}
+.challenge h3{margin:5px 0 8px;font-size:clamp(25px,2.3vw,34px)}
+.challenge .allocation{font-weight:650;color:var(--ink);margin:4px 0 12px}
+.challenge p,.challenge label,.receipts{font-size:14px}
+.challenge p,.challenge .actionrow,.challenge>.textlink{margin-block:9px}
+.challenge select{max-width:100%;font-size:14px;display:inline-block;margin:3px 0 4px 5px}
+.witness{padding:0;list-style:none;margin:9px 0}
+.witness li{display:grid;grid-template-columns:60px minmax(120px,1fr) 175px;border-top:1px solid var(--soft);gap:8px;padding:5px 0;font-size:14px}
+.witness li:last-child{border-bottom:1px solid var(--soft)}
+.witness small{font:12px/1.6 var(--mono);color:var(--muted)}
+.challenge details{padding-block:7px;font-size:14px}
+.receipts{padding:0;list-style:none}.receipts b{display:block}
+.rehearse{border-top:1px solid var(--rule);padding-top:13px;margin-top:10px}
+.rehearse h4{font:500 23px var(--serif);margin:0}
+@media(max-width:600px){.witness li{grid-template-columns:46px 1fr;gap:2px 6px}.witness small{grid-column:2}.rehearse select{display:block;margin-left:0;width:100%}.challenge{padding:13px}.challenge details summary{font-size:13px}}
+#rehearsal-result b{white-space:nowrap}
