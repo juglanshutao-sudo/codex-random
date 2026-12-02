@@ -75,6 +75,14 @@ def instructions(source, target):
                 if length > best_length:
                     best_length, best_offset = length, offset
         if best_length:
+            # Recover unaligned bytes already scanned since the last COPY.
+            back = 0
+            while (back < min(pos - start, best_offset)
+                   and target[pos - back - 1] == source[best_offset - back - 1]):
+                back += 1
+            pos -= back
+            best_offset -= back
+            best_length += back
             if pos > start:
                 yield b"A" + U32.pack(pos - start) + target[start:pos]
             yield b"C" + COPY.pack(best_offset, best_length)
@@ -151,14 +159,20 @@ def operations(patch, old_size, new_size):
         raise PatchError("incomplete output")
 
 
-def process(patch, source=None):
+def process(patch, source=None, region=None):
     old_size, new_size, old_hash, new_hash = parse_header(patch)
+    if region is not None:
+        begin, end = region
+        if not 0 <= begin <= end <= new_size:
+            raise PatchError(f"range must satisfy 0 <= START <= END <= {new_size}")
     if source is not None:
         if len(source) != old_size or hashlib.sha256(source).digest() != old_hash:
             raise PatchError("source size or SHA-256 mismatch")
     out = bytearray()
     counts = {"COPY": 0, "ADD": 0}
     copied = 0
+    position = matched_spans = 0
+    spans = []
     for opcode, offset, size in operations(patch, old_size, new_size):
         if opcode == b"C":
             counts["COPY"] += 1
@@ -167,6 +181,16 @@ def process(patch, source=None):
         else:
             counts["ADD"] += 1
             data = patch
+        if region is not None:
+            left, right = max(region[0], position), min(region[1], position + size)
+            if left < right:
+                matched_spans += 1
+                if len(spans) < 64:
+                    origin = "source_offset" if opcode == b"C" else "patch_offset"
+                    spans.append({"target_start": left, "target_end": right,
+                                  "op": "COPY" if opcode == b"C" else "ADD",
+                                  origin: offset + left - position})
+        position += size
         if source is not None:
             out.extend(memoryview(data)[offset:offset + size])
     if source is not None and hashlib.sha256(out).digest() != new_hash:
@@ -176,6 +200,9 @@ def process(patch, source=None):
             "patch_bytes": len(patch), "operations": counts, "copied_bytes": copied,
             "literal_bytes": new_size - copied,
             "verification": "source and target SHA-256" if source is not None else "structure only"}
+    if region is not None:
+        info["range"] = {"start": region[0], "end": region[1], "spans": spans,
+                         "omitted_spans": matched_spans - len(spans)}
     return out, info
 
 
@@ -210,10 +237,14 @@ def main(argv=None):
     for name, fields, help_text in [
         ("make", ("source", "target", "output"), "encode a source and target into a VLM1 patch"),
         ("apply", ("source", "patch", "output"), "check and publish a reconstructed target"),
+        ("invert", ("source", "patch", "output"), "derive a verified rollback patch"),
         ("verify", ("source", "patch"), "rebuild and check both hashes in memory"),
         ("inspect", ("patch",), "check structure and print declared hashes and byte accounting"),
     ]:
         cmd = sub.add_parser(name, help=help_text)
+        if name == "inspect":
+            cmd.add_argument("--range", dest="region", type=int, nargs=2,
+                             metavar=("START", "END"), help="map a half-open target byte range")
         for field in fields:
             cmd.add_argument(field, type=Path)
     args = parser.parse_args(argv)
@@ -226,7 +257,11 @@ def main(argv=None):
         else:
             patch = read(args.patch, MAX_PATCH)
             source = None if args.command == "inspect" else read(args.source, LIMIT)
-            result, info = process(patch, source)
+            result, info = process(patch, source, getattr(args, "region", None))
+            if args.command == "invert":
+                result_patch = make(result, source)
+                _, info = process(result_patch, result)
+                publish(args.output, result_patch, (args.source, args.patch))
             if args.command == "apply":
                 publish(args.output, result, (args.source, args.patch))
         print(json.dumps(info, sort_keys=True))

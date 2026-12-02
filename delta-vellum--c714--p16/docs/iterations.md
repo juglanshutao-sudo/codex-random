@@ -37,4 +37,30 @@ cmp demo/revision.bin demo/rebuilt.bin
 python3 -B -m unittest discover -s tests -v
 ```
 
-[Raw unit/CLI test log](evidence/v1-tests.txt) · [Reopened patch inspection](../demo/inspection.json). Tests included 700 deterministic forward/backward random reconstructions, every truncation point of a mixed recipe, an actual weak-key collision, a 3 MiB repeated base, destination aliases, an injected replace error and malformed instruction lengths. Remaining: the encoder can miss reusable bytes between a moved region's boundary and its first matching source anchor. Inspect reports aggregate counts. V1 is frozen for independent review.
+[Raw unit/CLI test log](evidence/v1-tests.txt) · [Frozen V1 patch inspection](evidence/v1-inspection.json). Tests included 700 deterministic forward/backward random reconstructions, every truncation point of a mixed recipe, an actual weak-key collision, a 3 MiB repeated base, destination aliases, an injected replace error and malformed instruction lengths. Remaining: the encoder can miss reusable bytes between a moved region's boundary and its first matching source anchor. Inspect reports aggregate counts. V1 is frozen for independent review.
+
+## V3 · smaller moved-page deltas, byte lineage and rollback
+
+Goal: recover bytes between a shifted source region's start and its first anchor, explain their origin, and allow a storage learner to build a rollback using the base and patch. Added backward extension over pending literals, bounded half-open range inspection and the invert command. The decoder still accepts the [frozen V1 binary](../tests/fixtures/v1-update.vlm).
+
+| Same fixture | V1 | V3 |
+| --- | ---: | ---: |
+| Forward patch bytes | 201 | 130 |
+| Literal bytes | 83 | 22 |
+| Payload copied from base | 3,780 | 3,841 |
+| COPY + ADD count | 3 + 3 | 3 + 1 |
+
+The 23-byte note shares its final byte with the source just before a moved page. Measuring by opcode therefore yields 22 literal bytes. The 362-byte rollback retains the dropped material and reconstructs the original 4,096 bytes. Neither direction changes the VLM1 grammar.
+
+```sh
+python3 -B delta_vellum.py make demo/baseline.bin demo/revision.bin demo/update.vlm
+python3 -B delta_vellum.py inspect demo/update.vlm --range 14 34
+python3 -B delta_vellum.py invert demo/baseline.bin demo/update.vlm demo/rollback.vlm
+python3 -B delta_vellum.py apply demo/baseline.bin demo/update.vlm demo/rebuilt.bin
+cmp demo/rebuilt.bin demo/revision.bin
+python3 -B delta_vellum.py apply demo/rebuilt.bin demo/rollback.vlm demo/restored.bin
+cmp demo/restored.bin demo/baseline.bin
+python3 -B -m unittest discover -s tests -v
+```
+
+Both comparisons exited 0. [Range output](../demo/transition.json), [forward](evidence/v3-forward.json), [rollback](evidence/v3-rollback.json) and [16-test log](evidence/v3-tests.txt) capture the results. Bounded matching remains heuristic. A one-way patch and its target alone cannot recover deleted bytes. The frozen baseline is independently reviewable. This file records author verification.
