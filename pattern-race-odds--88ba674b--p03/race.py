@@ -1,6 +1,7 @@
 """Exact shared-stream pattern races. Python standard library only."""
 import argparse
 import json
+from collections import defaultdict
 from fractions import Fraction as F
 from functools import cache
 from math import sqrt
@@ -129,7 +130,9 @@ def wilson(successes, n):
     d = 1 + z*z/n
     center = (rate + z*z/(2*n)) / d
     radius = z * sqrt(rate*(1-rate)/n + z*z/(4*n*n)) / d
-    return max(0., center-radius), min(1., center+radius)
+    lower = 0.0 if successes == 0 else max(0., center-radius)
+    upper = 1.0 if successes == n else min(1., center+radius)
+    return lower, upper
 
 
 def summarize(a, b, outcomes):
@@ -141,6 +144,32 @@ def summarize(a, b, outcomes):
             "open_fraction": undecided/n, "empirical_win_bounds": [wins/n, (wins+undecided)/n],
             "wilson95_envelope": [wilson(wins, n)[0], wilson(wins+undecided, n)[1]],
             "mean_capped_tosses": sum(t for _, t in outcomes)/n}
+
+
+def finite_horizon(a, b, p, states, horizon):
+    """Propagate exact first-hit mass and record what the observation window misses."""
+    if not 0 <= horizon <= 250:
+        raise ValueError("horizon must be in 0..250")
+    active = {"": F(1)}
+    won = {a: F(0), b: F(0)}
+    truncated_mean = F(0)
+    for _ in range(horizon):
+        truncated_mean += sum(active.values())
+        upcoming = defaultdict(F)
+        for prefix, mass in active.items():
+            for symbol, chance in (("H", p), ("T", 1 - p)):
+                destination = states[prefix][symbol]
+                if destination in won:
+                    won[destination] += mass * chance
+                else:
+                    upcoming[destination] += mass * chance
+        active = upcoming
+    survival = sum(active.values(), F(0))
+    remaining_a = sum((mass * states[key]["win_a"] for key, mass in active.items()), F(0))
+    assert won[a] + won[b] + survival == 1 and won[a] + remaining_a == states[""]["win_a"]
+    return {"toss_limit": horizon, "A_by_limit": won[a], "B_by_limit": won[b],
+            "still_open": survival, "mean_capped_tosses": truncated_mean,
+            "A_wins_after_limit": remaining_a, "open_prefix_masses": dict(active)}
 
 
 def parse_p(s):
@@ -158,10 +187,13 @@ def main():
     cli.add_argument("--simulate", type=int, metavar="RUNS")
     cli.add_argument("--seed", type=int, default=880302)
     cli.add_argument("--cap", type=int, default=1000, help="toss limit per simulated trial")
+    cli.add_argument("--horizon", type=int, help="exact finite-window first-hit probabilities, 0..250")
     cli.add_argument("--trace", metavar="FLIPS", help="follow a specified shared stream until first hit")
     args = cli.parse_args()
     try:
         result = analyze(args.a, args.b, args.heads)
+        if args.horizon is not None:
+            result["finite_window"] = finite_horizon(args.a, args.b, args.heads, result["states"], args.horizon)
         if args.cap < 1:
             raise ValueError("cap must be positive")
         if args.simulate is not None:

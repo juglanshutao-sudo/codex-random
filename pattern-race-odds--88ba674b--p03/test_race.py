@@ -8,7 +8,7 @@ from fractions import Fraction as F
 from itertools import permutations, product
 from pathlib import Path
 
-from race import analyze, chain, compare, conway, single, summarize, trials, validate
+from race import finite_horizon, analyze, chain, compare, conway, single, summarize, trials, validate
 from v0 import enumerate_paths
 
 HERE = Path(__file__).resolve().parent
@@ -48,6 +48,25 @@ class RaceTests(unittest.TestCase):
         s = summarize("HHHHH", "HHHHT", outcomes)
         self.assertEqual(s["open_fraction"], 1)
         self.assertEqual(s["empirical_win_bounds"], [0, 1])
+        self.assertEqual(s["wilson95_envelope"], [0, 1])
+
+    def test_exact_horizon_against_ordered_weighted_coin_paths(self):
+        p = F(1, 3)
+        a, b = "HTT", "THT"
+        states = chain((a, b), p)
+        for k in range(8):
+            expect = {a: F(0), b: F(0), "open": F(0)}
+            mean = F(0)
+            for flips in product("HT", repeat=k):
+                word = "".join(flips)
+                mass = p**word.count("H") * (1-p)**word.count("T")
+                hits = [(word.index(t)+len(t), t) for t in (a, b) if t in word]
+                steps, outcome = min(hits) if hits else (k, "open")
+                expect[outcome] += mass
+                mean += mass * steps
+            got = finite_horizon(a, b, p, states, k)
+            self.assertEqual((got["A_by_limit"], got["B_by_limit"], got["still_open"],
+                              got["mean_capped_tosses"]), (expect[a], expect[b], expect["open"], mean))
 
     def test_cli_and_classes(self):
         out = subprocess.check_output([sys.executable, str(HERE/"race.py"), "THT", "HTT",
