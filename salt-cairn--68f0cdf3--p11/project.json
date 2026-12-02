@@ -1,0 +1,22 @@
+{
+  "project_id": "20261201-68f0cdf3-P11",
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P11",
+  "name": "盐场值班 · Salt Cairn",
+  "category": "B",
+  "type": "solo_strategy_game",
+  "path": "salt-cairn--68f0cdf3--p11",
+  "version": "V1",
+  "status": "in_review",
+  "owner": "/root/p11",
+  "purpose": "用短局骰子策略模拟盐务调度，让同一个班次可继续、可验证、可重玩",
+  "action": "选骰分池，预判每批蒸发与船只离港，整池精确装船",
+  "mechanism": "八潮、三骰取二、三种寿命的盐批、每两潮换船、提前交货奖励、确定性动作回放",
+  "technology": "原生 HTML、CSS、JavaScript、Canvas 2D，离线本机存档",
+  "keywords": ["骰子", "单人桌游", "资源调度", "精确配方", "游戏回放"],
+  "entry": "index.html",
+  "run": "python -m http.server 8011 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "evidence": ["evidence/v0.txt","evidence/rules.txt","evidence/browser.json","evidence/sample-shift.json","evidence/desktop.png","evidence/mobile.png","evidence/terminal.png","evidence/restart.png","evidence/replay-end.png","STAGES.md"],
+  "data_version": "salt-cairn/1"
+}

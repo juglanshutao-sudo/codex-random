@@ -1,0 +1,15 @@
+✔ deterministic seed, varying schedule, same record applied repeatedly (4.525988ms)
+✔ lots expire separately at the end of their final harvest tide (1.06083ms)
+✔ overflow, exact capacity, over-delivery, die reuse and spent work (1.316969ms)
+✔ only required salt is consumed, early bonus, duplicate ship invalid (0.615691ms)
+✔ ending tide discards spare work, drain costs one action and clears only one pond (0.711763ms)
+✔ late next boat cannot fulfill the expired single even if a pond still matches (0.622411ms)
+✔ invalid seed, version, prototype-like command, bad record length and postgame rejected (1.752133ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17.70205
