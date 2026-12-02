@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P15",
+  "project_id": "20261201-fadabdc2-P15",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Proof of Weights",
+  "path": "proof-of-weights--fadabdc2--p15",
+  "category": "B",
+  "owner": "/root/p15",
+  "audience": "喜欢推理与协作排程的玩家",
+  "main_user_action": "在多轮议会中通过有限提案权和投票计数推断隐藏偏好并达成章程",
+  "core_mechanism": "席位偏好按可观察的排序投票结算，利用已知表决逐步排除假设和结盟",
+  "inputs_outputs": "原创剧本和提案→投票、证据簿、结局与重玩",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": false,
+  "code_commit": "4d26d934a0236e02666f6c42c39d98b1d7303f3e",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "verify_command": "python3 -B verify.py && python3 -B browser_journey.py --output replay-output",
+  "demo": "evidence/desktop-proof.png",
+  "evidence": "evidence/revisions/counterexample-enumeration.json",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/visual_games",
+      "initial_record": "docs/reviews/P15-visual.md",
+      "record": "docs/reviews/P15-visual-final.md",
+      "source_commit": "4d26d934a0236e02666f6c42c39d98b1d7303f3e"
+    }
+  ],
+  "result": "通过合并投票推断偏好，三幕保证策略最坏分别需要 5、6、7 次付费询问。",
+  "limitation": "测试覆盖桌面与模拟触屏，未进行线下玩家研究。"
+}

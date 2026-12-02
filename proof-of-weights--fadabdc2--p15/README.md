@@ -60,3 +60,5 @@ The game itself uses plain JavaScript, Canvas, CSS and system fonts. Validation 
 - The [project charter](docs/charter.md), [four interface directions](docs/design.md), [reference observations](docs/references.md) and [stage record](docs/stages.md) document the work.
 - Original scenes, code and canvas plates are provided under [the MIT License](LICENSE). All externally referenced works retain their authors’ rights. No third-party art, fonts or code are bundled.
 - The production workflow used the local Codex Designer guidance, including its methodology and wish toolkit, for the four-way design comparison and the screenshot inspection. Superpowers brainstorming and verification guidance informed the uncertainty spike and acceptance checks. Playwright drove actual Chromium; the Python and Node scripts verified the model separately.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

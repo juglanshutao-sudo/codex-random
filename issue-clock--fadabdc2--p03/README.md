@@ -65,3 +65,5 @@ Version 1 of the generator uses Python's seeded Random class and a family/size-s
 ## Research sources and tools
 
 The protocol records specific comparisons with LLVM's machine scheduler, GCC's Haifa scheduler, CSU Sacramento's OptSched and Wilken et al.'s single-issue scheduling work. Project source and paper text were inspected through web search. Python provided the generator, independent reference interpreter and test harness. A verification-before-completion workflow checked the user-facing CLI and regenerated the evidence. [Source comparisons and links](docs/protocol.md)
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

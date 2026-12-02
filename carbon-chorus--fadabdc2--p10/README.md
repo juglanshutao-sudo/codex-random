@@ -39,3 +39,5 @@ The owner used a design preflight, primary-source web search, a V0 contact-sheet
 - [Three cuts side by side](evidence/exhibition/cut-comparison.jpg), with archived [V1](evidence/revisions/v1/carbon-chorus.mp4) and [V2](evidence/revisions/v2/carbon-chorus.mp4) movies for direct playback.
 - [Decoded audio levels every 10 milliseconds](evidence/exhibition/decoded-audio-levels.csv) and [phone-size and resonance measurements](evidence/exhibition/cut-measurements.json). The WAV is the lossless source master. Measurements use the AAC stream actually present in each film.
 - Rebuild the exhibition images and comparison from the three supplied films with `python -B exhibit.py` on a Linux system with the DejaVu core fonts in `/usr/share/fonts/truetype/dejavu`. The normal movie renderer has no system-font requirement.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

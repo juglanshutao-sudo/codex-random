@@ -46,3 +46,5 @@ Run the extension with `python3 -B stress.py --out /tmp/particle-order-stress`. 
 ## Provenance and verification
 
 The simulations, source code, tables and figure were created for this project. All data are synthetic. The study redistributes no external data, illustrations or paper text. Dependency NumPy uses the BSD-3-Clause license. Optional figure rendering uses Matplotlib 3.10.8 under the Matplotlib license: `python3 -B figure.py`. Scientific references, implementation choices and specific comparison boundaries are documented in [methods and references](docs/methods.md). Release conditions and checks are recorded in [stage history](docs/stages.md). The recorded [run environment](evidence/run.json) includes the full configuration. Development used a fixed preregistration, test-first inverse-CDF checks, Python/NumPy, and a separate evidence audit.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

@@ -58,3 +58,5 @@ This version benchmarks short finite, time-homogeneous chains with strictly posi
 - NIST/SEMATECH e-Handbook §7.2.4.1 gives the Wilson score interval and exact binomial tail inversion. Our plot uses the Wilson interval for batch misses and the zero-count exact special case for pooled rare-event hits. [NIST methodology](https://itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
 
 The sources were opened on 2026-12-01. Research used the web connector and the brainstorming skill. Implementation used Python, the planning and verification skills, static scientific plotting and direct command-line replay.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

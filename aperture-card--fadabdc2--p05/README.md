@@ -74,3 +74,5 @@ The bundled Kepler cutout provides 100 repeated measurements of KIC 8462852. The
 The 28 offline checks and the 30-check M67 run exercised FITS/CSV input, real aperture sums against SEP, a known injected source, background slopes, lost area and Kepler repeatability. Python 3.12.14, NumPy 2.3.5, Astropy 7.2.4, Photutils 2.3.0 and SEP 1.4.1 were used on Linux x86-64. [Verification results](evidence/verification.json) · [Stage record](docs/stages.md)
 
 A foreground star filling most of the annulus, a strong sky gradient, saturation or an incorrectly centered aperture can bias the flux even when clipping keeps many samples. The sky MAD reports background variation. It is not a propagated stellar flux uncertainty. Magnitude conversion, PSF modeling, automatic detection and image calibration require separate methods.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

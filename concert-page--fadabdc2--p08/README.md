@@ -51,3 +51,5 @@ Inputs are partwise MusicXML and MXL archives whose first declared rootfile cont
 The small desk example and V0 experiment were authored for this project. LilyPond regression files 72b and 72c are unchanged copies from commit `405723b0048c32c83f0eb17b1df27054287ae2d2` with the [upstream MIT notice](examples/LILYPOND-LICENSE.txt). The separate commercial sample editions remain at their publisher. Test observations, download links and reproduction commands are in [source notes](docs/sources.md). Goals, test results and development history are in [the charter](docs/charter.md) and [the stage log](docs/stages.md).
 
 Source retrieval used the web search tool and read-only HTTPS downloads. Development used Python's ElementTree, Fraction, zipfile, csv and subprocess modules. The score-order spike and ordinary CLI rechecks are reproducible offline. The two publisher-edition checks require the original files.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

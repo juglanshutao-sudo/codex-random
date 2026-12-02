@@ -97,3 +97,5 @@ python3 -B verify_print.py
 The first command needs only Python. The second also uses Inkscape, `pdfunite`, `pdfinfo`, `pdftoppm` and `pdftotext`. It checks fresh and retained folio PDFs and recovery cards. Tested with Python 3.12.14 and Inkscape 1.4 on Linux. The four PNG previews are rasterizations of the actual demo PDFs with PyMuPDF, assembled using Pillow. The compiler, checks and SVG renderer are original Python. Development used the Superpowers testing and verification workflows, public source lookup, local rendering and visual inspection. Results, milestones and remaining field limits are recorded in [the stage log](docs/stages.md).
 
 Original project code, sample scores and illustrations are available under the MIT license. The source documents linked above retain their authors' terms. PDFs embed subsets of Liberation Serif and DejaVu Sans/Mono. [Liberation license](docs/font-licenses/Liberation.txt) · [DejaVu license](docs/font-licenses/DejaVu.txt). [License](LICENSE)
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

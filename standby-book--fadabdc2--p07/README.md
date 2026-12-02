@@ -52,3 +52,5 @@ Use two different CSV paths in `compare` to inspect a reorder, change of source,
 Python 3.10+, standard library only, verified under CPython 3.12.14. The noninteractive CLI analyzes one linear list of finite cues. Nested groups, pauses, loops, disarmed cues, jumping the playhead, equipment execution, actual media playback and native QLab workspaces are outside this model. The overlap listing examines cue pairs, so work grows quadratically with sheet length. Intended for rehearsal paperwork. The illustrative platform scene and acceptance scripts are original. Original code, examples and notes may be used under the MIT terms in LICENSE. QLab documentation and UAF material retain their publishers’ rights. No media, guide extracts, or QLab showfiles are bundled.
 
 See [source observations and example inputs](docs/references.md), [stage record](docs/stages.md), [sample operator sheet](evidence/calling-sheet.csv), and [changed cues](evidence/retime.json). Tools used were Python, shell, source search and web document retrieval.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

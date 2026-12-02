@@ -62,3 +62,5 @@ The exact window has no expiry ambiguity. The random estimates can miss the newe
 ## Follow-up on phase locking
 
 A periodic sampler can miss almost every level of a repeating signal. Across the held-out ramp periods 32, 48 and 64, keeping a fixed offset increased mean rank error by 10.325 percentage points relative to resetting the sample offset in each block. For coprime periods 15, 17, 31 and 33, the fixed offset reduced mean error by 0.320 points. The study crosses all 16 sampler phases and tests 115,200 estimates. [V3 findings, limitations and raw data](docs/resonance-results.md) · [Predictions fixed before the experiment](docs/resonance-protocol.md)
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)

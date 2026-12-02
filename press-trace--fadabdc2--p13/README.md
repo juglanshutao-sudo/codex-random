@@ -56,3 +56,5 @@ Centers follow the declared timing exactly. The score has no information about p
 [Verified needs, sources and design comparisons](docs/charter.md) · [Source facts and example construction](evidence/provenance.md) · [Milestones and checks](docs/stages.md) · [Full report for the edited score](evidence/reblocked/report.json)
 
 Web search and primary-source reading informed the examples. Local Python, exact rational arithmetic, seeded oracle checks, XML parsing, Inkscape 1.4 and PyMuPDF 1.26.6 produced the checks and print evidence. The optional `python3 -B probes/print_evidence.py` regenerates the evidence PDFs from the checked-in SVG plates with the last two tools. There are no external assets or services at runtime. The sample code, coordinates, names and layouts were created for this project. Source publications and product listings retain their respective terms. The existing repository license governs original contributions where applicable.
+
+[Independent review and verified code revision](docs/review.md) · [Project record](project.json)
