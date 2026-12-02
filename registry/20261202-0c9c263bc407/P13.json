@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "Binding Proof",
+  "category": "G",
+  "purpose": "表达式语言维护者",
+  "main_user_action": "给定运算符规格，打印保结构的最少括号表达式",
+  "core_mechanism": "用 Pratt 解析与带结合方向的上下文比较求括号并验证 AST 往返",
+  "inputs_outputs": "运算表和表达式树→最少括号文本、反解析与证据",
+  "distinct_from_related_projects": [
+    "与语法着色/文法 FIRST 工具不同，本题保留运算树并验证删括号的影响"
+  ],
+  "project_path": "binding-proof--0c9c--p13",
+  "work_branch": "lab/20261202-0c9c263bc407",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:30.539154+00:00",
+  "claim_event_id": "20261202-0c9c263bc407/P13/1",
+  "transaction_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "attempt_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "based_on_coordination_commit": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
+  "claim_sequence": 1172
+}

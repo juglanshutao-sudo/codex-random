@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "Soliton Post",
+  "category": "F",
+  "purpose": "短消息实验者",
+  "main_user_action": "发送带擦除的有限字节块并解码",
+  "core_mechanism": "按接收开销配对比较 LT 度分布，用 GF(2) 秩区分信息不足与剥离停滞",
+  "inputs_outputs": "字节、种子、丢失率→重建字节、成功率和反例",
+  "distinct_from_related_projects": [
+    "既有 RS 条带固定冗余，这里研究可持续生成的稀疏异或包"
+  ],
+  "project_path": "soliton-post--0c9c--p01",
+  "work_branch": "lab/20261202-0c9c263bc407",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:30.539154+00:00",
+  "claim_event_id": "20261202-0c9c263bc407/P01/1",
+  "transaction_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "attempt_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "based_on_coordination_commit": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
+  "claim_sequence": 1160
+}

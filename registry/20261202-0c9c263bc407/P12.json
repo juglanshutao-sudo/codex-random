@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "Tag Orbit",
+  "category": "G",
+  "purpose": "计算模型学习者",
+  "main_user_action": "单步和回看循环标记系统的队列演化",
+  "core_mechanism": "周期程序指针与位队列联合决定动态追加；回放和有限运行证书验证",
+  "inputs_outputs": "二进制初态及附加子→轨迹、停机或循环见证",
+  "distinct_from_related_projects": [
+    "已有重写/栈机不按循环附加子与队首位联合演化"
+  ],
+  "project_path": "tag-orbit--0c9c--p12",
+  "work_branch": "lab/20261202-0c9c263bc407",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:36:30.539154+00:00",
+  "claim_event_id": "20261202-0c9c263bc407/P12/1",
+  "transaction_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "attempt_id": "b963ab70-f536-4a46-952f-864eb80b371e",
+  "based_on_coordination_commit": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
+  "claim_sequence": 1171
+}
