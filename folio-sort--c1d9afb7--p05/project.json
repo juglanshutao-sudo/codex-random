@@ -15,16 +15,21 @@
     "ISBN",
     "identifier audit"
   ],
-  "status": "独立审查中",
-  "stage": "V1",
+  "status": "候选完成，独立复验中",
+  "stage": "V3",
   "owner": "/root/p05",
   "entry": "folio.py",
-  "demo": "examples/review.json",
+  "demo": "evidence/v3-session.txt",
   "evidence": [
     "WORKLOG.md",
     "evidence/v0-reference.txt",
     "evidence/v1-tests.txt",
-    "evidence/v1-sha256.txt"
+    "evidence/v1-sha256.txt",
+    "evidence/v2-external.txt",
+    "evidence/v2-sha256.txt",
+    "evidence/v3-session.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-sha256.txt"
   ],
   "references": "WORKLOG.md",
   "demand": true,
@@ -34,7 +39,7 @@
   "title": "馆藏复核 · Folio Sort",
   "core_mechanism": "限定 MARCXML 的控制号和 ISBN 联合检索",
   "inputs_outputs": "记录 → 冲突集合",
-  "version": "V1",
-  "reviewed_candidate": "04e681bf717de2c3c6f33fc8bdf8f0669c002bb0",
-  "run": "python3 folio.py --help"
+  "version": "V3",
+  "run": "python3 -B tools/worksheet_demo.py",
+  "previously_reviewed_candidate": "04e681bf717de2c3c6f33fc8bdf8f0669c002bb0"
 }
