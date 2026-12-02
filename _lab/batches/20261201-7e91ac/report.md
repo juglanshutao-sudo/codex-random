@@ -21,9 +21,9 @@
 | P13 | 进行中 | | | | |
 | P14 | [Tile Quotient · 环面彩砖对称分类器](../../../tile-quotient--7e91ac--p14/README.md) | 基础系统 | 枚举二面体与环面平移作用求稳定子、轨道代表和等价映射证书 | [实测](../../../tile-quotient--7e91ac--p14/evidence/count-3x3.json) | [1 人](../../../tile-quotient--7e91ac--p14/reviews/README.md) |
 | P15 | 进行中 | | | | |
-| P16 | 进行中 | | | | |
+| P16 | [练指笺 · Piano Fingers](../../../piano-fingers--7e91ac--p16/README.md) | AI 工作流 | 从标注音阶和短句学得条件转移分数，以动态规划选指并允许钉住已知手指重新解码 | [实测](../../../piano-fingers--7e91ac--p16/evidence/held-out.json) | [1 人](../../../piano-fingers--7e91ac--p16/reviews/README.md) |
 
-具备项目验收记录的槽位 13/16，探索 4 项，有需求依据 4 项。
+具备项目验收记录的槽位 14/16，探索 4 项，有需求依据 4 项。
 角色按项目区分。主智能体协调登记、派单、冻结版本与集成。每项的负责人、评审者、检查范围和局限均收录于项目目录。
 
 ## 从哪里开始
