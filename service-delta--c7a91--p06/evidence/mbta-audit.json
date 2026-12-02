@@ -1,0 +1,48 @@
+{
+  "index_url": "https://cdn.mbta.com/archive/archived_feeds.txt",
+  "archives": [
+    {
+      "url": "https://cdn.mbtace.com/archive/20261118.zip",
+      "sha256": "7095f6d0277af88acff3b08049d25f3e9f0829a057f654e5d41798eb4fa217bc",
+      "bytes": 19174090,
+      "feed_version": "Fall 2026, 2026-11-25T15:33:25+00:00, version D",
+      "publication": [
+        "20261118",
+        "20261119"
+      ]
+    },
+    {
+      "url": "https://cdn.mbtace.com/archive/20261120.zip",
+      "sha256": "10b653ec53ade63049ec8606451edc4a864c2216a8e3f76fc5c59d907909faf2",
+      "bytes": 19260088,
+      "feed_version": "Fall 2026, 2026-11-27T21:14:36+00:00, version D",
+      "publication": [
+        "20261120",
+        "20261212"
+      ]
+    }
+  ],
+  "cross_release_coverage": [
+    {
+      "date": "2026-11-19",
+      "before": true,
+      "after": false,
+      "status": "before_only"
+    },
+    {
+      "date": "2026-11-20",
+      "before": false,
+      "after": true,
+      "status": "after_only"
+    }
+  ],
+  "same_release_check_date": "2026-11-25",
+  "independent_group_counts_equal": true,
+  "groups": 360,
+  "matched_departures": 16629,
+  "route_1_outbound": 110,
+  "service_ids_added": 0,
+  "service_ids_removed": 4,
+  "first_departures_after_midnight": 535,
+  "latest_first_departure": "26:17:00"
+}
