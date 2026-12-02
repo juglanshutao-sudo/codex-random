@@ -1,0 +1,54 @@
+{
+  "H1": {
+    "band_change_db": {
+      "min": -10.671551688614349,
+      "median": -10.34466316618254,
+      "max": -10.244016576061979
+    },
+    "full_change_db": {
+      "min": 2.930029286558316,
+      "median": 3.045953599903628,
+      "max": 3.1071195394748816
+    },
+    "supported": true
+  },
+  "H2": {
+    "line_change_db": {
+      "min": -44.824905074115094,
+      "median": -34.31945665301187,
+      "max": -28.3796362244269
+    },
+    "supported": true
+  },
+  "H3": {
+    "round_power_lsb2": 0.0,
+    "mean_tpdf_power_lsb2": 0.2512969970703125,
+    "supported": true
+  },
+  "H4": {
+    "near_rail_clip_fraction": {
+      "round": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "tpdf": {
+        "min": 0.068359375,
+        "median": 0.07171630859375,
+        "max": 0.07342529296875
+      },
+      "ef": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "ef_tpdf": {
+        "min": 0.27691650390625,
+        "median": 0.283355712890625,
+        "max": 0.28692626953125
+      }
+    },
+    "supported": true
+  },
+  "max_parseval_abs_lsb2": 5.551115123125783e-17
+}
