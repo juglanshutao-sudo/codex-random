@@ -1,0 +1,14 @@
+test_harmonic_control (test_rails.StiffStringTests.test_harmonic_control) ... ok
+test_matched_stiffness_exact_scale (test_rails.StiffStringTests.test_matched_stiffness_exact_scale) ... ok
+test_training_only_and_brute_force_local_optimum (test_rails.StiffStringTests.test_training_only_and_brute_force_local_optimum) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+0 tet {'cents': 0.0, 'train_hz': 0.0, 'held_hz': 0.0, 'first_hz': 0.0, 'all_hz': 0.0}
+0 first {'cents': 0.0, 'train_hz': 0.0, 'held_hz': 0.0, 'first_hz': 0.0, 'all_hz': 0.0}
+0 multi {'cents': 0.0, 'train_hz': 0.0, 'held_hz': 0.0, 'first_hz': 0.0, 'all_hz': 0.0}
+0.001 tet {'cents': 0.0, 'train_hz': 1.4504492272145206, 'held_hz': 2.34038899273633, 'first_hz': 0.6588473867508924, 'all_hz': 1.792704905031259}
+0.001 first {'cents': 2.590377068867174, 'train_hz': 9.535421440290001e-14, 'held_hz': 2.0707300073363093e-13, 'first_hz': 0.0, 'all_hz': 1.4215822836623453e-13}
+0.001 multi {'cents': 2.590377068867174, 'train_hz': 9.535421440290001e-14, 'held_hz': 2.0707300073363093e-13, 'first_hz': 0.0, 'all_hz': 1.4215822836623453e-13}
