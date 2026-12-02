@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P02",
+  "slot": "P02",
+  "name": "临界簇的代价",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-e4635f3d/P02/1",
+  "transaction_id": "dc46d613-0bc2-4593-98e5-02498f7388cb",
+  "attempt_id": "dc46d613-0bc2-4593-98e5-02498f7388cb",
+  "claim_sequence": 1647,
+  "based_on_coordination_commit": "b502bafcfc53a80ac4d599d798fd4c8d220149d5",
+  "purpose": "让统计物理仿真者按达到指定统计精度的成本选择二维伊辛采样器。",
+  "main_user_action": "选择温度、尺寸和计算预算，比较两种更新法对单位能量与绝对磁化强度得到的独立读数。",
+  "core_mechanism": "在二维周期格点上运行 Wolff 单簇与随机单点 Metropolis 采样，固定更新次数间隔采样，按每百万次实际邻边检查换算有效样本数。另报计时和独立种子间波动。",
+  "inputs_outputs": "温度、格点、种子和预算 → 轨迹、簇大小、相关函数、分块误差、成本换算表和效率比区间。",
+  "distinct_from_related_projects": [
+    "Spin Window 枚举一维周期环单点转移后整个分布与平衡的瞬态距离。本实验比较二维集体更新的平衡样本相关性与实际边检查成本。"
+  ],
+  "project_path": "cluster-cost--e4635f3d--p02",
+  "work_branch": "batch/20261202-e4635f3d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:53.892097+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Await remote readback, then verify V0"
+}

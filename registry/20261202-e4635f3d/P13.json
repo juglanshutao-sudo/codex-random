@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P13",
+  "slot": "P13",
+  "name": "雾中插景 · Depth Seams",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-e4635f3d/P13/1",
+  "transaction_id": "dc46d613-0bc2-4593-98e5-02498f7388cb",
+  "attempt_id": "dc46d613-0bc2-4593-98e5-02498f7388cb",
+  "claim_sequence": 1656,
+  "based_on_coordination_commit": "b502bafcfc53a80ac4d599d798fd4c8d220149d5",
+  "purpose": "让合成人员把实心招牌插进已有的雾层，移动其深度并逐像素解释前后遮挡。",
+  "main_user_action": "载入雾、灯牌和栅栏的样本图，合并两层体积，在雾中间插入或移动牌面，用不透明前景挖去后景，展开一个像素的贡献并导出新深图及平面图。",
+  "core_mechanism": "逐像素按 Z、ZBack 与表面深度切开均匀介质区间，按消光系数合并共占区间，用预乘色从前向后合成表面及体样本。",
+  "inputs_outputs": "带格式版本的逐像素深样本 JSON（面样本和有限均匀体）与层操作 → 分段深样本 JSON、线性 RGBA、可视 PNG、像素贡献轨迹。",
+  "distinct_from_related_projects": [
+    "历史 Mirror Chamber 追踪几何镜面反射，Pullproof 分解平面油墨子集，本项接收已渲染的逐像素深样本，通过区间分割合成跨层遮挡。与同期声象引擎的扬声器方向分解也无共享核心。"
+  ],
+  "project_path": "depth-seams--e4635f3d--p13",
+  "work_branch": "batch/20261202-e4635f3d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:47:53.893466+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Await remote readback, then verify V0"
+}
