@@ -1,0 +1,27 @@
+{
+  "station": "01010000",
+  "start_utc": null,
+  "until_utc": null,
+  "cadence_minutes": 60,
+  "samples": 12,
+  "changed": 6,
+  "same": 3,
+  "unavailable": 3,
+  "affected_runs": 3,
+  "method": "expanded_adjacent_linear",
+  "stage_unit": "ft",
+  "flow_unit": "ft3/s",
+  "datum": "demo-local",
+  "peak_change": {
+    "time_utc": "2000-06-01T04:00:00Z",
+    "delta_q": "10"
+  },
+  "sha256": {
+    "timeline": "afe082f98529ce27567964d689a60cacd372f69f27375da7295618a693c52bb4",
+    "observations": "37df4404762c9deebaff86b78e67736f9206927c6f2b076e126ad8a2ac4d302e",
+    "tables": {
+      "5_0_excerpt.csv": "9e1502ce15e4ae40419b6fd7ef7596769675f538e48cb7981e02d700dc95e1ef",
+      "teaching_revision.csv": "6c1ab2cb0e7d18fe9ac8915949b2642ef1b46f2d4419de825807c0a18f31b562"
+    }
+  }
+}
