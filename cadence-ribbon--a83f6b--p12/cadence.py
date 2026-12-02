@@ -59,8 +59,8 @@ def synth(row):
     return row["gain"] * edge * signal
 
 
-def mix(rows, seconds, tail):
-    frames = round(RATE * (seconds + tail))
+def soundfield(rows, frames):
+    """Unmastered linear stereo mix including the original room response."""
     stereo = np.zeros((frames, 2))
     for row in rows:
         mono = synth(row)
@@ -74,9 +74,17 @@ def mix(rows, seconds, tail):
     for delay, amount in ((.031, .075), (.053, .047), (.079, .031)):
         offset = round(delay * RATE)
         reflected[offset:] += amount * stereo[:-offset, ::-1]
-    peak = np.max(np.abs(reflected))
-    gain = float(.84 / peak)
-    return np.rint(reflected * (32767 * gain)).astype("<i2"), gain
+    return reflected
+
+
+def quantize(field, gain):
+    return np.rint(field * (32767 * gain)).astype("<i2")
+
+
+def mix(rows, seconds, tail):
+    field = soundfield(rows, round(RATE * (seconds + tail)))
+    gain = float(.84 / np.max(np.abs(field)))
+    return quantize(field, gain), gain
 
 
 def render(slug, seed, seconds, out):

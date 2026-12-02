@@ -79,3 +79,29 @@ python -m unittest discover -s tests -p test_receipt.py -v
 ```
 
 三个默认演奏均通过。修改 WAV、CSV 或清单中的一个字节均被拒绝。把一个事件平移六帧，更新行内秒数并重写本地收据，独立算法仍能发现其拍号与采样点不符。另一个对照修改了种子标签并重写本地收据，外存原始收据正确报出清单被换。V1 的音频和试听文件沿用原始字节。[三份读回报告](evidence/v2-verification.json)
+
+### V3 · 同一组音，听两种时间
+
+先播放《线轴》的两份无损录音，各听前四下，再把两份都定位到 12 秒，听到 16 秒。等速版里两根木条的敲击大多叠在一起；相位版里右边的音先钻出来，落在左边的空隙里。再听 28–31 秒，两份演奏都在第 29 秒汇入同一组八度音。
+
+| 全长无损试听，两份都是 31 秒 | 第 32 拍的右手 | 左手与音板 |
+|---|---:|---:|
+| [连续漂移版](listen/study/bobbin-phase.flac) | 13.7883 秒 | 14.5000 秒 |
+| [等速参照版](listen/study/bobbin-straight.flac) | 14.5000 秒 | 14.5000 秒 |
+
+两份录音共享每一次敲击的音高、种子、力度、声像、音色、余响和总线增益。只有起音时刻随时钟变化。[两种时间的逐音对照表](listen/study/bobbin-cues.csv)
+
+任何乐章都能导出完整对照版和三个独立立体声声部。下面用第二首做练习，在音频工作站里从 0 秒对齐两个版本，轮流独奏同一段。要单听最明显的提前量，请打开 `stems/wake.wav`，将它与 `stems/breath.wav` 叠加，再加入 `stems/keel.wav`。第 24 拍分别在约 15.499、17.000、17.921 秒，最终都在第 34 秒落下。
+
+```sh
+python cadence.py render undertow --out undertow-take
+python practice.py undertow-take --receipt evidence/receipts/undertow.json --out undertow-practice
+python tests/compare.py undertow-practice
+ffplay -nodisp -autoexit undertow-practice/straight.wav
+```
+
+输出有 `phase.wav`、`straight.wav`、三个等长的 `stems/*.wav`、`cues.csv` 与 `edition.json`。所有文件共用同一采样零点和 44,100 Hz 双声道格式，可以原样叠加。程序先验证来源收据，再按原始乐谱重新合成并与原 PCM 的哈希逐字节核对。最后按五份音频中所需的最小安全增益等比例缩放，保留房间反射。导出 60 秒版本需要约 270 MB 临时磁盘空间，完成后自动清理中间声场。
+
+三个默认乐章的头 100 毫秒和终止拍后 0.90–1.05 秒，两份合奏逐样本相同。中点前后各半秒，差值的 RMS 分别为 2948、6206、4431 个 16-bit 量化单位。三个单独量化的声部相加，与同增益合奏最多相差一个量化单位。默认演奏的逐音位移和三个时间窗口都可从独立读回记录检查。[逐乐章测量](evidence/v3-comparison.json)
+
+用 FFmpeg 解码两份公开 FLAC，得到的 1,367,100 帧均与各自练习版 WAV 逐字节一致。另用 ffplay 按正常速度播放两份 FLAC，并回读 SDL 磁盘音频输出；扣去设备启动的 2048 帧后，两次都逐帧匹配到源文件最后 1084 帧之前。剩余样本全为零，两个播放器均正常退出。[真实软件播放记录](evidence/v3-player.json)
