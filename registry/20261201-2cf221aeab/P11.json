@@ -6,22 +6,22 @@
   "name": "chalkback",
   "category": "G",
   "owner": "/root/p11",
-  "claim_event_id": "20261201-2cf221aeab/P11/1",
-  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
-  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
-  "claim_sequence": 1052,
-  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
-  "purpose": "教表达式的教师",
-  "main_user_action": "单步观察或回退栈机指令",
-  "core_mechanism": "可逆虚拟机有界撤销、观察点与确定性重演",
-  "inputs_outputs": "带标签栈汇编与命令→可再验证轨迹",
+  "claim_event_id": "20261201-2cf221aeab/P11/2",
+  "transaction_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "attempt_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "claim_sequence": 1123,
+  "based_on_coordination_commit": "5dcd29a5b031e736ef86b1c828b7fb69d66a0671",
+  "purpose": "教师和学生核对两份不同程序何时首次写出不同结果",
+  "main_user_action": "提交学生答案与参考答案的执行证书，找到所关注变量最早的不同写入并复原两边现场",
+  "core_mechanism": "双程序独立验证执行摘要后按命名变量的写入序号对齐，报告首个不一致见证及两个可重演的程序位置",
+  "inputs_outputs": "两份独立程序、证书和变量名→首次不同或缺失写入的双侧状态、源行与步骤",
   "distinct_from_related_projects": [
-    "已有表达式栈上限优化不支持回退执行教学"
+    "序号45 Unspool VM 与原1052登记都可撤销单个程序的执行；此项目比较独立程序的观察序列，即使控制流、地址或步数不一致也能给出差异现场"
   ],
   "project_path": "chalkback--2cf221aeab--p11",
   "work_branch": "lab/20261201-2cf221aeab",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-02T01:58:18.451647+00:00",
-  "replaces_claim_event": null,
-  "blocker_or_next_action": "核心验收脚本已运行，独立评审进行中；源码 bab0dd9"
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:42.633692+00:00",
+  "replaces_claim_event": "20261201-2cf221aeab/P11/1",
+  "blocker_or_next_action": "以双程序写入分歧为新验收目标，复核此前调试增强中形成的实现"
 }

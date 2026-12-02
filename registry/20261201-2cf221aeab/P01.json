@@ -6,22 +6,23 @@
   "name": "plateau-ledger",
   "category": "F",
   "owner": "/root/p01",
-  "claim_event_id": "20261201-2cf221aeab/P01/1",
-  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
-  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
-  "claim_sequence": 1042,
-  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
-  "purpose": "传感器校准研究者",
-  "main_user_action": "比较重复标定噪声下曲线",
-  "core_mechanism": "档位加权PAVA与运行最大和无约束均值留出实验",
-  "inputs_outputs": "重复读数→区块及配对误差",
+  "claim_event_id": "20261201-2cf221aeab/P01/2",
+  "transaction_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "attempt_id": "e252606d-0dd0-40d8-9b47-39001f29431b",
+  "claim_sequence": 1122,
+  "based_on_coordination_commit": "5dcd29a5b031e736ef86b1c828b7fb69d66a0671",
+  "purpose": "仪器校准质量复核者定位对其他站点拟合有非局部影响的观测站",
+  "main_user_action": "逐站删除并检查其余站点拟合的最大变化、范围及排序",
+  "core_mechanism": "加权单调序列逐站删除影响；检验局部区块修复假设，与每次全量精确重拟合对照",
+  "inputs_outputs": "分站重复观测→逐站影响排名、受影响外站、反例及全量复算证据",
   "distinct_from_related_projects": [
-    "排序共识的目标并非有序响应估计"
+    "序号177阶台标定及原1042事件比较估计器的留出预测误差；本事件比较删除一站后的其他站点变化与局部影响预测，原拟合试验只作基线",
+    "留一法Gini Lens研究分布偏差修正"
   ],
   "project_path": "plateau-ledger--2cf221aeab--p01",
   "work_branch": "lab/20261201-2cf221aeab",
-  "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:55:14.172049+00:00",
-  "replaces_claim_event": null,
-  "blocker_or_next_action": "核心已验证；源码 fe17cb6，等待独立审查与修正"
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:10:42.633692+00:00",
+  "replaces_claim_event": "20261201-2cf221aeab/P01/1",
+  "blocker_or_next_action": "冻结新假设、实现影响研究、重新独立三审"
 }

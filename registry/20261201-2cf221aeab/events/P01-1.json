@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P01",
+  "slot": "P01",
+  "name": "plateau-ledger",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-2cf221aeab/P01/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1042,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "传感器校准研究者",
+  "main_user_action": "比较重复标定噪声下曲线",
+  "core_mechanism": "档位加权PAVA与运行最大和无约束均值留出实验",
+  "inputs_outputs": "重复读数→区块及配对误差",
+  "distinct_from_related_projects": [
+    "排序共识的目标并非有序响应估计"
+  ],
+  "project_path": "plateau-ledger--2cf221aeab--p01",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "replaced",
+  "last_material_progress_at": "2026-12-01T18:55:14.172049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心已验证；源码 fe17cb6，等待独立审查与修正",
+  "superseded_by": "20261201-2cf221aeab/P01/2",
+  "reason": "发布前独立语义复核发现更早近题；旧实现和报告保留，不独立计数"
+}

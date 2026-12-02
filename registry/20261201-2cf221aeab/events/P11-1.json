@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P11",
+  "slot": "P11",
+  "name": "chalkback",
+  "category": "G",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-2cf221aeab/P11/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1052,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "教表达式的教师",
+  "main_user_action": "单步观察或回退栈机指令",
+  "core_mechanism": "可逆虚拟机有界撤销、观察点与确定性重演",
+  "inputs_outputs": "带标签栈汇编与命令→可再验证轨迹",
+  "distinct_from_related_projects": [
+    "已有表达式栈上限优化不支持回退执行教学"
+  ],
+  "project_path": "chalkback--2cf221aeab--p11",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "replaced",
+  "last_material_progress_at": "2026-12-02T01:58:18.451647+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验收脚本已运行，独立评审进行中；源码 bab0dd9",
+  "superseded_by": "20261201-2cf221aeab/P11/2",
+  "reason": "发布前独立语义复核发现更早近题；旧实现和报告保留，不独立计数"
+}
