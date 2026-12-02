@@ -54,3 +54,5 @@ python3 -B prove_shot.py
 第一条覆盖 CLI 边界及并发发布。第二条需要 FFmpeg，临时重新导出完整镜头，通过 image2 解码为 RGB24，对每个时间位置核对像素 MD5，再实际补回一张原图并回查。完整决定、依据、阶段结果见 [立项与参照](DESIGN.md)、[验证记录](evidence/README.md)。
 
 项目目录为 `projects/frame-hold--8c7d55fa--p05`，负责人为 P05。程序、测试、程序绘制的标定仪 PNG 和示例清单为本项目原创。引用的文档、软件及其商标归各自权利人；此项目仅附文献链接，未打包第三方代码或图像。
+
+[独立评审、问题处理与复验](reviews/README.md)

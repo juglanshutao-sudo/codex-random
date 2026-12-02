@@ -82,3 +82,5 @@ python stress.py my-stress --model my-first-shift/model.json --trials my-study/s
 V0 穷举 32 条路径检验总似然、边缘后验、成对期望计数及 Viterbi。另用 hmmlearn 0.3.3 核对 V1 固定模型在 192 个点的解码，路径完全一致，后验最大差 8.62×10⁻¹⁴。可选安装 `hmmlearn==0.3.3` 并运行 `python oracle_library.py`。可选使用 `matplotlib==3.10.8` 运行 `python figure.py` 重绘本页图片。[穷举输出](evidence/v0-oracle.txt) · [库对照](evidence/library-oracle.txt) · [全部测试](evidence/tests.txt) · [阶段记录](STAGES.md)
 
 科学代码与数据整理使用 Python、NumPy；图由 Matplotlib 生成。工具的时间复杂度为每轮 O(TK²)，内存需要包括发射、逐点后验和按转移形成的临时矩阵。适合按班次分析的一维信号，未验证长时在线运行。[来源及数据权利](SOURCES.md) · [程序许可](LICENSE)
+
+[独立评审、问题处理与复验](reviews/README.md)

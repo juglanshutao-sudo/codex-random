@@ -7,11 +7,11 @@
   "path": "projects/frame-hold--8c7d55fa--p05",
   "purpose": "合成师按原帧号补齐缺图并留下供剪辑复核的来源清单",
   "owner": "/root/p05",
-  "status": "awaiting_independent_review",
+  "status": "已通过独立验收",
   "version": "V3-author",
   "run": "python3 framehold.py --help",
   "demo": "examples/review/manifest.json",
   "demo_command": "python3 -B prove_shot.py",
   "tests": "python3 -B -m unittest -v",
-  "review": []
+  "review": "reviews/README.md"
 }

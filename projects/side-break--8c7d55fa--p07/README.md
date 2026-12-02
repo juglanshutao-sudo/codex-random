@@ -72,3 +72,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 登记前原型对照 9,360 张小合辑。正式计时算法另与逐曲播放的独立时钟对照 1,168 种输入。实物录音、DAW 导入和工厂交付未实测。[V0–V3 记录](evidence/versions.md) · [制作规范、三款同类工具及许可说明](study/research.md)
 
 原创实现、示例曲名、虚构时长和合成 WAV 采用 [MIT 许可](LICENSE)。研究材料以链接和摘要列出，来源页面归相应权利人所有。
+
+[独立评审、问题处理与复验](reviews/README.md)

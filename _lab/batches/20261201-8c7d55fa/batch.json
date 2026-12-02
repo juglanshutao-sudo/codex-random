@@ -64,11 +64,23 @@
       "category": "C",
       "owner": "/root/p05",
       "path": "projects/frame-hold--8c7d55fa--p05",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "DESIGN.md",
+      "evidence": [
+        "evidence/shot014.txt",
+        "evidence/contracts.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P06",
@@ -77,14 +89,24 @@
       "category": "C",
       "owner": "/root/p06",
       "path": "projects/ods-slice--8c7d55fa--p06",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "docs/research.md",
       "evidence": [
-        "evidence/v3-tests.txt"
+        "evidence/v3-tests.txt",
+        "evidence/dispatch.jsonl"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P07",
@@ -93,11 +115,23 @@
       "category": "C",
       "owner": "/root/p07",
       "path": "projects/side-break--8c7d55fa--p07",
-      "status": "in_development",
+      "status": "accepted",
       "research": false,
-      "demand": null,
-      "evidence": [],
-      "reviews": []
+      "demand": "study/research.md",
+      "evidence": [
+        "evidence/recording-sheet.txt",
+        "evidence/wav-short.txt"
+      ],
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_question",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P08",
@@ -167,14 +201,24 @@
       "category": "E",
       "owner": "/root/p12",
       "path": "projects/motion-states--8c7d55fa--p12",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "SOURCES.md",
       "evidence": [
-        "evidence/study/aggregate.json"
+        "evidence/study/aggregate.json",
+        "evidence/v3/summary.json"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_method",
+          "commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd",
+          "report": "reviews/product.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "7d12f64f1f3e9fc803f3b6293674a8f21badf4dd"
     },
     {
       "slot": "P13",

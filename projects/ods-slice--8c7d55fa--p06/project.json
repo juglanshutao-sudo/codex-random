@@ -7,9 +7,9 @@
   "purpose": "从大跨度 ODS 表提取带坐标与类型的局部窗口",
   "core_mechanism": "按重复行列跨距跳过并核对合并覆盖，区分公式缓存及空单元格",
   "path": "projects/ods-slice--8c7d55fa--p06",
-  "status": "ready_for_independent_review",
+  "status": "已通过独立验收",
   "run": "python ods_slice.py slice examples/dispatch.ods --sheet Shipments --range B1:F4",
   "demo": "evidence/example.txt",
-  "review": null,
+  "review": "reviews/README.md",
   "version": "1.0.0-rc1"
 }
