@@ -1,0 +1,47 @@
+{
+  "revision": 1,
+  "batch_id": "20261201-atlas-6e2fc8",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "task_id": "dot-v4-atlas-original-owner-screen",
+  "mode": "audit_existing",
+  "gate": "P12 PR #12 verified and merged; P11 PR #8 reused",
+  "jobs": [
+    {
+      "task": "dot-v4-atlas-screen-research",
+      "actual_child": "/root/screen_research",
+      "slots": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "ack": "revision and specific first action acknowledged; in progress"
+    },
+    {
+      "task": "dot-v4-atlas-screen-practical",
+      "actual_child": "/root/screen_practical",
+      "slots": [
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "ack": "revision and specific first action acknowledged; in progress"
+    },
+    {
+      "task": "dot-v4-atlas-screen-editions",
+      "actual_child": "/root/screen_editions",
+      "slots": [
+        "P09",
+        "P10",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "ack": "revision and specific first action acknowledged; in progress"
+    }
+  ],
+  "method": "Actual in-thread collaboration dispatch and acknowledgements; no rebroadcast to external historical Codex conversations. Findings go to original Atlas coordinator.",
+  "historical_research_review": "Original source, methods and reproduction reviewer roles retained for checked unchanged trees. This wave is basic screening, not a new full research adjudication."
+}

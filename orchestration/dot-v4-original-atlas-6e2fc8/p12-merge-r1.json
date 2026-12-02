@@ -1,0 +1,22 @@
+{
+  "revision": 1,
+  "batch_id": "20261201-atlas-6e2fc8",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "task_id": "dot-v4-atlas-p12-collation-01",
+  "project_id": "20261201-atlas-6e2fc8-P12",
+  "source": "f913dbde4c2a2c411041d1975a7100864e0a416d",
+  "branch": "lab/v4-atlas-r1",
+  "head": "ad79f02ded28987d31af4aae8d931934a701d23a",
+  "pr": 12,
+  "merge": "dbb17f2dcd6e76b9435fd3e01cbc7dccbdd3edd2",
+  "tree": "9105b0fe015b08a4873cf4ccc573267eca945728",
+  "readback": "GitHub PR merged=true; SHA above. main subsequently contained the merge and matched all project bytes on the work branch. collation.py blob a77d47fb8ee9896a15b61ed335e65ceab4403082 reread directly on main.",
+  "scope": "4 files under P12: implementation, regression tests, reader directions, independent REVIEW receipt. No public catalog edits.",
+  "changes_to_shared_index": "Reserved for global Dot.",
+  "state": {
+    "dispatch": "original project author accepted/completed, project writer returned",
+    "development": "bounded fix completed",
+    "review": "independent pass: p12-final-result-r1.json",
+    "storage": "merged into main and verified"
+  }
+}
