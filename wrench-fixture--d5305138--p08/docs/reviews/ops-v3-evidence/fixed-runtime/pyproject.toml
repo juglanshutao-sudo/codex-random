@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wrench-fixture"
+version = "1.1.1"
+description = "Planar fixture LPs with finite contact capacity and independent evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.14,<2", "matplotlib>=3.8,<4"]
+license = {text = "MIT"}
+
+[project.scripts]
+wrench-fixture = "wrench_fixture.cli:main"
+
+[tool.setuptools]
+packages = ["wrench_fixture"]

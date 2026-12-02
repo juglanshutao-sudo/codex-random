@@ -1,0 +1,14 @@
+test_cooperation_branch_exposes_real_capture_and_expiry (tests.test_cooperation.AuthoredBranchPersistence.test_cooperation_branch_exposes_real_capture_and_expiry) ... FAIL
+
+======================================================================
+FAIL: test_cooperation_branch_exposes_real_capture_and_expiry (tests.test_cooperation.AuthoredBranchPersistence.test_cooperation_branch_exposes_real_capture_and_expiry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 299, in test_cooperation_branch_exposes_real_capture_and_expiry
+    self.assertIn('t175：B 朝 w', outcomes['cooperation-capture']['last_exposure'])
+AssertionError: 't175：B 朝 w' not found in 't175：B 朝 n，光照 0/2，看见 (15,6)，疑心 20。'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.723s
+
+FAILED (failures=1)

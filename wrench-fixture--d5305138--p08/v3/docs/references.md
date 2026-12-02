@@ -22,3 +22,15 @@ The original three official sources describe teaching and engineering workflows 
 The bound U(q)=q*b+sum(max_j(a_ij-q*m_ij)) follows by substituting the single moment equality and independently maximizing each bounded triangle. Exact primal attainment proves the chosen support value without trusting floating dual feasibility. The polygon distance argument follows from convexity of distance to a convex set and from P subset K subset Q. Full project-specific derivations and endpoint handling are written in design.md; all arithmetic witnesses are replayed independently.
 
 These sources motivate ordinary established mathematics. The strict result is for the explicitly saved rational generator model. It does not enclose sensor/geometry/material errors, irrational ideal-unit normalization, or true hardware behavior. Our normal norm-squared deviation disclosure is not an interval analysis of physical uncertainty.
+
+## Version 1.1.1 repair reading — P08-OPS-V3-001
+
+Actually opened on 2026-12-02 after the independent underflow finding:
+
+| Primary source | Read scope | Application |
+|---|---|---|
+| [Python 3.12 math](https://docs.python.org/3.12/library/math.html) | isqrt exact floor/ceiling contract, ldexp, nextafter, finite values | Compute the upward root through an exact scaled integer significand; never first round the rational square to binary64. |
+| [Python 3.12 floating-point tutorial](https://docs.python.org/3.12/tutorial/floatingpoint.html) | Binary fraction representation, 53-bit precision, as_integer_ratio and hex | Explain the represented-model boundary and independently compare returned/predecessor squares. |
+| [Python 3.12 struct](https://docs.python.org/3.12/library/struct.html) | Standard byte-order prefix, Q and d formats, IEEE binary64 representation | Generate adjacent float pairs across the full finite range for independent tests; not used by the production root algorithm. |
+
+The author-derived scaling/tightness proof and actual red/green evidence are in [ops-v3-001.md](ops-v3-001.md). This reading does not imply an independent reviewer has accepted or closed the repair.

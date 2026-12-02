@@ -66,7 +66,8 @@ def atomic_json(path, payload, backup=False):
             os.unlink(temporary)
 
 
-def read_payload(path):
+def read_envelope(path):
+    """Integrity only, for explicit safe dispatch between frozen rule engines."""
     path = Path(path).expanduser()
     try:
         if path.stat().st_size > MAX_BYTES:
@@ -79,8 +80,22 @@ def read_payload(path):
     payload = envelope["payload"]
     if hashlib.sha256(canonical(payload).encode()).hexdigest() != envelope["sha256"]:
         raise StorageError("完整性校验失败；可尝试同名 .bak 备份。")
-    if not isinstance(payload, dict) or payload.get("rules") != RULES_VERSION or payload.get("content") != CONTENT_HASH:
+    if not isinstance(payload, dict):
+        raise StorageError("保存 payload 必须是对象。")
+    return payload
+
+
+def require_current(payload):
+    if payload.get("rules") == 1:
+        raise StorageError("这是规则 1 的历史文件。继续旧存档请用 python3 -m shutterwatch.legacy_v1 --save 原路径；"
+                           "旧回放可直接用 python3 -m shutterwatch replay 路径。当前会话未改变。")
+    if payload.get("rules") != RULES_VERSION or payload.get("content") != CONTENT_HASH:
         raise StorageError("规则或关卡版本不匹配；请使用创建文件时的冻结版本。")
+
+
+def read_payload(path):
+    payload = read_envelope(path)
+    require_current(payload)
     return payload
 
 
@@ -101,6 +116,7 @@ def export(session, path):
 
 
 def verify_payload(payload, collect_frames=False):
+    require_current(payload)
     if payload.get("format") not in ("shutterwatch-save", "shutterwatch-replay"):
         raise StorageError("未知保存格式。")
     config, actions = payload.get("config"), payload.get("actions")

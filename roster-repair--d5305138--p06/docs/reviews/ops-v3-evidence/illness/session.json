@@ -1,0 +1,157 @@
+{
+  "employees": [
+    {
+      "id": "Lin",
+      "skills": [
+        "desk",
+        "tech"
+      ],
+      "available": [
+        "desk-1",
+        "tech-1",
+        "desk-2",
+        "tech-2",
+        "desk-3",
+        "tech-3",
+        "desk-4",
+        "tech-4",
+        "desk-5",
+        "tech-5"
+      ]
+    },
+    {
+      "id": "Sam",
+      "skills": [
+        "desk"
+      ],
+      "available": [
+        "desk-1",
+        "tech-1",
+        "desk-2",
+        "tech-2",
+        "desk-3",
+        "tech-3",
+        "desk-4",
+        "tech-4",
+        "desk-5",
+        "tech-5"
+      ]
+    },
+    {
+      "id": "Kai",
+      "skills": [
+        "tech"
+      ],
+      "available": [
+        "desk-1",
+        "tech-1",
+        "desk-2",
+        "tech-2",
+        "desk-3",
+        "tech-3",
+        "desk-4",
+        "tech-4",
+        "desk-5",
+        "tech-5"
+      ]
+    },
+    {
+      "id": "Jo",
+      "skills": [
+        "tech",
+        "desk"
+      ],
+      "available": [
+        "desk-1",
+        "tech-1",
+        "desk-2",
+        "tech-2",
+        "desk-3",
+        "tech-3",
+        "desk-4",
+        "desk-5",
+        "tech-5"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "desk-1",
+      "skill": "desk",
+      "start": "2026-12-01T08:00",
+      "end": "2026-12-01T12:00"
+    },
+    {
+      "id": "tech-1",
+      "skill": "tech",
+      "start": "2026-12-01T16:00",
+      "end": "2026-12-01T20:00"
+    },
+    {
+      "id": "desk-2",
+      "skill": "desk",
+      "start": "2026-12-02T08:00",
+      "end": "2026-12-02T12:00"
+    },
+    {
+      "id": "tech-2",
+      "skill": "tech",
+      "start": "2026-12-02T16:00",
+      "end": "2026-12-02T20:00"
+    },
+    {
+      "id": "desk-3",
+      "skill": "desk",
+      "start": "2026-12-03T08:00",
+      "end": "2026-12-03T12:00"
+    },
+    {
+      "id": "tech-3",
+      "skill": "tech",
+      "start": "2026-12-03T16:00",
+      "end": "2026-12-03T20:00"
+    },
+    {
+      "id": "desk-4",
+      "skill": "desk",
+      "start": "2026-12-04T08:00",
+      "end": "2026-12-04T12:00"
+    },
+    {
+      "id": "tech-4",
+      "skill": "tech",
+      "start": "2026-12-04T16:00",
+      "end": "2026-12-04T20:00"
+    },
+    {
+      "id": "desk-5",
+      "skill": "desk",
+      "start": "2026-12-05T08:00",
+      "end": "2026-12-05T12:00"
+    },
+    {
+      "id": "tech-5",
+      "skill": "tech",
+      "start": "2026-12-05T16:00",
+      "end": "2026-12-05T20:00"
+    }
+  ],
+  "baseline": {
+    "desk-1": "Jo",
+    "tech-1": "Kai",
+    "desk-2": "Lin",
+    "tech-2": "Jo",
+    "desk-3": "Sam",
+    "tech-3": "Kai",
+    "desk-4": "Lin",
+    "tech-4": "Jo",
+    "desk-5": "Sam",
+    "tech-5": "Kai"
+  },
+  "locked": [
+    "desk-1",
+    "tech-1"
+  ],
+  "rest_minutes": 780,
+  "max_consecutive": 3
+}

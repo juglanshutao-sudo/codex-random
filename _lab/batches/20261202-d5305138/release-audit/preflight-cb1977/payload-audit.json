@@ -1,0 +1,926 @@
+{
+  "auditor": "/root/release_audit",
+  "fixed_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "started_at_utc": "2026-12-02T15:27:27.193133+00:00",
+  "method": "read immutable Git objects, compare hashes, concatenate in memory; no raw checkpoint copies written",
+  "checkpoint_pairs": [
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0288.npz.parts.json",
+      "parts": 3,
+      "bytes": 17304433,
+      "sha256": "ee70da98c8300247f5f37afe9904d3b658463645462e4051aebf7aae24f51462",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "150a69f1"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "77d09104"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "df2b0cff"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "0b315f62"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "4ab574f0"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17668,
+          "crc32": "3ec1d218"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0576.npz.parts.json",
+      "parts": 3,
+      "bytes": 17020636,
+      "sha256": "c6b27a5ec60bf2acb7ed40421809122b60cc654a253efdffec49bddaf7634c3f",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "7eece854"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "a2cab828"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "14c82673"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "22d786f6"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "75f87745"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17644,
+          "crc32": "7f53b444"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-0864.npz.parts.json",
+      "parts": 3,
+      "bytes": 17305038,
+      "sha256": "a8cde40c88033227618d103fe90539a14b354059eca372cfabfa28f287d36865",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "76e889e7"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "f429ab63"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "91c49eb2"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "e7ba3094"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "d11dc59d"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17564,
+          "crc32": "1192932b"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1152.npz.parts.json",
+      "parts": 3,
+      "bytes": 16946411,
+      "sha256": "d089c8f9b6d973cd9a5faed4c59b10cd1968311fc1d44fc3f240abd08b92de8c",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "9c116f42"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "1c522da7"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "342db5af"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "7484a1b5"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "b9952227"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17624,
+          "crc32": "1ac060ef"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1440.npz.parts.json",
+      "parts": 3,
+      "bytes": 16813787,
+      "sha256": "e5e3eeab2bd1330be8a4c3564664c4086bc928809a496e16ae81f8fc342a5aa5",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "636fcf41"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "f6c793dd"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "462c26c1"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "8aa35d56"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "60a4fa51"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17620,
+          "crc32": "c41484ff"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    },
+    {
+      "manifest": "outputs/v3/checkpoints/pair-1728.npz.parts.json",
+      "parts": 3,
+      "bytes": 16804137,
+      "sha256": "be69e374347b803f66b7520524c80b18fce3f35e9b27ac0083aeb9e010eb177a",
+      "all_part_and_whole_hashes_match": true,
+      "zip_members": [
+        {
+          "name": "u.npy",
+          "bytes": 462368,
+          "crc32": "c1b15c6c"
+        },
+        {
+          "name": "v.npy",
+          "bytes": 463488,
+          "crc32": "52aaffc8"
+        },
+        {
+          "name": "p.npy",
+          "bytes": 460928,
+          "crc32": "267dd23a"
+        },
+        {
+          "name": "control_dye.npy",
+          "bytes": 8294528,
+          "crc32": "51017b31"
+        },
+        {
+          "name": "conservative_dye.npy",
+          "bytes": 8294528,
+          "crc32": "f06b09b4"
+        },
+        {
+          "name": "metadata.npy",
+          "bytes": 17604,
+          "crc32": "4d3f3c5d"
+        }
+      ],
+      "all_zip_crc_checks_pass": true
+    }
+  ],
+  "recovered_p15": [
+    {
+      "path": "examples/exports/apprentice/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/apprentice/D.stl",
+      "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/changed-key/A.stl",
+      "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/changed-key/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/changed-key/C.stl",
+      "sha256": "6a4647efa3053964ee8747c04ba44273dd41be955ba3687bade98155e44d5291",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/changed-key/D.stl",
+      "sha256": "199682da1781103613ea6cbbbdc4507cf7f2ba9f0f12963ae9917c863341da58",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/paired-slide/A.stl",
+      "sha256": "ec138c3d066c9d373318dad7dec2ef8ae35a06b888066d3c31b3855f306822e0",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/paired-slide/B.stl",
+      "sha256": "2a8d335440961bedb4b4ac30d220064671c458a9cb9e53fe8faae4295dc9cafe",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/paired-slide/C.stl",
+      "sha256": "9074f0300655246ccddeecbba52f6898975fae7053e02c42b670c63ff4465478",
+      "matches_record": true
+    },
+    {
+      "path": "examples/exports/paired-slide/D.stl",
+      "sha256": "f433b5fb16f0e289964d1e4cd20019260d0c3fb88788052b1b1b087048b08a9a",
+      "matches_record": true
+    },
+    {
+      "path": "media/apprentice/assembly-atlas.png",
+      "sha256": "9b05a4af1fd7ed8b22dbce582e50d11f4e37a30ac236766a364276c757c42d62",
+      "matches_record": true
+    },
+    {
+      "path": "media/apprentice/exploded.png",
+      "sha256": "0d15887c36fbb823dcb559c79601dc9470a54db24dfb6490bdffffeb1a1c1696",
+      "matches_record": true
+    },
+    {
+      "path": "media/apprentice/piece-catalog.png",
+      "sha256": "05b95960cbafeb56c7570bac5bbb7ad9c1d1ffa53ee13e01cff3447484681997",
+      "matches_record": true
+    },
+    {
+      "path": "media/apprentice/poster.png",
+      "sha256": "092b784099981478e6d219ab4c3a2ffb594149c15ef528999595d2250dc71996",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/assembly-atlas.png",
+      "sha256": "7135d0f2e08efc0537390abba63cc6cf0459ca7a5f7802e4de6a3d14811cd621",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/assembly.mp4",
+      "sha256": "450c47e6e0ce3f2e0b58b46bb4e3c8a4f3f8cf5e4e686423a71feeb2ea4c3f24",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/blender-scene.json",
+      "sha256": "30b68f7d731c11d298c874f7592425cf33e730702754a868e45d8a62e16c3eb2",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/exploded.png",
+      "sha256": "a7bc06e3255919178b78b2ba74da061c9a11a2a40028ea097d654178ed7b9c75",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/film-contact.png",
+      "sha256": "2aa853b5af6366c00b435237ea3c470406fd2d63303b3acf874cd7fd2722dd55",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/piece-catalog.png",
+      "sha256": "3611be5064b85b36f7a7ba45b3ed9bacfae0ca4ecf826e0bb6491af57ba92bbd",
+      "matches_record": true
+    },
+    {
+      "path": "media/changed-key/poster.png",
+      "sha256": "667b02528d9ce0f37a1ca5e7769ec6a7e66ce679dd2dd2db68b4766c7bb19c21",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/assembly-atlas.png",
+      "sha256": "27346e174ba8bfe8c170bcfd65e6aad4bfe343a752016b0c5c2163c7a14cca67",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/assembly.mp4",
+      "sha256": "6fd0a54142dbd1a97e69ebd075dc0e7aeadc3d9652a35bad730f07f0ac7e795b",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/blender-scene.json",
+      "sha256": "58bf1e77289bc611ca0acecdc6da34851bc38d8dea81ccfbe7fd6b00a2964f49",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/exploded.png",
+      "sha256": "ede9bf4eb1d0e6118f5a7be2e31b604f6822cfefbfbb4d0d1a3fb1a5db8a4d9a",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/film-contact.png",
+      "sha256": "6651d38acd842ddf634e24e6f293ba809defd9b03bf8f9004a6a5b388e15b14d",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/piece-catalog.png",
+      "sha256": "b8d4333aaac30803849c410df4fb5b641aa18e5c49d91d0153d398327b1f4dda",
+      "matches_record": true
+    },
+    {
+      "path": "media/paired-slide/poster.png",
+      "sha256": "665dc1b6b8877b19b3910bf140ad7f282601e5d9a0a92fe3b0c345aa501bdea6",
+      "matches_record": true
+    }
+  ],
+  "fresh_p15": [
+    {
+      "path": "media/apprentice/blender-hero.png",
+      "sha256": "e680ddc628d947266ad179d575c6eb1a19dd5ae80db214a1ff7a409a9cc8cadf",
+      "previous_sha256": "6b829a01fb79e7e988834f6aba371043c80d7273034b87d714e5343fc90b81c7",
+      "is_fresh_not_byte_restoration": true
+    },
+    {
+      "path": "media/changed-key/blender-hero.png",
+      "sha256": "848f84f95d78306a7a3d6aa1ecfb7932a40ed7dba612673b7a1888dcbd99ea1f",
+      "previous_sha256": "754a53a13171e2fa67e505ae30608c9ab20f92b143f984edd57090f62d7f6681",
+      "is_fresh_not_byte_restoration": true
+    },
+    {
+      "path": "media/paired-slide/blender-hero.png",
+      "sha256": "8447791527106c5aa376df220031e5057b92c04d4c054e59d48c73b5822a8311",
+      "previous_sha256": "579a543c4b71a8f4189c615531ffde93339cf8e33f3635b3534a2ce82f11c7ef",
+      "is_fresh_not_byte_restoration": true
+    }
+  ],
+  "media_headers": [
+    {
+      "path": "vorticity-triptych--d5305138--p16/outputs/v3/tidemarks-conservative.mp4",
+      "source_sha256": "b8ee94c38f162a1098383ac5ce200505e058b63235cb14a56f7cb7740d9078d3",
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/v3/tidemarks-conservative.mp4"
+      ],
+      "exit_code": 0,
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1080,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 884736,
+            "duration": "72.000000",
+            "bit_rate": "838169",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "1728",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/v3/tidemarks-conservative.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "72.000000",
+          "size": "7565192",
+          "bit_rate": "840576",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "scope": "container/stream metadata only; no playback or fresh full decode claimed"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/outputs/v3/transport-comparison.mp4",
+      "source_sha256": "5763a580e84da8c1def5ebd615cded1f432e90f3923a6874db49a83981825476",
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/v3/transport-comparison.mp4"
+      ],
+      "exit_code": 0,
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1080,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 884736,
+            "duration": "72.000000",
+            "bit_rate": "672577",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "1728",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/v3/transport-comparison.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "72.000000",
+          "size": "6074831",
+          "bit_rate": "674981",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "scope": "container/stream metadata only; no playback or fresh full decode claimed"
+    },
+    {
+      "path": "vorticity-triptych--d5305138--p16/outputs/master/tidemarks.mp4",
+      "source_sha256": "6c126cb2f92ca1ccaeb7901be7c90956fc5b01406a742df5517f8f19fe4a3358",
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/master/tidemarks.mp4"
+      ],
+      "exit_code": 0,
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1080,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 884736,
+            "duration": "72.000000",
+            "bit_rate": "859916",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "1728",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/outputs/master/tidemarks.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "72.000000",
+          "size": "7760914",
+          "bit_rate": "862323",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "scope": "container/stream metadata only; no playback or fresh full decode claimed"
+    },
+    {
+      "path": "pinjoint-score--d5305138--p14/outputs/v3/performance/animation.mp4",
+      "source_sha256": "41871db5b0067231422f7cc4e30b20d443a1be6eadb21b8ec1efeecc26d5aebb",
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/v3/performance/animation.mp4"
+      ],
+      "exit_code": 0,
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1000,
+            "height": 720,
+            "coded_width": 1000,
+            "coded_height": 720,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 110592,
+            "duration": "9.000000",
+            "bit_rate": "384008",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "216",
+            "extradata_size": 46,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/v3/performance/animation.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "9.000000",
+          "size": "435436",
+          "bit_rate": "387054",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "scope": "container/stream metadata only; no playback or fresh full decode claimed"
+    },
+    {
+      "path": "interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4",
+      "source_sha256": "6c8aee4ca7851302c9d47ca835f629a79836699327674458f2a7ac6be0fa3086",
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4"
+      ],
+      "exit_code": 0,
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1100,
+            "height": 760,
+            "coded_width": 1100,
+            "coded_height": 760,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "12/1",
+            "avg_frame_rate": "12/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 237568,
+            "duration": "19.333333",
+            "bit_rate": "70036",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "232",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "19.333333",
+          "size": "172801",
+          "bit_rate": "71503",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "scope": "container/stream metadata only; no playback or fresh full decode claimed"
+    }
+  ],
+  "summary": {
+    "pair_count": 6,
+    "part_count": 18,
+    "pair_bytes": 102194442,
+    "old_p15_restored_hash_matches": 28,
+    "fresh_p15_heroes_verified": 3,
+    "actual_media_header_probes": 5
+  },
+  "completed_at_utc": "2026-12-02T15:27:29.834817+00:00"
+}

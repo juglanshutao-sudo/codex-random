@@ -1,0 +1,13 @@
+test_between_adjacent_floats_rounds_to_the_upper_one (test_rounding.UpwardSquareRoot.test_between_adjacent_floats_rounds_to_the_upper_one) ... ok
+test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... ok
+test_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) ... ok
+test_no_finite_bound_is_an_explicit_overflow (test_rounding.UpwardSquareRoot.test_no_finite_bound_is_an_explicit_overflow) ... ok
+test_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite) ... ok
+test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) ... ok
+test_value_below_the_smallest_subnormal_square_stays_positive (test_rounding.UpwardSquareRoot.test_value_below_the_smallest_subnormal_square_stays_positive) ... ok
+test_zero_and_exact_squares_across_binary64_range (test_rounding.UpwardSquareRoot.test_zero_and_exact_squares_across_binary64_range) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.887s
+
+OK

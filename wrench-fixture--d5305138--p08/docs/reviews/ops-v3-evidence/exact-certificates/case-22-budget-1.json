@@ -1,0 +1,197 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.0",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "df60bea4213c6349b17f52102cffd30806db2b2b6972b1ececd5c5ced977a75b",
+  "external_moment_nm": 1.96875,
+  "contact_moment_exact": "-63/32",
+  "tolerance_n": 1e-08,
+  "tolerance_squared_exact": "9134385233318143621002491584329/91343852333181432387730302044767688728495783936",
+  "budget": 1,
+  "contact_ids": [
+    "c0",
+    "c1"
+  ],
+  "contact_moment_interval_exact": [
+    "-45/4",
+    "27/8"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [
+    {
+      "direction_exact": [
+        "1",
+        "0"
+      ],
+      "direction_n": [
+        1.0,
+        0.0
+      ],
+      "point_exact": [
+        "-11/4",
+        "-53/8"
+      ],
+      "point_n": [
+        -2.75,
+        -6.625
+      ],
+      "support_exact": "-11/4",
+      "multiplier_exact": "16/9",
+      "coefficients_exact": [
+        [
+          "19/2",
+          "0"
+        ],
+        [
+          "0",
+          "9"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "-9/2",
+        "27/8"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 4,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 2,
+        "raw_coefficients_exact": [
+          [
+            "21392098230009857/2251799813685248",
+            "0"
+          ],
+          [
+            "0",
+            "9"
+          ]
+        ],
+        "moment_residual_exact": "-9/36028797018963968",
+        "triangle_violation_exact": "0",
+        "support_exact": "-6192449487634433/2251799813685248",
+        "multiplier_guess_exact": "16/9",
+        "candidate_support_difference_exact": "1/2251799813685248"
+      }
+    }
+  ],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "-83/4",
+      "-25/2"
+    ],
+    [
+      "27/4",
+      "-25/2"
+    ],
+    [
+      "27/4",
+      "7/2"
+    ],
+    [
+      "-83/4",
+      "7/2"
+    ]
+  ],
+  "trace": [
+    {
+      "queries": 0,
+      "area_inner_exact": "0",
+      "area_outer_exact": "440",
+      "hausdorff_squared_upper_exact": "2328057/5408"
+    },
+    {
+      "queries": 1,
+      "area_inner_exact": "0",
+      "area_outer_exact": "288",
+      "hausdorff_squared_upper_exact": "27297/64"
+    }
+  ],
+  "seed_coefficients_exact": [
+    [
+      "133/26",
+      "0"
+    ],
+    [
+      "171/52",
+      "297/52"
+    ]
+  ],
+  "seed_point_exact": [
+    "-343/104",
+    "-803/104"
+  ],
+  "status": "budget_exhausted",
+  "target_met": false,
+  "enclosure_valid": true,
+  "dimension_inner": 1,
+  "inner_vertices_exact": [
+    [
+      "-343/104",
+      "-803/104"
+    ],
+    [
+      "-11/4",
+      "-53/8"
+    ]
+  ],
+  "outer_vertices_exact": [
+    [
+      "-83/4",
+      "-25/2"
+    ],
+    [
+      "-11/4",
+      "-25/2"
+    ],
+    [
+      "-11/4",
+      "7/2"
+    ],
+    [
+      "-83/4",
+      "7/2"
+    ]
+  ],
+  "inner_vertices_n": [
+    [
+      -3.298076923076923,
+      -7.721153846153846
+    ],
+    [
+      -2.75,
+      -6.625
+    ]
+  ],
+  "outer_vertices_n": [
+    [
+      -20.75,
+      -12.5
+    ],
+    [
+      -2.75,
+      -12.5
+    ],
+    [
+      -2.75,
+      3.5
+    ],
+    [
+      -20.75,
+      3.5
+    ]
+  ],
+  "area_inner_exact": "0",
+  "area_outer_exact": "288",
+  "area_gap_exact": "288",
+  "hausdorff_squared_upper_exact": "27297/64",
+  "hausdorff_upper_n": 20.652254719521547,
+  "query_count": 1,
+  "lp_calls": 1,
+  "exact_candidates_checked": 1,
+  "lp_nonoptimal_calls": 0,
+  "reason": "valid enclosure retained; requested distance target not established",
+  "report_sha256": "6febf458ddf2e92d00a21c2b9eccd8acfc6d25e248ebbe4832a5bf5885f7f158"
+}

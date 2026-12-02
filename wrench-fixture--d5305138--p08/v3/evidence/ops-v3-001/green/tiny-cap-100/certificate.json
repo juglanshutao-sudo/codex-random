@@ -1,0 +1,159 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.1",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "7bada913ee4a7ad17e9b61ae17ab083a72fafce83a46638b3fe64f2c92a30a50",
+  "external_moment_nm": 0.0,
+  "contact_moment_exact": "0",
+  "tolerance_n": 0.0,
+  "tolerance_squared_exact": "0",
+  "budget": 1,
+  "contact_ids": [
+    "single"
+  ],
+  "contact_moment_interval_exact": [
+    "0",
+    "0"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [
+    {
+      "direction_exact": [
+        "1",
+        "0"
+      ],
+      "direction_n": [
+        1.0,
+        0.0
+      ],
+      "point_exact": [
+        "0",
+        "0"
+      ],
+      "point_n": [
+        0.0,
+        0.0
+      ],
+      "support_exact": "0",
+      "multiplier_exact": "0",
+      "coefficients_exact": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "dual_face_moment_interval_exact": [
+        "0",
+        "0"
+      ],
+      "exact_candidates_checked": 1,
+      "breakpoint_count": 1,
+      "lp": {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "iterations": 0,
+        "raw_coefficients_exact": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "moment_residual_exact": "0",
+        "triangle_violation_exact": "0",
+        "support_exact": "0",
+        "multiplier_guess_exact": "0",
+        "candidate_support_difference_exact": "0"
+      }
+    }
+  ],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "-492525077454931/4925250774549309901534880012517951725634967408808180833493536675530715221437151326426783281860614455100828498788352",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "trace": [
+    {
+      "queries": 0,
+      "area_inner_exact": "0",
+      "area_outer_exact": "0",
+      "hausdorff_squared_upper_exact": "242580951921985780816336214761/24258095192198577111702804507226602425888844017448384549047688094157046135724638848919975137947601217976370792142673018846430938189293974866316988672518455300069609000325779774222895087993725700394734362401819824232700732090875904"
+    },
+    {
+      "queries": 1,
+      "area_inner_exact": "0",
+      "area_outer_exact": "0",
+      "hausdorff_squared_upper_exact": "242580951921985780816336214761/24258095192198577111702804507226602425888844017448384549047688094157046135724638848919975137947601217976370792142673018846430938189293974866316988672518455300069609000325779774222895087993725700394734362401819824232700732090875904"
+    }
+  ],
+  "seed_coefficients_exact": [
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "seed_point_exact": [
+    "0",
+    "0"
+  ],
+  "status": "budget_exhausted",
+  "target_met": false,
+  "enclosure_valid": true,
+  "dimension_inner": 0,
+  "inner_vertices_exact": [
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "outer_vertices_exact": [
+    [
+      "-492525077454931/4925250774549309901534880012517951725634967408808180833493536675530715221437151326426783281860614455100828498788352",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "inner_vertices_n": [
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "outer_vertices_n": [
+    [
+      -1e-100,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "area_inner_exact": "0",
+  "area_outer_exact": "0",
+  "area_gap_exact": "0",
+  "hausdorff_squared_upper_exact": "242580951921985780816336214761/24258095192198577111702804507226602425888844017448384549047688094157046135724638848919975137947601217976370792142673018846430938189293974866316988672518455300069609000325779774222895087993725700394734362401819824232700732090875904",
+  "hausdorff_upper_n": 1e-100,
+  "query_count": 1,
+  "lp_calls": 1,
+  "exact_candidates_checked": 1,
+  "lp_nonoptimal_calls": 0,
+  "reason": "valid enclosure retained; requested distance target not established",
+  "display_case": "zero",
+  "software": {
+    "name": "wrench-fixture",
+    "version": "1.1.1",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "report_sha256": "cf8cbdbb3815c9ad9140ea245953558b43e4187ad1e59550bd45581fb51fe4d9"
+}

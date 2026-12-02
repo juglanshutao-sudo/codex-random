@@ -1,0 +1,29 @@
+{
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "source_runtime": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+  "started_utc": "2026-12-02T15:00:20.781673+00:00",
+  "completed_utc": "2026-12-02T15:00:23.659217+00:00",
+  "pairs": 18,
+  "retained_rows": 36,
+  "baseline_first_one_pass_not_confidence_intervals": true,
+  "reviewer_independent_truth": true,
+  "negative_signed_area_rows": [
+    {
+      "case": "bench",
+      "budget": 32,
+      "method": "V1 fixed",
+      "queries": 32,
+      "status": "feasible",
+      "seconds": 0.07058242299899575,
+      "replay_seconds": null,
+      "true_area_exact": "29038158481547334246247959257310142332665785027159510620572871689257964619389892229137491308727633757624239230231506928765271705/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448",
+      "missing_area_exact": "-3814662231329988129082942875304114020886261429775060127568776703605563497969493762972517371008755485608580423760449/710254000520223377881094461608810050016251419650436388685564710743303335031186507642900590810034434357966651413062586728448",
+      "missing_distance_n": 4.885178831284197e-11,
+      "outside_distance_n": 4.6489312516438954e-11,
+      "certified_distance_n": null
+    }
+  ],
+  "max_contact_analytic_oracle": true,
+  "outcome": "pass"
+}

@@ -4,7 +4,8 @@ from .content import CATALOG
 from .perception import DIRS, MATERIALS, add, distance, key, tile
 from .engine import GameError, coord
 
-MODE = {"patrol": "巡逻", "suspicious": "疑心", "investigate": "调查", "search": "搜索", "chase": "追逐", "return": "回返"}
+MODE = {"patrol": "巡逻", "suspicious": "疑心", "investigate": "调查", "search": "搜索", "chase": "追逐", "return": "回返",
+        "perimeter": "去守外围", "watch": "外围观察"}
 ARROWS = {"n": "^", "e": ">", "s": "v", "w": "<"}
 HELP = """闭馆之后 · 命令帮助（输入时世界暂停）
 方向 n/e/s/w 或 h/j/k/l；creep e / walk e / run e 显式选择本步步态。
@@ -24,7 +25,7 @@ campaign 查看解锁；next 出发下个可用任务；start 0–7 指定任务
 buy coin|cloth|smoke|wedge [数量] 任务间补给；单价 1/2/3/2。
 look / map 重画；goals 目标与出口；brief 本关说明；inventory 装备/档案。
 inspect x y 查看格子、对象 ID 和当前可见风险；forecast 方向 预估一步成本。
-log 最近事件；journal 已带回的档案；help / ? 本页（以上查询均不耗时）。
+log 最近事件；intel 已听到的协作/有效期；journal 档案；help / ? 本页。
 save [路径] 原子保存；load 路径 校验并读取；export 路径 导出精确回放。
 quit / q 保存并退出；--no-save 时退出不自动保存，显式 save 仍可用。
 键盘模式：WASD/箭头移动，C 切步态，E 使用，G 拿取，X 撤离，. 等待，
@@ -180,6 +181,8 @@ def frame(session, width=80, height=None, color=False):
             guide = "课程 2：门已开，穿过门格；离开门槛后可以 use annex 关门。"
         elif distance(w["player"], (10, 6)) <= 1:
             guide = "课程 2：peek e 探看门后；use annex 开门。门会挡住视线并吸收声音。"
+        elif w["lights"][0]["covered"] or not w["circuits"][w["lights"][0]["group"]]:
+            guide = "课程 2：灯已熄灭，向东走到门 (10,6) 身旁；peek e 探看，再 use annex。"
         elif distance(w["player"], (7, 6)) <= 1:
             guide = "课程 1：use lamp0 关闭身旁的灯；随后向东去门 (10,6)。"
         else:
@@ -192,6 +195,11 @@ def frame(session, width=80, height=None, color=False):
         lines.append("当前未看见守卫；平面图不透露他们的实时位置。")
     if w["peek"]:
         lines.append(f"探看原点 {coord(w['peek'])}；身体仍在 {coord(w['player'])}。")
+    if w["heard_reports"]:
+        report = w["heard_reports"][-1]
+        age, remaining = w["tick"]-report["evidence_tick"], report["expires"]-w["tick"]
+        state = "已过期" if remaining <= 0 else f"{'新鲜' if age < 8 else '已变旧'}，余 {remaining} 拍"
+        lines.append(f"听闻 {report['speaker']}：t{report['evidence_tick']} 线索已 {age} 拍，{state}；intel 查记录")
     if not session.active:
         lines += wrap("结果："+w["reason"], width)
         if session.campaign["finished"]:
@@ -245,3 +253,19 @@ def forecast(session, direction):
     ticks = {"creep": 3, "walk": 2, "run": 1}[stance]+load
     noise = max(0, MATERIALS[material]["step"]+{"creep": -4, "walk": 0, "run": 5}[stance])+load*2
     return f"本步 {stance}：{ticks} 拍，噪声 {noise}。\n"+inspect(session, *q)+"\n这是当前观察下的估计；期间守卫会移动或转身，不能保证安全。"
+
+
+def intel(session):
+    if session.world is None or not session.world["heard_reports"]:
+        return "尚未听到协作报告。未听到不等于守卫没有交流。"
+    lines = ["听闻记录（历史喊话；年龄由当前时间计算，不追踪隐藏守卫）："]
+    for event in session.world["heard_reports"]:
+        age = session.world["tick"]-event["evidence_tick"]
+        remaining = event["expires"]-session.world["tick"]
+        status = f"已于 t{event['expires']} 过期" if remaining <= 0 else f"余 {remaining} 拍，t{event['expires']} 失效"
+        role = "调查" if event["role"] == "investigator" else "守外围"
+        post = " → "+coord(event["post"]) if event["post"] else ""
+        lines.append(f"听见于 t{event['tick']}：{event['speaker']} {role}{post}；线索 {coord(event['anchor'])} "
+                     f"来自 t{event['evidence_tick']}，已 {age} 拍，{status}。")
+    lines.append("报告两拍后被同伴采用；声音线索 18 拍、目击 24 拍失效；8 拍后外围扩大。")
+    return "\n".join(lines)

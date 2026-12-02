@@ -1,0 +1,33 @@
+{
+  "rules": [
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 9
+        }
+      ],
+      "label": "old-zero",
+      "match": {
+        "tx": 1
+      }
+    },
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "late-DATA-choice",
+      "match": {
+        "tx": 8
+      }
+    }
+  ],
+  "schema": "window-courier-faults-v1"
+}

@@ -1,0 +1,455 @@
+{
+  "reviewer": "/root/review_ops",
+  "provenance": "Author fixture inputs selected to exercise complete backtracking; truth freshly recomputed by reviewer physical oracle, not author result.",
+  "completed_utc": "2026-12-02T14:39:51.307812+00:00",
+  "runs": [
+    {
+      "author_fixture_case": 93,
+      "input": {
+        "name": "Oracle 093",
+        "plate": {
+          "rows": 1,
+          "columns": 6
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T0",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s1",
+            "label": "same display label",
+            "treatment": "T2",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s2",
+            "label": "same display label",
+            "treatment": "T0",
+            "biological_replicate": "B1",
+            "technical_replicates": 2
+          }
+        ],
+        "reserved": [
+          "A4"
+        ],
+        "controls": [
+          {
+            "control_id": "Q",
+            "kind": "reference",
+            "wells": [
+              "A1"
+            ]
+          }
+        ],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": false,
+          "max_treatment_per_row": 3,
+          "max_biological_per_row": 2
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "auto",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 3,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 3,
+        "work": 88,
+        "backtracks": 1,
+        "prunes": 3,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 3,
+          "capacity_popcount_words": 2,
+          "capacity_union_words": 3,
+          "graph_domain_cap": 47,
+          "support_popcount_words": 3,
+          "support_update_words": 30
+        }
+      }
+    },
+    {
+      "author_fixture_case": 93,
+      "input": {
+        "name": "Oracle 093",
+        "plate": {
+          "rows": 1,
+          "columns": 6
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T0",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s1",
+            "label": "same display label",
+            "treatment": "T2",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s2",
+            "label": "same display label",
+            "treatment": "T0",
+            "biological_replicate": "B1",
+            "technical_replicates": 2
+          }
+        ],
+        "reserved": [
+          "A4"
+        ],
+        "controls": [
+          {
+            "control_id": "Q",
+            "kind": "reference",
+            "wells": [
+              "A1"
+            ]
+          }
+        ],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": false,
+          "max_treatment_per_row": 3,
+          "max_biological_per_row": 2
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "csp",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 3,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 3,
+        "work": 88,
+        "backtracks": 1,
+        "prunes": 3,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 3,
+          "capacity_popcount_words": 2,
+          "capacity_union_words": 3,
+          "graph_domain_cap": 47,
+          "support_popcount_words": 3,
+          "support_update_words": 30
+        }
+      }
+    },
+    {
+      "author_fixture_case": 108,
+      "input": {
+        "name": "Oracle 108",
+        "plate": {
+          "rows": 2,
+          "columns": 3
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T2",
+            "biological_replicate": "B0",
+            "technical_replicates": 3
+          }
+        ],
+        "reserved": [
+          "A1"
+        ],
+        "controls": [
+          {
+            "control_id": "Q",
+            "kind": "reference",
+            "wells": [
+              "B3"
+            ]
+          }
+        ],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": true,
+          "max_treatment_per_row": 3
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "auto",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 1,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 2,
+        "work": 57,
+        "backtracks": 1,
+        "prunes": 2,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 6,
+          "capacity_popcount_words": 4,
+          "capacity_union_words": 1,
+          "graph_domain_cap": 30,
+          "support_popcount_words": 2,
+          "support_update_words": 14
+        }
+      }
+    },
+    {
+      "author_fixture_case": 108,
+      "input": {
+        "name": "Oracle 108",
+        "plate": {
+          "rows": 2,
+          "columns": 3
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T2",
+            "biological_replicate": "B0",
+            "technical_replicates": 3
+          }
+        ],
+        "reserved": [
+          "A1"
+        ],
+        "controls": [
+          {
+            "control_id": "Q",
+            "kind": "reference",
+            "wells": [
+              "B3"
+            ]
+          }
+        ],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": true,
+          "max_treatment_per_row": 3
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "csp",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 1,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 2,
+        "work": 57,
+        "backtracks": 1,
+        "prunes": 2,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 6,
+          "capacity_popcount_words": 4,
+          "capacity_union_words": 1,
+          "graph_domain_cap": 30,
+          "support_popcount_words": 2,
+          "support_update_words": 14
+        }
+      }
+    },
+    {
+      "author_fixture_case": 112,
+      "input": {
+        "name": "Oracle 112",
+        "plate": {
+          "rows": 2,
+          "columns": 3
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T1",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s1",
+            "label": "same display label",
+            "treatment": "T1",
+            "biological_replicate": "B0",
+            "technical_replicates": 2
+          }
+        ],
+        "reserved": [
+          "A2",
+          "A1"
+        ],
+        "controls": [],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": true,
+          "max_biological_per_column": 3
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "auto",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 1,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 2,
+        "work": 56,
+        "backtracks": 1,
+        "prunes": 2,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 3,
+          "capacity_popcount_words": 3,
+          "graph_domain_cap": 33,
+          "support_popcount_words": 2,
+          "support_update_words": 15
+        }
+      }
+    },
+    {
+      "author_fixture_case": 112,
+      "input": {
+        "name": "Oracle 112",
+        "plate": {
+          "rows": 2,
+          "columns": 3
+        },
+        "samples": [
+          {
+            "sample_id": "s0",
+            "label": "same display label",
+            "treatment": "T1",
+            "biological_replicate": "B0",
+            "technical_replicates": 1
+          },
+          {
+            "sample_id": "s1",
+            "label": "same display label",
+            "treatment": "T1",
+            "biological_replicate": "B0",
+            "technical_replicates": 2
+          }
+        ],
+        "reserved": [
+          "A2",
+          "A1"
+        ],
+        "controls": [],
+        "constraints": {
+          "no_adjacent_treatment": true,
+          "no_adjacent_biological": true,
+          "max_biological_per_column": 3
+        },
+        "fixed_samples": []
+      },
+      "independently_enumerated": 24,
+      "independently_feasible": 0,
+      "strategy": "csp",
+      "result": {
+        "schema_version": 1,
+        "method": "counted_csp",
+        "status": "infeasible",
+        "reason": "complete_proof",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "grouping": "biological",
+        "effective_groups": 1,
+        "layout": null,
+        "work_model": "support-bitsets-v2",
+        "proof": {
+          "kind": "complete_counted_csp",
+          "detail": "All finite group assignments eliminated by exact counts and hard constraints."
+        },
+        "nodes": 2,
+        "work": 56,
+        "backtracks": 1,
+        "prunes": 2,
+        "capacity_contradictions": 0,
+        "capacity_forced_domains": 0,
+        "work_breakdown": {
+          "capacity_checks": 3,
+          "capacity_popcount_words": 3,
+          "graph_domain_cap": 33,
+          "support_popcount_words": 2,
+          "support_update_words": 15
+        }
+      }
+    }
+  ]
+}

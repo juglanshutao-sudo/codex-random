@@ -1,0 +1,5 @@
+variant,case,status,total_normal_n,load_factor,load_factor_status,tolerance_scale,tolerance_status,requested_box_status,requested_box_feasible,residual_fx_n,residual_fy_n,residual_tz_nm,limitation
+Four-contact machining fixture,drilling,feasible,98.7037037037037,1.7029503175532632,optimal,6.874372301999818,optimal,feasible,True,0.0,0.0,0.0,none
+Four-contact machining fixture,milling,feasible,128.00249687890135,1.3272203889629994,optimal,1.7948968209704408,optimal,feasible,True,0.0,0.0,0.0,none
+Four-contact machining fixture,uplift,feasible,148.14814814814815,1.0799999999999998,optimal,0.637450199203184,optimal,infeasible_certified,False,1.4210854715202004e-14,-1.4210854715202004e-14,4.440892098500626e-16,none
+Four-contact machining fixture,overturn,infeasible_certified,,0.4794704002434939,optimal,,nominal_not_verified_feasible,infeasible_certified,False,,,,normal_cap_limited

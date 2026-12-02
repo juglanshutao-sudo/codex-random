@@ -1,13 +1,13 @@
 """Printable V3 engineering plates showing certified enclosures and real budgets."""
 from fractions import Fraction
 from pathlib import Path
-import math
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 import numpy as np
 from . import __version__
+from .certified import _sqrt_upper
 from .render import BG,INK,MUTED,TEAL,RED,OCHRE,GRID,style,label,arrow
 
 
@@ -21,8 +21,14 @@ def _poly(ax,points,color,fill=False,dashed=False):
     else:ax.scatter(*p[0],s=60,color=color,zorder=8)
 
 
+def _plot_scale(values):
+    """Keep extreme finite data visible; axis labels disclose the scale in N."""
+    largest=max((abs(x) for x in values),default=0.0)
+    return largest if largest and (largest<1e-6 or largest>1e6) else 1.0
+
+
 def render_adaptive(design,report,out):
-    style();plt.rcParams['svg.hashsalt']='wrench-fixture-adaptive-1.1.0'
+    style();plt.rcParams['svg.hashsalt']='wrench-fixture-adaptive-'+__version__
     fig=plt.figure(figsize=(15,9.4))
     status=report['status'];good=status in {'target_met','empty'}
     fig.text(.045,.946,'WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE',fontsize=12,weight='bold',color=TEAL)
@@ -55,29 +61,36 @@ def render_adaptive(design,report,out):
     geom.set_aspect('equal',adjustable='box');geom.set_xlabel('x position [mm]');geom.set_ylabel('y position [mm]');geom.grid(color=GRID,alpha=.65)
 
     ax=fig.add_axes([.55,.37,.39,.41]);ax.set_title('02   Force slice / inner and outer bounds',loc='left',pad=19,fontsize=14)
-    inner,outer=report['inner_vertices_n'],report['outer_vertices_n']
+    force_scale=_plot_scale(x for p in report['outer_vertices_n'] for x in p)
+    force_unit='N' if force_scale==1 else f'× {force_scale:.6g} N'
+    inner=[[x/force_scale for x in p] for p in report['inner_vertices_n']]
+    outer=[[x/force_scale for x in p] for p in report['outer_vertices_n']]
     _poly(ax,outer,OCHRE,fill=True);_poly(ax,outer,OCHRE,dashed=True)
     _poly(ax,inner,TEAL,fill=True);_poly(ax,inner,TEAL)
     if report['samples']:
-        p=np.asarray([s['point_n'] for s in report['samples']]);ax.scatter(p[:,0],p[:,1],s=13,color=TEAL,zorder=6)
+        p=np.asarray([s['point_n'] for s in report['samples']])/force_scale;ax.scatter(p[:,0],p[:,1],s=13,color=TEAL,zorder=6)
     if outer:
         p=np.asarray(outer);spread=np.ptp(p,axis=0);pad=max(1.,float(spread.max())*.12)
         ax.set_xlim(p[:,0].min()-pad,p[:,0].max()+pad);ax.set_ylim(p[:,1].min()-pad,p[:,1].max()+pad)
     else:ax.text(.5,.5,'EMPTY MOMENT SLICE',transform=ax.transAxes,ha='center',fontsize=16,color=RED,weight='bold')
-    ax.set_aspect('equal',adjustable='box');ax.set_xlabel('external Fx [N]');ax.set_ylabel('external Fy [N]');ax.grid(color=GRID,alpha=.65)
+    ax.set_aspect('equal',adjustable='box');ax.set_xlabel(f'external Fx [{force_unit}]');ax.set_ylabel(f'external Fy [{force_unit}]');ax.grid(color=GRID,alpha=.65)
     fig.text(.55,.306,'Teal: feasible inner set     Gold dashed: rigorous outer set',fontsize=10,color=MUTED)
     fig.text(.55,.283,'Both refer to the saved rational generator model at this fixed Tz.',fontsize=9,color=MUTED)
 
     history=fig.add_axes([.075,.09,.36,.135])
+    history_unit='N'
     if report['trace']:
-        values=[math.sqrt(float(Fraction(row['hausdorff_squared_upper_exact']))) for row in report['trace']]
-        history.plot([row['queries'] for row in report['trace']],values,'o-',color=TEAL,markersize=4,linewidth=1.7)
-        history.axhline(report['tolerance_n'],color=OCHRE,linestyle='--',linewidth=1)
-        history.set_yscale('symlog',linthresh=max(1e-9,report['tolerance_n']*.2))
+        values=[_sqrt_upper(Fraction(row['hausdorff_squared_upper_exact'])) for row in report['trace']]
+        history_scale=_plot_scale(values+[report['tolerance_n']])
+        history_unit='N' if history_scale==1 else f'× {history_scale:.6g} N'
+        target=report['tolerance_n']/history_scale
+        history.plot([row['queries'] for row in report['trace']],[v/history_scale for v in values],'o-',color=TEAL,markersize=4,linewidth=1.7)
+        history.axhline(target,color=OCHRE,linestyle='--',linewidth=1)
+        history.set_yscale('symlog',linthresh=max(1e-9,target*.2))
         history.set_ylim(bottom=0)
     else:history.text(.5,.5,'Exact interval exclusion; no LP queries',transform=history.transAxes,ha='center',fontsize=9)
     history.set_title('03   Proven distance bound during refinement',loc='left',fontsize=12,pad=13)
-    history.set_xlabel('support LP queries',fontsize=9);history.set_ylabel('upper distance [N]',fontsize=9);history.grid(color=GRID,alpha=.6)
+    history.set_xlabel('support LP queries',fontsize=9);history.set_ylabel(f'upper distance [{history_unit}]',fontsize=9);history.grid(color=GRID,alpha=.6)
 
     metrics=fig.add_axes([.55,.08,.39,.15]);metrics.axis('off')
     gap=report['hausdorff_upper_n'];area_i=float(Fraction(report['area_inner_exact']));area_o=float(Fraction(report['area_outer_exact']))

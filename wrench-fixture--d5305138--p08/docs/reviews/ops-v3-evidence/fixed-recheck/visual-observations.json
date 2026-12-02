@@ -1,0 +1,37 @@
+{
+  "reviewer": "/root/review_ops",
+  "recorded_utc": "2026-12-02T15:23:19.641377+00:00",
+  "implementation_participation": false,
+  "source_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "images": [
+    {
+      "file": "docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/adaptive.png",
+      "sha256": "058b1f497232c9e9f64f1e22d8dc9a803ba0bd171a78f08ac9ffdeef8160a3f7",
+      "actual_tool": "view_image",
+      "observations": "Actually opened. BUDGET EXHAUSTED and 1/1 queries, positive 1e-200 N metric and history at normalized 1, gold outer segment extending to -1 scaled unit, axes explicitly × 1e-200 N. No clipped critical labels."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/adaptive.png",
+      "sha256": "6fb1c9413674cb67182dd52ab921d6819dd769c01971b1bd2e55146f81f4a74b",
+      "actual_tool": "view_image",
+      "observations": "Actually opened. Minimum positive cap 4.94066e-324 N retained in metric and axis multiplier. Positive history and visible outer segment remain separate from the zero inner point."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/fixed-recheck/artist-old-tiny/adaptive.png",
+      "sha256": "65e61d950a1ba456a352fe2fbc0f03304f5a55af9802b98ba1971782dbfd7558",
+      "actual_tool": "view_image",
+      "observations": "Actually opened isolated original-renderer component with a valid certificate from the fixed producer. Positive 1e-200 metric but zero history and collapsed force segment reproduce the second manifestation. This is not represented as a completed old full CLI run."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/fixed-recheck/subnormal-svg-render.png",
+      "sha256": "b7af6bde1fd17d386d83c6476a98142491e34c24c3720dcd84616c69adb7a03a",
+      "actual_tool": "view_image",
+      "observations": "Actually opened the new default SVG through Inkscape and viewed its rasterization. Unit multipliers, positive curve, outer line and budget-exhausted label remain legible; actual command exit 0, Pango/Gtk warnings preserved."
+    }
+  ],
+  "artist_evidence": [
+    "docs/reviews/ops-v3-evidence/fixed-recheck/artist-old-tiny/artist-observations.json",
+    "docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-tiny/artist-observations.json",
+    "docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-subnormal/artist-observations.json"
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "independent_primary_ledger": {
+    "bounded-maccormack": {
+      "frames": 1728,
+      "max_independent_cumulative_balance_error": 2.220446049250313e-16,
+      "max_independent_step_difference_error": 1.3877787807814457e-17,
+      "max_residual_recompute_error": 0.0,
+      "max_abs_total_residual_over_cumulative_deposit": 0.04514255695330729,
+      "final_signed_residual": 0.007246535494305047,
+      "final_relative_residual": 0.04313248653357877,
+      "final_measured_mass": 0.08090185623622875,
+      "final_expected_mass": 0.07365532074192371,
+      "total_deposited": 0.16800643961631095,
+      "transport_seconds": 600.0876738480247,
+      "scalar_subcycles": 2021,
+      "maximum_projected_divergence": 1.318117490156645e-11,
+      "maximum_saturation_sink": 0.0,
+      "maximum_geometry_sink": 0.0
+    },
+    "fct-mc-ssp2": {
+      "frames": 1728,
+      "max_independent_cumulative_balance_error": 2.220446049250313e-16,
+      "max_independent_step_difference_error": 1.3877787807814457e-17,
+      "max_residual_recompute_error": 0.0,
+      "max_abs_total_residual_over_cumulative_deposit": 5.1172562591132436e-15,
+      "final_signed_residual": -3.122502256758253e-16,
+      "final_relative_residual": -1.8585610550936904e-15,
+      "final_measured_mass": 0.07365532074192341,
+      "final_expected_mass": 0.07365532074192371,
+      "total_deposited": 0.16800643961631095,
+      "transport_seconds": 1684.5928678349965,
+      "scalar_subcycles": 5300,
+      "maximum_projected_divergence": 1.318117490156645e-11,
+      "maximum_saturation_sink": 0.0,
+      "maximum_geometry_sink": 0.0
+    },
+    "common_deposit_and_expected_each_frame": true,
+    "observed_transport_time_ratio": 2.807244576501047,
+    "checkpoint_mass_oracle": [
+      {
+        "frame": 288,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.03339143799878704,
+          0.03339840169961179
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 288,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.0333920944337042,
+          0.03339209443948613
+        ],
+        "max_csv_mass_difference": 0.0
+      },
+      {
+        "frame": 576,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.05897133618694132,
+          0.05895477328271896
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 576,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.05894749136093683,
+          0.05894749135945796
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 864,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.06923005188746587,
+          0.06916036501893114
+        ],
+        "max_csv_mass_difference": 0.0
+      },
+      {
+        "frame": 864,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.0691155396214393,
+          0.06911553962119671
+        ],
+        "max_csv_mass_difference": 1.3877787807814457e-17
+      },
+      {
+        "frame": 1152,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.07579037659689826,
+          0.0743939824325279
+        ],
+        "max_csv_mass_difference": 1.3877787807814457e-17
+      },
+      {
+        "frame": 1152,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.0729846542540076,
+          0.07298465425378103
+        ],
+        "max_csv_mass_difference": 0.0
+      },
+      {
+        "frame": 1440,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.05585357327138066,
+          0.05502283259967672
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 1440,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.051844518120654076,
+          0.05184451812049313
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 1728,
+        "method": "bounded-maccormack",
+        "longdouble_array_mass": [
+          0.040513361423871214,
+          0.04038849481235754
+        ],
+        "max_csv_mass_difference": 6.938893903907228e-18
+      },
+      {
+        "frame": 1728,
+        "method": "fct-mc-ssp2",
+        "longdouble_array_mass": [
+          0.03682766037101887,
+          0.036827660370904534
+        ],
+        "max_csv_mass_difference": 0.0
+      }
+    ]
+  },
+  "independent_closed_flow_oracle": {
+    "grid": [
+      31,
+      22
+    ],
+    "seed": 3619,
+    "steps": 31,
+    "dt": 0.27,
+    "cfl_limit": 0.61,
+    "divergence_linf": 6.106226635438361e-16,
+    "relative_longdouble_mass_error": 3.623183205728324e-17,
+    "initial_peak": 0.9461930242116035,
+    "final_peak": 0.9183873125662803,
+    "minimum": 0.0,
+    "total_scalar_subcycles": 93,
+    "maximum_outgoing_cfl": 0.5108192889677947,
+    "constant_scalar_error": 5.551115123125783e-17,
+    "zero_velocity_exact_identity": true,
+    "two_cell_known_ssp2_answer": [
+      [
+        0.8200000000000001,
+        0.18000000000000002
+      ]
+    ],
+    "over_256_subcycles_rejected": "Scalar transport requires more than 256 subcycles.",
+    "method": "corner streamfunction analytic discrete-curl divergence; independently summed conserved scalar; no pressure/flux implementation used as oracle"
+  },
+  "actual_full_resolution_resume": {
+    "start_frame": 576,
+    "end_frame": 600,
+    "direct_frames": 24,
+    "split_frames": [
+      12,
+      12
+    ],
+    "physical_sha256": "7aa9a0e85aba805d27e812b29455c9c6d9de29750c9ac81827bd070b26d57ede",
+    "complete_envelope_sha256_direct": "ecd17287ec0f66fdb3e2fbaf2da0f7ecaaad972c5b9d70e708e49b6ec81ec3b9",
+    "complete_envelope_sha256_split": "8abd4ffb20996d0fb5a922080c9b63290c8a6fa9c43fa21757386d9f2c8e1fc6",
+    "envelopes_include_distinct_actual_timings": true,
+    "flow_chain": "a9b6c1542175e62da087e10e516fad7d885db748d4391e1441c496f7a8196e34",
+    "all_arrays_byte_equal": true,
+    "all_nontiming_ledgers_equal": true,
+    "end_gap": 0.13,
+    "matches_primary_csv": {
+      "bounded-maccormack": {
+        "csv_mass_difference": {
+          "blue": 0.0,
+          "ochre": 0.0
+        },
+        "transport_subcycles": 600
+      },
+      "fct-mc-ssp2": {
+        "csv_mass_difference": {
+          "blue": 6.938893903907228e-18,
+          "ochre": 0.0
+        },
+        "transport_subcycles": 1538
+      }
+    }
+  },
+  "new_full_duration_small_grid": {
+    "study": {
+      "schema": "tidal-transport-study-1",
+      "score_sha256": "646f14665930cdb224d65ccdf6a6b71748a0d059d756c23f979de12117438959",
+      "nx": 40,
+      "ny": 24,
+      "dye_scale": 2,
+      "dye_dtype": "float64",
+      "scalar_velocity": "rt0",
+      "transport_cfl": 0.57,
+      "frames": 1728,
+      "fps": 24,
+      "video_size": [
+        1920,
+        1080
+      ],
+      "methods": [
+        "bounded-maccormack",
+        "fct-mc-ssp2"
+      ],
+      "sample_seconds": [
+        1,
+        8,
+        16,
+        23,
+        25,
+        32,
+        40,
+        47,
+        49,
+        56,
+        64,
+        71
+      ],
+      "print_seconds": [
+        20,
+        42,
+        63
+      ],
+      "protocol": "docs/transport-v3-protocol.md"
+    },
+    "frames": 1728,
+    "seconds": 72,
+    "rows": 3456,
+    "max_independent_flow_divergence": 3.2057689836051395e-15,
+    "max_independent_longdouble_mass_vs_input_minus_sinks": 1.3877787807814457e-16,
+    "open_boundaries": [
+      {
+        "frame": 576,
+        "gap": 0.0,
+        "components": 2
+      },
+      {
+        "frame": 577,
+        "gap": 0.065,
+        "components": 1
+      },
+      {
+        "frame": 588,
+        "gap": 0.065,
+        "components": 1
+      },
+      {
+        "frame": 589,
+        "gap": 0.13,
+        "components": 1
+      },
+      {
+        "frame": 600,
+        "gap": 0.13,
+        "components": 1
+      },
+      {
+        "frame": 601,
+        "gap": 0.195,
+        "components": 1
+      },
+      {
+        "frame": 660,
+        "gap": 0.455,
+        "components": 1
+      },
+      {
+        "frame": 661,
+        "gap": 0.52,
+        "components": 1
+      }
+    ],
+    "final_physical_sha256": "ab8205d33d4595c5bea60503cfc82c7a62a11355f386e0d0a4a342878e59b4d1",
+    "ledger": {
+      "bounded-maccormack": {
+        "expected": [
+          0.0345196349276128,
+          0.03454454925566847
+        ],
+        "deposited": [
+          0.07874154675377185,
+          0.07879376173589178
+        ],
+        "decay_sink": [
+          0.044221911826159074,
+          0.04424921248022321
+        ],
+        "saturation_sink": [
+          0.0,
+          0.0
+        ],
+        "geometry_sink": [
+          0.0,
+          0.0
+        ],
+        "advection_defect_sum": [
+          0.04057863535325179,
+          0.039876388902263936
+        ],
+        "max_abs_residual": [
+          0.02755677877169621,
+          0.027971316557842595
+        ],
+        "transport_seconds": 3.4812102639662044,
+        "scalar_subcycles": 1728
+      },
+      "fct-mc-ssp2": {
+        "expected": [
+          0.0345196349276128,
+          0.03454454925566847
+        ],
+        "deposited": [
+          0.07874154675377185,
+          0.07879376173589178
+        ],
+        "decay_sink": [
+          0.044221911826159074,
+          0.04424921248022321
+        ],
+        "saturation_sink": [
+          0.0,
+          0.0
+        ],
+        "geometry_sink": [
+          0.0,
+          0.0
+        ],
+        "advection_defect_sum": [
+          -1.5265566588595902e-16,
+          1.3183898417423734e-16
+        ],
+        "max_abs_residual": [
+          9.71445146547012e-17,
+          1.1102230246251565e-16
+        ],
+        "transport_seconds": 4.021502152932953,
+        "scalar_subcycles": 1728
+      }
+    },
+    "max_scalar_cfl": 0.25946274143108916,
+    "max_fine_divergence": 3.2057689836051395e-15,
+    "scope": "complete new numerical trajectory at a declared smaller grid, no film encoding; not a replacement for rerendering the expensive primary grid"
+  },
+  "legacy_real_resume": {
+    "frame": 588,
+    "gap": 0.065,
+    "matches_pair_common_flow_arrays": true,
+    "state_sha256": "4d4366c241eca1a185816b441311e64c27a4f2bbc482728227043aa585f34b35"
+  },
+  "complete": true
+}

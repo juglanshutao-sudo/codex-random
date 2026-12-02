@@ -1,0 +1,57 @@
+{
+  "reviewer": "/root/review_ops",
+  "implementation_participation": false,
+  "recorded_utc": "2026-12-02T15:02:11.810598+00:00",
+  "first_blind_look_record": "blind-visual-observations.json",
+  "seen": [
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/edited-refine/adaptive.png",
+      "sha256": "da180e41ec09f269b3bd1ccffd243110ef91a84289b3ee22aac13c62d38866ea",
+      "actual_tool": "view_image",
+      "observations": "Chinese title 夹具复核 is legible; edited (-60,3)/(55,-2) mm contact geometry, mu/cap labels, fixed Tz, target-met status 12/32 and separate force-distance/area units are clear. No clipped title or overlapping panels observed."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/budget-one/adaptive.png",
+      "sha256": "c71080421296e54a00929bc5ef5253ddca8bdcf04f16c00d8ce0bae22524ac13",
+      "actual_tool": "view_image",
+      "observations": "BUDGET EXHAUSTED, 1/1 queries, 56.5685 N bound and [0,6400] N² area interval visible. Gold outer square visibly differs from teal line. Dense zero-tolerance log ticks remain readable at full resolution."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/empty-refine/adaptive.png",
+      "sha256": "d7962313793db0ecf81b11914f513dd57fc5ff0300a0dfc49fd7ef262121d8d2",
+      "actual_tool": "view_image",
+      "observations": "Fixed external Tz 3 N m, EMPTY MOMENT SLICE, 0/48 queries and not-applicable distance are explicit. Empty axes are not misrepresented as a feasible zero-force point."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/legacy-analysis/workbench.png",
+      "sha256": "cfacaa698ef76787e299a3f94faddf59ae03c6ce55aab9bc1d2f6f2b14c6282b",
+      "actual_tool": "view_image",
+      "observations": "Four-contact mechanics show reaction arrows, cap utilization and CCW external torque; force panel labels Tz=3.2 N m and sampled inner polygon. Unlimited-force closure is separately labelled from finite-capacity metrics; no hardware claim."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/comparison/comparison.png",
+      "sha256": "32080ec06bec4677cd45215f3e2a76561c957b952e559990129ac53cd2339348",
+      "actual_tool": "view_image",
+      "observations": "Six rows including both Chinese and Latin design names remain legible. Baseline overload red at 0.870 and edited feasible capacity 1.192 are distinguished; dashed requested magnitude at 1."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/workflow/scan-mu/scan.png",
+      "sha256": "ea67d1442bd12b1ee02816d7f1ea9d26287cbb6f0f0576e3fc41444ce914efd0",
+      "actual_tool": "view_image",
+      "observations": "mu=0 failure is red cross at plotting baseline with explicit failure-not-zero wording. Feasible .25/.75 points show 80/40 N; axes and exported sampled-value explanation clear."
+    },
+    {
+      "file": "docs/reviews/ops-v3-evidence/edited-svg-render.png",
+      "sha256": "2be9d6c4d91bbb84f6c17c1fac745447ce4e7b17a63b674ccc9c58a44a2ca3ab",
+      "actual_tool": "view_image",
+      "observations": "Actual exported SVG reopened by Inkscape and rendered separately; layout, Chinese glyphs and numbers remain legible at default raster scale. Inkscape Pango/Gtk warnings retained in command log, exit 0."
+    },
+    {
+      "file": "v3/demo/study-comparison.png",
+      "sha256": "553352bfd9faae9047a2ffead0ebc628a9b8237915f2baf5c55812f68fb34587",
+      "actual_tool": "view_image",
+      "observations": "Opened before reading v3/docs/results.md. Figure separates actual missing distance from proven upper at budget 8 and displays increased V3 construction cost. It explicitly identifies one observed timing pass and separate replay cost."
+    }
+  ],
+  "scope_limit": "Visual observations establish readable output; mathematical truth is independently tested in the oracle evidence."
+}

@@ -1,0 +1,15 @@
+{"at":0,"epoch_bits":8,"event":"start","id":0,"identity":"epoch","seq_bits":2,"window":2}
+{"at":0,"attempt":1,"epoch":0,"event":"send_data","id":1,"kind":"FIN","payload_bytes":0,"retransmission":false,"seq":0}
+{"at":0,"copies":1,"epoch":0,"event":"transmit","id":2,"kind":"FIN","payload_bytes":0,"rule":null,"seq":0,"tx":1,"wire_bytes":16}
+{"at":0,"base":0,"event":"sender_window","id":3,"next_index":1,"outstanding":1,"span":1}
+{"at":1,"copy":0,"corrupted":false,"delay":1,"epoch":0,"event":"arrival","id":4,"kind":"FIN","payload_bytes":0,"seq":0,"tx":1}
+{"at":1,"buffered":1,"epoch":0,"event":"buffer","id":5,"kind":"FIN","out_of_order":false,"payload_bytes":0,"seq":0}
+{"at":1,"epoch":0,"event":"send_ack","id":6,"kind":"ACK","payload_bytes":0,"seq":0}
+{"at":1,"copies":1,"epoch":0,"event":"transmit","id":7,"kind":"ACK","payload_bytes":0,"rule":null,"seq":0,"tx":2,"wire_bytes":16}
+{"at":1,"bytes":0,"epoch":0,"event":"receiver_complete","id":8,"kind":"FIN","payload_bytes":0,"seq":0}
+{"at":1,"buffered":0,"closed":true,"epoch":0,"event":"receiver_window","id":9,"seq":1}
+{"at":2,"copy":0,"corrupted":false,"delay":1,"epoch":0,"event":"arrival","id":10,"kind":"ACK","payload_bytes":0,"seq":0,"tx":2}
+{"at":2,"epoch":0,"event":"ack_accept","id":11,"kind":"ACK","payload_bytes":0,"seq":0}
+{"at":2,"event":"sender_complete","id":12}
+{"at":50,"event":"timer_ignored","generation":1,"id":13,"timer_index":0}
+{"at":50,"event":"finish","id":14,"protocol_complete":true,"recovered_bytes":0,"termination":"drained"}

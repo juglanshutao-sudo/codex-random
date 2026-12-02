@@ -1,0 +1,9 @@
+# Intentional failure: the departure window closes without mechanical preparation.
+# Run with --practice 5 --new --hub --expect failed.
+start 5
+wait 30
+wait 30
+wait 30
+wait 30
+wait 30
+wait 30

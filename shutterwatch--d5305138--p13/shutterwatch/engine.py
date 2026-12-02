@@ -82,12 +82,12 @@ class Session:
             stance="creep", inventory=deepcopy(self.campaign["stock"]),
             doors={key(d["pos"]): d for d in m["doors"]}, lights=m["lights"], circuits=m["circuits"],
             guards=[make_guard(g["id"], g["pos"], g["facing"], g["patrol"],
-                               seed=0 if number == 0 else seed+i*7, pace=g["pace"])
+                               seed=0 if number == 0 else seed+i*7, pace=g["pace"], team=[o["id"] for o in m["guards"]])
                     for i, g in enumerate(m["guards"])],
-            objects=m["objects"], flags=[], smoke=[], reports=[], log=[], sounds=[], memory={}, visible=[],
+            objects=m["objects"], flags=[], smoke=[], reports=[], log=[], sounds=[], heard_reports=[], memory={}, visible=[],
             known_doors={key(d["pos"]): d["open"] for d in m["doors"]}, peek=None,
             last_exposure="尚无目击证据。", last_action=None, deadline=m["deadline"],
-            stats={"alerts": 0, "coins": 0, "steps": 0}, entry_campaign=deepcopy(self.campaign))
+            stats={"alerts": 0, "coins": 0, "steps": 0, "assignments": 0}, entry_campaign=deepcopy(self.campaign))
         self.say(m["brief"], "brief")
         self.say(m["hint"], "hint")
         self._visibility()
@@ -152,7 +152,8 @@ class Session:
         for g in w["guards"]:
             if tuple(g["pos"]) in seen:
                 w["memory"][g["id"]] = dict(pos=list(g["pos"]), facing=g["facing"], mode=g["mode"],
-                    suspicion=g["suspicion"], seen=w["tick"], target=deepcopy(g["target"]) if g["mode"] != "patrol" else None)
+                    suspicion=g["suspicion"], seen=w["tick"], role=g["role"],
+                    target=deepcopy(g["target"]) if g["mode"] != "patrol" else None)
 
     def _hear(self, origin, loudness, description, kind="sound"):
         w = self.world
@@ -162,6 +163,17 @@ class Session:
             w["sounds"].append(event)
             w["sounds"] = w["sounds"][-8:]
             self.say(f"听见 {coord(origin)}：{description}（抵达强度 {energy}）。", kind)
+            return True
+        return False
+
+    def _case_announcement(self, guard, role, description):
+        """Only an actually audible historical statement enters player intel."""
+        case = guard["case"]
+        if case and self._hear(guard["pos"], 24, description, "report"):
+            self.world["heard_reports"].append(dict(tick=self.world["tick"], speaker=guard["id"], role=role,
+                anchor=list(case["anchor"]), evidence_tick=case["evidence_tick"], expires=case["expires"],
+                post=deepcopy(guard["post"]), kind=case["kind"]))
+            self.world["heard_reports"] = self.world["heard_reports"][-8:]
 
     def _advance(self, duration, noises=(), stance=None):
         w = self.world
@@ -196,23 +208,39 @@ class Session:
             w["reports"] = [r for r in w["reports"] if r["deliver"] > tick]
             self._visibility()
             player_visible = {tuple(p) for p in w["visible"]}
+            starts = {g["id"]: tuple(g["pos"]) for g in w["guards"]}
+            acoustic_doors = deepcopy(w["doors"])
+            observations = {}
+            amounts = {2: {"creep": 22, "walk": 30, "run": 40},
+                       1: {"creep": 16, "walk": 24, "run": 32},
+                       0: {"creep": 10, "walk": 18, "run": 26}}
+            # Sample every guard before any guard moves or opens a door this tick.
             for g in w["guards"]:
-                old_mode = g["mode"]
                 seen = self.guard_sees(g)
-                amounts = {2: {"creep": 22, "walk": 30, "run": 40},
-                           1: {"creep": 16, "walk": 24, "run": 32},
-                           0: {"creep": 10, "walk": 18, "run": 26}}
-                amount = amounts[self.lit(w["player"])][w["stance"]]
-                noises_heard = [dict(pos=list(n["pos"]), energy=f[tuple(g["pos"])], kind=n.get("kind", "sound"))
-                                for n, f in fields if f.get(tuple(g["pos"]), 0) >= 2]
-                reports_heard = [r for r in due if g["id"] in r["recipients"]]
-                observation = Observation(tuple(w["player"]) if seen else None, amount, noises_heard, reports_heard)
-                blocked = {tuple(other["pos"]) for other in w["guards"] if other is not g}
+                heard = [dict(pos=list(n["pos"]), energy=f[starts[g["id"]]], kind=n.get("kind", "sound"))
+                         for n, f in fields if f.get(starts[g["id"]], 0) >= 2]
+                observations[g["id"]] = Observation(tuple(w["player"]) if seen else None,
+                    amounts[self.lit(w["player"])][w["stance"]], heard,
+                    [r for r in due if g["id"] in r["recipients"]], tuple(m["grid"]))
+            for g in sorted(w["guards"], key=lambda guard: guard["id"]):
+                old_mode = g["mode"]
+                observed_facing = g["facing"]
+                old_assignment = g["assignment_count"]
+                old_role, old_post = g["role"], deepcopy(g["post"])
+                observation = observations[g["id"]]
+                seen = observation.seen is not None
+                blocked = {pos for ident, pos in starts.items() if ident != g["id"]}
                 # The callback captures geometry and occupied terrain only, never Session/player.
                 nav = lambda a, b, grid=m["grid"], doors=w["doors"], occupied=blocked: navigation(grid, doors, b, a, occupied, guard=True)
                 step, report = decide(g, observation, nav, tick)
+                w["stats"]["assignments"] += g["assignment_count"]-old_assignment
+                if g["role"] == "perimeter" and (old_role != g["role"] or old_post != g["post"] or old_assignment != g["assignment_count"]):
+                    case = g["case"]
+                    place = coord(g["post"]) if g["post"] else "就地"
+                    self._case_announcement(g, "perimeter", f"{g['id']} 接应 {case['source']}：守外围 {place}；"
+                        f"线索已 {tick-case['evidence_tick']} 拍，至 t{case['expires']} 失效")
                 if seen:
-                    w["last_exposure"] = (f"t{tick}：{g['id']} 朝 {g['facing']}，光照 {self.lit(w['player'])}/2，"
+                    w["last_exposure"] = (f"t{tick}：{g['id']} 朝 {observed_facing}，光照 {self.lit(w['player'])}/2，"
                                           f"看见 {coord(w['player'])}，疑心 {g['suspicion']}。")
                     if old_mode not in ("suspicious", "chase"):
                         self.say(f"{g['id']} 的视线落在你身上；{w['last_exposure']}", "sight")
@@ -222,12 +250,13 @@ class Session:
                 elif old_mode != g["mode"] and tuple(g["pos"]) in player_visible:
                     self.say(f"你看到 {g['id']}：{old_mode} → {g['mode']}。", "guard")
                 if report:
-                    voice = sound_field(m["grid"], w["doors"], g["pos"], 24)
-                    recipients = [o["id"] for o in w["guards"] if o is not g and voice.get(tuple(o["pos"]), 0) >= 2]
+                    voice = sound_field(m["grid"], acoustic_doors, starts[g["id"]], 24)
+                    recipients = sorted(ident for ident, pos in starts.items() if ident != g["id"] and voice.get(pos, 0) >= 2)
                     if recipients:
                         report["recipients"] = recipients
                         w["reports"].append(report)
-                        self._hear(g["pos"], 24, f"{g['id']} 通报给 {','.join(recipients)}：t{report['evidence_tick']} 的线索 {coord(report['target'])}，两拍后接收", "report")
+                    self._case_announcement(g, "investigator", f"{g['id']} 通报：我查 t{report['evidence_tick']} 的线索 "
+                        f"{coord(report['target'])}，接报同伴两拍后守外围；至 t{report['expires']} 失效")
                 if step:
                     d = w["doors"].get(key(step))
                     if d and not d["open"]:
@@ -237,7 +266,7 @@ class Session:
                         else:
                             d["open"] = True
                             self._hear(d["pos"], 7, f"{g['id']} 打开门 {d['id']}")
-                    elif tuple(step) not in blocked:
+                    elif tuple(step) not in {tuple(other["pos"]) for other in w["guards"] if other is not g}:
                         g["pos"] = list(step)
                         if list(step) == w["player"]:
                             self._finish("captured", f"{g['id']} 在 {coord(step)} 找到了你。最后的视线证据：{w['last_exposure']}")
@@ -270,7 +299,8 @@ class Session:
             self.say(reason, "result")
             self.say("restart 恢复本关出发时的物资并重来；hub 保留已消耗物资返回任务间。", "hint")
         c["outcomes"].append(dict(mission=m["id"], result=status, ticks=w["tick"], main=main,
-                                  optional=[o["id"] for o in optional], support=earned, alerts=w["stats"]["alerts"]))
+                                  optional=[o["id"] for o in optional], support=earned, alerts=w["stats"]["alerts"],
+                                  assignments=w["stats"]["assignments"]))
 
     def _direction(self, word):
         if word not in ALIASES:
@@ -559,14 +589,15 @@ class Session:
                         stock=deepcopy(c["stock"]), completed=list(c["completed"]))
         from .render import map_cells
         visible = {tuple(p) for p in w["visible"]}
-        guards = [dict(id=g["id"], pos=list(g["pos"]), facing=g["facing"], mode=g["mode"], suspicion=g["suspicion"])
+        guards = [dict(id=g["id"], pos=list(g["pos"]), facing=g["facing"], mode=g["mode"], suspicion=g["suspicion"], role=g["role"])
                   for g in w["guards"] if tuple(g["pos"]) in visible]
         return dict(screen="mission", mission=w["mission"], tick=w["tick"], status=w["status"],
             player=list(w["player"]), stance=w["stance"], weight=self.weight(), visible_guards=guards,
             carried=[o["id"] for o in w["objects"] if o["carried"]], flags=list(w["flags"]),
             inventory=deepcopy(w["inventory"]), support=c["support"], credits=c["credits"], completed=list(c["completed"]),
             map=["".join(row) for row in map_cells(self)], remembered_guards=deepcopy(w["memory"]),
-            known_doors=deepcopy(w["known_doors"]), deadline=w["deadline"], exposure=w["last_exposure"], events=deepcopy(w["log"][-5:]))
+            known_doors=deepcopy(w["known_doors"]), heard_reports=deepcopy(w["heard_reports"]),
+            deadline=w["deadline"], exposure=w["last_exposure"], events=deepcopy(w["log"][-5:]))
 
     def epilogue(self):
         support = self.campaign["support"]

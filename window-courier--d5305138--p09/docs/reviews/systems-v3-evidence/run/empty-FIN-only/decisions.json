@@ -1,0 +1,36 @@
+{
+  "decisions": [
+    {
+      "at": 0,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "FIN",
+      "nth": 1,
+      "rule": null,
+      "seq": 0,
+      "tx": 1,
+      "wire_hex": "574301020000000000000000bda849ba"
+    },
+    {
+      "at": 1,
+      "copies": [
+        {
+          "delay": 1
+        }
+      ],
+      "epoch": 0,
+      "kind": "ACK",
+      "nth": 1,
+      "rule": null,
+      "seq": 0,
+      "tx": 2,
+      "wire_hex": "574301030000000000000000aad35df9"
+    }
+  ],
+  "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "schema": "window-courier-decisions-v1"
+}

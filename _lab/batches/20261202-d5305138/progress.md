@@ -1,51 +1,25 @@
-# 批次实时进度 · 20261202-d5305138
+# 批次 20261202-d5305138 · 当前进度
 
-更新：2026-12-02T19:31:29.972147+08:00（Asia/Shanghai）。
+记录时间：2026-12-02T23:37:58.734933+08:00（Asia/Shanghai）。
 
-**这是原批次的持续研发记录，最终交付数仍为 0；已完成最终独立评审的普通项目为 P10、P11、P12。** 其余项目继续完成实质 V3、独立复验、完整远端保存与最新主分支整合。
+**真实完整交付：0 / 16；V3 作者冻结：16 / 16；最终独立评审通过：15 / 16。**
 
-主智能体 `/root`；总并发上限 4，包含主智能体，因此最多 3 个活跃子智能体。16 个项目均由各自真实、不同的 owner 子智能体实施。评审与作者身份分离；P01–P04 的 A/B/C 是三个不同的真实评审身份。
+四项研究各有 A/B/C 三位独立评审的完整 V3 pass；P05—P12、P14—P16 最终领域评审已通过。P13 最终独立审查仍在进行。六项 Important 均由原评审复验关闭。P08 极小合法容量造成停滞的 Important 已由原评审复验关闭，原超时记录保留。
 
-## 当前 16 槽位
+## 实际组织
 
-| 槽位 | 项目 | 当前阶段 |
-|---|---|---|
-| P01 | [bridge-ratio--d5305138--p01](../../../bridge-ratio--d5305138--p01/README.md) | V3-A-C-pass-B-final-delta-pending |
-| P02 | [sqrt-observer--d5305138--p02](../../../sqrt-observer--d5305138--p02/README.md) | V3-A-C-pass-B-final-delta-pending |
-| P03 | [constraint-rig--d5305138--p03](../../../constraint-rig--d5305138--p03/README.md) | V3-A-C-pass-B-final-delta-pending |
-| P04 | [singularity-route--d5305138--p04](../../../singularity-route--d5305138--p04/README.md) | V3-A-pass-C-active-B-final-delta-pending |
-| P05 | [asset-turn--d5305138--p05](../../../asset-turn--d5305138--p05/README.md) | V1-independent-pass-V3-queued |
-| P06 | [roster-repair--d5305138--p06](../../../roster-repair--d5305138--p06/README.md) | V1-independent-pass-V3-queued |
-| P07 | [plate-layout--d5305138--p07](../../../plate-layout--d5305138--p07/README.md) | V2-minor-fixes-complete-V3-constraint-initializer-active |
-| P08 | [wrench-fixture--d5305138--p08](../../../wrench-fixture--d5305138--p08/README.md) | V1-complete-byte-restoration-V3-queued |
-| P09 | [window-courier--d5305138--p09](../../../window-courier--d5305138--p09/README.md) | V1-complete-byte-restoration-historical-review-only-V3-queued |
-| P10 | [borrow-lens--d5305138--p10](../../../borrow-lens--d5305138--p10/README.md) | final-independent-review-pass-awaiting-integration |
-| P11 | [boundary-vault--d5305138--p11](../../../boundary-vault--d5305138--p11/README.md) | final-independent-review-pass-Important-closed-awaiting-integration |
-| P12 | [history-witness--d5305138--p12](../../../history-witness--d5305138--p12/README.md) | final-independent-review-pass-Important-closed-awaiting-integration |
-| P13 | [shutterwatch--d5305138--p13](../../../shutterwatch--d5305138--p13/README.md) | V1-complete-byte-restoration-historical-review-only-V3-queued |
-| P14 | [pinjoint-score--d5305138--p14](../../../pinjoint-score--d5305138--p14/README.md) | V3-owner-complete-final-review-pending-two-Important-closure-pending |
-| P15 | [interlock-forge--d5305138--p15](../../../interlock-forge--d5305138--p15/README.md) | V1-restored-with-three-declared-new-Blender-renders-V3-queued |
-| P16 | [vorticity-triptych--d5305138--p16](../../../vorticity-triptych--d5305138--p16/README.md) | V3-full-comparison-render-running-root-monitors-native-session |
+16 名不同项目负责人，3 名研究独立评审与 3 名普通项目独立评审，另有独立交付审计。实际并发上限含主智能体共 4，始终按 3 个子任务槽分波。主智能体负责协调、保存、展示和集成；P16 字节传输包装明确记为作者侧贡献。
 
-## 核实过的保存与恢复
+## 产物与独立证据保存
 
-- 原共同登记提交 `c5d1c1c403fdc54e439498305f5ecaf6950990f3`，序号 1124–1139；新进展事务 `6a32b8e1cda4abe9936db67b162bf3e3ae4d7b77` 保留全部原身份、机制、序号与 claim 事件。远端 P14 记录已读回核对。
-- 最新工作分支检查点 `9213b50c50fd1082d108d48bfaefd41585512262` 是本地冻结 `255ac510156edab30bc73b29157a4cbe8fadf605` 的开发投影；该差量尚余 83 个媒体/二进制路径，不能称为完整最终交付。
-- P01–P04 生产源在远端 `eb665a5eafc64770f460865916af62aa43357839` 与本地冻结逐文件匹配，见 `research-remote-recovery-binding.json`。
-- 两次实际文件系统丢失以及另外的编排重置均保留记录。第二次从远端 `a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c` 恢复全部 16 源目录；P04/P07/P08/P09/P13 的缺失生产产物已真实重跑并完全匹配旧文件哈希。
-- P15 恢复 28 个完全相同产物，另 3 张 Blender 主图已真实重新渲染并实际逐张查看；它们的哈希不同，旧与新哈希并列记录。不得用新图冒充字节重现。
-- 历史评审原始日志丢失的地方明确写作 historical / unable_to_verify，最终评审将重新实际执行。root 的产物重建不是独立评审。
+最大的 40 个待上传 Git blob 已通过实际 GitHub 文件上传保存，并从远端 `93247fdc6cdf7c5ba2dd19ed58c4883869a1672e` 逐一取回核对 Git SHA、SHA-256 和大小，共 133,267,264 字节。133 MB 单次批量曾被服务大小限制拒绝，没有计为成功；后续单个影片和七组不超过 18 MiB 的提交才计入回执。仍在保存剩余证据并将临时 SHA 文件归位到原路径。工作分支保存不等于默认分支交付。
 
-## 已核实的开发与审查变化
+独立发布预检重新散列全部 16 项 3,406 个生产文件，共 290,555,592 字节，摘要全部匹配；实际执行 19 条入口/完整工作流命令并验证运行前后生产字节不变。六份 P16 检查点的 18 片、整文件摘要与 ZIP CRC 均通过。主分支最新回读仍为 `51013d63d9a10313c2ca5e61b091edcf8c270308`，原目录 1119 项、405 组已有关键词待原样保留。
 
-- P01–P03 的 A/C 最终审查通过；P04 的 A 通过、C 正在最后收束；四项仍需 B 对 V3 的独立差量复验。所有失败、上限和基线胜出的反例继续保留。
-- P11 的超长路径问题、P12 的可变对象历史污染问题已由原独立评审使用原触发器重新执行并关闭。
-- P14 的非有限数误接受、覆盖外来目录两个 Important 已有作者 V2 修复及完整新动作组合 V3，但尚待独立评审关闭。
-- P07 的 manifest 范围与分类两个 Minor 已有作者修复；一般硬约束可行性初始化正在开发。
-- P16 checkpoint 完整性已有作者修复，尚待独立关闭。守恒输运对照固定原分辨率、片长和流场；root 真实 native session 66439 正从已验证 576 帧继续到 1728 帧。后台 Popen 不能持续的实际观察另有记录，未虚报持续执行。
+## 剩余完成条件
 
-## 后续门槛
+完成并保存 P13 原评审终审；所有项目元数据、展示与登记逐字段同步；所有必要产物及最终评审证据在远端原路径完整归位；在最新 main 上生成完整目录，保留既有记录、关键词和手写说明；由原交付审计员核验候选；正常合入后实际回读默认分支和关键文件，之后才更新交付计数。
 
-完成剩余 V3 owner 开发；每项完成独立最终审查并关闭全部 Critical/Important；保存全部必要产物与证据；逐项目检查真实运行入口、来源、需求证据和已知局限；在最新 main 上保留其他团队成果并重新生成全仓目录/展示；按正常条件推送并读回核对后，才更新交付状态。
+两次文件系统丢失及恢复均有独立记录。历史原始评审丢失未伪造；当前最终评审重新实际执行。
 
-初期波次与原始实验记录保留在本批计划、各项目 iterations、评审文件和 Git 历史；当前机器可读状态见 `state.json`。
+后续已核对第二组 307 个原始对象共 51,476,290 字节，以及第三组 9 个原始对象共 6647096 字节；详细远端提交与路径在 transfers/browser-groups-02-receipt.json 和 browser-groups-03-receipt.json。正常项目路径归位与主分支回读尚待完成。

@@ -1,0 +1,61 @@
+{
+  "rules": [
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 5
+        }
+      ],
+      "label": "first-wrong-byte",
+      "match": {
+        "tx": 1
+      }
+    },
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 5
+        }
+      ],
+      "label": "second-wrong-byte",
+      "match": {
+        "tx": 2
+      }
+    },
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "expired-noise-A",
+      "match": {
+        "tx": 4
+      }
+    },
+    {
+      "copies": [
+        {
+          "delay": 1
+        },
+        {
+          "delay": 101
+        }
+      ],
+      "label": "expired-noise-B",
+      "match": {
+        "tx": 6
+      }
+    }
+  ],
+  "schema": "window-courier-faults-v1"
+}

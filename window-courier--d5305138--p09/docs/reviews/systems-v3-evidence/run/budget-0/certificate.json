@@ -1,0 +1,36 @@
+{
+  "best_run": null,
+  "best_selected": null,
+  "binding_sha256": "aac5aba446164a5f39be6cd24536f62fdc036502c5591ac3069841aada4dba39",
+  "config_sha256": "2a628000b20fd4c64b03bb7db48e2eb187337e15007fc9586fb6f8ec93dfae46",
+  "evaluations": [],
+  "global_minimum_claimed": false,
+  "initial_selected": [
+    "d000001",
+    "d000002",
+    "d000004",
+    "d000006",
+    "d000008",
+    "d000009"
+  ],
+  "input_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+  "max_runs": 0,
+  "neighborhood": "remove-one-whole-intervention-to-clean-v1",
+  "neighbors": [],
+  "reason": "reducer_run_budget",
+  "runs_used": 0,
+  "schema": "window-courier-reduction-v1",
+  "software_version": "1.1.0",
+  "status": "unknown",
+  "target": {
+    "actual_byte": 0,
+    "expected_byte": 4,
+    "failure_class": "byte_substitution",
+    "first_mismatch": 4,
+    "input_bytes": 12,
+    "predicate": "exact-completed-output-v1",
+    "recovered_bytes": 12,
+    "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+  },
+  "witness_sha256": "956cb77ee04647cc5b54dc661c68876608388809216daebf24c64ddb67f8c11e"
+}

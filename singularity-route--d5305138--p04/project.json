@@ -4,14 +4,14 @@
   "slot": "P04",
   "title": "Singularity Route · 奇异位形走线",
   "category": "F",
-  "core_mechanism": "Planar 3R Jacobian tracking with paired calibrated damping and optional bounded null-space polling at stationary responses",
+  "core_mechanism": "平面 3R 机械臂的公平校准阻尼对照；在非零误差且局部响应停滞时，以同一有限预算搜索零空间方向并按真实正运动学下降接受",
   "path": "singularity-route--d5305138--p04",
   "owner": "/root/p04",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "3.0",
-  "run": "python -m singularity_route track examples/arm.json examples/path.csv --method adaptive-dls",
+  "run": "python3 -m singularity_route escape-study --out escape-run",
   "demo": "evidence/demo/replay.svg",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/research-a-v3.md",
   "research": true,
   "demand_evidence": [
     {
@@ -24,5 +24,137 @@
     "https://math.ucsd.edu/~sbuss/ResearchWeb/ikmethods/iksurvey.pdf",
     "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html",
     "https://www.kolda.net/publication/SIAM-42889.pdf"
-  ]
+  ],
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Planar 3R Jacobian tracking with paired calibrated damping and optional bounded null-space polling at stationary responses",
+  "current_mechanism": "平面 3R 机械臂的公平校准阻尼对照；在非零误差且局部响应停滞时，以同一有限预算搜索零空间方向并按真实正运动学下降接受",
+  "run_cwd": "singularity-route--d5305138--p04",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/escape/radial.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 3,
+    "completed_independent_reviewers": 3,
+    "reports": [
+      {
+        "report": "docs/reviews/research-a-v3.json",
+        "reviewer": "/root/research_a",
+        "role": "A",
+        "verdict": "pass",
+        "reviewed_commit": "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+        "reviewed_project_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+        "canonical_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+        "report_sha256": "2d4d96004cc9991b8596ec4efec72cf8d3cc24b5b40925d636babd955e516315",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-b-v3.json",
+        "reviewer": "/root/research_b",
+        "role": "B",
+        "verdict": "pass",
+        "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+        "reviewed_project_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+        "canonical_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+        "report_sha256": "571186be755792dc92862fc40adf0a16769a59f94531b8f06859723a472e66da",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-c-v3.json",
+        "reviewer": "/root/research_c",
+        "role": "C",
+        "verdict": "pass",
+        "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+        "reviewed_project_tree": "2afbf33f3a3c0b8479bbd7886419b8f48da2bc9c",
+        "canonical_source_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+        "report_sha256": "55126d533c0d7d7e670a7fb128de263dfd5659ba2b49ba714fc2a1450c4b910a",
+        "findings": [
+          {
+            "id": "C-P04-001",
+            "severity": "informational",
+            "status": "counterexample_reproduced"
+          },
+          {
+            "id": "C-P04-002",
+            "severity": "informational",
+            "status": "nonmonotonicity_and_cost_verified"
+          },
+          {
+            "id": "C-P04-003",
+            "severity": "informational",
+            "status": "heldout_rejection_and_vacuous_damping_case_verified"
+          },
+          {
+            "id": "C-P04-004",
+            "severity": "informational",
+            "status": "fair_common_poll_verified"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/research-a-v3.json",
+    "docs/reviews/research-b-v3.json",
+    "docs/reviews/research-c-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/escape/summary.csv",
+    "evidence/study/results.json",
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "verification_summary": "6 项测试；72 校准/48 留出运行和 30 条 V3 配对轨迹；已知径向目标终点误差 50 mm 降到 0.418–0.429 mm；A/B/C 各自通过。",
+  "negative_results": [
+    "V1 H1 被反驳，远场 H2 相等发生在自适应阻尼未激活的条件。",
+    "成功轨迹仍有 56–58 mm 过冲和 32 rad/s² 加速度；独立可达微小内缩目标仍可耗尽 12 次预算而零接受。"
+  ],
+  "limitations": [
+    "有限固定步长试探不判定全局可达性，不保证单调收敛；无碰撞、动力学、延迟或硬件安全验证。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": true,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "17168cc1437a213cfd7376a6577e4b180c84d92329bf0f5a89abcec750c48112",
+    "reviewed_commits": [
+      "c5ec878d9c78523ec82cee6d94c7d53152d02ead",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "c6c979e93db1efc8bfb81243f4e0ec0553d956bc"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

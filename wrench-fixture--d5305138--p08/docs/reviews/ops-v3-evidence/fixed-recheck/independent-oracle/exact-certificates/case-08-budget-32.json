@@ -1,0 +1,51 @@
+{
+  "certificate_schema": "wrench-fixture-domain/1",
+  "algorithm": "adaptive-scalar-dual-exact/1",
+  "software_version": "1.1.1",
+  "model_contract": "exact-rational-of-canonical-binary64-generators/1",
+  "design_sha256": "75dd4e2107a46b8a5f51753fbc56f64b465fd98883b82ec1b38d5e1303faed1c",
+  "external_moment_nm": 1e-300,
+  "contact_moment_exact": "-6032057205060441/6032057205060440848842124543157735677050252251748505781796615064961622344493727293370973578138265743708225425014400837164813540499979063179105919597766951022193355091707896034850684039059079180396788349106095584290087446076413771468940477241550670753145517602931224392424029547429993824129889235158145614364972941312",
+  "tolerance_n": 1e-08,
+  "tolerance_squared_exact": "9134385233318143621002491584329/91343852333181432387730302044767688728495783936",
+  "budget": 32,
+  "contact_ids": [
+    "left",
+    "right"
+  ],
+  "contact_moment_interval_exact": [
+    "0",
+    "0"
+  ],
+  "normal_norm_squared_deviation_exact": "0",
+  "samples": [],
+  "claim_scope": "Exact enclosure for the saved rational generator model, not measurement, ideal-normal or hardware error.",
+  "base_box_exact": [
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "trace": [],
+  "status": "empty",
+  "target_met": false,
+  "enclosure_valid": true,
+  "dimension_inner": -1,
+  "seed_coefficients_exact": null,
+  "seed_point_exact": null,
+  "inner_vertices_exact": [],
+  "outer_vertices_exact": [],
+  "inner_vertices_n": [],
+  "outer_vertices_n": [],
+  "area_inner_exact": "0",
+  "area_outer_exact": "0",
+  "area_gap_exact": "0",
+  "hausdorff_squared_upper_exact": null,
+  "hausdorff_upper_n": null,
+  "query_count": 0,
+  "lp_calls": 0,
+  "exact_candidates_checked": 0,
+  "lp_nonoptimal_calls": 0,
+  "reason": "requested contact moment lies outside the exact attainable interval",
+  "report_sha256": "6081600bd1f9f8b4b75f285b70217691de6dd0b9e890566ee65448dca5027ae7"
+}

@@ -1,0 +1,51 @@
+test_duplicate_report_does_not_renew_expiry (tests.test_cooperation.CorridorCaseContract.test_duplicate_report_does_not_renew_expiry) ... FAIL
+test_listener_moves_to_different_fresh_and_aged_posts (tests.test_cooperation.CorridorCaseContract.test_listener_moves_to_different_fresh_and_aged_posts) ... FAIL
+test_new_local_sighting_replaces_borrowed_perimeter_task (tests.test_cooperation.CorridorCaseContract.test_new_local_sighting_replaces_borrowed_perimeter_task) ... FAIL
+test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) ... 
+  test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='use lamp0') ... FAIL
+  test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='cover lamp0') ... FAIL
+
+======================================================================
+FAIL: test_duplicate_report_does_not_renew_expiry (tests.test_cooperation.CorridorCaseContract.test_duplicate_report_does_not_renew_expiry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 62, in test_duplicate_report_does_not_renew_expiry
+    self.assertEqual(g.get('role'), 'patrol')
+AssertionError: None != 'patrol'
+
+======================================================================
+FAIL: test_listener_moves_to_different_fresh_and_aged_posts (tests.test_cooperation.CorridorCaseContract.test_listener_moves_to_different_fresh_and_aged_posts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 50, in test_listener_moves_to_different_fresh_and_aged_posts
+    self.assertEqual(g.get('role'), expected['role'])
+AssertionError: None != 'perimeter'
+
+======================================================================
+FAIL: test_new_local_sighting_replaces_borrowed_perimeter_task (tests.test_cooperation.CorridorCaseContract.test_new_local_sighting_replaces_borrowed_perimeter_task)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 68, in test_new_local_sighting_replaces_borrowed_perimeter_task
+    self.assertEqual(g.get('role'), 'investigator')
+AssertionError: None != 'investigator'
+
+======================================================================
+FAIL: test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='use lamp0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 33, in test_extinguished_or_covered_lamp_advances_the_lesson
+    self.assertNotIn('use lamp0 关闭', lessons)
+AssertionError: 'use lamp0 关闭' unexpectedly found in '课程 1：use lamp0 关闭身旁的灯；随后向东去门 (10,6)。'
+
+======================================================================
+FAIL: test_extinguished_or_covered_lamp_advances_the_lesson (tests.test_cooperation.TutorialRegression.test_extinguished_or_covered_lamp_advances_the_lesson) (command='cover lamp0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tests/test_cooperation.py", line 33, in test_extinguished_or_covered_lamp_advances_the_lesson
+    self.assertNotIn('use lamp0 关闭', lessons)
+AssertionError: 'use lamp0 关闭' unexpectedly found in '课程 1：use lamp0 关闭身旁的灯；随后向东去门 (10,6)。'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.067s
+
+FAILED (failures=5)

@@ -4,15 +4,15 @@
   "slot": "P09",
   "title": "Window Courier · 有序信使",
   "category": "G",
-  "core_mechanism": "有限 epoch/seq Selective Repeat 实际字节传输、精确 wire 重播和独立 oracle；绑定输入/配置/精确错误的可重开故障见证缩减，明确 unknown 与单删除邻域 1-minimal",
+  "core_mechanism": "有限 epoch/seq Selective Repeat 真实字节传输；用完整 wire 字节及出现次数绑定干预，实际重执行缩减固定输入/配置/精确错误的见证，并复核单删除邻域 1-minimal",
   "path": "window-courier--d5305138--p09",
   "owner": "/root/p09",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "1.1.0",
   "freeze_label": "v3-1.1.0",
   "run": "python3 -m window_courier simulate examples/payload.bin --output out/demo --faults examples/mixed-faults.json --seq-bits 2 --window 2 --chunk-size 16 --seed 7",
   "demo": "evidence/v3/workflow/reduction-preview.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/systems-v3.md",
   "research": false,
   "demand_evidence": [
     {
@@ -60,9 +60,95 @@
     "witness_workflow_cli_commands": 34,
     "legacy_demo_cli_commands": 12,
     "installed_workflow_subprocesses": 11,
-    "independent_review": "pending fresh final review; historical V1 pass/raw evidence lost",
+    "independent_review": "V3 final pass on exact report-bound source; remote integration pending",
     "browser_tested": false,
     "owner_source_sha256": "cc39fae274e6cab41c45a6b9ce800e3bb35792800cbc61a3f6c383235a8fe4fa",
     "owner_source_files": 43
-  }
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "verification": {
+      "independent_review": "pending fresh final review; historical V1 pass/raw evidence lost"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "有限 epoch/seq Selective Repeat 实际字节传输、精确 wire 重播和独立 oracle；绑定输入/配置/精确错误的可重开故障见证缩减，明确 unknown 与单删除邻域 1-minimal",
+  "current_mechanism": "有限 epoch/seq Selective Repeat 真实字节传输；用完整 wire 字节及出现次数绑定干预，实际重执行缩减固定输入/配置/精确错误的见证，并复核单删除邻域 1-minimal",
+  "run_cwd": "window-courier--d5305138--p09",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/v3/workflow/reduction-preview.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/systems-v3.json",
+        "reviewer": "/root/review_systems",
+        "role": "ordinary",
+        "verdict": "pass",
+        "reviewed_commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+        "reviewed_project_tree": "c4c9bf8d36298139cec3aa679d4f6da58d073f1e",
+        "canonical_source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+        "report_sha256": "001864b72fea3aee0ba246f8a70d3d710adbb5035ea8584cd319b9528b9d3d91",
+        "findings": []
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/systems-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/systems-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/matrix/matrix-summary.json",
+    "evidence/v3/exhaustive-final/subset-results.jsonl",
+    "docs/reviews/systems-v3.md"
+  ],
+  "verification_summary": "35 项测试、288 条件原矩阵；独立 reviewer 237 条实际顶层命令和 148 子集 wire 模型对照；DATA 6→1、ACK 6→2，保存重开和安装后流程通过。",
+  "negative_results": [
+    "不安全 seq-only 可完成协议却错交字节或只交付 8/12 字节；该失败模式被明确保留用于比较。",
+    "存在真实 unknown 邻居时拒绝最小性主张；1-minimal 仅针对固定整项干预删除邻域。"
+  ],
+  "limitations": [
+    "单会话离散事件模拟，不是实际网络吞吐、TCP 或跨会话抗重放实现；哈希绑定不是身份认证。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+    "reviewed_commits": [
+      "e5d1f53f4497c15384729409c86830cf6f62b050"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

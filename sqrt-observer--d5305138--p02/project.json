@@ -4,14 +4,14 @@
   "slot": "P02",
   "title": "Sqrt Observer · 平方根观测器",
   "category": "F",
-  "core_mechanism": "Block QR covariance-factor recursion against scaled Joseph and subtractive covariance filters with arbitrary-precision validation",
+  "core_mechanism": "QR 平方根、Joseph 与减法协方差滤波使用相同观测；以实际存储模型的高精度后验分离输入表示误差和递推误差，保留无效先验边界",
   "path": "sqrt-observer--d5305138--p02",
   "owner": "/root/p02",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "3.0",
-  "run": "python -m sqrt_observer run examples/model.json examples/observations.csv --dtype float32",
+  "run": "python3 -m sqrt_observer attribution --out attribution-run",
   "demo": "evidence/study/errors.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/research-a-v3.md",
   "research": true,
   "demand_evidence": [
     "pykalman documents small-eigenvalue and covariance subtraction failures in numerical filtering workflows.",
@@ -21,5 +21,133 @@
     "https://filterpy.readthedocs.io/en/stable/_modules/filterpy/kalman/square_root.html",
     "https://pykalman.readthedocs.io/en/latest/#dealing-with-numerical-errors",
     "https://ntrs.nasa.gov/api/citations/19860003843/downloads/19860003843.pdf"
-  ]
+  ],
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Block QR covariance-factor recursion against scaled Joseph and subtractive covariance filters with arbitrary-precision validation",
+  "current_mechanism": "QR 平方根、Joseph 与减法协方差滤波使用相同观测；以实际存储模型的高精度后验分离输入表示误差和递推误差，保留无效先验边界",
+  "run_cwd": "sqrt-observer--d5305138--p02",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/study/errors.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 3,
+    "completed_independent_reviewers": 3,
+    "reports": [
+      {
+        "report": "docs/reviews/research-a-v3.json",
+        "reviewer": "/root/research_a",
+        "role": "A",
+        "verdict": "pass",
+        "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "reviewed_project_tree": "4d950e9ff9016be7d75deca8715a13ba43ab2895",
+        "canonical_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+        "report_sha256": "5abe8976256513dfccfae99d6eca5441b89e853c0f307a1d068c0a3718da77d9",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-b-v3.json",
+        "reviewer": "/root/research_b",
+        "role": "B",
+        "verdict": "pass",
+        "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+        "reviewed_project_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+        "canonical_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+        "report_sha256": "c9bfa8deec3ef4089794fb216137eb119323077aceb7f437dd079fe323c3d43e",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-c-v3.json",
+        "reviewer": "/root/research_c",
+        "role": "C",
+        "verdict": "pass",
+        "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+        "reviewed_project_tree": "dfd8f6ae639098d849d948fabc8b97bb3fe29dcc",
+        "canonical_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+        "report_sha256": "05b580bd3853dfe1e684013ba4c4e75d7c4304965cb15e6de9998dfbb8a134bb",
+        "findings": [
+          {
+            "id": "C-P02-001",
+            "severity": "informational",
+            "status": "verified_boundary_retained"
+          },
+          {
+            "id": "C-P02-002",
+            "severity": "informational",
+            "status": "counterexample_reproduced"
+          },
+          {
+            "id": "C-P02-003",
+            "severity": "informational",
+            "status": "hypothesis_rejection_reproduced"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/research-a-v3.json",
+    "docs/reviews/research-b-v3.json",
+    "docs/reviews/research-c-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/attribution/summary.json",
+    "evidence/study/verdicts.json",
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "verification_summary": "8 项作者测试；V1 288 次运行、9,090 步；V3 36 条件、560 步、1,680 指标行；C 评审 636 个 110 位独立比较，A/B/C 各自通过。",
+  "negative_results": [
+    "V1 H2 在冻结网格被反驳；归一化后重复的条件不算独立样本。",
+    "共同可精确表示模型中 Joseph 协方差中位误差 6.894e-8 小于 QR 的 7.803e-8。",
+    "float32 致稠密初始协方差不定时仍保留总误差，但 96 行不提供不存在的高斯模型归因。"
+  ],
+  "limitations": [
+    "短合成序列和声明模型，不证明 QR 普遍领先、非线性滤波或嵌入式实时性能。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": true,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+    "reviewed_commits": [
+      "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "c6c979e93db1efc8bfb81243f4e0ec0553d956bc"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

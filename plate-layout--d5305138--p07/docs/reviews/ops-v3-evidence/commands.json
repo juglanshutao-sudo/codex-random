@@ -1,0 +1,1688 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/source_manifest.py",
+      "--check"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:19.549216+00:00",
+    "ended": "2026-12-02T14:36:19.622935+00:00",
+    "exit_code": 0,
+    "stdout": "Verified 57 production source/fixture files: 04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/source_manifest.py",
+      "--check"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:19.625359+00:00",
+    "ended": "2026-12-02T14:36:19.699663+00:00",
+    "exit_code": 0,
+    "stdout": "Verified 57 production source/fixture files: 04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/source_manifest.py",
+      "--root",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/manifest-trigger-copy",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/manifest-trigger-copy/current.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:19.712505+00:00",
+    "ended": "2026-12-02T14:36:19.756996+00:00",
+    "exit_code": 0,
+    "stdout": "Recorded 57 production source/fixture files: 04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/source_manifest.py",
+      "--root",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/manifest-trigger-copy",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/manifest-trigger-copy/current.json",
+      "--check"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:19.757825+00:00",
+    "ended": "2026-12-02T14:36:19.816280+00:00",
+    "exit_code": 0,
+    "stdout": "Verified 57 production source/fixture files: 04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--target",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/install-source"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:19.820898+00:00",
+    "ended": "2026-12-02T14:36:21.256781+00:00",
+    "exit_code": 0,
+    "stdout": "Processing ./install-source\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: plate-ledger\n  Building wheel for plate-ledger (pyproject.toml): started\n  Building wheel for plate-ledger (pyproject.toml): finished with status 'done'\n  Created wheel for plate-ledger: filename=plate_ledger-1.1.1-py3-none-any.whl size=39084 sha256=76d1498ee3e02ff8c22852ca1eb1b938ffdf654064ba3e3b99485d3f70416e15\n  Stored in directory: /tmp/pip-ephem-wheel-cache-a9vfy33w/wheels/6c/23/6d/f0808ba4620a629ac99a8a63a40554a50315729d0a3c028389\nSuccessfully built plate-ledger\nInstalling collected packages: plate-ledger\nSuccessfully installed plate-ledger-1.1.1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.257517+00:00",
+    "ended": "2026-12-02T14:36:21.318009+00:00",
+    "exit_code": 0,
+    "stdout": "1.1.1\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed/bin/plate-ledger",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.318635+00:00",
+    "ended": "2026-12-02T14:36:21.388221+00:00",
+    "exit_code": 0,
+    "stdout": "1.1.1\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "template",
+      "--format",
+      "custom",
+      "--rows",
+      "4",
+      "--columns",
+      "6",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/editable.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.390331+00:00",
+    "ended": "2026-12-02T14:36:21.450617+00:00",
+    "exit_code": 0,
+    "stdout": "Wrote editable specification: /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/editable.json\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "explain",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.452642+00:00",
+    "ended": "2026-12-02T14:36:21.521090+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"necessary_checks_passed\",\n  \"proofs\": [],\n  \"sample_units\": 12,\n  \"biological_units\": 6,\n  \"eligible_wells\": 22,\n  \"control_wells\": 1,\n  \"reserved_wells\": 1,\n  \"sample_edge_exclusion\": 0,\n  \"row_capacity\": [\n    5,\n    5,\n    6,\n    6\n  ],\n  \"column_capacity\": [\n    2,\n    4,\n    4,\n    4,\n    4,\n    4\n  ],\n  \"note\": \"Passing necessary checks does not prove joint feasibility.\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited.json",
+      "--seed",
+      "191",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.521539+00:00",
+    "ended": "2026-12-02T14:36:21.763144+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 53a725ac615200a7e0ad266a51360525491ba6a111bf4e4a34d6e161d8082593\n10 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited\n12 sample units; objective 0.247934; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.765870+00:00",
+    "ended": "2026-12-02T14:36:21.847971+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.24793388429752064,\n    \"row_loss\": 0.00826446280991735,\n    \"column_loss\": 0.23966942148760328,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 12,\n    \"biological_units\": 6,\n    \"eligible_wells\": 22,\n    \"unused_eligible_wells\": 10,\n    \"treatments\": [\n      \"High dose\",\n      \"Low dose\",\n      \"Vehicle\"\n    ],\n    \"row_capacity\": [\n      5,\n      5,\n      6,\n      6\n    ],\n    \"column_capacity\": [\n      2,\n      4,\n      4,\n      4,\n      4,\n      4\n    ],\n    \"row_targets\": [\n      [\n        0.9090909090909091,\n        0.9090909090909091,\n        1.0909090909090908,\n        1.0909090909090908\n      ],\n      [\n        0.9090909090909091,\n        0.9090909090909091,\n        1.0909090909090908,\n        1.0909090909090908\n      ],\n      [\n        0.9090909090909091,\n        0.9090909090909091,\n        1.0909090909090908,\n        1.0909090909090908\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.36363636363636365,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273\n      ],\n      [\n        0.36363636363636365,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273\n      ],\n      [\n        0.36363636363636365,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273,\n        0.7272727272727273\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 6,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 4,\n      \"table\": [\n        [\n          1,\n          1,\n          1,\n          1\n        ],\n        [\n          1,\n          1,\n          1,\n          1\n        ],\n        [\n          1,\n          1,\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        3,\n        3,\n        3,\n        3\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 3.0,\n      \"degrees_of_freedom\": 8,\n      \"cramers_v\": 0.3535533905932738,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 5,\n      \"table\": [\n        [\n          0,\n          1,\n          1,\n          1,\n          1,\n          0\n        ],\n        [\n          0,\n          1,\n          1,\n          1,\n          1,\n          0\n        ],\n        [\n          0,\n          1,\n          1,\n          1,\n          0,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        3,\n        3,\n        3,\n        2,\n        1\n      ]\n    }\n  },\n  \"plan_sha256\": \"53a725ac615200a7e0ad266a51360525491ba6a111bf4e4a34d6e161d8082593\",\n  \"spec_sha256\": \"2df3bd7eb26fa0a2b47e0a109d98876aa827a12f35caf2b13ad12a90480d90a8\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "0",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:21.849394+00:00",
+    "ended": "2026-12-02T14:36:22.533303+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989\n15 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0\n96 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:22.538374+00:00",
+    "ended": "2026-12-02T14:36:22.606503+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 96,\n    \"biological_units\": 2,\n    \"eligible_wells\": 96,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12\n    ],\n    \"column_capacity\": [\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8\n    ],\n    \"row_targets\": [\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ],\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ],\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 7,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 8,\n      \"table\": [\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ],\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ]\n      ],\n      \"axis_totals\": [\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 11,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 12,\n      \"table\": [\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ],\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ]\n      ],\n      \"axis_totals\": [\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8\n      ]\n    }\n  },\n  \"plan_sha256\": \"3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989\",\n  \"spec_sha256\": \"cd1c38cdef2f59dc34d74014806d545cf37dfbe22050486b93ed2b99d88adcb2\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "0",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s0.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:22.608700+00:00",
+    "ended": "2026-12-02T14:36:23.348088+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 16661448856320875481,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.029166666666667,\n      \"initial_hard_violations\": 88,\n      \"best_hard_violations\": 13,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5123\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 8280121434648769943,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 1.7208333333333332,\n      \"initial_hard_violations\": 72,\n      \"best_hard_violations\": 11,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 4899\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "1",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:23.349316+00:00",
+    "ended": "2026-12-02T14:36:23.875234+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN cba518f19f6e0e6436244ef693562b69f38e4dce8e41b043c58c809fa741d69f\n5 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s1\n96 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s1/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s1/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:23.882033+00:00",
+    "ended": "2026-12-02T14:36:23.982356+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 96,\n    \"biological_units\": 2,\n    \"eligible_wells\": 96,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12\n    ],\n    \"column_capacity\": [\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8\n    ],\n    \"row_targets\": [\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ],\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ],\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 7,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 8,\n      \"table\": [\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ],\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ]\n      ],\n      \"axis_totals\": [\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 11,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 12,\n      \"table\": [\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ],\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ]\n      ],\n      \"axis_totals\": [\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8\n      ]\n    }\n  },\n  \"plan_sha256\": \"cba518f19f6e0e6436244ef693562b69f38e4dce8e41b043c58c809fa741d69f\",\n  \"spec_sha256\": \"cd1c38cdef2f59dc34d74014806d545cf37dfbe22050486b93ed2b99d88adcb2\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "1",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s1.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:23.984555+00:00",
+    "ended": "2026-12-02T14:36:24.611968+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 180726376236181903,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 1.5843749999999999,\n      \"initial_hard_violations\": 86,\n      \"best_hard_violations\": 3,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 4998\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 1025447113151001579,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.0552083333333333,\n      \"initial_hard_violations\": 78,\n      \"best_hard_violations\": 4,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5057\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "2",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:24.612992+00:00",
+    "ended": "2026-12-02T14:36:25.198615+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 5075d1882896a039c9efbf87017fdf02dca08c16e24a1a8b9b85cd56acf389d8\n5 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s2\n96 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s2/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s2/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:25.203189+00:00",
+    "ended": "2026-12-02T14:36:25.297117+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 96,\n    \"biological_units\": 2,\n    \"eligible_wells\": 96,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12\n    ],\n    \"column_capacity\": [\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8\n    ],\n    \"row_targets\": [\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ],\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ],\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 7,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 8,\n      \"table\": [\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ],\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ]\n      ],\n      \"axis_totals\": [\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 11,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 12,\n      \"table\": [\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ],\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ]\n      ],\n      \"axis_totals\": [\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8\n      ]\n    }\n  },\n  \"plan_sha256\": \"5075d1882896a039c9efbf87017fdf02dca08c16e24a1a8b9b85cd56acf389d8\",\n  \"spec_sha256\": \"cd1c38cdef2f59dc34d74014806d545cf37dfbe22050486b93ed2b99d88adcb2\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--seed",
+      "2",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s2.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-96-s2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:25.299170+00:00",
+    "ended": "2026-12-02T14:36:25.880996+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 10714606029737581431,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 1.9442708333333334,\n      \"initial_hard_violations\": 79,\n      \"best_hard_violations\": 5,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5059\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 10981379223355065363,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 1.9291666666666665,\n      \"initial_hard_violations\": 72,\n      \"best_hard_violations\": 10,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5010\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "0",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:25.882343+00:00",
+    "ended": "2026-12-02T14:36:27.192123+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2\n34 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0\n384 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:27.205841+00:00",
+    "ended": "2026-12-02T14:36:27.272850+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 384,\n    \"biological_units\": 2,\n    \"eligible_wells\": 384,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24\n    ],\n    \"column_capacity\": [\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16\n    ],\n    \"row_targets\": [\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ],\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ],\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 15,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 16,\n      \"table\": [\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ],\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ]\n      ],\n      \"axis_totals\": [\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 23,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 24,\n      \"table\": [\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ],\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ]\n      ],\n      \"axis_totals\": [\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16\n      ]\n    }\n  },\n  \"plan_sha256\": \"ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2\",\n  \"spec_sha256\": \"0c6ac7f8375fe0631098a841d512061948ae7a1230e6219ae8ce74a133ceef2f\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "0",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s0.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:27.276237+00:00",
+    "ended": "2026-12-02T14:36:27.877777+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 16661448856320875481,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.3348958333333334,\n      \"initial_hard_violations\": 356,\n      \"best_hard_violations\": 79,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5319\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 8280121434648769943,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.133072916666667,\n      \"initial_hard_violations\": 346,\n      \"best_hard_violations\": 89,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5277\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "1",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:27.881413+00:00",
+    "ended": "2026-12-02T14:36:28.688772+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 44de7e390121c5576dbd20363e88a3ab574160fbe1edd14bef99757cb64e1454\n5 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s1\n384 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s1/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s1/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:28.703691+00:00",
+    "ended": "2026-12-02T14:36:28.783332+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 384,\n    \"biological_units\": 2,\n    \"eligible_wells\": 384,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24\n    ],\n    \"column_capacity\": [\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16\n    ],\n    \"row_targets\": [\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ],\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ],\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 15,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 16,\n      \"table\": [\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ],\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ]\n      ],\n      \"axis_totals\": [\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 23,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 24,\n      \"table\": [\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ],\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ]\n      ],\n      \"axis_totals\": [\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16\n      ]\n    }\n  },\n  \"plan_sha256\": \"44de7e390121c5576dbd20363e88a3ab574160fbe1edd14bef99757cb64e1454\",\n  \"spec_sha256\": \"0c6ac7f8375fe0631098a841d512061948ae7a1230e6219ae8ce74a133ceef2f\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "1",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s1.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:28.784668+00:00",
+    "ended": "2026-12-02T14:36:29.480662+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 180726376236181903,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.4678385416666666,\n      \"initial_hard_violations\": 379,\n      \"best_hard_violations\": 68,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5412\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 1025447113151001579,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 1.9986979166666667,\n      \"initial_hard_violations\": 370,\n      \"best_hard_violations\": 92,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5228\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "2",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--formats",
+      "csv",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:29.482314+00:00",
+    "ended": "2026-12-02T14:36:30.153410+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 5c39f1bd4822616305e4fda9ab0ad5b5a7045ff0ffa50a1e04d2501d00e00b43\n5 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s2\n384 sample units; objective 0.000000; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s2/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s2/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:30.168688+00:00",
+    "ended": "2026-12-02T14:36:30.252279+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 384,\n    \"biological_units\": 2,\n    \"eligible_wells\": 384,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24,\n      24\n    ],\n    \"column_capacity\": [\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16,\n      16\n    ],\n    \"row_targets\": [\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ],\n      [\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0,\n        12.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ],\n      [\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0,\n        8.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 15,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 16,\n      \"table\": [\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ],\n        [\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12,\n          12\n        ]\n      ],\n      \"axis_totals\": [\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24,\n        24\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 23,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 384,\n      \"occupied_levels\": 24,\n      \"table\": [\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ],\n        [\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8,\n          8\n        ]\n      ],\n      \"axis_totals\": [\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16,\n        16\n      ]\n    }\n  },\n  \"plan_sha256\": \"5c39f1bd4822616305e4fda9ab0ad5b5a7045ff0ffa50a1e04d2501d00e00b43\",\n  \"spec_sha256\": \"0c6ac7f8375fe0631098a841d512061948ae7a1230e6219ae8ce74a133ceef2f\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-384.json",
+      "--seed",
+      "2",
+      "--candidates",
+      "2",
+      "--iterations",
+      "10000",
+      "--initializer",
+      "random",
+      "--formats",
+      "csv",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s2.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/random-384-s2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:30.254370+00:00",
+    "ended": "2026-12-02T14:36:30.858522+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 10714606029737581431,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.222916666666667,\n      \"initial_hard_violations\": 336,\n      \"best_hard_violations\": 92,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5277\n    },\n    {\n      \"candidate\": 1,\n      \"seed\": 10981379223355065363,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.2273437499999997,\n      \"initial_hard_violations\": 358,\n      \"best_hard_violations\": 86,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"random\",\n        \"status\": \"not_requested\",\n        \"reason\": \"explicit_random_baseline\",\n        \"node_limit\": 20000,\n        \"work_limit\": 5000000,\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"work_model\": \"not_requested\",\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 10000,\n      \"evaluated\": 10000,\n      \"accepted\": 5311\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/holes-96.json",
+      "--seed",
+      "7",
+      "--candidates",
+      "2",
+      "--iterations",
+      "5000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:30.859733+00:00",
+    "ended": "2026-12-02T14:36:31.444460+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 9b7cbda8eadda43fd6f14f1177eafe44424af4fe8d307e588c653911b5f33f93\n13 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96\n56 sample units; objective 0.038265; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:31.448787+00:00",
+    "ended": "2026-12-02T14:36:31.510510+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"9b7cbda8eadda43fd6f14f1177eafe44424af4fe8d307e588c653911b5f33f93\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/multicolor-24.json",
+      "--seed",
+      "5",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/multicolor",
+      "--initializer",
+      "csp"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:31.513414+00:00",
+    "ended": "2026-12-02T14:36:31.854506+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 13d548bdf216c426211e23e410ff4eb5c2430c100d082ddd00387621952cd8f6\n11 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/multicolor\n24 sample units; objective 0.333333; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/multicolor/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/multicolor/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:31.857666+00:00",
+    "ended": "2026-12-02T14:36:31.932487+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.3333333333333333,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.3333333333333333,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 24,\n    \"biological_units\": 3,\n    \"eligible_wells\": 24,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\",\n      \"C\"\n    ],\n    \"row_capacity\": [\n      6,\n      6,\n      6,\n      6\n    ],\n    \"column_capacity\": [\n      4,\n      4,\n      4,\n      4,\n      4,\n      4\n    ],\n    \"row_targets\": [\n      [\n        2.0,\n        2.0,\n        2.0,\n        2.0\n      ],\n      [\n        2.0,\n        2.0,\n        2.0,\n        2.0\n      ],\n      [\n        2.0,\n        2.0,\n        2.0,\n        2.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333\n      ],\n      [\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333\n      ],\n      [\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333,\n        1.3333333333333333\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 6,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 24,\n      \"occupied_levels\": 4,\n      \"table\": [\n        [\n          2,\n          2,\n          2,\n          2\n        ],\n        [\n          2,\n          2,\n          2,\n          2\n        ],\n        [\n          2,\n          2,\n          2,\n          2\n        ]\n      ],\n      \"axis_totals\": [\n        6,\n        6,\n        6,\n        6\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 6.0,\n      \"degrees_of_freedom\": 10,\n      \"cramers_v\": 0.3535533905932738,\n      \"defined\": true,\n      \"sample_count\": 24,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          1,\n          0,\n          2,\n          1,\n          2,\n          2\n        ],\n        [\n          1,\n          2,\n          2,\n          1,\n          1,\n          1\n        ],\n        [\n          2,\n          2,\n          0,\n          2,\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        4,\n        4,\n        4,\n        4,\n        4,\n        4\n      ]\n    }\n  },\n  \"plan_sha256\": \"13d548bdf216c426211e23e410ff4eb5c2430c100d082ddd00387621952cd8f6\",\n  \"spec_sha256\": \"09901476b345ebc40828257de71c157aca34e236c25beb9b1fafa5386b9e4409\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/mixed-24.json",
+      "--seed",
+      "31",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/mixed"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:31.934060+00:00",
+    "ended": "2026-12-02T14:36:32.248065+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN b8fb183b735822b21829ad94db808213987e9d967e3e394aadf945c973bf51c9\n10 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/mixed\n12 sample units; objective 0.258503; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/mixed/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/mixed/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.251149+00:00",
+    "ended": "2026-12-02T14:36:32.311342+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.2585034013605442,\n    \"row_loss\": 0.006802721088435372,\n    \"column_loss\": 0.25170068027210885,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 12,\n    \"biological_units\": 6,\n    \"eligible_wells\": 21,\n    \"unused_eligible_wells\": 9,\n    \"treatments\": [\n      \"A\",\n      \"B\",\n      \"C\"\n    ],\n    \"row_capacity\": [\n      5,\n      5,\n      6,\n      5\n    ],\n    \"column_capacity\": [\n      3,\n      4,\n      3,\n      4,\n      4,\n      3\n    ],\n    \"row_targets\": [\n      [\n        0.9523809523809523,\n        0.9523809523809523,\n        1.1428571428571428,\n        0.9523809523809523\n      ],\n      [\n        0.9523809523809523,\n        0.9523809523809523,\n        1.1428571428571428,\n        0.9523809523809523\n      ],\n      [\n        0.9523809523809523,\n        0.9523809523809523,\n        1.1428571428571428,\n        0.9523809523809523\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.5714285714285714,\n        0.7619047619047619,\n        0.5714285714285714,\n        0.7619047619047619,\n        0.7619047619047619,\n        0.5714285714285714\n      ],\n      [\n        0.5714285714285714,\n        0.7619047619047619,\n        0.5714285714285714,\n        0.7619047619047619,\n        0.7619047619047619,\n        0.5714285714285714\n      ],\n      [\n        0.5714285714285714,\n        0.7619047619047619,\n        0.5714285714285714,\n        0.7619047619047619,\n        0.7619047619047619,\n        0.5714285714285714\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 6,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 4,\n      \"table\": [\n        [\n          1,\n          1,\n          1,\n          1\n        ],\n        [\n          1,\n          1,\n          1,\n          1\n        ],\n        [\n          1,\n          1,\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        3,\n        3,\n        3,\n        3\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 3.0000000000000004,\n      \"degrees_of_freedom\": 8,\n      \"cramers_v\": 0.3535533905932738,\n      \"defined\": true,\n      \"sample_count\": 12,\n      \"occupied_levels\": 5,\n      \"table\": [\n        [\n          0,\n          1,\n          0,\n          1,\n          1,\n          1\n        ],\n        [\n          0,\n          1,\n          0,\n          1,\n          1,\n          1\n        ],\n        [\n          1,\n          1,\n          0,\n          1,\n          1,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        1,\n        3,\n        0,\n        3,\n        3,\n        2\n      ]\n    }\n  },\n  \"plan_sha256\": \"b8fb183b735822b21829ad94db808213987e9d967e3e394aadf945c973bf51c9\",\n  \"spec_sha256\": \"9c5e6e3bdf8aa7d2e4de61ca714c5a6c827bbe872a493e4afa5a00642044bf8e\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/unicode-6.json",
+      "--seed",
+      "42",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.313552+00:00",
+    "ended": "2026-12-02T14:36:32.510473+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN 3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b\n9 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode\n4 sample units; objective 0.000000; hard constraints satisfied.\nMethod: exact; optimality: global_for_declared_objective.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.512450+00:00",
+    "ended": "2026-12-02T14:36:32.569604+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 4,\n    \"biological_units\": 2,\n    \"eligible_wells\": 4,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"处理\",\n      \"载体\"\n    ],\n    \"row_capacity\": [\n      2,\n      2\n    ],\n    \"column_capacity\": [\n      2,\n      2,\n      0\n    ],\n    \"row_targets\": [\n      [\n        1.0,\n        1.0\n      ],\n      [\n        1.0,\n        1.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        1.0,\n        1.0,\n        0.0\n      ],\n      [\n        1.0,\n        1.0,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1\n        ],\n        [\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1,\n          0\n        ],\n        [\n          1,\n          1,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b\",\n  \"spec_sha256\": \"127006b08b9836618d930d60366b20b1223159d8d834978eb95a5c992e7c68b4\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/empty-6.json",
+      "--seed",
+      "42",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--formats",
+      "csv,svg,pdf",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.571834+00:00",
+    "ended": "2026-12-02T14:36:32.786786+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN b9f689def2fb36bc871d958e22065bb23719d886dfc751974ffc09b6588dffe5\n9 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty\n0 sample units; objective 0.000000; hard constraints satisfied.\nMethod: exact; optimality: global_for_declared_objective.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.789222+00:00",
+    "ended": "2026-12-02T14:36:32.854233+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 0,\n    \"biological_units\": 0,\n    \"eligible_wells\": 4,\n    \"unused_eligible_wells\": 4,\n    \"treatments\": [],\n    \"row_capacity\": [\n      2,\n      2\n    ],\n    \"column_capacity\": [\n      1,\n      2,\n      1\n    ],\n    \"row_targets\": [],\n    \"column_targets\": [],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 0,\n      \"cramers_v\": null,\n      \"defined\": false,\n      \"sample_count\": 0,\n      \"occupied_levels\": 0,\n      \"table\": [],\n      \"axis_totals\": []\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 0,\n      \"cramers_v\": null,\n      \"defined\": false,\n      \"sample_count\": 0,\n      \"occupied_levels\": 0,\n      \"table\": [],\n      \"axis_totals\": []\n    }\n  },\n  \"plan_sha256\": \"b9f689def2fb36bc871d958e22065bb23719d886dfc751974ffc09b6588dffe5\",\n  \"spec_sha256\": \"b6561dddd442c891042514c57e5d0e9d52ede350a9075a42d4932835579b2760\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/screen-384.json",
+      "--seed",
+      "384",
+      "--candidates",
+      "6",
+      "--iterations",
+      "30000",
+      "--formats",
+      "csv,svg",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/original-384"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:32.857151+00:00",
+    "ended": "2026-12-02T14:36:42.048391+00:00",
+    "exit_code": 0,
+    "stdout": "FROZEN e53d2d82f6801222c7700c1ac1b17bac623762d31ba9ab2cb8568c5e66c9d889\n28 files written to /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/original-384\n288 sample units; objective 0.181124; hard constraints satisfied.\nMethod: structured_annealed_swaps; optimality: best_feasible_found_not_proven.\nIndependent verifier: passed; reopen with validate.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/original-384/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/original-384/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:42.112683+00:00",
+    "ended": "2026-12-02T14:36:42.216015+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.181123999692213,\n    \"row_loss\": 0.06590489381348107,\n    \"column_loss\": 0.0836218836565097,\n    \"adjacent_treatment_pairs\": 26,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 288,\n    \"biological_units\": 144,\n    \"eligible_wells\": 304,\n    \"unused_eligible_wells\": 16,\n    \"treatments\": [\n      \"Dose 1\",\n      \"Dose 2\",\n      \"Dose 3\",\n      \"Dose 4\",\n      \"Reference drug\",\n      \"Vehicle\"\n    ],\n    \"row_capacity\": [\n      0,\n      22,\n      22,\n      22,\n      22,\n      22,\n      22,\n      20,\n      20,\n      22,\n      22,\n      22,\n      22,\n      22,\n      22,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      12,\n      12,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      14,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ],\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ],\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ],\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ],\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ],\n      [\n        0.0,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.1578947368421053,\n        3.1578947368421053,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        3.473684210526316,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ],\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ],\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ],\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ],\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ],\n      [\n        0.0,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        1.894736842105263,\n        1.894736842105263,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        2.210526315789474,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 4.895146958304851,\n      \"degrees_of_freedom\": 65,\n      \"cramers_v\": 0.058304439024262335,\n      \"defined\": true,\n      \"sample_count\": 288,\n      \"occupied_levels\": 14,\n      \"table\": [\n        [\n          0,\n          3,\n          3,\n          3,\n          4,\n          4,\n          4,\n          3,\n          3,\n          3,\n          4,\n          4,\n          3,\n          4,\n          3,\n          0\n        ],\n        [\n          0,\n          4,\n          3,\n          4,\n          3,\n          3,\n          4,\n          3,\n          3,\n          4,\n          3,\n          4,\n          3,\n          3,\n          4,\n          0\n        ],\n        [\n          0,\n          4,\n          3,\n          3,\n          4,\n          3,\n          3,\n          3,\n          3,\n          4,\n          4,\n          4,\n          4,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          4,\n          4,\n          3,\n          4,\n          4,\n          3,\n          3,\n          4,\n          3,\n          3,\n          3,\n          4,\n          3,\n          0\n        ],\n        [\n          0,\n          4,\n          3,\n          4,\n          3,\n          4,\n          3,\n          3,\n          3,\n          4,\n          3,\n          4,\n          4,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          4,\n          4,\n          4,\n          3,\n          3,\n          4,\n          3,\n          3,\n          3,\n          3,\n          4,\n          4,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        21,\n        19,\n        22,\n        21,\n        22,\n        21,\n        18,\n        19,\n        22,\n        20,\n        22,\n        20,\n        21,\n        20,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 10.326673326673324,\n      \"degrees_of_freedom\": 105,\n      \"cramers_v\": 0.08468353394433253,\n      \"defined\": true,\n      \"sample_count\": 288,\n      \"occupied_levels\": 22,\n      \"table\": [\n        [\n          0,\n          2,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          1,\n          3,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          3,\n          2,\n          2,\n          0\n        ],\n        [\n          0,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          3,\n          2,\n          3,\n          2,\n          3,\n          2,\n          0\n        ],\n        [\n          0,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          1,\n          2,\n          3,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          0\n        ],\n        [\n          0,\n          2,\n          2,\n          3,\n          2,\n          2,\n          1,\n          2,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          3,\n          0\n        ],\n        [\n          0,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          3,\n          3,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          3,\n          2,\n          2,\n          2,\n          2,\n          2,\n          2,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        13,\n        13,\n        14,\n        12,\n        13,\n        12,\n        13,\n        13,\n        13,\n        14,\n        11,\n        11,\n        14,\n        13,\n        14,\n        13,\n        14,\n        14,\n        13,\n        14,\n        13,\n        14,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"e53d2d82f6801222c7700c1ac1b17bac623762d31ba9ab2cb8568c5e66c9d889\",\n  \"spec_sha256\": \"64967cc571255e8658c81376b5d0c1aa1225bb3fcb9e5eda13b470925695348c\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:42.255702+00:00",
+    "ended": "2026-12-02T14:36:42.476730+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 53a725ac615200a7e0ad266a51360525491ba6a111bf4e4a34d6e161d8082593; regenerated 10 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:42.478734+00:00",
+    "ended": "2026-12-02T14:36:42.721127+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 3973f1f32dad965bb08bc11b6e19fcfb0a52e8f9f0241a6628dbb3a44fde2989; regenerated 15 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-96-s0-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:42.723295+00:00",
+    "ended": "2026-12-02T14:36:43.248318+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2; regenerated 34 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:43.251221+00:00",
+    "ended": "2026-12-02T14:36:43.525604+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 9b7cbda8eadda43fd6f14f1177eafe44424af4fe8d307e588c653911b5f33f93; regenerated 13 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:43.528081+00:00",
+    "ended": "2026-12-02T14:36:43.741910+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b; regenerated 9 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty-reopened"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:43.743811+00:00",
+    "ended": "2026-12-02T14:36:43.930841+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan b9f689def2fb36bc871d958e22065bb23719d886dfc751974ffc09b6588dffe5; regenerated 9 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/empty-reopened.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/column-order",
+      "--csv-order",
+      "column",
+      "--formats",
+      "csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:43.932916+00:00",
+    "ended": "2026-12-02T14:36:44.038659+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b; regenerated 5 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/column-order.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/column-order/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/column-order/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.040514+00:00",
+    "ended": "2026-12-02T14:36:44.108528+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 4,\n    \"biological_units\": 2,\n    \"eligible_wells\": 4,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"处理\",\n      \"载体\"\n    ],\n    \"row_capacity\": [\n      2,\n      2\n    ],\n    \"column_capacity\": [\n      2,\n      2,\n      0\n    ],\n    \"row_targets\": [\n      [\n        1.0,\n        1.0\n      ],\n      [\n        1.0,\n        1.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        1.0,\n        1.0,\n        0.0\n      ],\n      [\n        1.0,\n        1.0,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1\n        ],\n        [\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1,\n          0\n        ],\n        [\n          1,\n          1,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"3b143cd43d12302c1c24ea349e571b6cd7d7b52baeb24388fa3cf9aacc24365b\",\n  \"spec_sha256\": \"127006b08b9836618d930d60366b20b1223159d8d834978eb95a5c992e7c68b4\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "compare",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/compare.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.110160+00:00",
+    "ended": "2026-12-02T14:36:44.195211+00:00",
+    "exit_code": 0,
+    "stdout": "Compared 2 plans in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/compare.csv. Specifications differ: objective/weights/capacity may not be comparable; inspect spec_sha256.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "select",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json",
+      "--candidate",
+      "1",
+      "--reason",
+      "Independent recorded choice",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/selected"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.197789+00:00",
+    "ended": "2026-12-02T14:36:44.435393+00:00",
+    "exit_code": 0,
+    "stdout": "Frozen candidate 1; recorded reason and parent hash. Output: /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/selected\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/output-unicode/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-v1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.438369+00:00",
+    "ended": "2026-12-02T14:36:44.640890+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41; regenerated 9 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-v1.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-v1/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-v1/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.643272+00:00",
+    "ended": "2026-12-02T14:36:44.700626+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 4,\n    \"biological_units\": 2,\n    \"eligible_wells\": 4,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"处理\",\n      \"载体\"\n    ],\n    \"row_capacity\": [\n      2,\n      2\n    ],\n    \"column_capacity\": [\n      2,\n      2,\n      0\n    ],\n    \"row_targets\": [\n      [\n        1.0,\n        1.0\n      ],\n      [\n        1.0,\n        1.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        1.0,\n        1.0,\n        0.0\n      ],\n      [\n        1.0,\n        1.0,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1\n        ],\n        [\n          1,\n          1\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 1,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 4,\n      \"occupied_levels\": 2,\n      \"table\": [\n        [\n          1,\n          1,\n          0\n        ],\n        [\n          1,\n          1,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        2,\n        2,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"d7903e8ae7bb5c263cecfc671c0e6bbde0049f271d0348480e0b8f518b062d41\",\n  \"spec_sha256\": \"127006b08b9836618d930d60366b20b1223159d8d834978eb95a5c992e7c68b4\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/output-strict-96/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-primary"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:44.702851+00:00",
+    "ended": "2026-12-02T14:36:45.062290+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 0c7dd5038bf0d1d6ea38f0442202e5c700bb0e6bd74be58e828787ca58bd07b3; regenerated 15 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-primary.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-primary/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/legacy-primary/wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.077340+00:00",
+    "ended": "2026-12-02T14:36:45.272385+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.0,\n    \"row_loss\": 0.0,\n    \"column_loss\": 0.0,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 96,\n    \"biological_units\": 2,\n    \"eligible_wells\": 96,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12,\n      12\n    ],\n    \"column_capacity\": [\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8,\n      8\n    ],\n    \"row_targets\": [\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ],\n      [\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0,\n        6.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ],\n      [\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0,\n        4.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 7,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 8,\n      \"table\": [\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ],\n        [\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6,\n          6\n        ]\n      ],\n      \"axis_totals\": [\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12,\n        12\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.0,\n      \"degrees_of_freedom\": 11,\n      \"cramers_v\": 0.0,\n      \"defined\": true,\n      \"sample_count\": 96,\n      \"occupied_levels\": 12,\n      \"table\": [\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ],\n        [\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4,\n          4\n        ]\n      ],\n      \"axis_totals\": [\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8,\n        8\n      ]\n    }\n  },\n  \"plan_sha256\": \"0c7dd5038bf0d1d6ea38f0442202e5c700bb0e6bd74be58e828787ca58bd07b3\",\n  \"spec_sha256\": \"cd1c38cdef2f59dc34d74014806d545cf37dfbe22050486b93ed2b99d88adcb2\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited.json",
+      "--seed",
+      "191",
+      "--candidates",
+      "2",
+      "--iterations",
+      "1000",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.274511+00:00",
+    "ended": "2026-12-02T14:36:45.556670+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"output_exists\",\n  \"message\": \"Output bundle already contains 10 target file(s), beginning with /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json. Use another folder or --force.\",\n  \"details\": []\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited",
+      "--formats",
+      "csv",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.559595+00:00",
+    "ended": "2026-12-02T14:36:45.685599+00:00",
+    "exit_code": 0,
+    "stdout": "Reopened frozen plan 53a725ac615200a7e0ad266a51360525491ba6a111bf4e4a34d6e161d8082593; regenerated 5 files in /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/edited.\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/invalid-fixed.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/invalid-output"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.692722+00:00",
+    "ended": "2026-12-02T14:36:45.797067+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"invalid_spec\",\n  \"message\": \"Fixed sample Vehicle-01 at B1 is not sample-eligible.\",\n  \"details\": []\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "explain",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/duplicate-key.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.799216+00:00",
+    "ended": "2026-12-02T14:36:45.894925+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"invalid_spec\",\n  \"message\": \"Duplicate JSON key 'name'; ambiguous documents are rejected.\",\n  \"details\": []\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--candidates",
+      "1",
+      "--iterations",
+      "0",
+      "--feasibility-nodes",
+      "0",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/zero-nodes",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/zero-nodes.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.900076+00:00",
+    "ended": "2026-12-02T14:36:45.989899+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 1 candidates × 0 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 14378367492525184836,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.1822916666666665,\n      \"initial_hard_violations\": 90,\n      \"best_hard_violations\": 90,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"counted_csp\",\n        \"status\": \"unknown\",\n        \"reason\": \"decision_node_limit\",\n        \"node_limit\": 0,\n        \"work_limit\": 5000000,\n        \"grouping\": \"treatment\",\n        \"effective_groups\": 2,\n        \"work_model\": \"support-bitsets-v2\",\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"capacity_contradictions\": 0,\n        \"capacity_forced_domains\": 0,\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 0,\n      \"evaluated\": 0,\n      \"accepted\": 0\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/strict-96.json",
+      "--candidates",
+      "1",
+      "--iterations",
+      "0",
+      "--feasibility-work",
+      "0",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/zero-work",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/zero-work.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:45.993155+00:00",
+    "ended": "2026-12-02T14:36:46.096502+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"search_exhausted\",\n  \"message\": \"No feasible layout found within 1 candidates × 0 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.\",\n  \"details\": [\n    {\n      \"candidate\": 0,\n      \"seed\": 14378367492525184836,\n      \"feasible\": false,\n      \"objective\": null,\n      \"initial_objective\": 2.1822916666666665,\n      \"initial_hard_violations\": 90,\n      \"best_hard_violations\": 90,\n      \"initialization\": {\n        \"schema_version\": 1,\n        \"method\": \"counted_csp\",\n        \"status\": \"unknown\",\n        \"reason\": \"propagation_work_limit\",\n        \"node_limit\": 20000,\n        \"work_limit\": 0,\n        \"grouping\": \"treatment\",\n        \"effective_groups\": 2,\n        \"work_model\": \"support-bitsets-v2\",\n        \"nodes\": 0,\n        \"work\": 0,\n        \"backtracks\": 0,\n        \"prunes\": 0,\n        \"capacity_contradictions\": 0,\n        \"capacity_forced_domains\": 0,\n        \"work_breakdown\": {}\n      },\n      \"attempted_swaps\": 0,\n      \"evaluated\": 0,\n      \"accepted\": 0\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/infeasible-parity-10.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/infeasible-parity-10",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/infeasible-parity-10.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.099006+00:00",
+    "ended": "2026-12-02T14:36:46.183153+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"proven_infeasible\",\n  \"message\": \"Constructive feasibility search proved infeasibility: component_orientation_conflict\",\n  \"details\": [\n    {\n      \"schema_version\": 1,\n      \"method\": \"bipartite_components\",\n      \"status\": \"infeasible\",\n      \"reason\": \"complete_proof\",\n      \"node_limit\": 20000,\n      \"work_limit\": 5000000,\n      \"grouping\": \"treatment\",\n      \"effective_groups\": 2,\n      \"work_model\": \"support-bitsets-v2\",\n      \"components\": 1,\n      \"proof\": {\n        \"kind\": \"component_orientation_conflict\",\n        \"wells\": [\n          0,\n          1,\n          5,\n          2,\n          6,\n          3,\n          7,\n          4,\n          8,\n          9\n        ],\n        \"detail\": \"Both orientations contradict fixed groups or within-component row/column caps.\"\n      },\n      \"nodes\": 0,\n      \"work\": 53,\n      \"backtracks\": 0,\n      \"prunes\": 0,\n      \"capacity_contradictions\": 0,\n      \"capacity_forced_domains\": 0,\n      \"work_breakdown\": {\n        \"graph_domain_cap\": 53\n      }\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "plan",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/examples/v3/infeasible-counts-25.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/infeasible-counts-25",
+      "--failure-report",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/infeasible-counts-25.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.186153+00:00",
+    "ended": "2026-12-02T14:36:46.263091+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"status\": \"proven_infeasible\",\n  \"message\": \"Constructive feasibility search proved infeasibility: component_cardinality\",\n  \"details\": [\n    {\n      \"schema_version\": 1,\n      \"method\": \"bipartite_components\",\n      \"status\": \"infeasible\",\n      \"reason\": \"complete_proof\",\n      \"node_limit\": 20000,\n      \"work_limit\": 5000000,\n      \"grouping\": \"treatment\",\n      \"effective_groups\": 2,\n      \"work_model\": \"support-bitsets-v2\",\n      \"components\": 1,\n      \"proof\": {\n        \"kind\": \"component_cardinality\",\n        \"required_group_0\": 12,\n        \"component_possible_counts\": [\n          [\n            13\n          ]\n        ]\n      },\n      \"nodes\": 0,\n      \"work\": 157,\n      \"backtracks\": 0,\n      \"prunes\": 0,\n      \"capacity_contradictions\": 0,\n      \"capacity_forced_domains\": 0,\n      \"work_breakdown\": {\n        \"graph_domain_cap\": 157\n      }\n    }\n  ]\n}\n",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-initial-duplicate.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.269027+00:00",
+    "ended": "2026-12-02T14:36:46.335210+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"candidate 0 initial: lost or duplicated sample units.\",\n    \"candidate 0 initial: fixed unit moved from B2.\",\n    \"Candidate 0: initial objective or hard count mismatch.\",\n    \"Candidate 0: claimed initialization witness violates hard constraints.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"67f4352e5d3e81c7b4642ad9313181f323ddb2d796c4bffe332cfb6da4353b4c\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-initial-score.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.345980+00:00",
+    "ended": "2026-12-02T14:36:46.418074+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"Candidate 0: initial objective or hard count mismatch.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"8c5ca7aa299c1a2355e883fa6a88f1a5e025faea5c9b8c60be75201038071125\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-work-counter.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.422745+00:00",
+    "ended": "2026-12-02T14:36:46.495806+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"Candidate 0: propagation work breakdown does not sum to total.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"05505b2b31123c4275a049f294b2a14efb41d1f61f0c15ef19a6a147d3095dab\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-work-model.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.501470+00:00",
+    "ended": "2026-12-02T14:36:46.577048+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"Candidate 0: missing versioned propagation work model.\",\n    \"Malformed frozen document: ValueError: Unknown propagation work model.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\"\n  ]\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-objective.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.587674+00:00",
+    "ended": "2026-12-02T14:36:46.731712+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"selected: metric objective mismatch.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"8ebcabfffeb19913002a54c0568ae28336275f05c1d6e453e5fad47ef2499492\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "plate_layout",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plan.json",
+      "--csv",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/tampered-wells.csv"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:46.741616+00:00",
+    "ended": "2026-12-02T14:36:46.849881+00:00",
+    "exit_code": 3,
+    "stdout": "{\n  \"valid\": false,\n  \"errors\": [\n    \"CSV line 15: content differs from frozen plan at B2.\"\n  ],\n  \"checks\": [\n    \"canonical document and specification digests\",\n    \"independent identities, geometry, controls, reservations and constraints\",\n    \"every expanded unit exactly once, fixed positions and every hard constraint\",\n    \"independent allocation losses, contingency statistics and adjacency counts\",\n    \"all feasible candidates and deterministic candidate seed derivation\",\n    \"independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed\",\n    \"CSV full-well coverage, identities, statuses and both coordinate indices\"\n  ],\n  \"recomputed_metrics\": {\n    \"objective\": 0.038265306122449,\n    \"row_loss\": 0.013666180758017486,\n    \"column_loss\": 0.024599125364431516,\n    \"adjacent_treatment_pairs\": 0,\n    \"adjacent_biological_pairs\": 0,\n    \"technical_units\": 56,\n    \"biological_units\": 2,\n    \"eligible_wells\": 56,\n    \"unused_eligible_wells\": 0,\n    \"treatments\": [\n      \"A\",\n      \"B\"\n    ],\n    \"row_capacity\": [\n      0,\n      10,\n      9,\n      9,\n      9,\n      9,\n      10,\n      0\n    ],\n    \"column_capacity\": [\n      0,\n      6,\n      5,\n      5,\n      6,\n      5,\n      5,\n      6,\n      6,\n      6,\n      6,\n      0\n    ],\n    \"row_targets\": [\n      [\n        0.0,\n        4.642857142857143,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.178571428571429,\n        4.642857142857143,\n        0.0\n      ],\n      [\n        0.0,\n        5.357142857142857,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        4.821428571428571,\n        5.357142857142857,\n        0.0\n      ]\n    ],\n    \"column_targets\": [\n      [\n        0.0,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.3214285714285716,\n        2.3214285714285716,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        2.7857142857142856,\n        0.0\n      ],\n      [\n        0.0,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        2.6785714285714284,\n        2.6785714285714284,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        3.2142857142857144,\n        0.0\n      ]\n    ],\n    \"row_association\": {\n      \"chi_square\": 0.15954415954415946,\n      \"degrees_of_freedom\": 5,\n      \"cramers_v\": 0.05337605126836236,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 6,\n      \"table\": [\n        [\n          0,\n          5,\n          4,\n          4,\n          4,\n          4,\n          5,\n          0\n        ],\n        [\n          0,\n          5,\n          5,\n          5,\n          5,\n          5,\n          5,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        10,\n        9,\n        9,\n        9,\n        9,\n        10,\n        0\n      ]\n    },\n    \"column_association\": {\n      \"chi_square\": 0.5169230769230776,\n      \"degrees_of_freedom\": 9,\n      \"cramers_v\": 0.09607689228305234,\n      \"defined\": true,\n      \"sample_count\": 56,\n      \"occupied_levels\": 10,\n      \"table\": [\n        [\n          0,\n          3,\n          2,\n          2,\n          3,\n          2,\n          2,\n          3,\n          3,\n          3,\n          3,\n          0\n        ],\n        [\n          0,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          3,\n          0\n        ]\n      ],\n      \"axis_totals\": [\n        0,\n        6,\n        5,\n        5,\n        6,\n        5,\n        5,\n        6,\n        6,\n        6,\n        6,\n        0\n      ]\n    }\n  },\n  \"plan_sha256\": \"9b7cbda8eadda43fd6f14f1177eafe44424af4fe8d307e588c653911b5f33f93\",\n  \"spec_sha256\": \"680db0994ecd990043badb8483039476f1af9d329fc67be058b78d46e974c557\"\n}\n",
+    "stderr": "",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/installed"
+    }
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07",
+    "started": "2026-12-02T14:36:50.615407+00:00",
+    "ended": "2026-12-02T14:36:52.115105+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_biological_only_latin_constraints (test_feasibility.ConstructiveTests.test_biological_only_latin_constraints) ... ok\ntest_deterministic_initializer_replay (test_feasibility.ConstructiveTests.test_deterministic_initializer_replay) ... ok\ntest_disconnected_unequal_components_with_control_and_isolate (test_feasibility.ConstructiveTests.test_disconnected_unequal_components_with_control_and_isolate) ... ok\ntest_full_96_and_384_need_no_soft_swaps (test_feasibility.ConstructiveTests.test_full_96_and_384_need_no_soft_swaps) ... ok\ntest_many_biological_groups_fit_default_initializer_budget (test_feasibility.ConstructiveTests.test_many_biological_groups_fit_default_initializer_budget) ... ok\ntest_node_and_work_limits_produce_unknown (test_feasibility.ConstructiveTests.test_node_and_work_limits_produce_unknown) ... ok\ntest_nonadjacent_fixed_component_conflict_is_proved (test_feasibility.ConstructiveTests.test_nonadjacent_fixed_component_conflict_is_proved) ... ok\ntest_odd_geometry_unequal_counts_and_fixed_identity (test_feasibility.ConstructiveTests.test_odd_geometry_unequal_counts_and_fixed_identity) ... ok\ntest_resealed_initial_witness_corruption_is_rejected (test_feasibility.ConstructiveTests.test_resealed_initial_witness_corruption_is_rejected) ... ok\ntest_resealed_work_accounting_and_missing_audit_are_rejected (test_feasibility.ConstructiveTests.test_resealed_work_accounting_and_missing_audit_are_rejected) ... ok\ntest_sparse_counted_empty_value_with_caps (test_feasibility.ConstructiveTests.test_sparse_counted_empty_value_with_caps) ... ok\ntest_supported_maximum_size_without_recursion_failure (test_feasibility.ConstructiveTests.test_supported_maximum_size_without_recursion_failure) ... ok\ntest_three_colors_with_joint_row_and_column_caps (test_feasibility.ConstructiveTests.test_three_colors_with_joint_row_and_column_caps) ... ok\ntest_bookkeeping_changes_do_not_invalidate_source (test_manifest.StableManifestTests.test_bookkeeping_changes_do_not_invalidate_source) ... ok\ntest_changed_source_is_rejected (test_manifest.StableManifestTests.test_changed_source_is_rejected) ... ok\ntest_protocol_and_input_are_bound (test_manifest.StableManifestTests.test_protocol_and_input_are_bound) ... ok\ntest_checkerboard_is_zero (test_v0.SemanticProbe.test_checkerboard_is_zero) ... ok\ntest_exact_solver_against_independent_enumeration (test_v0.SemanticProbe.test_exact_solver_against_independent_enumeration) ... ok\ntest_known_confounding (test_v0.SemanticProbe.test_known_confounding) ... ok\ntest_sparse_degenerate_axis_is_not_false_zero (test_v0.SemanticProbe.test_sparse_degenerate_axis_is_not_false_zero) ... ok\ntest_adjacency_independent_set_proof (test_workflow.ConstraintTests.test_adjacency_independent_set_proof) ... ok\ntest_asymmetric_capacity_targets_known_answer (test_workflow.ConstraintTests.test_asymmetric_capacity_targets_known_answer) ... ok\ntest_biological_identity_spans_aliquots (test_workflow.ConstraintTests.test_biological_identity_spans_aliquots) ... ok\ntest_cap_upper_bound_proof (test_workflow.ConstraintTests.test_cap_upper_bound_proof) ... ok\ntest_empty_and_fully_reserved_plate (test_workflow.ConstraintTests.test_empty_and_fully_reserved_plate) ... ok\ntest_fixed_position_conflict_proof (test_workflow.ConstraintTests.test_fixed_position_conflict_proof) ... ok\ntest_fixed_seed_entire_document_replay (test_workflow.ConstraintTests.test_fixed_seed_entire_document_replay) ... ok\ntest_incremental_swaps_match_fresh_recomputation (test_workflow.ConstraintTests.test_incremental_swaps_match_fresh_recomputation) ... ok\ntest_zero_budget_failure_not_called_infeasible (test_workflow.ConstraintTests.test_zero_budget_failure_not_called_infeasible) ... ok\ntest_controls_on_edges_but_never_reserved (test_workflow.InputTests.test_controls_on_edges_but_never_reserved) ... ok\ntest_csv_manifest_import_embeds_metadata (test_workflow.InputTests.test_csv_manifest_import_embeds_metadata) ... ok\ntest_duplicate_display_names_are_not_duplicate_ids (test_workflow.InputTests.test_duplicate_display_names_are_not_duplicate_ids) ... ok\ntest_duplicate_ids_fail (test_workflow.InputTests.test_duplicate_ids_fail) ... ok\ntest_empty_identity_fails (test_workflow.InputTests.test_empty_identity_fails) ... ok\ntest_extended_row_names_round_trip (test_workflow.InputTests.test_extended_row_names_round_trip) ... ok\ntest_json_duplicate_keys_and_nan_rejected (test_workflow.InputTests.test_json_duplicate_keys_and_nan_rejected) ... ok\ntest_noncanonical_wells_fail (test_workflow.InputTests.test_noncanonical_wells_fail) ... ok\ntest_nonfinite_weight_and_boolean_replicates_fail (test_workflow.InputTests.test_nonfinite_weight_and_boolean_replicates_fail) ... ok\ntest_overcapacity_proof (test_workflow.InputTests.test_overcapacity_proof) ... ok\ntest_unknown_fields_fail (test_workflow.InputTests.test_unknown_fields_fail) ... ok\ntest_candidate_corruption_detected_independently (test_workflow.PersistenceTests.test_candidate_corruption_detected_independently) ... ok\ntest_changed_csv_fails (test_workflow.PersistenceTests.test_changed_csv_fails) ... ok\ntest_cli_round_trip_and_error_exit (test_workflow.PersistenceTests.test_cli_round_trip_and_error_exit) ... ok\ntest_csv_coordinate_indices_match_known_order (test_workflow.PersistenceTests.test_csv_coordinate_indices_match_known_order) ... ok\ntest_forced_export_removes_only_previous_generated_artifacts (test_workflow.PersistenceTests.test_forced_export_removes_only_previous_generated_artifacts) ... ok\ntest_hash_detects_unsealed_changes (test_workflow.PersistenceTests.test_hash_detects_unsealed_changes) ... ok\ntest_no_unrequested_overwrite (test_workflow.PersistenceTests.test_no_unrequested_overwrite) ... ok\ntest_saved_plan_and_both_csv_orders_reopen (test_workflow.PersistenceTests.test_saved_plan_and_both_csv_orders_reopen) ... ok\ntest_semantic_verifier_catches_resealed_duplicate_unit (test_workflow.PersistenceTests.test_semantic_verifier_catches_resealed_duplicate_unit) ... ok\ntest_semantic_verifier_catches_resealed_score (test_workflow.PersistenceTests.test_semantic_verifier_catches_resealed_score) ... ok\ntest_unknown_and_missing_csv_wells_fail (test_workflow.PersistenceTests.test_unknown_and_missing_csv_wells_fail) ... ok\ntest_unsafe_previous_bundle_manifest_rejected (test_workflow.PersistenceTests.test_unsafe_previous_bundle_manifest_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 52 tests in 1.364s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/scripts/source_manifest.py",
+      "--check"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:52.119002+00:00",
+    "ended": "2026-12-02T14:36:52.179144+00:00",
+    "exit_code": 0,
+    "stdout": "Verified 57 production source/fixture files: 04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdfinfo",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0/plate-atlas.pdf"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:52.203247+00:00",
+    "ended": "2026-12-02T14:36:52.224466+00:00",
+    "exit_code": 0,
+    "stdout": "Title:           Plate Ledger | frozen layout and audit\nSubject:         unspecified\nKeywords:        \nAuthor:          Plate Ledger\nCreator:         anonymous\nProducer:        ReportLab PDF Library - (opensource)\nCreationDate:    Sat Jan  1 08:00:00 2000 CST\nModDate:         Sat Jan  1 08:00:00 2000 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           28\nEncrypted:       no\nPage size:       841.89 x 595.276 pts (A4)\nPage rot:        0\nFile size:       179417 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdftoppm",
+      "-r",
+      "90",
+      "-png",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/strict-384-s0/plate-atlas.pdf",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/rendered/strict-384-s0"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:52.227316+00:00",
+    "ended": "2026-12-02T14:36:55.716996+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdfinfo",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plate-atlas.pdf"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:56.457130+00:00",
+    "ended": "2026-12-02T14:36:56.483747+00:00",
+    "exit_code": 0,
+    "stdout": "Title:           Plate Ledger | frozen layout and audit\nSubject:         unspecified\nKeywords:        \nAuthor:          Plate Ledger\nCreator:         anonymous\nProducer:        ReportLab PDF Library - (opensource)\nCreationDate:    Sat Jan  1 08:00:00 2000 CST\nModDate:         Sat Jan  1 08:00:00 2000 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           7\nEncrypted:       no\nPage size:       841.89 x 595.276 pts (A4)\nPage rot:        0\nFile size:       67643 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdftoppm",
+      "-r",
+      "90",
+      "-png",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plate-atlas.pdf",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/rendered/holes-96"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:56.485991+00:00",
+    "ended": "2026-12-02T14:36:57.386061+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdfinfo",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/plate-atlas.pdf"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:57.567705+00:00",
+    "ended": "2026-12-02T14:36:57.590885+00:00",
+    "exit_code": 0,
+    "stdout": "Title:           Plate Ledger | frozen layout and audit\nSubject:         unspecified\nKeywords:        \nAuthor:          Plate Ledger\nCreator:         anonymous\nProducer:        ReportLab PDF Library - (opensource)\nCreationDate:    Sat Jan  1 08:00:00 2000 CST\nModDate:         Sat Jan  1 08:00:00 2000 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       841.89 x 595.276 pts (A4)\nPage rot:        0\nFile size:       49920 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "pdftoppm",
+      "-r",
+      "90",
+      "-png",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/unicode/plate-atlas.pdf",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/rendered/unicode"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:57.593278+00:00",
+    "ended": "2026-12-02T14:36:59.112545+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "inkscape",
+      "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/holes-96/plate.svg",
+      "--export-type=png",
+      "--export-filename=/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence/rendered/holes-svg.png"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/docs/reviews/ops-v3-evidence",
+    "started": "2026-12-02T14:36:59.199637+00:00",
+    "ended": "2026-12-02T14:36:59.776733+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "\n** (inkscape:123): WARNING **: 22:36:59.426: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:123): WARNING **: 22:36:59.599: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "ack6": {
+    "global_minimum_in_this_enumeration": 2,
+    "known_target_minimum_size": 2,
+    "outcomes": {
+      "pass": 48,
+      "target_failure": 16
+    },
+    "subsets": 64,
+    "unknown_subsets": []
+  },
+  "bounded-ack2": {
+    "global_minimum_in_this_enumeration": null,
+    "known_target_minimum_size": 2,
+    "outcomes": {
+      "pass": 2,
+      "target_failure": 1,
+      "unknown": 1
+    },
+    "subsets": 4,
+    "unknown_subsets": [
+      [
+        "d000009"
+      ]
+    ]
+  },
+  "data6": {
+    "global_minimum_in_this_enumeration": 1,
+    "known_target_minimum_size": 1,
+    "outcomes": {
+      "pass": 32,
+      "target_failure": 32
+    },
+    "subsets": 64,
+    "unknown_subsets": []
+  },
+  "independent-two-errors4": {
+    "global_minimum_in_this_enumeration": 2,
+    "known_target_minimum_size": 2,
+    "outcomes": {
+      "different_failure": 8,
+      "pass": 4,
+      "target_failure": 4
+    },
+    "subsets": 16,
+    "unknown_subsets": []
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "pinjoint-composition-report/v1",
+  "plan_sha256": "1522eb5349e29e47c7841b4b15d886b41a3a1484cc953382214d0bb9b4b97284",
+  "bake_keys": 538,
+  "fps": 24,
+  "layers": [
+    {
+      "name": "travel",
+      "clip_sha256": "d277896dc3685837741cc506b43412fce454efa124686e797636c1223c0cbf96",
+      "source": {
+        "score_sha256": "e310156db5c6a3b9849a6851679f9ab894691023914f8af818e85cd1318cf53a",
+        "range": [
+          0.0,
+          6.0
+        ],
+        "reference_root": [
+          -0.6,
+          1.57
+        ],
+        "reference_rotation": 0
+      },
+      "at": 0.0,
+      "duration": 4.0,
+      "weight": 1.0,
+      "mapping": {
+        "left_leg": "left_leg",
+        "right_leg": "right_leg"
+      },
+      "mode": "replace",
+      "contacts": "import",
+      "hold": true
+    },
+    {
+      "name": "greeting",
+      "clip_sha256": "ec41e234f3c0c6b89e29f67da3995a4b714d89833e31932a3598eb7ff6f29770",
+      "source": {
+        "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+        "range": [
+          0.0,
+          5.0
+        ],
+        "reference_root": [
+          0.0,
+          1.57
+        ],
+        "reference_rotation": 0
+      },
+      "at": 0.5,
+      "duration": 3.0,
+      "weight": 0.8,
+      "mapping": {
+        "left_arm": "left_arm",
+        "right_arm": "right_arm"
+      },
+      "mode": "replace",
+      "contacts": "ignore",
+      "hold": false
+    },
+    {
+      "name": "echo",
+      "clip_sha256": "ec41e234f3c0c6b89e29f67da3995a4b714d89833e31932a3598eb7ff6f29770",
+      "source": {
+        "score_sha256": "2c47e77b0a86900d86b77572051742aad5c6370fb5be79b3852e075a09f7ef15",
+        "range": [
+          0.0,
+          5.0
+        ],
+        "reference_root": [
+          0.0,
+          1.57
+        ],
+        "reference_rotation": 0
+      },
+      "at": 4.25,
+      "duration": 3.5,
+      "weight": 0.18,
+      "mapping": {
+        "left_arm": "left_arm",
+        "right_arm": "right_arm"
+      },
+      "mode": "additive",
+      "contacts": "ignore",
+      "hold": false
+    }
+  ],
+  "contact_conflicts": [],
+  "contact_intervals": [
+    {
+      "chain": "left_leg",
+      "start": 0.0,
+      "end": 0.5333333333333333,
+      "point": [
+        -0.38,
+        0.08000000000000007
+      ],
+      "label": "travel: left support",
+      "owner": "travel"
+    },
+    {
+      "chain": "right_leg",
+      "start": 0.0,
+      "end": 1.8,
+      "point": [
+        0.38,
+        0.08000000000000007
+      ],
+      "label": "travel: right support",
+      "owner": "travel"
+    },
+    {
+      "chain": "left_leg",
+      "start": 1.4000000000000001,
+      "end": 9.0,
+      "point": [
+        0.39999999999999986,
+        0.08000000000000007
+      ],
+      "label": "travel: left landing",
+      "owner": "travel"
+    },
+    {
+      "chain": "right_leg",
+      "start": 2.8666666666666667,
+      "end": 9.0,
+      "point": [
+        1.52,
+        0.0800000000000003
+      ],
+      "label": "travel: right landing",
+      "owner": "travel"
+    }
+  ],
+  "audit": {
+    "frame_count": 216,
+    "chain_samples": 864,
+    "checks": {
+      "complete_pose_structure": true,
+      "fixed_bone_lengths": true,
+      "joint_angle_limits": true,
+      "rig_attachment": true,
+      "source_targets_consistent": true,
+      "honest_residuals": true,
+      "reported_angles_consistent": true,
+      "contact_lock": true,
+      "frame_continuity": false
+    },
+    "passed": false,
+    "max_bone_length_error": 3.3306690738754696e-16,
+    "max_angle_violation_degrees": 0.0,
+    "max_anchor_error": 4.965068306494546e-16,
+    "max_source_target_error": 0.0,
+    "max_contact_error": 7.108895957933346e-16,
+    "max_residual_report_error": 2.220446049250313e-16,
+    "max_reported_angle_error_degrees": 5.684341886080802e-14,
+    "max_joint_step": 0.30918011194225514,
+    "step_threshold": 0.18,
+    "worst_joint_step": {
+      "time": 2.0,
+      "chain": "right_arm",
+      "joint": 2
+    },
+    "max_root_correction": 0.0,
+    "unresolved_chain_samples": 0,
+    "structure_errors": [],
+    "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."
+  },
+  "max_endpoint_residual": 7.108895957933346e-16,
+  "max_authored_target_residual": 3.367959160758071e-05,
+  "contact_conflict_frames": 0,
+  "weight_ranges": {
+    "travel": [
+      1.0,
+      1.0
+    ],
+    "greeting": [
+      0.0,
+      0.8
+    ],
+    "echo": [
+      0.0,
+      0.18
+    ]
+  },
+  "diagnostics_passed": false,
+  "interpretation": "Targets are blended before rigid IK. Contact conflicts are explicit discrete choices. Baked task tracks are an approximation between sample/event times; no global feasibility proof."
+}

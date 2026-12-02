@@ -1,0 +1,142 @@
+[
+  {
+    "name": "primary-ledger-difference",
+    "operation": "reviewer Python probe in review_p16_numerics.py",
+    "started_at_utc": "2026-12-02T15:29:11.758556+00:00",
+    "seconds": 1.0148880950000603,
+    "exit_code": 0
+  },
+  {
+    "name": "closed-flow-conservation-oracle",
+    "operation": "reviewer Python probe in review_p16_numerics.py",
+    "started_at_utc": "2026-12-02T15:29:12.774471+00:00",
+    "seconds": 0.05699231600010535,
+    "exit_code": 0
+  },
+  {
+    "name": "pair-24-direct",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume-pair",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout/outputs/v3/checkpoints/pair-0576.npz",
+      "--frames",
+      "24",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-direct-0600.npz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:29:12.832217+00:00",
+    "seconds": 46.65078716000062,
+    "exit_code": 0
+  },
+  {
+    "name": "pair-12-first",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume-pair",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout/outputs/v3/checkpoints/pair-0576.npz",
+      "--frames",
+      "12",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-split-0588.npz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:29:59.484097+00:00",
+    "seconds": 22.414828902001318,
+    "exit_code": 0
+  },
+  {
+    "name": "pair-12-second",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume-pair",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-split-0588.npz",
+      "--frames",
+      "12",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-split-0600.npz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:30:21.900132+00:00",
+    "seconds": 23.90457989800052,
+    "exit_code": 0
+  },
+  {
+    "name": "small-full-duration-independent-probe",
+    "operation": "reviewer Python probe in review_p16_numerics.py",
+    "started_at_utc": "2026-12-02T15:30:49.183413+00:00",
+    "seconds": 11.337757146997319,
+    "exit_code": 0
+  },
+  {
+    "name": "legacy-12-real-resume",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "resume",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout/outputs/master/checkpoints/frame-0576.npz",
+      "--frames",
+      "12",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/legacy-0588.npz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:31:00.523267+00:00",
+    "seconds": 7.986962605998997,
+    "exit_code": 0
+  },
+  {
+    "name": "analytic-transport-matrix",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "tidal",
+      "transport-probe",
+      "--output",
+      "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-translation"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:31:10.950627+00:00",
+    "seconds": 3.9454649899998913,
+    "exit_code": 0
+  },
+  {
+    "name": "all-owner-tests",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:31:14.897218+00:00",
+    "seconds": 16.01349417700112,
+    "exit_code": 0
+  },
+  {
+    "name": "release-manifest-verify",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tools/release_manifest.py",
+      "verify"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout",
+    "started_at_utc": "2026-12-02T15:31:30.910520+00:00",
+    "seconds": 0.8309862630012503,
+    "exit_code": 0
+  }
+]

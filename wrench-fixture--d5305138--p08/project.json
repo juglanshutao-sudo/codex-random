@@ -4,14 +4,14 @@
   "slot": "P08",
   "title": "夹持力域工作台 / Wrench Fixture",
   "category": "C",
-  "core_mechanism": "Bounded planar Coulomb-edge LPs with independent equilibrium/separation checks; adaptive fixed-moment inner/outer force polygons certified by exact rational scalar-dual faces and standalone replay.",
+  "core_mechanism": "二维有限摩擦接触力矩截面；精确有理标量对偶与可行分配相等证据构成支持最优证书，自适应内外多边形和独立标准库重放；极端数值使用紧向上平方根和单位缩放",
   "path": "wrench-fixture--d5305138--p08",
   "owner": "/root/p08",
-  "status": "implemented_pending_review",
-  "version": "1.1.0",
-  "run": "python -m wrench_fixture refine examples/bench_fixture.json --case drilling --out out --budget 32 --tolerance 0.05",
+  "status": "reviewed_pending_integration",
+  "version": "1.1.1",
+  "run": "python3 -m wrench_fixture refine examples/bench_fixture.json --case drilling --out output/my-force-slice --budget 32 --tolerance 0.05",
   "demo": "v3/demo/edited/adaptive.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/ops-v3.md",
   "research": false,
   "demand_evidence": [
     {
@@ -42,26 +42,34 @@
     "https://graspit-simulator.github.io/build/html/grasp_quality.html",
     "https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf",
     "https://docs.python.org/3.12/library/fractions.html",
-    "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"
+    "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html",
+    "https://docs.python.org/3.12/library/math.html",
+    "https://docs.python.org/3.12/tutorial/floatingpoint.html",
+    "https://docs.python.org/3.12/library/struct.html"
   ],
   "evidence": "v3/evidence/reproduce.json",
   "owner_report": "docs/owner-report.md",
   "verification": {
-    "phase": "fresh current V3 execution 2026-12-02T12:15:45–12:16:30Z",
-    "unit_tests_passed": 47,
+    "phase": "fresh repair execution 2026-12-02T15:08:08–15:09:15Z",
+    "unit_tests_passed": 55,
     "unchanged_v1_tests": 26,
     "new_v3_tests": 21,
     "v1_cli_workflows_passed": 9,
     "v3_cli_workflows_expected_outcomes": 13,
-    "subprocesses_with_expected_exit": 29,
+    "subprocesses_with_expected_exit": 34,
     "saved_reopened_v1_report_equal": true,
-    "installed_copy_checks": 3,
-    "v3_rendered_pngs_actually_opened": 4,
+    "installed_copy_checks": 5,
+    "v3_rendered_pngs_actually_opened": 6,
     "independent_oracle_study_rows": 36,
     "independent_oracle_case_budget_pairs": 18,
     "browser_verified": false,
     "hardware_verified": false,
-    "independent_review_completed": false
+    "independent_review_completed": true,
+    "rounding_regression_tests": 8,
+    "rounding_fix_no_render_cli_probes": 3,
+    "rounding_fix_default_render_cli_probes": 2,
+    "subprocess_accounting": "34 recorded top-level commands; probe command separately records 3 bounded CLI subprocesses",
+    "independent_review": "V3 final pass on exact report-bound source; remote integration pending"
   },
   "recovery": {
     "environment_replaced_on": "2026-12-02",
@@ -70,10 +78,10 @@
     "old_logs_reused_as_new": false
   },
   "stages": {
-    "V0": "complete_with_preserved_analytic_and_negative_evidence",
-    "V1": "complete_preserved_with_fresh_26_test_and_9_CLI_regression",
-    "V2": "no_independent_fix_completion_claimed; previous_initial_raw_review_lost; final_recheck_pending",
-    "V3": "implemented_exact_adaptive_enclosures_and_independent_replay_pending_review"
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
   },
   "limits": [
     "Strict V3 enclosure is for canonical binary64 data interpreted as exact rational generators; normalization and real measurement error excluded.",
@@ -88,5 +96,129 @@
   "artifact_manifest": "v3/artifact-manifest.json",
   "v3_reading_record": "v3/docs/references.md",
   "v3_frozen_protocol": "v3/docs/design.md",
-  "v3_results": "v3/docs/results.md"
+  "v3_results": "v3/docs/results.md",
+  "review_findings": {
+    "P08-OPS-V3-001": {
+      "severity": "Important",
+      "status": "closed",
+      "author_evidence": "v3/docs/ops-v3-001.md",
+      "independently_closed": true,
+      "closure_reviewer": "/root/review_ops",
+      "final_report": "docs/reviews/ops-v3.json"
+    }
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "stages": {
+      "V0": "complete_with_preserved_analytic_and_negative_evidence",
+      "V1": "complete_preserved_with_fresh_26_test_and_9_CLI_regression",
+      "V2": "P08-OPS-V3-001 author repair implemented; original reviewer verification and closure pending",
+      "V3": "1.1.1 exact adaptive enclosures, tight finite binary64 display bound and scaled extreme-data rendering; independent final review pending"
+    },
+    "review_findings": {
+      "P08-OPS-V3-001": {
+        "severity": "Important",
+        "status": "author_repair_pending_original_reviewer_verification",
+        "author_evidence": "v3/docs/ops-v3-001.md",
+        "independently_closed": false
+      }
+    },
+    "verification": {
+      "independent_review_completed": false
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Bounded planar Coulomb-edge LPs with independent equilibrium/separation checks; adaptive fixed-moment inner/outer force polygons certified by exact rational scalar-dual faces and standalone replay.",
+  "current_mechanism": "二维有限摩擦接触力矩截面；精确有理标量对偶与可行分配相等证据构成支持最优证书，自适应内外多边形和独立标准库重放；极端数值使用紧向上平方根和单位缩放",
+  "run_cwd": "wrench-fixture--d5305138--p08",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "v3/demo/edited/adaptive.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/ops-v3.json",
+        "reviewer": "/root/review_ops",
+        "role": "independent practical software reviewer",
+        "verdict": "pass",
+        "reviewed_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+        "reviewed_project_tree": "75c85ab6c9a391a550ff9cb93843465aaad7780b",
+        "canonical_source_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+        "report_sha256": "006f17da53e49dcf2d41aa7ff5496303f4c91b14abd7c4498b90e337cb4460ca",
+        "findings": [
+          {
+            "id": "P08-OPS-V3-001",
+            "severity": "Important",
+            "status": "closed",
+            "owner": "/root/p08"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/ops-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/ops-v3.json"
+  ],
+  "final_evidence": [
+    "v3/evidence/reproduce.json",
+    "v3/evidence/bad-scaling.json",
+    "docs/reviews/ops-v3.md"
+  ],
+  "verification_summary": "55 项测试；独立 69 精确算例/1,371 活跃基/332 支持点；原 Important 极小容量触发、283 紧致平方根性质与实际渲染由原 reviewer 复验关闭。",
+  "negative_results": [
+    "HiGHS status 0 的真实病态尺度候选支持与精确值相差约 480 N；成功标志和小残差不单独证明最优。",
+    "内集已完整时外界仍可能过松而保留 budget_exhausted；有理计算和重放显著增加成本。"
+  ],
+  "limitations": [
+    "严格界仅针对保存的 binary64 数值解释为精确有理生成元，不包法向归一化或物理输入误差。",
+    "二维固定接触静摩擦模型，无真实硬件；V1 alpha/rho 等其他上界未自动升级为精确证书。",
+    "Strict V3 enclosure is for canonical binary64 data interpreted as exact rational generators; normalization and real measurement error excluded.",
+    "V3 exact certificates cover fixed-moment support subproblems, not V1 normal-sum/alpha/rho optimal upper bounds.",
+    "Fixed contacts, one planar rigid body and static friction; no shared actuators, compliance, pressure or hardware certification.",
+    "Query budgets may retain a valid enclosure without meeting requested error.",
+    "Exact reconstruction and replay add measured computational cost; independent exponential oracle limited to five active contacts.",
+    "Report digests bind content/design but are not identity or timing authentication."
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "fc6035e4143dd02a3692ebe9ede20d4265c7e5a333e3f64f049bc0f60b6a529b",
+    "reviewed_commits": [
+      "cb1977c644db69e08d3b51a6bfe82b93224fc299"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

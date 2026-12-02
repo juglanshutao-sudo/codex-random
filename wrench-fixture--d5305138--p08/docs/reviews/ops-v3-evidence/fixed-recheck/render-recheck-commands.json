@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/design.resolved.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-old-tiny",
+      "--expect-old"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/frozen-runtime",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "started_utc": "2026-12-02T15:20:37.918847+00:00",
+    "completed_utc": "2026-12-02T15:20:40.065126+00:00",
+    "wall_seconds": 2.1462819560001662,
+    "exit_code": 0,
+    "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": true,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"old renderer defect reproduced with a valid certificate made by corrected producer\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    0.0,\n    0.0\n  ],\n  \"history_label\": \"upper distance [N]\",\n  \"history_height_canvas_pixels\": 0.0,\n  \"force_points\": [\n    [\n      -1e-200,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 0.0,\n  \"force_x_label\": \"external Fx [N]\",\n  \"force_y_label\": \"external Fy [N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Tiny finite capacity 200\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 1e-200\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/design.resolved.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-tiny/certificate.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-tiny"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "started_utc": "2026-12-02T15:20:40.065660+00:00",
+    "completed_utc": "2026-12-02T15:20:42.341824+00:00",
+    "wall_seconds": 2.2761801420019765,
+    "exit_code": 0,
+    "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": false,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"pass\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    1.0,\n    1.0\n  ],\n  \"history_label\": \"upper distance [× 1e-200 N]\",\n  \"history_height_canvas_pixels\": 120.85714299757029,\n  \"force_points\": [\n    [\n      -1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 192.69999999999993,\n  \"force_x_label\": \"external Fx [× 1e-200 N]\",\n  \"force_y_label\": \"external Fy [× 1e-200 N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Tiny finite capacity 200\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 1e-200\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/render_recheck.py",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/design.resolved.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/render-subnormal/certificate.json",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck/artist-new-subnormal"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-recheck",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/fixed-runtime",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "started_utc": "2026-12-02T15:20:42.342433+00:00",
+    "completed_utc": "2026-12-02T15:20:44.332217+00:00",
+    "wall_seconds": 1.9897732130011718,
+    "exit_code": 0,
+    "stdout": "{\n  \"reviewer\": \"/root/review_ops\",\n  \"implementation_participation\": false,\n  \"old_component_only\": false,\n  \"actual_real_png_and_svg_saved\": true,\n  \"outcome\": \"pass\",\n  \"canvas_dpi\": 100.0,\n  \"history_y_data\": [\n    1.0,\n    1.0\n  ],\n  \"history_label\": \"upper distance [× 4.94066e-324 N]\",\n  \"history_height_canvas_pixels\": 120.85714299757029,\n  \"force_points\": [\n    [\n      -1.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0\n    ]\n  ],\n  \"force_segment_canvas_pixels\": 192.69999999999993,\n  \"force_x_label\": \"external Fx [× 4.94066e-324 N]\",\n  \"force_y_label\": \"external Fy [× 4.94066e-324 N]\",\n  \"texts\": [\n    \"WRENCH / FIXTURE     ·     ADAPTIVE ENCLOSURE\",\n    \"Minimum positive binary64 cap\",\n    \"FIXED Tz  0 N m     /     finite contact capacities     /     exact replay passed\",\n    \"P08  ·  ENGINEERING FOLIO\",\n    \"BUDGET EXHAUSTED\",\n    \"1 / 1 support queries\",\n    \"Teal: feasible inner set     Gold dashed: rigorous outer set\",\n    \"Both refer to the saved rational generator model at this fixed Tz.\",\n    \"x right · y up · +Tz counter-clockwise · normals into object · static fixed contacts · SVG suitable for print\",\n    \"MODEL BOUND / NOT HARDWARE CERTIFICATION\"\n  ],\n  \"certificate_positive_upper\": 5e-324\n}\n",
+    "stderr": ""
+  }
+]

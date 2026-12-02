@@ -1,0 +1,240 @@
+{
+  "version": "1.1.0",
+  "rules": 2,
+  "scope": "declared production source, tests, tools, examples and stable docs",
+  "excludes": [
+    "project.json",
+    "docs/owner-report.md",
+    "docs/iterations.md",
+    "docs/history/**",
+    "docs/reviews/**",
+    "evidence/**",
+    ".runs/**",
+    "__pycache__/**",
+    "all manifest outputs"
+  ],
+  "file_count": 44,
+  "scope_sha256": "6ebcf33e3dc0df458948ca96cc1fce0b33da1a72efbd8b9be8da823cce6e6ee2",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "18d4a78c2c24d86af07e8313cdbfd694bb733e0fcc058a1b74d523949855c890",
+      "bytes": 1082
+    },
+    {
+      "path": "README.md",
+      "sha256": "a2b70865d53f3c40ee1114ca37e51680c7fcbbdac81422ee63fdff9d37f2d15d",
+      "bytes": 17829
+    },
+    {
+      "path": "docs/cooperation.md",
+      "sha256": "692b72884c7eb4cb5f0285737b780b833d757a0b5355fa8b9b6af82a90c83979",
+      "bytes": 5450
+    },
+    {
+      "path": "docs/design-v3.md",
+      "sha256": "b44b2bc97cfaa30a35cfe41bb0e87345c29cc0de6289223348f8e9f4eae258d7",
+      "bytes": 6469
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "eb1604f89761ca328d4a03ee1a3923899c19a0c69ac4be0f546510a4c21a8542",
+      "bytes": 6074
+    },
+    {
+      "path": "docs/references.md",
+      "sha256": "0f14d328d86162b7172c1f63c11356e868530cd59d58b0e50f49844cd54eb011",
+      "bytes": 5558
+    },
+    {
+      "path": "examples/campaign-v1.commands",
+      "sha256": "227858880aad38bd2542350a6753fcbbe8d1661265c21fca70832906f0cbe156",
+      "bytes": 5705
+    },
+    {
+      "path": "examples/campaign.commands",
+      "sha256": "f22cc92f5076523ab8fdce7ea3adb3f93f35bf87d9192583e8a8b996f56f7abd",
+      "bytes": 5634
+    },
+    {
+      "path": "examples/capture.commands",
+      "sha256": "21e120958a474834c3ec88d7e10102f45a74eba027dd191b8965ded4632ab08f",
+      "bytes": 205
+    },
+    {
+      "path": "examples/cooperation-capture.commands",
+      "sha256": "0e75c61153e9eb40e73fafab38532165f97c9c38e5a4adcd1f2a0e923c1d2dfc",
+      "bytes": 474
+    },
+    {
+      "path": "examples/cooperation-escape.commands",
+      "sha256": "2e2f5b8f7e673a2e05b3b4f2db145cf491a08f659112002cd52bb050c5cb09ab",
+      "bytes": 587
+    },
+    {
+      "path": "examples/deadline.commands",
+      "sha256": "413f1027f0365d4f3f43ce3cd75e0c0ec209d1736c4a2d32fb6bed4efa5b26d9",
+      "bytes": 192
+    },
+    {
+      "path": "examples/retreat.commands",
+      "sha256": "a679a5a5fed0fac5f4fea1dfdf393ce80e4abc1fc67d69c6db5a218ed65f9e4b",
+      "bytes": 87
+    },
+    {
+      "path": "examples/tutorial.commands",
+      "sha256": "0c044f4460ebe09c1bae75ba6d5ce805dce6026b16c3a8868572299384a5f147",
+      "bytes": 356
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "e15052bae456a16e1a88aff95f5e128bb6132e160f1fdf22a9c3f4aeed8dadf3",
+      "bytes": 425
+    },
+    {
+      "path": "shutterwatch/__init__.py",
+      "sha256": "98c69c120c6625924f14ee0826bb98ea2da6b64aaa2d53e5de90053304b22a1f",
+      "bytes": 118
+    },
+    {
+      "path": "shutterwatch/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "path": "shutterwatch/ai.py",
+      "sha256": "7d912d25e69a9ffc09cf12a6a1860f6899d2056c24ff1a88c13c75f014bb7b29",
+      "bytes": 8715
+    },
+    {
+      "path": "shutterwatch/cli.py",
+      "sha256": "4e07af83acd55d53458193c530a38f467e1c1cecb4ce37462c7bcdebe0d9a5a7",
+      "bytes": 13854
+    },
+    {
+      "path": "shutterwatch/content.py",
+      "sha256": "fa43bfb64f3270e96ed56243847213efeaaccfa20282c153aa4f492f05201a74",
+      "bytes": 15251
+    },
+    {
+      "path": "shutterwatch/coordination.py",
+      "sha256": "6042e467c69329a92646fcaa67d72d97a896c3b87f06170a7d7084f122a14a98",
+      "bytes": 2312
+    },
+    {
+      "path": "shutterwatch/engine.py",
+      "sha256": "c07816150b57df2eb148ee77e0def19e99dea5194f9824e4dc95f50fd7217b29",
+      "bytes": 33824
+    },
+    {
+      "path": "shutterwatch/legacy_v1/__init__.py",
+      "sha256": "d245fefe73af934897262c53cdd70bd4d9d2c0ac8f2b91ebbdadd716ee366789",
+      "bytes": 118
+    },
+    {
+      "path": "shutterwatch/legacy_v1/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "path": "shutterwatch/legacy_v1/ai.py",
+      "sha256": "ccba9750972d8717bfe533de2d3de1f322a236586bdc650e2165730c2f172ee8",
+      "bytes": 4146
+    },
+    {
+      "path": "shutterwatch/legacy_v1/cli.py",
+      "sha256": "e772150096ad2b386313b1756da30762adcfc98ccb818deab70dbd5039d469db",
+      "bytes": 13336
+    },
+    {
+      "path": "shutterwatch/legacy_v1/content.py",
+      "sha256": "b18473f1dbe63458e8105658cb2c88113ad8739a2462eb0be3080d6564108a2b",
+      "bytes": 15181
+    },
+    {
+      "path": "shutterwatch/legacy_v1/engine.py",
+      "sha256": "9f0c15f4d4dc6bc24a81c199d5ee019aeb9bf6f9ea5d589f179e885573cad030",
+      "bytes": 31696
+    },
+    {
+      "path": "shutterwatch/legacy_v1/perception.py",
+      "sha256": "d2486f5dc3677baf4066a1861cdf8cc2f78d1a097f6db936d1c61bb85f0875a5",
+      "bytes": 4052
+    },
+    {
+      "path": "shutterwatch/legacy_v1/render.py",
+      "sha256": "24fe29986cda18509048c34dd2d92fe9baba329a8ed27caea9c5918dd2814e70",
+      "bytes": 14055
+    },
+    {
+      "path": "shutterwatch/legacy_v1/storage.py",
+      "sha256": "48dc1b030313dbab1c79b77a0d615fd0920cd701c2e289bf560fb1c3af9349ea",
+      "bytes": 5922
+    },
+    {
+      "path": "shutterwatch/perception.py",
+      "sha256": "d2486f5dc3677baf4066a1861cdf8cc2f78d1a097f6db936d1c61bb85f0875a5",
+      "bytes": 4052
+    },
+    {
+      "path": "shutterwatch/render.py",
+      "sha256": "2c51e02e9ea824a0b73171b14fc6d0eb9ccd71b27f35777384d0f75f2e3365af",
+      "bytes": 15786
+    },
+    {
+      "path": "shutterwatch/storage.py",
+      "sha256": "c978582b23198bf4818c12c48937239d72bcf19705df783b6ab984a695c548fa",
+      "bytes": 6532
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    {
+      "path": "tests/reference_model.py",
+      "sha256": "d635f135620a74fe3eec0d5bdee02cac34482cd598b9c5e31947d48f0fc237aa",
+      "bytes": 1459
+    },
+    {
+      "path": "tests/test_cooperation.py",
+      "sha256": "dee88537f6a4fad9c3680ac2b58390086dceba8818661296780adeff026bb368",
+      "bytes": 15845
+    },
+    {
+      "path": "tests/test_core_probe.py",
+      "sha256": "abce362f86e77669a7e5b81335cc4e919f1c3fe4dd17918fc226fc4d87fad105",
+      "bytes": 941
+    },
+    {
+      "path": "tests/test_semantics.py",
+      "sha256": "7bfff4fde0728a278ad475a6edb442fecd39246a1e81ae9a23464a2842a41c03",
+      "bytes": 13634
+    },
+    {
+      "path": "tools/check_pty.py",
+      "sha256": "e3379de905ae74c065feb85d5172a9e691f049f074bae41bf7cdcce78f32a07b",
+      "bytes": 7676
+    },
+    {
+      "path": "tools/freeze_manifest.py",
+      "sha256": "3e8a2a6174e29fe0ad15dadb78767416e8a00321c40430a84e1f54ad61396c77",
+      "bytes": 1694
+    },
+    {
+      "path": "tools/render_terminal.py",
+      "sha256": "5351015a7535c37517929021cc2656aa1e75ccbf6dd62ddcb36507bf9c13cf2c",
+      "bytes": 2078
+    },
+    {
+      "path": "tools/trace_cooperation.py",
+      "sha256": "cc46c69ba73012e5582436ac4bd6757c4f06af88d986ccec7f430c786a0b6b32",
+      "bytes": 1694
+    },
+    {
+      "path": "tools/verify_playthroughs.py",
+      "sha256": "425747c94914a6459b0425f2bd371f14365819af905361f327b95bd358108557",
+      "bytes": 4930
+    }
+  ]
+}

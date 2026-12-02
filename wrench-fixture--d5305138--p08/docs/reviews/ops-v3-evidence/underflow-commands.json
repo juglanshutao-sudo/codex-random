@@ -1,0 +1,185 @@
+[
+  {
+    "input": {
+      "schema_version": 1,
+      "name": "Tiny finite capacity 100",
+      "units": {
+        "position": "m",
+        "force": "N",
+        "moment": "N*m"
+      },
+      "contacts": [
+        {
+          "id": "single",
+          "position": [
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "mu": 0,
+          "normal_cap": 1e-100
+        }
+      ],
+      "load_cases": [
+        {
+          "id": "zero",
+          "wrench": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--no-render",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100-out"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+    },
+    "started": "2026-12-02T14:40:55.025299+00:00",
+    "ended": "2026-12-02T14:40:56.065997+00:00",
+    "wall_seconds": 1.04071114099861,
+    "exit_code": 3,
+    "reviewer_killed_after_4s": false,
+    "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-100; independent replay passed\nSaved /workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-100-out/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+    "stderr": ""
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "name": "Tiny finite capacity 200",
+      "units": {
+        "position": "m",
+        "force": "N",
+        "moment": "N*m"
+      },
+      "contacts": [
+        {
+          "id": "single",
+          "position": [
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "mu": 0,
+          "normal_cap": 1e-200
+        }
+      ],
+      "load_cases": [
+        {
+          "id": "zero",
+          "wrench": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--no-render",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-200-out"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+    },
+    "started": "2026-12-02T14:40:56.066655+00:00",
+    "ended": "2026-12-02T14:41:00.087311+00:00",
+    "wall_seconds": 4.020729746000143,
+    "exit_code": -9,
+    "reviewer_killed_after_4s": true,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "name": "Tiny finite capacity 300",
+      "units": {
+        "position": "m",
+        "force": "N",
+        "moment": "N*m"
+      },
+      "contacts": [
+        {
+          "id": "single",
+          "position": [
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0
+          ],
+          "mu": 0,
+          "normal_cap": 1e-300
+        }
+      ],
+      "load_cases": [
+        {
+          "id": "zero",
+          "wrench": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-300.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--no-render",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence/tiny-cap-300-out"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/docs/reviews/ops-v3-evidence",
+    "environment_override": {
+      "PYTHONPATH": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08"
+    },
+    "started": "2026-12-02T14:41:00.091721+00:00",
+    "ended": "2026-12-02T14:41:04.106486+00:00",
+    "wall_seconds": 4.0147854079987155,
+    "exit_code": -9,
+    "reviewer_killed_after_4s": true,
+    "stdout": "",
+    "stderr": ""
+  }
+]

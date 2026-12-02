@@ -1,0 +1,657 @@
+[
+  {
+    "name": "search-matrix",
+    "operation": "reviewer Python probe in review_p15.py",
+    "started_at_utc": "2026-12-02T15:20:33.225107+00:00",
+    "seconds": 4.808676706001279,
+    "exit_code": 0
+  },
+  {
+    "name": "budgets-and-checkpoints",
+    "operation": "reviewer Python probe in review_p15.py",
+    "started_at_utc": "2026-12-02T15:20:38.034292+00:00",
+    "seconds": 0.2701266379990557,
+    "exit_code": 0
+  },
+  {
+    "name": "init",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "init",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/source.json",
+      "--preset",
+      "paired-slide"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.305486+00:00",
+    "seconds": 0.09741425900210743,
+    "exit_code": 0
+  },
+  {
+    "name": "revise",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "revise",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/source.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--first-key",
+      "B",
+      "--min-level",
+      "3",
+      "--title",
+      "Reviewer interlock: 45.6 mm"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.403260+00:00",
+    "seconds": 0.08519575399986934,
+    "exit_code": 0
+  },
+  {
+    "name": "edit",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "edit",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--transfer",
+      "0,0,0",
+      "D",
+      "C",
+      "--pitch",
+      "11.4",
+      "--inset",
+      "0.17"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.488726+00:00",
+    "seconds": 0.17464636999648064,
+    "exit_code": 0
+  },
+  {
+    "name": "invalid-edit",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "edit",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--add",
+      "A",
+      "63,63,63"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.663727+00:00",
+    "seconds": 0.05553255300037563,
+    "exit_code": 2
+  },
+  {
+    "name": "inspect",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "inspect",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--slices"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.719970+00:00",
+    "seconds": 0.08757580300152767,
+    "exit_code": 0
+  },
+  {
+    "name": "solve-state-budget",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--states",
+      "1",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/search.gz",
+      "--seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.807846+00:00",
+    "seconds": 0.06757507099973736,
+    "exit_code": 0
+  },
+  {
+    "name": "resume-one-admission",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/search.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--checkpoint-out",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz",
+      "--add-states",
+      "99999",
+      "--pause-after",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.876441+00:00",
+    "seconds": 0.07504303799942136,
+    "exit_code": 0
+  },
+  {
+    "name": "resume-cursor",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--pause-after",
+      "73"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:38.952263+00:00",
+    "seconds": 0.09357145199828665,
+    "exit_code": 0
+  },
+  {
+    "name": "wrong-config",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--radius",
+      "7"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:39.046481+00:00",
+    "seconds": 0.06320550199961872,
+    "exit_code": 2
+  },
+  {
+    "name": "solve-complete",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--add-seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:39.110152+00:00",
+    "seconds": 2.5833320319979975,
+    "exit_code": 0
+  },
+  {
+    "name": "trace-validate",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:41.694023+00:00",
+    "seconds": 0.0885694299977331,
+    "exit_code": 0
+  },
+  {
+    "name": "checkpoint-info",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "checkpoint-info",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:41.783010+00:00",
+    "seconds": 0.406391746000736,
+    "exit_code": 0
+  },
+  {
+    "name": "independent-continuous-run",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/continuous.json",
+      "--seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:42.190234+00:00",
+    "seconds": 2.254380531001516,
+    "exit_code": 0
+  },
+  {
+    "name": "export",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--solution",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--out-dir",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/parts"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.448035+00:00",
+    "seconds": 0.13765110399981495,
+    "exit_code": 0
+  },
+  {
+    "name": "openscad-roundtrip",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "mesh-check",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/parts/A.stl"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.586340+00:00",
+    "seconds": 0.05955154299954302,
+    "exit_code": 0
+  },
+  {
+    "name": "openscad-actual",
+    "argv": [
+      "openscad",
+      "--export-format",
+      "binstl",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/openscad-A.stl",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/parts/A.scad"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.646406+00:00",
+    "seconds": 0.07694048200210091,
+    "exit_code": 0
+  },
+  {
+    "name": "changed-recipe",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "edit",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--title",
+      "Changed identity must not resume",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/changed.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.724422+00:00",
+    "seconds": 0.054624405998765724,
+    "exit_code": 0
+  },
+  {
+    "name": "wrong-recipe",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/changed.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/branch.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/wrong.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.779863+00:00",
+    "seconds": 0.08758679700258654,
+    "exit_code": 2
+  },
+  {
+    "name": "SIGINT",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGINT.json",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGINT.gz",
+      "--seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.875089+00:00",
+    "seconds": 0.08479002400054014,
+    "exit_code": 0,
+    "signal": "SIGINT",
+    "barrier": "Search ready / analysis / checkpoint /workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGINT.gz"
+  },
+  {
+    "name": "SIGINT-resume",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGINT.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGINT.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:44.960324+00:00",
+    "seconds": 1.9680496540022432,
+    "exit_code": 0
+  },
+  {
+    "name": "SIGTERM",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "solve",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGTERM.json",
+      "--checkpoint",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGTERM.gz",
+      "--seconds",
+      "120"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:46.929108+00:00",
+    "seconds": 0.09031344300092314,
+    "exit_code": 0,
+    "signal": "SIGTERM",
+    "barrier": "Search ready / analysis / checkpoint /workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGTERM.gz"
+  },
+  {
+    "name": "SIGTERM-resume",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "resume",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGTERM.gz",
+      "-o",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/SIGTERM.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:47.019986+00:00",
+    "seconds": 1.9266918360008276,
+    "exit_code": 0
+  },
+  {
+    "name": "independent-manufacturing",
+    "operation": "reviewer Python probe in review_p15.py",
+    "started_at_utc": "2026-12-02T15:20:48.947978+00:00",
+    "seconds": 0.06908316299814032,
+    "exit_code": 0
+  },
+  {
+    "name": "crossing-rejected",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "validate",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/sweep-negative.json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/sweep-negative.solution.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:49.019608+00:00",
+    "seconds": 0.05345942999701947,
+    "exit_code": 1
+  },
+  {
+    "name": "owner-tests-private-temp",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-c",
+      "import os,tempfile,unittest,sys; original=tempfile.TemporaryDirectory; review_tmp=os.environ['TMPDIR']; tempfile.TemporaryDirectory=lambda *a,**k: original(*a,**dict(k,dir=review_tmp)); result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('tests')); sys.exit(not result.wasSuccessful())"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:20:49.074990+00:00",
+    "seconds": 28.44950834199699,
+    "exit_code": 0
+  },
+  {
+    "name": "new-render-video",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "interlock_forge",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/new.json",
+      "--solution",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/result.json",
+      "--out-dir",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/media",
+      "--video"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:17.525335+00:00",
+    "seconds": 18.931554153001343,
+    "exit_code": 0
+  },
+  {
+    "name": "paired-slide-probe",
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-count_frames",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=width,height,avg_frame_rate,nb_read_frames,duration",
+      "-of",
+      "json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/media/paired-slide/assembly.mp4"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:36.459558+00:00",
+    "seconds": 0.2790660229984496,
+    "exit_code": 0
+  },
+  {
+    "name": "paired-slide-decode",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/media/paired-slide/assembly.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:36.739323+00:00",
+    "seconds": 0.2481495480024023,
+    "exit_code": 0
+  },
+  {
+    "name": "changed-key-probe",
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-count_frames",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=width,height,avg_frame_rate,nb_read_frames,duration",
+      "-of",
+      "json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/media/changed-key/assembly.mp4"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:36.988411+00:00",
+    "seconds": 0.3256714720009768,
+    "exit_code": 0
+  },
+  {
+    "name": "changed-key-decode",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/media/changed-key/assembly.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:37.316108+00:00",
+    "seconds": 0.2103845329984324,
+    "exit_code": 0
+  },
+  {
+    "name": "author-v3-probe",
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-count_frames",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=width,height,avg_frame_rate,nb_read_frames,duration",
+      "-of",
+      "json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:37.527710+00:00",
+    "seconds": 0.3315123720021802,
+    "exit_code": 0
+  },
+  {
+    "name": "author-v3-decode",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:37.859878+00:00",
+    "seconds": 0.19146557400017628,
+    "exit_code": 0
+  },
+  {
+    "name": "reviewer-new-probe",
+    "argv": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-count_frames",
+      "-select_streams",
+      "v:0",
+      "-show_entries",
+      "stream=width,height,avg_frame_rate,nb_read_frames,duration",
+      "-of",
+      "json",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/media/assembly.mp4"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:38.052803+00:00",
+    "seconds": 0.2560916479997104,
+    "exit_code": 0
+  },
+  {
+    "name": "reviewer-new-decode",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/media/assembly.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:38.309662+00:00",
+    "seconds": 0.3598678590024065,
+    "exit_code": 0
+  },
+  {
+    "name": "decoded-v3-frames",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/evidence/v3/run/custom/media/assembly.mp4",
+      "-vf",
+      "select=eq(n\\,0)+eq(n\\,43)+eq(n\\,61)+eq(n\\,97)+eq(n\\,162)+eq(n\\,231),scale=550:-1,tile=3x2",
+      "-frames:v",
+      "1",
+      "-y",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/decoded-v3-frames.png"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:38.670676+00:00",
+    "seconds": 0.2807676150005136,
+    "exit_code": 0
+  },
+  {
+    "name": "decoded-new-frames",
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/workflow/media/assembly.mp4",
+      "-vf",
+      "select=eq(n\\,0)+eq(n\\,43)+eq(n\\,61)+eq(n\\,97)+eq(n\\,162)+eq(n\\,231),scale=550:-1,tile=3x2",
+      "-frames:v",
+      "1",
+      "-y",
+      "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15/docs/reviews/creative-v3-evidence/run-01/decoded-new-frames.png"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/interlock-forge--d5305138--p15",
+    "started_at_utc": "2026-12-02T15:21:38.952420+00:00",
+    "seconds": 0.2537995349994162,
+    "exit_code": 0
+  }
+]

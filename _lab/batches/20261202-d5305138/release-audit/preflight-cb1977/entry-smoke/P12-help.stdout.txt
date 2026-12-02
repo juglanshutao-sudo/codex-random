@@ -1,0 +1,18 @@
+usage: history-witness [-h]
+                       {check,replay,minimize,verify-reduction,render,record}
+                       ...
+
+Check finite concurrent histories and independently replay certificates.
+
+positional arguments:
+  {check,replay,minimize,verify-reduction,render,record}
+    check               search for a legal sequential witness
+    replay              verify a standalone witness without search
+    minimize            reduce an exhausted failure by deleting operations
+    verify-reduction    reopen and recheck a reduction's finite-
+                        history/minimality claims
+    render              render an existing history and optional analysis
+    record              record real threaded locked/racy workloads
+
+options:
+  -h, --help            show this help message and exit

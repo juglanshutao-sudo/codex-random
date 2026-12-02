@@ -1,4 +1,15 @@
-# Current stage — V3 1.1.0, pending independent review
+# Current stage — V3 1.1.1 repair, pending original reviewer verification
+
+原 reviewer `/root/review_ops` 提出 Important `P08-OPS-V3-001` 后，原负责人实际重现合法容量1e-200/1e-300在4秒内无法完成；控制组1e-100返回3。修复以精确指数/整数平方根直接生成紧向上binary64界，不增加最小容量、不线性遍历ULP。原检查器保持字节不变。随后实际重现并修复默认渲染中的同类平方下溢，使用明确的N倍率展示正误差与非零外线段。
+
+新8项回归含600个相邻浮点之间的有理值、全范围平方根边界、5个合法微小容量CLI以及真实绘图artist/像素检查。完整复现实际于2026-12-02 15:08:08–15:09:15 UTC完成：55 tests，9条V1和13条V3原工作流，3个原触发探针，2个默认渲染探针，5次安装副本检查。34条顶层命令均符合预期；探针另存3条CLI命令。36行研究结果的非计时字段与1.1.0完全一致。6张最终PNG重新打开。作者red/green、原1.1.0执行快照与证明见 `v3/evidence/ops-v3-001/` 和 `v3/docs/ops-v3-001.md`。
+
+作者修复不等于关闭Important；状态仍 `implemented_pending_review`，由root固定新源码交原评审人实际复验。未修改reviewer文件、Git或共享登记。
+
+---
+
+## Historical V3 1.1.0 author freeze
+
 
 原负责人 /root/p08 在根代理明确授权后实施同一个项目的实质 V3。2026-12-02 的设计/风险/严格模型范围/固定矩阵先冻结于 `v3/docs/design.md`；实施计划 `v3/docs/plan.md`。没有派新代理、没有 Git 操作，也没有把环境恢复或文档变动冒充 V3。
 

@@ -1,0 +1,283 @@
+{
+  "best_run": 2,
+  "best_selected": [
+    "d000003",
+    "d000009"
+  ],
+  "binding_sha256": "b9d94a6f70410d31919a6fb725477bb3f95cca465602595ae743bf3b67fcf93e",
+  "config_sha256": "6c74296e6e775932fa57935f15e96a698fb19dac940feb7985428fbce65273a6",
+  "evaluations": [
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "12c0e32d4e676823aec661951eb27c7cda59df87f8fc4c1fff2fa5c816a4b1bb",
+          "events.jsonl": "050b0dee31adb43f96d5cd333d8363a01e55da9751cbf20747e09cb49766b2a0",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+        },
+        "stats_sha256": "a58d3b9908d2bcf737d7228a15df122c5dcbc9d510bd6649ac622858b163f3fb"
+      },
+      "kind": "baseline",
+      "observation": {
+        "oracle": {
+          "bytes_equal": false,
+          "delivery_event_count": 8,
+          "errors": [
+            "recovered bytes differ from original at offset 4",
+            "delivery stream differs from original at offset 4"
+          ],
+          "first_mismatch": 4,
+          "ok": false,
+          "recovered_bytes": 8,
+          "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": false
+        },
+        "outcome": "target_failure",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": {
+          "actual_byte": 8,
+          "expected_byte": 4,
+          "failure_class": "length_shortfall",
+          "first_mismatch": 4,
+          "input_bytes": 12,
+          "predicate": "exact-completed-output-v1",
+          "recovered_bytes": 8,
+          "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+        },
+        "termination": "drained"
+      },
+      "run": 1
+    },
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "12c0e32d4e676823aec661951eb27c7cda59df87f8fc4c1fff2fa5c816a4b1bb",
+          "events.jsonl": "050b0dee31adb43f96d5cd333d8363a01e55da9751cbf20747e09cb49766b2a0",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+        },
+        "stats_sha256": "a58d3b9908d2bcf737d7228a15df122c5dcbc9d510bd6649ac622858b163f3fb"
+      },
+      "kind": "candidate",
+      "matches": [
+        {
+          "id": "d000003",
+          "tx": 3,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000009",
+          "tx": 9,
+          "wire_nth": 1
+        }
+      ],
+      "observation": {
+        "oracle": {
+          "bytes_equal": false,
+          "delivery_event_count": 8,
+          "errors": [
+            "recovered bytes differ from original at offset 4",
+            "delivery stream differs from original at offset 4"
+          ],
+          "first_mismatch": 4,
+          "ok": false,
+          "recovered_bytes": 8,
+          "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": false
+        },
+        "outcome": "target_failure",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": {
+          "actual_byte": 8,
+          "expected_byte": 4,
+          "failure_class": "length_shortfall",
+          "first_mismatch": 4,
+          "input_bytes": 12,
+          "predicate": "exact-completed-output-v1",
+          "recovered_bytes": 8,
+          "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+        },
+        "termination": "drained"
+      },
+      "run": 2,
+      "selected": [
+        "d000003",
+        "d000009"
+      ],
+      "unmatched": []
+    },
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "f348341f1dd0ed45844186407fbb8f824582207420f492bbd46f129b79c87c5d",
+          "events.jsonl": "b2a35b145a4e31bc10747e9bdeff01124db4b89d9db49f112fe0a3976bb24624",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+        },
+        "stats_sha256": "f18140cc88800bd3df115c4872e08976a1be8a05d0c6267555b2f99620d4e2b2"
+      },
+      "kind": "candidate",
+      "matches": [],
+      "observation": {
+        "oracle": {
+          "bytes_equal": true,
+          "delivery_event_count": 12,
+          "errors": [],
+          "first_mismatch": null,
+          "ok": true,
+          "recovered_bytes": 12,
+          "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": true
+        },
+        "outcome": "pass",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": null,
+        "termination": "drained"
+      },
+      "run": 3,
+      "selected": [],
+      "unmatched": []
+    },
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "4c508df2ca0c8ab17da11df35dfd46a34fb754cf37982958dd70e2304a17f0ab",
+          "events.jsonl": "f487924a4fee606b449cc2061cb05c49ce2e3f845ad5a55309f47e05c58d6a50",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+        },
+        "stats_sha256": "aa015b7488c94e94b5275bf3a42f488571bc88b64d631394e69bb1ae76f8ec2f"
+      },
+      "kind": "candidate",
+      "matches": [
+        {
+          "id": "d000009",
+          "tx": 9,
+          "wire_nth": 1
+        }
+      ],
+      "observation": {
+        "oracle": {
+          "bytes_equal": true,
+          "delivery_event_count": 12,
+          "errors": [
+            "simulation did not complete and drain its channel"
+          ],
+          "first_mismatch": null,
+          "ok": false,
+          "recovered_bytes": 12,
+          "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": true
+        },
+        "outcome": "unknown",
+        "protocol_complete": true,
+        "reason": "simulation_time_limit",
+        "signature": null,
+        "termination": "time_limit"
+      },
+      "run": 4,
+      "selected": [
+        "d000009"
+      ],
+      "unmatched": []
+    },
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "c103b11d58944b149a4ad376ae13fa25a8783644ccb636273925a2a61f923fe3",
+          "events.jsonl": "c0adba9d294159f347a304bf29e666240735c36e42312bafe7bca2591499a567",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+        },
+        "stats_sha256": "1f4802d9eb92740405a24cddc8123c00dee2f3c4fa5b7bebd16ba19f5f6b60c4"
+      },
+      "kind": "candidate",
+      "matches": [
+        {
+          "id": "d000003",
+          "tx": 3,
+          "wire_nth": 1
+        }
+      ],
+      "observation": {
+        "oracle": {
+          "bytes_equal": true,
+          "delivery_event_count": 12,
+          "errors": [],
+          "first_mismatch": null,
+          "ok": true,
+          "recovered_bytes": 12,
+          "recovered_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": true
+        },
+        "outcome": "pass",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": null,
+        "termination": "drained"
+      },
+      "run": 5,
+      "selected": [
+        "d000003"
+      ],
+      "unmatched": []
+    }
+  ],
+  "global_minimum_claimed": false,
+  "initial_selected": [
+    "d000003",
+    "d000009"
+  ],
+  "input_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+  "max_runs": 100,
+  "neighborhood": "remove-one-whole-intervention-to-clean-v1",
+  "neighbors": [
+    {
+      "outcome": "unknown",
+      "reason": "simulation_time_limit",
+      "removed": "d000003",
+      "run": 4,
+      "selected": [
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "pass",
+      "reason": null,
+      "removed": "d000009",
+      "run": 5,
+      "selected": [
+        "d000003"
+      ]
+    }
+  ],
+  "reason": "unresolved_neighbor",
+  "runs_used": 5,
+  "schema": "window-courier-reduction-v1",
+  "software_version": "1.1.0",
+  "status": "unknown",
+  "target": {
+    "actual_byte": 8,
+    "expected_byte": 4,
+    "failure_class": "length_shortfall",
+    "first_mismatch": 4,
+    "input_bytes": 12,
+    "predicate": "exact-completed-output-v1",
+    "recovered_bytes": 8,
+    "recovered_sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+  },
+  "witness_sha256": "678638c22aa4eb4ae7b0bc0dd2441b4ee440706e5e2d37069e5206bff54dcfa6"
+}

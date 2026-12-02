@@ -10,12 +10,12 @@ import sys
 from . import __version__
 from .engine import GameError, Session
 from . import render
-from .storage import StorageError, export, load, save, verify
+from .storage import StorageError, export, load, read_envelope, save, verify
 
 
 def default_save(practice=None):
     root = Path(os.environ.get("XDG_DATA_HOME", str(Path.home()/".local"/"share")))
-    return root/"shutterwatch"/(f"practice-{practice}.json" if practice is not None else "campaign.json")
+    return root/"shutterwatch"/(f"practice-{practice}-r2.json" if practice is not None else "campaign-r2.json")
 
 
 def read_key():
@@ -65,6 +65,7 @@ class App:
             information = {"help": lambda: render.HELP, "?": lambda: render.HELP,
                 "goals": lambda: render.goals(self.session),
                 "inventory": lambda: render.inventory(self.session),
+                "intel": lambda: render.intel(self.session),
                 "campaign": lambda: render.campaign(self.session),
                 "brief": lambda: self.session.definition()["brief"]+"\n"+self.session.definition()["hint"],
                 "log": lambda: "\n".join(f"t{e['tick']:03d} {e['text']}" for e in (self.session.world or {}).get("log", [])) or "暂无事件。",
@@ -132,7 +133,7 @@ class App:
                     "\x1b[A": "n", "\x1b[B": "s", "\x1b[C": "e", "\x1b[D": "w",
                     ".": "wait", " ": "wait", "e": "use", "g": "take", "x": "extract",
                     "q": "quit", "\x03": "quit", "n": "n", "h": "w", "j": "s", "k": "n", "l": "e"}
-        meta = {"help", "?", "goals", "campaign", "inventory", "inspect", "brief", "log", "forecast", "journal", "export", "save"}
+        meta = {"help", "?", "goals", "campaign", "inventory", "inspect", "brief", "log", "intel", "forecast", "journal", "export", "save"}
         while True:
             self.show(clear=True)
             print("WASD/箭头移动 · C步态 · E使用 · G拿取 · X撤离 · :命令 · ?帮助 · Q保存退出", flush=True)
@@ -172,21 +173,28 @@ def replay_main(argv):
     parser.add_argument("--plain", action="store_true")
     args = parser.parse_args(argv)
     try:
-        session, frames = verify(args.file, collect_frames=args.frame is not None or args.watch)
-        print(f"VERIFIED actions={len(session.history)} digest={session.digest()} seed={session.config['seed']}")
+        envelope = read_envelope(args.file)
+        rules = envelope.get("rules")
+        replay_session, replay_render, replay_verify = Session, render, verify
+        if rules == 1:
+            from .legacy_v1.engine import Session as replay_session
+            from .legacy_v1 import render as replay_render
+            from .legacy_v1.storage import verify as replay_verify
+        session, frames = replay_verify(args.file, collect_frames=args.frame is not None or args.watch)
+        print(f"VERIFIED rules={rules} actions={len(session.history)} digest={session.digest()} seed={session.config['seed']}")
         if args.frame is not None:
             if not 0 <= args.frame < len(frames):
                 raise GameError(f"frame 须为 0–{len(frames)-1}；0 是尚未出发的状态。")
-            shown = Session(**session.config)
+            shown = replay_session(**session.config)
             shown.restore(frames[args.frame])
-            print(render.frame(shown, color=not args.plain and sys.stdout.isatty()))
+            print(replay_render.frame(shown, color=not args.plain and sys.stdout.isatty()))
         if args.watch:
             index = args.frame or 0
-            shown = Session(**session.config)
+            shown = replay_session(**session.config)
             while True:
                 shown.restore(frames[index])
                 print("\x1b[2J\x1b[H", end="")
-                print(render.frame(shown, color=not args.plain))
+                print(replay_render.frame(shown, color=not args.plain))
                 print(f"回放 {index}/{len(frames)-1} · ←/B 前一动作 · →/空格 后一动作 · Q退出", flush=True)
                 raw = read_key()
                 key_ = raw if raw.startswith("\x1b") else raw.lower()

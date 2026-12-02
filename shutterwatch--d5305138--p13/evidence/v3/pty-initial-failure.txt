@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tools/check_pty.py", line 189, in <module>
+    main()
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/tools/check_pty.py", line 156, in main
+    assert '(20,6)' in heard.decode() and 't175' in heard.decode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

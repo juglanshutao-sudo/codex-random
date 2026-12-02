@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "Tiny finite capacity 200",
+  "description": "",
+  "units": {
+    "position": "m",
+    "force": "N",
+    "moment": "N*m"
+  },
+  "reference_origin": [
+    0.0,
+    0.0
+  ],
+  "outline": [],
+  "contacts": [
+    {
+      "id": "single",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        0.0
+      ],
+      "mu": 0.0,
+      "normal_cap": 1e-200,
+      "enabled": true
+    }
+  ],
+  "load_cases": [
+    {
+      "id": "zero",
+      "wrench": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

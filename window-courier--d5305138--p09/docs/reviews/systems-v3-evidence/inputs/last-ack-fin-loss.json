@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "copies": [],
+      "match": {
+        "epoch": 0,
+        "kind": "ACK",
+        "nth": 1,
+        "seq": 2
+      }
+    },
+    {
+      "copies": [],
+      "match": {
+        "epoch": 0,
+        "kind": "FIN",
+        "nth": 1,
+        "seq": 3
+      }
+    },
+    {
+      "copies": [],
+      "match": {
+        "epoch": 0,
+        "kind": "ACK",
+        "nth": 1,
+        "seq": 3
+      }
+    }
+  ],
+  "schema": "window-courier-faults-v1"
+}

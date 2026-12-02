@@ -87,10 +87,35 @@ def _distance_squared(point,poly):
 
 
 def _sqrt_upper(value):
+    """Smallest finite binary64 at least sqrt(value), without a float(value).
+
+    Choose the root's binary64 grid, then ceil its significand using integer
+    arithmetic. This handles subnormal roots and squared values outside the
+    float range without walking ULPs. See v3/docs/ops-v3-001.md for the proof.
+    """
+    try:value=Q(value)
+    except (ValueError,OverflowError) as exc:
+        raise ValueError('squared distance must be finite') from exc
+    if value<0:raise ValueError('squared distance must be nonnegative')
     if not value:return 0.0
-    result=math.sqrt(float(value))
-    while _q(result)*_q(result)<value:result=math.nextafter(result,math.inf)
-    return result
+    numerator,denominator=value.numerator,value.denominator
+    exponent=numerator.bit_length()-denominator.bit_length()
+    # Correct the bit-length estimate to floor(log2(value)), exactly.
+    if exponent>=0:
+        if numerator<denominator<<exponent:exponent-=1
+    elif numerator<<(-exponent)<denominator:exponent-=1
+    root_exponent=exponent//2
+    if root_exponent>1023:raise OverflowError('distance has no finite binary64 upper bound')
+    quantum=max(root_exponent-52,-1074)
+    if quantum>=0:denominator<<=2*quantum
+    else:numerator<<=-2*quantum
+    significand=math.isqrt(numerator//denominator)
+    if significand*significand*denominator<numerator:significand+=1
+    # significand <= 2**53, hence float(significand) is exact. ldexp is
+    # exact on this representable grid; a carry above max-finite must fail.
+    try:return math.ldexp(float(significand),quantum)
+    except OverflowError as exc:
+        raise OverflowError('distance has no finite binary64 upper bound') from exc
 
 
 def _model(design):

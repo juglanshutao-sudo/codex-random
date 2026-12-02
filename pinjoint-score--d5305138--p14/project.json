@@ -4,15 +4,15 @@
   "slot": "P14",
   "title": "纸偶动作谱 · Pinjoint Score",
   "category": "D",
-  "core_mechanism": "Reusable normalized task-space gesture clips with ordered retiming/blending, explicit contact ownership, compatible-rig transfer and constrained rigid IK; self-contained editable plans and exact export replay",
+  "core_mechanism": "可复用标准化任务空间动作片段，按层重定时/替换/叠加/渐变/保持，明确接触所有权后约束刚性 IK；自包含计划在相容骨架之间复用并精确导出重放",
   "path": "pinjoint-score--d5305138--p14",
   "owner": "/root/p14",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "1.1.0",
   "run": "python3 -m pinjoint render examples/v3/performance.json --out my-performance",
   "demo": "outputs/v3/performance/animation.mp4",
   "preview": "outputs/v3/performance/contact-sheet.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/creative-v3.md",
   "research": false,
   "demand_evidence": [
     {
@@ -71,10 +71,10 @@
     "evidence/v3/workflow-commands.json"
   ],
   "iteration_state": {
-    "V0": "executed",
-    "V1": "implemented",
-    "V2": "author corrections executed; P14-CR-001/002 pending independent recheck",
-    "V3": "implemented reusable gesture composition; pending independent review"
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
   },
   "references": [
     "https://docs.blender.org/manual/en/4.2/animation/constraints/tracking/ik_solver.html",
@@ -84,5 +84,106 @@
     "https://docs.blender.org/manual/en/5.3/grease_pencil/modifiers/deform/armature.html",
     "https://docs.blender.org/manual/en/5.0/editors/nla/sidebar.html"
   ],
-  "owner_report": "docs/owner-report-v3.md"
+  "owner_report": "docs/owner-report-v3.md",
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "iteration_state": {
+      "V0": "executed",
+      "V1": "implemented",
+      "V2": "author corrections executed; P14-CR-001/002 pending independent recheck",
+      "V3": "implemented reusable gesture composition; pending independent review"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Reusable normalized task-space gesture clips with ordered retiming/blending, explicit contact ownership, compatible-rig transfer and constrained rigid IK; self-contained editable plans and exact export replay",
+  "current_mechanism": "可复用标准化任务空间动作片段，按层重定时/替换/叠加/渐变/保持，明确接触所有权后约束刚性 IK；自包含计划在相容骨架之间复用并精确导出重放",
+  "run_cwd": "pinjoint-score--d5305138--p14",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/creative-v3.json",
+        "reviewer": "/root/review_creative",
+        "role": "independent creative, interaction, numerical geometry reviewer",
+        "verdict": "pass",
+        "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+        "reviewed_project_tree": "e6a8ed80d5a8c895aab1864f818a968a2387d171",
+        "canonical_source_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+        "report_sha256": "de7e724364ad7bd657958c249f7f5a7e99c65cfbaa2efea48bc2ae7856b33ad0",
+        "findings": [
+          {
+            "id": "P14-CR-001",
+            "severity": "Important",
+            "status": "closed",
+            "closure_reviewer": "/root/review_creative"
+          },
+          {
+            "id": "P14-CR-002",
+            "severity": "Important",
+            "status": "closed",
+            "closure_reviewer": "/root/review_creative"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/creative-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/creative-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/v3/results.json",
+    "evidence/v3/final-verification.json",
+    "docs/reviews/creative-v3.md"
+  ],
+  "verification_summary": "23 项作者测试；新 9 秒/216 帧作品；独立评审完整编辑/组合/53 帧范围重放与解析仿射 oracle，216 帧几何核验；两个 Important 均原人关闭，四片完整解码。",
+  "negative_results": [
+    "接触冲突显式选择 later 仍可能出现约 1.9849 位移和 125 个未解目标；选择拥有者不保证连续性。",
+    "不可达片段保留约 1.3860 末端残差，激烈相邻关键帧会真实触发连续性诊断。"
+  ],
+  "limitations": [
+    "JSON/CLI 创作工具，无拖动 GUI；烘焙网格间是声明近似，有限帧检查不保证全时间；解码和多帧查看不等于实时播放。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "2eda0a10777512c1997b4032547a3e7e59931999e1564e07476bfdae61040ae2",
+    "reviewed_commits": [
+      "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

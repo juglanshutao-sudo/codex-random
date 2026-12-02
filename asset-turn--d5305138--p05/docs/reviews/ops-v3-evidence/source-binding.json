@@ -1,0 +1,140 @@
+{
+  "commit": "41def9adb283d26b043b7d760696a442818f4b72",
+  "project": "asset-turn--d5305138--p05",
+  "project_tree": "6930bd98d85cc1b350fcccaa7d01313c5f74f3aa",
+  "source_sha256": "10d67315a6aa859f0bc93898445a48e59f92257f2b40a9c0e77cea98f957ed5b",
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "5a6162125c1c2b9c739f81c7f277095757f2e2f03cc2f7e880ecade14fdce88d",
+      "bytes": 6525
+    },
+    {
+      "path": "counter.py",
+      "mode": "100644",
+      "sha256": "ca0209fa71155ff834472f139ddf401208d79f4ad86f15bdbb12d3245f5c9fb9",
+      "bytes": 10420
+    },
+    {
+      "path": "desk.py",
+      "mode": "100644",
+      "sha256": "061003223ef951fa8e5d5e4fd39a8cce85a007080844ecaf8eb498fb13952a2f",
+      "bytes": 6137
+    },
+    {
+      "path": "docs/design.md",
+      "mode": "100644",
+      "sha256": "3622bdbc96308f24ec4c9a37d645790aca32b7bf4e06e0855b1bc6b817c8b37e",
+      "bytes": 2624
+    },
+    {
+      "path": "docs/plan-v3.md",
+      "mode": "100644",
+      "sha256": "4eee700c4e81a6b5afa9a033956aea30756a77ab7de247722b084a5f36169770",
+      "bytes": 2362
+    },
+    {
+      "path": "evidence/demo.json",
+      "mode": "100644",
+      "sha256": "2aadb64a5bb30f0040641f9860385e8a6e871c3b984b425ccfefac7215de4c3d",
+      "bytes": 5560
+    },
+    {
+      "path": "evidence/v0-green.txt",
+      "mode": "100644",
+      "sha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
+      "bytes": 98
+    },
+    {
+      "path": "evidence/v0-red.txt",
+      "mode": "100644",
+      "sha256": "cf1303478648d49e62a86f830180ea2bfea917f230189baedd82e1c4f41f1f61",
+      "bytes": 1181
+    },
+    {
+      "path": "evidence/v1-tests.txt",
+      "mode": "100644",
+      "sha256": "e36ada3e128fed9eff80fc5e99764b618299f5ea40aec5374f9226af7d327604",
+      "bytes": 728
+    },
+    {
+      "path": "evidence/v3-planning.json",
+      "mode": "100644",
+      "sha256": "caedf127ff2761cb235af621ebd87b237e8f102a838da7e5bdd0730494dd5a86",
+      "bytes": 5257
+    },
+    {
+      "path": "evidence/v3-red.txt",
+      "mode": "100644",
+      "sha256": "a53f4af020987d98645fad685c04f3d7144fa9ea6e5fbb4fad3f84b530a48a4f",
+      "bytes": 669
+    },
+    {
+      "path": "evidence/v3-tests.txt",
+      "mode": "100644",
+      "sha256": "78c4498a8d095259584435c5d0c26fe88b8827e30b39b800080b1e56ed61659a",
+      "bytes": 1329
+    },
+    {
+      "path": "evidence/v3-v1-recheck.json",
+      "mode": "100644",
+      "sha256": "ce45c5052f8d8383955a28d91f835f63e095880836ab4a269cf712b88df90ee8",
+      "bytes": 399
+    },
+    {
+      "path": "examples/demo.py",
+      "mode": "100644",
+      "sha256": "196164db4f4effd50fef5222939b63dae9caec8580b05bdbab5bdade99ccf897",
+      "bytes": 2876
+    },
+    {
+      "path": "examples/planning.py",
+      "mode": "100644",
+      "sha256": "ce898fbc80501a61a34cb94eb4000fcdedca705b0d201657775da374b200565e",
+      "bytes": 3490
+    },
+    {
+      "path": "journal.py",
+      "mode": "100644",
+      "sha256": "609d80001c444400eeeace12cb804ad42a8645137d732a826b65697ff78ea5fb",
+      "bytes": 1067
+    },
+    {
+      "path": "planner.py",
+      "mode": "100644",
+      "sha256": "982a1dc6e195b61812806d8b23325262ce3539ac0cdc9c6f6c0f46275c408664",
+      "bytes": 3103
+    },
+    {
+      "path": "tests/test_counter.py",
+      "mode": "100644",
+      "sha256": "c9718ccd0dacaed6439d0e00ac158fd4b190d55a2589d1037f4b0bafb1f588c9",
+      "bytes": 4314
+    },
+    {
+      "path": "tests/test_journal.py",
+      "mode": "100644",
+      "sha256": "c7d39c3010c0053f85091f53a1a7b21e64f27756eb1817a8a6740a05eaccfaf8",
+      "bytes": 794
+    },
+    {
+      "path": "tests/test_plan_cli.py",
+      "mode": "100644",
+      "sha256": "875f5adead9188ba60621078a6ce298c068ba8dfeec59821290ca2f1d9e42f07",
+      "bytes": 4594
+    },
+    {
+      "path": "tests/test_planner.py",
+      "mode": "100644",
+      "sha256": "87643823207e1c796e4d2da5b26f28367cc3ad7845fd8824b83104a06c7f68f5",
+      "bytes": 3071
+    }
+  ],
+  "excluded_bookkeeping": [
+    "docs/iterations.md",
+    "docs/owner-report.md",
+    "project.json",
+    "docs/reviews/**"
+  ]
+}

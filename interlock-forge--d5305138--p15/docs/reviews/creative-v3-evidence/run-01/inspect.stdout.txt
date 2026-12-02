@@ -1,0 +1,33 @@
+Reviewer interlock: 45.6 mm / revision 3
+64 voxels / lattice [4, 4, 4] / nominal mm [45.6, 45.6, 45.6]
+Goals: {"first_key": "B", "min_first_level": 3}
+Manufacturing: {"inset_mm": 0.17, "method": "whole-piece orthogonal erosion", "pitch_mm": 11.4, "units": "mm"}
+Fingerprint: 112803a941ae166bb97c2c2a44175a08f174866fe9df6b606c893c007a7d60c5
+  A: 10 voxels / #d59837
+  B: 8 voxels / #287c7a
+  C: 17 voxels / #c55b45
+  D: 29 voxels / #526784
+
+Z=0 (X increases right, Y increases upward)
+D C C A
+D C C A
+D C C C
+C C C C
+
+Z=1 (X increases right, Y increases upward)
+D D A A
+D C C C
+D C C C
+D D D D
+
+Z=2 (X increases right, Y increases upward)
+D D A A
+D A A B
+D D B B
+D D B B
+
+Z=3 (X increases right, Y increases upward)
+D D A A
+D D B B
+D D B D
+D D D D

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "name": "Treatment allocation",
+  "plate": {
+    "rows": 4,
+    "columns": 6,
+    "plate_id": "CUSTOM-01"
+  },
+  "samples": [
+    {
+      "sample_id": "Vehicle-01",
+      "label": "Vehicle specimen 1",
+      "treatment": "Vehicle",
+      "biological_replicate": "B01",
+      "technical_replicates": 2,
+      "metadata": {}
+    },
+    {
+      "sample_id": "Vehicle-02",
+      "label": "Vehicle specimen 2",
+      "treatment": "Vehicle",
+      "biological_replicate": "B02",
+      "technical_replicates": 2,
+      "metadata": {}
+    },
+    {
+      "sample_id": "Low dose-01",
+      "label": "Low dose specimen 1",
+      "treatment": "Low dose",
+      "biological_replicate": "B01",
+      "technical_replicates": 2,
+      "metadata": {}
+    },
+    {
+      "sample_id": "Low dose-02",
+      "label": "Low dose specimen 2",
+      "treatment": "Low dose",
+      "biological_replicate": "B02",
+      "technical_replicates": 2,
+      "metadata": {}
+    },
+    {
+      "sample_id": "High dose-01",
+      "label": "High dose specimen 1",
+      "treatment": "High dose",
+      "biological_replicate": "B01",
+      "technical_replicates": 2,
+      "metadata": {}
+    },
+    {
+      "sample_id": "High dose-02",
+      "label": "High dose specimen 2",
+      "treatment": "High dose",
+      "biological_replicate": "B02",
+      "technical_replicates": 2,
+      "metadata": {}
+    }
+  ],
+  "reserved": [],
+  "edge_exclusion": 0,
+  "controls": [
+    {
+      "control_id": "BLANK",
+      "label": "BLANK",
+      "kind": "blank",
+      "wells": [
+        "A1"
+      ]
+    }
+  ],
+  "fixed_samples": [],
+  "constraints": {
+    "no_adjacent_biological": true,
+    "no_adjacent_treatment": false,
+    "max_biological_per_column": null,
+    "max_biological_per_row": null,
+    "max_treatment_per_column": null,
+    "max_treatment_per_row": null
+  },
+  "weights": {
+    "row": 1.0,
+    "column": 1.0,
+    "adjacent_treatment": 0.35,
+    "adjacent_biological": 1.0
+  },
+  "notes": "Edit this synthetic example to match your experiment. Technical wells are not independent biological replicates."
+}

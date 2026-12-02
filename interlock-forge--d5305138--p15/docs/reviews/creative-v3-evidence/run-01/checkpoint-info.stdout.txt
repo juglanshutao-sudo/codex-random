@@ -1,0 +1,86 @@
+{
+  "version": "1.1.0",
+  "recipe_hash": "112803a941ae166bb97c2c2a44175a08f174866fe9df6b606c893c007a7d60c5",
+  "title": "Reviewer interlock: 45.6 mm",
+  "mode": "analysis",
+  "problem": {
+    "max_depth": 40,
+    "radius": 6,
+    "max_group": 3
+  },
+  "allowances": {
+    "max_nodes": 50000,
+    "max_states": 100000,
+    "max_work": 5000000,
+    "max_seconds": 240.0
+  },
+  "status": "solved",
+  "reason": "certificate_found",
+  "finished": true,
+  "active_phase": "complete",
+  "search_work_units": 108190,
+  "search_seconds": 2.122640492005303,
+  "tasks": [
+    {
+      "kind": "full_disassembly",
+      "status": "solved",
+      "reason": "certificate_found",
+      "expanded": 1172,
+      "discovered": 5996,
+      "frontier": 4823,
+      "active_expansion": true,
+      "pending_admission": false,
+      "work": {
+        "admissions": 5995,
+        "blocked": 50019,
+        "candidate_queries": 100537,
+        "depth_clips": 0,
+        "duplicates": 44523,
+        "expanded": 1172,
+        "group_queries": 92196,
+        "radius_clips": 0,
+        "ray_queries": 8341,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 107704
+      },
+      "discovery_digest_sha256": "8154aecbb081f0c0355f037b10e3a0e8ee1f6262a93b6f5aec844ab83d987c77",
+      "parent_digest_sha256": "d4549bb76256c188cff922294a59598700a974f58127183aaaaa344d246bb5c3"
+    },
+    {
+      "kind": "first_release",
+      "status": "solved",
+      "reason": "certificate_found",
+      "expanded": 6,
+      "discovered": 28,
+      "frontier": 21,
+      "active_expansion": true,
+      "pending_admission": false,
+      "work": {
+        "admissions": 27,
+        "blocked": 382,
+        "candidate_queries": 453,
+        "depth_clips": 0,
+        "duplicates": 44,
+        "expanded": 6,
+        "group_queries": 420,
+        "radius_clips": 0,
+        "ray_queries": 33,
+        "strict_checks": 0,
+        "strict_rejections": 0,
+        "units": 486
+      },
+      "discovery_digest_sha256": "734d445c8895cbe7d12fe02cd68c62d209933889bef742b8c4221edf33d6df40",
+      "parent_digest_sha256": "a50fa065dadc6b4fd673716898d3d2033e236b4cd38d56d7cbe7b57816d920da"
+    }
+  ],
+  "runtime": {
+    "checkpoint_loads": 4,
+    "geometry_rebuilds": 5,
+    "parent_edges_validated": 6027,
+    "policy_states_validated": 1147,
+    "setup_seconds": 0.3105136189988116
+  },
+  "loaded_file_sha256": "95da9ffd3446402684623a18cdde174d9132f0fbdb5eb3ece396915f1e34db2d",
+  "checksum_scope": "accidental damage detection; no authentication against deliberately resealed search history"
+}

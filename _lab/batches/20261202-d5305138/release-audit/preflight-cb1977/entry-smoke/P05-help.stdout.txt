@@ -1,0 +1,33 @@
+usage: desk.py [-h] [--db DB] [--at AT]
+               {asset,kit,reserve,adjust,cancel,checkout,return,quarantine,repair,tick,find-slot,plan,show-plan,book-plan,report,audit,export,import}
+               ...
+
+Asset Turn | shared equipment, custody and booking journal
+
+positional arguments:
+  {asset,kit,reserve,adjust,cancel,checkout,return,quarantine,repair,tick,find-slot,plan,show-plan,book-plan,report,audit,export,import}
+    asset               register one serialized item
+    kit                 define a fixed kit from existing assets
+    reserve             reserve one asset or kit
+    adjust              atomically reschedule an open reservation
+    cancel              release a reservation or withdraw from queue
+    checkout            hand over every item on the reservation
+    return              accept one item from an open checkout
+    quarantine          remove an item from service
+    repair              release a repaired item
+    tick                advance time and reconcile waiting/overdue bookings
+    find-slot           find all whole-kit start ranges for a duration
+    plan                save a named availability snapshot; revise with
+                        --revision N
+    show-plan           reopen a saved snapshot without recomputing it
+    book-plan           reserve the saved earliest slot after revalidation
+    report              show holdings, repair, reservations and wait reasons
+    audit               show committed operations and their consequences
+    export              export a versioned JSON backup to a new file
+    import              restore a verified JSON backup into an empty counter
+
+options:
+  -h, --help            show this help message and exit
+  --db DB               SQLite counter file
+  --at AT               effective UTC time (default current minute); use tick
+                        to advance explicitly

@@ -1,4 +1,4 @@
-# P08 V3 owner handoff — 1.1.0
+# P08 V3 owner handoff — 1.1.1
 
 Project `20261202-d5305138-P08`, category **C**, owner `/root/p08`, directory `wrench-fixture--d5305138--p08/`. Status remains **implemented_pending_review**. This is the same project and original owner, following explicit V3 authorization. No Git mutations, shared registry edits, subagents, browser or hardware claims were made.
 
@@ -19,15 +19,27 @@ The selected mathematics exploits this model's single moment equality. HiGHS sup
 | Printable folio and study plot | `wrench_fixture/adaptive_render.py`, `v3/make_figures.py` |
 | Independent exponential small-case truth | `v3/oracle.py` — no production imports or LP |
 | Frozen comparison and full reproducibility | `v3/study.py`, `v3/reproduce.py` |
-| New tests | `tests/test_adaptive.py` —21 meaningful tests, original26 retained |
+| New tests | `tests/test_adaptive.py` —21 V3 tests; `tests/test_rounding.py` —8 repair regressions; original26 retained |
 | Reading / results / visual observations | `v3/docs/references.md`, `results.md`, `visual-check.md` |
 | Stable binding without mutable metadata cycles | `v3/manifests.py`, `source-manifest.json`, `artifact-manifest.json` |
 
 `analyze` retains V1 fixed-angle behavior, alpha/rho and separation evidence for compatibility and fair comparison. Original `demo/` and historical `evidence/` products are preserved; new V1 regressions go under `v3/evidence/v1-regression/`. The old owner report is retained at `v3/docs/v1-owner-snapshot.md` with explicit historical status.
 
+## Independent finding P08-OPS-V3-001 — author repair, closure pending
+
+The original reviewer found an accepted-input hang: one origin contact with mu0 and cap1e-200/1e-300, budget1 and tolerance0. The author reproduced both 4-second timeouts before changing production code. The cap1e-100 control returned exit3. Evidence is preserved under `v3/evidence/ops-v3-001/red-*`; prior1.1.0 author execution records were archived in `prior-v1.1.0/`.
+
+Version1.1.1 replaces `sqrt(float(exact_squared_gap))` plus a linear nextafter walk with integer binade selection, exact rational scaling, `isqrt`, one ceiling comparison and exact `ldexp`. The result is the smallest finite binary64 upper square root. Zero, subnormals, min-normal, adjacent-float interiors, finite roots with overflowing squares, max-finite and nonfinite arguments are covered. A value with no finite binary64 upper bound raises explicitly; no accepted-contact minimum was added. The existing independent replayer is byte unchanged and still checks the returned and preceding floats through exact rational squares. The proof is in `v3/docs/ops-v3-001.md`.
+
+The reviewer also pointed to the renderer's analogous conversion. The author actually reproduced a zero history curve while the repaired certificate said1e-200 N. The renderer now uses the tight upward bound and explicit axis-unit scaling. Two default-render paths, at1e-200 and the smallest positive binary64, keep their nonzero bounds and visible outer segments while displaying BUDGET EXHAUSTED. Both final PNGs were actually reopened after complete reproduction.
+
+Fresh original probes all return exit3 in0.745–0.832 s, preserve exact gap=cap² and display=cap, and pass independent replay. The8 new tests include600 adjacent-float interior values and actual default-figure artist/pixel checks. Full55 tests, all original workflows and36 study rows were rerun. Only the two timing fields changed across study rows; areas, error values, statuses and call counts are unchanged (`study-regression.json`). Installed-copy checks include the original1e-300 trigger and standard-library replay.
+
+The34 top-level command records include a probe script whose3 bounded CLI subprocesses are separately logged. There are also2 default-render trigger commands and5 installed-copy checks. `P08-OPS-V3-001` remains pending the original reviewer's actual verification; the author does not close an Important finding.
+
 ## Fresh execution evidence
 
-Complete current reproduction: **2026-12-02 12:15:45.345537–12:16:30.515351 UTC**.
+Complete current reproduction: **2026-12-02 15:08:08.151882–15:09:15.989864 UTC**.
 
 Environment: Python3.12.16, NumPy2.3.5, SciPy1.17.0, Matplotlib3.10.8.
 
@@ -39,14 +51,14 @@ python v3/manifests.py
 
 | Actual check | Result / raw evidence |
 |---|---|
-| Full unittest suite | **47 passed** = unchanged26 V1 +21 V3; `v3/evidence/tests.txt` |
+| Full unittest suite | **55 passed** = unchanged26 V1 +21 V3 +8 numerical/render regressions; `v3/evidence/tests.txt` |
 | Original CLI regression | **9 workflows**, actual all exit0; complete original/reopened report equality |
 | New CLI | **13 workflows**, expected success, budget exit3, binding/tamper exit4, invalid-input exit2 |
-| Process accounting | **29 recorded subprocesses**, every actual exit equals its expected exit; `v3/evidence/reproduce.json` |
+| Process accounting | **34 recorded top-level subprocesses**, every actual exit equals its expected exit; `v3/evidence/reproduce.json` |
 | Independent small-case study | **18 pairs /36 rows** over frozen8 cases; exact containment checked against independent product-edge oracle |
-| Package installation | Actual wheel build/install to `out/v3-package-check/`; **3 installed-copy operations** including refine and standalone replay |
+| Package installation | Actual wheel build/install to `out/v3-package-check/`; **5 installed-copy operations** including refine and standalone replay |
 | Standard-library replay | Fresh subprocess blocks all NumPy/SciPy/Matplotlib imports during audit; installed-copy audit also verifies no numeric library was loaded |
-| Visuals | Four final PNGs actually opened after the current reproduction; notes in `v3/docs/visual-check.md` |
+| Visuals | Six final PNGs actually opened after the current reproduction; notes in `v3/docs/visual-check.md` |
 | Manifest independence | Real mutations in an isolated copy; mutable metadata leaves source digest unchanged, production mutation changes it; `v3/evidence/manifest-independence.json` |
 
 The main reproduction log contains exact arguments, cwd, stdout/stderr and expected/actual return codes. Build/install used the already installed dependencies with `--no-deps --no-build-isolation`; it does not claim dependency installation on a clean disconnected machine. Source code contains no absolute workspace-path dependency.
@@ -88,7 +100,7 @@ The frozen matrix is in `v3/docs/design.md`. Complete reference sets come from p
 
 The last row has a complete inner set according to the independent oracle, but the production outer evidence is still loose. V3 correctly refuses to claim the requested0.05 N target. The thin rotated fixture has a similar negative result at8 queries. Easy symmetric cases show no accuracy improvement.
 
-The exact work costs time: four-contact construction at budgets8/16/32 measured approximately **53.3/195.9/268.7 ms** for V3 versus **17.6/32.2/61.9 ms** for V1; independent replay adds26.7/132.7/207.8 ms. These are one-run observations, baseline first, not a statistically established speed ranking. The original rounded baseline also has a retained small negative signed area error at32 directions; it is not silently clamped to zero. Details and all rows: `v3/docs/results.md`, `v3/evidence/study.csv`.
+The exact work costs time: four-contact construction at budgets8/16/32 measured approximately **66.2/314.5/283.3 ms** for V3 versus **15.5/36.5/105.3 ms** for V1; independent replay adds27.0/168.4/259.3 ms. These are one-run observations, baseline first, not a statistically established speed ranking. The original rounded baseline also has a retained small negative signed area error at32 directions; it is not silently clamped to zero. Details and all rows: `v3/docs/results.md`, `v3/evidence/study.csv`.
 
 ### Actual ill-scaling counterexample
 
@@ -116,7 +128,7 @@ Root reported that the earlier real initial review ran extensive checks, but its
 - The new certificates prove support-subproblem optima and polygon enclosures. V1 minimum-normal, alpha/rho optimal upper bounds still depend on HiGHS status.
 - Fixed contacts, one rigid planar body, static Coulomb model; no elastic preload, shared actuators, contact formation, stress/pressure or dynamics.
 - Exact fallback can cost quadratic work in contact count; rational arithmetic and independent replay add overhead. Input budget/contact/file limits are documented. The small truth oracle is exponential and deliberately capped.
-- Four current render examples were visually inspected; no all-platform/font/extreme-density visual guarantee. No browser/hardware checks.
+- Six current render examples were visually inspected; no all-platform/font/extreme-density visual guarantee. No browser/hardware checks.
 - Checksums cannot authenticate who ran a program or its timing; raw execution records remain author evidence until independent reproduction.
 
-V3 is implemented and frozen for root to pin and return to **the original review_ops** for a real final review. The owner does not self-approve or invent V2/final-review completion. The strongest reviewer attacks are rehashed malformed certificates, degenerate/near-empty sets, edited design bindings, the bad-scaling input, and the distinction between a valid coarse enclosure and meeting the requested target.
+Version1.1.1 is author-frozen for root to pin and return to **the original review_ops** to verify P08-OPS-V3-001 and the final review. The owner does not self-approve or invent V2/final-review completion. The strongest reviewer attacks are rehashed malformed certificates, degenerate/near-empty sets, edited design bindings, the bad-scaling input, and the distinction between a valid coarse enclosure and meeting the requested target.

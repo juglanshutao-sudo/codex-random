@@ -33,8 +33,8 @@ def write(path,value):path.write_text(json.dumps(value,ensure_ascii=False,indent
 def run():
     sources=source_paths(ROOT);rows=entries(ROOT,sources)
     exclude=['project.json','README.md','docs/owner-report.md','docs/iterations.md','docs/reviews/**','v3/docs/results.md',
-             'v3/docs/visual-check.md','execution logs','generated manifests themselves','historical evidence/*manifest.json']
-    source={'schema_version':1,'version':'1.1.0','kind':'stable listed source and frozen input models',
+             'v3/docs/visual-check.md','v3/docs/ops-v3-001.md','execution logs','generated manifests themselves','historical evidence/*manifest.json']
+    source={'schema_version':1,'version':'1.1.1','kind':'stable listed source and frozen input models',
         'owner_source_sha256':digest(rows),'excluded_mutable_records':exclude,'files':rows,
         'binding_note':'This is not a Git commit/tree. Root binds all final bytes and independent review separately.'}
     write(ROOT/'v3/source-manifest.json',source)
@@ -43,8 +43,12 @@ def run():
         artifact_paths.extend(p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in {'.json','.csv','.svg','.png','.md'})
     for name in ['study.json','study.csv','bad-scaling.json','bad-scaling-design.json','bad-scaling-replay.json','wrong-design-replay.json','tampered-certificate.json','tampered-replay.json']:
         artifact_paths.append('v3/evidence/'+name)
+    repair='v3/evidence/ops-v3-001'
+    for folder in ['green','render-green-200','render-green-subnormal','installed-tiny']:
+        artifact_paths.extend(p.relative_to(ROOT).as_posix() for p in (ROOT/repair/folder).rglob('*') if p.is_file() and p.suffix in {'.json','.csv','.svg','.png'})
+    artifact_paths.extend(p.relative_to(ROOT).as_posix() for p in (ROOT/repair).glob('tiny-cap-*.json'))
     art=entries(ROOT,sorted(set(artifact_paths)))
-    write(ROOT/'v3/artifact-manifest.json',{'schema_version':1,'version':'1.1.0','kind':'fixed current output artifacts',
+    write(ROOT/'v3/artifact-manifest.json',{'schema_version':1,'version':'1.1.1','kind':'fixed current output artifacts',
         'artifacts_sha256':digest(art),'owner_source_sha256':source['owner_source_sha256'],'files':art,
         'excluded':['reviews','project.json','owner reports','iteration/status records','runtime command logs','all manifest files'],
         'binding_note':'Rebuilding results intentionally changes this artifact snapshot; metadata/review updates do not. Full delivery bytes belong to Git tree.'})
@@ -55,7 +59,7 @@ def run():
             destination=probe/name;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,destination)
         before=digest(entries(probe,source_paths(probe)))
         changed=[]
-        for name in ['project.json','docs/owner-report.md','docs/iterations.md','docs/reviews/new-review.json','v3/source-manifest.json','v3/artifact-manifest.json']:
+        for name in ['project.json','docs/owner-report.md','docs/iterations.md','docs/reviews/new-review.json','v3/docs/ops-v3-001.md','v3/source-manifest.json','v3/artifact-manifest.json']:
             p=probe/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('changed mutable record\n');changed.append(name)
         after=digest(entries(probe,source_paths(probe)))
         p=probe/'wrench_fixture/certified.py';p.write_bytes(p.read_bytes()+b'\n# actual mutation in isolated manifest probe\n')

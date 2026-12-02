@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/review_creative",
+  "recorded_at_utc": "2026-12-02T15:30:11.118441+00:00",
+  "actually_viewed": [
+    "delivery-01/conservative-chapter-samples.png",
+    "delivery-01/legacy-chapter-samples.png",
+    "delivery-01/comparison-20s.png",
+    "delivery-01/comparison-42s.png",
+    "delivery-01/comparison-63s.png",
+    "outputs/v3/conservative-print-preview.png",
+    "outputs/v3/prints/03-afterimage.png"
+  ],
+  "observations": [
+    "The newly decoded 12-time treatment and original sheets show clearly separated pigment marks growing into curls in chapter I; broad opposing ribbons meet across the center in chapter II; the tails become long narrow diagonal/near-parallel traces with two curled ends in chapter III. At56,64,71 seconds the transformation grows slower, consistent with the afterimage goal rather than a new dramatic episode.",
+    "The actual paired20s,42s,63s frames retain the same overall trajectory. At20s the treatment curls have softer inner bands. At42s the control has several stronger nested fine striations in the elongated heads; treatment remains smoother. At63s the left/control upper blue curl has finer tooth-like inner lines than the right/treatment, while the long outside arcs remain similarly readable. This supports a tradeoff; conservation does not demonstrate general filament fidelity or visual superiority.",
+    "The three treatment print layouts have consistent margins, small lower typography and the sequence separation/exchange/afterimage. No cropping or overlapped labels observed in the preview. Pixel/DPI claims are separately checked from each actual PNG.",
+    "The original movie and the V3 controlled comparison are distinct dye settings; the original is float32/bilinear while both V3 candidates are float64/RT0, so original-versus-treatment differences are not a clean two-method experiment.",
+    "All three movies fully decoded, selected actual frames viewed, no realtime playback or sound claimed.",
+    "Public V3 README preceded final image viewing; this is not claimed as a new blind aesthetic experiment.",
+    "本轮另实际打开完整 4200×2800 的 03-afterimage.png：赭色左卷与青蓝右卷由长斜向双色带连接，上方留白和下方中英标题、时间、种子均完整；中央细线局部变柔，符合配对抽帧看到的细纹损失。未进行物理打印。"
+  ]
+}

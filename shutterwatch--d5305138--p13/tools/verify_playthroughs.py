@@ -20,14 +20,17 @@ def payload(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', type=Path, default=ROOT/'.runs/verification')
+    parser.add_argument('--output', type=Path, default=ROOT/'.runs/v3/verification')
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for name, expected in [('tutorial','won'),('capture','captured'),('retreat','retreated'),('campaign','campaign')]:
+    cases = [('tutorial','won'),('capture','captured'),('retreat','retreated'),('campaign','campaign'),
+             ('cooperation-capture','captured'),('cooperation-escape','retreated'),('deadline','failed')]
+    for name, expected in cases:
         path = out/f'{name}-replay.json'
-        run(['--new','--hub','--no-save','--plain','--quiet','--script',ROOT/f'examples/{name}.commands',
+        practice = ['--practice',4] if name.startswith('cooperation-') else ['--practice',5] if name=='deadline' else []
+        run(practice+['--new','--hub','--no-save','--plain','--quiet','--script',ROOT/f'examples/{name}.commands',
              '--expect',expected,'--export',path],out/f'{name}-terminal.txt')
         run(['replay',path],out/f'{name}-verification.txt')
         data = payload(path)
@@ -54,6 +57,23 @@ def main():
     assert restored['actions']==full['actions']
     summary['resume'] = dict(split_after_actions=split, identical_actions=True, identical_final_digest=True,
                              final_digest=restored['final_digest'], separate_processes=True)
+    cooperative = payload(out/'cooperation-escape-replay.json')
+    commands = [e['command'] for e in cooperative['actions']]
+    summary['cooperation_resume'] = []
+    for split_tick in (157,159):
+        split = next(i+1 for i,e in enumerate(cooperative['actions']) if e['public']['tick']==split_tick)
+        prefix, suffix = out/f'case-{split_tick}-before.commands', out/f'case-{split_tick}-after.commands'
+        prefix.write_text('\n'.join(commands[:split])+'\n')
+        suffix.write_text('\n'.join(commands[split:])+'\n')
+        mid, replay = out/f'case-{split_tick}-save.json', out/f'case-{split_tick}-resumed.json'
+        run(['--practice',4,'--new','--hub','--save',mid,'--plain','--quiet','--script',prefix],out/f'case-{split_tick}-save-terminal.txt')
+        run(['--save',mid,'--plain','--quiet','--script',suffix,'--expect','retreated','--export',replay],out/f'case-{split_tick}-resume-terminal.txt')
+        resumed_case = payload(replay)
+        assert resumed_case['actions']==cooperative['actions']
+        assert resumed_case['final_digest']==cooperative['final_digest']
+        summary['cooperation_resume'].append(dict(tick=split_tick, split_after_actions=split,
+            queued_report=split_tick==157, active_perimeter=split_tick==159,
+            identical_actions=True, identical_final_digest=True, separate_processes=True))
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print('ALL PLAYTHROUGHS AND PROCESS-BOUNDARY RESUME VERIFIED',flush=True)
 

@@ -1,0 +1,58 @@
+{
+  "status": "search_exhausted",
+  "message": "No feasible layout found within 2 candidates × 10000 swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.",
+  "details": [
+    {
+      "candidate": 0,
+      "seed": 10714606029737581431,
+      "feasible": false,
+      "objective": null,
+      "initial_objective": 1.9442708333333334,
+      "initial_hard_violations": 79,
+      "best_hard_violations": 5,
+      "initialization": {
+        "schema_version": 1,
+        "method": "random",
+        "status": "not_requested",
+        "reason": "explicit_random_baseline",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "nodes": 0,
+        "work": 0,
+        "backtracks": 0,
+        "prunes": 0,
+        "work_model": "not_requested",
+        "work_breakdown": {}
+      },
+      "attempted_swaps": 10000,
+      "evaluated": 10000,
+      "accepted": 5059
+    },
+    {
+      "candidate": 1,
+      "seed": 10981379223355065363,
+      "feasible": false,
+      "objective": null,
+      "initial_objective": 1.9291666666666665,
+      "initial_hard_violations": 72,
+      "best_hard_violations": 10,
+      "initialization": {
+        "schema_version": 1,
+        "method": "random",
+        "status": "not_requested",
+        "reason": "explicit_random_baseline",
+        "node_limit": 20000,
+        "work_limit": 5000000,
+        "nodes": 0,
+        "work": 0,
+        "backtracks": 0,
+        "prunes": 0,
+        "work_model": "not_requested",
+        "work_breakdown": {}
+      },
+      "attempted_swaps": 10000,
+      "evaluated": 10000,
+      "accepted": 5010
+    }
+  ]
+}

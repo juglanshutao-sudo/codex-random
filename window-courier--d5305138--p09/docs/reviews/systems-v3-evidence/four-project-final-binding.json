@@ -1,0 +1,125 @@
+{
+  "reviewer": "/root/review_systems",
+  "implementation_participation": false,
+  "checked_commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+  "all_matched": true,
+  "projects": [
+    {
+      "commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+      "project": "window-courier--d5305138--p09",
+      "project_tree": "c4c9bf8d36298139cec3aa679d4f6da58d073f1e",
+      "source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+      "excluded_bookkeeping": [
+        "docs/iterations.md",
+        "docs/owner-report.md",
+        "project.json",
+        "docs/reviews/**"
+      ],
+      "file_count": 789,
+      "expected_source_sha256": "345a815d281d6c82681544c273e0416c0916c9bab8ccab66e68ac051d8f968f4",
+      "workspace_mismatches": [],
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "e5d1f53f4497c15384729409c86830cf6f62b050",
+        "window-courier--d5305138--p09"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T14:40:33.139730+00:00",
+      "finished_utc": "2026-12-02T14:40:36.357326+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "25682f55ac537f3947ba22c9b6118a93afb82815c18b0baaa21c9f5ff2ab940d",
+      "stderr": "",
+      "source_matches": true
+    },
+    {
+      "commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+      "project": "borrow-lens--d5305138--p10",
+      "project_tree": "7113b2c4dec8b049f97c2940054673395d662e38",
+      "source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+      "excluded_bookkeeping": [
+        "docs/iterations.md",
+        "docs/owner-report.md",
+        "project.json",
+        "docs/reviews/**"
+      ],
+      "file_count": 124,
+      "expected_source_sha256": "8a207bf19f62859907a38a7948f522075de287a1ed9b63a75416dcb200b22b3b",
+      "workspace_mismatches": [],
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "e5d1f53f4497c15384729409c86830cf6f62b050",
+        "borrow-lens--d5305138--p10"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T14:40:33.140545+00:00",
+      "finished_utc": "2026-12-02T14:40:33.851142+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "bb85171f4be8a257d39e08ea1474f39aaf92e62e33835d8aab9ebda59d428b3b",
+      "stderr": "",
+      "source_matches": true
+    },
+    {
+      "commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+      "project": "boundary-vault--d5305138--p11",
+      "project_tree": "4954215c05135e390defcabda126277175c2c45e",
+      "source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+      "excluded_bookkeeping": [
+        "docs/iterations.md",
+        "docs/owner-report.md",
+        "project.json",
+        "docs/reviews/**"
+      ],
+      "file_count": 77,
+      "expected_source_sha256": "05d4fa15246998846917de8431d31f6d2223954e10b789334015f3a7dd6f34b1",
+      "workspace_mismatches": [],
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "e5d1f53f4497c15384729409c86830cf6f62b050",
+        "boundary-vault--d5305138--p11"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T14:40:33.140911+00:00",
+      "finished_utc": "2026-12-02T14:40:33.657324+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "27640b6cda3199cbe459a8d53afa2616e65894d4f89e038ff20e44a847be7dd3",
+      "stderr": "",
+      "source_matches": true
+    },
+    {
+      "commit": "e5d1f53f4497c15384729409c86830cf6f62b050",
+      "project": "history-witness--d5305138--p12",
+      "project_tree": "014b1654cfc250baf44491aec43c7c4515954973",
+      "source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+      "excluded_bookkeeping": [
+        "docs/iterations.md",
+        "docs/owner-report.md",
+        "project.json",
+        "docs/reviews/**"
+      ],
+      "file_count": 203,
+      "expected_source_sha256": "fe03a035b7409c354c44ad326a4e97bd72e8fd1e772630c6d3202c56650487b3",
+      "workspace_mismatches": [],
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "_lab/batches/20261202-d5305138/source_manifest.py",
+        "e5d1f53f4497c15384729409c86830cf6f62b050",
+        "history-witness--d5305138--p12"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random",
+      "started_utc": "2026-12-02T14:40:33.141399+00:00",
+      "finished_utc": "2026-12-02T14:40:34.198266+00:00",
+      "exit_code": 0,
+      "stdout_sha256": "f3c50ed37c092f622570009974357b9057a79e1675987d5b926edd1a42938b3a",
+      "stderr": "",
+      "source_matches": true
+    }
+  ],
+  "scope": "Only source bindings for P10/P11/P12; their accepted final mechanisms were not retested."
+}

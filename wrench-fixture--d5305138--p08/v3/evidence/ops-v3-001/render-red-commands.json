@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_rounding.py",
+      "-v",
+      "-k",
+      "default_render"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... \n  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200) ... ERROR\n  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324) ... ERROR\n\n======================================================================\nERROR: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py\", line 132, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible\n    history = next(a for a in fig.axes if a.get_title().startswith('03'))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n\n======================================================================\nERROR: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py\", line 132, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible\n    history = next(a for a in fig.axes if a.get_title().startswith('03'))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n\n----------------------------------------------------------------------\nRan 1 test in 2.174s\n\nFAILED (errors=2)\n"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "v3/evidence/ops-v3-001/tiny-cap-200.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--out",
+      "v3/evidence/ops-v3-001/render-red-200"
+    ],
+    "exit_code": 3,
+    "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-200; independent replay passed\nSaved v3/evidence/ops-v3-001/render-red-200/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+    "stderr": ""
+  }
+]

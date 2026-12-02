@@ -1,0 +1,27 @@
+{
+  "grid": [
+    31,
+    22
+  ],
+  "seed": 3619,
+  "steps": 31,
+  "dt": 0.27,
+  "cfl_limit": 0.61,
+  "divergence_linf": 6.106226635438361e-16,
+  "relative_longdouble_mass_error": 3.623183205728324e-17,
+  "initial_peak": 0.9461930242116035,
+  "final_peak": 0.9183873125662803,
+  "minimum": 0.0,
+  "total_scalar_subcycles": 93,
+  "maximum_outgoing_cfl": 0.5108192889677947,
+  "constant_scalar_error": 5.551115123125783e-17,
+  "zero_velocity_exact_identity": true,
+  "two_cell_known_ssp2_answer": [
+    [
+      0.8200000000000001,
+      0.18000000000000002
+    ]
+  ],
+  "over_256_subcycles_rejected": "Scalar transport requires more than 256 subcycles.",
+  "method": "corner streamfunction analytic discrete-curl divergence; independently summed conserved scalar; no pressure/flux implementation used as oracle"
+}

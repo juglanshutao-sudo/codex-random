@@ -1,0 +1,21 @@
+usage: plate-ledger [-h] [--version]
+                    {template,explain,plan,validate,export,compare,select} ...
+
+Seeded constrained plate allocation, independent audit and printable atlas.
+
+positional arguments:
+  {template,explain,plan,validate,export,compare,select}
+    template            Write an editable starting specification
+    explain             Check necessary feasibility conditions without
+                        optimizing
+    plan                Optimize, freeze, independently validate and export
+    validate            Reopen and independently verify frozen plan and
+                        optional CSV
+    export              Reopen frozen plan and regenerate a bundle
+    compare             Compare candidates from verified plans
+    select              Freeze another recorded feasible candidate with an
+                        explicit reason
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

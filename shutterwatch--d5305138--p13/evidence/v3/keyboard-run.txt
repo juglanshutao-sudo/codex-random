@@ -1,0 +1,76 @@
+{
+  "transport": "real POSIX PTY",
+  "terminal": {
+    "columns": 80,
+    "rows": 40
+  },
+  "cases": [
+    {
+      "name": "keys-light-save-help",
+      "inputs": [
+        "d",
+        "c",
+        "RIGHT ARROW",
+        "d",
+        "d",
+        "w",
+        "w",
+        "e",
+        ":",
+        "save /workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/.runs/v3/pty/tutorial.json",
+        " ",
+        "?",
+        " ",
+        "q"
+      ],
+      "player": [
+        6,
+        6
+      ],
+      "tick": 14,
+      "digest": "525e41869f88a9443fccbbf8c9757cb49b8464870c3f67a12c43f3b4792c689e",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-process-reopen",
+      "identical_digest": true,
+      "exit_code": 0
+    },
+    {
+      "name": "dated-cooperation-intel",
+      "inputs": [
+        ":",
+        "intel",
+        " ",
+        ":",
+        "wait 2",
+        ":",
+        "intel",
+        " ",
+        ":",
+        "export /workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/.runs/v3/pty/case-replay.json",
+        " ",
+        "q"
+      ],
+      "tick": 165,
+      "post": [
+        15,
+        8
+      ],
+      "phase": "aged",
+      "digest": "ce9a4e8c73cb0177986df2030ce7a491306008e1fda3bf593b550d30a5d2187e",
+      "exit_code": 0
+    },
+    {
+      "name": "replay-forward-back",
+      "frame": 45,
+      "inputs": [
+        "RIGHT ARROW",
+        "LEFT ARROW",
+        "q"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "status": "passed"
+}

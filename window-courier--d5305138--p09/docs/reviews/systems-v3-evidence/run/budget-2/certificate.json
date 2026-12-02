@@ -1,0 +1,252 @@
+{
+  "best_run": 2,
+  "best_selected": [
+    "d000001",
+    "d000002",
+    "d000004",
+    "d000006",
+    "d000008",
+    "d000009"
+  ],
+  "binding_sha256": "aac5aba446164a5f39be6cd24536f62fdc036502c5591ac3069841aada4dba39",
+  "config_sha256": "2a628000b20fd4c64b03bb7db48e2eb187337e15007fc9586fb6f8ec93dfae46",
+  "evaluations": [
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "8efcba3af5c213590f6440c24c6c530fefe59ed1194a6d3c3fe6277587d8be76",
+          "events.jsonl": "7fff88c4a2d8dfb6dc9fe715530078cdf9e4e8faacd731e7d3080e32041d0fc8",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+        },
+        "stats_sha256": "0f436ad7f05ceff7c319aa51e16727ea38b47cfb1519340d9c994b306d6b9223"
+      },
+      "kind": "baseline",
+      "observation": {
+        "oracle": {
+          "bytes_equal": false,
+          "delivery_event_count": 12,
+          "errors": [
+            "recovered bytes differ from original at offset 4",
+            "delivery stream differs from original at offset 4"
+          ],
+          "first_mismatch": 4,
+          "ok": false,
+          "recovered_bytes": 12,
+          "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": false
+        },
+        "outcome": "target_failure",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": {
+          "actual_byte": 0,
+          "expected_byte": 4,
+          "failure_class": "byte_substitution",
+          "first_mismatch": 4,
+          "input_bytes": 12,
+          "predicate": "exact-completed-output-v1",
+          "recovered_bytes": 12,
+          "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+        },
+        "termination": "drained"
+      },
+      "run": 1
+    },
+    {
+      "fingerprint": {
+        "files": {
+          "decisions.json": "8efcba3af5c213590f6440c24c6c530fefe59ed1194a6d3c3fe6277587d8be76",
+          "events.jsonl": "7fff88c4a2d8dfb6dc9fe715530078cdf9e4e8faacd731e7d3080e32041d0fc8",
+          "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "recovered.bin": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+        },
+        "stats_sha256": "0f436ad7f05ceff7c319aa51e16727ea38b47cfb1519340d9c994b306d6b9223"
+      },
+      "kind": "candidate",
+      "matches": [
+        {
+          "id": "d000001",
+          "tx": 1,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000002",
+          "tx": 2,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000004",
+          "tx": 4,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000006",
+          "tx": 6,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000008",
+          "tx": 8,
+          "wire_nth": 1
+        },
+        {
+          "id": "d000009",
+          "tx": 9,
+          "wire_nth": 1
+        }
+      ],
+      "observation": {
+        "oracle": {
+          "bytes_equal": false,
+          "delivery_event_count": 12,
+          "errors": [
+            "recovered bytes differ from original at offset 4",
+            "delivery stream differs from original at offset 4"
+          ],
+          "first_mismatch": 4,
+          "ok": false,
+          "recovered_bytes": 12,
+          "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891",
+          "source_bytes": 12,
+          "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+          "trace_bytes_equal": false
+        },
+        "outcome": "target_failure",
+        "protocol_complete": true,
+        "reason": null,
+        "signature": {
+          "actual_byte": 0,
+          "expected_byte": 4,
+          "failure_class": "byte_substitution",
+          "first_mismatch": 4,
+          "input_bytes": 12,
+          "predicate": "exact-completed-output-v1",
+          "recovered_bytes": 12,
+          "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+        },
+        "termination": "drained"
+      },
+      "run": 2,
+      "selected": [
+        "d000001",
+        "d000002",
+        "d000004",
+        "d000006",
+        "d000008",
+        "d000009"
+      ],
+      "unmatched": []
+    }
+  ],
+  "global_minimum_claimed": false,
+  "initial_selected": [
+    "d000001",
+    "d000002",
+    "d000004",
+    "d000006",
+    "d000008",
+    "d000009"
+  ],
+  "input_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+  "max_runs": 2,
+  "neighborhood": "remove-one-whole-intervention-to-clean-v1",
+  "neighbors": [
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000001",
+      "run": null,
+      "selected": [
+        "d000002",
+        "d000004",
+        "d000006",
+        "d000008",
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000002",
+      "run": null,
+      "selected": [
+        "d000001",
+        "d000004",
+        "d000006",
+        "d000008",
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000004",
+      "run": null,
+      "selected": [
+        "d000001",
+        "d000002",
+        "d000006",
+        "d000008",
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000006",
+      "run": null,
+      "selected": [
+        "d000001",
+        "d000002",
+        "d000004",
+        "d000008",
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000008",
+      "run": null,
+      "selected": [
+        "d000001",
+        "d000002",
+        "d000004",
+        "d000006",
+        "d000009"
+      ]
+    },
+    {
+      "outcome": "unknown",
+      "reason": "reducer_run_budget",
+      "removed": "d000009",
+      "run": null,
+      "selected": [
+        "d000001",
+        "d000002",
+        "d000004",
+        "d000006",
+        "d000008"
+      ]
+    }
+  ],
+  "reason": "reducer_run_budget",
+  "runs_used": 2,
+  "schema": "window-courier-reduction-v1",
+  "software_version": "1.1.0",
+  "status": "unknown",
+  "target": {
+    "actual_byte": 0,
+    "expected_byte": 4,
+    "failure_class": "byte_substitution",
+    "first_mismatch": 4,
+    "input_bytes": 12,
+    "predicate": "exact-completed-output-v1",
+    "recovered_bytes": 12,
+    "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+  },
+  "witness_sha256": "956cb77ee04647cc5b54dc661c68876608388809216daebf24c64ddb67f8c11e"
+}

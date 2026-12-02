@@ -1,0 +1,363 @@
+{
+  "movies": {
+    "transport-comparison.mp4": {
+      "ffprobe_command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-count_frames",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "outputs/v3/transport-comparison.mp4"
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1088,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 884736,
+            "duration": "72.000000",
+            "bit_rate": "672577",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "1728",
+            "nb_read_frames": "1728",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "outputs/v3/transport-comparison.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "72.000000",
+          "size": "6074831",
+          "bit_rate": "674981",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "full_decode_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-i",
+        "outputs/v3/transport-comparison.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "full_decode_returncode": 0,
+      "full_decode_stderr": "",
+      "frame_extraction_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "outputs/v3/transport-comparison.mp4",
+        "-vf",
+        "select=eq(n\\,23)+eq(n\\,191)+eq(n\\,383)+eq(n\\,551)+eq(n\\,599)+eq(n\\,767)+eq(n\\,959)+eq(n\\,1127)+eq(n\\,1175)+eq(n\\,1343)+eq(n\\,1535)+eq(n\\,1703),scale=960:540",
+        "-fps_mode",
+        "vfr",
+        "-q:v",
+        "2",
+        "outputs/v3/frames/comparison-%02d.jpg"
+      ],
+      "boundary_extraction_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "outputs/v3/transport-comparison.mp4",
+        "-vf",
+        "select=eq(n\\,0)+eq(n\\,1727)",
+        "-fps_mode",
+        "vfr",
+        "outputs/v3/frames/comparison-boundary-%02d.png"
+      ],
+      "sha256": "5763a580e84da8c1def5ebd615cded1f432e90f3923a6874db49a83981825476"
+    },
+    "tidemarks-conservative.mp4": {
+      "ffprobe_command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-count_frames",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "outputs/v3/tidemarks-conservative.mp4"
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1920,
+            "height": 1080,
+            "coded_width": 1920,
+            "coded_height": 1088,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 40,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "time_base": "1/12288",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 884736,
+            "duration": "72.000000",
+            "bit_rate": "838169",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "1728",
+            "nb_read_frames": "1728",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "outputs/v3/tidemarks-conservative.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "72.000000",
+          "size": "7565192",
+          "bit_rate": "840576",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "full_decode_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-i",
+        "outputs/v3/tidemarks-conservative.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "full_decode_returncode": 0,
+      "full_decode_stderr": "",
+      "frame_extraction_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "outputs/v3/tidemarks-conservative.mp4",
+        "-vf",
+        "select=eq(n\\,23)+eq(n\\,191)+eq(n\\,383)+eq(n\\,551)+eq(n\\,599)+eq(n\\,767)+eq(n\\,959)+eq(n\\,1127)+eq(n\\,1175)+eq(n\\,1343)+eq(n\\,1535)+eq(n\\,1703),scale=960:540",
+        "-fps_mode",
+        "vfr",
+        "-q:v",
+        "2",
+        "outputs/v3/frames/conservative-%02d.jpg"
+      ],
+      "boundary_extraction_command": [
+        "ffmpeg",
+        "-xerror",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "outputs/v3/tidemarks-conservative.mp4",
+        "-vf",
+        "select=eq(n\\,0)+eq(n\\,1727)",
+        "-fps_mode",
+        "vfr",
+        "outputs/v3/frames/conservative-boundary-%02d.png"
+      ],
+      "sha256": "b8ee94c38f162a1098383ac5ce200505e058b63235cb14a56f7cb7740d9078d3"
+    }
+  },
+  "prints": {
+    "01-separation.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "02-exchange.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "03-afterimage.png": {
+      "size": [
+        4200,
+        2800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  },
+  "rows": 3456,
+  "contiguous_both_methods": true,
+  "continuous_pair_state_chain": true,
+  "mass_summary": {
+    "bounded-maccormack": {
+      "max_total_relative_mass_residual": 0.045142556953307246,
+      "final_total_relative_mass_residual": 0.04313248653357877,
+      "final_signed_total_mass_residual": 0.007246535494305047,
+      "final_mass": 0.08090185623622875,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 600.0876738480247,
+      "scalar_subcycles": 2021
+    },
+    "fct-mc-ssp2": {
+      "max_total_relative_mass_residual": 5.024215236220276e-15,
+      "final_total_relative_mass_residual": 1.8585610550936904e-15,
+      "final_signed_total_mass_residual": -3.122502256758253e-16,
+      "final_mass": 0.07365532074192341,
+      "final_expected_mass": 0.07365532074192371,
+      "deposited_mass": 0.16800643961631095,
+      "transport_seconds": 1684.5928678349965,
+      "scalar_subcycles": 5300
+    }
+  },
+  "same_original_flow_at_all_six_boundaries": true,
+  "sample_seconds": [
+    1,
+    8,
+    16,
+    23,
+    25,
+    32,
+    40,
+    47,
+    49,
+    56,
+    64,
+    71
+  ],
+  "playback_performed": false
+}

@@ -1,0 +1,12 @@
+usage: __main__.py [-h] {track,study,escape-study} ...
+
+Simulate a position-controlled planar three-link arm.
+
+positional arguments:
+  {track,study,escape-study}
+    track               track an equally spaced x,y CSV
+    study               reproduce the frozen experiment
+    escape-study        reproduce targeted V3 paired experiments
+
+options:
+  -h, --help            show this help message and exit

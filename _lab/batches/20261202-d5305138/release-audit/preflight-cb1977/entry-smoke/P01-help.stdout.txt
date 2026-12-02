@@ -1,0 +1,11 @@
+usage: __main__.py [-h] --out OUT {case,study,calibration} config
+
+Propagate bounded correlated voltage errors through a divider.
+
+positional arguments:
+  {case,study,calibration}
+  config
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT

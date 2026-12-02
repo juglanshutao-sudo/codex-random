@@ -1,0 +1,15 @@
+{
+  "bytes_equal": false,
+  "delivery_event_count": 12,
+  "errors": [
+    "recovered bytes differ from original at offset 4",
+    "delivery stream differs from original at offset 4"
+  ],
+  "first_mismatch": 4,
+  "ok": false,
+  "recovered_bytes": 12,
+  "recovered_sha256": "b6391f3cf8445aab0f5c5a261bd1f6a41104a1baba647a6504d803dae456b5be",
+  "source_bytes": 12,
+  "source_sha256": "e0a51b03bb6ea46418c0bd3679f250fea8d09f1fafd4b86d5e868ec4c1eb1232",
+  "trace_bytes_equal": false
+}

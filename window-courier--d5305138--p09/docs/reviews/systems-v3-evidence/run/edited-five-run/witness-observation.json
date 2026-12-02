@@ -1,0 +1,77 @@
+{
+  "fingerprint": {
+    "files": {
+      "decisions.json": "88f8739a26c2be7942c3123e91e6bd54f8ce14c524f70eec4a22d8216ae50957",
+      "events.jsonl": "d63b130d91b4684507d6ac34590444743c31aa8f07a7cc7c44f278a1914bd622",
+      "input.bin": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "recovered.bin": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+    },
+    "stats_sha256": "cfeeada13030e9676b3819803d88dfa8a6f726a2a3e3e335df36f42a6f9e5897"
+  },
+  "matches": [
+    {
+      "id": "d000001",
+      "tx": 1,
+      "wire_nth": 1
+    },
+    {
+      "id": "d000004",
+      "tx": 4,
+      "wire_nth": 1
+    },
+    {
+      "id": "d000006",
+      "tx": 6,
+      "wire_nth": 1
+    },
+    {
+      "id": "d000008",
+      "tx": 8,
+      "wire_nth": 1
+    },
+    {
+      "id": "d000009",
+      "tx": 9,
+      "wire_nth": 1
+    }
+  ],
+  "observation": {
+    "oracle": {
+      "bytes_equal": false,
+      "delivery_event_count": 12,
+      "errors": [
+        "recovered bytes differ from original at offset 4",
+        "delivery stream differs from original at offset 4"
+      ],
+      "first_mismatch": 4,
+      "ok": false,
+      "recovered_bytes": 12,
+      "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891",
+      "source_bytes": 12,
+      "source_sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "trace_bytes_equal": false
+    },
+    "outcome": "target_failure",
+    "protocol_complete": true,
+    "reason": null,
+    "signature": {
+      "actual_byte": 0,
+      "expected_byte": 4,
+      "failure_class": "byte_substitution",
+      "first_mismatch": 4,
+      "input_bytes": 12,
+      "predicate": "exact-completed-output-v1",
+      "recovered_bytes": 12,
+      "recovered_sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+    },
+    "termination": "drained"
+  },
+  "selected": [
+    "d000001",
+    "d000004",
+    "d000006",
+    "d000008",
+    "d000009"
+  ],
+  "unmatched": []
+}

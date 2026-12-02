@@ -1,0 +1,61 @@
+{
+  "guarded_decision": {
+    "at": 6,
+    "copies": [
+      {
+        "delay": 1
+      },
+      {
+        "delay": 101
+      }
+    ],
+    "epoch": 0,
+    "kind": "DATA",
+    "nth": 1,
+    "rule": "late-DATA-choice",
+    "seq": 3,
+    "tx": 7,
+    "wire_hex": "57430101000000000003000180f42abbda"
+  },
+  "guarded_match": {
+    "id": "d000008",
+    "tx": 7,
+    "wire_nth": 1
+  },
+  "intended": {
+    "at": 6,
+    "copies": [
+      {
+        "delay": 1
+      },
+      {
+        "delay": 101
+      }
+    ],
+    "epoch": 0,
+    "kind": "DATA",
+    "nth": 1,
+    "rule": "late-DATA-choice",
+    "seq": 3,
+    "tx": 8,
+    "wire_hex": "57430101000000000003000180f42abbda"
+  },
+  "naive_tx8": {
+    "at": 7,
+    "copies": [
+      {
+        "delay": 1
+      },
+      {
+        "delay": 101
+      }
+    ],
+    "epoch": 0,
+    "kind": "ACK",
+    "nth": 1,
+    "rule": "late-DATA-choice",
+    "seq": 3,
+    "tx": 8,
+    "wire_hex": "574301030000000000030000a895e3a0"
+  }
+}

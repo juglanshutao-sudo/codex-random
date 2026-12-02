@@ -1,6 +1,6 @@
 {
-  "started_utc": "2026-12-02T12:15:45.345537+00:00",
-  "version": "1.1.0",
+  "started_utc": "2026-12-02T15:08:08.151882+00:00",
+  "version": "1.1.1",
   "commands": [
     {
       "command": [
@@ -16,7 +16,20 @@
       "expected_exit": 0,
       "exit_code": 0,
       "stdout": "",
-      "stderr": "test_bad_scaling_still_has_exact_support_evidence (test_adaptive.AdaptiveAdversarialChecks.test_bad_scaling_still_has_exact_support_evidence) ... ok\ntest_exact_endpoint_is_a_point (test_adaptive.AdaptiveAdversarialChecks.test_exact_endpoint_is_a_point) ... ok\ntest_independent_product_edge_oracle_across_nonzero_slices (test_adaptive.AdaptiveAdversarialChecks.test_independent_product_edge_oracle_across_nonzero_slices) ... ok\ntest_invalid_budget_tolerance_and_geometry_are_rejected (test_adaptive.AdaptiveAdversarialChecks.test_invalid_budget_tolerance_and_geometry_are_rejected) ... ok\ntest_lp_runtime_failure_uses_proven_exact_fallback (test_adaptive.AdaptiveAdversarialChecks.test_lp_runtime_failure_uses_proven_exact_fallback) ... ok\ntest_origin_change_requires_moment_shear (test_adaptive.AdaptiveAdversarialChecks.test_origin_change_requires_moment_shear) ... ok\ntest_rehashed_lp_residual_and_target_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_lp_residual_and_target_tampering_rejected) ... ok\ntest_rehashed_polygon_history_and_count_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_polygon_history_and_count_tampering_rejected) ... ok\ntest_report_roundtrip_exact_and_replay_has_no_numeric_imports (test_adaptive.AdaptiveAdversarialChecks.test_report_roundtrip_exact_and_replay_has_no_numeric_imports) ... ok\ntest_rotation_matches_independent_geometry (test_adaptive.AdaptiveAdversarialChecks.test_rotation_matches_independent_geometry) ... ok\ntest_translated_coordinate_frame_preserves_exact_slice (test_adaptive.AdaptiveAdversarialChecks.test_translated_coordinate_frame_preserves_exact_slice) ... ok\ntest_geometry_edit_is_si_and_roundtrips (test_adaptive.AdaptivePersistenceChecks.test_geometry_edit_is_si_and_roundtrips) ... ok\ntest_real_refine_replay_cli_and_wrong_binding (test_adaptive.AdaptivePersistenceChecks.test_real_refine_replay_cli_and_wrong_binding) ... ok\ntest_budget_is_not_goal_success (test_adaptive.ExactAdaptiveChecks.test_budget_is_not_goal_success) ... ok\ntest_changed_design_rejects_old_report (test_adaptive.ExactAdaptiveChecks.test_changed_design_rejects_old_report) ... ok\ntest_diagonal_segment_requires_distance_check (test_adaptive.ExactAdaptiveChecks.test_diagonal_segment_requires_distance_check) ... ok\ntest_disabled_point_needs_no_lp (test_adaptive.ExactAdaptiveChecks.test_disabled_point_needs_no_lp) ... ok\ntest_empty_slice_tiny_outside_is_exact (test_adaptive.ExactAdaptiveChecks.test_empty_slice_tiny_outside_is_exact) ... ok\ntest_exact_diamond_enclosure_and_replay (test_adaptive.ExactAdaptiveChecks.test_exact_diamond_enclosure_and_replay) ... ok\ntest_rectangle_has_known_exact_area (test_adaptive.ExactAdaptiveChecks.test_rectangle_has_known_exact_area) ... ok\ntest_tamper_rehashed_support_and_allocation (test_adaptive.ExactAdaptiveChecks.test_tamper_rehashed_support_and_allocation) ... ok\ntest_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 8.176s\n\nOK\n"
+      "stderr": "test_bad_scaling_still_has_exact_support_evidence (test_adaptive.AdaptiveAdversarialChecks.test_bad_scaling_still_has_exact_support_evidence) ... ok\ntest_exact_endpoint_is_a_point (test_adaptive.AdaptiveAdversarialChecks.test_exact_endpoint_is_a_point) ... ok\ntest_independent_product_edge_oracle_across_nonzero_slices (test_adaptive.AdaptiveAdversarialChecks.test_independent_product_edge_oracle_across_nonzero_slices) ... ok\ntest_invalid_budget_tolerance_and_geometry_are_rejected (test_adaptive.AdaptiveAdversarialChecks.test_invalid_budget_tolerance_and_geometry_are_rejected) ... ok\ntest_lp_runtime_failure_uses_proven_exact_fallback (test_adaptive.AdaptiveAdversarialChecks.test_lp_runtime_failure_uses_proven_exact_fallback) ... ok\ntest_origin_change_requires_moment_shear (test_adaptive.AdaptiveAdversarialChecks.test_origin_change_requires_moment_shear) ... ok\ntest_rehashed_lp_residual_and_target_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_lp_residual_and_target_tampering_rejected) ... ok\ntest_rehashed_polygon_history_and_count_tampering_rejected (test_adaptive.AdaptiveAdversarialChecks.test_rehashed_polygon_history_and_count_tampering_rejected) ... ok\ntest_report_roundtrip_exact_and_replay_has_no_numeric_imports (test_adaptive.AdaptiveAdversarialChecks.test_report_roundtrip_exact_and_replay_has_no_numeric_imports) ... ok\ntest_rotation_matches_independent_geometry (test_adaptive.AdaptiveAdversarialChecks.test_rotation_matches_independent_geometry) ... ok\ntest_translated_coordinate_frame_preserves_exact_slice (test_adaptive.AdaptiveAdversarialChecks.test_translated_coordinate_frame_preserves_exact_slice) ... ok\ntest_geometry_edit_is_si_and_roundtrips (test_adaptive.AdaptivePersistenceChecks.test_geometry_edit_is_si_and_roundtrips) ... ok\ntest_real_refine_replay_cli_and_wrong_binding (test_adaptive.AdaptivePersistenceChecks.test_real_refine_replay_cli_and_wrong_binding) ... ok\ntest_budget_is_not_goal_success (test_adaptive.ExactAdaptiveChecks.test_budget_is_not_goal_success) ... ok\ntest_changed_design_rejects_old_report (test_adaptive.ExactAdaptiveChecks.test_changed_design_rejects_old_report) ... ok\ntest_diagonal_segment_requires_distance_check (test_adaptive.ExactAdaptiveChecks.test_diagonal_segment_requires_distance_check) ... ok\ntest_disabled_point_needs_no_lp (test_adaptive.ExactAdaptiveChecks.test_disabled_point_needs_no_lp) ... ok\ntest_empty_slice_tiny_outside_is_exact (test_adaptive.ExactAdaptiveChecks.test_empty_slice_tiny_outside_is_exact) ... ok\ntest_exact_diamond_enclosure_and_replay (test_adaptive.ExactAdaptiveChecks.test_exact_diamond_enclosure_and_replay) ... ok\ntest_rectangle_has_known_exact_area (test_adaptive.ExactAdaptiveChecks.test_rectangle_has_known_exact_area) ... ok\ntest_tamper_rehashed_support_and_allocation (test_adaptive.ExactAdaptiveChecks.test_tamper_rehashed_support_and_allocation) ... ok\ntest_exact_box_margin (test_core.AnalyticMechanics.test_exact_box_margin) ... ok\ntest_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... ok\ntest_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok\ntest_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok\ntest_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok\ntest_between_adjacent_floats_rounds_to_the_upper_one (test_rounding.UpwardSquareRoot.test_between_adjacent_floats_rounds_to_the_upper_one) ... ok\ntest_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... ok\ntest_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) ... ok\ntest_no_finite_bound_is_an_explicit_overflow (test_rounding.UpwardSquareRoot.test_no_finite_bound_is_an_explicit_overflow) ... ok\ntest_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite) ... ok\ntest_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) ... ok\ntest_value_below_the_smallest_subnormal_square_stays_positive (test_rounding.UpwardSquareRoot.test_value_below_the_smallest_subnormal_square_stays_positive) ... ok\ntest_zero_and_exact_squares_across_binary64_range (test_rounding.UpwardSquareRoot.test_zero_and_exact_squares_across_binary64_range) ... ok\ntest_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok\ntest_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok\ntest_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok\ntest_all_contacts_disabled_and_zero_load (test_workflow.IndependentPhysicalChecks.test_all_contacts_disabled_and_zero_load) ... ok\ntest_balanced_but_friction_violating (test_workflow.IndependentPhysicalChecks.test_balanced_but_friction_violating) ... ok\ntest_box_beyond_analytic_margin_fails (test_workflow.IndependentPhysicalChecks.test_box_beyond_analytic_margin_fails) ... ok\ntest_corrupted_force_rejected (test_workflow.IndependentPhysicalChecks.test_corrupted_force_rejected) ... ok\ntest_empty_and_degenerate_slice (test_workflow.IndependentPhysicalChecks.test_empty_and_degenerate_slice) ... ok\ntest_failure_witness_cannot_disprove_feasible_load (test_workflow.IndependentPhysicalChecks.test_failure_witness_cannot_disprove_feasible_load) ... ok\ntest_forged_witness_rejected (test_workflow.IndependentPhysicalChecks.test_forged_witness_rejected) ... ok\ntest_near_outside_slice_is_unknown_not_feasible (test_workflow.IndependentPhysicalChecks.test_near_outside_slice_is_unknown_not_feasible) ... ok\ntest_origin_change_preserves_physics (test_workflow.IndependentPhysicalChecks.test_origin_change_preserves_physics) ... ok\ntest_rotation_preserves_normal_optimum (test_workflow.IndependentPhysicalChecks.test_rotation_preserves_normal_optimum) ... ok\ntest_single_contact_diagnostics (test_workflow.IndependentPhysicalChecks.test_single_contact_diagnostics) ... ok\ntest_unverified_box_vertices_remain_unknown (test_workflow.IndependentPhysicalChecks.test_unverified_box_vertices_remain_unknown) ... ok\ntest_duplicate_and_nonfinite_json_rejected (test_workflow.PersistenceAndInput.test_duplicate_and_nonfinite_json_rejected) ... ok\ntest_invalid_numeric_and_schema_fields_rejected (test_workflow.PersistenceAndInput.test_invalid_numeric_and_schema_fields_rejected) ... ok\ntest_mm_and_nmm_match_si (test_workflow.PersistenceAndInput.test_mm_and_nmm_match_si) ... ok\ntest_oblique_normal_digest_survives_repeated_reopen (test_workflow.PersistenceAndInput.test_oblique_normal_digest_survives_repeated_reopen) ... ok\ntest_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.test_save_reopen_preserves_edits_and_unicode) ... ok\ntest_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 55 tests in 19.202s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "v3/underflow_probe.py",
+        "--phase",
+        "green"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "[\n  {\n    \"capacity_n\": 1e-100,\n    \"exit_code\": 3,\n    \"killed_after_4s\": false,\n    \"wall_seconds\": 0.8141857429982338\n  },\n  {\n    \"capacity_n\": 1e-200,\n    \"exit_code\": 3,\n    \"killed_after_4s\": false,\n    \"wall_seconds\": 0.7454315879986098\n  },\n  {\n    \"capacity_n\": 1e-300,\n    \"exit_code\": 3,\n    \"killed_after_4s\": false,\n    \"wall_seconds\": 0.832027589000063\n  }\n]\n",
+      "stderr": ""
     },
     {
       "command": [
@@ -288,7 +301,7 @@
       "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
       "expected_exit": 0,
       "exit_code": 0,
-      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"0cb59186253c8f3c6adf5ab16a127fdabd93ad116fcd9056a0e0ffb842b90170\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"a9680a9537ab7e21c0b6f6ddf6178cd11def660d9b0c42a3c8237f063f3165f5\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
       "stderr": ""
     },
     {
@@ -304,7 +317,7 @@
       "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
       "expected_exit": 0,
       "exit_code": 0,
-      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"0cb59186253c8f3c6adf5ab16a127fdabd93ad116fcd9056a0e0ffb842b90170\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"517583008ddc2944feec9a94a06e5cd66eb2dbf6f5e2a0594dd6a80538f4c1b3\",\n  \"report_sha256\": \"a9680a9537ab7e21c0b6f6ddf6178cd11def660d9b0c42a3c8237f063f3165f5\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 24,\n  \"history_states_checked\": 25,\n  \"area_inner_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"area_outer_exact\": \"183715273358770481755969701269723391427843222920578829893104469601666853608730864007572872554228875900336727666718619575192757968435473441555808690117751649996212459229240182768278269162099175980095896910860618068723135393134851/3713253533063097565486518118024325456484546386863981395152231021501589843794714391984970683680032680458032012608348748065050489742057504414789407145242425890182918341894376396313391078478473977192327493975196798463160352768\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
       "stderr": ""
     },
     {
@@ -469,6 +482,46 @@
     {
       "command": [
         "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/evidence/ops-v3-001/tiny-cap-200.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--out",
+        "v3/evidence/ops-v3-001/render-green-200"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-200; independent replay passed\nSaved v3/evidence/ops-v3-001/render-green-200/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wrench_fixture",
+        "refine",
+        "v3/evidence/ops-v3-001/tiny-cap-subnormal.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--out",
+        "v3/evidence/ops-v3-001/render-green-subnormal"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=5e-324; independent replay passed\nSaved v3/evidence/ops-v3-001/render-green-subnormal/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
         "v3/make_figures.py"
       ],
       "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
@@ -494,14 +547,14 @@
       "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08",
       "expected_exit": 0,
       "exit_code": 0,
-      "stdout": "Processing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: wrench-fixture\n  Building wheel for wrench-fixture (pyproject.toml): started\n  Building wheel for wrench-fixture (pyproject.toml): finished with status 'done'\n  Created wheel for wrench-fixture: filename=wrench_fixture-1.1.0-py3-none-any.whl size=48606 sha256=732ef86ebe6e68eceac9727cd2c0649037954649af2fab177f06eaf3bdbaefba\n  Stored in directory: /tmp/pip-ephem-wheel-cache-fadxevn_/wheels/55/5a/70/511819f4bca08e57eb3d92bbefcb6f6100ae43c1dc83a4781f\nSuccessfully built wrench-fixture\nInstalling collected packages: wrench-fixture\nSuccessfully installed wrench-fixture-1.1.0\n",
+      "stdout": "Processing ./.\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: wrench-fixture\n  Building wheel for wrench-fixture (pyproject.toml): started\n  Building wheel for wrench-fixture (pyproject.toml): finished with status 'done'\n  Created wheel for wrench-fixture: filename=wrench_fixture-1.1.1-py3-none-any.whl size=49362 sha256=6406c953cc4b9d758c83e1f11636d3e904469139deed4d6a6476721cc19df155\n  Stored in directory: /tmp/pip-ephem-wheel-cache-uyx1vjat/wheels/55/5a/70/511819f4bca08e57eb3d92bbefcb6f6100ae43c1dc83a4781f\nSuccessfully built wrench-fixture\nInstalling collected packages: wrench-fixture\nSuccessfully installed wrench-fixture-1.1.1\n",
       "stderr": ""
     },
     {
       "command": [
         "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
         "-c",
-        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());assert wrench_fixture.__version__=='1.1.1';from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
         "validate",
         "../v3/examples/edited_fixture.json"
       ],
@@ -515,7 +568,7 @@
       "command": [
         "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
         "-c",
-        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());assert wrench_fixture.__version__=='1.1.1';from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
         "refine",
         "../examples/opposed_jaws.json",
         "--case",
@@ -543,15 +596,52 @@
       "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
       "expected_exit": 0,
       "exit_code": 0,
-      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\",\n  \"report_sha256\": \"c369f68ca0218d178f3095468e8f0fa0773f8375133029bc0b00a1c5f015d0ee\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 8,\n  \"history_states_checked\": 9,\n  \"area_inner_exact\": \"3200\",\n  \"area_outer_exact\": \"3200\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"target_met\",\n  \"design_sha256\": \"ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8\",\n  \"report_sha256\": \"523dad046fd17400cab8153f1f103fc048b7cf6ddf95640eb3ed37b6d4c9306c\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 8,\n  \"history_states_checked\": 9,\n  \"area_inner_exact\": \"3200\",\n  \"area_outer_exact\": \"3200\",\n  \"hausdorff_squared_upper_exact\": \"0\",\n  \"target_met\": true,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());assert wrench_fixture.__version__=='1.1.1';from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))",
+        "refine",
+        "../v3/evidence/ops-v3-001/tiny-cap-300.json",
+        "--budget",
+        "1",
+        "--tolerance",
+        "0",
+        "--no-render",
+        "--out",
+        "../v3/evidence/ops-v3-001/installed-tiny"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
+      "expected_exit": 3,
+      "exit_code": 3,
+      "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-300; independent replay passed\nSaved ../v3/evidence/ops-v3-001/installed-tiny/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture.replay as rp;assert Path(rp.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());result=rp.main(sys.argv[1:]);assert not any(n in sys.modules for n in ['numpy','scipy','matplotlib']);raise SystemExit(result)",
+        "../v3/evidence/ops-v3-001/installed-tiny/design.resolved.json",
+        "../v3/evidence/ops-v3-001/installed-tiny/certificate.json"
+      ],
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/out",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"status\": \"budget_exhausted\",\n  \"design_sha256\": \"eb7a3e705895405893b859da4bd72092f79249259117100a398231773cc9dab0\",\n  \"report_sha256\": \"664464b306d9d53c876c92f11579e2edb9cf1f3371394bb5775fd65ddb4b33d3\",\n  \"method\": \"independent rational primal/upper-bound equality, boundary intersections, gift-wrap hull and full-history distance replay\",\n  \"lp_calls_in_replay\": 0,\n  \"support_certificates_checked\": 1,\n  \"history_states_checked\": 2,\n  \"area_inner_exact\": \"0\",\n  \"area_outer_exact\": \"0\",\n  \"hausdorff_squared_upper_exact\": \"36385714125121579164058463114481/36385714125121577340472559612332662432202360514804264086486396913687339219056310314802402804686114227796345399889718936593868775978512167324436429730443356955858289604780191384152549553460039399638713473064124938506225491602920797497875260619022114919931995496736354510800687165312052937084956272975837936169069826073497791360760922931692675051743219887727049160106334730392823329142139967711280283332016783042675309991998958803170596042220367848770430207344043747362706492991623664266224835069035192448520444449092785886821951870935096343833664917106220533285165348610764686913870900786035472501641804305888567549659025932596281344\",\n  \"target_met\": false,\n  \"claim_scope\": \"Exact enclosure for saved rational generator model; measurement and normalization error excluded.\"\n}\n",
       "stderr": ""
     }
   ],
-  "tests_passed": 47,
+  "tests_passed": 55,
+  "rounding_fix_no_render_cli_probes": 3,
   "v1_cli_workflows": 9,
   "v1_reopened_report_equal": true,
   "v3_cli_workflows": 13,
+  "rounding_fix_default_render_cli_probes": 2,
   "bad_scaling_max_raw_support_difference_n": 480.00000000000006,
-  "installed_copy_checks": 3,
-  "completed_utc": "2026-12-02T12:16:30.515351+00:00"
+  "installed_copy_checks": 5,
+  "completed_utc": "2026-12-02T15:09:15.989864+00:00"
 }

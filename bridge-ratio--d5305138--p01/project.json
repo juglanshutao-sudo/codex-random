@@ -4,14 +4,14 @@
   "slot": "P01",
   "title": "Bridge Ratio · 桥路比值量测",
   "category": "F",
-  "core_mechanism": "Correlated bounded divider inversion with adaptive quantile bands and independent interval-mass verification; correlated affine gain/offset calibration and exact common-gain cancellation",
+  "core_mechanism": "由公共潜变量构造相关有界分压反演；完整协方差 GUM、自适应分位区间与独立概率参考；增加相关增益/偏置校准和精确公共增益抵消",
   "path": "bridge-ratio--d5305138--p01",
   "owner": "/root/p01",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "3.0.0",
-  "run": "python -m bridge_ratio case examples/divider.json --out run",
+  "run": "python3 -m bridge_ratio calibration examples/affine-calibration.json --out calibration-run",
   "demo": "evidence/study/map.png",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/research-a-v3.md",
   "research": true,
   "demand_evidence": [
     "NIST Uncertainty Machine exposes uncertainty distributions, correlations, seeds and voltage/resistance examples: https://uncertainty.nist.gov/"
@@ -20,5 +20,133 @@
     "https://uncertainty.nist.gov/",
     "https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf/325dcaad-c15a-407c-1105-8b7f322d651c",
     "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty"
-  ]
+  ],
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Correlated bounded divider inversion with adaptive quantile bands and independent interval-mass verification; correlated affine gain/offset calibration and exact common-gain cancellation",
+  "current_mechanism": "由公共潜变量构造相关有界分压反演；完整协方差 GUM、自适应分位区间与独立概率参考；增加相关增益/偏置校准和精确公共增益抵消",
+  "run_cwd": "bridge-ratio--d5305138--p01",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/study/map.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 3,
+    "completed_independent_reviewers": 3,
+    "reports": [
+      {
+        "report": "docs/reviews/research-a-v3.json",
+        "reviewer": "/root/research_a",
+        "role": "A",
+        "verdict": "pass",
+        "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "reviewed_project_tree": "145fdfc94cb8c54cb2203149739e99c285511eb6",
+        "canonical_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+        "report_sha256": "15ebafd261f3c14fac2ac5c314fb572b9318114df6bf79b4542284fba6d9bde6",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-b-v3.json",
+        "reviewer": "/root/research_b",
+        "role": "B",
+        "verdict": "pass",
+        "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+        "reviewed_project_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+        "canonical_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+        "report_sha256": "93488c51ce161e454b04dd7b11fd32d33ab4f46f167702403a73ba58a1fecc70",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-c-v3.json",
+        "reviewer": "/root/research_c",
+        "role": "C",
+        "verdict": "pass",
+        "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+        "reviewed_project_tree": "e3453e8b3338e3399206a225f6a7a84572219383",
+        "canonical_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+        "report_sha256": "b136d9cc9fdf28200eb079dc98a7ba39e458df160e4b1c83305e37c275ca7fdd",
+        "findings": [
+          {
+            "id": "C-P01-001",
+            "severity": "informational",
+            "status": "verified_limit_retained"
+          },
+          {
+            "id": "C-P01-002",
+            "severity": "informational",
+            "status": "verified_boundary"
+          },
+          {
+            "id": "C-P01-003",
+            "severity": "informational",
+            "status": "verified_control"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/research-a-v3.json",
+    "docs/reviews/research-b-v3.json",
+    "docs/reviews/research-c-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/calibration/summary.json",
+    "evidence/study/summary.json",
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "verification_summary": "9 项作者测试；24 格原实验保留；七个校准案例及 21 文件逐字节重开；C 评审独立 8,126,464 个实现输入，A/B/C 各自通过。",
+  "negative_results": [
+    "六格达到抽样上限，H1 见证中编号为 3、8 的格点也未满足端点精度；区间概率质量与端点收敛分开陈述。",
+    "精确公共增益相消不表示实际仪器已校准；重建后的校准协议明确已知此前结果，不称盲预注册。"
+  ],
+  "limitations": [
+    "有界知识分布和声明的条件有效域；没有真实硬件或未知噪声律验证。",
+    "校准置信调整逐案例成立；两阶数值积分一致不是严格全局积分误差界。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": true,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+    "reviewed_commits": [
+      "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "c6c979e93db1efc8bfb81243f4e0ec0553d956bc"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

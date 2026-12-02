@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_rounding.py",
+    "-v",
+    "-k",
+    "default_render"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... \n  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200) ... FAIL\n  test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324) ... FAIL\n\n======================================================================\nFAIL: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=1e-200)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py\", line 134, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible\n    self.assertTrue(all(y > 0 for y in values))\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) (capacity=5e-324)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/d530513807aa/codex-random/wrench-fixture--d5305138--p08/tests/test_rounding.py\", line 134, in test_default_render_keeps_tiny_positive_error_and_force_segment_visible\n    self.assertTrue(all(y > 0 for y in values))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 2.120s\n\nFAILED (failures=2)\n"
+}

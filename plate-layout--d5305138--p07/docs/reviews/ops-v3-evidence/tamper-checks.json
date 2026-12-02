@@ -1,0 +1,36 @@
+[
+  {
+    "name": "initial-duplicate",
+    "errors": [
+      "candidate 0 initial: lost or duplicated sample units.",
+      "candidate 0 initial: fixed unit moved from B2.",
+      "Candidate 0: initial objective or hard count mismatch.",
+      "Candidate 0: claimed initialization witness violates hard constraints."
+    ]
+  },
+  {
+    "name": "initial-score",
+    "errors": [
+      "Candidate 0: initial objective or hard count mismatch."
+    ]
+  },
+  {
+    "name": "work-counter",
+    "errors": [
+      "Candidate 0: propagation work breakdown does not sum to total."
+    ]
+  },
+  {
+    "name": "work-model",
+    "errors": [
+      "Candidate 0: missing versioned propagation work model.",
+      "Malformed frozen document: ValueError: Unknown propagation work model."
+    ]
+  },
+  {
+    "name": "objective",
+    "errors": [
+      "selected: metric objective mismatch."
+    ]
+  }
+]

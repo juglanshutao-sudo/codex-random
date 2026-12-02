@@ -24,6 +24,14 @@ test_known_force_slice (test_core.AnalyticMechanics.test_known_force_slice) ... 
 test_positive_external_torque (test_core.AnalyticMechanics.test_positive_external_torque) ... ok
 test_total_friction_heuristic_counterexample (test_core.AnalyticMechanics.test_total_friction_heuristic_counterexample) ... ok
 test_vertical_optimum (test_core.AnalyticMechanics.test_vertical_optimum) ... ok
+test_between_adjacent_floats_rounds_to_the_upper_one (test_rounding.UpwardSquareRoot.test_between_adjacent_floats_rounds_to_the_upper_one) ... ok
+test_default_render_keeps_tiny_positive_error_and_force_segment_visible (test_rounding.UpwardSquareRoot.test_default_render_keeps_tiny_positive_error_and_force_segment_visible) ... ok
+test_negative_and_nonfinite_inputs_are_rejected (test_rounding.UpwardSquareRoot.test_negative_and_nonfinite_inputs_are_rejected) ... ok
+test_no_finite_bound_is_an_explicit_overflow (test_rounding.UpwardSquareRoot.test_no_finite_bound_is_an_explicit_overflow) ... ok
+test_squared_input_may_overflow_float_while_its_root_is_finite (test_rounding.UpwardSquareRoot.test_squared_input_may_overflow_float_while_its_root_is_finite) ... ok
+test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound (test_rounding.UpwardSquareRoot.test_tiny_legal_capacity_finishes_and_reopens_a_nonzero_bound) ... ok
+test_value_below_the_smallest_subnormal_square_stays_positive (test_rounding.UpwardSquareRoot.test_value_below_the_smallest_subnormal_square_stays_positive) ... ok
+test_zero_and_exact_squares_across_binary64_range (test_rounding.UpwardSquareRoot.test_zero_and_exact_squares_across_binary64_range) ... ok
 test_comparison_rejects_unequal_scenarios (test_workflow.CLIWorkflow.test_comparison_rejects_unequal_scenarios) ... ok
 test_invalid_input_and_feasibility_exit_code (test_workflow.CLIWorkflow.test_invalid_input_and_feasibility_exit_code) ... ok
 test_real_init_edit_reopen_compare (test_workflow.CLIWorkflow.test_real_init_edit_reopen_compare) ... ok
@@ -47,6 +55,6 @@ test_save_reopen_preserves_edits_and_unicode (test_workflow.PersistenceAndInput.
 test_unknown_contact_edit_rejected (test_workflow.PersistenceAndInput.test_unknown_contact_edit_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 8.176s
+Ran 55 tests in 19.202s
 
 OK

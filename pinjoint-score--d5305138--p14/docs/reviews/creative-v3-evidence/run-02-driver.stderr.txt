@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/review_p14.py", line 89, in <module>
+    cli('range-audit','audit',w/'range')
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/review_p14.py", line 24, in cli
+    def cli(name,*args,expected=0):return run(name,[sys.executable,'-m','pinjoint',*args],expected)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/review_p14.py", line 22, in run
+    assert p.returncode in (expected if isinstance(expected,tuple) else (expected,)),(name,p.stderr[-3000:],p.stdout[-1000:])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('range-audit', '', 'oint_angle_limits": true,\n    "rig_attachment": true,\n    "source_targets_consistent": true,\n    "honest_residuals": true,\n    "reported_angles_consistent": true,\n    "contact_lock": true,\n    "frame_continuity": false\n  },\n  "passed": false,\n  "max_bone_length_error": 2.220446049250313e-16,\n  "max_angle_violation_degrees": 0.0,\n  "max_anchor_error": 4.965068306494546e-16,\n  "max_source_target_error": 0.0,\n  "max_contact_error": 7.108895957933346e-16,\n  "max_residual_report_error": 2.220446049250313e-16,\n  "max_reported_angle_error_degrees": 5.684341886080802e-14,\n  "max_joint_step": 0.30918011194225514,\n  "step_threshold": 0.18,\n  "worst_joint_step": {\n    "time": 2.0,\n    "chain": "right_arm",\n    "joint": 2\n  },\n  "max_root_correction": 0.0,\n  "unresolved_chain_samples": 0,\n  "structure_errors": [],\n  "interpretation": "Finite complete data only. Geometry is recomputed from points and source contacts. Unresolved targets remain explicit; sampled continuity is not a general proof."\n}\n')

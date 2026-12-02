@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="834" viewBox="0 0 1120 834" role="img" aria-labelledby="title desc">
+<title id="title">Window Courier observed packet timeline</title>
+<desc id="desc">Arrows link actual sends and arrivals. Vertical spacing is event order; printed ticks are time. Drops and expirations are retained.</desc>
+<rect width="1120" height="834" fill="#f7f5ee"/>
+<style>text{font-family:ui-monospace,Consolas,monospace;fill:#242926}.small{font-size:12px}.label{font-size:13px}</style>
+<text x="30" y="37" font-size="24" font-weight="700">WINDOW COURIER / OBSERVED EVENTS</text>
+<text x="30" y="61" class="small">93 source bytes · 8 seq wraps · 22 retransmits · drained</text>
+<text x="30" y="90" class="small">TICK / EVENT</text><text x="270" y="90" class="label">SENDER</text><text x="760" y="90" class="label">RECEIVER</text>
+<path d="M300 105V779 M800 105V779" stroke="#8c9690" stroke-width="1"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<text x="30" y="129" class="small">     0 /     2</text>
+<circle cx="300" cy="125" r="3.5" fill="#1a716c"/>
+<text x="835" y="129" class="small">tx 1: DATA e0:s0</text>
+<text x="30" y="152" class="small">     0 /     4</text>
+<circle cx="300" cy="148" r="3.5" fill="#1a716c"/>
+<text x="835" y="152" class="small">tx 2: DATA e0:s1</text>
+<text x="30" y="175" class="small">     2 /     6</text>
+<path d="M300 148L800 171" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="175" class="small">arrive tx 2.0</text>
+<text x="30" y="198" class="small">     2 /     9</text>
+<circle cx="800" cy="194" r="3.5" fill="#a16325"/>
+<text x="835" y="198" class="small">tx 3: ACK e0:s1</text>
+<text x="30" y="221" class="small">     6 /    11</text>
+<path d="M300 125L800 217" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="221" class="small">arrive tx 1.0</text>
+<text x="30" y="244" class="small">     6 /    14</text>
+<circle cx="800" cy="240" r="3.5" fill="#a16325"/>
+<text x="835" y="244" class="small">tx 4: ACK e0:s0</text>
+<text x="30" y="267" class="small">     6 /    18</text>
+<path d="M300 125L800 263" fill="none" stroke="#b83831" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="267" class="small">arrive tx 1.1 CRC fault</text>
+<text x="30" y="290" class="small">     7 /    20</text>
+<path d="M800 240L300 286" fill="none" stroke="#b83831" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="290" class="small">arrive tx 4.0 CRC fault</text>
+<text x="30" y="313" class="small">     9 /    22</text>
+<path d="M800 194L300 309" fill="none" stroke="#b83831" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="313" class="small">arrive tx 3.0 CRC fault</text>
+<text x="30" y="336" class="small">     9 /    26</text>
+<circle cx="300" cy="332" r="3.5" fill="#1a716c"/>
+<text x="835" y="336" class="small">tx 5: DATA e0:s0</text>
+<text x="30" y="359" class="small">     9 /    27</text>
+<path d="M300 332L550 355" stroke="#b83831" stroke-dasharray="4 4" fill="none"/>
+<text x="546" y="359" fill="#b83831">×</text>
+<text x="835" y="359" class="small">tx 5: packet_drop</text>
+<text x="30" y="382" class="small">     9 /    30</text>
+<circle cx="300" cy="378" r="3.5" fill="#1a716c"/>
+<text x="835" y="382" class="small">tx 6: DATA e0:s1</text>
+<text x="30" y="405" class="small">    12 /    31</text>
+<path d="M300 378L800 401" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="405" class="small">arrive tx 6.0</text>
+<text x="30" y="428" class="small">    12 /    34</text>
+<circle cx="800" cy="424" r="3.5" fill="#a16325"/>
+<text x="835" y="428" class="small">tx 7: ACK e0:s1</text>
+<text x="30" y="451" class="small">    17 /    35</text>
+<path d="M800 424L300 447" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="451" class="small">arrive tx 7.1</text>
+<text x="30" y="474" class="small">    18 /    38</text>
+<path d="M800 424L300 470" fill="none" stroke="#b83831" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="474" class="small">arrive tx 7.0 CRC fault</text>
+<text x="30" y="497" class="small">    18 /    42</text>
+<circle cx="300" cy="493" r="3.5" fill="#1a716c"/>
+<text x="835" y="497" class="small">tx 8: DATA e0:s0</text>
+<text x="30" y="520" class="small">    20 /    44</text>
+<path d="M300 493L800 516" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="520" class="small">arrive tx 8.1</text>
+<text x="30" y="543" class="small">    20 /    47</text>
+<circle cx="800" cy="539" r="3.5" fill="#a16325"/>
+<text x="835" y="543" class="small">tx 9: ACK e0:s0</text>
+<text x="30" y="566" class="small">    21 /    48</text>
+<path d="M800 539L300 562" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="566" class="small">arrive tx 9.0</text>
+<text x="30" y="589" class="small">    21 /    51</text>
+<circle cx="300" cy="585" r="3.5" fill="#1a716c"/>
+<text x="835" y="589" class="small">tx 10: DATA e0:s2</text>
+<text x="30" y="612" class="small">    21 /    52</text>
+<path d="M300 585L550 608" stroke="#b83831" stroke-dasharray="4 4" fill="none"/>
+<text x="546" y="612" fill="#b83831">×</text>
+<text x="835" y="612" class="small">tx 10: packet_drop</text>
+<text x="30" y="635" class="small">    21 /    54</text>
+<circle cx="300" cy="631" r="3.5" fill="#1a716c"/>
+<text x="835" y="635" class="small">tx 11: DATA e0:s3</text>
+<text x="30" y="658" class="small">    21 /    55</text>
+<path d="M300 631L550 654" stroke="#b83831" stroke-dasharray="4 4" fill="none"/>
+<text x="546" y="658" fill="#b83831">×</text>
+<text x="835" y="658" class="small">tx 11: packet_drop</text>
+<text x="30" y="681" class="small">    22 /    57</text>
+<path d="M800 539L300 677" fill="none" stroke="#b83831" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="681" class="small">arrive tx 9.1 CRC fault</text>
+<text x="30" y="704" class="small">    25 /    59</text>
+<path d="M300 493L800 700" fill="none" stroke="#1a716c" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="704" class="small">arrive tx 8.0</text>
+<text x="30" y="727" class="small">    25 /    62</text>
+<circle cx="800" cy="723" r="3.5" fill="#a16325"/>
+<text x="835" y="727" class="small">tx 12: ACK e0:s0</text>
+<text x="30" y="750" class="small">    26 /    63</text>
+<path d="M800 723L300 746" fill="none" stroke="#a16325" stroke-width="1.6" opacity="0.8" marker-end="url(#arrow)"/>
+<text x="835" y="750" class="small">arrive tx 12.0</text>
+<text x="30" y="814" class="small">First 12 transmissions. Event-order vertical scale, not a time-proportional or browser screenshot.</text></svg>

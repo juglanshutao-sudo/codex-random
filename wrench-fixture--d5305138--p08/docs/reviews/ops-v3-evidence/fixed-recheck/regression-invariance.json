@@ -1,0 +1,112 @@
+{
+  "reviewer": "/root/review_ops",
+  "old_commit": "41def9adb283d26b043b7d760696a442818f4b72",
+  "new_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "unchanged_modules": [
+    {
+      "path": "wrench_fixture/model.py",
+      "sha256": "457fadfc28dd828cb1be45da900cdb05b8e9cf75e0894532845ca708c24e7534"
+    },
+    {
+      "path": "wrench_fixture/solver.py",
+      "sha256": "76ddca9873be13f9335dd75abce374868b576b463132f4b0ff1ce6c11269f4e5"
+    },
+    {
+      "path": "wrench_fixture/verify.py",
+      "sha256": "6ce0462c703294ad123ecfd29268246e38915f81a61a500f9070904946d7c876"
+    },
+    {
+      "path": "wrench_fixture/cli.py",
+      "sha256": "e1dd6b1f05317af06ed8c2f764b3e6868ca4956756e0de9d622be801fe210355"
+    },
+    {
+      "path": "wrench_fixture/replay.py",
+      "sha256": "7ddb53244b3fe357c0ec3ac8b9be79f28769d4d098ba93cb40433fa0b2e1fa5b"
+    },
+    {
+      "path": "wrench_fixture/render.py",
+      "sha256": "4ecf05142b26b1ff9c4845a25e89e3af559ec748c0b0a611cbcc52238aa400bd"
+    },
+    {
+      "path": "v3/study.py",
+      "sha256": "50c60c38547aaba836a9c941985f8ddadf1c643e76b9fb8385f9ef782a644f2c"
+    },
+    {
+      "path": "v3/oracle.py",
+      "sha256": "410474a3c91b420898bd6ceb72b83893c3e32c303479e97066170b077f71bff4"
+    }
+  ],
+  "independent_rerun_certificates_equal_except_version_and_report_hash": [
+    "case-00-budget-1.json",
+    "case-00-budget-32.json",
+    "case-00-budget-8.json",
+    "case-01-budget-1.json",
+    "case-01-budget-32.json",
+    "case-01-budget-8.json",
+    "case-02-budget-1.json",
+    "case-02-budget-32.json",
+    "case-02-budget-8.json",
+    "case-03-budget-1.json",
+    "case-03-budget-32.json",
+    "case-03-budget-8.json",
+    "case-04-budget-1.json",
+    "case-04-budget-32.json",
+    "case-04-budget-8.json",
+    "case-05-budget-1.json",
+    "case-05-budget-32.json",
+    "case-05-budget-8.json",
+    "case-06-budget-1.json",
+    "case-06-budget-32.json",
+    "case-06-budget-8.json",
+    "case-07-budget-1.json",
+    "case-07-budget-32.json",
+    "case-07-budget-8.json",
+    "case-08-budget-1.json",
+    "case-08-budget-32.json",
+    "case-08-budget-8.json",
+    "case-09-budget-1.json",
+    "case-09-budget-32.json",
+    "case-09-budget-8.json",
+    "case-10-budget-1.json",
+    "case-10-budget-32.json",
+    "case-10-budget-8.json",
+    "case-11-budget-1.json",
+    "case-11-budget-32.json",
+    "case-11-budget-8.json",
+    "case-12-budget-1.json",
+    "case-12-budget-32.json",
+    "case-12-budget-8.json",
+    "case-13-budget-1.json",
+    "case-13-budget-32.json",
+    "case-13-budget-8.json",
+    "case-14-budget-1.json",
+    "case-14-budget-32.json",
+    "case-14-budget-8.json",
+    "case-15-budget-1.json",
+    "case-15-budget-32.json",
+    "case-15-budget-8.json",
+    "case-16-budget-1.json",
+    "case-16-budget-32.json",
+    "case-16-budget-8.json",
+    "case-17-budget-1.json",
+    "case-17-budget-32.json",
+    "case-17-budget-8.json",
+    "case-18-budget-1.json",
+    "case-18-budget-32.json",
+    "case-18-budget-8.json",
+    "case-19-budget-1.json",
+    "case-19-budget-32.json",
+    "case-19-budget-8.json",
+    "case-20-budget-1.json",
+    "case-20-budget-32.json",
+    "case-20-budget-8.json",
+    "case-21-budget-1.json",
+    "case-21-budget-32.json",
+    "case-21-budget-8.json",
+    "case-22-budget-1.json",
+    "case-22-budget-32.json",
+    "case-22-budget-8.json"
+  ],
+  "owner_frozen_study_records_equal_except_timing": 36,
+  "scope": "The 69 certificate comparisons use reviewer fresh final runs. The 36-row comparison is a read-only check of both immutable author records; it is not described as an additional reviewer timing rerun."
+}

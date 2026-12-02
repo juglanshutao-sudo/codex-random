@@ -1,0 +1,962 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "asset",
+      "A",
+      "--clean",
+      "5"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:37.962472+00:00",
+    "ended": "2026-12-02T14:24:38.072723+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 1,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"asset\",\n  \"args\": {\n    \"serial\": \"A\",\n    \"clean\": 5\n  },\n  \"events\": [\n    {\n      \"event\": \"asset-added\",\n      \"target\": \"A\",\n      \"clean\": 5\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "asset",
+      "B",
+      "--clean",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.073014+00:00",
+    "ended": "2026-12-02T14:24:38.152359+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 2,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"asset\",\n  \"args\": {\n    \"serial\": \"B\",\n    \"clean\": 2\n  },\n  \"events\": [\n    {\n      \"event\": \"asset-added\",\n      \"target\": \"B\",\n      \"clean\": 2\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "kit",
+      "K",
+      "A",
+      "B"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.152906+00:00",
+    "ended": "2026-12-02T14:24:38.205314+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 3,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"kit\",\n  \"args\": {\n    \"name\": \"K\",\n    \"items\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"events\": [\n    {\n      \"event\": \"kit-added\",\n      \"target\": \"K\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ]\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "reserve",
+      "prior",
+      "P",
+      "A",
+      "2034-06-01T08:10Z",
+      "2034-06-01T08:20Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.205839+00:00",
+    "ended": "2026-12-02T14:24:38.263569+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 4,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"prior\",\n    \"person\": \"P\",\n    \"target\": \"A\",\n    \"start\": \"2034-06-01T08:10Z\",\n    \"end\": \"2034-06-01T08:20Z\",\n    \"wait\": false\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"prior\",\n      \"items\": [\n        \"A\"\n      ],\n      \"reasons\": []\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "reserve",
+      "later",
+      "P",
+      "B",
+      "2034-06-01T08:40Z",
+      "2034-06-01T08:50Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.263887+00:00",
+    "ended": "2026-12-02T14:24:38.314544+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 5,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"reserve\",\n  \"args\": {\n    \"key\": \"later\",\n    \"person\": \"P\",\n    \"target\": \"B\",\n    \"start\": \"2034-06-01T08:40Z\",\n    \"end\": \"2034-06-01T08:50Z\",\n    \"wait\": false\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"later\",\n      \"items\": [\n        \"B\"\n      ],\n      \"reasons\": []\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "find-slot",
+      "K",
+      "10",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.315238+00:00",
+    "ended": "2026-12-02T14:24:38.371207+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"as_of\": \"2034-06-01T08:00Z\",\n  \"target\": \"K\",\n  \"members\": [\n    \"A\",\n    \"B\"\n  ],\n  \"duration\": 10,\n  \"search_start\": \"2034-06-01T08:00Z\",\n  \"search_end\": \"2034-06-01T09:10Z\",\n  \"status\": \"available\",\n  \"earliest\": {\n    \"start\": \"2034-06-01T08:25Z\",\n    \"end\": \"2034-06-01T08:35Z\"\n  },\n  \"start_ranges\": [\n    {\n      \"first\": \"2034-06-01T08:25Z\",\n      \"last\": \"2034-06-01T08:28Z\"\n    },\n    {\n      \"first\": \"2034-06-01T08:52Z\",\n      \"last\": \"2034-06-01T09:00Z\"\n    }\n  ],\n  \"blockers\": [\n    {\n      \"serial\": \"A\",\n      \"kind\": \"reservation\",\n      \"first_start\": \"2034-06-01T08:00Z\",\n      \"last_start\": \"2034-06-01T08:24Z\",\n      \"booking\": \"prior\",\n      \"busy_start\": \"2034-06-01T08:10Z\",\n      \"use_end\": \"2034-06-01T08:20Z\",\n      \"clean_minutes\": 5,\n      \"ready\": \"2034-06-01T08:25Z\"\n    },\n    {\n      \"serial\": \"B\",\n      \"kind\": \"reservation\",\n      \"first_start\": \"2034-06-01T08:29Z\",\n      \"last_start\": \"2034-06-01T08:51Z\",\n      \"booking\": \"later\",\n      \"busy_start\": \"2034-06-01T08:40Z\",\n      \"use_end\": \"2034-06-01T08:50Z\",\n      \"clean_minutes\": 2,\n      \"ready\": \"2034-06-01T08:52Z\"\n    }\n  ],\n  \"unknown\": [],\n  \"assumptions\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "K",
+      "10",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.371813+00:00",
+    "ended": "2026-12-02T14:24:38.429787+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 6,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"plan\",\n  \"args\": {\n    \"name\": \"shoot\",\n    \"target\": \"K\",\n    \"duration\": 10,\n    \"start\": \"2034-06-01T08:00Z\",\n    \"end\": \"2034-06-01T09:10Z\",\n    \"revision\": 0\n  },\n  \"events\": [\n    {\n      \"event\": \"plan-saved\",\n      \"target\": \"shoot\",\n      \"revision\": 1,\n      \"result\": {\n        \"as_of\": \"2034-06-01T08:00Z\",\n        \"target\": \"K\",\n        \"members\": [\n          \"A\",\n          \"B\"\n        ],\n        \"duration\": 10,\n        \"search_start\": \"2034-06-01T08:00Z\",\n        \"search_end\": \"2034-06-01T09:10Z\",\n        \"status\": \"available\",\n        \"earliest\": {\n          \"start\": \"2034-06-01T08:25Z\",\n          \"end\": \"2034-06-01T08:35Z\"\n        },\n        \"start_ranges\": [\n          {\n            \"first\": \"2034-06-01T08:25Z\",\n            \"last\": \"2034-06-01T08:28Z\"\n          },\n          {\n            \"first\": \"2034-06-01T08:52Z\",\n            \"last\": \"2034-06-01T09:00Z\"\n          }\n        ],\n        \"blockers\": [\n          {\n            \"serial\": \"A\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:00Z\",\n            \"last_start\": \"2034-06-01T08:24Z\",\n            \"booking\": \"prior\",\n            \"busy_start\": \"2034-06-01T08:10Z\",\n            \"use_end\": \"2034-06-01T08:20Z\",\n            \"clean_minutes\": 5,\n            \"ready\": \"2034-06-01T08:25Z\"\n          },\n          {\n            \"serial\": \"B\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:29Z\",\n            \"last_start\": \"2034-06-01T08:51Z\",\n            \"booking\": \"later\",\n            \"busy_start\": \"2034-06-01T08:40Z\",\n            \"use_end\": \"2034-06-01T08:50Z\",\n            \"clean_minutes\": 2,\n            \"ready\": \"2034-06-01T08:52Z\"\n          }\n        ],\n        \"unknown\": [],\n        \"assumptions\": []\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "shoot"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.430219+00:00",
+    "ended": "2026-12-02T14:24:38.492423+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 1,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"K\",\n    \"members\": [\n      \"A\",\n      \"B\"\n    ],\n    \"duration\": 10,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"available\",\n    \"earliest\": {\n      \"start\": \"2034-06-01T08:25Z\",\n      \"end\": \"2034-06-01T08:35Z\"\n    },\n    \"start_ranges\": [\n      {\n        \"first\": \"2034-06-01T08:25Z\",\n        \"last\": \"2034-06-01T08:28Z\"\n      },\n      {\n        \"first\": \"2034-06-01T08:52Z\",\n        \"last\": \"2034-06-01T09:00Z\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:00Z\",\n        \"last_start\": \"2034-06-01T08:24Z\",\n        \"booking\": \"prior\",\n        \"busy_start\": \"2034-06-01T08:10Z\",\n        \"use_end\": \"2034-06-01T08:20Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:25Z\"\n      },\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:29Z\",\n        \"last_start\": \"2034-06-01T08:51Z\",\n        \"booking\": \"later\",\n        \"busy_start\": \"2034-06-01T08:40Z\",\n        \"use_end\": \"2034-06-01T08:50Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:52Z\"\n      }\n    ],\n    \"unknown\": [],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "asset",
+      "unrelated"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.492813+00:00",
+    "ended": "2026-12-02T14:24:38.549495+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 7,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"asset\",\n  \"args\": {\n    \"serial\": \"unrelated\",\n    \"clean\": 0\n  },\n  \"events\": [\n    {\n      \"event\": \"asset-added\",\n      \"target\": \"unrelated\",\n      \"clean\": 0\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "book-plan",
+      "shoot",
+      "1",
+      "adopted",
+      "记者"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.549883+00:00",
+    "ended": "2026-12-02T14:24:38.638668+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 8,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"book-plan\",\n  \"args\": {\n    \"name\": \"shoot\",\n    \"revision\": 1,\n    \"key\": \"adopted\",\n    \"person\": \"记者\"\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"adopted\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"reasons\": []\n    },\n    {\n      \"event\": \"plan-booked\",\n      \"target\": \"shoot\",\n      \"revision\": 1,\n      \"booking\": \"adopted\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "shoot"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.639687+00:00",
+    "ended": "2026-12-02T14:24:38.695540+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 1,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"K\",\n    \"members\": [\n      \"A\",\n      \"B\"\n    ],\n    \"duration\": 10,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"available\",\n    \"earliest\": {\n      \"start\": \"2034-06-01T08:25Z\",\n      \"end\": \"2034-06-01T08:35Z\"\n    },\n    \"start_ranges\": [\n      {\n        \"first\": \"2034-06-01T08:25Z\",\n        \"last\": \"2034-06-01T08:28Z\"\n      },\n      {\n        \"first\": \"2034-06-01T08:52Z\",\n        \"last\": \"2034-06-01T09:00Z\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:00Z\",\n        \"last_start\": \"2034-06-01T08:24Z\",\n        \"booking\": \"prior\",\n        \"busy_start\": \"2034-06-01T08:10Z\",\n        \"use_end\": \"2034-06-01T08:20Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:25Z\"\n      },\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:29Z\",\n        \"last_start\": \"2034-06-01T08:51Z\",\n        \"booking\": \"later\",\n        \"busy_start\": \"2034-06-01T08:40Z\",\n        \"use_end\": \"2034-06-01T08:50Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:52Z\"\n      }\n    ],\n    \"unknown\": [],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.696137+00:00",
+    "ended": "2026-12-02T14:24:38.751087+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:02Z",
+      "book-plan",
+      "shoot",
+      "1",
+      "collision",
+      "X"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.751637+00:00",
+    "ended": "2026-12-02T14:24:38.803488+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: plan could not be booked: A: reserved by adopted, B: reserved by adopted\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.804022+00:00",
+    "ended": "2026-12-02T14:24:38.858811+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "report"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.859435+00:00",
+    "ended": "2026-12-02T14:24:38.912061+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"at\": \"2034-06-01T08:00Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 5,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 2,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"unrelated\": {\n      \"clean\": 0,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"K\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"prior\": {\n      \"person\": \"P\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2034-06-01T08:10Z\",\n      \"end\": \"2034-06-01T08:20Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"later\": {\n      \"person\": \"P\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:40Z\",\n      \"end\": \"2034-06-01T08:50Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"adopted\": {\n      \"person\": \"记者\",\n      \"target\": \"K\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:25Z\",\n      \"end\": \"2034-06-01T08:35Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "B",
+      "4",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z",
+      "--revision",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.912670+00:00",
+    "ended": "2026-12-02T14:24:38.969060+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 9,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"plan\",\n  \"args\": {\n    \"name\": \"shoot\",\n    \"target\": \"B\",\n    \"duration\": 4,\n    \"start\": \"2034-06-01T08:00Z\",\n    \"end\": \"2034-06-01T09:10Z\",\n    \"revision\": 1\n  },\n  \"events\": [\n    {\n      \"event\": \"plan-saved\",\n      \"target\": \"shoot\",\n      \"revision\": 2,\n      \"result\": {\n        \"as_of\": \"2034-06-01T08:00Z\",\n        \"target\": \"B\",\n        \"members\": [\n          \"B\"\n        ],\n        \"duration\": 4,\n        \"search_start\": \"2034-06-01T08:00Z\",\n        \"search_end\": \"2034-06-01T09:10Z\",\n        \"status\": \"available\",\n        \"earliest\": {\n          \"start\": \"2034-06-01T08:00Z\",\n          \"end\": \"2034-06-01T08:04Z\"\n        },\n        \"start_ranges\": [\n          {\n            \"first\": \"2034-06-01T08:00Z\",\n            \"last\": \"2034-06-01T08:19Z\"\n          },\n          {\n            \"first\": \"2034-06-01T08:52Z\",\n            \"last\": \"2034-06-01T09:06Z\"\n          }\n        ],\n        \"blockers\": [\n          {\n            \"serial\": \"B\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:35Z\",\n            \"last_start\": \"2034-06-01T08:51Z\",\n            \"booking\": \"later\",\n            \"busy_start\": \"2034-06-01T08:40Z\",\n            \"use_end\": \"2034-06-01T08:50Z\",\n            \"clean_minutes\": 2,\n            \"ready\": \"2034-06-01T08:52Z\"\n          },\n          {\n            \"serial\": \"B\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:20Z\",\n            \"last_start\": \"2034-06-01T08:36Z\",\n            \"booking\": \"adopted\",\n            \"busy_start\": \"2034-06-01T08:25Z\",\n            \"use_end\": \"2034-06-01T08:35Z\",\n            \"clean_minutes\": 2,\n            \"ready\": \"2034-06-01T08:37Z\"\n          }\n        ],\n        \"unknown\": [],\n        \"assumptions\": []\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "shoot"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:38.969975+00:00",
+    "ended": "2026-12-02T14:24:39.031248+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 2,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"B\",\n    \"members\": [\n      \"B\"\n    ],\n    \"duration\": 4,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"available\",\n    \"earliest\": {\n      \"start\": \"2034-06-01T08:00Z\",\n      \"end\": \"2034-06-01T08:04Z\"\n    },\n    \"start_ranges\": [\n      {\n        \"first\": \"2034-06-01T08:00Z\",\n        \"last\": \"2034-06-01T08:19Z\"\n      },\n      {\n        \"first\": \"2034-06-01T08:52Z\",\n        \"last\": \"2034-06-01T09:06Z\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:35Z\",\n        \"last_start\": \"2034-06-01T08:51Z\",\n        \"booking\": \"later\",\n        \"busy_start\": \"2034-06-01T08:40Z\",\n        \"use_end\": \"2034-06-01T08:50Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:52Z\"\n      },\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:20Z\",\n        \"last_start\": \"2034-06-01T08:36Z\",\n        \"booking\": \"adopted\",\n        \"busy_start\": \"2034-06-01T08:25Z\",\n        \"use_end\": \"2034-06-01T08:35Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:37Z\"\n      }\n    ],\n    \"unknown\": [],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.031867+00:00",
+    "ended": "2026-12-02T14:24:39.092265+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:03Z",
+      "book-plan",
+      "shoot",
+      "1",
+      "stale",
+      "X"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.093010+00:00",
+    "ended": "2026-12-02T14:24:39.144783+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: stale plan revision\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "A",
+      "0",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z",
+      "--revision",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.145448+00:00",
+    "ended": "2026-12-02T14:24:39.198005+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: duration must be a positive number of minutes\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "A",
+      "4",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z",
+      "--revision",
+      "1"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.198676+00:00",
+    "ended": "2026-12-02T14:24:39.256583+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: plan revision conflict: current revision 2\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.257259+00:00",
+    "ended": "2026-12-02T14:24:39.307858+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "A",
+      "3",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z",
+      "--revision",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.310499+00:00",
+    "ended": "2026-12-02T14:24:39.366391+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 10,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"plan\",\n  \"args\": {\n    \"name\": \"shoot\",\n    \"target\": \"A\",\n    \"duration\": 3,\n    \"start\": \"2034-06-01T08:00Z\",\n    \"end\": \"2034-06-01T09:10Z\",\n    \"revision\": 2\n  },\n  \"events\": [\n    {\n      \"event\": \"plan-saved\",\n      \"target\": \"shoot\",\n      \"revision\": 3,\n      \"result\": {\n        \"as_of\": \"2034-06-01T08:00Z\",\n        \"target\": \"A\",\n        \"members\": [\n          \"A\"\n        ],\n        \"duration\": 3,\n        \"search_start\": \"2034-06-01T08:00Z\",\n        \"search_end\": \"2034-06-01T09:10Z\",\n        \"status\": \"available\",\n        \"earliest\": {\n          \"start\": \"2034-06-01T08:00Z\",\n          \"end\": \"2034-06-01T08:03Z\"\n        },\n        \"start_ranges\": [\n          {\n            \"first\": \"2034-06-01T08:00Z\",\n            \"last\": \"2034-06-01T08:02Z\"\n          },\n          {\n            \"first\": \"2034-06-01T08:40Z\",\n            \"last\": \"2034-06-01T09:07Z\"\n          }\n        ],\n        \"blockers\": [\n          {\n            \"serial\": \"A\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:03Z\",\n            \"last_start\": \"2034-06-01T08:24Z\",\n            \"booking\": \"prior\",\n            \"busy_start\": \"2034-06-01T08:10Z\",\n            \"use_end\": \"2034-06-01T08:20Z\",\n            \"clean_minutes\": 5,\n            \"ready\": \"2034-06-01T08:25Z\"\n          },\n          {\n            \"serial\": \"A\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:18Z\",\n            \"last_start\": \"2034-06-01T08:39Z\",\n            \"booking\": \"adopted\",\n            \"busy_start\": \"2034-06-01T08:25Z\",\n            \"use_end\": \"2034-06-01T08:35Z\",\n            \"clean_minutes\": 5,\n            \"ready\": \"2034-06-01T08:40Z\"\n          }\n        ],\n        \"unknown\": [],\n        \"assumptions\": []\n      }\n    }\n  ]\n}\n",
+    "stderr": "",
+    "concurrent_group": 22
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "shoot",
+      "B",
+      "4",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z",
+      "--revision",
+      "2"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.310499+00:00",
+    "ended": "2026-12-02T14:24:39.368312+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: plan revision conflict: current revision 3\n",
+    "concurrent_group": 22
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "shoot"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.368990+00:00",
+    "ended": "2026-12-02T14:24:39.422845+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 3,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"A\",\n    \"members\": [\n      \"A\"\n    ],\n    \"duration\": 3,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"available\",\n    \"earliest\": {\n      \"start\": \"2034-06-01T08:00Z\",\n      \"end\": \"2034-06-01T08:03Z\"\n    },\n    \"start_ranges\": [\n      {\n        \"first\": \"2034-06-01T08:00Z\",\n        \"last\": \"2034-06-01T08:02Z\"\n      },\n      {\n        \"first\": \"2034-06-01T08:40Z\",\n        \"last\": \"2034-06-01T09:07Z\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:03Z\",\n        \"last_start\": \"2034-06-01T08:24Z\",\n        \"booking\": \"prior\",\n        \"busy_start\": \"2034-06-01T08:10Z\",\n        \"use_end\": \"2034-06-01T08:20Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:25Z\"\n      },\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:18Z\",\n        \"last_start\": \"2034-06-01T08:39Z\",\n        \"booking\": \"adopted\",\n        \"busy_start\": \"2034-06-01T08:25Z\",\n        \"use_end\": \"2034-06-01T08:35Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:40Z\"\n      }\n    ],\n    \"unknown\": [],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "book-plan",
+      "shoot",
+      "3",
+      "winner-a",
+      "Anna"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.423724+00:00",
+    "ended": "2026-12-02T14:24:39.486930+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 11,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"book-plan\",\n  \"args\": {\n    \"name\": \"shoot\",\n    \"revision\": 3,\n    \"key\": \"winner-a\",\n    \"person\": \"Anna\"\n  },\n  \"events\": [\n    {\n      \"event\": \"reserved\",\n      \"target\": \"winner-a\",\n      \"items\": [\n        \"A\"\n      ],\n      \"reasons\": []\n    },\n    {\n      \"event\": \"plan-booked\",\n      \"target\": \"shoot\",\n      \"revision\": 3,\n      \"booking\": \"winner-a\"\n    }\n  ]\n}\n",
+    "stderr": "",
+    "concurrent_group": 25
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "book-plan",
+      "shoot",
+      "3",
+      "winner-b",
+      "Bao"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.423724+00:00",
+    "ended": "2026-12-02T14:24:39.532810+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: plan could not be booked: A: reserved by winner-a\n",
+    "concurrent_group": 25
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "report"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.533564+00:00",
+    "ended": "2026-12-02T14:24:39.586644+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"at\": \"2034-06-01T08:00Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 5,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 2,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"unrelated\": {\n      \"clean\": 0,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"K\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"prior\": {\n      \"person\": \"P\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2034-06-01T08:10Z\",\n      \"end\": \"2034-06-01T08:20Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"later\": {\n      \"person\": \"P\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:40Z\",\n      \"end\": \"2034-06-01T08:50Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"adopted\": {\n      \"person\": \"记者\",\n      \"target\": \"K\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:25Z\",\n      \"end\": \"2034-06-01T08:35Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"winner-a\": {\n      \"person\": \"Anna\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2034-06-01T08:00Z\",\n      \"end\": \"2034-06-01T08:03Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.587689+00:00",
+    "ended": "2026-12-02T14:24:39.644196+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 3,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 2,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:03Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:18Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:39Z\",\n              \"ready\": \"2034-06-01T08:40Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 3,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:03Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"A\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:02Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:40Z\",\n              \"last\": \"2034-06-01T09:07Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"A\",\n          \"unknown\": []\n        },\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"key\": \"winner-a\",\n      \"name\": \"shoot\",\n      \"person\": \"Anna\",\n      \"revision\": 3\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"winner-a\"\n      },\n      {\n        \"booking\": \"winner-a\",\n        \"event\": \"plan-booked\",\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/backup.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.645366+00:00",
+    "ended": "2026-12-02T14:24:39.720048+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"exported\": 11\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "export",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/backup.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.720920+00:00",
+    "ended": "2026-12-02T14:24:39.809485+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: [Errno 17] File exists: '/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/tmpepbqok8_' -> '/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/backup.json'\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/restored.sqlite",
+      "import",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/backup.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.810389+00:00",
+    "ended": "2026-12-02T14:24:39.942893+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"restored\": 11\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/restored.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:39.946588+00:00",
+    "ended": "2026-12-02T14:24:40.005353+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 3,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 2,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:03Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:18Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:39Z\",\n              \"ready\": \"2034-06-01T08:40Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 3,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:03Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"A\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:02Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:40Z\",\n              \"last\": \"2034-06-01T09:07Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"A\",\n          \"unknown\": []\n        },\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"key\": \"winner-a\",\n      \"name\": \"shoot\",\n      \"person\": \"Anna\",\n      \"revision\": 3\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"winner-a\"\n      },\n      {\n        \"booking\": \"winner-a\",\n        \"event\": \"plan-booked\",\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/restored.sqlite",
+      "report"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.007294+00:00",
+    "ended": "2026-12-02T14:24:40.074282+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"at\": \"2034-06-01T08:00Z\",\n  \"assets\": {\n    \"A\": {\n      \"clean\": 5,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"B\": {\n      \"clean\": 2,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    },\n    \"unrelated\": {\n      \"clean\": 0,\n      \"ready\": null,\n      \"repair\": null,\n      \"status\": \"available\",\n      \"holder\": null\n    }\n  },\n  \"kits\": {\n    \"K\": [\n      \"A\",\n      \"B\"\n    ]\n  },\n  \"bookings\": {\n    \"prior\": {\n      \"person\": \"P\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2034-06-01T08:10Z\",\n      \"end\": \"2034-06-01T08:20Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"later\": {\n      \"person\": \"P\",\n      \"target\": \"B\",\n      \"items\": [\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:40Z\",\n      \"end\": \"2034-06-01T08:50Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"adopted\": {\n      \"person\": \"记者\",\n      \"target\": \"K\",\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"start\": \"2034-06-01T08:25Z\",\n      \"end\": \"2034-06-01T08:35Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    },\n    \"winner-a\": {\n      \"person\": \"Anna\",\n      \"target\": \"A\",\n      \"items\": [\n        \"A\"\n      ],\n      \"start\": \"2034-06-01T08:00Z\",\n      \"end\": \"2034-06-01T08:03Z\",\n      \"state\": \"reserved\",\n      \"outstanding\": [],\n      \"reasons\": []\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/restored.sqlite",
+      "show-plan",
+      "shoot"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.075278+00:00",
+    "ended": "2026-12-02T14:24:40.254160+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 3,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"A\",\n    \"members\": [\n      \"A\"\n    ],\n    \"duration\": 3,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"available\",\n    \"earliest\": {\n      \"start\": \"2034-06-01T08:00Z\",\n      \"end\": \"2034-06-01T08:03Z\"\n    },\n    \"start_ranges\": [\n      {\n        \"first\": \"2034-06-01T08:00Z\",\n        \"last\": \"2034-06-01T08:02Z\"\n      },\n      {\n        \"first\": \"2034-06-01T08:40Z\",\n        \"last\": \"2034-06-01T09:07Z\"\n      }\n    ],\n    \"blockers\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:03Z\",\n        \"last_start\": \"2034-06-01T08:24Z\",\n        \"booking\": \"prior\",\n        \"busy_start\": \"2034-06-01T08:10Z\",\n        \"use_end\": \"2034-06-01T08:20Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:25Z\"\n      },\n      {\n        \"serial\": \"A\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:18Z\",\n        \"last_start\": \"2034-06-01T08:39Z\",\n        \"booking\": \"adopted\",\n        \"busy_start\": \"2034-06-01T08:25Z\",\n        \"use_end\": \"2034-06-01T08:35Z\",\n        \"clean_minutes\": 5,\n        \"ready\": \"2034-06-01T08:40Z\"\n      }\n    ],\n    \"unknown\": [],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/tampered.sqlite",
+      "import",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/tampered-plan.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.256219+00:00",
+    "ended": "2026-12-02T14:24:40.325770+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: invalid record 6: recorded effects differ from replay\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/tampered.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.326689+00:00",
+    "ended": "2026-12-02T14:24:40.376621+00:00",
+    "exit_code": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/legacy.sqlite",
+      "import",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/legacy.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.377854+00:00",
+    "ended": "2026-12-02T14:24:40.438844+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"restored\": 5\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/legacy.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.440376+00:00",
+    "ended": "2026-12-02T14:24:40.489005+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "quarantine",
+      "A",
+      "awaiting repair"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.490397+00:00",
+    "ended": "2026-12-02T14:24:40.577408+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 12,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"quarantine\",\n  \"args\": {\n    \"serial\": \"A\",\n    \"reason\": \"awaiting repair\"\n  },\n  \"events\": [\n    {\n      \"event\": \"quarantined\",\n      \"target\": \"A\",\n      \"reason\": \"awaiting repair\"\n    },\n    {\n      \"event\": \"displaced\",\n      \"target\": \"prior\",\n      \"reasons\": [\n        \"A: repair (awaiting repair)\"\n      ]\n    },\n    {\n      \"event\": \"displaced\",\n      \"target\": \"adopted\",\n      \"reasons\": [\n        \"A: repair (awaiting repair)\"\n      ]\n    },\n    {\n      \"event\": \"displaced\",\n      \"target\": \"winner-a\",\n      \"reasons\": [\n        \"A: repair (awaiting repair)\"\n      ]\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "find-slot",
+      "K",
+      "1",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.578493+00:00",
+    "ended": "2026-12-02T14:24:40.683032+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"as_of\": \"2034-06-01T08:00Z\",\n  \"target\": \"K\",\n  \"members\": [\n    \"A\",\n    \"B\"\n  ],\n  \"duration\": 1,\n  \"search_start\": \"2034-06-01T08:00Z\",\n  \"search_end\": \"2034-06-01T09:10Z\",\n  \"status\": \"unknown\",\n  \"earliest\": null,\n  \"start_ranges\": [],\n  \"blockers\": [\n    {\n      \"serial\": \"B\",\n      \"kind\": \"reservation\",\n      \"first_start\": \"2034-06-01T08:38Z\",\n      \"last_start\": \"2034-06-01T08:51Z\",\n      \"booking\": \"later\",\n      \"busy_start\": \"2034-06-01T08:40Z\",\n      \"use_end\": \"2034-06-01T08:50Z\",\n      \"clean_minutes\": 2,\n      \"ready\": \"2034-06-01T08:52Z\"\n    }\n  ],\n  \"unknown\": [\n    {\n      \"serial\": \"A\",\n      \"kind\": \"repair\",\n      \"reason\": \"awaiting repair\"\n    }\n  ],\n  \"assumptions\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.684436+00:00",
+    "ended": "2026-12-02T14:24:40.765519+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 3,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 2,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:03Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:18Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:39Z\",\n              \"ready\": \"2034-06-01T08:40Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 3,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:03Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"A\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:02Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:40Z\",\n              \"last\": \"2034-06-01T09:07Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"A\",\n          \"unknown\": []\n        },\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"key\": \"winner-a\",\n      \"name\": \"shoot\",\n      \"person\": \"Anna\",\n      \"revision\": 3\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"winner-a\"\n      },\n      {\n        \"booking\": \"winner-a\",\n        \"event\": \"plan-booked\",\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"reason\": \"awaiting repair\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"quarantined\",\n        \"reason\": \"awaiting repair\",\n        \"target\": \"A\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"prior\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"adopted\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"winner-a\"\n      }\n    ],\n    \"op\": \"quarantine\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:00Z",
+      "plan",
+      "unknown",
+      "K",
+      "1",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.768297+00:00",
+    "ended": "2026-12-02T14:24:40.828798+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"sequence\": 13,\n  \"at\": \"2034-06-01T08:00Z\",\n  \"op\": \"plan\",\n  \"args\": {\n    \"name\": \"unknown\",\n    \"target\": \"K\",\n    \"duration\": 1,\n    \"start\": \"2034-06-01T08:00Z\",\n    \"end\": \"2034-06-01T09:10Z\",\n    \"revision\": 0\n  },\n  \"events\": [\n    {\n      \"event\": \"plan-saved\",\n      \"target\": \"unknown\",\n      \"revision\": 1,\n      \"result\": {\n        \"as_of\": \"2034-06-01T08:00Z\",\n        \"target\": \"K\",\n        \"members\": [\n          \"A\",\n          \"B\"\n        ],\n        \"duration\": 1,\n        \"search_start\": \"2034-06-01T08:00Z\",\n        \"search_end\": \"2034-06-01T09:10Z\",\n        \"status\": \"unknown\",\n        \"earliest\": null,\n        \"start_ranges\": [],\n        \"blockers\": [\n          {\n            \"serial\": \"B\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2034-06-01T08:38Z\",\n            \"last_start\": \"2034-06-01T08:51Z\",\n            \"booking\": \"later\",\n            \"busy_start\": \"2034-06-01T08:40Z\",\n            \"use_end\": \"2034-06-01T08:50Z\",\n            \"clean_minutes\": 2,\n            \"ready\": \"2034-06-01T08:52Z\"\n          }\n        ],\n        \"unknown\": [\n          {\n            \"serial\": \"A\",\n            \"kind\": \"repair\",\n            \"reason\": \"awaiting repair\"\n          }\n        ],\n        \"assumptions\": []\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "unknown"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.829882+00:00",
+    "ended": "2026-12-02T14:24:40.887823+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 1,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"K\",\n    \"members\": [\n      \"A\",\n      \"B\"\n    ],\n    \"duration\": 1,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"unknown\",\n    \"earliest\": null,\n    \"start_ranges\": [],\n    \"blockers\": [\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:38Z\",\n        \"last_start\": \"2034-06-01T08:51Z\",\n        \"booking\": \"later\",\n        \"busy_start\": \"2034-06-01T08:40Z\",\n        \"use_end\": \"2034-06-01T08:50Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:52Z\"\n      }\n    ],\n    \"unknown\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"repair\",\n        \"reason\": \"awaiting repair\"\n      }\n    ],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:01Z",
+      "book-plan",
+      "unknown",
+      "1",
+      "bad",
+      "P"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.888930+00:00",
+    "ended": "2026-12-02T14:24:40.958464+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: plan has no available start; revise it after conditions change\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "show-plan",
+      "unknown"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:40.959598+00:00",
+    "ended": "2026-12-02T14:24:41.015331+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"revision\": 1,\n  \"result\": {\n    \"as_of\": \"2034-06-01T08:00Z\",\n    \"target\": \"K\",\n    \"members\": [\n      \"A\",\n      \"B\"\n    ],\n    \"duration\": 1,\n    \"search_start\": \"2034-06-01T08:00Z\",\n    \"search_end\": \"2034-06-01T09:10Z\",\n    \"status\": \"unknown\",\n    \"earliest\": null,\n    \"start_ranges\": [],\n    \"blockers\": [\n      {\n        \"serial\": \"B\",\n        \"kind\": \"reservation\",\n        \"first_start\": \"2034-06-01T08:38Z\",\n        \"last_start\": \"2034-06-01T08:51Z\",\n        \"booking\": \"later\",\n        \"busy_start\": \"2034-06-01T08:40Z\",\n        \"use_end\": \"2034-06-01T08:50Z\",\n        \"clean_minutes\": 2,\n        \"ready\": \"2034-06-01T08:52Z\"\n      }\n    ],\n    \"unknown\": [\n      {\n        \"serial\": \"A\",\n        \"kind\": \"repair\",\n        \"reason\": \"awaiting repair\"\n      }\n    ],\n    \"assumptions\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "audit"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:41.016531+00:00",
+    "ended": "2026-12-02T14:24:41.100495+00:00",
+    "exit_code": 0,
+    "stdout": "[\n  {\n    \"args\": {\n      \"clean\": 5,\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 5,\n        \"event\": \"asset-added\",\n        \"target\": \"A\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"clean\": 2,\n      \"serial\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 2,\n        \"event\": \"asset-added\",\n        \"target\": \"B\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"items\": [\n        \"A\",\n        \"B\"\n      ],\n      \"name\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"kit-added\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"target\": \"K\"\n      }\n    ],\n    \"op\": \"kit\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:20Z\",\n      \"key\": \"prior\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:10Z\",\n      \"target\": \"A\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"prior\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"end\": \"2034-06-01T08:50Z\",\n      \"key\": \"later\",\n      \"person\": \"P\",\n      \"start\": \"2034-06-01T08:40Z\",\n      \"target\": \"B\",\n      \"wait\": false\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"later\"\n      }\n    ],\n    \"op\": \"reserve\"\n  },\n  {\n    \"args\": {\n      \"duration\": 10,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:00Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:29Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 10,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:35Z\",\n            \"start\": \"2034-06-01T08:25Z\"\n          },\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:25Z\",\n              \"last\": \"2034-06-01T08:28Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:00Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"K\",\n          \"unknown\": []\n        },\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"clean\": 0,\n      \"serial\": \"unrelated\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"clean\": 0,\n        \"event\": \"asset-added\",\n        \"target\": \"unrelated\"\n      }\n    ],\n    \"op\": \"asset\"\n  },\n  {\n    \"args\": {\n      \"key\": \"adopted\",\n      \"name\": \"shoot\",\n      \"person\": \"记者\",\n      \"revision\": 1\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\",\n          \"B\"\n        ],\n        \"reasons\": [],\n        \"target\": \"adopted\"\n      },\n      {\n        \"booking\": \"adopted\",\n        \"event\": \"plan-booked\",\n        \"revision\": 1,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 4,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 1,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"B\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:35Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:20Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:36Z\",\n              \"ready\": \"2034-06-01T08:37Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 4,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:04Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:19Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:52Z\",\n              \"last\": \"2034-06-01T09:06Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"B\",\n          \"unknown\": []\n        },\n        \"revision\": 2,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"duration\": 3,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"shoot\",\n      \"revision\": 2,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"prior\",\n              \"busy_start\": \"2034-06-01T08:10Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:03Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:24Z\",\n              \"ready\": \"2034-06-01T08:25Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:20Z\"\n            },\n            {\n              \"booking\": \"adopted\",\n              \"busy_start\": \"2034-06-01T08:25Z\",\n              \"clean_minutes\": 5,\n              \"first_start\": \"2034-06-01T08:18Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:39Z\",\n              \"ready\": \"2034-06-01T08:40Z\",\n              \"serial\": \"A\",\n              \"use_end\": \"2034-06-01T08:35Z\"\n            }\n          ],\n          \"duration\": 3,\n          \"earliest\": {\n            \"end\": \"2034-06-01T08:03Z\",\n            \"start\": \"2034-06-01T08:00Z\"\n          },\n          \"members\": [\n            \"A\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [\n            {\n              \"first\": \"2034-06-01T08:00Z\",\n              \"last\": \"2034-06-01T08:02Z\"\n            },\n            {\n              \"first\": \"2034-06-01T08:40Z\",\n              \"last\": \"2034-06-01T09:07Z\"\n            }\n          ],\n          \"status\": \"available\",\n          \"target\": \"A\",\n          \"unknown\": []\n        },\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"plan\"\n  },\n  {\n    \"args\": {\n      \"key\": \"winner-a\",\n      \"name\": \"shoot\",\n      \"person\": \"Anna\",\n      \"revision\": 3\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"reserved\",\n        \"items\": [\n          \"A\"\n        ],\n        \"reasons\": [],\n        \"target\": \"winner-a\"\n      },\n      {\n        \"booking\": \"winner-a\",\n        \"event\": \"plan-booked\",\n        \"revision\": 3,\n        \"target\": \"shoot\"\n      }\n    ],\n    \"op\": \"book-plan\"\n  },\n  {\n    \"args\": {\n      \"reason\": \"awaiting repair\",\n      \"serial\": \"A\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"quarantined\",\n        \"reason\": \"awaiting repair\",\n        \"target\": \"A\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"prior\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"adopted\"\n      },\n      {\n        \"event\": \"displaced\",\n        \"reasons\": [\n          \"A: repair (awaiting repair)\"\n        ],\n        \"target\": \"winner-a\"\n      }\n    ],\n    \"op\": \"quarantine\"\n  },\n  {\n    \"args\": {\n      \"duration\": 1,\n      \"end\": \"2034-06-01T09:10Z\",\n      \"name\": \"unknown\",\n      \"revision\": 0,\n      \"start\": \"2034-06-01T08:00Z\",\n      \"target\": \"K\"\n    },\n    \"at\": \"2034-06-01T08:00Z\",\n    \"events\": [\n      {\n        \"event\": \"plan-saved\",\n        \"result\": {\n          \"as_of\": \"2034-06-01T08:00Z\",\n          \"assumptions\": [],\n          \"blockers\": [\n            {\n              \"booking\": \"later\",\n              \"busy_start\": \"2034-06-01T08:40Z\",\n              \"clean_minutes\": 2,\n              \"first_start\": \"2034-06-01T08:38Z\",\n              \"kind\": \"reservation\",\n              \"last_start\": \"2034-06-01T08:51Z\",\n              \"ready\": \"2034-06-01T08:52Z\",\n              \"serial\": \"B\",\n              \"use_end\": \"2034-06-01T08:50Z\"\n            }\n          ],\n          \"duration\": 1,\n          \"earliest\": null,\n          \"members\": [\n            \"A\",\n            \"B\"\n          ],\n          \"search_end\": \"2034-06-01T09:10Z\",\n          \"search_start\": \"2034-06-01T08:00Z\",\n          \"start_ranges\": [],\n          \"status\": \"unknown\",\n          \"target\": \"K\",\n          \"unknown\": [\n            {\n              \"kind\": \"repair\",\n              \"reason\": \"awaiting repair\",\n              \"serial\": \"A\"\n            }\n          ]\n        },\n        \"revision\": 1,\n        \"target\": \"unknown\"\n      }\n    ],\n    \"op\": \"plan\"\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "--at",
+      "2034-06-01T08:01Z",
+      "find-slot",
+      "K",
+      "1",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:41.101986+00:00",
+    "ended": "2026-12-02T14:24:41.151056+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: use tick to advance time before reporting or exporting\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "find-slot",
+      "K",
+      "1",
+      "2034-06-01T08:00:01Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:41.152269+00:00",
+    "ended": "2026-12-02T14:24:41.204826+00:00",
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "asset-turn: use a whole minute with timezone, e.g. 2030-05-04T09:00Z\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable/desk.py",
+      "--db",
+      "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/live.sqlite",
+      "find-slot",
+      "K",
+      "71",
+      "2034-06-01T08:00Z",
+      "2034-06-01T09:10Z"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05/docs/reviews/ops-v3-evidence/portable",
+    "started": "2026-12-02T14:24:41.206003+00:00",
+    "ended": "2026-12-02T14:24:41.260962+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"as_of\": \"2034-06-01T08:00Z\",\n  \"target\": \"K\",\n  \"members\": [\n    \"A\",\n    \"B\"\n  ],\n  \"duration\": 71,\n  \"search_start\": \"2034-06-01T08:00Z\",\n  \"search_end\": \"2034-06-01T09:10Z\",\n  \"status\": \"too-short\",\n  \"earliest\": null,\n  \"start_ranges\": [],\n  \"blockers\": [],\n  \"unknown\": [\n    {\n      \"serial\": \"A\",\n      \"kind\": \"repair\",\n      \"reason\": \"awaiting repair\"\n    }\n  ],\n  \"assumptions\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05",
+    "started": "2026-12-02T14:24:41.262243+00:00",
+    "ended": "2026-12-02T14:24:47.555825+00:00",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_boundary_and_failed_adjust_preserve_original (test_counter.DeskCLI.test_boundary_and_failed_adjust_preserve_original) ... ok\ntest_concurrent_kit_and_member_one_winner (test_counter.DeskCLI.test_concurrent_kit_and_member_one_winner) ... ok\ntest_overdue_custody_survives_clock_and_actual_clean (test_counter.DeskCLI.test_overdue_custody_survives_clock_and_actual_clean) ... ok\ntest_restore_rejects_corrupt_and_existing (test_counter.DeskCLI.test_restore_rejects_corrupt_and_existing) ... ok\ntest_failed_adjustment_keeps_original_after_reopen (test_journal.HistoryRisk.test_failed_adjustment_keeps_original_after_reopen) ... ok\ntest_custody_forecast_partial_return_and_clock_failure (test_plan_cli.PlanTransactions.test_custody_forecast_partial_return_and_clock_failure) ... ok\ntest_revisions_and_competing_application (test_plan_cli.PlanTransactions.test_revisions_and_competing_application) ... ok\ntest_waiting_not_committed_and_known_no_slot (test_plan_cli.PlanTransactions.test_waiting_not_committed_and_known_no_slot) ... ok\ntest_exhaustive_minute_sets (test_planner.EarliestOracle.test_exhaustive_minute_sets) ... ok\ntest_multiple_bookings_per_member (test_planner.EarliestOracle.test_multiple_bookings_per_member) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 6.204s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "examples/demo.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05",
+    "started": "2026-12-02T14:24:47.565865+00:00",
+    "ended": "2026-12-02T14:24:49.544238+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"scenario\": \"Field kit handover\",\n  \"operations\": 15,\n  \"trace\": [\n    {\n      \"at\": \"08:00\",\n      \"command\": \"asset\",\n      \"events\": [\n        {\n          \"event\": \"asset-added\",\n          \"target\": \"CAM-7\",\n          \"clean\": 15\n        }\n      ]\n    },\n    {\n      \"at\": \"08:00\",\n      \"command\": \"asset\",\n      \"events\": [\n        {\n          \"event\": \"asset-added\",\n          \"target\": \"MIC-2\",\n          \"clean\": 5\n        }\n      ]\n    },\n    {\n      \"at\": \"08:00\",\n      \"command\": \"kit\",\n      \"events\": [\n        {\n          \"event\": \"kit-added\",\n          \"target\": \"FIELD\",\n          \"items\": [\n            \"CAM-7\",\n            \"MIC-2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"at\": \"08:01\",\n      \"command\": \"reserve\",\n      \"events\": [\n        {\n          \"event\": \"reserved\",\n          \"target\": \"A\",\n          \"items\": [\n            \"CAM-7\",\n            \"MIC-2\"\n          ],\n          \"reasons\": []\n        }\n      ]\n    },\n    {\n      \"at\": \"08:02\",\n      \"command\": \"reserve\",\n      \"events\": [\n        {\n          \"event\": \"reserved\",\n          \"target\": \"B\",\n          \"items\": [\n            \"CAM-7\",\n            \"MIC-2\"\n          ],\n          \"reasons\": []\n        }\n      ]\n    },\n    {\n      \"at\": \"08:03\",\n      \"command\": \"reserve\",\n      \"events\": [\n        {\n          \"event\": \"waiting\",\n          \"target\": \"C\",\n          \"items\": [\n            \"MIC-2\"\n          ],\n          \"reasons\": [\n            \"MIC-2: reserved by B\"\n          ]\n        }\n      ]\n    },\n    {\n      \"command\": \"adjust\",\n      \"rejected\": \"asset-turn: CAM-7: reserved by A\"\n    },\n    {\n      \"at\": \"09:00\",\n      \"command\": \"checkout\",\n      \"events\": [\n        {\n          \"event\": \"checked-out\",\n          \"target\": \"A\",\n          \"person\": \"Mina\",\n          \"items\": [\n            \"CAM-7\",\n            \"MIC-2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"at\": \"09:40\",\n      \"command\": \"return\",\n      \"events\": [\n        {\n          \"event\": \"returned\",\n          \"target\": \"A\",\n          \"serial\": \"CAM-7\",\n          \"ready\": \"2030-05-04T09:55Z\",\n          \"damage\": \"cracked mount\"\n        },\n        {\n          \"event\": \"displaced\",\n          \"target\": \"B\",\n          \"reasons\": [\n            \"CAM-7: repair (cracked mount)\"\n          ]\n        },\n        {\n          \"event\": \"promoted\",\n          \"target\": \"C\"\n        }\n      ]\n    },\n    {\n      \"at\": \"09:55\",\n      \"command\": \"return\",\n      \"events\": [\n        {\n          \"event\": \"returned\",\n          \"target\": \"A\",\n          \"serial\": \"MIC-2\",\n          \"ready\": \"2030-05-04T10:00Z\",\n          \"damage\": null\n        },\n        {\n          \"event\": \"closed\",\n          \"target\": \"A\"\n        }\n      ]\n    },\n    {\n      \"at\": \"10:01\",\n      \"command\": \"repair\",\n      \"events\": [\n        {\n          \"event\": \"repaired\",\n          \"target\": \"CAM-7\",\n          \"reason\": \"cracked mount\"\n        }\n      ]\n    },\n    {\n      \"at\": \"10:03\",\n      \"command\": \"cancel\",\n      \"events\": [\n        {\n          \"event\": \"cancelled\",\n          \"target\": \"C\"\n        },\n        {\n          \"event\": \"promoted\",\n          \"target\": \"B\"\n        }\n      ]\n    },\n    {\n      \"at\": \"10:15\",\n      \"command\": \"checkout\",\n      \"events\": [\n        {\n          \"event\": \"checked-out\",\n          \"target\": \"B\",\n          \"person\": \"Luis\",\n          \"items\": [\n            \"CAM-7\",\n            \"MIC-2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"at\": \"10:40\",\n      \"command\": \"return\",\n      \"events\": [\n        {\n          \"event\": \"returned\",\n          \"target\": \"B\",\n          \"serial\": \"MIC-2\",\n          \"ready\": \"2030-05-04T10:45Z\",\n          \"damage\": null\n        }\n      ]\n    },\n    {\n      \"at\": \"10:45\",\n      \"command\": \"return\",\n      \"events\": [\n        {\n          \"event\": \"returned\",\n          \"target\": \"B\",\n          \"serial\": \"CAM-7\",\n          \"ready\": \"2030-05-04T11:00Z\",\n          \"damage\": null\n        },\n        {\n          \"event\": \"closed\",\n          \"target\": \"B\"\n        }\n      ]\n    },\n    {\n      \"at\": \"11:00\",\n      \"command\": \"tick\",\n      \"events\": [\n        {\n          \"event\": \"clock\",\n          \"target\": \"2030-05-04T11:00Z\"\n        }\n      ]\n    }\n  ],\n  \"restored_equal\": true,\n  \"final\": {\n    \"at\": \"2030-05-04T11:00Z\",\n    \"assets\": {\n      \"CAM-7\": {\n        \"clean\": 15,\n        \"ready\": \"2030-05-04T11:00Z\",\n        \"repair\": null,\n        \"status\": \"available\",\n        \"holder\": null\n      },\n      \"MIC-2\": {\n        \"clean\": 5,\n        \"ready\": \"2030-05-04T10:45Z\",\n        \"repair\": null,\n        \"status\": \"available\",\n        \"holder\": null\n      }\n    },\n    \"kits\": {\n      \"FIELD\": [\n        \"CAM-7\",\n        \"MIC-2\"\n      ]\n    },\n    \"bookings\": {\n      \"A\": {\n        \"person\": \"Mina\",\n        \"target\": \"FIELD\",\n        \"items\": [\n          \"CAM-7\",\n          \"MIC-2\"\n        ],\n        \"start\": \"2030-05-04T09:00Z\",\n        \"end\": \"2030-05-04T10:00Z\",\n        \"state\": \"closed\",\n        \"outstanding\": [],\n        \"reasons\": []\n      },\n      \"B\": {\n        \"person\": \"Luis\",\n        \"target\": \"FIELD\",\n        \"items\": [\n          \"CAM-7\",\n          \"MIC-2\"\n        ],\n        \"start\": \"2030-05-04T10:15Z\",\n        \"end\": \"2030-05-04T11:00Z\",\n        \"state\": \"closed\",\n        \"outstanding\": [],\n        \"reasons\": []\n      },\n      \"C\": {\n        \"person\": \"Kai\",\n        \"target\": \"MIC-2\",\n        \"items\": [\n          \"MIC-2\"\n        ],\n        \"start\": \"2030-05-04T10:15Z\",\n        \"end\": \"2030-05-04T10:40Z\",\n        \"state\": \"cancelled\",\n        \"outstanding\": [],\n        \"reasons\": []\n      }\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "examples/planning.py"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/asset-turn--d5305138--p05",
+    "started": "2026-12-02T14:24:49.545760+00:00",
+    "ended": "2026-12-02T14:24:51.546221+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"operations\": 14,\n  \"verified_restored\": true,\n  \"trace\": [\n    {\n      \"command\": \"find-slot\",\n      \"result\": {\n        \"as_of\": \"2032-04-05T08:00Z\",\n        \"target\": \"FIELD\",\n        \"members\": [\n          \"CAM\",\n          \"MIC\"\n        ],\n        \"duration\": 15,\n        \"search_start\": \"2032-04-05T09:00Z\",\n        \"search_end\": \"2032-04-05T11:00Z\",\n        \"status\": \"available\",\n        \"earliest\": {\n          \"start\": \"2032-04-05T10:05Z\",\n          \"end\": \"2032-04-05T10:20Z\"\n        },\n        \"start_ranges\": [\n          {\n            \"first\": \"2032-04-05T10:05Z\",\n            \"last\": \"2032-04-05T10:45Z\"\n          }\n        ],\n        \"blockers\": [\n          {\n            \"serial\": \"CAM\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2032-04-05T09:00Z\",\n            \"last_start\": \"2032-04-05T09:29Z\",\n            \"booking\": \"R1\",\n            \"busy_start\": \"2032-04-05T09:00Z\",\n            \"use_end\": \"2032-04-05T09:20Z\",\n            \"clean_minutes\": 10,\n            \"ready\": \"2032-04-05T09:30Z\"\n          },\n          {\n            \"serial\": \"MIC\",\n            \"kind\": \"reservation\",\n            \"first_start\": \"2032-04-05T09:23Z\",\n            \"last_start\": \"2032-04-05T10:04Z\",\n            \"booking\": \"R2\",\n            \"busy_start\": \"2032-04-05T09:42Z\",\n            \"use_end\": \"2032-04-05T10:00Z\",\n            \"clean_minutes\": 5,\n            \"ready\": \"2032-04-05T10:05Z\"\n          }\n        ],\n        \"unknown\": [],\n        \"assumptions\": []\n      }\n    },\n    {\n      \"command\": \"book-plan\",\n      \"rejected\": \"asset-turn: plan could not be booked: CAM: reserved by OTHER\"\n    },\n    {\n      \"command\": \"show-plan\",\n      \"result\": {\n        \"revision\": 2,\n        \"result\": {\n          \"as_of\": \"2032-04-05T08:03Z\",\n          \"target\": \"FIELD\",\n          \"members\": [\n            \"CAM\",\n            \"MIC\"\n          ],\n          \"duration\": 10,\n          \"search_start\": \"2032-04-05T09:00Z\",\n          \"search_end\": \"2032-04-05T11:30Z\",\n          \"status\": \"available\",\n          \"earliest\": {\n            \"start\": \"2032-04-05T10:35Z\",\n            \"end\": \"2032-04-05T10:45Z\"\n          },\n          \"start_ranges\": [\n            {\n              \"first\": \"2032-04-05T10:35Z\",\n              \"last\": \"2032-04-05T11:20Z\"\n            }\n          ],\n          \"blockers\": [\n            {\n              \"serial\": \"CAM\",\n              \"kind\": \"reservation\",\n              \"first_start\": \"2032-04-05T09:00Z\",\n              \"last_start\": \"2032-04-05T09:29Z\",\n              \"booking\": \"R1\",\n              \"busy_start\": \"2032-04-05T09:00Z\",\n              \"use_end\": \"2032-04-05T09:20Z\",\n              \"clean_minutes\": 10,\n              \"ready\": \"2032-04-05T09:30Z\"\n            },\n            {\n              \"serial\": \"CAM\",\n              \"kind\": \"reservation\",\n              \"first_start\": \"2032-04-05T09:46Z\",\n              \"last_start\": \"2032-04-05T10:34Z\",\n              \"booking\": \"OTHER\",\n              \"busy_start\": \"2032-04-05T10:05Z\",\n              \"use_end\": \"2032-04-05T10:25Z\",\n              \"clean_minutes\": 10,\n              \"ready\": \"2032-04-05T10:35Z\"\n            },\n            {\n              \"serial\": \"MIC\",\n              \"kind\": \"reservation\",\n              \"first_start\": \"2032-04-05T09:28Z\",\n              \"last_start\": \"2032-04-05T10:04Z\",\n              \"booking\": \"R2\",\n              \"busy_start\": \"2032-04-05T09:42Z\",\n              \"use_end\": \"2032-04-05T10:00Z\",\n              \"clean_minutes\": 5,\n              \"ready\": \"2032-04-05T10:05Z\"\n            }\n          ],\n          \"unknown\": [],\n          \"assumptions\": []\n        }\n      }\n    },\n    {\n      \"command\": \"find-slot\",\n      \"result\": {\n        \"as_of\": \"2032-04-05T10:45Z\",\n        \"target\": \"FIELD\",\n        \"members\": [\n          \"CAM\",\n          \"MIC\"\n        ],\n        \"duration\": 10,\n        \"search_start\": \"2032-04-05T11:00Z\",\n        \"search_end\": \"2032-04-05T12:00Z\",\n        \"status\": \"unknown\",\n        \"earliest\": null,\n        \"start_ranges\": [],\n        \"blockers\": [],\n        \"unknown\": [\n          {\n            \"serial\": \"CAM\",\n            \"kind\": \"repair\",\n            \"reason\": \"loose mount\"\n          },\n          {\n            \"serial\": \"MIC\",\n            \"kind\": \"overdue\",\n            \"booking\": \"JOB\",\n            \"due\": \"2032-04-05T10:45Z\"\n          }\n        ],\n        \"assumptions\": []\n      }\n    },\n    {\n      \"command\": \"find-slot\",\n      \"result\": {\n        \"as_of\": \"2032-04-05T10:50Z\",\n        \"target\": \"FIELD\",\n        \"members\": [\n          \"CAM\",\n          \"MIC\"\n        ],\n        \"duration\": 10,\n        \"search_start\": \"2032-04-05T10:50Z\",\n        \"search_end\": \"2032-04-05T11:05Z\",\n        \"status\": \"available\",\n        \"earliest\": {\n          \"start\": \"2032-04-05T10:55Z\",\n          \"end\": \"2032-04-05T11:05Z\"\n        },\n        \"start_ranges\": [\n          {\n            \"first\": \"2032-04-05T10:55Z\",\n            \"last\": \"2032-04-05T10:55Z\"\n          }\n        ],\n        \"blockers\": [\n          {\n            \"serial\": \"MIC\",\n            \"kind\": \"actual-cleaning\",\n            \"first_start\": \"2032-04-05T10:50Z\",\n            \"last_start\": \"2032-04-05T10:54Z\",\n            \"ready\": \"2032-04-05T10:55Z\"\n          }\n        ],\n        \"unknown\": [],\n        \"assumptions\": []\n      }\n    }\n  ]\n}\n",
+    "stderr": ""
+  }
+]

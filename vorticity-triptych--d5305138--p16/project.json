@@ -4,15 +4,15 @@
   "slot": "P16",
   "title": "潮痕三联 · TIDEMARKS",
   "category": "A",
-  "core_mechanism": "事件谱控制染料与障碍，在持续维护速度和压力、执行自平流与压力投影的二维不可压流场中编排分离、交换、余韵三章影像及三联印作。",
+  "core_mechanism": "事件谱驱动二维 MAC 不可压流场和三章影像；同一流场上以共享面 FCT、增益/损失限制及 SSP RK2 守恒输运染料，对照 bounded MacCormack，逐帧独立质量账本与完整配对检查点",
   "path": "vorticity-triptych--d5305138--p16",
   "owner": "/root/p16",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "3.0.0",
-  "run": "python3 -m tidal compare-transport --study recipes/transport-study-v3.json --recipe recipes/tidal-seam.json --output outputs/v3",
+  "run": "python3 -m tidal compare-transport --study recipes/transport-study-v3.json --recipe recipes/tidal-seam.json --output outputs/my-comparison",
   "demo": "outputs/v3/tidemarks-conservative.mp4",
-  "preview": "outputs/v3/conservative-contact-sheet.png",
-  "review": "docs/reviews/creative-v1.md",
+  "preview": "outputs/v3/conservative-print-preview.png",
+  "review": "docs/reviews/creative-v3.md",
   "research": false,
   "demand_evidence": {
     "type": "authorial_art_brief",
@@ -58,7 +58,8 @@
     "payload_manifest": "evidence/v3/release-payload.json"
   },
   "limitations": [
-    "Owner image inspection and full decoding are documented; no actual video playback, physical print proof or independent final approval is claimed.",
+    "二维被动染料仿真，不是三维真实颜料或实物标定；4200×2800 导出不是原生 4K 仿真细节。",
+    "完整影片解码和实际编码帧观察有据；未进行实时播放器观看或物理印刷；独立评审未重渲染完整主网格影片。",
     "4200x2800 print exports use 320x180 velocity and 960x540 dye; the exported size does not create native 4K simulation detail.",
     "The controlled V3 pair uses common float64/RT0; V1 dye used float32/bilinear. Shared u/v/p exactly match V1 at all six saved boundaries.",
     "FCT conserves mass to measured floating-point precision here, but lowers peaks/variation and costs 2.807 times the measured scalar transport wall time in this run.",
@@ -66,5 +67,98 @@
   ],
   "prepare": "python3 tools/checkpoint_parts.py restore",
   "verify": "python3 -m tidal verify-comparison --output outputs/v3",
-  "review_status": "P16-CR-001 corrected by owner; independent V2/V3 recheck pending"
+  "review_status": "pass",
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/creative-v1.md",
+    "review_status": "P16-CR-001 corrected by owner; independent V2/V3 recheck pending",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports.",
+    "superseded_review_status_limitations": [
+      "Owner image inspection and full decoding are documented; no actual video playback, physical print proof or independent final approval is claimed."
+    ]
+  },
+  "previous_catalog_core_mechanism": "事件谱控制染料与障碍，在持续维护速度和压力、执行自平流与压力投影的二维不可压流场中编排分离、交换、余韵三章影像及三联印作。",
+  "current_mechanism": "事件谱驱动二维 MAC 不可压流场和三章影像；同一流场上以共享面 FCT、增益/损失限制及 SSP RK2 守恒输运染料，对照 bounded MacCormack，逐帧独立质量账本与完整配对检查点",
+  "run_cwd": "vorticity-triptych--d5305138--p16",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 1,
+    "reports": [
+      {
+        "report": "docs/reviews/creative-v3.json",
+        "reviewer": "/root/review_creative",
+        "role": "independent creative/interaction/manufacturing reviewer",
+        "verdict": "pass",
+        "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
+        "reviewed_project_tree": "06b2fd648b33c446fd8f8e026956af32bfaee6fb",
+        "canonical_source_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+        "report_sha256": "2dab059b58ff03673e3a902eb05c2189642b6e9fededbd67f148eca90cfc3f6d",
+        "findings": [
+          {
+            "id": "P16-CR-001",
+            "severity": "Important",
+            "status": "closed",
+            "closed_by": "/root/review_creative (original reviewer)",
+            "closure": "Original immutable frame-0864.npz gap 0.52→0.0 with unchanged arrays now rejects at actual resume CLI exit 2 and preserves an existing output. Four neighboring in-memory mask/boundary corruption inputs reject before save. Valid legacy migration and true integration resume succeed."
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/creative-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/creative-v3.json"
+  ],
+  "final_evidence": [
+    "outputs/v3/verification.json",
+    "evidence/v3/tracked-only-verification.json",
+    "evidence/v3/release-payload.json",
+    "docs/reviews/creative-v3.md"
+  ],
+  "verification_summary": "17 项测试；原片和两部新片均 72 秒/1728 帧，六幅印作；独立从 18 分片恢复六状态，逐行核验 3456 账本；主网格真实 24 步续算等价与新小网格全 1728 帧通过，原 Important 已原人复验关闭。",
+  "negative_results": [
+    "最大质量残差/累计投入：作者 FCT 5.0242e-15；独立 long double 账本复核为 5.1172563e-15，控制组约 4.5143%。两种统计计算保留各自精度，分母为累计投入 0.1680064396，非末帧剩余质量。",
+    "本次 FCT 标量输运墙时为控制的 2.807 倍，并降低部分峰值和细纹，仍有局部条阶；不宣称画面或效率全面占优。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+    "reviewed_commits": [
+      "cbcea2c86cde822fff9ebeae9ee59edda94204f1"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:44:01.965665+00:00",
+  "quick_start": [
+    "python3 tools/checkpoint_parts.py restore",
+    "python3 -m tidal verify-comparison --output outputs/v3"
+  ]
 }

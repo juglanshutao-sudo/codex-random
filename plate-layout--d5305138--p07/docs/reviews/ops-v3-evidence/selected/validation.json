@@ -1,0 +1,167 @@
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.24793388429752064,
+    "row_loss": 0.00826446280991735,
+    "column_loss": 0.23966942148760328,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 12,
+    "biological_units": 6,
+    "eligible_wells": 22,
+    "unused_eligible_wells": 10,
+    "treatments": [
+      "High dose",
+      "Low dose",
+      "Vehicle"
+    ],
+    "row_capacity": [
+      5,
+      5,
+      6,
+      6
+    ],
+    "column_capacity": [
+      2,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "row_targets": [
+      [
+        0.9090909090909091,
+        0.9090909090909091,
+        1.0909090909090908,
+        1.0909090909090908
+      ],
+      [
+        0.9090909090909091,
+        0.9090909090909091,
+        1.0909090909090908,
+        1.0909090909090908
+      ],
+      [
+        0.9090909090909091,
+        0.9090909090909091,
+        1.0909090909090908,
+        1.0909090909090908
+      ]
+    ],
+    "column_targets": [
+      [
+        0.36363636363636365,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273
+      ],
+      [
+        0.36363636363636365,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273
+      ],
+      [
+        0.36363636363636365,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273,
+        0.7272727272727273
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 6,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 12,
+      "occupied_levels": 4,
+      "table": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "axis_totals": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "column_association": {
+      "chi_square": 2.9999999999999996,
+      "degrees_of_freedom": 8,
+      "cramers_v": 0.35355339059327373,
+      "defined": true,
+      "sample_count": 12,
+      "occupied_levels": 5,
+      "table": [
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "axis_totals": [
+        0,
+        3,
+        2,
+        3,
+        2,
+        2
+      ]
+    }
+  },
+  "plan_sha256": "34eb5bf565b96f27f6c895d98bffe9bcc16b90aea1c403e3d2ec283110a37e26",
+  "spec_sha256": "2df3bd7eb26fa0a2b47e0a109d98876aa827a12f35caf2b13ad12a90480d90a8"
+}

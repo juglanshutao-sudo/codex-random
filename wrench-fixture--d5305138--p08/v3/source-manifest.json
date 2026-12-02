@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kind": "stable listed source and frozen input models",
-  "owner_source_sha256": "8fa1405d8c7c2dd26d9bae76f27df8e7921bbb3914aec767fef844e35da5621b",
+  "owner_source_sha256": "621662aceab9450a978b1f7bf630bd4e78f6879557a6d27d13f651998c4573e7",
   "excluded_mutable_records": [
     "project.json",
     "README.md",
@@ -11,6 +11,7 @@
     "docs/reviews/**",
     "v3/docs/results.md",
     "v3/docs/visual-check.md",
+    "v3/docs/ops-v3-001.md",
     "execution logs",
     "generated manifests themselves",
     "historical evidence/*manifest.json"
@@ -49,7 +50,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 484,
-      "sha256": "15e6d49384f476d34f1d1d1fbca9a48704b1f7e629852b21c2f0586e410630fa"
+      "sha256": "5d87d0592f684dc5b3bf702d301bef8d78338692f15ac54e3a11739139cbf208"
     },
     {
       "path": "requirements.txt",
@@ -65,6 +66,11 @@
       "path": "tests/test_core.py",
       "bytes": 2540,
       "sha256": "cd117acc063f375d4a0f62ada8a2a77ba37fe1b0e2ff88aa0d1e3a613439cfe5"
+    },
+    {
+      "path": "tests/test_rounding.py",
+      "bytes": 8007,
+      "sha256": "37259564390e7fef4fc96bca73a29129f98f59f3c5f4d418429407fe28ac55e6"
     },
     {
       "path": "tests/test_workflow.py",
@@ -93,8 +99,8 @@
     },
     {
       "path": "v3/docs/references.md",
-      "bytes": 4569,
-      "sha256": "05282595a8719ded75c29d22e30bf8e08589d89a0e91f3e83621613bc9a58678"
+      "bytes": 5769,
+      "sha256": "49eb8f4ddec552d857357ff8cbe76276094a9f9f2b68f2b6a8851f2ec55f070c"
     },
     {
       "path": "v3/examples/bench.json",
@@ -148,8 +154,8 @@
     },
     {
       "path": "v3/manifests.py",
-      "bytes": 4651,
-      "sha256": "74ed5326f709f59e491273788b86f29a649ba82e112c742f63061b4972e61239"
+      "bytes": 5095,
+      "sha256": "11d854cbf4de730add244db85da8b635574d778fcd3bb8d73e047deafa0a869c"
     },
     {
       "path": "v3/oracle.py",
@@ -158,8 +164,8 @@
     },
     {
       "path": "v3/reproduce.py",
-      "bytes": 7294,
-      "sha256": "3a1cc2c69546fb1e19491c6af325f4d5244bbef3bf25026b665fce10c942bdf3"
+      "bytes": 8327,
+      "sha256": "3858eb3882ec9c2bfc3174d074bf3e81d911372e35eb8901e2f5f3b41b121f04"
     },
     {
       "path": "v3/study.py",
@@ -167,9 +173,14 @@
       "sha256": "50c60c38547aaba836a9c941985f8ddadf1c643e76b9fb8385f9ef782a644f2c"
     },
     {
+      "path": "v3/underflow_probe.py",
+      "bytes": 3608,
+      "sha256": "896e86f5571271d3a331757307545fef5f892e9800abae20176eaa38e53808c1"
+    },
+    {
       "path": "wrench_fixture/__init__.py",
       "bytes": 161,
-      "sha256": "8956885f767cd94917b6f57a05076565ff4406c183d32ac3e93260c52eaf3837"
+      "sha256": "401297a6cbe1cf113701ef419d76067ab12a7000f00a5ff4e48e09fab2589a5c"
     },
     {
       "path": "wrench_fixture/__main__.py",
@@ -178,13 +189,13 @@
     },
     {
       "path": "wrench_fixture/adaptive_render.py",
-      "bytes": 6832,
-      "sha256": "94b1a856df6287adc12a54bdef342cbb57701458880b16fca2851a0f1b8da5a2"
+      "bytes": 7581,
+      "sha256": "2e7ada7b9b4d0ec266af4a24f314b25f92be065d75ea43d46eb60e15d129cb74"
     },
     {
       "path": "wrench_fixture/certified.py",
-      "bytes": 14022,
-      "sha256": "baff3d6ffaea184f19cc95e260801b03f5898b3c204905ff5068be3e09ae0ef0"
+      "bytes": 15418,
+      "sha256": "374b97af9ed37f969dd4951fa5d48c0590b261fd0b0190a07f1e59a55bae93ad"
     },
     {
       "path": "wrench_fixture/cli.py",

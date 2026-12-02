@@ -1,0 +1,506 @@
+{
+  "design_sha256": "ff7448f0f5616a1df3d8b83dfa47232221764f8879f92d80edaee619bc5090a8",
+  "parameter": "cap",
+  "contact": "left",
+  "case": "lift",
+  "points": [
+    {
+      "value": 0.0,
+      "result": {
+        "external_wrench": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": null,
+        "solver_status": 2,
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "status": "infeasible_certified",
+        "contacts": [],
+        "witness": {
+          "covector": [
+            0.025,
+            0.025,
+            -0.5
+          ],
+          "covector_units": [
+            "1/N",
+            "1/N",
+            "1/(N*m)"
+          ],
+          "target_contact_wrench": [
+            -0.0,
+            20.0,
+            -0.0
+          ],
+          "solver_status": 0,
+          "verified": true,
+          "verification": {
+            "passed": true,
+            "target_projection": 0.5,
+            "attainable_support": 0.0,
+            "gap": 0.5,
+            "tolerance": 1e-08,
+            "contributions": [
+              {
+                "id": "left",
+                "edge_projections_per_n": [
+                  0.0,
+                  0.05
+                ],
+                "support": 0.0
+              },
+              {
+                "id": "right",
+                "edge_projections_per_n": [
+                  -0.025,
+                  -0.025
+                ],
+                "support": 0.0
+              }
+            ],
+            "inequality": "(-external) dot y > sum(cap * max(0, edge_minus dot y, edge_plus dot y))",
+            "precision": "floating-point support separation with reported tolerance, not exact arithmetic"
+          }
+        },
+        "limitation": "geometry_or_unilateral_normal_limited"
+      },
+      "capacity_of_original_wrench": {
+        "status": "optimal",
+        "factor": 0.0,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": false,
+            "force_n": [
+              0.0,
+              0.0
+            ],
+            "normal_n": 0.0,
+            "tangent_n": 0.0,
+            "normal_cap_n": 0.0,
+            "cap_utilization": null,
+            "edge_coefficients_n": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -0.0,
+              0.0
+            ],
+            "normal_n": 0.0,
+            "tangent_n": 0.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.0,
+            "edge_coefficients_n": [
+              -0.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 1e-08,
+          "moment_tolerance_nm": 5e-10,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 0.0,
+              "tangent_n": 0.0,
+              "moment_nm": -0.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 0.0,
+              "tangent_n": 0.0,
+              "moment_nm": 0.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 40.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      }
+    },
+    {
+      "value": 20.0,
+      "result": {
+        "external_wrench": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": 40.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "feasible",
+        "contacts": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 20.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": -10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              20.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 2e-07,
+          "moment_tolerance_nm": 1e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 20.0,
+              "tangent_n": -10.0,
+              "moment_nm": 0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        }
+      },
+      "capacity_of_original_wrench": {
+        "status": "optimal",
+        "factor": 1.0,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 20.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": -10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              20.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 2e-07,
+          "moment_tolerance_nm": 1e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 20.0,
+              "tangent_n": -10.0,
+              "moment_nm": 0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      }
+    },
+    {
+      "value": 60.0,
+      "result": {
+        "external_wrench": [
+          0.0,
+          -20.0,
+          0.0
+        ],
+        "objective": "minimum sum of all contact normal forces",
+        "units": {
+          "force": "N",
+          "moment": "N*m"
+        },
+        "total_normal_n": 40.0,
+        "solver_status": 0,
+        "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": "feasible",
+        "contacts": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": 10.0,
+            "normal_cap_n": 60.0,
+            "cap_utilization": 0.3333333333333333,
+            "edge_coefficients_n": [
+              0.0,
+              20.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -20.0,
+              10.0
+            ],
+            "normal_n": 20.0,
+            "tangent_n": -10.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 0.5,
+            "edge_coefficients_n": [
+              20.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 2e-07,
+          "moment_tolerance_nm": 1e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 20.0,
+              "tangent_n": 10.0,
+              "moment_nm": -0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 40.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 20.0,
+              "tangent_n": -10.0,
+              "moment_nm": 0.5,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        }
+      },
+      "capacity_of_original_wrench": {
+        "status": "optimal",
+        "factor": 2.0,
+        "verified": true,
+        "boundary_allocation": [
+          {
+            "id": "left",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": 20.0,
+            "normal_cap_n": 60.0,
+            "cap_utilization": 0.6666666666666666,
+            "edge_coefficients_n": [
+              0.0,
+              40.0
+            ]
+          },
+          {
+            "id": "right",
+            "enabled": true,
+            "available": true,
+            "force_n": [
+              -40.0,
+              20.0
+            ],
+            "normal_n": 40.0,
+            "tangent_n": -20.0,
+            "normal_cap_n": 40.0,
+            "cap_utilization": 1.0,
+            "edge_coefficients_n": [
+              40.0,
+              0.0
+            ]
+          }
+        ],
+        "verification": {
+          "passed": true,
+          "residual": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "force_tolerance_n": 4e-07,
+          "moment_tolerance_nm": 2e-08,
+          "contacts": [
+            {
+              "id": "left",
+              "normal_n": 40.0,
+              "tangent_n": 20.0,
+              "moment_nm": -1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 20.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            },
+            {
+              "id": "right",
+              "normal_n": 40.0,
+              "tangent_n": -20.0,
+              "moment_nm": 1.0,
+              "friction_slack_n": 0.0,
+              "normal_slack_n": 0.0,
+              "cone_violation_n": 0.0,
+              "cap_violation_n": 0.0,
+              "disabled_violation_n": 0.0,
+              "edge_violation_n": 0.0,
+              "passed": true
+            }
+          ],
+          "method": "Cartesian force sums, physical projections and direct cross products; no LP matrix"
+        },
+        "meaning": "maximum alpha>=0 scaling complete external wrench about zero; not a certified safety factor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+usage: __main__.py [-h] {attribution,study,run} ...
+
+Evaluate finite-precision linear Gaussian observers.
+
+positional arguments:
+  {attribution,study,run}
+    attribution         rebuild the separate frozen input-rounding experiment
+    study               rebuild the frozen matrix and figure
+    run                 filter a physical model and observation CSV
+
+options:
+  -h, --help            show this help message and exit

@@ -12,12 +12,13 @@ import json
 import re
 import subprocess
 from wrench_fixture.model import Design,write_json
+from wrench_fixture import __version__
 from wrench_fixture.certified import adaptive_domain
 from wrench_fixture.replay import verify_domain
 
 
 def run():
-    record={'started_utc':datetime.now(timezone.utc).isoformat(),'version':'1.1.0','commands':[]}
+    record={'started_utc':datetime.now(timezone.utc).isoformat(),'version':__version__,'commands':[]}
     def call(args,expected=0,cwd=ROOT):
         result=subprocess.run([sys.executable,*args],cwd=cwd,capture_output=True,text=True,timeout=90)
         item={'command':[sys.executable,*args],'cwd':str(cwd),'expected_exit':expected,'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr}
@@ -27,6 +28,8 @@ def run():
         return result
     tests=call(['-m','unittest','discover','-s','tests','-v']);(ROOT/'v3/evidence/tests.txt').write_text(tests.stdout+tests.stderr)
     record['tests_passed']=int(re.search(r'Ran (\d+) tests',tests.stderr).group(1))
+    call(['v3/underflow_probe.py','--phase','green'])
+    record['rounding_fix_no_render_cli_probes']=3
     call(['v3/study.py'])
     prefix=['-m','wrench_fixture'];old='v3/evidence/v1-regression'
     commands=[['analyze','examples/bench_fixture.json','--out',old+'/bench','--case','drilling','--no-render'],
@@ -58,6 +61,13 @@ def run():
     write_json(ROOT/'v3/evidence/tampered-certificate.json',bad)
     call(prefix+['replay','v3/demo/edited/design.resolved.json','v3/evidence/tampered-certificate.json','--out','v3/evidence/tampered-replay.json'],4)
     record['v3_cli_workflows']=13
+    tiny='v3/evidence/ops-v3-001'
+    subnormal=json.loads((ROOT/tiny/'tiny-cap-200.json').read_text())
+    subnormal['name']='Smallest positive binary64 cap';subnormal['contacts'][0]['normal_cap']=float.fromhex('0x0.0000000000001p-1022')
+    write_json(ROOT/tiny/'tiny-cap-subnormal.json',subnormal)
+    for suffix in ('200','subnormal'):
+        call(prefix+['refine',tiny+'/tiny-cap-'+suffix+'.json','--budget','1','--tolerance','0','--out',tiny+'/render-green-'+suffix],3)
+    record['rounding_fix_default_render_cli_probes']=2
     call(['v3/make_figures.py'])
     scaled=Design.load(ROOT/'examples/opposed_jaws.json').edited(positions={'left':[-1e-12,0],'right':[1e-12,0]},mu={'left':1e-10,'right':1e-10},caps={'left':1e12,'right':1e12})
     cert=adaptive_domain(scaled,7e-11,tolerance=.01,budget=32);audit=verify_domain(scaled,cert)
@@ -66,12 +76,14 @@ def run():
     record['bad_scaling_max_raw_support_difference_n']=max(float(Fraction(s['lp'].get('candidate_support_difference_exact','0'))) for s in cert['samples'])
     target=ROOT/'out/v3-package-check';target.parent.mkdir(exist_ok=True)
     call(['-m','pip','install','--no-deps','--no-build-isolation','--no-cache-dir','--upgrade','--target',str(target),'.'])
-    installed="import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))"
+    installed=f"import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture;assert Path(wrench_fixture.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());assert wrench_fixture.__version__=={__version__!r};from wrench_fixture.cli import main;raise SystemExit(main(sys.argv[1:]))"
     call(['-c',installed,'validate','../v3/examples/edited_fixture.json'],cwd=ROOT/'out')
     call(['-c',installed,'refine','../examples/opposed_jaws.json','--case','lift','--out','../v3/evidence/installed-refine','--budget','16','--no-render'],cwd=ROOT/'out')
     pure="import sys;from pathlib import Path;sys.path.insert(0,str(Path('v3-package-check').resolve()));import wrench_fixture.replay as rp;assert Path(rp.__file__).resolve().is_relative_to(Path('v3-package-check').resolve());result=rp.main(sys.argv[1:]);assert not any(n in sys.modules for n in ['numpy','scipy','matplotlib']);raise SystemExit(result)"
     call(['-c',pure,'../v3/evidence/installed-refine/design.resolved.json','../v3/evidence/installed-refine/certificate.json'],cwd=ROOT/'out')
-    record['installed_copy_checks']=3;record['completed_utc']=datetime.now(timezone.utc).isoformat();write_json(ROOT/'v3/evidence/reproduce.json',record)
+    call(['-c',installed,'refine','../'+tiny+'/tiny-cap-300.json','--budget','1','--tolerance','0','--no-render','--out','../'+tiny+'/installed-tiny'],3,cwd=ROOT/'out')
+    call(['-c',pure,'../'+tiny+'/installed-tiny/design.resolved.json','../'+tiny+'/installed-tiny/certificate.json'],cwd=ROOT/'out')
+    record['installed_copy_checks']=5;record['completed_utc']=datetime.now(timezone.utc).isoformat();write_json(ROOT/'v3/evidence/reproduce.json',record)
     print(json.dumps({k:v for k,v in record.items() if k!='commands'},indent=2))
 
 

@@ -4,14 +4,14 @@
   "slot": "P03",
   "title": "Constraint Rig · 闭链约束台",
   "category": "F",
-  "core_mechanism": "Signed three-substep Cartesian RATTLE, ordinary RATTLE and projected RK4 against independent four-bar angular dynamics",
+  "core_mechanism": "带物理有符号时钟的三子步 RATTLE 组合、普通 RATTLE 与双投影 RK4；独立约化动力学分离几何残差、轨迹误差和实际失败工作",
   "path": "constraint-rig--d5305138--p03",
   "owner": "/root/p03",
-  "status": "implemented_pending_review",
+  "status": "reviewed_pending_integration",
   "version": "3.0",
-  "run": "python -m constraint_rig simulate examples/rig.json --method triple",
+  "run": "python3 -m constraint_rig simulate examples/rig.json --method triple --out composed-run",
   "demo": "evidence/composed-motion.gif",
-  "review": "docs/reviews/README.md",
+  "review": "docs/reviews/research-a-v3.md",
   "research": true,
   "demand_evidence": [
     "LAMMPS exposes position and velocity constraint tolerances and iteration limits in production MD.",
@@ -22,5 +22,137 @@
     "https://manual.gromacs.org/documentation/2025-current/reference-manual/algorithms/constraint-algorithms.html",
     "https://sundials.readthedocs.io/en/latest/ida/Mathematics_link.html",
     "https://doi.org/10.1016/0375-9601(90)90092-3"
-  ]
+  ],
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "Signed three-substep Cartesian RATTLE, ordinary RATTLE and projected RK4 against independent four-bar angular dynamics",
+  "current_mechanism": "带物理有符号时钟的三子步 RATTLE 组合、普通 RATTLE 与双投影 RK4；独立约化动力学分离几何残差、轨迹误差和实际失败工作",
+  "run_cwd": "constraint-rig--d5305138--p03",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/composition/convergence.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pass",
+  "current_review": {
+    "phase": "V3",
+    "status": "pass",
+    "required_independent_reviewers": 3,
+    "completed_independent_reviewers": 3,
+    "reports": [
+      {
+        "report": "docs/reviews/research-a-v3.json",
+        "reviewer": "/root/research_a",
+        "role": "A",
+        "verdict": "pass",
+        "reviewed_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+        "reviewed_project_tree": "972cbfa5cb6d8a53a8891fbaecdc8dbf79ff7bcb",
+        "canonical_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+        "report_sha256": "86aa3eae964f4fb62adde3cb0f1ce1f0da5641b0566040a6d44089219380c4be",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-b-v3.json",
+        "reviewer": "/root/research_b",
+        "role": "B",
+        "verdict": "pass",
+        "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+        "reviewed_project_tree": "fbfdc25305d7570330aa47ca43716e7356b80e3e",
+        "canonical_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+        "report_sha256": "15f35cfb5fdf761880a04dd5110a9d79d285cb043fd72f20f091848b6128fdb6",
+        "findings": []
+      },
+      {
+        "report": "docs/reviews/research-c-v3.json",
+        "reviewer": "/root/research_c",
+        "role": "C",
+        "verdict": "pass",
+        "reviewed_commit": "c6c979e93db1efc8bfb81243f4e0ec0553d956bc",
+        "reviewed_project_tree": "bcf44980d342085206d1e64b2dd169108e5af314",
+        "canonical_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+        "report_sha256": "91e1136df924f293c9091861e472a74b3466e2b11a981736b4292921acb4b304",
+        "findings": [
+          {
+            "id": "C-P03-001",
+            "severity": "informational",
+            "status": "counterexample_reproduced"
+          },
+          {
+            "id": "C-P03-002",
+            "severity": "informational",
+            "status": "verified_signed_clock_and_failure_work"
+          },
+          {
+            "id": "C-P03-003",
+            "severity": "informational",
+            "status": "method_limit_reproduced"
+          },
+          {
+            "id": "C-P03-004",
+            "severity": "informational",
+            "status": "legacy_rejection_retained"
+          }
+        ]
+      }
+    ],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "final_review_json": [
+    "docs/reviews/research-a-v3.json",
+    "docs/reviews/research-b-v3.json",
+    "docs/reviews/research-c-v3.json"
+  ],
+  "final_evidence": [
+    "evidence/composition/results.json",
+    "evidence/study/results.json",
+    "docs/reviews/research-a-v3.md",
+    "docs/reviews/research-b-v3.md",
+    "docs/reviews/research-c-v3.md"
+  ],
+  "verification_summary": "9 项测试；72 对前进/反向轨迹、9 次保留的近肘节失败；A/B/C 包含独立高精度非线性椭圆函数和轨迹反例检查。",
+  "negative_results": [
+    "12 个紧容差等力调用比较中，三子步均优于普通 RATTLE，但投影 RK4 的末端误差 12/12 更小。",
+    "松约束负支观察阶约 0.2255，九个近肘节尝试全部失败；不能把形式四阶当成通用精度保证。"
+  ],
+  "limitations": [
+    "固定装配支、理想四杆仿真；阶段端点检查不定位连续事件，无实物、长时间稳定性或数值辛性证明。"
+  ],
+  "demand_quota_claimed": true,
+  "research_quota_claimed": true,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+    "reviewed_commits": [
+      "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "c6c979e93db1efc8bfb81243f4e0ec0553d956bc"
+    ],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Original independent findings and subsequent rechecks are recorded in current_review; historical reports remain unchanged.",
+    "V3": "Substantive current mechanism implemented and independently passed on the bound source."
+  },
+  "license_record": {
+    "files": [],
+    "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }

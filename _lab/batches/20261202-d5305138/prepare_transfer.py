@@ -40,7 +40,11 @@ def prepare(base, target, inline_limit=200000, shared=False):
             continue
         metadata, _ = line.rstrip(b'\0').split(b'\t', 1)
         mode, kind, sha = metadata.decode().split()
-        if kind != 'blob' or mode not in ('100644', '100755'):
+        # Preserve negative-test symlink fixtures as Git link blobs. Read their
+        # target text from the immutable object, never dereference the link.
+        # Production symlinks still require separate review and are not accepted.
+        review_link = mode == '120000' and '/docs/reviews/' in path
+        if kind != 'blob' or (mode not in ('100644', '100755') and not review_link):
             raise ValueError(f'Unsupported tree entry: {path}')
         if any(p in ('__pycache__', '.venv', 'node_modules', '.git') for p in Path(path).parts):
             raise ValueError(f'Cache or dependency leaked into snapshot: {path}')

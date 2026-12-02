@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "v3/evidence/ops-v3-001/tiny-cap-200.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--out",
+      "v3/evidence/ops-v3-001/render-green-200"
+    ],
+    "started_utc": "2026-12-02T15:05:37.428453+00:00",
+    "wall_seconds": 1.9108147410006495,
+    "exit_code": 3,
+    "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=1e-200; independent replay passed\nSaved v3/evidence/ops-v3-001/render-green-200/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "wrench_fixture",
+      "refine",
+      "v3/evidence/ops-v3-001/tiny-cap-subnormal.json",
+      "--budget",
+      "1",
+      "--tolerance",
+      "0",
+      "--out",
+      "v3/evidence/ops-v3-001/render-green-subnormal"
+    ],
+    "started_utc": "2026-12-02T15:05:39.339974+00:00",
+    "wall_seconds": 2.189188214000751,
+    "exit_code": 3,
+    "stdout": "budget_exhausted: 1/1 support LP calls; distance upper N=5e-324; independent replay passed\nSaved v3/evidence/ops-v3-001/render-green-subnormal/certificate.json and design.resolved.json; exact bounds apply to the saved generator model.\n",
+    "stderr": ""
+  }
+]

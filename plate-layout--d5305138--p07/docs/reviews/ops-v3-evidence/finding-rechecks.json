@@ -1,0 +1,15 @@
+[
+  {
+    "finding_id": "P07-OPS-001",
+    "severity": "Minor",
+    "status": "closed",
+    "observed": "Default stable production source check passes before/after new review; isolated real review and mutable metadata additions leave the same source manifest. Historical schema-1 bytes preserved.",
+    "source_manifest_sha256": "04a115dfea55b73d10fa1b9e08fa48d6056b99b7cff612f97d966983e8d34937"
+  },
+  {
+    "finding_id": "P07-OPS-002",
+    "severity": "Minor",
+    "status": "closed",
+    "observed": "Actual project.json category is exactly C."
+  }
+]

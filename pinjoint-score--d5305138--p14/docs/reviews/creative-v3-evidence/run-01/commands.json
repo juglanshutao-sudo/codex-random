@@ -1,0 +1,576 @@
+[
+  {
+    "name": "audit-nan-residual",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/nan-residual"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:45.564667+00:00",
+    "seconds": 0.8086137780010176,
+    "exit_code": 2
+  },
+  {
+    "name": "audit-nan-rotation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/nan-rotation"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:46.374206+00:00",
+    "seconds": 0.7206224100009422,
+    "exit_code": 2
+  },
+  {
+    "name": "audit-infinity-point",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/infinity-point"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:47.095645+00:00",
+    "seconds": 0.6458295980010007,
+    "exit_code": 2
+  },
+  {
+    "name": "audit-boolean-residual",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/boolean-residual"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:47.742425+00:00",
+    "seconds": 0.8017761319970305,
+    "exit_code": 1
+  },
+  {
+    "name": "audit-missing-rotation",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/missing-rotation"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:48.545774+00:00",
+    "seconds": 0.6615924889993039,
+    "exit_code": 1
+  },
+  {
+    "name": "audit-finite-displaced-joint",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/finite-displaced-joint"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:49.208238+00:00",
+    "seconds": 0.6387001260009129,
+    "exit_code": 1
+  },
+  {
+    "name": "audit-valid-pose",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/valid-pose"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:49.847889+00:00",
+    "seconds": 0.6503298780007754,
+    "exit_code": 0
+  },
+  {
+    "name": "foreign-original",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/foreign-directory",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:50.499446+00:00",
+    "seconds": 0.6728389790005167,
+    "exit_code": 2
+  },
+  {
+    "name": "owned-export",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/owned",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:51.173282+00:00",
+    "seconds": 0.9823726409995288,
+    "exit_code": 0
+  },
+  {
+    "name": "owned-force-valid",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/owned",
+      "--fps",
+      "2",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:52.156001+00:00",
+    "seconds": 1.2720628040005977,
+    "exit_code": 0
+  },
+  {
+    "name": "force-foreign-file",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/foreign-file",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:53.430873+00:00",
+    "seconds": 0.7907767449978564,
+    "exit_code": 2
+  },
+  {
+    "name": "force-foreign-dir",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/foreign-dir",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:54.225126+00:00",
+    "seconds": 0.9573661329995957,
+    "exit_code": 2
+  },
+  {
+    "name": "force-modified-owned-file",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/modified-owned-file",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:55.187747+00:00",
+    "seconds": 0.7665902980006649,
+    "exit_code": 2
+  },
+  {
+    "name": "force-symlink-entry",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/symlink-entry",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:55.959429+00:00",
+    "seconds": 0.9387152130002505,
+    "exit_code": 2
+  },
+  {
+    "name": "force-unsafe-path",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/outputs/wave/recipe.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/unsafe-path",
+      "--fps",
+      "1",
+      "--formats",
+      "sheet",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:56.902657+00:00",
+    "seconds": 0.7413654249976389,
+    "exit_code": 2
+  },
+  {
+    "name": "clip-walk",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "clip",
+      "examples/step.json",
+      "--end",
+      "6",
+      "--tracks",
+      "root",
+      "rotation",
+      "left_leg",
+      "right_leg",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/walk.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:57.649244+00:00",
+    "seconds": 0.7899798750004265,
+    "exit_code": 0
+  },
+  {
+    "name": "clip-wave",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "clip",
+      "examples/wave.json",
+      "--end",
+      "5",
+      "--tracks",
+      "left_arm",
+      "right_arm",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/wave.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:58.439674+00:00",
+    "seconds": 0.8040737269984675,
+    "exit_code": 0
+  },
+  {
+    "name": "edit-wave",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "clip-key",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/wave.json",
+      "--track",
+      "right_arm",
+      "--time",
+      "2.5",
+      "--value",
+      "0.67",
+      "0.62",
+      "--curve",
+      "smoother",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/wave-edit.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:59.244480+00:00",
+    "seconds": 0.6638360629985982,
+    "exit_code": 0
+  },
+  {
+    "name": "init-plan",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "compose-init",
+      "examples/v3/visitor-rig.json",
+      "--duration",
+      "9",
+      "--title",
+      "Reviewer: visitor returns a greeting",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:11:59.908796+00:00",
+    "seconds": 0.9207469099965238,
+    "exit_code": 0
+  },
+  {
+    "name": "layer-walk",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "layer",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--name",
+      "travel",
+      "--clip",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/walk.json",
+      "--at",
+      "0",
+      "--duration",
+      "4",
+      "--contacts",
+      "import",
+      "--hold",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:00.830036+00:00",
+    "seconds": 0.6032535420017666,
+    "exit_code": 0
+  },
+  {
+    "name": "layer-wave",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "layer",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--name",
+      "greeting",
+      "--clip",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/wave-edit.json",
+      "--at",
+      "0.5",
+      "--duration",
+      "3",
+      "--weight",
+      "0.8",
+      "--fade-in",
+      "0.25",
+      "--fade-out",
+      "0.35",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:01.433706+00:00",
+    "seconds": 0.6389120559979347,
+    "exit_code": 0
+  },
+  {
+    "name": "layer-add",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "layer",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--name",
+      "echo",
+      "--clip",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/wave-edit.json",
+      "--at",
+      "4.25",
+      "--duration",
+      "3.5",
+      "--weight",
+      "0.18",
+      "--mode",
+      "additive",
+      "--fade-in",
+      "0.5",
+      "--fade-out",
+      "0.5",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--force"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:02.073209+00:00",
+    "seconds": 0.6066019190002407,
+    "exit_code": 0
+  },
+  {
+    "name": "compose",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "compose",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/plan.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/score.json",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/composition-report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:02.680353+00:00",
+    "seconds": 1.232065883003088,
+    "exit_code": 0
+  },
+  {
+    "name": "plan-reopen",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "plan-reopen",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/score.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/reopened.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:03.912893+00:00",
+    "seconds": 0.63488736400177,
+    "exit_code": 0
+  },
+  {
+    "name": "compose-reopened",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "compose",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/reopened.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/recompiled.json",
+      "--report",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/recompiled-report.json"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:04.553705+00:00",
+    "seconds": 1.282028822999564,
+    "exit_code": 0
+  },
+  {
+    "name": "render-full",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/score.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/full",
+      "--fps",
+      "8",
+      "--formats",
+      "svg,sheet",
+      "--loose-svg"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:05.842588+00:00",
+    "seconds": 1.0722713689974626,
+    "exit_code": 0
+  },
+  {
+    "name": "render-range",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "render",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/score.json",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/range",
+      "--start",
+      "1.1",
+      "--end",
+      "3.3",
+      "--fps",
+      "8",
+      "--formats",
+      "svg,sheet",
+      "--loose-svg"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:06.915410+00:00",
+    "seconds": 1.2403998720001255,
+    "exit_code": 0
+  },
+  {
+    "name": "range-replay",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "replay",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/range",
+      "--out",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/replay"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:08.156535+00:00",
+    "seconds": 1.1181665410003916,
+    "exit_code": 0
+  },
+  {
+    "name": "range-audit",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "pinjoint",
+      "audit",
+      "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/docs/reviews/creative-v3-evidence/run-01/workflow/range"
+    ],
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14",
+    "started_at_utc": "2026-12-02T15:12:09.275595+00:00",
+    "seconds": 0.6550456779987144,
+    "exit_code": 1
+  }
+]

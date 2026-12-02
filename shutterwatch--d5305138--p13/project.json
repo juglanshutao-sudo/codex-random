@@ -4,13 +4,13 @@
   "slot": "P13",
   "title": "闭馆之后 · Shutterwatch",
   "category": "B",
-  "core_mechanism": "视锥照明与材质加权声音传播驱动局部证据警戒状态机，在完整原创终端潜行战役中改变巡逻、协作调查和撤离",
+  "core_mechanism": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
   "path": "shutterwatch--d5305138--p13",
   "owner": "/root/p13",
   "status": "implemented_pending_review",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "run": "python3 -m shutterwatch",
-  "demo": "evidence/terminal-preview.png",
+  "demo": "evidence/v3/cooperation-preview.png",
   "review": "docs/reviews/README.md",
   "research": false,
   "demand_evidence": {
@@ -28,12 +28,14 @@
     "https://www.gridsagegames.com/blog/2020/06/audio-accessibility-features-roguelikes/"
   ],
   "verification": {
-    "tests": "evidence/unit-tests.txt",
-    "playthroughs": "evidence/verification-summary.json",
-    "keyboard": "evidence/keyboard-check.json",
-    "replay": "evidence/campaign-replay.json",
+    "tests": "evidence/v3/unit-tests.txt",
+    "playthroughs": "evidence/v3/verification-summary.json",
+    "keyboard": "evidence/v3/keyboard-check.json",
+    "replay": "evidence/v3/campaign-replay.json",
     "author_route": "examples/campaign.commands",
-    "independent_review": "pending"
+    "independent_review": "V3 final independent review pending",
+    "cooperation": "evidence/v3/cooperation-timeline.json",
+    "source_scope": "evidence/v3/production-v1.1.0.json"
   },
   "recovery": {
     "reason": "execution environment replacement removed unpushed original files",
@@ -42,9 +44,92 @@
     "record": "docs/recovery.md"
   },
   "iterations": {
-    "V0": "current failure and passed probe retained",
-    "V1": "complete restored campaign with current verification",
-    "V2": "pending independent review",
-    "V3": "pending substantive deepening after review"
-  }
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Author corrections implemented; original reviewer final recheck still pending.",
+    "V3": "Substantive current mechanism implemented and owner-verified; independent final verdict pending."
+  },
+  "rules_version": 2,
+  "compatibility": {
+    "legacy_version": "1.0.1",
+    "legacy_rules": 1,
+    "legacy_entry": "python3 -m shutterwatch.legacy_v1",
+    "new_default_save": "campaign-r2.json",
+    "automatic_legacy_replay_dispatch": true,
+    "silent_save_migration": false
+  },
+  "release_record_previous_submission": {
+    "status": "implemented_pending_review",
+    "review": "docs/reviews/README.md",
+    "iterations": {
+      "V0": "current failure and passed probe retained",
+      "V1": "complete restored campaign with current verification",
+      "V2": "historical initial review reconstructed by original reviewer; current recheck pending",
+      "V3": "implemented: investigator/perimeter roles, evidence age/expiry, real branches and rules-version compatibility; author validation complete"
+    },
+    "verification": {
+      "independent_review": "pending_original_reviewer_recheck"
+    },
+    "scope": "Historical owner-submission metadata; current_review and final report files below contain the later independent decision. This is not a rewrite of historical reports."
+  },
+  "previous_catalog_core_mechanism": "视锥照明与材质加权声音驱动局部证据，调查者查落点、同伴守外围，证据年龄改变岗位并到期；完整原创终端战役",
+  "current_mechanism": "原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本",
+  "run_cwd": "shutterwatch--d5305138--p13",
+  "usage": "Run from this project directory after the dependencies/prepare steps in README.md; use fresh output names when the CLI requires them.",
+  "preview": "evidence/v3/cooperation-preview.png",
+  "development_stage": "V3",
+  "development_status": "implemented_and_owner_verified",
+  "review_status": "pending_final_independent_review",
+  "current_review": {
+    "phase": "V3",
+    "status": "pending_final_independent_review",
+    "required_independent_reviewers": 1,
+    "completed_independent_reviewers": 0,
+    "reports": [],
+    "source_participation": "All listed final reviewers declare no implementation participation; metadata compilation is not an independent approval.",
+    "scope_note": "Review is bound to each original report commit and the common canonical source; final remote delivery is a separate gate."
+  },
+  "final_review_reports": [],
+  "final_review_json": [],
+  "final_evidence": [
+    "evidence/v3/verification-summary.json",
+    "evidence/v3/keyboard-check.json",
+    "evidence/v3/cooperation-timeline.json"
+  ],
+  "verification_summary": "52 项作者测试；721 普通动作完成 8/8 关、16 档案、1772 拍；4 组真实 80×40 PTY；报告在途/已分工和战役中点保存重进一致；终审待原 reviewer。",
+  "negative_results": [
+    "静态岗位可能被锁门或同伴挡住，线索过期后放弃；不会瞬移到岗位。",
+    "协作逃脱分支是返回入口并放弃任务，不能当第四关胜利；作者全状态辅助通关路线不是新玩家盲测。"
+  ],
+  "limitations": [
+    "Linux/POSIX PTY 已实测；Windows 即时按键及真实新手学习效果未验证；规则 1 存档须使用冻结旧入口，不静默迁移。"
+  ],
+  "demand_quota_claimed": false,
+  "research_quota_claimed": false,
+  "source_binding": {
+    "scope": "Root batch canonical production payload; excludes only project.json, docs/owner-report.md, docs/iterations.md and docs/reviews/**. Original reviewer project trees also contain historical bookkeeping; compare canonical bytes for equivalence.",
+    "canonical_sha256": null,
+    "reviewed_commits": [],
+    "final_remote_equivalence": "pending root final immutable remote readback"
+  },
+  "delivery": {
+    "status": "pending_remote_integration",
+    "delivered": false,
+    "main_commit": null,
+    "remote_readback": null,
+    "note": "A final independent pass is not a claim of complete remote delivery or global catalogue integration."
+  },
+  "phases": {
+    "V0": "Executed core risk probes; actual failed and successful evidence retained in docs/iterations.md.",
+    "V1": "Complete project workflow implemented and verified; historical reports and failures preserved.",
+    "V2": "Author corrections implemented; original reviewer final recheck still pending.",
+    "V3": "Substantive current mechanism implemented and owner-verified; independent final verdict pending."
+  },
+  "license_record": {
+    "files": [
+      "LICENSE"
+    ],
+    "scope": "Use the project license file where present; third-party dependencies and referenced work retain their own terms. This release record grants no additional reuse permission."
+  },
+  "metadata_updated_utc": "2026-12-02T15:41:36.604207+00:00"
 }
