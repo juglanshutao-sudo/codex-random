@@ -9,7 +9,17 @@
   ],
   "non_sufficiency": "Same class, no route\n\nThe parity checks pass, but exhaustive search ruled out every legal continuation to B4. Matching parities alone cannot prove a solution exists.\n\n4 independent parity checks \u00b7 1152 searched positions",
   "custom_reopen": true,
+  "played_classified_branches": [
+    "B3 \u2192 B5 losing",
+    "B3 \u2192 D3 winning"
+  ],
+  "bounded_22_hole_import": {
+    "expanded": 60000,
+    "confirmed_winning": 2,
+    "undetermined": 1
+  },
   "phone_touch": true,
+  "dead_end_recovery_320px": true,
   "chromium_version": "156.0.8078.79",
   "page_errors": []
 }

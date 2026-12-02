@@ -1,4 +1,4 @@
-import {parseBoard,count,occupied,legal,jump,won,solve,notation} from './engine.mjs';
+import {parseBoard,count,occupied,legal,jump,won,solve,notation,compareJumps,branchOutcome} from './engine.mjs';
 import {boardSvg,paperBoard,miniature,terrain} from './art.mjs';
 
 const $=id=>document.getElementById(id);
@@ -56,12 +56,27 @@ function enter(i) {
 const formatIndex=i=>String(i+1).padStart(2,'0');
 const targetName=()=>board.holes[board.target].label;
 function locationLabel() {return index<0?'CUSTOM PLATE':`PLATE ${formatIndex(index)} / ${String(catalog.length).padStart(2,"0")}`;}
+function positionNotice(moves, ended) {
+  if (ended) {
+    return index>=0 && complete.size===catalog.length
+      ? 'Parish route complete. All five finishes are recorded.'
+      : 'Plate complete. One marble rests on '+targetName()+'.';
+  }
+  if (moves.length) return message || 'Select a marble, then select a marked landing hole.';
+  const survivor=board.holes.find((_,i)=>occupied(state,i));
+  const outcome=count(state)===1
+    ? `The last marble is at ${survivor.label}. This plate requires ${targetName()}.`
+    : 'No legal jumps remain.';
+  if (paths[index].length) return outcome+' Undo a jump to try a different route.';
+  return outcome+' Study this position, edit the board, or choose a campaign plate.';
+}
 function render() {
   const moves=board.moves.filter(m=>legal(state,m)),ended=won(state,board.target);
   const history=paths[index],entry=entryAt(index);
   $('folio').textContent='PEG SOLITAIRE   /   '+locationLabel();
   $('title').textContent=entry.name;
-  $('metadata').textContent=`Leave one marble on the diamond at ${targetName()}. ${count(board.start)-1} jumps from the start.`;
+  const opening=index<0 ? `Opening marbles: ${count(board.start)}.` : `${count(board.start)-1} jumps from the start.`;
+  $('metadata').textContent=`Leave one marble on the diamond at ${targetName()}. ${opening}`;
   $('stageLabel').textContent='FINISH ◇ '+targetName();
   const destinations=moves.filter(m=>m.from===selected).map(m=>m.to);
   $('board').innerHTML=boardSvg(board,state,selected,destinations,focus);
@@ -69,7 +84,8 @@ function render() {
   $('hint').disabled=ended||!moves.length;
   $('restart').disabled=!history.length;
   $('next').hidden=!(ended&&index>=0&&index<catalog.length-1);
-  $('notice').textContent=(message||(ended?(index>=0&&complete.size===catalog.length?'Parish route complete. All five finishes are recorded.':'Plate complete. One marble rests on '+targetName()+'.'):!moves.length?'No legal jumps remain. Undo a jump or restart this board.':'Select a marble, then select a marked landing hole.'))+(storageAvailable?'':' Browser storage is unavailable; this session is temporary.');
+  $('notice').textContent=positionNotice(moves,ended)+(storageAvailable?'':' Browser storage is unavailable; this session is temporary.');
+  $('editStalled').hidden=index!==-1||ended||moves.length>0;
   $('progress').textContent=complete.size+' / '+catalog.length;
   $('routes').innerHTML=catalog.map((e,i)=>`<button class="route" data-route="${i}" aria-current="${index===i}" aria-label="${e.name}${complete.has(i)?', completed':''}"><span class="route-id">${formatIndex(i)}</span><span class="route-name">${e.name}</span>${complete.has(i)?'<span aria-hidden="true">✓</span>':''}${miniature(e.board)}</button>`).join('');
   $('pegs').textContent=count(state)+(count(state)===1?' marble':' marbles');
@@ -125,7 +141,7 @@ $('hint').onclick=()=>{
   if(result.status==='solved'&&result.path.length){
     const m=result.path[0];selected=m.from;focus=m.from;
     message='Hint · '+notation(board,m)+', jumping over '+board.holes[m.over].label+'. Select '+board.holes[m.to].label+' to play it.';
-  }else{selected=null;message=result.status==='limit'?'The search reached its limit. Undo or try another route.':'This position cannot finish at '+targetName()+'. Undo a jump to try another route.';}
+  }else{selected=null;message=result.status==='limit'?'The search reached its limit. Try a legal jump to explore further.':'This position cannot finish at '+targetName()+'. '+(paths[index].length?'Undo a jump to try another route.':'Study the endpoint or edit the imported board.');}
   render();
 };
 $('custom').onclick=()=>{
@@ -135,6 +151,37 @@ $('custom').onclick=()=>{
     $('dialog').close();enter(-1);
   }catch(e){$('bad').textContent=e.message;}};
 };
+function coordinates(mask) {
+  return board.holes.filter((_,i)=>occupied(mask,i)).map(h=>h.label).join(', ');
+}
+$('compare').onclick=()=>{
+  const report=compareJumps(board,state);
+  const target=targetName();
+  const summary=report.endpoints
+    ? 'One-marble finishes found: '+coordinates(report.endpoints)+'.'
+    : report.complete?'No one-marble finish is reachable.':'No one-marble finish has been confirmed.';
+  const descriptions={
+    winning:'Can finish at '+target, losing:'Cannot finish at '+target, undetermined:'Undetermined'
+  };
+  const rows=report.branches.map((branch,i)=>{
+    const result=branchOutcome(branch,board.target);
+    const endpoints=coordinates(branch.endpoints);
+    const detail=endpoints
+      ? (branch.complete?'Finishes: ':'Confirmed finishes: ')+endpoints
+      : (branch.complete?'No one-marble finish':'No finish confirmed yet');
+    return `<li class="branch-row"><div><b class="jump-coords">${notation(board,branch.move)}</b><span class="branch-verdict ${result}">${descriptions[result]}</span></div><div><small>${detail}</small><button class="branch-play" data-branch="${i}" aria-label="Play ${notation(board,branch.move)}">Play jump</button></div></li>`;
+  }).join('');
+  const limit=report.complete?'All one-marble outcomes are resolved.':
+    'Search limit reached. Listed finishes are confirmed. Unexplored routes may reach other holes.';
+  open(`<h2>Compare jumps</h2><p>Which next jumps can still leave one marble at <b>${target}</b>?</p><p class="branch-summary">${summary}</p>${rows?'<ul class="branch-list">'+rows+'</ul>':'<p>No legal jumps from this position.</p>'}<p class="sample">${rows?limit+' ':''}${report.expanded.toLocaleString('en-US')} positions expanded · ${report.budget.toLocaleString('en-US')} limit</p>`);
+  $('dialogBody').querySelectorAll('[data-branch]').forEach(button=>{
+    button.onclick=()=>{
+      const m=report.branches[Number(button.dataset.branch)].move;
+      $('dialog').close(); recordMove(m); render();
+    };
+  });
+};
+$('editStalled').onclick=()=>$('custom').click();
 $('study').onclick=()=>{
   open('<h2>Study this position</h2><p>Choose a hypothetical finishing hole. Analysis starts from the marbles currently on the board.</p><label class="field" for="endpoint">One-marble endpoint</label><select id="endpoint"></select><div id="answer-box" aria-live="polite"></div>');
   $('endpoint').innerHTML=board.holes.map((h,i)=>`<option value="${i}" ${board.target===i?'selected':''}>${h.label}${board.target===i?' · plate finish':''}</option>`).join('');

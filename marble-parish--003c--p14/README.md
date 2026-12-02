@@ -16,6 +16,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - **The Gatehouse** 起局有七珠。依次跳 C1→C3、C4→C2、C2→E2、E2→E4、E4→C4、C5→C3，最后一珠停在 C3。五局分别需 6、8、10、12、14 跳。每局开场都有可胜与必败的合法跳。
 - **Show a hint** 选中一条可胜续路的首珠并提示落点。玩家亲自决定是否执行。**Study this position** 可针对当前局面的任意单珠终点检验位置类、查看构造解或穷搜结论。试在 Gatehouse 开局选 B1，再在 Cloister Court 开局选 B4。
+- **Compare jumps** 在同一表中比较当前所有合法下一跳。每行列出可达的单珠终点，注明能否回到当前题目的菱形目标。Orchard Steps 开局，B3→D3 保留 C2 和 C5 两个单珠终点，而 B3→B5 无法留下单珠。点 **Play jump** 可实走，随后可撤销。[桌面分支比较](evidence/branches-desktop.png) · [320 像素手机分支比较](evidence/branches-mobile.png)
 - **Print plate** 打印当前选中题目的开局、坐标、规则、指定终点与记录栏。一份实际输出可直接打印。[Gatehouse A4 题纸](evidence/gatehouse-puzzle.pdf)
 - **Import a board** 接受等宽文本，最多 7 行、7 列、22 孔。`#` 表示板外，`.` 空孔，`o` 有珠，`*` 空终点，`@` 有珠终点。下面的两行可导入，A1→C1 即可完成。新导入的题目会替换此前的自定义题。切换内置关卡不会清掉自定义题进度。
 
@@ -32,6 +33,20 @@ oo*#
 
 仅支持正交跳、有限的固定孔集合和一个指定终点；22 孔的导入上限排除了经典 33 孔英式盘。搜索返回找到的第一条胜路，没有以连续跳串为单位优化步数。存档保留在当前浏览器和来源，私密模式或禁用存储会限制留存。印刷物从开局开始。
 
+## 比较后继局面
+
+对于一个局面，所有可达的单珠终点是各合法后继局面可达终点的并集。单珠局面的终点集合就是它所在的孔。比较器沿这个无环图递推，多条走法汇入同一局面时共享已经求完的终点集合。位置类先排除奇偶性不相容的孔。若已构造出通往全部相容终点的路径，就可以提前结束该子问题。界面用坐标展示结果，结果由局面计算。
+
+一次比较中，所有下一跳合用 60,000 个展开额度。提前用完预算时，表中保留已找到的终点。“Undetermined” 表示剩余搜索不足以判断所选终点。下面这个 22 孔例子可直接导入。在实测的遍历顺序下，比较器确认两种开局能以 E2 收尾，第三种开局显示未定。单终点研究面板仍使用独立的 120,000 结点限额寻找逐跳解。
+
+```text
+#ooo#
+oo.o@
+ooooo
+ooooo
+oooo#
+```
+
 ## 复验
 
 Node 24.22.3、Python 3.12.14 与 Chromium 156.0.8078.79 在此环境实测。算法检查无需第三方包。浏览器检查需 Python Playwright 与本机 Chromium，使用临时端口启动独立的本地静态服务。可通过 `--chromium` 指定已安装的浏览器。以下命令均从本项目目录执行。
@@ -39,13 +54,14 @@ Node 24.22.3、Python 3.12.14 与 Chromium 156.0.8078.79 在此环境实测。�
 ```sh
 node evidence/spike.mjs
 node verify.mjs
+node evidence/branches.mjs
 node examples/build-campaign.mjs
 python evidence/browser.py --output /tmp/marble-parish-check
 pdfinfo /tmp/marble-parish-check/gatehouse-puzzle.pdf
 pdftotext -layout /tmp/marble-parish-check/gatehouse-puzzle.pdf -
 ```
 
-第一条用坐标集广度优先基线检查全部 378 个小盘占位/终点组合。第二条还重建五局，核验逐跳解、获胜/失败开局及搜索中止、非法输入、跨缺口边界。第三条重建可分发的 ASCII 题面。浏览器脚本用真实界面完成五关共 50 跳，覆盖键盘、触屏、非法落点、撤销、重开、导入、存档和分析，用浏览器排版引擎输出一页 A4。脚本仅在指定输出目录写入截图和题纸。[数学检查记录](evidence/engine-results.txt) · [浏览器记录](evidence/browser-results.json) · [手机实况](evidence/mobile.png) · [同类反例](evidence/study.png) · [阶段记录](evidence/stages.md)
+第一条用坐标集广度优先基线检查全部 378 个小盘占位/终点组合。第二条还重建五局，核验逐跳解、获胜/失败开局及搜索中止、非法输入、跨缺口边界。第三条用独立的字符棋盘广度优先搜索复核每个开局分支的全部单珠终点，验证 22 孔限额实例及部分搜索的保守判定。第四条重建可分发的 ASCII 题面。浏览器脚本用真实界面完成五关共 50 跳，覆盖键盘、触屏、非法落点、撤销、重开、导入、存档和分析，用浏览器排版引擎输出一页 A4。脚本仅在指定输出目录写入截图和题纸。[数学检查记录](evidence/engine-results.txt) · [分支检查记录](evidence/branch-results.txt) · [浏览器记录](evidence/browser-results.json) · [手机实况](evidence/mobile.png) · [同类反例](evidence/study.png) · [阶段记录](evidence/stages.md)
 
 ## 参照与来源
 
