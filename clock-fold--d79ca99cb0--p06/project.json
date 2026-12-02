@@ -8,7 +8,10 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "工时折页 · Clock Fold",
   "core_mechanism": "按当地日界拆分 Org 工时，归集项目并逐段解释重叠分钟。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V1",
+  "status": "V1 已保存，评审中",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python clock_fold.py examples/night-desk.org --tz America/New_York",
+  "demo": "examples/night-desk.txt",
+  "verified_source_commit": "a296cbef4b49eebb6d7d31a39b4cdb3dbb71ee5d"
 }

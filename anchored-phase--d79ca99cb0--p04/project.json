@@ -8,7 +8,10 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "转过几圈 · Anchored Phase Lifts",
   "core_mechanism": "用限速、噪声界和锚点找出回绕编码器可行圈数与歧义轨迹。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V1",
+  "status": "独立评审提出修正",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python phase.py examples/ambiguous.json",
+  "demo": "evidence/checks.json",
+  "verified_source_commit": "97116dd09eede742da78bb6a97c09d23a8f444c8"
 }

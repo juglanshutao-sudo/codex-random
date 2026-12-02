@@ -8,7 +8,10 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "孔径蒙版 · Aperture Stencil",
   "core_mechanism": "将 DS9 图像坐标的包含与排除形状编译成可检查的像素蒙版。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V1",
+  "status": "V1 已保存，评审中",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python stencil.py probe examples/edition 14 10",
+  "demo": "examples/edition/mask.fits",
+  "verified_source_commit": "eeb16b96b50ea8a6b18db794d6251d3d1054754d"
 }
