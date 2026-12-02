@@ -112,6 +112,7 @@ const Paschal = (() => {
       discrepancy:observed.jdn-expected.date.jdn};
   }
   function compare(year) {
+    integer(year,1583,4099,'两表共同支持的年份');
     const julian = easter(year,'julian'), gregorian = easter(year,'gregorian');
     return {year:Number(year),julian,gregorian,difference:julian.jdn-gregorian.jdn};
   }
@@ -122,6 +123,38 @@ const Paschal = (() => {
       source:'https://aa.usno.navy.mil/downloads/c15_usb_online.pdf'
     },result};
   }
-  return {weekdays,dayNames,feasts,fromLabel,pair,easter,resolve,verify,compare,record};
+  const maxRecordBytes=65536;
+  function audit(text) {
+    if (typeof text!=='string' || new TextEncoder().encode(text).length>maxRecordBytes)
+      throw Error('核年记录超过 64 KiB，或文件不是文本');
+    let input;
+    try {input=JSON.parse(text)} catch {throw Error('无法读取 JSON，请选择工作表导出的核年记录')}
+    if (!input || input.schema!=='paschal-desk/1') throw Error('不支持的核年记录版本');
+    if (!['resolve','verify','compare'].includes(input.mode)) throw Error('记录中的工作模式无效');
+    const r=input.result;
+    if (!r || !Number.isInteger(r.year)) throw Error('记录缺少有效的公元年份');
+    let result;
+    if (input.mode==='compare') result=compare(r.year);
+    else {
+      const query={year:r.year,rule:r.rule,feast:r.feast,relation:r.relation,weekday:r.weekday};
+      result=input.mode==='verify' ? verify({...query,label:r.inputDate,civil:r.civil}) : resolve(query);
+    }
+    const computed=record(input.mode,result);
+    const differences=[];
+    // Only traverse the bounded canonical schema; an imported object is never code.
+    const plain=value=>value!==null && typeof value==='object' && !Array.isArray(value);
+    const describe=value=>value===undefined?'（缺少字段）':plain(value)?'（对象）':Array.isArray(value)?'（数组）':value;
+    function check(stored,fresh,path) {
+      if (plain(stored) && plain(fresh)) {
+        for (const key of new Set([...Object.keys(fresh),...Object.keys(stored)])) {
+          check(Object.hasOwn(stored,key)?stored[key]:undefined,
+            Object.hasOwn(fresh,key)?fresh[key]:undefined,path?path+'.'+key:key);
+        }
+      } else if (stored!==fresh) differences.push({path,stored:describe(stored),computed:describe(fresh)});
+    }
+    check(input,computed,'');
+    return {consistent:differences.length===0,computed,differences};
+  }
+  return {weekdays,dayNames,feasts,fromLabel,pair,easter,resolve,verify,compare,record,audit,maxRecordBytes};
 })();
 if (typeof module!=='undefined' && module.exports) module.exports = Paschal;

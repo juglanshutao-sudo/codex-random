@@ -11,7 +11,6 @@ const textNode = (tag, text, cls) => {
 };
 let mode = 'resolve';
 let current = null;
-let singleYear = '1325', compareYear = '2024';
 for (const [id,[name,days]] of Object.entries(Paschal.feasts)) {
   byId('feast').add(new Option(name+'（'+signed(days)+' 天）',id));
 }
@@ -56,17 +55,25 @@ function renderComparison(parent,r) {
   parent.append(textNode('h2',r.year+' 年 · 复活节历表对照'));
   parent.append(textNode('div',r.difference===0?'同日':Math.abs(r.difference)+' 天','date'));
   parent.append(textNode('p',r.difference===0?'两表在同一个民用日庆祝复活节。':'儒略历表的复活节'+(r.difference>0?'晚于':'早于')+'格里历表。','pair'));
-  for (const key of ['gregorian','julian']) {
-    const value=r[key], row=document.createElement('div');
-    row.className='compare-row';
-    const name=textNode('span',calName(key)+'表');
-    name.append(textNode('small','本历标签 '+value[key]));
-    row.append(name,textNode('strong',value.gregorian));
-    parent.append(row);
+  const table=document.createElement('table');
+  table.className='comparison';
+  const header=table.createTHead().insertRow();
+  for (const title of ['教会历表及本历标签','统一格里历日期']) {
+    const th=textNode('th', title);
+    th.scope='col';
+    header.append(th);
   }
-  parent.append(textNode('p','右列统一采用格里历标签，以便比较两个节日。','note'));
+  const body=table.createTBody();
+  for (const key of ['gregorian','julian']) {
+    const value=r[key], row=body.insertRow();
+    const name=row.insertCell();
+    name.append(textNode('span',calName(key)+'表'),textNode('small',value[key]));
+    row.insertCell().append(textNode('strong',value.gregorian));
+  }
+  parent.append(table);
 }
 function update() {
+  byId('audit-result').replaceChildren();
   const parent=byId('report');
   parent.replaceChildren();
   byId('weekday').disabled=byId('relation').value==='on';
@@ -82,15 +89,18 @@ function update() {
   byId('download').disabled=!current;
 }
 function selectMode(next) {
-  if(mode==='compare') compareYear=byId('year').value;
-  else singleYear=byId('year').value;
   mode=next;
-  byId('year').value=mode==='compare'?compareYear:singleYear;
+  byId('export-hint').textContent=mode==='compare'
+    ? 'JSON 收录两表的复活节、本历与格里历日期、日序及相差天数。'
+    : 'JSON 包含所选规则、日期标签及日序。';
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   document.querySelectorAll('.noncompare').forEach(el=>el.hidden=mode==='compare');
   byId('reverse-fields').hidden=mode!=='verify';
   update();
 }
+document.querySelector('header a').addEventListener('click',()=>{
+  byId('references').open=true;
+});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 byId('inputs').addEventListener('input',update);
 byId('inputs').addEventListener('submit',e=>{e.preventDefault();update()});
@@ -107,5 +117,39 @@ byId('download').addEventListener('click',()=>{
   const a=document.createElement('a');
   a.href=url; a.download='paschal-'+mode+'-'+current.year+'.json';
   a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+byId('choose-record').addEventListener('click',()=>byId('record-file').click());
+let readSequence=0;
+byId('record-file').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  const sequence=++readSequence;
+  event.target.value='';
+  const notice=byId('audit-result');
+  try {
+    if (file.size>Paschal.maxRecordBytes) throw Error('请选择不超过 64 KiB 的核年记录');
+    const replay=Paschal.audit(await file.text());
+    if (sequence!==readSequence) return;
+    const {mode:restoredMode,result:r}=replay.computed;
+    const data={year:r.year,rule:r.rule,feast:r.feast,relation:r.relation,weekday:r.weekday,
+      label:r.inputDate,civil:r.civil};
+    for (const [key,value] of Object.entries(data)) {
+      if (value!==undefined && value!==null) byId(key).value=value;
+    }
+    selectMode(restoredMode);
+    const title=replay.consistent?'复核一致':'发现 '+replay.differences.length+' 处差异';
+    notice.append(textNode('p',title+' · '+file.name,'status'));
+    if (!replay.consistent) {
+      notice.append(textNode('p','上方为重新计算的结果。以下按“文件值 → 重算值”显示差异。','hint'));
+      const list=document.createElement('ul');
+      for (const d of replay.differences.slice(0,12)) {
+        list.append(textNode('li',d.path+'　'+String(d.stored)+' → '+String(d.computed)));
+      }
+      notice.append(list);
+      if (replay.differences.length>12) notice.append(textNode('p','已列前 12 处，命令行可查看全部。','hint'));
+    }
+  } catch(error) {
+    if (sequence===readSequence) notice.replaceChildren(textNode('p',error.message,'error'));
+  }
 });
 update();

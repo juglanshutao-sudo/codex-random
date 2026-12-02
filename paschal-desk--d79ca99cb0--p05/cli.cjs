@@ -7,6 +7,7 @@ const usage = [
   'node cli.cjs resolve YEAR RULE FEAST before|after WEEKDAY [--json]',
   'node cli.cjs verify YEAR RULE FEAST RELATION [WEEKDAY] ISO-DATE CIVIL [--json]',
   'node cli.cjs compare YEAR [--json]',
+  'node cli.cjs audit RECORD.json [--json]',
   'RULE: julian (532–4099), gregorian (1583–4099).',
   'FEAST: '+Object.keys(desk.feasts).join(', '),
   'WEEKDAY: '+desk.weekdays.join(', '),
@@ -17,6 +18,19 @@ function run(argv) {
   const [mode,...args] = argv;
   const json = args.at(-1)==='--json';
   if (json) args.pop();
+  if (mode==='audit' && args.length===1) {
+    const fs=require('node:fs');
+    const meta=fs.statSync(args[0]);
+    if (!meta.isFile() || meta.size>desk.maxRecordBytes) throw Error('请选择不超过 64 KiB 的 JSON 文件');
+    const replay=desk.audit(fs.readFileSync(args[0],'utf8'));
+    if (json) console.log(JSON.stringify(replay,null,2));
+    else {
+      console.log(replay.consistent?'CONSISTENT':'DIFFERENCES: '+replay.differences.length);
+      for (const d of replay.differences) console.log(d.path+': '+JSON.stringify(d.stored)+' -> '+JSON.stringify(d.computed));
+    }
+    if (!replay.consistent) process.exitCode=1;
+    return;
+  }
   let result;
   if (mode==='compare' && args.length===1) {
     result=desk.compare(args[0]);

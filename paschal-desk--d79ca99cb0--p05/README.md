@@ -24,6 +24,18 @@ node cli.cjs resolve 2025 gregorian pentecost on
 node cli.cjs --help
 ```
 
+## 重新打开核年记录
+
+用“打开并复核已有记录”选择本工具先前导出的 JSON。程序从年份、教会历表、节日、相对星期和待核日期恢复原工作模式，再从头计算。日期、星期、日序、差值或口径有出入时，会列出字段路径、文件值与重算值。上方工作表始终展示重算结果，可再下载作为校订稿。[一次相差一天的旧稿复核](evidence/audit.png)
+
+```sh
+node cli.cjs verify 1818 gregorian pentecost before sun 1818-05-03 gregorian --json > docket.json
+node cli.cjs audit docket.json
+node cli.cjs audit docket.json --json
+```
+
+在这个例子中，若把文件的 `result.date.jdn` 从 2385193 改成 2385194，复核会显示该字段相差一天。CLI 对重算一致、发现差异和不可读文件分别返回 0、1、2。浏览器列前 12 处，CLI 提供完整差异。读取范围为本工具第一版格式、最多 64 KiB 的单份 UTF-8 JSON；复核只能证明输入与计算之间的一致性。史料的作者、原件真实性和地域历法仍需编辑考证。
+
 ## 一份 1325 年的权利放弃契据
 
 诺丁汉大学特藏的教学材料记录了 John de Wellow 向 Oliver Burdon 出具的一份拉丁文契据。其在位年“爱德华二世十八年”跨越 1324–1325 年，所涉复活节在 1325 年。把这个已经判定的公元年填入工作表，用儒略表选“升天节”“节后首个”“星期一”，可复核馆方给出的结论。[馆藏释读，第 5–6 页](https://rdmc.nottingham.ac.uk/bitstream/handle/internal/311/skills-dating.pdf?sequence=2)
@@ -54,6 +66,6 @@ python3 evidence/crosscheck.py
 python3 evidence/browser-check.py
 ```
 
-第一项只需 Node。第二项需要 Python 的 python-dateutil，逐年以其 Julian、Orthodox、Western 三种方法和标准库 Gregorian 序数比较。第三项需要 Python Playwright 和位于 `/usr/bin/chromium` 的 Chromium，启动本地回环服务器，真实操作三种工作模式、无效日期后的恢复、键盘载入、JSON 下载及 390px 窄屏布局，并重新生成三张 PNG。
+第一项只需 Node。第二项需要 Python 的 python-dateutil，逐年以其 Julian、Orthodox、Western 三种方法和标准库 Gregorian 序数比较。第三项需要 Python Playwright 和位于 `/usr/bin/chromium` 的 Chromium，启动本地回环服务器，真实操作三种工作模式、无效日期后的恢复、键盘载入、JSON 下载及 390px 窄屏布局，并重新生成五张 PNG。
 
 [实施前封存验收](evidence/acceptance.md) · [六个方向与四种界面方案](evidence/design.md) · [实际浏览器比较状态](evidence/comparison.png)

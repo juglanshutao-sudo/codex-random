@@ -22,7 +22,9 @@
 <div id="reverse-fields" hidden><label>待核日期 <input id="label" value="1325-05-20" placeholder="YYYY-MM-DD" spellcheck="false"></label>
 <label>日期采用的民用历 <select id="civil"><option value="julian">连续儒略历</option><option value="gregorian">连续格里历</option><option value="rome1582">罗马改革 · 1582</option><option value="britain1752">英国改革 · 1752</option></select></label></div>
 </form><aside class="sample"><strong>馆藏算例</strong><p>1325 年英格兰权利放弃契据，署于升天节后的首个星期一。</p><button id="sample" type="button">载入契据条件 ↗</button></aside></section>
-<section class="out"><div id="report" aria-live="polite" aria-atomic="true"></div><button id="download" class="primary" type="button">下载核年记录 ↓</button><p class="hint" id="export-hint">JSON 包含所选规则、日期标签及日序。</p></section>
+<section class="out"><div id="report" aria-live="polite" aria-atomic="true"></div><button id="download" class="primary" type="button">下载核年记录 ↓</button><p class="hint" id="export-hint">JSON 包含所选规则、日期标签及日序。</p>
+<div class="reopen"><button id="choose-record" type="button">打开并复核已有记录…</button><input type="file" accept=".json,application/json" id="record-file" hidden>
+<div id="audit-result" role="status"></div></div></section>
 </div>
 <details id="references"><summary>方法与史料</summary><p>两套教会历算独立确定复活节。儒略表支持公元 532–4099 年，格里表支持 1583–4099 年。升天节按复活节后第 39 天，采用传统星期四，地方移庆需要另查。所有推算使用连续民用日序 JDN，按该日正午编号。</p><p>换历只改变同一天的标签。早期格里历标签是向前延算的对照日期。罗马、英国改革选项用于解释核对栏中的当地日期标签。教会历算由编辑另行选定，需结合地区、时代、年首和文献来源。</p>
 <ul><li><a href="https://rdmc.nottingham.ac.uk/bitstream/handle/internal/311/skills-dating.pdf?sequence=2">诺丁汉大学特藏 · 契据节日署期实例</a></li><li><a href="https://aa.usno.navy.mil/downloads/c15_usb_online.pdf">《天文年鉴补编》第 15 章 · 历算与日序</a></li><li><a href="https://promenade.imcce.fr/en/pages4/440.html">巴黎天文台 IMCCE · 历表结果及适用年代</a></li><li><a href="https://www.legislation.gov.uk/apgb/Geo2/24/23?view=plain">英国《1750 年历法法案》· 1752 年的两次变更</a></li></ul></details>

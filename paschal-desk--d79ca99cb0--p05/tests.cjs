@@ -44,3 +44,30 @@ test('errors are actionable', () => {
   }
   assert.throws(()=>fromLabel('1752-9','julian'));
 });
+test('reopens old-format records in all modes and recomputes observations', () => {
+  const desk = require('./calendar.js');
+  for (const [mode,data] of [
+    ['resolve',desk.resolve(charter)], ['compare',desk.compare(2024)],
+    ['verify',desk.verify({...charter,label:'1325-05-13',civil:'julian'})]
+  ]) {
+    const original = desk.record(mode,data);
+    const replay = desk.audit(JSON.stringify(original));
+    assert.equal(replay.consistent,true);
+    assert.deepEqual(replay.computed,original);
+  }
+});
+test('audit localizes stale results and schema, omits no missing fields', () => {
+  const desk = require('./calendar.js');
+  const original = desk.record('resolve',desk.resolve(charter));
+  original.result.date.julian='1325-05-19';
+  delete original.result.date.jdn;
+  original.assumptions.yearStart='Lady Day';
+  const replay = desk.audit(JSON.stringify(original));
+  assert.equal(replay.consistent,false);
+  assert.deepEqual(replay.differences.map(d=>d.path).sort(),[
+    'assumptions.yearStart','result.date.jdn','result.date.julian']);
+  assert.equal(replay.computed.result.date.julian,'1325-05-20');
+  assert.throws(()=>desk.audit('{'),/JSON/);
+  assert.throws(()=>desk.audit('{"schema":"paschal-desk/2"}'),/版本/);
+  assert.throws(()=>desk.audit(JSON.stringify({...original,result:{}})));
+});
