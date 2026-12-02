@@ -1,0 +1,33 @@
+{
+  "parent": "dot-v4-original-owner-fanout",
+  "parent_revision": 2,
+  "inbound": "V4 原批次群发 r1",
+  "batch_id": "20261201-33f78d6c",
+  "task_id": "33f78d6c-r1-pilot-audit",
+  "revision": 1,
+  "mode": "audit_existing",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "spec_blob": "f11e837d9fef9dd9def34dc42ee5a403ffd4e49f",
+  "scope": "P10 Bridgecut Studio. Validate the downloadable SVG as a cutter path including real browser exports, topology, boundary shapes, edit/reopen and invalid or thin features as relevant. Independent reproducible result and acceptance conditions; no authority to edit implementation.",
+  "target": "independent new reviewer pilot_svg",
+  "write_scope": "isolated review output only",
+  "original_session": "This is the returning original batch coordinator. Native project contributors from this thread are distinct from historical main sessions.",
+  "mapping": "User addressed original batch and prior conversation delivered d4ef52dd81428e73a3aa7c95b29c4fc4725d4a96; all 16 registry and project directories retained; same P10 owner in records.",
+  "inventory": {
+    "full_catalog": 1183,
+    "original_batch_count": 16,
+    "delta_from_previous_delivery_in_batch_paths": 0,
+    "candidate_order": [
+      "P10 vector export",
+      "P12 calendar interoperability",
+      "P08 localization checker"
+    ]
+  },
+  "existing": "Attached to canonical dot-v4-full-20261203; read existing orchestration, registry, issue/PR search; no overlapping P10 order located. Global index writer remains central Dot.",
+  "states": {
+    "dispatch": "intent persisted before dispatch",
+    "development": "V3 baseline",
+    "review": "pending new independent review",
+    "storage": "baseline checked on main"
+  }
+}
