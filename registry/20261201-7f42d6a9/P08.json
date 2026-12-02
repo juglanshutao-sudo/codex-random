@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P08",
+  "slot": "P08",
+  "name": "Loom Lift",
+  "category": "D",
+  "owner": "20261201-7f42d6a9/P08/lead",
+  "claim_event_id": "20261201-7f42d6a9/P08/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1097,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "手工织工",
+  "main_user_action": "把实际 WIF 织谱转换成逐纬提综清单",
+  "core_mechanism": "解析穿综、绑脚与踏盘，展开升降梭口并定位经纬浮长",
+  "inputs_outputs": "WIF 文件 → 提综、组织图和浮长坐标",
+  "distinct_from_related_projects": [
+    "与由目标图反演穿综、缺梭修补不同，面向已有 WIF 文件的机器语义和浮长审计"
+  ],
+  "project_path": "loom-lift--7f42--p08",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558338+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

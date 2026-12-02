@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P07",
+  "slot": "P07",
+  "name": "Trace Breaks",
+  "category": "C",
+  "owner": "20261201-7f42d6a9/P07/lead",
+  "claim_event_id": "20261201-7f42d6a9/P07/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1096,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "野外测绘者",
+  "main_user_action": "找出记录中断处并保存拆分轨迹",
+  "core_mechanism": "对 GPX 轨迹段做时间和球面距离连续性检查，保留扩展和非轨迹对象",
+  "inputs_outputs": "GPX 与阈值 → 审计和新轨迹",
+  "distinct_from_related_projects": [
+    "与按班次时刻检查站点换乘不同，处理实测轨迹段"
+  ],
+  "project_path": "trace-breaks--7f42--p07",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558247+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

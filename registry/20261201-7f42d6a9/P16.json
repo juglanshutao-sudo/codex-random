@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P16",
+  "slot": "P16",
+  "name": "ProofSlice",
+  "category": "G",
+  "owner": "20261201-7f42d6a9/P16/lead",
+  "claim_event_id": "20261201-7f42d6a9/P16/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1105,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "优化研究者",
+  "main_user_action": "抽取并复验单个界的推导",
+  "core_mechanism": "在声明支持的 VIPR 证书规则内进行有理推导重放、依赖切片和编号重写",
+  "inputs_outputs": "完成的证明与目标界 → 可单独检查的证书和诊断",
+  "distinct_from_related_projects": [
+    "与 Datalog 推导轨迹不同，实作线性不等式证明的有理算术及依赖重写"
+  ],
+  "project_path": "proof-slice--7f42--p16",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.559148+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P02",
+  "slot": "P02",
+  "name": "Jam Memory",
+  "category": "F",
+  "owner": "20261201-7f42d6a9/P02/lead",
+  "claim_event_id": "20261201-7f42d6a9/P02/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1091,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "交通流仿真研究者",
+  "main_user_action": "改变观测窗检查初始拥堵能保持多久",
+  "core_mechanism": "在周期路上用慢启动和标准同步更新做成对运行，对照相同车数的自由与聚簇初值",
+  "inputs_outputs": "环长、密度、种子和时间窗 → 流量差及窗口敏感性",
+  "distinct_from_related_projects": [
+    "与车队列调度及均匀班距不同，检测初始化滞回"
+  ],
+  "project_path": "jam-memory--7f42--p02",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.557809+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

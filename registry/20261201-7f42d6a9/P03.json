@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P03",
+  "slot": "P03",
+  "name": "Octave Rails",
+  "category": "F",
+  "owner": "20261201-7f42d6a9/P03/lead",
+  "claim_event_id": "20261201-7f42d6a9/P03/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1092,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "音律声学研究者",
+  "main_user_action": "改变钢弦刚度与泛音权重，观察八度应拉宽多少",
+  "core_mechanism": "用非谐性部分频率模型比较十二平均律、二对一与多泛音拍频折衷，留出泛音对测试泛化",
+  "inputs_outputs": "刚度、音高和分音强度 → 音分偏移、每秒拍频和失效边界",
+  "distinct_from_related_projects": [
+    "与从音频识别音高和学和弦不同，研究钢琴八度调律误差"
+  ],
+  "project_path": "octave-rails--7f42--p03",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.557888+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

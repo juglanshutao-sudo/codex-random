@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P10",
+  "slot": "P10",
+  "name": "Meter Type",
+  "category": "A",
+  "owner": "20261201-7f42d6a9/P10/lead",
+  "claim_event_id": "20261201-7f42d6a9/P10/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1099,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "展示字体使用者",
+  "main_user_action": "安装字库并沿模板缺口轴调整印字",
+  "core_mechanism": "兼容轮廓母版插值，生成可在排印软件中使用的可变展示字体",
+  "inputs_outputs": "原创字形与轴位置 → 可变字体与样张",
+  "distinct_from_related_projects": [
+    "与字形回退审计及活字经营不同，创作可变字形"
+  ],
+  "project_path": "meter-type--7f42--p10",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558545+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

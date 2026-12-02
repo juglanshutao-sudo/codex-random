@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P04",
+  "slot": "P04",
+  "name": "Grain Direction",
+  "category": "F",
+  "owner": "20261201-7f42d6a9/P04/lead",
+  "claim_event_id": "20261201-7f42d6a9/P04/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1093,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "采样与渲染研究者",
+  "main_user_action": "转动周期纹理并比较等成本的积分图案",
+  "core_mechanism": "正方和各向异性长方分层抖动，使用正弦的解析像素积分量化方向失配",
+  "inputs_outputs": "方向和频率 → 误差分布与优势翻转区域",
+  "distinct_from_related_projects": [
+    "与一维窄峰自适应积分不同，控制二维方向和各向异性"
+  ],
+  "project_path": "grain-direction--7f42--p04",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.557953+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P06",
+  "slot": "P06",
+  "name": "Bracket Manifest",
+  "category": "C",
+  "owner": "20261201-7f42d6a9/P06/lead",
+  "claim_event_id": "20261201-7f42d6a9/P06/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1095,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "HDR 摄影师",
+  "main_user_action": "对按顺序交付的一批照片检查曝光包围组是否完整",
+  "core_mechanism": "按相机隔离和 EXIF 偏移证据重建包围序列、保留缺帧与同刻歧义",
+  "inputs_outputs": "JPEG/TIFF → 分组清单和待核对帧",
+  "distinct_from_related_projects": [
+    "与相机时钟校准及多图拼接不同，按曝光模式验收一组拍摄"
+  ],
+  "project_path": "bracket-manifest--7f42--p06",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558164+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

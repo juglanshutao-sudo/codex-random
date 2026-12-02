@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P14",
+  "slot": "P14",
+  "name": "RootBox",
+  "category": "G",
+  "owner": "20261201-7f42d6a9/P14/lead",
+  "claim_event_id": "20261201-7f42d6a9/P14/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1103,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "数值代数使用者",
+  "main_user_action": "复验近似多元根附近存在唯一实根的证书",
+  "core_mechanism": "有理区间雅可比、预条件映射和收缩界的独立精确重放",
+  "inputs_outputs": "多项式与近似点 → 有理箱与证书或未判定",
+  "distinct_from_related_projects": [
+    "与等高线插值不同，验证局部存在唯一性"
+  ],
+  "project_path": "root-box--7f42--p14",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.559010+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

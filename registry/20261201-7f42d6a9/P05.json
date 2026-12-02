@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P05",
+  "slot": "P05",
+  "name": "Take Roll",
+  "category": "C",
+  "owner": "20261201-7f42d6a9/P05/lead",
+  "claim_event_id": "20261201-7f42d6a9/P05/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1094,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "现场录音师与声音剪辑",
+  "main_user_action": "把一组录音交接成场次和通道表",
+  "core_mechanism": "在 RIFF 块中解析 iXML 与 bext，展开多轨元数据并标记冲突和缺项",
+  "inputs_outputs": "WAV 文件 → 可追溯录音报告",
+  "distinct_from_related_projects": [
+    "与剪辑表审计和 CD 扇区分配不同，关注同期录音元数据"
+  ],
+  "project_path": "take-roll--7f42--p05",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558051+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

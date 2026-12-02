@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7f42d6a9",
+  "project_id": "20261201-7f42d6a9-P13",
+  "slot": "P13",
+  "name": "SuiteShift",
+  "category": "G",
+  "owner": "20261201-7f42d6a9/P13/lead",
+  "claim_event_id": "20261201-7f42d6a9/P13/1",
+  "transaction_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "attempt_id": "7358a6e1-dd64-4255-bcdf-e3c41b4b462b",
+  "claim_sequence": 1102,
+  "based_on_coordination_commit": "a5ba40b5685232a457313dc8e9345953eafe73f9",
+  "purpose": "软件发行版维护者",
+  "main_user_action": "在两份包索引间定位导致目标包无法安装的迁移组合",
+  "core_mechanism": "处理声明范围内的 Debian 依赖、冲突和版本排序，以穷举小迁移集给出子集极小失败见证",
+  "inputs_outputs": "两份 Packages 和目标 → 安装见证或最小失败迁移集",
+  "distinct_from_related_projects": [
+    "与 Datalog 推导不同，约束共安装和迁移过渡；Version Cairn 求单快照冲突，本作检验可安装性跨仓库迁移的失败子集"
+  ],
+  "project_path": "suite-shift--7f42--p13",
+  "work_branch": "batch/20261201-7f42d6a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T02:03:47.558936+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}
