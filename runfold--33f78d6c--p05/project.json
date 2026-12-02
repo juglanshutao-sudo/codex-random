@@ -18,11 +18,39 @@
     "C",
     "runfold"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "2500e5f3817b4f36f75f4327e4429e25751711f2",
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a188229d4af770a1329812ee1674c1b56832888d",
   "source": "README.md",
-  "review": null,
-  "evidence": null,
-  "demo": null
+  "review": "reviews/README.md",
+  "evidence": "evidence/field-results-v3.json",
+  "demo": "examples/reel.wav",
+  "reviewers": [
+    "/root/workflow_review"
+  ],
+  "run": "python runfold.py inspect examples/reel.wav",
+  "references": [
+    "https://github.com/MediaArea/BWFMetaEdit/issues/107",
+    "https://www.digitizationguidelines.gov/guidelines/digitize-embedding-AAsamples.html",
+    "https://blogs.loc.gov/thesignal/2022/08/collaborations-with-embedded-audio-metadata-reusing-cue-chunk-data-for-iiif-web-annotations/",
+    "https://github.com/MediaArea/BWFMetaEdit/blob/5b7f3d20167092ff63dcbb5004e8dae2e88a86ea/Source/Riff/Riff_Chunks_WAVE_cue_.cpp",
+    "https://github.com/MediaArea/BWFMetaEdit/blob/5b7f3d20167092ff63dcbb5004e8dae2e88a86ea/Source/Riff/Riff_Chunks_WAVE_adtl_labl.cpp",
+    "https://github.com/MediaArea/BWFMetaEdit/blob/5b7f3d20167092ff63dcbb5004e8dae2e88a86ea/License.html",
+    "https://github.com/libsndfile/libsndfile/blob/396a715daeae7316f047ee220b364ab983b66df4/tests/cue_test.c",
+    "https://github.com/libsndfile/libsndfile/blob/396a715daeae7316f047ee220b364ab983b66df4/src/wavlike.c",
+    "https://github.com/libsndfile/libsndfile/blob/396a715daeae7316f047ee220b364ab983b66df4/COPYING",
+    "https://github.com/quodlibet/mutagen/blob/48b3463d0ed70ba2b797ac9cc83983066ecf076a/mutagen/_riff.py",
+    "https://github.com/quodlibet/mutagen/blob/48b3463d0ed70ba2b797ac9cc83983066ecf076a/mutagen/_iff.py",
+    "https://github.com/quodlibet/mutagen/blob/48b3463d0ed70ba2b797ac9cc83983066ecf076a/COPYING",
+    "https://www.digitizationguidelines.gov/audio-visual/documents/BWF_Embed_Guideline_v3_2021.pdf",
+    "https://manual.audacityteam.org/man/importing_and_exporting_labels.html",
+    "https://github.com/MediaArea/BWFMetaEdit/files/5538229/FADGIMarkerFiles.zip",
+    "https://mediaarea.net/BWFMetaEdit/md5"
+  ],
+  "demand_evidence": "EVIDENCE.md",
+  "code_sha256": {
+    "examples/make_fixture.py": "51214fcb19c43160f2f17d9ed4c52260e9ee4385338b0d3108f9825f8e0e6e32",
+    "runfold.py": "5e4ff933ff049f0dde48ea41f188263db5ca8b4f3323b3c7ad69e65c64da41da",
+    "test_runfold.py": "c0852c96d6c09b96fd62d67360a3749d7f2a6a09af78e1ce75e3e985fc59e1bd"
+  }
 }

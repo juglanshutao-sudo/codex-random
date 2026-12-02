@@ -3,7 +3,7 @@
   "project_id": "20261201-33f78d6c-P13",
   "batch_id": "20261201-33f78d6c",
   "slot": "P13",
-  "name": "Unspool Vm",
+  "name": "Unspool VM",
   "category": "G",
   "project_path": "unspool-vm--33f78d6c--p13",
   "summary": "语言学习者逐条执行程序并回退分支和副作用。基于栈式字节码和可撤销日志还原指令前的控制与内存状态。",
@@ -18,11 +18,27 @@
     "G",
     "unspool-vm"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "2e0f3776f09b1813c6c319fc9e847a8ca15db5f7",
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "2ce0309049e4d7a5d1b131e93d36c7a95de855a1",
   "source": "README.md",
-  "review": null,
-  "evidence": "evidence/v1-tests.txt",
-  "demo": "examples/countdown.session"
+  "review": "reviews/README.md",
+  "evidence": "evidence/v3-tests.txt",
+  "demo": "examples/watch.trace.jsonl",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "run": "python unspool.py examples/register.us --input 20 --input -7 --script examples/watch.session",
+  "references": [
+    "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Reverse-Execution.html",
+    "https://docs.python.org/3.12/library/dis.html",
+    "https://docs.python.org/3.12/library/pdb.html"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "test_navigation.py": "474e977c4ce28ac813bdd5b4bf5287286282fd454df504d43c65b3c1ad9a86f0",
+    "test_unspool.py": "9be2ba409a04587f326bcd6a82239cb16b5a3b1b6a84eea6d248cecefe94e7b2",
+    "unspool.py": "f1b853f3de3047f03a061b0cd87bc6e631ea3e04d8c9088e2123c726551f7957",
+    "v0/probe.py": "5651b64860512473901260069c3cc96069aede4f0d32fcb3c78af5b3225cd446"
+  }
 }

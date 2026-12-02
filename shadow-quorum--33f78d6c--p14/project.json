@@ -3,7 +3,7 @@
   "project_id": "20261201-33f78d6c-P14",
   "batch_id": "20261201-33f78d6c",
   "slot": "P14",
-  "name": "Shadow Quorum",
+  "name": "影席棋 · Shadow Quorum",
   "category": "B",
   "project_path": "shadow-quorum--33f78d6c--p14",
   "summary": "双人或单人与电脑在小棋盘争夺多数区域。轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区。",
@@ -18,11 +18,30 @@
     "B",
     "shadow-quorum"
   ],
-  "status": "独立审查中",
-  "version": "V1",
-  "verified_code_commit": "926afed9019e0767796dc329b6613a8b896bb464",
+  "status": "研发通过",
+  "version": "V3",
+  "verified_code_commit": "a92f677152004b125a44805e28eaf96197947233",
   "source": "README.md",
-  "review": null,
+  "review": "reviews/README.md",
   "evidence": "evidence/browser.json",
-  "demo": "index.html"
+  "demo": "offline.zip",
+  "reviewers": [
+    "/root/visual_review"
+  ],
+  "run": "解压 offline.zip，运行 python -m http.server 8000 --bind 127.0.0.1，访问 http://127.0.0.1:8000",
+  "references": [
+    "https://www.britgo.org/intro/intro2.html",
+    "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/lightup.html",
+    "https://www.chessprogramming.org/Alpha-Beta"
+  ],
+  "demand_evidence": null,
+  "code_sha256": {
+    "app.js": "333f97f0f331f70c54f652b5d43259471419439efb9a3325b096467ca69d471d",
+    "engine.js": "6993d9a23d2887e0d459995fd541195e39b6db3b5515c722e875f35cc1e36665",
+    "index.html": "6dc4780b7a9fbb3f7fe93f4037110fb674656a33d80ddd51eaff929f17eba395",
+    "style.css": "d2380d112a4fa9ccdb0759d492ad93341651f61be3e19ce30dff0960d1aee429",
+    "tests/browser.py": "359943831b262e9403797ba521ef1220adb1cc129006d477e71691f2daac67fd",
+    "tests/oracle.cjs": "f34085224625ef3afc6408756e2bcbe96afb868219174408a14ab0a9187bc83a",
+    "tests/preview.py": "43daf16c0f798a0e1d4fdc141685848e4b8c389a24dff14caf125c9487752495"
+  }
 }
