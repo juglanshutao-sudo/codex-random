@@ -220,14 +220,24 @@
       "category": "D",
       "owner": "/root/p11",
       "path": "projects/volvelle-desk--8c7d55fa--p11",
-      "status": "in_review",
+      "status": "accepted",
       "research": false,
-      "demand": null,
+      "demand": "docs/references.md",
       "evidence": [
+        "evidence/printed-edges.txt",
         "sample/proof.csv"
       ],
-      "reviews": [],
-      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a"
+      "reviews": [
+        {
+          "role": "product",
+          "agent": "/root/research_method",
+          "commit": "e632d264ea42e10b4f56e29158a1fa95f95b5939",
+          "report": "reviews/retest.md",
+          "result": "pass"
+        }
+      ],
+      "candidate_commit": "348532f5039d172140479987301f47a0c361b25a",
+      "validated_commit": "e632d264ea42e10b4f56e29158a1fa95f95b5939"
     },
     {
       "slot": "P12",
