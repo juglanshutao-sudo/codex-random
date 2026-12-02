@@ -28,6 +28,21 @@ For a fast example, run `python3 -B spike.py`. Inspect the four rows of ancestor
 
 The one-step result is a numerical replication of the published interleaved-particle counterexample. Independent errors in separate strata average out; a common offset can synchronize every cool particle. Over an entire filter, random propagation and new observations change the cloud. As a descriptive comparison, in the quiet room at 16 particles, the sorted-minus-native stratified MSE difference was −0.00157 °C² [−0.00279, −0.00039]. At 16 particles in the precise room, even the prespecified comparison with native multinomial sampling remained unresolved. Multiple secondary intervals are exploratory. One fixed shuffle per size cannot measure variability across shuffles. These results concern finite budgets in a scalar, correctly specified synthetic model. Sensor calibration, real-room thermal physics and high-dimensional ordering need separate evidence.
 
+## How long does an ordering error survive?
+
+A follow-up experiment reversed the orientation of selected cool/warm pairs without changing any state or weight. Let p be the fraction of pairs with the cooler particle first. For systematic sampling, the two possible temperature errors are ±(2p−1) °C. All pairs aligned (p=1) gives a squared error of 1; evenly mixed orientations (p=0.5) give zero. An interval without observations transmits exactly 0.9²ʰ of that initial variance after h steps. Independent process noise adds the same expected variance to each ordering. All 288 prespecified forecast cells agreed with the analytic prediction within their calibration tolerance. [Follow-up protocol](docs/stress-preregistration.md) · [complete forecast table](evidence/stress_forecast_cells.csv)
+
+| Missing-observation steps, N=64, q=0.35 °C | Fully aligned systematic MSE (°C²) | Balanced systematic MSE (°C²) | Analytic difference (°C²) |
+|---:|---:|---:|---:|
+| 0 | 1.0000 | 0.0000 | 1.0000 |
+| 1 | 0.8172 | 0.0018 | 0.8100 |
+| 4 | 0.4372 | 0.0052 | 0.4305 |
+| 12 | 0.0916 | 0.0104 | 0.0798 |
+
+A reading at step 4 changed the size of the difference. At N=64 and sensor SD 0.8 °C, full alignment added 0.640 °C² of estimated conditional MSE for a fixed reading of 20 °C (Monte Carlo SE 0.026). At 24 °C the difference was 0.00037 °C² (SE 0.00111). Half of the fully aligned draws omit the cool component entirely, so a reading near that component can expose the loss. The six chosen readings/noise settings are conditional scenarios. Their frequency in real buildings is unknown. [All 12 paired contrasts](evidence/stress_phase_contrasts.csv) · [scientific interpretation and reproduction](docs/phase-bridge.md)
+
+Run the extension with `python3 -B stress.py --out /tmp/particle-order-stress`. The main acceptance command also audits and replays these outputs. Three independent V1 reviewers identified floating-point endpoint errors. The repaired sampler matches all 144 boundary probes and reproduces the registered numerical data byte for byte. [Review resolution](docs/review-resolution.md)
+
 ## Provenance and verification
 
 The simulations, source code, tables and figure were created for this project. All data are synthetic. The study redistributes no external data, illustrations or paper text. Dependency NumPy uses the BSD-3-Clause license. Optional figure rendering uses Matplotlib 3.10.8 under the Matplotlib license: `python3 -B figure.py`. Scientific references, implementation choices and specific comparison boundaries are documented in [methods and references](docs/methods.md). Release conditions and checks are recorded in [stage history](docs/stages.md). The recorded [run environment](evidence/run.json) includes the full configuration. Development used a fixed preregistration, test-first inverse-CDF checks, Python/NumPy, and a separate evidence audit.

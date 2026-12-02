@@ -29,6 +29,21 @@ class ResamplingTests(unittest.TestCase):
         u = np.array([0., 0.249, 0.25, np.nextafter(1., 0.)])
         np.testing.assert_equal(ancestor_indices(w, u, "multinomial"), [1, 1, 3, 3])
 
+    def test_exact_rational_boundaries(self):
+        from boundaries import probes, rational_reference
+
+        observations = list(probes())
+        self.assertEqual(len(observations), 144)
+        self.assertTrue(all(row[4] == 0 for row in observations))
+        # Mixed zeros, non-dyadic cutoffs, extreme exponent ranges and 2-D trials.
+        for w in ([1., 0., 2., 3., 0.], [1e308, 0., 1e-300, 1e308, 0.],
+                  [np.nextafter(0., 1.), np.nextafter(0., 1.), 0., 0., 0.]):
+            u = np.array([0., np.nextafter(0.5, 0.), 0.5, np.nextafter(0.5, 1.), np.nextafter(1., 0.)])
+            for method in ("stratified", "systematic", "multinomial"):
+                inputs = np.stack([np.roll(u,k) for k in range(len(u))])
+                expected = np.stack([rational_reference(w,row,method) for row in inputs])
+                np.testing.assert_equal(ancestor_indices(w,inputs,method), expected)
+
     def test_uniform_and_point_mass(self):
         u = np.array([0.43, 0.78, 0.01, 0.99])
         for method in ("stratified", "systematic"):
@@ -38,6 +53,19 @@ class ResamplingTests(unittest.TestCase):
 
 
 class StudyTests(unittest.TestCase):
+    def test_phase_stress_and_replay(self):
+        from experiment import HERE
+        from stress import run
+        from stress_audit import check
+
+        evidence = HERE / "evidence"
+        check(evidence)
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            run(out)
+            for path in out.iterdir():
+                self.assertEqual(path.read_bytes(), (evidence / path.name).read_bytes(), path.name)
+
     def test_saved_evidence_and_clean_replay(self):
         from audit import check
         from experiment import HERE, run

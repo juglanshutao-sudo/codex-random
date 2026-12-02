@@ -1,4 +1,7 @@
 """Inverse-transform sampling of a discrete measure on ordered particles."""
+import math
+from itertools import accumulate
+
 import numpy as np
 
 METHODS = ("multinomial", "stratified", "systematic")
@@ -17,14 +20,37 @@ def ancestor_indices(weights, uniforms, method):
         raise ValueError("uniforms must lie in [0, 1)")
     if weights.max() == 0:
         raise ValueError("at least one weight must be positive")
-    cdf = np.cumsum(weights / weights.max())
-    cdf /= cdf[-1]
-    if method == "multinomial":
-        points = np.sort(uniforms, axis=-1)
-    elif method in ("stratified", "systematic"):
-        offset = uniforms if method == "stratified" else uniforms[..., :1]
-        points = (np.arange(n) + offset) / n
-    else:
+    if method not in METHODS:
         raise ValueError(f"unknown method {method!r}")
-    # The final stratum may round to exactly one in binary floating point.
-    return np.searchsorted(cdf, np.minimum(points, np.nextafter(1., 0.)), side="right")
+
+    # The inputs are binary rationals. A common power-of-two denominator
+    # converts every mass into an exact integer, including subnormal weights.
+    ratios = [float(w).as_integer_ratio() for w in weights]
+    denominator = max(d for _, d in ratios)
+    masses = [num * (denominator // den) for num, den in ratios]
+    ends = list(accumulate(masses))
+    total = ends[-1]
+    if method == "multinomial":
+        boundaries = [_fraction_ceiling(end, total) for end in ends]
+        return np.searchsorted(boundaries, np.sort(uniforms, axis=-1), side="right")
+
+    # Keep each cut and point as (integer stratum, relative offset). Adding
+    # a tiny offset to a large integer can erase the side of an interior cut.
+    dtype = np.dtype([("stratum", np.intp), ("offset", np.float64)])
+    cuts = np.empty(n, dtype=dtype)
+    for i, end in enumerate(ends):
+        stratum, numerator = divmod(n * end, total)
+        cuts[i] = (stratum, _fraction_ceiling(numerator, total))
+    points = np.empty(uniforms.shape, dtype=dtype)
+    points["stratum"] = np.arange(n)
+    points["offset"] = uniforms if method == "stratified" else uniforms[..., :1]
+    return np.searchsorted(cuts, points, side="right")
+
+
+def _fraction_ceiling(numerator, denominator):
+    """Smallest binary64 >= the exact rational cutoff for half-open cells."""
+    nearest = numerator / denominator
+    num, den = nearest.as_integer_ratio()
+    if num * denominator < numerator * den:
+        return math.nextafter(nearest, math.inf)
+    return nearest
