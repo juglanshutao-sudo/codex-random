@@ -1,0 +1,35 @@
+{
+  "scope": "Original roster only; each result covers only its named project and order.",
+  "rows": [
+    {
+      "batch": "20261201-33f78d6c",
+      "scope": "Bridgecut Studio P10 save/reopen",
+      "state": "scoped-repair-delivered",
+      "candidate": "dd3a5d77863c0ddb1b68f7c3ffd8b0fcdaf104ab",
+      "pr": 18,
+      "merge": "991f86260edd8eef744fc55a9da8bb21613a309f",
+      "evidence": "Independent Node ran exact baseline and candidate handlers and geometry. All five checkpoints reopened at candidate, three over 3,000 rejected on old. Exact 3,000,000 UTF-8 byte boundary, no stale overwrite, quota fallback and SVG bytes verified. Owner Chromium and offline run. Main studio.js and offline.zip blobs match."
+    },
+    {
+      "batch": "20261201-6e0609a3",
+      "scope": "P10 Cushion Run",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original desktop Chromium plus independent pinned actual Node tests and witness replay. Upper rail y=11, stops (664.323071,126.575722); direct second shot without own rail reaches same point and is rejected. No mobile or other stages claimed."
+    },
+    {
+      "batch": "20261201-f032a235",
+      "scope": "P09 Whisper Table",
+      "state": "owner-received-running"
+    },
+    {
+      "batch": "20261201-fd6c785e3e",
+      "scope": "P12 Echo Conservatory",
+      "state": "owner-received-running"
+    },
+    {
+      "batch": "20261201-cedar9ac7",
+      "scope": "P15 Kiln Shelf",
+      "state": "not-sent-existing-draft-preserved"
+    }
+  ]
+}
