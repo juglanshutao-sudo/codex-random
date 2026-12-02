@@ -90,7 +90,7 @@ python study.py replay --seed 115621 --block 0 --shift 1 --include-reference --o
 | V2 | 修复评审复现的缩放权重临界舍入。名义水平按其十进制表示比较，有限浮点权重按实际二进制值化成共同整数质量，精确比较累计质量，等权走普通秩路径。 | 9、19 个等权观测和异权阈值两侧相邻浮点值通过。原 60 个精确例一致。[原故障输出](evidence/v2_reproducer_before.txt) · [9 项测试](evidence/tests-v2.txt) | 真尺度分数能否解释 Q4 缺口仍待检验。 |
 | V3 | 在新配对数据上增加真尺度分数、Q4 差值整块重抽样与可逐行回放的归一化半径。 | 11 项测试通过，四档新实验完成。默认主报告、块表、图、原回放以及新实验输出均已重新生成并逐字节核对。[复现散列](evidence/v3-reproduction.txt) · [测试输出](evidence/tests-v3.txt) | 模型的均值、密度比与噪声尺度均已知；真实估计误差及条件分布变化仍未验证。 |
 
-三项独立评审已检查原始研究。V2 与 V3 的作者复验记录于上表，阶段状态为待独立复验。[文献评审](reviews/review_literature.md) · [方法评审](reviews/review_method.md) · [复现评审](reviews/review_replay.md)
+下列三份记录保留原始研究的首轮发现。修订版 V3 的加权秩边界、独立种子子群比较及逐块复现已通过三方复验。[文献评审](reviews/review_literature.md) · [方法评审](reviews/review_method.md) · [复现评审](reviews/review_replay.md)
 
 维护入口是 [study.py](study.py)。元数据列出负责人、版本、复现入口和证据位置。[project.json](project.json)
 
