@@ -4,8 +4,8 @@
   "core_mechanism": "以正交截片切分三种解析实体，在公共交线上生成相向半槽，并以带纸厚的截面扫掠检查连续垂直滑入行程。",
   "run": "python theatre.py pear my-pear --pdf",
   "demo": "evidence/three-portraits.png",
-  "version": "1.0",
-  "status": "v1_ready_for_review",
+  "version": "V3",
+  "status": "independent digital re-review passed",
   "project_id": "20261202-18dc73-P10",
   "batch_id": "20261202-18dc73",
   "formats": [
@@ -18,5 +18,9 @@
   "slot": "P10",
   "owner": "/root/p10",
   "path": "sliceform-theatre--18dc73--p10",
-  "technology": "Python / NumPy / Pillow / Inkscape / Poppler"
+  "technology": "Python / NumPy / Pillow / Inkscape / Poppler",
+  "placement_guide": "examples/pear/placement.svg",
+  "print_validation": "evidence/layout.txt",
+  "revision_evidence": "evidence/research.md",
+  "independent_retest": "docs/retest.md"
 }

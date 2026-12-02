@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from artwork import sheet_art
 from geometry import PRESETS, build
-from sheets import write_sheets
+from sheets import placement_sheet, write_sheets
 
 
 def pdf(target):
@@ -17,7 +17,7 @@ def pdf(target):
         raise ValueError('--pdf needs Inkscape and Poppler pdfunite on PATH')
     with tempfile.TemporaryDirectory(dir=target) as tmp:
         pages = []
-        for svg in sorted(target.glob('cut-*.svg')):
+        for svg in [target/'placement.svg', *sorted(target.glob('cut-*.svg'))]:
             dest = Path(tmp)/(svg.stem+'.pdf')
             subprocess.run(['inkscape',str(svg),'--export-type=pdf',f'--export-filename={dest}'],
                            check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -34,6 +34,7 @@ def export(shape, output, settings, want_pdf):
         target = Path(staging)/'edition'
         target.mkdir()
         count = write_sheets(aa+bb,target,PRESETS[shape][3],settings)
+        placement_sheet(aa,target,PRESETS[shape][3],settings)
         with (target/'joints.csv').open('w',newline='') as stream:
             data = csv.writer(stream)
             data.writerow(['A_fixed','B_descends','x_mm','y_mm','bottom_mm','top_mm','A_stop_mm','B_stop_mm','slot_width_mm'])
@@ -43,7 +44,7 @@ def export(shape, output, settings, want_pdf):
         if want_pdf:
             pdf(target)
         report = dict(shape=shape,settings=settings,units='mm',fixed=[p.id for p in aa],
-                      descending_order=[p.id for p in bb],slot_pairs=len(joins),paper_pages=count,
+                      descending_order=[p.id for p in bb],slot_pairs=len(joins),paper_pages=count+1,cut_pages=count,placement_guide="placement.svg",
                       orthogonal_pairs_checked=len(aa)*len(bb),sweep='continuous vertical translation; conservative polygon envelopes',
                       final_collisions=0,digital_only=True)
         (target/'model.json').write_text(json.dumps(report,indent=2)+'\n')

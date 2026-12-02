@@ -97,20 +97,33 @@ def sheet_art(shape, aa, bb, joins, target, settings):
         draw.text((x,779),value,font=font(32,'serif'),fill=INK)
     poster.save(target/'portrait.png',optimize=True)
     columns = 3
-    rows = ceil((len(bb)+1)/columns)
-    steps = Image.new('RGB',(1050,160+rows*252+55),PAPER)
+    rows = ceil(len(bb)/columns)
+    diagram_h = max(205,(len(aa)+2)*26)
+    start_y = 150
+    grid_y = start_y+diagram_h+29
+    steps = Image.new('RGB',(1050,grid_y+rows*252+55),PAPER)
     draw = ImageDraw.Draw(steps)
-    draw.text((32,20),f'{name} / Assembly',font=font(44,'serif'),fill=INK)
-    draw.text((34,90),'Hold A plates parallel at the listed stations. Lower each orange B plate vertically.',font=font(20),fill=MUTED)
-    draw.text((34,120),'View from the A01 side. In each frame the incoming plate starts 11 mm above its seat.',font=font(17),fill=MUTED)
-    for i in range(len(bb)+1):
-        x,y = i%columns*350,i//columns*252+157
-        part = bb[i-1].id if i else None
-        visible = {p.id for p in aa+bb[:i]}
-        art = image_of(shape,parts,visible,(332,194),part,False)
+    draw.text((32,19),f'{name} / Assembly',font=font(44,'serif'),fill=INK)
+    draw.text((34,90),'00   Place the A plates',font=font(24,'mono'),fill=INK)
+    draw.line((34,133,1015,133),fill=MUTED,width=2)
+    scale = 209/max(p.extent for p in aa)
+    for i,p in enumerate(reversed(aa)):
+        y=start_y+19+i*26
+        draw.text((42,y),p.id,font=font(17,'mono'),fill=INK,anchor='lm')
+        draw.line((305-p.extent*scale,y,305+p.extent*scale,y),fill=PRESETS[shape][5],width=3)
+    draw.text((305,y+24),'VIEWER  /  A01 SIDE',font=font(15,'mono'),fill=MUTED,anchor='mm')
+    for k,line in enumerate([f'{settings["spacing"]:g} mm between A centres',
+                'Use the first PDF page at 100% scale.',
+                'Face the printed IDs towards you.',
+                'B01 starts at the left. Support the A plates.',
+                'Lower each orange B plate into its slots.']):
+        draw.text((553,start_y+6+33*k),line,font=font(22,'serif') if k==0 else font(18),fill=INK if k==0 else MUTED)
+    for i,p in enumerate(bb):
+        x,y = i%columns*350,i//columns*252+grid_y
+        visible = {q.id for q in aa+bb[:i+1]}
+        art = image_of(shape,parts,visible,(332,194),p.id,False)
         steps.paste(art,(x+9,y))
         draw.line((x+18,y+195,x+328,y+195),fill='#a0a69d')
-        instruction = f'{i:02d}   Lower {part}' if i else '00   Position A plates'
-        draw.text((x+18,y+203),instruction,font=font(20,'mono'),fill=INK)
-    draw.text((32,steps.height-40),'Seat the final plate. Keep the A plates supported until all B plates are in place.',font=font(17),fill=MUTED)
+        draw.text((x+18,y+203),f'{i+1:02d}   Lower {p.id}',font=font(20,'mono'),fill=INK)
+    draw.text((32,steps.height-40),'Orange plates are shown 11 mm above their seat. Release the supports after the last plate.',font=font(17),fill=MUTED)
     steps.save(target/'assembly.png',optimize=True)

@@ -10,6 +10,7 @@ import re
 import sys
 
 STATES = "01XZU"
+UNIT_FS = {"s": 10**15, "ms": 10**12, "us": 10**9, "ns": 10**6, "ps": 10**3, "fs": 1}
 DIGITAL = set("wire reg tri tri0 tri1 triand trior trireg wand wor supply0 supply1 "
               "integer parameter time logic bit byte shortint int longint enum".split())
 IGNORED = set("real realtime shortreal real_parameter event string".split())
@@ -93,7 +94,7 @@ def declaration(iterator, line, scope):
 
 
 def header(iterator):
-    scope, declarations, names = [], {}, set()
+    scope, declarations, bit_sources = [], {}, {}
     scale = None
     for token, line in iterator:
         if token == "$var":
@@ -101,10 +102,13 @@ def header(iterator):
             also = declarations.setdefault(code, [])
             if also and (len(also[0].indices), also[0].digital) != (len(var.indices), var.digital):
                 raise Invalid(f"line {line}: incompatible aliases for id {code}")
-            key = (var.path, var.indices)
-            if key in names:
-                raise Invalid(f"line {line}: duplicate declaration {var.path}")
-            names.add(key)
+            for offset in range(len(var.indices)):
+                bit_path = var.bit(offset)
+                if bit_path in bit_sources:
+                    previous_code, previous_line = bit_sources[bit_path]
+                    raise Invalid(f"line {line}: overlapping bit {bit_path!r} for id {code!r}; "
+                                  f"first declared for id {previous_code!r} on line {previous_line}")
+                bit_sources[bit_path] = (code, line)
             also.append(var)
             continue
         if token not in {"$date", "$version", "$comment", "$scope", "$upscope",
@@ -243,9 +247,38 @@ def analyze(aliases, changes, start, end, mode):
     return activities, segments
 
 
-def output(mode, selected, events, start, end, scale):
+def window_tick(text, scale):
+    """Map an integer tick or unit-suffixed decimal point to an exact VCD tick."""
+    if re.fullmatch(r"[0-9]+", text):
+        return int(text)
+    match = re.fullmatch(r"([0-9]+)(?:\.([0-9]+))?(s|ms|us|ns|ps|fs)", text)
+    if not match:
+        raise Invalid(f"expected a nonnegative integer tick or time with unit, got {text!r}")
+    whole, fraction, unit = match.groups()
+    fraction = fraction or ""
+    stride, native = scale
+    count, remainder = divmod(int(whole + fraction) * UNIT_FS[unit],
+                              10**len(fraction) * stride * UNIT_FS[native])
+    if remainder:
+        raise Invalid(f"window endpoint {text} does not align to a {stride}{native} tick")
+    return count
+
+
+def duration(ticks, scale, unit):
+    """Format integer femtoseconds as a terminating decimal in the requested unit."""
+    magnitude, native = scale
+    divisor = UNIT_FS[unit]
+    whole, fraction = divmod(ticks * magnitude * UNIT_FS[native], divisor)
+    if not fraction:
+        return str(whole)
+    digits = str(fraction).zfill(len(str(divisor)) - 1).rstrip("0")
+    return f"{whole}.{digits}"
+
+
+def output(mode, selected, events, start, end, scale, display_unit=None):
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    magnitude, unit = scale
+    magnitude, native = scale
+    unit = display_unit or native
     columns = {
         "summary": ["signal", "aliases", "id", "start_tick", "end_tick", "tick_size",
                     *[s + "_ticks" for s in STATES], *[s + "_" + unit for s in STATES],
@@ -269,14 +302,14 @@ def output(mode, selected, events, start, end, scale):
             if mode == "spans":
                 for begin, finish, state, origin, line, kind in spans:
                     length = finish - begin
-                    writer.writerow([*ident, begin, finish, state, length, length * magnitude,
+                    writer.writerow([*ident, begin, finish, state, length, duration(length, scale, unit),
                                      origin if line is not None else "", line, kind])
             else:
                 totals = {s: 0 for s in STATES}
                 for begin, finish, state, *_ in spans:
                     totals[state] += finish - begin
-                writer.writerow([*ident, start, end, f"{magnitude}{unit}", *totals.values(),
-                                 *[n * magnitude for n in totals.values()],
+                writer.writerow([*ident, start, end, f"{magnitude}{native}", *totals.values(),
+                                 *[duration(n, scale, unit) for n in totals.values()],
                                  *[percentages(totals[s], end - start) for s in "XZU"]])
 
 
@@ -285,8 +318,9 @@ def main(argv=None):
     parser.add_argument("vcd", type=Path)
     parser.add_argument("--signal", action="append", default=[], metavar="GLOB",
                         help="case-sensitive shell pattern on full declaration path, repeatable")
-    parser.add_argument("--start", type=int, default=0, help="inclusive tick (default 0)")
-    parser.add_argument("--end", type=int, help="exclusive tick (default last timestamp)")
+    parser.add_argument("--start", default="0", help="inclusive tick or physical time, e.g. 2ns")
+    parser.add_argument("--end", help="exclusive tick or physical time (default last timestamp)")
+    parser.add_argument("--unit", choices=UNIT_FS, help="physical duration unit for summary and spans")
     parser.add_argument("--view", choices=["summary", "spans", "activity"], default="summary")
     args = parser.parse_args(argv)
     try:
@@ -295,11 +329,14 @@ def main(argv=None):
             declarations, scale = header(iterator)
             selected = choose(declarations, args.signal)
             events, last_tick = body(iterator, declarations, selected)
-        end = last_tick if args.end is None else args.end
-        if not 0 <= args.start < end <= last_tick:
+        if args.unit and args.view == "activity":
+            raise Invalid("--unit applies to duration columns in summary and spans")
+        start = window_tick(args.start, scale)
+        end = last_tick if args.end is None else window_tick(args.end, scale)
+        if not 0 <= start < end <= last_tick:
             raise Invalid(f"window must satisfy 0 <= start < end <= last timestamp {last_tick}")
-        output(args.view, selected, events, args.start, end, scale)
-    except (Invalid, OSError, UnicodeError) as exc:
+        output(args.view, selected, events, start, end, scale, args.unit)
+    except (Invalid, OSError, ValueError) as exc:
         parser.exit(2, f"residency: {exc}\n")
 
 

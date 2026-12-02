@@ -66,6 +66,42 @@ class ResidencyTests(unittest.TestCase):
                           for r in rows], [("U","0","6","uninitialized"), ("1","6","7","value"),
                                            ("U","7","11","dumpoff")])
 
+    def test_overlapping_bit_names(self):
+        stderr, stdout = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr), self.assertRaises(SystemExit) as err:
+            residency.main([str(ROOT / "samples/overlap.vcd")])
+        self.assertEqual(err.exception.code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertIn("chip.bus[0]", stderr.getvalue())
+        self.assertIn("line 3", stderr.getvalue())
+        self.assertIn("line 4", stderr.getvalue())
+
+    def test_disjoint_slices_with_reversed_alias(self):
+        rows = run(ROOT / "samples/slices.vcd", "--signal", "chip.bus", "--view", "spans")
+        self.assertEqual([(r["signal"], r["state"], json.loads(r["aliases"])) for r in rows],
+                         [("chip.bus[3]", "1", ["chip.tap.mirrored[0]"]),
+                          ("chip.bus[2]", "0", ["chip.tap.mirrored[1]"]),
+                          ("chip.bus[1]", "X", []), ("chip.bus[0]", "Z", [])])
+
+    def test_cross_simulator_physical_windows(self):
+        from tools.compare_simulators import compare
+        self.assertEqual(compare(REAL, ROOT / "samples/turnaround-ghdl.vcd"), 55)
+
+    def test_fractional_units_and_alignment(self):
+        # A GHDL tick is one fs; request just two ticks expressed as decimal ns.
+        rows = run(ROOT / "samples/turnaround-ghdl.vcd", "--signal", "turnaround.link",
+                   "--start", "0.000001ns", "--end", "2fs", "--unit", "ns", "--view", "spans")
+        self.assertEqual([(r["duration_ns"], r["duration_ticks"]) for r in rows],
+                         [("0.000001", "1")] * 4)
+        rows = run(BOUND, "--signal", "chip.late", "--start", "0ps", "--end", "0.03ns", "--unit", "ns")
+        self.assertEqual((rows[0]["U_ns"], rows[0]["U_ticks"]), ("0.03", "3"))
+        for bad in ("0.1fs", "11ps", "-1ns", "inf", "1e3ps", "1.0"):
+            with self.subTest(bad=bad), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as err:
+                run(BOUND, "--end", bad)
+            self.assertEqual(err.exception.code, 2)
+        self.assertEqual(residency.window_tick("123456789123456789ns", (1, "fs")), 123456789123456789000000)
+        self.assertEqual(residency.duration(123456789123456789000001, (1, "fs"), "ns"), "123456789123456789.000001")
+
     def test_errors_are_clean(self):
         for path, flags in [(REAL, ("--end","19")), (BOUND, ("--start","3","--end","3")),
                             (BOUND, ("--signal","missing"))]:

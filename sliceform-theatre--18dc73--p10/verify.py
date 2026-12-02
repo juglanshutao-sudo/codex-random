@@ -21,9 +21,17 @@ def check_edition(folder):
     report = json.loads((folder/'model.json').read_text())
     aa,bb,joints = build(report['shape'],**report['settings'])
     by_id = {p.id:p for p in aa+bb}
+    if 'placement_guide' in report:
+        guide=ET.parse(folder/report['placement_guide']).getroot()
+        for fixed in aa:
+            line=guide.find(f's:line[@id="station-{fixed.id}"]',NS)
+            close(float(line.get('x1')),105-fixed.extent)
+            close(float(line.get('x2')),105+fixed.extent)
+            close(float(line.get('y1')),150-fixed.station)
+            close(float(line.get('y2')),150-fixed.station)
     seen = set()
     svgs = sorted(folder.glob('cut-*.svg'))
-    assert len(svgs)==report['paper_pages']
+    assert len(svgs)==report.get('cut_pages',report['paper_pages'])
     for sheet in svgs:
         root = ET.parse(sheet).getroot()
         assert (root.get('width'),root.get('height'),root.get('viewBox'))==('210mm','297mm','0 0 210 297')
