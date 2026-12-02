@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 from inference import endpoints
+from phase_envelope import bounds
 from study import run_study, TRIALS, SEEDS
 
 
@@ -29,6 +30,9 @@ def main():
     m.add_argument("--focal",type=float,required=True,help="rectified focal length in pixels")
     m.add_argument("--baseline",type=float,required=True,help="camera baseline in desired depth units")
     m.add_argument("--step",type=float,default=0,help="quantization step in pixels for expanded set")
+    phase = sub.add_parser("phase-envelope",help="bound inverse coverage over every grid phase")
+    phase.add_argument("--steps",type=float,nargs="+",default=[.25,.5,1.,2.,4.],
+                       help="positive quantization steps divided by the known noise SD")
     s = sub.add_parser("study",help="run the paired factorial sweep and analytic oracle")
     s.add_argument("--out",required=True,help="new or empty directory for CSV and JSON evidence")
     s.add_argument("--trials",type=int,default=TRIALS,help="number of draws per seed/cell")
@@ -37,6 +41,8 @@ def main():
     try:
         if a.action == "measure":
             result = measure(a.disparity,a.sigma,a.focal,a.baseline,a.step)
+        elif a.action == "phase-envelope":
+            result = [bounds(h,m) for h in a.steps for m in ("inverse","expanded")]
         else:
             result = run_study(a.out,a.trials,a.seeds)
     except (ValueError,OSError,FloatingPointError,OverflowError) as err:

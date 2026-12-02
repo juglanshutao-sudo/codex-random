@@ -1,6 +1,6 @@
 # Disparity Horizon · 视差测距的无界置信集
 
-给定已校正双目相机的一次带噪视差，求正深度的 95% 置信集合。包括一个逐次测量 CLI，以及覆盖 6 个真实距离、量化相位和噪声错设的配对实验。按实测数据，视差仅为噪声标准差两倍时，常用的一阶近似覆盖 86.39%，反演集合覆盖 95.01%，后者约一半没有有限上界。[实验报告和结果图](REPORT.md)
+给定已校正双目相机的一次带噪视差，求正深度的 95% 置信集合。包括一个逐次测量 CLI，以及覆盖 6 个真实距离、量化相位和噪声错设的配对实验。在模拟数据中，视差仅为噪声标准差两倍时，常用的一阶近似覆盖 86.39%，反演集合覆盖 95.01%，后者约一半没有有限上界。[实验报告和结果图](REPORT.md)
 
 ## 三分钟开始
 
@@ -9,6 +9,7 @@ Python 3.10+，NumPy。绘图另需 Matplotlib，无需图像、GPU 或网络数
 ```bash
 python -m pip install -r requirements.txt
 python horizon.py --help
+python horizon.py phase-envelope --steps 1.37 3.93
 python horizon.py measure 1.5 --sigma 1 --focal 800 --baseline .12 --step .5
 python -m unittest -v
 python horizon.py study --out my-run
@@ -27,7 +28,8 @@ python plot_study.py evidence/full/counts.csv study.png
 
 | 入口 | 用途 |
 |---|---|
-| [DESIGN.md](DESIGN.md)、[PROTOCOL.md](PROTOCOL.md) | 登记问题与运行前冻结的统计设定 |
+| [DESIGN.md](DESIGN.md)、[PROTOCOL.md](PROTOCOL.md) | 事前登记的问题、实际执行参数和独立时间戳的范围 |
+| [PHASES.md](PHASES.md) | 全部连续相位的解析覆盖界、严格故障阈值和独立计算途径 |
 | [REPORT.md](REPORT.md) | 主指标、对照、全失覆盖反例、实机适用边界 |
 | [counts.csv](evidence/full/counts.csv) | 每种子 × 条件 × 方法的整数计数、解析概率和有限宽度分位数 |
 | [paired.csv](evidence/full/paired.csv) | 反演与每个比较方法的四格配对计数 |

@@ -5,7 +5,7 @@
   "name": "disparity-horizon",
   "category": "F",
   "core_mechanism": "Invert a positive disparity confidence set and audit depth coverage, set shape and grid rounding against a Gaussian probability oracle.",
-  "version": "1.0",
+  "version": "3.0",
   "run": "python horizon.py measure 1.5 --sigma 1 --focal 800 --baseline .12 --step .5",
   "demo": "evidence/measure.json",
   "status": "in_review"

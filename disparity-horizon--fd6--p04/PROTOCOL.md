@@ -1,6 +1,6 @@
-# Experimental settings fixed before the run
+# Experimental settings and provenance
 
-2026-12-02 UTC. The design charter fixed the model, primary question and six distances. This supplement fixes numerical settings and analysis before running the exploratory probe or production sweep.
+2026-12-02 UTC. The independently timestamped design charter (03b2a8d) specifies the model, primary metric and direction, six distances, comparison methods and quantization study. The V0 probe and output were archived at 9b0cf89. This supplement records the executed numerical settings. Its first Git snapshot (a8e2655) also contains the full results. The archive therefore cannot independently date the sample size, random seeds, exact grid or Bonferroni calculation before the probe or full run. The subsequent continuous-phase analysis is exploratory.
 
 * Simulate normalized true disparity r = d/σ. Use paired measurements for reciprocal inversion, delta propagation and, when the grid spacing h>0, inversion expanded by h/2. Use a central 95% normal pivot (known σ). Intersect the delta interval with positive depth. Withhold it if the observed disparity is nonpositive. Count empty and withheld sets as failures in unconditional coverage.
 * Simulate 65,536 draws per cell and seed, seeds 4101, 4102, 4103. Regenerate each seed’s normal noise once and reuse it across cells as a common random number design. The latent errors are Gaussian. Stress the nominal standard deviation with actual scale 1.5, and the assumed mean with additive bias +0.5, in two separate unquantized sweeps. Apply each to the six registered ratios. No parameter fitting.
