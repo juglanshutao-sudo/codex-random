@@ -1,0 +1,10 @@
+{
+  "task_id": "dot-v4-interval-csv-01",
+  "revision": 1,
+  "project_id": "20261202-bcb7c28963-P01",
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "evidence": "Existing CLI treats duplicate R headers in CSV as the last value, silently changing the endpoint and estimates; independent baseline also reproduced exact 23,040 observations and published benchmark outputs.",
+  "scope": "Only interval-mass--bcb7c28963--p01/ CSV input validation and tests. Branch lab/v4-interval-csv-01. No main, shared index or unapproved public data. Preserve method, benchmark and normal output.",
+  "acceptance": "Reject repeated L/R and unnamed overflow fields, show actionable header/line errors; preserve documented valid named extra columns and preexisting valid flows/outputs; show baseline fail and candidate pass. No other output overwrite work. Separate independent review required before integration.",
+  "status": "pending dispatch"
+}
