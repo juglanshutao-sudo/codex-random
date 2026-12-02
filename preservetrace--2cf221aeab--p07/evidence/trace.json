@@ -1,0 +1,139 @@
+{
+  "origin": "examples/catalog.xml#2",
+  "hops": 4,
+  "distance": {
+    "examples/catalog.xml#2": 0,
+    "examples/events.xml#1": 1,
+    "examples/catalog.xml#1": 2,
+    "examples/catalog.xml#3": 2
+  },
+  "nodes": {
+    "examples/catalog.xml#2": {
+      "kind": "object",
+      "identifiers": [
+        [
+          "local",
+          "master-tiff"
+        ],
+        [
+          "barcode",
+          "017"
+        ]
+      ],
+      "attributes": {}
+    },
+    "examples/events.xml#1": {
+      "kind": "event",
+      "identifiers": [
+        [
+          "accession",
+          "N-17"
+        ]
+      ],
+      "attributes": {
+        "eventType": [
+          "capture"
+        ],
+        "eventDateTime": [
+          "2026-03-17T08:00:00Z"
+        ],
+        "eventOutcome": [
+          "success"
+        ]
+      }
+    },
+    "examples/catalog.xml#1": {
+      "kind": "object",
+      "identifiers": [
+        [
+          "local",
+          "glass-negative"
+        ]
+      ],
+      "attributes": {}
+    },
+    "examples/catalog.xml#3": {
+      "kind": "agent",
+      "identifiers": [
+        [
+          "tool",
+          "capture-04"
+        ]
+      ],
+      "attributes": {
+        "agentName": [
+          "Capture station 04"
+        ]
+      }
+    }
+  },
+  "links": [
+    {
+      "declared_by": "examples/catalog.xml#1",
+      "field": "linkingEventIdentifier",
+      "occurrence": 1,
+      "target_kind": "event",
+      "identifier": [
+        "accession",
+        "N-17"
+      ],
+      "roles": [],
+      "status": "resolved",
+      "candidates": [
+        "examples/events.xml#1"
+      ]
+    },
+    {
+      "declared_by": "examples/events.xml#1",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 1,
+      "target_kind": "object",
+      "identifier": [
+        "local",
+        "glass-negative"
+      ],
+      "roles": [
+        "source"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#1"
+      ]
+    },
+    {
+      "declared_by": "examples/events.xml#1",
+      "field": "linkingObjectIdentifier",
+      "occurrence": 2,
+      "target_kind": "object",
+      "identifier": [
+        "barcode",
+        "017"
+      ],
+      "roles": [
+        "outcome"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#2"
+      ]
+    },
+    {
+      "declared_by": "examples/events.xml#1",
+      "field": "linkingAgentIdentifier",
+      "occurrence": 1,
+      "target_kind": "agent",
+      "identifier": [
+        "tool",
+        "capture-04"
+      ],
+      "roles": [
+        "executing program"
+      ],
+      "status": "resolved",
+      "candidates": [
+        "examples/catalog.xml#3"
+      ]
+    }
+  ],
+  "diagnostics": []
+}

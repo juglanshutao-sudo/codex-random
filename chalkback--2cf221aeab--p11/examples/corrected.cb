@@ -1,0 +1,19 @@
+# Corrected classroom program: accumulate 1 through 4 once each.
+push 0
+store total
+push 4
+store n
+loop: load n
+jz done
+load total
+load n
+add
+store total
+load n
+push 1
+sub
+store n
+jmp loop
+done: load total
+print
+halt

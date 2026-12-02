@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "counts": {
+    "new": 1,
+    "retain": 0,
+    "upgrade": 1,
+    "downgrade": 1,
+    "unavailable": 0
+  },
+  "packages": [
+    {
+      "package": "clockwork",
+      "architecture": "amd64",
+      "installed": "2.0-2",
+      "action": "downgrade",
+      "candidate": "2.0-1",
+      "offers": [
+        {
+          "version": "2.0-1",
+          "priority": 1000,
+          "source": "stable",
+          "line": 1,
+          "relative_to_installed": -1,
+          "reason": "selected"
+        },
+        {
+          "version": "2.0-3",
+          "priority": 500,
+          "source": "testing",
+          "line": 1,
+          "relative_to_installed": 1,
+          "reason": "lower-priority"
+        },
+        {
+          "version": "2.0-2",
+          "priority": 100,
+          "source": "@installed",
+          "line": 1,
+          "relative_to_installed": 0,
+          "reason": "lower-priority"
+        }
+      ],
+      "priority_ranges": [
+        {
+          "min": -32768,
+          "max": 999,
+          "outcome": {
+            "candidate": "2.0-3",
+            "action": "upgrade",
+            "source": "testing",
+            "line": 1
+          }
+        },
+        {
+          "min": 1000,
+          "max": 32767,
+          "outcome": {
+            "candidate": "2.0-1",
+            "action": "downgrade",
+            "source": "stable",
+            "line": 1
+          }
+        }
+      ]
+    },
+    {
+      "package": "loom-core",
+      "architecture": "arm64",
+      "installed": null,
+      "action": "new",
+      "candidate": "1.01",
+      "offers": [
+        {
+          "version": "1.01",
+          "priority": 1000,
+          "source": "stable",
+          "line": 11,
+          "relative_to_installed": null,
+          "reason": "selected"
+        },
+        {
+          "version": "1.1",
+          "priority": 500,
+          "source": "testing",
+          "line": 5,
+          "relative_to_installed": null,
+          "reason": "lower-priority"
+        }
+      ],
+      "priority_ranges": [
+        {
+          "min": -32768,
+          "max": 499,
+          "outcome": {
+            "candidate": "1.1",
+            "action": "new",
+            "source": "testing",
+            "line": 5
+          }
+        },
+        {
+          "min": 500,
+          "max": 32767,
+          "outcome": {
+            "candidate": "1.01",
+            "action": "new",
+            "source": "stable",
+            "line": 11
+          }
+        }
+      ]
+    },
+    {
+      "package": "paper-fold",
+      "architecture": "all",
+      "installed": "1.9",
+      "action": "upgrade",
+      "candidate": "1:0.1~rc2",
+      "offers": [
+        {
+          "version": "1:0.1~rc2",
+          "priority": 1000,
+          "source": "stable",
+          "line": 7,
+          "relative_to_installed": 1,
+          "reason": "selected"
+        },
+        {
+          "version": "1.9",
+          "priority": 100,
+          "source": "@installed",
+          "line": 6,
+          "relative_to_installed": 0,
+          "reason": "lower-priority"
+        }
+      ],
+      "priority_ranges": [
+        {
+          "min": -32768,
+          "max": 99,
+          "outcome": {
+            "candidate": "1.9",
+            "action": "retain",
+            "source": "@installed",
+            "line": 6
+          }
+        },
+        {
+          "min": 100,
+          "max": 32767,
+          "outcome": {
+            "candidate": "1:0.1~rc2",
+            "action": "upgrade",
+            "source": "stable",
+            "line": 7
+          }
+        }
+      ]
+    }
+  ],
+  "sweep_source": "stable"
+}

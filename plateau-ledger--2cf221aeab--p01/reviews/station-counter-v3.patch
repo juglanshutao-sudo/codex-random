@@ -1,0 +1,57 @@
+--- station-counter-check.py
++++ station-counter-check.py
+@@ -89,11 +89,12 @@
+     except OverflowError:return str(f)
+     return v if v or not f else str(f)
+ 
+-def cli(work,groups,xs,focus=None):
++def cli(work,groups,xs,focus=None,summary=False):
+     path=work/'user.csv'; items=[(x,y) for x,group in zip(xs,groups) for y in group]
+     random.Random(345).shuffle(items)
+     path.write_text('x,y\n'+''.join(f'{x},{y}\n' for x,y in items))
+     args=[sys.executable,root/'ledger.py','influence',path]
++    if summary:args+=['--summary']
+     if focus is not None:args+=['--station',str(focus)]
+     dto=json.loads(subprocess.check_output(args,text=True));ranks=dto['ranking']
+     ws=[len(g) for g in groups]; ys=[sum(map(lambda y:F(float(y)),g))/len(g) for g in groups]
+@@ -107,7 +108,7 @@
+         assert r['maximum_within_tolerance']==(i in tops) and r['tied_maximum']==(i in tops and len(tops)>1)
+         for key,expected in [('maximum_displacement','exact_score'),('local_maximum_displacement','local_score'),('local_maximum_error','maximum_error'),('outside_original_pool','outside'),('furthest_steps','radius')]:
+             assert r[key]==display(a[expected]),(i,key,r,a)
+-        if focus is None or xs[i]==focus:
++        if not summary and (focus is None or xs[i]==focus):
+             ss=r['survivors'];assert [s['x'] for s in ss]==[xs[k] for k in a['survivor_indices']]
+             for k,s in enumerate(ss):
+                 for label,arr in [('before','full_before'),('after','full_after'),('local','local_after'),('signed_change','signed')]:
+@@ -127,16 +128,31 @@
+            ([[5e-324],[0,0,0],[0]],[0,10,11]),([[1e-13],[3e-13],[0],[2e-13]],[0,4,7,9])]
+     for groups,xs in cases:
+         cli(work,groups,xs)
++        cli(work,groups,xs,summary=True)
+         for focus in xs: cli(work,groups,xs,focus)
+     rng=random.Random(1122)
+     for _ in range(24):
+         n=rng.randint(2,8);xs=sorted(rng.sample(range(-50,50),n))
+         groups=[[rng.choice([-.3125,.125,3,-10,9e-14,.35,10]) for j in range(rng.randint(1,5))] for i in range(n)]
+         cli(work,groups,xs,rng.choice(xs))
++        cli(work,groups,xs,summary=True)
+     for data,more in [('x,y\n0,2\n0,3\n',[]),('x,y\n0,3\ninf,4\n',[]),('x,y\n0,2\n4,3\n',['--station','1'])]:
+         f=work/'invalid.csv';f.write_text(data)
+         z=subprocess.run([sys.executable,root/'ledger.py','influence',f,*more],capture_output=True)
+         assert z.returncode==2 and b'ledger:' in z.stderr and not z.stdout
++    groups=[[-2],[-2]*3,[3]*2,[-2]*4,[0]]
++    xs=list(range(5))
++    cli(work,groups,xs,summary=True)
++    cli(work,groups,xs)
++    for focus in xs:cli(work,groups,xs,focus)
++    # Check provided fixture directly as well as shuffled same data above.
++    result=subprocess.check_output([sys.executable,root/'ledger.py','influence',root/'panel-witness.csv','--station','3'])
++    assert result==(root/'evidence/panel-witness.json').read_bytes()
++    witness=next(r for r in json.loads(result)['ranking'] if r['deleted']==3)
++    assert dict((k,witness[k]) for k in ['removed_observations','outside_original_pool','local_maximum_error'])=={'removed_observations':4,'outside_original_pool':1,'local_maximum_error':2}
++    print('provided maximum-error case:',witness)
++    fail=subprocess.run([sys.executable,root/'ledger.py','influence',root/'panel-witness.csv','--station','3','--summary'],capture_output=True)
++    assert fail.returncode==2 and not fail.stdout
+     # Rational design weights map to valid repeated observations by common scaling.
+     from math import lcm
+     weights=[F(1,3),F(1,6),F(1,2),F(1,3)]
