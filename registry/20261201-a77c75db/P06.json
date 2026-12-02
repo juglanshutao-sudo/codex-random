@@ -21,11 +21,11 @@
   "project_path": "projects/ambi-order--a77c75db--p06",
   "work_branch": "lab/20261201-a77c75db",
   "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:51:00.812118+00:00",
+  "last_material_progress_at": "2026-12-02T02:04:28.644620+00:00",
   "replaces_claim_event": null,
   "risks": "W 通道增益和舍入、交错帧位深与削波处理",
   "validation": "独立方向基向量及往返误差",
-  "blocker_or_next_action": "Independent verification, issue closure and complete release integration.",
-  "last_verified_evidence": "independent Ambisonics basis vectors and integer rounding edge",
-  "source_commit": "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179"
+  "blocker_or_next_action": "Publication of the integrated acceptance records and catalogue on main.",
+  "last_verified_evidence": "四轨换序并量化 W 增益，独立解码示例 144,000 个采样无差异。两向各穷举 65,536 个 16 位 W 码位，首次转换均吻合十进制参照。",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
 }

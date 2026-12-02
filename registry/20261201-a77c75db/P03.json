@@ -21,11 +21,11 @@
   "project_path": "projects/drift-chopper--a77c75db--p03",
   "work_branch": "lab/20261201-a77c75db",
   "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:51:00.805704+00:00",
+  "last_material_progress_at": "2026-12-02T02:04:28.638560+00:00",
   "replaces_claim_event": null,
   "risks": "不等间隔权重、固定读数预算与噪声代价",
   "validation": "已知多项式漂移、独立最小二乘与错时反例",
-  "blocker_or_next_action": "Independent verification, issue closure and complete release integration.",
-  "last_verified_evidence": "ABBA exact polynomial drift weights",
-  "source_commit": "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179"
+  "blocker_or_next_action": "Publication of the integrated acceptance records and catalogue on main.",
+  "last_verified_evidence": "末次读数迟到 1 秒时，时间校正把线性偏差从 0.25 µV 降到零，噪声方差由 0.25000 升到 0.25735 µV²。9 个条件下的 27 个方法结果均通过预设检验。",
+  "source_commit": "f7ccb523ed5a40e7538e4f345d66d1fb4e3d3bc9"
 }
