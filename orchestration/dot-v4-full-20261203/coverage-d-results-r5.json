@@ -1,0 +1,28 @@
+{
+  "task_id": "coverage-d",
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "coverage": "16 indexed per original; independent actual representative uses, not all 64 runtime tests",
+  "dispositions": [
+    {
+      "batch": "20261201-d389ba24",
+      "workflow": "RIS Concord scan→preview→export, 2 source records/1 candidate/1 export; reversed sources reject stale source fingerprint",
+      "result": "passes tested scope"
+    },
+    {
+      "batch": "20261201-993475da",
+      "workflow": "Bib Portage exported 8/10, preserved parent/macros, restored exact bytes; wrong root rejected",
+      "limitation": "No full TeX rebuild due missing format"
+    },
+    {
+      "batch": "20261201-c345d13252",
+      "workflow": "180s valid overnight wait, 60s linked trip review with provenance, reject reversed window",
+      "limitation": "Real Cairns GTFS not rerun"
+    },
+    {
+      "batch": "20261201-b7f31",
+      "workflow": "Calendar Patch 7→7, seven statuses, three priority groups, --check returns expected 1",
+      "result": "manual README launch documentation exists; no defect proved"
+    }
+  ],
+  "verified_no_owner_dispatch_in_this_record": true
+}
