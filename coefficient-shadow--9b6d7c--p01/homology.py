@@ -3,6 +3,10 @@ from itertools import combinations
 from math import gcd, isqrt
 
 
+MAX_COEFFICIENT_DIGITS = 2000
+COEFFICIENT_BOUND = 10**MAX_COEFFICIENT_DIGITS
+
+
 def validate_complex(data):
     if not isinstance(data, dict):
         raise ValueError("input must be a JSON object")
@@ -18,6 +22,8 @@ def validate_complex(data):
                 or any(not isinstance(row, list) or len(row) != cells[i]
                        or any(type(v) is not int for v in row) for row in matrix)):
             raise ValueError(f"d{i} must be a {cells[i-1]} by {cells[i]} integer matrix")
+        if any(abs(v) >= COEFFICIENT_BOUND for row in matrix for v in row):
+            raise ValueError(f"d{i} coefficients may contain at most {MAX_COEFFICIENT_DIGITS} decimal digits")
         if i > 1:
             for a, row in enumerate(maps[i-2]):
                 for b in range(cells[i]):

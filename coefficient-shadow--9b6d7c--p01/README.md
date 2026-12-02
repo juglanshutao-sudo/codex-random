@@ -22,11 +22,20 @@ python -B shadow.py examples/degree-1.json --compare examples/degree-7.json --pr
 {"cells":[1,2,1],"boundaries":[[[0,0]],[[0],[2]]]}
 ```
 
-`cells[i]` 给出第 i 维链群的秩。`boundaries[i-1]` 表示从第 i 维到第 i−1 维的矩阵，每列是一枚 i 维胞腔的有符号边界。零行矩阵写成 `[]`，r 行零列矩阵写成 r 个空数组。可输入 1 至 9 个链群，每个秩为 0 至 7，系数为整数。每次可指定多个各不相同的素数，单个素数支持 2 至 65521。程序逐项检验相邻边界的乘积，非法输入以退出码 2 和具体错误结束。
+`cells[i]` 给出第 i 维链群的秩。`boundaries[i-1]` 表示从第 i 维到第 i−1 维的矩阵，每列是一枚 i 维胞腔的有符号边界。零行矩阵写成 `[]`，r 行零列矩阵写成 r 个空数组。可输入 1 至 9 个链群，每个秩为 0 至 7，系数为最多 2000 位十进制数字的有符号整数。每次可指定多个各不相同的素数，单个素数支持 2 至 65521。程序逐项检验相邻边界的乘积，非法输入以退出码 2 和具体错误结束。
 
 ```bash
 python -B shadow.py examples/klein-bottle.json --primes 2 3
 python -B shadow.py examples/projective-delta.json --primes 2 3 --json
+```
+
+对于大整数，JSON 保留完整十进制数值。七阶子式可能超过 Python 默认的 4300 位读入阈值，重开这种导出可用标准库的精确十进制解析。
+
+```python
+import json
+from decimal import Decimal
+from pathlib import Path
+result = json.loads(Path("result.json").read_text(), parse_int=Decimal)
 ```
 
 文本表中，H_i(Z) 是整数群，dim 是直接在素域上消元得到的维数。右侧三栏从左到右给出整数自由秩、当前维被 p 整除的挠循环因子数、低一维被 p 整除的挠循环因子数。JSON 还给出每个边界的有理秩、各阶子式的最大公约数、Smith 不变因子与模 p 秩。第二条命令使用有两个顶点的射影平面剖分，可检查非零相邻边界与非坐标型核。

@@ -2,7 +2,7 @@
 import argparse
 import csv
 from collections import defaultdict
-from math import comb
+from math import comb, prod
 from pathlib import Path
 
 from homology import analyze, moore, signature, validate_primes
@@ -25,13 +25,18 @@ def sweep(limit, primes, out):
     samples = []
     for degree in range(1, limit+1):
         result = analyze(moore(degree), primes)
+        first = result["integral"][1]
+        expected_factors = [] if degree == 1 else [degree]
+        if first["free_rank"] != 0 or first["torsion_orders"] != expected_factors:
+            raise ArithmeticError(f"H1 at attaching degree {degree} disagrees with Z/{degree}")
+        observed_order = prod(first["torsion_orders"])
         sig = signature(result)
         samples.append(sig)
         for p, dimensions in zip(primes, sig):
             predicted = (1, int(degree % p == 0), int(degree % p == 0))
             if dimensions != predicted:
                 raise ArithmeticError("field elimination differs from attachment baseline")
-            observed.append((degree, degree, p, *dimensions))
+            observed.append((degree, observed_order, p, *dimensions))
     write_csv(out/"observations.csv", ["degree", "order_H1", "prime", "H0", "H1", "H2"], observed)
     panels, groups = [], []
     for width in range(1, len(primes)+1):

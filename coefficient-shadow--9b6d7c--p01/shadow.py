@@ -1,9 +1,16 @@
 """Inspect and compare integral and finite-field homology from JSON inputs."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from homology import analyze, compare
+from homology import MAX_COEFFICIENT_DIGITS, analyze, compare
+
+
+def parse_integer(token):
+    if len(token.lstrip("-")) > MAX_COEFFICIENT_DIGITS:
+        raise ValueError(f"input integers may contain at most {MAX_COEFFICIENT_DIGITS} decimal digits")
+    return int(token)
 
 
 def format_group(group):
@@ -31,10 +38,15 @@ def main():
     parser.add_argument("--primes", nargs="+", type=int, default=[2, 3, 5])
     parser.add_argument("--json", action="store_true", help="include boundary ranks, divisors and Smith factors")
     args = parser.parse_args()
+    # A 7-by-7 minor has at most 7! products of 7 bounded coefficients.
+    # Keep the interpreter guard finite and local to this CLI process.
+    digit_limit = 7*MAX_COEFFICIENT_DIGITS + 4
+    if hasattr(sys, "get_int_max_str_digits") and 0 < sys.get_int_max_str_digits() < digit_limit:
+        sys.set_int_max_str_digits(digit_limit)
     results = []
     try:
         for path in [args.input] + ([args.compare] if args.compare else []):
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"), parse_int=parse_integer)
             results.append(analyze(data, args.primes))
     except (ValueError, OSError) as error:
         parser.exit(2, f"input error: {error}\n")
