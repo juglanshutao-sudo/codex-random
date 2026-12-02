@@ -6,11 +6,30 @@
   "title": "Salt Negative / 盐影三联",
   "category": "A",
   "mechanism": "Four-neighbour diffusion-limited attachment with parent records and distance-engraved pigment plates",
-  "summary": "Grow three seed geometries from one random edition, compare arrival quarters and reprint a recorded history.",
+  "summary": "Grow three mineral impressions and inspect 2,520 attachments and 8,109 launch endings in an offline reader.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "README.md",
   "screenshot": "edition-0073/triptych.png",
-  "evidence": ["edition-0073/manifest.json", "edition-0073/triptych.png", "edition-0073/replay.png", "evidence/v0.json", "evidence/boundary-trials.json", "evidence/v1-verification.json", "evidence/curation.jpg", "ITERATIONS.md"],
-  "verify_argv": ["python", "verify.py"]
+  "evidence": [
+    "edition-0073/manifest.json",
+    "edition-0073/triptych.png",
+    "edition-0073/replay.png",
+    "evidence/v0.json",
+    "evidence/boundary-trials.json",
+    "evidence/v1-verification.json",
+    "evidence/curation.jpg",
+    "ITERATIONS.md",
+    "edition-0073/reader.html",
+    "evidence/v2/review-fixes.json",
+    "evidence/v2/partial-replay.png",
+    "evidence/v3/verify.json",
+    "evidence/v3/browser.json",
+    "evidence/v3/reader-desktop.png",
+    "evidence/v3/reader-mobile.png"
+  ],
+  "verify_argv": [
+    "python",
+    "verify.py"
+  ]
 }

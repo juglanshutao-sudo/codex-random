@@ -13,6 +13,7 @@ from fontTools.ttLib import TTFont
 
 PREFERENCES = ((3, 10), (0, 6), (0, 4), (3, 1), (0, 3), (0, 2), (0, 1), (0, 0))
 SCHEMA = "typecase-census/v1"
+RANKED_SCHEMA = "typecase-census/v2"
 MAX_FONTS, MAX_SCALARS, MAX_NODES, ORACLE_LIMIT = 64, 8192, 1000000, 12
 MAX_FONT_BYTES, MAX_INPUT_BYTES = 64 << 20, 4 << 20
 NORMALIZATIONS = ("literal", "NFC", "NFD", "NFKC", "NFKD")
@@ -211,7 +212,7 @@ def load_faces(paths, points):
     return [read_face(name, path, points) for name, path in paths.items()]
 
 
-def make_report(faces, points, normal, budget):
+def make_report(faces, points, normal, budget, ranked_order=None):
     positions = {cp: i for i, cp in enumerate(points)}
     masks = [sum(1 << positions[cp] for cp in f.gids) for f in faces]
     indexes, optimization = minimum_cover(masks, budget)
@@ -227,9 +228,51 @@ def make_report(faces, points, normal, budget):
         attributions.append({"id": f.id, "assigned": [label(c) for c in sorted(mine)],
                              "private_scalar": label(cp),
                              "membership_gids": {g.id: g.gids.get(cp, 0) for g in selected}})
-    return {"schema": SCHEMA, "normalization": normal, "requested": [label(c) for c in points],
+    report = {"schema": SCHEMA, "normalization": normal, "requested": [label(c) for c in points],
             "candidates": [{"id": f.id, "sha256": f.digest, "preferred_cmap": f.table,
                             "requested_hits": len(f.gids)} for f in faces],
             "optimization": optimization, "selected": [f.id for f in selected],
             "unresolved": [label(c) for c in sorted(set(points) - covered)],
             "witnesses": attributions}
+    if ranked_order is not None:
+        report["schema"] = RANKED_SCHEMA
+        report["ranked_comparison"] = ranked_comparison(ranked_order, faces, report["selected"], optimization)
+    return report
+
+
+def ranked_comparison(order, faces, selected, optimization):
+    """Trim zero incremental coverage, then retain original priority in both bundles."""
+    by_id = {f.id: f for f in faces}
+    if (not isinstance(order, list) or not all(isinstance(x, str) for x in order)
+            or sorted(order) != sorted(by_id)):
+        raise ValueError("ranked order must contain every candidate ID exactly once")
+    first = {}
+    chosen_first = {}
+    rows = []
+    retained = []
+    for name in order:
+        hits = by_id[name].gids
+        added = sorted(set(hits).difference(first))
+        if added:
+            retained.append(name)
+        for cp in added:
+            first[cp] = name
+        if name in selected:
+            for cp in hits:
+                chosen_first.setdefault(cp, name)
+        rows.append({"id": name, "new_scalars": list(map(label, added)),
+                     "already_covered_count": len(hits) - len(added), "cumulative_count": len(first)})
+
+    changes = {}
+    for cp in sorted(first):
+        before, after = first[cp], chosen_first[cp]
+        if before != after:
+            changes.setdefault((before, after), []).append(label(cp))
+    ranked_size = len(retained)
+    return {"order": order, "faces": rows, "retained": retained, "count": ranked_size,
+            "count_delta_vs_incumbent": ranked_size - len(selected),
+            "excess_over_minimum_bounds": [
+                max(0, ranked_size - optimization["upper_bound"]), ranked_size - optimization["lower_bound"]],
+            "first_provider_changes": [
+                {"ranked": before, "selected": after, "scalars": changes[before, after]}
+                for before, after in sorted(changes)]}
