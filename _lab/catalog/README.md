@@ -55,7 +55,7 @@
 - [停渡簿](../../verse-wheel--b7f31--p10/) · 研发及独立复验通过。六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本 [体验](../../verse-wheel--b7f31--p10/evidence/folio.pdf) [审查](../../verse-wheel--b7f31--p10/../_lab/batches/20261201-b7f31/report.md)
 - [Vowel Glass · 出窑以后](../../vowel-glass--33f78d6c--p15/) · 已交付。逐采样插值声源、基频与三个复数谐振器的中心频率 · 元音、共振峰、艺术、作曲 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav) [审查](../../vowel-glass--33f78d6c--p15/reviews/README.md)
 
-## 完整游戏（86）
+## 完整游戏（87）
 
 - [Amber Vault](../../amber-vault--b7f31--p09/) · 研发及独立复验通过。每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。 [体验](../../amber-vault--b7f31--p09/index.html) [审查](../../amber-vault--b7f31--p09/../_lab/batches/20261201-b7f31/report.md)
 - [归子俱乐部](../../bearoff-club--deda--p09/) · 已通过独立复验。双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分 [体验](../../bearoff-club--deda--p09/evidence/desktop.png) [审查](../../bearoff-club--deda--p09/../_lab/batches/20261201-deda2bae/reviews/P09/)
@@ -88,6 +88,7 @@
 - [Hex Courier · 六角邮差](../../hex-courier--c714--p15/) · 研发及独立复验通过。六角回合图受周期淹没，带取送先后约束及最短通关证书 [体验](../../hex-courier--c714--p15/demo/saltmere.json) [审查](../../hex-courier--c714--p15/docs/independent-review/README.md)
 - [冰窖选块](../../icehouse-draft--c792--p09/) · 研发与独立复验通过。在会融化的冰市选相邻冰块，完成订单，与船长争分 [体验](../../icehouse-draft--c792--p09/evidence/desktop-v3.png) [审查](../../icehouse-draft--c792--p09/../_lab/batches/20261201-c79237b0b4/reviews/P09-review.md)
 - [铅字归盘](../../ink-census--c345--p10/) · 研发与独立复验通过。字模资源排他占用、订单期限与拆版回收 · 活字、机会成本、状态空间搜索 [体验](../../ink-census--c345--p10/evidence/win.json) [审查](../../ink-census--c345--p10/review/README.md)
+- [Inkdie · 六面墨旅](../../inkdie--13021313--p14/) · 已完成并通过独立复验。24 spatial orientations, six persistent mutable physical face inks, ordered face-and-color impressions, finite roll budgets and exact shortest routes. · cube rolling、ink、puzzle、breadth-first search、replay [体验](../../inkdie--13021313--p14/evidence/v3/desktop.png) [审查](../../inkdie--13021313--p14/reviews/final.md)
 - [灯下探洞 · Lantern Descent](../../lantern-descent--c1d9afb7--p14/) · 独立审查中。有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机 · 探索、洞穴、资源管理、种子地图、回合制 [体验](../../lantern-descent--c1d9afb7--p14/evidence/desktop-play.png)
 - [双墨灯谜](../../lantern-nono--1cb6--p09/) · 已完成研发与独立复验。双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画 · B、依据双色游程线索推演图样 [体验](../../lantern-nono--1cb6--p09/game.zip) [审查](../../lantern-nono--1cb6--p09/review/README.md)
 - [Lantern Parity](../../lantern-parity--fe49a5ab--p15/) · 独立复验通过。GF(2) 状态变换、可达性和解见证，分章目标与自由种子 · Lights Out、GF(2)、minimal witness、fixed target、seeded replay [体验](../../lantern-parity--fe49a5ab--p15/index.html) [审查](../../lantern-parity--fe49a5ab--p15/REVIEW.md)
