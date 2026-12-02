@@ -1,0 +1,27 @@
+// Lantern festival. Three impressions share one carved block.
+canvas 19 8 n
+ink n #182A37
+ink c #F3BB64
+ink k #66503E
+ink r #E85A50
+ink b #68BCCC
+tile lamp
+..k..
+.ccc.
+ccccc
+ckckc
+.ccc.
+..k..
+..c..
+end
+draw row lamp 1 0 3 6 0 -
+tile fork
+..k..
+.ccc.
+ccbcc
+ckckc
+.ccc.
+..k..
+..c..
+end
+swap row 1 fork

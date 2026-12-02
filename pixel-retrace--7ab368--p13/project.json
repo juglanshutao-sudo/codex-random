@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P13",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "像素反求语言",
+  "category": "G",
+  "core_mechanism": "前向执行记录来源，在有界源码编辑域反向枚举，以改动及连带像素排序给出歧义",
+  "purpose": "纹样作者修改目标格并追溯可解释的最小源码更改",
+  "main_user_action": "运行小语言、提出像素目标、比较补丁副作用、重放",
+  "inputs_outputs": "源程序和像素要求→补丁、差分与重算纹样",
+  "nearest_difference": "织谱反推和纹理等价类均无源程序回写和编辑代价证据",
+  "owner": "/root/p13",
+  "status": "V1 待独立测评",
+  "version": "V1",
+  "entry": "retrace.py",
+  "demo": "examples/lanterns.loom",
+  "evidence": "evidence",
+  "verify": "sh verify.sh"
+}

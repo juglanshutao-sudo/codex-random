@@ -1,0 +1,12 @@
+// Two separately carved red strokes share a hue.
+canvas 9 5 n
+ink n #F3E8C9
+ink r #B14F46
+ink b #346E71
+tile seal
+rrr
+r.r
+rrr
+end
+draw block seal 1 1 2 4 0 xy
+shade block 1 r b

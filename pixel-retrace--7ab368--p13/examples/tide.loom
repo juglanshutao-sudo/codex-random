@@ -1,0 +1,17 @@
+// Lower silhouettes overlap. Foam has holes through which fins show.
+canvas 14 6 n
+ink n #203347
+ink a #6AA6A5
+ink r #E08A79
+ink w #F2E3BC
+tile fish
+.a...
+aaraa
+.aaa.
+end
+tile foam
+w..w
+.www
+end
+draw school fish -1 1 3 4 0 x
+draw crest foam 2 2 2 6 0 y
