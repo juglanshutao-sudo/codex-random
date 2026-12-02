@@ -160,6 +160,17 @@
     "path": "bdf-kerntable--8e47ad13--p05"
   },
   {
+    "title": "珠绳谱 · Bead Rung",
+    "summary": "",
+    "category": "D",
+    "status": "V1 frozen for independent review",
+    "source": "bead-rung--c714--p12/project.json",
+    "source_sha256": "3ba13dde54f5b49bc1c6b4dcbf9511738b7ce117fd18dff3a72d77792743e242",
+    "project_id": "20261201-c7149f02-P12",
+    "demo": "examples/tideglass/sheet.pdf",
+    "path": "bead-rung--c714--p12"
+  },
+  {
     "title": "Bell Orchard",
     "summary": "Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules",
     "category": "B",
@@ -496,6 +507,31 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "canvas-folio--8fd9--p06"
+  },
+  {
+    "title": "Capture Band · 自助区间实验",
+    "summary": "在可枚举二项分布下精确计算百分位自助区间与 Wilson 区间的覆盖和宽度，并分离蒙特卡洛离散误差",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "capture-band--c714--p02/project.json",
+    "source_sha256": "629337f29a8d48995852484141483c4bb3f84589d038fcf2f3caf39a3c6b01b3",
+    "project_id": "20261201-c7149f02-P02",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
+    "demo": "evidence/coverage.png",
+    "batch_id": "20261201-c7149f02",
+    "path": "capture-band--c714--p02"
+  },
+  {
+    "title": "Carbon Rosette · 复写花盘",
+    "summary": "",
+    "category": "A",
+    "status": "V1 ready for independent review",
+    "source": "carbon-rosette--c714--p11/project.json",
+    "source_sha256": "804e73229e2435273ed594c870970edc7c804c6860e1c97a538818e0081d609d",
+    "project_id": "20261201-c7149f02-P11",
+    "demo": "editions/moth-hour/print.svg",
+    "path": "carbon-rosette--c714--p11"
   },
   {
     "title": "Carbon Rubbing Atlas",
@@ -1734,6 +1770,20 @@
     "path": "gap-allan--33bd978d--p02"
   },
   {
+    "title": "频谱缺口实验 · Gap Estuary",
+    "summary": "在相同观测预算下比较周期采样与抖动采样的正弦频率辨识，保留配对试验和谱窗",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "gap-estuary--c714--p01/project.json",
+    "source_sha256": "034bc83bbbbcbcbd0973227006232cf18860a8b14aab58c1701e8d326d0fe4ec",
+    "project_id": "20261201-c7149f02-P01",
+    "version": "V3",
+    "review": "docs/independent-review/README.md",
+    "demo": "examples/reflected/case.json",
+    "batch_id": "20261201-c7149f02",
+    "path": "gap-estuary--c714--p01"
+  },
+  {
     "title": "失温空窗",
     "summary": "保持、线性、形状保持分段曲线求交及同观测异真值下界",
     "category": "F",
@@ -2022,6 +2072,17 @@
     "run": "python hyphen_lab.py predict proofreader --explain",
     "batch_id": "20261201-1cb6b284",
     "path": "hyphen-lab--1cb6--p15"
+  },
+  {
+    "title": "提醒清单 · iCalendar Alarm Audit",
+    "summary": "",
+    "category": "C",
+    "status": "V3 implemented; independent verification pending",
+    "source": "ical-alarm--c714--p05/project.json",
+    "source_sha256": "789ba4dedc2c8d5a89e4c8836e3bf0a9d9d99e645f8a8c144979d00392043fd7",
+    "project_id": "20261201-c7149f02-P05",
+    "demo": "examples/report.json",
+    "path": "ical-alarm--c714--p05"
   },
   {
     "title": "日历例外对账",
@@ -2800,6 +2861,20 @@
     "path": "match-folio--33bd978d--p12"
   },
   {
+    "title": "热量格点 · Mesh Heat",
+    "summary": "分层一维导热离散，调和及算术面导率与串联热阻解对照",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "mesh-heat--c714--p04/project.json",
+    "source_sha256": "7997d45bdb37ed0c569b70d7315e04d4e667291dca1da0c5d5f29c79ec3cdaa5",
+    "project_id": "20261201-c7149f02-P04",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
+    "demo": "examples/study.json",
+    "batch_id": "20261201-c7149f02",
+    "path": "mesh-heat--c714--p04"
+  },
+  {
     "title": "网格折边",
     "summary": "边面关联分解边界链、非流形和同向接缝",
     "category": "C",
@@ -3158,6 +3233,18 @@
     "source": "oddweight-archive/README.md",
     "source_sha256": "155e4b3b495a253ff43eb22c1e950791a2f78fa918c088df02b6c4659f1a0fe1",
     "path": "oddweight-archive"
+  },
+  {
+    "title": "署名核对簿 · ORCID Roll",
+    "summary": "",
+    "category": "C",
+    "status": "V3 implemented; independent review tracked separately",
+    "source": "orcid-roll--c714--p07/project.json",
+    "source_sha256": "b5436ce7968e234a1dcaf05b9fbff80c286f6ac5b57b5a5730187c1e8fa97358",
+    "project_id": "20261201-c7149f02-P07",
+    "version": "3",
+    "demo": "examples/report/summary.json",
+    "path": "orcid-roll--c714--p07"
   },
   {
     "title": "改写歧路",
@@ -4445,6 +4532,17 @@
     "path": "projects/wheel-tags--3eeb--p07"
   },
   {
+    "title": "Proof Loom · 序列推演机",
+    "summary": "",
+    "category": "G",
+    "status": "V3 owner verified",
+    "source": "proof-loom--c714--p10/project.json",
+    "source_sha256": "c7d7ff0a02590b768595eb11919a89803008aa96e8d41bbf3a8baef3a08871bf",
+    "project_id": "20261201-c7149f02-P10",
+    "demo": "examples/detachment.json",
+    "path": "proof-loom--c714--p10"
+  },
+  {
     "title": "Pulse Sieve",
     "summary": "比较非均匀傅里叶峰和浮动均值最小二乘谱对日混叠的识别",
     "category": "F",
@@ -4511,6 +4609,20 @@
     "run": "python3 weft.py batch evidence/skew.qwf --explain < sample-skew.queries",
     "batch_id": "20261202-a9f31e",
     "path": "quantile-weft--a9f31e--p12"
+  },
+  {
+    "title": "队列观察窗 · Queue Lens",
+    "summary": "在交替负载与更新到达过程中比较顾客到达采样和时间加权占用估计，含泊松对照",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "queue-lens--c714--p03/project.json",
+    "source_sha256": "adeb453a8ccbfdd5ca2e38c2209012a1b30c787adbeefad320c192d570b2f05c",
+    "project_id": "20261201-c7149f02-P03",
+    "version": "3.0",
+    "review": "docs/independent-review/README.md",
+    "demo": "examples/periodic.csv",
+    "batch_id": "20261201-c7149f02",
+    "path": "queue-lens--c714--p03"
   },
   {
     "title": "排队的代价 · Queue Orbit",
@@ -4721,6 +4833,17 @@
     "run": "python3 ratio_foundry.py examples/catalog-3938.json",
     "batch_id": "20261201-f33702",
     "path": "ratio-foundry--f33702--p14"
+  },
+  {
+    "title": "电台文字校样 · RDS Typesetter",
+    "summary": "",
+    "category": "C",
+    "status": "V3",
+    "source": "rds-typesetter--c714--p08/project.json",
+    "source_sha256": "17e3f6479ecc1a472ede91a669647ff9fea70eaddff6e57afd26fac3d071e79f",
+    "project_id": "20261201-c7149f02-P08",
+    "demo": "examples/shift.hex",
+    "path": "rds-typesetter--c714--p08"
   },
   {
     "title": "Reciprocal Log",
@@ -5157,6 +5280,17 @@
     "run": "使用现代浏览器打开 index.html。",
     "batch_id": "20261201-68f0cdf3",
     "path": "salt-cairn--68f0cdf3--p11"
+  },
+  {
+    "title": "The Salt Council · 盐井议约",
+    "summary": "",
+    "category": "B",
+    "status": "V1",
+    "source": "salt-council--c714--p09/project.json",
+    "source_sha256": "194c69731a7dcf212542cacd19648576f7f8ce1fee35195d05faba137b242948",
+    "project_id": "20261201-c7149f02-P09",
+    "demo": "demo/green-inheritance.json",
+    "path": "salt-council--c714--p09"
   },
   {
     "title": "同岁线 · Ring Register",
@@ -6879,6 +7013,18 @@
     "demo": "performance/voice.wav",
     "batch_id": "20261201-33f78d6c",
     "path": "vowel-glass--33f78d6c--p15"
+  },
+  {
+    "title": "音书章节账本 · Chapterbook",
+    "summary": "",
+    "category": "C",
+    "status": "V3 implementation ready for independent verification",
+    "source": "vtt-chapters--c714--p06/project.json",
+    "source_sha256": "725212880f2abffbc3f5c4e9b0fdc3a32fe096896410b982d062cb791d1263cc",
+    "project_id": "20261201-c7149f02-P06",
+    "version": "V3",
+    "demo": "demo/book.json",
+    "path": "vtt-chapters--c714--p06"
   },
   {
     "title": "缩略图集巡检 · vtt-spritesheet",
