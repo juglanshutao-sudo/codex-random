@@ -56,3 +56,5 @@ python3 tests/browser.py
 - PhET《Balancing Act》，公开仓库的 Torque Model、Game Ratios 和 ChallengeFactory 设计笔记。「固定质量 + 可移动质量」与分级可解性启发了预置码头与三条经过回放的见证路线。PhET 还有未知质量推断和随时间的跷跷板角度，当前作品关注连续多层的支承变化。查读的是已归档的公开笔记。[模型](https://github.com/phetsims/balancing-act/blob/19f5f0e6ddf10963aec31d5d28ad5b25c1954757/doc/model.md) · [实现笔记](https://github.com/phetsims/balancing-act/blob/19f5f0e6ddf10963aec31d5d28ad5b25c1954757/doc/implementation-notes.md)
 
 所有梁、岸线、船、灯塔、界面、默认关卡及棋谱为本项目原创。没有打包第三方参考文字、图片、字体或游戏代码。界面使用设备已有的 Georgia/Arial/等宽字体回退。设计流程实际采用 [codex-designer 原生 Wish 分支](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native) 的 SKILL.md、design-methodology、wish-toolkit（读取日 2026-12-01），并在本机 Chromium 内实际操作、截图。其余 toolkit 项仅作工具选择说明。这个游戏的趣味性是设计假设，尚无真人试玩调查。
+
+[独立评审、问题与复验](docs/reviews/README.md)

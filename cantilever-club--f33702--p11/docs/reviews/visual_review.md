@@ -1,0 +1,9 @@
+# Independent final gameplay and visual recheck
+
+Reviewer `/root/visual_review`, independent of implementation, reviewed revision `e946bf7e5aea0e5928657cd6325a9a06e0c33973` on Linux with Node, system Chromium and Python Playwright. The original blind observations remain in p09-blind.md. I opened the old and current desktop screenshots, current phone screenshot and failed-joint study. The current screenshots show the preview explicitly labelled “Stack reach”, the quay/contact badge linked to the diagram, the field guide arrow, and a brick-red failure marker at J3 with the signed margin in the study. The stacked phone layout keeps placement controls and support values legible.
+
+I ran `node tests/engine.cjs` and `python3 -B tests/browser.py` from the frozen project. Three contract solutions and 8,961 component checks passed. The normal UI exercised a successful run, tipping, restore after reload, replay import/export, contact selection, counterfactual ballast and downloading the table on both desktop keyboard and mobile touch.
+
+I reran the previous independent reproduction with `python3 -B /tmp/f33702-reviews/P11/p09_flow.py`. At 320 × 840 and 1280 × 840 the right-ballasted girder at −18 cm produced “Stable preview” and “Stack reach 12 cm”, reflecting the foundation extent. In both cases the saved placement survived an invalid replay and a reload. Browser document width equalled viewport width, with no script exceptions.
+
+My additional `visual_review_probe.py`, run from the frozen project, recomputed both endpoint moments and the signed margin from integer loads, coordinates and moments for all nine CSV contacts. Only lift 2 J3 had a negative margin (−8 kg·cm on the right). J4 remained exactly neutral. These values agree with the illustrated study and the browser-generated CSV. Passed for the exercised visual, play and export paths. Touch input was emulated in Chromium.
