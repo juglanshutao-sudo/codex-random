@@ -72,6 +72,16 @@ const Rack = (() => {
     }
     return choice;
   }
+  function analyze(s,chosen) {
+    const next=place(s,chosen);
+    const replies=options(next).sort((a,b)=>{
+      const base=next.scores[next.turn]-stages[s.stage].target;
+      return Math.abs(base+a.points)-Math.abs(base+b.points);
+    });
+    const locks=s.moves.length===3 ? [] :
+      options(s).filter(m=>reason(place(s,m))==='齿路锁死');
+    return {replies,locks};
+  }
   function unpack(record) {
     if(record?.format!=='rack-reckon/1' || !['cpu','duo'].includes(record.mode) ||
        !Array.isArray(record.rounds) || record.rounds.length<1 || record.rounds.length>stages.length)
@@ -84,6 +94,6 @@ const Rack = (() => {
     });
   }
   function pack(states,mode) { return {format:'rack-reckon/1',mode,rounds:states.map(s=>s.moves.map(key))}; }
-  return {stages,initial,blueprints,options,find,reason,place,distances,margin,value,computer,pack,unpack,key};
+  return {stages,initial,blueprints,options,find,reason,place,distances,margin,value,computer,pack,unpack,key,analyze};
 })();
 if(typeof module!=='undefined') module.exports=Rack;

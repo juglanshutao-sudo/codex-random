@@ -8,7 +8,7 @@
 
 1. 点一个刻度，作为首齿。选齿距和方向。齿距二表示每次跨两格，首尾相连。
 2. 三个刻度永久归本方所有。得分为三格的数字之和，加一次首齿；反向从另一端开始会改变加倍的数字。
-3. 预览会算出此后总分、距目标的绝对差，以及给对手保留的合法走法数。重叠会阻止落子。相同的三个位置若首齿不同，可算作不同走法。
+3. 预览会算出此后总分、距目标的绝对差，以及给对手保留的合法走法数。重叠会阻止落子。相同的三个位置若首齿不同，可算作不同走法。点「查看应手与封盘方案」逐项查看对手能走的位置和得分，或将一种立即封盘的备选带回表盘。
 4. 第四手后或双方便都没有合法落齿时结算。距目标近者得 2 战役分，平局各得 1 分。三局后总战役分高者获胜。
 
 | 局 | 刻度与齿距 | 目标 | 局面区别 |
@@ -33,10 +33,12 @@
 
 ## 验证与交付
 
-执行 `bash verify.sh`。测试使用 Node.js、Python 3、Playwright Python 和 Chromium；可用环境变量 `CHROMIUM` 指定浏览器路径。测试仅使用本机资源。它优先启动回环 HTTP 服务；托管 Chromium 拒绝本地导航时，会将同一份 HTML、CSS 和脚本交给空白标签渲染。已测 Node 24.22.3、Python 3.12.14、Playwright 1.62.0。测试重算全部首手的样本续局，走完三局，下载再重新打开棋谱，拒绝坏棋谱，并在触屏尺寸操作。此次托管 Chromium 使用内存加载，原生 localStorage 不可用，页面提示改用棋谱导出；正常 HTTP 下的跨刷新恢复待复核。
+执行 `bash verify.sh` 校验源文件、原始实验、棋谱、评分和应手枚举。有 Unix 进程通信权限时，它也会启动浏览器并进行端到端复验。使用 `bash verify.sh --browser` 可要求本次必须真实运行浏览器。受限环境若拒绝 Unix socketpair 或 shutdown，普通模式会明确标记浏览器本次未运行，严格模式以失败退出。
+
+浏览器复现使用 Python 3、Node.js 和 Playwright Python。参考环境为 Python 3.12.14、Node 24.22.3、Playwright 1.62.0 及其配套 Chromium Headless Shell 151.0.7922.34。在测试环境执行 `python -m pip install playwright==1.62.0` 和 `python -m playwright install chromium-headless-shell` 以取得配套浏览器，也可用 `CHROMIUM` 指向已有的匹配版本。四份真实静态文件用 Playwright 拦截虚拟 HTTP 源 `http://rack.test` 的请求供给，全过程不创建 TCP 监听。V3 已核验真实 origin、落两手后的 localStorage、刷新前后落齿记录和保存字节一致。完整三局仍导出 4、3、4 手，并在重新导入后逐步复现终局。390 像素触屏可比较两条合法应手及四条提前封盘方案，点选再确认，得出靛蓝封盘胜利。
 
 - [浏览器实测与版本](evidence/run.json) · [可重新打开的实战棋谱](evidence/campaign.json)
-- [桌面实拍](evidence/desktop.png) · [手机实拍](evidence/mobile.png) · [战役结算](evidence/finish.png)
+- [桌面实拍](evidence/desktop.png) · [手机实拍](evidence/mobile.png) · [手机应手比较](evidence/comparison.png) · [战役结算](evidence/finish.png)
 - [迭代与限制](evidence/iterations.md) · [被测文件摘要](evidence/source.sha256)
 
 电脑用 alpha-beta 剪枝求本局终值，优先扩大目标距离之差；同值按枚举顺序选第一手。固定棋谱能复演，电脑无随机扰动。三局战役先手顺序固定，不提供段位或在线匹配。

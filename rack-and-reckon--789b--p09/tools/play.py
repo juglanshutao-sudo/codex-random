@@ -1,57 +1,53 @@
 """Exercise public controls in a real Chromium. Writes only into the supplied evidence folder."""
 import json
 import os
-import shutil
-import re
-import threading
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
-root = Path(__file__).resolve().parents[1]
-out = Path(sys.argv[1])
-out.mkdir(parents=True, exist_ok=True)
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root)))
-threading.Thread(target=server.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{server.server_port}/index.html'
+root=Path(__file__).resolve().parents[1]
+out=Path(sys.argv[1])
+out.mkdir(parents=True,exist_ok=True)
+url='http://rack.test/index.html'
+assets={'index.html':'text/html','engine.js':'text/javascript','app.js':'text/javascript','style.css':'text/css'}
 
 def open_game(page):
-    try:
-        page.goto(url,wait_until='domcontentloaded',timeout=4000)
-        page.wait_for_selector('[data-cell]',timeout=2000)
-        return 'HTTP'
-    except Exception:
-        # Some managed browser builds restrict URL navigation. Keep the application
-        # intact and supply its exact bytes to a blank tab for an offline playtest.
-        html=re.sub(r'<script defer src="[^"]+"></script>', '', (root/'index.html').read_text())
-        html=html.replace('<link rel="stylesheet" href="style.css">', '<style>'+(root/'style.css').read_text()+'</style>')
-        page.set_content(html)
-        for name in ('engine.js','app.js'):
-            page.add_script_tag(content=(root/name).read_text())
-        return 'in-memory'
+    def local_asset(route):
+        address=urlsplit(route.request.url)
+        name=address.path.lstrip('/')
+        if address.hostname=='rack.test' and name in assets:
+            route.fulfill(body=(root/name).read_bytes(),content_type=assets[name]+'; charset=utf-8')
+        else:
+            route.abort()
+    page.route('**/*',local_asset)
+    page.goto(url,wait_until='domcontentloaded',timeout=10000)
+    page.wait_for_selector('[data-cell]')
+    assert page.evaluate("location.origin")=='http://rack.test'
+
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium'),
-                                args=['--disable-crashpad-for-testing'])
+    # In a clean installation Playwright uses its own matching Headless Shell.
+    local_shell=root/'.local-browser/chrome-headless-shell-linux64/chrome-headless-shell'
+    executable=os.environ.get('CHROMIUM') or (str(local_shell) if local_shell.exists() else None)
+    browser=p.chromium.launch(executable_path=executable,args=['--disable-crashpad-for-testing'])
     ctx = browser.new_context(viewport={'width': 1280, 'height': 850}, device_scale_factor=1)
     pg = ctx.new_page()
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    transport=open_game(pg)
+    open_game(pg)
     pg.locator('[data-pitch="2"]').click()
     pg.locator('[data-dir="-1"]').click()
     pg.locator('[data-cell="0"]').click()
     assert pg.locator('#calc').inner_text() == '3×2 + 7 + 5 = 18'
     pg.locator('#place').click()
     pg.wait_for_function("document.querySelectorAll('.entry').length===2")
-    if transport=='HTTP':
-        pg.reload()
-        assert pg.locator('.entry').count()==2
+    old_save=pg.evaluate("localStorage.getItem('rack-reckon/1')")
+    old_entries=pg.locator('#ledger').inner_text()
+    assert len(json.loads(old_save)['rounds'][0])==2
+    pg.reload()
+    pg.wait_for_selector('.entry')
+    assert pg.locator('#ledger').inner_text()==old_entries
+    assert pg.evaluate("localStorage.getItem('rack-reckon/1')")==old_save
     pg.locator('[data-cell="0"]').click()
     assert pg.locator('#place').is_disabled()
     def legal():
@@ -101,19 +97,41 @@ with sync_playwright() as p:
     open_game(screen)
     screen.locator('#newBtn').tap()
     screen.locator('#duoMode').tap()
-    for idx in [0,3]:
-        screen.locator('[data-cell="'+str(idx)+'"]').tap()
+    def choose(page,first,pitch,direction):
+        page.locator(f'[data-cell="{first-1}"]').tap()
+        page.locator(f'[data-pitch="{pitch}"]').tap()
+        page.locator(f'[data-dir="{direction}"]').tap()
+    for first,pitch,direction in [(1,1,-1),(5,2,1)]:
+        choose(screen,first,pitch,direction)
         screen.locator('#place').tap()
-    screen.locator('[data-cell="8"]').tap()
-    screen.locator('[data-dir="-1"]').tap()
+    choose(screen,6,2,1)
+    assert screen.locator('#path').inner_text()=='位置 06 → 08 → 10'
+    assert '距目标 1' in screen.locator('#result').inner_text()
+    screen.locator('#analyze').tap()
+    replies=screen.locator('#replyRows .response-row').all_inner_texts()
+    locks=screen.locator('#lockRows .response-row').all_inner_texts()
+    assert any('04 → 03 → 02' in row and '距目标 0' in row for row in replies)
+    assert any('06 → 04 → 02' in row and '靛蓝胜' in row for row in locks)
+    screen.wait_for_timeout(350)  # allow the touch highlight to clear before capture
+    screen.screenshot(path=out/'comparison.png')
+    screen.locator('[data-lock]').filter(has_text='06 → 04 → 02').tap()
+    assert screen.locator('.entry').count()==2
+    assert screen.locator('#path').inner_text()=='位置 06 → 04 → 02'
+    assert '封死盘面' in screen.locator('#block').inner_text()
+    assert '距目标 5' in screen.locator('#result').inner_text()
+    font_size=screen.locator('.slot-id').first.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
+    assert font_size>=11
     assert screen.locator('#place').is_enabled()
     width=screen.evaluate("document.documentElement.scrollWidth")
     assert width==390
     screen.evaluate("window.scrollTo(0,0)")
     screen.screenshot(path=out/'mobile.png',full_page=True)
+    screen.locator('#place').tap()
+    assert '齿路锁死' in screen.locator('#endText').inner_text()
+    assert screen.locator('#endTitle').inner_text()=='靛蓝赢下本局'
     assert not errors, errors
-    print(json.dumps(dict(browser=browser.version,transport=transport,refreshRestoration=(transport=='HTTP'),desktop=[1280,850],mobile=[390,844],
-           mobileDocumentWidth=width,exportedTurns=[len(x) for x in json.loads((out/'campaign.json').read_text())['rounds']],
+    print(json.dumps(dict(browser=browser.version,transport='Playwright route.fulfill / HTTP',origin='http://rack.test',refreshRestoration=True,desktop=[1280,850],mobile=[390,844],
+           mobileDocumentWidth=width,positionFontPx=font_size,opponentReplies=replies,immediateLocks=locks,adoptedLock='06 → 04 → 02',exportedTurns=[len(x) for x in json.loads((out/'campaign.json').read_text())['rounds']],
            result=result,finalScores=final_scores,replaySteps=steps,uncaughtErrors=errors),
            ensure_ascii=False,indent=2))
     browser.close()

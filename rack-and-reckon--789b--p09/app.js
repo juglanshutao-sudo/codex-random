@@ -26,7 +26,7 @@ function show(title,html){
 }
 $('closeModal').onclick=()=>modals.close();
 modals.onclick=e=>{if(e.target===modals) modals.close();};
-$('rulesBtn').onclick=()=>show('玩法',`<p>三个表盘组成一场战役。每局目标写在圆心，两方轮流占用刻度。</p><ol><li>点选一个盘面数字作首齿，再选齿距与顺逆方向。齿距 2 表示每次跨两格，越过顶点后从另一侧继续。</li><li>一次锁住三齿，加上三个数字，再加一次首齿。两方以后都不能碰这些格。</li><li>每局共四手，或提前无处可落时结算。两方总分与目标的绝对差越小越好，超过目标同样计算差值。</li><li>局胜得 2 分，平局各 1 分。第二局朱红先手，三局积分定战役胜负。</li></ol><p>刻度上的小号是位置，格内的大号是得分数值。</p>`);
+$('rulesBtn').onclick=()=>show('玩法',`<p>三个表盘组成一场战役。每局目标写在圆心，两方轮流占用刻度。</p><ol><li>点选一个盘面数字作首齿，再选齿距与顺逆方向。齿距 2 表示每次跨两格，越过顶点后从另一侧继续。</li><li>一次锁住三齿，加上三个数字，再加一次首齿。两方以后都不能碰这些格。</li><li>每局共四手，或提前无处可落时结算。两方总分与目标的绝对差越小越好，超过目标同样计算差值。</li><li>局胜得 2 分，平局各 1 分。第二局朱红先手，三局积分定战役胜负。</li></ol><p>盘缘的小号是位置，格内的大号是数值。空格为浅色圆钮，靛蓝占位为方钮，朱红占位为红色圆钮。</p>`);
 $('newBtn').onclick=()=>show('开始新战役',`<p>选择对手后，将替换本机当前战役。可先从棋谱导出进度。</p><div class="modes"><button id="cpuMode">对战电脑</button><button id="duoMode">同屏双人</button></div>`);
 modals.addEventListener('click',e=>{
   if(['cpuMode','duoMode'].includes(e.target.id)){
@@ -73,10 +73,15 @@ function showDial(s,m,enabled){
     b.className='tooth'+(o<0?'':' o'+o);
     if(m?.cells.includes(i)) b.classList.add(o<0?'active':'conflict');
     if(m?.start===i) b.classList.add('first');
-    b.innerHTML=v+'<span>'+String(i+1).padStart(2,'0')+'</span>';
+    b.textContent=v;
     b.setAttribute('aria-disabled',String(!enabled));
-    b.onclick=()=>{if(enabled) change('start',i,b);};return b;
-  }));
+    b.onclick=()=>{if(enabled) change('start',i,b);};
+    const posLabel=document.createElement('span'), labelPos=coords(i,n,222);
+    posLabel.setAttribute('aria-hidden','true');
+    posLabel.className='slot-id';posLabel.textContent=String(i+1).padStart(2,'0');
+    posLabel.style.left=labelPos[0]/5+'%';posLabel.style.top=labelPos[1]/5+'%';
+    return [b,posLabel];
+  }).flat());
 }
 function change(prop,value,b){
   pick[prop]=value;
@@ -127,7 +132,9 @@ function render(){
     selectors(s,enabled);
     if(m){
       const overlap=m.cells.filter(c=>(s.taken[0]|s.taken[1])&(1<<c));
+      $('path').textContent='位置 '+m.cells.map(c=>String(c+1).padStart(2,'0')).join(' → ');
       $('calc').textContent=sentence(s,m);
+      $('analyze').hidden=overlap.length>0;
       const projected=s.scores[s.turn]+m.points;
       $('result').textContent='落齿后 '+projected+' 分 · 距目标 '+Math.abs(projected-stage.target);
       const next=overlap.length?null:Rack.place(s,m);
@@ -137,7 +144,7 @@ function render(){
       $('place').disabled=!!overlap.length;
       $('place').textContent=overlap.length?'落点重叠':'锁定这三齿 →';
     } else {
-      $('calc').textContent='—';$('result').textContent='';$('block').textContent='';
+      $('path').textContent='';$('analyze').hidden=true;$('calc').textContent='—';$('result').textContent='';$('block').textContent='';
       $('place').disabled=true;$('place').textContent='等待电脑';
     }
   }
@@ -160,6 +167,32 @@ function render(){
   if(!log.length){const e=document.createElement('p');e.className='empty';e.textContent='尚未落齿';log.push(e);}
   $('ledger').replaceChildren(...log);
 }
+function routeLabel(m) {
+  return '位置 '+m.cells.map(c=>String(c+1).padStart(2,'0')).join(' → ')+' · '+(m.dir===1?'顺时针':'逆时针')+' · 齿距 '+m.pitch;
+}
+$('analyze').onclick=()=>{
+  const s=live(), chosen=Rack.find(s,pick), analysis=Rack.analyze(s,chosen);
+  const after=Rack.place(s,chosen), opponent=1-s.turn, goal=Rack.stages[s.stage].target;
+  const replies=analysis.replies.map(move=>{
+    const total=after.scores[opponent]+move.points;
+    return '<div class="response-row">'+routeLabel(move)+'<small>得 '+move.points+' 分，'+names[opponent]+'合计 '+total+'，距目标 '+Math.abs(total-goal)+'</small></div>';
+  });
+  const locks=analysis.locks.map((move,i)=>{
+    const total=s.scores[s.turn]+move.points, diff=Math.abs(total-goal);
+    const rival=Math.abs(s.scores[opponent]-goal);
+    const outcome=diff===rival?'平局':(diff<rival?names[s.turn]:names[opponent])+'胜';
+    return '<button class="response-row proposal" data-lock="'+i+'">'+routeLabel(move)+'<small>采用预览 · 距目标 '+diff+' · '+outcome+'</small></button>';
+  });
+  const full=s.moves.length===3;
+  show('应手与封盘', '<p>当前预览 · '+chosen.cells.map(c=>String(c+1).padStart(2,'0')).join(' → ')+'</p><small>方向 '+(chosen.dir===1?'顺时针':'逆时针')+' · 齿距 '+chosen.pitch+'</small><b class="analysis-title">对手可走 '+replies.length+' 种</b>'+
+    (replies.length?'<div class="response-list" id="replyRows">'+replies.join('')+'</div>':'<p class="analysis-empty">'+(full?'第四手后正常结算。':'三齿均无合法位置，将提前结算。')+'</p>')+
+    '<b class="analysis-title">可提前封盘 '+locks.length+' 种</b>'+
+    (locks.length?'<p class="analysis-body">点一行在表盘预览，仍需手动锁定。</p><div class="response-list" id="lockRows">'+locks.join('')+'</div>':'<p class="analysis-empty">'+(full?'此手已是末手。':'当前还没有一步提前封盘的走法。')+'</p>'));
+  $('modalBody').querySelectorAll('[data-lock]').forEach(btn=>btn.onclick=()=>{
+    pick=Rack.key(analysis.locks[Number(btn.dataset.lock)]);
+    modals.close();render();$('place').focus({preventScroll:true});
+  });
+};
 function commit(m){
   const s=live();states[states.length-1]=Rack.place(s,m);
   $('announce').textContent=names[s.turn]+'锁定位置 '+m.cells.map(c=>c+1).join('、')+'。';

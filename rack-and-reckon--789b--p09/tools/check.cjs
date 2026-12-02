@@ -49,3 +49,45 @@ const tournament=JSON.parse(fs.readFileSync(require.resolve('../evidence/campaig
 assert.deepEqual(R.pack(R.unpack(tournament),tournament.mode),tournament);
 for(const s of R.unpack(tournament)) {assert.ok(R.reason(s));assert.deepEqual(independent(s),s.scores);}
 console.log(inspected+' opening continuations independently scored; draw, blocked, capped, collisions, minimax, replay corruption and full campaign verified');
+
+// Enumerate triples from positions and repeated stepping. This cross-check uses
+// no engine bitmasks or termination helpers to derive the response groups.
+function freeTriples(stage,moves) {
+  if(moves.length===4) return [];
+  const board=R.stages[stage], occupied=new Set(), size=board.values.length;
+  function positions(m) {
+    const out=[m.start];
+    for(let tooth=1;tooth<3;tooth++){
+      let next=out.at(-1);
+      for(let tick=0;tick<m.pitch;tick++) next=(size+next+m.dir)%size;
+      out.push(next);
+    }
+    return out;
+  }
+  for(const move of moves) for(const cell of positions(move)) occupied.add(cell);
+  const out=[];
+  for(let start=0;start<size;start++) for(const pitch of board.pitches) for(const dir of [-1,1]){
+    const move={start,pitch,dir};
+    if(positions(move).every(cell=>!occupied.has(cell))) out.push(move);
+  }
+  return out;
+}
+function signatures(moves) {
+  return moves.map(m=>[m.start,m.pitch,m.dir].join('/')).sort();
+}
+let evaluated=0;
+for(const sEnd of R.unpack(tournament)){
+  let s=R.initial(sEnd.stage);
+  for(const played of sEnd.moves){
+    const alternatives=freeTriples(s.stage,s.moves);
+    const locks=s.moves.length===3?[]:alternatives.filter(m=>!freeTriples(s.stage,[...s.moves,m]).length);
+    for(const m of alternatives){
+      const analysis=R.analyze(s,m);
+      assert.deepEqual(signatures(analysis.replies),signatures(freeTriples(s.stage,[...s.moves,m])));
+      assert.deepEqual(signatures(analysis.locks),signatures(locks));
+      evaluated++;
+    }
+    s=R.place(s,played);
+  }
+}
+console.log(evaluated+' proposals checked against independent reply and immediate-block enumeration');
