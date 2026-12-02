@@ -3,7 +3,7 @@ from collections import Counter
 from heapq import heappop, heappush
 from itertools import count
 
-from checker import replay, same
+from ambiguity_check import verify_alternative
 from model import require, whole
 from search import outgoing, witness
 
@@ -65,13 +65,7 @@ def find(net, events, item, limit):
                 return dict(base, status="budget", states_seen=len(best))
             best[nxt], parent[nxt] = distance, (state, kind, tr)
             heappush(queue, (distance, next(serial), nxt))
-    return dict(base, status="exhausted", states_seen=len(best))
+    return dict(base, status="exhausted", states_seen=len(best), potential=[
+        [i, list(m), list(rem) if rem is not None else None, d]
+        for (i, m, rem), d in best.items()])
 
-
-def verify_alternative(net, events, primary, result):
-    require(result["case"] == primary["case"] and same(result["optimal_cost"], primary["cost"]),
-            "different primary case or cost")
-    alt = result["witness"]
-    replay(net, events, alt)
-    require(same(alt["cost"], primary["cost"]), "alternative not equally optimal")
-    require(signature(alt["steps"]) != signature(primary["steps"]), "same deviation multiset")

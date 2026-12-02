@@ -51,7 +51,7 @@ def explain(item, events):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
-    for mode in ("align", "verify", "explain", "alternatives"):
+    for mode in ("align", "verify", "explain", "alternatives", "check-alternatives"):
         p = sub.add_parser(mode)
         p.add_argument("model", help="model JSON")
         p.add_argument("log", help="event CSV")
@@ -60,7 +60,9 @@ def main(argv=None):
             p.add_argument("--max-states", type=int, default=100000, help="distinct product states per case")
         else:
             p.add_argument("report")
-            if mode == "alternatives":
+            if mode == "check-alternatives":
+                p.add_argument("result")
+            if mode in ("alternatives", "check-alternatives"):
                 p.add_argument("--case", required=True)
                 p.add_argument("--max-states", type=int, default=100000)
     args = parser.parse_args(argv)
@@ -78,13 +80,17 @@ def main(argv=None):
             report = read_json(args.report)
             verify(net, cases, report)
             results = report["cases"]
-            if args.mode == "alternatives":
-                from ambiguity import find, verify_alternative
+            if args.mode in ("alternatives", "check-alternatives"):
+                from ambiguity_check import verify_alternative
                 item = next((r for r in results if r["case"] == args.case), None)
                 require(item is not None and item["status"] == "optimal", "select an optimal case")
+                if args.mode == "check-alternatives":
+                    status = verify_alternative(net, cases[args.case], item, read_json(args.result))
+                    print(status if status == "incomplete" else f"verified {status}")
+                    return 3 if status == "incomplete" else 0
+                from ambiguity import find
                 result = find(net, cases[args.case], item, args.max_states)
-                if result["status"] == "alternative":
-                    verify_alternative(net, cases[args.case], item, result)
+                verify_alternative(net, cases[args.case], item, result)
                 write_report(result, None, [])
                 return 3 if result["status"] == "budget" else 0
             if args.mode == "explain":
