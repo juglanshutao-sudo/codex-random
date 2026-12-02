@@ -7,7 +7,7 @@
   "purpose": "声学学习者从脉冲响应比较不同衰减时段",
   "owner": "/root/p11",
   "path": "decay-room--a27f--p11",
-  "core_mechanism": "向后积分逐频或全带声能并按EDT、T20、T30区间拟合，报告噪底与拟合限制",
+  "core_mechanism": "对选定的整数 PCM 声道做宽带 Schroeder 反向能量积分，按 EDT、T20、T30 的衰减区间拟合混响时间，并标明因噪声余量不足而排除的估计。",
   "version": "11549167759de7651167649ff8020d3b8ec7aab4",
   "status": "独立复核通过",
   "run": "python decay.py examples/noisy.wav",
