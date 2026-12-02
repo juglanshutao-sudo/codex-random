@@ -1,6 +1,6 @@
 """Exact-integer DF1 cascade with signed binary fixed-point state."""
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 import cmath
 import math
@@ -99,16 +99,27 @@ def section(raw, fmt, rounding, overflow):
         "ideal": poles(ideal), "quantized": poles(actual)}
 
 
-def linear_gain(rows, z):
-    gain = 1.0
-    for b0,b1,b2,a1,a2 in rows:
-        # Rotating by z^-1 changes no magnitude; use exact cardinal sin/cos.
-        den = complex(a1+(1+a2)*z.real, (a2-1)*z.imag)
-        if abs(den) <= 1e-14 * (1+abs(a1)+abs(a2)):
+def linear_gain(rows, cosine, sine):
+    # The normalized coefficients are exact rationals. At the three cardinal
+    # grid points so are the angles' sine and cosine. Elsewhere these represent
+    # the sampled trig values exactly, retaining residuals in the polynomial.
+    squared_gain = Fraction(1)
+    for b0, b1, b2, a1, a2 in rows:
+        den_real = a1 + (1+a2)*cosine
+        den_imag = (a2-1)*sine
+        den_squared = den_real**2 + den_imag**2
+        threshold = (1 + abs(a1) + abs(a2)) / 10**14
+        if den_squared <= threshold**2:
             return None
-        num = complex(b1+(b0+b2)*z.real, (b2-b0)*z.imag)
-        gain *= abs(num)/abs(den)
-    return gain if math.isfinite(gain) else None
+        num_real = b1 + (b0+b2)*cosine
+        num_imag = (b2-b0)*sine
+        squared_gain *= (num_real**2 + num_imag**2) / den_squared
+    # The cascade's squared magnitude can underflow/overflow binary64 even
+    # when its magnitude fits. Convert only after the final square root.
+    with localcontext() as context:
+        context.prec = 40
+        magnitude = (Decimal(squared_gain.numerator) / Decimal(squared_gain.denominator)).sqrt()
+    return float(magnitude)
 
 
 def frequency_grid(ideal, actual, intervals):
@@ -118,7 +129,8 @@ def frequency_grid(ideal, actual, intervals):
         z = {0:1+0j, intervals:-1+0j}.get(i)
         if z is None:
             z = -1j if 2*i == intervals else cmath.exp(-1j*math.pi*i/intervals)
-        g0, g1 = (linear_gain(c,z) for c in (ideal,actual))
+        cosine, sine = Fraction(z.real), Fraction(z.imag)
+        g0, g1 = (linear_gain(c,cosine,sine) for c in (ideal,actual))
         freq = i/(2*intervals)
         delta = None if g0 is None or g1 is None else abs(g0-g1)
         rows.append({"cycles_per_sample":freq,"ideal_gain":g0,"quantized_gain":g1,"absolute_error":delta})
@@ -291,7 +303,7 @@ def analyze(data):
         seen[state] = t
         tick(0,"zero")
     tail["steps"] = t
-    response, peak = frequency_grid(ideal,actual,intervals)
+    response, peak = frequency_grid([s[0] for s in sections], [s[1] for s in sections], intervals)
     report = {"sections":[s[3] for s in sections], "trace":trace, "tail":tail,
             "events":{"state_overflow":overflows,"rail":rails,"accumulator_overflow":mac_overflows},
             "response":response, "peak_gain_error":peak}
