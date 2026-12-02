@@ -1,0 +1,25 @@
+{
+  "out": "demo",
+  "experiment": [
+    {
+      "case": "near",
+      "target_period_s": 1.5252013834505518,
+      "counts": {
+        "two_on_rod": 806,
+        "no_real_root": 194
+      },
+      "mean_abs_radius_error_mm_valid": 3.973370879262838,
+      "mean_abs_g_error_percent_all": 0.06824954305923407
+    },
+    {
+      "case": "far",
+      "target_period_s": 1.6018012098628351,
+      "counts": {
+        "two_on_rod": 1000
+      },
+      "mean_abs_radius_error_mm_valid": 0.4889297144547391,
+      "mean_abs_g_error_percent_all": 0.06498573844695321
+    }
+  ],
+  "grid_conditions": 8
+}

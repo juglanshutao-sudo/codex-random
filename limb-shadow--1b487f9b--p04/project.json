@@ -1,0 +1,14 @@
+{
+  "title": "星缘与半径",
+  "category": "F",
+  "core_mechanism": "环带积分合成凌星光变，用相同冲击参数的均匀盘交叠反演半径，独立纵条积分检查深度误差",
+  "project_id": "20261202-1b487f9b-P04",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "/root/p04",
+  "keywords": ["凌星", "临边昏暗", "半径反演", "冲击参数", "圆交叠", "数值积分"],
+  "status": "awaiting_independent_review",
+  "version": "V1",
+  "run": "python -B experiment.py demo",
+  "demo": "results/experiment.png",
+  "review": "reviews/"
+}

@@ -1,0 +1,62 @@
+import json
+import math
+import subprocess
+import sys
+import unittest
+from reference import strip_reference
+from transit import central_depth, geometry, infer_uniform, measure, ring_depth, uniform_depth
+
+
+class TransitTest(unittest.TestCase):
+    def test_uniform_branches(self):
+        for k in (.04,.08,.16,.9,1.):
+            for b in (0.,.001,.4,1-k,1.,1+k-.0001,1+k,2.7):
+                with self.subTest(k=k,b=b):
+                    self.assertLess(abs(ring_depth(b,k,0,256)-uniform_depth(b,k)),5e-8)
+
+    def test_central_formula(self):
+        for k in (.01,.08,.49,.99,1.):
+            for u in (0.,.6,1.):
+                self.assertLess(abs(ring_depth(0.,k,u,256)-central_depth(k,u)),5e-8)
+
+    def test_independent_strips(self):
+        for k,b,u in [(.08,0,.6),(.08,.97,.6),(.25,.25,1.),(.8,.95,.7),(.01,1.0099,1.)]:
+            with self.subTest(k=k,b=b,u=u):
+                self.assertLess(abs(ring_depth(b,k,u,256)-strip_reference(b,k,u)),5e-8)
+
+    def test_falsification(self):
+        self.assertTrue(11 < measure(.08,0.,.6,64)['bias_pct'] < 12.5)
+        self.assertTrue(-19 < measure(.08,.97,.6,64)['bias_pct'] < -17.)
+        grazing = measure(.08,.97,0.,64)
+        self.assertLess(abs(grazing['bias_pct']),.001)
+        self.assertLess(grazing['naive_bias_pct'],-10.)
+
+    def test_inverse_intervals_and_full_cover(self):
+        self.assertAlmostEqual(infer_uniform(1.3,0.).high,.3)
+        self.assertIsNone(infer_uniform(1.3,0.).value)
+        self.assertEqual(infer_uniform(.7,0.).value,0.)
+        self.assertEqual(infer_uniform(0.,1.).low,1.)
+        self.assertIsNone(infer_uniform(0.,1.).high)
+        self.assertEqual(measure(1.,0,.5,64)['depth'],1.)
+
+    def test_inverse_near_external_contact(self):
+        for eps in (1e-4,1e-7,1e-10):
+            z = 1.08-eps
+            depth = uniform_depth(z,.08)
+            self.assertGreater(depth,0)
+            self.assertAlmostEqual(infer_uniform(z,depth).value,.08,places=12)
+
+    def test_branch_labels(self):
+        for z,label in [(0.,'concentric'),(.2,'planet_inside'),(1.-.08,'internal_contact'),
+                        (1.,'partial'),(1.+.08,'external_contact'),(1.1,'outside')]:
+            self.assertEqual(geometry(z,.08),label)
+
+    def test_cli_inputs(self):
+        for flag,val in [('--b','nan'),('--k','0'),('--u','1.2'),('--n','9'),('--b','-1')]:
+            p = subprocess.run([sys.executable,'-B','experiment.py','measure',flag,val],capture_output=True)
+            self.assertEqual(p.returncode,2)
+        p = subprocess.run([sys.executable,'-B','experiment.py','measure','--b','1.2'],capture_output=True,check=True)
+        self.assertIsNone(json.loads(p.stdout)['inferred_k'])
+
+if __name__ == '__main__':
+    unittest.main()
