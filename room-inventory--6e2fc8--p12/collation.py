@@ -24,19 +24,96 @@ def entries(line, book):
     result, start = [], 1
     for piece in scan(line, book["lexicon"]):
         end = start + len(piece.visible) - 1
-        result.append(Entry(piece, start, end))
+        if piece.group or piece.protected:
+            result.append(Entry(piece, start, end))
+        else:
+            # Plain runs can merge across an insertion. Single code points keep
+            # an unchanged prefix or suffix available as surrounding context.
+            for pos, char in enumerate(piece.visible, start):
+                result.append(Entry(Piece(char, char), pos, pos))
         start = end + 1
     return result
 
 
-def aligned(left, right):
-    diff = SequenceMatcher(None, [x.key for x in left], [x.key for x in right], autojunk=False)
-    for op, a, b, c, d in diff.get_opcodes():
-        if op == "equal":
-            yield from zip(left[a:b], right[c:d])
+def expected(piece, book, stride):
+    if not piece.group:
+        return piece.visible
+    ring = book["lexicon"][piece.group]
+    return ring[(ring.index(piece.visible) + stride) % len(ring)]
+
+
+def matches(left, right):
+    """Match the common ends cheaply before looking for interior anchors."""
+    first = 0
+    end_a, end_b = len(left), len(right)
+    while first < min(end_a, end_b) and left[first] == right[first]:
+        first += 1
+    if first:
+        yield 0, 0, first
+    while first < min(end_a, end_b) and left[end_a - 1] == right[end_b - 1]:
+        end_a -= 1
+        end_b -= 1
+    if first < min(end_a, end_b):
+        diff = SequenceMatcher(None, left[first:end_a], right[first:end_b], autojunk=False)
+        for a, b, size in diff.get_matching_blocks():
+            if size:
+                yield a + first, b + first, size
+    if end_a < len(left):
+        yield end_a, end_b, len(left) - end_a
+
+
+def aligned(left, right, book, stride, level=0):
+    # Anchor expected readings first, then literal readings the author kept.
+    # Only pair remaining spans by type inside the gaps between those anchors.
+    if level == 0:
+        lkeys = [(x.key, expected(x.piece, book, stride)) for x in left]
+        rkeys = [(x.key, x.piece.visible) for x in right]
+    elif level == 1:
+        lkeys = [(x.key, x.piece.visible) for x in left]
+        rkeys = [(x.key, x.piece.visible) for x in right]
+    else:
+        lkeys = [x.key for x in left]
+        rkeys = [x.key for x in right]
+
+    def gap(a, b):
+        if a and b and level < 2:
+            yield from aligned(a, b, book, stride, level + 1)
         else:
-            yield from ((x, None) for x in left[a:b])
-            yield from ((None, y) for y in right[c:d])
+            yield from ((item, None) for item in a)
+            yield from ((None, item) for item in b)
+
+    i = j = 0
+    for a, b, size in matches(lkeys, rkeys):
+        yield from gap(left[i:a], right[j:b])
+        yield from zip(left[a:a + size], right[b:b + size])
+        i, j = a + size, b + size
+    yield from gap(left[i:], right[j:])
+
+
+def plain_span(items):
+    if items:
+        value = "".join(item.piece.visible for item in items)
+        return Entry(Piece(value, value), items[0].first, items[-1].last)
+
+
+def changes(pairs):
+    """Combine adjacent ordinary edits for a readable note with exact bounds."""
+    a_run, b_run = [], []
+    for a, b in pairs:
+        plain = all(not x.piece.group and not x.piece.protected for x in (a, b) if x)
+        if plain and (not a or not b or a.piece.visible != b.piece.visible):
+            if a:
+                a_run.append(a)
+            if b:
+                b_run.append(b)
+            continue
+        if a_run or b_run:
+            yield plain_span(a_run), plain_span(b_run)
+            a_run, b_run = [], []
+        if not plain:
+            yield a, b
+    if a_run or b_run:
+        yield plain_span(a_run), plain_span(b_run)
 
 
 def note(a, b, book, stride):
@@ -47,8 +124,7 @@ def note(a, b, book, stride):
         return f"{kind} · {label}　{item.piece.visible}"
     before, after = a.piece.visible, b.piece.visible
     if a.piece.group:
-        ring = book["lexicon"][a.piece.group]
-        want = ring[(ring.index(before) + stride) % len(ring)]
+        want = expected(a.piece, book, stride)
         if want != after:
             kind = f"另行改词（依原词环应为「{want}」）"
         else:
@@ -89,7 +165,7 @@ def collate(left, right, stride):
             if other != first:
                 output.append("副　" + other)
             notes = []
-            for a, b in aligned(aa, bb):
+            for a, b in changes(aligned(aa, bb, left, stride)):
                 descriptor = note(a, b, left, stride)
                 if descriptor:
                     pos = f"原{a.position if a else '∅'}／副{b.position if b else '∅'}"
