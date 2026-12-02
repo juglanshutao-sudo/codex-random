@@ -1,0 +1,33 @@
+{
+  "slug": "last-success-learning",
+  "title": "有限历史能学准末次成功停止点吗",
+  "category": "F",
+  "user": "研究有限时域最优停止与样本效率的概率实验者",
+  "action": "生成各时刻成功机会不同的独立伯努利序列，只向策略提供过去若干完整序列，比较它们停在最后一次成功的概率。",
+  "mechanism": "未知成功概率策略比较分时段估计、邻域合并估计、训练后缀恰一次成功频率最大化和单历史 ASLS。所有规则只用历史确定阈值，并从阈值起取首次成功。知道真实概率的赔率算法和向后动态规划作上界。直接用后缀 0/1 次成功概率递推评分，避免测试轨迹采样误差。",
+  "io": "长度、机会曲线、历史条数、平滑邻域、种子 → 停止阈值直方图、绝对胜率、相对先知概率规则的差距、混合错位反例。",
+  "delta": "登记和历史目录按 secretary problem、odds theorem、末次成功与最优停时均未见同题；只用观察到的成功选择停止，区别于现有的队列排程或排名聚合。",
+  "difficulties": "真实胜率含无成功回合；单样本位置规则的边界、全零/全一概率、赔率无穷及并列阈值必须明定；各策略看到相同训练历史。",
+  "unknown": "位置邻域合并或能降低平滑机会曲线的估计方差，但在窄机会峰上会错开阈值；交叉点是否在预设样本预算内出现。",
+  "validation": "长度≤10枚举全部测试序列核验后缀递推和动态规划；n=16/48，历史量1/4/16/64，比较恒定、渐变、单点尖峰及前后双峰；配对重复训练后给出差值区间。若渐变与窄峰的胜负无翻转，推翻所提权衡；无成功记负，并公布其基准概率。",
+  "conditions": "Python 3 标准库即可，已知生成机制仅提供给评分器和上界，普通 CPU；训练和评估分离。",
+  "value": "量化历史条数与机会时序变化如何改变停止规则选择，解释小样本下聚合位置数据的代价。",
+  "refs": [
+    {
+      "url": "https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT%3Aoai%3Adipot.ulb.ac.be%3A2013/182735/TOC",
+      "observation": "Bruss 原作提出独立事件末次成功的赔率停止法，作为已知完整分布时的最优基线。"
+    },
+    {
+      "url": "https://arxiv.org/html/2308.09356",
+      "observation": "Yoshinaga 与 Kawase 明确给出 FLS、ASLS 及未来首次成功规则，且将无成功作为失败。本题用其单历史策略校准学习方法。"
+    },
+    {
+      "url": "https://www.cambridge.org/core/journals/advances-in-applied-probability/article/odds-algorithm-based-on-sequential-updating-and-its-performance/C5C77FD735E6F9559220BA11A5E8D2B4",
+      "observation": "Bruss 与 Louchard 比较未知概率的序贯更新方法。其观察更新与本题冻结历史后评估的实验条件分别记录。"
+    }
+  ],
+  "query": "last.success|sum.the.odds|odds theorem|optimal stopping|secretary.problem|末次成功|赔率算法|停止阈值|最优停时|最优停止",
+  "slot": "P03",
+  "code_directory": "last-success-learning--09cc1f--p03",
+  "owner": "/root/p03"
+}

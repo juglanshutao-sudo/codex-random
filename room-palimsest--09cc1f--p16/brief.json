@@ -1,0 +1,49 @@
+{
+  "slug": "room-palimsest",
+  "title": "回录之室",
+  "category": "A",
+  "user": "愿意戴耳机探索空间共振的观众与声音作者",
+  "action": "播放一段原创读音与敲击，选定一个房间，逐代将上一代输出送回同一房间，切换第0、1、4、8代或导出一段演出。",
+  "mechanism": "用自定短反射与衰减振荡构成离散脉冲响应，每代对前代进行线性卷积、等响处理及有界尾音保留；谱图逐步显示相对放大的房间频带。",
+  "io": "原创音频或本地短 WAV、房间响应、代数 → 代际声音、频谱、按代排列的演出 WAV。",
+  "delta": "three-door-chimes 把同一敲击放入三个并列空间，本作固定同一个响应迭代，上一代音频是下一代的输入；DecayBench 估计混响衰减参数，本作供听者演奏、对照和导出。",
+  "difficulties": [
+    "截尾、增益归一和静音处理应保留代际差异并避免数值溢出",
+    "实际播放、频谱和离线导出应使用同一代样本"
+  ],
+  "unknown": "在普通笔记本扬声器和耳机上，听者能在几代内辨出节律到持续音的转变？",
+  "validation": "单位冲激保持原片段，双峰响应多代相对谱峰趋向强峰；比较第0/1/4/8代的频带比和峰值。实际启动音频、切代试听及回读导出的 PCM。",
+  "conditions": "浏览器 Web Audio 与本地原创音源，房间均为模拟；后续须留下实际运行及谱图切代截图、两段试听文件和真实音频播放检查记录。",
+  "value": "同一节律在回录中逐渐成为共振音，听者可亲自决定在哪一代停下并留下自己的演出版。",
+  "query": [
+    "room impulse",
+    "Lucier",
+    "re-record",
+    "repeated convolution",
+    "回录",
+    "反复录音",
+    "房间共振",
+    "three-door-chimes",
+    "衰减积分"
+  ],
+  "refs": [
+    {
+      "name": "MoMA · Collecting Alvin Lucier’s I Am Sitting in a Room",
+      "url": "https://production-gcp.moma.org/explore/inside_out/2015/01/20/collecting-alvin-luciers-i-am-sitting-in-a-room/",
+      "observation": "馆藏文章说明这件作品以声音和录制过程构成，可参照其代际听感；示例另行原创。"
+    },
+    {
+      "name": "IRCAM · Alvin Lucier",
+      "url": "https://brahms.ircam.fr/en/composer/alvin-lucier/workcourse",
+      "observation": "作品分析指出重复把声音送入同一空间，语言逐渐让位于房间共振与原先的节奏。"
+    },
+    {
+      "name": "MDN · ConvolverNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode",
+      "observation": "线性卷积可使用 AudioBuffer 脉冲响应，节点设置包含归一化选项。"
+    }
+  ],
+  "slot": "P16",
+  "code_directory": "room-palimsest--09cc1f--p16",
+  "owner": "/root/p16"
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "nyquist-witness",
+  "title": "临界点环绕簿",
+  "category": "F",
+  "user": "研究反馈控制稳定性的学习者和课程设计者",
+  "action": "输入低阶连续时间环路，扫增益并重放复平面采样；对照闭环右半平面根数找出固定频网漏判的实例。",
+  "mechanism": "对有界闭合右半平面轮廓上的 1+L(s) 累加定向辐角；按弦至原点距离、半段偏转及频段尺度自适应细分；独立按 D(s)+K·N(s) 的根核对。",
+  "io": "严格真有理传递函数的实系数、增益列表、频率网和采样预算 → 有向轮廓 CSV、采样/误判表、稳定或未决结论。",
+  "delta": "命中的登记 20261201-2791e7e3-P01 比较重采样混叠。这里跟踪连续闭环特征零点和轮廓拓扑。",
+  "difficulties": [
+    "明确原轮廓方向和符号；虚轴开环极点须显式缩进或标未决，穿过 −1 与预算耗尽须有独立状态。",
+    "端点辐角相近可能掩盖窄环，需要中点和先验频带细分并报告剩余漏判。"
+  ],
+  "unknown": "同等函数求值次数下，自适应细分能否提高低阻尼近共振样本的判对率；它仍可能漏整圈。",
+  "validation": "固定种子构造含近虚轴复极点、边界增益的有理系统；同预算与等对数网比较，独立计算 D+KN 根数，分别报告错误、未决和求值次数。穿过 −1 必须成为未决样例，不能靠根数预知采样答案。",
+  "conditions": "Python，NumPy 用作独立根参考；无设备、网络、控制输出依赖。",
+  "value": "研究。产出误判曲线、明示极限及可重放失败样例。",
+  "refs": [
+    {
+      "url": "https://python-control.readthedocs.io/en/latest/generated/control.nyquist_response.html",
+      "observation": "python-control 可返回轮廓、配置虚轴附近缩进并警告包围数不一致，是数值诊断参照。"
+    },
+    {
+      "url": "https://faculty.washington.edu/chx/teaching/fbintro/lec24-nyquist-criterion/",
+      "observation": "Xu Chen 课程以顺时针右半平面轮廓推导 Z=P−N_CCW，并强调边界根与反向共轭分支。"
+    },
+    {
+      "url": "https://www.mathworks.com/help/control/ref/dynamicsystem.nyquist.html",
+      "observation": "MATLAB 把自动或用户指定频率对应的实部、虚部、频率作为可导出数据，供定义可重复的采样基线。"
+    }
+  ],
+  "demand": null,
+  "query": [
+    "反馈稳定",
+    "奈奎斯特",
+    "Nyquist",
+    "环绕数",
+    "Bode",
+    "控制裕度"
+  ],
+  "slot": "P11",
+  "code_directory": "nyquist-witness--09cc1f--p11",
+  "owner": "/root/p11"
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "strata-tableau",
+  "title": "音系排序证据簿",
+  "category": "G",
+  "user": "教音系学的教师与比较候选发音的研究生",
+  "action": "编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。",
+  "mechanism": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
+  "io": "TSV 候选表（输入、候选、胜者、各约束计数）→ 分层排序或带行号矛盾见证、可回放的 JSON 与文本表。",
+  "delta": "登记 de2e237 的 1,249 个 P 文件中无主题命中。既有转导器着重状态映射；此项目反求可解释胜负的约束优先级。",
+  "difficulties": [
+    "同层内含多个约束时证明任意线性细化均保持输入胜负；违反数完全相同的候选须判定严格胜负不可达。",
+    "冲突核心必须可由原约束表重建，并明确仅保证删除极小，避免误称全局最小。"
+  ],
+  "unknown": "中等规模实例提取矛盾子集是否会拖慢教学时的逐次重算。",
+  "validation": "以 Praat /pat/ 与 /pa/ 示例验方向；至多七个约束时穷举总排序作独立判定，测试循环、同分和冗余行。逐一删除每个冲突核心的成员验证恢复可解。",
+  "conditions": "Python 标准库即可制作离线 CLI、示例和独立复验器。",
+  "value": "需求与教学。学生可把无解归因到具体观测，单独核对预测。",
+  "refs": [
+    {
+      "url": "https://brucehayes.org/otsoft/",
+      "observation": "官方列出约束排序、失败集诊断和表格导出，可对照失败解释能力。"
+    },
+    {
+      "url": "https://people.umass.edu/othelp/OTHelp.pdf",
+      "observation": "作者手册区分序关系和数值权重，也展示胜者、比较表及反求相容排序的工作流。"
+    },
+    {
+      "url": "https://praat.org/manual/OT_learning_2_1__Viewing_a_grammar.html",
+      "observation": "/pat/→[pa] 例给出 NoCoda 优先于 Parse，并以关键违反标记解释胜者。"
+    }
+  ],
+  "demand": {
+    "url": "https://people.umass.edu/othelp/OTHelp.pdf",
+    "date": "2026-12-02 查阅，手册引述 2007 年软件",
+    "observation": "作者描述约束与候选增多后，研究者难以手求能产生所选胜者的排序。可检验的改善是拿同一输入直接得到可复验的排序或矛盾核心。"
+  },
+  "query": [
+    "优选论",
+    "约束降级",
+    "音系排序",
+    "OTSoft",
+    "OTGrammar",
+    "optimality theory"
+  ],
+  "slot": "P09",
+  "code_directory": "strata-tableau--09cc1f--p09",
+  "owner": "/root/p09"
+}

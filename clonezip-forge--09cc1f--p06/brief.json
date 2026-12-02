@@ -1,0 +1,54 @@
+{
+  "slug": "clonezip-forge",
+  "title": "街机分卷归档台",
+  "category": "C",
+  "user": "从自己持有的 MAME split 套件选取少数游戏供离线使用的收藏者。",
+  "action": "指定目标 machine、同版本清单与本地父/子 ZIP，检查所需芯片的实际来源，生成单机可审核的 ROM ZIP。",
+  "mechanism": "按 listxml 的 ROM 名称、merge、大小和散列列出目标需求，再按父/子与明确声明的可支持来源寻找成员；流式复核真实字节并按目标名重装 ZIP。记录有名称无匹配摘要及改名同内容两类证据。",
+  "io": "MAME listxml、本地 ZIP、目标 machine → 单目标 ZIP 与逐成员来源/摘要单，无法满足的依赖阻止产生成功包。",
+  "delta": "登记及 1183 条作品索引按 MAME、romset 未见同题。symbol-shelf（20261201-heliograph-4e0021-P05）匹配调试符号供地址查询；本项目重建 emulator 版本定义的成员集并用原生校验复核。",
+  "difficulties": [
+    "cloneof/romof 与实际 merge 名称不总相同，须区分目标机器成员、祖先和 BIOS 等来源。",
+    "同名不同版本与同内容不同名需按字节摘要决议；遇 CHD、设备、可选 BIOS 等尚未覆盖类型必须输出阻断理由。"
+  ],
+  "unknown": "官方可用于验证的样本与本机 MAME 版本是否完整匹配；须先跑原生验证建立基准。",
+  "validation": "用自有字节构造父/子/别名和错版本档案，重开逐成员比对；另以 MAME 官网允许获取的套件本地演示，将来源分开再合成，隔离 rompath 后以同版本 mame -verifyroms 验证；缺少一本或遇 CHD 退出非零。",
+  "conditions": "Python 标准库 XML、ZIP、hashlib 即可实现；原生外证需 MAME 和可使用的本地样本。官网 ROM 的分发许可仅限其网站，项目可交付自制 fixture 及核对命令。",
+  "value": "需求。收藏者无需全量重建，即可知道少量目标机器依赖哪些片、来源文件何处不匹配。",
+  "refs": [
+    {
+      "url": "https://docs.mamedev.org/usingmame/aboutromsets.html",
+      "observation": "已读 MAME 团队说明的父子共用 ROM、拆分集和单 ZIP 用途。"
+    },
+    {
+      "url": "https://docs.mamedev.org/usingmame/assetsearch.html",
+      "observation": "已读 MAME ZIP 查找中名称、CRC 及重试次序；工具在出包前严格实读摘要，保留来源证据。"
+    },
+    {
+      "url": "https://github.com/libretro/docs/blob/master/docs/guides/arcade-getting-started.md",
+      "observation": "已读 Libretro 对 split、non-merged、full non-merged 与 BIOS 的定义以及只保留少量游戏的操作建议。"
+    },
+    {
+      "url": "https://www.mamedev.org/roms/",
+      "observation": "已读 MAME 官方列举的非商业使用样本和仅限该站分发说明，用于真实样本验证与制品分离。"
+    }
+  ],
+  "demand": {
+    "url": "https://github.com/janlarres/make-mame-zip",
+    "date": "2026-12-02 查阅作者说明",
+    "observation": "作者说明处理少数游戏时整库管理器步骤过多，并实现按 MAME 版本组合独立 ZIP。项目的具体改善假设是让缺片、别名、同名错版均能定位到单个成员，并可复验每个来源。"
+  },
+  "query": [
+    "MAME",
+    "romset",
+    "cloneof",
+    "romof",
+    "父集",
+    "分卷",
+    "街机ROM",
+    "symbol-shelf"
+  ],
+  "slot": "P06",
+  "code_directory": "clonezip-forge--09cc1f--p06",
+  "owner": "/root/p06"
+}

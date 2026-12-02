@@ -1,0 +1,8 @@
+# 本批有界面项目设计与实拍交接
+
+已通过 GitHub 读取 `juglanshutao-sudo/codex-designer` 的 `feat/codex-wish-native` 分支。分支头为 `8485e3bc873d5c6395afc0cfbcbae52560ca8ce3`。以下为原生设计方法的本批执行要点。该材料记录设计依据，具体项目的功能、截图与评审须另外实做。
+
+1. 以一句因果描述确定操作、状态变化与可观察结果。为新 UI 短列四个真正不同的构图方案，写下各自如何体现机制，选出一个。机制本身宜在首屏可见、可操作。选择可适应实际文字的网格、字号与字体回退、重点色、焦点和适用状态。一个方向可重视工作面、另一方向可重视时间序列，取决于任务。[原生设计流程](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/SKILL.md) · [发散与收敛](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/design-methodology.md)
+2. 范例为可读的设计骨架。已读纸墨目录范例，其中三种组织分别使用四列索引、点阵数据和冷暖层次、直角网格与单一操作色。在查找或比较类产品中可借用索引层级和长行扫描节奏。项目自行生成真实指标，按数据与设备决定尺寸。最终界面以该项目自己的用途组织。[示例目录](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/examples/README.md) · [纸墨目录实例](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/examples/05-tactile-paper-directory-and-cards.md)
+3. 从真实启动方式打开成品，操作完整核心任务，至少观察输入前后及结果。随风险检查键盘、移动设备、横向溢出、图层、焦点可见、字体字形、数据空态或错误恢复、持久化重开、导出物内容。动画适用时等待其稳定并检查 reduced-motion。保留实际运行命令与输入、观察到的输出、设备视口、状态和图片路径。可用桌面与窄屏的不同有效状态，放大打开截图肉眼检查。[运行检查](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/craft-patterns.md)
+4. 视觉盲审先递送真实图片与用户目标，请独立人记录看到了什么、哪里影响了任务；随后查看源码、运行并复核原因，功能审查另行核实。填写位置、复现、影响、修复和同场景复验。两轮有目标的视觉修整是该设计参考的建议，实验室规范的项目复验条件持续适用。截图清单、HTML/SVG 静态检查和主观分数均不能充当实际截图操作证据。[交付记录](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/references/delivery.md) · [Wish 全文](https://github.com/juglanshutao-sudo/codex-designer/blob/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3/prompts/wish-mode-full.zh-CN.md)

@@ -1,0 +1,33 @@
+{
+  "slug": "macrostate-memory",
+  "title": "状态合并后，记住前一步何时值得",
+  "category": "F",
+  "user": "用离散状态模型压缩仿真轨迹的研究者",
+  "action": "指定微观转移与分组，观察宏观一步模型、二阶模型和知道微观结构的过滤器在不同训练长度下的预测损失。",
+  "mechanism": "构造可精确聚合的随机矩阵、组内隐藏出口偏好及快慢混合链。由平稳分布和转移矩阵精确算三元组概率、条件互信息、滞后转移、组内转出概率差；以独立训练轨迹估计一阶/二阶条件表，和微观前向过滤器比较。",
+  "io": "微观矩阵或生成参数、分组、初始分布、训练长度、种子 → 预测损失、条件互信息、Chapman–Kolmogorov 残差、训练样本量与反例轨迹。",
+  "delta": "20261201-6f39c2-P01 用已知两态过程优化继电器分组检查次数；本项目固定观测分区，检验隐藏历史在预测上的收益与学习成本。",
+  "difficulties": "稀有宏观历史易造成伪记忆；相同平滑先验、独立测试、解析三元组和每个初始分布分开评价；两步 CK 恒等也不足以推出所有历史均无记忆。",
+  "unknown": "总体有记忆的慢混合链可能在短样本下仍更适合一阶预测；两步 CK 残差能否可靠排列有限样本二阶建模收益尚待检验。",
+  "validation": "用强可聚合链作为零记忆控制，用隐藏双出口链作为有记忆控制；逐项枚举微观路径交叉核对三元组。扫描组内混合、出口偏好、组不均衡和长度 100/1000/10000；在配对种子上比较预测对数损失与符号翻转。若慢混合情形无可复现的二阶胜区或 CK 排序完全吻合，按各自假设报告。",
+  "conditions": "Python 3 加 NumPy，4–12 个微观状态，2–4 个聚合组，合成轨迹、CPU。稳态与非稳态开局分图。",
+  "value": "从可复现的小状态反例区分数学上存在记忆和有限训练样本下值得承担更多参数的情形。",
+  "refs": [
+    {
+      "url": "https://arxiv.org/abs/1212.4375",
+      "observation": "Geiger 与 Temmel 从熵率及高阶可聚合性研究状态投影，使严格聚合控制和有限历史检验各有明确定义。"
+    },
+    {
+      "url": "https://arxiv.org/abs/1608.04637",
+      "observation": "Geiger 与 Wu 将高阶聚合误差与可预测性相关的信息代价联系；据此比较条件预测损失并保留记忆开销。"
+    },
+    {
+      "url": "https://deeptime-ml.github.io/latest/api/generated/deeptime.util.validation.ck_test.html",
+      "observation": "deeptime 文档以直接长滞后转移与短滞后算子的乘积做 CK 检验；本题把该诊断与可精确计算的三元组损失比较。"
+    }
+  ],
+  "query": "lumpab|coarse.grain|state aggregation|higher.order Markov|Chapman.Kolmogorov|conditional mutual information|粗粒化|状态聚合|高阶马尔可夫|滞后转移",
+  "slot": "P02",
+  "code_directory": "macrostate-memory--09cc1f--p02",
+  "owner": "/root/p02"
+}

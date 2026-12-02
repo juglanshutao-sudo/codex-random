@@ -1,0 +1,49 @@
+{
+  "slug": "corner-king",
+  "title": "四角归王",
+  "category": "B",
+  "user": "想独自练习围城残局或与朋友换边的非对称棋玩家",
+  "action": "攻方封路并夹吃，守方开道护送王至任一角堡；用内置攻守残局熟悉王座与边缘的特殊情况。",
+  "mechanism": "Fetlar 11×11规则配置直线滑动、主动夹击、敌性特殊格、王四邻围捕与完整包围；轮到无步者负，残局可和。",
+  "io": "标准布局或合法残局、攻守行棋 → 捕获证据、突出显示的封锁或逃逸路径、终局棋谱。",
+  "delta": "terrace-herd 的少数老虎通过跳吃获胜，多数羊封锁对方；本题的王与普通守军行动目标不同，角堡、王座和夹击共同决定胜负。",
+  "difficulties": [
+    "校准空王座、紧邻王座和边缘的捕王例外",
+    "完整包围与无步终局不能以普通夹击数量替代"
+  ],
+  "unknown": "残局教学能否让第一次执守方的玩家区分边缘和可逃脱的角格？",
+  "validation": "逐图复现 Fetlar 示意中的普通夹击、多夹、王座三面、边缘例外和到角胜利；用包围和未闭合包围对照；完成双人开局、单人残局及重放。",
+  "conditions": "清楚标出采用 Fetlar 版本和和局裁定，后续实际浏览器操作并截图包括攻方包围标记及守方到角的一胜一负。",
+  "value": "同一局面换边重玩即可体验封锁与逃离的不同策略，保存的棋谱可检查规则裁定。",
+  "query": [
+    "Hnefatafl",
+    "Fetlar",
+    "tafl",
+    "Brandubh",
+    "围王",
+    "角堡",
+    "护王",
+    "王座包围",
+    "夹吃"
+  ],
+  "refs": [
+    {
+      "name": "Fetlar rules with diagrams",
+      "url": "https://aagenielsen.dk/fetlar_rules_en.php",
+      "observation": "逐条列出王座敌性、边缘捕王例外、全军包围、无步与和局条件。"
+    },
+    {
+      "name": "Fetlar Museum Trust · visual rules",
+      "url": "https://aagenielsen.dk/fetlar_rules2018visual.pdf",
+      "observation": "棋图展示一手夹吃多子及围王的实例，可直接制作对照残局。"
+    },
+    {
+      "name": "Copenhagen Hnefatafl",
+      "url": "https://aagenielsen.dk/copenhagen_rules.php",
+      "observation": "另一版本有边缘盾墙和出口堡，用于明确本作规则边界。"
+    }
+  ],
+  "slot": "P14",
+  "code_directory": "corner-king--09cc1f--p14",
+  "owner": "/root/p14"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "placement-turntable",
+  "title": "双面贴片坐标转换台",
+  "category": "C",
+  "user": "需要将 KiCad 设计交给贴片装配商的 PCB 设计者。",
+  "action": "导入贴片位置文件，声明单位、参考视角及零点，叠加指定封装或位号修正，审核每个贴片的目标坐标和方向，导出 CPL。",
+  "mechanism": "将位置和方向视为平面点与单位向量，各自执行单位换算、坐标系和原点变换；在规定的器件面坐标系应用零向偏差，再将方向还原为角度；输出中显式记录顺序和规则命中。",
+  "io": "KiCad 双面 position CSV、导出配置、已知的封装修正规则 → 装配 CPL CSV、逐位号变换轨迹。",
+  "delta": "drill-register（20261202-7e32a9-P06）从 Excellon 计算孔槽位置和冲突；此项目转换的是装配机每颗器件的质心与零向，支持底面非直角旋转的独立校核。",
+  "difficulties": [
+    "需区分输入已经执行的 bottom-negate-x 和目标观察面翻转，避免镜像两次。",
+    "底面翻转与器件零向修正次序不能交换；权衡封装层规则和单个位号覆盖并验证重复位号。"
+  ],
+  "unknown": "零向差异依赖供料方及其零件库；配置应由实际预览或已知样板校准。",
+  "validation": "按上游 issue 双电阻案例核对上面 10°、下面 350°；单独验证 37.5°、英寸与 mm、原点偏移、位号优先、空/重复引用及输出重读，另对参考三角板三个不共线坐标进行独立手算。",
+  "conditions": "Python 标准库可读写 CSV，KiCad 导出样例、明确的装配商约定与可人工核算的对照板。",
+  "value": "需求。设计者可在交付前逐位号核对底面方向与封装修正，减少在装配预览逐个试角度的操作。",
+  "refs": [
+    {
+      "url": "https://docs.kicad.org/9.0/en/cli/cli.html",
+      "observation": "已读 pcb export pos 选项，输入可按英寸或毫米输出，可启用底面 X 取负和钻孔原点。"
+    },
+    {
+      "url": "https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly",
+      "observation": "已读 CPL 必需位号、毫米重心坐标、Top/Bottom 和逆时针正角等要求。"
+    },
+    {
+      "url": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/README.md",
+      "observation": "已读 Offset Component Rotation 与 FT Rotation Offset 字段说明，确认封装零向差异常需显式修正。"
+    }
+  ],
+  "demand": {
+    "url": "https://github.com/bennymeg/Fabrication-Toolkit/issues/51",
+    "date": "2023-04-13 报告，2023-04-30 上游关闭；2026-12-02 查阅",
+    "observation": "报告者给出上下两面各 10° 电阻设计、错误 positions.csv 及经装配预览核对的底面 350° 修正。此案例证明工作流易错，并提供独立回归样板；不指称上游仍有此缺陷。"
+  },
+  "query": [
+    "KiCad",
+    "CPL",
+    "pick and place",
+    "装配坐标",
+    "贴片坐标",
+    "底面角度",
+    "元件旋转",
+    "drill-register"
+  ],
+  "slot": "P08",
+  "code_directory": "placement-turntable--09cc1f--p08",
+  "owner": "/root/p08"
+}
