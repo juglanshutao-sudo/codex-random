@@ -10,27 +10,54 @@
   const open = Array.from({length: FULL + 1}, (_, mask) => tiles(mask));
   const sum = open.map(nums => nums.reduce((a,b) => a+b, 0));
   const scale = open.map(nums => 36n ** BigInt(nums.length));
-  const value = Array(FULL + 1).fill(0n);
-  const choices = Array.from({length: FULL + 1}, () => Array.from({length: 13}, () => []));
+  function newPolicy() {
+    const chance = Array(FULL + 1).fill(0n);
+    chance[0] = 1n;
+    return {
+      score: Array(FULL + 1).fill(0n),
+      chance,
+      moves: Array.from({length: FULL + 1}, () => Array.from({length: 13}, () => []))
+    };
+  }
+  const points = newPolicy();
+  const finish = newPolicy();
+  const choices = points.moves;
   const diceCount = mask => sum[mask] <= 6 ? 1 : 2;
-  const scaledTo = (child, parent) => value[child] * (scale[parent] / scale[child]);
+  // All successor values can be compared and averaged using the parent's denominator.
+  const scaled = (values, child, parent) => values[child] * (scale[parent] / scale[child]);
+  function compare(values,mask,a,b) {
+    const x=scaled(values,mask ^ a,mask);
+    const y=scaled(values,mask ^ b,mask);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
+  function accumulate(policy, mask, move, weight) {
+    const score = move ? scaled(policy.score,mask ^ move,mask) : BigInt(sum[mask]) * scale[mask];
+    const chance = move ? scaled(policy.chance,mask ^ move,mask) : 0n;
+    policy.score[mask] += weight * score / 36n;
+    policy.chance[mask] += weight * chance / 36n;
+  }
   for (let mask = 1; mask <= FULL; mask++) {
     for (let subset = mask; subset; subset = (subset - 1) & mask) {
       if (sum[subset] <= 12) choices[mask][sum[subset]].push(subset);
     }
     for (let roll = 1; roll <= 12; roll++) {
-      const options = choices[mask][roll];
-      options.sort((a,b) => {
-        const va = scaledTo(mask ^ a, mask);
-        const vb = scaledTo(mask ^ b, mask);
-        return va < vb ? -1 : va > vb ? 1 : a-b;
-      });
-      const weight = diceCount(mask) === 1 ? (roll <= 6 ? 6 : 0) : Math.max(0, 6 - Math.abs(7 - roll));
-      const numerator = options.length ? scaledTo(mask ^ options[0], mask) : BigInt(sum[mask]) * scale[mask];
-      value[mask] += BigInt(weight) * numerator / 36n;
+      const legal = choices[mask][roll];
+      legal.sort((a,b) => compare(points.score,mask,a,b) || a-b);
+      const byFinish = [...legal].sort((a,b) => compare(finish.chance,mask,b,a) ||
+        compare(finish.score,mask,a,b) || a-b);
+      finish.moves[mask][roll] = byFinish;
+      const weight = BigInt(diceCount(mask) === 1 ? (roll <= 6 ? 6 : 0) : Math.max(0, 6 - Math.abs(7 - roll)));
+      accumulate(points, mask, legal[0], weight);
+      accumulate(finish, mask, byFinish[0], weight);
     }
   }
-  function expected(mask) { return Number(value[mask]) / Number(scale[mask]); }
+  function metric(values, mask) { return Number(values[mask]) / Number(scale[mask]); }
+  function expected(mask) { return metric(points.score,mask); }
+  function outlook(mask, goal) {
+    const policy = goal === 'finish' ? finish : points;
+    return {score:metric(policy.score,mask),chance:metric(policy.chance,mask)};
+  }
+  function ranked(mask, roll, goal) { return (goal === 'finish' ? finish : points).moves[mask][roll]; }
   function hash(seed) {
     let n = 2166136261;
     for (let i = 0; i < seed.length; i++) n = Math.imul(n ^ seed.charCodeAt(i), 16777619);
@@ -85,7 +112,7 @@
     }
     return state;
   }
-  const api = {FULL,ROUNDS,tiles,sum,choices,expected,diceCount,dice,start,replay};
+  const api = {FULL,ROUNDS,tiles,sum,choices,expected,outlook,ranked,diceCount,dice,start,replay};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else host.Shutter = api;
 })(globalThis);

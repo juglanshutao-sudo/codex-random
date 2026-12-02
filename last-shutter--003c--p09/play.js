@@ -6,24 +6,90 @@
   let record = E.start('HARBOR-09');
   let state = E.replay(record);
   let picked = 0;
-  try {
-    const raw = localStorage.getItem(key);
-    if (raw) {
-      const saved = JSON.parse(raw);
-      const restored = E.replay(saved.record);
-      record = saved.record;
-      state = restored;
-      if (state.phase === 'choose' && Number.isInteger(saved.picked) && saved.picked > 0 &&
-          saved.picked <= E.FULL && (saved.picked & state.mask) === saved.picked) picked = saved.picked;
-    }
-  } catch (_) { storageNotice('The previous save could not be read. A fresh table is open.'); }
+  let adviceGoal = 'points';
+  let observed = null;
+  let externalEpoch = 0;
+  let revision = 0;
+  let memoryOnly = false;
+  let fallbackLock;
+  let pendingEdits = 0;
+  function restore(raw) {
+    observed = raw;
+    const saved = raw === null ? {} : JSON.parse(raw);
+    const next = raw === null ? E.start('HARBOR-09') : saved.record;
+    const restored = E.replay(next);
+    record = next;
+    state = restored;
+    revision = Number.isSafeInteger(saved.revision) && saved.revision >= 0 ? saved.revision : 0;
+    picked = state.phase === 'choose' && Number.isInteger(saved.picked) &&
+      saved.picked > 0 && saved.picked <= E.FULL && (saved.picked & state.mask) === saved.picked ? saved.picked : 0;
+  }
   function storageNotice(message) {
     by('storage-note').hidden = false;
     by('storage-note').textContent = message;
   }
+  function sessionOnly() {
+    memoryOnly = true;
+    storageNotice('Saving is unavailable here. This table will last for this tab session.');
+  }
+  try { restore(localStorage.getItem(key)); }
+  catch (_) { storageNotice('The previous save could not be read. A fresh table is open.'); }
+  function synchronize() {
+    if (memoryOnly) return false;
+    let raw;
+    try { raw = localStorage.getItem(key); }
+    catch (_) { sessionOnly(); return false; }
+    if (raw === observed) return false;
+    try { restore(raw); }
+    catch (_) { restore(null); observed = raw; }
+    externalEpoch++;
+    if (dlg.open) closeDialog();
+    render();
+    storageNotice('Table updated from another tab. Continue from the position shown.');
+    return true;
+  }
   function save() {
-    try { localStorage.setItem(key, JSON.stringify({record,picked})); }
-    catch (_) { storageNotice('This browser cannot save the table. Keep this tab open to continue playing.'); }
+    if (memoryOnly) return;
+    const updated = JSON.stringify({record,picked,revision:revision+1});
+    try {
+      localStorage.setItem(key,updated);
+      observed = updated;
+      revision++;
+      by('storage-note').hidden = true;
+    } catch (_) { sessionOnly(); }
+  }
+  // Browsers without Web Locks can serialize the same short save operation using
+  // the exclusive transaction on a shared IndexedDB object store.
+  function withDatabaseLock(edit) {
+    if (!fallbackLock) fallbackLock = new Promise((resolve,reject) => {
+      const opening = indexedDB.open('table-and-pip-save-lock',1);
+      opening.onupgradeneeded = () => opening.result.createObjectStore('locks');
+      opening.onsuccess = () => resolve(opening.result);
+      opening.onerror = () => reject(opening.error);
+    });
+    return fallbackLock.then(db => new Promise((resolve,reject) => {
+      const tx = db.transaction('locks','readwrite');
+      tx.objectStore('locks').get(key).onsuccess = edit;
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    }));
+  }
+  function change(edit) {
+    if (memoryOnly) { edit(); return; }
+    const epoch = externalEpoch;
+    const checked = () => {
+      if (!synchronize() && epoch === externalEpoch) edit();
+    };
+    pendingEdits++;
+    document.body.setAttribute('aria-busy','true');
+    const operation = navigator.locks ? navigator.locks.request(key,checked) : withDatabaseLock(checked);
+    operation.catch(() => {
+      sessionOnly();
+      storageNotice('Shared saving is unavailable. Repeat the action to continue in this tab only.');
+    }).finally(() => {
+      pendingEdits--;
+      if (!pendingEdits) document.body.removeAttribute('aria-busy');
+    });
   }
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -62,7 +128,7 @@
     const button = el('button',undefined,'shutter');
     button.dataset.n = n;
     button.append(el('span',String(n)));
-    button.addEventListener('click', () => toggle(n));
+    button.addEventListener('click', () => change(() => toggle(n)));
     by('rail').append(button);
   }
   const pips = [[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
@@ -118,7 +184,7 @@
     by('seed').textContent = state.seed;
     const reviewed = turns().filter(t => t.move !== null).at(-1);
     by('strat-title').textContent = active ? E.choices[state.mask][state.target].length+' legal '+(E.choices[state.mask][state.target].length===1?'move':'moves') : reviewed ? 'Last closure' : 'Before the roll';
-    by('strat-note').textContent = active ? 'Compare the expected final score for each way to close '+state.target+'.' : reviewed ? label(reviewed.move)+' left an expected '+fmt(quality(reviewed).actual)+' points.' : 'This board averages '+fmt(E.expected(state.mask))+' points with optimal play.';
+    by('strat-note').textContent = active ? 'Compare average points and the chance of shutting the box for each move.' : reviewed ? label(reviewed.move)+' left an expected '+fmt(quality(reviewed).actual)+' points.' : 'This board averages '+fmt(E.expected(state.mask))+' points with optimal play.';
     by('advice').textContent = active ? 'Compare moves →' : 'Review turns →';
     renderLedger();
   }
@@ -156,7 +222,7 @@
     ['The first turn is rolled for you. Pick open shutters whose numbers add up to the dice total, then close them.',
      'Roll again. You use two dice while the open numbers sum to more than six. At six or fewer, roll one die.',
      'If no combination matches, bank the sum of the open numbers. Closing every shutter banks zero. Play three rounds and aim for the lowest total.',
-     'Compare moves to see expected points under optimal future play. Use the same seed to replay the same throws when making the same choices.'].forEach(t=>list.append(el('li',t)));
+     'Compare moves to minimize average points or maximize the chance of a perfect round. Use the same seed to replay the same throws when making the same choices.'].forEach(t=>list.append(el('li',t)));
     body.append(list,el('p','Keyboard: 1–9 select shutters. Enter activates the main action when no other control has focus. Escape closes a panel.','dialog-copy'));
   }
   function fresh() {
@@ -175,23 +241,51 @@
     form.addEventListener('submit',event=>{
       event.preventDefault();
       if(!input.value.trim()){input.setCustomValidity('Enter a seed.');input.reportValidity();return;}
-      record=E.start(input.value);state=E.replay(record);picked=0;save();render();closeDialog();
-      by('live').textContent='New campaign. '+by('instruction').textContent;
+      const seed = input.value;
+      change(() => {
+        record=E.start(seed);state=E.replay(record);picked=0;save();render();closeDialog();
+        by('live').textContent='New campaign. '+by('instruction').textContent;
+      });
     });
   }
   function advice() {
     if(state.phase!=='choose'){historyView(state.round);return;}
     const body=modal('Compare moves');
-    const options=E.choices[state.mask][state.target];
-    const best=E.expected(state.mask ^ options[0]);
-    body.append(el('p','For a roll of '+state.target+', lower expected final points are better. The calculation weighs every future roll and assumes you choose the lowest-score move each time.','dialog-copy'));
-    const list=el('ol',undefined,'advice-list');
-    for(const move of options){
-      const val=E.expected(state.mask ^ move);
-      const row=el('li');row.append(el('strong',label(move)),el('span',fmt(val)+' pts · '+(Math.abs(val-best)<1e-10?'Lowest':'+'+fmt(val-best))));
-      list.append(row);
+    const options=E.ranked(state.mask,state.target,adviceGoal);
+    const modes=el('div',undefined,'goal-tabs');
+    modes.setAttribute('role','group');
+    modes.setAttribute('aria-label','Strategy objective');
+    for (const [goal,title] of [['points','Lowest score'],['finish','Best shut chance']]) {
+      const mode=button(title,'outlined',()=>{
+        adviceGoal=goal;advice();
+        by('dialog-body').querySelector('[aria-pressed=true]').focus();
+      });
+      mode.setAttribute('aria-pressed',goal===adviceGoal);
+      modes.append(mode);
     }
-    body.append(list,button('Select '+label(options[0]),'primary',()=>{picked=options[0];save();render();closeDialog();by('action').focus();by('live').textContent=by('selection-note').textContent;}));
+    const recommendation=options[0];
+    const top=E.outlook(state.mask ^ recommendation,adviceGoal);
+    const percent = p => (100*p).toFixed(2)+'%';
+    const headline=adviceGoal==='finish' ? 'a '+percent(top.chance)+' chance of a perfect round' : fmt(top.score)+' expected final points';
+    body.append(modes,el('p','Close '+label(recommendation)+' for '+headline+'.','advice-lead'),
+      el('p','For this roll of '+state.target+', choose any row to select its shutters. Both columns assume you keep pursuing the selected goal on every later turn.','dialog-copy'));
+    const headers=el('div',undefined,'advice-head');
+    headers.append(el('span','Close'),el('span','Avg. points'),el('span','Shut chance'),el('span',''));
+    const list=el('ol',undefined,'advice-list');
+    body.append(headers);
+    for(const move of options){
+      const outcome=E.outlook(state.mask ^ move,adviceGoal);
+      const row=el('li');
+      const choose=button('', 'move-option', () => change(() => {
+        picked=move;save();render();closeDialog();by('action').focus();
+        by('live').textContent=by('selection-note').textContent;
+      }));
+      choose.setAttribute('aria-label','Select '+label(move));
+      choose.setAttribute('aria-description',fmt(outcome.score)+' expected points, '+percent(outcome.chance)+' shut chance.');
+      choose.append(el('strong',label(move)),el('span',fmt(outcome.score)),el('span',percent(outcome.chance)),el('b','→'));
+      row.append(choose);list.append(row);
+    }
+    body.append(list);
   }
   function historyView(round) {
     const body=modal('Turn review');
@@ -226,13 +320,15 @@
     else results();
   }
   by('rules').onclick=rulebook;by('new').onclick=fresh;by('advice').onclick=advice;
-  by('dismiss').onclick=closeDialog;by('history').onclick=()=>historyView(state.round);by('action').onclick=mainAction;
+  by('dismiss').onclick=closeDialog;by('history').onclick=()=>historyView(state.round);by('action').onclick=()=>change(mainAction);
   dlg.addEventListener('click',event=>{if(event.target===dlg){const r=dlg.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
   document.addEventListener('keydown',event=>{
     if(dlg.open||event.altKey||event.ctrlKey||event.metaKey||event.repeat)return;
-    if(/^[1-9]$/.test(event.key)){event.preventDefault();toggle(Number(event.key));}
-    else if(event.key==='Enter' && document.activeElement===document.body){event.preventDefault();mainAction();}
+    if(/^[1-9]$/.test(event.key)){event.preventDefault();change(()=>toggle(Number(event.key)));}
+    else if(event.key==='Enter' && document.activeElement===document.body){event.preventDefault();change(mainAction);}
   });
+  window.addEventListener('storage',event=>{if(event.key===key || event.key===null)synchronize();});
+  window.addEventListener('pageshow',synchronize);
+  window.addEventListener('focus',synchronize);
   render();
-  save();
 })();
