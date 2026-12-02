@@ -1,0 +1,91 @@
+{
+  "n": 30,
+  "nondetects": 8,
+  "p": 0.1,
+  "floor": 0.0,
+  "rkm": {
+    "point": 0.43744810917274807,
+    "point_status": "estimated",
+    "point_bounds": [
+      0.43744810917274807,
+      0.43744810917274807
+    ],
+    "tail_mass": 0.0,
+    "tail_cap": 0.4196832882991426,
+    "ci95": [
+      0.0,
+      0.5503750116470252
+    ],
+    "ci_sources": [
+      "physical_floor",
+      "band"
+    ],
+    "ci_type": "lower_open"
+  },
+  "sample_completion": {
+    "rank": 3,
+    "bounds": [
+      0.0,
+      0.49278740919063624
+    ],
+    "upper_attained": true
+  },
+  "threshold_audit": [
+    {
+      "id": "2",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "6",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "12",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "14",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "18",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "24",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "29",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "30",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    }
+  ]
+}

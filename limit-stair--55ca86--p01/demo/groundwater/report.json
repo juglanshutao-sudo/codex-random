@@ -1,0 +1,98 @@
+{
+  "n": 24,
+  "nondetects": 9,
+  "p": 0.1,
+  "floor": 0.0,
+  "rkm": {
+    "point": null,
+    "point_status": "bounded",
+    "point_bounds": [
+      0.0,
+      0.01
+    ],
+    "tail_mass": 0.375,
+    "tail_cap": 0.01,
+    "ci95": [
+      0.0,
+      0.01
+    ],
+    "ci_sources": [
+      "physical_floor",
+      "unresolved_tail_cap"
+    ],
+    "ci_type": "lower_open"
+  },
+  "sample_completion": {
+    "rank": 3,
+    "bounds": [
+      0.0,
+      0.01
+    ],
+    "upper_attained": false
+  },
+  "threshold_audit": [
+    {
+      "id": "well-03",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-08",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-09",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-10",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-13",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-14",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-15",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-16",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    },
+    {
+      "id": "well-24",
+      "batch": "June",
+      "value": 0.01,
+      "limit": 0.01,
+      "status": "lt"
+    }
+  ]
+}
