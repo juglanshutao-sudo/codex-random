@@ -1,0 +1,65 @@
+{
+  "schema": "tilepier/1",
+  "mode": "extract",
+  "source_file": "dateline.mbtiles",
+  "metadata": {
+    "name": "Dateline survey grid",
+    "format": "png",
+    "minzoom": "2",
+    "maxzoom": "3",
+    "attribution": "Original synthetic grid by Tile Pier"
+  },
+  "bbox_wsen": [
+    170.0,
+    -10.0,
+    -170.0,
+    10.0
+  ],
+  "levels": [
+    {
+      "z": 2,
+      "windows": [
+        {
+          "x0": 0,
+          "x1": 0,
+          "y0": 1,
+          "y1": 2
+        },
+        {
+          "x0": 3,
+          "x1": 3,
+          "y0": 1,
+          "y1": 2
+        }
+      ],
+      "expected": 4,
+      "present": 3,
+      "missing": 1,
+      "missing_rectangles": 1,
+      "payload_bytes": 6049
+    },
+    {
+      "z": 3,
+      "windows": [
+        {
+          "x0": 0,
+          "x1": 0,
+          "y0": 3,
+          "y1": 4
+        },
+        {
+          "x0": 7,
+          "x1": 7,
+          "y0": 3,
+          "y1": 4
+        }
+      ],
+      "expected": 4,
+      "present": 4,
+      "missing": 0,
+      "missing_rectangles": 0,
+      "payload_bytes": 8212
+    }
+  ],
+  "complete": false
+}

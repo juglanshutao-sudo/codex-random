@@ -1,0 +1,189 @@
+{
+  "schema": 2,
+  "people": {
+    "@P@": "云 /杨/",
+    "@C@": "煦 /杨/"
+  },
+  "events": {
+    "@P@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 6,
+          "date_line": 7,
+          "raw": "1850",
+          "sources": []
+        }
+      ],
+      "record_line": 4,
+      "observed_lower": "1850-01-01",
+      "observed_upper": "1850-12-31",
+      "lower": "1850-01-01",
+      "upper": "1850-12-31",
+      "lower_edge": null,
+      "upper_edge": null
+    },
+    "@P@.DEAT": {
+      "assertions": [],
+      "record_line": 4,
+      "observed_lower": null,
+      "observed_upper": null,
+      "lower": "1850-01-01",
+      "upper": null,
+      "lower_edge": 0,
+      "upper_edge": null
+    },
+    "@C@.BIRT": {
+      "assertions": [
+        {
+          "event_line": 11,
+          "date_line": 12,
+          "raw": "1800",
+          "sources": []
+        },
+        {
+          "event_line": 13,
+          "date_line": 14,
+          "raw": "2000",
+          "sources": []
+        }
+      ],
+      "record_line": 9,
+      "observed_lower": "1800-01-01",
+      "observed_upper": "2000-12-31",
+      "lower": "1850-01-01",
+      "upper": "1950-12-31",
+      "lower_edge": 2,
+      "upper_edge": 1,
+      "candidate_windows": [
+        {
+          "claim": 0,
+          "fits": false,
+          "lower": "1850-01-01",
+          "upper": "1800-12-31",
+          "later_than_successors": false,
+          "required_lower": "1850-01-01",
+          "required_upper": "1950-12-31",
+          "early_edge": 2,
+          "late_edge": 1
+        },
+        {
+          "claim": 1,
+          "fits": false,
+          "lower": "2000-01-01",
+          "upper": "1950-12-31",
+          "later_than_successors": true,
+          "required_lower": "1850-01-01",
+          "required_upper": "1950-12-31",
+          "early_edge": 2,
+          "late_edge": 1
+        }
+      ]
+    },
+    "@C@.DEAT": {
+      "assertions": [
+        {
+          "event_line": 15,
+          "date_line": 16,
+          "raw": "1950",
+          "sources": []
+        }
+      ],
+      "record_line": 9,
+      "observed_lower": "1950-01-01",
+      "observed_upper": "1950-12-31",
+      "lower": "1950-01-01",
+      "upper": "1950-12-31",
+      "lower_edge": null,
+      "upper_edge": null
+    }
+  },
+  "edges": [
+    {
+      "left": "@P@.BIRT",
+      "right": "@P@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        4
+      ]
+    },
+    {
+      "left": "@C@.BIRT",
+      "right": "@C@.DEAT",
+      "rule": "life-order",
+      "lines": [
+        9
+      ]
+    },
+    {
+      "left": "@P@.BIRT",
+      "right": "@C@.BIRT",
+      "rule": "birth-family",
+      "lines": [
+        8,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "candidate-exhaustion",
+      "target": "@C@.DEAT",
+      "steps": [
+        {
+          "event": "@P@.BIRT",
+          "edge": null,
+          "earliest": "1850-01-01",
+          "required": null,
+          "excluded": [],
+          "date_lines": [
+            7
+          ]
+        },
+        {
+          "event": "@C@.BIRT",
+          "edge": 2,
+          "earliest": "2000-01-01",
+          "required": "1850-01-01",
+          "excluded": [
+            0
+          ],
+          "date_lines": [
+            12,
+            14
+          ]
+        },
+        {
+          "event": "@C@.DEAT",
+          "edge": 1,
+          "earliest": null,
+          "required": "2000-01-01",
+          "excluded": [
+            0
+          ],
+          "date_lines": [
+            16
+          ]
+        }
+      ],
+      "path": [
+        2,
+        1
+      ],
+      "scope": "family-model"
+    }
+  ],
+  "pending": [
+    {
+      "code": "alternative-claims",
+      "lines": [
+        12,
+        14
+      ],
+      "detail": "@C@ BIRT 有多个说法，分别检验每个候选"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "cards": [
+    [
+      "3♣",
+      "5♣"
+    ],
+    [
+      "4♦",
+      "7♥"
+    ],
+    [
+      "2♠",
+      "K♥"
+    ],
+    [
+      "2♣",
+      "A♥"
+    ]
+  ],
+  "completePaths": 1980,
+  "greedy": {
+    "columns": [
+      1,
+      1,
+      2,
+      3,
+      4,
+      2,
+      4,
+      3
+    ],
+    "score": 11,
+    "ledger": [
+      {
+        "card": "3♣",
+        "count": 3,
+        "awards": [],
+        "score": 0
+      },
+      {
+        "card": "5♣",
+        "count": 8,
+        "awards": [],
+        "score": 0
+      },
+      {
+        "card": "4♦",
+        "count": 12,
+        "awards": [
+          {
+            "name": "3 张顺子",
+            "pts": 3
+          }
+        ],
+        "score": 3
+      },
+      {
+        "card": "2♠",
+        "count": 14,
+        "awards": [
+          {
+            "name": "4 张顺子",
+            "pts": 4
+          }
+        ],
+        "score": 7
+      },
+      {
+        "card": "2♣",
+        "count": 16,
+        "awards": [
+          {
+            "name": "对子",
+            "pts": 2
+          }
+        ],
+        "score": 9
+      },
+      {
+        "card": "7♥",
+        "count": 23,
+        "awards": [],
+        "score": 9
+      },
+      {
+        "card": "A♥",
+        "count": 24,
+        "awards": [
+          {
+            "name": "封轮",
+            "pts": 1
+          }
+        ],
+        "score": 10
+      },
+      {
+        "card": "K♥",
+        "count": 10,
+        "awards": [
+          {
+            "name": "末张",
+            "pts": 1
+          }
+        ],
+        "score": 11
+      }
+    ]
+  },
+  "optimal": {
+    "columns": [
+      4,
+      1,
+      2,
+      1,
+      4,
+      3,
+      2,
+      3
+    ],
+    "score": 21,
+    "ledger": [
+      {
+        "card": "2♣",
+        "count": 2,
+        "awards": [],
+        "score": 0
+      },
+      {
+        "card": "3♣",
+        "count": 5,
+        "awards": [],
+        "score": 0
+      },
+      {
+        "card": "4♦",
+        "count": 9,
+        "awards": [
+          {
+            "name": "3 张顺子",
+            "pts": 3
+          }
+        ],
+        "score": 3
+      },
+      {
+        "card": "5♣",
+        "count": 14,
+        "awards": [
+          {
+            "name": "4 张顺子",
+            "pts": 4
+          }
+        ],
+        "score": 7
+      },
+      {
+        "card": "A♥",
+        "count": 15,
+        "awards": [
+          {
+            "name": "15 点",
+            "pts": 2
+          },
+          {
+            "name": "5 张顺子",
+            "pts": 5
+          }
+        ],
+        "score": 14
+      },
+      {
+        "card": "2♠",
+        "count": 17,
+        "awards": [
+          {
+            "name": "5 张顺子",
+            "pts": 5
+          }
+        ],
+        "score": 19
+      },
+      {
+        "card": "7♥",
+        "count": 24,
+        "awards": [
+          {
+            "name": "封轮",
+            "pts": 1
+          }
+        ],
+        "score": 20
+      },
+      {
+        "card": "K♥",
+        "count": 10,
+        "awards": [
+          {
+            "name": "末张",
+            "pts": 1
+          }
+        ],
+        "score": 21
+      }
+    ]
+  }
+}

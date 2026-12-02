@@ -167,6 +167,21 @@
     "path": "arc-calipers--d87c50--p03"
   },
   {
+    "title": "平移面积台",
+    "summary": "全局或首点坐标与普通或多部分累加的因子对照，分别以原始坐标和已读入坐标的精确面积为基线",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "area-origin--ece7--p02/project.json",
+    "source_sha256": "4d0da5a2b4fdf1e4507ba31c341f3b3ba374dcdeb132c060dea69cfc551ae25a",
+    "project_id": "20261201-ece7f16465-P02",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "results/report.md",
+    "run": "python -B study.py run --out reproduced",
+    "batch_id": "20261201-ece7f16465",
+    "path": "area-origin--ece7--p02"
+  },
+  {
     "title": "阵列辨向 · Array Bearings",
     "summary": "在合成多通道声场中扫描延迟求和的方向响应并测量测向歧义。",
     "category": "F",
@@ -676,6 +691,21 @@
     "path": "bwt-shelf--8fd9--p14"
   },
   {
+    "title": "字节班次",
+    "summary": "逐条轮转与欠额轮转在离散事件轨迹上按字节和时延计量",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "byte-turn--ece7--p03/project.json",
+    "source_sha256": "7c118acd8f38576b2c50a426048f6619b6fe81bcf4a7faddca2c1c7c8d06ac6b",
+    "project_id": "20261201-ece7f16465-P03",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/study.png",
+    "run": "python3 -B byte_turn.py replay evidence/study/sparse.csv --policy drr --quantum 900",
+    "batch_id": "20261201-ece7f16465",
+    "path": "byte-turn--ece7--p03"
+  },
+  {
     "title": "Cadence Gears",
     "summary": "在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹",
     "category": "E",
@@ -983,6 +1013,21 @@
     "run": "python cf_seams.py --step-seconds 21600 --json air.json examples/air-south.nc examples/air-north.nc",
     "batch_id": "20261202-52f415bb",
     "path": "cf-seams--52f415bb--p07"
+  },
+  {
+    "title": "斜向距离 · Chamfer Compass",
+    "summary": "多源 Dijkstra、八分区解析式与平方欧氏 oracle 逐点对照，使用最近源距离间隔认证归属。",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "chamfer-compass--ece7--p04/project.json",
+    "source_sha256": "813b615ebbe92f7f18f6ac8cc9e41ec3d7f4b91b282542793adc0b1c7617d88a",
+    "project_id": "20261201-ece7f16465-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/directions-and-owners.png",
+    "run": "python compass.py study --out my-run",
+    "batch_id": "20261201-ece7f16465",
+    "path": "chamfer-compass--ece7--p04"
   },
   {
     "title": "鸣砂实验台",
@@ -1733,6 +1778,21 @@
     "run": "python witness.py run examples/settlement.dw",
     "batch_id": "20261201-7c41e938",
     "path": "decimal-witness--7c41--p16"
+  },
+  {
+    "title": "收敛折镜",
+    "summary": "Aitken Δ² 对有理单模、双模与振荡序列作三点外推，精确分离有限窗口近退化、输入舍入和 binary64 运算误差。",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "delta-fold--ece7--p01/project.json",
+    "source_sha256": "2b54edb01137b9d76737176fcb3a41d294b67c9134b462c9acfda92cbaf8321b",
+    "project_id": "20261201-ece7f16465-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/pole-scan.png",
+    "run": "python -B cli.py scan --summary",
+    "batch_id": "20261201-ece7f16465",
+    "path": "delta-fold--ece7--p01"
   },
   {
     "title": "差值溪流 · delta-rill",
@@ -3268,6 +3328,21 @@
     "path": "interval-forge--a93e6c--p01"
   },
   {
+    "title": "时段语法",
+    "summary": "Allen 十三关系的逆与组合传播，随后用析取分支和端点严格有向图精确检查可满足性。",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "interval-verdict--ece7--p12/project.json",
+    "source_sha256": "4e03c0bb0d49ec0a18cf0c714033f1f432c55d8cbb8198a5a784815274cef9a9",
+    "project_id": "20261201-ece7f16465-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/pc-trap.json",
+    "run": "python -B verdict.py examples/broadcast.json",
+    "batch_id": "20261201-ece7f16465",
+    "path": "interval-verdict--ece7--p12"
+  },
+  {
     "title": "连通往事 · Interval Wire",
     "summary": "把边的活跃区间分配给时间段树，沿树使用可回滚并查集回答历史查询",
     "category": "G",
@@ -3410,6 +3485,21 @@
     "source": "kiln-profile/README.md",
     "source_sha256": "4d347efed29bfee8bf63c3ef3a65e20a481b52c4ecb67b6738aafec3ccd0c76c",
     "path": "kiln-profile"
+  },
+  {
+    "title": "谱牒年界",
+    "summary": "公历模糊日期外包区间、可追溯的双向出生家庭关系、上下界约束传播和见证路径。",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "kin-chronicle--ece7--p16/project.json",
+    "source_sha256": "8e8c5264ed9452a2c465c8ae284cfe7928cef029a28a12f80f9b4fce72e52c1c",
+    "project_id": "20261201-ece7f16465-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-fork.txt",
+    "run": "python -B chronicle.py examples/river-register.ged",
+    "batch_id": "20261201-ece7f16465",
+    "path": "kin-chronicle--ece7--p16"
   },
   {
     "title": "家谱证据链",
@@ -4508,6 +4598,21 @@
     "path": "opus-milepost--b7f31--p08"
   },
   {
+    "title": "叠画验版",
+    "summary": "解析 stack.xml 次序、透明度与组隔离，在声明的三种混合模式内重建后比较预乘色与 alpha",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "ora-proof--ece7--p05/project.json",
+    "source_sha256": "3cd9ef77e505d070e7e289b9fdc73ad3120d05bea1021fa7cccabbc2eca761db",
+    "project_id": "20261201-ece7f16465-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/shift/difference.png",
+    "run": "python3 ora_proof.py examples/harbor.ora harbor-check",
+    "batch_id": "20261201-ece7f16465",
+    "path": "ora-proof--ece7--p05"
+  },
+  {
     "title": "署名核对簿 · ORCID Roll",
     "summary": "校验 ORCID MOD 11-2，按作品署名位置建证据图，只以有效标识合并人名并呈现同名歧义",
     "category": "C",
@@ -4520,6 +4625,21 @@
     "demo": "examples/report/summary.json",
     "batch_id": "20261201-c7149f02",
     "path": "orcid-roll--c714--p07"
+  },
+  {
+    "title": "炉班",
+    "summary": "每步五分钟，先以起始实温烘烤再向目标移动十度，入炉窗口与两炉位约束共同决定排程",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "oven-tide--ece7--p09/project.json",
+    "source_sha256": "7512e3399cd761d1bea0544ad616c736cc09cf9f5548b146fe6cfac2a2b4a35b",
+    "project_id": "20261201-ece7f16465-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/replay.png",
+    "run": "python3 -m http.server 8099 --bind 127.0.0.1，访问 http://127.0.0.1:8099/",
+    "batch_id": "20261201-ece7f16465",
+    "path": "oven-tide--ece7--p09"
   },
   {
     "title": "改写歧路",
@@ -4842,6 +4962,21 @@
     "path": "pedal-ledger--1cb6--p05"
   },
   {
+    "title": "纸牌钉板",
+    "summary": "限和 31 的连续出牌，按末尾点级顺序计分，四列揭牌形成残局计划",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "peg-table--ece7--p13/project.json",
+    "source_sha256": "e017878bc143a4b0f2dfa793e5db026618740998ac8655a3fce9b345ef85eac8",
+    "project_id": "20261201-ece7f16465-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/comparison.png",
+    "run": "python3 -m http.server 8013 --bind 127.0.0.1（在本目录运行，然后访问 http://localhost:8013/）",
+    "batch_id": "20261201-ece7f16465",
+    "path": "peg-table--ece7--p13"
+  },
+  {
     "title": "Pendulum Clock",
     "summary": "保辛 Euler、速度 Verlet 与 RK4 比较能量漂移及相位，分析分界轨道附近的误差",
     "category": "F",
@@ -4870,6 +5005,21 @@
     "run": "python bench.py case 0x1.fffffffe00000p-1 0x1.0p-48",
     "batch_id": "20261201-f33702",
     "path": "periapsis-bench--f33702--p04"
+  },
+  {
+    "title": "断句抄手",
+    "summary": "稀疏逻辑回归估计内部候选的句界概率，保留源字符偏移和文本指纹，支持稀疏标签回灌与原文改判",
+    "category": "E",
+    "status": "研发及独立复验通过",
+    "source": "period-clerk--ece7--p11/project.json",
+    "source_sha256": "ec353944b214a8070935dc11e3d36c009c38323ef56788e179112d022859a65f",
+    "project_id": "20261201-ece7f16465-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3.json",
+    "run": "python3 clerk.py segment examples/model-v3.json examples/bulletin.txt --id glasshouse",
+    "batch_id": "20261201-ece7f16465",
+    "path": "period-clerk--ece7--p11"
   },
   {
     "title": "谱峰之格",
@@ -7069,6 +7219,36 @@
     "path": "ripple-lantern--a9f31e--p16"
   },
   {
+    "title": "阶上字 · Riser Type",
+    "summary": "用仰角可见域裁剪平行立面，逆投影矢量轮廓；从已写出的模板正向重建设计视点与偏移视点。",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "riser-type--ece7--p15/project.json",
+    "source_sha256": "f23afb1c23663bce03dc992a2589f1f83a22afa8d6daec36775175174e31e011",
+    "project_id": "20261201-ece7f16465-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/tide-gate/standing-guide.pdf",
+    "run": "python riser.py examples/flight.json -o my-print",
+    "batch_id": "20261201-ece7f16465",
+    "path": "riser-type--ece7--p15"
+  },
+  {
+    "title": "选区覆片",
+    "summary": "有理数像素中心扫描线、成员组合标签、真实 ImageJ ROI 来源映射",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "roi-overlap--ece7--p08/project.json",
+    "source_sha256": "09308cda069f3631ab1d9c45341e73c47edb3a33dba5fda6b1e896f59cabfc32",
+    "project_id": "20261201-ece7f16465-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/result/labels.tif",
+    "run": "python overlap.py render examples/RoiSet.zip 12 9 my-result",
+    "batch_id": "20261201-ece7f16465",
+    "path": "roi-overlap--ece7--p08"
+  },
+  {
     "title": "布卷验收图",
     "summary": "按实际幅宽长度归一化四分制疵点记录、合并逐卷和批次验收",
     "category": "C",
@@ -7919,6 +8099,21 @@
     "path": "sliceplane--52f415bb--p08"
   },
   {
+    "title": "狭缝舞谱",
+    "summary": "在源时间和狭缝两端之间分段插值，逐行反查像素并记录各列映射",
+    "category": "A",
+    "status": "研发及独立复验通过",
+    "source": "slit-ballet--ece7--p10/project.json",
+    "source_sha256": "f2fb5ec95addc8c47bca3fdd6dc174fb348ffe47bb96123a08aaabb60292857c",
+    "project_id": "20261201-ece7f16465-P10",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "works/the-pleated-hour.gif",
+    "run": "python ballet.py scan works/the-pleated-hour.gif examples/needle.json my-print",
+    "batch_id": "20261201-ece7f16465",
+    "path": "slit-ballet--ece7--p10"
+  },
+  {
     "title": "盘点时隙 · Slot Census",
     "summary": "标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本",
     "category": "F",
@@ -7980,6 +8175,21 @@
     "source": "sounding-isles/README.md",
     "source_sha256": "37a8eee294cef60cc44a3d64a8d9a8cf42d440c20e9ec71f1971bf5ce6edc4ef",
     "path": "sounding-isles"
+  },
+  {
+    "title": "直带几何",
+    "summary": "半开整数事件、自适应端点扫线与覆盖计数树、水平条带规范化及共享边界量测",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "span-foundry--ece7--p14/project.json",
+    "source_sha256": "c73aff620d5e4d8b1ce7b61618f22a90fdc2a57fb192d1787312c585f6354e28",
+    "project_id": "20261201-ece7f16465-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/toggle.result.json",
+    "run": "python span_foundry.py examples/repaint.json",
+    "batch_id": "20261201-ece7f16465",
+    "path": "span-foundry--ece7--p14"
   },
   {
     "title": "跨齿测量册",
@@ -8951,6 +9161,36 @@
     "run": "python3 -B tie_ledger.py examples/33k-Tie-Types.xml",
     "batch_id": "20261201-f33702",
     "path": "tie-ledger--f33702--p05"
+  },
+  {
+    "title": "语层对照",
+    "summary": "沿父注释引用回溯至首个可对时祖先，在同父同层组内独立验证前项链，保留断链、环和缺失时间",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "tier-relay--ece7--p07/project.json",
+    "source_sha256": "34d15879de3103d046623c1e78aa470164016335d7d3f51dee5ca9c2916b43c2",
+    "project_id": "20261201-ece7f16465-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/public-quality.json",
+    "run": "python -B tier_relay.py examples/harbor.eaf --tier 词义 --format json",
+    "batch_id": "20261201-ece7f16465",
+    "path": "tier-relay--ece7--p07"
+  },
+  {
+    "title": "瓦片验界",
+    "summary": "Web Mercator 边界二分定位、TMS 行号转换与稀疏空档矩形分解",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "tile-pier--ece7--p06/project.json",
+    "source_sha256": "ad32e2bf91cf91dc4e72c6798b316e4ada9c3b6b66a09e2209bb0fd99787db98",
+    "project_id": "20261201-ece7f16465-P06",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "examples/output/summary.json",
+    "run": "python3 tilepier.py extract examples/dateline.mbtiles survey -z 2 -z 3 --bbox 170 -10 -170 10",
+    "batch_id": "20261201-ece7f16465",
+    "path": "tile-pier--ece7--p06"
   },
   {
     "title": "Tile Quotient · 环面彩砖对称分类器",

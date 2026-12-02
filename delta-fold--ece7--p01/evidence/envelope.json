@@ -1,0 +1,27 @@
+{
+  "envelope": {
+    "status": "bounded",
+    "minimum": "29/16",
+    "maximum": "41/16",
+    "minimum_at": [
+      "31/32",
+      "49/32",
+      "55/32"
+    ],
+    "maximum_at": [
+      "33/32",
+      "47/32",
+      "57/32"
+    ]
+  },
+  "probes": 27,
+  "singular_probes": 0,
+  "observed_max_shift": "9/16",
+  "maximizing_shifts": [
+    "1/32",
+    "-1/32",
+    "1/32"
+  ],
+  "certified_bound": "25/16",
+  "observed_fraction_of_bound": "9/25"
+}
