@@ -45,3 +45,5 @@ JSON
 [输入](samples/sage-module.json) · [保存的完整输出](evidence/sage-module.json) · [阶段记录](STAGES.md) · [一键验证](verify.sh)。
 
 复核脚本从任意工作目录运行，重新执行符号 Bézout 探针，比较源码 CLI 实际输出，运行独立的二阶子式 gcd 判据和原列回代。使用 25 个小坐标点的全部 325 种无序含重列对检查 8125 个目标判定，还覆盖重复列、零列、斜线、横轴、纵轴、大整数及非法输入。另以故意伪造的子格、系数、结论和点积证据检查验收程序。安装 SymPy 1.14 后，运行 `python3 -B evidence/compare_sympy.py` 可复算表中的外部对照。[外部对照原始结果](evidence/sympy.txt)可查阅公开文档中的 API 与数字样例；未复制三方代码、图片或教程正文。实现、验证和补充样本由 /root/p15 使用 Python、shell 和 SymPy 对照编写，工程位于 lattice-passport--8e47ad13--p15。
+
+[独立复验报告](reviews/research_m.md) 覆盖 131 个格、10,611 条目标结果。评审对 9,532 份不可达证据逐个点乘，13 份篡改证书均被拒收，真实旧版证书及另一份等价有效泛函均通过。
