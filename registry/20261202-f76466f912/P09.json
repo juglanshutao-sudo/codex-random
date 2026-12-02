@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P09",
+  "slot": "P09",
+  "name": "回环渡口",
+  "slug": "loop-harbour",
+  "owner": "/root/p09",
+  "category": "B",
+  "claim_event_id": "20261202-f76466f912/P09/1",
+  "claim_sequence": 1558,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "棋手通过原创残局学习 Surakarta",
+  "main_user_action": "预览沿弧路线，完成对局、复盘和关键残局",
+  "core_mechanism": "穿越外圈后才能吃子的有向轨道搜索、阻挡与可回放策略",
+  "inputs_outputs": "棋位与着法 → 合法路线、棋局与回放",
+  "distinct_from_related_projects": [
+    "Fanorona 依线逼吃成列棋子，本作必须绕弧且不能越过首阻"
+  ],
+  "related_paths": [
+    "reedline--fadabdc2--p09"
+  ],
+  "project_path": "loop-harbour--f76466f912--p09",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "轨道交叉与路径重复；局终判定",
+  "uncertainty": "路线显示能否解释多弧分歧",
+  "validation": "专门残局、完整对局、保存重开与真实截图",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

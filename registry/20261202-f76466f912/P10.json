@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P10",
+  "slot": "P10",
+  "name": "五缕香札",
+  "slug": "five-incenses",
+  "owner": "/root/p10",
+  "category": "B",
+  "claim_event_id": "20261202-f76466f912/P10/1",
+  "claim_sequence": 1559,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "听觉游戏玩家辨认重复音色",
+  "main_user_action": "依次试听五段，按记忆分组，翻札核对与重听",
+  "core_mechanism": "等价划分映射为源氏香式线纹，按难度与混淆配对训练",
+  "inputs_outputs": "合成声纹和玩家分组 → 评分、真值图与复盘",
+  "distinct_from_related_projects": [
+    "音乐游戏中未见五位置集合划分的辨音回忆和混淆重听"
+  ],
+  "related_paths": [],
+  "project_path": "five-incenses--f76466f912--p10",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "组别重命名不变性；音量与音色线索分离",
+  "uncertainty": "近似音色怎样维持可辨性",
+  "validation": "52种分区穷举、音频实际播放和整局截图",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

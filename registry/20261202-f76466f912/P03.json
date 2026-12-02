@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P03",
+  "slot": "P03",
+  "name": "整线置信带",
+  "slug": "linewide-bands",
+  "owner": "/root/p03",
+  "category": "F",
+  "claim_event_id": "20261202-f76466f912/P03/1",
+  "claim_sequence": 1552,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "统计教学者比较整线与点态覆盖",
+  "main_user_action": "变更设计和截断范围，比较同时与逐点覆盖",
+  "core_mechanism": "Working–Hotelling 回归带与点态 t 带，整线解析最坏方向和有限区间检验",
+  "inputs_outputs": "设计、误差律与种子 → 配对覆盖率和宽度",
+  "distinct_from_related_projects": [
+    "随停置信带研究跨时间伯努利风险，本项目研究回归均值在整条 x 轴的联合覆盖"
+  ],
+  "related_paths": [
+    "stopping-ledger--fd6--p02"
+  ],
+  "project_path": "linewide-bands--f76466f912--p03",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "尾部误差；区分网格与连续域",
+  "uncertainty": "模型失配和有限区间对收益的影响",
+  "validation": "解析边界、多种子和非高斯压力",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

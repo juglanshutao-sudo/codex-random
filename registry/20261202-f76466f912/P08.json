@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P08",
+  "slot": "P08",
+  "name": "净活种称量单",
+  "slug": "seed-blend-sheet",
+  "owner": "/root/p08",
+  "category": "C",
+  "claim_event_id": "20261202-f76466f912/P08/1",
+  "claim_sequence": 1557,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "草地复播人员计算多批种子的实际称量",
+  "main_user_action": "录入种子标签、目标净活种量和预混库存，核对可供各成分",
+  "core_mechanism": "分物种净度、发芽与可计入休眠率，将毛重分解并反算缺口",
+  "inputs_outputs": "种子标签和面积目标 → 称量单、余量与欠量",
+  "distinct_from_related_projects": [
+    "一般配比优化不保留标签政策、预混余量与逐物种目标"
+  ],
+  "related_paths": [],
+  "project_path": "seed-blend-sheet--f76466f912--p08",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "标签百分比基准；预混库存限额",
+  "uncertainty": "标签策略是否改变可行性",
+  "validation": "公开推广算例、秤量复算与不足库存",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

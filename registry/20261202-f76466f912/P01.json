@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P01",
+  "slot": "P01",
+  "name": "缺一块之后",
+  "slug": "block-aftershock",
+  "owner": "/root/p01",
+  "category": "F",
+  "claim_event_id": "20261202-f76466f912/P01/1",
+  "claim_sequence": 1550,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "试验设计者比较相同预算的处理分配",
+  "main_user_action": "换两个处理并逐块删除，检查哪些对比还能估计",
+  "core_mechanism": "区组信息矩阵、连通性与处理对方差的单块失效压力实验",
+  "inputs_outputs": "处理×区组清单 → 可估对、方差、反事实排名",
+  "distinct_from_related_projects": [
+    "既有连通性研究没有区组投影、误差方差与固定重复次数交换"
+  ],
+  "related_paths": [],
+  "project_path": "block-aftershock--f76466f912--p01",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "矩阵秩与孤立处理；公平控制预算",
+  "uncertainty": "冗余交换对退化设计的收益",
+  "validation": "手算三角桥例、独立线性模型与逐块故障",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

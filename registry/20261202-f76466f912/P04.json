@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P04",
+  "slot": "P04",
+  "name": "随访镜面",
+  "slug": "followup-mirror",
+  "owner": "/root/p04",
+  "category": "F",
+  "claim_event_id": "20261202-f76466f912/P04/1",
+  "claim_sequence": 1553,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "生存分析研究者核对潜在随访长度",
+  "main_user_action": "比较普通中位数、逆KM和潜在删失真值",
+  "core_mechanism": "模拟独立与相关删失，反转事件并显式处理并列端点风险集",
+  "inputs_outputs": "合成时间/事件 → 中位数、不可识别率与偏差表",
+  "distinct_from_related_projects": [
+    "Lantern Survival 估生存均值；Limit Stair 估左删失浓度，本项以潜在随访分布为对象，检查并列的反转估计"
+  ],
+  "related_paths": [
+    "competing-clocks--d87c50--p04",
+    "fossil-last-bed--4e21931763--p01",
+    "inspection-clock--7e32a9--p04",
+    "interval-mass--bcb7c28963--p01",
+    "lantern-survival--e903cee0--p03",
+    "limit-stair--55ca86--p01",
+    "projects/shelf-shadow--3eeb--p04",
+    "sieve-passport--a93e6c--p07",
+    "stockout-lens--6e2fc8--p02"
+  ],
+  "project_path": "followup-mirror--f76466f912--p04",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "并列分母次序；中位数不可识别",
+  "uncertainty": "依赖删失是否反转基线优势",
+  "validation": "完全观察对照、离散化与多种子",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

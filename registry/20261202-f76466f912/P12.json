@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P12",
+  "slot": "P12",
+  "name": "石线随流",
+  "slug": "andamento-studio",
+  "owner": "/root/p12",
+  "category": "D",
+  "claim_event_id": "20261202-f76466f912/P12/1",
+  "claim_sequence": 1561,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "马赛克创作者沿手绘路径排嵌石带",
+  "main_user_action": "画笔路、沿弯道铺石、拆分长石并导出",
+  "core_mechanism": "偏移石带、弧长分割和内弯退化检测，保留嵌缝",
+  "inputs_outputs": "控制点和石宽 → 可编辑构图及矢量嵌石图",
+  "distinct_from_related_projects": [
+    "Tessera Ledger 为网格库存配色，本项以可制造的弯曲接缝和逐石编辑为核心"
+  ],
+  "related_paths": [
+    "tessera-ledger"
+  ],
+  "project_path": "andamento-studio--f76466f912--p12",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "偏移自交；内弯与缝宽",
+  "uncertainty": "高曲率下多大范围可保留有效石片",
+  "validation": "弯路自交/极短路径、导出几何及截图",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

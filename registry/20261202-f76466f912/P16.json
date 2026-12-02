@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P16",
+  "slot": "P16",
+  "name": "上下文秤",
+  "slug": "context-weigh",
+  "owner": "/root/p16",
+  "category": "G",
+  "claim_event_id": "20261202-f76466f912/P16/1",
+  "claim_sequence": 1565,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "压缩研究者查看自适应序列预测",
+  "main_user_action": "对二元样本进行逐位预测，查看剪枝模型各层的概率贡献",
+  "core_mechanism": "KT 节点似然和上下文树加权的停止/分裂混合，与穷举剪枝对照",
+  "inputs_outputs": "样本、阶数、初始历史 → 逐位损失、证据表与预测",
+  "distinct_from_related_projects": [
+    "静态前缀码长优化不做逐位混合和上下文后验"
+  ],
+  "related_paths": [],
+  "project_path": "context-weigh--f76466f912--p16",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "初始上下文；连乘下溢和边际一致性",
+  "uncertainty": "高深度概率比较的可计算性",
+  "validation": "短串精确模型枚举、归一化与长串压力",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}

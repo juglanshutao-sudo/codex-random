@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P06",
+  "slot": "P06",
+  "name": "Gran 滴定簿",
+  "slug": "gran-intercept",
+  "owner": "/root/p06",
+  "category": "C",
+  "claim_event_id": "20261202-f76466f912/P06/1",
+  "claim_sequence": 1555,
+  "transaction_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "attempt_id": "3ad91d37-97d8-4042-9a17-24fc349d0a35",
+  "based_on_coordination_commit": "c3d7df596273c212322d375bc523d11a7dc68d75",
+  "purpose": "水样分析者复核滴定数据窗口",
+  "main_user_action": "输入逐次加酸体积及 pH，检查 Gran 线性区间敏感性",
+  "core_mechanism": "用 F1 变换回归横截距，传播体积单位并揭示选窗依赖",
+  "inputs_outputs": "滴定 CSV → 当量体积、碱度、逐窗诊断与可重算表",
+  "distinct_from_related_projects": [
+    "已有滴定与校准类元数据中未见基于累计体积和 Gran 横截距重算的工作流"
+  ],
+  "related_paths": [],
+  "project_path": "gran-intercept--f76466f912--p06",
+  "work_branch": "lab/20261202-f76466f912",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:45:37.411497+00:00",
+  "risks": "体积与浓度单位；区间退化",
+  "uncertainty": "窗口选偏如何影响报告值",
+  "validation": "已知截距合成例与真实公开示例/参考流程",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0: verify the mechanism and record scoped design and references."
+}
