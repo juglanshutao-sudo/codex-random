@@ -11,7 +11,7 @@
   "distinct_from_related_projects": [
     "与可逆叙事顺序和通用分支编辑器不同，证物归属约束叙事状态"
   ],
-  "title": "第九封信 · The Ninth Envelope",
+  "title": "第九只信封 · The Ninth Envelope",
   "owner_task": "/root/p12",
   "path": "ninth-envelope--7f42--p12",
   "technical_form": "JavaScript 离线互动叙事",
@@ -19,7 +19,7 @@
   "version": "c8f4f4393a2a",
   "source_commit": "c8f4f4393a2a9b433a1a38ff736be3bd8d4d1972",
   "entrypoint": "index.html",
-  "run": "打开 index.html，选第一封信的收件证人",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "evidence": [
     "evidence/browser.json"

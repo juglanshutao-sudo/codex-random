@@ -11,7 +11,7 @@
   "distinct_from_related_projects": [
     "与列车调车和航邮排时不同，潮相与系泊决定可达状态"
   ],
-  "title": "潮港系泊 · Stillwater Moorings",
+  "title": "静水泊地 · Stillwater Moorings",
   "owner_task": "/root/p09",
   "path": "stillwater-moorings--7f42--p09",
   "technical_form": "JavaScript 离线游戏",
@@ -19,7 +19,7 @@
   "version": "5f4fe1b19bac",
   "source_commit": "5f4fe1b19bac96352ec22cc851da1b9ffebfe72b",
   "entrypoint": "index.html",
-  "run": "打开 index.html",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "evidence": [
     "evidence/browser.json"
