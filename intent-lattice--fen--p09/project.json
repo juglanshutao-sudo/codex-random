@@ -9,7 +9,7 @@
   "purpose": "形式概念分析学习者",
   "core_mechanism": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
   "inputs_outputs": "布尔形式背景 → 概念格、覆盖关系与蕴含见证",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "9d9c8c445398e23cc9b6133b9400859368974fc4",
   "run": "python3 lattice.py verify samples/divisibility.csv",
@@ -42,5 +42,6 @@
       "test_basis.py": "df58a1e27e6465483ac1bd2a4ad77880568e81502f0e90dfe8a3ba842f0a9262",
       "test_lattice.py": "9adf5c0dd4966c279a75c5e4488368fdf3875d81cbd6dca71434a8cf06876b1e"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

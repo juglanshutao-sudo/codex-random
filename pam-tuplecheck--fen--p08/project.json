@@ -9,7 +9,7 @@
   "purpose": "图像管道开发者",
   "core_mechanism": "识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计",
   "inputs_outputs": "拼接 PAM → 分帧输出、像素范围和错误偏移",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "4eab4b16eab6030033d870738a366ee6985e4e73",
   "run": "python3 tuplecheck.py inspect examples/mixed.pam",
@@ -44,5 +44,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md"
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

@@ -9,7 +9,7 @@
   "purpose": "自动机学习者",
   "core_mechanism": "子集图 BFS 加不可合并状态对证书",
   "inputs_outputs": "状态转移与字母表 → 复位词、轨迹或障碍",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "ee9de27f8b8dba029f08680c5794dcf8909b3b45",
   "run": "python3 synchrony.py solve samples/cerny4.json",
@@ -53,5 +53,6 @@
       "test_synchrony.py": "195de9d30f65fbaa2f3e5f64087b10cbac5dd3130c9a61007099a2ca500cff76",
       "verify.py": "525f6cbeb15ade67409f0db1b9a513b68e3e8c1bfc9bf3abef91882bba39a473"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

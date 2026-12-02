@@ -9,7 +9,7 @@
   "purpose": "天文计时研究者",
   "core_mechanism": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
   "inputs_outputs": "日期与轨道参数 → 分钟误差、反例",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "94201c4dac50c7ad16c2b2d96a1335849db5e60f",
   "run": "python3 sundial.py study --out results",
@@ -58,5 +58,6 @@
       "test_sundial.py": "06bf8234e8abff9d31796e18a36a33cf999e49520f5942f2b57ac0c8f6f6d70f",
       "v0_probe.py": "919596b132ead58e184657fc6c217eb82d2fe02eb7e16469681d7ea00bd6c5f1"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

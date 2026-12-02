@@ -9,7 +9,7 @@
   "purpose": "视频编辑",
   "core_mechanism": "联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖",
   "inputs_outputs": "VTT 与图集 → 溢出、链路和空窗定位报告",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "3e6d213f2c297648bb6ebba2bc7be7c64ef35d3a",
   "run": "python3 atlas_audit.py examples/ready.vtt --end 00:10.000",
@@ -53,5 +53,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md"
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

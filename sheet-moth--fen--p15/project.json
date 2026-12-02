@@ -9,7 +9,7 @@
   "purpose": "交互数学艺术体验者",
   "core_mechanism": "沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图",
   "inputs_outputs": "手绘或预置路径 → 两层墨迹与可保存的描迹",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "81255febc3f767eb54797c675e23681ef881e7c5",
   "run": "python3 -m http.server 3000",
@@ -48,5 +48,6 @@
       "test.mjs": "f6e441935dc3bb039266c1d88441753036a2dd33129dad5e1c04415c0b44e682",
       "verify_ui.py": "cd15b00f103a81d9b66c0b0fcbb0800af459c0349814195aee61b3734dc10bd5"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

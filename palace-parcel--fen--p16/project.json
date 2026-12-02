@@ -9,7 +9,7 @@
   "purpose": "喜欢推理的玩家",
   "core_mechanism": "逐轮消耗询问额度，依据图距离与门牌奇偶的真假陈述排除地址",
   "inputs_outputs": "带证书的谜面和询问动作 → 最终送信及推理解答",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "08eeea4ce9e091635658797ba0210907bba398a9",
   "run": "python3 -m http.server 3000",
@@ -46,5 +46,6 @@
       "verify.js": "372a710f0f7ee2a0b701fc812c64a1bccb57fa6536f43d2e0bef7e0db479beab",
       "verify_browser.py": "0267ef1768f8405b8334cf1e1449c6c455327c62caed9a4247c4c70a8eca9469"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

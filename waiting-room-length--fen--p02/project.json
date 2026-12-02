@@ -9,7 +9,7 @@
   "purpose": "排队论研究者",
   "core_mechanism": "普通与长度偏倚间隔抽样对照解析剩余寿命",
   "inputs_outputs": "离散到达间隔与观测时刻 → 等待分布与偏差",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "572d35056e9f9e23407ca8f07c30c47f65647380",
   "run": "python3 experiment.py --out results",
@@ -57,5 +57,6 @@
       "test_startup.py": "d87f3e6e721eb6a63c00f7e5d0c979edc9e3bc3eaabeeae8b316e97a87ed4396",
       "uncertainty.py": "7701cd67aea1f3d2959049df3a9d832bfcda9c0621f8f63dc9f6956e0e5cfa3e"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

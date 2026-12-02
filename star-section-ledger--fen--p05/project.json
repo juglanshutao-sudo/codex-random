@@ -9,7 +9,7 @@
   "purpose": "科学数据整理人员",
   "core_mechanism": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
   "inputs_outputs": "CIF1 文件 → 带行号的表与病态诊断",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "1cd12edf4b29bb05d22dbb9a1a6232d8bddce961",
   "run": "python3 star_ledger.py samples/NA.cif",
@@ -53,5 +53,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md#需求依据与参照"
+  "demand_evidence": "README.md#需求依据与参照",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }
