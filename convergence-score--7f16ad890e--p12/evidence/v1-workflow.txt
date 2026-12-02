@@ -1,0 +1,10 @@
+fresh process reopen and rerender: all 4 SHA-256 digests equal
+stereo audio RMS [0.17407 0.16296] peak 0.86996
+change A to 4.375 s, leave B at 8.2828125 s: WAV and MIDI differ
+existing take preserved: canon: output already exists; choose a new take directory
+anchor in rest -> canon: anchor 'A · First crossing' at beat 4.1 has no theme attack
+negative speed -> canon: profile weight must be a number in [0.05, 16]
+duplicate time -> canon: anchor beats and seconds must increase strictly inside the phrase
+late entry -> canon: Glass: entry must precede the first anchor
+pitch overflow -> canon: Glass: transposed pitch must be a number in [0, 127]
+modified PCM -> canon: take differs from its saved check.json

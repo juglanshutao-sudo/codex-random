@@ -1,0 +1,40 @@
+{
+  "title": "渡口 / Crossing",
+  "note_ons": 60,
+  "tracks": 4,
+  "tick_ms": 0.520833333,
+  "worst_on_or_off_error_ms": 0.25924189,
+  "anchors": [
+    {
+      "label": "A · First crossing",
+      "beat": 4,
+      "requested_second": 3.875,
+      "decoded_on_ticks": {
+        "Glass": 7440,
+        "Wire": 7440,
+        "Reed": 7440
+      },
+      "actual_second": 3.875,
+      "spread_ms": 0.0
+    },
+    {
+      "label": "B · Return",
+      "beat": 10,
+      "requested_second": 8.2827,
+      "decoded_on_ticks": {
+        "Glass": 15903,
+        "Wire": 15903,
+        "Reed": 15903
+      },
+      "actual_second": 8.2828125,
+      "spread_ms": 0.0
+    }
+  ],
+  "stereo_pcm_frames": 399040,
+  "sha256": {
+    "score.json": "ea3c3a6b323275e1d65456aedda7cea7092c06b1beb48ccbc49a1e2bf764261e",
+    "performance.mid": "bc6dbb7cd5f1a7a22d588bc9fb2d67cdc4e0be0373c80ae0eb35ccdf998cfd4e",
+    "events.tsv": "61755bea7bbe1a7730cdb610ae0c1d3b68129e3e7a21298c2f914d7f9244353c",
+    "audition.wav": "a7dffe76dd6e0e7fafcd7e9135793a57f57f5fd308930b9ca75d37153e381692"
+  }
+}

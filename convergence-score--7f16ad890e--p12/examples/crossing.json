@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "title": "渡口 / Crossing",
+  "theme_end": 16,
+  "end_second": 12.25,
+  "theme": [
+    {
+      "beat": 0,
+      "length": 0.68,
+      "pitch": 62,
+      "velocity": 84
+    },
+    {
+      "beat": 0.75,
+      "length": 0.22,
+      "pitch": 69,
+      "velocity": 70
+    },
+    {
+      "beat": 1,
+      "length": 0.44,
+      "pitch": 67,
+      "velocity": 77
+    },
+    {
+      "beat": 1.5,
+      "length": 0.38,
+      "pitch": 65,
+      "velocity": 69
+    },
+    {
+      "beat": 2,
+      "length": 0.84,
+      "pitch": 64,
+      "velocity": 78
+    },
+    {
+      "beat": 3,
+      "length": 0.4,
+      "pitch": 60,
+      "velocity": 73
+    },
+    {
+      "beat": 3.5,
+      "length": 0.34,
+      "pitch": 62,
+      "velocity": 79
+    },
+    {
+      "beat": 4,
+      "length": 1.35,
+      "pitch": 69,
+      "velocity": 104
+    },
+    {
+      "beat": 5.5,
+      "length": 0.34,
+      "pitch": 67,
+      "velocity": 73
+    },
+    {
+      "beat": 6,
+      "length": 0.6,
+      "pitch": 65,
+      "velocity": 82
+    },
+    {
+      "beat": 6.75,
+      "length": 0.22,
+      "pitch": 64,
+      "velocity": 68
+    },
+    {
+      "beat": 7,
+      "length": 0.65,
+      "pitch": 62,
+      "velocity": 78
+    },
+    {
+      "beat": 8,
+      "length": 0.8,
+      "pitch": 57,
+      "velocity": 84
+    },
+    {
+      "beat": 9,
+      "length": 0.38,
+      "pitch": 60,
+      "velocity": 74
+    },
+    {
+      "beat": 9.5,
+      "length": 0.34,
+      "pitch": 64,
+      "velocity": 80
+    },
+    {
+      "beat": 10,
+      "length": 1.45,
+      "pitch": 65,
+      "velocity": 110
+    },
+    {
+      "beat": 11.5,
+      "length": 0.33,
+      "pitch": 64,
+      "velocity": 69
+    },
+    {
+      "beat": 12,
+      "length": 0.66,
+      "pitch": 62,
+      "velocity": 83
+    },
+    {
+      "beat": 13,
+      "length": 0.65,
+      "pitch": 57,
+      "velocity": 71
+    },
+    {
+      "beat": 14,
+      "length": 2,
+      "pitch": 62,
+      "velocity": 92
+    }
+  ],
+  "anchors": [
+    {
+      "label": "A · First crossing",
+      "beat": 4,
+      "second": 3.875
+    },
+    {
+      "label": "B · Return",
+      "beat": 10,
+      "second": 8.2827
+    }
+  ],
+  "voices": [
+    {
+      "id": "Glass",
+      "instrument": "mallet",
+      "pan": 24,
+      "transpose": 12,
+      "entry": 0,
+      "profiles": [
+        [
+          1.8,
+          0.55
+        ],
+        [
+          0.65,
+          1.8,
+          1.15
+        ],
+        [
+          1.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "Wire",
+      "instrument": "pluck",
+      "pan": 101,
+      "transpose": 0,
+      "entry": 0.82,
+      "profiles": [
+        [
+          0.65,
+          1.8
+        ],
+        [
+          1.8,
+          0.65
+        ],
+        [
+          0.6,
+          1.75
+        ]
+      ]
+    },
+    {
+      "id": "Reed",
+      "instrument": "reed",
+      "pan": 65,
+      "transpose": -12,
+      "entry": 1.48,
+      "profiles": [
+        [
+          1.0,
+          1.35,
+          0.95
+        ],
+        [
+          0.95,
+          1.4,
+          0.95
+        ],
+        [
+          1.2,
+          0.7,
+          1.3
+        ]
+      ]
+    }
+  ]
+}
