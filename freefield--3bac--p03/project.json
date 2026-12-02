@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P03",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "Freefield · 连续内存分配",
+  "name": "Freefield",
+  "category": "G",
+  "core_mechanism": "在同一批对象寿命轨迹上重放首次适配和最佳适配，区分总容量不足与外部碎片。",
+  "purpose": "Allocator researchers replay allocation lifetimes under finite contiguous memory.",
+  "main_user_action": "Replay identical traces under competing placement rules.",
+  "inputs_outputs": "Seed and request lifetimes to placement ledger, fragmentation and failure metrics.",
+  "path": "freefield--3bac--p03",
+  "status": "研发与独立评审通过",
+  "version": "7908993f516569728601acf819a6b6806ee8e62b",
+  "run": "python3 freefield.py replay examples/preserve-large.csv --capacity 11",
+  "demo": "evidence/panel/strata.csv",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P03/README.md",
+  "reviewers": [
+    "/root/science",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "evidence": "独立逐单元模型核对 491,520 个事件。六组合成参数支持主假设，真实 zlib 分配轨迹上两种策略打平。",
+  "reference_comparison": "PROTOCOL.md",
+  "exploratory": true,
+  "demand_evidence": null
+}
