@@ -496,6 +496,125 @@
         "Slepian, Prolate spheroidal wave functions, Fourier analysis, and uncertainty—V (1978)",
         "SciPy signal.windows.dpss、signal.periodogram 文档"
       ]
+    },
+    {
+      "slug": "quaywall-decollage",
+      "title": "拆迁日的五层街贴",
+      "mechanism": "把同一面墙五年的原创告示逐层覆贴。由一枚撕口出发，在纸层的黏着强度场上作限预算连通扩张，依有向纤维代价与撕揭角抑制逆纹扩张，只移除本次可触及的纸层。",
+      "purpose": "让拆迁告示下的剧团首演、失物启事与停航通知在同一张成品中争夺可见面积。",
+      "action": "重放三天的撕揭记录，改变某次起点和施力，比较同一墙面露出了哪一年的文字。",
+      "io": "五张自绘告示、纸层黏着图、纤维纹向和撕揭事件 → 海报 PNG、每步版样和像素来源索引。",
+      "nearby": "carbon-echo 传递压力至下层复写纸，此作以可达剥离区更新暴露层；原有目录未检出 décollage 同机制。",
+      "difficulties": [
+        "撕口只能带走与起点连通的可达片，不能穿过密胶带到孤岛。",
+        "多次撕揭重叠时需稳定维护每点最上层的年份，以免一次操作跳过两层。"
+      ],
+      "uncertainty": "纸筋、潮湿度以美术参数表达，脱落路径不用于材料力学预测。",
+      "validation": "用人工胶带屏障分隔矩形纸片，校验低强度时仅一侧剥离；重复撕口后逐点核查露出顺序与来源图。",
+      "conditions": [
+        "横纹/顺纹",
+        "低预算/高预算",
+        "全贴/已有缺口"
+      ],
+      "value": "既能留下一张独立海报，又能逐步追查每个文字碎片来自哪一年。",
+      "refs": [
+        "MoMA《122 rue du temple》 https://www.moma.org/collection/works/35414",
+        "MoMA《bleu O noir》 https://www.moma.org/collection/works/34434",
+        "National Galleries of Scotland《Décollage》 https://www.nationalgalleries.org/art-and-artists/glossary-terms/decollage"
+      ]
+    },
+    {
+      "slug": "nightlog-mesostic",
+      "title": "夜班簿的中脊",
+      "mechanism": "给定英文中心词，在原创船厂日志中按原文顺序寻找含对应字母的词。状态记录原文位置与待填脊字；候选侧翼依相邻脊字禁用规则筛除，按版心宽度排为纵读诗。",
+      "purpose": "把一夜的交班记录读成两种文本，一条顺着横行，一条沿中脊向下。",
+      "action": "从日志选定一个中心词，更换侧翼禁字强度，打开诗笺并顺着页码寻回每句原文。",
+      "io": "带位置的原创英文语料、中心词、禁字规则、侧翼限宽 → 出处可查的诗笺 SVG/PDF 与取词索引。",
+      "nearby": "Returning Words 置换诗行末词；此作从既有语料按序取词，以纵向脊字和相邻禁字约束行内选取。",
+      "difficulties": [
+        "同一候选词可能含多个目标字母，选错字位会封死后续脊字。",
+        "悬挂排版须让选中字母的基线列一致，还要留下足够左右翼显示原文。"
+      ],
+      "uncertainty": "语料缺少字母或禁字条件过强时可能无解，成诗的可读性也依赖原创语料。",
+      "validation": "逐行检查脊字拼得给定词、原文索引严格递增以及禁用区内字符；对小语料穷举比对可行性。",
+      "conditions": [
+        "相同脊字重复/不同相邻脊字",
+        "单向禁字/双向禁字",
+        "有解/缺字失败"
+      ],
+      "value": "读者可按来源信号回到具体日志，观察哪些日常句子在纵读时意外相遇。",
+      "refs": [
+        "A John Cage Compendium《Text》 https://cagecompendium.org/text/",
+        "Andy Weaver《Divining the Derivers》 https://jacket1.writing.upenn.edu/40/weaver-duncan-cage.shtml",
+        "Marjorie Perloff《The Music of Verbal Space》 https://writing.upenn.edu/epc/authors/perloff/cage.html"
+      ]
+    },
+    {
+      "slug": "meeting-minute-canon",
+      "title": "相逢的一分钟",
+      "mechanism": "将原创同一节奏旋律交给三个有理数速度的声部，指定一个共同谱位和墙钟时刻，反算每个声部的入场时刻，再把分数拍点一次量化到 PCM 样本。",
+      "purpose": "让三支错时开工的钟先后加入，听众在一次全体相逢后听见它们重新分开。",
+      "action": "指定汇合音、三声部速度和相逢时刻，播放成曲并沿纸卷谱找到抢先和落后的声部。",
+      "io": "原创节奏、音高、速度比与汇合点 → WAV、三行时间琴卷 SVG、精确事件表。",
+      "nearby": "FugueDeck 以倒影、逆行和移调安排模仿；本曲固定共同谱位，逆推不同速度的入口，使结构在该拍相会。",
+      "difficulties": [
+        "有理数变拍转换到样本时必须避免累计舍入漂移。",
+        "交会前后仍须能分辨主题，同时让指定相逢音显著区别于偶然的同拍异音。"
+      ],
+      "uncertainty": "听感中分辨声部多少受速度、音域与音箱影响，共同谱位的时间可精确验证。",
+      "validation": "手算两声部速度例，独立以分数反推每声部入场时间；验收所有分轨指定音的起样误差至多一个样本。",
+      "conditions": [
+        "整数速度比/近似相等的速度比",
+        "早交会/晚交会",
+        "合法入场/导致负时间的输入"
+      ],
+      "value": "把作曲中的相遇和错过变成可听的事件，读者可重排同一主题的时间关系。",
+      "refs": [
+        "Julie Nemire《Convergence Points in Conlon Nancarrow’s Tempo Canons》 https://mtosmt.org/issues/mto.14.20.1/mto.14.20.1.nemire.html",
+        "IRCAM《Conlon Nancarrow, parcours de l’œuvre》 https://resources.ircam.fr/en/composer/conlon-nancarrow/workcourse",
+        "Robert Willey《Realization and Analysis of Study No. 37》 https://willshare.com/willeyrk/creative/papers/study37/"
+      ]
+    },
+    {
+      "slug": "twist-section",
+      "title": "空缺的扭转刚度",
+      "purpose": "比较不同截面杆件的单位扭角刚度与网格误差。",
+      "action": "指定矩形的长宽比及截面缺口，逐级加密网格。",
+      "mechanism": "用 Prandtl 应力函数的 Poisson 边值问题，将截面上函数的积分换算为扭转常数。",
+      "io": "截面掩膜、步长 → 扭转常数、收敛表和应力等值线",
+      "nearby": "已查截面积分、传热、弯梁等方向。本题关注 Saint-Venant 扭转的截面解及数值收敛。",
+      "difficulties": [
+        "分辨几何阶梯误差和离散误差",
+        "薄腹板区域会在粗网格消失"
+      ],
+      "uncertainty": "不规则截面的角点会降低观察到的收敛阶。",
+      "validation": "先核验圆截面解析解，再用矩形级数和带缺口反例验证。",
+      "conditions": "平直、均质各向同性截面，小应变；Python、SciPy。",
+      "value": "用可复算的数值实验证明极惯性矩替代扭转常数的适用边界。"
+    },
+    {
+      "slug": "contour-lifespan",
+      "title": "轮廓拐点寿命",
+      "purpose": "观察书写轮廓的凹凸拐点随平滑尺度消失与合并的位置。",
+      "action": "载入闭合点列，对比不同采样密度与噪声下的多尺度灰度图。",
+      "mechanism": "先按弧长重采样再周期高斯卷积，用曲率变号的消失尺度与重采样漂移建立特征寿命图。",
+      "io": "闭合多边形和尺度列表 → 拐点轨迹、寿命和偏移指标",
+      "nearby": "已检索登记中的曲率尺度空间。与检测纸样边界或生成曲线不同，检验参数化对轮廓匹配的影响。",
+      "difficulties": [
+        "跨闭合接缝的轨迹匹配",
+        "抑制低速点的离散导数假零点"
+      ],
+      "uncertainty": "不同笔画间距下拐点未必有稳定身份。",
+      "validation": "圆形无拐点控制，周期星形解析对称性，采样不均和噪声导致的反例。",
+      "conditions": "不自交闭合轮廓，多采样密度、多个随机种子。",
+      "value": "区分由形状和采样方式造成的关键点偏移。"
     }
+  ],
+  "eliminated_at_registration": [
+    "laplace-cancellation",
+    "crossed-ferry-duet",
+    "last-train-peepshow",
+    "bobbin-night-border",
+    "fountain-ripple"
   ]
 }
