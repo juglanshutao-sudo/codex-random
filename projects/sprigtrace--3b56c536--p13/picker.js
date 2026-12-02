@@ -15,6 +15,7 @@
     readout.textContent = "--at " + x.toFixed(3) + " " + y.toFixed(3);
   }
 
+  plate.setAttribute("data-picker-ready", "");
   picker.setAttribute("visibility", "visible");
   plate.setAttribute("tabindex", "0");
   plate.addEventListener("click", event => {

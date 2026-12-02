@@ -8,7 +8,7 @@
   "mechanism": "Bounded L-system expansion with turtle stack semantics and per-stroke derivation provenance",
   "summary": "Compile a branching grammar into a vector specimen, pick a visible segment, and trace its rewrites to exact source columns.",
   "status": "review_pending",
-  "version": "V3",
+  "version": "V4",
   "entry": "README.md",
   "verify_argv": [
     "python3",
@@ -29,6 +29,8 @@
     "evidence/v3-browser.json",
     "examples/fork-junction.json",
     "evidence/picker-desktop.png",
-    "evidence/picker-mobile.png"
+    "evidence/picker-mobile.png",
+    "evidence/v4-mobile.json",
+    "evidence/picker-mobile-320.png"
   ]
 }
