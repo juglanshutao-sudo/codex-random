@@ -86,13 +86,15 @@ def online(lots, orders, reserve):
     return mask
 
 
-def exact(lots, orders):
+def exact(lots, orders, force_index=None, force_accept=None):
     """Map Pareto (missed orders, expired units) -> accepted order bit mask."""
     states = {tuple(lot.qty for lot in lots): 0}
     peak_states = 1
     expanded = 0
     for i, order in enumerate(orders):
-        next_states = dict(states)
+        if i == force_index and force_accept is False:
+            continue
+        next_states = {} if i == force_index and force_accept else dict(states)
         expanded += len(states)
         if expanded > 400_000:
             raise ValueError("exact search exceeded 400000 state expansions; reduce the scenario")

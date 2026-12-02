@@ -52,8 +52,11 @@ def fit(wins, penalty=1.0):
 
     for _ in range(80):
         prob = expit(theta[:, None] - theta)
-        grad = (games * prob).sum(axis=1) - victories + penalty * theta
-        weights = games * prob * (1 - prob)
+        # Use the two tails directly. Subtracting row wins from a large
+        # expected total loses nearly all precision for decisive contests.
+        residual = wins * prob.T
+        grad = (residual.T - residual).sum(axis=1) + penalty * theta
+        weights = games * prob * prob.T
         hess = np.diag(weights.sum(axis=1) + penalty) - weights
         direction = np.linalg.solve(hess, grad)
         if np.max(np.abs(direction)) < 1e-10:
