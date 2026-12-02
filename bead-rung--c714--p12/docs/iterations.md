@@ -27,3 +27,7 @@ An independent reviewer supplied a failing 64-character all-W title and palette 
 Replaced the title-width estimate with measured Times widths and line wrapping, with 15% space for SVG font substitution. Wrapped titles use 24 units in SVG or 20 pt in PDF. Palette names have a fixed 10 pt size. The inventory rows now grow independently and paginate, with a repeated inventory heading. Kept long unbroken names and word-separated names intact. The decoded strand and its orientation are unchanged.
 
 Ran `python docs/check_labels.py` on the same fixture. The [new measurements](evidence/v2-labels-after.txt) show title right edges at 392.50 and 389.50, all 64 title letters, and 10 pt minimum PDF label size across four A4 pages. Visually inspected the [four-page contact sheet and both SVG headings](evidence/v2-layout.png). The second paper page carries the continued palette followed by the first loading rows. Reran the [complete suite](evidence/v2-tests.txt) and the two-page [288-bead Tideglass paper proof](evidence/v3-paper-proof.txt). The optional end-to-end layout test uses PyMuPDF. The width and character-preservation tests run with the regular product dependencies.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `f516e8c8783e6d4b057a3b8935e26328b037efce`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。
