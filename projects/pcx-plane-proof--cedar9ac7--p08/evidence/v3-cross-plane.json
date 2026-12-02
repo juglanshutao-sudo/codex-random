@@ -1,0 +1,74 @@
+{
+  "offset": 129,
+  "value": 129,
+  "region": "raster",
+  "role": "run-value",
+  "y": 0,
+  "run": {
+    "file_span": [
+      128,
+      130
+    ],
+    "encoded_hex": "c881",
+    "row_byte_span": [
+      0,
+      8
+    ],
+    "count": 8,
+    "value": 129
+  },
+  "segments": [
+    {
+      "plane": 0,
+      "kind": "visible",
+      "plane_byte_span": [
+        0,
+        2
+      ],
+      "x_span": [
+        0,
+        9
+      ]
+    },
+    {
+      "plane": 0,
+      "kind": "unused-low-bits",
+      "plane_byte": 1,
+      "lsb_mask": 127
+    },
+    {
+      "plane": 0,
+      "kind": "padding-bytes",
+      "plane_byte_span": [
+        2,
+        4
+      ]
+    },
+    {
+      "plane": 1,
+      "kind": "visible",
+      "plane_byte_span": [
+        0,
+        2
+      ],
+      "x_span": [
+        0,
+        9
+      ]
+    },
+    {
+      "plane": 1,
+      "kind": "unused-low-bits",
+      "plane_byte": 1,
+      "lsb_mask": 127
+    },
+    {
+      "plane": 1,
+      "kind": "padding-bytes",
+      "plane_byte_span": [
+        2,
+        4
+      ]
+    }
+  ]
+}

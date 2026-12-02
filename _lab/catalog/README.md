@@ -141,7 +141,7 @@
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · 已交付 · 独立终验通过。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/evidence/route-replay.png) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 · Mastermind、重复色、最坏分支、回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 
-## 实用独立软件（189）
+## 实用独立软件（191）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
 - [Album Balance](../../album-balance--7c41--p06/) · 已完成。连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测 · 专辑后期、Album Balance [体验](../../album-balance--7c41--p06/evidence/join-test.json) [审查](../../album-balance--7c41--p06/reviews/README.md)
@@ -254,6 +254,8 @@
 - [Thermal Daybook](../../projects/igc-daybook--7cd83307--p15/) · 已通过研发与独立复验。Separate valid and invalid B fixes, reconstruct midnight rollover, compare pressure and GPS altitude and produce a time-indexed flight audit. [体验](../../projects/igc-daybook--7cd83307--p15/evidence/recorded-check.json) [审查](../../projects/igc-daybook--7cd83307--p15/reviews/README.md)
 - [Index00](../../projects/index00--b50fa832--p03/) · verified。Allocate INDEX 00/01 sectors across file and track boundaries with explicit pregap attribution. [体验](../../projects/index00--b50fa832--p03/evidence/v3-real-deliveries.txt) [审查](../../projects/index00--b50fa832--p03/reviews/)
 - [Minor Planet Desk](../../projects/minor-planet-desk--88bb--p05/) · 研发及独立复验通过。解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行 · MPC、astrometry、tracklet [体验](../../projects/minor-planet-desk--88bb--p05/evidence/yr4/tracks.csv) [审查](../../projects/minor-planet-desk--88bb--p05/evidence/validation.md)
+- [mo-hash-trail](../../projects/mo-hash-trail--cedar9ac7--p07/) · 已通过研发与独立审查。解码GNU MO双端序字符串索引与磁盘散列表，模拟gettext探测序列并与二分查找对照 [体验](../../projects/mo-hash-trail--cedar9ac7--p07/evidence/v3-gtk-layout.json) [审查](../../projects/mo-hash-trail--cedar9ac7--p07/reviews/p08.md)
+- [pcx-plane-proof](../../projects/pcx-plane-proof--cedar9ac7--p08/) · 已通过研发与独立审查。逐扫描行展开RLE后重组平面索引，区分调色板源、行填充与截断，生成带偏移的像素证据 [体验](../../projects/pcx-plane-proof--cedar9ac7--p08/evidence/hopper.png) [审查](../../projects/pcx-plane-proof--cedar9ac7--p08/reviews/p07.md)
 - [Perforation Log](../../projects/perforation-log--88bb--p08/) · 研发及独立复验通过。按校准轨道和走纸方向从图像测量穿孔首尾，合并分段扫描重叠，转为持续音事件及带轨道证据的 MIDI · piano roll、optical hole recognition、MIDI、digitization [体验](../../projects/perforation-log--88bb--p08/evidence/inspection.png) [审查](../../projects/perforation-log--88bb--p08/docs/validation.md)
 - [Plural Bridge](../../projects/plural-bridge--3b56c536--p05/) · 已完成。求新旧 gettext 复数选择器之间可证明的映射，并生成复核清单。 [体验](../../projects/plural-bridge--3b56c536--p05/samples/polish-upgrade/triage.txt) [审查](../../projects/plural-bridge--3b56c536--p05/reviews/README.md)
 - [复数见证](../../projects/plural-witness--3eeb--p06/) · 研发验收通过。解释受限gettext表达式并为索引给出数量见证 [体验](../../projects/plural-witness--3eeb--p06/evidence/django.json) [审查](../../projects/plural-witness--3eeb--p06/reviews/)

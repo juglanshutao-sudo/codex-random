@@ -7231,7 +7231,7 @@
     "category": "F",
     "status": "reviewed",
     "source": "projects/inversion-toll--cedar9ac7--p04/project.json",
-    "source_sha256": "071aca18a17e2ed857eb0e44b4d8ee22f61076543b344886d659718410088e22",
+    "source_sha256": "c36c829cb7a3198108175c7b2b6e726e9e1ce55fb5d11d1d10467f6be21b3ba4",
     "project_id": "20261201-cedar9ac7-P04",
     "version": "V3",
     "review": "reviews/p01.md",
@@ -7471,6 +7471,21 @@
     "path": "projects/mirror-verse--3eeb--p10"
   },
   {
+    "title": "mo-hash-trail",
+    "summary": "解码GNU MO双端序字符串索引与磁盘散列表，模拟gettext探测序列并与二分查找对照",
+    "category": "C",
+    "status": "已通过研发与独立审查",
+    "source": "projects/mo-hash-trail--cedar9ac7--p07/project.json",
+    "source_sha256": "bfe54172a0d3154e58025dbb3b449f85f09fd18f057caabbd04e84f46495dc88",
+    "project_id": "20261201-cedar9ac7-P07",
+    "version": "V3",
+    "review": "reviews/p08.md",
+    "demo": "evidence/v3-gtk-layout.json",
+    "run": "python mo_trail.py query examples/workbench.mo Quit",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/mo-hash-trail--cedar9ac7--p07"
+  },
+  {
     "title": "带噪罗盘",
     "summary": "误答概率错设下比较后验中位数询问与多数二分",
     "category": "F",
@@ -7570,6 +7585,21 @@
     "run": "README.md",
     "batch_id": "20261201-3b56c536",
     "path": "projects/panel-rank-weighting--3b56c536--p01"
+  },
+  {
+    "title": "pcx-plane-proof",
+    "summary": "逐扫描行展开RLE后重组平面索引，区分调色板源、行填充与截断，生成带偏移的像素证据",
+    "category": "C",
+    "status": "已通过研发与独立审查",
+    "source": "projects/pcx-plane-proof--cedar9ac7--p08/project.json",
+    "source_sha256": "f6df81717bc9b1970112ad376bb6b901a600fd24ecb3bdfa3b2cdbeae1c40f38",
+    "project_id": "20261201-cedar9ac7-P08",
+    "version": "V3",
+    "review": "reviews/p07.md",
+    "demo": "evidence/hopper.png",
+    "run": "python pcxproof.py pixel samples/p_4_planes.pcx 0 0",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/pcx-plane-proof--cedar9ac7--p08"
   },
   {
     "title": "PEG Revision Witness",
