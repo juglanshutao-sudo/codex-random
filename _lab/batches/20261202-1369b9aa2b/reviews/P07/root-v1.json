@@ -1,0 +1,62 @@
+{
+  "exact_spherical_deg": [
+    1.7496917853615601,
+    1.576373548839242
+  ],
+  "demo_arc_deg": [
+    1.7496934910308353,
+    1.576374796164573
+  ],
+  "blank_accessory_group": {
+    "setup": {
+      "telescope": "900 mm 折射镜",
+      "eyepiece": "ES 62° 26 mm",
+      "accessories": ""
+    },
+    "rows": [
+      {
+        "raw": {
+          "id": "es62",
+          "telescope": "900 mm 折射镜",
+          "eyepiece": "ES 62° 26 mm",
+          "accessories": "",
+          "star": "Altair",
+          "dec_deg": "9",
+          "seconds": "424",
+          "decision": "keep",
+          "note": "公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差"
+        },
+        "csv_end_line": 2,
+        "state": "used",
+        "reason": "公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差",
+        "width_arcmin": 104.98160946185011,
+        "cautions": []
+      },
+      {
+        "raw": {
+          "id": "other",
+          "telescope": "900 mm 折射镜",
+          "eyepiece": "ES 62° 26 mm",
+          "accessories": "",
+          "star": "Altair",
+          "dec_deg": "9",
+          "seconds": "212",
+          "decision": "keep",
+          "note": "公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差"
+        },
+        "csv_end_line": 3,
+        "state": "used",
+        "reason": "公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差",
+        "width_arcmin": 52.490804730925056,
+        "cautions": []
+      }
+    ],
+    "state": "repeat",
+    "used": 2,
+    "total": 2,
+    "mean_arcmin": 78.73620709638759,
+    "sample_sd_arcmin": 37.11660397517602,
+    "min_arcmin": 52.490804730925056,
+    "max_arcmin": 104.98160946185011
+  }
+}
