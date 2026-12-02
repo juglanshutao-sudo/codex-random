@@ -9,6 +9,14 @@ def fingerprint(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def text_field(value):
+    return isinstance(value, str) and bool(value.strip()) and value.isprintable()
+
+
+def sounding_label(value):
+    return text_field(value) and value != "N"
+
+
 def corpus(path):
     seen = set()
     with open(path, encoding="utf-8", newline="") as file:
@@ -21,12 +29,17 @@ def corpus(path):
                 raise ValueError(f"无效或重复曲名 {piece!r}")
             seen.add(piece)
             frames = []
-            for token in (row["chord_sequence"] or "").split():
+            for position, token in enumerate((row["chord_sequence"] or "").split(), 1):
+                location = f"{piece} 第 {position} 格"
+                if token.count("@") != 1:
+                    raise ValueError(f"{location}：需要 标签@MIDI")
                 chord, pitches = token.split("@")
+                if chord != "N" and not sounding_label(chord):
+                    raise ValueError(f"{location}：训练标签非法 {chord!r}")
                 midi = [] if pitches == "-" else [int(n) for n in pitches.split(",")]
                 if any(n < 0 or n > 127 for n in midi):
                     raise ValueError(f"{piece}: MIDI 仅支持 0..127")
-                if not chord or (chord == "N") != (not midi):
+                if (chord == "N") != (not midi):
                     raise ValueError(f"{piece}: N@- 用于静音")
                 vector = [0] * 12
                 for n in midi:

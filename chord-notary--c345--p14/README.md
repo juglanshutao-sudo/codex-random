@@ -24,6 +24,35 @@ python3 notary.py export "$work/timeline.json" "$work/annotated.tsv"
 
 模型文件存储完整归一化参数。时间表包含模型、乐谱、训练文件的 SHA-256，及每格音符、所有候选、整句路径标签、局部判断和当前人工标签。更正可使用训练集外的任意单行标签；多人依次修改同一文件时可用 `--expect` 检查旧标签。每次改签到本地 JSON 原子替换，UTC 时间与依据附加到历史。TSV 供表格或下游脚本读取，详细历史以 JSON 为准。训练、初次标注和导出均需要新的输出文件名。
 
+## 用表格复核持续音并回填决定
+
+初审举出一格包含 C、E、G、B 的和弦。模型选择 C:maj，边缘概率达到 0.90725466。B 持续一整拍，但两个八度的 C 把 B 的时值占比稀释到 20%，因此原时间表的 `show --review` 没有列出这一格。V2 将训练和载入统一使用同一标签校验；语料中不可见的标签字符会在写入前报出曲名和格号。V3 增加可回填的复核表，可直接用于以前保存的时间表。
+
+```bash
+work=$(mktemp -d)
+python3 notary.py annotate evidence/model.json data/sevenths.json "$work/timeline.json"
+python3 notary.py review-pack evidence/model.json "$work/timeline.json" "$work/pending.tsv"
+# 用表格软件打开 pending.tsv，作为 UTF-8 制表符文件保存。
+# 需要作出决定的行填写 decision、reason。其余行两栏都留空。
+# 示例的现成决定可直接重放。
+python3 notary.py apply-review "$work/timeline.json" evidence/sevenths-decisions.tsv
+python3 notary.py show "$work/timeline.json" --segment 2
+python3 notary.py review-pack evidence/model.json "$work/timeline.json" "$work/audit.tsv" --all
+```
+
+对自己的表，回填后运行 `python3 notary.py apply-review "$work/timeline.json" "$work/pending.tsv"`。默认导出尚无人修改且有复核原因的格，`--all` 可逐格抽查或再次复核。表中有原始音符、拍位、全部候选，以及触发新规则的音符编号、MIDI、重叠拍数、格长与音级发射概率。单个音符占本格至少一半、且该音级在模型建议标签下的发射概率低于 0.08 时，增加「持续低频音」提示。原模型的条件概率和标签仍可在表中核对。
+
+填写与当前值相同的标签表示认可模型，仍需给出理由，计作一次复核。可重新排列或删减行。保留机器填写的列与表头。回填会检查乐谱和模型的 SHA-256、格号、当前标签与修改计数。只要一项填好的决定已过期、缺理由或格号重复，整批退出，原时间表保持完整。新进程重开可查 UTC 和修订记录。所有读改写共用目录锁，以原子替换发布。
+
+| 13 格手写挑战中的关键位置 | 人工预设 | 模型 / 新队列结果 |
+| --- | --- | --- |
+| 第 2 格 B 持续整拍，另有两个 C | C:maj7 | C:maj，0.90725466。B 触发复核，回填改为 C:maj7。 |
+| 第 7 格 F 延留 0.75 拍 | C:maj，F 属装饰 | C:maj。F 也触发复核，需人工确认保留标签。 |
+| 第 9 格 D 为 0.125 拍邻音 | C:maj | C:maj。短邻音未触发提示。 |
+| 第 12 格将同一个 B 改写成四次 0.25 拍起音 | C:maj7 | C:maj，0.90725466。每次起音太短，仍漏过队列；用 `--all` 可以检查。 |
+
+初始时间表 13 格里模型错两格。旧筛选列出 0 格；新队列列出 2 格，其中 1 格需更正，另 1 格需确认。回填样例后仍有 1 格错。这组针对性输入用来分辨提示行为，样本量和设计方式仅支持对这几格的判断。现有证据文件可直接对照。[手写乐谱](data/sevenths.json) · [填写好的两项决定](evidence/sevenths-decisions.tsv) · [回填后的全谱审计](evidence/sevenths-audit.tsv)
+
 ### 两种输入
 
 - 训练 TSV 为 UTF-8，列名是 `piece` 和 `chord_sequence`。每行一首，每个空格分隔的格子使用 `C:maj@48,55,64` 这类“标签@MIDI列表”；`N@-` 表示无音。允许重复音级和八度叠置，按给定音符等时处理。各曲重新开始统计转移。可以训练其他标签，无须硬编码三和弦模板。
@@ -37,7 +66,7 @@ python3 notary.py export "$work/timeline.json" "$work/annotated.tsv"
 
 ## 实测与边界
 
-运行 `python3 verify.py` 会重新训练，比较存档、穷举小例的全部 216 条路径校对 Viterbi 与后验，检验跨格切分、静音、无效输入、改签、冲突与新进程重开。运行 `python3 evaluate.py` 获得每格判分和复核原因。全程离线。开发与验证使用 Linux、Python 3.12.14 标准库（包括 POSIX 文件锁）、命令行及公开文档检索。
+运行 `python3 verify.py` 会重新训练，比较存档、穷举小例的全部 216 条路径校对 Viterbi 与后验，检验跨格切分、静音、无效输入、改签、冲突与新进程重开。运行 `python3 evaluate.py` 获得每格判分和复核原因。运行 `python3 -B verify_review.py` 检查训练拒写、Unicode 往返、离线表格回填、并发改签和旧时间表兼容性。[V2/V3 验证记录](evidence/verification-v3.txt)全程离线。开发与验证使用 Linux、Python 3.12.14 标准库（包括 POSIX 文件锁）、命令行及公开文档检索。
 
 | 整句留出（标签严格相同） | 格数 | V0 独立命中 | V1 序列命中 |
 | --- | ---: | ---: | ---: |

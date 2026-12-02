@@ -3,7 +3,6 @@ import argparse
 import bisect
 import contextlib
 import csv
-import datetime
 import fcntl
 import io
 import json
@@ -13,8 +12,9 @@ from pathlib import Path
 import sys
 import tempfile
 
-from core import fingerprint, train
+from core import fingerprint, sounding_label, text_field, train
 from decoder import decode
+from review import apply_sheet, pack, record
 
 
 def read(path):
@@ -60,10 +60,6 @@ def dump(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
-def text_field(value):
-    return isinstance(value, str) and bool(value.strip()) and all(c.isprintable() for c in value)
-
-
 def number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
@@ -95,7 +91,8 @@ def model_from(path):
     if m["format"] != "chord-model/1":
         raise ValueError("模型版本不兼容")
     k = len(m["labels"])
-    if not k or len(set(m["labels"])) != k or any(not text_field(v) or v == "N" for v in m["labels"]):
+    if (not isinstance(m["labels"], list) or not k or not all(map(sounding_label, m["labels"]))
+            or len(set(m["labels"])) != k):
         raise ValueError("训练标签非法")
     def distribution(row, size):
         return len(row) == size and all(number(x) and x > 0 for x in row) and math.isclose(sum(row), 1.)
@@ -168,6 +165,9 @@ def main():
     edit.add_argument("--reason", required=True, help="修订依据")
     edit.add_argument("--expect", help="仅当当前标签匹配时写入")
     command("export", "导出可用制表软件打开的 UTF-8 TSV", "timeline output")
+    review = command("review-pack", "导出待复核的音符证据与可回填的决定", "model timeline output")
+    review.add_argument("--all", action="store_true", help="导出全部格，包括已核和没有提示的格")
+    command("apply-review", "整批应用复核表中填写的决定", "timeline sheet")
     a = parser.parse_args()
     if a.cmd == "train":
         save_new(a.model, dump(train(a.corpus)))
@@ -177,17 +177,27 @@ def main():
         print(show(opened(a.timeline), a.review, a.segment), end="")
     elif a.cmd == "export":
         save_new(a.output, show(opened(a.timeline)))
+    elif a.cmd == "review-pack":
+        doc = opened(a.timeline)
+        if fingerprint(a.model) != doc["model_sha256"]:
+            raise ValueError("时间表与模型指纹不匹配")
+        save_new(a.output, pack(doc, model_from(a.model), a.all))
+    elif a.cmd == "apply-review":
+        with writer(a.timeline):
+            doc = opened(a.timeline)
+            count = apply_sheet(doc, a.sheet)
+            if count:
+                put(a.timeline, dump(doc))
+        print(f"已保存 {count} 项复核决定")
     elif a.cmd == "correct":
         with writer(a.timeline):
             doc = opened(a.timeline)
-            if not 1 <= a.segment <= len(doc["rows"]) or not text_field(a.label) or not text_field(a.reason):
-                raise ValueError("需有效格号、单行标签与修订原因")
+            if not 1 <= a.segment <= len(doc["rows"]):
+                raise ValueError("片段编号超出范围")
             r = doc["rows"][a.segment - 1]
             if a.expect is not None and a.expect != r["final"]:
                 raise ValueError(f'当前标签已经是 {r["final"]}，请重开后核对')
-            r["edits"].append({"utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                               "from": r["final"], "to": a.label, "reason": a.reason})
-            r["final"] = a.label
+            record(r, a.label, a.reason)
             put(a.timeline, dump(doc))
         print(f"已保存第 {a.segment} 格，当前 {a.label}")
     return 0
@@ -196,5 +206,5 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, IndexError, csv.Error) as exc:
         sys.exit(f"错误：{exc}")
