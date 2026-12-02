@@ -1,0 +1,18 @@
+{
+  "title": "Rack & Reckon · 齿条对弈",
+  "project_id": "20261201-789b5e3a-P09",
+  "project_path": "rack-and-reckon--789b--p09",
+  "slot": "P09",
+  "category": "B",
+  "mechanism": "在共用环形刻度上用有方向与齿距的三齿齿条占位，首齿加倍，目标距离较小者胜",
+  "purpose": "对战电脑或同屏玩家，在逼近目标与封锁应手之间取舍",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "verification": "bash verify.sh",
+  "demo": "index.html",
+  "screenshot": "evidence/desktop.png",
+  "review": "awaiting_review",
+  "evidence": "evidence/run.json",
+  "owner": "/root/p09"
+}

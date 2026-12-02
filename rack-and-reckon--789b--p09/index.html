@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>齿条对弈 · Rack &amp; Reckon</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="mast"><div class="brand"><i aria-hidden="true">≋</i> Rack &amp; Reckon</div><nav aria-label="棋局工具"><button id="rulesBtn">玩法</button><button id="recordsBtn">棋谱</button><button id="newBtn">新战役</button></nav></div></header>
+<main>
+<section class="heading"><div><p id="stageLine" class="micro"></p><h1 id="stageName"></h1></div><div class="progress" id="progress"></div></section>
+<div class="bench">
+<section class="board-panel" aria-label="共用刻度盘">
+<div class="board-header"><b>共用刻度</b><span id="takenLabel"></span></div>
+<div id="dial" class="dial"><svg id="instrument" viewBox="0 0 500 500" aria-hidden="true"></svg><div id="teeth"></div><div class="hub"><span>目标</span><strong id="target"></strong><small>TARGET</small></div></div>
+<div class="legend"><span><i class="key blue"></i>靛蓝</span><span><i class="key orange"></i>朱红</span><span><i class="key ghost"></i>预览</span></div>
+</section>
+<section class="console" aria-label="计分和落齿控制">
+<div class="scores"><div class="score s0"><small id="name0"></small><strong id="score0"></strong><span id="dist0"></span></div><div class="score s1"><small id="name1"></small><strong id="score1"></strong><span id="dist1"></span></div></div>
+<div id="playControls"><h2 id="turnText"></h2><p class="how">点选盘面数字作首齿，首齿计双倍。</p>
+<div class="config"><div><label>齿距</label><div class="group" id="pitches"></div></div><div><label>方向</label><div class="group" id="dirs"></div></div></div>
+<div class="preview"><small>这手将覆盖</small><b id="calc"></b><span id="result"></span><span id="block"></span></div>
+<button id="place" class="primary"></button></div>
+<div id="endControls" hidden><h2 id="endTitle"></h2><p id="endText"></p><div id="standing"></div><button class="primary" id="nextBtn"></button></div>
+</section></div>
+<section class="log"><h2>落齿记录</h2><div id="ledger"></div></section>
+<div class="foot"><span>RACK &amp; RECKON</span><span id="storageState"></span></div>
+</main>
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<p class="sr" role="status" id="announce"></p></body></html>
