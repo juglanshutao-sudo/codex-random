@@ -1,0 +1,93 @@
+{
+  "1/3": {
+    "classes": {
+      "correct": 48,
+      "waiting_tied": 4,
+      "reversed": 4
+    },
+    "cases": 56,
+    "pair": [
+      "THH",
+      "HHH"
+    ],
+    "seed": 880301,
+    "cap": 1000,
+    "exact": "26/27",
+    "runs": 20000,
+    "A_wins": 19216,
+    "B_wins": 784,
+    "open": 0,
+    "open_fraction": 0.0,
+    "empirical_win_bounds": [
+      0.9608,
+      0.9608
+    ],
+    "wilson95_envelope": [
+      0.958020682100017,
+      0.9634023374706768
+    ],
+    "mean_capped_tosses": 12.9134,
+    "absolute_win_rate_error": 0.002162962962962922
+  },
+  "1/2": {
+    "classes": {
+      "race_tied": 12,
+      "correct": 28,
+      "both_tied": 8,
+      "waiting_tied": 8
+    },
+    "cases": 56,
+    "pair": [
+      "THH",
+      "HHH"
+    ],
+    "seed": 880302,
+    "cap": 1000,
+    "exact": "7/8",
+    "runs": 20000,
+    "A_wins": 17463,
+    "B_wins": 2537,
+    "open": 0,
+    "open_fraction": 0.0,
+    "empirical_win_bounds": [
+      0.87315,
+      0.87315
+    ],
+    "wilson95_envelope": [
+      0.8684658726318059,
+      0.8776908108595233
+    ],
+    "mean_capped_tosses": 6.98955,
+    "absolute_win_rate_error": 0.0018500000000000183
+  },
+  "2/3": {
+    "classes": {
+      "reversed": 4,
+      "correct": 48,
+      "waiting_tied": 4
+    },
+    "cases": 56,
+    "pair": [
+      "THH",
+      "HHH"
+    ],
+    "seed": 880303,
+    "cap": 1000,
+    "exact": "19/27",
+    "runs": 20000,
+    "A_wins": 14065,
+    "B_wins": 5935,
+    "open": 0,
+    "open_fraction": 0.0,
+    "empirical_win_bounds": [
+      0.70325,
+      0.70325
+    ],
+    "wilson95_envelope": [
+      0.696880295723735,
+      0.7095416416194587
+    ],
+    "mean_capped_tosses": 4.7528,
+    "absolute_win_rate_error": 0.0004537037037036784
+  }
+}
