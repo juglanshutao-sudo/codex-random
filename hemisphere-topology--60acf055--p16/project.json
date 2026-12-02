@@ -1,0 +1,15 @@
+{
+  "title": "半边验面台 · Hemisphere Topology",
+  "slug": "hemisphere-topology",
+  "category": "G",
+  "batch_id": "20261201-60acf055",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "version": "V1",
+  "status": "in_review",
+  "mechanism": "半边关联、顶点 link 多重图、相邻面绕序异或约束与闭路证书，导出边界及满足前提的曲面亏格。",
+  "demo": "python -B hemisphere.py examples/szilassi.obj --require closed-orientable",
+  "entrypoint": "hemisphere.py",
+  "evidence": ["evidence/cli-v1.txt", "evidence/szilassi-report.json", "evidence/oracle-v1.txt", "evidence/tests-v1.txt", "evidence/scale-v1.txt"],
+  "review": "V1 待独立审查。"
+}
