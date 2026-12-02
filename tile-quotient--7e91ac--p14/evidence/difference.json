@@ -1,0 +1,22 @@
+{
+  "equivalent": false,
+  "reason": "canonical",
+  "left_canonical": [
+    "AABC",
+    "DBDA",
+    "BADC",
+    "ECAE"
+  ],
+  "right_canonical": [
+    "AACD",
+    "BDAB",
+    "ABCD",
+    "CEEA"
+  ],
+  "first_difference": {
+    "x": 2,
+    "y": 0,
+    "left": "B",
+    "right": "C"
+  }
+}
