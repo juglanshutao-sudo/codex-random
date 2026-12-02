@@ -1,0 +1,126 @@
+{
+  "verification": {
+    "original": {
+      "exit": 0,
+      "status": "consistent",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": []
+    },
+    "two_inks_recolored": {
+      "exit": 0,
+      "status": "consistent",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": []
+    },
+    "opaque_rgba": {
+      "exit": 0,
+      "status": "consistent",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": []
+    },
+    "transparent": {
+      "exit": 1,
+      "status": "nonopaque",
+      "expected_agreement": null,
+      "ambiguous_shifts_px": null
+    },
+    "single_translucent_pixel": {
+      "exit": 1,
+      "status": "nonopaque",
+      "expected_agreement": null,
+      "ambiguous_shifts_px": null
+    },
+    "blank": {
+      "exit": 1,
+      "status": "low_contrast",
+      "expected_agreement": null,
+      "ambiguous_shifts_px": null
+    },
+    "stripe_2": {
+      "exit": 1,
+      "status": "ambiguous",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": [
+        80,
+        100,
+        120
+      ]
+    },
+    "stripe_4": {
+      "exit": 1,
+      "status": "ambiguous",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": [
+        80,
+        100,
+        120
+      ]
+    },
+    "stripe_5": {
+      "exit": 1,
+      "status": "ambiguous",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": [
+        80,
+        100,
+        120
+      ]
+    },
+    "stripe_10": {
+      "exit": 1,
+      "status": "ambiguous",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": [
+        80,
+        100,
+        120
+      ]
+    },
+    "stripe_20": {
+      "exit": 1,
+      "status": "ambiguous",
+      "expected_agreement": 1.0,
+      "ambiguous_shifts_px": [
+        80,
+        100,
+        120
+      ]
+    },
+    "binary_noise": {
+      "exit": 1,
+      "status": "mismatch",
+      "expected_agreement": 0.501139,
+      "ambiguous_shifts_px": []
+    }
+  },
+  "blind_recovery": {
+    "gauge": {
+      "eligible": 18612,
+      "estimated": 17614,
+      "unknown": 998,
+      "exact": 17600,
+      "within_1px": 17601
+    },
+    "bell": {
+      "eligible": 31200,
+      "estimated": 21952,
+      "unknown": 9248,
+      "exact": 21930,
+      "within_1px": 21952
+    },
+    "stripes": {
+      "eligible": 18612,
+      "estimated": 0,
+      "unknown": 18612,
+      "exact": null,
+      "within_1px": null
+    },
+    "binary_noise": {
+      "eligible": 18612,
+      "estimated": 144,
+      "unknown": 18468,
+      "exact": null,
+      "within_1px": null
+    }
+  }
+}
