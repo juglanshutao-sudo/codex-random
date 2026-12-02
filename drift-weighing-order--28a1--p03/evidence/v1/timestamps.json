@@ -1,0 +1,70 @@
+{
+  "order": "ABBA",
+  "group_size": 2,
+  "readings": [
+    {
+      "i": 0,
+      "block": "A",
+      "t": "0",
+      "reading": "21/2"
+    },
+    {
+      "i": 1,
+      "block": "B",
+      "t": "1",
+      "reading": "32/3"
+    },
+    {
+      "i": 2,
+      "block": "B",
+      "t": "2",
+      "reading": "34/3"
+    },
+    {
+      "i": 3,
+      "block": "A",
+      "t": "7/2",
+      "reading": "77/6"
+    }
+  ],
+  "moments": [
+    {
+      "k": 0,
+      "sum_A": "2",
+      "sum_B": "2",
+      "raw_difference": "0",
+      "mean_difference": "0",
+      "coefficient": "0",
+      "bias_term": "0"
+    },
+    {
+      "k": 1,
+      "sum_A": "7/2",
+      "sum_B": "3",
+      "raw_difference": "1/2",
+      "mean_difference": "1/4",
+      "coefficient": "2/3",
+      "bias_term": "1/6"
+    },
+    {
+      "k": 2,
+      "sum_A": "49/4",
+      "sum_B": "5",
+      "raw_difference": "29/4",
+      "mean_difference": "29/8",
+      "coefficient": "0",
+      "bias_term": "0"
+    }
+  ],
+  "tested_through": 2,
+  "first_nonzero": 1,
+  "means": {
+    "A": "35/3",
+    "B": "11"
+  },
+  "true_A_minus_B": "1/2",
+  "estimated_A_minus_B": "2/3",
+  "observed_bias": "1/6",
+  "predicted_bias": "1/6",
+  "certificate_matches": true
+}
