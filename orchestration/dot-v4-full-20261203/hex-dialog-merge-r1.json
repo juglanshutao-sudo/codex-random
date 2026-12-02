@@ -1,0 +1,19 @@
+{
+  "task_id": "dot-v4-hex-dialog-01",
+  "revision": 1,
+  "dispatch": "verified original Codex accepted and completed",
+  "development": {
+    "candidate": "07fba114af0c93c7469822942de8dc597cd0bba7",
+    "scope": "three original project files only"
+  },
+  "review": {
+    "independent": "four names, keyboard/replay/focus requests and valid/invalid imports passed in isolated application probe",
+    "author": "Chromium 156 native accessibility names and keyboard focus regression passed",
+    "limitation": "No independent Chrome rerun; no other browser or actual screen-reader tests"
+  },
+  "storage": {
+    "pr": 9,
+    "merged": "ffc799c6f9ac7059c8b19f51bfd679052fa3cca9",
+    "verified": "GitHub PR merged and main index.html blob matches reviewed candidate"
+  }
+}
