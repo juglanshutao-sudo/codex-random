@@ -50,5 +50,22 @@
       "evidence/hello-world.json",
       "REVIEW.md"
     ]
+  },
+  "P08": {
+    "code_commit": "53e1e24679ecf618b04334ee57113c8b80fd65a8",
+    "code_sha256": {
+      "comparison.py": "3e50c76bdf3e5ba45db60b86698dc2c66c04c4b39a4910fdced0e92711d6bd95",
+      "movement.py": "d1e72aa0a5243725a7622e291a976a78c37a7a2f71d20ad2c640fb92b3529eec",
+      "schedule_io.py": "d17dabceb95ef96d28d6e0d8ae7335e6076082a93ec9a4da3ba975a4319f1d8a"
+    },
+    "reviewers": {
+      "/root": "reviews/P08-review.md"
+    },
+    "exploratory": false,
+    "demand": true,
+    "evidence": [
+      "evidence/pair-1.txt",
+      "REVIEW.md"
+    ]
   }
 }

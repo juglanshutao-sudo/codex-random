@@ -5,13 +5,16 @@
   "owner": "/root/p08",
   "purpose": "俱乐部桥牌赛事主任核对预定及现场记录并导出个人路线",
   "core_mechanism": "按轮次和桌号核对牌手、实物库存与逻辑牌号，追踪错包后的受影响对手",
-  "status": "awaiting-independent-final-recheck",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python3 movement.py audit examples/howell.json examples/howell.csv",
-  "demo": "python3 movement.py cards examples/howell.json examples/howell.csv --pair 1",
+  "demo": "evidence/pair-1.txt",
   "compare_demo": "python3 movement.py compare examples/ebu-relay.json examples/ebu-guide.csv examples/ebu-misplaced.csv",
   "tests": "python3 -m unittest -v",
   "references": "docs/sources.md",
   "evidence": "docs/iterations.md",
-  "review": "../_lab/batches/20261201-f9ea0616/reviews/P08-review.md"
+  "review": "REVIEW.md",
+  "batch_id": "20261201-f9ea0616",
+  "slot": "P08",
+  "main_user_action": "逐轮导入桌号、桌上牌组和参赛对"
 }
