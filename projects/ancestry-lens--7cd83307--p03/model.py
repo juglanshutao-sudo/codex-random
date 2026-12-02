@@ -14,7 +14,7 @@ def stream(seed, label):
 
 
 def probability(value, label, endpoints=True):
-    if type(value) not in (float, int) or not math.isfinite(value):
+    if type(value) not in (float, int) or (type(value) is float and not math.isfinite(value)):
         raise ValueError(f"{label} must be a finite number")
     if not (0 <= value <= 1 if endpoints else 0 < value < 1):
         bounds = "[0, 1]" if endpoints else "(0, 1)"
@@ -56,10 +56,14 @@ class Sequence:
 
 def simulate(seed, regime, steps):
     """Share the latent path and sensor uniforms between synthetic regimes."""
+    background, pulses = {"weak": (.64, False), "pulsed": (.58, True)}[regime]
+    return simulate_schedule(seed, background, pulses, steps)
+
+
+def simulate_schedule(seed, background, pulses, steps):
     latent = stream(seed, "hidden")
     sensor = stream(seed, "observations")
-    qs = tuple(0.64 if regime == "weak" else 0.98 if (t + 1) % 7 == 0 else 0.58
-               for t in range(steps))
+    qs = tuple(.98 if pulses and (t + 1) % 7 == 0 else background for t in range(steps))
     hidden = int(latent.random() < 0.5)
     ys = []
     for t, q in enumerate(qs):
@@ -93,12 +97,22 @@ def exact_filter(seq):
 
 
 def draw_parents(weights, uniforms):
-    cdf = list(accumulate(weights))
+    # Close the final positive interval, including when rounding leaves a
+    # gap before one or a small overshoot. Trailing zero weights have no mass.
+    last_positive = next(i for i in reversed(range(len(weights))) if weights[i] > 0)
+    cdf = [min(total, 1.0) for total in accumulate(weights[:last_positive + 1])]
     cdf[-1] = 1.0
     return [bisect_right(cdf, u) for u in uniforms]
 
 
-def filter_series(seq, seed, particles, threshold):
+def founder_diversity(founders, weights):
+    mass = {}
+    for founder, weight in zip(founders, weights):
+        mass[founder] = mass.get(founder, 0.0) + weight
+    return len(mass), 1 / math.fsum(value * value for value in mass.values())
+
+
+def filter_series(seq, seed, particles, threshold, measure_families=False):
     """None forces resampling. A numeric threshold uses a strict ESS trigger."""
     if particles < 1:
         raise ValueError("particles must be positive")
@@ -130,6 +144,8 @@ def filter_series(seq, seed, particles, threshold):
         resample = threshold is None or ess < threshold * particles
         # Advance an entire block every time, including times an arm skips selection.
         draws = [resampling.random() for _ in range(particles)]
+        if measure_families:
+            structural, effective = founder_diversity(founders, weights)
         if resample:
             parents = draw_parents(weights, draws)
             states = [states[i] for i in parents]
@@ -138,6 +154,8 @@ def filter_series(seq, seed, particles, threshold):
         trace.append(dict(step=t + 1, observation=y, reliability=q, exact=exact,
                           estimate=estimate, ess_before=ess,
                           resampled=int(resample), founders=len(set(founders))))
+        if measure_families:
+            trace[-1].update(founders_before=structural, effective_founders_before=effective)
     return trace
 
 

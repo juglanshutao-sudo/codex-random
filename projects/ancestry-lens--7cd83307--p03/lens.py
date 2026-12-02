@@ -30,6 +30,7 @@ def cli():
     study.add_argument("--out", type=Path, required=True, help="directory for study CSV and JSON")
     inspect = commands.add_parser("inspect", help="filter a supplied JSON observation sequence")
     inspect.add_argument("input", type=Path)
+    inspect.add_argument("--families", action="store_true", help="add pre-selection family mass diagnostics to trace")
     inspect.add_argument("--seed", type=int, default=0)
     inspect.add_argument("--policy", choices=("adaptive", "always"), default="adaptive")
     inspect.add_argument("--trace", type=Path, help="optional per-step CSV destination")
@@ -45,9 +46,11 @@ def cli():
                                 args.threshold, args.bootstrap, args.margin)
             print(json.dumps(summary, indent=2))
         else:
+            if args.trace and args.trace.exists() and args.trace.samefile(args.input):
+                raise ValueError("trace output and observation input refer to the same file")
             seq = Sequence.from_json(json.loads(args.input.read_text(encoding="utf-8")))
             trigger = args.threshold if args.policy == "adaptive" else None
-            trace = filter_series(seq, args.seed, args.particles, trigger)
+            trace = filter_series(seq, args.seed, args.particles, trigger, args.families)
             if args.trace:
                 write_csv(args.trace, trace)
             print(json.dumps(metrics(trace), indent=2))
