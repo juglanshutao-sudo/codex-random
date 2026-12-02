@@ -12,8 +12,22 @@ import tempfile
 from model import Event, Weir
 
 
+class NumberToken(str):
+    """Validated fractional/exponent token supplied by the JSON decoder."""
+
+
+def encode(value):
+    if isinstance(value, NumberToken):
+        return str(value)
+    if isinstance(value, dict):
+        return "{" + ",".join(json.dumps(k) + ":" + encode(v) for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return "[" + ",".join(encode(v) for v in value) + "]"
+    return json.dumps(value, ensure_ascii=True, allow_nan=False)
+
+
 def write_row(handle, value):
-    handle.write(json.dumps(value, ensure_ascii=True, separators=(",", ":"), allow_nan=False) + "\n")
+    handle.write(encode(value) + "\n")
 
 
 @contextmanager
@@ -37,7 +51,7 @@ def bad_number(name):
 def read_events(f):
     for number, line in enumerate(f, 1):
         try:
-            item = json.loads(line, parse_constant=bad_number)
+            item = json.loads(line, parse_constant=bad_number, parse_float=NumberToken)
             if not isinstance(item, dict) or set(item) - {"time", "arrival", "value"}:
                 raise ValueError("expected object with time, arrival and optional value")
             yield Event(item["time"], item["arrival"], item.get("value"))

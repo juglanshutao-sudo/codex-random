@@ -1,0 +1,4 @@
+# Stages
+
+* V0. Built UTF-8 alternating source segments with byte anchors and source hash. Ran init/inspect on the original ferry passage, observing 71 selectable occurrences. The offset oracle slices bytes independently, including decomposed accents, CRLF and repeated words. Print remained to be exercised.
+* V1. Added named editions, derivation with add/drop/break controls, per-occurrence collation, reconstruction and a paginated SVG compositor. Authored two readings, exported actual SVG and rasterized using Inkscape at width 600. Opened the raster and checked title, flow, masked text, margins and footer. Integration tests execute the CLI, reopen outputs, reject tampering and existing paths, parse two printed pages and check omitted words. Retained evidence in evidence/. Host and contributor identity in batch record. Remaining areas for review include typography, input boundaries and revision ergonomics.

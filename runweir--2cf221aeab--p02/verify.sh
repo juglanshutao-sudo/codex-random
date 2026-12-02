@@ -5,6 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 probe.py
+python3 audit_extra.py
 python3 runweir.py replay sample.jsonl "$tmp/run"
 diff -r evidence/sample "$tmp/run"
 python3 runweir.py study "$tmp/study"

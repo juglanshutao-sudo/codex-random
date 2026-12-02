@@ -1,0 +1,253 @@
+{
+  "solo_final": {
+    "id": "3c543ce74d0f4e8db5cf8907d7d69c15",
+    "mode": "solo",
+    "points": [
+      17,
+      9
+    ],
+    "wallets": [
+      0,
+      1
+    ],
+    "books": {
+      "A": {
+        "Tide": 2,
+        "Star": 2,
+        "Field": 1
+      },
+      "B": {
+        "Tide": 2,
+        "Star": 0,
+        "Field": 2
+      }
+    },
+    "tie_priority": "B",
+    "settled": 9,
+    "ledger": [
+      {
+        "lot": 1,
+        "suit": "Tide",
+        "bids": [
+          1,
+          2
+        ],
+        "winner": "B",
+        "award": 3
+      },
+      {
+        "lot": 2,
+        "suit": "Field",
+        "bids": [
+          0,
+          1
+        ],
+        "winner": "B",
+        "award": 1
+      },
+      {
+        "lot": 3,
+        "suit": "Star",
+        "bids": [
+          2,
+          1
+        ],
+        "winner": "A",
+        "award": 2
+      },
+      {
+        "lot": 4,
+        "suit": "Field",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "A",
+        "award": 3
+      },
+      {
+        "lot": 5,
+        "suit": "Tide",
+        "bids": [
+          0,
+          0
+        ],
+        "winner": "B",
+        "award": 1
+      },
+      {
+        "lot": 6,
+        "suit": "Tide",
+        "bids": [
+          2,
+          2
+        ],
+        "winner": "A",
+        "award": 8
+      },
+      {
+        "lot": 7,
+        "suit": "Field",
+        "bids": [
+          0,
+          1
+        ],
+        "winner": "B",
+        "award": 4
+      },
+      {
+        "lot": 8,
+        "suit": "Star",
+        "bids": [
+          1,
+          0
+        ],
+        "winner": "A",
+        "award": 1
+      },
+      {
+        "lot": 9,
+        "suit": "Tide",
+        "bids": [
+          2,
+          0
+        ],
+        "winner": "A",
+        "award": 3
+      }
+    ],
+    "winner": "A"
+  },
+  "mail_final": {
+    "id": "5e8813ab5c2a4ec7b59b11792159a956",
+    "mode": "mail",
+    "points": [
+      12,
+      14
+    ],
+    "wallets": [
+      0,
+      1
+    ],
+    "books": {
+      "A": {
+        "Tide": 2,
+        "Star": 2,
+        "Field": 1
+      },
+      "B": {
+        "Tide": 2,
+        "Star": 0,
+        "Field": 2
+      }
+    },
+    "tie_priority": "A",
+    "settled": 9,
+    "ledger": [
+      {
+        "lot": 1,
+        "suit": "Star",
+        "bids": [
+          1,
+          0
+        ],
+        "winner": "A",
+        "award": 2
+      },
+      {
+        "lot": 2,
+        "suit": "Tide",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "A",
+        "award": 1
+      },
+      {
+        "lot": 3,
+        "suit": "Field",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "B",
+        "award": 3
+      },
+      {
+        "lot": 4,
+        "suit": "Tide",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "A",
+        "award": 1
+      },
+      {
+        "lot": 5,
+        "suit": "Tide",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "B",
+        "award": 4
+      },
+      {
+        "lot": 6,
+        "suit": "Field",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "A",
+        "award": 7
+      },
+      {
+        "lot": 7,
+        "suit": "Tide",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "B",
+        "award": 3
+      },
+      {
+        "lot": 8,
+        "suit": "Star",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "A",
+        "award": 1
+      },
+      {
+        "lot": 9,
+        "suit": "Field",
+        "bids": [
+          1,
+          1
+        ],
+        "winner": "B",
+        "award": 4
+      }
+    ],
+    "winner": "B"
+  },
+  "endgame_save_instead_of_bid": [
+    {
+      "bid": 0,
+      "guarantee": 3,
+      "counterbid": 0
+    },
+    {
+      "bid": 1,
+      "guarantee": -3,
+      "counterbid": 0
+    }
+  ],
+  "acceptance": "two full matches, replay, early opening, wrong salt, old opening, tampered match, terminal guard, seed variation and hand-derived endgame passed"
+}

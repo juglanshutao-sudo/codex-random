@@ -1,4 +1,5 @@
 """Single-partition, event-time resequencing. Frontier is exclusive."""
+from bisect import bisect_left, insort
 from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
@@ -12,11 +13,21 @@ class Event:
     value: object = None
 
 
-def nearest_rank(values, q):
-    if not values:
-        return None
-    index = (len(values) * q.numerator - 1) // q.denominator
-    return sorted(values)[index]
+class LagWindow:
+    """Exact sliding nearest-rank quantile with FIFO eviction and sorted lookup."""
+    def __init__(self, size, q):
+        self.fifo = deque(maxlen=size)
+        self.ordered = []
+        self.q = q
+
+    def observe(self, lag):
+        if len(self.fifo) == self.fifo.maxlen:
+            oldest = self.fifo[0]
+            del self.ordered[bisect_left(self.ordered, oldest)]
+        self.fifo.append(lag)
+        insort(self.ordered, lag)
+        index = (len(self.ordered) * self.q.numerator - 1) // self.q.denominator
+        return self.ordered[index]
 
 
 class Weir:
@@ -26,8 +37,7 @@ class Weir:
         if type(window) is not int or window < 1 or not 0 < q <= 1:
             raise ValueError("window must be positive and 0 < q <= 1")
         self.fixed = fixed
-        self.q = Fraction(q)
-        self.delays = deque(maxlen=window)
+        self.delays = None if fixed is not None else LagWindow(window, Fraction(q))
         self.heap = []
         self.count = 0
         self.maximum = self.frontier = self.arrival = None
@@ -51,8 +61,7 @@ class Weir:
         disorder = self.maximum - event.time
         lag = self.fixed
         if lag is None:
-            self.delays.append(disorder)
-            lag = nearest_rank(self.delays, self.q)
+            lag = self.delays.observe(disorder)
         proposed = self.maximum - lag
         self.frontier = proposed if before is None else max(before, proposed)
         emitted = []
