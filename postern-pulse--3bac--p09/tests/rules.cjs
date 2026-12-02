@@ -33,3 +33,12 @@ const custom={...r,incoming:{},stock:0};
 const pair={...start(),pieces:[{id:'P0',side:'P',x:1,y:0},{id:'R0',side:'R',x:2,y:1}]};
 assert.equal(advance(custom,pair,{lane:-1,gate:0}).pieces.length,2);
 console.log(JSON.stringify(traces,null,2));
+// A temporal tie between a midpoint and endpoint must resolve the midpoint first.
+const triple={...start(),pieces:[
+  {id:'P1',side:'P',x:1,y:0},{id:'R1',side:'R',x:2,y:0},{id:'R2',side:'R',x:3,y:0}
+]};
+const tripleResult=advance(custom,triple,{lane:-1,gate:0});
+assert.deepEqual(tripleResult.pieces.map(p=>p.id),['R2']);
+assert.deepEqual(tripleResult.events.map(e=>e.kind),['edge']);
+const cap={...start(),pieces:[{id:'P1',side:'P',x:2,y:0}]};
+assert.equal(advance(custom,cap,{lane:-1,gate:-1}).pieces[0].y,0);
