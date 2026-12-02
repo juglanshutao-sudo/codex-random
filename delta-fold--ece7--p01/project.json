@@ -5,10 +5,26 @@
   "purpose": "让数值研究者判断三点外推何时放大序列尾部误差，并分辨模型、测量和舍入的贡献。",
   "main_user_action": "运行 420 个预注册窗口，或输入一列迭代值，查看逐窗误差与扰动证书。",
   "core_mechanism": "Aitken Δ² 对有理单模、双模与振荡序列作三点外推，精确分离有限窗口近退化、输入舍入和 binary64 运算误差。",
-  "keywords": ["Aitken Δ²", "序列外推", "有理数", "近退化", "误差传播", "可复现实验"],
-  "status": "v1_review_pending",
-  "version": "V1",
+  "keywords": [
+    "Aitken Δ²",
+    "序列外推",
+    "有理数",
+    "近退化",
+    "误差传播",
+    "可复现实验"
+  ],
+  "status": "awaiting_independent_retest",
+  "version": "V3",
   "run": "python -B cli.py scan --summary",
   "review": "待三项独立科研审查",
-  "evidence": ["PROTOCOL.md", "evidence/cases.csv", "evidence/summary.json", "evidence/trace.csv", "evidence/pole-scan.png", "evidence/v1-files.sha256", "RESEARCH.md"]
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/cases.csv",
+    "evidence/summary.json",
+    "evidence/trace.csv",
+    "evidence/pole-scan.png",
+    "evidence/v1-files.sha256",
+    "RESEARCH.md",
+    "evidence/envelope.json"
+  ]
 }
