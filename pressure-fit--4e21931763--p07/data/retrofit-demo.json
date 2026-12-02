@@ -1,0 +1,86 @@
+{
+  "format": "pressure-fit/1",
+  "referencePa": 50,
+  "runs": [
+    {
+      "name": "模拟住宅 · 改造前",
+      "building": "模拟住宅 A",
+      "preparation": "同一密封边界",
+      "source": "解析幂律合成数据，非现场试验",
+      "stage": "before",
+      "direction": "negative",
+      "volumeM3": 300,
+      "pressureMode": "corrected",
+      "baselinePrePa": null,
+      "baselinePostPa": null,
+      "flowKind": "envelope",
+      "flowUnit": "L/s",
+      "readings": [
+        {
+          "pressure": -12,
+          "flow": 115.66331782
+        },
+        {
+          "pressure": -20,
+          "flow": 161.21198787
+        },
+        {
+          "pressure": -30,
+          "flow": 209.82471968
+        },
+        {
+          "pressure": -40,
+          "flow": 252.96872414
+        },
+        {
+          "pressure": -50,
+          "flow": 292.4545206
+        },
+        {
+          "pressure": -60,
+          "flow": 329.25027682
+        }
+      ]
+    },
+    {
+      "name": "模拟住宅 · 改造后",
+      "building": "模拟住宅 A",
+      "preparation": "同一密封边界",
+      "source": "解析幂律合成数据，非现场试验",
+      "stage": "after",
+      "direction": "negative",
+      "volumeM3": 300,
+      "pressureMode": "corrected",
+      "baselinePrePa": null,
+      "baselinePostPa": null,
+      "flowKind": "envelope",
+      "flowUnit": "m3/h",
+      "readings": [
+        {
+          "pressure": -12,
+          "flow": 325.86882586
+        },
+        {
+          "pressure": -20,
+          "flow": 454.19725278
+        },
+        {
+          "pressure": -30,
+          "flow": 591.15834067
+        },
+        {
+          "pressure": -40,
+          "flow": 712.71188368
+        },
+        {
+          "pressure": -50,
+          "flow": 823.95882326
+        },
+        {
+          "pressure": -60,
+          "flow": 927.62686686
+        }
+      ]
+    }
+  ]
+}
