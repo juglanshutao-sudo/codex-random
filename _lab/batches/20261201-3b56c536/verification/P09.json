@@ -1,0 +1,15 @@
+{
+  "slot": "P09",
+  "project": "projects/domino-scorebook--3b56c536--p09",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "dad209f8298a9d10474f9b54e14763359fa0f5e2",
+  "verify_argv": [
+    "python3",
+    "tools/verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:20.652338+00:00",
+  "output": "5 trial 62 seed (2, 2) rack [(2, 4), (3, 3), (4, 6), (0, 5), (2, 5)] histories 5 opt {'score': 18, 'moves': [['A', 'L', 'B', 5], ['C', 'L', 'D', 7], ['E', 'R', None, 6]]} greedy {'score': 7, 'moves': [['E', 'L', 'A', 6], ['D', 'L', 'B', 1]]}\n7 trial 25 seed (1, 1) rack [(2, 5), (3, 3), (2, 6), (1, 6), (5, 5), (4, 6), (1, 5)] histories 20 opt {'score': 26, 'moves': [['G', 'R', 'F', 6], ['A', 'R', 'E', 3], ['C', 'R', 'B', 7], ['D', 'L', None, 10]]} greedy {'score': 16, 'moves': [['D', 'L', 'E', 7], ['G', 'R', 'F', 6], ['A', 'R', 'C', 3]]}\n9 trial 59 seed (2, 4) rack [(4, 4), (0, 5), (2, 2), (2, 6), (0, 4), (2, 3), (6, 6), (5, 5), (2, 5)] histories 61 opt {'score': 28, 'moves': [['E', 'R', 'D', 1], ['B', 'R', 'A', 6], ['C', 'L', 'F', 3], ['I', 'L', 'G', 9], ['H', 'L', None, 9]]} greedy {'score': 19, 'moves': [['D', 'L', 'E', 7], ['G', 'L', 'H', 7], ['A', 'R', 'I', 5]]}\nChapter / terminal histories / optimum / greedy [\n  [ 'opening', 5, 18, 7 ],\n  [ 'crosscurrent', 20, 26, 16 ],\n  [ 'long-game', 61, 28, 19 ]\n]\nBest final score after a highest-gain first action: 19\n"
+}

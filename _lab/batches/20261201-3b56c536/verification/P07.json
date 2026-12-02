@@ -1,0 +1,16 @@
+{
+  "slot": "P07",
+  "project": "projects/caption-clearance--3b56c536--p07",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "b23661f212b3413b77ae0eedc39c88aadf0f12a2",
+  "verify_argv": [
+    "python",
+    "-B",
+    "tests/check.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:20.467873+00:00",
+  "output": "test_calibrated_margin_and_fail_closed (__main__.Check.test_calibrated_margin_and_fail_closed) ... ok\ntest_cli (__main__.Check.test_cli) ... ok\ntest_complete_wrapping (__main__.Check.test_complete_wrapping) ... ok\ntest_crossing (__main__.Check.test_crossing) ... ok\ntest_crowd (__main__.Check.test_crowd) ... ok\ntest_edges_and_lock (__main__.Check.test_edges_and_lock) ... ok\ntest_invalid (__main__.Check.test_invalid) ... ok\ntest_lock_uncertainty (__main__.Check.test_lock_uncertainty) ... ok\ntest_oracle (__main__.Check.test_oracle) ... ok\ntest_preserve (__main__.Check.test_preserve) ... ok\ntest_saved_native_evidence (__main__.Check.test_saved_native_evidence) ... ok\ntest_studio (__main__.Check.test_studio) ... ok\ntest_unsupported (__main__.Check.test_unsupported) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.120s\n\nOK\n"
+}

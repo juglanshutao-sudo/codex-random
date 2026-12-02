@@ -3,17 +3,15 @@
 import argparse
 import io
 import json
-import os
 import sys
-import tempfile
-from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from fontTools.ttLib import TTFont
 
-from census import (MAX_FONT_BYTES, MAX_SCALARS, NORMALIZATIONS, ORACLE_LIMIT, SCHEMA,
+from publishing import locked_parents, publish
+from census import (MAX_FONT_BYTES, MAX_SCALARS, NORMALIZATIONS, ORACLE_LIMIT, RANKED_SCHEMA, SCHEMA,
                     bounded_bytes, exhaustive, get_request, label, load_faces, make_report,
                     parse_paths, valid_scalar)
 
@@ -32,45 +30,26 @@ def unique_keys(pairs):
     return result
 
 
-def atomic_write(path, data):
-    path = Path(path)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        tmp_path = Path(tmp.name)
-    try:
-        tmp_path.write_bytes(data)
-        os.replace(tmp_path, path)
-    finally:
-        tmp_path.unlink(missing_ok=True)
-
-
 def output_json(content):
     return (json.dumps(content, indent=2, ensure_ascii=True) + "\n").encode("ascii")
-
-
-def guard_paths(outputs, inputs):
-    targets = [Path(p).resolve() for p in outputs if p is not None]
-    sources = {Path(p).resolve() for p in inputs if p is not None}
-    if sources.intersection(targets) or len(set(targets)) != len(targets):
-        raise ValueError("output paths must be distinct from one another and all inputs")
 
 
 def solve(args, paths):
     if bool(args.sign_key) != bool(args.signature):
         raise ValueError("use --sign-key and --signature together")
-    guard_paths([args.output, args.signature], [*paths.values(), args.text_file, args.repertoire, args.sign_key])
     points = get_request(args, args.normalize)
     faces = load_faces(paths, points)
-    report = make_report(faces, points, args.normalize, args.nodes)
+    order = args.ranked_order.split(",") if args.ranked_order is not None else None
+    report = make_report(faces, points, args.normalize, args.nodes, order)
+    data = output_json(report)
+    outputs = [(args.output, data)] if args.output else []
     if args.sign_key:
         key = serialization.load_pem_private_key(bounded_bytes(args.sign_key, 16 << 10), password=None)
         if not isinstance(key, Ed25519PrivateKey):
             raise ValueError("signing requires an unencrypted Ed25519 PEM private key")
-        atomic_write(args.signature, key.sign(canonical(report)))
-    data = output_json(report)
-    if args.output:
-        atomic_write(args.output, data)
-    else:
-        sys.stdout.buffer.write(data)
+        outputs.append((args.signature, key.sign(canonical(report))))
+    inputs = [*paths.values(), args.text_file, args.repertoire, args.sign_key]
+    publish(outputs, inputs, stdout_data=None if args.output else data)
 
 
 def verify_independent(report, paths, faces, points):
@@ -113,16 +92,17 @@ def verify_independent(report, paths, faces, points):
 def verify(args, paths):
     if bool(args.trusted_key) != bool(args.signature):
         raise ValueError("use --trusted-key and --signature together")
-    report = json.loads(bounded_bytes(args.report, 64 << 20), object_pairs_hook=unique_keys)
-    if args.trusted_key:
-        key = serialization.load_pem_public_key(bounded_bytes(args.trusted_key, 16 << 10))
-        if not isinstance(key, Ed25519PublicKey):
-            raise ValueError("verification requires an Ed25519 PEM public key")
-        try:
-            key.verify(bounded_bytes(args.signature, 1024), canonical(report))
-        except InvalidSignature as exc:
-            raise ValueError("signature does not match trusted key and evidence") from exc
-    if not isinstance(report, dict) or report.get("schema") != SCHEMA:
+    with locked_parents([args.report, args.signature] if args.signature else [], exclusive=False):
+        report = json.loads(bounded_bytes(args.report, 64 << 20), object_pairs_hook=unique_keys)
+        if args.trusted_key:
+            key = serialization.load_pem_public_key(bounded_bytes(args.trusted_key, 16 << 10))
+            if not isinstance(key, Ed25519PublicKey):
+                raise ValueError("verification requires an Ed25519 PEM public key")
+            try:
+                key.verify(bounded_bytes(args.signature, 1024), canonical(report))
+            except InvalidSignature as exc:
+                raise ValueError("signature does not match trusted key and evidence") from exc
+    if not isinstance(report, dict) or report.get("schema") not in (SCHEMA, RANKED_SCHEMA):
         raise ValueError("unsupported evidence schema")
     labels = report.get("requested")
     if not isinstance(labels, list) or len(labels) > MAX_SCALARS:
@@ -139,7 +119,15 @@ def verify(args, paths):
     if expected_points is not None and expected_points != points:
         raise ValueError("supplied repertoire differs from evidence")
     faces = load_faces(paths, points)
-    expected = make_report(faces, points, normal, budget)
+    order = None
+    if report["schema"] == RANKED_SCHEMA:
+        comparison = report.get("ranked_comparison")
+        if not isinstance(comparison, dict) or not isinstance(comparison.get("order"), list):
+            raise ValueError("missing ranked comparison order")
+        order = comparison["order"]
+    if args.ranked_order is not None and args.ranked_order.split(",") != order:
+        raise ValueError("supplied ranked order differs from evidence")
+    expected = make_report(faces, points, normal, budget, order)
     if canonical(report) != canonical(expected):
         raise ValueError("evidence diverges from the supplied files or deterministic search replay")
     check = verify_independent(report, paths, faces, points)
@@ -155,6 +143,8 @@ def parser():
         sub = commands.add_parser(name, help=helptext)
         sub.add_argument("--font", action="append", required=True, metavar="ID=PATH",
                          help="local single-face TTF/OTF candidate (repeat for every face)")
+        sub.add_argument("--ranked-order", metavar="ID,ID,...",
+                         help="compare (or verify) the given priority order, including all candidates once")
         inputs = sub.add_mutually_exclusive_group(required=name == "solve")
         inputs.add_argument("--text", help="literal text, including whitespace")
         inputs.add_argument("--text-file", help="UTF-8 corpus, including trailing line endings")

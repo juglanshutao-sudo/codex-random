@@ -1,0 +1,16 @@
+{
+  "slot": "P02",
+  "project": "projects/burst-or-step--3b56c536--p02",
+  "commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "tree": "53e77a513d049b3d89377a1679dda985c79d93da",
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "returncode": 0,
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "utc": "2026-12-02T02:14:19.648523+00:00",
+  "output": "PASS 432 independent cut-mask oracle comparisons plus path reconstruction\nPASS 100 independent unrestricted boundary-assignment comparisons\nPASS 5,184 held-out penalty/cap observations and 18 threshold comparisons\nPASS 816 reproduced trial rows, matched control fits, CLI and V0 checks\n"
+}

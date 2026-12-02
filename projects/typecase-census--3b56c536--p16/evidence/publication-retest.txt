@@ -1,0 +1,30 @@
+solve ('--text', 'a', '--output', PosixPath('/tmp/tmpjmrqyn8v/audit.json'), '--sign-key', PosixPath('/tmp/tmpjmrqyn8v/key'), '--signature', PosixPath('/tmp/tmpjmrqyn8v/audit.sig')) 0 
+verify (PosixPath('/tmp/tmpjmrqyn8v/audit.json'), '--trusted-key', PosixPath('/tmp/tmpjmrqyn8v/pub'), '--signature', PosixPath('/tmp/tmpjmrqyn8v/audit.sig')) 0 {
+  "verified": true,
+  "signature": "trusted key verified",
+  "external_repertoire_checked": false,
+  "reported_status": "optimal",
+  "optimality_check": {
+    "method": "exhaustive subsets",
+    "optimal_size": 1,
+    "lexicographic_optimum": [
+      "A"
+    ]
+  }
+}
+solve ('--text', 'b', '--output', PosixPath('/tmp/tmpjmrqyn8v/not-created/audit.json'), '--sign-key', PosixPath('/tmp/tmpjmrqyn8v/key'), '--signature', PosixPath('/tmp/tmpjmrqyn8v/audit.sig')) 2 typecase: [Errno 2] No such file or directory: '/tmp/tmpjmrqyn8v/not-created'
+Existing signature bytes preserved on error? True
+verify (PosixPath('/tmp/tmpjmrqyn8v/audit.json'), '--trusted-key', PosixPath('/tmp/tmpjmrqyn8v/pub'), '--signature', PosixPath('/tmp/tmpjmrqyn8v/audit.sig')) 0 {
+  "verified": true,
+  "signature": "trusted key verified",
+  "external_repertoire_checked": false,
+  "reported_status": "optimal",
+  "optimality_check": {
+    "method": "exhaustive subsets",
+    "optimal_size": 1,
+    "lexicographic_optimum": [
+      "A"
+    ]
+  }
+}
+Post-failure verification exit 0
