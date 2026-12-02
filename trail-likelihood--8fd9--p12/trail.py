@@ -115,6 +115,12 @@ def group(data, split):
     return selected
 
 
+def observation_hash(trace):
+    """Identify a coordinate sequence independently of labels, source names and split."""
+    pairs = [finite_pair((point["x"], point["y"])) for point in trace["points"]]
+    return digest([[float(value or 0).hex() for value in pair] for pair in pairs])
+
+
 def fit(data):
     net = Network(data['network'])
     train = group(data, 'train')
@@ -141,6 +147,7 @@ def fit(data):
             'sigma_m':max(.1, math.sqrt(statistics.mean(x*x for x in distances))),
             'edge_prob':{e:{f:n/sum(row.values()) for f,n in row.items()} for e,row in counts.items()},
             'beta_m':max(.1,statistics.mean(deltas)), 'network_hash':net.fingerprint,
+            'training_observation_hashes':sorted({observation_hash(t) for t in train}),
             'train_hash':digest(train), 'train_ids':[t['id'] for t in train], 'n_emissions':len(distances),
             'n_transitions':len(deltas), 'training_source':data.get('source',{}).get('kind','unspecified'),
             'edits_hash':digest(data.get('edits',[]))}
@@ -220,6 +227,16 @@ def evaluate(data, model):
     test = group(data, 'test')
     if set(model['train_ids']) & {t['id'] for t in test}:
         raise ValueError('overlapping training and evaluation ids')
+    known = model.get("training_observation_hashes")
+    if known is None:
+        # V1 models carry a fingerprint of the whole training partition.
+        original = [t for t in data["traces"] if t["split"] == "train"]
+        if digest(original) == model["train_hash"]:
+            known = [observation_hash(t) for t in original]
+    if known is not None and set(known).intersection(observation_hash(t) for t in test):
+        raise ValueError("overlapping training and evaluation observations")
+    holdout_check = "ids-and-observations" if known is not None else "ids-only: legacy training coordinates unavailable"
+
     if model['train_hash'] != digest(group(data,'train')):
         raise ValueError('model and current training revision differ; retrain')
     net = Network(data['network'])
@@ -236,7 +253,7 @@ def evaluate(data, model):
                      'errors':[{'index':i,'truth':e,'matched':r['edge'],'margin_nats':r['margin_nats']}
                                for i,(r,e) in enumerate(zip(output,labels)) if r['edge']!=e]})
     size = sum(r['n'] for r in rows)
-    return {'model_hash':digest(model),'test_hash':digest(test),'points':size,
+    return {'holdout_check':holdout_check,'model_hash':digest(model),'test_hash':digest(test),'points':size,
             'nearest_accuracy':sum(r['nearest_correct'] for r in rows)/size,
             'viterbi_accuracy':sum(r['viterbi_correct'] for r in rows)/size,'traces':rows}
 
