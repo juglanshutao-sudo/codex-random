@@ -1,0 +1,124 @@
+{
+  "event": "林间夜赛 · 公开教学例与原创演练",
+  "courses": {
+    "教学线": [
+      "31",
+      "45",
+      "32"
+    ],
+    "环线": [
+      "31",
+      "45",
+      "31",
+      "32"
+    ],
+    "A": [
+      "31",
+      "45",
+      "32"
+    ],
+    "B": [
+      "31",
+      "47",
+      "32"
+    ],
+    "替代线": [
+      "31",
+      {
+        "code": "45",
+        "also": [
+          "145"
+        ],
+        "reason": "演练设备记录 R17，第二站启用备用 145"
+      },
+      "32"
+    ]
+  },
+  "classes": {
+    "教学": [
+      "教学线"
+    ],
+    "回访": [
+      "环线"
+    ],
+    "短程": [
+      "A",
+      "B"
+    ],
+    "备用": [
+      "替代线"
+    ]
+  },
+  "runs": {
+    "EXTRA": {
+      "card": "5001",
+      "class": "教学",
+      "assigned": "教学线",
+      "coverage": "raw",
+      "note": "与俱乐部教材的额外打点例相同。"
+    },
+    "ORDER": {
+      "card": "5001",
+      "class": "教学",
+      "assigned": "教学线",
+      "coverage": "raw",
+      "note": "同一张示例卡的第二趟。"
+    },
+    "RETURN": {
+      "card": "5002",
+      "class": "回访",
+      "assigned": "环线",
+      "coverage": "raw",
+      "note": "少刷一次 31。"
+    },
+    "REPAIR": {
+      "card": "5003",
+      "class": "回访",
+      "assigned": "环线",
+      "coverage": "raw",
+      "note": "回到漏访站后重新按序刷完，跨午夜。"
+    },
+    "FORK": {
+      "card": "5004",
+      "class": "短程",
+      "assigned": null,
+      "coverage": "raw",
+      "note": "两种分叉均有完整记录，原始指派待确认。"
+    },
+    "WRONGLINE": {
+      "card": "5005",
+      "class": "短程",
+      "assigned": "A",
+      "coverage": "raw",
+      "note": "报名表指派 A，地图需赛后核对。"
+    },
+    "SPARE": {
+      "card": "5006",
+      "class": "备用",
+      "assigned": "替代线",
+      "coverage": "raw",
+      "note": "备用设备启用范围只限该应访位置。"
+    },
+    "GAP": {
+      "card": "5007",
+      "class": "短程",
+      "assigned": null,
+      "coverage": "raw",
+      "note": "缺失分叉点，两线并列。"
+    },
+    "FILTERED": {
+      "card": "5008",
+      "class": "教学",
+      "assigned": "教学线",
+      "coverage": "filtered",
+      "note": "上游导出已去掉额外记录。"
+    },
+    "DOUBLE": {
+      "card": "5009",
+      "class": "回访",
+      "assigned": "环线",
+      "coverage": "raw",
+      "note": "第二次到站时相邻两次打卡。"
+    }
+  }
+}

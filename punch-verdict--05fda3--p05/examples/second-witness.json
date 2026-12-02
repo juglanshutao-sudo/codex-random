@@ -1,0 +1,118 @@
+{
+  "format": "punch-verdict/1",
+  "event": "林间夜赛 · 公开教学例与原创演练",
+  "manifest_sha256": "6c1d33ba24e2c52a86a8f6a700c20235712ddbe7d42e74208eb01610d745272b",
+  "punches_sha256": "a389983434877953bb90f0b6e57bf1f882b4eb240d98607fa7133701dd1a6c09",
+  "runs": [
+    {
+      "run": "DOUBLE",
+      "card": "5009",
+      "class": "回访",
+      "assigned": "环线",
+      "coverage": "raw",
+      "note": "第二次到站时相邻两次打卡。",
+      "decision": "assigned_sequence_complete",
+      "complete_routes": [
+        "环线"
+      ],
+      "fewest_missing_routes": [
+        "环线"
+      ],
+      "punches": [
+        {
+          "line": 32,
+          "code": "31",
+          "time": "2026-04-18T20:30:00+08:00"
+        },
+        {
+          "line": 33,
+          "code": "45",
+          "time": "2026-04-18T20:33:00+08:00"
+        },
+        {
+          "line": 34,
+          "code": "31",
+          "time": "2026-04-18T20:36:00+08:00"
+        },
+        {
+          "line": 35,
+          "code": "31",
+          "time": "2026-04-18T20:39:00+08:00"
+        },
+        {
+          "line": 36,
+          "code": "32",
+          "time": "2026-04-18T20:42:00+08:00"
+        }
+      ],
+      "routes": {
+        "环线": {
+          "required": 4,
+          "matched": 4,
+          "missing": 0,
+          "explanation_count": "2",
+          "witness": {
+            "number": "2",
+            "visits": [
+              {
+                "position": 1,
+                "code": "31",
+                "accepts": [
+                  "31"
+                ],
+                "punch": {
+                  "line": 32,
+                  "code": "31",
+                  "time": "2026-04-18T20:30:00+08:00"
+                }
+              },
+              {
+                "position": 2,
+                "code": "45",
+                "accepts": [
+                  "45"
+                ],
+                "punch": {
+                  "line": 33,
+                  "code": "45",
+                  "time": "2026-04-18T20:33:00+08:00"
+                }
+              },
+              {
+                "position": 3,
+                "code": "31",
+                "accepts": [
+                  "31"
+                ],
+                "punch": {
+                  "line": 35,
+                  "code": "31",
+                  "time": "2026-04-18T20:39:00+08:00"
+                }
+              },
+              {
+                "position": 4,
+                "code": "32",
+                "accepts": [
+                  "32"
+                ],
+                "punch": {
+                  "line": 36,
+                  "code": "32",
+                  "time": "2026-04-18T20:42:00+08:00"
+                }
+              }
+            ],
+            "extras": [
+              {
+                "line": 34,
+                "code": "31",
+                "time": "2026-04-18T20:36:00+08:00"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
