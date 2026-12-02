@@ -1,0 +1,62 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "task_id": "dot-v4-atlas-p12-collation-final",
+  "revision": 1,
+  "mode": "final_review",
+  "author": "/root/p12",
+  "independent_reviewer": "/root/edition_audit",
+  "acceptance": "Final reviewer acknowledged r1, baseline and candidate, extracted each exact project tree through Git, and reported the following independent results.",
+  "candidate": "f913dbde4c2a2c411041d1975a7100864e0a416d",
+  "coordinator_additional_check": "24 insertion/deletion controls with mixed cyclic words and protected spans passed on the candidate; the baseline failed an interior protected-span case.",
+  "observation": {
+    "task_id": "dot-v4-atlas-p12-collation-final",
+    "revision": 1,
+    "batch_id": "20261201-atlas-6e2fc8",
+    "project_id": "20261201-atlas-6e2fc8-P12",
+    "reviewer": "/root/edition_audit",
+    "independent_of_implementation": true,
+    "decision": "pass",
+    "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+    "candidate": "f913dbde4c2a2c411041d1975a7100864e0a416d",
+    "candidate_tree": "97120094987df4040e029ace86072905adeb67b1",
+    "method": "Isolated copies from git archive of each exact commit:project subtree. Executed public inventory.py commands and reopened the generated proof files.",
+    "commands": [
+      "git archive <full-commit>:room-inventory--6e2fc8--p12",
+      "python inventory.py shift author.json shifted.json --by 1",
+      "python inventory.py collate author.json insert.json insert-collation.txt",
+      "python inventory.py collate insert.json shifted.json deletion-collation.txt",
+      "python acceptance.py",
+      "python inventory.py collate mixed-source.json mixed-revised.json mixed.txt",
+      "python -m unittest discover -s tests -v",
+      "python inventory.py collate room.json edition/right.json original.txt",
+      "python inventory.py export room.json original-reprint",
+      "diff -r baseline/edition candidate/edition"
+    ],
+    "original_six": {
+      "baseline_failed": 6,
+      "candidate_passed": 6
+    },
+    "fresh_mixed_manuscript": {
+      "verified_coordinates_and_classifications": 13,
+      "examples": [
+        "保护词 小姨 → 阿姨（原8–9／副13–14），晚报与纸箱保留，另添邮戳、删鞋带。",
+        "器物词位添入、按环换词、偏离原词环的手改及钥匙词位删去均定位正确。",
+        "两枚同形保护词增加为三枚，两次独立运行的校样字节一致，前两枚配对，第三枚列为添入。"
+      ]
+    },
+    "regressions_passed": 19,
+    "reference": {
+      "edition_files_identical": 8,
+      "regenerated_non_pdf_files_identical": 7,
+      "original_collation_sha256": "f7713b8be845e23b77a1c58751ee3c43086de78756760999a3afc8f45c1cc919",
+      "shipped_pdf_sha256": "aef8bbf6c926eba0d07aec82b49ff3a480137f7e5feef43e50651b7501a4b22b"
+    },
+    "limit": "相同重复词或整体重排的实际编辑历史仍须作者判断。此次未制作实体纸样。"
+  },
+  "state": {
+    "dispatch": "finished",
+    "development": "candidate saved",
+    "review": "passed in scope",
+    "storage": "work branch verified; normal integration pending"
+  }
+}
