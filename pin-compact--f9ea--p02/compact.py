@@ -41,7 +41,7 @@ class Move:
     size: int
 
 
-def candidates(state, pins, remaining):
+def candidates(state, pins, remaining, region_only=False):
     """Enumerate valid endpoints; source overlap is permitted by atomic copy."""
     for handle, source, size in blocks(state):
         if handle == "." or handle in pins or size > remaining:
@@ -51,6 +51,8 @@ def candidates(state, pins, remaining):
             if marker != ".":
                 continue
             for dest in range(start, start + length - size + 1):
+                if region_only and any(byte in pins for byte in state[min(source, dest):max(source, dest)]):
+                    continue
                 if source != dest:
                     result = vacant[:dest] + handle * size + vacant[dest + size:]
                     yield Move(handle, source, dest, size), result
@@ -71,12 +73,12 @@ def stable(state, pins, budget):
     return moves
 
 
-def greedy(state, pins, budget):
+def greedy(state, pins, budget, region_only=False):
     moves = []
     while budget:
         current = shape(state)
         choice = None
-        for move, result in candidates(state, pins, budget):
+        for move, result in candidates(state, pins, budget, region_only):
             geometry = shape(result)
             if geometry <= current:
                 continue
@@ -91,7 +93,7 @@ def greedy(state, pins, budget):
     return moves
 
 
-def exact(state, pins, budget):
+def exact(state, pins, budget, region_only=False):
     """Dijkstra over legal layouts; objective max run, then minimum bytes."""
     if len(state) > 12 or budget > 6:
         raise ValueError("exact search supports heaps up to 12 bytes and budgets up to 6")
@@ -108,7 +110,7 @@ def exact(state, pins, budget):
         score = (shape(state)[0], -cost)
         if score > best:
             best, best_state = score, state
-        for move, result in candidates(state, pins, budget - cost):
+        for move, result in candidates(state, pins, budget - cost, region_only):
             next_cost = cost + move.size
             if next_cost < distance.get(result, budget + 1):
                 distance[result] = next_cost

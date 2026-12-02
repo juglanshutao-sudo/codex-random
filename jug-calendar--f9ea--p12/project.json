@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P12",
+  "category": "G",
+  "title": "容器量取证明器 · Jug Calendar",
+  "directory": "jug-calendar--f9ea--p12",
+  "owner": "/root/p12",
+  "purpose": "供离散算法课教学与可复核的水壶最短路线作业使用。",
+  "main_user_action": "输入容量、起态与具名或任意杯目标，求最短操作序列，再回放与独立检查。",
+  "core_mechanism": "多目标层次搜索和精确路径计数，守恒回放及封闭集不可达证书。",
+  "keywords": ["广度优先搜索", "最短路计数", "水壶问题", "不可达证明", "回放"],
+  "artifact": "jug.py",
+  "run": "python3 jug.py solve examples/uva571.json",
+  "evidence": "README.md",
+  "version": "V1",
+  "status": "V1_review_pending"
+}

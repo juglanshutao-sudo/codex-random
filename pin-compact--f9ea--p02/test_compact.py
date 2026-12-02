@@ -1,11 +1,12 @@
 import unittest
 from itertools import product
 
-from compact import Move, compare, replay, shape, validate
+from compact import Move, compare, greedy, replay, shape, validate
+from followup import frontier
 from run import cases, generate
 
 
-def brute(layout, pins, budget):
+def brute(layout, pins, budget, region_only=False):
     """Reference recursion over object rectangles, with no production move code."""
     names = sorted(set(layout) - {"."})
     sizes = tuple(layout.count(name) for name in names)
@@ -22,6 +23,8 @@ def brute(layout, pins, budget):
                 continue
             available = empty | set(range(old, old + size))
             for new in range(len(layout) - size + 1):
+                if region_only and any(min(old, new) < layout.index(pin) < max(old, new) for pin in pins):
+                    continue
                 if new != old and set(range(new, new + size)) <= available:
                     placed = locations[:k] + (new,) + locations[k + 1:]
                     best = max(best, visit(placed, paid + size))
@@ -71,6 +74,32 @@ class CompactionTests(unittest.TestCase):
                 validate(layout, pins, budget)
         with self.assertRaisesRegex(ValueError, "exact search"):
             compare("." * 13, "", 1, True)
+
+    def test_matched_greedy_with_two_pins(self):
+        for layout, pins in [(".aP.", "P"), ("a.Q..bbP.c", "PQ"), ("..a..b", "")]:
+            result = replay(layout, pins, 4, greedy(layout, pins, 4, region_only=True))
+            for move in result["moves"]:
+                for pin in pins:
+                    self.assertEqual(move["source"] < layout.index(pin), move["dest"] < layout.index(pin))
+            if not pins:
+                self.assertEqual(result, replay(layout, pins, 4, greedy(layout, pins, 4)))
+        self.assertEqual(greedy(".aP.", "P", 1, region_only=True), [])
+
+    def test_both_exact_frontiers_against_rectangles(self):
+        for case in cases():
+            if case["family"] != "oracle":
+                continue
+            layout, pins = case["layout"], case["pins"]
+            for row in frontier(layout, pins, 4):
+                for name in ("regional", "unrestricted"):
+                    expected = brute(layout, pins, row["budget"], region_only=name == "regional")
+                    observed = row[name]
+                    self.assertEqual((observed["largest"], -observed["copied"]), expected)
+
+    def test_gen_boundary_pin(self):
+        self.assertEqual(generate(3, 9, 0, 2)[:2], "PP")
+        self.assertEqual(generate(3, 9, 7, 2)[7:], "PP")
+        self.assertEqual(len(generate(3, 9, 0, 2)), 9)
 
     def test_paired_inputs(self):
         rows = [r for r in cases() if r["family"] == "primary"]

@@ -7,15 +7,18 @@ import string
 from pathlib import Path
 from statistics import mean
 
-from compact import compare, shape
+from compact import compare, greedy, replay, shape
+from followup import ablation, frontier, archived_frontiers
+
+ARCHIVE = Path(__file__).parent / "evidence/v1/layouts.json"
 
 
 def generate(seed, capacity, pin_start, pin_size):
     rng = random.Random(seed)
     alphabet = iter(string.ascii_lowercase)
     memory = []
-    for region in (pin_start, capacity - pin_start - pin_size):
-        if len(memory) == pin_start:
+    for side, region in enumerate((pin_start, capacity - pin_start - pin_size)):
+        if side == 1:
             memory.extend("P" * pin_size)
         remaining = region
         while remaining:
@@ -50,14 +53,14 @@ def cases():
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def study(out):
     out.mkdir(parents=True, exist_ok=True)
     inputs = list(cases())
     rows = []
-    with (out / "moves.jsonl").open("w", encoding="utf-8") as plans:
+    with (out / "moves.jsonl").open("w", encoding="utf-8", newline="\n") as plans:
         for case in inputs:
             result = compare(case["layout"], case["pins"], case["budget"], case["family"] != "primary")
             plans.write(json.dumps({**case, "result": result}, separators=(",", ":")) + "\n")
@@ -108,14 +111,32 @@ def main():
     one.add_argument("--pins", default="", help="handles which cannot move")
     one.add_argument("--budget", type=int, required=True)
     one.add_argument("--exact", action="store_true", help="enumerate reachable states for a small heap")
+    one.add_argument("--regions", action="store_true", help="also inspect the pin-region-restricted greedy plan")
     suite = sub.add_parser("study", help="regenerate all registered data")
     suite.add_argument("--out", required=True, type=Path)
+    post = sub.add_parser("ablation", help="compare matched greedy policies on the frozen input archive")
+    post.add_argument("--out", required=True, type=Path)
+    front = sub.add_parser("frontier", help="enumerate optimal regional and unrestricted plans at each budget")
+    front.add_argument("layout", help="small heap as in inspect")
+    front.add_argument("--pins", default="")
+    front.add_argument("--budget", type=int, required=True, help="largest budget to explore (0..6)")
+    fixed = sub.add_parser("frontiers", help="export exact policy frontiers for all 16 frozen small heaps")
+    fixed.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.command == "study":
             output = study(args.out)
+        elif args.command == "ablation":
+            output = ablation(ARCHIVE, args.out)
+        elif args.command == "frontiers":
+            output = archived_frontiers(ARCHIVE, args.out)
+        elif args.command == "frontier":
+            output = frontier(args.layout, args.pins, args.budget)
         else:
             output = compare(args.layout, args.pins, args.budget, args.exact)
+            if args.regions:
+                moves = greedy(args.layout, args.pins, args.budget, region_only=True)
+                output["regional"] = replay(args.layout, args.pins, args.budget, moves)
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(json.dumps(output, indent=2))
