@@ -1,0 +1,171 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "observed_at": "2026-12-02T18:48:47.157433+00:00",
+  "projects": [
+    {
+      "slot": "P01",
+      "title": "最后一层化石",
+      "path": "fossil-last-bed--4e21931763--p01",
+      "snapshots": [
+        {
+          "commit": "0b697bb7f733b44ad19645ac619c5c38d52bda86",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "awaiting_independent_review",
+      "run": "python lastbed.py data/effort.csv data/fossils.csv",
+      "demo": "demo.html",
+      "written_review_files": [
+        "reviews/P01/method.md",
+        "reviews/P01/sources.md",
+        "reviews/P01/visual.md"
+      ]
+    },
+    {
+      "slot": "P02",
+      "title": "只升不降的存储页",
+      "path": "monotone-page--4e21931763--p02",
+      "snapshots": [
+        {
+          "commit": "a44ad1206315b898d8495e49d3498c8810681c1c",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "待独立审查",
+      "run": "python -B wom.py compare",
+      "demo": "examples/replay.json",
+      "written_review_files": [
+        "reviews/P02/method.md",
+        "reviews/P02/sources.md"
+      ]
+    },
+    {
+      "slot": "P03",
+      "title": "相步失准以后",
+      "path": "fringe-detune--4e21931763--p03",
+      "snapshots": [
+        {
+          "commit": "5416e984c5db6a923cf1ca4b7ae980b20ba620a2",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "V1 待独立评审",
+      "run": "python experiment.py case --out /tmp/fringe-example",
+      "demo": "evidence/plate.png",
+      "written_review_files": [
+        "reviews/P03/method.md",
+        "reviews/P03/sources.md",
+        "reviews/P03/visual.md"
+      ]
+    },
+    {
+      "slot": "P04",
+      "title": "磁鼓的下一扇窗",
+      "path": "drum-window--4e21931763--p04",
+      "snapshots": [
+        {
+          "commit": "1dc3ac60ecd36e2bac0da6e510c4cc45ae296091",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "awaiting_independent_review",
+      "run": "python drum.py examples/counterflow.json",
+      "demo": "demo.html",
+      "written_review_files": [
+        "reviews/P04/visual.md"
+      ]
+    },
+    {
+      "slot": "P05",
+      "title": "一条断面的流量",
+      "path": "wading-section--4e21931763--p05",
+      "snapshots": [
+        {
+          "commit": "e5bb4b6a3785dca2bffc6dede5f5c3b7b5272ba4",
+          "stage": "V1"
+        }
+      ],
+      "local_frozen_status": "v1-awaiting-independent-review",
+      "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
+      "demo": "evidence/deer-creek/section.svg",
+      "written_review_files": []
+    },
+    {
+      "slot": "P06",
+      "title": "后台换装工作单",
+      "path": "wardrobe-track--4e21931763--p06",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P07",
+      "title": "气密试验归算台",
+      "path": "pressure-fit--4e21931763--p07",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P08",
+      "title": "泳池排道簿",
+      "path": "lane-draw--4e21931763--p08",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P09",
+      "title": "退潮换壳局",
+      "path": "shell-after-tide--4e21931763--p09",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P10",
+      "title": "夜班的两台打字机",
+      "path": "night-shift-duet--4e21931763--p10",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P11",
+      "title": "省道搬家",
+      "path": "dart-apex-studio--4e21931763--p11",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P12",
+      "title": "末班车从书里开过",
+      "path": "last-train-peepshow--4e21931763--p12",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P13",
+      "title": "端口二重奏",
+      "path": "port-duet--4e21931763--p13",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P14",
+      "title": "三角通行税",
+      "path": "triangle-toll--4e21931763--p14",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P15",
+      "title": "黑白转色谱",
+      "path": "inkphase-discs--4e21931763--p15",
+      "snapshots": [],
+      "written_review_files": []
+    },
+    {
+      "slot": "P16",
+      "title": "递降印契",
+      "path": "descent-seal--4e21931763--p16",
+      "snapshots": [],
+      "written_review_files": []
+    }
+  ]
+}
