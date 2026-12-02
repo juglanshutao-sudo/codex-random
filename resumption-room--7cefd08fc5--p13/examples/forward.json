@@ -1,0 +1,14 @@
+{
+  "handle": {
+    "handle": {"add": [10, {"perform": ["pick", 2]}]},
+    "return": ["x", {"add": [100, {"var": "x"}]}],
+    "ops": {}
+  },
+  "return": ["x", {"add": [1000, {"var": "x"}]}],
+  "ops": {
+    "pick": ["p", "k", {"add": [
+      {"resume": ["k", {"var": "p"}]},
+      {"resume": ["k", {"add": [{"var": "p"}, 1]}]}
+    ]}]
+  }
+}

@@ -1,0 +1,7 @@
+capture k1 pick 2  at /handle/handle/add/1  handler <root>
+        next → sum@/handle/handle → handler@/handle → handler@<root>
+resume  k1.1  2  at /ops/pick/2/add/0  handler <root>
+reply   k1.1  1112  at /ops/pick/2/add/0  handler <root>
+resume  k1.2  3  at /ops/pick/2/add/1  handler <root>
+reply   k1.2  1113  at /ops/pick/2/add/1  handler <root>
+result  2225   (49 transitions)

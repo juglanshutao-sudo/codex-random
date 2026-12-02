@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "value": 2225,
+  "steps": 49,
+  "events": [
+    {
+      "event": "capture",
+      "source": "/handle/handle/add/1",
+      "handler": "",
+      "capture": 1,
+      "op": "pick",
+      "value": 2,
+      "frames": [
+        {
+          "tag": "sum",
+          "source": "/handle/handle"
+        },
+        {
+          "tag": "handler",
+          "source": "/handle"
+        },
+        {
+          "tag": "handler",
+          "source": ""
+        }
+      ]
+    },
+    {
+      "event": "resume",
+      "source": "/ops/pick/2/add/0",
+      "handler": "",
+      "capture": 1,
+      "call": 1,
+      "value": 2
+    },
+    {
+      "event": "reply",
+      "source": "/ops/pick/2/add/0",
+      "handler": "",
+      "capture": 1,
+      "call": 1,
+      "value": 1112
+    },
+    {
+      "event": "resume",
+      "source": "/ops/pick/2/add/1",
+      "handler": "",
+      "capture": 1,
+      "call": 2,
+      "value": 3
+    },
+    {
+      "event": "reply",
+      "source": "/ops/pick/2/add/1",
+      "handler": "",
+      "capture": 1,
+      "call": 2,
+      "value": 1113
+    }
+  ]
+}
