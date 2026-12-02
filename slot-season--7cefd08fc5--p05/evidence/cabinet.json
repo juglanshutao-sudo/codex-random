@@ -1,0 +1,144 @@
+{
+  "name": "Hall cabinet · cross-grain leaf",
+  "unit": "mm",
+  "panel": {
+    "species": "white_fir",
+    "grain": "tangential"
+  },
+  "coefficient": "0.00245",
+  "basis": "USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5",
+  "moisture_pct": {
+    "dry": "6",
+    "shop": "10",
+    "wet": "14"
+  },
+  "factor": {
+    "dry": "0.9902",
+    "wet": "1.0098"
+  },
+  "frame": {
+    "opening": "400",
+    "left": "12",
+    "right": "11"
+  },
+  "fit": {
+    "engagement": "3",
+    "clearance": "2"
+  },
+  "tolerance": {
+    "opening": "0.25",
+    "groove": "0.15",
+    "cut": "0.2"
+  },
+  "assumptions": [
+    "fixed opening",
+    "panel centered on face opening",
+    "independent symmetric size tolerances",
+    "linear USDA 6–14% MC"
+  ],
+  "continuous": {
+    "minimum": "10161201/24755",
+    "maximum": "316097/765",
+    "wet_limit_by_side": {
+      "left": "10481201/25245",
+      "right": "316097/765"
+    },
+    "wet_limiting_sides": [
+      "right"
+    ]
+  },
+  "grid": {
+    "increment": "0.5",
+    "first_at_or_above_min": "410.5",
+    "last_at_or_below_max": "413",
+    "count": 6
+  },
+  "status": "feasible",
+  "recommendation": {
+    "cut": "412",
+    "cut_error": "0.2",
+    "passes": true,
+    "states": {
+      "dry": {
+        "width_min": "407.76436",
+        "width_max": "408.16044",
+        "edges": {
+          "left": {
+            "engagement_min": "3.75718",
+            "clearance_min": "7.64478",
+            "engagement_margin": "0.75718",
+            "clearance_margin": "5.64478"
+          },
+          "right": {
+            "engagement_min": "3.75718",
+            "clearance_min": "6.64478",
+            "engagement_margin": "0.75718",
+            "clearance_margin": "4.64478"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "415.83564",
+        "width_max": "416.23956",
+        "edges": {
+          "left": {
+            "engagement_min": "7.79282",
+            "clearance_min": "3.60522",
+            "engagement_margin": "4.79282",
+            "clearance_margin": "1.60522"
+          },
+          "right": {
+            "engagement_min": "7.79282",
+            "clearance_min": "2.60522",
+            "engagement_margin": "4.79282",
+            "clearance_margin": "0.60522"
+          }
+        }
+      }
+    }
+  },
+  "measured_trial": {
+    "cut": "410",
+    "cut_error": 0,
+    "passes": false,
+    "states": {
+      "dry": {
+        "width_min": "405.982",
+        "width_max": "405.982",
+        "edges": {
+          "left": {
+            "engagement_min": "2.866",
+            "clearance_min": "8.734",
+            "engagement_margin": "-0.134",
+            "clearance_margin": "6.734"
+          },
+          "right": {
+            "engagement_min": "2.866",
+            "clearance_min": "7.734",
+            "engagement_margin": "-0.134",
+            "clearance_margin": "5.734"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "414.018",
+        "width_max": "414.018",
+        "edges": {
+          "left": {
+            "engagement_min": "6.884",
+            "clearance_min": "4.716",
+            "engagement_margin": "3.884",
+            "clearance_margin": "2.716"
+          },
+          "right": {
+            "engagement_min": "6.884",
+            "clearance_min": "3.716",
+            "engagement_margin": "3.884",
+            "clearance_margin": "1.716"
+          }
+        }
+      }
+    },
+    "on_grid": true
+  }
+}
