@@ -1,0 +1,39 @@
+{
+  "source": "derived-one-gap.bag",
+  "sha256": "5ca31fdbe28560b36eb75f8a70cbd3a5ee76b75a52fec9fc9817cd14c3fd9063",
+  "metadata": {
+    "file_identifier": "c78cb36d-d2e1-4350-9718-1a3f90b3a8ca",
+    "survey": "Project: M-H712-FH-11; Survey: D00158",
+    "references": [
+      "PROJCS[\"WGS 84 / UTM zone 17N\",\n    GEOGCS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            SPHEROID[\"WGS 84\",6378137,298.2572235629972,\n                AUTHORITY[\"EPSG\",\"7030\"]],\n            TOWGS84[0,0,0,0,0,0,0],\n            AUTHORITY[\"EPSG\",\"6326\"]],\n        PRIMEM[\"Greenwich\",0,\n            AUTHORITY[\"EPSG\",\"8901\"]],\n        UNIT[\"degree (supplier to define representation)\",0.0174532925199433,\n            AUTHORITY[\"EPSG\",\"9122\"]],\n        AUTHORITY[\"EPSG\",\"4326\"],\n        EXTENSION[\"tx_authority\",\"WG84\"]],\n    PROJECTION[\"Transverse_Mercator\",\n        AUTHORITY[\"EPSG\",\"16017\"]],\n    PARAMETER[\"latitude_of_origin\",0],\n    PARAMETER[\"central_meridian\",-81],\n    PARAMETER[\"scale_factor\",0.9996],\n    PARAMETER[\"false_easting\",500000],\n    PARAMETER[\"false_northing\",0],\n    UNIT[\"metre\",1,\n        AUTHORITY[\"EPSG\",\"9001\"]],\n    AUTHORITY[\"EPSG\",\"32617\"]]",
+      "VERT_CS[\"MLLW\", VERT_DATUM[\"MLLW\", 2000]]"
+    ],
+    "vertical_reference": "VERT_CS[\"MLLW\", VERT_DATUM[\"MLLW\", 2000]]",
+    "vertical_unit": "metre (BAG elevation/uncertainty convention)",
+    "uncertainty_type": "productUncert",
+    "use_constraints": [
+      "This dataset is not a standalone navigational product"
+    ],
+    "horizontal_crs": "WGS 84 / UTM zone 17N",
+    "axis_unit": "metre",
+    "xml_northeast_center_discrepancy": [
+      0.0,
+      0.0
+    ],
+    "warnings": []
+  },
+  "options": {
+    "layer": "all",
+    "bbox": null,
+    "threshold": null
+  },
+  "fine_grids_available": 39,
+  "index": "0-based native HDF5; row increases north, column east",
+  "coverage": {
+    "effective_depth_area": 7562862.981150535,
+    "effective_paired_area": 7562522.783400773,
+    "pair_fraction_of_depth_area": 0.9999550173326411,
+    "unit": "metre squared",
+    "policy": "Selected node centers, full half-spacing supports clipped to their parent cell. Any refinement suppresses its whole parent cell; holes stay empty. Totals cover selected layers only."
+  }
+}
