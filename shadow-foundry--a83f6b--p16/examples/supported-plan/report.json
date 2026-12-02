@@ -1,0 +1,65 @@
+{
+  "name": "Tide Gate (marked plan)",
+  "status": "exact",
+  "size_xyz": [
+    7,
+    4,
+    5
+  ],
+  "row_column_origin": "zero-based, top-left",
+  "mesh": {
+    "vertices": 156,
+    "faces": 150,
+    "enclosed_voxels": 62,
+    "closed_two_manifold": true,
+    "nonmanifold_edges": 0,
+    "nonmanifold_vertices": 0,
+    "projections": {
+      "front": [
+        ".#####.",
+        "#######",
+        "##...##",
+        "##...##",
+        "##.#.##"
+      ],
+      "right": [
+        "...#",
+        "..##",
+        ".###",
+        "####",
+        "####"
+      ],
+      "top": [
+        "#######",
+        "##...##",
+        "##...##",
+        "##.#.##"
+      ]
+    }
+  },
+  "unsupported": [],
+  "revision": {
+    "axis": "z",
+    "depth": 0,
+    "cell_xyz": [
+      3,
+      0,
+      0
+    ],
+    "added_ink": [
+      {
+        "view": "front",
+        "row": 4,
+        "column": 3
+      }
+    ],
+    "requested": {
+      "view": "top",
+      "row": 3,
+      "column": 3
+    },
+    "added_voxels": 2,
+    "unsupported_before": 1,
+    "unsupported_after": 0
+  }
+}

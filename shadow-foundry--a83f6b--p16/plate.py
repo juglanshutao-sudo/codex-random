@@ -17,7 +17,7 @@ def title_lines(title):
     return [title[:cut].rstrip(), title[cut:].lstrip()]
 
 
-def plate(title, size, obj, mesh, targets, missing):
+def plate(title, size, obj, mesh, targets, missing, revision=None):
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620" role="img">',
              "<title>" + escape(title) + " — shadow proof</title>",
              "<desc>Isometric surface and three projections read from an orthographic voxel mesh. Red crosses identify unsupported target pixels.</desc>"]
@@ -71,6 +71,8 @@ def plate(title, size, obj, mesh, targets, missing):
     write_text(40, 527, "Axonometric surface", 19, family="serif")
     captions = [("front", "Front elevation", "x →     z ↑"), ("right", "Right elevation", "y →     z ↑"),
                 ("top", "Plan", "x →     y ↑")]
+    added = {(p["view"], p["row"], p["column"]) for p in revision["added_ink"]} if revision else set()
+    requested = revision["requested"] if revision else {}
     for index, (view, label, axes) in enumerate(captions):
         baseline = 176 + index*125
         rows = mesh["projections"][view]
@@ -82,6 +84,11 @@ def plate(title, size, obj, mesh, targets, missing):
                 x, y = left + col*step, top + r*step
                 fill = INK if ink == "#" else PAPER
                 parts.append(f'<rect x="{x:.3f}" y="{y:.3f}" width="{step:.3f}" height="{step:.3f}" fill="{fill}" stroke="#aaa298" stroke-width=".55"/>')
+                if (view, r, col) in added:
+                    pad = step*.12
+                    parts.append(f'<rect x="{x+pad:.3f}" y="{y+pad:.3f}" width="{step-2*pad:.3f}" height="{step-2*pad:.3f}" fill="none" stroke="#84d8c5" stroke-width="{step*.17:.3f}"/>')
+                if requested and (view,r,col) == (requested["view"], requested["row"], requested["column"]):
+                    parts.append(f'<circle cx="{x+step/2:.3f}" cy="{y+step/2:.3f}" r="{step*.27:.3f}" fill="#84d8c5"/>')
                 if ink == "." and targets[view][r][col] == "#":
                     parts.append(f'<path d="M{x:.3f},{y:.3f} l{step:.3f},{step:.3f} m0,{-step:.3f} l{-step:.3f},{step:.3f}" stroke="{BRICK}" stroke-width="{step*.16:.3f}"/>')
         write_text(714, baseline+34, label, 22, family="serif")
@@ -91,6 +98,8 @@ def plate(title, size, obj, mesh, targets, missing):
             rule(605, baseline+110, 901, baseline+110)
     rule(39, 550, 901, 550)
     badge = f"{len(missing)} unsupported pixel(s) · red cross" if missing else "All three shadows match"
-    write_text(40, 586, badge, 19, BRICK if missing else INK, family="serif")
+    if revision:
+        write_text(40, 604, "Green outline: added ink   /   green dot: retained mark", 13, "#205b50")
+    write_text(40, 578 if revision else 586, badge, 19, BRICK if missing else INK, family="serif")
     write_text(901, 585, "Unit-edge OBJ  /  Z up", 13, extra='text-anchor="end"')
     return "\n".join(parts + ["</svg>"]) + "\n"
