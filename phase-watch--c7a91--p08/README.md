@@ -61,3 +61,9 @@ cmp /tmp/phase-circle-check.json evidence/v0-circle.json
 ```
 
 [阶段记录](STAGES.md)包含可重放的检查。实现位于 `extended.py`（字段和时间）、`phase_math.py`（精确折相与投影）、`phase_watch.py`（审计输出和 CLI）、`chart.py`（独立矢量图）。负责人 P08。原创程序、合成边界数据和文档采用 [MIT](LICENSE)，实测数据的来源和署名见[数据说明](examples/SOURCES.md)。
+
+### 如果每个波段还能多拍一次
+
+给原命令增加 `--plan-one`，在结果 JSON 的各波段 `one_extra_detection` 中读取建议相位、晚于或等于规划起点的下一次日期，以及新增这次有效测量后仍然存在的最大空档。取最大弧的中点可将它等分，其他弧原样保留。因此至少要留下“最大弧的一半”和“次大弧”中较大的值。并列最大弧会各给一个选择；另一个并列缺口仍然存在。每个波段独立计算，未考虑台址可见性、曝光时长、天气或切换滤镜开销。
+
+在 SDSS 示例里，SU 的最大空档从约 57.00 分钟降到 55.75 分钟，SG 从 55.75 分钟降到 48.42 分钟。[实测规划结果](evidence/one-visit.json)

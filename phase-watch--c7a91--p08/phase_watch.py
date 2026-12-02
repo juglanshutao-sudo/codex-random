@@ -12,7 +12,7 @@ import tempfile
 
 from chart import chart
 from extended import fmt, number, read_report
-from phase_math import fold, largest_arcs, next_window
+from phase_math import fold, largest_arcs, next_window, one_more
 
 
 def analyze(args):
@@ -57,6 +57,15 @@ def analyze(args):
         report["filters"][band]=dict(detections=len(detections),fainter_than=len(band_rows)-len(detections),
                                      distinct_phases=len(lines_at),status="measured" if arcs else "no_detections",
                                      widest_arcs=winners)
+        if getattr(args, "plan_one", False):
+            options = []
+            for midpoint, remaining in one_more(lines_at):
+                instant = epoch + midpoint * period
+                instant += -((instant - after) // period) * period
+                options.append(dict(phase_exact=str(midpoint), next_date=fmt(instant,18),
+                                    remaining_phase_exact=str(remaining),
+                                    remaining_minutes=fmt(remaining * period * 1440)))
+            report["filters"][band]["one_extra_detection"] = options
     return report, folded, chart(args.target,args.basis,args.epoch,args.period,bands,groups,arcmap)
 
 
@@ -88,6 +97,7 @@ def main():
     cli.add_argument("--basis",required=True,choices=["JD","HJD"],help="shared basis of epoch and planning dates")
     cli.add_argument("--after",help="date from which to project; default latest selected measurement")
     cli.add_argument("--bands",help="comma-separated filter codes; default all for target")
+    cli.add_argument("--plan-one", action="store_true", help="project a single extra detection per filter at a widest-gap midpoint")
     cli.add_argument("--out",required=True,type=Path,help="new output directory")
     args=cli.parse_args()
     try:

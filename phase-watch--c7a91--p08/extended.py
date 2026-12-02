@@ -22,7 +22,12 @@ def fmt(value, places=15):
 
 def excel_time(value):
     """AAVSO US month/day/year, UT, optional seconds; dotted AM/PM accepted."""
-    raw = value.strip().upper().replace(".", "")
+    raw = re.sub(r"\b([AP])\.M\.$", r"\1M", value.strip().upper())
+    fraction = F(0)
+    match = re.search(r"(:\d{1,2})(\.\d{1,18})(?= [AP]M$)", raw)
+    if match and raw[:match.start()].count(":") == 1:
+        fraction = F(match.group(2))
+        raw = raw[:match.start(2)] + raw[match.end(2):]
     for pattern in ("%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %I:%M %p"):
         try:
             dt = datetime.strptime(raw, pattern)
@@ -31,7 +36,7 @@ def excel_time(value):
             continue
     else:
         raise ValueError(f"invalid EXCEL UT date: {value!r}; use MM/DD/YYYY hh:mm[:ss] AM/PM")
-    return F(24405875,10) + (dt-datetime(1970,1,1)).days + F(dt.hour*3600+dt.minute*60+dt.second,86400)
+    return F(24405875,10) + (dt-datetime(1970,1,1)).days + F(dt.hour*3600+dt.minute*60+dt.second,86400) + fraction / 86400
 
 
 def delimiter(value):
