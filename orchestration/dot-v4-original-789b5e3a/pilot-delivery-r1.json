@@ -1,0 +1,19 @@
+{
+  "task_id": "789b-v4-pilot-delivery",
+  "revision": 1,
+  "dispatch": "结束",
+  "development": "完成已派目标",
+  "review": "独立限定范围复验通过",
+  "save": "远端 main 树与工作分支逐项核对一致",
+  "verified_deliveries": [
+    {
+      "slot": "P08",
+      "previous_tree": "24b566b1233ae602caef61825357f21ed9b21b01",
+      "delivery_tree": "ebef77e36ef1efbe9622add51f489876da42f438",
+      "delivery_commit": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+      "source_commit": "02bb385332b23fdb4278e20159c4fd5f1aadacf8",
+      "verified_at": "2026-12-02T18:04:41.345846+00:00"
+    }
+  ],
+  "index_handoff": "请全局 Dot 从最新 main 统一再生目录。本任务未改全局派生索引。"
+}
