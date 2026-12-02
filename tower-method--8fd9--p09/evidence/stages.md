@@ -6,3 +6,11 @@
 | V1 完整实现 | 在 V0 上加入显式多方法触段、lead-end 口令、逐行重行检测和文件导出。SBS 课堂样例产生 36 次变换并回环。用 Java Sound 从头解析 MIDI，逐个对照 222 组 note-on/off；两个 plain course 串联的第 60 行被定位为重复。输入、输出、证明见 examples/。本阶段测试与导出命令见 README。[原始运行结果](v1.txt) |
 
 V1 验收口径为已知方法和课堂触段的段末、闭环及全部重行命中，错误输入可定位，导出三件套可重建，MIDI 经独立解析器核对。软件验证环境为 Python 3 和 OpenJDK 21，演奏硬件与钟楼声场不在实测范围内。
+
+## V2 排练口令的时机
+
+独立评审者 `/root/formats_review` 在 V1 的 SBS 样例中检查了第 10/22/34 行的 backstroke。评审复现了在这三行找不到喊令提示的问题，虽然第 12/24/36 行段末换位正确。编排器加入每个方法可配置的 announce。课堂配方将第二击设置为喊令位置，与 ART 教材中 treble 下行到第二位的提示一致。普通 MIDI 同步写入 cue point；无预设的方法继续按谱演奏。Java Sound 重新读取三个 UTF-8 提示及全部 222 组音符，检查喊令位于 7920、17280、26640 tick，既有八钟 137 BPM 算例也通过原评审程序。作者本地复测与独立评审的职责分别记录。[V1 独立评审](../../_lab/batches/20261202-8fd9f3ac07/reviews/P09/formats_review.md) · [V2 实测](v2.txt) · [ART 喊令说明](https://ringingteachers.org/handbells/calling-touches)
+
+## V3 单钟跟练
+
+Blueline 可以追踪一个钟的线，ART 教师手册让学生换钟练习。为同一触段增加 --follow 选项，输出一张逐行的个人走位谱和一份跟练混音。每行提供位次变化、前一口钟与喊令位置，每个被选钟的击点在另一 MIDI 通道使用较响的钟琴音色。木鱼提示一口令一击，跟练者自行说出谱上的词。与 V2 比，6 号钟跟练在第一声 single 提示前后可直接读到第 10/11/12 行的位次 5、6、5。独立于编译器的 Java 固定换位算例对照 37 行、222 对音符及三次木鱼事件；第二份算例改用 1 号并去掉喊令设置，确认音序、走位和零提示。16 项 Python 测试通过。MIDI 解码验证了事件，实际响度与音色由播放器决定，当前没有现场钟队试听记录。[V3 实测](v3.txt) · [跟练谱](../examples/classroom/practice.tsv) · [跟练音轨](../examples/classroom/practice.mid)
