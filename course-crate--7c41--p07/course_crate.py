@@ -75,6 +75,23 @@ def resolve(base, href):
     return urlunsplit(("", "", path, p.query, p.fragment))
 
 
+def activity_launch(resource_uri, parameters):
+    """Combine item parameters with a resolved resource URI, preserving encoded text."""
+    parameters = parameters.lstrip("?&")
+    if not resource_uri or not parameters:
+        return resource_uri
+
+    target, resource_hash, resource_fragment = resource_uri.partition("#")
+    query, item_hash, item_fragment = parameters.partition("#")
+    if query:
+        separator = "&" if "?" in target else "?"
+        target += separator + query
+
+    if resource_hash:
+        return target + resource_hash + resource_fragment
+    return target + item_hash + item_fragment
+
+
 class Archive:
     def __init__(self, zip_file):
         self.zip = zip_file
@@ -228,6 +245,10 @@ class Inspector:
         except Problem as exc:
             self.issue(exc.code,where,str(exc),rid)
             return data
+        # urlunsplit and urljoin can elide an explicit empty fragment. CAM
+        # checks the presence of the delimiter when applying item parameters.
+        if href.endswith("#") and "#" not in uri:
+            uri += "#"
         data["uri"]=uri
         parts=urlsplit(uri)
         if parts.scheme or parts.netloc:
@@ -360,11 +381,7 @@ class Inspector:
                     self.issue("external_dependency", where, "Local launch references an external resource", severity="warning")
                 else:
                     status = "ready"
-            uri=launch["uri"] if launch else None
-            params=item.get("parameters","").lstrip("?&")
-            if uri and params:
-                p=urlsplit(uri)
-                uri=urlunsplit((p.scheme,p.netloc,p.path,"&".join(filter(None,[p.query,params])),p.fragment))
+            uri = activity_launch(launch["uri"], item.get("parameters", "")) if launch else None
             a.update(kind=res["kind"],launch=uri,closure=closure,status=status)
 
 

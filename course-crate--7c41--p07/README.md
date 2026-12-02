@@ -34,6 +34,12 @@ python3 course_crate.py samples/museum.zip --format csv > activity-list.csv
 
 **验收与不确定性。** 同一个博物馆资源从两个组织共三次抵达署名文件，删除该文件应恰好阻断三条路线。上游 Adapt 模板的唯一入口应解析成 `index_lms.html`；Moodle 的缺清单和错层级用例应分别得到准确诊断。用公共样本和独立小探针对照这些结果。作者节省的排障时间尚未测量。主要技术难点是区分查询与实际文件名、传播跨活动依赖错误，并在重复或错误声明时给出可操作的位置。
 
+### 活动参数与启动地址
+
+SCORM 2004 的活动可带查询参数、片段或两者。以同一资源的不同活动分别计算最终地址。对于 `lesson.html?mode=1#red`，活动参数 `#overview` 会保留资源指定的 `#red`；对于 `lesson.html?mode=1`，该参数会得到 `lesson.html?mode=1#overview`。普通查询追加到现有查询，并置于片段之前，外部 HTTP(S) 入口也采用同一规则。百分号编码原样留在启动地址中，ZIP 成员查找只使用路径。[IMS Content Packaging §4.2](https://www.imsglobal.org/content/packaging/cpv1p1p4/imscp_infov1p1p4.html) · [SCORM 2004 4th Edition Testing Requirements，REQ_30.6.3.6.4.2](https://adlnet.gov/assets/uploads/SCORM_2004_4ED_v1_1_TR_20090814.pdf#page=72)
+
+2026-12-02 对同一份 SCORM 2004 包重跑四个活动，检查文本、JSON 和 CSV 内的启动地址。修正前一个活动符合预期，修正后四个均符合。回归涵盖保留原片段、混合查询与片段、编码分隔符、外部入口及共享资源。可运行 `python3 -B -m unittest -v` 复验。[实跑结果](evidence/activity-parameters-r1.txt)
+
 ## 公开参照与样本
 
 | 参照 | 对设计及验收的约束 |

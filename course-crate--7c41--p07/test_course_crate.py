@@ -5,6 +5,7 @@ import subprocess
 import sys
 import unittest
 import warnings
+from xml.sax.saxutils import quoteattr
 from zipfile import ZIP_STORED, ZipFile
 
 from course_crate import inspect
@@ -186,6 +187,41 @@ class CourseTest(unittest.TestCase):
     def test_item_parameters(self):
         r = self.modified(GRAPH.replace('identifier="item-light"', 'identifier="item-light" parameters="lang=zh"'))
         self.assertTrue(r["activities"][1]["launch"].endswith("?mode=1&amp;lang=zh#red".replace("&amp;","&")))
+
+    def test_activity_launch_suffixes(self):
+        base = "course/modules/light/%E5%85%89.html"
+        original = "%E5%85%89.html?mode=1#red"
+        cases = [
+            ("?mode=1#red", "#overview", "?mode=1#red"),
+            ("", "#scene", "#scene"),
+            ("?mode=1", "#scene", "?mode=1#scene"),
+            ("#red", "?lang=en", "?lang=en#red"),
+            ("?mode=1#red", "?lang=en#new", "?mode=1&lang=en#red"),
+            ("?mode=1", "lang=en#new", "?mode=1&lang=en#new"),
+            ("", "topic=a%23b&topic=a%26b#x%3Fy", "?topic=a%23b&topic=a%26b#x%3Fy"),
+            ("?mode=1#red", "?&&", "?mode=1#red"),
+            ("", "?&#scene", "#scene"),
+            ("?document=%23chapter", "#scene", "?document=%23chapter#scene"),
+            ("#", "#overview", "#"),
+        ]
+        for suffix, params, expected in cases:
+            with self.subTest(suffix=suffix, parameters=params):
+                xml = GRAPH.replace('href="' + original + '"', 'href=' + quoteattr("%E5%85%89.html" + suffix))
+                xml = xml.replace('identifier="item-light"',
+                                  'identifier="item-light" parameters=' + quoteattr(params))
+                report = self.modified(xml)
+                activity = report["activities"][1]
+                self.assertEqual((activity["launch"], activity["status"]), (base + expected, "ready"))
+                self.assertEqual(report["activities"][3]["launch"], base + suffix)
+                self.assertEqual(report["resources"]["light"]["launch"]["path"], "course/modules/light/光.html")
+                self.assertEqual(report["diagnostics"], [])
+
+    def test_external_activity_fragment(self):
+        xml = GRAPH.replace('identifier="remote"', 'identifier="remote" parameters="#gallery"')
+        xml = xml.replace('href="https://example.org/museum"', 'href="https://example.org/museum?lang=en"')
+        report = self.modified(xml)
+        remote = report["activities"][-1]
+        self.assertEqual((remote["launch"], remote["status"]), ("https://example.org/museum?lang=en#gallery", "external"))
 
     def test_utf16_dtd(self):
         r = self.modified(('<!DOCTYPE manifest>' + GRAPH).encode('utf-16'))
