@@ -1,0 +1,33 @@
+{
+  "scope": "Fixed original roster only. Results apply to named project scopes, not entire batches.",
+  "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+  "rows": [
+    {
+      "batch": "20261201-f032a235",
+      "scope": "P09 Whisper Table",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Owner Chromium imports and exports exact winning replay and reproduces Ruby to Cleo leak; independent pinned engine 6/6, three delivered/repeat ticks, leak remains losing despite deadlines, no same-beat relay, repeat grants no sending rights; 132-byte serializer output equals pinned fixture."
+    },
+    {
+      "batch": "20261201-fd6c785e3e",
+      "scope": "P12 Echo Conservatory",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Owner and separate independent CLI rerun: look/pulse/undo restores 4/8 and silence after 3/7, same tile prevents movement; exact match for 7 rooms and 41 beats, SHA-256 6d116207365ac48a05f5797938fe47d5ed790d47181f4bb9814aceebb067df64."
+    },
+    {
+      "batch": "20261202-c7a91",
+      "scope": "P16 Braid Ferry",
+      "state": "owner-received-running"
+    },
+    {
+      "batch": "20261201-6f39c2",
+      "scope": "P11 Dead Air Duet",
+      "state": "owner-received-running"
+    },
+    {
+      "batch": "20261201-55f5acddbf",
+      "scope": "P09 Quarterfall",
+      "state": "not-sent-browser-renderer-timeout"
+    }
+  ]
+}
