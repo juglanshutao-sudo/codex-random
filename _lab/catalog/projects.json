@@ -2418,6 +2418,28 @@
     "path": "crofton-gauge--60acf055--p03"
   },
   {
+    "title": "填字交叉审计",
+    "summary": "双向交叉字母弧一致性固定点、最大二分匹配和交替路径 Hall 见证、可选定额分支搜索。",
+    "category": "G",
+    "status": "已完成",
+    "source": "cross-slot--c7a91--p15/project.json",
+    "source_sha256": "83ff27739fcdf1ade760c27a988a90c81e9cce8254dcd665fee20da352d608d7",
+    "project_id": "20261202-c7a91-P15",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/session.txt",
+    "run": "python3 cross_slot.py examples/harbor.json --solve 200 --slot 1A",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "crossword",
+      "arc-consistency",
+      "matching",
+      "Hall witness",
+      "editor"
+    ],
+    "path": "cross-slot--c7a91--p15"
+  },
+  {
     "title": "穿越曲线 · Crossing Curve",
     "summary": "Newman–Ziff 增量并查集首次连通阈值与独立定占据 BFS 对照",
     "category": "F",
@@ -2494,6 +2516,28 @@
     "run": "python3 cue_measure.py examples/sintel-en.vtt output --width 33",
     "batch_id": "20261202-8fd9f3ac07",
     "path": "cue-measure--8fd9--p05"
+  },
+  {
+    "title": "角色排练分本",
+    "summary": "按 TEI 文档顺序构建场内发声、动作事件和归一化尾词索引，合并多人归属，定位接词歧义",
+    "category": "C",
+    "status": "已完成",
+    "source": "cue-parts--c7a91--p07/project.json",
+    "source_sha256": "87fc7af863435922f4d92656eaface78eac86fbb443a9c989300b0f8dc97ee63",
+    "project_id": "20261202-c7a91-P07",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/part.html",
+    "run": "python cueparts.py build examples/quay.xml --role ines --out ines-part",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "TEI",
+      "戏剧",
+      "排练",
+      "接词",
+      "打印"
+    ],
+    "path": "cue-parts--c7a91--p07"
   },
   {
     "title": "Cue Quartet · 四人先后",
@@ -2997,6 +3041,21 @@
       "可验证最优"
     ],
     "path": "dependency-docket--f9ea--p11"
+  },
+  {
+    "title": "口述影像留白排程",
+    "summary": "合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。",
+    "category": "C",
+    "status": "已完成",
+    "source": "description-gap--c7a91--p05/project.json",
+    "source_sha256": "8d333e0327219f17ebdba8938a8c56efd3b7c301028d4404a7d2a310cb891d94",
+    "project_id": "20261202-c7a91-P05",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/session.txt",
+    "run": "python run.py evidence/voice/map.json --protect demo/dialogue.vtt --protect demo/sound.vtt --out my-session",
+    "batch_id": "20261202-c7a91",
+    "path": "description-gap--c7a91--p05"
   },
   {
     "title": "Dice Foundry",
@@ -7927,6 +7986,28 @@
     "path": "phase-score--1cb6--p12"
   },
   {
+    "title": "变星观测空档图",
+    "summary": "有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。",
+    "category": "C",
+    "status": "已完成",
+    "source": "phase-watch--c7a91--p08/project.json",
+    "source_sha256": "9b21cce3f44be1e2f2672a01f12607c8523c6b38f83e96a5d6fd73efc36560c0",
+    "project_id": "20261202-c7a91-P08",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/stripe82/phase.svg",
+    "run": "python3 phase_watch.py examples/sesar-1013184.txt --target 'S82 1013184' --basis JD --epoch 2453640.791375469104 --period 0.614318300907 --out run/stripe82",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "AAVSO Extended",
+      "RR Lyrae",
+      "圆周空档",
+      "多波段测光",
+      "观测计划"
+    ],
+    "path": "phase-watch--c7a91--p08"
+  },
+  {
     "title": "拼写到音素 · phoneme-post",
     "summary": "从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估",
     "category": "E",
@@ -12082,6 +12163,28 @@
     "run": "python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25",
     "batch_id": "20261201-f33702",
     "path": "service-almanac--f33702--p06"
+  },
+  {
+    "title": "公交服务日变动账",
+    "summary": "应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集",
+    "category": "C",
+    "status": "已完成",
+    "source": "service-delta--c7a91--p06/project.json",
+    "source_sha256": "a954f1580b86bfd08d14dab6d69e08143499380f0220aa8d7dbee7eac8106cfa",
+    "project_id": "20261202-c7a91-P06",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/demo/report.json",
+    "run": "python service_delta.py examples/before examples/after.zip --start 2026-12-24 --end 2026-12-27 --out my-report",
+    "batch_id": "20261202-c7a91",
+    "keywords": [
+      "static GTFS",
+      "service day",
+      "calendar exceptions",
+      "transit",
+      "multiset"
+    ],
+    "path": "service-delta--c7a91--p06"
   },
   {
     "title": "Servicefold",

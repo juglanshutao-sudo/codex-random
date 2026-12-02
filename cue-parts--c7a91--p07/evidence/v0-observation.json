@@ -1,0 +1,56 @@
+{
+  "observed": {
+    "cue": {
+      "id": "q04",
+      "speech": 4,
+      "speaker": "WATCH",
+      "text": "hold the light."
+    },
+    "also_at": [
+      {
+        "id": "q02",
+        "speech": 2,
+        "speaker": "WATCH"
+      }
+    ],
+    "directions": [
+      "Slides the key across the stones.",
+      "The bell rope snaps taut."
+    ],
+    "joint": [
+      "ines",
+      "jean-luc"
+    ],
+    "verse": [
+      [
+        {
+          "kind": "text",
+          "text": "Give us the wick. "
+        },
+        {
+          "kind": "stage",
+          "text": "They cup the flame."
+        }
+      ],
+      [
+        {
+          "kind": "text",
+          "text": "Give us one more minute."
+        }
+      ]
+    ],
+    "opening": [
+      null,
+      null,
+      null
+    ]
+  },
+  "checks": {
+    "previous_vocal_source": true,
+    "repeated_ending": true,
+    "clear_at_boundaries": true,
+    "silent_actions": true,
+    "joint_assignment": true,
+    "verse_and_stage": true
+  }
+}

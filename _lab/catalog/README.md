@@ -166,7 +166,7 @@
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · 已交付 · 独立终验通过。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/evidence/route-replay.png) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 · Mastermind、重复色、最坏分支、回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 
-## 实用独立软件（227）
+## 实用独立软件（231）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
 - [Album Balance](../../album-balance--7c41--p06/) · 已完成。连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测 · 专辑后期、Album Balance [体验](../../album-balance--7c41--p06/evidence/join-test.json) [审查](../../album-balance--7c41--p06/reviews/README.md)
@@ -210,11 +210,13 @@
 - [Crate AIs](../../crate-ais--003c--p07/) · 已完成。依据应用标识符的定长与变长规则、组分隔符和校验位生成有来源的结构化字段 [体验](../../crate-ais--003c--p07/examples/receipt.txt) [审查](../../crate-ais--003c--p07/../_lab/batches/20261201-003cd6c1/reviews/P07-final.md)
 - [Cue Loom](../../cue-loom--e903cee0--p07/) · 研发及独立复验通过。Monotone piecewise affine time map with deterministic rounding and explicit collision diagnostics [体验](../../cue-loom--e903cee0--p07/evidence/final-cut.srt) [审查](../../cue-loom--e903cee0--p07/REVIEW.md)
 - [字幕断行尺](../../cue-measure--8fd9--p05/) · completed。保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示 [体验](../../cue-measure--8fd9--p05/evidence/sintel/captions.vtt) [审查](../../cue-measure--8fd9--p05/../_lab/batches/20261202-8fd9f3ac07/reviews/P05/workflow_review.md)
+- [角色排练分本](../../cue-parts--c7a91--p07/) · 已完成。按 TEI 文档顺序构建场内发声、动作事件和归一化尾词索引，合并多人归属，定位接词歧义 · TEI、戏剧、排练、接词、打印 [体验](../../cue-parts--c7a91--p07/evidence/demo/part.html) [审查](../../cue-parts--c7a91--p07/reviews/README.md)
 - [Cue Splice](../../cue-splice--2cf221aeab--p06/) · 已通过独立评审及主控复验。半开匹配区间及精确drop-frame帧算术 [体验](../../cue-splice--2cf221aeab--p06/evidence/rehearsal-edl.zip) [审查](../../cue-splice--2cf221aeab--p06/REVIEW.md)
 - [CuePair](../../cuepair--fe49a5ab--p05/) · 独立复验通过。按时间证据以单调动态规划对齐不同拆句，允许多对一、一对多或缺句，保留疑难组 [体验](../../cuepair--fe49a5ab--p05/examples/porch-transcript.txt) [审查](../../cuepair--fe49a5ab--p05/REVIEW.md)
 - [剪辑表帧审计](../../cut-audit--c345--p05/) · 研发与独立复验通过。在受支持事件中按帧计算缺口与重叠，保留源行证据 · CMX3600、EDL、丢帧时间码 [体验](../../cut-audit--c345--p05/evidence/audio-layback.json) [审查](../../cut-audit--c345--p05/review/README.md)
 - [Deb Delta](../../deb-delta--4e0021--p14/) · completed。Layer-aware canonical comparisons distinguish packaging metadata from changed installed content, retaining exact member paths and source evidence. · Debian、binary packages、reproducible builds、conffiles、maintainer scripts、tar、MD5 [体验](../../deb-delta--4e0021--p14/evidence/demo.txt) [审查](../../deb-delta--4e0021--p14/reviews/final.md)
 - [十年条带 · Decade Strip](../../decade-strip--f032a235--p07/) · 已交付 · 独立终验通过。识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码 [体验](../../decade-strip--f032a235--p07/artifacts/v3-bce.txt) [审查](../../decade-strip--f032a235--p07/reviews/README.md)
+- [口述影像留白排程](../../description-gap--c7a91--p05/) · 已完成。合并跨轨保护区，在固定叙事顺序下按重要度、条数、最早完工进行支配剪枝动态规划。 [体验](../../description-gap--c7a91--p05/evidence/demo/session.txt) [审查](../../description-gap--c7a91--p05/reviews/README.md)
 - [Drill Register](../../drill-register--7e32a9--p06/) · 已完成。绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查 · KiCad、Excellon、PCB、drill、PTH、NPTH、SVG [体验](../../drill-register--7e32a9--p06/evidence/sample.svg) [审查](../../drill-register--7e32a9--p06/review.md)
 - [标本附表对账 · DwC Link](../../dwc-link--13021313--p05/) · 已完成并通过独立复验。Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions · Darwin Core、biodiversity、publisher、foreign key、CLI [体验](../../dwc-link--13021313--p05/evidence/estuary-handoff.json) [审查](../../dwc-link--13021313--p05/reviews/final.md)
 - [DXF Arcbook · 多段线圆弧账本](../../dxf-arcbook--a27f--p08/) · 独立复核通过。读取LWPOLYLINE弓高系数，逐段推导圆心、扫角和带弓形的有向面积 · ASCII DXF、LWPOLYLINE、bulge、OCS、圆弧有向面积、来源行号 [体验](../../dxf-arcbook--a27f--p08/evidence/workshop.png) [审查](../../dxf-arcbook--a27f--p08/docs/review.md)
@@ -281,6 +283,7 @@
 - [多趟测井拼接 · Pass Splice](../../pass-splice--f032a235--p05/) · 已交付 · 独立终验通过。按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失 [体验](../../pass-splice--f032a235--p05/evidence/full-run.json) [审查](../../pass-splice--f032a235--p05/reviews/README.md)
 - [ProTracker 采样档案](../../paula-map--8e47ad13--p08/) · V3复验中。循ProTracker序列表索引图样，解包四字节单元和乐器号，定位样本循环并交叉核对被引用的乐器 [体验](../../paula-map--8e47ad13--p08/evidence/slot1.json) [审查](../../paula-map--8e47ad13--p08/reviews/p10.md)
 - [踏板音符账](../../pedal-ledger--1cb6--p05/) · 已完成研发与独立复验。独立端口/通道状态机，分段整数速度时钟，跨轨同刻双序复算 · MIDI、SMF、CC64、sustain、tempo map、note release [体验](../../pedal-ledger--1cb6--p05/evidence/boundary.txt) [审查](../../pedal-ledger--1cb6--p05/review/README.md)
+- [变星观测空档图](../../phase-watch--c7a91--p08/) · 已完成。有理数折相、按波段对唯一相位做环形相邻差，保留并列和跨零最大弧，将弧投影到日期。 · AAVSO Extended、RR Lyrae、圆周空档、多波段测光、观测计划 [体验](../../phase-watch--c7a91--p08/evidence/stripe82/phase.svg) [审查](../../phase-watch--c7a91--p08/reviews/README.md)
 - [显微图层映射簿](../../plane-docket--18dc73--p12/) · 已完成 · 独立复验通过。把 DimensionOrder 编成混合进位坐标，再用 TiffData 的 FirstZ/T/C、IFD 和 PlaneCount 对照物理页数。 [体验](../../plane-docket--18dc73--p12/evidence/tubhiswt-4D.csv) [审查](../../plane-docket--18dc73--p12/docs/retest.md)
 - [底片对号 · Plate Key](../../plate-key--7e91ac--p05/) · 研发验收通过。针对逐卷接触表的显式帧号和档名抽取规则，区分半格 A 后缀、重扫版本、重复占位和漏扫，输出逐帧对照清单 · 馆藏扫描、胶片帧号、交接清单 [体验](../../plate-key--7e91ac--p05/evidence/handoff.csv) [审查](../../plate-key--7e91ac--p05/reviews/README.md)
 - [歌单迁移簿](../../playlist-resettle--deda--p08/) · 已通过独立复验。旧根映射和最长连续路径后缀排名，保留同分候选，导出前重扫和回读 [体验](../../playlist-resettle--deda--p08/evidence/v3.txt) [审查](../../playlist-resettle--deda--p08/../_lab/batches/20261201-deda2bae/reviews/P08/)
@@ -340,6 +343,7 @@
 - [掩模交件单](../../segment-delivery--18dc73--p07/) · 已完成 · 独立复验通过。从每个 RGB 三元组还原整数 segment ID，按 ID 汇总像素数和外接框，再与逐图 segments_info、类别和 void 口径联查。 · COCO、panoptic、RGB、dataset QA、segment ID [体验](../../segment-delivery--18dc73--p07/evidence/broken-images.csv) [审查](../../segment-delivery--18dc73--p07/docs/retest.md)
 - [地震道档案索引](../../segy-tracebook--8e47ad13--p07/) · V3已复验。解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录 [体验](../../segy-tracebook--8e47ad13--p07/evidence/field.csv) [审查](../../segy-tracebook--8e47ad13--p07/reviews/p09.md)
 - [Service Almanac](../../service-almanac--f33702--p06/) · completed。覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数 [体验](../../service-almanac--f33702--p06/evidence/cairns-christmas.txt) [审查](../../service-almanac--f33702--p06/docs/independent-review.md)
+- [公交服务日变动账](../../service-delta--c7a91--p06/) · 已完成。应用周掩码与服务日例外，按路线方向和数字最小站序的发车秒数抵消多重集 · static GTFS、service day、calendar exceptions、transit、multiset [体验](../../service-delta--c7a91--p06/evidence/demo/report.json) [审查](../../service-delta--c7a91--p06/reviews/README.md)
 - [Servicefold](../../servicefold--fe49a5ab--p06/) · 独立复验通过。把有顺序的站点单调配准到 GTFS 线路折线，环线和折返允许经过同一位置多次 · GTFS、shape_dist_traveled、isotonic regression、linear referencing [体验](../../servicefold--fe49a5ab--p06/evidence/full-feed.txt) [审查](../../servicefold--fe49a5ab--p06/REVIEW.md)
 - [Settle Sheet](../../settle-sheet--993475da--p06/) · 已完成 · 独立终验通过。有理数配额和确定性最大余数分币；净额守恒及债权债务清算 · group expenses、rounding、refunds、ledger、audit [体验](../../settle-sheet--993475da--p06/evidence/ten-cents.report.json) [审查](../../settle-sheet--993475da--p06/reviews/README.md)
 - [形档验收台 · ShapeLedger](../../shapeledger--13021313--p08/) · 已完成并通过独立复验。Sequential SHP geometry scan compared with SHX record addresses and physical DBF slots. · shapefile、GIS、SHX、dBASE、record audit [体验](../../shapeledger--13021313--p08/data/ne_110m_geographic_lines.shp) [审查](../../shapeledger--13021313--p08/reviews/final.md)
@@ -763,7 +767,7 @@
 - [Winding Fill Census](../../winding-census--4e0021--p04/) · completed。Partition polygonal walks by edge crossing heights, integrate winding bands using rational arithmetic and compare compound/retraced contour classes against an independent sampling oracle. · winding number、fill rule、rational geometry、polygonal paths、area integration [体验](../../winding-census--4e0021--p04/evidence/fill-classes.png) [审查](../../winding-census--4e0021--p04/reviews/final.md)
 - [Windowbench](../../windowbench--003c--p02/) · 已完成。改变窗函数、栅格偏移和强弱音幅比，分别量化扇形损失和遮蔽 [体验](../../windowbench--003c--p02/results/findings.svg) [审查](../../windowbench--003c--p02/../_lab/batches/20261201-003cd6c1/reviews/P02-final.md)
 
-## 基础系统（147）
+## 基础系统（148）
 
 - [伴随磁带](../../adjoint-tape--deda--p14/) · 已通过独立复验。逆序磁带、共享边累加、广播反向归约、中心差分与独立显式公式 [体验](../../adjoint-tape--deda--p14/evidence/demo.txt) [审查](../../adjoint-tape--deda--p14/../_lab/batches/20261201-deda2bae/reviews/P14/)
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · completed。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json) [审查](../../alphabetic-press--f33702--p03/docs/reviews/README.md)
@@ -789,6 +793,7 @@
 - [Corner Cartographer](../../corner-cartographer--2cf221aeab--p14/) · 已通过独立评审及主控复验。整数半边拼接与四邻接相切环拆分 [体验](../../corner-cartographer--2cf221aeab--p14/examples/atoll.wkt) [审查](../../corner-cartographer--2cf221aeab--p14/REVIEW.md)
 - [Corner Census · 口袋魔方角块核验](../../corner-census--3bac--p05/) · 研发与独立评审通过。从 24 个贴纸推断角块位置、扭转量和录入错误的见证，并逆向回放转面。 [体验](../../corner-census--3bac--p05/evidence/replay.txt) [审查](../../corner-census--3bac--p05/../_lab/batches/20261201-3bac1db6/reviews/P05/README.md)
 - [Cover Clause](../../cover-clause--fadabdc2--p12/) · 已完成。含无关项的素蕴含项生成与精确加权集合覆盖，输出等价性或反例 [体验](../../cover-clause--fadabdc2--p12/evidence/four-covers-profile.txt) [审查](../../cover-clause--fadabdc2--p12/docs/review.md)
+- [填字交叉审计](../../cross-slot--c7a91--p15/) · 已完成。双向交叉字母弧一致性固定点、最大二分匹配和交替路径 Hall 见证、可选定额分支搜索。 · crossword、arc-consistency、matching、Hall witness、editor [体验](../../cross-slot--c7a91--p15/evidence/session.txt) [审查](../../cross-slot--c7a91--p15/reviews/README.md)
 - [De Bruijn Lock · 绑定与归约见证](../../debruijn-lock--a9e47c31--p16/) · 已通过独立评审与复验。把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获 · locally nameless、de Bruijn indices、beta reduction、variable capture [体验](../../debruijn-lock--a9e47c31--p16/evidence/successor.json) [审查](../../debruijn-lock--a9e47c31--p16/docs/review-review16.md)
 - [Decimal Witness · 十进制逐笔复演](../../decimal-witness--7c41--p16/) · 已完成。逐指令重放十进制上下文、舍入标志与陷阱并检验quantum · 算术语言、Decimal Witness [体验](../../decimal-witness--7c41--p16/evidence/comparison.json) [审查](../../decimal-witness--7c41--p16/reviews/README.md)
 - [差值溪流 · delta-rill](../../delta-rill--fen--p03/) · 已完成。按块 Rice 商余数编码与逐差值 LEB128 对照 [体验](../../delta-rill--fen--p03/evidence/followup.csv) [审查](../../delta-rill--fen--p03/../_lab/batches/20261201-fen-781d/reviews/P03-final.md)

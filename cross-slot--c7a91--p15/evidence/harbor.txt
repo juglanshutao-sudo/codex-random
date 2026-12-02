@@ -1,0 +1,18 @@
+Cross Slot | Harbor proof sheet
+6 slots / 9 crossings / 11 unique words (1 duplicates removed)
+Local checks = checks-pass   Distinct assignment = 6/6
+Style = open   Diagnostics = 0
+Exact search = completed   Nodes = 2/200
+  CAT
+  ORE
+  DEN
+1A  C..  r1c1–r1c3
+Unchecked cells = none
+Initial = CAN, CAP, CAT, COD, COT
+Surviving = CAT, COD, COT
+Supported by a distinct assignment = CAT, COD, COT
+  r1c1  1A[1] = 1D[1]
+  r1c2  1A[2] = 2D[1]
+  r1c3  1A[3] = 3D[1]
+  Step 1 @ r1c3: 3D[1] offers CDT; removed CAN, CAP
+Wrote evidence/harbor.json
