@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-c1d9afb7-P14",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P14",
+  "title": "灯下岩层 · Lantern Descent",
+  "category": "B",
+  "owner": "/root/p14",
+  "directory": "lantern-descent--c1d9afb7--p14",
+  "purpose": "独自勘探洞穴、采集矿样并估算撤退时机",
+  "core_mechanism": "可复现带权洞穴图、局部探照、有限灯油、徒步与减载绞车撤离",
+  "inputs_outputs": "洞区编号与逐回合决策 → 增量勘探图、矿样箱、结案与可恢复行动流",
+  "keywords": ["探索","洞穴","资源管理","种子地图","回合制"],
+  "status": "等待独立审查",
+  "version": "V1",
+  "run": "python3 -m http.server 8000",
+  "entry": "index.html",
+  "demo": "evidence/desktop-play.png",
+  "evidence": ["evidence/runs.json","evidence/browser.json","docs/stages.md"],
+  "exploratory": false
+}
