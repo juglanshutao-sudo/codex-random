@@ -1,0 +1,21 @@
+{
+  "master": 43,
+  "dimensions": [
+    4
+  ],
+  "budgets": [
+    7
+  ],
+  "shares": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "replicates": 128,
+  "resamples": 127,
+  "interval": "paired percentile, linear quantiles 0.025 and 0.975",
+  "python": "3.12.14",
+  "truth": 2.0,
+  "rng": "random.Random; SHA-256 UTF-8 slash-delimited labels, first 128 bits",
+  "rows": 384
+}

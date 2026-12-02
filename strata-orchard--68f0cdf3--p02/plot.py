@@ -14,34 +14,53 @@ def plot(source, target):
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False,
                          "axes.spines.right": False, "svg.fonttype": "none",
                          "svg.hashsalt": "strata-orchard"})
-    fig, axes = plt.subplots(1, 3, figsize=(9.2, 3.05), layout="constrained")
-    for ax, share, title in zip(axes, (0, .5, 1), ("Additive", "50% interaction", "Pure interaction")):
+    if not rows:
+        raise ValueError("empty summary")
+    shares = sorted({float(r["share"]) for r in rows})
+    dimensions = sorted({int(r["d"]) for r in rows})
+    colors = ["#19695b", "#b44b28", *plt.get_cmap("tab10").colors]
+    fig, axes = plt.subplots(1, len(shares), figsize=(3.1 * len(shares), 3.05),
+                             layout="constrained", squeeze=False)
+    for ax, share in zip(axes[0], shares):
         subset = [r for r in rows if float(r["share"]) == share]
-        for dim, color, shift in ((2, "#19695b", -.07), (8, "#b44b28", .07)):
-            points = sorted((r for r in subset if int(r["d"]) == dim), key=lambda r: int(r["n"]))
-            x = [i + shift for i in range(len(points))]
-            y = [float(r["ratio"]) for r in points]
-            lower = [v - float(r["ci_low"]) for v, r in zip(y, points)]
-            upper = [float(r["ci_high"]) - v for v, r in zip(y, points)]
-            ax.errorbar(x, y, yerr=[lower, upper], fmt="o", ms=4.5, color=color,
-                        capsize=3, label=f"d = {dim}", zorder=3)
-        theory = [float(r["theory_ratio"]) for r in points]
-        ax.plot(range(len(points)), theory, "-", color="#444", lw=1.2, label="Theory")
-        ax.set_xticks(range(len(points)), [r["n"] for r in points])
+        budgets = sorted({int(r["n"]) for r in subset})
+        positions = {n: i for i, n in enumerate(budgets)}
+        for di, dim in enumerate(dimensions):
+            points = sorted((r for r in subset if int(r["d"]) == dim),
+                            key=lambda r: int(r["n"]))
+            if not points:
+                continue
+            offset = .22 * ((di + .5) / len(dimensions) - .5)
+            x = [positions[int(r["n"])] + offset for r in points]
+            color = colors[di % len(colors)]
+            low, high = ([float(r[key]) for r in points] for key in ("ci_low", "ci_high"))
+            ax.vlines(x, low, high, color=color, linewidth=1.3)
+            for limit in (low, high):
+                ax.scatter(x, limit, marker="_", s=23, color=color)
+            dots = ax.scatter(x, [float(r["ratio"]) for r in points], s=21, color=color,
+                              label=f"d = {dim}", zorder=3)
+            dots.set_gid(f"estimates-s{share:g}-d{dim}")
+        theory = {int(r["n"]): float(r["theory_ratio"]) for r in subset}
+        ax.plot(range(len(budgets)), [theory[n] for n in budgets], color="#444",
+                lw=1.2, marker="x", ms=4, label="Theory")
+        ax.set_xticks(range(len(budgets)), list(map(str, budgets)))
+        ax.set_xlim(-.4, len(budgets) - .6)
         ax.set_xlabel("Samples per estimate")
+        title = {0: "Additive", 1: "Pure interaction"}.get(share, f"{100*share:g}% interaction")
         ax.set_title(title, loc="left", fontweight="bold")
         ax.grid(axis="y", alpha=.2)
-        ax.set_xlim(-.3, len(points)-.7)
         if share == 0:
             ax.set_yscale("log")
-            ax.set_ylim(.00014, .11)
-        elif share == .5:
-            ax.set_ylim(.36, .82)
-        else:
+        if share == 1:
             ax.axhline(1, color="#555", ls="--", lw=.8)
-            ax.set_ylim(.82, 1.55)
-    axes[0].set_ylabel("Variance ratio (LHS / IID)")
-    axes[1].legend(loc="upper right", fontsize=7, frameon=False)
+        ax.margins(y=.13)
+    axes[0, 0].set_ylabel("Variance ratio (LHS / IID)")
+    handles = {}
+    for ax in axes[0]:
+        artists, labels = ax.get_legend_handles_labels()
+        handles.update(zip(labels, artists))
+    fig.legend(handles.values(), handles.keys(), loc="outside lower center",
+               ncols=min(len(handles), 8), fontsize=7, frameon=False)
     fig.savefig(target, metadata={"Date": None} if target.suffix == ".svg" else {})
     plt.close(fig)
 
