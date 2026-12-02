@@ -30,3 +30,14 @@ class WireTests(unittest.TestCase):
         self.assertEqual([(r.error,r.offset,r.payload) for r in rows],
                          [('over_limit',3,None),('empty_body',10,None),(None,None,b'AB'),
                           ('unterminated',16,None)])
+
+    def test_archive_short_reads(self):
+        import io
+        from framejetty import read_records
+
+        class ShortReads(io.BytesIO):
+            def read(self, n):
+                return super().read(min(1, n))
+
+        archive = ShortReads(b'\0\0\0\3abc\0\0\0\0')
+        self.assertEqual(list(read_records(archive, 3)), [b'abc', b''])

@@ -119,6 +119,38 @@ def source(path):
     return nullcontext(sys.stdin.buffer) if path == '-' else open(path, 'rb')
 
 
+class RecordError(ValueError):
+    """Length-prefixed archive contains an incomplete or over-limit record."""
+
+
+def _read_up_to(stream, wanted):
+    result = bytearray()
+    while len(result) < wanted:
+        part = stream.read(min(wanted - len(result), READ_SIZE))
+        if not part:
+            break
+        result.extend(part)
+    return bytes(result)
+
+
+def read_records(stream, max_payload=DEFAULT_LIMIT):
+    """Read u32 big-endian length + payload records from a blocking binary stream."""
+    offset = 0
+    if type(max_payload) is not int or max_payload < 1:
+        raise ValueError('max_payload must be a positive integer')
+    while header := _read_up_to(stream, 4):
+        if len(header) != 4:
+            raise RecordError(f'offset {offset}: short length, got {len(header)} of 4 bytes')
+        length = int.from_bytes(header, 'big')
+        if length > max_payload:
+            raise RecordError(f'offset {offset}: payload length {length} over limit {max_payload}')
+        payload = _read_up_to(stream, length)
+        if len(payload) != length:
+            raise RecordError(f'offset {offset}: short payload, got {len(payload)} of {length} bytes')
+        yield payload
+        offset += 4 + length
+
+
 def positive(value):
     number = int(value)
     if number < 1:
@@ -126,27 +158,44 @@ def positive(value):
     return number
 
 
+def chunk_size(value):
+    size = positive(value)
+    if size > 16 * 1024 * 1024:
+        raise argparse.ArgumentTypeError('read size must be 1..16777216 bytes')
+    return size
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description='Read and write zero-delimited COBS captures.')
     sub = p.add_subparsers(dest='action', required=True)
     enc = sub.add_parser('encode', help='frame each input file, or stdin as one frame')
     enc.add_argument('files', nargs='*', metavar='FILE')
+    enc.add_argument('--records', action='store_true', help='read u32 big-endian length + payload records')
+    enc.add_argument('--max-payload', type=positive, help='maximum input record size (default 1048576)')
     for command, help_text in [('decode','concatenate valid payloads'),
                                ('inspect','write a JSON line for each interval')]:
         parser = sub.add_parser(command, help=help_text)
+        if command == 'decode':
+            parser.add_argument('--records', action='store_true', help='prefix each payload with its u32 big-endian length')
         parser.add_argument('file', nargs='?', default='-', help='capture file, default stdin')
         parser.add_argument('--max-body', type=positive, default=DEFAULT_LIMIT,
                             help='maximum encoded bytes before delimiter (default 1048576)')
-        parser.add_argument('--chunk', type=positive, default=READ_SIZE, help='read size in bytes')
+        parser.add_argument('--chunk', type=chunk_size, default=READ_SIZE, help='read size in bytes (1..16777216)')
     args = p.parse_args(argv)
     try:
         if args.action == 'encode':
             if args.files.count('-') > 1:
                 p.error('stdin may be used once')
+            if args.max_payload is not None and not args.records:
+                p.error('--max-payload requires --records')
             for filename in args.files or ['-']:
                 with source(filename) as f:
-                    for block in encode_chunks(read_chunks(f, READ_SIZE)):
-                        sys.stdout.buffer.write(block)
+                    if args.records:
+                        for payload in read_records(f, args.max_payload or DEFAULT_LIMIT):
+                            sys.stdout.buffer.writelines(encode_chunks((payload,)))
+                            sys.stdout.buffer.flush()
+                    else:
+                        sys.stdout.buffer.writelines(encode_chunks(read_chunks(f, READ_SIZE)))
             sys.stdout.buffer.flush()
             return 0
         rejected = False
@@ -159,9 +208,17 @@ def main(argv=None):
                 elif event.error:
                     print(json.dumps(event.record()), file=sys.stderr, flush=True)
                 else:
+                    if args.records:
+                        length = len(event.payload)
+                        if length >= 1 << 32:
+                            raise RecordError(f'offset {event.start}: payload exceeds u32 record size')
+                        sys.stdout.buffer.write(length.to_bytes(4, 'big'))
                     sys.stdout.buffer.write(event.payload)
                     sys.stdout.buffer.flush()
         return int(rejected)
+    except RecordError as exc:
+        print(f'framejetty: {exc}', file=sys.stderr)
+        return 1
     except OSError as exc:
         print(f'framejetty: {exc}', file=sys.stderr)
         return 2
