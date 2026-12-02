@@ -94,6 +94,12 @@ with TemporaryDirectory(prefix='port-masks-browser-') as tmp, sync_playwright() 
         action('seal').click()
         assert 'Gather at the table' in pg.locator('#app').inner_text()
         action('open').click()
+        pg.locator('#editionName').fill('Salt Ribbon')
+        assert pg.locator('.proofPaper title').text_content()=='Salt Ribbon'
+        pg.reload()
+        assert pg.locator('#editionName').input_value()=='Salt Ribbon'
+        pg.locator('#editionName').fill('')
+        assert pg.locator('.proofPaper title').text_content()=='Harbour visitor'
         pg.locator('#editionName').fill('Squall & Lamp')
         pg.locator('#editionName').press('Tab')
         proof=output/'relay.svg' if label=='desktop' else tmp/'small.svg'

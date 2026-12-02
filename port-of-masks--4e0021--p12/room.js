@@ -36,7 +36,10 @@
   function refreshBoard(){
     const board=$('#board');if(!board)return;
     const v=M.project(doc), i=v.index, pan=v.panel;
-    const guide=(pair,y)=>pair.map(x=>'<path d="M'+(x-3)+' '+y+'h6" stroke="#ac422e" stroke-width="1.8"/>').join('');
+    const guide=(pair,y)=>pair.map(x=>{
+      const tip=y===1?6:154, base=y===1?1:159;
+      return '<path d="M'+(x-4)+' '+base+'L'+x+' '+tip+'L'+(x+4)+' '+base+'" fill="none" stroke="'+A.cream+'" stroke-width="3.5"/><path d="M'+(x-4)+' '+base+'L'+x+' '+tip+'L'+(x+4)+' '+base+'" fill="none" stroke="'+A.red+'" stroke-width="1.8"/>';
+    }).join('');
     board.innerHTML=A.band(i,pan,v.incoming,'liveFold')+
       (i&&v.incoming?guide(v.incoming,1):'')+(i<2?guide(M.SEAMS[pan.seam],159):'')+
       '<g id="liveMark"></g><g id="crosshair" pointer-events="none"></g>';
@@ -78,7 +81,14 @@
       '<section class="proof"><div class="proofPaper">'+A.print(doc)+'</div><div class="revealside"><p class="kicker">Exhibition proof</p><h2>Your harbour visitor</h2><label class="name"><span class="guideLabel">Name on print</span><input id="editionName" maxlength="48" value="'+A.escape(doc.name)+'"></label><div class="actions">'+buttons('Export print SVG','print','primary')+buttons('Save drawing file','save')+'</div><div class="bottom">'+buttons('Start another mask','new','plain')+'</div></div></section>';
   }
   function download(name,text,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function updateName(){const input=$('#editionName');if(!input)return;const name=input.value.trim().replace(/[\u0000-\u001f\u007f]/g,'')||'Harbour visitor';doc.name=name;input.value=name;$('.proofPaper').innerHTML=A.print(doc);save();}
+  function updateName(finalise=true){
+    const input=$('#editionName');if(!input)return;
+    const name=input.value.trim().replace(/[\u0000-\u001f\u007f]/g,'')||'Harbour visitor';
+    if(finalise)input.value=name;
+    if(doc.name!==name){doc.name=name;$('.proofPaper').innerHTML=A.print(doc);save();}
+  }
+  document.addEventListener('input',e=>{if(e.target.id==='editionName'&&!e.isComposing)updateName(false);});
+  document.addEventListener('compositionend',e=>{if(e.target.id==='editionName')updateName(false);});
   $('#deskNav').onclick=()=>{if(!gallery)return;gallery=false;screen();};
   $('#galleryNav').onclick=()=>{if(doc.stage==='closed')return;gallery=true;screen();};
   document.addEventListener('change',e=>{
