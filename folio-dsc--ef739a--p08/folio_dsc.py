@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Index physical page sections in one DSC PostScript file, with original byte offsets."""
 import argparse
+import hashlib
+import mmap
+import os
+import stat
 import json
 from pathlib import Path
 import re
@@ -183,7 +187,7 @@ def scan(data):
         if eof is None:
             close_page(len(data))
             note('missing-eof', len(data), 'physical EOF reached before %%EOF')
-        elif data[pos:].strip(b' \t\r\n\x04'):
+        elif re.compile(rb'[^ \t\r\n\x04]').search(data, pos):
             note('trailing-content', pos, 'bytes follow the first top-level %%EOF')
     except StructureError as err:
         complete = False
@@ -209,17 +213,39 @@ def scan(data):
                 declarations=claims, trailer=trailer, eof=eof, pages=pages, blocks=blocks, diagnostics=diagnostics)
 
 
+def inspect(data, fingerprint=False):
+    report = scan(data)
+    if fingerprint:
+        with memoryview(data) as view:
+            for page in report['pages']:
+                if page['end'] is not None:
+                    page['sha256'] = hashlib.sha256(view[page['start']:page['end']]).hexdigest()
+    return report
+
+
+def inspect_file(path, fingerprint):
+    with Path(path).open('rb') as source:
+        info = os.fstat(source.fileno())
+        if info.st_size and stat.S_ISREG(info.st_mode):
+            with mmap.mmap(source.fileno(), 0, access=mmap.ACCESS_READ) as mapped:
+                return inspect(mapped, fingerprint)
+        return inspect(source.read(), fingerprint)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', help='PostScript file, or - to read stdin')
     parser.add_argument('--json', action='store_true', help='write the machine-readable report')
+    parser.add_argument('--fingerprint', action='store_true', help='include the SHA-256 of each closed page byte range')
     args = parser.parse_args()
     try:
-        data = sys.stdin.buffer.read() if args.file == '-' else Path(args.file).read_bytes()
+        if args.file == '-':
+            report = inspect(sys.stdin.buffer.read(), args.fingerprint)
+        else:
+            report = inspect_file(args.file, args.fingerprint)
     except OSError as err:
         print(f'folio-dsc: {err}', file=sys.stderr)
         return 2
-    report = scan(data)
     if args.json:
         print(json.dumps(report, ensure_ascii=True, indent=2))
     else:
@@ -228,6 +254,8 @@ def main():
         for page in report['pages']:
             bounds = f"[{page['start']}, {page['end']})"
             print(f"{page['physical']:8}  {str(page['ordinal']):>7}  {bounds:16} {json.dumps(page['label'], ensure_ascii=True)}")
+            if 'sha256' in page:
+                print('          SHA-256', page['sha256'])
         for issue in report['diagnostics']:
             print(f"@{issue['offset']} {issue['code']}: {issue['message']}")
     return 2 if not report['complete'] else int(bool(report['diagnostics']))

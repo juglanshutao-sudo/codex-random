@@ -1,0 +1,65 @@
+{
+  "schema": "folio-dsc/1",
+  "bytes": 13001,
+  "complete": true,
+  "declared_pages": 3,
+  "declarations": {
+    "header": {
+      "value": "(atend)",
+      "offset": 216
+    },
+    "trailer": {
+      "value": 3,
+      "offset": 12951
+    }
+  },
+  "trailer": 12941,
+  "eof": 12995,
+  "pages": [
+    {
+      "physical": 1,
+      "label": "1",
+      "ordinal": 1,
+      "start": 11152,
+      "end": 11871,
+      "sha256": "28c8db442949ce99b8be51cbf189023c93e6dc53a59a8049fcf7202bcb95b537"
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "ordinal": 2,
+      "start": 11871,
+      "end": 12404,
+      "sha256": "484d1ec60bf2ef34f58296f6b087c4b4aebbc37d94a2e105781714de6d8f9b21"
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "ordinal": 3,
+      "start": 12404,
+      "end": 12941,
+      "sha256": "9e7245dbc6c180fff1f015b2f344acfdf25fb009c882a847977cfcb4fe27692b"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "BeginBinary",
+      "start": 11757,
+      "payload_start": 11775,
+      "payload_end": 11800,
+      "end": 11812,
+      "count": 25,
+      "unit": "bytes"
+    },
+    {
+      "kind": "BeginData",
+      "start": 11812,
+      "payload_start": 11839,
+      "payload_end": 11861,
+      "end": 11871,
+      "count": 1,
+      "unit": "lines"
+    }
+  ],
+  "diagnostics": []
+}

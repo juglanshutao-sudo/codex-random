@@ -37,3 +37,9 @@ V1 用真实 CLI 测定原文偏移、嵌套及数据边界、三种换行、后
 装有 gs、pdfinfo 和 pdftops 时，可运行 `python3 evidence/probe.py` 从原始三页图形重新生成两个实例。日常查看随附实例仅需 Python。
 
 V2 复现了独立评审提交的嵌套文档反例。遇到没有配对开标记的 EndData 或 EndBinary 时，现在先检查块结构，再跳过内层页面信息。回归测试核对两种错误的准确字节偏移，复查原有嵌套合法数据块。[评审记录](../_lab/batches/20261202-ef739a/reviews/P08/p15.md) · [测试](evidence/v2-tests.txt)
+
+### 复核任意一页的原始字节
+
+运行 `python3 folio_dsc.py examples/marked.ps --fingerprint --json` 可为每个已闭合页得到 SHA-256。摘要覆盖从页标记开始、到下一页或文档尾标记之前的原始字节，包含原来的换行及嵌入数据。未正常闭合的页没有摘要。[示例结果](evidence/marked-fingerprints.json)
+
+V3 为普通文件增加只读内存映射，以字节视图直接计算摘要，保留管道输入。用含 16 MiB 二进制块的独立样本测量 Python 峰值分配，并在写样本的同时用第二条路径计算预期摘要。测试程序核实两种读取方式的单页摘要完全相同。内存映射占用的内核页缓存不计入 Python 分配量，标准输入和超长单行仍可能消耗较多内存。[生成与测量脚本](evidence/large_block.py) · [实测](evidence/v3-allocation.txt) · [回归](evidence/v3-tests.txt)
