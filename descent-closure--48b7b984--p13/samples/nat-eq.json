@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "equal": {
+      "params": ["left", "right"],
+      "rules": [
+        {"when": {"left": "zero", "right": "zero"}, "return": 1},
+        {"when": {"left": "pos", "right": "pos"}, "call": "equal", "args": [{"pred": "left"}, {"pred": "right"}]},
+        {"when": {}, "return": 0}
+      ]
+    }
+  }
+}

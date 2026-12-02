@@ -1,0 +1,99 @@
+[
+  {
+    "check": "saved_demo_replayed",
+    "status": "pass"
+  },
+  {
+    "check": "all_four_views_row_scales_and_independent_rational_V0",
+    "status": "pass"
+  },
+  {
+    "check": "zero",
+    "returncode": 2,
+    "stderr": "input error: row 2 food: expected positive finite decimal, exponent within +/-5000"
+  },
+  {
+    "check": "negative",
+    "returncode": 2,
+    "stderr": "input error: row 2 food: expected positive finite decimal, exponent within +/-5000"
+  },
+  {
+    "check": "nan",
+    "returncode": 2,
+    "stderr": "input error: row 2 food: expected positive finite decimal, exponent within +/-5000"
+  },
+  {
+    "check": "duplicate_id",
+    "returncode": 2,
+    "stderr": "input error: row 3: missing or repeated sample"
+  },
+  {
+    "check": "duplicate_header",
+    "returncode": 2,
+    "stderr": "input error: header must begin with sample and contain distinct nonempty component names"
+  },
+  {
+    "check": "missing_cell",
+    "returncode": 2,
+    "stderr": "input error: row 2: wrong number of cells"
+  },
+  {
+    "check": "unknown_part",
+    "returncode": 2,
+    "stderr": "input error: each keep set needs both target components and distinct known names"
+  },
+  {
+    "check": "target_removed",
+    "returncode": 2,
+    "stderr": "input error: each keep set needs both target components and distinct known names"
+  },
+  {
+    "check": "scale_length",
+    "returncode": 2,
+    "stderr": "input error: one scale per row required"
+  },
+  {
+    "check": "zero_scale",
+    "returncode": 2,
+    "stderr": "input error: scale: expected positive finite decimal, exponent within +/-5000"
+  },
+  {
+    "check": "invalid_tol",
+    "returncode": 2,
+    "stderr": "input error: tolerance must be finite and in [0,1)"
+  },
+  {
+    "check": "single_row",
+    "returncode": 2,
+    "stderr": "input error: at least two rows required"
+  },
+  {
+    "check": "proportional_pair_constant_shares",
+    "value": {
+      "value": null,
+      "status": "constant:food"
+    }
+  },
+  {
+    "check": "near_constant_tolerance",
+    "value": {
+      "value": null,
+      "status": "near_constant:food"
+    }
+  },
+  {
+    "check": "scikit_bio_0_1",
+    "reference": 3,
+    "observed": 3.0
+  },
+  {
+    "check": "scikit_bio_0_2",
+    "reference": 27,
+    "observed": 27.0
+  },
+  {
+    "check": "scikit_bio_1_2",
+    "reference": 12,
+    "observed": 12.0
+  }
+]

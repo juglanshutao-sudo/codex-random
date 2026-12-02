@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "turn": {
+      "params": ["x", "y"],
+      "rules": [
+        {"when": {}, "call": "take", "args": ["y", "x"]}
+      ]
+    },
+    "take": {
+      "params": ["u", "v"],
+      "rules": [
+        {"when": {"u": "pos"}, "call": "turn", "args": [{"pred": "u"}, "v"]},
+        {"when": {}, "return": "v"}
+      ]
+    }
+  }
+}

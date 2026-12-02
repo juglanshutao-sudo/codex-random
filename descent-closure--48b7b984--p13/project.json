@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-48b7b984-P13",
+  "batch_id": "20261202-48b7b984",
+  "title": "互递归的下降证据",
+  "category": "G",
+  "core_mechanism": "从带守卫自然数尾调用生成严格与非增关系，保留不同端点矩阵的非空路径半群，用幂等图和可回放的来源证书判终止。",
+  "keywords": [
+    "size-change termination",
+    "idempotent matrix",
+    "证书回放",
+    "自然数",
+    "互递归",
+    "闭包"
+  ],
+  "version": "V1",
+  "status": "awaiting-independent-review",
+  "run": "python3 descent.py analyze samples/weave.json",
+  "demo": "evidence/weave-certificate.json",
+  "review": "REVIEW.md"
+}

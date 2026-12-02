@@ -1,0 +1,54 @@
+{
+  "entry": "equal",
+  "input": [
+    4,
+    4
+  ],
+  "choices": [],
+  "step_limit": 100,
+  "trace": [
+    {
+      "function": "equal",
+      "args": [
+        4,
+        4
+      ],
+      "rule": "equal#2"
+    },
+    {
+      "function": "equal",
+      "args": [
+        3,
+        3
+      ],
+      "rule": "equal#2"
+    },
+    {
+      "function": "equal",
+      "args": [
+        2,
+        2
+      ],
+      "rule": "equal#2"
+    },
+    {
+      "function": "equal",
+      "args": [
+        1,
+        1
+      ],
+      "rule": "equal#2"
+    },
+    {
+      "function": "equal",
+      "args": [
+        0,
+        0
+      ],
+      "rule": "equal#1"
+    }
+  ],
+  "status": "returned",
+  "value": 1,
+  "choices_consumed": 0
+}

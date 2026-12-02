@@ -1,0 +1,61 @@
+{
+  "format": "descent-closure/1",
+  "program_sha256": "e845e34aa49d0b76069842f5455a42d45f545e190826312e866a4b6a19df1e57",
+  "budget": 256,
+  "generators": {
+    "count#2": {
+      "source": "count",
+      "target": "count",
+      "rows": [
+        "<"
+      ]
+    },
+    "count#3": {
+      "source": "count",
+      "target": "count",
+      "rows": [
+        "."
+      ]
+    }
+  },
+  "table": [
+    {
+      "source": "count",
+      "target": "count",
+      "rows": [
+        "<"
+      ],
+      "prefix": null,
+      "edge": "count#2"
+    },
+    {
+      "source": "count",
+      "target": "count",
+      "rows": [
+        "."
+      ],
+      "prefix": null,
+      "edge": "count#3"
+    }
+  ],
+  "idempotents": [
+    {
+      "node": 0,
+      "strict_diagonal": [
+        "n"
+      ]
+    },
+    {
+      "node": 1,
+      "strict_diagonal": []
+    }
+  ],
+  "witness": {
+    "node": 1,
+    "path": [
+      "count#3"
+    ]
+  },
+  "omitted": null,
+  "status": "criterion-unproved"
+}

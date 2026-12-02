@@ -1,0 +1,48 @@
+{
+  "format": "descent-closure/1",
+  "program_sha256": "163436437f421c2f3201cd45252e56e2c9dc89fc58ae903a71b5baa52a6e3605",
+  "budget": 1,
+  "generators": {
+    "take#1": {
+      "source": "take",
+      "target": "turn",
+      "rows": [
+        "<.",
+        ".="
+      ]
+    },
+    "turn#1": {
+      "source": "turn",
+      "target": "take",
+      "rows": [
+        ".=",
+        "=."
+      ]
+    }
+  },
+  "table": [
+    {
+      "source": "take",
+      "target": "turn",
+      "rows": [
+        "<.",
+        ".="
+      ],
+      "prefix": null,
+      "edge": "take#1"
+    }
+  ],
+  "idempotents": [],
+  "witness": null,
+  "omitted": {
+    "source": "turn",
+    "target": "take",
+    "rows": [
+      ".=",
+      "=."
+    ],
+    "prefix": null,
+    "edge": "turn#1"
+  },
+  "status": "resource-limit"
+}

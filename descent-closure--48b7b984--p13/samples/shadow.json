@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "count": {
+      "params": ["n"],
+      "rules": [
+        {"when": {"n": "zero"}, "return": 0},
+        {"when": {"n": "pos"}, "call": "count", "args": [{"pred": "n"}]},
+        {"when": {}, "call": "count", "args": [{"any": true}]}
+      ]
+    }
+  }
+}
