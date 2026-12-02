@@ -1,0 +1,26 @@
+P04 7873ac902a6914818489aa81cd0b91e7ac5ab6be:pitch-ledger--a93e6c--p04
+$ python3 -B -m unittest -v
+test_analytic_period (test_pitch.PitchTests.test_analytic_period) ... ok
+test_both_peak_priorities_on_identical_pcm (test_pitch.PitchTests.test_both_peak_priorities_on_identical_pcm) ... ok
+test_curve_against_direct_time_domain (test_pitch.PitchTests.test_curve_against_direct_time_domain) ... ok
+test_inclusive_bin_endpoints (test_pitch.PitchTests.test_inclusive_bin_endpoints) ... ok
+test_matched_noise_and_quantization (test_pitch.PitchTests.test_matched_noise_and_quantization) ... ok
+test_periodic_control_has_true_doubled_pitch (test_pitch.PitchTests.test_periodic_control_has_true_doubled_pitch) ... ok
+test_score_bins_and_denominators (test_pitch.PitchTests.test_score_bins_and_denominators) ... ok
+test_search_limits_on_quantized_sinusoids (test_pitch.PitchTests.test_search_limits_on_quantized_sinusoids) ... ok
+test_unvoiced_silence_and_dc (test_pitch.PitchTests.test_unvoiced_silence_and_dc) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.038s
+
+OK
+$ python3 -B verify.py
+372 readings · 124 clips · /tmp/p04-release-v2epdkdn/project/tmpm82ljw35/report.md
+Seed 8401: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/p04-release-v2epdkdn/project/tmp542b45q8/report.md
+Seed 217: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+372 readings · 124 clips · /tmp/p04-release-v2epdkdn/project/tmpr8hz01ty/report.md
+Seed 27: 124 PCM hashes, 372 case/method pairs, 33 summary rows, three harmonic-spectrum checks and bytewise reproduction verified.
+384 measurements in /tmp/p04-release-v2epdkdn/project/tmpj0zvp24x
+248 frozen primary records unchanged; 384 phase-sweep rows and the sensitivity appendix reproduced.
+P04 passed
