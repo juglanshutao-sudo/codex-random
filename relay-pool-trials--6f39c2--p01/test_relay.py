@@ -13,6 +13,9 @@ import relay
 
 
 class RelayTests(unittest.TestCase):
+    def test_near_tie(self):
+        self.assertEqual(relay.plan_batch(2, 2, 0.49999999999999994, 1), [2])
+
     def test_exhaustive_independent_optimum_and_costs(self):
         for p, rho in [(Fraction(1, 10), Fraction(3, 4)), (Fraction(1, 3), 0)]:
             distribution = list(probe.enumeration(7, p, rho))

@@ -7,6 +7,7 @@ import random
 import statistics
 import sys
 from pathlib import Path
+from fractions import Fraction
 
 
 def check_model(rate, rho):
@@ -33,8 +34,18 @@ def plan_batch(count, cap, rate, rho):
     if count < 1 or cap < 1:
         raise ValueError("count and cap must be positive integers")
     limit = min(count, cap)
-    costs = [0.0] + [group_cost(k, rate, rho) for k in range(1, limit + 1)]
-    best = [0.0] * (count + 1)
+    # Binary inputs are dyadic rationals. Compare all costs in common integer
+    # units, so even a crossing within one floating-point ulp is resolved.
+    p, persistence = Fraction(rate), Fraction(rho)
+    clean = 1 - p
+    continuation = 1 - p * (1 - persistence)
+    exact = [Fraction(0), Fraction(1)]
+    for k in range(2, limit + 1):
+        clean *= continuation
+        exact.append(1 + k * (1 - clean))
+    scale = math.lcm(*(c.denominator for c in exact))
+    costs = [c.numerator * (scale // c.denominator) for c in exact]
+    best = [0] * (count + 1)
     last = [0] * (count + 1)
     for m in range(1, count + 1):
         best[m], last[m] = min((best[m - k] + costs[k], k)
