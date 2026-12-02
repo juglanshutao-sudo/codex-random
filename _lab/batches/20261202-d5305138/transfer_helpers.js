@@ -20,7 +20,8 @@
     }
     const text = parts.join("");
     // Python's slices/count use Unicode code points, not UTF-16 code units.
-    const codepoints = Array.from(text).length;
+    let codepoints = 0;
+    for (const _ of text) codepoints++;
     if (codepoints !== count) throw Error(`Text length mismatch ${codepoints}/${count}`);
     return text;
   }

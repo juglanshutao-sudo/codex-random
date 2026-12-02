@@ -1,0 +1,237 @@
+{
+  "real_processes": [
+    {
+      "raw": "docs/reviews/creative-v3-evidence/manual-pty/raw.ans",
+      "bytes": 19107,
+      "sha256": "716273e975dde1bf8d0bf57f2d247fcd8a8f71156c639c5bd8556e2a1be63734",
+      "script_command_header": "Script started on 2026-12-02 23:43:39+08:00 [COMMAND=\"python -m shutterwatch --new --keys --plain --save docs/reviews/creative-v3-evidence/manual-pty/actual.json --export docs/reviews/creative-v3-evidence/manual-pty/manual-replay.json\" TERM=\"dumb\" TTY=\"/dev/console\" COLUMNS=\"80\" LINES=\"40\"]",
+      "script_exit_footer": "Script done on 2026-12-02 23:44:01+08:00 [COMMAND_EXIT_CODE=\"0\"]",
+      "started_at_utc": "2026-12-02T15:43:39+00:00",
+      "seconds": 22.0,
+      "exit_code": 0,
+      "frame_checks": [
+        {
+          "lines": 27,
+          "maximum_display_columns": 80,
+          "state_header": "t 000 | active | creep | @(2,8) | 重 0 | 支持 0",
+          "sha256": "0c58db761b9f8858e4bf7cfb903cca71ab729ebf57260c2eef9b4786cc08e177"
+        },
+        {
+          "lines": 27,
+          "maximum_display_columns": 80,
+          "state_header": "t 000 | active | walk | @(2,8) | 重 0 | 支持 0",
+          "sha256": "313c9cef080ac7a2dda3b137e9ff6d63688c72e19d3734b00679832ac57ca61e"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 002 | active | walk | @(3,8) | 重 0 | 支持 0",
+          "sha256": "d019a31a6d457f2fd3da2964fa64fb2295df14eb8271d58fa58ed19698b77658"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 004 | active | walk | @(4,8) | 重 0 | 支持 0",
+          "sha256": "003d533a96ab5c2dd9931ad5218b9ff3c7e1f3cf50e96a4d0d3709d361cfafde"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 006 | active | walk | @(5,8) | 重 0 | 支持 0",
+          "sha256": "614998885156060c803746ca0372ff3070c0a6d59c148953745983532c4d1fbf"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 008 | active | walk | @(6,8) | 重 0 | 支持 0",
+          "sha256": "50a51c4c1c6ffc5d2dfeb9127bcdd2c22232ea0ff967a93ae33935a1b74dc67c"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 010 | active | walk | @(6,7) | 重 0 | 支持 0",
+          "sha256": "47376431d8ed0d3547f80d8333523ac6e5361ee3248d3c4f2276d3b737dfaa7f"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 012 | active | walk | @(6,6) | 重 0 | 支持 0",
+          "sha256": "a74d0b62f523019c65aa3268e913e1ae5a62a3c8c72f27c370dcb85b80eadd1b"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 013 | active | walk | @(6,6) | 重 0 | 支持 0",
+          "sha256": "b0369ad30d4d9cc6a881107cd162f5b168583d14459d4eebd76aa5396a969a00"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 013 | active | walk | @(6,6) | 重 0 | 支持 0",
+          "sha256": "b0369ad30d4d9cc6a881107cd162f5b168583d14459d4eebd76aa5396a969a00"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 013 | active | walk | @(6,6) | 重 0 | 支持 0",
+          "sha256": "b0369ad30d4d9cc6a881107cd162f5b168583d14459d4eebd76aa5396a969a00"
+        }
+      ]
+    },
+    {
+      "raw": "docs/reviews/creative-v3-evidence/manual-pty/reopened-raw.ans",
+      "bytes": 17780,
+      "sha256": "bf0fc18d4e85e7966f18758d81008cb13ff90c3dafb5f2cc66bdde48a825a4d3",
+      "script_command_header": "Script started on 2026-12-02 23:44:15+08:00 [COMMAND=\"python -m shutterwatch --keys --plain --save docs/reviews/creative-v3-evidence/manual-pty/actual.json --export docs/reviews/creative-v3-evidence/manual-pty/reopened-replay.json\" TERM=\"dumb\" TTY=\"/dev/console\" COLUMNS=\"80\" LINES=\"40\"]",
+      "script_exit_footer": "Script done on 2026-12-02 23:44:49+08:00 [COMMAND_EXIT_CODE=\"0\"]",
+      "started_at_utc": "2026-12-02T15:44:15+00:00",
+      "seconds": 34.0,
+      "exit_code": 0,
+      "frame_checks": [
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 013 | active | walk | @(6,6) | 重 0 | 支持 0",
+          "sha256": "b0369ad30d4d9cc6a881107cd162f5b168583d14459d4eebd76aa5396a969a00"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 015 | active | walk | @(7,6) | 重 0 | 支持 0",
+          "sha256": "5e0e2a1e06def610e417d4a5ca54831e010261ee4156f093ec91b22ef4998c5c"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 017 | active | walk | @(8,6) | 重 0 | 支持 0",
+          "sha256": "d6559b39cea0b1588218a014438c2a781f43770922aa6decc2199248bd064e98"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 019 | active | walk | @(9,6) | 重 0 | 支持 0",
+          "sha256": "57504cc55839429dc44521015bf586610b34c5f7f17b8a3da01538fc787ce193"
+        },
+        {
+          "lines": 27,
+          "maximum_display_columns": 73,
+          "state_header": "t 020 | active | walk | @(9,6) | 重 0 | 支持 0",
+          "sha256": "eb6a8a25935e23749280e144f3957f6373d614264841a1299cd4368a949a43f1"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 021 | active | walk | @(9,6) | 重 0 | 支持 0",
+          "sha256": "c34d30484a551f5489211767faa7a82c6a20622ba2059836027114f5b71db42c"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 023 | active | walk | @(10,6) | 重 0 | 支持 0",
+          "sha256": "b693ecec4faf4cd129ce05959007ccda7067efd58289f483c4d2ab1f913b067e"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 025 | active | walk | @(11,6) | 重 0 | 支持 0",
+          "sha256": "c269c2b0c6ecaa592ae7033f077ce41e87485153925b12d166bdce2ffb6a0edd"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 027 | active | walk | @(12,6) | 重 0 | 支持 0",
+          "sha256": "06e0d7c81a088579f2fbde0ce1039da9d6eca784b30e23348f7adac7d20e1ed5"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 027 | captured | walk | @(13,6) | 重 0 | 支持 0",
+          "sha256": "5039696d31c388bc125a9b3601598c8f89defb47ee4ff9017a7bb4b329697908"
+        },
+        {
+          "lines": 26,
+          "maximum_display_columns": 73,
+          "state_header": "t 027 | captured | walk | @(13,6) | 重 0 | 支持 0",
+          "sha256": "5039696d31c388bc125a9b3601598c8f89defb47ee4ff9017a7bb4b329697908"
+        },
+        {
+          "lines": 27,
+          "maximum_display_columns": 80,
+          "state_header": "t 000 | active | creep | @(2,8) | 重 0 | 支持 0",
+          "sha256": "a67836846cb4f434ae814fcb390aca50172908b62ea2b1ba764b1fefa55cc901"
+        }
+      ]
+    },
+    {
+      "raw": "docs/reviews/creative-v3-evidence/manual-pty/cooperative-raw.ans",
+      "bytes": 9548,
+      "sha256": "481f6cfd24a375bed81e9145bbcd6332bdca699f6349858d0095557b789ff93a",
+      "script_command_header": "Script started on 2026-12-02 23:50:24+08:00 [COMMAND=\"python -m shutterwatch --keys --plain --save docs/reviews/creative-v3-evidence/manual-pty/cooperative.json --export docs/reviews/creative-v3-evidence/manual-pty/cooperative-replay.json\" TERM=\"dumb\" TTY=\"/dev/console\" COLUMNS=\"80\" LINES=\"40\"]",
+      "script_exit_footer": "Script done on 2026-12-02 23:51:01+08:00 [COMMAND_EXIT_CODE=\"0\"]",
+      "started_at_utc": "2026-12-02T15:50:24+00:00",
+      "seconds": 37.0,
+      "exit_code": 0,
+      "frame_checks": [
+        {
+          "lines": 32,
+          "maximum_display_columns": 73,
+          "state_header": "t 163 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "7196b0e3c111e573223fa51123f51a893d71f6eefb9ee49b462c863db1fffada"
+        },
+        {
+          "lines": 32,
+          "maximum_display_columns": 73,
+          "state_header": "t 163 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "7196b0e3c111e573223fa51123f51a893d71f6eefb9ee49b462c863db1fffada"
+        },
+        {
+          "lines": 33,
+          "maximum_display_columns": 80,
+          "state_header": "t 165 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "03c94e75f41ec53e0ed60cba7579fc1762ebcabfbf2fd32c4c43c6ccc521fbb3"
+        },
+        {
+          "lines": 33,
+          "maximum_display_columns": 80,
+          "state_header": "t 165 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "03c94e75f41ec53e0ed60cba7579fc1762ebcabfbf2fd32c4c43c6ccc521fbb3"
+        }
+      ]
+    },
+    {
+      "raw": "docs/reviews/creative-v3-evidence/manual-pty/replay-watch-raw.ans",
+      "bytes": 8302,
+      "sha256": "9650b7477bfdb805e06a7b8e16db1b9a3febf2c4a9e7ac60d5c8c370772517c9",
+      "script_command_header": "Script started on 2026-12-02 23:51:01+08:00 [COMMAND=\"python -m shutterwatch replay docs/reviews/creative-v3-evidence/manual-pty/cooperative-replay.json --watch --frame 45 --plain\" TERM=\"dumb\" TTY=\"/dev/console\" COLUMNS=\"80\" LINES=\"40\"]",
+      "script_exit_footer": "Script done on 2026-12-02 23:51:10+08:00 [COMMAND_EXIT_CODE=\"0\"]",
+      "started_at_utc": "2026-12-02T15:51:01+00:00",
+      "seconds": 9.0,
+      "exit_code": 0,
+      "frame_checks": [
+        {
+          "lines": 32,
+          "maximum_display_columns": 67,
+          "state_header": "t 163 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "aa88d009f05a7d65d5a2aa1f6c63a4bfd5760dd03bc5bc96a2a9a72aeef48751"
+        },
+        {
+          "lines": 33,
+          "maximum_display_columns": 80,
+          "state_header": "t 165 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "b5c97cf01fa5a51a831a4794e9a0e25af0744c80c37ad7e560157fdef025f5ab"
+        },
+        {
+          "lines": 32,
+          "maximum_display_columns": 67,
+          "state_header": "t 163 | active | creep | @(15,6) | 重 0 | 支持 0",
+          "sha256": "aa88d009f05a7d65d5a2aa1f6c63a4bfd5760dd03bc5bc96a2a9a72aeef48751"
+        }
+      ]
+    }
+  ],
+  "independent_unicode_width_check": true,
+  "all_rendered_frames_fit_80_by_40": true,
+  "watch_45_to_46_to_45_exact_return": true,
+  "saved_digest_still_matches_record_before_watch": true,
+  "scope": "Normal game/replay frame budget only; long help/intel intentionally scroll. Actual text was observed by reviewer through live tool PTY. Not a screenshot/pixel rendering claim."
+}

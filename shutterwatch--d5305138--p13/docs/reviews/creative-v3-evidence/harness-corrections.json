@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": "oracles-01",
+    "exit_code": 1,
+    "kind": "reviewer harness mistake",
+    "cause": "I assumed internal light records carry an id key. Lamp identifiers are public implicit indices; actual light records are identified by position/group.",
+    "change": "Select the known tutorial (7,6) lamp by position. Preserve failed script, stdout, stderr and commands unchanged; no production change.",
+    "new_attempt": "oracles-02"
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "finding": "P13-CR-OBS-001",
+  "status": "closed",
+  "cases": [
+    {
+      "command": "use lamp0",
+      "before": {
+        "coin": 6,
+        "cloth": 3,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "after": {
+        "coin": 6,
+        "cloth": 3,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "player": [
+        6,
+        6
+      ],
+      "tick": 19,
+      "lamp": {
+        "pos": [
+          7,
+          6
+        ],
+        "radius": 5,
+        "group": "lamp-7-6",
+        "covered": false
+      },
+      "other_lamp": {
+        "pos": [
+          16,
+          2
+        ],
+        "radius": 4,
+        "group": "lamp-16-2",
+        "covered": false
+      },
+      "correct_next_hint": true,
+      "neighbor": {
+        "toggle_back_on_restores_appropriate_hint": true
+      }
+    },
+    {
+      "command": "cover lamp0",
+      "before": {
+        "coin": 6,
+        "cloth": 3,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "after": {
+        "coin": 6,
+        "cloth": 2,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "player": [
+        6,
+        6
+      ],
+      "tick": 19,
+      "lamp": {
+        "pos": [
+          7,
+          6
+        ],
+        "radius": 5,
+        "group": "lamp-7-6",
+        "covered": true
+      },
+      "other_lamp": {
+        "pos": [
+          16,
+          2
+        ],
+        "radius": 4,
+        "group": "lamp-16-2",
+        "covered": false
+      },
+      "correct_next_hint": true,
+      "neighbor": {
+        "duplicate_cover_rejected_without_time_or_inventory_change": true
+      }
+    }
+  ]
+}

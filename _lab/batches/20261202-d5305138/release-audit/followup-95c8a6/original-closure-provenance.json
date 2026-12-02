@@ -1,0 +1,67 @@
+{
+  "auditor": "/root/release_audit",
+  "fixed_commit": "95c8a6a93df8ccce39e3c556e40dfd35f6e82e46",
+  "checked_at_utc": "2026-12-02T15:50:35.352640+00:00",
+  "original_and_final_reports_compared": [
+    {
+      "project": "wrench-fixture--d5305138--p08",
+      "finding": "P08-OPS-V3-001",
+      "original_report": "docs/reviews/ops-v3-evidence/initial-review-bound-to-41def9.json",
+      "original_report_sha256": "bdbfd215e76a4358237b13aa8f00da56b114120f726012884ff91f3723d98ffc",
+      "final_report": "docs/reviews/ops-v3.json",
+      "final_report_sha256": "006f17da53e49dcf2d41aa7ff5496303f4c91b14abd7c4498b90e337cb4460ca",
+      "same_actual_reviewer_identity": "/root/review_ops",
+      "final_status": "closed"
+    },
+    {
+      "project": "boundary-vault--d5305138--p11",
+      "finding": "P11-SYS-001",
+      "original_report": "docs/reviews/systems-v1.json",
+      "original_report_sha256": "1817603bc4c49b2da8d0d6fc3a6f750c3fd9594f5e9d8b9eea14d24c22756f38",
+      "final_report": "docs/reviews/systems-v3.json",
+      "final_report_sha256": "0862aa4aa48ea2369fa5f2c083ef1974f0d4f4204e79cdfce4e866d3f3234ef4",
+      "same_actual_reviewer_identity": "/root/review_systems",
+      "final_status": "closed"
+    },
+    {
+      "project": "history-witness--d5305138--p12",
+      "finding": "P12-SYS-001",
+      "original_report": "docs/reviews/systems-v1.json",
+      "original_report_sha256": "955db61fa2657666260f5e334eac77ff2d668dd75a533075f10d766076d50626",
+      "final_report": "docs/reviews/systems-v3.json",
+      "final_report_sha256": "ec96b2b1a6653323079a162e4f4d7044e191478f786084ae08fcb3adb933828f",
+      "same_actual_reviewer_identity": "/root/review_systems",
+      "final_status": "closed"
+    },
+    {
+      "project": "pinjoint-score--d5305138--p14",
+      "finding": "P14-CR-001",
+      "original_report": "docs/reviews/creative-v1.json",
+      "original_report_sha256": "7c1644e05fa6f44d9ca27bb973baa9acefb136b116451b709529a8b15dc0a946",
+      "final_report": "docs/reviews/creative-v3.json",
+      "final_report_sha256": "de7e724364ad7bd657958c249f7f5a7e99c65cfbaa2efea48bc2ae7856b33ad0",
+      "same_actual_reviewer_identity": "/root/review_creative",
+      "final_status": "closed"
+    },
+    {
+      "project": "pinjoint-score--d5305138--p14",
+      "finding": "P14-CR-002",
+      "original_report": "docs/reviews/creative-v1.json",
+      "original_report_sha256": "7c1644e05fa6f44d9ca27bb973baa9acefb136b116451b709529a8b15dc0a946",
+      "final_report": "docs/reviews/creative-v3.json",
+      "final_report_sha256": "de7e724364ad7bd657958c249f7f5a7e99c65cfbaa2efea48bc2ae7856b33ad0",
+      "same_actual_reviewer_identity": "/root/review_creative",
+      "final_status": "closed"
+    },
+    {
+      "project": "vorticity-triptych--d5305138--p16",
+      "finding": "P16-CR-001",
+      "original_report": "docs/reviews/creative-v1.json",
+      "original_report_sha256": "d7250f32bc9eca83cea0a1234dce0e0e771dc72a3324c4e35e177179976dc698",
+      "final_report": "docs/reviews/creative-v3.json",
+      "final_report_sha256": "2dab059b58ff03673e3a902eb05c2189642b6e9fededbd67f148eca90cfc3f6d",
+      "same_actual_reviewer_identity": "/root/review_creative",
+      "final_status": "closed"
+    }
+  ]
+}

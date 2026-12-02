@@ -24,9 +24,12 @@ def prepare(base, target, inline_limit=200000, shared=False):
     # A new path may reuse an immutable blob already present in the verified
     # remote base. Refer to that object directly instead of uploading it again.
     base_blobs = set()
+    base_entries = {}
     for record in git('ls-tree', '-r', '-z', base).split(b'\0'):
         if record:
-            metadata = record.split(b'\t', 1)[0].decode().split()
+            metadata_raw, name = record.split(b'\t', 1)
+            metadata = metadata_raw.decode().split()
+            base_entries[name.decode()] = metadata
             if metadata[1] == 'blob':
                 base_blobs.add(metadata[2])
     entries, pending, index_rows = [], [], []
@@ -35,7 +38,9 @@ def prepare(base, target, inline_limit=200000, shared=False):
             continue
         line = git('ls-tree', '-z', target, '--', path)
         if not line:
-            entries.append({'path': path, 'sha': None})
+            # GitHub requires mode/type even when sha=null deletes an entry.
+            prior_mode, prior_kind, _ = base_entries[path]
+            entries.append({'path': path, 'mode': prior_mode, 'type': prior_kind, 'sha': None})
             index_rows.append('0 ' + '0' * 40 + '\t' + path)
             continue
         metadata, _ = line.rstrip(b'\0').split(b'\t', 1)

@@ -92,12 +92,12 @@
       {
         "report": "docs/reviews/creative-v3.json",
         "reviewer": "/root/review_creative",
-        "role": "independent creative/interaction/manufacturing reviewer",
+        "role": "independent creative, numerical research and artifact delivery reviewer",
         "verdict": "pass",
         "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
         "reviewed_project_tree": "06b2fd648b33c446fd8f8e026956af32bfaee6fb",
         "canonical_source_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
-        "report_sha256": "2dab059b58ff03673e3a902eb05c2189642b6e9fededbd67f148eca90cfc3f6d",
+        "report_sha256": "0c744d02fb34d7e97a49970c5ef952294ba745967f8095485e88c5d4bd78a858",
         "findings": [
           {
             "id": "P16-CR-001",
@@ -106,6 +106,9 @@
             "closed_by": "/root/review_creative (original reviewer)",
             "closure": "Original immutable frame-0864.npz gap 0.52→0.0 with unchanged arrays now rejects at actual resume CLI exit 2 and preserves an existing output. Four neighboring in-memory mask/boundary corruption inputs reject before save. Valid legacy migration and true integration resume succeed."
           }
+        ],
+        "errata_reports": [
+          "docs/reviews/creative-v3-evidence/scalar-grid-erratum.json"
         ]
       }
     ],
@@ -122,7 +125,8 @@
     "outputs/v3/verification.json",
     "evidence/v3/tracked-only-verification.json",
     "evidence/v3/release-payload.json",
-    "docs/reviews/creative-v3.md"
+    "docs/reviews/creative-v3.md",
+    "docs/reviews/creative-v3-evidence/scalar-grid-erratum.json"
   ],
   "verification_summary": "17 项测试；原片和两部新片均 72 秒/1728 帧，六幅印作；独立从 18 分片恢复六状态，逐行核验 3456 账本；主网格真实 24 步续算等价与新小网格全 1728 帧通过，原 Important 已原人复验关闭。",
   "negative_results": [
@@ -156,7 +160,7 @@
     "files": [],
     "scope": "No project-wide LICENSE/COPYING/NOTICE is supplied. This release record does not create or imply an additional source reuse license; third-party works retain their own terms."
   },
-  "metadata_updated_utc": "2026-12-02T15:44:01.965665+00:00",
+  "metadata_updated_utc": "2026-12-02T16:00:54.599095+00:00",
   "quick_start": [
     "python3 tools/checkpoint_parts.py restore",
     "python3 -m tidal verify-comparison --output outputs/v3"

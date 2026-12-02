@@ -1,0 +1,1264 @@
+{
+  "payload": {
+    "actions": [
+      {
+        "command": "start 0",
+        "digest": "93bc2f595a820cc64e3859ca71ae7599e2b9142236cc458058924f5b88711c3c",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 0,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "stance walk",
+        "digest": "bda1e1941088da5ec50c6b4399ad183fbc0a98bd2b2bccfcc606741be46e3834",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "步态改为 walk；切换不消耗时间。",
+              "tick": 0
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 0,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "e",
+        "digest": "545c4fe419513ef4bc5a38ffd5538468506c679d94a46e8c0f833e43ea73b23d",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "步态改为 walk；切换不消耗时间。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 2
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E@,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            3,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 2,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "e",
+        "digest": "19414d6bc2d78ee525f47ebcee1820de8f4536faaad87306673c2a7993d48632",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "步态改为 walk；切换不消耗时间。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 2
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 4
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,@,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            4,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 4,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "e",
+        "digest": "94cf64ac1f528f423f0f48d91a7424d9e9b6bb02219db90adf4029324cf8fe76",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "步态改为 walk；切换不消耗时间。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 2
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 4
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 6
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,@,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            5,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 6,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "e",
+        "digest": "b94ac14a758443db60426a92ab50e2ce6b51918b0011879794c1150be4735eed",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "步态改为 walk；切换不消耗时间。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 2
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 4
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 8
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,@,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 8,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "n",
+        "digest": "dfea75ac01c2606ff215c9ad5bdf75a2ea98b518ccd0bb6bfb81d134c30aa2e9",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 2
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 4
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 8
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,7)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 10
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,@,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            7
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 10,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "n",
+        "digest": "f0d6708bd94e67f6816e263951c6d6367e4340b1f06e04eae2e940369473281e",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 4
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 8
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,7)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 10
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,6)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 12
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,@S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 12,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "use",
+        "digest": "b295bc0d16744169b933d5ad671fcf0934b1ef43477e48369ed8eff59497b5ea",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,8)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 8
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,7)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 10
+            },
+            {
+              "kind": "action",
+              "text": "walk 至 (6,6)：2 拍，噪声 1，carpet 地毯。",
+              "tick": 12
+            },
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 13
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,@s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "walk",
+          "status": "active",
+          "support": 0,
+          "tick": 13,
+          "visible_guards": [],
+          "weight": 0
+        }
+      }
+    ],
+    "config": {
+      "practice": null,
+      "seed": 13
+    },
+    "content": "60b63f233c04f4717d0566217969793dfc61498054dc111d725a0f3a9a36121e",
+    "final_digest": "b295bc0d16744169b933d5ad671fcf0934b1ef43477e48369ed8eff59497b5ea",
+    "format": "shutterwatch-save",
+    "rules": 2,
+    "state": {
+      "campaign": {
+        "archive": [],
+        "completed": [],
+        "credits": 4,
+        "finished": false,
+        "outcomes": [],
+        "stock": {
+          "cloth": 3,
+          "coin": 6,
+          "smoke": 2,
+          "wedge": 2
+        },
+        "support": 0
+      },
+      "config": {
+        "practice": null,
+        "seed": 13
+      },
+      "world": {
+        "circuits": {
+          "house": true,
+          "lamp-16-2": true,
+          "lamp-7-6": false
+        },
+        "deadline": null,
+        "doors": {
+          "10,6": {
+            "id": "annex",
+            "jam": 0,
+            "locked": false,
+            "open": false,
+            "pos": [
+              10,
+              6
+            ]
+          }
+        },
+        "entry_campaign": {
+          "archive": [],
+          "completed": [],
+          "credits": 4,
+          "finished": false,
+          "outcomes": [],
+          "stock": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "support": 0
+        },
+        "flags": [],
+        "guards": [
+          {
+            "assignment_count": 0,
+            "case": null,
+            "door_wait": 0,
+            "evidence": "none",
+            "evidence_tick": -999,
+            "facing": "w",
+            "id": "A",
+            "mode": "patrol",
+            "next_move": 14,
+            "pace": 2,
+            "patrol": [
+              [
+                16,
+                4
+              ],
+              [
+                18,
+                4
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                13,
+                2
+              ],
+              [
+                13,
+                4
+              ]
+            ],
+            "patrol_index": 3,
+            "phase": null,
+            "pos": [
+              16,
+              2
+            ],
+            "post": null,
+            "report_after": 0,
+            "report_count": 0,
+            "role": "patrol",
+            "search_index": 0,
+            "search_until": 0,
+            "seen_ticks": 0,
+            "suspicion": 0,
+            "target": null,
+            "team": [
+              "A"
+            ]
+          }
+        ],
+        "heard_reports": [],
+        "inventory": {
+          "cloth": 3,
+          "coin": 6,
+          "smoke": 2,
+          "wedge": 2
+        },
+        "known_doors": {
+          "10,6": false
+        },
+        "last_action": {
+          "duration": 1,
+          "noise": 3,
+          "stance": "walk"
+        },
+        "last_exposure": "尚无目击证据。",
+        "lights": [
+          {
+            "covered": false,
+            "group": "lamp-7-6",
+            "pos": [
+              7,
+              6
+            ],
+            "radius": 5
+          },
+          {
+            "covered": false,
+            "group": "lamp-16-2",
+            "pos": [
+              16,
+              2
+            ],
+            "radius": 4
+          }
+        ],
+        "log": [
+          {
+            "kind": "brief",
+            "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+            "tick": 0
+          },
+          {
+            "kind": "hint",
+            "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+            "tick": 0
+          },
+          {
+            "kind": "action",
+            "text": "进入 0 · 最后一课。",
+            "tick": 0
+          },
+          {
+            "kind": "action",
+            "text": "步态改为 walk；切换不消耗时间。",
+            "tick": 0
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (3,8)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 2
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (4,8)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 4
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (5,8)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 6
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (6,8)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 8
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (6,7)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 10
+          },
+          {
+            "kind": "action",
+            "text": "walk 至 (6,6)：2 拍，噪声 1，carpet 地毯。",
+            "tick": 12
+          },
+          {
+            "kind": "action",
+            "text": "电路 lamp-7-6：断电。",
+            "tick": 13
+          }
+        ],
+        "memory": {},
+        "mission": 0,
+        "objects": [
+          {
+            "carried": false,
+            "id": "lesson",
+            "main": true,
+            "name": "练习档案",
+            "pos": [
+              13,
+              8
+            ],
+            "reward": 1,
+            "text": "老同事留下最后一条注释：走出一扇门，也要记得关上它。",
+            "weight": 0
+          },
+          {
+            "carried": false,
+            "id": "postcard",
+            "main": false,
+            "name": "未寄出的明信片",
+            "pos": [
+              18,
+              2
+            ],
+            "reward": 1,
+            "text": "‘这不是废纸。上面还有人。’",
+            "weight": 0
+          }
+        ],
+        "peek": null,
+        "player": [
+          6,
+          6
+        ],
+        "reason": "",
+        "reports": [],
+        "smoke": [],
+        "sounds": [],
+        "stance": "walk",
+        "stats": {
+          "alerts": 0,
+          "assignments": 0,
+          "coins": 0,
+          "steps": 6
+        },
+        "status": "active",
+        "tick": 13,
+        "visible": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      }
+    },
+    "version": "1.1.0"
+  },
+  "sha256": "c16c56de29e704ecc8daa9a1e892297f52bc89f1bdef9f8f595e0e7eded8dfb5"
+}

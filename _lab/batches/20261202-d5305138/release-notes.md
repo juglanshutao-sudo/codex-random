@@ -1,8 +1,8 @@
 # 批次 20261202-d5305138 · V3 发布记录
 
-**16 项生产实现已冻结；15/16 项达到各自最终独立评审人数要求；已有 23/24 份最终领域评审。完整交付计数仍为 0：主分支整合、完整远端文件回读与统一索引/展示核验由主智能体完成后才计入。**
+**16 项生产实现已冻结；16/16 项达到各自最终独立评审人数要求；已有 24/24 份最终领域评审。完整交付计数仍为 0：主分支整合、完整远端文件回读与统一索引/展示核验由主智能体完成后才计入。**
 
-本记录以 2026-12-02 的真实作者材料和独立最终报告汇总。当前待终审：P13。不把分配任务、作者自测或仅分支保存当作完整交付。项目当前事实入口为各自 `project.json` 的 `current_review` 和其引用的原始报告；被冻结 README/owner/iterations 中的待审文句保留当时提交语境。
+本记录以 2026-12-02 的真实作者材料和独立最终报告汇总。当前待终审：无。不把分配任务、作者自测或仅分支保存当作完整交付。项目当前事实入口为各自 `project.json` 的 `current_review` 和其引用的原始报告；被冻结 README/owner/iterations 中的待审文句保留当时提交语境。
 
 ## 项目与可检查的成果
 
@@ -20,14 +20,14 @@
 | P10 [借用路径镜 · Borrow Lens](../../../borrow-lens--d5305138--p10/README.md)<br>1.1.0 · G | 自定义所有权 IR 上的 CFG 活跃性与 may 固定点，独立具体解释器交叉核验；新增最短 syntactic future-use 路径，严格区分静态解释与可执行错误见证 | 48 项测试；作者 96 CFG/8,504 简单路径前缀/1,920 查询，独立 reviewer 1,536 个 Bellman 距离查询；新旧 witness 与安装后入口通过。 [成果](../../../borrow-lens--d5305138--p10/evidence/v3/loop-conflict.png) · [运行说明](../../../borrow-lens--d5305138--p10/README.md) · [评审1](../../../borrow-lens--d5305138--p10/docs/reviews/systems-v3.md) | may-only 示例可以有 why-live 路径但没有具体错误 witness；静态合流失去分支相关性。 状态闭包安全不等于程序终止，预算不足不证明安全。 |
 | P11 [内容边界快照 · Boundary Vault](../../../boundary-vault--d5305138--p11/README.md)<br>1.1.0 · G | C++ FastCDC 与不可变内容寻址，逐块及整文件验证后原子发布恢复目录；全图可达性审计和排他锁下显式残留清理，旧计划或损坏项阻止删除 | 31 项作者测试、148 条恢复 CLI、31 次恢复字节对照；独立 reviewer 原 4097 字节路径触发与相邻边界复验关闭 Important，真实 unlink 中断再续和旧计划拒绝通过。 [成果](../../../boundary-vault--d5305138--p11/evidence/demo/boundaries.png) · [运行说明](../../../boundary-vault--d5305138--p11/README.md) · [评审1](../../../boundary-vault--d5305138--p11/docs/reviews/systems-v3.md) | 未知或损坏残留会阻止清理；recover 不重建丢失快照或修复损坏。 进程退出探针不等于物理断电，合作 flock 不防恶意同用户在最后检查与 unlink 间替换。 |
 | P12 [History Witness · 并发历史证词](../../../history-witness--d5305138--p12/README.md)<br>1.1.0 · G | 事件时刻 JSON 值快照、实时偏序下的线性化状态搜索和独立证人重放；在显式历史绑定依赖下删除传递闭包，重新执行验证所声明的局部最小性 | 47 项作者测试；64 声明依赖图/224 闭子集/336 删除闭包；独立 reviewer 13 图/121 闭集合/308 Warshall 比较，原可变载荷记录缺陷由原人复验关闭。 [成果](../../../history-witness--d5305138--p12/artifacts/pending-observed.preview.png) · [运行说明](../../../history-witness--d5305138--p12/README.md) · [评审1](../../../history-witness--d5305138--p12/docs/reviews/systems-v3.md) | 纯形式缩减可留下没有真实因果支撑的单个孤立 snapshot；显式依赖版保留三操作局部极小例。 依赖由用户声明，不证明真实因果关系；unknown 试验不能支持删除或最小性完成。 |
-| P13 [闭馆之后 · Shutterwatch](../../../shutterwatch--d5305138--p13/README.md)<br>1.1.0 · B | 原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本 | 52 项作者测试；721 普通动作完成 8/8 关、16 档案、1772 拍；4 组真实 80×40 PTY；报告在途/已分工和战役中点保存重进一致；终审待原 reviewer。 [成果](../../../shutterwatch--d5305138--p13/evidence/v3/cooperation-preview.png) · [运行说明](../../../shutterwatch--d5305138--p13/README.md) · 最终独立评审进行中 | 静态岗位可能被锁门或同伴挡住，线索过期后放弃；不会瞬移到岗位。 协作逃脱分支是返回入口并放弃任务，不能当第四关胜利；作者全状态辅助通关路线不是新玩家盲测。 |
+| P13 [闭馆之后 · Shutterwatch](../../../shutterwatch--d5305138--p13/README.md)<br>1.1.0 · B | 原创八关终端潜行战役；局部视锥/照明/材质声音产生证据，报告者调查、同伴守外围，原证据年龄驱动改岗和失效，保存与回放绑定规则版本 | 52 项作者测试经独立重跑；96 个自造声图、1440 反事实拍；4 个真实 80×40 PTY 含 t163→165 协作与45→46→45重放；规则2战役721动作/8关/1772拍，旧规则1的723动作另验；原 Minor 已原人关闭。 [成果](../../../shutterwatch--d5305138--p13/evidence/v3/cooperation-preview.png) · [运行说明](../../../shutterwatch--d5305138--p13/README.md) · [评审1](../../../shutterwatch--d5305138--p13/docs/reviews/creative-v3.md) | 静态岗位可能被锁门或同伴挡住，线索过期后放弃；不会瞬移到岗位。 协作逃脱分支是返回入口并放弃任务，不能当第四关胜利；作者全状态辅助通关路线不是新玩家盲测。 原评审实际手动继续 walk 于 t27 被捕，随后真实 restart；没有把这段手动失败当成获胜。 评审自造 oracle 首轮错误读取 lamp id 而 KeyError；保留 oracles-01 失败，修正评审脚本后 oracles-02 全组通过，没有归因成生产缺陷。 |
 | P14 [纸偶动作谱 · Pinjoint Score](../../../pinjoint-score--d5305138--p14/README.md)<br>1.1.0 · D | 可复用标准化任务空间动作片段，按层重定时/替换/叠加/渐变/保持，明确接触所有权后约束刚性 IK；自包含计划在相容骨架之间复用并精确导出重放 | 23 项作者测试；新 9 秒/216 帧作品；独立评审完整编辑/组合/53 帧范围重放与解析仿射 oracle，216 帧几何核验；两个 Important 均原人关闭，四片完整解码。 [成果](../../../pinjoint-score--d5305138--p14/outputs/v3/performance/contact-sheet.png) · [运行说明](../../../pinjoint-score--d5305138--p14/README.md) · [评审1](../../../pinjoint-score--d5305138--p14/docs/reviews/creative-v3.md) | 接触冲突显式选择 later 仍可能出现约 1.9849 位移和 125 个未解目标；选择拥有者不保证连续性。 不可达片段保留约 1.3860 末端残差，激烈相邻关键帧会真实触发连续性诊断。 |
 | P15 [拆榫工坊 / Interlock Forge](../../../interlock-forge--d5305138--p15/README.md)<br>1.1.0 · D | 编辑连通体素拼件，保存完整 FIFO/visited/父链/当前候选和 pending 准入，跨进程累积工作恢复轴向群组 BFS；独立连续扫掠与逆装配后导出整件侵蚀制造网格 | 49 项测试；三套分段/连续图状态一致，累计工作 47/4083/108190；独立新图和真实 SIGINT/SIGTERM 恢复；19 件 STL 独立审计、OpenSCAD 往返及四片完整解码。 [成果](../../../interlock-forge--d5305138--p15/evidence/v3/run/custom/media/poster.png) · [运行说明](../../../interlock-forge--d5305138--p15/README.md) · [评审1](../../../interlock-forge--d5305138--p15/docs/reviews/creative-v3.md) | 固定图深度/半径/群组边界耗尽仍是 unknown；增加资源不会偷偷改变搜索问题。 检查点 checksum 不认证发布者或完整拒绝历史；SIGKILL、断电及 ready 前初始化不保证保存进度。 |
 | P16 [潮痕三联 · TIDEMARKS](../../../vorticity-triptych--d5305138--p16/README.md)<br>3.0.0 · A | 事件谱驱动二维 MAC 不可压流场和三章影像；同一流场上以共享面 FCT、增益/损失限制及 SSP RK2 守恒输运染料，对照 bounded MacCormack，逐帧独立质量账本与完整配对检查点 | 17 项测试；原片和两部新片均 72 秒/1728 帧，六幅印作；独立从 18 分片恢复六状态，逐行核验 3456 账本；主网格真实 24 步续算等价与新小网格全 1728 帧通过，原 Important 已原人复验关闭。 [成果](../../../vorticity-triptych--d5305138--p16/outputs/v3/conservative-print-preview.png) · [运行说明](../../../vorticity-triptych--d5305138--p16/README.md) · [评审1](../../../vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.md) | 最大质量残差/累计投入：作者 FCT 5.0242e-15；独立 long double 账本复核为 5.1172563e-15，控制组约 4.5143%。两种统计计算保留各自精度，分母为累计投入 0.1680064396，非末帧剩余质量。 本次 FCT 标量输运墙时为控制的 2.807 倍，并降低部分峰值和细纹，仍有局部条阶；不宣称画面或效率全面占优。 |
 
 ## 可复制的运行入口
 
-以下命令均从对应项目目录运行，依赖和可选渲染工具见各 README。生成目录使用尚不存在的新名称；已有输出的拒绝/重用规则以项目说明为准。P16 从新克隆快速核验已交付成品：先运行 `python3 tools/checkpoint_parts.py restore`，再运行 `python3 -m tidal verify-comparison --output outputs/v3`；恢复逐片与整文件核对 SHA，不需要未提交的原始 NPZ 缓存。表中生成命令使用新的 `outputs/my-comparison`，不会把历史作品目录当作新任务输出。
+以下命令均从对应项目目录运行，依赖和可选渲染工具见各 README。生成目录使用尚不存在的新名称；已有输出的拒绝/重用规则以项目说明为准。P16 从新克隆快速核验随项目保存的成品：先运行 `python3 tools/checkpoint_parts.py restore`，再运行 `python3 -m tidal verify-comparison --output outputs/v3`；恢复逐片与整文件核对 SHA，不需要未提交的原始 NPZ 缓存。表中生成命令使用新的 `outputs/my-comparison`，不会把历史作品目录当作新任务输出。
 
 | 槽位 | 目录 | 入口 |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ P13 是真实交互游戏；`python3 -m shutterwatch --keys` 使用 POSIX 即时
 | P14-CR-002 | force 导出识别不严，能删除无关目录的 precious 文件。 | 由原评审 /root/review_creative 实际复验 closed；[报告与原始证据](../../../pinjoint-score--d5305138--p14/docs/reviews/creative-v3.json) |
 | P16-CR-001 | 只改 checkpoint gap 而不改旧数组/hash，加载与零步续算仍接受不一致几何。 | 由原评审 /root/review_creative 实际复验 closed；[报告与原始证据](../../../vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.json) |
 
-初审的 `changes_required`、原始输入、失败退出和原 reviewer 复验均保留。P07 两项 Minor（清单范围循环与类别字段）已由原 reviewer 复验关闭。P13 灯灭提示的 Minor 修复是否关闭以其新最终报告为准；不由本元数据整合者代签。作者实际执行与评审实际执行分开计数，测试内部子进程没有凭空扩成顶层命令。
+初审的 `changes_required`、原始输入、失败退出和原 reviewer 复验均保留。P07 两项 Minor（清单范围循环与类别字段）已由原 reviewer 复验关闭。P13 灯灭提示 Minor P13-CR-OBS-001 已由原 reviewer 对 use/cover 两条路径、重开与重复 cover 邻域及真实 PTY 复验关闭；其原始最终报告保留完整证据。作者实际执行与评审实际执行分开计数，测试内部子进程没有凭空扩成顶层命令。
 
 ## 研究结论与配额
 
@@ -73,7 +73,7 @@ P01–P04 为四项真实探索，均提出并检验了可反驳问题，四项�
 
 ## 保存、复现与许可边界
 
-同一批次经历两次文件系统丢失及多次编排重置，沿用同一批次、槽位和作者身份恢复。可精确重建的文件有逐字节证据；P15 三张 Blender hero 是明确标记的新渲染。已丢失的历史 raw review 没有被伪造为找回，受影响项目以新的独立执行补齐最终验证。P16 的分片保留完整原 NPZ 字节，原片和新片完整时长、原始数值与失败记录均保留。传输适配、索引、元数据和展示整合不计作第 17 个项目或科学创新。
+同一批次经历两次文件系统丢失及多次编排重置，沿用同一批次、槽位和作者身份恢复。可精确重建的文件有逐字节证据；P15 三张 Blender hero 是明确标记的新渲染。已丢失的历史 raw review 没有被伪造为找回，受影响项目以新的独立执行补齐最终验证。P16 的分片保留完整原 NPZ 字节，原片和新片完整时长、原始数值与失败记录均保留。传输适配、索引、元数据和展示整合不计作第 17 个项目或科学创新。 P16 原评审员以六个原始状态记录核实主流场为 320×180、染料为 960×540，并保留报告尺寸笔误的[透明勘误](../../../vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/scalar-grid-erratum.json)；原始数组、实验结果与通过结论未改变。
 
 规范源绑定只排除 `project.json`、`docs/owner-report.md`、`docs/iterations.md` 和 `docs/reviews/**`；README、技术文档、作品与数值证据仍在 production canonical 内。各作者较小的 source-only 清单不替代该完整绑定。不同 review commit 可以具有相同 canonical，最终远端等价必须通过真实树/文件回读建立；本记录不替代该步骤。
 
@@ -81,9 +81,10 @@ P01–P04 为四项真实探索，均提出并检验了可反驳问题，四项�
 
 ## 当前剩余交付门
 
-1. P13 原 reviewer 最终签署，并同步 project.json 与批次状态。
-2. 所有本批源码、实际成品和独立原始证据完整上传，并建立已审 canonical 到远端保存版本的映射。
-3. 从最新主分支整合，仅修改本批拥有文件及必要公共索引；保留其他团队作品、元数据和手工说明，按当前全部项目重新生成目录。
-4. 独立批次交付审计确认完整路径、依赖、配额、审查关系、绑定、远端读回与统一展示，然后由主智能体更新完成数量和共同登记。
+领域审查已完成：16/16 项通过、24/24 份最终领域报告，六个 Important 均由各原 reviewer 实际复验关闭。剩余交付门如下：
+
+1. 所有本批源码、实际成品和独立原始证据完整上传，并建立已审 canonical 到远端保存版本的映射。
+2. 从最新主分支整合，仅修改本批拥有文件及必要公共索引；保留其他团队作品、元数据和手工说明，按当前全部项目重新生成目录。
+3. 独立批次交付审计确认完整路径、依赖、配额、审查关系、绑定、远端读回与统一展示，然后由主智能体更新完成数量和共同登记。
 
 本文件是当前候选发布说明；最终主分支提交和远端验证完成记录由批次主智能体追加，不在证据未发生时预填。

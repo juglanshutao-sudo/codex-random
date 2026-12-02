@@ -1,0 +1,600 @@
+{
+  "scope": "Independent inspection of actual fixed raw evidence structures; no claim to have personally rerun the creative reviewer full campaign or PTYs.",
+  "commit": "684161a9fe9e6bff7257b27c57c1a2c004ac352e",
+  "auditor": "/root/release_audit",
+  "raw_files": {
+    "oracles-02/independent-sound-graph.json": "9c4ad01a910a6acd6b29366fe386016d3c0f952d445c446e2b0900c83c575321",
+    "oracles-02/hidden-player-and-array-order-counterfactual.json": "de34e2f29a65a02ab45b4c26a85a27236035294c9df8b45f2d184b3837e0d3a2",
+    "manual-pty/raw-pty-index.json": "55bc9f6bd4e2c199af5688afa5387d3e52b92537e4f3b846133eaec2a6d7dfe6",
+    "flows-01/result.json": "d15ebd5fc80f390d2d512893c8e9c939e78cafaca2c18fd524f6aae0a17588ed"
+  },
+  "sound_graph_cases": 96,
+  "counterfactual_combinations": 48,
+  "counterfactual_ticks": 1440,
+  "real_pty_processes": 4,
+  "all_pty_exits": 0,
+  "campaign_total_ticks": 1772,
+  "current_campaign": {
+    "actions": 721,
+    "final_digest": "aacfaf02e53e1e939d37ed72f50d0b435d32e2f7aad65a68063124eaf6b1789f",
+    "status": "won",
+    "mission": 7,
+    "tick": 286,
+    "inventory": {
+      "cloth": 3,
+      "coin": 6,
+      "smoke": 2,
+      "wedge": 2
+    },
+    "support": 8,
+    "completed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "replay_sha256": "5f6e97a75eee796de0d1a4887ab96596424b3afb6e1fbbb8f1b866b9011cd062",
+    "route_scope": "Known map; author supplied route used as a regression path, not a blind play."
+  },
+  "legacy_auto_replay": {
+    "path": "evidence/campaign-replay.json",
+    "sha256": "6170e080db8677ce5e3876d14dae3bb65feef630d401a7102fb61c738871034c",
+    "rules": 1,
+    "actions": 723,
+    "old_bytes_unchanged": true,
+    "stdout": "VERIFIED rules=1 actions=723 digest=1457900843b1e2de43e6641c360552e241bf5499891a039894b759bb20b0ecc0 seed=13"
+  },
+  "campaign_chapters": [
+    {
+      "mission": 0,
+      "tick": 65,
+      "carried": [
+        "lesson"
+      ],
+      "support": 0,
+      "completed": [
+        0
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 1,
+      "tick": 180,
+      "carried": [
+        "register",
+        "names"
+      ],
+      "support": 1,
+      "completed": [
+        0,
+        1
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 2,
+      "tick": 154,
+      "carried": [
+        "center",
+        "east",
+        "carbon"
+      ],
+      "support": 2,
+      "completed": [
+        0,
+        1,
+        2
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 3,
+      "tick": 210,
+      "carried": [
+        "minutes",
+        "receipt"
+      ],
+      "support": 3,
+      "completed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 4,
+      "tick": 230,
+      "carried": [
+        "shift",
+        "reply",
+        "letter"
+      ],
+      "support": 4,
+      "completed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 5,
+      "tick": 228,
+      "carried": [
+        "film",
+        "voice"
+      ],
+      "support": 5,
+      "completed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 6,
+      "tick": 419,
+      "carried": [
+        "ledger",
+        "plates"
+      ],
+      "support": 6,
+      "completed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    },
+    {
+      "mission": 7,
+      "tick": 286,
+      "carried": [
+        "original"
+      ],
+      "support": 8,
+      "completed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      }
+    }
+  ],
+  "campaign_new_process_resume": {
+    "split_after_actions": 360,
+    "all_actions_and_final_digest_identical": true,
+    "frozen_prefix_saved": true
+  },
+  "cooperation_new_process_resume": [
+    {
+      "tick": 157,
+      "split_actions": 39,
+      "queued_reports_at_save": [
+        {
+          "deliver": 159,
+          "evidence_tick": 157,
+          "expires": 175,
+          "formation": [
+            "B"
+          ],
+          "from": "A",
+          "kind": "coin",
+          "origin": [
+            17,
+            4
+          ],
+          "recipients": [
+            "B"
+          ],
+          "strength": 10,
+          "target": [
+            18,
+            6
+          ]
+        }
+      ],
+      "guards_at_save": [
+        {
+          "assignment_count": 0,
+          "case": {
+            "anchor": [
+              18,
+              6
+            ],
+            "evidence_tick": 157,
+            "expires": 175,
+            "id": "A:157:18,6",
+            "kind": "coin",
+            "origin": [
+              17,
+              4
+            ],
+            "slot": 0,
+            "source": "A",
+            "strength": 10
+          },
+          "door_wait": 0,
+          "evidence": "coin",
+          "evidence_tick": 157,
+          "facing": "e",
+          "id": "A",
+          "mode": "investigate",
+          "next_move": 159,
+          "pace": 2,
+          "patrol": [
+            [
+              12,
+              4
+            ],
+            [
+              18,
+              4
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          "patrol_index": 1,
+          "phase": "fresh",
+          "pos": [
+            18,
+            4
+          ],
+          "post": null,
+          "report_after": 169,
+          "report_count": 1,
+          "role": "investigator",
+          "search_index": 1,
+          "search_until": 0,
+          "seen_ticks": 0,
+          "suspicion": 54,
+          "target": [
+            18,
+            6
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "assignment_count": 0,
+          "case": null,
+          "door_wait": 0,
+          "evidence": "none",
+          "evidence_tick": -999,
+          "facing": "w",
+          "id": "B",
+          "mode": "patrol",
+          "next_move": 158,
+          "pace": 2,
+          "patrol": [
+            [
+              21,
+              5
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "patrol_index": 0,
+          "phase": null,
+          "pos": [
+            21,
+            7
+          ],
+          "post": null,
+          "report_after": 0,
+          "report_count": 0,
+          "role": "patrol",
+          "search_index": 0,
+          "search_until": 0,
+          "seen_ticks": 0,
+          "suspicion": 0,
+          "target": null,
+          "team": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "history_and_final_digest_identical": true,
+      "frozen_save_sha256": "a9ac92cfb0ea43185e72da40b397d90e0bb92da3b0296133caad6136cf5a4784"
+    },
+    {
+      "tick": 159,
+      "split_actions": 41,
+      "queued_reports_at_save": [],
+      "guards_at_save": [
+        {
+          "assignment_count": 0,
+          "case": {
+            "anchor": [
+              18,
+              6
+            ],
+            "evidence_tick": 157,
+            "expires": 175,
+            "id": "A:157:18,6",
+            "kind": "coin",
+            "origin": [
+              17,
+              4
+            ],
+            "slot": 0,
+            "source": "A",
+            "strength": 10
+          },
+          "door_wait": 0,
+          "evidence": "coin",
+          "evidence_tick": 157,
+          "facing": "s",
+          "id": "A",
+          "mode": "investigate",
+          "next_move": 161,
+          "pace": 2,
+          "patrol": [
+            [
+              12,
+              4
+            ],
+            [
+              18,
+              4
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          "patrol_index": 1,
+          "phase": "fresh",
+          "pos": [
+            18,
+            5
+          ],
+          "post": null,
+          "report_after": 169,
+          "report_count": 1,
+          "role": "investigator",
+          "search_index": 1,
+          "search_until": 0,
+          "seen_ticks": 0,
+          "suspicion": 48,
+          "target": [
+            18,
+            6
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "assignment_count": 1,
+          "case": {
+            "anchor": [
+              18,
+              6
+            ],
+            "evidence_tick": 157,
+            "expires": 175,
+            "id": "A:157:18,6",
+            "kind": "coin",
+            "origin": [
+              17,
+              4
+            ],
+            "slot": 0,
+            "source": "A",
+            "strength": 10
+          },
+          "door_wait": 0,
+          "evidence": "report:A",
+          "evidence_tick": 157,
+          "facing": "n",
+          "id": "B",
+          "mode": "perimeter",
+          "next_move": 160,
+          "pace": 2,
+          "patrol": [
+            [
+              21,
+              5
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "patrol_index": 0,
+          "phase": "fresh",
+          "pos": [
+            21,
+            6
+          ],
+          "post": [
+            20,
+            6
+          ],
+          "report_after": 0,
+          "report_count": 0,
+          "role": "perimeter",
+          "search_index": 0,
+          "search_until": 0,
+          "seen_ticks": 0,
+          "suspicion": 40,
+          "target": [
+            18,
+            6
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "history_and_final_digest_identical": true,
+      "frozen_save_sha256": "4ec0c8d06503b8ad2d618bdde2dda76eb3105a56247cb82612a626ca418b83ea"
+    }
+  ],
+  "negative_branch_status": {
+    "capture": {
+      "actions": 19,
+      "final_digest": "3669f275b00f5934bfff80427d67d12a692d1924a2cb31146fa43a44557c60a2",
+      "status": "captured",
+      "mission": 0,
+      "tick": 32,
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "support": 0,
+      "completed": [],
+      "replay_sha256": "7dc6cd5a2c1be194242f094bc395a50a90fbba8cc3bcf3e501631f16e06da3d0",
+      "route_scope": "Known map; author supplied route used as a regression path, not a blind play."
+    },
+    "cooperation-capture": {
+      "actions": 59,
+      "final_digest": "100deb7ba7c286d31e7e44f9b16e97e922befb5566bba56af7525ba5d14eaa7d",
+      "status": "captured",
+      "mission": 4,
+      "tick": 177,
+      "inventory": {
+        "cloth": 3,
+        "coin": 5,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "support": 0,
+      "completed": [],
+      "replay_sha256": "ea06baa626b99c12a5f82d6c07b4a412bb5ddb34c5d9902269e8649043ea8f28",
+      "route_scope": "Known map; author supplied route used as a regression path, not a blind play."
+    },
+    "cooperation-escape": {
+      "actions": 70,
+      "final_digest": "c162cd7913c8a0d2b8fda93984e1fc20e2279bfa2b17992cdba2966a42e655e9",
+      "status": "retreated",
+      "mission": 4,
+      "tick": 215,
+      "inventory": {
+        "cloth": 3,
+        "coin": 5,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "support": 0,
+      "completed": [],
+      "replay_sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee",
+      "route_scope": "Known map; author supplied route used as a regression path, not a blind play."
+    },
+    "deadline": {
+      "actions": 7,
+      "final_digest": "0a3de1d7d19e973338b9e89941cbb1db7b36d174da91f1c5c7971c19f83af08c",
+      "status": "failed",
+      "mission": 5,
+      "tick": 180,
+      "inventory": {
+        "cloth": 3,
+        "coin": 6,
+        "smoke": 2,
+        "wedge": 2
+      },
+      "support": 0,
+      "completed": [],
+      "replay_sha256": "5dba5cad39a576397f5918a121bc1fda01af97e2fd4b07cbfebe2b022b27eb5b",
+      "route_scope": "Known map; author supplied route used as a regression path, not a blind play."
+    }
+  },
+  "audit_harness_correction": "An initial exploratory assertion mistook final-chapter tick=286 for campaign cumulative ticks=1772. Inspection of the eight preserved chapter records corrected the auditor aggregation. No production or reviewer evidence changed."
+}

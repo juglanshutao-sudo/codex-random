@@ -1,0 +1,3082 @@
+{
+  "payload": {
+    "actions": [
+      {
+        "command": "start 0",
+        "digest": "93bc2f595a820cc64e3859ca71ae7599e2b9142236cc458058924f5b88711c3c",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 0,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "e50d615c71ed26ba707a05f47c59a7d55de7701d550673ec59ffbde204a17550",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 3
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E@,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            3,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 3,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "a8de9037b205401e1315f61d75d4a592082b6264a78ec1e94ba831bd6c9cd047",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "brief",
+              "text": "馆长带走了钥匙，老同事留给你一张地毯路线。先从无人值守的附楼学会进出。",
+              "tick": 0
+            },
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 3
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 6
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,@,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            4,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 6,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "7460fb5ec1bc73ea0e2c32605bc69a8ff6415e1d90e0ac17d2fab4ee1d4263c3",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "hint",
+              "text": "你在 (2,8)。沿地毯走到灯 (7,6) 旁，用 use lamp0 关灯；到门 (10,6) 旁 peek e，再 use annex。取回 X (13,8)，回入口 E 输入 extract。o 是自选挑战。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 3
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 9
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,@,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            5,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 9,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "dd182587b2bc66aae39e70165d9bf0be122ba4e9703e1b6fb2698a64ebf98a5a",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "进入 0 · 最后一课。",
+              "tick": 0
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 3
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 9
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 12
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,@,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            8
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 12,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep n",
+        "digest": "572427d993f618dbd2c8e389e270844e6e0f7ee12622f7958c840fcfabc9eb37",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (3,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 3
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 9
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 12
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 15
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,S,,D.........#",
+            "#,,,,,@,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            7
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 15,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep n",
+        "digest": "26eb18a5a79a6e67845257cc37f481e5b38658d944e879e1408a61c4a27a3448",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (4,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 6
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 9
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 12
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 15
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 18
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,@S,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 18,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "use lamp0",
+        "digest": "82fc40c52a3c4681df069eb70d35d46dc2b1b1c837e729aef7b65b4e2ec3e8cd",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (5,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 9
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 12
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 15
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 18
+            },
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 19
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "?.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,@s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 19,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "b51d859c88dd78258d7b5dbbf1b1caf0ee39a0437021a54fa7253d8b2b9f212f",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (6,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 12
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 15
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 18
+            },
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 19
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 22
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,@,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            7,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 22,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "4e93575cc29e407c8f44e3a13492d7a59eb90554925f6f05589f67d20f091329",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (6,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 15
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 18
+            },
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 19
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 22
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 25
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s@,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            8,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 25,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "57ec191edc7e21e1ed7450b9be3d540aa31a5b12ff35d3f5e18c2d847dcfff05",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 18
+            },
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 19
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 22
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 25
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 28
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,@D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            9,
+            6
+          ],
+          "remembered_guards": {},
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 28,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "peek e",
+        "digest": "9dfc196e4e879dc97da89788d66ce9c56a9d00d781e726fc46108221499f13c0",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "电路 lamp-7-6：断电。",
+              "tick": 19
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 22
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 25
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 28
+            },
+            {
+              "kind": "action",
+              "text": "探看一拍；身体位置未改变。下一次耗时动作收回视线。",
+              "tick": 29
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.....>!..#",
+            "#,,,,,,,,,#......!..#",
+            "#,,,,,,s,@D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            9,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                16,
+                4
+              ],
+              "role": "patrol",
+              "seen": 29,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 29,
+          "visible_guards": [
+            {
+              "facing": "e",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                16,
+                4
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "use annex",
+        "digest": "947743f681fd0fca796e74107be1c10290f7317ee6636a0aec6affec013ce0f7",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 22
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 25
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 28
+            },
+            {
+              "kind": "action",
+              "text": "探看一拍；身体位置未改变。下一次耗时动作收回视线。",
+              "tick": 29
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 打开。",
+              "tick": 30
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,@/.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            9,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                16,
+                4
+              ],
+              "role": "patrol",
+              "seen": 30,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 30,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "15c0c7bd5ac8326f021ebfe6ffe92b957d3d459f1f3c534243c9f30942b65c95",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 25
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 28
+            },
+            {
+              "kind": "action",
+              "text": "探看一拍；身体位置未改变。下一次耗时动作收回视线。",
+              "tick": 29
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 打开。",
+              "tick": 30
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 33
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,@.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            10,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 32,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 33,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "eb1c4f36152c7cb0a1ff3726eaf8752823a9d11ebd28aacf8ed29bc40c308176",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 28
+            },
+            {
+              "kind": "action",
+              "text": "探看一拍；身体位置未改变。下一次耗时动作收回视线。",
+              "tick": 29
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 打开。",
+              "tick": 30
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 33
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 36
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,/@........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            11,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                18,
+                4
+              ],
+              "role": "patrol",
+              "seen": 34,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 36,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "5e38e5682e0985660ddb66f55b5178389da9be847d25f7801a10d4ebd53b819f",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "探看一拍；身体位置未改变。下一次耗时动作收回视线。",
+              "tick": 29
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 打开。",
+              "tick": 30
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 33
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 36
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 39
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#..!!!!...#",
+            "#.........#.!!!!S<o.#",
+            "#..##.###.#..!!!!...#",
+            "#.........#...!!....#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,/.@.......#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            12,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "w",
+              "mode": "patrol",
+              "pos": [
+                17,
+                2
+              ],
+              "role": "patrol",
+              "seen": 39,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 39,
+          "visible_guards": [
+            {
+              "facing": "w",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                17,
+                2
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep e",
+        "digest": "db074683e72a26585c3110d7e072599f8149c224b76946d265bc8335da223fbb",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "门 annex 打开。",
+              "tick": 30
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 33
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 36
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 39
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 42
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#..!!.....#",
+            "#.........#.!!!<S.o.#",
+            "#..##.###.#..!!.....#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,/..@......#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            13,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "w",
+              "mode": "patrol",
+              "pos": [
+                15,
+                2
+              ],
+              "role": "patrol",
+              "seen": 42,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 42,
+          "visible_guards": [
+            {
+              "facing": "w",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                15,
+                2
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep s",
+        "digest": "b3fb71558123bc40b31436f1cfa710cb06bd50ae6651d5f455e4a471a4100cbb",
+        "public": {
+          "carried": [],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 33
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 36
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 39
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 42
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 45
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#..!......#",
+            "#.........#.!!<.S.o.#",
+            "#..##.###.#..!......#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,/.........#",
+            "#,,,,,,,,,#,,@,,,,,.#",
+            "#,E,,,,,,,#,,X,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            13,
+            7
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "w",
+              "mode": "patrol",
+              "pos": [
+                14,
+                2
+              ],
+              "role": "patrol",
+              "seen": 45,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 45,
+          "visible_guards": [
+            {
+              "facing": "w",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                14,
+                2
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "take lesson",
+        "digest": "f99c330438439a762e7de4bee29a36aa7e0606c960bc9a92b42cbf7c22683ec3",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 39
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 42
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 45
+            },
+            {
+              "kind": "document",
+              "text": "老同事留下最后一条注释：走出一扇门，也要记得关上它。",
+              "tick": 45
+            },
+            {
+              "kind": "action",
+              "text": "收起 练习档案；总负重 0。",
+              "tick": 47
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.!.......#",
+            "#.........#!!<..S.o.#",
+            "#..##.###.#.!.......#",
+            "#.........#.........#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,/.........#",
+            "#,,,,,,,,,#,,@,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            13,
+            7
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "w",
+              "mode": "patrol",
+              "pos": [
+                13,
+                2
+              ],
+              "role": "patrol",
+              "seen": 47,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 47,
+          "visible_guards": [
+            {
+              "facing": "w",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                13,
+                2
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep n",
+        "digest": "05e4e50201e1551b4a061926a5f11df850c3767c5b1d87ef4a14a52a62fa58d6",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 42
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 45
+            },
+            {
+              "kind": "document",
+              "text": "老同事留下最后一条注释：走出一扇门，也要记得关上它。",
+              "tick": 45
+            },
+            {
+              "kind": "action",
+              "text": "收起 练习档案；总负重 0。",
+              "tick": 47
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 50
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#..v......#",
+            "#,,,,,,,,,#.!!!.....#",
+            "#,,,,,,s,,/..@......#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            13,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "s",
+              "mode": "patrol",
+              "pos": [
+                13,
+                4
+              ],
+              "role": "patrol",
+              "seen": 50,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 50,
+          "visible_guards": [
+            {
+              "facing": "s",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                13,
+                4
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "93da3e39418ac9f96fe47eda31cdb015be45afce8cb51cd8e4a83fe33461d5bb",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (13,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 45
+            },
+            {
+              "kind": "document",
+              "text": "老同事留下最后一条注释：走出一扇门，也要记得关上它。",
+              "tick": 45
+            },
+            {
+              "kind": "action",
+              "text": "收起 练习档案；总负重 0。",
+              "tick": 47
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 50
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 53
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S!o.#",
+            "#..##.###.#....!!!!.#",
+            "#.........#...>!!!!.#",
+            "#,,,,,,,,,#....!!!..#",
+            "#,,,,,,s,,/.@...!...#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            12,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                14,
+                4
+              ],
+              "role": "patrol",
+              "seen": 53,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 53,
+          "visible_guards": [
+            {
+              "facing": "e",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                14,
+                4
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "3f5bad40b0450bb87d9b95fbd3551f1d65c27b5dc4e7f847be9c2ca2d20af458",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "document",
+              "text": "老同事留下最后一条注释：走出一扇门，也要记得关上它。",
+              "tick": 45
+            },
+            {
+              "kind": "action",
+              "text": "收起 练习档案；总负重 0。",
+              "tick": 47
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 50
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 53
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 56
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#......!..#",
+            "#.........#.....>!!.#",
+            "#,,,,,,,,,#......!..#",
+            "#,,,,,,s,,/@........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            11,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                16,
+                4
+              ],
+              "role": "patrol",
+              "seen": 56,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 56,
+          "visible_guards": [
+            {
+              "facing": "e",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                16,
+                4
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "36bc0fa93b7740fd2a801db3cb69abe655146363223bcd3b2b9ad05e27ba5f10",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "收起 练习档案；总负重 0。",
+              "tick": 47
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 50
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 53
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 56
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 59
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......>..#",
+            "#,,,,,,,,,#.......!.#",
+            "#,,,,,,s,,@.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            10,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 59,
+          "visible_guards": [
+            {
+              "facing": "e",
+              "id": "A",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "suspicion": 0
+            }
+          ],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "e8f40b785b0f9ccb5790c5d6c1d9b343b5ab2334a54925535e61e3d7e273cff8",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (13,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 50
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 53
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 56
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 59
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 62
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": true
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,@/.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            9,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 62,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "use annex",
+        "digest": "0533f0d4eddc23eb18556878564712d18ec3bcf54e6b7acc6c91138e2dc1bd67",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (12,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 53
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 56
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 59
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 62
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 关闭。",
+              "tick": 63
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,@D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            9,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 63,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "2cf3da776bb275eea45d86b8b9e54bcc98d7d51d395eb4d24bdec5b02bed32bc",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (11,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 56
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 59
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 62
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 关闭。",
+              "tick": 63
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 66
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s@,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            8,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 66,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "01fa2839e7a1d7ec121ad38cb78589e8b732cbc51961b0d2cda7f38d5d44e55d",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (10,6)：3 拍，噪声 0，stone 石地。",
+              "tick": 59
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 62
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 关闭。",
+              "tick": 63
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 66
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 69
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,@,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            7,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 69,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "9d77b0af82ed9c7c466d1c1a173eab403535b19eb011bae10176a2e294031e22",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (9,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 62
+            },
+            {
+              "kind": "action",
+              "text": "门 annex 关闭。",
+              "tick": 63
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 66
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 69
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 72
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,@s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            6,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 72,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "47b36cc25f1a7b739c6d3bf3cf28048749d74dd4779e7c92d41ea6db3e7cf0db",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "门 annex 关闭。",
+              "tick": 63
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 66
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 69
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 72
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 75
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,@,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            5,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 75,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "8e5efd1a6fdb956906a80ead344d559caea865514ec6f256d820f8a0b3294cc5",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (8,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 66
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 69
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 72
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 75
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 78
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,@,,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            4,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 78,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "2d2e8d8067b32909f4352e4d3c7d94820a47b4130a7da6f7e0d0fbab67c408ad",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (7,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 69
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 72
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 75
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 78
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 81
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,@,,,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            3,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 81,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep w",
+        "digest": "c3457880ac5b1d3026adbbb61488c9a08341c5deedd98131d33ab601c9293d66",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (6,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 72
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (5,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 75
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 78
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 81
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 84
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,@,,,,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            6
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 84,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep s",
+        "digest": "1ddd522b22cd50c47f4c4a7478c84e9786dc1e4e8312269915f586bb954c318f",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (5,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 75
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (4,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 78
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 81
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 84
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 87
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,D.........#",
+            "#,@,,,,,,,#,,,,,,,,.#",
+            "#,E,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            7
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 87,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "creep s",
+        "digest": "092b4a022a6857893854edf4c8e2b1c0bf728307e6e75baea83c514f93d84035",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [],
+          "credits": 4,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (4,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 78
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (3,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 81
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,6)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 84
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,7)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 87
+            },
+            {
+              "kind": "action",
+              "text": "creep 至 (2,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 90
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "active",
+          "support": 0,
+          "tick": 90,
+          "visible_guards": [],
+          "weight": 0
+        }
+      },
+      {
+        "command": "extract",
+        "digest": "32b80de7c52ee4486cef4edbf6e737c4f961fa761a2d7c199f5d19cd227b1d64",
+        "public": {
+          "carried": [
+            "lesson"
+          ],
+          "completed": [
+            0
+          ],
+          "credits": 6,
+          "deadline": null,
+          "events": [
+            {
+              "kind": "action",
+              "text": "creep 至 (2,8)：3 拍，噪声 0，carpet 地毯。",
+              "tick": 90
+            },
+            {
+              "kind": "story",
+              "text": "你带回练习档案。真正的清空名单还在主楼。",
+              "tick": 91
+            },
+            {
+              "kind": "result",
+              "text": "任务完成。公共支持 +0；当前 0。补给额度 6。",
+              "tick": 91
+            },
+            {
+              "kind": "hint",
+              "text": "campaign 查看解锁；next 或 start N 继续；hub 进入补给。",
+              "tick": 91
+            },
+            {
+              "kind": "action",
+              "text": "成功撤离。",
+              "tick": 91
+            }
+          ],
+          "exposure": "尚无目击证据。",
+          "flags": [],
+          "heard_reports": [],
+          "inventory": {
+            "cloth": 3,
+            "coin": 6,
+            "smoke": 2,
+            "wedge": 2
+          },
+          "known_doors": {
+            "10,6": false
+          },
+          "map": [
+            "#####################",
+            "#.........#.........#",
+            "#.........#.....S.o.#",
+            "#..##.###.#.........#",
+            "#.........#......?..#",
+            "#,,,,,,,,,#.........#",
+            "#,,,,,,s,,D.........#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#,@,,,,,,,#,,,,,,,,.#",
+            "#,,,,,,,,,#,,,,,,,,.#",
+            "#####################"
+          ],
+          "mission": 0,
+          "player": [
+            2,
+            8
+          ],
+          "remembered_guards": {
+            "A": {
+              "facing": "e",
+              "mode": "patrol",
+              "pos": [
+                17,
+                4
+              ],
+              "role": "patrol",
+              "seen": 59,
+              "suspicion": 0,
+              "target": null
+            }
+          },
+          "screen": "mission",
+          "stance": "creep",
+          "status": "won",
+          "support": 0,
+          "tick": 91,
+          "visible_guards": [],
+          "weight": 0
+        }
+      }
+    ],
+    "config": {
+      "practice": null,
+      "seed": 13
+    },
+    "content": "60b63f233c04f4717d0566217969793dfc61498054dc111d725a0f3a9a36121e",
+    "final_digest": "32b80de7c52ee4486cef4edbf6e737c4f961fa761a2d7c199f5d19cd227b1d64",
+    "format": "shutterwatch-replay",
+    "rules": 2,
+    "version": "1.1.0"
+  },
+  "sha256": "351757fb43f39245111e0c248efef5699ff147e4462f86124fba2f222a513dac"
+}

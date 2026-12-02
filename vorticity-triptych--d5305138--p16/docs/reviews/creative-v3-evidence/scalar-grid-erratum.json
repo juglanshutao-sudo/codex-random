@@ -1,0 +1,139 @@
+{
+  "id": "P16-CR-ERRATUM-001",
+  "reviewer": "/root/review_creative",
+  "recorded_at_utc": "2026-12-02T15:59:51.792544+00:00",
+  "type": "report numeric transcription correction",
+  "affected_fields": [
+    "creative-v3.json limitations[1]",
+    "creative-v3-evidence/finalize_p16_review.py matching limitation literal"
+  ],
+  "incorrect": "320×180 flow / 640×360 scalar",
+  "correct": "320×180 flow / 960×540 scalar",
+  "independent_original_evidence": "docs/reviews/creative-v3-evidence/delivery-01/result.json",
+  "independent_original_evidence_sha256": "f0d97fde89dd6de75ef8b560cc72ca98f5364ef78f92df002785be4aeff14ece",
+  "all_six_original_state_records": [
+    {
+      "frame": 288,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    },
+    {
+      "frame": 576,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    },
+    {
+      "frame": 864,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    },
+    {
+      "frame": 1152,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    },
+    {
+      "frame": 1440,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    },
+    {
+      "frame": 1728,
+      "flow_pressure_shape": [
+        180,
+        320
+      ],
+      "control_dye_shape": [
+        2,
+        540,
+        960
+      ],
+      "conservative_dye_shape": [
+        2,
+        540,
+        960
+      ]
+    }
+  ],
+  "frozen_study": {
+    "path": "recipes/transport-study-v3.json",
+    "sha256": "fd17c1fe2eb4a326ee059d232d98363b239487184b57fe7644797f3b0630de03",
+    "nx": 320,
+    "ny": 180,
+    "dye_scale": 3
+  },
+  "markdown_original_check": "The Markdown report did not contain the incorrect 640×360 value; this explicit erratum is appended for traceability.",
+  "unchanged": [
+    "production source",
+    "original evidence files and numerical arrays",
+    "executed experiments and measurements",
+    "reviewed source binding",
+    "verdict pass",
+    "finding P16-CR-001 closed"
+  ],
+  "prior_report_sha256": {
+    "json": "df1f3c05ea183b20502a4c9faaf662a062bc13e1621c6717a0e5a4758531e485",
+    "markdown": "12b3d79e68904cebc10933bb9980928b4341a20347fac61b74ee80fa641c8cd0",
+    "generator": "5ab7bfbc12c33394ee1586c430b80cbeec6a44279ba5927b85de0a6f9d5b13fd"
+  }
+}

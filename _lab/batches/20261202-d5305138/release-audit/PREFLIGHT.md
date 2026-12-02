@@ -1,5 +1,7 @@
 # 独立交付预检 · 20261202-d5305138
 
+最新固定检查点见 [PREINTEGRATION-684161.md](PREINTEGRATION-684161.md)：16 / 16 项终审、24 / 24 份报告、六项 Important 与三项 Minor 原人 closed，RA-M001 已由本原审计员关闭；主分支整合与最终远端交付仍待定。前一检查点见 [FOLLOWUP-95c8a6.md](FOLLOWUP-95c8a6.md)。以下保留初次预检的明确版本快照。
+
 审计员：`/root/release_audit`。本审计员未参与 16 个项目的生产实现，也未替代项目作者或原独立评审修正内容。所有本次写入限于 `release-audit/`；未执行 Git 写操作。审计使用 `verification-before-completion` 工作流。
 
 ## 结论与适用版本

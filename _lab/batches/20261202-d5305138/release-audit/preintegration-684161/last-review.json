@@ -1,0 +1,1653 @@
+{
+  "auditor": "/root/release_audit",
+  "checked_at_utc": "2026-12-02T16:11:53.892314+00:00",
+  "scope": "Final original-person preintegration audit of exact Git blobs; main integration and remote default-branch readback remain pending",
+  "final_git_freeze": "684161a9fe9e6bff7257b27c57c1a2c004ac352e",
+  "production_baseline_commit": "cb1977c644db69e08d3b51a6bfe82b93224fc299",
+  "production_checks": [
+    {
+      "project": "shutterwatch--d5305138--p13",
+      "files": 141,
+      "source_sha256": "c469b85b640f855598f52478d40f87124d01c52ed089dd59f6e5ed2f0fd79886",
+      "all_current_files_match_frozen_source": true
+    },
+    {
+      "project": "vorticity-triptych--d5305138--p16",
+      "files": 283,
+      "source_sha256": "50fffbe2f1f1e7621021340bcdde15cb220cb3793f7e30801e9663e44c831158",
+      "all_current_files_match_frozen_source": true
+    }
+  ],
+  "expected_report_sha256": {
+    "shutterwatch--d5305138--p13/docs/reviews/creative-v3.json": "0af05b39a0ff81df41f62d2e02948e4f1edc2e89af4980f1c14bfdadc0ff7367",
+    "shutterwatch--d5305138--p13/docs/reviews/creative-v3.md": "a1bfab51a2495ff2c7273ff751a8e095a295715eddda26536b00c9362421dc4b",
+    "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.json": "0c744d02fb34d7e97a49970c5ef952294ba745967f8095485e88c5d4bd78a858",
+    "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3.md": "9300f89c25d2c10bbfa45093e6e1df0a6bfd734b5976f4533aab3206ffcb30d9"
+  },
+  "projects": [
+    {
+      "project": "shutterwatch--d5305138--p13",
+      "metadata_sha256": "d3d83ec10d177619ff6beebee0281b55553297b5b70cadbfbf61509d6d20a4a2",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass",
+      "findings": [
+        {
+          "id": "P13-CR-OBS-001",
+          "severity": "Minor",
+          "status": "closed",
+          "closed_by": "/root/review_creative (original reviewer)",
+          "title": "Tutorial did not immediately progress its lamp hint after a legal lights-off action",
+          "evidence": [
+            "docs/reviews/creative-v3-evidence/oracles-02/tutorial-switch-and-cover.json",
+            "docs/reviews/creative-v3-evidence/oracles-02/use-lamp0-screen.txt",
+            "docs/reviews/creative-v3-evidence/oracles-02/cover-lamp0-screen.txt",
+            "docs/reviews/creative-v3-evidence/manual-pty/raw.ans"
+          ],
+          "closure": "Actual normal use lamp0 and cover lamp0 routes both immediately show the next door/peek hint; the other lamp stays on; cover alone consumes one cloth. Retoggle and repeat-cover neighbors checked. Real PTY also observed the corrected hint at t13."
+        }
+      ],
+      "evidence_file_count": 135,
+      "evidence_bytes": 14461859,
+      "evidence_manifest": [
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/environment.json",
+          "bytes": 357,
+          "sha256": "459ab9ccc9d793e63f5589019cdba09556744e925671b9ff321a04d41adc9d46"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/finalize_p13_review.py",
+          "bytes": 19585,
+          "sha256": "fcc422c27c3ab0183324f8fb966957cdda94babc398cdd6db4ab97815433d77b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/all-owner-tests.stderr.txt",
+          "bytes": 7109,
+          "sha256": "7db712873150df04869d480c2a0053e903ff80a890670bac8347f3e51b6c4385"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/all-owner-tests.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint-frozen.json",
+          "bytes": 1106021,
+          "sha256": "79b31990d5dde47cfcccbc142b93699b700fa49ccd47b8a606dcfeb03723a3c8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint.json",
+          "bytes": 2333376,
+          "sha256": "9ceff6e68c8cb6bb3edb5a7a93399d6b5f68a513522ea1b39950a88437f5b6c1"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-midpoint.json.bak",
+          "bytes": 2329211,
+          "sha256": "cbc30425a74ef3742446938061a52f27552e21025dedb66117b08baf23e3c535"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.commands",
+          "bytes": 2742,
+          "sha256": "c9201806ac889d686c5519c53d4b6b5f6f5faac1113c98bfbba71748e14bbb6a"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-prefix.stdout.txt",
+          "bytes": 1884,
+          "sha256": "4684f57fa208df26912d9c4688bf6bb599842e6ad3e73dc5600f6e11c617e431"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-replay.json",
+          "bytes": 2312248,
+          "sha256": "5f6e97a75eee796de0d1a4887ab96596424b3afb6e1fbbb8f1b866b9011cd062"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-resumed-replay.json",
+          "bytes": 2312248,
+          "sha256": "5f6e97a75eee796de0d1a4887ab96596424b3afb6e1fbbb8f1b866b9011cd062"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-standalone-replay.stdout.txt",
+          "bytes": 109,
+          "sha256": "739aee395dea0097e15923dee952b412247ca453c1e18cb174e085b2f3a4777f"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix-new-process.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix-new-process.stdout.txt",
+          "bytes": 2256,
+          "sha256": "f382fe793d7a6c7bf6ad12f43faa833efd4714f236ea4c4afcee87250b71f587"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign-suffix.commands",
+          "bytes": 2814,
+          "sha256": "9ecf6aae42feb994859b6dd053f6fc3708ba968105570c3fdf8d198125e79092"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/campaign.stdout.txt",
+          "bytes": 2256,
+          "sha256": "f382fe793d7a6c7bf6ad12f43faa833efd4714f236ea4c4afcee87250b71f587"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-replay.json",
+          "bytes": 45796,
+          "sha256": "7dc6cd5a2c1be194242f094bc395a50a90fbba8cc3bcf3e501631f16e06da3d0"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "66e51560d11a91c28f4cdc75769b2e5f7801ab907d5b950efa7b6bb24ce17327"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/capture.stdout.txt",
+          "bytes": 1453,
+          "sha256": "77b23d42d5c559b2dadd954d88fbcac9339274fc3c4ab477f4592a097a324aa9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/commands.json",
+          "bytes": 24369,
+          "sha256": "f14819f90f12d3fb69fe87442ea93b05b52507c9f361679459b5e111001f2fba"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-frozen.json",
+          "bytes": 129415,
+          "sha256": "a9ac92cfb0ea43185e72da40b397d90e0bb92da3b0296133caad6136cf5a4784"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.commands",
+          "bytes": 287,
+          "sha256": "db1aad787a6dada563732497a32cec7e1aafce19ae0dfd9f8b61bcbda8170588"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-prefix.stdout.txt",
+          "bytes": 1992,
+          "sha256": "ad4e16cf9fd14fb8724971f6c201dc228935b3b27b3a7e0bf9f8e378c6771f11"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-replay.json",
+          "bytes": 249378,
+          "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-resumed-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-save.json",
+          "bytes": 266289,
+          "sha256": "c9bb567f2125ba4bfd22e4c3e73cbc74cd33fba28f353c9fd648888cad0723b1"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-save.json.bak",
+          "bytes": 261461,
+          "sha256": "4827759826223623c2d7d68c3ceee5d6c981279c36eb7f13df9d5a406d17340d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix-new-process.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix-new-process.stdout.txt",
+          "bytes": 2085,
+          "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-157-suffix.commands",
+          "bytes": 213,
+          "sha256": "0400e84f8082697febc0201172d0fdeaf114ffc110f3b0f9ed72d95c05f1bae9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-frozen.json",
+          "bytes": 137678,
+          "sha256": "4ec0c8d06503b8ad2d618bdde2dda76eb3105a56247cb82612a626ca418b83ea"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.commands",
+          "bytes": 297,
+          "sha256": "c7fcbcfe76da366b72d8082ced38927ceea43c3d532fc4ef0c2d2ad8d53fa0df"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-prefix.stdout.txt",
+          "bytes": 1899,
+          "sha256": "11e69c35c59444a7f592a96274c492567028808d1c0bffaa6ba0d5c5939caa5e"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-replay.json",
+          "bytes": 249378,
+          "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-resumed-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-save.json",
+          "bytes": 266289,
+          "sha256": "c9bb567f2125ba4bfd22e4c3e73cbc74cd33fba28f353c9fd648888cad0723b1"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-save.json.bak",
+          "bytes": 261461,
+          "sha256": "4827759826223623c2d7d68c3ceee5d6c981279c36eb7f13df9d5a406d17340d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix-new-process.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix-new-process.stdout.txt",
+          "bytes": 2085,
+          "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/coop-159-suffix.commands",
+          "bytes": 203,
+          "sha256": "d1b92da7296a73be3c4a7496787800448f8c4e60b7a6300cea111ab6b1b4811d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-replay.json",
+          "bytes": 205011,
+          "sha256": "ea06baa626b99c12a5f82d6c07b4a412bb5ddb34c5d9902269e8649043ea8f28"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "fd679f38f01c1ebffa6b28caceec75ed3994c100486a5e66f3cf5dac6845c7ef"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-capture.stdout.txt",
+          "bytes": 2120,
+          "sha256": "219d8384bdf3edcdac44e11ab2dd2b69b0fed5cb48d4de6793fc0c0dc170b023"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-replay.json",
+          "bytes": 249378,
+          "sha256": "f3a68e5ffcc957ccba57660b2bb411ea150bb6901a598d434f334ac3a42b4eee"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "646f076dbb49c9d4741aaf0af15146931bd4675cc8c4e9d95a7a66d5cd742de9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/cooperation-escape.stdout.txt",
+          "bytes": 2085,
+          "sha256": "773e37c69e2e27a34ac3a53c718849be4e5ef670d5bff1a743620dbaa3a7d01d"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/current-rejects-rule1-save.txt",
+          "bytes": 207,
+          "sha256": "c1bcbb0b835c8584576070550891fcc01350a28b5c6caecf8b08a60456404051"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-replay.json",
+          "bytes": 20430,
+          "sha256": "5dba5cad39a576397f5918a121bc1fda01af97e2fd4b07cbfebe2b022b27eb5b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline-standalone-replay.stdout.txt",
+          "bytes": 107,
+          "sha256": "e4a8dadd8dde617d6e6488b1a14d7fcb5bb40e7b97d479e8986ab4e6fecf47dc"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/deadline.stdout.txt",
+          "bytes": 1849,
+          "sha256": "b848b46048ffdb738348d2f3c005cb2cd049e5392e85b848fc5d92a4a866fef3"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/legacy-rules-1-auto-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/legacy-rules-1-auto-replay.stdout.txt",
+          "bytes": 109,
+          "sha256": "344aa6bb80d70288e7835e812e5300d0f69d142df24f251319ec5be561777510"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-reopened-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-reopened-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "960e5d8d839ab0b799bc85e5a5fa095f60c013886b7d6ae6df9a90145388e386"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/manual-pty-replay.stdout.txt",
+          "bytes": 107,
+          "sha256": "6917dcec7f057e29f76b90ea48ad011ef390b5eafff54dc2df8e80a405d40843"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/real-rule1-save.json",
+          "bytes": 13413,
+          "sha256": "b24531ba0e97ebcb63de28dd7db50adb3a839627bb7c977e814da8d21099aa0b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-replay-rejected.stderr.txt",
+          "bytes": 64,
+          "sha256": "be469ee900aae6acffb463abebf31b4d69cfb84ba4d3fb6e258ace1c2e692a82"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-replay-rejected.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/resealed-public-map-tamper.json",
+          "bytes": 86396,
+          "sha256": "d85740c0d4554c2d86c739b818d821c67655fab8deb4010757c06f1dd64c505e"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/result.json",
+          "bytes": 13453,
+          "sha256": "d15ebd5fc80f390d2d512893c8e9c939e78cafaca2c18fd524f6aae0a17588ed"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/result.partial.json",
+          "bytes": 3680,
+          "sha256": "e9e9b88b876e4da2912cb33226b4e3a310c88fa8be9de8c45337b8eec2ead2bb"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-replay.json",
+          "bytes": 6771,
+          "sha256": "425a4325e47574f500e3ba55c1f6b2e096306ea543e116feb49d0bccae48120a"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat-standalone-replay.stdout.txt",
+          "bytes": 107,
+          "sha256": "e1b56e0795dd42e78bd91ff8e0b5ed19141297100e31e046e71ecae0d72a0244"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/retreat.stdout.txt",
+          "bytes": 1363,
+          "sha256": "6a84169547dc072f46f3a2509fa4425fb58e22f7a6c4e1485e9115afe4c6a58b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-replay.json",
+          "bytes": 86396,
+          "sha256": "bc446fc468cdc70acf61075c30834ea3dac17d50cba5c3a31853cb5a5c3ec662"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-standalone-replay.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial-standalone-replay.stdout.txt",
+          "bytes": 108,
+          "sha256": "0b00c8d1d2b15c47d5b99d00faa17b63e6bb38681b2433a24a8a53ff740115d2"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01/tutorial.stdout.txt",
+          "bytes": 1247,
+          "sha256": "a96ff1c8c8583a5f65e9d06f7fb0e6e29e8efa050789072b1927fa2c63e633e6"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01-driver.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/flows-01-driver.stdout.txt",
+          "bytes": 856,
+          "sha256": "838b59c494525b0837106b42222348927d7fb9e6769d2fdd259308895088f330"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/harness-corrections.json",
+          "bytes": 452,
+          "sha256": "123f2d17a8733911ad4bdafcc92df5636dfe5c24ae05e571e0538b4879b4d087"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actual.json",
+          "bytes": 52591,
+          "sha256": "0fecd13f07881e788335a940dc3b232e7c07368f7e9021910dcaaeb9dc8659f8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actual.json.bak",
+          "bytes": 52591,
+          "sha256": "0fecd13f07881e788335a940dc3b232e7c07368f7e9021910dcaaeb9dc8659f8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/actually-observed-frame-excerpts.txt",
+          "bytes": 8438,
+          "sha256": "090fe3fdb109a1fb26018593fc41c74d2bb639cc5eef23fe60a45b76ffdfefa7"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/at-lamp-frozen.json",
+          "bytes": 30492,
+          "sha256": "2350dd464ad8c6c933ba14f8e3ed992dcbdfd0b7516fd49d5895c0c5c09db920"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163-command.json",
+          "bytes": 627,
+          "sha256": "841003d852a83712a033d4f10b7e1cd8f42cb7c220707eebf04b46a41896f0d6"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.commands",
+          "bytes": 317,
+          "sha256": "e20061b7956c3a9d6349d9329ff69f6a0b82f81ce6b88e105a8783eb6835ca9a"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperation-prefix163.stdout.txt",
+          "bytes": 1857,
+          "sha256": "2e01d0a1fcb5ec2130dc01b32bdfc35e835d41760f06cd9724ebc48a23c45f63"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-pty-observations.json",
+          "bytes": 15906,
+          "sha256": "1e8326bfd28bdfb7297ee502aced07c87f52be5678d9a209fd5df5e585b170a8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-raw.ans",
+          "bytes": 9548,
+          "sha256": "481f6cfd24a375bed81e9145bbcd6332bdca699f6349858d0095557b789ff93a"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative-replay.json",
+          "bytes": 142621,
+          "sha256": "324ba6e19c7ba3680c9498ffce999af06624287c0b9f43a712af2b8d9a64d728"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative.json",
+          "bytes": 161540,
+          "sha256": "8dd34ad653546115737dd36189c7acc8af49d92e6f33343ad9d9197d55f1c8cd"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/cooperative.json.bak",
+          "bytes": 161540,
+          "sha256": "8dd34ad653546115737dd36189c7acc8af49d92e6f33343ad9d9197d55f1c8cd"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/manual-replay.json",
+          "bytes": 19864,
+          "sha256": "8def3e65b94c7b4851e4f1e9ace676a1c907992733d209ece37590b353efae14"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/manual-session-observations.json",
+          "bytes": 2080,
+          "sha256": "9d5c89c55852da2b28c4cb18aa4afe95b3750a204749bccc95895e0e496191ed"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/raw-pty-index.json",
+          "bytes": 10944,
+          "sha256": "55bc9f6bd4e2c199af5688afa5387d3e52b92537e4f3b846133eaec2a6d7dfe6"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/raw.ans",
+          "bytes": 19107,
+          "sha256": "716273e975dde1bf8d0bf57f2d247fcd8a8f71156c639c5bd8556e2a1be63734"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/reopened-raw.ans",
+          "bytes": 17780,
+          "sha256": "bf0fc18d4e85e7966f18758d81008cb13ff90c3dafb5f2cc66bdde48a825a4d3"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/reopened-replay.json",
+          "bytes": 43857,
+          "sha256": "951d64867b9049eadbff7c3b13ea6f0d93071f79042dc35ac22961368dcfda0b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/manual-pty/replay-watch-raw.ans",
+          "bytes": 8302,
+          "sha256": "9650b7477bfdb805e06a7b8e16db1b9a3febf2c4a9e7ac60d5c8c370772517c9"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01/commands.json",
+          "bytes": 198,
+          "sha256": "37b540ea1f93451b867d00f9b0ac14d8bf8c1d7fd2e2bd8d2ace4d2fb2c571ba"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01/use-lamp0-screen.txt",
+          "bytes": 1294,
+          "sha256": "b352fbe6b167f4a19df8486a0b8ad8a570b6ff8d1cbfe7b2899fda58a39750a8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01-driver.stderr.txt",
+          "bytes": 1168,
+          "sha256": "dce34be8dc38abdbc603c15fe6aedc08a4542bf38420274f700540f57da325d7"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-01-driver.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/actual-local-report-propagation.json",
+          "bytes": 2849,
+          "sha256": "6d26a40a598de2b1c1c9dc015d8aaa456ce8f2c2d5e95c553ab366ccc75dea10"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/commands.json",
+          "bytes": 3551,
+          "sha256": "2bb8296e12156ad3b4ed213d7469b021520513b990a77bd287f0e1e02eefc063"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/cover-lamp0-screen.txt",
+          "bytes": 1330,
+          "sha256": "3651f71ba7458743182bf76721d18bd05433e4c22686aadbb0cded52f8236e44"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/hidden-player-and-array-order-counterfactual.json",
+          "bytes": 105550,
+          "sha256": "de34e2f29a65a02ab45b4c26a85a27236035294c9df8b45f2d184b3837e0d3a2"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/independent-evidence-age-and-post.json",
+          "bytes": 25476,
+          "sha256": "a62226578abbb05df7857ff7248fb0b12af9124d2006344f8ca83bbf96151480"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/independent-sound-graph.json",
+          "bytes": 139746,
+          "sha256": "9c4ad01a910a6acd6b29366fe386016d3c0f952d445c446e2b0900c83c575321"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/invalid-input-atomicity.json",
+          "bytes": 1748,
+          "sha256": "e3fec53abaf8809ddcf6ab97898d5230734f04ab447909216ebad6ace729b6e4"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/result.json",
+          "bytes": 310923,
+          "sha256": "c368a8f65b7c9e585ba79e9cdedc2803c31411c405c5ce72d7da92615d617104"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/simultaneous-perception-door-opening.json",
+          "bytes": 4452,
+          "sha256": "8372741ff7eb00db4d03c2891d69a1657e9d1b4e9e5d4f11720529daa4df8b6a"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/tutorial-switch-and-cover.json",
+          "bytes": 1591,
+          "sha256": "db21b4421f1c716078c4ba67b062b4b9ae5b00def6a39c55bd0ad85626007528"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02/use-lamp0-screen.txt",
+          "bytes": 1294,
+          "sha256": "b352fbe6b167f4a19df8486a0b8ad8a570b6ff8d1cbfe7b2899fda58a39750a8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02-driver.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/oracles-02-driver.stdout.txt",
+          "bytes": 345,
+          "sha256": "ae8777feb967aa60af6ba052af7b624ba80b2f603d9e8f21d7e4a189cb7fdb15"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/production-byte-check-final.json",
+          "bytes": 5701,
+          "sha256": "e5a3e2b04419d8b4d6f4d0859a3cec3b942ad6fc42844206f3dfdcb650094bca"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/record_p13_pty.py",
+          "bytes": 2960,
+          "sha256": "3c094883d1ffc619985e61a7f4546df78d9ac1a52d2200fae749990d35948260"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_flows.py",
+          "bytes": 7605,
+          "sha256": "3b05ac3b1d04ae78135f6ed9c613cb0d51f44a997b253e5daffdaf8244c700f8"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles-attempt01.py",
+          "bytes": 12805,
+          "sha256": "ee548b13da6cd433aae338316edd7fc3ed27baa96b8475a70807c19f0a07b532"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py",
+          "bytes": 12803,
+          "sha256": "92262d484b3e92edb3b1f7e1d1990674421945b37c45628abadd20ce184d38cc"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/source-binding.json",
+          "bytes": 402,
+          "sha256": "307403344717d5007022e4abe04e3529bc8899de980a3ef6016a640f20d8f15b"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/source-payload.json",
+          "bytes": 27130,
+          "sha256": "8568bca38ea3b9b0b080b3b94640d4a91768509b28a3330e883bf383250c29a5"
+        },
+        {
+          "path": "shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/working-tree-check.json",
+          "bytes": 335,
+          "sha256": "84082d9b397fda85c88b105ba7d899fcd44bdc78a514213ffb80ab9bfa435bdf"
+        }
+      ]
+    },
+    {
+      "project": "vorticity-triptych--d5305138--p16",
+      "metadata_sha256": "b73dbd3da91b9a66e56490e4a0fbd02e6588cbd0dd14270798b4ef46f614af10",
+      "reviewer": "/root/review_creative",
+      "verdict": "pass",
+      "findings": [
+        {
+          "id": "P16-CR-001",
+          "severity": "Important",
+          "status": "closed",
+          "closed_by": "/root/review_creative (original reviewer)",
+          "title": "Checkpoint aperture/mask/state envelope could disagree while appearing valid",
+          "evidence": "creative-v3-evidence/delivery-01/result.json#P16-CR-001",
+          "closure": "Original immutable frame-0864.npz gap 0.52→0.0 with unchanged arrays now rejects at actual resume CLI exit 2 and preserves an existing output. Four neighboring in-memory mask/boundary corruption inputs reject before save. Valid legacy migration and true integration resume succeed."
+        }
+      ],
+      "evidence_file_count": 117,
+      "evidence_bytes": 6069111,
+      "evidence_manifest": [
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout-final-index.json",
+          "bytes": 47456,
+          "sha256": "d18703e0869e3643f35ae72990eafd5a4ddc592f7dbb9c994120da573beee106"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-checkout-preparation.json",
+          "bytes": 56791,
+          "sha256": "307cb14b37f97e8428c29f95c08eea4a585ea922e91a0b06099e5e57fff06f02"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-preparation.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/clean-preparation.stdout.txt",
+          "bytes": 802,
+          "sha256": "dceb0b378a73cd37871405eb3f281df982d28dd90f49051a59c86f6e788de6b7"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/commands.json",
+          "bytes": 15500,
+          "sha256": "53d480a1838dc2e07de74330052264370b53398ff8fe089a4dca452d94a66f7a"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s-frame.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s-frame.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-20s.png",
+          "bytes": 592154,
+          "sha256": "5c83c53ac2923ce8a6caccbb0c4e80b7fb83a228246fe68fffc917b4303c0c91"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s-frame.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s-frame.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-42s.png",
+          "bytes": 719769,
+          "sha256": "b3be67d3ade02fec164582a1710e3d19d4234930161824ec3599578754ca6d6c"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s-frame.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s-frame.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-63s.png",
+          "bytes": 813597,
+          "sha256": "a57cb3b5d178d0ef53a7ba32ad18ad2540ee7627660d7bf6864c4c04b1244286"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.png",
+          "bytes": 464887,
+          "sha256": "3527b1a360f62865818b72513ae8b371c7ffacf33c93bcf8a4eef19260eab0f0"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-chapter-samples.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-ffprobe.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-ffprobe.stdout.txt",
+          "bytes": 271,
+          "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-full-decode.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/comparison-full-decode.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.png",
+          "bytes": 818007,
+          "sha256": "1332879200df8c4b4d4f71021e9ff5347f53ea6bebfc6a018a88e91c30e49398"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-chapter-samples.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-ffprobe.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-ffprobe.stdout.txt",
+          "bytes": 271,
+          "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-full-decode.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/conservative-full-decode.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/corrupt-part/pair-0864.npz.parts.json",
+          "bytes": 805,
+          "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/default-clean-restore.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/default-clean-restore.stdout.txt",
+          "bytes": 1869,
+          "sha256": "60e199a5dd522511374df1a5f72deb69daac381c9107bc2a739f15e24e51b1ba"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/derived-checkpoint-index.json",
+          "bytes": 304,
+          "sha256": "3fec8a34abfc9af150b9998e1934a446d068c7da888cd04889baadaddd401f32"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/environment.json",
+          "bytes": 311,
+          "sha256": "0733462c6b4d4bc23119f0d99001163d78b55e205fce36483896a12dc8075942"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/foreign-target/pair-0864.npz",
+          "bytes": 44,
+          "sha256": "47b5b3db5eca10ad64adb7d7069f4f804120abd54bd79b8c04a88bff9c148e22"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/foreign-target/pair-0864.npz.parts.json",
+          "bytes": 805,
+          "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.png",
+          "bytes": 838700,
+          "sha256": "edfe851252c560a96db8e40385744324175cf5b2251197a8016ecfbfd128f329"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-chapter-samples.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-ffprobe.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-ffprobe.stdout.txt",
+          "bytes": 271,
+          "sha256": "d7cba8c4ba9b9445377f67baa990f06f716b6e01b996dc49cba2a4c2af1b164d"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-full-decode.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-full-decode.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-valid-migration.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/legacy-valid-migration.stdout.txt",
+          "bytes": 611,
+          "sha256": "2e986c14fdf69a364efba34efdfb71abe872b0ea3577c73bdf5b8a41fe5d6b55"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/missing-part/pair-0864.npz.parts.json",
+          "bytes": 805,
+          "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-input-metadata.json",
+          "bytes": 9561,
+          "sha256": "e6b45b51268489830e795dc31469b7c9bf98a8c5851eef74d1338889e60001ff"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-rejected.stderr.txt",
+          "bytes": 82,
+          "sha256": "5eb147c27e0f70f93c7658d1ca4d9a7dc24e6ac62939f1c796b48cf7a39508da"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/original-gap-rejected.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-corrupt-part.stderr.txt",
+          "bytes": 205,
+          "sha256": "92082b7c660beff66566918ed9c73386728d0bd0cb64a3c8af82440054580dfb"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-corrupt-part.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-foreign-target.stderr.txt",
+          "bytes": 223,
+          "sha256": "d2e20e4ec99f685b462d47d666a77f4fc93804dcdde9e280055ba624960333dd"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-foreign-target.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-missing-part.stderr.txt",
+          "bytes": 221,
+          "sha256": "c88d940bf3380b0f7baf08db5622a71cc5bcf46cd48076192349cd92c5beacea"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-missing-part.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-path-traversal.stderr.txt",
+          "bytes": 64,
+          "sha256": "bdfa2abcf17cbf334f670ade02bb1c008f4f1df813a709bbd353e2e87aaf5dee"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-path-traversal.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-reordered-parts.stderr.txt",
+          "bytes": 64,
+          "sha256": "bdfa2abcf17cbf334f670ade02bb1c008f4f1df813a709bbd353e2e87aaf5dee"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-reordered-parts.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-symlink-part.stderr.txt",
+          "bytes": 221,
+          "sha256": "68e820aa0c27fa3f192dc102cdb31c2b405055f1fe05ad56ba66ae0f5be59b42"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/parts-symlink-part.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/path-traversal/pair-0864.npz.parts.json",
+          "bytes": 808,
+          "sha256": "853a917ade04751584d14c72b3a1b8bd03e2dd44fa96c862bacc31db0cf92373"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/protected-output.npz",
+          "bytes": 34,
+          "sha256": "8b096bc3036cfaf25bea1598f8378ee02c989b3255ffb0c5b65c859d4dc72c8c"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/reordered-parts/pair-0864.npz.parts.json",
+          "bytes": 805,
+          "sha256": "f51c7332afdd7ec3e1f7dcd2d52b7c373dbc85fe4d1de43d2a5ee47dfe4c5ad1"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/restore-idempotent.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/restore-idempotent.stdout.txt",
+          "bytes": 1899,
+          "sha256": "3c7f9ea500567b21382d764a6686373ce905b2125967aacd344890f4e9a0c7e1"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/result.json",
+          "bytes": 34886,
+          "sha256": "f0d97fde89dd6de75ef8b560cc72ca98f5364ef78f92df002785be4aeff14ece"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01/symlink-part/pair-0864.npz.parts.json",
+          "bytes": 805,
+          "sha256": "9cb9bd66eaee32c944f4ce8dd716d26a356c8aaed523ac0a0ee9a4b824418efe"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01-driver.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/delivery-01-driver.stdout.txt",
+          "bytes": 688,
+          "sha256": "0b6967e7a2005010a55e92ea85d44ce57a938214d62a40555c31887f60a7b6f0"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/actual-verify-comparison-cli.stdout.txt",
+          "bytes": 10096,
+          "sha256": "e7ecc5b8e72822b69ef1d8cc135df4395e46e36d2c0ef6851dff601d2780d681"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/changed-study.json",
+          "bytes": 604,
+          "sha256": "464184cab3e8fe3fc70b271229ed8c84cafbde05fa84ca78cc5217771db5fd44"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/commands.json",
+          "bytes": 1746,
+          "sha256": "4a224ffccdd2f2329b65667987f705e23f97db53a67f805754845dda83ee3ea6"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stderr.txt",
+          "bytes": 52,
+          "sha256": "3ce3820e4efeb37191a37bcbcc6530e6eb805f5d399a2af9b9a543c50f133893"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/different-study-existing-target-rejected.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01/result.json",
+          "bytes": 16458,
+          "sha256": "2dec16f74f22996b7014b3ae2d9baf5fd2559eed8bb62060250efe370ffd338b"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01-driver.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-cli-01-driver.stdout.txt",
+          "bytes": 116,
+          "sha256": "948c511be3f61f77f1c38b59f8cb4e73cd07f96f0d0f803df1a1eef99f36157e"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/final-visual-observations.json",
+          "bytes": 2377,
+          "sha256": "a3c6086b9be0408b8064a1c3c0e94c3df858582fa496526db7fd26848ea15ca5"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/finalize_p16_review.py",
+          "bytes": 19000,
+          "sha256": "98f3fe06e3fbfd2b5abe854ea4237b4dceebf4433ddb02fd05812dba3d2db9f1"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/initial-visual-observations.json",
+          "bytes": 803,
+          "sha256": "ab7da74fea695eb42bf4c0ee29598d5364282249047f5d66c0f8bde990389d27"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/all-owner-tests.stderr.txt",
+          "bytes": 2345,
+          "sha256": "aefd778176bab5381c0c85370f2b417e0e2d16d1f780f8e4ac73cbd645bd09cb"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/all-owner-tests.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-translation/analytic-translation.png",
+          "bytes": 130384,
+          "sha256": "fbb545f347f442e4d89a63cf074671ce3ef25e96b134a5be480ffbd3a9de0908"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-translation/result.json",
+          "bytes": 3292,
+          "sha256": "0b4381ace6d8b2d2a9d516a76c7e4f2d9ca30a836fe717cf2b611d7fd9f38828"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-transport-matrix.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/analytic-transport-matrix.stdout.txt",
+          "bytes": 3056,
+          "sha256": "b3c5f5ecf6f47afdd61591e9b4b1189d3394a8fcc356920d79a5481d0ce9d2c5"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/closed-flow-conservation-oracle.json",
+          "bytes": 812,
+          "sha256": "d7487c1f32aad287044bcd7552ffb05c829a144672dc5daf54956b7e235f306d"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/commands.json",
+          "bytes": 5631,
+          "sha256": "32384f0a1f6e2910f9854f36d894ebbec9ecf8264f355982c49441a3b7fe4cd6"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/derived-array-index.json",
+          "bytes": 33685,
+          "sha256": "edaa354b44ef4593882aacf59a16821433babe49c634db6b1edc8629c6782b50"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/environment.json",
+          "bytes": 225,
+          "sha256": "4d26fd806770f2c19722b4b69aab83b95eba04a3348072910a4bac3f8e8a775a"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/independent-small-full-trajectory.csv",
+          "bytes": 1290442,
+          "sha256": "94aeac605f92b62c25431eb26090811988a8399bc1158ad4ade056f010e1f955"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/legacy-12-real-resume.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/legacy-12-real-resume.stdout.txt",
+          "bytes": 605,
+          "sha256": "868da77d16db0fb372f9c88845bf5250e9ca1bf42aa40707ab7d5e4c3b934cfd"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-first.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-first.stdout.txt",
+          "bytes": 467,
+          "sha256": "fa9c190f2f7ec0c47d55853efcfd44d92ce5b6f2b88e5b41ac19292cbee0b86f"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-second.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-12-second.stdout.txt",
+          "bytes": 467,
+          "sha256": "e7c46b75a3da2d7870de1e567157c0322a7438079b926dd987d4caa34d22b4b7"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-24-direct.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/pair-24-direct.stdout.txt",
+          "bytes": 468,
+          "sha256": "1d50f1a4c497c413a582ac9127f5db0f6ff608d321f985c6ba0f71e42382d195"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/primary-ledger-difference.json",
+          "bytes": 4241,
+          "sha256": "eb6e71804959824adf56c2f5ac5ca00ffc9c920208551ce77366a724944a8715"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/release-manifest-verify.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/release-manifest-verify.stdout.txt",
+          "bytes": 195,
+          "sha256": "05c9a5ca61bc679bb833d7b2357f5e7f59013e8ee761121976854af10625ea4b"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/result.json",
+          "bytes": 10365,
+          "sha256": "838810698ed24014a59c916d2de9112b21542333577b9e699515870af3049e6b"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01/small-full-duration-independent-probe.json",
+          "bytes": 3246,
+          "sha256": "aec33e94498e79d1e25a6b5648567a10eeab95a37a688952bff613a32abc841e"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01-driver.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/numerics-01-driver.stdout.txt",
+          "bytes": 370,
+          "sha256": "b41d7eb52f2e1ed1bc7c18a8452050d4320b849620856e72d584d643c0a8f965"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/prepare_clean.py",
+          "bytes": 1676,
+          "sha256": "02577f880f00170cdb4d0563c309ba651b9867da7c32868bd92f59b2524c5a9d"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/production-byte-check-final.json",
+          "bytes": 12838,
+          "sha256": "19cbff8de0bd9a657c9608828069389087903a1e1bd8556b86f3d00a08e5d855"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_delivery.py",
+          "bytes": 11923,
+          "sha256": "fe699d9e30cb0886979b19481e82633f3d9c62cdebf37a34d294d363c83c094a"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_final_cli.py",
+          "bytes": 1977,
+          "sha256": "b54ddc213ae71c98b0cf7cde3349c3e6916391f9d18c259cc4faca5f2c28f701"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review_p16_numerics.py",
+          "bytes": 14516,
+          "sha256": "4865f0269a385ba5414139309d27dbd9002dfc308708c2ad0a9c2178bedb7788"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/source-binding.json",
+          "bytes": 408,
+          "sha256": "16b8b256bddaa2f6420d0b5b1cc8ed5a7d0dc0d4bcd96331eff78f612e18c903"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/source-payload.json",
+          "bytes": 55820,
+          "sha256": "75d85db6a2decd0d9ecca05964ae0a348fd417c410c6455d259744ccb9efc070"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/working-tree-check.json",
+          "bytes": 340,
+          "sha256": "53195abdfc4c086acca574ccd235d07d680923464a7f3ba8db4d13491153afb0"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/review-cache-cleanup.json",
+          "bytes": 433,
+          "sha256": "f7fe68b0979fa760dc5a158d41a585e3a556e8a670f8fb78f33ec5151a88f3da"
+        },
+        {
+          "path": "vorticity-triptych--d5305138--p16/docs/reviews/creative-v3-evidence/scalar-grid-erratum.json",
+          "bytes": 3036,
+          "sha256": "16c87c64ecf6fd48fac960733a3261df128efb7dc94bf2c90f4afdb33c75b94b"
+        }
+      ]
+    }
+  ],
+  "P13_original_minor_identity": {
+    "original_report_sha256": "fc58bf852ce6cabae6d365fff524d603a8d1e997c3a1e8412fa3b8777b0a4b00",
+    "reviewer": "/root/review_creative",
+    "finding": "P13-CR-OBS-001",
+    "final_status": "closed"
+  },
+  "P16_prior_evidence_changes": [
+    {
+      "path": "creative-v3-evidence/finalize_p16_review.py",
+      "prior_sha256": "8e487114c7a45b771fef32167cc68cb3c9984912e3d1017db8ac009cba1e51de",
+      "current_sha256": "98f3fe06e3fbfd2b5abe854ea4237b4dceebf4433ddb02fd05812dba3d2db9f1"
+    }
+  ],
+  "P16_independent_git_NPY_header_check": {
+    "method": "standard-library ZIP stream and NPY literal headers from exact reassembled tracked Git parts; no ignored NPZ cache and no product loader",
+    "all_six_records_agree_with_erratum": true,
+    "records": [
+      {
+        "frame": 288,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "ee70da98c8300247f5f37afe9904d3b658463645462e4051aebf7aae24f51462"
+      },
+      {
+        "frame": 576,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "c6b27a5ec60bf2acb7ed40421809122b60cc654a253efdffec49bddaf7634c3f"
+      },
+      {
+        "frame": 864,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "a8cde40c88033227618d103fe90539a14b354059eca372cfabfa28f287d36865"
+      },
+      {
+        "frame": 1152,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "d089c8f9b6d973cd9a5faed4c59b10cd1968311fc1d44fc3f240abd08b92de8c"
+      },
+      {
+        "frame": 1440,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "e5e3eeab2bd1330be8a4c3564664c4086bc928809a496e16ae81f8fc342a5aa5"
+      },
+      {
+        "frame": 1728,
+        "pressure": {
+          "shape": [
+            180,
+            320
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "control_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "conservative_dye": {
+          "shape": [
+            2,
+            540,
+            960
+          ],
+          "dtype": "<f8",
+          "fortran_order": false
+        },
+        "raw_npz_sha256": "be69e374347b803f66b7520524c80b18fce3f35e9b27ac0083aeb9e010eb177a"
+      }
+    ],
+    "erratum_sha256": "16c87c64ecf6fd48fac960733a3261df128efb7dc94bf2c90f4afdb33c75b94b"
+  },
+  "release_notes_sha256": "b00eb811d861c322e7934cab6d60a69f0048edeea405eb8e133d54f138ac1a3e",
+  "other_metadata_semantics_equal_to_95c8a6": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P14",
+    "P15"
+  ],
+  "other_metadata_timestamp_changes": [
+    {
+      "slot": "P01",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P02",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P03",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P04",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P05",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P06",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P07",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P08",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P09",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P10",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P11",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P12",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P14",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    },
+    {
+      "slot": "P15",
+      "previous": "2026-12-02T15:41:36.604207+00:00",
+      "current": "2026-12-02T15:43:24.988504+00:00"
+    }
+  ],
+  "other_metadata_verified_closure_addition": [
+    {
+      "slot": "P08",
+      "field": "current_review.reports[0].findings[0].closed_by",
+      "value": "/root/review_ops",
+      "matching_original_report_sha256": "006f17da53e49dcf2d41aa7ff5496303f4c91b14abd7c4498b90e337cb4460ca"
+    }
+  ],
+  "fixed_batch_state": {
+    "completed_projects": 0,
+    "final_reviews_passed": 16,
+    "final_review_reports": 24
+  },
+  "summary": {
+    "metadata_pass_projects": 16,
+    "matching_final_report_files": 24,
+    "checked_changed_projects": [
+      "P13",
+      "P16"
+    ],
+    "production_files_checked": 424,
+    "all_reported_evidence_hashes_match": true,
+    "P13_original_minor": "closed",
+    "P16_erratum": "confirmed by six independent original Git NPZ headers",
+    "declared_delivered": 0,
+    "immutable_final_git_equivalence": "passed",
+    "main_delivery": "pending"
+  }
+}

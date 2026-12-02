@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py", line 40, in <module>
+    probe('tutorial-switch-and-cover',tutorial_lamps)
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py", line 14, in probe
+    try:r=f()
+          ^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py", line 27, in tutorial_lamps
+    lamps=s.world['lights'];lamp=next(x for x in lamps if x['id']=='lamp0');other=next(x for x in lamps if x['id']!='lamp0')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d530513807aa/codex-random/shutterwatch--d5305138--p13/docs/reviews/creative-v3-evidence/review_p13_oracles.py", line 27, in <genexpr>
+    lamps=s.world['lights'];lamp=next(x for x in lamps if x['id']=='lamp0');other=next(x for x in lamps if x['id']!='lamp0')
+                                                          ~^^^^^^
+KeyError: 'id'

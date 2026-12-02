@@ -1,12 +1,7 @@
 {
   "schema": "independent-review-3",
   "project": "P16 vorticity-triptych--d5305138--p16",
-  "reviewer": {
-    "identity": "/root/review_creative",
-    "role": "independent creative/interaction/manufacturing reviewer",
-    "implementation_participation": false,
-    "original_v1_reviewer": true
-  },
+  "reviewer": "/root/review_creative",
   "verdict": "pass",
   "verdict_scope": "P16 frozen V3 source, actual primary delivered bytes/checkpoint transport/recovery, numerical ledger and manufactured probes, media decoding and sampled visual inspection within the explicit limitations below",
   "reviewed_commit": "cbcea2c86cde822fff9ebeae9ee59edda94204f1",
@@ -2233,7 +2228,7 @@
   },
   "limitations": [
     "All three complete 1728-frame movies were decoded with ffmpeg -xerror. Visual observations are actual decoded stills/contact sheets and print images, not real-time playback.",
-    "The full primary 320×180 flow / 640×360 scalar 72-second rendering was not recomputed end-to-end by this reviewer. Evidence includes all six independently reconstructed primary states, full primary raw-ledger differences, 24 full-resolution integration steps plus two new-process 12-step branches, and a new complete 1728-frame smaller-grid numerical trajectory.",
+    "The full primary 320×180 flow / 960×540 scalar 72-second rendering was not recomputed end-to-end by this reviewer. Evidence includes all six independently reconstructed primary states, full primary raw-ledger differences, 24 full-resolution integration steps plus two new-process 12-step branches, and a new complete 1728-frame smaller-grid numerical trajectory.",
     "Original V1 raw logs lost in prior filesystem resets are not present and are not reconstructed or counted as current evidence. Current original movie bytes were freshly hashed and decoded; all closure evidence is newly executed.",
     "Primary timings are this saved experiment’s observed timings, not a universal performance guarantee. Conservation does not prove general sharpness, turbulence fidelity or universal scalar accuracy.",
     "SHA256/source binding prevents accidental substitution and detects the tested corruption. It is not an attestation against maliciously rewritten metadata/history.",
@@ -2559,8 +2554,8 @@
       "sha256": "a3c6086b9be0408b8064a1c3c0e94c3df858582fa496526db7fd26848ea15ca5"
     },
     "creative-v3-evidence/finalize_p16_review.py": {
-      "bytes": 18264,
-      "sha256": "8e487114c7a45b771fef32167cc68cb3c9984912e3d1017db8ac009cba1e51de"
+      "bytes": 19000,
+      "sha256": "98f3fe06e3fbfd2b5abe854ea4237b4dceebf4433ddb02fd05812dba3d2db9f1"
     },
     "creative-v3-evidence/initial-visual-observations.json": {
       "bytes": 803,
@@ -2705,6 +2700,10 @@
     "creative-v3-evidence/review-cache-cleanup.json": {
       "bytes": 433,
       "sha256": "f7fe68b0979fa760dc5a158d41a585e3a556e8a670f8fb78f33ec5151a88f3da"
+    },
+    "creative-v3-evidence/scalar-grid-erratum.json": {
+      "bytes": 3036,
+      "sha256": "16c87c64ecf6fd48fac960733a3261df128efb7dc94bf2c90f4afdb33c75b94b"
     }
   },
   "cleanup": "Derived large NPZ copies and the reproducible pure-Git checkout were removed only after array/metadata/file hash indexes were saved. Original tracked media/parts and author checkpoints were not changed.",
@@ -2714,5 +2713,167 @@
     "bytes": 173564,
     "removed_at_utc": "2026-12-02T15:43:24.680935+00:00",
     "reason": "Rebuildable Matplotlib font-discovery cache created by the reviewer analytic plot; not scientific evidence, result, or an author artifact. All CSV/PNG/log/script outputs retained."
-  }
+  },
+  "reviewer_details": {
+    "identity": "/root/review_creative",
+    "role": "independent creative/interaction/manufacturing reviewer",
+    "implementation_participation": false,
+    "original_v1_reviewer": true
+  },
+  "project_id": "P16",
+  "role": "independent creative, numerical research and artifact delivery reviewer",
+  "implementation_participation": false,
+  "report_path": "docs/reviews/creative-v3.md",
+  "reproduction_paths": [
+    "docs/reviews/creative-v3-evidence/prepare_clean.py",
+    "docs/reviews/creative-v3-evidence/review_p16_delivery.py",
+    "docs/reviews/creative-v3-evidence/review_p16_numerics.py",
+    "docs/reviews/creative-v3-evidence/review_p16_final_cli.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/creative-v3-evidence/delivery-01",
+    "docs/reviews/creative-v3-evidence/numerics-01",
+    "docs/reviews/creative-v3-evidence/final-cli-01"
+  ],
+  "errata": [
+    {
+      "id": "P16-CR-ERRATUM-001",
+      "reviewer": "/root/review_creative",
+      "recorded_at_utc": "2026-12-02T15:59:51.792544+00:00",
+      "type": "report numeric transcription correction",
+      "affected_fields": [
+        "creative-v3.json limitations[1]",
+        "creative-v3-evidence/finalize_p16_review.py matching limitation literal"
+      ],
+      "incorrect": "320×180 flow / 640×360 scalar",
+      "correct": "320×180 flow / 960×540 scalar",
+      "independent_original_evidence": "docs/reviews/creative-v3-evidence/delivery-01/result.json",
+      "independent_original_evidence_sha256": "f0d97fde89dd6de75ef8b560cc72ca98f5364ef78f92df002785be4aeff14ece",
+      "all_six_original_state_records": [
+        {
+          "frame": 288,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        },
+        {
+          "frame": 576,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        },
+        {
+          "frame": 864,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        },
+        {
+          "frame": 1152,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        },
+        {
+          "frame": 1440,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        },
+        {
+          "frame": 1728,
+          "flow_pressure_shape": [
+            180,
+            320
+          ],
+          "control_dye_shape": [
+            2,
+            540,
+            960
+          ],
+          "conservative_dye_shape": [
+            2,
+            540,
+            960
+          ]
+        }
+      ],
+      "frozen_study": {
+        "path": "recipes/transport-study-v3.json",
+        "sha256": "fd17c1fe2eb4a326ee059d232d98363b239487184b57fe7644797f3b0630de03",
+        "nx": 320,
+        "ny": 180,
+        "dye_scale": 3
+      },
+      "markdown_original_check": "The Markdown report did not contain the incorrect 640×360 value; this explicit erratum is appended for traceability.",
+      "unchanged": [
+        "production source",
+        "original evidence files and numerical arrays",
+        "executed experiments and measurements",
+        "reviewed source binding",
+        "verdict pass",
+        "finding P16-CR-001 closed"
+      ],
+      "prior_report_sha256": {
+        "json": "df1f3c05ea183b20502a4c9faaf662a062bc13e1621c6717a0e5a4758531e485",
+        "markdown": "12b3d79e68904cebc10933bb9980928b4341a20347fac61b74ee80fa641c8cd0",
+        "generator": "5ab7bfbc12c33394ee1586c430b80cbeec6a44279ba5927b85de0a6f9d5b13fd"
+      }
+    }
+  ]
 }

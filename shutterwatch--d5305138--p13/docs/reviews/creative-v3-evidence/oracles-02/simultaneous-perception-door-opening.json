@@ -1,0 +1,211 @@
+{
+  "input_orders": [
+    "AB",
+    "BA"
+  ],
+  "identical_trajectories": true,
+  "trace": [
+    {
+      "tick": 1,
+      "doors": {
+        "5,3": {
+          "id": "sampling-gate",
+          "pos": [
+            5,
+            3
+          ],
+          "open": true,
+          "locked": false,
+          "jam": 0
+        }
+      },
+      "guards": [
+        {
+          "id": "A",
+          "pos": [
+            4,
+            3
+          ],
+          "facing": "e",
+          "patrol": [
+            [
+              6,
+              3
+            ]
+          ],
+          "patrol_index": 0,
+          "mode": "patrol",
+          "suspicion": 0,
+          "target": null,
+          "evidence": "none",
+          "evidence_tick": -999,
+          "search_until": 0,
+          "next_move": 3,
+          "pace": 2,
+          "report_after": 0,
+          "search_index": 0,
+          "seen_ticks": 0,
+          "door_wait": 0,
+          "report_count": 0,
+          "role": "patrol",
+          "case": null,
+          "post": null,
+          "phase": null,
+          "assignment_count": 0,
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "B",
+          "pos": [
+            7,
+            3
+          ],
+          "facing": "w",
+          "patrol": [
+            [
+              7,
+              3
+            ]
+          ],
+          "patrol_index": 0,
+          "mode": "patrol",
+          "suspicion": 0,
+          "target": null,
+          "evidence": "none",
+          "evidence_tick": -999,
+          "search_until": 0,
+          "next_move": 999,
+          "pace": 2,
+          "report_after": 0,
+          "search_index": 0,
+          "seen_ticks": 0,
+          "door_wait": 0,
+          "report_count": 0,
+          "role": "patrol",
+          "case": null,
+          "post": null,
+          "phase": null,
+          "assignment_count": 0,
+          "team": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "doors": {
+        "5,3": {
+          "id": "sampling-gate",
+          "pos": [
+            5,
+            3
+          ],
+          "open": true,
+          "locked": false,
+          "jam": 0
+        }
+      },
+      "guards": [
+        {
+          "id": "A",
+          "pos": [
+            4,
+            3
+          ],
+          "facing": "e",
+          "patrol": [
+            [
+              6,
+              3
+            ]
+          ],
+          "patrol_index": 0,
+          "mode": "patrol",
+          "suspicion": 0,
+          "target": null,
+          "evidence": "none",
+          "evidence_tick": -999,
+          "search_until": 0,
+          "next_move": 3,
+          "pace": 2,
+          "report_after": 0,
+          "search_index": 0,
+          "seen_ticks": 0,
+          "door_wait": 0,
+          "report_count": 0,
+          "role": "patrol",
+          "case": null,
+          "post": null,
+          "phase": null,
+          "assignment_count": 0,
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "B",
+          "pos": [
+            7,
+            3
+          ],
+          "facing": "w",
+          "patrol": [
+            [
+              7,
+              3
+            ]
+          ],
+          "patrol_index": 0,
+          "mode": "suspicious",
+          "suspicion": 22,
+          "target": [
+            3,
+            3
+          ],
+          "evidence": "sight",
+          "evidence_tick": 2,
+          "search_until": 0,
+          "next_move": 999,
+          "pace": 2,
+          "report_after": 0,
+          "search_index": 0,
+          "seen_ticks": 1,
+          "door_wait": 0,
+          "report_count": 0,
+          "role": "investigator",
+          "case": {
+            "id": "B:2:3,3",
+            "source": "B",
+            "origin": [
+              7,
+              3
+            ],
+            "anchor": [
+              3,
+              3
+            ],
+            "evidence_tick": 2,
+            "kind": "sight",
+            "strength": 22,
+            "expires": 26,
+            "slot": 0
+          },
+          "post": null,
+          "phase": "fresh",
+          "assignment_count": 0,
+          "team": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_expected_behavior": "A opens the intervening door during tick 1; B still uses the pre-opening observation that tick and first sees the player at tick 2."
+}

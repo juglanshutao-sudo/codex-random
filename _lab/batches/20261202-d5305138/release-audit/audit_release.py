@@ -97,12 +97,14 @@ def main():
             if path.startswith(project+'/docs/reviews/') and re.fullmatch(r'[^/]+-v3\.json', path.split('/docs/reviews/',1)[1]):
                 record = json.loads(value)
                 findings = record.get('findings',[])
-                reviews.append({'path':path, 'reviewer':record.get('reviewer'),
+                reviewer = record.get('reviewer')
+                reviewer_identity = reviewer.get('identity') if isinstance(reviewer,dict) else reviewer
+                reviews.append({'path':path, 'reviewer':reviewer_identity,
                                 'verdict':record.get('verdict'),
                                 'reviewed_commit':record.get('reviewed_commit'),
                                 'reviewed_source_sha256':record.get('reviewed_source_sha256'),
                                 'source_matches':record.get('reviewed_source_sha256') == canonical,
-                                'is_independent_by_declared_role':record.get('reviewer') != metadata.get('owner'),
+                                'is_independent_by_declared_role':reviewer_identity != metadata.get('owner') and (not isinstance(reviewer,dict) or reviewer.get('implementation_participation') is False),
                                 'open_important': [f for f in findings if f.get('severity','').lower() in ('critical','important') and f.get('status') not in ('closed','resolved')],
                                 'finding_statuses': [{k:f[k] for k in ('id','finding_id','severity','status') if k in f} for f in findings]})
         latest = [r for r in reviews if r['source_matches'] and r['verdict']=='pass' and r['is_independent_by_declared_role'] and not r['open_important']]

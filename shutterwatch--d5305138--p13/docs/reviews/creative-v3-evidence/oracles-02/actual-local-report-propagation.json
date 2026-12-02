@@ -1,0 +1,138 @@
+{
+  "two_tick_transport_and_real_acoustic_recipient_filter": [
+    {
+      "door_open": false,
+      "source_voice": 24,
+      "hand_computed_B_energy": 0,
+      "queued_at_tick1": [],
+      "at_tick3_guard_B": {
+        "id": "B",
+        "pos": [
+          11,
+          1
+        ],
+        "facing": "e",
+        "patrol": [
+          [
+            11,
+            1
+          ]
+        ],
+        "patrol_index": 0,
+        "mode": "patrol",
+        "suspicion": 0,
+        "target": null,
+        "evidence": "none",
+        "evidence_tick": -999,
+        "search_until": 0,
+        "next_move": 4,
+        "pace": 2,
+        "report_after": 0,
+        "search_index": 0,
+        "seen_ticks": 0,
+        "door_wait": 0,
+        "report_count": 0,
+        "role": "patrol",
+        "case": null,
+        "post": null,
+        "phase": null,
+        "assignment_count": 0,
+        "team": [
+          "A",
+          "B"
+        ]
+      },
+      "player_heard_reports": []
+    },
+    {
+      "door_open": true,
+      "source_voice": 24,
+      "hand_computed_B_energy": 4,
+      "queued_at_tick1": [
+        {
+          "from": "A",
+          "origin": [
+            1,
+            1
+          ],
+          "target": [
+            1,
+            1
+          ],
+          "evidence_tick": 1,
+          "kind": "sound",
+          "strength": 12,
+          "expires": 19,
+          "deliver": 3,
+          "formation": [
+            "B"
+          ],
+          "recipients": [
+            "B"
+          ]
+        }
+      ],
+      "at_tick3_guard_B": {
+        "id": "B",
+        "pos": [
+          11,
+          1
+        ],
+        "facing": "e",
+        "patrol": [
+          [
+            11,
+            1
+          ]
+        ],
+        "patrol_index": 0,
+        "mode": "perimeter",
+        "suspicion": 40,
+        "target": [
+          1,
+          1
+        ],
+        "evidence": "report:A",
+        "evidence_tick": 1,
+        "search_until": 0,
+        "next_move": 4,
+        "pace": 2,
+        "report_after": 0,
+        "search_index": 0,
+        "seen_ticks": 0,
+        "door_wait": 0,
+        "report_count": 0,
+        "role": "perimeter",
+        "case": {
+          "id": "A:1:1,1",
+          "source": "A",
+          "origin": [
+            1,
+            1
+          ],
+          "anchor": [
+            1,
+            1
+          ],
+          "evidence_tick": 1,
+          "kind": "sound",
+          "strength": 12,
+          "expires": 19,
+          "slot": 0
+        },
+        "post": [
+          4,
+          1
+        ],
+        "phase": "fresh",
+        "assignment_count": 1,
+        "team": [
+          "A",
+          "B"
+        ]
+      },
+      "player_heard_reports": []
+    }
+  ],
+  "scope": "Synthetic fixture exercises real Session._advance, actual line-of-sight and actual sound; no observation monkeypatch."
+}
