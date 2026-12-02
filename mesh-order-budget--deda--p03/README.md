@@ -56,6 +56,10 @@ with np.load("my-demo/orders/32x32-grid-shuffled-11.npz") as f:
 
 合成网格、星图、测量代码和本次输出均为本项目自行生成。SciPy 和 NumPy 是 BSD-3-Clause 运行依赖，安装版本见 requirements.txt。本项目引用的 NetworkX 和 Boost 为算法和置换方向核对资料，未复制其实现或数据。
 
+## 许可范围
+
+本版本的原创源码未附单独的开源许可证。矩阵与计时数据由项目生成。第三方依赖的许可证见上文。
+
 ## 独立验收
 
 复验源码为 `78e55c17e387`，项目树为 `a1f9a50e1e2b`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P03/)。

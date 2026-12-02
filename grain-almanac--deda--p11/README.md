@@ -14,7 +14,7 @@
 
 ## 改谱与重演
 
-已渲染的 WAV 可直接播放。重演需要 Python 3 与 NumPy，实测 CPython 3.12.14、NumPy 2.3.5。进入本目录执行以下命令，输出目录的上级目录需已存在。
+已渲染的 WAV 可直接播放。以下命令使用 CPython 3.12.14 和 NumPy 2.3.5。该 NumPy 版本要求 Python 3.11 或更新版。进入本目录执行以下命令，输出目录的上级目录需已存在。
 
 ```sh
 python -m pip install numpy==2.3.5
@@ -38,3 +38,11 @@ python evidence/verify_attack.py
 V2 改谱检查会报出章 ID、从 0 算起的控制点索引和错误值。试运行 `python evidence/edit_checks.py` 可见拼错字段、密度越界、时间点倒序时如何定位；三例均保留原演奏。[改前](evidence/v2-before.txt) · [改后](evidence/v2-after.txt) · [回归](evidence/v2-regression.txt)
 
 V3 在 partikkel 的起落音形状参照上增加一个可连续写谱的窗峰位置。旧谱省略该字段即可恢复原演奏。独立公式重建三格对照样点，并从 FFplay 数字输出端完整捕获新版第三章及对照。[改前](evidence/v3-before.txt) · [窗峰与播放记录](evidence/v3-after.txt) · [六轨回归](evidence/v3-regression.txt)
+
+## 许可范围
+
+本版本的原创源码未附单独的开源许可证。发行音频与参数谱采用上文的 CC0 1.0。
+
+## 独立验收
+
+复验源码为 `8d4f25592a19`，项目树为 `c05768cfc577`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P11/)。

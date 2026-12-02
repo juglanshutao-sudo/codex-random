@@ -17,6 +17,8 @@ CSV 第一行为 `time,rate`。时间必须严格递增。也可从标准输入 
 
 ## 复现
 
+完整实验固定 SciPy 1.17.0，安装它需要 Python 3.11 或更新版。本批复验使用 CPython 3.12.14。
+
 ```bash
 python -B -m unittest -v
 python -B probe.py

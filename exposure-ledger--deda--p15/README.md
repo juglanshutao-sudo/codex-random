@@ -51,3 +51,7 @@ python checks/proofs.py
 [V0 编码探查](evidence/v0.txt) · [V1 复制、重拍、透明、错误路径与逐帧校验](evidence/v1.txt) · [V2 错误定位](evidence/v2.txt) · [V3 摄影校样核对](evidence/v3.txt) · [轮次与已知边界](docs/rounds.md)
 
 代码、原创画稿及演示摄影表依 [MIT](LICENSE) 发布。Pillow 使用 HPND 许可证，验证时使用系统 FFmpeg 解码，运行渲染器仅需 Pillow。参照资料均为设计依据，没有复制第三方图稿。
+
+## 独立验收
+
+复验源码为 `1c1fabad6039`，项目树为 `14e6615161f9`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P15/)。

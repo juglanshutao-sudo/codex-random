@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-deda2bae
 
-16 个登记槽位中，16 个已有冻结源码和实测证据，13 个通过最终独立复验。可从表中打开精确版本以复现。工作分支与默认分支的保存回执分别核对。
+16 个登记槽位中，16 个已有冻结源码和实测证据，16 个通过最终独立复验。可从表中打开精确版本以复现。工作分支与默认分支的保存回执分别核对。
 
 登记序号 577—592。首轮历史核查覆盖 63 个已有作品。宿主含主控共 7 个活跃槽位。详见[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/f31c429fc633674160a9f4155c25e642ca0b9a72/registry/20261201-deda2bae)、[环境记录](environment.md)、[候选筛选](selection.md)和[逐项目版本](versions.json)。
 
@@ -16,11 +16,11 @@
 | P08 | [歌单迁移簿](https://github.com/juglanshutao-sudo/codex-random/tree/2da0051153d2259485b5e746f83d43818e7a0cce/playlist-resettle--deda--p08) | C | 保序路径后缀层次匹配、人工歧义解决、安全相对路径与重新读取验证 | 独立复验通过，见版本回执 | [final](reviews/P08/final.md) · [product](reviews/P08/product.md) |
 | P09 | [归子俱乐部](https://github.com/juglanshutao-sudo/codex-random/tree/8ae04934a0bc08a191bac07d8055df1d7a9cc96f/bearoff-club--deda--p09) | B | 不同骰序的合法走法枚举、必须尽用点数与高骰优先、超点脱子和双骰四步、先脱尽胜 | 独立复验通过，见版本回执 | [final](reviews/P09/final.md) · [product](reviews/P09/product.md) · [visual](reviews/P09/visual.md) |
 | P10 | [半词客厅](https://github.com/juglanshutao-sudo/codex-random/tree/56b6dd6cc448195286986fd59b13ce77dfb8607c/prefix-parlor--deda--p10) | B | 不完整公开词片段的挑战/举证、最短成词约束、可核查词典树策略和多局结算 | 独立复验通过，见版本回执 | [final](reviews/P10/final.md) · [product](reviews/P10/product.md) · [visual](reviews/P10/visual.md) |
-| P11 | [颗粒年鉴](https://github.com/juglanshutao-sudo/codex-random/tree/8d4f25592a19b2b9db3546e697d42156ff6dd2b1/grain-almanac--deda--p11) | A | 种子化颗粒调度、重叠加窗、立体声声像与包络 | V3 已冻结待验 | [product](reviews/P11/product.md) |
-| P12 | [焦散光谱册](https://github.com/juglanshutao-sudo/codex-random/tree/c05508111d79e9e732622cfdc8aa965e6349dd93/catacaustic-folios--deda--p12) | A | 参数曲线法线反射、相邻光线求交和有限曝光积累 | V3 已冻结待验 | [product](reviews/P12/product.md) · [visual](reviews/P12/visual.md) |
+| P11 | [颗粒年鉴](https://github.com/juglanshutao-sudo/codex-random/tree/8d4f25592a19b2b9db3546e697d42156ff6dd2b1/grain-almanac--deda--p11) | A | 种子化颗粒调度、重叠加窗、立体声声像与包络 | 独立复验通过，见版本回执 | [final](reviews/P11/final.md) · [product](reviews/P11/product.md) |
+| P12 | [焦散光谱册](https://github.com/juglanshutao-sudo/codex-random/tree/c05508111d79e9e732622cfdc8aa965e6349dd93/catacaustic-folios--deda--p12) | A | 参数曲线法线反射、相邻光线求交和有限曝光积累 | 独立复验通过，见版本回执 | [final-visual](reviews/P12/final-visual.md) · [final](reviews/P12/final.md) · [product](reviews/P12/product.md) · [visual](reviews/P12/visual.md) |
 | P13 | [分枝数组档案](https://github.com/juglanshutao-sudo/codex-random/tree/c6e7f0752eb6f696195dc4a3685cd67c30d25716/branch-array--deda--p13) | G | 持久化树路径复制、利用子树共享剪枝、三方合并输出冲突区间 | 独立复验通过，见版本回执 | [final](reviews/P13/final.md) · [product](reviews/P13/product.md) |
 | P14 | [伴随磁带](https://github.com/juglanshutao-sudo/codex-random/tree/e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7/adjoint-tape--deda--p14) | G | 小型反向模式自动微分磁带、共享子表达式梯度累加、广播的反向归约与方向导数交叉检查 | 独立复验通过，见版本回执 | [final](reviews/P14/final.md) · [product](reviews/P14/product.md) |
-| P15 | [逐格曝光单](https://github.com/juglanshutao-sudo/codex-random/tree/1c1fabad6039cbff783c24d2c5d656dd261a5fb4/exposure-ledger--deda--p15) | D | 分层摄影表将保持格/换画/空格与原始图稿映射为离散帧 | V3 已冻结待验 | [product](reviews/P15/product.md) · [visual](reviews/P15/visual.md) |
+| P15 | [逐格曝光单](https://github.com/juglanshutao-sudo/codex-random/tree/1c1fabad6039cbff783c24d2c5d656dd261a5fb4/exposure-ledger--deda--p15) | D | 分层摄影表将保持格/换画/空格与原始图稿映射为离散帧 | 独立复验通过，见版本回执 | [final](reviews/P15/final.md) · [product](reviews/P15/product.md) · [visual](reviews/P15/visual.md) |
 | P16 | [双泊松赛果台](https://github.com/juglanshutao-sudo/codex-random/tree/a8e66a99d5364151070d20038b0e9c86c8776183/scoreline-workshop--deda--p16) | E | 两个进球数的有正则泊松对数线性模型，主场项和对手攻防拆解，留出概率评分及冷队回退 | 独立复验通过，见版本回执 | [final](reviews/P16/final.md) · [product](reviews/P16/product.md) |
 
 共有四个探索项目 P01—P04。需求驱动项目的公开依据与推断范围见各自 README 和设计材料。最终配额只计入完成独立复验且已核实交付的项目。
@@ -49,14 +49,14 @@
 | P12 | 观看曲镜造成的焦散在一周摆动中变形，用同一配方重新印出图版。 [体验](../../../catacaustic-folios--deda--p12/editions/02-suture.webp) | 新增二次撞镜截断，401 条代表性光线中有 357 条提前结束。圆镜弦长独立解析对照的最大误差为 1.875×10⁻⁶ 左右；随附 48 帧循环图版。 [实测](../../../catacaustic-folios--deda--p12/editions/02-suture.webp) |
 | P13 | 从共享版本分开修改同一数组，把真正冲突的格子与可自动合并的修改分开。 [体验](../../../branch-array--deda--p13/evidence/demo.jsonl) | 相同值的两份独立 4,096 格数组比对从 8,191 次节点访问降至 1 次；密集差异仍需 8,191 次。12 个只读查询共享一次 96 事件重放。 [实测](../../../branch-array--deda--p13/evidence/v3-diff.jsonl) |
 | P14 | 沿计算图重放每条边的反向贡献，核对一个变量被重复使用时的梯度。 [体验](../../../adjoint-tape--deda--p14/evidence/demo.txt) | 6×10 个偏导逐项对照显式公式，中心差分最大偏差 4.44×10⁻¹⁰；完整 Jacobian 定位出在单方向检查中正好抵消的两个错误坐标。 [实测](../../../adjoint-tape--deda--p14/evidence/jacobian.json) |
-| P15 | 只画几张素材，编辑分层摄影表控制每格曝光，逐帧核对导出。 [体验](../../../exposure-ledger--deda--p15/evidence/tide-signal.png) | 32 格 APNG 逐格用 FFmpeg 解码比较；未闭合引号能定位到第 7 格和对应物理行。 [实测](../../../exposure-ledger--deda--p15/evidence/tide-signal.png) |
+| P15 | 只画几张素材，编辑分层摄影表控制每格曝光，逐帧核对导出。 [体验](../../../exposure-ledger--deda--p15/evidence/tide-signal.png) | 32 格 APNG 逐格用 FFmpeg 解码比较；未闭合引号能定位到第 7 格和对应物理行。可打印校样为 4 页 A4，另以 5 层镜头检验了 8 页分页。 [实测](../../../exposure-ledger--deda--p15/evidence/tide-signal-proof.pdf) |
 | P16 | 用第一赛季拟合攻防，再逐场检查第二赛季的概率和新队回退。 [体验](../../../scoreline-workshop--deda--p16/evidence/online/report.json) | 760 场真实赛果，380 场留出，120 个比赛日按时间重训。同组比分平均负对数似然从 3.21977 降至 3.11012，同时有 164 场单场损失增加。 [实测](../../../scoreline-workshop--deda--p16/evidence/online/report.json) |
 
 ## 配额与依据
 
 探索项目通过最终独立复验 4/4 项。四项分别研究可达积分与补测、前缀压缩的逻辑读取成本、稀疏重排的回本条件和双阶库存的持续恢复。完整结论与适用边界见上表对应的三份最终研究评审。
 
-下列 6 项按具体使用者、任务和公开工作流计入需求核查，其中 5 项通过独立复验。来源可追查至手册、标准、数据集或使用者记录。需求强度没有通过用户访谈或市场规模调查测定。
+下列 6 项按具体使用者、任务和公开工作流计入需求核查，其中 6 项通过独立复验。来源可追查至手册、标准、数据集或使用者记录。需求强度没有通过用户访谈或市场规模调查测定。
 
 - P05　标签打样的静区测量和印刷前栅格检查，依据 GS1 放置规范、Inkscape 与 ReportLab 的实际条码生成工作流。 [来源与适用范围](../../../quiet-stripes--deda--p05/docs/design.md)
 - P06　记分员按格核查和更正积分，依据 USBC 教学局、IBF 规则和 Brunswick 柜台纠错手册。 [来源与适用范围](../../../tenth-frame--deda--p06/docs/brief.md)
@@ -70,5 +70,9 @@
 16 个项目由 16 名不同的同号子智能体负责。主控与子智能体合计最多 7 个同时活跃，开发和复验按槽位回收分波运行。四个探索项目分别交由三名独立评审检查既有工作、方法实现和复现反例。其他十二项各有一名独立产品评审。共六名独立评审承担二十四份项目责任，角色和运行结果均可从上表打开。
 
 每个项目的 README 给出安装或本地运行命令。版本回执将冻结源码、项目树和终审对应起来。V0 与部分 V2 随后续提交一起保存，其独立试验、失败输出与修复对照保留在项目内。主控从冻结目录实际运行的命令与原始输出在[复跑记录](checks/)；各项审查在[独立档案](reviews/)。
+
+另在含空格的新目录运行了 35 条便携性抽检命令，包含条码污损样稿按约定退出 1 的情形。[各槽位命令及预期结果](portability.md)
+
+从含 Git 历史的默认分支克隆，在仓库根运行 `python _lab/batches/20261201-deda2bae/verify_release.py --catalog`，可以核对 16 项代码提交、项目树、最终评审、复跑输出与公共索引。
 
 [批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-deda2bae) · [登记状态与默认分支交付回执](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-deda2bae) · [全仓库分类索引](../../catalog/README.md)

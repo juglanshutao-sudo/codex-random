@@ -4,10 +4,10 @@
 
 ## 使用
 
-需要 Python 3.10+、Pillow（本次运行 13.0.0）。在本目录执行以下命令。
+以下命令使用 Pillow 13.0.0，该版本要求 Python 3.11 或更新版。在本目录执行以下命令。
 
 ```sh
-python -m pip install Pillow
+python -m pip install Pillow==13.0.0
 python stripecheck.py samples/proof.png
 python stripecheck.py samples/scuff.png --rows 42,87,99 --json report.json
 python -m json.tool report.json
@@ -57,7 +57,21 @@ python stripecheck.py samples/offcenter.png --rows 150,174,200 --json offcenter-
 
 本例的三个中心序列和 ZBar 号码一致。中间行的模组 21 缺墨两像素，模组 32 多墨一像素，另两行正常；程序退出 1。样图由 288 dpi PDF 栅格化后添加已知尺寸的缺陷。此项检测补充了电子样稿在可读码时对可见缺陷的定位，未使用光学仪器所需的孔径或反射率校准。[V2 同图输出](evidence/v3-before.txt)、[V3 同图输出](evidence/v3-after.txt)、[解码器差异](evidence/v3-decoder.patch)、[14 项回归](evidence/v3-tests.txt)。
 
-阶段差异保留为统一补丁，可在临时目录复制 stripecheck.py，以 `patch -R stripecheck.py < v3-decoder.patch` 从 V3 重建 V2，再用同样方式逆用 v2-decoder.patch 重建 V1。[复现与余留问题](docs/iterations.md)。
+从项目根目录运行下面的命令，可在临时副本依次还原 V2、V1。第一条补丁只逆用一次；还原后的文件位于输出的目录。[复现与余留问题](docs/iterations.md)
+
+```sh
+stage_dir=$(mktemp -d)
+cp stripecheck.py "$stage_dir/"
+patch -R "$stage_dir/stripecheck.py" < evidence/v3-decoder.patch
+cp "$stage_dir/stripecheck.py" "$stage_dir/stripecheck-v2.py"
+patch -R "$stage_dir/stripecheck.py" < evidence/v2-decoder.patch
+mv "$stage_dir/stripecheck.py" "$stage_dir/stripecheck-v1.py"
+echo "$stage_dir"
+```
+
+## 许可范围
+
+本版本的原创源码未附单独的开源许可证。样图、外部图像及第三方依赖的许可分别记录在[材料来源](docs/sources.md)。
 
 ## 独立验收
 

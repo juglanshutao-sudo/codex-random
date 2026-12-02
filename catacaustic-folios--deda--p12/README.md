@@ -42,3 +42,7 @@ python verify.py
 [创作笔记与参考](docs/studio.md) · [V0 数值原始结果](evidence/v0-probe.json) · [V2 标题回归](evidence/v2-captions.json) · [V3 导出与解码](evidence/v3-verify.json) · [同一照明的二次碰镜前后对照](evidence/second-hit.jpg)
 
 本项目代码和配方以 MIT 许可发布，原创印版和动画以 CC BY 4.0 发布，署名为 Catacaustic Folios。未收入第三方图像或字体。参照作品权利归各自所有方。
+
+## 独立验收
+
+复验源码为 `c05508111d79`，项目树为 `d07800a0c9c3`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P12/)。
