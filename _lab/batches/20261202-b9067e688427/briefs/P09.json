@@ -1,0 +1,57 @@
+{
+  "slug": "pioneer-lawn",
+  "title": "下一门的引球",
+  "category": "B",
+  "goal": "槌球策略玩家在有限球场上打出一杆连续过门的四球局，并为下一门留下接应球。",
+  "action": "选定碰哪颗活球、把两球分送到哪格，以及何时过门或结束本回合；在逐关减弱的初始球位优势下挑战通关。",
+  "mechanism": "把协会槌球化为离散场地的残局：同门期间每个目标只能借球一次，贴球击球同时改变两球站位，过正确方向的门刷新活球资格，续击机会不可累积。",
+  "io": "四球坐标、门向和一连串击球选择 → 场地图、活死球标记、过门记录、续击回放和关卡结果。",
+  "novelty": [
+    "冰壶末局 button-ice 让玩家瞄准并靠离圆心的距离得分。本作不模拟碰撞积分，而以同一次击球给两球安排下一门的接应位，续击资格随过门更新。"
+  ],
+  "risks": [
+    "活死球或过门方向错误可能给出假通关。",
+    "若每关都能先打最近球，预置接应球的决策将失去价值。"
+  ],
+  "unknown": "需要跨两门提前布置的关卡能否在小格场上清楚表达？",
+  "check": "在同一四球局面对照两条线路：先把借球送向后续球门可连过两门，只求当前过门的线路须交棒。逐步核算活球表、续击与站位。",
+  "conditions": [
+    "三关由独立解谱重新通关",
+    "同门二次借同球、逆向过门、累积续击等反例可核对",
+    "每步可撤销，关底给出首个断连原因"
+  ],
+  "value": "玩家通过自己布置并实际用到接应球，体会协会槌球连续得分的空间策略。",
+  "refs": [
+    {
+      "title": "World Croquet Federation · How to Play Association Croquet",
+      "url": "https://worldcroquet.org/croquet-information/association-croquet/how-to-play-association-croquet/",
+      "observation": "碰到活球后把本球放在该球旁击两球，规则区分贴球击球和续击。"
+    },
+    {
+      "title": "World Croquet Federation · Laws of Association Croquet, 7th edition",
+      "url": "https://worldcroquet.org/wp-content/uploads/2021/02/Laws-7th-Edition-master-new.pdf",
+      "observation": "第18、19条列出死活变化、出界终止及续击不能累加的组合情形。"
+    },
+    {
+      "title": "Croquet England · Practice Routines for AC Beginners",
+      "url": "https://www.croquet.org.uk/?p=games/coaching/resources/practice&pup=y",
+      "observation": "四球连续过门练习要求将一球送向下下门成为接应球，本球则移向中间枢纽球。"
+    }
+  ],
+  "query": "association.?croquet|croquet.?break|roquet|four.ball.break|pioneer.lawn|槌球|门球|活球资格|贴球击球|引球|button.ice|冰壶末局",
+  "group": "art",
+  "selected": true,
+  "slot": "P09",
+  "directory": "pioneer-lawn--b9067e--p09",
+  "history_lookup": {
+    "query": "association.?croquet|croquet.?break|roquet|four.ball.break|pioneer.lawn|槌球|门球|活球资格|贴球击球|引球|button.ice|冰壶末局",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "projects/button-ice--a77c75db--p09"
+    ],
+    "registry_hits": [
+      "registry/20261201-a77c75db/P09.json"
+    ]
+  }
+}

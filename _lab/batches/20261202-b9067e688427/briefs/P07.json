@@ -1,0 +1,55 @@
+{
+  "slug": "board-cancel",
+  "title": "投袋赛回合判分簿",
+  "category": "C",
+  "goal": "社区投袋赛记分员在清板前核对双方四袋的最终落位，解决分数或下一回合开投权争议。",
+  "action": "每局末录入双方袋子最终落点，封存回合；有异议时修正指定回合并查看重算后的净分和开投队。",
+  "mechanism": "按终局袋位计算双方原始分，抵消相同分量，仅给单方加净分。平局传递已有开投权，首个到达或超过 21 的完整回合截断后续回合。",
+  "io": "先投队、逐回合每队四袋的洞内／板上／无分记录及修订 → 原始分、抵消值、累计赛分、开投权和胜方。",
+  "novelty": [
+    "历史 tenth-frame 追踪保龄球后续投球奖金。投袋赛以双方同回合最终袋位相抵并传递开投权，修订可能改变比赛结束回合。"
+  ],
+  "risks": [
+    "早期落点被后投袋撞移，若按投出时累加会误判。",
+    "修订早期回合造成先前结束点变化而保留无效后续结果。"
+  ],
+  "unknown": "无网络裁判席能否从回合见证重算比分，并在平局或改判后还原开投队。",
+  "check": "四袋终态形成 7 对 4，只给 A 加 3；下一回合 4 对 4 应由 A 继续开投。另设 A 已有 20 分，净得 3 时以 23 分完赛。",
+  "conditions": [
+    "每队每回合恰有四个有效终态",
+    "平回合双方不加分并保留开投权",
+    "达到或超过 21 时仅完整回合结算；修订后重新判定终局"
+  ],
+  "value": "每轮清板前提供双方可核对的分数凭据，修正一轮后无需人工重算整场。",
+  "refs": [
+    {
+      "title": "American Cornhole Organization · Official Rules",
+      "url": "https://americancornhole.com/rules/",
+      "observation": "第 3.5 节要求每回合结尾更新计分，允许分歧时请裁判，并要求判定分数前保留袋位。"
+    },
+    {
+      "title": "American Cornhole Association · Official Rules and Gameplay",
+      "url": "https://www.playcornhole.org/pages/rules",
+      "observation": "每队四袋，入洞得三分、在板得一分，回合仅获较大方与较小方之差；达到或超过 21 分获胜。"
+    },
+    {
+      "title": "American Cornhole Association · Complete Official Rules",
+      "url": "https://www.playcornhole.org/blogs/play-cornhole/how-to-play-cornhole-the-official-rules-of-cornhole-american-cornhole-association",
+      "observation": "没有净得分的回合由原先先投的队伍继续先投。"
+    }
+  ],
+  "query": "cornhole|beanbag|bean.bag|沙包|投包|玉米洞|掷袋|投掷袋|抵消计分|cancellation.scor|tenpin|保龄球",
+  "group": "demand",
+  "selected": true,
+  "slot": "P07",
+  "directory": "board-cancel--b9067e--p07",
+  "history_lookup": {
+    "query": "cornhole|beanbag|bean.bag|沙包|投包|玉米洞|掷袋|投掷袋|抵消计分|cancellation.scor|tenpin|保龄球",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [],
+    "registry_hits": [
+      "registry/20261201-deda2bae/P06.json"
+    ]
+  }
+}

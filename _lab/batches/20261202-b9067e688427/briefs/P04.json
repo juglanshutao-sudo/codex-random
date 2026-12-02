@@ -1,0 +1,60 @@
+{
+  "slug": "serial-shelf",
+  "title": "看了几张书签能推断印量",
+  "category": "F",
+  "goal": "比较连续编号与留有空号的限量书签，查清抽样最大号用来估印量时的系统偏差。",
+  "action": "设置印量、抽取数和编号空档，在等概率不放回取样上比较最大号与修正估计量。",
+  "mechanism": "连续号时用组合数给出最大值的分布，在任意有序号码列表上按秩加权；以独立枚举样本子集核对每个估计量的偏差和平方误差。",
+  "io": "输入实际号码列表及抽样数，输出最大号概率律、估印量偏差与风险、样本无法区分的两种发行清单。",
+  "novelty": "核对 20261201-atlas-6e2fc8-P01 的批验截尾决策与 20261201-789b5e3a-P03 的捕获重捕。此处一次抽样通过号码极值推算总体，考查编号空档与实际件数的分离。",
+  "risks": [
+    "连续号的端点和有空号的件数是两个量，输出必须并列。",
+    "带偏号清单若仍按最大标签而非秩计算概率，会遗漏空档。"
+  ],
+  "unknown": "同样的空号数量在编号头部、中部或尾部时，修正估印量的误差何时超过直接用最大号？",
+  "check": "对连续 1..N，用 P(M=m)=C(m-1,k-1)/C(N,k) 及 E[(1+1/k)M−1]=N。把所有标签平移 h 后两种估计量分别增加 h 与 (1+1/k)h。",
+  "conditions": "k=1、k=N、稀疏及密集抽样、连续或带空号印签；构造同份观察可从不同印量产生的见证。",
+  "value": "让收藏档案人员评估连续编号这个约定对印量推断的实际影响。",
+  "refs": [
+    {
+      "title": "O'Neill, The Distribution of Order Statistics Under Sampling Without Replacement",
+      "url": "https://link.springer.com/article/10.1007/s44199-025-00125-y",
+      "observation": "推导有限总体秩统计量分布，并扩展到任意有限总体。"
+    },
+    {
+      "title": "Simon，离散端点估计的贝叶斯处理",
+      "url": "https://link.springer.com/article/10.1007/s00283-023-10274-6",
+      "observation": "讨论从连续序号的随机样本推断未知总体大小，明确推断依赖序号安排。"
+    },
+    {
+      "title": "MathWorld, German Tank Problem",
+      "url": "https://mathworld.wolfram.com/GermanTankProblem.html",
+      "observation": "给出最大序号的分布、最大似然估计及无偏修正，限定等概率无放回子集。"
+    }
+  ],
+  "query": "serial.endpoint|maximum.serial|German.tank|serial.shelf|序号推断|最大序号|总体端点|无放回|超几何",
+  "group": "science",
+  "selected": true,
+  "slot": "P04",
+  "directory": "serial-shelf--b9067e--p04",
+  "history_lookup": {
+    "query": "serial.endpoint|maximum.serial|German.tank|serial.shelf|序号推断|最大序号|总体端点|无放回|超几何",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "ballot-belt--b7f31--p04",
+      "lot-curtail--6e2fc8--p01",
+      "quorum-dice--a93e6c--p03",
+      "salt-dice--789b--p15"
+    ],
+    "registry_hits": [
+      "registry/20261201-789b5e3a/P03.json",
+      "registry/20261201-789b5e3a/P15.json",
+      "registry/20261201-7e91ac/P04.json",
+      "registry/20261201-a93e6c/P03.json",
+      "registry/20261201-atlas-6e2fc8/P01.json",
+      "registry/20261201-b7f31/P04.json",
+      "registry/20261201-c7149f02/P02.json"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "roomful-of-grit",
+  "title": "空床上的一捧沙",
+  "category": "A",
+  "goal": "观看一部原创短片，见证一名旅店夜班员整理已经空置的床铺，把最后的门牌交还黎明。",
+  "action": "按正常速度观看整片，在三个过渡处逐帧看同一批沙粒从床单皱褶变成钥匙齿、楼梯和清晨一线亮光。",
+  "mechanism": "作者为镜头编写推、梳、刮、停的手势谱，固定沙粒随手势搬移形成透光剪影，前一幅的余痕成为下一幅的构图。重复的布刷声在门响后停止。",
+  "io": "原创分镜、连续手势、固定颗粒初态及声音谱 → 一部带原创声音的可播放短片、分镜接触印样和可复现帧。",
+  "novelty": [
+    "鸣砂实验台 chladni-sand-lab 用振动节点汇聚砂，umbra-film 用多层景片和雨遮剪辑。本片以持续搬动同一批颗粒完成无切换的造型变形，并用粒痕承接夜班叙事。"
+  ],
+  "risks": [
+    "噪声纹理可能让空床和钥匙齿在正常播放速度下难以辨认。",
+    "若镜间重新采样，擦抹动作与先前颗粒的位置将失去连续性。"
+  ],
+  "unknown": "在保留足够痕迹的同时，三次无剪切变形能否让观众从正常速度识别新物体？",
+  "check": "挑选每个变形前、中、后各一帧，核对粒子身份数量、画面轮廓以及新物体从上一镜的哪部分长出；再以正常速度无字幕观看整片。",
+  "conditions": [
+    "至少三次可识别的原位变形且无全画面切黑",
+    "人物行动有开始、交还门牌的转折与结束镜头",
+    "离线播放音画正常，同一手势谱可复现抽查帧"
+  ],
+  "value": "提供一部可独立观看的短片，粒痕承担人离开后留下的物理细节。",
+  "refs": [
+    {
+      "title": "Animation World Network · Animating Under the Camera",
+      "url": "https://www.awn.com/animationworld/animating-under-camera",
+      "observation": "Caroline Leaf 描述用底光让玻璃上的沙变成暗剪影，多位作者说明每幅画在制作下帧时会被改动。"
+    },
+    {
+      "title": "National Film Institute Hungary · Ab ovo",
+      "url": "https://nfi.hu/en/core-films-1/films-3/animations-1/ab-ovo.html",
+      "observation": "片目记录顶拍底光沙面，以及创作者用手重新塑成图像的过程。"
+    },
+    {
+      "title": "Harvard Film Archive · Caroline Leaf Collection, item 2627",
+      "url": "https://hollisarchives.lib.harvard.edu/download_collection_pdf/hfa00031.pdf",
+      "observation": "1968年学生作品的馆藏条目记载白玻璃底光与细沙逐帧搬移，可作为材料连续性的参照。"
+    }
+  ],
+  "query": "sand.animat|sand.film|underlit|roomful.of.grit|沙动画|沙画|沙粒|沙影|砂粒|鸣砂|umbra.film|chladni.sand",
+  "group": "art",
+  "selected": true,
+  "slot": "P11",
+  "directory": "roomful-of-grit--b9067e--p11",
+  "history_lookup": {
+    "query": "sand.animat|sand.film|underlit|roomful.of.grit|沙动画|沙画|沙粒|沙影|砂粒|鸣砂|umbra.film|chladni.sand",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "chladni-sand-lab",
+      "umbra-film--13021313--p10"
+    ],
+    "registry_hits": [
+      "registry/20261201-13021313/P10.json",
+      "registry/20261201-423832b170/P13.json"
+    ]
+  }
+}

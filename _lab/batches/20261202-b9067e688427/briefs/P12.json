@@ -1,0 +1,57 @@
+{
+  "slug": "postmark-lots",
+  "title": "退信签书",
+  "category": "A",
+  "goal": "读一组来自已停业投递站的原创诗信，循一次翻检读出寄件人、收件人和退信员对同一封信的三种记忆。",
+  "action": "任选三个印在扉页上的问题之一，掷骰沿街区、门牌和邮戳索引翻页，读到诗信后用信尾回邮戳再走一次反向索引。",
+  "mechanism": "原创签书将骰值映射到不同的巡投次序；每条去程让读者先得到一个叙述者的短诗，回邮戳则引到另一位的异文和同一物件的矛盾线索，末页合成一封空白退件的成因。",
+  "io": "问题、骰值与回邮戳 → 可手翻的编号诗信书、两张互相回应的原创诗页以及读径。",
+  "novelty": [
+    "镜句小谱 mirror-verse 靠回文词序和镜像对读。本作采用可在纸面逐项沿查的签书索引，去程与回邮戳串起不同人写的信，回程文本承接首次抽中的具体物件。"
+  ],
+  "risks": [
+    "不同读径若只换编号，会让回邮重读失去意义。",
+    "循环索引或用错邮戳可能使纸面读者卡在中途。"
+  ],
+  "unknown": "随机去程和可查的回程能否同时保持诗的完整性和叙事矛盾的具体出处？",
+  "check": "对三问六骰的18条入口沿页码回放到终点，抽读两条起于同问而去向不同的路线，核对共有意象、说话者身份和矛盾如何收束。",
+  "conditions": [
+    "18条入口均能在有限次引页内抵达去程与回信",
+    "三位叙述者各有可辨识措辞，至少三组有具体矛盾的对应诗",
+    "纸本无设备可玩，页面保留读径与重读提示"
+  ],
+  "value": "把陌生人对一封未投递信件的分歧写成可反复手翻的诗册，每次重读可以追查另一人的证词。",
+  "refs": [
+    {
+      "title": "Cambridge University Libraries · Magdalene College, Pepys MS 911",
+      "url": "https://medieval.lib.cam.ac.uk/catalogue/Magdalene/MS-MAGDALENE-COLLEGE-PEPYS-00911",
+      "observation": "馆藏说明概述以问题、随机数和编号答表组成的读法。"
+    },
+    {
+      "title": "The Metropolitan Museum of Art · Triompho di Fortuna",
+      "url": "https://www.metmuseum.org/art/collection/search/349560",
+      "observation": "掷骰或时间引导读者由人物到房屋、轮盘、天球和回答页，展示跨页指引。"
+    },
+    {
+      "title": "ZfdG · Sortes Dictae Sunt",
+      "url": "https://zfdg.de/2024_005",
+      "observation": "文章从文献结构讨论签书的表格和索引如何决定阅读顺序及其数字呈现。"
+    }
+  ],
+  "query": "bibliomancy|sortes|lot.book|book.of.fortune|postmark.lots|签诗|签书|书占|占书|回邮戳|退信|mirror.verse|镜句小谱",
+  "group": "art",
+  "selected": true,
+  "slot": "P12",
+  "directory": "postmark-lots--b9067e--p12",
+  "history_lookup": {
+    "query": "bibliomancy|sortes|lot.book|book.of.fortune|postmark.lots|签诗|签书|书占|占书|回邮戳|退信|mirror.verse|镜句小谱",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "projects/mirror-verse--3eeb--p10"
+    ],
+    "registry_hits": [
+      "registry/20261202-3eeb2655/P10.json"
+    ]
+  }
+}

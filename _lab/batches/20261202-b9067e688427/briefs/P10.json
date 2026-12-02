@@ -1,0 +1,60 @@
+{
+  "slug": "waymark-impressions",
+  "title": "桥脚下的第五枚章",
+  "category": "B",
+  "goal": "在一份虚构的废盐场地图中循线索找出四个藏章点，拼出未公开的第五个藏点。",
+  "action": "从步道线索辨认同形地标、沿来向解读左右并在现场盖章，最后将四枚章按套准角叠印后实地回查。",
+  "mechanism": "步道图包含方向相反的同名桥和只从一侧可见的标记。玩家需用地标和行进方向消歧，四个藏点给出互补的印纹遮片，合印后出现第五处位置的辨认图。",
+  "io": "虚构步道图、双向地标描述、玩家行进及印章朝向 → 走访记录、四色印谱、可验证的终点和完整答案册。",
+  "novelty": [
+    "ForkLeg 与 control-splits 已覆盖定向赛的打卡次序、计时与分段。本作以可逆读的地标线索逐站推理，最后叠印所得图像指认隐藏目标。"
+  ],
+  "risks": [
+    "文字线索若能指向多处却没有后续证据，关卡不公平。",
+    "颜色消失或叠错层后图样可能仍误像正确地点。"
+  ],
+  "unknown": "首次玩家能否借同一座桥的两侧特征和盖章套准点排除假终点？",
+  "check": "用地图穷举满足每条文字提示的路线，验证单条有多个候选而连续提示只留一处；对旋错一章的印谱和正确套印做辨认复核。",
+  "conditions": [
+    "可从起点只靠公开线索找到四章并完成最终定位",
+    "每个干扰地标有可指出的冲突，失误可回走重判",
+    "灰阶区分四章，独立答案册复核最终印纹"
+  ],
+  "value": "让读者在桌上玩一次完整的寻章活动，亲手用路况文字和印章图形分别解决两个层次的谜题。",
+  "refs": [
+    {
+      "title": "Letterboxing North America · Start Finding Letterboxes",
+      "url": "https://www.letterboxing.org/GettingStarted/getstart_finding.htm",
+      "observation": "参与者按线索寻盒，把盒内章印在自己册中，也在现场册留自己的章。"
+    },
+    {
+      "title": "Connecticut DEEP · Letterboxing in Connecticut's State Forests",
+      "url": "https://portal.ct.gov/DEEP/Forestry/Letterboxing/Letterboxing-in-Connecticuts-State-Forests",
+      "observation": "各林区提供独立可打印线索，访客的章册和现场章册共同记录走访。"
+    },
+    {
+      "title": "Atlas Quest · Letterboxing Glossary, B",
+      "url": "https://www.atlasquest.com/about/glossary/b/",
+      "observation": "bearing 用于导航，bonus box 的线索可以留在另一个盒内，为末站的隐藏线索提供玩法依据。"
+    }
+  ],
+  "query": "letterbox|bonus.box|waymark.impressions|stamp.hunt|寻宝印章|寻章|藏章|信箱寻宝|定向赛|control.splits|forkleg",
+  "group": "art",
+  "selected": true,
+  "slot": "P10",
+  "directory": "waymark-impressions--b9067e--p10",
+  "history_lookup": {
+    "query": "letterbox|bonus.box|waymark.impressions|stamp.hunt|寻宝印章|寻章|藏章|信箱寻宝|定向赛|control.splits|forkleg",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "control-splits--c792--p07",
+      "forkleg--6f39c2--p06"
+    ],
+    "registry_hits": [
+      "registry/20261201-228c491e5f/P05.json",
+      "registry/20261201-6f39c2/P06.json",
+      "registry/20261201-c79237b0b4/P07.json"
+    ]
+  }
+}
