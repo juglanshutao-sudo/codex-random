@@ -1,0 +1,11 @@
+A light.”              suffix=True  lexical=True  expected=True
+A LIGHT…               suffix=True  lexical=True  expected=True
+A flashlight           suffix=True  lexical=False expected=False
+A half-light           suffix=True  lexical=False expected=False
+A poet’s daylight      suffix=True  lexical=False expected=False
+ABCDEF
+FAEBDC
+CFDABE
+ECBFAD
+DEACFB
+BDFECA
