@@ -20,11 +20,12 @@
   ],
   "project_path": "trace-lantern--55f5--p13",
   "work_branch": "lab/20261201-55f5acddbf",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-02T02:26:56.144611+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:31:01.633416+00:00",
   "risks": "有限端点语义；嵌套直到的证明回溯",
   "validation": "短轨迹穷举与直接语义预言机、反例重放",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "已完成独立复验，正在核对默认分支的保存与全局展示。",
-  "evidence_commit": "d09256a8e25e74fcc7b1a4f44d4123454ff70ec6"
+  "blocker_or_next_action": "已合入 main 并回读项目元数据、源码树及全局索引。复现入口在 _lab/batches/20261201-55f5acddbf/report.md。",
+  "evidence_commit": "8a1fbee4f9ce0cde0016eac1f9a5b3b9000a1d82",
+  "review_commit": "d09256a8e25e74fcc7b1a4f44d4123454ff70ec6"
 }

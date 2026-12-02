@@ -20,11 +20,12 @@
   ],
   "project_path": "mirror-folio--55f5--p12",
   "work_branch": "lab/20261201-55f5acddbf",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-02T02:26:56.143642+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:31:01.633224+00:00",
   "risks": "掠射与顶点歧义；高步数重放",
   "validation": "反射不变量、参数重放、导出核查",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "已完成独立复验，正在核对默认分支的保存与全局展示。",
-  "evidence_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051"
+  "blocker_or_next_action": "已合入 main 并回读项目元数据、源码树及全局索引。复现入口在 _lab/batches/20261201-55f5acddbf/report.md。",
+  "evidence_commit": "8a1fbee4f9ce0cde0016eac1f9a5b3b9000a1d82",
+  "review_commit": "fee6a29c42d4bafedbada4707c2458e4f5484051"
 }

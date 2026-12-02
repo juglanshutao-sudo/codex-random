@@ -20,11 +20,12 @@
   ],
   "project_path": "turn-witness--55f5--p02",
   "work_branch": "lab/20261201-55f5acddbf",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-02T02:26:56.139996+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-02T02:31:01.627582+00:00",
   "risks": "下溢与取消；后备计算开销",
   "validation": "可逆缩放、近共线与极端指数对照",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "已完成独立复验，正在核对默认分支的保存与全局展示。",
-  "evidence_commit": "54272e27534a07dad7ececbf408fdf831129845b"
+  "blocker_or_next_action": "已合入 main 并回读项目元数据、源码树及全局索引。复现入口在 _lab/batches/20261201-55f5acddbf/report.md。",
+  "evidence_commit": "8a1fbee4f9ce0cde0016eac1f9a5b3b9000a1d82",
+  "review_commit": "54272e27534a07dad7ececbf408fdf831129845b"
 }
