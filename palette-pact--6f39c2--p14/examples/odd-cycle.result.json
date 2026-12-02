@@ -1,0 +1,28 @@
+{
+  "scope": "finite-opaque-srgb",
+  "full_graph_nodes": 3,
+  "assignments_in_domain": 8,
+  "status": "infeasible",
+  "conflict": [
+    "ab",
+    "bc",
+    "ca"
+  ],
+  "deletion_witnesses": {
+    "ab": {
+      "a": "#ffffff",
+      "b": "#ffffff",
+      "c": "#000000"
+    },
+    "bc": {
+      "a": "#000000",
+      "b": "#ffffff",
+      "c": "#ffffff"
+    },
+    "ca": {
+      "a": "#ffffff",
+      "b": "#000000",
+      "c": "#ffffff"
+    }
+  }
+}
