@@ -15,15 +15,16 @@
   "distinct_from_related_projects": [
     "较早四杆登记使用圆交点，本题为二维棱柱船体静力平衡"
   ],
-  "status": "独立复验中",
+  "status": "已完成",
   "version": "V3",
   "exploratory": false,
-  "review": "../_lab/batches/20261201-003cd6c1/reviews/P16-systems.md",
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P16-final.md",
   "demo": "demo/chine/plate.png",
   "run": "python3 -B heel_table.py examples/chine.json --out /tmp/heel-table-example",
   "source_version": "a44a0ce214b2def0361fa71ffb97ffd65178b28c",
   "demand_backed": false,
   "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P16-final.md",
     "../_lab/batches/20261201-003cd6c1/reviews/P16-systems.md"
   ],
   "stages": "evidence/stages.md"

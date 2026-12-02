@@ -73,3 +73,5 @@ python -B verify.py
 [阶段与验证记录](evidence/stages.md) · [首页栅格样张](evidence/inspection-1.png) · [前板样张](evidence/inspection-2.png) · [左折架样张](evidence/inspection-6.png) · [Letter 标尺页](evidence/letter-8.png)
 
 [独立审查及回归场景](../_lab/batches/20261201-003cd6c1/reviews/P11-visual.md)
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P11-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

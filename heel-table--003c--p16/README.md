@@ -84,3 +84,5 @@ python -B -m unittest discover -s tests -v
 - FreeCAD Ship Workbench 文档说明横剖面面积、载况、纵倾和 GZ 曲线及其配套表格的用法。借鉴曲线与表格同时输出的工作流，并增加可读的逐角水线区段。FreeCAD 处理全船几何、舱柜及质量组合。实际查阅 README，未运行 FreeCAD 或与其数值互证。仓库标示 LGPL-2.1，本项目没有引入其代码。[FreeCAD Ship](https://github.com/FreeCAD/freecad.ship#gz-curve)
 
 代码、算例坐标、测试与图表为本项目编写和生成。Python 运行求解与测试，Matplotlib 绘图。版本进展与独立审查状态见[阶段记录](evidence/stages.md)。项目负责人为本批次 P16。
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P16-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

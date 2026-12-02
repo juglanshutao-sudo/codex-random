@@ -64,3 +64,5 @@ python evidence/browser.py
 回放停在任一尚有下一步的时刻，按 **Try a different move** 就能从此处试玩另一条路线。起点之前的隔离片、火势和剩余库存完全相同。可以一路操作到试验结束，比较原局和试验的每个设施失守回合、林地、剩余隔离片和分数。**Return to recorded turn** 回到原先的回放位置。试验中的行动不占用存档或改写最好成绩。
 
 例如第一关全等待，D3 林屋在第三轮失守。回放到开局，试放 B5、C3，余下等待，同一林屋可保存，分数从 229 变为 325。从原本获胜的 B5 局面分支并跳过 C3 也能观察反向变化。[桌面比较](evidence/alternate.png) · [手机比较](evidence/alternate-mobile.png)
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P15-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

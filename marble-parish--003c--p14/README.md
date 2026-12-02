@@ -74,3 +74,5 @@ pdftotext -layout /tmp/marble-parish-check/gatehouse-puzzle.pdf -
 | [Cristopher Moore 与 David Eppstein，One-Dimensional Peg Solitaire, and Duotaire](https://sites.santafe.edu/~moore/peg.pdf) | 阅读 §1 中从单子反向展开、反转序列给出胜路的构造。这里将“反跳”用于有限二维孔板出题，然后前向求解、核验分支。论文的一维正规语言与线性时间结果不适用于本作二维搜索。 |
 
 以上资料保留原作者权利，仅作方法和交互参照；未分发其文字、源码、图片或题库。本作的 SVG 木板、地形、玻璃珠、五个模板与种子、算法和界面均为本项目绘制或编写。读取了 Codex Designer 的原生版技能文档、设计方法和 Wish 工具说明，用四个候选布局作出取舍，实际运行 Playwright 检查并打开桌面及手机截图。[设计取舍](evidence/design.md)
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P14-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

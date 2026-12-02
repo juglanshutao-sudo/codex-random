@@ -80,3 +80,5 @@ python3 -B verify_aws.py /path/to/COBPACK.OUTFILE.txt /path/to/COBPACK.ASCII.txt
 `python3 -B ledger.py audit examples/layout.json examples/damaged.bin /tmp/damage.jsonl` 会扫描至文件末尾。每个坏字段报告第一个非法半字节的记录号、字段、绝对字节位置和高低位。尾部短记录单列，最后一行汇总完整记录、含错记录、坏字段和尾段长度。样例在第 2 条记录的字节 15 和 22 找到两处错误，第四条短记录缺失的第一个字节位置为 38。[示例报告](examples/damage.jsonl)
 
 退出码 0 表示检查通过，1 表示完成检查且发现损坏，2 表示调用或文件错误。扫描逐条读取，报告逐行写出，成功完成时原子替换目标文件。encode 兼容编辑器保存的 UTF-8 BOM CSV。公共对照验证会核对表头的六个精确字段和顺序，并计数实际比较的单元格。
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P12-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

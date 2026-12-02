@@ -82,3 +82,5 @@ R 对应馆址周围的筛查半径，U 是 Darwin Core 定义的整处位置的
 - 示例馆址采用 Wikidata 结构化数据（CC0），2026-12-01 查阅。将地点陈述的度分秒转换成十进制度，保留 9 位小数；原来源的测量精度不随转换提高。三个位置是筛查用的点，不能代表整个园区。示例出现记录和编号由本项目编造，未复制馆藏记录。未运行 CoordinateCleaner 或 GBIF 服务；本地执行结果见 evidence。[伦敦自然史博物馆](https://www.wikidata.org/wiki/Q309388) · [邱园研究机构](https://www.wikidata.org/wiki/Q18748726) · [邱园图书档案馆](https://www.wikidata.org/wiki/Q26318487) · [Wikidata 许可](https://www.wikidata.org/wiki/Wikidata:Licensing)
 
 [evidence/stages.md](evidence/stages.md) 记录实际执行的比对和后续审查状态。
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P06-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)

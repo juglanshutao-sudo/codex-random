@@ -63,3 +63,5 @@ python3 -B crate_ai.py pallet --year 2026 < examples/mixed-pallet.json
 | [GS1 物流标签指南 §10.1、10.2](https://www.gs1lt.org/uploads/media/GS1_Logistic_Label_Guideline_1_.pdf#page=37) 的标签原图及 [Dynamics 365](https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/gs1-barcodes) 的采购收货映射 | 取物流标签中的编号与箱数检验输出，支持业务方声明单次或整托盘必需字段。Dynamics 的设备专用字符替换及库存入账属于外部系统。 |
 
 代码独立编写。GS1 Syntax Dictionary 仓库采用 Apache-2.0；此处按有限公开规则独立实现，未附带上游字典或实现。指南、Zint、Microsoft 文档及其示例归相应权利人。示例注明来源，未分发其图像、程序或完整文档。
+
+[独立终审](../_lab/batches/20261201-003cd6c1/reviews/P07-final.md) · [批次作品与复验](../_lab/batches/20261201-003cd6c1/README.md)
