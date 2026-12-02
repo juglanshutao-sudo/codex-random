@@ -52,3 +52,11 @@ python3 -B _lab/catalog/build.py --check
 复跑整个批次时，从根目录执行 `python3 -B _lab/batches/20261201-fadabdc2/replay.py --logs new-logs --jobs 3`。脚本从每个已审提交导出独立目录。先依各项目 README 安装验证依赖，FITS 项目可通过环境变量 `P05_PYTHON` 选择其单独的解释器，`P05_M67` 指向具有指定校验和的 M67 原始文件。浏览器验证会使用本机临时端口。见 [本次 16 份干净复跑日志](acceptance/summary.json)。
 
 [按作品浏览](README.md) · [公共目录](../../catalog/README.md) · [工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-fadabdc2)
+
+## 主分支与共同登记回执
+
+16 个项目和批次报告已合入默认分支。主智能体逐项比较了远端 Git 目录树与验收分支，16 项全部相同。公共目录从 801 项增至 817 项，逐份核对了来源文件摘要。共同登记的 P01–P16 均已回读为 `completed`。
+
+[源码定稿](https://github.com/juglanshutao-sudo/codex-random/commit/2c491a0fbb8c88b3f60a8f8d79695d95bd741018) · [首次完整合入 main](https://github.com/juglanshutao-sudo/codex-random/commit/4d166225ae28dc6bcc89702d6db64ecd8b817deb) · [已完成的共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/7fb9f1eb48d8de09d93eaeb52eb71b8678e01291/registry/20261201-fadabdc2) · [逐项目 Git 树回执](delivery.json)
+
+[独立打包复核](integration-review.md)记录了登记、用户入口和本地链接的核对。报告指出的 P02 留出样本数、P13 打印验证命令和授权表述均已修正。公共目录在最新默认分支上生成，生成器的 `--check` 通过。
