@@ -85,4 +85,4 @@ python -B evidence/v0_probe.py
 
 原始模型 `examples/szilassi.obj` 来自 Debian Inkscape 1.4-6 的 `/usr/share/inkscape/extensions/Poly3DObjects/szilassi.obj`，保留原字节，SHA-256 见 CLI 记录。同目录保留该包的版权通知和 GPL 正文。其余示例、工具和检验脚本为本项目原创，使用系统 Python、unittest 及标准库，无外部服务。[版权通知](examples/INKSCAPE-COPYRIGHT.txt) · [GPL](examples/INKSCAPE-GPL.txt)
 
-负责人 `/root/p16`，目录 `hemisphere-topology--60acf055--p16`。V1 的两项独立输入审查问题已修正；V3 待独立复验。[阶段记录](iterations.md)
+负责人 `/root/p16`，目录 `hemisphere-topology--60acf055--p16`。V1 的两项输入审查问题已修正，V3 已通过[独立复验](REVIEW.md)。[阶段记录](iterations.md)
