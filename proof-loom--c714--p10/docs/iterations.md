@@ -46,3 +46,7 @@ Six test groups passed, including 1,000 seeded three-atom formulas checked again
 ```
 
 Resource limits apply to both versions. The static proof explanations are in English. Countermodel assignments provide one witness per refuted goal, and the bounded oracle checks do not constitute a metatheoretic proof of the implementation.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `06f8895454092867bd5727865f6c036fc39e8b77`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

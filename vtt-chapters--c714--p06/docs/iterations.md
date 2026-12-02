@@ -27,3 +27,7 @@ V1 要求在 JSON 中逐一录入起点。依据 Audacity 手册的标准标签�
 ## V2 · Independent review correction
 
 The independent reviewer relocated every relative media URI by setting xml:base on the exported document. Verification previously followed the original directory and reported success. The verifier now rejects a changed base URI anywhere in its supported SMIL profile; a regression also exercises a nested body element.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `01a90097f82fe6f1405c98de6826d7439b270058`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。
