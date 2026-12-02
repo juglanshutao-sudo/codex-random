@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from check_conditioning import verify_conditioning
 from model import profiles, rational_bvp, transitions
 from passage import study
 
@@ -64,6 +65,8 @@ def main():
     print(f"PASS: {len(result)} cases, {len(read_states())} interior states, {n} simulated paths")
     print("PASS: rational/float agreement, analytic controls, holding identities, detection budgets, batch calibration")
     print("PASS: three regenerated CSV files match the archived evidence byte for byte")
+    arms = verify_conditioning()
+    print(f"PASS: {len(arms)} V3 arms, closed forms, exact path enumeration, negative control and three V3 evidence replays")
 
 
 def read_states():

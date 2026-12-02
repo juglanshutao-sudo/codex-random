@@ -2,6 +2,8 @@
 
 Starting one step above ruin, a walk that moves right with probability 1/3 needs **3,141,249 independent trajectories** for a 95% chance of reaching state 20 at least once. In the archived run it reached state 20 zero times in 4,096 attempts. The mean time to either boundary was about three steps. The exact mean duration of paths that reached state 20 was about 51 steps.
 
+A Doob h-transform run generated 4,096 successful width-20 paths with a mean duration of **50.8125 ± 0.2905 steps** (one standard error). A separate reversed-drift sampler estimated the original upper-hit probability from 2,077 proxy hits. [Conditional experiment, exact controls and measured cost](docs/conditioned-results.md)
+
 Passage Clock measures how many observations a rare endpoint requires in a discrete-time birth–death chain. It also distinguishes two questions about duration: how long a trial lasts and how long a successful trial lasts. It uses two numerical solutions and complete simulated paths.
 
 ![Observed and predicted proportions of batches with no upper hits, beside exact unconditional and conditional durations](evidence/first-passage.svg)
@@ -12,6 +14,7 @@ From this directory, using Python 3.12.14 (tested), run the following commands. 
 
 ```sh
 python3 -B passage.py --config study.json --out evidence
+python3 -B conditioned.py --config study.json --out evidence
 python3 -B verify.py
 ```
 
