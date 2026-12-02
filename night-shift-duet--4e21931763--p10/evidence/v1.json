@@ -1,0 +1,39 @@
+{
+  "master_sha256": "3766b03cc48e43bc84c2cb2277393506fd3aa5ef6addbe9f79fc35c3629e0379",
+  "master_bytes": 3750860,
+  "compressed_bytes": 782204,
+  "seconds": 78.142,
+  "rate_hz": 24000,
+  "channels": 1,
+  "peak_dbfs": -1.31,
+  "rms_dbfs": -20.991,
+  "event_rows": 278,
+  "key_rows": 269,
+  "scored_unique_key_onsets": 263,
+  "independently_detected_peaks": 280,
+  "score_onsets_matched_within_12ms": 263,
+  "median_absolute_onset_error_ms": 0.535,
+  "p95_absolute_pitch_error_semitones": 0.094,
+  "measurement_windows": {
+    "first": {
+      "median_register_gap_semitones": 1.95,
+      "median_attack_interval_ms": 246.0
+    },
+    "exchange": {
+      "median_register_gap_semitones": 22.03,
+      "median_attack_interval_ms": 127.0
+    },
+    "signature": {
+      "median_register_gap_semitones": 0.0,
+      "median_attack_interval_ms": 984.0
+    }
+  },
+  "decoded_mp3_correlations": {
+    "night-shift": 0.998782,
+    "focus-mix": 0.998755,
+    "act-1": 0.998687,
+    "act-2": 0.998715,
+    "act-3": 0.998948
+  },
+  "focus_stems_reconstruction_error_db": -30.375
+}
