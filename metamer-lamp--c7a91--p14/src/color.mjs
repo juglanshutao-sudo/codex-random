@@ -112,10 +112,24 @@ export function unpack(value,rows) {
 export function pack(settings,reflectance) {
   return {format:'metamer-lamp/1',grid:gridName,settings:{...settings},reflectance};
 }
+// Signed per-nanometre contributions to each sample-1 minus sample-2 XYZ difference.
+export function contributionTerms(pair, light) {
+  return light.matrix.map(axis=>axis.map((weight,i)=>weight*(pair[0][i]-pair[1][i])));
+}
+export const bands=[[360,449],[450,499],[500,559],[560,619],[620,699],[700,830]];
+export function contributionBands(reference,view,axis) {
+  return bands.map(([start,end])=>{
+    const sumRange = terms=>sum(terms[axis].slice(start-360,end-359));
+    const base=sumRange(reference), current=sumRange(view);
+    return {start,end,base,current,shift:current-base};
+  });
+}
 export function csv(rows,pair,settings) {
   const light=lamp(rows,settings.mix);
-  const keys=['wavelength_nm','R_1','R_2','x_bar','y_bar','z_bar','SPD_D65','SPD_A','SPD_view','percent_A','reference','target_percent','source_license'];
+  const base=contributionTerms(pair,lamp(rows,settings.reference==='D65'?0:100));
+  const view=contributionTerms(pair,light);
+  const keys=['wavelength_nm','R_1','R_2','x_bar','y_bar','z_bar','SPD_D65','SPD_A','SPD_view','percent_A','reference','target_percent','dX_ref','dY_ref','dZ_ref','dX_view','dY_view','dZ_view','source_license'];
   const attribution='International Commission on Illumination (CIE) | 10.25039/CIE.DS.xvudnb9b (2019) | 10.25039/CIE.DS.hjfjmt59 (2019) | 10.25039/CIE.DS.8jsxjrsn (2018) | joined 360-830 nm grid with modeled spectra | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/';
-  const lines=rows.map(([w,x,y,z,D,A],i)=>[w,pair[0][i],pair[1][i],x,y,z,D,A,light.spd[i],settings.mix,settings.reference,settings.target,i===0?attribution:''].join(','));
+  const lines=rows.map(([w,x,y,z,D,A],i)=>[w,pair[0][i],pair[1][i],x,y,z,D,A,light.spd[i],settings.mix,settings.reference,settings.target,...base.map(axis=>axis[i]),...view.map(axis=>axis[i]),i===0?attribution:''].join(','));
   return [keys.join(','),...lines].join('\r\n')+'\r\n';
 }
