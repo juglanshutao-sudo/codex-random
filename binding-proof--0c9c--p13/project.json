@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P13",
+  "slot": "P13",
+  "title": "Binding Proof",
+  "owner": "/root/p13",
+  "category": "G",
+  "purpose": "表达式语言维护者",
+  "main_user_action": "给定运算符规格，打印保结构的最少括号表达式",
+  "core_mechanism": "用 Pratt 解析与带结合方向的上下文比较求括号并验证 AST 往返",
+  "inputs_outputs": "运算表和表达式树→最少括号文本、反解析与证据",
+  "project_path": "binding-proof--0c9c--p13",
+  "claim_event_id": "20261202-0c9c263bc407/P13/1",
+  "claim_sequence": 1172,
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "summary": "从前缀及中缀规格打印保树形的最少括号表达式，为每对括号生成删除后的反例解析树。",
+  "entrypoint": "binding.py",
+  "run": "python -B binding.py examples/mixed.json",
+  "demo": "evidence/mixed-report.json",
+  "review": "reviews/acceptance.md",
+  "independent_reviewers": [
+    "/root/p10"
+  ],
+  "keywords": [
+    "Pratt",
+    "AST",
+    "最少括号",
+    "表达式打印",
+    "动态规划",
+    "编译器"
+  ],
+  "verification_evidence": "evidence/v3-checks.json",
+  "evidence": [
+    "evidence/v3-sha256.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-checks.json",
+    "evidence/mixed-report.json",
+    "docs/optimality.md",
+    "docs/stages.md"
+  ],
+  "entry": "README.md",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "b2b8efba30e71d0ef865f5587aaa3e6d53efed2e"
+}
