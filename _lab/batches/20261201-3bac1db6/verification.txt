@@ -1,0 +1,238 @@
+Batch 20261201-3bac1db6. Linux x86-64, Python 3.12.14, Node v24.22.3.
+Command: python3 -B _lab/batches/20261201-3bac1db6/verify.py --tests
+Exit 0. Ran 17 commands in fresh per-project copies. The interpreter path is shown as python3.
+P09 output is condensed to the three final scores; detailed command tapes are in its evidence directory.
+
+P01 python3 -B -m unittest -v
+test_budgets_and_site_effects (test_arc_design.Acquisition.test_budgets_and_site_effects) ... ok
+test_common_touch_noise_and_placement (test_arc_design.Acquisition.test_common_touch_noise_and_placement) ... ok
+test_loss_failure_and_tail (test_arc_design.Acquisition.test_loss_failure_and_tail) ... ok
+test_replay_csv_and_cli_validation (test_arc_design.Acquisition.test_replay_csv_and_cli_validation) ... ok
+test_collinear_duplicate_invalid (test_arc_design.Geometry.test_collinear_duplicate_invalid) ... ok
+test_derivative (test_arc_design.Geometry.test_derivative) ... ok
+test_exact_circle_both_plans (test_arc_design.Geometry.test_exact_circle_both_plans) ... ok
+test_independent_unprofiled_solver (test_arc_design.Geometry.test_independent_unprofiled_solver) ... ok
+test_translation_and_scale (test_arc_design.Geometry.test_translation_and_scale) ... ok
+test_covariance_by_independent_dense_matrix (test_information.DesignInformation.test_covariance_by_independent_dense_matrix) ... ok
+test_crossover_with_bracketing (test_information.DesignInformation.test_crossover_with_bracketing) ... ok
+test_three_locus_analytic_formula (test_information.DesignInformation.test_three_locus_analytic_formula) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.380s
+
+OK
+P02 python3 -B -m unittest -v
+test_fixed_width_never_realigns (test_splice.Cases.test_fixed_width_never_realigns) ... ok
+test_invalid (test_splice.Cases.test_invalid) ... ok
+test_survey_example (test_splice.Cases.test_survey_example) ... ok
+test_time_zero_and_cutoff (test_splice.Cases.test_time_zero_and_cutoff) ... ok
+test_enumerated_weighted_paths (test_splice.LawTests.test_enumerated_weighted_paths) ... ok
+test_fixed_width_law (test_splice.LawTests.test_fixed_width_law) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
+P03 python3 -B -m unittest -v
+test_cli_error (test_freefield.Placement.test_cli_error) ... ok
+test_csv_errors_and_roundtrip (test_freefield.Placement.test_csv_errors_and_roundtrip) ... ok
+test_earliest_tie_and_two_sided_merge (test_freefield.Placement.test_earliest_tie_and_two_sided_merge) ... ok
+test_empty_and_over_capacity (test_freefield.Placement.test_empty_and_over_capacity) ... ok
+test_generated_events_against_cells (test_freefield.Placement.test_generated_events_against_cells) ... ok
+test_opposite_winners_and_independent_free (test_freefield.Placement.test_opposite_winners_and_independent_free) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.151s
+
+OK
+P04 python3 -B -m unittest -v
+test_limits (test_oracle.TransientOracleTests.test_limits) ... ok
+test_three_customers (test_oracle.TransientOracleTests.test_three_customers) ... ok
+test_two_customers (test_oracle.TransientOracleTests.test_two_customers) ... ok
+test_covariance_and_degenerate (test_queue.QueueTests.test_covariance_and_degenerate) ... ok
+test_design_rejections (test_queue.QueueTests.test_design_rejections) ... ok
+test_end_to_end_and_overwrite (test_queue.QueueTests.test_end_to_end_and_overwrite) ... ok
+test_independent_events_with_ties (test_queue.QueueTests.test_independent_events_with_ties) ... ok
+test_stream_identity_and_prefix (test_queue.QueueTests.test_stream_identity_and_prefix) ... ok
+test_streams_replay (test_queue.QueueTests.test_streams_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.033s
+
+OK
+P05 python3 -B -m unittest -v
+test_anchored_distance_shells (test_census.CensusTests.test_anchored_distance_shells) ... ok
+test_constructive_odd_transposition (test_census.CensusTests.test_constructive_odd_transposition) ... ok
+test_corner_failures (test_census.CensusTests.test_corner_failures) ... ok
+test_file_replay_and_inverse (test_census.CensusTests.test_file_replay_and_inverse) ... ok
+test_geometric_generators (test_census.CensusTests.test_geometric_generators) ... ok
+test_input_contract (test_census.CensusTests.test_input_contract) ... ok
+test_reference_f_turn (test_census.CensusTests.test_reference_f_turn) ... ok
+test_scan_hypotheses (test_census.CensusTests.test_scan_hypotheses) ... ok
+test_state_samples_and_inverse (test_census.CensusTests.test_state_samples_and_inverse) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.931s
+
+OK
+P06 python3 -B -m unittest discover -s tests -v
+test_all_locales_checked_and_stride_used (test_atlas.AtlasTest.test_all_locales_checked_and_stride_used) ... ok
+test_cli_reports_reopen (test_atlas.AtlasTest.test_cli_reports_reopen) ... ok
+test_curves_and_unknown_type (test_atlas.AtlasTest.test_curves_and_unknown_type) ... ok
+test_directory_and_integer_bounds (test_atlas.AtlasTest.test_directory_and_integer_bounds) ... ok
+test_duplicate_names_and_incompatible_alias (test_atlas.AtlasTest.test_duplicate_names_and_incompatible_alias) ... ok
+test_malformed_demo (test_atlas.AtlasTest.test_malformed_demo) ... ok
+test_overlap_witnesses_cover_all_conflicted_ranges (test_atlas.AtlasTest.test_overlap_witnesses_cover_all_conflicted_ranges) ... ok
+test_padding_and_gaps (test_atlas.AtlasTest.test_padding_and_gaps) ... ok
+test_real_three_aliases (test_atlas.AtlasTest.test_real_three_aliases) ... ok
+test_same_start_different_size_and_adjacent (test_atlas.AtlasTest.test_same_start_different_size_and_adjacent) ... ok
+test_separate_declared_and_physical_boundary (test_atlas.AtlasTest.test_separate_declared_and_physical_boundary) ... ok
+test_short_headers_and_untrusted_count (test_atlas.AtlasTest.test_short_headers_and_untrusted_count) ... ok
+test_v4_digest_masks_header (test_atlas.AtlasTest.test_v4_digest_masks_header) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.170s
+
+OK
+P07 python3 -B -m unittest -v
+test_cli_reopen_export_and_errors (test_bar_loader.BarLoaderTests.test_cli_reopen_export_and_errors) ... ok
+test_empty_inventory_clips_initial_repeat (test_bar_loader.BarLoaderTests.test_empty_inventory_clips_initial_repeat) ... ok
+test_exact_decimals_and_unreachable (test_bar_loader.BarLoaderTests.test_exact_decimals_and_unreachable) ... ok
+test_foresight_and_policies (test_bar_loader.BarLoaderTests.test_foresight_and_policies) ... ok
+test_independent_graph_oracle_and_replay (test_bar_loader.BarLoaderTests.test_independent_graph_oracle_and_replay) ... ok
+test_published_chart_and_outside_change_plates (test_bar_loader.BarLoaderTests.test_published_chart_and_outside_change_plates) ... ok
+test_reject_bad_input (test_bar_loader.BarLoaderTests.test_reject_bad_input) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.362s
+
+OK
+P08 python3 -B tests/check.py
+test_body_markers_and_unicode (__main__.Evidence.test_body_markers_and_unicode) ... ok
+test_content_change_requires_payload (__main__.Evidence.test_content_change_requires_payload) ... ok
+test_deletion_empty_and_metadata (__main__.Evidence.test_deletion_empty_and_metadata) ... ok
+test_independent_edit_oracle (__main__.Evidence.test_independent_edit_oracle) ... ok
+test_invalid_patch_rejected (__main__.Evidence.test_invalid_patch_rejected) ... ok
+test_invalid_records_rejected (__main__.Evidence.test_invalid_records_rejected) ... ok
+test_no_basename_matching_and_repeat_runs (__main__.Evidence.test_no_basename_matching_and_repeat_runs) ... ok
+test_policy_distinguishes_no_data_and_zero (__main__.Evidence.test_policy_distinguishes_no_data_and_zero) ... ok
+test_reopen_cli_export_against_hand_read_sources (__main__.Evidence.test_reopen_cli_export_against_hand_read_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.380s
+
+OK
+P09 node tests/rules.cjs
+Gull Harbour: score 7
+Signal Hill: score 7
+Midnight Exchange: score 8
+P10 node tests/score.cjs
+Three saved studies, goldens, invalid score recovery, scheduling boundaries: PASS
+500 seeded independent fixed-point comparisons: PASS
+Crossing, clearance and sub-count minimum-distance checks: PASS
+P10 python3 -B tests/probe.py
+base [('A', 1), ('B', 3), ('C', 6), ('D', 9)]
+delay [('A', 2), ('B', 4), ('C', 7), ('D', 9)]
+cycle [('D', 9)]
+P11 python3 -B -m unittest -v
+test_audit_inputs (test_lexicon.StorageTests.test_audit_inputs) ... ok
+test_cli_roundtrip_and_invalid_input (test_lexicon.StorageTests.test_cli_roundtrip_and_invalid_input) ... ok
+test_failed_save_preserves_original (test_lexicon.StorageTests.test_failed_save_preserves_original) ... ok
+test_malformed_models (test_lexicon.StorageTests.test_malformed_models) ... ok
+test_bytes_and_lineage (test_lexicon.TrainingTests.test_bytes_and_lineage) ... ok
+test_course_worked_example (test_lexicon.TrainingTests.test_course_worked_example) ... ok
+test_document_and_white_boundaries (test_lexicon.TrainingTests.test_document_and_white_boundaries) ... ok
+test_overlap_weight_and_ties (test_lexicon.TrainingTests.test_overlap_weight_and_ties) ... ok
+test_curve_matches_training_prefix_models (test_ranks.RankedReplayTests.test_curve_matches_training_prefix_models) ... ok
+test_heap_vs_full_replay (test_ranks.RankedReplayTests.test_heap_vs_full_replay) ... ok
+test_uniform_even_and_odd_remainders (test_ranks.RankedReplayTests.test_uniform_even_and_odd_remainders) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.619s
+
+OK
+P12 python3 -B -m unittest discover -s tests -v
+test_bounded_traversal_and_heuristic_cover (test_choir.BoundaryTests.test_bounded_traversal_and_heuristic_cover) ... ok
+test_export_replay_and_cli_rejection (test_choir.BoundaryTests.test_export_replay_and_cli_rejection) ... ok
+test_maximum_output_word (test_choir.BoundaryTests.test_maximum_output_word) ... ok
+test_parse_errors (test_choir.BoundaryTests.test_parse_errors) ... ok
+test_width_and_limits (test_choir.BoundaryTests.test_width_and_limits) ... ok
+test_every_hypothesis_against_scalar_oracle (test_choir.TruthTableTests.test_every_hypothesis_against_scalar_oracle) ... ok
+test_exact_minimum_via_scalar_subsets (test_choir.TruthTableTests.test_exact_minimum_via_scalar_subsets) ... ok
+test_multiple_outputs_and_equal_detection_bits (test_choir.TruthTableTests.test_multiple_outputs_and_equal_detection_bits) ... ok
+test_pair_reports_all_pairs_in_manual_mux_dictionary (test_choir.TruthTableTests.test_pair_reports_all_pairs_in_manual_mux_dictionary) ... ok
+test_reconvergent_stem_and_equivalence (test_choir.TruthTableTests.test_reconvergent_stem_and_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.311s
+
+OK
+P13 node tests/rules.test.mjs
+✔ fixed seed has concrete manifest and casts; other seeds and socket identities matter (3.123765ms)
+✔ full failure path, all shims, a durable refit, insufficient funds and terminal rejection (1.198187ms)
+✔ malformed imports, illegal phases, oversize files and injected decisions (0.925637ms)
+✔ conditional forecast on known roll; twin material clips to remaining requirement; prism routes one unit (1.455304ms)
+✔ independent 1,296-history enumerator agrees for five die builds and 25 requirement pairs (49.363311ms)
+✔ fixed-die long-horizon preview exposes a reversal for two successive orders (0.366998ms)
+✔ every prefix resumes the same winning run and exact future state (6.576415ms)
+✔ strategies can win with different permanent faces across matched seeds (273.594093ms)
+✔ all six rendered corners are rigid rotations of one physical numbered cube (0.470643ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.966853
+P14 python3 -B -m unittest discover -s tests -v
+test_exit_codes (test_sheet.Command.test_exit_codes) ... ok
+test_json_reopen (test_sheet.Command.test_json_reopen) ... ok
+test_all_orientations_of_each_pair (test_sheet.Reduction.test_all_orientations_of_each_pair) ... ok
+test_custom_order_and_perimeter_symmetries (test_sheet.Reduction.test_custom_order_and_perimeter_symmetries) ... ok
+test_malformed_input (test_sheet.Reduction.test_malformed_input) ... ok
+test_reconstructed_sheet_and_offsets (test_sheet.Reduction.test_reconstructed_sheet_and_offsets) ... ok
+test_repeat_weight_equal_per_configuration (test_sheet.Reduction.test_repeat_weight_equal_per_configuration) ... ok
+test_reversal_and_repeat_warnings_even_when_reciprocal (test_sheet.Reduction.test_reversal_and_repeat_warnings_even_when_reciprocal) ... ok
+test_equal_resistances_and_unit_scaling (test_sheet.Solver.test_equal_resistances_and_unit_scaling) ... ok
+test_extreme_contrast_manufactured_probability (test_sheet.Solver.test_extreme_contrast_manufactured_probability) ... ok
+test_nonpositive (test_sheet.Solver.test_nonpositive) ... ok
+test_published_foil_rounded_inputs (test_sheet.Solver.test_published_foil_rounded_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.730s
+
+OK
+P15 python3 -B -m unittest discover -s tests -v
+test_all_truncated_prefixes_and_markers (test_opbook.TestCodec.test_all_truncated_prefixes_and_markers) ... ok
+test_cli_roundtrip_and_failure_preserves_destination (test_opbook.TestCodec.test_cli_roundtrip_and_failure_preserves_destination) ... ok
+test_file_and_cache_queries (test_opbook.TestCodec.test_file_and_cache_queries) ... ok
+test_hand_worked_literal_vectors (test_opbook.TestCodec.test_hand_worked_literal_vectors) ... ok
+test_initial_slot_read_can_write_another_slot (test_opbook.TestCodec.test_initial_slot_read_can_write_another_slot) ... ok
+test_ledger_covers_bytes_and_pixels (test_opbook.TestCodec.test_ledger_covers_bytes_and_pixels) ... ok
+test_malformed_streams (test_opbook.TestCodec.test_malformed_streams) ... ok
+test_modular_encoding_and_thresholds (test_opbook.TestCodec.test_modular_encoding_and_thresholds) ... ok
+test_pam_validation (test_opbook.TestCodec.test_pam_validation) ... ok
+test_rgb_header_preserves_unexpected_alpha (test_opbook.TestCodec.test_rgb_header_preserves_unexpected_alpha) ... ok
+test_run_boundaries (test_opbook.TestCodec.test_run_boundaries) ... ok
+test_seeded_roundtrips (test_opbook.TestCodec.test_seeded_roundtrips) ... ok
+test_summary_distinguishes_bytes_and_chunk_count (test_opbook.TestCodec.test_summary_distinguishes_bytes_and_chunk_count) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.172s
+
+OK
+P16 python3 -B -m unittest discover -s tests -v
+test_bad_input_preserves_destination (test_wind.TriangleTests.test_bad_input_preserves_destination) ... ok
+test_cross_current_and_calms (test_wind.TriangleTests.test_cross_current_and_calms) ... ok
+test_independent_forward_and_recover (test_wind.TriangleTests.test_independent_forward_and_recover) ... ok
+test_measured_log_comparison (test_wind.TriangleTests.test_measured_log_comparison) ... ok
+test_published_table_a2 (test_wind.TriangleTests.test_published_table_a2) ... ok
+test_reported_vector_and_wrap (test_wind.TriangleTests.test_reported_vector_and_wrap) ... ok
+test_saved_projections_ground_and_water (test_wind.TriangleTests.test_saved_projections_ground_and_water) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.128s
+
+OK
+Verified 16 project manifests and their evidence paths.

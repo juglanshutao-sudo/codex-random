@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P06",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "Profile Atlas · ICC 标签存储图谱",
+  "name": "Profile Atlas",
+  "category": "C",
+  "core_mechanism": "把 ICC 标签解码为字节区间，区分合法的共用载荷、部分重叠、越界和无主数据。",
+  "purpose": "Color technicians inspect ICC profiles that share or misaddress tag payloads.",
+  "main_user_action": "Map tag records to byte ranges and find aliases, overlaps and out-of-bounds records.",
+  "inputs_outputs": "ICC bytes to auditable tag table with payload ranges, values and diagnostics.",
+  "path": "profile-atlas--3bac--p06",
+  "status": "研发与独立评审通过",
+  "version": "49cd4f5276955c16e6a1ada8ae095c8dfdb0bf88",
+  "run": "python3 profile_atlas.py examples/srgb.icc",
+  "demo": "evidence/clean.txt",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P06/README.md",
+  "reviewers": [
+    "/root/toolsreview"
+  ],
+  "evidence": "LittleCMS 独立核对 28 条原始标签；随附破损样本可定位 16 字节重叠。",
+  "reference_comparison": "evidence/development.md",
+  "exploratory": false,
+  "demand_evidence": "evidence/development.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ]
+}

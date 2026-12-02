@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P06",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_damage (test_map.TestMap.test_damage) ... ok\ntest_differential (test_map.TestMap.test_differential) ... ok\ntest_gnu_long_link (test_map.TestMap.test_gnu_long_link) ... ok\ntest_overridden_bad_numeric_header (test_map.TestMap.test_overridden_bad_numeric_header) ... ok\ntest_projection_and_record_queries (test_map.TestMap.test_projection_and_record_queries) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nOK\n"
+    }
+  ]
+}

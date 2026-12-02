@@ -1,0 +1,75 @@
+test_changed_metadata_or_members_reopen_case (test_worksheet.WorksheetTests.test_changed_metadata_or_members_reopen_case) ... FAIL
+test_decision_survives_input_and_record_reordering (test_worksheet.WorksheetTests.test_decision_survives_input_and_record_reordering) ... FAIL
+test_malformed_and_duplicate_decisions_do_not_write_report (test_worksheet.WorksheetTests.test_malformed_and_duplicate_decisions_do_not_write_report) ... FAIL
+test_removed_cases_and_new_keys_remain_visible (test_worksheet.WorksheetTests.test_removed_cases_and_new_keys_remain_visible) ... FAIL
+
+======================================================================
+FAIL: test_changed_metadata_or_members_reopen_case (test_worksheet.WorksheetTests.test_changed_metadata_or_members_reopen_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 50, in test_changed_metadata_or_members_reopen_case
+    self.initialize()
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 24, in initialize
+    sheet = self.sheet(self.xml, self.loc)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 16, in sheet
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: folio.py [-h] [--json] [--output OUTPUT] [--fail-on-findings]
+                files [files ...]
+folio.py: error: unrecognized arguments: --worksheet
+
+
+======================================================================
+FAIL: test_decision_survives_input_and_record_reordering (test_worksheet.WorksheetTests.test_decision_survives_input_and_record_reordering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 42, in test_decision_survives_input_and_record_reordering
+    self.initialize()
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 24, in initialize
+    sheet = self.sheet(self.xml, self.loc)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 16, in sheet
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: folio.py [-h] [--json] [--output OUTPUT] [--fail-on-findings]
+                files [files ...]
+folio.py: error: unrecognized arguments: --worksheet
+
+
+======================================================================
+FAIL: test_malformed_and_duplicate_decisions_do_not_write_report (test_worksheet.WorksheetTests.test_malformed_and_duplicate_decisions_do_not_write_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 77, in test_malformed_and_duplicate_decisions_do_not_write_report
+    sheet = self.initialize()
+            ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 24, in initialize
+    sheet = self.sheet(self.xml, self.loc)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 16, in sheet
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: folio.py [-h] [--json] [--output OUTPUT] [--fail-on-findings]
+                files [files ...]
+folio.py: error: unrecognized arguments: --worksheet
+
+
+======================================================================
+FAIL: test_removed_cases_and_new_keys_remain_visible (test_worksheet.WorksheetTests.test_removed_cases_and_new_keys_remain_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 65, in test_removed_cases_and_new_keys_remain_visible
+    sheet = self.initialize()
+            ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 24, in initialize
+    sheet = self.sheet(self.xml, self.loc)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-current/folio-sort--c1d9afb7--p05/tests/test_worksheet.py", line 16, in sheet
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: folio.py [-h] [--json] [--output OUTPUT] [--fail-on-findings]
+                files [files ...]
+folio.py: error: unrecognized arguments: --worksheet
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.201s
+
+FAILED (failures=4)

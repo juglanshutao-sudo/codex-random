@@ -85,13 +85,27 @@ def footer(s,spec):
     s.text(x+46,base-14,"20 mm",3,"mono",anchor="end")
 
 
+def rim_steps(spec):
+    """Finest interval with at least 1 mm between centrelines at the inner rim."""
+    steps = []
+    for hour in range(6, 18):
+        for step in (15, 30, 60):
+            rays = [direction(spec.latitude, hour + m / 60) for m in range(0, 61, step)]
+            clearance = min(math.dist(a, b) for a, b in zip(rays, rays[1:]))
+            if clearance * (.945 * spec.radius) >= 1.0:
+                break
+        steps.append(step)
+    return steps
+
+
 def face(spec):
     s = Sheet(*PAGES[spec.paper])
     header(s,spec,"01","Horizontal sundial")
     cx,r = s.w/2,spec.radius
     cy = 61+r
     s.text(cx,48,"TRUE "+spec.pole,3.05,"bold",TEAL,"middle")
-    s.line(cx,56.5,cx,51,ink=TEAL,width=.58)
+    noon_above = spec.run >= .835*r
+    s.line(cx,53 if noon_above else 56.5,cx,51,ink=TEAL,width=.58)
     chevron(s,cx,50.4)
     outline = points_on_arc(cx,cy,r)+[(cx+r,cy+12),(cx+r-8,cy+20),
                                       (cx-r+8,cy+20),(cx-r,cy+12)]
@@ -105,8 +119,12 @@ def face(spec):
         label = (cx+r*.876*dx, cy+r*.876*dy)
         if all(abs(label[0]-x)>7.7 or abs(label[1]-y)>4.7 for x,y in printed):
             printed.append(label)
-            s.text(*[label[0],label[1]+1.5],f"{h:02d}",4.6,"serif",INK,"middle")
+            label_y = 59.5 if h==12 and noon_above else label[1]+1.5
+            s.text(label[0],label_y,f"{h:02d}",4.6,"serif",INK,"middle")
+    steps = rim_steps(spec)
     for i in range(49):
+        if i < 48 and (i % 4) * 15 % steps[i // 4]:
+            continue
         h = 6+i/4
         dx,dy = direction(spec.latitude,h)
         def at(factor):
@@ -124,15 +142,23 @@ def face(spec):
     s.text(cx+r-6,cy+10,right,2.8,"bold",TEAL,"end")
     s.text(cx,cy+9,"A",3.25,"bold",RUST,"middle")
     s.text(cx,cy+16,"A P P A R E N T   S O L A R   T I M E",2.55,"mono",INK,"middle")
-    y = max(cy+31,183)
-    s.text(13,y,"Setting the dial",6.1,"serif")
-    s.text(13,y+8,"Lay the plate level. Point its arrow to geographic "+spec.pole.lower()+".",3.6)
-    s.text(13,y+14,"Seat the low tip at A. The tall end stands on the copper crossbar.",3.6)
-    s.line(13,y+20,s.w-13,y+20,ink=LIGHT)
-    s.text(13,y+28,"Reading a shadow",5.35,"serif")
-    s.text(13,y+35,"Follow the shadow edge from A. Outer ticks divide each hour into quarters.",3.55)
-    s.text(13,y+41,"Read in direct sun, 06 to 18 solar hours. Civil time also depends on longitude,",3.55)
-    s.text(13,y+46.2,"the equation of time and any daylight-saving adjustment.",3.55)
+    y = max(cy+30,177)
+    s.text(13,y,"Setting the dial",5.9,"serif")
+    s.text(13,y+7,"Level the plate. Point the arrow to geographic "+spec.pole.lower()+".",3.5)
+    s.text(13,y+12.5,"Seat the low tip at A with the upright on the copper crossbar.",3.5)
+    s.line(13,y+17,s.w-13,y+17,ink=LIGHT)
+    s.text(13,y+24,"Reading the rim",5.3,"serif")
+    s.text(13,y+30,"Extend the shadow from A. Count whole-hour rays from 12, then use the ticks.",3.42)
+    s.text(13,y+35,"For the hour starting below, each space between rim ticks equals the step shown.",3.42)
+    left, pitch = 45, (s.w-58)/12
+    s.text(13,y+43,"HOUR",2.9,"bold",TEAL)
+    s.text(13,y+50,"STEP (min)",2.9,"bold",TEAL)
+    for k,step in enumerate(steps):
+        x = left+(k+.5)*pitch
+        s.text(x,y+43,f"{6+k:02d}",3.15,"mono",INK,"middle")
+        s.text(x,y+50,str(step),3.25,"bold",TEAL,"middle")
+    s.line(13,y+45,s.w-13,y+45,ink=LIGHT)
+    s.text(13,y+57,"Sunlit hours only. Longitude, equation of time and daylight saving affect civil time.",3.15)
     footer(s,spec)
     return s
 

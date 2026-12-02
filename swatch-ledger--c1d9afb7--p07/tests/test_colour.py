@@ -23,3 +23,15 @@ class ColourDifferenceTests(unittest.TestCase):
         value = delta_e_00([48.99183622, -0.10561667, 400.65619925],
                            [50.65907324, -0.11671910, 402.82235718])
         self.assertAlmostEqual(value, 1.6709303, places=6)
+
+    def test_high_precision_antipodal_fixtures(self):
+        import csv
+        with Path(__file__).with_name("antipodes.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            first = (50, float(row["a1"]), float(row["b1"]))
+            second = (50, float(row["a2"]), float(row["b2"]))
+            for left, right in [(first, second), (second, first)]:
+                with self.subTest(left=left, right=right):
+                    self.assertAlmostEqual(delta_e_00(left, right), float(row["delta_e_00"]), delta=2e-12)

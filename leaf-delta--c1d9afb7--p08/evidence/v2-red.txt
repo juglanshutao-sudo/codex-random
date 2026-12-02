@@ -1,0 +1,52 @@
+test_destination_symlinks_have_explicit_semantics (test_publication.Publication.test_destination_symlinks_have_explicit_semantics) ... FAIL
+test_existing_snapshot_and_external_notes_survive_default (test_publication.Publication.test_existing_snapshot_and_external_notes_survive_default) ... FAIL
+test_failed_explicit_replacement_preserves_complete_old_snapshot (test_publication.Publication.test_failed_explicit_replacement_preserves_complete_old_snapshot) ... FAIL
+test_simultaneous_publish_has_one_winner (test_publication.Publication.test_simultaneous_publish_has_one_winner) ... FAIL
+
+======================================================================
+FAIL: test_destination_symlinks_have_explicit_semantics (test_publication.Publication.test_destination_symlinks_have_explicit_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_publication.py", line 100, in test_destination_symlinks_have_explicit_semantics
+    self.assertEqual(self.invoke("scan", self.tree, self.dest).returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_existing_snapshot_and_external_notes_survive_default (test_publication.Publication.test_existing_snapshot_and_external_notes_survive_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_publication.py", line 86, in test_existing_snapshot_and_external_notes_survive_default
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_failed_explicit_replacement_preserves_complete_old_snapshot (test_publication.Publication.test_failed_explicit_replacement_preserves_complete_old_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_publication.py", line 135, in test_failed_explicit_replacement_preserves_complete_old_snapshot
+    self.assertIn("unsupported", result.stderr)
+AssertionError: 'unsupported' not found in 'usage: leafdelta.py [-h] {scan,diff} ...\nleafdelta.py: error: unrecognized arguments: --replace\n'
+
+======================================================================
+FAIL: test_simultaneous_publish_has_one_winner (test_publication.Publication.test_simultaneous_publish_has_one_winner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-current/leaf-delta--c1d9afb7--p08/tests/test_publication.py", line 124, in test_simultaneous_publish_has_one_winner
+    self.assertEqual(sorted(code for _,code in results), [0,2])
+AssertionError: Lists differ: [0, 0] != [0, 2]
+
+First differing element 1:
+0
+2
+
+- [0, 0]
+?     ^
+
++ [0, 2]
+?     ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.247s
+
+FAILED (failures=4)

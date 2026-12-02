@@ -1,0 +1,100 @@
+{
+  "known_hits": 2048,
+  "known_recordings": 93,
+  "category_counts": {
+    "metal": 727,
+    "ceramic": 293,
+    "wood": 758,
+    "carpet": 270
+  },
+  "closed_set_balanced_accuracy": 0.6509620104101304,
+  "envelope_only_balanced_accuracy": 0.38412737490889415,
+  "recording_equal_accuracy": 0.6742565059975486,
+  "confusion_rows_true_cols_candidate": [
+    [
+      189,
+      3,
+      13,
+      65
+    ],
+    [
+      4,
+      184,
+      75,
+      30
+    ],
+    [
+      5,
+      107,
+      448,
+      167
+    ],
+    [
+      87,
+      28,
+      143,
+      500
+    ]
+  ],
+  "label_order": [
+    "carpet",
+    "ceramic",
+    "metal",
+    "wood"
+  ],
+  "known_accepted": 1067,
+  "known_coverage": 0.52099609375,
+  "accepted_accuracy": 0.7806935332708529,
+  "unknown_hits": 690,
+  "unknown_rejected": 361,
+  "unknown_by_label": {
+    "cloth": {
+      "total": 125,
+      "rejected": 87
+    },
+    "dirt": {
+      "total": 4,
+      "rejected": 4
+    },
+    "drywall": {
+      "total": 46,
+      "rejected": 16
+    },
+    "glass": {
+      "total": 79,
+      "rejected": 43
+    },
+    "grass": {
+      "total": 3,
+      "rejected": 3
+    },
+    "leaf": {
+      "total": 1,
+      "rejected": 1
+    },
+    "paper": {
+      "total": 174,
+      "rejected": 78
+    },
+    "plastic": {
+      "total": 164,
+      "rejected": 83
+    },
+    "plastic-bag": {
+      "total": 5,
+      "rejected": 2
+    },
+    "rock": {
+      "total": 43,
+      "rejected": 23
+    },
+    "tile": {
+      "total": 45,
+      "rejected": 20
+    },
+    "water": {
+      "total": 1,
+      "rejected": 1
+    }
+  }
+}

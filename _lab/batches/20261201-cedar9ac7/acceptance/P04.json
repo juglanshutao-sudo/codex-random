@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P04",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_cli (test_toll.TollTest.test_cli) ... ok\ntest_csv (test_toll.TollTest.test_csv) ... ok\ntest_exhaustive (test_toll.TollTest.test_exhaustive) ... ok\ntest_isolated_repairs (test_toll.TollTest.test_isolated_repairs) ... ok\ntest_ties_and_precision (test_toll.TollTest.test_ties_and_precision) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.194s\n\nOK\n"
+    }
+  ]
+}

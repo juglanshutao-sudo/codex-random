@@ -1,0 +1,91 @@
+{
+  "bits_per_symbol": "7/4",
+  "books": {
+    "L": {
+      "clean_bits": "110101100111100",
+      "damaged_bits": "10101100111100",
+      "deleted_bit": "1",
+      "true_boundaries": [
+        0,
+        3,
+        5,
+        8,
+        9,
+        12,
+        14,
+        15
+      ],
+      "damaged_boundaries": [
+        0,
+        2,
+        4,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "decoded": [
+        "B",
+        "B",
+        "C",
+        "A",
+        "D",
+        "B",
+        "A"
+      ],
+      "unfinished_suffix": "",
+      "drop": 1,
+      "horizon": 12,
+      "available_followup": 12,
+      "delay": 1,
+      "true_hit": 3,
+      "damaged_hit": 2,
+      "censor": null
+    },
+    "M": {
+      "clean_bits": "100111000101110",
+      "damaged_bits": "10111000101110",
+      "deleted_bit": "0",
+      "true_boundaries": [
+        0,
+        3,
+        5,
+        8,
+        9,
+        12,
+        14,
+        15
+      ],
+      "damaged_boundaries": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "decoded": [
+        "D",
+        "B",
+        "A",
+        "A",
+        "A",
+        "D",
+        "B",
+        "A"
+      ],
+      "unfinished_suffix": "",
+      "drop": 1,
+      "horizon": 12,
+      "available_followup": 12,
+      "delay": 6,
+      "true_hit": 8,
+      "damaged_hit": 7,
+      "censor": null
+    }
+  }
+}

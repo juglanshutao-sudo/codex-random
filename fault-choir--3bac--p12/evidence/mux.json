@@ -1,0 +1,277 @@
+{
+  "input_order": [
+    "s",
+    "a",
+    "b"
+  ],
+  "output_order": [
+    "y"
+  ],
+  "supplied": [
+    "000"
+  ],
+  "additional": [
+    "001",
+    "110",
+    "101",
+    "010",
+    "100"
+  ],
+  "batch": [
+    "000",
+    "001",
+    "110",
+    "101",
+    "010",
+    "100"
+  ],
+  "search": {
+    "tested": 8,
+    "domain": 8,
+    "exhaustive": true
+  },
+  "compaction": {
+    "distinct_nonempty_pair_masks": 7,
+    "minimum_additions_proven_in_pool": true
+  },
+  "initial_classes": [
+    [
+      "healthy",
+      "s/0",
+      "s/1",
+      "a/0",
+      "a/1",
+      "b/0",
+      "y/0",
+      "left/0",
+      "right/0",
+      "ns/0",
+      "ns/1"
+    ],
+    [
+      "b/1",
+      "y/1",
+      "left/1",
+      "right/1"
+    ]
+  ],
+  "final_classes": [
+    [
+      "healthy"
+    ],
+    [
+      "a/1"
+    ],
+    [
+      "ns/1"
+    ],
+    [
+      "s/0"
+    ],
+    [
+      "a/0",
+      "left/0"
+    ],
+    [
+      "s/1"
+    ],
+    [
+      "b/0",
+      "right/0",
+      "ns/0"
+    ],
+    [
+      "y/0"
+    ],
+    [
+      "b/1"
+    ],
+    [
+      "y/1",
+      "left/1",
+      "right/1"
+    ]
+  ],
+  "initial_tied_pairs": 61,
+  "final_tied_pairs": 7,
+  "final_ties": "equivalent",
+  "matrix": {
+    "healthy": {
+      "outputs": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "000000"
+    },
+    "s/0": {
+      "outputs": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "detection": "001100"
+    },
+    "s/1": {
+      "outputs": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      "detection": "010010"
+    },
+    "a/0": {
+      "outputs": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "001000"
+    },
+    "a/1": {
+      "outputs": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      "detection": "000101"
+    },
+    "b/0": {
+      "outputs": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "010000"
+    },
+    "b/1": {
+      "outputs": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      "detection": "100010"
+    },
+    "y/0": {
+      "outputs": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "011000"
+    },
+    "y/1": {
+      "outputs": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "detection": "100111"
+    },
+    "left/0": {
+      "outputs": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "001000"
+    },
+    "left/1": {
+      "outputs": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "detection": "100111"
+    },
+    "right/0": {
+      "outputs": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "010000"
+    },
+    "right/1": {
+      "outputs": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "detection": "100111"
+    },
+    "ns/0": {
+      "outputs": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "detection": "010000"
+    },
+    "ns/1": {
+      "outputs": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "detection": "000100"
+    }
+  },
+  "pair": {
+    "labels": [
+      "s/0",
+      "healthy"
+    ],
+    "status": "distinguished",
+    "vector": "110",
+    "responses": [
+      "0",
+      "1"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+source  λa b.(λx.λw.x (w a)) (λz.b z v0)
+strategy outer  |  budget 1
+[0] λv1.λv2.(λv3.λv4.v3 (v4 v1)) (λv3.v2 v3 v0)    FV = {v0}
+    index  λ.λ.(λ.λ.#1 (#0 #3)) (λ.#1 #0 'v0)
+    β @ root.B.B   λv1.λv2.⟦(λv3.λv4.v3 (v4 v1)) (λv3.v2 v3 v0)⟧
+    function  λv3.λv4.v3 (v4 v1)
+    argument  λv3.v2 v3 v0   index λ.#1 #0 'v0   global free = {v0}
+    replace   root.B.B.L.B.B.L #1 → root.B.B.B.L λ.#2 #0 'v0   |   crossed 1 binder
+    reindex   root.B.B.L.B.B.R.R #3 → root.B.B.B.R.R #2   |   one binder removed
+frame 0  |  reduce  |  0 β steps taken
+complete trace  |  step_limit  |  1 β steps

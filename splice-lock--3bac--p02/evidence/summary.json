@@ -1,0 +1,31 @@
+{
+  "pairs": 2048,
+  "books": {
+    "L": {
+      "tail4": 52,
+      "censored12": 0,
+      "capped_sum": 2534,
+      "capped_mean": "1267/1024"
+    },
+    "M": {
+      "tail4": 502,
+      "censored12": 56,
+      "capped_sum": 6063,
+      "capped_mean": "6063/2048"
+    }
+  },
+  "H1_supported": true,
+  "H2_supported": true,
+  "M_minus_L_capped_mean": "3529/2048",
+  "paired_capped_comparison": {
+    "L_faster": 906,
+    "tied_at_cap": 1050,
+    "M_faster": 92
+  },
+  "exhaustive": {
+    "messages": 256,
+    "book_deletion_cases": 4608,
+    "oracle_disagreements": 0,
+    "censored_at_eof": 1331
+  }
+}

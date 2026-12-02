@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P01",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "Arc Design · 短圆弧布点",
+  "name": "Arc Design",
+  "category": "F",
+  "core_mechanism": "固定圆拟合器和 32 次触测，比较三个重复点位与均匀取点的半径精度。",
+  "purpose": "Metrology researchers choose where to acquire a fixed number of points on a known partial aperture.",
+  "main_user_action": "Design acquisition locations and compare radius information under one fixed estimator.",
+  "inputs_outputs": "Angle design, aperture, seed and noise model to paired errors and stratified design comparison.",
+  "path": "arc-design--3bac--p01",
+  "status": "研发与独立评审通过",
+  "version": "7908993f516569728601acf819a6b6806ee8e62b",
+  "run": "python -B arc_design.py sample --span 60 --scenario site --trial 7",
+  "demo": "evidence/design-study.png",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P01/README.md",
+  "reviewers": [
+    "/root/science",
+    "/root/method",
+    "/root/reproduce"
+  ],
+  "evidence": "9 种条件、4,608 对试验。理想噪声下损失降 35.2%，加入共享点位误差后排序反转。",
+  "reference_comparison": "REFERENCES.md",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}

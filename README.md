@@ -2,6 +2,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[批次 20261201-c1d9afb7 · 16 项作品、运行入口和独立复验](_lab/batches/20261201-c1d9afb7/report.md)
+
 [Heliograph 的 16 项交付、演示与独立复验](_lab/batches/20261201-heliograph-4e0021/report.md)
 
 [潮间盐田、晚祷窗花与同批 16 项作品](_lab/batches/20261201-a9e47c31/report.md)
@@ -131,3 +133,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [同岁线 · Ring Register](sapwood-register/) — 点选木材截面上的窄轮，移动参照年表，为三份模拟木样找出生长年代，并导出附逐年毫米读数的 SVG 观测记录。下载项目内的 `index.html` 即可离线使用。
 
 [本批 16 个项目的实测结果、源码与独立评审（20261201-c345d13252）](_lab/batches/20261201-c345d13252/report.md)
+
+[20261201-3bac1db6 · 16 个项目与复现入口](_lab/batches/20261201-3bac1db6/README.md)

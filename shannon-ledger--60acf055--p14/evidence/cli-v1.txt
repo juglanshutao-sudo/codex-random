@@ -1,0 +1,95 @@
+$ python3 -B stages/v0_probe.py
+offset-gaps: root=4 decisions=3 truth_models=16 edge_count=16
+constant: root=1 decisions=0 truth_models=32 edge_count=32
+empty-universe: root=1 decisions=0 truth_models=1 edge_count=1
+[exit 0]
+
+$ python3 -B ledger.py examples/demorgan.json --nodes
+L = !(rain | wind)
+R = !rain & !wind
+Universe: 16 assignments
+
+Order: idle < rain < wind < audit
+Equivalent
+function     root   decisions   models
+left            6           2   4
+right           6           2   4
+difference      0           0   0
+Distinct allocated decisions: 6; Apply cache entries: 12
+ id   level   variable          low  high   suffix models    [0=false, 1=true]
+  5       2   wind              1     0   2
+  6       1   rain              5     0   2
+[exit 0]
+
+$ python3 -B ledger.py examples/release-gate.json
+L = complete & (signed | waiver)
+R = (complete & signed) | waiver
+Universe: 16 assignments
+
+Order: logged < complete < signed < waiver
+Different
+function     root   decisions   models
+left            6           3   6
+right           8           3   10
+difference      9           2   4
+Distinct allocated decisions: 8; Apply cache entries: 13
+Witness: logged=0 complete=0 signed=0 waiver=1  =>  L=0, R=1
+
+Order: waiver < signed < complete < logged
+Different
+function     root   decisions   models
+left            7           3   6
+right           8           3   10
+difference     10           2   4
+Distinct allocated decisions: 9; Apply cache entries: 15
+Witness: waiver=1 signed=0 complete=0 logged=0  =>  L=0, R=1
+[exit 0]
+
+$ python3 -B ledger.py examples/word-equality.json
+L = (x0 <-> y0) & (x1 <-> y1) & (x2 <-> y2) & (x3 <-> y3) & (x4 <-> y4)
+R = !((x0 ^ y0) | (x1 ^ y1) | (x2 ^ y2) | (x3 ^ y3) | (x4 ^ y4))
+Universe: 1024 assignments
+
+Order: x0 < y0 < x1 < y1 < x2 < y2 < x3 < y3 < x4 < y4
+Equivalent
+function     root   decisions   models
+left           51          15   32
+right          51          15   32
+difference      0           0   0
+Distinct allocated decisions: 85; Apply cache entries: 126
+
+Order: x0 < x1 < x2 < x3 < x4 < y0 < y1 < y2 < y3 < y4
+Equivalent
+function     root   decisions   models
+left          181          93   32
+right         181          93   32
+difference      0           0   0
+Distinct allocated decisions: 345; Apply cache entries: 480
+[exit 0]
+
+$ python3 -B ledger.py examples/word-equality.json --max-nodes 100
+L = (x0 <-> y0) & (x1 <-> y1) & (x2 <-> y2) & (x3 <-> y3) & (x4 <-> y4)
+R = !((x0 ^ y0) | (x1 ^ y1) | (x2 ^ y2) | (x3 ^ y3) | (x4 ^ y4))
+Universe: 1024 assignments
+
+Order: x0 < y0 < x1 < y1 < x2 < y2 < x3 < y3 < x4 < y4
+Equivalent
+function     root   decisions   models
+left           51          15   32
+right          51          15   32
+difference      0           0   0
+Distinct allocated decisions: 85; Apply cache entries: 126
+
+Order: x0 < x1 < x2 < x3 < x4 < y0 < y1 < y2 < y3 < y4
+Undetermined: node budget 100 exhausted
+[exit 3]
+
+$ python3 -B ledger.py examples/demorgan.json --order wind
+input error: order must be a permutation of variables
+[exit 2]
+
+$ python3 -B oracle.py
+256 truth tables x 6 orders: 1536 canonical DNF/CNF pairs
+12288 exported-graph truth values match the bit-mask oracle
+[exit 0]
+

@@ -1,0 +1,19 @@
+{
+  "project": "20261201-cedar9ac7-P11",
+  "archive_commit": "7a6e4327",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_ambiguous_and_impossible_fills_explain_failure (test_stitch.CompilerTests.test_ambiguous_and_impossible_fills_explain_failure) ... ok\ntest_check_rejects_bad_counts_sides_and_nested_syntax (test_stitch.CompilerTests.test_check_rejects_bad_counts_sides_and_nested_syntax) ... ok\ntest_demo_and_invalid_trace (test_stitch.CompilerTests.test_demo_and_invalid_trace) ... ok\ntest_error_caret_points_to_repeated_operation (test_stitch.CompilerTests.test_error_caret_points_to_repeated_operation) ... ok\ntest_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops (test_stitch.CompilerTests.test_fill_keeps_both_edges_across_sizes_and_counts_consumed_loops) ... ok\ntest_fill_solves_using_inputs_even_when_output_grows (test_stitch.CompilerTests.test_fill_solves_using_inputs_even_when_output_grows) ... ok\ntest_long_title_wraps_and_reserves_title_height (test_stitch.CompilerTests.test_long_title_wraps_and_reserves_title_height) ... ok\ntest_nested_fixed_repeats_account_for_every_stitch (test_stitch.CompilerTests.test_nested_fixed_repeats_account_for_every_stitch) ... ok\ntest_split_merge_turn_and_yarn_over_origins (test_stitch.CompilerTests.test_split_merge_turn_and_yarn_over_origins) ... ok\ntest_svg_row_geometry_and_split_group (test_stitch.CompilerTests.test_svg_row_geometry_and_split_group) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.615s\n\nOK\n"
+    }
+  ]
+}

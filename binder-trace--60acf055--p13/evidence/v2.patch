@@ -1,0 +1,33 @@
+--- a/binder.py
++++ b/binder.py
+@@ -42,7 +42,10 @@
+         if row["selected"] is not None:
+             label = "β" if row["action"] == "reduce" else "pending"
+             print(f"    {label} @ {row['selected']}   {row['focus']}")
+-    print(f"{data['status']}  |  {len(data['frames']) - 1} β steps")
++    if only is not None:
++        row = data["frames"][only]
++        print(f"frame {only}  |  {row['action']}  |  {only} β steps taken")
++    print(f"complete trace  |  {data['status']}  |  {len(data['frames']) - 1} β steps")
+ 
+ 
+ def read_utf8(path, limit):
+@@ -53,8 +56,17 @@
+     return data
+ 
+ 
++def unique_fields(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError(f"duplicate trace field {key!r}")
++        result[key] = value
++    return result
++
++
+ def replay(path):
+-    saved = json.loads(read_utf8(path, 96_000_000))
++    saved = json.loads(read_utf8(path, 96_000_000), object_pairs_hook=unique_fields)
+     if not isinstance(saved, dict) or saved.get("format") != FORMAT:
+         raise ValueError(f"expected {FORMAT} trace")
+     if not isinstance(saved.get("source"), str):

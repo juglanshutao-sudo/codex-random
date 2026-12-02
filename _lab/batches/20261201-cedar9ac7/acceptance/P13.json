@@ -1,0 +1,17 @@
+{
+  "project": "20261201-cedar9ac7-P13",
+  "archive_commit": "2de81270ec7e6fd1c32cc733bb5e0aa1260c9a5f",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "verify.py",
+        "evidence/order10-family.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"verified\": true, \"order\": 10, \"optimal_length\": 55, \"excluded_lengths_through\": 54, \"prefixes_visited\": 2821332, \"reflection_classes\": 1}\n",
+      "stderr": ""
+    }
+  ]
+}

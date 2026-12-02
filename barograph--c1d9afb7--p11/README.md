@@ -1,10 +1,10 @@
 # Barograph · 节奏裁谱
 
-为打击乐排练和节奏课堂制作可裁切的小节卡。一行文字写一个小节，一到三个声部可以在同一个小节里对奏。Barograph 按音符密度和实际纸宽换行，共同起拍在各声部垂直对齐。沿虚线裁开后，小节号可用来恢复顺序。
+为打击乐排练和节奏课堂制作可裁切的小节卡。一行文字写一个小节，一到三个声部可以在同一个小节里对奏。Barograph 按音符密度和实际纸宽换行，共同起拍在各声部垂直对齐。沿虚线裁开后，小节号可用来恢复顺序，每条谱线保留完整声部名，卡面保留拍号和设定的速度。
 
-[打开 A4 印刷样张](examples/relay.pdf) · [查看可缩放 SVG](examples/relay.svg) · [编辑原创谱源](examples/relay.rhythm)
+[打开 A4 印刷样张](examples/relay.pdf) · [查看可缩放 SVG](examples/relay.svg) · [编辑原创谱源](examples/relay.rhythm) · [试听分声道演练](examples/relay.ogg) · [下载分轨 MIDI](examples/relay.mid)
 
-![《Hand to Hand》双声部节奏卡的 A4 样张](evidence/relay-v1.png)
+![《Hand to Hand》双声部节奏卡的 A4 样张](evidence/relay.png)
 
 ## 第一次出谱
 
@@ -23,6 +23,17 @@ python3 barograph.py practice.rhythm page-2.svg --paper letter --margin 28 --pag
 ```
 
 HTML 把整册 SVG 嵌入单个离线文件。用浏览器打印或另存 PDF，选择相同纸型、实际大小或 100%、无边距、关闭页眉页脚。用尺核对页底两端刻线的距离为 30 mm。单个 SVG 一次只包含一页，多页乐谱须指定页号。默认 A4、四边 16 mm，可选 Letter 及 8 至 35 mm 页边距。输入有误时命令报告行号、小节和声部，保留上一次成功的输出。
+
+## 跟谱演练
+
+```sh
+python3 barograph.py practice.rhythm practice.mid
+python3 barograph.py practice.rhythm practice.wav
+```
+
+两个文件先给一小节预备拍，随后按印刷小节号演奏。MIDI 使用 480 PPQ，导入支持通用 MIDI 的音序器后可以看到节拍轨、各声部轨和 M01 起的小节标记。可以单独静音一个声部再跟谱演奏。声部依顺序借用拍手、边击和高音邦戈作为排练音色。第一拍重音，复合拍按附点四分音符给拍。速度取谱头的每分钟四分音符数，省略时演练取 96。
+
+WAV 是 22.05 kHz、16 位的立体声。左声道放节奏合奏，右声道放节拍器。将播放器声像调向右侧可只听节拍，调向左侧可只听乐段。发布用的 Ogg 试听由相同 WAV 压缩得到。修改时值后，重跑印刷和演练命令即可得到同一版谱。
 
 ## 谱源
 
@@ -43,7 +54,7 @@ tempo: 80
 
 ## 排版与验证
 
-程序将声部时间合并为整数时间点。每个时间列有最小净空和按时值平方根变化的理想间距。动态规划在所有可容纳的整小节边界间选择总代价最低的路径，压缩比同等比例的拉伸代价高，末行允许留白。每张卡依其节奏获得可变宽度，内部各列按剩余弹性分配实际距离。SVG 坐标与毫米一一对应。
+程序将声部时间合并为整数时间点。每个卡片先给完整声部名预留物理宽度，文字和单线谱分别占用空间。每个时间列有最小净空和按时值平方根变化的理想间距。动态规划在所有可容纳的整小节边界间选择总代价最低的路径，压缩比同等比例的拉伸代价高，末行允许留白。每张卡依其节奏获得可变宽度，内部各列按剩余弹性分配实际距离。SVG 坐标与毫米一一对应。
 
 ```sh
 python3 -B -m unittest discover -s tests -v
@@ -51,8 +62,12 @@ python3 -B tests/probe.py
 python3 -B tests/workflow.py
 ```
 
+可选的 `python3 -B tests/label_proof.py` 调用 Inkscape 测量长声部名字形边界。安装校验依赖 `mido==1.3.3` 后运行 `python3 -B tests/audit_rehearsal.py`，独立解析实际 MIDI、读取 WAV 波形，并与源谱及两个纸型上的可见音符比较。Mido 只在这项校验中使用。
+
 八小节穷举、失败恢复、逐页导出和实测 PDF 页面框的详情见[阶段记录](docs/iterations.md)。使用情境与三项对照见[设计依据](docs/design.md)。纸张验证覆盖数字页面框与渲染图。实际打印机的缩放须用页底校准线确认。
 
 ## 来源与许可
 
-本目录的 Python、节奏语法、记谱图形及《Hand to Hand》均为本项目原创，使用 [MIT 许可证](LICENSE)。运行时仅依赖 Python 标准库。可编辑 SVG 使用系统衬线、无衬线和等宽字体；示例 PDF 由 Inkscape 渲染为路径，预览图由 Poppler 输出。没有随项目分发字体文件、第三方曲谱或教学卡。
+本目录的 Python、节奏语法、记谱图形及《Hand to Hand》均为本项目原创，使用 [MIT 许可证](LICENSE)。运行时仅依赖 Python 标准库。可编辑 SVG 使用系统衬线、无衬线和等宽字体；示例 PDF 由 Inkscape 渲染为路径，预览图由 Poppler 输出。演练声音由原创振荡器和确定性噪声合成，Ogg 试听用 FFmpeg 编码。Mido 的 MIT 许可适用于可选的独立校验库。没有随项目分发字体文件、第三方曲谱或教学卡。
+
+[独立审查、版本与复验结果](REVIEW.md)

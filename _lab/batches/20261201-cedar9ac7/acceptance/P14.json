@@ -1,0 +1,16 @@
+{
+  "project": "20261201-cedar9ac7-P14",
+  "archive_commit": "2de81270ec7e6fd1c32cc733bb5e0aa1260c9a5f",
+  "independent_run": "fresh directory from git archive; Linux x86_64",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "reference_check.py"
+      ],
+      "exit": 0,
+      "stdout": "729 complete three-candidate profiles, every ranking weighted 0..2: PASS\n320 seed=140927 rank/DAG profiles under both policies, all pair certificates: PASS\n45-voter 5x5 strongest matrix and 9-voter paper matrix/co-winners: PASS\n",
+      "stderr": ""
+    }
+  ]
+}

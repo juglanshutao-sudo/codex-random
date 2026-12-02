@@ -9,7 +9,7 @@
   "main_user_action": "本地化维护者复现编译后消息目录查询",
   "core_mechanism": "解码GNU MO双端序字符串索引与磁盘散列表，模拟gettext探测序列并与二分查找对照",
   "category": "C",
-  "title": "mo-hash-trail",
+  "title": "MO 槽位追踪器",
   "inputs_outputs": "MO文件与msgid→槽位路径、命中与构建异常",
   "status": "已通过研发与独立审查",
   "version": "V3",
@@ -30,5 +30,12 @@
     "evidence/v3-gtk-layout.json",
     "evidence/v3-layout.json"
   ],
-  "verified_tree_commit": "3c8e0f706dab203f0c8e2e60119c31d94e4ddab0"
+  "verified_tree_commit": "3c8e0f706dab203f0c8e2e60119c31d94e4ddab0",
+  "quota": {
+    "research": false,
+    "documented_demand": true
+  },
+  "demand_driven": true,
+  "demand_evidence": "README.md",
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
 }
