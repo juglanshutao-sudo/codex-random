@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slot": "P13",
+  "project_id": "20261201-fadabdc2-P13",
+  "batch_id": "20261201-fadabdc2",
+  "title": "Press Trace",
+  "path": "press-trace--fadabdc2--p13",
+  "category": "D",
+  "owner": "/root/p13",
+  "audience": "编舞及舞台走位设计者",
+  "main_user_action": "编写舞者队形关键位及换位，自动排练和导出走位谱",
+  "core_mechanism": "在直线或分段轨迹上求同时刻最小间距与最近相遇时间并生成走位图",
+  "inputs_outputs": "舞者位置和拍点→轨迹分镜、碰面报告与可打印图谱",
+  "version": "V3",
+  "status": "已完成",
+  "research": false,
+  "demand_driven": true,
+  "code_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043",
+  "run": "python3 -B press_trace.py rehearse examples/exchange.json --count 3.5",
+  "verify_command": "python3 -B verify.py",
+  "demo": "evidence/long-route.pdf",
+  "evidence": "evidence/verification.txt",
+  "stages": "docs/stages.md",
+  "review": "docs/review.md",
+  "reviews": [
+    {
+      "reviewer": "/root/audit_beta",
+      "initial_record": "docs/reviews/P13-beta.md",
+      "record": "docs/reviews/P13-beta-final.md",
+      "source_commit": "4c5efed31dced02e540a60cd8cd7a33e10b7e043"
+    }
+  ],
+  "result": "在 8 页排练 PDF 中回读了跨 6 张卡片的 66 个精确拍点及坐标。",
+  "limitation": "检测针对二维中心轨迹，未测真人体态与舞台排练。"
+}
