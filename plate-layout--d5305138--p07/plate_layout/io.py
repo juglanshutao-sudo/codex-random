@@ -118,9 +118,9 @@ def csv_text(plan,order="row"):
 
 def comparison_csv(plans):
     stream=io.StringIO(newline=""); writer=csv.writer(stream,lineterminator="\n")
-    writer.writerow(["plan","plan_sha256","spec_sha256","candidate","candidate_seed","feasible","initial_objective","initial_hard_violations","initializer","initialization_status","initialization_nodes","initialization_work","objective","row_loss","column_loss","adjacent_treatment_pairs","adjacent_biological_pairs","row_cramers_v","column_cramers_v"])
+    writer.writerow(["plan","plan_sha256","spec_sha256","candidate","candidate_seed","feasible","initial_objective","initial_hard_violations","initializer","initialization_status","initialization_nodes","initialization_work","initialization_work_model","initialization_backtracks","initialization_prunes","objective","row_loss","column_loss","adjacent_treatment_pairs","adjacent_biological_pairs","row_cramers_v","column_cramers_v"])
     for name,plan in plans:
         for c in plan["result"]["candidates"]:
             m=c.get("metrics") or {}; init=c.get("initialization",{})
-            writer.writerow([name,plan["plan_sha256"],plan["spec_sha256"],c["candidate"],c["seed"],c["feasible"],c.get("initial_objective"),c.get("initial_hard_violations"),init.get("method",""),init.get("status",""),init.get("nodes",""),init.get("work",""),m.get("objective",""),m.get("row_loss",""),m.get("column_loss",""),m.get("adjacent_treatment_pairs",""),m.get("adjacent_biological_pairs",""),m.get("row_association",{}).get("cramers_v",""),m.get("column_association",{}).get("cramers_v","")])
+            writer.writerow([name,plan["plan_sha256"],plan["spec_sha256"],c["candidate"],c["seed"],c["feasible"],c.get("initial_objective"),c.get("initial_hard_violations"),init.get("method",""),init.get("status",""),init.get("nodes",""),init.get("work",""),init.get("work_model","domain-scan-v1" if init else ""),init.get("backtracks",""),init.get("prunes",""),m.get("objective",""),m.get("row_loss",""),m.get("column_loss",""),m.get("adjacent_treatment_pairs",""),m.get("adjacent_biological_pairs",""),m.get("row_association",{}).get("cramers_v",""),m.get("column_association",{}).get("cramers_v","")])
     return stream.getvalue()

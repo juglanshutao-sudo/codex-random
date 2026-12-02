@@ -1,0 +1,440 @@
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                             PLATE MAP
+
+    Strict two-color 96                                                                                                                                               STRICT-TWO-COLOR-96
+
+8 × 12 plate / 96 sample wells / 2 biological units / frozen allocation
+
+                1              2             3              4             5              6             7              8                 9    10       11         12
+
+                                                                                                                                                                      TREATMENT KEY
+
+   A         T02            T01           T02            T01            T02           T01            T02             T01          T02       T01      T02     T01        T01     A
+             U0093         U0047          U0083         U0019          U0066         U0004          U0082            U0009       U0053      U0002   U0057    U0026              48 technical wells
+
+                                                                                                                                                                        T02     B
+                                                                                                                                                                                48 technical wells
+
+   B         T01            T02           T01            T02            T01           T02            T01             T02          T01       T02      T01     T02
+             U0015         U0087          U0003         U0061          U0042         U0074          U0020            U0070       U0039      U0091   U0044    U0090
+
+
+
+   C         T02            T01           T02            T01            T02           T01            T02             T01          T02       T01      T02     T01
+             U0059         U0018          U0078         U0040          U0086         U0012          U0077            U0036       U0094      U0013   U0050    U0027
+
+
+
+   D         T01            T02           T01            T02            T01           T02            T01             T02          T01       T02      T01     T02
+             U0033         U0067          U0010         U0063          U0017         U0076          U0029            U0096       U0016      U0092   U0024    U0079
+                                                                                                                                                                      READING THE MAP
+
+   E         T02            T01           T02            T01            T02           T01            T02             T01          T02       T01      T02     T01      U0001 = sample unit
+
+             U0062         U0007          U0065         U0023          U0095         U0043          U0060            U0011       U0054      U0048   U0072    U0038    BLK / POS / NEG / REF = control
+                                                                                                                                                                      R = reserved; × = excluded edge
+                                                                                                                                                                      · = unused eligible well
+
+   F         T01            T02           T01            T02            T01           T02            T01             T02          T01       T02      T01     T02      Corner marker = fixed sample
+             U0041         U0085          U0028         U0080          U0030         U0084          U0022            U0049       U0025      U0056   U0001    U0071    Full identities: manifest pages
+
+
+
+   G         T02            T01           T02            T01            T02           T01            T02             T01          T02       T01      T02     T01
+             U0081         U0008          U0088         U0046          U0051         U0032          U0075            U0037       U0073      U0021   U0058    U0005
+
+
+
+   H         T01            T02           T01            T02            T01           T02            T01             T02          T01       T02      T01     T02
+             U0014         U0089          U0034         U0068          U0045         U0055          U0006            U0052       U0035      U0069   U0031    U0064
+
+
+
+    PLATE-WIDE ALLOCATION LOSS                                                       PLATE-WIDE SAME-GROUP PAIRS                              HARD CONSTRAINTS
+
+    ROW 0.000                  /     COLUMN 0.000                                    0 treatment                 /     0 biological           SATISFIED
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                                   DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                       RANDOMIZATION AUDIT
+
+    Strict two-color 96                                                                                                                                                             STRICT-TWO-COLOR-96
+
+Objective, observed row/column association, candidate provenance and declared constraints
+
+
+
+01 / CAPACITY-AWARE BALANCE                                                                                                       CANDIDATE LEDGER
+Each treatment targets its share of eligible capacity in every row                                                                ID     SEED END                 START   START H      BEST           VALID
+and column. Excluded, reserved and control wells do not contribute
+capacity. Squared deviations are divided by the number of technical                                                               0      320875481                0.000   0            0.000          YES
+sample wells.
+                                                                                                                                  1      648769943                0.000   0            0.000          YES
+ROW LOSS 0.00000                        COLUMN LOSS 0.00000
+
+02 / OBSERVED ASSOCIATION
+Cramér's V uses occupied sample margins, separately for treatment ×
+row and treatment × column. It is descriptive; technical repeats are
+not independent observations. Degenerate tables report undefined. No
+hypothesis-test p-values are reported.
+
+ROW V 0.00000                     COLUMN V 0.00000
+                                                                                                                                  DECLARED RULES
+03 / REPLAY AND SELECTION
+                                                                                                                                  Edge exclusion: 0 ring(s)
+Method: structured_annealed_swaps. Candidates: 2; selected: 0. Policy:                                                            Reserved: 0; control wells: 0
+minimum_objective. Soft-swap budget: 10000 per candidate. Reproducible                                                            Fixed sample units: 0
+optimization does not uniformly sample feasible layouts. START H counts                                                           no_adjacent_treatment: True
+initial hard violations; an invalid start is not a valid baseline.
+
+
+
+
+Objective weights / row 1; column 1; adjacent treatment 0.35; adjacent biological
+1. Adjacency means an orthogonal pair of occupied sample wells.
+
+
+
+
+   INTERPRETATION / Balance controls allocation geometry, not unmeasured biology. A low score cannot guarantee a successful assay. Preserve the frozen plan,
+   sample manifest and exported CSV together; independently validate again after transfer.
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                                               DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                      FEASIBILITY SEARCH
+
+     Strict two-color 96                                                                                                                                                      STRICT-TWO-COLOR-96
+
+Constructive initialization / bounded search accounting / independently checked initial witnesses
+
+
+
+CONSTRUCT, THEN OPTIMIZE                                                                                                          WHAT THE STATUS MEANS
+A fully occupied graph with two effective groups is colored by                                                                    FEASIBLE means a concrete initial witness was found and independently
+connected components. General cases use a counted constraint search                                                               checked. UNKNOWN means a search budget ended; ordinary swaps may
+over treatments or biological groups, including empty wells. Fixed                                                                still find a feasible final candidate. Only completed proofs are
+units and row/column caps remain hard constraints.                                                                                called infeasible, and those inputs are not exported as usable
+                                                                                                                                  layouts.
+
+MODE hybrid           /   PER-CANDIDATE LIMITS: 20,000 decision alternatives + 5,000,000 work units
+
+
+ID        INITIALIZER                                INITIAL STATUS                  DECISIONS                           WORK                           START H             START SCORE            FINAL VALID
+
+
+
+0         2-color components                         FEASIBLE                        1                                   773                            0                   0.00000                YES
+
+
+1         2-color components                         FEASIBLE                        1                                   773                            0                   0.00000                YES
+
+
+
+
+WORK MODEL / support-bitsets-v2
+
+Decision and work budgets are additional to soft swaps. Work counts inspections and approximate 64-bit support/DP words, not milliseconds; totals from different work models
+are not comparable. Full initial witnesses and counter breakdowns are frozen in plan.json.
+
+
+
+
+     AUDIT LIMIT / The independent verifier recalculates witness validity and scores; it does not re-execute the search trace or certify randomness.
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                                           DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Strict two-color 96                                                                                                                                         STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 1 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+A1              U0093             B                                                               B                                     1                                    45
+
+A2              U0047             A                                                               A                                     1                                    47
+
+A3              U0083             B                                                               B                                     1                                    35
+
+A4              U0019             A                                                               A                                     1                                    19
+
+A5              U0066             B                                                               B                                     1                                    18
+
+A6              U0004             A                                                               A                                     1                                    4
+
+A7              U0082             B                                                               B                                     1                                    34
+
+A8              U0009             A                                                               A                                     1                                    9
+
+A9              U0053             B                                                               B                                     1                                    5
+
+A10             U0002             A                                                               A                                     1                                    2
+
+A11             U0057             B                                                               B                                     1                                    9
+
+A12             U0026             A                                                               A                                     1                                    26
+
+B1              U0015             A                                                               A                                     1                                    15
+
+B2              U0087             B                                                               B                                     1                                    39
+
+B3              U0003             A                                                               A                                     1                                    3
+
+B4              U0061             B                                                               B                                     1                                    13
+
+B5              U0042             A                                                               A                                     1                                    42
+
+B6              U0074             B                                                               B                                     1                                    26
+
+B7              U0020             A                                                               A                                     1                                    20
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M01
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Strict two-color 96                                                                                                                                         STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 2 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+B8              U0070             B                                                               B                                     1                                    22
+
+B9              U0039             A                                                               A                                     1                                    39
+
+B10             U0091             B                                                               B                                     1                                    43
+
+B11             U0044             A                                                               A                                     1                                    44
+
+B12             U0090             B                                                               B                                     1                                    42
+
+C1              U0059             B                                                               B                                     1                                    11
+
+C2              U0018             A                                                               A                                     1                                    18
+
+C3              U0078             B                                                               B                                     1                                    30
+
+C4              U0040             A                                                               A                                     1                                    40
+
+C5              U0086             B                                                               B                                     1                                    38
+
+C6              U0012             A                                                               A                                     1                                    12
+
+C7              U0077             B                                                               B                                     1                                    29
+
+C8              U0036             A                                                               A                                     1                                    36
+
+C9              U0094             B                                                               B                                     1                                    46
+
+C10             U0013             A                                                               A                                     1                                    13
+
+C11             U0050             B                                                               B                                     1                                    2
+
+C12             U0027             A                                                               A                                     1                                    27
+
+D1              U0033             A                                                               A                                     1                                    33
+
+D2              U0067             B                                                               B                                     1                                    19
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M02
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Strict two-color 96                                                                                                                                         STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 3 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+D3              U0010             A                                                               A                                     1                                    10
+
+D4              U0063             B                                                               B                                     1                                    15
+
+D5              U0017             A                                                               A                                     1                                    17
+
+D6              U0076             B                                                               B                                     1                                    28
+
+D7              U0029             A                                                               A                                     1                                    29
+
+D8              U0096             B                                                               B                                     1                                    48
+
+D9              U0016             A                                                               A                                     1                                    16
+
+D10             U0092             B                                                               B                                     1                                    44
+
+D11             U0024             A                                                               A                                     1                                    24
+
+D12             U0079             B                                                               B                                     1                                    31
+
+E1              U0062             B                                                               B                                     1                                    14
+
+E2              U0007             A                                                               A                                     1                                    7
+
+E3              U0065             B                                                               B                                     1                                    17
+
+E4              U0023             A                                                               A                                     1                                    23
+
+E5              U0095             B                                                               B                                     1                                    47
+
+E6              U0043             A                                                               A                                     1                                    43
+
+E7              U0060             B                                                               B                                     1                                    12
+
+E8              U0011             A                                                               A                                     1                                    11
+
+E9              U0054             B                                                               B                                     1                                    6
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M03
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Strict two-color 96                                                                                                                                         STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 4 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+E10             U0048             A                                                               A                                     1                                    48
+
+E11             U0072             B                                                               B                                     1                                    24
+
+E12             U0038             A                                                               A                                     1                                    38
+
+F1              U0041             A                                                               A                                     1                                    41
+
+F2              U0085             B                                                               B                                     1                                    37
+
+F3              U0028             A                                                               A                                     1                                    28
+
+F4              U0080             B                                                               B                                     1                                    32
+
+F5              U0030             A                                                               A                                     1                                    30
+
+F6              U0084             B                                                               B                                     1                                    36
+
+F7              U0022             A                                                               A                                     1                                    22
+
+F8              U0049             B                                                               B                                     1                                    1
+
+F9              U0025             A                                                               A                                     1                                    25
+
+F10             U0056             B                                                               B                                     1                                    8
+
+F11             U0001             A                                                               A                                     1                                    1
+
+F12             U0071             B                                                               B                                     1                                    23
+
+G1              U0081             B                                                               B                                     1                                    33
+
+G2              U0008             A                                                               A                                     1                                    8
+
+G3              U0088             B                                                               B                                     1                                    40
+
+G4              U0046             A                                                               A                                     1                                    46
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M04
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Strict two-color 96                                                                                                                                         STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 5 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+G5              U0051             B                                                               B                                     1                                    3
+
+G6              U0032             A                                                               A                                     1                                    32
+
+G7              U0075             B                                                               B                                     1                                    27
+
+G8              U0037             A                                                               A                                     1                                    37
+
+G9              U0073             B                                                               B                                     1                                    25
+
+G10             U0021             A                                                               A                                     1                                    21
+
+G11             U0058             B                                                               B                                     1                                    10
+
+G12             U0005             A                                                               A                                     1                                    5
+
+H1              U0014             A                                                               A                                     1                                    14
+
+H2              U0089             B                                                               B                                     1                                    41
+
+H3              U0034             A                                                               A                                     1                                    34
+
+H4              U0068             B                                                               B                                     1                                    20
+
+H5              U0045             A                                                               A                                     1                                    45
+
+H6              U0055             B                                                               B                                     1                                    7
+
+H7              U0006             A                                                               A                                     1                                    6
+
+H8              U0052             B                                                               B                                     1                                    4
+
+H9              U0035             A                                                               A                                     1                                    35
+
+H10             U0069             B                                                               B                                     1                                    21
+
+H11             U0031             A                                                               A                                     1                                    31
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M05
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                              WELL MANIFEST
+
+    Strict two-color 96                                                                                                                                          STRICT-TWO-COLOR-96
+
+Complete sample identities / physical row-major order / manifest 6 of 6
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+H12             U0064             B                                                               B                                     1                                    16
+
+
+
+
+PLAN 3973f1f32dad965b / SEED 0 / v1.1.1                                                                                                                        DESIGN RECORD • A1 AT TOP LEFT / M06
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+

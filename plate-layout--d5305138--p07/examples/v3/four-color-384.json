@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": "Four colors exact axis caps 384",
+  "plate": {
+    "rows": 16,
+    "columns": 24,
+    "plate_id": "FOUR-COLORS-EXACT-AXIS-CAPS-38"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "A",
+      "biological_replicate": "1",
+      "technical_replicates": 96
+    },
+    {
+      "sample_id": "B",
+      "treatment": "B",
+      "biological_replicate": "1",
+      "technical_replicates": 96
+    },
+    {
+      "sample_id": "C",
+      "treatment": "C",
+      "biological_replicate": "1",
+      "technical_replicates": 96
+    },
+    {
+      "sample_id": "D",
+      "treatment": "D",
+      "biological_replicate": "1",
+      "technical_replicates": 96
+    }
+  ],
+  "constraints": {
+    "no_adjacent_treatment": true,
+    "max_treatment_per_row": 6,
+    "max_treatment_per_column": 4
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay."
+}

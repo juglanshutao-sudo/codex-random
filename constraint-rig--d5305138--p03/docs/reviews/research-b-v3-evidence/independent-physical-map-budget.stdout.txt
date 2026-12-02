@@ -1,0 +1,56 @@
+{"method": "rattle", "budget": 120, "endpoint_m": 3.2206606764169104e-05, "maximum_phase_m": 0.0001874716996251518, "max_energy_drift_J": 0.0005802378309489598, "actual_force": 120, "substeps": 60}
+{"method": "rattle", "budget": 240, "endpoint_m": 8.051044527084573e-06, "maximum_phase_m": 4.686544377041689e-05, "max_energy_drift_J": 0.00014505741747328216, "actual_force": 240, "substeps": 120}
+{"method": "rattle", "budget": 480, "endpoint_m": 2.0127230621428163e-06, "maximum_phase_m": 1.1716206618687403e-05, "max_energy_drift_J": 3.626422966007681e-05, "actual_force": 480, "substeps": 240}
+{"method": "rattle", "budget": 960, "endpoint_m": 5.031783139610236e-07, "maximum_phase_m": 2.9290430237564264e-06, "max_energy_drift_J": 9.066053298312227e-06, "actual_force": 960, "substeps": 480}
+{"method": "rk4", "budget": 120, "endpoint_m": 5.109395572845628e-08, "maximum_phase_m": 1.2357804136026512e-07, "max_energy_drift_J": 8.445394428235886e-08, "actual_force": 120, "substeps": 30}
+{"method": "rk4", "budget": 240, "endpoint_m": 3.2029357935412646e-09, "maximum_phase_m": 7.773295785434576e-09, "max_energy_drift_J": 6.480494363358957e-09, "actual_force": 240, "substeps": 60}
+{"method": "rk4", "budget": 480, "endpoint_m": 2.00418051225912e-10, "maximum_phase_m": 4.876518209249403e-10, "max_energy_drift_J": 4.425722011092148e-10, "actual_force": 480, "substeps": 120}
+{"method": "rk4", "budget": 960, "endpoint_m": 1.2507777543445279e-11, "maximum_phase_m": 3.0473661624588544e-11, "max_energy_drift_J": 3.020517169716186e-11, "actual_force": 960, "substeps": 240}
+{"method": "triple", "budget": 120, "endpoint_m": 3.2164474590701137e-06, "maximum_phase_m": 9.172962535544949e-06, "max_energy_drift_J": 1.9561672889523152e-05, "actual_force": 120, "substeps": 60}
+{"method": "triple", "budget": 240, "endpoint_m": 2.000617370201692e-07, "maximum_phase_m": 5.703967508453453e-07, "max_energy_drift_J": 1.2157850761695954e-06, "actual_force": 240, "substeps": 120}
+{"method": "triple", "budget": 480, "endpoint_m": 1.248879730105505e-08, "maximum_phase_m": 3.560450829118076e-08, "max_energy_drift_J": 7.588097616917366e-08, "actual_force": 480, "substeps": 240}
+{"method": "triple", "budget": 960, "endpoint_m": 7.80341833518658e-10, "maximum_phase_m": 2.2244939892598465e-09, "max_energy_drift_J": 4.74014427709335e-09, "actual_force": 960, "substeps": 480}
+{
+  "all_passed": true,
+  "chart_reference_max_phase_error": 4.569476594122403e-14,
+  "finite_map_checks": [
+    {
+      "steps": 2,
+      "exact_macro_phase_rad": 0.1399774203261692,
+      "max_map_error": 4.996003610813204e-16,
+      "phase_error_from_true_motion": -4.515934766158303e-05
+    },
+    {
+      "steps": 4,
+      "exact_macro_phase_rad": 0.06999932369800728,
+      "max_map_error": 2.3869795029440866e-15,
+      "phase_error_from_true_motion": -2.705207970854495e-06
+    },
+    {
+      "steps": 8,
+      "exact_macro_phase_rad": 0.03499997908423186,
+      "max_map_error": 3.4178824834501283e-15,
+      "phase_error_from_true_motion": -1.6732614510628352e-07
+    }
+  ],
+  "stage2_failure": {
+    "initialization_solves": 2,
+    "substeps_attempted": 2,
+    "substeps_completed": 1,
+    "failed_substage": 2,
+    "failure_macro_endpoint": 0.65,
+    "method": "triple",
+    "status": "failed",
+    "reason": "newton_limit",
+    "failure_time": -0.22828467477377745,
+    "accepted_steps": 0,
+    "force": 3,
+    "constraint": 22,
+    "jacobian": 23,
+    "solve": 21,
+    "newton": 20,
+    "diagnostic_jacobians": 2,
+    "diagnostic_lengths": 1,
+    "cost": 69
+  }
+}

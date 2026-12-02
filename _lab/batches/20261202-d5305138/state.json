@@ -7,7 +7,7 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V3-A-C-pass-B-final-delta-pending",
+      "stage": "V3-A-B-C-final-independent-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/research_a",
@@ -27,6 +27,16 @@
           "reviewed_source_sha256": "7cc9c72657a1115da1483b4f6ba3ee61640e141c659a69c05f48ddc62120c8ef",
           "report": "docs/reviews/research-b-v1.json",
           "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "d4a56cabbd0a7844cb208276f6e54ecff9eb995b0eee5cdce219b1d3fcbd9b1c",
+          "report": "docs/reviews/research-b-v3.json",
+          "phase": "V3",
           "findings": []
         },
         {
@@ -66,7 +76,7 @@
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V3-A-C-pass-B-final-delta-pending",
+      "stage": "V3-A-B-C-final-independent-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/research_a",
@@ -86,6 +96,16 @@
           "reviewed_source_sha256": "134d19a21f070337aa7ee5a74d887e4f76bc8cb1b5b7034fed6af028b58726a4",
           "report": "docs/reviews/research-b-v1.json",
           "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "2b623e5872147170b6adf0e21e979bf9737cc77c311172504f67811f41ec0556",
+          "report": "docs/reviews/research-b-v3.json",
+          "phase": "V3",
           "findings": []
         },
         {
@@ -125,7 +145,7 @@
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V3-A-C-pass-B-final-delta-pending",
+      "stage": "V3-A-B-C-final-independent-pass-awaiting-integration",
       "review_assignments": [
         {
           "reviewer": "/root/research_a",
@@ -145,6 +165,16 @@
           "reviewed_source_sha256": "f58648bf6bedc1b047b5082333591feb962d1c061d8abb67498cf6169063b641",
           "report": "docs/reviews/research-b-v1.json",
           "phase": "V1",
+          "findings": []
+        },
+        {
+          "reviewer": "/root/research_b",
+          "role": "B",
+          "verdict": "pass",
+          "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+          "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+          "report": "docs/reviews/research-b-v3.json",
+          "phase": "V3",
           "findings": []
         },
         {
@@ -189,7 +219,7 @@
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V3-A-pass-C-active-B-final-delta-pending",
+      "stage": "V3-A-C-pass-B-final-active",
       "review_assignments": [
         {
           "reviewer": "/root/research_a",
@@ -253,7 +283,7 @@
       "slot": "P05",
       "path": "asset-turn--d5305138--p05",
       "owner": "/root/p05",
-      "stage": "V1-independent-pass-V3-queued",
+      "stage": "V3-owner-complete-final-independent-review-pending",
       "review_assignments": [
         {
           "reviewer": "/root/review_ops",
@@ -276,7 +306,7 @@
       "slot": "P06",
       "path": "roster-repair--d5305138--p06",
       "owner": "/root/p06",
-      "stage": "V1-independent-pass-V3-queued",
+      "stage": "V3-owner-complete-final-independent-review-pending",
       "review_assignments": [
         {
           "reviewer": "/root/review_ops",
@@ -299,7 +329,7 @@
       "slot": "P07",
       "path": "plate-layout--d5305138--p07",
       "owner": "/root/p07",
-      "stage": "V2-minor-fixes-complete-V3-constraint-initializer-active",
+      "stage": "V3-refinement-verified-final-visual-and-packaging-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -307,7 +337,7 @@
       "slot": "P08",
       "path": "wrench-fixture--d5305138--p08",
       "owner": "/root/p08",
-      "stage": "V1-complete-byte-restoration-V3-queued",
+      "stage": "V3-exact-rational-support-certificate-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -562,7 +592,7 @@
     "uncertain_three_blobs_checked_absent_before_retry": true
   },
   "orchestration_resets_after_recovery": 2,
-  "final_reviews_passed": 3,
+  "final_reviews_passed": 6,
   "latest_coordination_progress_commit": "6a32b8e1cda4abe9936db67b162bf3e3ae4d7b77",
   "second_filesystem_recovery": {
     "observed_utc": "2026-12-02T10:37:27Z",
@@ -571,18 +601,18 @@
     "inherited_missing_artifacts_tracked_separately": true,
     "production_restoration": "P04/P07/P08/P09/P13 restored byte-identically. P15 28 exact artifacts and 3 actual new Blender renders with differing hashes explicitly recorded. Missing historical raw review evidence is not represented as recovered."
   },
-  "snapshot_utc": "2026-12-02T11:31:29.972147+00:00",
+  "snapshot_utc": "2026-12-02T12:05:49.070488+00:00",
   "snapshot_user_timezone": "2026-12-02T19:31:29.972147+08:00",
-  "v3_owner_complete_projects": 8,
-  "latest_work_branch_checkpoint": "9213b50c50fd1082d108d48bfaefd41585512262",
-  "checkpoint_scope": "development projection of 255ac510; 83 artifact paths still pending in that delta; not final delivery",
+  "v3_owner_complete_projects": 10,
+  "latest_work_branch_checkpoint": "f88c79a2829a37fa7ecd6c0008331bec298ccfd2",
+  "checkpoint_scope": "All Pinjoint V3 outputs and four research C evidence sets attached; other pending artifacts remain. Not final delivery.",
   "concurrency_limit_including_root": 4,
   "child_agent_limit": 3,
   "root_native_render": {
     "project": "P16",
     "session_id": 66439,
     "run_id": "20261202T113010Z-3",
-    "last_observed_complete_frames": 576,
+    "last_observed_complete_frames": 1440,
     "target_frames": 1728,
     "status": "running",
     "log": "vorticity-triptych--d5305138--p16/evidence/v3/root-driver-01.log"

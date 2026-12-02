@@ -1,0 +1,8 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout compare examples/v3-refinement/output-strict-96/plan.json tmp/v3-refinement/replayed-strict-96/plan.json --out evidence/v3-refinement/candidate-comparison.csv
+STDOUT
+Compared 2 plans in evidence/v3-refinement/candidate-comparison.csv. Same specification: objectives are comparable.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.142420

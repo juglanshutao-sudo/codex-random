@@ -1,0 +1,101 @@
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.5249999999999999,
+    "row_loss": 0.0,
+    "column_loss": 0.0,
+    "adjacent_treatment_pairs": 24,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 16,
+    "biological_units": 4,
+    "eligible_wells": 16,
+    "unused_eligible_wells": 0,
+    "treatments": [
+      "Shared treatment"
+    ],
+    "row_capacity": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "column_capacity": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "row_targets": [
+      [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    ],
+    "column_targets": [
+      [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 0,
+      "cramers_v": null,
+      "defined": false,
+      "sample_count": 16,
+      "occupied_levels": 4,
+      "table": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "axis_totals": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "column_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 0,
+      "cramers_v": null,
+      "defined": false,
+      "sample_count": 16,
+      "occupied_levels": 4,
+      "table": [
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "axis_totals": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "plan_sha256": "5db3c6765a053d2ef8b9423c1952e17eb74fe7c93ff15aa278ebcb8041331c9e",
+  "spec_sha256": "977326825884cfe52a67d38038b602a9de6094c3904e0b935feab33cd6c1e104"
+}

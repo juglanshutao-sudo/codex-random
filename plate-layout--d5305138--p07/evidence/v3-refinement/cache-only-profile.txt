@@ -1,0 +1,33 @@
+         1416683 function calls in 0.915 seconds
+
+   Ordered by: cumulative time
+   List reduced from 63 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    0.915    0.915 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:298(initialize)
+        1    0.006    0.006    0.911    0.911 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:280(search)
+      304    0.106    0.000    0.547    0.002 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:261(choose)
+      303    0.030    0.000    0.280    0.001 {method 'sort' of 'list' objects}
+      304    0.064    0.000    0.251    0.001 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:233(propagate)
+    31385    0.093    0.000    0.250    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:269(order)
+    14196    0.054    0.000    0.195    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:188(change_domain)
+    77744    0.070    0.000    0.162    0.000 {built-in method builtins.sum}
+      304    0.027    0.000    0.138    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:207(assign)
+   244800    0.115    0.000    0.115    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:22(tick)
+    44080    0.074    0.000    0.101    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:182(remove_support)
+   103812    0.044    0.000    0.063    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:271(<genexpr>)
+    96760    0.044    0.000    0.058    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:31(bits)
+   150014    0.041    0.000    0.041    0.000 {method 'append' of 'list' objects}
+   176167    0.040    0.000    0.040    0.000 {method 'bit_count' of 'int' objects}
+   215841    0.030    0.000    0.030    0.000 /workspace/scratch/d530513807aa/codex-random/plate-layout--d5305138--p07/plate_layout/feasibility.py:266(<genexpr>)
+    32444    0.015    0.000    0.015    0.000 {built-in method builtins.len}
+    84210    0.014    0.000    0.014    0.000 {method 'bit_length' of 'int' objects}
+    31434    0.011    0.000    0.011    0.000 {built-in method builtins.divmod}
+    31386    0.008    0.000    0.008    0.000 {built-in method builtins.max}
+    12997    0.005    0.000    0.005    0.000 {method 'add' of 'set' objects}
+    22913    0.004    0.000    0.004    0.000 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/collections/__init__.py:609(__missing__)
+    12997    0.004    0.000    0.004    0.000 {method 'append' of 'collections.deque' objects}
+    13301    0.004    0.000    0.004    0.000 {method 'remove' of 'set' objects}
+      303    0.003    0.000    0.003    0.000 {built-in method builtins.min}
+
+

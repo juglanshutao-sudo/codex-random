@@ -1,0 +1,303 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout validate examples/v3-refinement/output-original-96/plan.json --csv examples/v3-refinement/output-original-96/wells.csv
+STDOUT
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.13000396353547364,
+    "row_loss": 0.004756242568370996,
+    "column_loss": 0.12524772096710265,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 48,
+    "biological_units": 24,
+    "eligible_wells": 58,
+    "unused_eligible_wells": 10,
+    "treatments": [
+      "High dose",
+      "Low dose",
+      "Mid dose",
+      "Vehicle"
+    ],
+    "row_capacity": [
+      0,
+      10,
+      10,
+      9,
+      9,
+      10,
+      10,
+      0
+    ],
+    "column_capacity": [
+      0,
+      6,
+      6,
+      6,
+      6,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      0
+    ],
+    "row_targets": [
+      [
+        0.0,
+        2.0689655172413794,
+        2.0689655172413794,
+        1.8620689655172413,
+        1.8620689655172413,
+        2.0689655172413794,
+        2.0689655172413794,
+        0.0
+      ],
+      [
+        0.0,
+        2.0689655172413794,
+        2.0689655172413794,
+        1.8620689655172413,
+        1.8620689655172413,
+        2.0689655172413794,
+        2.0689655172413794,
+        0.0
+      ],
+      [
+        0.0,
+        2.0689655172413794,
+        2.0689655172413794,
+        1.8620689655172413,
+        1.8620689655172413,
+        2.0689655172413794,
+        2.0689655172413794,
+        0.0
+      ],
+      [
+        0.0,
+        2.0689655172413794,
+        2.0689655172413794,
+        1.8620689655172413,
+        1.8620689655172413,
+        2.0689655172413794,
+        2.0689655172413794,
+        0.0
+      ]
+    ],
+    "column_targets": [
+      [
+        0.0,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.0344827586206897,
+        1.0344827586206897,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        0.0
+      ],
+      [
+        0.0,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.0344827586206897,
+        1.0344827586206897,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        0.0
+      ],
+      [
+        0.0,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.0344827586206897,
+        1.0344827586206897,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        0.0
+      ],
+      [
+        0.0,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.0344827586206897,
+        1.0344827586206897,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        1.2413793103448276,
+        0.0
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 15,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 48,
+      "occupied_levels": 6,
+      "table": [
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "axis_totals": [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        0
+      ]
+    },
+    "column_association": {
+      "chi_square": 3.7333333333333316,
+      "degrees_of_freedom": 27,
+      "cramers_v": 0.1610152971798826,
+      "defined": true,
+      "sample_count": 48,
+      "occupied_levels": 10,
+      "table": [
+        [
+          0,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "axis_totals": [
+        0,
+        5,
+        6,
+        4,
+        6,
+        4,
+        4,
+        5,
+        4,
+        5,
+        5,
+        0
+      ]
+    }
+  },
+  "plan_sha256": "60e76fd30ed66dd0a6a9f48a189f7923ea04c5115420bdd2aaf803b0f3fb0d9a",
+  "spec_sha256": "e8c247b22bee35e14bbb7f1164714a40fb5156a7de918637ac641f717bc3fd14"
+}
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.065385

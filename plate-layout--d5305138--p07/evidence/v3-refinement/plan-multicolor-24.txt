@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout plan examples/v3/multicolor-24.json --seed 17 --candidates 2 --iterations 5000 --method heuristic --out examples/v3-refinement/output-multicolor-24 --formats csv,svg,pdf
+STDOUT
+FROZEN 62d8dff0b8abf7acadf8231715fbefe12e5669469160a09c14c698f47db2e2fa
+11 files written to examples/v3-refinement/output-multicolor-24
+24 sample units; objective 0.166667; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.505802

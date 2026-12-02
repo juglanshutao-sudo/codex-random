@@ -17,10 +17,12 @@ class Budget:
     def __init__(self,nodes,work):
         self.node_limit,self.work_limit=nodes,work
         self.nodes=self.work=self.backtracks=self.prunes=0
+        self.work_by_kind=Counter()
+        self.capacity_contradictions=self.capacity_forced_domains=0
 
-    def tick(self,amount=1):
+    def tick(self,amount=1,kind="graph_domain_cap"):
         if self.work+amount>self.work_limit: raise LimitReached("propagation_work_limit")
-        self.work+=amount
+        self.work+=amount; self.work_by_kind[kind]+=amount
 
     def branch(self):
         if self.nodes>=self.node_limit: raise LimitReached("decision_node_limit")
@@ -42,6 +44,8 @@ class Model:
         self.neighbors=[[self.index[w] for w in p.neighbors[v]] for v in self.positions]
         self.rows=[[self.index[v] for v in self.positions if v//p.cols==r] for r in range(p.rows)]
         self.cols=[[self.index[v] for v in self.positions if v%p.cols==c] for c in range(p.cols)]
+        self.axis_masks={"r":[sum(1<<v for v in scope) for scope in self.rows],
+                         "c":[sum(1<<v for v in scope) for scope in self.cols]}
         self.biological=any(self.cons[k] not in (False,None) for k in ("no_adjacent_biological","max_biological_per_row","max_biological_per_column"))
         self.unit_group=p.b if self.biological else p.t
         self.g=len(p.bios) if self.biological else len(p.treatments)
@@ -173,11 +177,23 @@ class CountedCSP:
         self.domains=[(1<<model.k)-1]*model.m; self.labels=[self.UNASSIGNED]*model.m
         self.remaining=list(model.counts); self.counts=Counter(); self.trail=[]
         self.queue=deque(range(model.m)); self.queued=set(range(model.m)); self.support=[]
+        # Every support mask contains only unassigned cells. Restoring it is
+        # part of the same chronological trail as domains and cardinalities.
+        self.support_masks=[(1<<model.m)-1]*model.k
+        self.support_words=max(1,(model.m+63)//64)
+
+    def remove_support(self,v,g):
+        old=self.support_masks[g]
+        if old & (1<<v):
+            self.budget.tick(self.support_words,"support_update_words")
+            self.trail.append(("s",g,old)); self.support_masks[g]=old & ~(1<<v)
 
     def change_domain(self,v,mask):
         old=self.domains[v]; mask &= old
         if mask!=old:
             self.trail.append(("d",v,old)); self.domains[v]=mask
+            if self.labels[v]==self.UNASSIGNED:
+                for g in bits(old & ~mask): self.remove_support(v,g)
             if v not in self.queued: self.queued.add(v); self.queue.append(v)
         return bool(mask)
 
@@ -187,6 +203,7 @@ class CountedCSP:
             if kind=="d": self.domains[key]=old
             elif kind=="l": self.labels[key]=old
             elif kind=="r": self.remaining[key]=old
+            elif kind=="s": self.support_masks[key]=old
             else: self.counts[key]=old
         self.queue.clear(); self.queued.clear()
 
@@ -194,6 +211,7 @@ class CountedCSP:
         model=self.model
         if self.labels[v]!=self.UNASSIGNED: return self.labels[v]==g
         if self.remaining[g]<=0: return False
+        self.remove_support(v,g)
         self.trail.append(("l",v,self.labels[v])); self.labels[v]=g
         self.trail.append(("r",g,self.remaining[g])); self.remaining[g]-=1
         for key in model.entries(v,g):
@@ -207,9 +225,9 @@ class CountedCSP:
                     self.budget.tick()
                     if self.labels[w]==self.UNASSIGNED and not self.change_domain(w,self.domains[w]&~mask): return False
         if self.remaining[g]==0:
-            for w in range(model.m):
+            for w in bits(self.support_masks[g]):
                 self.budget.tick()
-                if self.labels[w]==self.UNASSIGNED and not self.change_domain(w,self.domains[w]&~(1<<g)): return False
+                if not self.change_domain(w,self.domains[w]&~(1<<g)): return False
         for w in model.neighbors[v]:
             self.budget.tick()
             if not self.change_domain(w,self.domains[w]&~model.conflicts[g]): return False
@@ -232,20 +250,67 @@ class CountedCSP:
                         for w in model.neighbors[v]:
                             self.budget.tick()
                             if not self.change_domain(w,self.domains[w]&~model.tmasks[t]): return False
-            supports=[[] for _ in range(model.k)]
-            for v,label in enumerate(self.labels):
-                self.budget.tick()
-                if label!=self.UNASSIGNED: continue
-                for g in bits(self.domains[v]): self.budget.tick(); supports[g].append(v)
-            self.support=list(map(len,supports)); changed=False
+            self.support=[]; changed=False
             for g,remaining in enumerate(self.remaining):
-                self.budget.tick()
-                if remaining>self.support[g]: return False
-                if remaining and remaining==self.support[g]:
-                    for v in supports[g]:
+                self.budget.tick(self.support_words,"support_popcount_words")
+                available=self.support_masks[g].bit_count(); self.support.append(available)
+                if remaining>available: return False
+                if remaining and remaining==available:
+                    for v in bits(self.support_masks[g]):
                         if self.domains[v]!=(1<<g): changed=True
                         if not self.change_domain(v,1<<g): return False
-            if not changed: return True
+            if changed: continue
+            if not self.capacity_bounds(): return False
+            if not self.queue: return True
+
+    def capacity_bounds(self):
+        """Necessary bounds across disjoint rows/columns, never soft targets.
+
+        Each scope upper bound is at most remaining demand. Once partial
+        capacity reaches twice that demand, no scope can require a positive
+        lower bound and contradiction is impossible; safely stop this scan.
+        """
+        model=self.model; entities=[]
+        if any(model.limits[k] is not None for k in ("tr","tc")):
+            for t,mask in enumerate(model.tmasks):
+                support=remaining=0
+                for g in bits(mask):
+                    self.budget.tick(self.support_words,"capacity_union_words")
+                    support |= self.support_masks[g]; remaining+=self.remaining[g]
+                if remaining>1: entities.append(("t",t,mask,remaining,support))
+        if model.biological:
+            for g in range(model.g):
+                if self.remaining[g]>1:
+                    entities.append(("b",g,1<<g,self.remaining[g],self.support_masks[g]))
+        for kind,entity,mask,remaining,support in entities:
+            for axis in ("r","c"):
+                cap=model.limits[kind+axis]
+                parent_cap=model.limits["t"+axis] if kind=="b" else None
+                if cap is None and parent_cap is None: continue
+                scopes=[]; total=0; loose=False
+                for level,axis_mask in enumerate(model.axis_masks[axis]):
+                    self.budget.tick(self.support_words,"capacity_popcount_words")
+                    cells=support & axis_mask; available=cells.bit_count()
+                    upper=min(remaining,available)
+                    self.budget.tick(kind="capacity_checks")
+                    if cap is not None: upper=min(upper,cap-self.counts[(kind+axis,entity,level)])
+                    if parent_cap is not None:
+                        self.budget.tick(kind="capacity_checks")
+                        upper=min(upper,parent_cap-self.counts[("t"+axis,model.treatment[entity],level)])
+                    if upper<0: return False
+                    scopes.append((cells,available,upper)); total+=upper
+                    if total>=2*remaining: loose=True; break
+                if loose: continue
+                if total<remaining:
+                    self.budget.capacity_contradictions+=1; return False
+                for cells,available,upper in scopes:
+                    lower=remaining-(total-upper)
+                    if lower>0 and lower==available:
+                        for v in bits(cells):
+                            self.budget.tick(kind="capacity_checks")
+                            if self.domains[v] & ~mask: self.budget.capacity_forced_domains+=1
+                            if not self.change_domain(v,mask): return False
+        return True
 
     def choose(self):
         model=self.model; unassigned=[]
@@ -287,15 +352,16 @@ class CountedCSP:
 def initialize(p,seed,node_limit=20000,work_limit=5000000,strategy="auto"):
     """Return a feasible concrete witness, a complete proof, or a bounded unknown.
 
-    Nodes count attempted decision alternatives; work counts graph steps, domain
-    inspections, cap inspections and approximate 64-bit DP words. Limits are
-    reproducible operation budgets, not a promise about wall-clock duration.
+    Nodes count attempted decision alternatives. Versioned work counts graph,
+    cell, domain and cap inspections plus approximate 64-bit support/DP words.
+    The support-bitsets-v2 units are not comparable to domain-scan-v1 work.
+    Limits are reproducible implementation budgets, not wall-clock duration.
     """
     if type(node_limit) is not int or type(work_limit) is not int or node_limit<0 or work_limit<0: raise ValueError("Initializer budgets must be nonnegative integers.")
     if strategy not in {"auto","csp"}: raise ValueError("Initializer strategy must be auto or csp.")
     budget=Budget(node_limit,work_limit); model=Model(p,seed)
     info={"schema_version":1,"method":"counted_csp","status":"unknown","reason":"","node_limit":node_limit,"work_limit":work_limit,
-          "grouping":"biological" if model.biological else "treatment","effective_groups":model.g,"layout":None}
+          "grouping":"biological" if model.biological else "treatment","effective_groups":model.g,"layout":None,"work_model":"support-bitsets-v2"}
     try:
         if p.n>model.m:
             groups=None; proof={"kind":"eligible_capacity","required":p.n,"available":model.m}
@@ -313,5 +379,7 @@ def initialize(p,seed,node_limit=20000,work_limit=5000000,strategy="auto"):
         else: info.update(status="feasible",reason="concrete_witness",layout=model.expand(groups))
     except LimitReached as exc:
         info.update(status="unknown",reason=str(exc))
-    info.update(nodes=budget.nodes,work=budget.work,backtracks=budget.backtracks,prunes=budget.prunes)
+    info.update(nodes=budget.nodes,work=budget.work,backtracks=budget.backtracks,prunes=budget.prunes,
+                capacity_contradictions=budget.capacity_contradictions,capacity_forced_domains=budget.capacity_forced_domains,
+                work_breakdown=dict(sorted(budget.work_by_kind.items())))
     return info

@@ -1,0 +1,12 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout plan examples/v3/strict-384.json --seed 0 --candidates 2 --iterations 10000 --method heuristic --out examples/v3-refinement/output-strict-384 --formats csv,svg,pdf
+STDOUT
+FROZEN ac011377f7d98d9a2ff44a8f4725299a201c3cf5cdc10ea2935de37d4ad4a7c2
+34 files written to examples/v3-refinement/output-strict-384
+384 sample units; objective 0.000000; hard constraints satisfied.
+Method: structured_annealed_swaps; optimality: best_feasible_found_not_proven.
+Independent verifier: passed; reopen with validate.
+
+STDERR
+
+EXIT: 0
+SECONDS: 1.243811

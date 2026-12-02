@@ -1,0 +1,174 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout validate examples/v3-refinement/output-multicolor-24/plan.json --csv examples/v3-refinement/output-multicolor-24/wells.csv
+STDOUT
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.16666666666666666,
+    "row_loss": 0.0,
+    "column_loss": 0.16666666666666666,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 24,
+    "biological_units": 3,
+    "eligible_wells": 24,
+    "unused_eligible_wells": 0,
+    "treatments": [
+      "A",
+      "B",
+      "C"
+    ],
+    "row_capacity": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "column_capacity": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "row_targets": [
+      [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    ],
+    "column_targets": [
+      [
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333
+      ],
+      [
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333
+      ],
+      [
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333,
+        1.3333333333333333
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.0,
+      "degrees_of_freedom": 6,
+      "cramers_v": 0.0,
+      "defined": true,
+      "sample_count": 24,
+      "occupied_levels": 4,
+      "table": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "axis_totals": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "column_association": {
+      "chi_square": 3.000000000000001,
+      "degrees_of_freedom": 10,
+      "cramers_v": 0.25000000000000006,
+      "defined": true,
+      "sample_count": 24,
+      "occupied_levels": 6,
+      "table": [
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "axis_totals": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "plan_sha256": "62d8dff0b8abf7acadf8231715fbefe12e5669469160a09c14c698f47db2e2fa",
+  "spec_sha256": "09901476b345ebc40828257de71c157aca34e236c25beb9b1fafa5386b9e4409"
+}
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.064395

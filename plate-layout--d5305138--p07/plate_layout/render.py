@@ -246,7 +246,9 @@ def feasibility_page(plan):
         d.text(786,y,c["initial_hard_violations"],12); d.text(919,y,f"{c['initial_objective']:.5f}",12)
         d.text(1065,y,"YES" if c["feasible"] else "NO",11,TEAL if c["feasible"] else "#a54431",True)
     if len(result["candidates"])>6: d.text(48,638,f"{len(result['candidates'])-6} further candidates are recorded in plan.json and candidates.csv.",11,MUTED)
-    d.paragraph(48,663,"Decision and propagation work budgets are additional to the soft-swap budget. Work units count graph/domain/cap inspections and DP words; they are not milliseconds. Candidate seeds, full initial layouts and final layouts are frozen in plan.json.",1094,12,MUTED)
+    models=sorted({c["initialization"].get("work_model","domain-scan-v1") for c in result["candidates"]})
+    d.text(48,649,"WORK MODEL  /  "+", ".join(models),10,MUTED,True)
+    d.paragraph(48,672,"Decision and work budgets are additional to soft swaps. Work counts inspections and approximate 64-bit support/DP words, not milliseconds; totals from different work models are not comparable. Full initial witnesses and counter breakdowns are frozen in plan.json.",1094,11,MUTED)
     d.rect(48,720,1094,40,"#f1f5f5",radius=6)
     d.text(65,745,"AUDIT LIMIT  /  The independent verifier recalculates witness validity and scores; it does not re-execute the search trace or certify randomness.",11,INK)
     return d

@@ -15,8 +15,16 @@ from plate_layout.feasibility import initialize
 
 class Oracle:
     def __init__(self,raw):
-        self.raw=raw; self.rows=raw["plate"]["rows"]; self.cols=raw["plate"]["columns"]
-        self.size=self.rows*self.cols; self.names=[chr(65+r)+str(c+1) for r in range(self.rows) for c in range(self.cols)]
+        self.raw=raw
+        if raw["plate"].get("format") in (96,384):
+            self.rows,self.cols={96:(8,12),384:(16,24)}[raw["plate"]["format"]]
+        else: self.rows,self.cols=raw["plate"]["rows"],raw["plate"]["columns"]
+        def row_name(index):
+            value=index+1; name=""
+            while value:
+                value,remainder=divmod(value-1,26); name=chr(65+remainder)+name
+            return name
+        self.size=self.rows*self.cols; self.names=[row_name(r)+str(c+1) for r in range(self.rows) for c in range(self.cols)]
         blocked=set(raw.get("reserved",[]))|{w for control in raw.get("controls",[]) for w in control["wells"]}
         edge=raw.get("edge_exclusion",0)
         self.available=[r*self.cols+c for r in range(self.rows) for c in range(self.cols) if self.names[r*self.cols+c] not in blocked and min(r,c,self.rows-1-r,self.cols-1-c)>=edge]

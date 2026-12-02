@@ -1,0 +1,405 @@
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                              PLATE MAP
+
+    Kinase panel / paired technical wells                                                                                                                                                    KIN-096-A
+
+8 × 12 plate / 48 sample wells / 24 biological units / frozen allocation
+
+                1              2             3              4             5              6             7              8                 9    10       11         12
+
+                                                                                                                                                                       TREATMENT KEY
+
+   A         BLK                                                                                                                                                 REF     T01     High dose
+                A1                                                                                                                                               A12             12 technical wells
+
+                                                                                                                                                                         T02     Low dose
+                                                                                                                                                                                 12 technical wells
+
+   B                        T04           T03            T01            T04           T02               ·            T02          T01       T03       ·                  T03     Mid dose
+                           U0001          U0034         U0048          U0008         U0017                           U0023       U0041      U0026                                12 technical wells
+
+                                                                                                                                                                         T04     Vehicle
+                                                                                                                                                                                 12 technical wells
+   C                        T02           T01               ·           T03           T04            T02               ·          T04       T01      T03
+                           U0016          U0039                        U0030         U0012          U0018                        U0003      U0047   U0032
+
+
+
+   D                           ·          T04            T02            T01              R           T01             T03          T02       T03      T04
+                                          U0010         U0024          U0037                        U0040            U0036       U0014      U0027   U0004
+                                                                                                                                                                       READING THE MAP
+
+   E                        T03           T02            T04            T02           T01              R             T04          T03         ·      T01               U0001 = sample unit
+
+                           U0025          U0015         U0002          U0013         U0038                           U0005       U0033              U0046              BLK / POS / NEG / REF = control
+                                                                                                                                                                       R = reserved; × = excluded edge
+                                                                                                                                                                       · = unused eligible well
+
+   F                        T02           T04            T03            T01              ·           T03             T01                ·   T04      T02               Corner marker = fixed sample
+                           U0022          U0011         U0035          U0045                        U0031            U0043                  U0007   U0020              Full identities: manifest pages
+
+
+
+   G                        T01           T03               ·           T04           T03            T04             T02                ·   T02      T01
+                           U0042          U0029                        U0009         U0028          U0006            U0021                  U0019   U0044
+
+
+
+   H          REF                                                                                                                                                BLK
+               H1                                                                                                                                                H12
+
+
+
+
+    PLATE-WIDE ALLOCATION LOSS                                                       PLATE-WIDE SAME-GROUP PAIRS                              HARD CONSTRAINTS
+
+    ROW 0.005                  /     COLUMN 0.125                                    0 treatment                 /     0 biological           SATISFIED
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                             DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+    PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                     RANDOMIZATION AUDIT
+
+    Kinase panel / paired technical wells                                                                                                                                                          KIN-096-A
+
+Objective, observed row/column association, candidate provenance and declared constraints
+
+
+
+01 / CAPACITY-AWARE BALANCE                                                                                                       CANDIDATE LEDGER
+Each treatment targets its share of eligible capacity in every row                                                                ID     SEED END                 START   START H    BEST           VALID
+and column. Excluded, reserved and control wells do not contribute
+capacity. Squared deviations are divided by the number of technical                                                               0      525184836                0.576   0          0.130          YES
+sample wells.
+                                                                                                                                  1      227827508                0.784   0          0.143          YES
+ROW LOSS 0.00476                        COLUMN LOSS 0.12525
+
+                                                                                                                                  2      963431046                0.539   0          0.130          YES
+02 / OBSERVED ASSOCIATION
+Cramér's V uses occupied sample margins, separately for treatment ×                                                               3      850526833                0.726   0          0.130          YES
+row and treatment × column. It is descriptive; technical repeats are
+not independent observations. Degenerate tables report undefined. No                                                              4      085053896                0.688   0          0.130          YES
+
+hypothesis-test p-values are reported.
+                                                                                                                                  5      716304740                0.772   0          0.130          YES
+
+ROW V 0.00000                     COLUMN V 0.16102
+
+03 / REPLAY AND SELECTION                                                                                                         DECLARED RULES
+
+Method: structured_annealed_swaps. Candidates: 6; selected: 0. Policy:                                                            Edge exclusion: 1 ring(s)
+minimum_objective. Soft-swap budget: 20000 per candidate. Reproducible                                                            Reserved: 2; control wells: 4
+optimization does not uniformly sample feasible layouts. START H counts                                                           Fixed sample units: 1
+initial hard violations; an invalid start is not a valid baseline.                                                                no_adjacent_biological: True
+                                                                                                                                  max_biological_per_column: 1
+                                                                                                                                  max_biological_per_row: 1
+
+
+
+Objective weights / row 1; column 1; adjacent treatment 0.6; adjacent biological
+1. Adjacency means an orthogonal pair of occupied sample wells.
+
+
+
+
+   INTERPRETATION / Balance controls allocation geometry, not unmeasured biology. A low score cannot guarantee a successful assay. Preserve the frozen plan,
+   sample manifest and exported CSV together; independently validate again after transfer.
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                                      DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                                      FEASIBILITY SEARCH
+
+     Kinase panel / paired technical wells                                                                                                                                                       KIN-096-A
+
+Constructive initialization / bounded search accounting / independently checked initial witnesses
+
+
+
+CONSTRUCT, THEN OPTIMIZE                                                                                                          WHAT THE STATUS MEANS
+A fully occupied graph with two effective groups is colored by                                                                    FEASIBLE means a concrete initial witness was found and independently
+connected components. General cases use a counted constraint search                                                               checked. UNKNOWN means a search budget ended; ordinary swaps may
+over treatments or biological groups, including empty wells. Fixed                                                                still find a feasible final candidate. Only completed proofs are
+units and row/column caps remain hard constraints.                                                                                called infeasible, and those inputs are not exported as usable
+                                                                                                                                  layouts.
+
+MODE hybrid           /   PER-CANDIDATE LIMITS: 20,000 decision alternatives + 5,000,000 work units
+
+
+ID        INITIALIZER                                INITIAL STATUS                  DECISIONS                           WORK                           START H             START SCORE            FINAL VALID
+
+
+
+0         Counted CSP                                FEASIBLE                        56                                  22,276                         0                   0.57584                YES
+
+
+1         Counted CSP                                FEASIBLE                        56                                  22,066                         0                   0.78446                YES
+
+
+2         Counted CSP                                FEASIBLE                        56                                  22,332                         0                   0.53862                YES
+
+
+3         Counted CSP                                FEASIBLE                        56                                  22,220                         0                   0.72641                YES
+
+
+4         Counted CSP                                FEASIBLE                        56                                  22,492                         0                   0.68805                YES
+
+
+5         Counted CSP                                FEASIBLE                        56                                  22,289                         0                   0.77225                YES
+
+
+
+
+WORK MODEL / support-bitsets-v2
+
+Decision and work budgets are additional to soft swaps. Work counts inspections and approximate 64-bit support/DP words, not milliseconds; totals from different work models
+are not comparable. Full initial witnesses and counter breakdowns are frozen in plan.json.
+
+
+
+
+     AUDIT LIMIT / The independent verifier recalculates witness validity and scores; it does not re-execute the search trace or certify randomness.
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                                    DESIGN RECORD • A1 AT TOP LEFT
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Kinase panel / paired technical wells                                                                                                                                          KIN-096-A
+
+Complete sample identities / physical row-major order / manifest 1 of 5
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+A1              CTRL              BLANK                                                           BLANK                                 —                                    —
+                                  Buffer blank
+
+A12             CTRL              REF                                                             REFERENCE                             —                                    —
+                                  Pooled reference
+
+B2              U0001             VEH-01                                                          Vehicle                               BIO-01                               1
+                                  Specimen 01
+
+B3              U0034             MID-05                                                          Mid dose                              BIO-05                               2
+                                  Specimen 05
+
+B4              U0048             HIGH-06                                                         High dose                             BIO-06                               2
+                                  Specimen 06
+
+B5              U0008             VEH-04                                                          Vehicle                               BIO-04                               2
+                                  Specimen 04
+
+B6              U0017             LOW-03                                                          Low dose                              BIO-03                               1
+                                  Specimen 03
+
+B8              U0023             LOW-06                                                          Low dose                              BIO-06                               1
+                                  Specimen 06
+
+B9              U0041             HIGH-03                                                         High dose                             BIO-03                               1
+                                  Specimen 03
+
+B10             U0026             MID-01                                                          Mid dose                              BIO-01                               2
+                                  Specimen 01
+
+C2              U0016             LOW-02                                                          Low dose                              BIO-02                               2
+                                  Specimen 02
+
+C3              U0039             HIGH-02                                                         High dose                             BIO-02                               1
+                                  Specimen 02
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                 DESIGN RECORD • A1 AT TOP LEFT / M01
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Kinase panel / paired technical wells                                                                                                                                          KIN-096-A
+
+Complete sample identities / physical row-major order / manifest 2 of 5
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+C5              U0030             MID-03                                                          Mid dose                              BIO-03                               2
+                                  Specimen 03
+
+C6              U0012             VEH-06                                                          Vehicle                               BIO-06                               2
+                                  Specimen 06
+
+C7              U0018             LOW-03                                                          Low dose                              BIO-03                               2
+                                  Specimen 03
+
+C9              U0003             VEH-02                                                          Vehicle                               BIO-02                               1
+                                  Specimen 02
+
+C10             U0047             HIGH-06                                                         High dose                             BIO-06                               1
+                                  Specimen 06
+
+C11             U0032             MID-04                                                          Mid dose                              BIO-04                               2
+                                  Specimen 04
+
+D3              U0010             VEH-05                                                          Vehicle                               BIO-05                               2
+                                  Specimen 05
+
+D4              U0024             LOW-06                                                          Low dose                              BIO-06                               2
+                                  Specimen 06
+
+D5              U0037             HIGH-01                                                         High dose                             BIO-01                               1
+                                  Specimen 01
+
+D7              U0040             HIGH-02                                                         High dose                             BIO-02                               2
+                                  Specimen 02
+
+D8              U0036             MID-06                                                          Mid dose                              BIO-06                               2
+                                  Specimen 06
+
+D9              U0014             LOW-01                                                          Low dose                              BIO-01                               2
+                                  Specimen 01
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                 DESIGN RECORD • A1 AT TOP LEFT / M02
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Kinase panel / paired technical wells                                                                                                                                          KIN-096-A
+
+Complete sample identities / physical row-major order / manifest 3 of 5
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+D10             U0027             MID-02                                                          Mid dose                              BIO-02                               1
+                                  Specimen 02
+
+D11             U0004             VEH-02                                                          Vehicle                               BIO-02                               2
+                                  Specimen 02
+
+E2              U0025             MID-01                                                          Mid dose                              BIO-01                               1
+                                  Specimen 01
+
+E3              U0015             LOW-02                                                          Low dose                              BIO-02                               1
+                                  Specimen 02
+
+E4              U0002             VEH-01                                                          Vehicle                               BIO-01                               2
+                                  Specimen 01
+
+E5              U0013             LOW-01                                                          Low dose                              BIO-01                               1
+                                  Specimen 01
+
+E6              U0038             HIGH-01                                                         High dose                             BIO-01                               2
+                                  Specimen 01
+
+E8              U0005             VEH-03                                                          Vehicle                               BIO-03                               1
+                                  Specimen 03
+
+E9              U0033             MID-05                                                          Mid dose                              BIO-05                               1
+                                  Specimen 05
+
+E11             U0046             HIGH-05                                                         High dose                             BIO-05                               2
+                                  Specimen 05
+
+F2              U0022             LOW-05                                                          Low dose                              BIO-05                               2
+                                  Specimen 05
+
+F3              U0011             VEH-06                                                          Vehicle                               BIO-06                               1
+                                  Specimen 06
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                 DESIGN RECORD • A1 AT TOP LEFT / M03
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Kinase panel / paired technical wells                                                                                                                                          KIN-096-A
+
+Complete sample identities / physical row-major order / manifest 4 of 5
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+F4              U0035             MID-06                                                          Mid dose                              BIO-06                               1
+                                  Specimen 06
+
+F5              U0045             HIGH-05                                                         High dose                             BIO-05                               1
+                                  Specimen 05
+
+F7              U0031             MID-04                                                          Mid dose                              BIO-04                               1
+                                  Specimen 04
+
+F8              U0043             HIGH-04                                                         High dose                             BIO-04                               1
+                                  Specimen 04
+
+F10             U0007             VEH-04                                                          Vehicle                               BIO-04                               1
+                                  Specimen 04
+
+F11             U0020             LOW-04                                                          Low dose                              BIO-04                               2
+                                  Specimen 04
+
+G2              U0042             HIGH-03                                                         High dose                             BIO-03                               2
+                                  Specimen 03
+
+G3              U0029             MID-03                                                          Mid dose                              BIO-03                               1
+                                  Specimen 03
+
+G5              U0009             VEH-05                                                          Vehicle                               BIO-05                               1
+                                  Specimen 05
+
+G6              U0028             MID-02                                                          Mid dose                              BIO-02                               2
+                                  Specimen 02
+
+G7              U0006             VEH-03                                                          Vehicle                               BIO-03                               2
+                                  Specimen 03
+
+G8              U0021             LOW-05                                                          Low dose                              BIO-05                               1
+                                  Specimen 05
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                 DESIGN RECORD • A1 AT TOP LEFT / M04
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+     PLATE LEDGER / EXPERIMENT DESIGN                                                                                                                                             WELL MANIFEST
+
+     Kinase panel / paired technical wells                                                                                                                                          KIN-096-A
+
+Complete sample identities / physical row-major order / manifest 5 of 5
+
+
+
+WELL            UNIT              SAMPLE / LABEL                                                  TREATMENT / CONTROL                   BIOLOGICAL REPLICATE                 TECHNICAL
+
+
+G10             U0019             LOW-04                                                          Low dose                              BIO-04                               1
+                                  Specimen 04
+
+G11             U0044             HIGH-04                                                         High dose                             BIO-04                               2
+                                  Specimen 04
+
+H1              CTRL              REF                                                             REFERENCE                             —                                    —
+                                  Pooled reference
+
+H12             CTRL              BLANK                                                           BLANK                                 —                                    —
+                                  Buffer blank
+
+
+
+
+PLAN 60e76fd30ed66dd0 / SEED 20261202 / v1.1.1                                                                                                                 DESIGN RECORD • A1 AT TOP LEFT / M05
+Technical wells are not independent biological replicates. Descriptive allocation checks do not establish absence of biological bias.
+

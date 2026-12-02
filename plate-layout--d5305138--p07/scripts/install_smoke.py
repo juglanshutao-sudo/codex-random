@@ -4,13 +4,19 @@ Prepare with:
 python3 -m pip install --no-deps --no-build-isolation --target tmp/install .
 """
 import json
+import argparse
 import os
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-installed=ROOT/"tmp/install"; away=ROOT/"tmp/installed-smoke-work"; away.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--target",default="tmp/install")
+parser.add_argument("--work",default="tmp/installed-smoke-work")
+parser.add_argument("--out",default="evidence/installed-smoke.json")
+args=parser.parse_args()
+installed=ROOT/args.target; away=ROOT/args.work; away.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ); env["PYTHONPATH"]=str(installed)
 commands=[]
 
@@ -30,5 +36,5 @@ run(["-m","plate_layout","template","--format","96","--out","spec.json","--force
 run(["-m","plate_layout","plan","spec.json","--formats","csv","--candidates","2","--iterations","1000","--out","bundle","--force"])
 report=run(["-m","plate_layout","validate","bundle/plan.json","--csv","bundle/wells.csv"],True)
 if not report["valid"]: raise RuntimeError(report["errors"])
-(ROOT/"evidence/installed-smoke.json").write_text(json.dumps({"version":version,"imported_module":location,"source_tree_imported":False,"installed_workflow_verified":report["valid"],"commands":commands},ensure_ascii=False,indent=2)+"\n")
+(ROOT/args.out).write_text(json.dumps({"version":version,"imported_module":location,"source_tree_imported":False,"installed_workflow_verified":report["valid"],"commands":commands},ensure_ascii=False,indent=2)+"\n")
 print(f"Installed {version}: loaded {location}; template → plan → CSV validation passed outside source directory.")

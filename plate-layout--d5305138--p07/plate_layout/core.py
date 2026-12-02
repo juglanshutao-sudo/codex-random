@@ -455,7 +455,8 @@ def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto",initial
         for pos,u in p.fixed.items(): layout[pos]=u
         for pos,u in zip(p.movable,values): layout[pos]=u
         init={"schema_version":1,"method":"random","status":"not_requested","reason":"explicit_random_baseline",
-              "node_limit":feasibility_nodes,"work_limit":feasibility_work,"nodes":0,"work":0,"backtracks":0,"prunes":0}
+              "node_limit":feasibility_nodes,"work_limit":feasibility_work,"nodes":0,"work":0,"backtracks":0,"prunes":0,
+              "work_model":"not_requested","work_breakdown":{}}
         if initializer!="random":
             from .feasibility import initialize
             init=initialize(p,cs,feasibility_nodes,feasibility_work,"csp" if initializer=="csp" else "auto")
@@ -497,7 +498,7 @@ def solve(spec,seed=20261202,candidates=6,iterations=20000,method="auto",initial
         raise DesignError(f"No feasible layout found within {candidates} candidates × {iterations} swaps. This is not an infeasibility proof. Increase the budget or review conflicting constraints.","search_exhausted",
                           [{k:v for k,v in c.items() if k not in {"layout","initial_layout","metrics","trace"}} for c in results])
     selected=min(feasible,key=lambda c:(c["objective"],c["candidate"]))
-    return {"method":"annealed_swaps" if initializer=="random" else "structured_annealed_swaps","solver_version":"annealed-swaps-1" if initializer=="random" else "structured-swaps-2",
+    return {"method":"annealed_swaps" if initializer=="random" else "structured_annealed_swaps","solver_version":"annealed-swaps-1" if initializer=="random" else "structured-swaps-3",
             "initialization_schema_version":1,"optimality":"best_feasible_found_not_proven","layout":selected["layout"],"metrics":selected["metrics"],
             "selected_candidate":selected["candidate"],"candidates":results,"seed":seed,
             "settings":{"candidates":candidates,"iterations":iterations,"exact_eligible_limit":8,"initializer":initializer,"feasibility_nodes":feasibility_nodes,"feasibility_work":feasibility_work}}

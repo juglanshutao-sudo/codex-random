@@ -1,0 +1,290 @@
+{
+  "project_id": "20261202-d5305138-P03",
+  "reviewer": "/root/research_b",
+  "role": "B",
+  "review_type": "V3 independent delta review",
+  "reviewed_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "remote_commit": "eb665a5eafc64770f460865916af62aa43357839",
+  "reviewed_tree": "fbfdc25305d7570330aa47ca43716e7356b80e3e",
+  "reviewed_source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+  "implementation_participation": false,
+  "reviewed_at_utc": "2026-12-02T11:56:07.441213+00:00",
+  "verdict": "pass",
+  "commands": [
+    {
+      "label": "source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "constraint-rig--d5305138--p03",
+        "initial"
+      ],
+      "started_at_utc": "2026-12-02T11:48:57.271654+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.31105391700020846,
+      "stdout": "docs/reviews/research-b-v3-evidence/source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/source-binding.stderr.txt"
+    },
+    {
+      "label": "manifest-summary",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "python",
+        "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+        "eb665a5eafc64770f460865916af62aa43357839",
+        "constraint-rig--d5305138--p03",
+        "--summary"
+      ],
+      "started_at_utc": "2026-12-02T11:51:22.015878+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.3925316690001637,
+      "stdout": "docs/reviews/research-b-v3-evidence/manifest-summary.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/manifest-summary.stderr.txt"
+    },
+    {
+      "label": "full-composition-study",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "composition",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/composition"
+      ],
+      "started_at_utc": "2026-12-02T11:51:22.770515+00:00",
+      "returncode": 2,
+      "elapsed_seconds": 1.0939952500002619,
+      "stdout": "docs/reviews/research-b-v3-evidence/full-composition-study.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/full-composition-study.stderr.txt"
+    },
+    {
+      "label": "full-composition-study-correct-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "composition-study",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/composition"
+      ],
+      "started_at_utc": "2026-12-02T11:51:29.635711+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 10.028692939999928,
+      "stdout": "docs/reviews/research-b-v3-evidence/full-composition-study-correct-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/full-composition-study-correct-cli.stderr.txt"
+    },
+    {
+      "label": "independent-physical-map-budget",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONPATH=.",
+        "python",
+        "docs/reviews/research-b-v3-evidence/independent_composition.py"
+      ],
+      "started_at_utc": "2026-12-02T11:52:24.573366+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 3.718195896999532,
+      "stdout": "docs/reviews/research-b-v3-evidence/independent-physical-map-budget.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/independent-physical-map-budget.stderr.txt"
+    },
+    {
+      "label": "regression-tests",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-02T11:52:54.042129+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 1.8871782989999701,
+      "stdout": "docs/reviews/research-b-v3-evidence/regression-tests.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/regression-tests.stderr.txt"
+    },
+    {
+      "label": "legacy-study-regression",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "study",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/legacy-study"
+      ],
+      "started_at_utc": "2026-12-02T11:52:56.584007+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 3.807070453000051,
+      "stdout": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stderr.txt"
+    },
+    {
+      "label": "stage-two-boundary-cli",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "simulate",
+        "docs/reviews/research-b-v3-evidence/stage2-failure-input.json",
+        "--method",
+        "triple",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/stage2-failure-run"
+      ],
+      "started_at_utc": "2026-12-02T11:53:11.289246+00:00",
+      "returncode": 1,
+      "elapsed_seconds": 1.2454199200001312,
+      "stdout": "docs/reviews/research-b-v3-evidence/stage-two-boundary-cli.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/stage-two-boundary-cli.stderr.txt"
+    },
+    {
+      "label": "composed-example",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "simulate",
+        "examples/rig.json",
+        "--method",
+        "triple",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/composed-demo"
+      ],
+      "started_at_utc": "2026-12-02T11:53:12.902349+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.836933155999759,
+      "stdout": "docs/reviews/research-b-v3-evidence/composed-example.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/composed-example.stderr.txt"
+    },
+    {
+      "label": "composed-replay",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "-m",
+        "constraint_rig",
+        "replay",
+        "docs/reviews/research-b-v3-evidence/composed-demo",
+        "--out",
+        "docs/reviews/research-b-v3-evidence/composed-motion.gif"
+      ],
+      "started_at_utc": "2026-12-02T11:53:14.101298+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 17.390679639000155,
+      "stdout": "docs/reviews/research-b-v3-evidence/composed-replay.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/composed-replay.stderr.txt"
+    },
+    {
+      "label": "raw-data-media-audit",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONPATH=.",
+        "python",
+        "docs/reviews/research-b-v3-evidence/replay_audit.py"
+      ],
+      "started_at_utc": "2026-12-02T11:54:14.373375+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.7757972570007041,
+      "stdout": "docs/reviews/research-b-v3-evidence/raw-data-media-audit.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/raw-data-media-audit.stderr.txt"
+    },
+    {
+      "label": "environment",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "python",
+        "-c",
+        "import sys,platform,numpy,scipy,mpmath,PIL; print(sys.version); print(platform.platform()); print(\"numpy\",numpy.__version__,\"scipy\",scipy.__version__,\"mpmath\",mpmath.__version__,\"Pillow\",PIL.__version__)"
+      ],
+      "started_at_utc": "2026-12-02T11:54:47.688652+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.23583727799996268,
+      "stdout": "docs/reviews/research-b-v3-evidence/environment.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/environment.stderr.txt"
+    },
+    {
+      "label": "final-source-binding",
+      "cwd": "/workspace/scratch/d530513807aa/codex-random/constraint-rig--d5305138--p03",
+      "command": [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python",
+        "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+        "constraint-rig--d5305138--p03",
+        "final"
+      ],
+      "started_at_utc": "2026-12-02T11:54:48.274582+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 0.3650342749997435,
+      "stdout": "docs/reviews/research-b-v3-evidence/final-source-binding.stdout.txt",
+      "stderr": "docs/reviews/research-b-v3-evidence/final-source-binding.stderr.txt"
+    }
+  ],
+  "findings": [],
+  "report": "docs/reviews/research-b-v3.md",
+  "reproduction_paths": [
+    "docs/reviews/research-b-v3-evidence/independent_composition.py",
+    "docs/reviews/research-b-v3-evidence/replay_audit.py"
+  ],
+  "evidence_paths": [
+    "docs/reviews/research-b-v3-evidence/"
+  ],
+  "prior_review": "docs/reviews/research-b-v1.md",
+  "source_binding": {
+    "checked_at_utc": "2026-12-02T11:54:48.622598+00:00",
+    "commit": "eb665a5eafc64770f460865916af62aa43357839",
+    "project": "constraint-rig--d5305138--p03",
+    "project_tree": "fbfdc25305d7570330aa47ca43716e7356b80e3e",
+    "source_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+    "workspace_canonical_sha256": "a696207fdb06d56eb1e59d6ea351022b0bb755c42cd7a8cc1beba3d87faac189",
+    "file_count": 65,
+    "workspace_mismatches": [],
+    "untracked_production_files": []
+  },
+  "limitations": [
+    "Fixed canonical source only.",
+    "Observed short-grid order/reversibility is not a measured symplecticity or long-term-stability certificate.",
+    "Loose constraints and signed internal excursions restrict accuracy and feasibility; sampled guards are not event localization.",
+    "Force calls and unit-weight solver operations are distinct from total runtime.",
+    "Nonlinear elliptic physical oracle uses a regular parallelogram; generic geometry reference retains its documented refinement checks.",
+    "Projected RK4 remains more endpoint-accurate at all twelve tight force-budget comparisons."
+  ]
+}

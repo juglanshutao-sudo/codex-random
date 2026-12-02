@@ -164,6 +164,8 @@ def verify_plan(plan,csv_path=None):
         result=plan["result"]; metrics=evaluate(result["layout"],"selected")
         initialization_schema=result.get("initialization_schema_version")
         if initialization_schema not in (None,1) or (initialization_schema is not None and type(initialization_schema) is not int): raise ValueError("Unsupported initialization audit schema.")
+        if result.get("solver_version")=="structured-swaps-3" and initialization_schema!=1: raise ValueError("Structured solver requires its initialization audit.")
+        if result.get("solver_version") is not None and result["solver_version"]!=plan["software"]["solver_version"]: errors.append("Software and result solver versions differ.")
         if initialization_schema==1:
             settings=result["settings"]
             if settings.get("initializer") not in {"hybrid","csp","random"}: raise ValueError("Invalid initializer setting.")
@@ -181,7 +183,7 @@ def verify_plan(plan,csv_path=None):
             if type(candidate["feasible"]) is not bool: raise ValueError("Candidate feasibility must be boolean.")
             if initialization_schema==1:
                 init=candidate["initialization"]
-                if init.get("schema_version")!=1 or init.get("status") not in {"feasible","unknown","not_requested"}: raise ValueError("Invalid initialization result.")
+                if type(init.get("schema_version")) is not int or init["schema_version"]!=1 or init.get("status") not in {"feasible","unknown","not_requested"}: raise ValueError("Invalid initialization result.")
                 if init.get("method") not in {"bipartite_components","counted_csp","unconstrained_shuffle","random"}: raise ValueError("Unknown initialization method.")
                 if (settings["initializer"]=="random")!=(init["status"]=="not_requested") or (init["method"]=="random")!=(init["status"]=="not_requested"): errors.append(f"Candidate {cid}: initializer setting/status mismatch.")
                 if settings["initializer"]=="csp" and init["method"] not in {"counted_csp","unconstrained_shuffle"}: errors.append(f"Candidate {cid}: forced CSP method mismatch.")
@@ -189,6 +191,13 @@ def verify_plan(plan,csv_path=None):
                     if type(init.get(field)) is not int or init[field]<0: raise ValueError("Invalid initialization accounting.")
                 if init["node_limit"]!=settings["feasibility_nodes"] or init["work_limit"]!=settings["feasibility_work"]: errors.append(f"Candidate {cid}: initializer budget mismatch.")
                 if init["nodes"]>init["node_limit"] or init["work"]>init["work_limit"]: errors.append(f"Candidate {cid}: initializer exceeded recorded budget.")
+                if result.get("solver_version")=="structured-swaps-3" and init.get("work_model")!="support-bitsets-v2": errors.append(f"Candidate {cid}: missing versioned propagation work model.")
+                if "work_model" in init:
+                    if init["work_model"] not in {"support-bitsets-v2","not_requested"}: raise ValueError("Unknown propagation work model.")
+                    if (init["work_model"]=="not_requested")!=(init["status"]=="not_requested"): errors.append(f"Candidate {cid}: work model/status mismatch.")
+                    breakdown=init.get("work_breakdown")
+                    if not isinstance(breakdown,dict) or any(type(n) is not int or n<0 for n in breakdown.values()): raise ValueError("Invalid propagation work breakdown.")
+                    if sum(breakdown.values())!=init["work"]: errors.append(f"Candidate {cid}: propagation work breakdown does not sum to total.")
                 start=evaluate(candidate["initial_layout"],f"candidate {cid} initial",False)
                 if not _near(start["objective"],candidate["initial_objective"]) or not _near(start["initial_hard_violations"],candidate["initial_hard_violations"]): errors.append(f"Candidate {cid}: initial objective or hard count mismatch.")
                 if init["status"]=="feasible" and start["initial_hard_violations"]!=0: errors.append(f"Candidate {cid}: claimed initialization witness violates hard constraints.")
@@ -205,7 +214,7 @@ def verify_plan(plan,csv_path=None):
         if policy=="manual_candidate" and not result.get("selection_reason"): errors.append("Manual selection must preserve a reason.")
         if policy=="minimum_objective" and feasible_scores and metrics["objective"]>min(feasible_scores)+1e-9: errors.append("Selected candidate is not the best recorded objective.")
         checks.append("all feasible candidates and deterministic candidate seed derivation")
-        if initialization_schema==1: checks.append("independent initial witnesses, initial scores/hard counts, retained incumbents and initialization budget consistency; search path not re-executed")
+        if initialization_schema==1: checks.append("independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed")
         if csv_path is not None:
             expected_rows={}
             for i,well in enumerate(names):

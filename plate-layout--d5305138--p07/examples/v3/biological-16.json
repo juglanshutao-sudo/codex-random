@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": "Biological groups across rows and columns",
+  "plate": {
+    "rows": 4,
+    "columns": 4,
+    "plate_id": "BIOLOGICAL-GROUPS-ACROSS-ROWS-"
+  },
+  "samples": [
+    {
+      "sample_id": "A",
+      "treatment": "Shared treatment",
+      "biological_replicate": "A",
+      "technical_replicates": 4
+    },
+    {
+      "sample_id": "B",
+      "treatment": "Shared treatment",
+      "biological_replicate": "B",
+      "technical_replicates": 4
+    },
+    {
+      "sample_id": "C",
+      "treatment": "Shared treatment",
+      "biological_replicate": "C",
+      "technical_replicates": 4
+    },
+    {
+      "sample_id": "D",
+      "treatment": "Shared treatment",
+      "biological_replicate": "D",
+      "technical_replicates": 4
+    }
+  ],
+  "constraints": {
+    "no_adjacent_biological": true,
+    "max_biological_per_row": 1,
+    "max_biological_per_column": 1
+  },
+  "notes": "Synthetic feasibility stress fixture; not an actual assay.",
+  "fixed_samples": [
+    {
+      "sample_id": "A",
+      "technical_replicate": 3,
+      "well": "B2"
+    }
+  ]
+}

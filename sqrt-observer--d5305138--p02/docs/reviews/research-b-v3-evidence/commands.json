@@ -1,0 +1,178 @@
+[
+  {
+    "label": "source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+      "sqrt-observer--d5305138--p02",
+      "initial"
+    ],
+    "started_at_utc": "2026-12-02T11:42:58.149472+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.20358362499973737,
+    "stdout": "docs/reviews/research-b-v3-evidence/source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/source-binding.stderr.txt"
+  },
+  {
+    "label": "manifest-summary",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "/workspace/scratch/d530513807aa/codex-random/_lab/batches/20261202-d5305138/source_manifest.py",
+      "eb665a5eafc64770f460865916af62aa43357839",
+      "sqrt-observer--d5305138--p02",
+      "--summary"
+    ],
+    "started_at_utc": "2026-12-02T11:44:20.552608+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.15615994299969316,
+    "stdout": "docs/reviews/research-b-v3-evidence/manifest-summary.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/manifest-summary.stderr.txt"
+  },
+  {
+    "label": "full-attribution",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "sqrt_observer",
+      "attribution",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/attribution"
+    ],
+    "started_at_utc": "2026-12-02T11:44:21.395673+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.7555293559998972,
+    "stdout": "docs/reviews/research-b-v3-evidence/full-attribution.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/full-attribution.stderr.txt"
+  },
+  {
+    "label": "exact-joint-storage-oracle",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/exact_storage_oracle.py"
+    ],
+    "started_at_utc": "2026-12-02T11:45:37.497774+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.7586960190001264,
+    "stdout": "docs/reviews/research-b-v3-evidence/exact-joint-storage-oracle.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/exact-joint-storage-oracle.stderr.txt"
+  },
+  {
+    "label": "regression-tests",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "started_at_utc": "2026-12-02T11:46:10.411760+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.5196314790000542,
+    "stdout": "docs/reviews/research-b-v3-evidence/regression-tests.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/regression-tests.stderr.txt"
+  },
+  {
+    "label": "legacy-study-regression",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "-m",
+      "sqrt_observer",
+      "study",
+      "--out",
+      "docs/reviews/research-b-v3-evidence/legacy-study"
+    ],
+    "started_at_utc": "2026-12-02T11:46:11.286621+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 4.389348498999425,
+    "stdout": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/legacy-study-regression.stderr.txt"
+  },
+  {
+    "label": "persisted-data-audit",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/replay_audit.py"
+    ],
+    "started_at_utc": "2026-12-02T11:46:35.736235+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.2658143180005936,
+    "stdout": "docs/reviews/research-b-v3-evidence/persisted-data-audit.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/persisted-data-audit.stderr.txt"
+  },
+  {
+    "label": "exact-joint-storage-oracle-complete-psd",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PYTHONPATH=.",
+      "python",
+      "docs/reviews/research-b-v3-evidence/exact_storage_oracle.py"
+    ],
+    "started_at_utc": "2026-12-02T11:47:22.998870+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 1.7790954980000606,
+    "stdout": "docs/reviews/research-b-v3-evidence/exact-joint-storage-oracle-complete-psd.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/exact-joint-storage-oracle-complete-psd.stderr.txt"
+  },
+  {
+    "label": "environment",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "python",
+      "-c",
+      "import sys,platform,numpy,scipy,mpmath; print(sys.version); print(platform.platform()); print(\"numpy\",numpy.__version__,\"scipy\",scipy.__version__,\"mpmath\",mpmath.__version__)"
+    ],
+    "started_at_utc": "2026-12-02T11:47:25.146413+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.26998401900073077,
+    "stdout": "docs/reviews/research-b-v3-evidence/environment.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/environment.stderr.txt"
+  },
+  {
+    "label": "final-source-binding",
+    "cwd": "/workspace/scratch/d530513807aa/codex-random/sqrt-observer--d5305138--p02",
+    "command": [
+      "env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "python",
+      "/workspace/scratch/d530513807aa/research_b_v3_source.py",
+      "sqrt-observer--d5305138--p02",
+      "final"
+    ],
+    "started_at_utc": "2026-12-02T11:47:25.818621+00:00",
+    "returncode": 0,
+    "elapsed_seconds": 0.15610371200000372,
+    "stdout": "docs/reviews/research-b-v3-evidence/final-source-binding.stdout.txt",
+    "stderr": "docs/reviews/research-b-v3-evidence/final-source-binding.stderr.txt"
+  }
+]

@@ -24,7 +24,7 @@ To edit the event choreography, copy the scene recipe, alter emitters/forces/ape
 
 The pair checkpoint contains one shared u/v/p state, both full dye arrays, exact score/study, frame/gap, all cumulative mass-ledger values, scalar work counters, observed timings, and the chained projected-velocity identity. Every array dtype/shape/byte and every metadata field is covered by an envelope SHA-256. Loading reconstructs and validates each scalar's full physical state through the strict checkpoint invariants. Changing the ledger or geometry without updating the checksum is rejected. It also checks the gap against end-of-step schedule semantics.
 
-`physical_sha256` binds the two evolved physical states; `complete_envelope_sha256` additionally binds observation history such as measured elapsed CPU wall times. A freshly repeated continuation has identical array bytes and deterministic ledger arithmetic, but measured runtime need not be identical. These two concepts are deliberately reported separately. A saved file loaded without advancing retains its exact full-envelope identity. A pair resume never reseeds or discards its mass expectation.
+`physical_sha256` binds the two evolved physical states; `complete_envelope_sha256` additionally binds observation history such as measured wall-clock transport durations. A freshly repeated continuation has identical array bytes and deterministic ledger arithmetic, but measured runtime need not be identical. These two concepts are deliberately reported separately. A saved file loaded without advancing retains its exact full-envelope identity. A pair resume never reseeds or discards its mass expectation.
 
 ## Numerical scope
 

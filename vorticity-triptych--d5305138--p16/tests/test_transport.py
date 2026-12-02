@@ -51,7 +51,6 @@ class ConservativeTransport(unittest.TestCase):
             for _ in range(12):sim.step();copy.step()
             self.assertEqual(sim.state_hash(),copy.state_hash())
 
-if __name__=='__main__':unittest.main()
 
 class PairState(unittest.TestCase):
     def test_pair_ledger_and_geometry_are_bound_and_replay_is_exact(self):
@@ -73,3 +72,5 @@ class PairState(unittest.TestCase):
             for method in a.ledger:
                 for key in ('expected','deposited','decay_sink','geometry_sink','saturation_sink','advection_defect_sum','max_abs_residual'):
                     self.assertEqual(a.ledger[method][key],b.ledger[method][key])
+
+if __name__=='__main__':unittest.main()

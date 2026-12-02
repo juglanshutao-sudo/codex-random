@@ -1,0 +1,8 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout select examples/v3-refinement/output-strict-96/plan.json --candidate 1 --reason Review alternate feasible initial witness --out tmp/v3-refinement/manual-selected
+STDOUT
+Frozen candidate 1; recorded reason and parent hash. Output: tmp/v3-refinement/manual-selected
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.245320

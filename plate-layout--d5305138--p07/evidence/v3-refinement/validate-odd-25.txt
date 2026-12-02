@@ -1,0 +1,145 @@
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m plate_layout validate examples/v3-refinement/output-odd-25/plan.json --csv examples/v3-refinement/output-odd-25/wells.csv
+STDOUT
+{
+  "valid": true,
+  "errors": [],
+  "checks": [
+    "canonical document and specification digests",
+    "independent identities, geometry, controls, reservations and constraints",
+    "every expanded unit exactly once, fixed positions and every hard constraint",
+    "independent allocation losses, contingency statistics and adjacency counts",
+    "all feasible candidates and deterministic candidate seed derivation",
+    "independent initial witnesses, initial scores/hard counts, retained incumbents and versioned initialization budget consistency; search path not re-executed",
+    "CSV full-well coverage, identities, statuses and both coordinate indices"
+  ],
+  "recomputed_metrics": {
+    "objective": 0.192,
+    "row_loss": 0.096,
+    "column_loss": 0.096,
+    "adjacent_treatment_pairs": 0,
+    "adjacent_biological_pairs": 0,
+    "technical_units": 25,
+    "biological_units": 2,
+    "eligible_wells": 25,
+    "unused_eligible_wells": 0,
+    "treatments": [
+      "A",
+      "B"
+    ],
+    "row_capacity": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "column_capacity": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "row_targets": [
+      [
+        2.6,
+        2.6,
+        2.6,
+        2.6,
+        2.6
+      ],
+      [
+        2.4,
+        2.4,
+        2.4,
+        2.4,
+        2.4
+      ]
+    ],
+    "column_targets": [
+      [
+        2.6,
+        2.6,
+        2.6,
+        2.6,
+        2.6
+      ],
+      [
+        2.4,
+        2.4,
+        2.4,
+        2.4,
+        2.4
+      ]
+    ],
+    "row_association": {
+      "chi_square": 0.9615384615384615,
+      "degrees_of_freedom": 4,
+      "cramers_v": 0.19611613513818402,
+      "defined": true,
+      "sample_count": 25,
+      "occupied_levels": 5,
+      "table": [
+        [
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          2,
+          3,
+          2
+        ]
+      ],
+      "axis_totals": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "column_association": {
+      "chi_square": 0.9615384615384615,
+      "degrees_of_freedom": 4,
+      "cramers_v": 0.19611613513818402,
+      "defined": true,
+      "sample_count": 25,
+      "occupied_levels": 5,
+      "table": [
+        [
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          2,
+          3,
+          2
+        ]
+      ],
+      "axis_totals": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "plan_sha256": "d928814d542af21bc889d25701d071b3becaa0ea07b956aaae5f3955b8bd3de2",
+  "spec_sha256": "2fcef1e38d3eb7dc283f4d71edb9e56741cb150c5e080e0477da903bd1befe55"
+}
+
+STDERR
+
+EXIT: 0
+SECONDS: 0.070110

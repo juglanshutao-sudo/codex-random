@@ -1,10 +1,11 @@
 """Known witnesses, independent physical constraints and explicit unknown budgets."""
 import copy
 from collections import Counter
+from pathlib import Path
 import unittest
 from plate_layout.core import Problem, normalize_spec, solve, digest
 from plate_layout.feasibility import initialize
-from plate_layout.io import freeze
+from plate_layout.io import freeze, read_spec
 from plate_layout.verify import verify_plan
 
 
@@ -98,11 +99,30 @@ class ConstructiveTests(unittest.TestCase):
     def test_supported_maximum_size_without_recursion_failure(self):
         self.assertEqual(self.run_init(colored(32,48,{"A":768,"B":768}))["status"],"feasible")
 
+    def test_many_biological_groups_fit_default_initializer_budget(self):
+        # Regression observed in the preserved 1.1.0 primary CLI run. This
+        # checks a physical witness, not cache contents or implementation steps.
+        raw=read_spec(Path(__file__).resolve().parents[1]/"examples/screen-384.json")
+        self.assertEqual(self.run_init(raw,seed=0)["status"],"feasible")
+
     def test_resealed_initial_witness_corruption_is_rejected(self):
         s=normalize_spec(colored(4,6,{"A":8,"B":8,"C":8})); p=freeze(s,solve(s,candidates=1,iterations=10,method="heuristic"))
         p=copy.deepcopy(p); c=p["result"]["candidates"][0]; c["initial_layout"][0]=c["initial_layout"][1]
         p["plan_sha256"]=digest({k:v for k,v in p.items() if k!="plan_sha256"})
         self.assertFalse(verify_plan(p)["valid"])
+
+    def test_resealed_work_accounting_and_missing_audit_are_rejected(self):
+        s=normalize_spec(colored(4,6,{"A":8,"B":8,"C":8})); original=freeze(s,solve(s,candidates=1,iterations=0,method="heuristic"))
+        for mutation in ("breakdown","model","audit","boolean_schema"):
+            p=copy.deepcopy(original); init=p["result"]["candidates"][0]["initialization"]
+            if mutation=="breakdown": init["work_breakdown"]["invented"]=1
+            elif mutation=="model": del init["work_model"]
+            elif mutation=="audit": del p["result"]["initialization_schema_version"]
+            else: init["schema_version"]=True
+            p["plan_sha256"]=digest({k:v for k,v in p.items() if k!="plan_sha256"})
+            report=verify_plan(p)
+            self.assertFalse(report["valid"],mutation)
+            self.assertFalse(any("SHA" in e for e in report["errors"]),mutation)
 
 
 if __name__=="__main__": unittest.main()

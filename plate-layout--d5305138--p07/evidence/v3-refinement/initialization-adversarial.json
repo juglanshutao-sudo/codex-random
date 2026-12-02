@@ -1,0 +1,69 @@
+[
+  {
+    "mutation": "duplicate_initial_unit",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "candidate 0 initial: lost or duplicated sample units.",
+      "Candidate 0: initial objective or hard count mismatch.",
+      "Candidate 0: claimed initialization witness violates hard constraints."
+    ]
+  },
+  {
+    "mutation": "fake_initial_score",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Candidate 0: initial objective or hard count mismatch."
+    ]
+  },
+  {
+    "mutation": "invalid_budget",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Candidate 0: initializer exceeded recorded budget."
+    ]
+  },
+  {
+    "mutation": "fake_status",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Candidate 0: initializer setting/status mismatch.",
+      "Candidate 0: work model/status mismatch."
+    ]
+  },
+  {
+    "mutation": "work_breakdown",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Candidate 0: propagation work breakdown does not sum to total."
+    ]
+  },
+  {
+    "mutation": "work_model",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Candidate 0: missing versioned propagation work model."
+    ]
+  },
+  {
+    "mutation": "missing_audit",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Malformed frozen document: ValueError: Structured solver requires its initialization audit."
+    ]
+  },
+  {
+    "mutation": "boolean_schema",
+    "hash_recomputed": true,
+    "accepted": false,
+    "errors": [
+      "Malformed frozen document: ValueError: Invalid initialization result."
+    ]
+  }
+]

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 TECHNICAL_DOCS=("docs/design.md","docs/references.md","docs/v3-design.md",
-                "docs/v3-validation-protocol.md","docs/v3-feasibility-probe.md","docs/format.md")
+                "docs/v3-validation-protocol.md","docs/v3-refinement-protocol.md","docs/v3-feasibility-probe.md","docs/format.md")
 ROOT_FILES=("README.md","LICENSE","pyproject.toml","requirements.txt",".gitignore")
 
 
