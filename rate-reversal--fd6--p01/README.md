@@ -36,3 +36,7 @@ The JSON uses exact rational strings, including whole-valued rational outputs. M
 Across 7,500 equally weighted synthetic configurations with a single masked rate, the sharp bounds correctly classified 2,920 signs and abstained on 4,580. The zero-fill baseline made 2,500 incorrect calls. Every analytic endpoint equaled a separately evaluated corner and both assignments attained their claimed values. The finite-grid retention hypothesis was supported. [Experiment report](docs/RESEARCH.md) · [Raw cases](data/trials.csv) · [Summary and confusion matrices](data/summary.json)
 
 [Registered design](DESIGN.md) · [Iteration log](docs/ITERATIONS.md) · [Source and data license](LICENSE). Project owner is batch 20261201-fd6c785e3e, P01. The two CSV examples and the full synthetic population were constructed for this project. No external observations or third-party code were incorporated.
+
+### Sensitivity to the choice of standard population
+
+Run `python3 reversal.py mix examples/missing.csv examples/hard-standard.csv` to compare two standards on the same strata. The second CSV supplies one nonnegative weight per stratum. The command normalizes each population separately, then varies the second population’s share continuously from 0 to 1. It reports the sharp contrast bounds at every change and the certified sign on each intervening open interval. In this example the lower bound first touches zero at share 7/9. Only a share strictly above 7/9 certifies a positive contrast. [Example output](data/mix.json)
