@@ -1,0 +1,92 @@
+$ python -B binder.py trace --file examples/capture.lambda --steps 1 --indices
+source  (λx.λy.x) y
+strategy outer  |  budget 1
+[0] (λv0.λv1.v0) y    FV = {y}
+    index  (λ.λ.#1) 'y
+    β @ root   ⟦(λv0.λv1.v0) y⟧
+[1] λv0.y    FV = {y}
+    index  λ.'y
+normal_form  |  1 β steps
+[exit 0]
+
+$ python -B binder.py alpha 'λv0.y' 'λz.y'
+left   λv0.y
+right  λv0.y
+alpha_equivalent
+[exit 0]
+
+$ python -B binder.py alpha 'λv0.y' 'λy.y'
+left   λv0.y
+right  λv0.v0
+alpha_different
+[exit 1]
+
+$ python -B binder.py trace --file examples/shadow.lambda --steps 1 --indices
+source  λa.(λx.λa.λa.x a) a
+strategy outer  |  budget 1
+[0] λv0.(λv1.λv2.λv3.v1 v3) v0    FV = ∅
+    index  λ.(λ.λ.λ.#2 #0) #0
+    β @ root.B   λv0.⟦(λv1.λv2.λv3.v1 v3) v0⟧
+[1] λv0.λv1.λv2.v0 v2    FV = ∅
+    index  λ.λ.λ.#2 #0
+normal_form  |  1 β steps
+[exit 0]
+
+$ python -B binder.py trace --file examples/discard.lambda --strategy outer --steps 2
+source  (λunused.answer) ((λself.self self) (λself.self self))
+strategy outer  |  budget 2
+[0] (λv0.answer) ((λv0.v0 v0) (λv0.v0 v0))    FV = {answer}
+    β @ root   ⟦(λv0.answer) ((λv0.v0 v0) (λv0.v0 v0))⟧
+[1] answer    FV = {answer}
+normal_form  |  1 β steps
+[exit 0]
+
+$ python -B binder.py trace --file examples/discard.lambda --strategy inner --steps 2
+source  (λunused.answer) ((λself.self self) (λself.self self))
+strategy inner  |  budget 2
+[0] (λv0.answer) ((λv0.v0 v0) (λv0.v0 v0))    FV = {answer}
+    β @ root.R   (λv0.answer) ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+[1] (λv0.answer) ((λv0.v0 v0) (λv0.v0 v0))    FV = {answer}
+    β @ root.R   (λv0.answer) ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+[2] (λv0.answer) ((λv0.v0 v0) (λv0.v0 v0))    FV = {answer}
+    pending @ root.R   (λv0.answer) ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+step_limit  |  2 β steps
+[exit 0]
+
+$ python -B binder.py trace --file examples/omega.lambda --steps 2
+source  (λself.self self) (λself.self self)
+strategy outer  |  budget 2
+[0] (λv0.v0 v0) (λv0.v0 v0)    FV = ∅
+    β @ root   ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+[1] (λv0.v0 v0) (λv0.v0 v0)    FV = ∅
+    β @ root   ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+[2] (λv0.v0 v0) (λv0.v0 v0)    FV = ∅
+    pending @ root   ⟦(λv0.v0 v0) (λv0.v0 v0)⟧
+step_limit  |  2 β steps
+[exit 0]
+
+$ python -B binder.py trace --file examples/church-two.lambda --steps 4
+source  (λn.λf.λz.f (n f z)) (λf.λz.f z)
+strategy outer  |  budget 4
+[0] (λv0.λv1.λv2.v1 (v0 v1 v2)) (λv0.λv1.v0 v1)    FV = ∅
+    β @ root   ⟦(λv0.λv1.λv2.v1 (v0 v1 v2)) (λv0.λv1.v0 v1)⟧
+[1] λv0.λv1.v0 ((λv2.λv3.v2 v3) v0 v1)    FV = ∅
+    β @ root.B.B.R.L   λv0.λv1.v0 (⟦(λv2.λv3.v2 v3) v0⟧ v1)
+[2] λv0.λv1.v0 ((λv2.v0 v2) v1)    FV = ∅
+    β @ root.B.B.R   λv0.λv1.v0 ⟦(λv2.v0 v2) v1⟧
+[3] λv0.λv1.v0 (v0 v1)    FV = ∅
+normal_form  |  3 β steps
+[exit 0]
+
+$ python -B binder.py replay evidence/capture.json --step 1 --indices
+source  (λx.λy.x) y
+strategy outer  |  budget 1
+[1] λv0.y    FV = {y}
+    index  λ.'y
+normal_form  |  1 β steps
+[exit 0]
+
+$ python -B binder.py trace 'λx.'
+binder: line 1, column 4: expected variable name; found end of input
+[exit 2]
+

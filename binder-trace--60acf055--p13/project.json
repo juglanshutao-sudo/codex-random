@@ -1,0 +1,21 @@
+{
+  "title": "Binder Trace · 自由变量去了哪里？",
+  "slug": "binder-trace",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "batch_id": "20261201-60acf055",
+  "version": "V1",
+  "status": "in_review",
+  "mechanism": "命名项转局部无名树，通过移位及代换避免捕获；全最左最外/最内策略定位红式，规范回读和独立命名预言机逐步核对。",
+  "demo": "python -B binder.py trace --file examples/capture.lambda --steps 1 --indices",
+  "entrypoint": "binder.py",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/session.txt",
+    "evidence/capture.json",
+    "evidence/v1-checks.txt",
+    "evidence/v1.sha256"
+  ],
+  "review": "V1 待独立审查；见 iterations.md。"
+}
