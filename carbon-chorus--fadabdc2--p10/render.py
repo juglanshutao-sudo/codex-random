@@ -77,7 +77,7 @@ def render(folder, seed, width, fps):
         label.text((385,512),"CARBON CHORUS",fill=(65,50,37))
         label.text((385,537),f"Edition {seed}  /  22 seconds",fill=(88,75,60))
         poster.save(work/"contact.jpg",quality=92)
-        data={"version":"1.0","seed":seed,"width":width,"height":sheet.height,"fps":fps,"frames":fps*DURATION,
+        data={"version":"3.0","seed":seed,"width":width,"height":sheet.height,"fps":fps,"frames":fps*DURATION,
               "duration_seconds":DURATION,"audio":"Original mono score, 24 kHz",
               "score":[{"start":a,"end":b,"movement":s} for a,b,s in MOVEMENTS],
               "stills":stats,"movie_sha256":hashlib.sha256(m.read_bytes()).hexdigest()}
@@ -85,7 +85,7 @@ def render(folder, seed, width, fps):
         (folder/"stills").mkdir(exist_ok=True)
         for s in clips.iterdir():
             os.replace(s,folder/"stills"/s.name)
-        for artifact in ("contact.jpg","carbon-chorus.mp4","edition.json"):
+        for artifact in ("contact.jpg","original.wav","carbon-chorus.mp4","edition.json"):
             os.replace(work/artifact,folder/artifact)
         print(f"Edition {seed} | {width}x{sheet.height} | {fps*DURATION} frames | {folder/'carbon-chorus.mp4'}")
 

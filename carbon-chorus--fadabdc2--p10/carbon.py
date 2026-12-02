@@ -17,6 +17,20 @@ def smooth(v):
     return v*v*(3.-2.*v)
 
 
+# Normalized instants, shaft resonance and weight for the short–long signature.
+ACCENTS = ((.17, 440., .77), (.40, 550., 1.), (.79, 330., .84))
+CALL_START, CALL_LENGTH = .18, 2.40
+REPLY_START, REPLY_LENGTH = 19.55, 1.25
+
+
+def signature_progress(t, start, duration):
+    return (t-start)/duration
+
+
+def touch_strength(progress):
+    return sum(weight*exp(-.5*((progress-at)/.037)**2) for at,_,weight in ACCENTS)
+
+
 def call(u):
     return .245*u, -.143*sin(pi*1.55*u)*sin(pi*u) - .035*u
 
@@ -38,27 +52,29 @@ class Score:
         self.angle = r.uniform(-.24,.24)
         self.bend = r.uniform(.83,1.22)
         self.drift = r.uniform(-.045,.045)
-        self.pencils = [Pencil(0, 0, r.uniform(0,tau), .95, 1.68, .18, 15.95)]
+        self.pencils = [Pencil(0, 0, r.uniform(0,tau), .95, 1.68, CALL_START, 15.95)]
         for j in range(40):
             # Small clusters alternate with breathing room in the fan.
             z = (j-19.5)/20
             z += .064*sin(9*z) + r.uniform(-.016,.016)
             self.pencils.append(Pencil(z, r.uniform(.15,.64)+.68*abs(z), r.uniform(0,tau),
-                r.uniform(.40,.94), r.uniform(.48,1.08), 2.25+abs(z)*1.4+r.uniform(0,.46),
+                r.uniform(.40,.94), r.uniform(.48,1.08), 3.00+abs(z)*1.4+r.uniform(0,.46),
                 r.uniform(14.65,15.82)))
-        self.pencils.append(Pencil(0,0,.8,.88,1.85,19.85,21.34))
+        self.pencils.append(Pencil(0,0,.8,.97,2.65,REPLY_START,REPLY_START+REPLY_LENGTH))
 
     def point(self, t, i):
         p = self.pencils[i]
         if not p.entrance <= t <= p.lift:
             return None
         if i == len(self.pencils)-1:
-            u = smooth((t-p.entrance)/(p.lift-p.entrance))
+            u = smooth(signature_progress(t, REPLY_START, REPLY_LENGTH))
             x,y = call(u)
-            return .485+x*.91, .566+y*.8
+            return .105+x*1.02, .775+y*1.02
         q = max(0.,t-p.delay)
         if q < 4:
-            u = smooth(q/4)
+            if i == 0 and CALL_START+CALL_LENGTH < q < 3.96:
+                return None
+            u = smooth(signature_progress(q, CALL_START, CALL_LENGTH)) if i == 0 else smooth(q/4)
             x,y = call(u)
             x += .075
             y += .59 + p.offset*.045*sin(u*pi*.8)
@@ -155,6 +171,12 @@ class Sheet:
                 pulse=.67+.29*sin(t*4.2+p.phase)+.08*cos(t*13-p.phase)
                 if i==0 or i==len(self.score.pencils)-1:
                     pulse*=smooth((t-p.entrance)/.12)*(.22+.78*smooth((p.lift-t)/.18))
+                if i == 0 and t <= CALL_START+CALL_LENGTH:
+                    beat = signature_progress(t,CALL_START,CALL_LENGTH)
+                    pulse *= .48+1.77*touch_strength(beat)
+                elif i == len(self.score.pencils)-1:
+                    beat = signature_progress(t,REPLY_START,REPLY_LENGTH)
+                    pulse *= .53+1.72*touch_strength(beat)
                 pressure=p.pressure*pulse
                 width=max(1,round((.65+2.1*pressure)*p.weight*w/768))
                 dark=int(30+114*pressure)

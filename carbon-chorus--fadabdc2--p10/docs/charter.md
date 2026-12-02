@@ -22,3 +22,5 @@ Other directions considered were an unchanging looping flock and serially cut pa
 ## Acceptance
 
 V0 will render sparse small pictures from the main gesture, compare opening, compression and erasure with ink amount, location and visual inspection. V1 will render 768×432 at 24 fps, 528 frames with 22 seconds of original mono sound. Decode MP4 with ffmpeg and ffprobe; check count, dimensions, video/audio duration, nonblank interval, tonal survival after lossy compression, sound energy by passage, comparable frame hashes for reruns and a difference for a second seed. Inspect a decoded contact sheet and representative full frame. Bounds for density will be chosen from observed spike data and recorded honestly. A numerical check is evidence of change, not a claim that people recognize the story.
+
+The outline above records the pre-implementation intentions. The [final time score](score.md) and [V2/V3 comparison](stages.md) document changes made after review, including the placement, duration and audible recurrence of the last hand.

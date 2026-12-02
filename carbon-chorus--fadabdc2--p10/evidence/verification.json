@@ -9,24 +9,67 @@
     "duration": 22.0
   },
   "audio_rms": {
-    "call": 0.083809,
-    "assembly": 0.121804,
-    "compression": 0.184653,
-    "rub": 0.061152,
+    "call": 0.07512,
+    "assembly": 0.121786,
+    "compression": 0.184741,
+    "rub": 0.061179,
     "rest": 0.0,
-    "reply": 0.080144
+    "reply": 0.064925
   },
-  "peak": 0.74048,
+  "peak": 0.72721,
   "dark_fraction": {
-    "call": 0.002692,
-    "assembly": 0.048286,
-    "compression": 0.126359,
-    "erasure": 0.047134,
-    "reply": 0.015215
+    "call": 0.001567,
+    "assembly": 0.043294,
+    "compression": 0.121266,
+    "erasure": 0.046589,
+    "reply": 0.01533
   },
-  "fresh_reply_patch_fraction": 0.036524,
-  "seed619_vs_620_dark_mask_intersection_over_union": 0.58936,
+  "fresh_reply_patch_fraction": 0.043986,
+  "seed619_vs_620_dark_mask_intersection_over_union": 0.58345,
+  "phone_320": {
+    "changed_pixels": 268,
+    "median_darkening": 47.0,
+    "fraction_changed_on_clear_paper": 1.0
+  },
+  "signature_resonances": [
+    {
+      "hand": "call",
+      "onset_seconds": 0.588,
+      "pitch_hz": 440.0,
+      "local_spectral_prominence_db": 27.12
+    },
+    {
+      "hand": "call",
+      "onset_seconds": 1.14,
+      "pitch_hz": 550.0,
+      "local_spectral_prominence_db": 28.66
+    },
+    {
+      "hand": "call",
+      "onset_seconds": 2.076,
+      "pitch_hz": 330.0,
+      "local_spectral_prominence_db": 27.16
+    },
+    {
+      "hand": "reply",
+      "onset_seconds": 19.7625,
+      "pitch_hz": 293.33,
+      "local_spectral_prominence_db": 28.56
+    },
+    {
+      "hand": "reply",
+      "onset_seconds": 20.05,
+      "pitch_hz": 366.67,
+      "local_spectral_prominence_db": 27.92
+    },
+    {
+      "hand": "reply",
+      "onset_seconds": 20.5375,
+      "pitch_hz": 220.0,
+      "local_spectral_prominence_db": 32.34
+    }
+  ],
   "same_seed": "five source stills, all 528 decoded frames and entire decoded soundtrack matched",
-  "decoded_video_sha256": "08d6ad2395b6ed71b14631101044f4bbf32533f18242dfe1f3461c812b5516fd",
+  "decoded_video_sha256": "98a52dcd1cd637ccb8d46f3bff4945f06130d0f89005462f0258787987fcd7f1",
   "criteria": "all passed"
 }

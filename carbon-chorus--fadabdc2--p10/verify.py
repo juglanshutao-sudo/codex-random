@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 from render import decode_still, ffmpeg, run
+from exhibit import measure_audio, final_mark_metrics
 
 ROOT=Path(__file__).resolve().parent
 EDITION=ROOT/"evidence/edition"
@@ -59,19 +60,23 @@ def verify():
     require(coverage["compression"]>2*coverage["assembly"] and
             coverage["reply"]<coverage["erasure"]<.6*coverage["compression"],"knot and erasure")
     require(float((stills["reply"]<210).mean())>.07,"memory must survive the erasure")
-    before_reply=np.asarray(decode_still(movie,474),dtype=float).mean(axis=2)
+    before_reply=np.asarray(decode_still(movie,466),dtype=float).mean(axis=2)
     reply_delta=before_reply-stills["reply"]
-    fresh_reply=float((reply_delta[170:270,350:560]>25).mean())
+    fresh_reply=float((reply_delta[235:355,60:290]>25).mean())
     require(fresh_reply>.006, "last pencil must deposit a fresh mark")
     audio=pcm(movie)
     def rms(start,end):
         samples=audio[round(start*24000):round(end*24000)]
         return round(float(np.sqrt(np.mean(samples*samples))),6)
     levels={name:rms(t0,t1) for name,t0,t1 in [("call",1,3),("assembly",6,9),("compression",11,14),
-                                                ("rub",16.9,18.5),("rest",19.52,19.76),("reply",20.1,21.1)]}
+                                                ("rub",16.9,18.5),("rest",19.40,19.50),("reply",20.1,21.1)]}
     require(all(levels[k]>.015 for k in ("call","assembly","compression","rub","reply")),"active audio")
     require(levels["rest"]<.005 and levels["compression"]>levels["call"],"dynamic contour")
     require(np.max(np.abs(audio))<.99,"audio headroom")
+    phone=final_mark_metrics(movie,320)
+    require(phone["changed_pixels"]>60 and phone["fraction_changed_on_clear_paper"]>.9,"isolated reply at phone scale")
+    signature=measure_audio(movie)
+    require(all(event["local_spectral_prominence_db"]>6 for event in signature),"six resonant accents on the soundtrack")
     # Decode every frame at low resolution to inspect temporal differences independently of the score.
     result=ffmpeg("-i",movie,"-an","-vf","scale=128:72","-pix_fmt","gray","-threads","1","-f","rawvideo",
                   "pipe:1",stdout=subprocess.PIPE)
@@ -106,6 +111,7 @@ def verify():
                     "duration":float(v["duration"])},"audio_rms":levels,"peak":round(float(np.max(np.abs(audio))),5),
             "dark_fraction":coverage,"fresh_reply_patch_fraction":round(fresh_reply,6),
             "seed619_vs_620_dark_mask_intersection_over_union":round(mask_iou,5),
+            "phone_320":phone,"signature_resonances":signature,
             "same_seed":"five source stills, all 528 decoded frames and entire decoded soundtrack matched",
             "decoded_video_sha256":digest.decode().split("=")[-1],
             "criteria":"all passed"}
