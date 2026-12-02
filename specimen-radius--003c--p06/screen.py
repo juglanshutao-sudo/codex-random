@@ -7,8 +7,8 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
-import sys
 import tempfile
 from collections import Counter
 from contextlib import contextmanager
@@ -58,7 +58,12 @@ def rows(path, required):
         yield header, checked()
 
 
+NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+
+
 def number(value):
+    if not NUMBER.fullmatch(value.strip()):
+        raise ValueError("expected decimal number")
     result = float(value)
     if not math.isfinite(result):
         raise ValueError("non-finite number")
@@ -155,12 +160,29 @@ def screening(record, i, index, radius):
 @contextmanager
 def report(path, fields):
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\r\n")
         writer.writeheader()
         yield writer
 
 
+@contextmanager
+def new_directory(output):
+    if output.exists() or output.is_symlink():
+        raise ValueError(f"output path already exists: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".specimen-radius-", dir=output.parent))
+    try:
+        yield stage
+        if output.exists() or output.is_symlink():
+            raise ValueError(f"output path already exists: {output}")
+        os.rename(stage, output)
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+
+
 def run(occurrences, institutions, output, radius):
+    radius = float(radius)
     if not math.isfinite(radius) or radius < 0 or radius > math.pi * EARTH_M:
         raise ValueError("radius must be finite and between 0 and half Earth's circumference, in metres")
     if output.exists() or output.is_symlink():
@@ -170,9 +192,7 @@ def run(occurrences, institutions, output, radius):
     index = SiteIndex(sites)
     counts = Counter()
     links = 0
-    output.parent.mkdir(parents=True, exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix=".specimen-radius-", dir=output.parent))
-    try:
+    with new_directory(output) as stage:
         with (rows(occurrences, COORDS) as (header, records),
               report(stage / "records.csv", RECORD_FIELDS) as all_rows,
               report(stage / "review.csv", RECORD_FIELDS) as queue,
@@ -197,13 +217,7 @@ def run(occurrences, institutions, output, radius):
             "review_count": sum(counts.values()) - counts["clear"], "match_count": links,
         }
         (stage / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-        if output.exists() or output.is_symlink():
-            raise ValueError(f"output path already exists: {output}")
-        os.rename(stage, output)
-        return summary
-    finally:
-        if stage.exists():
-            shutil.rmtree(stage)
+    return summary
 
 
 def main():
@@ -211,7 +225,7 @@ def main():
     parser.add_argument("occurrences", type=Path, help="UTF-8 CSV or GBIF tab-delimited occurrence.txt")
     parser.add_argument("institutions", type=Path, help="UTF-8 CSV/TSV point gazetteer")
     parser.add_argument("output", type=Path, help="new directory for CSV reports and audit summary")
-    parser.add_argument("--radius-m", type=float, default=100, help="institution screening radius in metres (default 100)")
+    parser.add_argument("--radius-m", type=number, default=100, help="institution screening radius in metres (default 100)")
     args = parser.parse_args()
     try:
         s = run(args.occurrences, args.institutions, args.output, args.radius_m)
