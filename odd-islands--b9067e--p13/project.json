@@ -1,0 +1,14 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P13",
+  "project_id": "20261202-b9067e688427-P13",
+  "category": "G",
+  "title": "奇数孤岛 · 一般图配对证书",
+  "core_mechanism": "Edmonds 奇圈收缩与增广、Gallai–Edmonds 障碍集、独立 Tutte–Berge 等式验证",
+  "keywords": ["general graph matching", "blossom", "Tutte–Berge", "Gallai–Edmonds", "certificate"],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 odd_islands.py solve examples/club.json",
+  "demo": "evidence/club.txt",
+  "review": "JOURNAL.md"
+}
