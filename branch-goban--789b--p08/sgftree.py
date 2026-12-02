@@ -106,8 +106,8 @@ def decode(values, codec):
         def unescape(match):
             escaped = match[1]
             if escaped is None:
-                return b"\\n"
-            if escaped.startswith((b"\\r", b"\\n")):
+                return b"\n"
+            if escaped.startswith((b"\r", b"\n")):
                 return b""
             return escaped
         value = VALUE_TOKEN.sub(unescape, raw).decode(codec)
