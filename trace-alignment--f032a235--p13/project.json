@@ -9,14 +9,16 @@
   "purpose": "流程分析人员定位事件日志偏离流程模型的最小见证",
   "core_mechanism": "在工作流网标识与日志游标的乘积上搜索同步、模型和日志移动",
   "inputs_outputs": "Petri 网与事件轨迹 → 带代价的对齐及可重放偏差证书",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "已通过独立终验",
+  "version": "V3",
   "verified_code_versions": {
-    "V1": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532"
+    "V1": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532",
+    "V2": "3cd2a7621280c0d4748f38fb4b288ac31d5ca38e",
+    "V3": "c7a2166059cb923950ca6099c47e547d1a29a765"
   },
   "owner": "/root/p13",
   "review": "reviews/README.md",
-  "run": "见 README 的复现命令",
-  "demo": "README.md",
+  "run": "python3 trace_align.py align examples/invoice.json examples/invoices.csv -o invoice-alignment.json",
+  "demo": "evidence/tie-alternative.json",
   "research": false
 }

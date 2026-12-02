@@ -88,8 +88,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler,directory=root)) as s
     page.locator('#preview').click()
     assert 'Fixed overlap' in page.locator('#dialog').inner_text()
     page.screenshot(path=out/"blocked.png")
-    page.keyboard.press('Escape')
-    page.locator('#records').get_by_role('button',name='303 Dimmer Gallery 512').click()
+    page.get_by_role('button',name='Edit 303').click()
+    assert page.locator('#eid').input_value() == '303' 
     page.locator('#estart').fill('511')
     page.get_by_role('button',name='Save record').click()
     assert page.locator('#csv').is_enabled()
@@ -105,6 +105,30 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler,directory=root)) as s
     page.locator('#records .regline').first.click()
     assert page.locator('#dialog').is_visible()
     page.keyboard.press('Escape')
+    # Reviewer input and exact mobile targeting on a 390 px viewport.
+    page.locator('#channel').fill('512')
+    page.get_by_role('button',name='Go',exact=True).click()
+    assert '512' in page.locator('#readout').inner_text()
+    page.get_by_role('button',name='Pending · U02 / 202').click()
+    assert page.locator('#eid').input_value() == '202'
+    page.keyboard.press('Escape')
+    assert page.locator('#universe').input_value() == '2'
+    page.locator('#universe').select_option('1')
+    page.locator('#records .regline').first.click()
+    page.locator('#epos').fill('LX1_UPSTAGE_RIGHT_' * 5)
+    page.locator('#eid').fill('LX' * 30)
+    page.get_by_role('button',name='Save record').click()
+    page.locator('#rename').click()
+    page.locator('#pname').fill('STAGE' * 24)
+    page.locator('#dialog').get_by_role('button',name='Rename',exact=True).click()
+    assert page.evaluate('document.documentElement.scrollWidth === 390')
+    assert page.locator('.regline').first.evaluate("""row => {
+      const span = row.querySelector('small');
+      const range = document.createRange(); range.selectNodeContents(span);
+      return range.getBoundingClientRect().right <= row.querySelector('.addr').getBoundingClientRect().left;
+    }""")
+    page.screenshot(path=out/'mobile-long-fields.png',full_page=True)
+    print('PASS 390 px long location (90 chars), ID (60), production (120); address column clear; touch jump and U02 pending navigation')
     assert not errors, errors
     print('PASS desktop, mobile, map keyboard + record editor, two-universe preview/apply/undo')
     print('PASS JSON download/import/reload, rejected input preserved state, CSV re-read, printed all 10 records')

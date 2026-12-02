@@ -46,8 +46,43 @@ python -m unittest -v
 
 |实际查看的资料|借鉴与当前差距|
 |---|---|
-|[RFC 5545 §§3.6.1、3.6.4](https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1)，规范原文|日历事件终点不含在内，free/busy 使用带边界的时间段。工具沿用半开区间，输入为明确提交的可用段。未覆盖 ICS 字段、重复规则或忙碌日历反推。|
+|[RFC 5545 §§3.6.1、3.6.4](https://www.rfc-editor.org/rfc/rfc5545#section-3.6.1)，规范原文|日历事件终点不含在内，free/busy 使用带边界的时间段。工具沿用半开区间，输入为明确提交的可用段。输出支持选中窗口的 VEVENT，输入暂不解析 ICS、重复规则或忙碌日历。|
 |[PEP 495](https://peps.python.org/pep-0495/)，fold、gap 和 fromutc 部分|按两次往返转换检查 0、1、2 个实际瞬间，能处理半小时回拨。时区历史和未来规则随安装的 tzdata 变化。|
 |[Doodle 参加团体投票](https://help.doodle.com/en/articles/9457279-how-do-i-participate-in-a-group-poll) 及[确定最终时段](https://help.doodle.com/en/articles/9457342-how-do-i-select-the-final-option-for-my-group-poll)，产品工作流说明|直接观察到参加者按时段投票、组织者选择并通知成员。这里从自由起止的空档推算候选，打印名单以便组织者选择。投票邀请、偏好等级和发送通知属于 Doodle 的工作流，目前由组织者自行处理。|
 
 V1 的验收要求包括输入至导出的完整流程、正确区分轮班与固定成员、明确的 DST 错误与报表读回。更高目标是改善大排班的运行成本及组织者采纳候选后的交接。参见[迭代记录](ITERATIONS.md)。工具使用 Python 标准库 datetime、zoneinfo、argparse、unittest，作者通过命令行实际运行；代码和合成示例的许可见 [MIT](LICENSE)，参考资料保留各自原许可。
+
+## 选定一个窗口，导入日历
+
+从同一版输入生成候选清单，用清单左侧的编号导出所选窗口。编号按各类窗口的起始顺序排列；编辑输入后应重新查看编号。
+
+```sh
+python choir.py examples/fall.json --windows-only
+python choir.py examples/fall.json --calendar fixed:2 -o rehearsal.ics
+python choir.py examples/fall.json --calendar relay:1 -o shifts.ics
+```
+
+`fixed:2` 生成一场 75 分钟排练，说明栏列出能全程参加的 Ana 与 Chen。`relay:1` 会为整个 150 分钟安排交班。每一班恰有两人；成员仍能留下就继续当班。有空缺时优先让能够持续出席最久的人补位，离开时间相同则按姓名 Unicode 顺序取人。示例中 Ana/Bea 排 75 分钟、Ana/Chen 接 60 分钟、Chen/Dee 接 15 分钟。最低时长约束用于整个候选，最后一班可以更短。此规则旨在减少交接，未优化个人负担均衡。
+
+在支持 iCalendar 的日历中选择“导入”并打开生成的文件。日历根据 UTC 起止时间换算成本地区域；活动说明列出当班成员。组织者可在导入后补充地点并联系团员。导出是一次性日历文件，同一内容再次导出会保留事件 UID。更改窗口或人员后请核对旧活动。随附[固定组日历](examples/fixed.ics)、[三班轮替日历](examples/relay.ics)和[第三方 icalendar 6.3.2 读回结果](evidence/ics-readback.txt)。已检查 UTC 时间、名单、UTF-8 多字节折行和特殊字符；尚未在桌面日历客户端手动试导。
+
+## 六周排班的输出规模
+
+```sh
+python -B measure.py --emit-schedule six-weeks.json
+python choir.py six-weeks.json --format json --windows-only -o candidates.json
+python choir.py six-weeks.json --calendar fixed:1 -o first-rehearsal.ics
+```
+
+压力样本为合成的 96 名团员、4 个地区、42 天、4,429 条通知，其中含重复覆盖、缺席和跨 DST 转换。先在 UTC 生成 5 分钟占用格，再反向生成各时区的输入；独立枚举器检查每天全部可能的格点区间。该样本的所有变更都发生在格点上。全量报表逐字段与冻结 V1 比较，短表与全量的窗口及全程名单相同。两种窗口各 28 个。V1 全量导出 718,043 字节，短表 49,440 字节，减少 93.1%。`--windows-only` 不构造逐段全员名单，适合先找候选；需要查缺席和交接时仍可用全量报表。
+
+[实测三次耗时和字节数](evidence/scale-v3.json)包含启动新进程、解析 JSON、求解及文件导出。该次运行 V1 全量、当前全量、当前短表中位值为 0.135、0.106、0.083 秒；机器负载和数据中的重复时间都会影响计时。[独立工作流审查](reviews/workflow-v1.md)检验了太平洋区域的 45 分钟偏移、空档、整日跳过和错误写入保护。这些都是合成排练记录，目前没有合唱团使用调查。
+
+如需重做历史对照，从本项目目录运行下列命令，导出 V1 的 `choir.py`，再将该文件路径传给 `measure.py --baseline`。未指定基线时仍会执行独立枚举和全/短表对照。
+
+```sh
+git show 009d1f232bc52e0f98e06d2cab02e114fcb45630:interval-choir--33f78d6c--p12/choir.py > /tmp/interval-choir-v1.py
+python -B measure.py --baseline /tmp/interval-choir-v1.py
+```
+
+日历输出遵循 RFC 5545 的 UTC 日期时间、CRLF 与 75 字节折行、TEXT 转义以及 VEVENT 必需字段。第三方解析器只在核验时使用，日常执行没有新增包依赖。[格式规范](https://www.rfc-editor.org/rfc/rfc5545#section-3.1) · [复验测试](test_handoff.py)

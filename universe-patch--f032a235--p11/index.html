@@ -14,7 +14,7 @@
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <div class="workspace"><section class="board">
 <div class="boardhead"><div><div class="eyebrow">ADDRESS MAP</div><h2>Universe <span id="uNum"></span></h2></div><label class="switch">View universe<select id="universe"></select></label></div>
-<div class="stats" id="stats"></div>
+<div class="boardtools"><div class="stats" id="stats"></div><form id="jump"><label for="channel">Channel</label><input id="channel" type="number" min="1" max="512" required inputmode="numeric" value="1"><button>Go</button></form></div>
 <div class="mapwrap"><div class="axis"><span></span><div><span>+00</span><span>+08</span><span>+16</span><span>+24</span></div></div>
 <div id="map" tabindex="0" role="group" aria-label="DMX channel map. Use arrows to select, Enter to edit an occupied channel."></div></div>
 <div class="legend"><span><i class="free"></i>Free</span><span><i class="used"></i>Patched</span><span><i class="locked"></i>Fixed</span><span><i class="held"></i>Reserved</span><span><i class="collision"></i>Overlap</span></div>

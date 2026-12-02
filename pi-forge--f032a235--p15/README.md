@@ -96,3 +96,7 @@ python -B -m evidence.oracle
 ```
 
 [可重开的阻力证书](evidence/drag.certificate.json) · [端到端记录](evidence/workflow.txt) · [迭代与版本证据](docs/iterations.md)
+
+### 补全重复变量
+
+`python3 -B -m piforge complete examples/drag.json --given rho v` 按原变量顺序给出三个能补足秩 3 的选择，分别加入 F、ell 或 mu，每项都含矩阵、两个非零子式及可独立检查的完整 derive 证书。将物理上更有解释力的候选作为最终重复集由用户决定。省略 --given 时使用表中 repeating；显式空的 --given 从空集起步。--limit 默认 12，truncated 表示仍有其它可行补全。已相关的选择会返回一个无量纲幂积作为依赖见证。[阻力案例原始结果](evidence/drag-completions.json)

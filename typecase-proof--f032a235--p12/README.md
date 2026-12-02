@@ -59,3 +59,9 @@ python check.py
 - **V0** 接通系统 HarfBuzz，核对 AV 第二字的位移与 HH 的零差。[可运行验证](evidence/spike.py) · [输出](evidence/v0.txt)
 - **V1** 增加自选字体、词列表及特性、摘要校验、可重开设置、墨迹轮廓叠印和可检查的 PDF 布局坐标。已打开生成的三页图像检查叠印、分页与尺标。Pillow/RAQM 与当前程序分别通过独立接口调用 HarfBuzz，记录的测量适用于随附样本；还未测试不同轴位置或垂直文排。
 - 原创源码采用 [MIT 许可](LICENSE)。随附未改动的 DejaVu Serif 来自 Debian 的 fonts-dejavu-core 软件包，遵守 Bitstream Vera 的许可条款；DejaVu 修改为公有领域。完整上游版权与发行说明见 [字体许可证](assets/FONT-LICENSE.txt)。引擎与 Python 库为运行依赖。[DejaVu 项目](https://dejavu-fonts.github.io/)
+
+**V2 纸面复核。** 每个 REGISTER 旁都有“ON solid / OFF outline”及实心、空心方块；页眉记录固定 OpenType 特性，超出一行时自动排印完整配置附页。[独立盲审](reviews/visual.md)指出单独传递样张时无法辨认连字开关。新增测试覆盖单特性和 750 个特性的跨页列表。
+
+**V3 定位局部调整。** PDF 叠印下方标明增距和减距字形的数量、横向进位变化绝对值之和与净变化。叠印下方的端点短线分别向上（ON）和向下（OFF）。[逐字形表](example/plates/changes.tsv) 按样本及字形顺序列出源文本覆盖的 UTF-8 字节区间、局部进位差、偏移差及累计原点差；两个轴均采用字体设计单位，数值为 ON 减 OFF。连字可以覆盖多个字母，共簇字形可以共享同一文本区间。两组字形或簇无法对齐时，表格标记原因，JSON 保留两个完整 run。
+
+例如，用示例字体校样 `BC AV`，B 的横向进位增加 38 单位，A 减少 102。五字形的原点差依次为 0、+38、+38、+38、−64。单看净变化 −64 会漏掉方向相反的两处变化；按单个字形归属进位能帮助定位，但不能凭它断定字体采用了哪种查找规则。[V3 验证](evidence/v3.txt)

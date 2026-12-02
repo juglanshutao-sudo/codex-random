@@ -87,7 +87,9 @@ const Patch = (() => {
       const blocked = collisions(board, universe);
       if (blocked.length) {
         const c = blocked[0];
-        throw Error('Fixed overlap in U' + universe + ' at ' + c.start + '–' + c.end + ': ' + c.ids.join(', ') + '. Edit the fixed records first.');
+        const error = Error('Fixed overlap in U' + universe + ' at ' + c.start + '–' + c.end + ': ' + c.ids.join(', ') + '. Edit the fixed records first.');
+        error.recordIds = c.ids;
+        throw error;
       }
       const need = [];
       function occupy(e) {
