@@ -76,9 +76,9 @@ def interval(x):
     return np.quantile(x,[.0125,.9875]).tolist() if len(x) else None
 
 
-def bootstrap(a, c, ref, args):
-    paired_rng = rng_for(args.seed,3,0)
-    ref_rng = rng_for(args.seed,3,1)
+def bootstrap(a, c, ref, args, *stream_keys):
+    paired_rng = rng_for(args.seed,3,0,*stream_keys)
+    ref_rng = rng_for(args.seed,3,1,*stream_keys)
     ratios, diffs = [], []
     for start in range(0,args.bootstrap,128):
         count = min(128,args.bootstrap-start)
@@ -89,17 +89,26 @@ def bootstrap(a, c, ref, args):
         valid = den > 0
         ratios.extend((num[valid]/den[valid]).tolist())
         diffs.extend((c[i].mean(axis=1)-ref[j].mean(axis=1)).tolist())
-    return interval(ratios), interval(diffs), args.bootstrap-len(ratios)
+    undefined = args.bootstrap-len(ratios)
+    return None if undefined else interval(ratios), interval(diffs), undefined
 
 
 def decision(ratio, difference):
-    if ratio is None:
-        return 'inconclusive'
-    if ratio[0] > .25 or difference[0] > .05 or difference[1] < -.05:
+    if ratio is not None and ratio[0] > .25:
         return 'contradicted'
+    if difference is not None and (difference[0] > .05 or difference[1] < -.05):
+        return 'contradicted'
+    if ratio is None or difference is None:
+        return 'inconclusive'
     if ratio[1] < .25 and difference[0] > -.05 and difference[1] < .05:
         return 'supported'
     return 'inconclusive'
+
+
+def legacy_inference(ratio, difference):
+    return dict(sample_rule=decision(ratio,difference), decision='population_variance_refuted',
+                population_mean='undefined', population_second_moment='infinite',
+                interval_scope='Empirical resampling of observed rows only; continuous-model OLS tails have no finite moments.')
 
 
 def summarize(rows, c):
@@ -179,7 +188,7 @@ def run(out, args):
                   primary=dict(variance_ratio=scenarios['ATM']['variance_ratio'],ratio_ci975=ratio,
                                mean_price_difference=float(c.mean()-reference.mean()),
                                price_difference_ci975=diff, bootstrap_undefined_ratios=invalid,
-                               decision=decision(ratio,diff) if registered else 'exploratory'))
+                               **legacy_inference(ratio,diff)))
     write_rows(out/'trials.csv',rows)
     write_rows(out/'reference.csv',ref_rows)
     (out/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

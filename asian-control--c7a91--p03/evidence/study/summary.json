@@ -168,6 +168,11 @@
       0.017202552963478942
     ],
     "bootstrap_undefined_ratios": 0,
-    "decision": "supported"
-  }
+    "decision": "population_variance_refuted",
+    "sample_rule": "supported",
+    "population_mean": "undefined",
+    "population_second_moment": "infinite",
+    "interval_scope": "Empirical resampling of observed rows only; continuous-model OLS tails have no finite moments."
+  },
+  "provenance_note": "Original V1 numerical rows, timings and simulation hashes retained. This copy adds the post-review inferential correction. See summary.v1.json for the as-run record."
 }

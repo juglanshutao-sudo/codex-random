@@ -63,3 +63,29 @@ def estimate(a, g, pilot, center):
         beta = float((ac @ gc)/(gc @ gc))
     control = float((a[pilot:] - beta*(g[pilot:] - center)).mean())
     return control, beta, zero_variance
+
+
+def bounded_estimate(a, g, pilot, center):
+    """Independent-pilot OLS projected to [0, 2], with zero slope on constant controls."""
+    if a.ndim != 1 or a.shape != g.shape or not 2 <= pilot < len(a):
+        raise ValueError("need equal payoff vectors and 2 <= pilot < paths")
+    gp = g[:pilot].astype(np.longdouble)
+    span = gp.max() - gp.min()
+    if span == 0:
+        beta, event = 0., 'zero_variance'
+    else:
+        # Normalize before squaring; one subnormal positive control must not
+        # masquerade as a constant pilot. Compare before dividing by tiny span.
+        normalized = (gp - gp.min()) / span
+        gc = normalized - normalized.mean()
+        ap = a[:pilot].astype(np.longdouble)
+        numerator = (ap - ap.mean()) @ gc
+        denominator = (gc @ gc) * span
+        if numerator < 0:
+            beta, event = 0., 'lower'
+        elif numerator > 2 * denominator:
+            beta, event = 2., 'upper'
+        else:
+            beta, event = float(numerator / denominator), 'interior'
+    value = float((a[pilot:] - beta*(g[pilot:] - center)).mean())
+    return value, beta, event
