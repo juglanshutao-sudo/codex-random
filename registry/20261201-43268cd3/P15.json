@@ -20,13 +20,15 @@
   ],
   "project_path": "pin-register--4326--p15",
   "work_branch": "batch/20261201-43268cd3",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-02T01:57:02.057385+00:00",
+  "status": "delivered",
+  "last_material_progress_at": "2026-12-02T02:02:41.054222+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "波形与独立电路交叉复验通过，等待批次最终展示核对",
+  "blocker_or_next_action": "V3 已独立复验并合入 main，项目树、全仓目录、批次报告与证据已核对。",
   "risks": "旧状态原子采样、循环诊断和信号声明",
   "uncertainty": "反馈电路会否受声明顺序影响",
   "validation": "计数器、移位环与独立波形回读",
-  "evidence_commit": "b3061d723033c73927b4fdd2189bfdbdadc007ef",
-  "status_based_on": "1990eda06d2f4ebdb60626ae2030520b80d0f0a2"
+  "evidence_commit": "196bf646d7794fa1fce90c158a361ca8e98bb9de",
+  "status_based_on": "9f11beb9d436e73e77a58911bd070b1983a6f748",
+  "verified_code_commit": "b3061d723033c73927b4fdd2189bfdbdadc007ef",
+  "source_branch_commit": "a1c0e02784bbaddf56e8900814d0805f4d8f6b7f"
 }

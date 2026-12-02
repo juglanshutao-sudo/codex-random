@@ -20,13 +20,15 @@
   ],
   "project_path": "node-verdict--4326--p01",
   "work_branch": "batch/20261201-43268cd3",
-  "status": "core_verified",
-  "last_material_progress_at": "2026-12-01T18:56:37.928409+00:00",
+  "status": "delivered",
+  "last_material_progress_at": "2026-12-02T02:02:41.051304+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "核心执行及示例已验证；整合审查结果及远端展示",
+  "blocker_or_next_action": "V3 已独立复验并合入 main，项目树、全仓目录、批次报告与证据已核对。",
   "risks": "重合节点处理、稠密采样与严格界的区别",
   "uncertainty": "光滑函数的等距插值能否随节点增加而恶化",
   "validation": "节点重现、低阶精确性、Runge 型与非光滑及扰动样本",
-  "evidence_commit": "a930142d72273e9c1e34a177ed3c9deb0dad45ec",
-  "status_based_on": "d6ed26a124474ed424ad37c0fa58cf58e1457563"
+  "evidence_commit": "196bf646d7794fa1fce90c158a361ca8e98bb9de",
+  "status_based_on": "9f11beb9d436e73e77a58911bd070b1983a6f748",
+  "verified_code_commit": "a930142d72273e9c1e34a177ed3c9deb0dad45ec",
+  "source_branch_commit": "a1c0e02784bbaddf56e8900814d0805f4d8f6b7f"
 }
