@@ -73,6 +73,59 @@ def resolve(base, raw):
     return path, decode(parts.fragment)
 
 
+def toc_label(node):
+    """Flatten inline text in source order, substituting alternatives for images."""
+    segments = []
+    stack = [node]
+    while stack:
+        part = stack.pop()
+        if isinstance(part, str):
+            segments.append(part)
+            continue
+        if part.tag in (HTML + "img", HTML + "area", HTML + "input"):
+            segments.append(part.get("alt") or part.get("title", ""))
+        elif not len(part) and not (part.text or "").strip() and part.get("title"):
+            segments.append(part.get("title"))
+        else:
+            segments.append(part.text or "")
+            for child in reversed(part):
+                stack.extend([child.tail or "", child])
+    label = " ".join("".join(segments).split())
+    return label or " ".join(node.get("title", "").split())
+
+
+def toc_entries(toc):
+    roots = toc.findall(HTML + "ol")
+    if len(roots) != 1:
+        raise Problem("TOC_STRUCTURE", "目录需要一份直接位于 nav 下的有序列表 ol")
+    # Each frame holds the sibling iterator and the context inherited from its parent.
+    frames = [(enumerate(roots[0].findall(HTML + "li"), 1), (), ())]
+    while frames:
+        siblings, parents, parent_path = frames[-1]
+        current = next(siblings, None)
+        if current is None:
+            frames.pop()
+            continue
+        index, item = current
+        path = (*parent_path, index)
+        markers = [c for c in item if c.tag in (HTML + "a", HTML + "span")]
+        if len(markers) != 1:
+            raise Problem("TOC_STRUCTURE", f"目录层级 {path} 的 li 应有一个直接子链接或分组标题")
+        marker = markers[0]
+        label = toc_label(marker)
+        trail = (*parents, label)
+        if marker.tag == HTML + "a":
+            yield marker, trail, path, item.get("id") or item.get(XML + "id")
+        nested = item.findall(HTML + "ol")
+        if len(nested) > 1:
+            raise Problem("TOC_STRUCTURE", f"目录层级 {path} 的 li 应至多有一份子列表")
+        if nested:
+            if len(frames) >= 128:
+                raise Problem("TOC_DEPTH", "超过 128 层的目录需要单独验证", "unchecked")
+            frames.append((enumerate(nested[0].findall(HTML + "li"), 1), trail, path))
+
+
+
 class Book:
     def __init__(self, archive, report):
         self.zip = archive
@@ -81,9 +134,11 @@ class Book:
         self.bytes_used = 0
         self.spots = {}
 
-    def issue(self, group, source, where, raw, error, target=""):
+    def issue(self, group, source, where, raw, error, target="", toc_index=None):
         group["issues"].append(dict(source=source, location=where, href=raw, target=target,
                                     code=error.code, severity=error.severity, message=str(error)))
+        if toc_index is not None:
+            group["issues"][-1]["toc_index"] = toc_index
 
     def check_file(self, path):
         if not self.files[path]:
@@ -195,15 +250,18 @@ class Book:
             base, _ = resolve(nav, base_element.get('href'))
         if any(XML + "base" in node.attrib for node in doc.iter()):
             raise Problem("XML_BASE", "含 xml:base 的导航需要单独检查", "unchecked")
-        links = list(toc[0].iter(HTML + "a"))
+        links = list(toc_entries(toc[0]))
         if not links:
             raise Problem("EMPTY_TOC", "目录中没有可跳转的链接")
         previous = None
-        for i, link in enumerate(links, 1):
+        for i, (link, trail, list_path, source_id) in enumerate(links, 1):
+            label = trail[-1]
             href = link.get("href", "")
-            label = " ".join("".join(link.itertext()).split())
             row = dict(index=i, label=label, href=href, path=None, fragment=None, spine=None, state="error")
+            row.update(breadcrumb=list(trail), list_path=list(list_path), source_id=source_id)
             group["toc"].append(row)
+            if not label:
+                self.issue(group, nav, f"toc[{i}]", href, Problem("EMPTY_LABEL", "目录入口缺少文字，请检查图片 alt 或嵌入内容的 title"), toc_index=i)
             try:
                 path, frag = resolve(base, href)
                 row.update(path=path, fragment=frag)
@@ -224,7 +282,7 @@ class Book:
                 pos = (spine["index"], ids.get(frag, 0))
                 if previous and pos < previous:
                     self.issue(group, nav, f"toc[{i}] {label}", href,
-                               Problem("TOC_BACKTRACK", "该链接跳到前一个成功链接之前，核对编排意图", "warning"), path)
+                               Problem("TOC_BACKTRACK", "该链接跳到前一个成功链接之前，核对编排意图", "warning"), path, toc_index=i)
                 previous = pos
                 row["state"] = "ok"
                 spine["toc_hits"] += 1
@@ -232,7 +290,7 @@ class Book:
                 if exc.code == "EXTERNAL":
                     exc = Problem("EXTERNAL_TOC", "目录链接应指向本书的顶层内容文档或其中片段")
                 row["state"] = exc.severity
-                self.issue(group, nav, f"toc[{i}] {label}", href, exc, row["path"] or "")
+                self.issue(group, nav, f"toc[{i}] {label}", href, exc, row["path"] or "", toc_index=i)
 
     def run(self):
         container = self.xml(CONTAINER)
@@ -288,13 +346,54 @@ def render(report):
     return "\n".join(rows)
 
 
+def entry_report(report, index):
+    """Locate this one-based entry in each matching rendition."""
+    lines = []
+    for group in report["renditions"]:
+        if index > len(group["toc"]):
+            continue
+        entry = group["toc"][index - 1]
+        lines.append(f"{report['book']} · {group['package']} · 目录 {index}")
+        lines.append("目录层级  " + " › ".join(entry["breadcrumb"]))
+        steps = " > ".join(f"ol/li[{n}]" for n in entry["list_path"])
+        lines.append(f"来源      {group['navigation']}  toc > {steps} > a")
+        if entry["source_id"]:
+            lines.append("条目标记  " + entry["source_id"])
+        lines.append(f"原始链接  {entry['href']}")
+        destination = entry["path"] or "（尚未解析）"
+        if entry["fragment"]:
+            destination += "#" + entry["fragment"]
+        lines.append(f"目标      {destination}")
+        if entry["spine"]:
+            lines.append(f"阅读位置  spine[{entry['spine']}]")
+        lines.append(f"可达状态  {entry['state']}")
+        for issue in group["issues"]:
+            if issue.get("toc_index") == index:
+                lines.append(f"{issue['severity']} {issue['code']}  {issue['message']}")
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+
 def main():
     parser = argparse.ArgumentParser(description="按阅读位置核对 EPUB 3 目录链接")
     parser.add_argument("epub", type=Path)
-    parser.add_argument("--json", action="store_true", help="向标准输出写入 JSON 报告")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--entry", type=int, metavar="N", help="定位第 N 条目录的源元素、完整层级与目标")
+    view.add_argument("--json", action="store_true", help="向标准输出写入 JSON 报告")
     args = parser.parse_args()
     report = audit(args.epub)
-    print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report))
+    if args.entry is not None:
+        if args.entry < 1:
+            parser.error("条目号从 1 开始")
+        output = entry_report(report, args.entry)
+        if not output:
+            if not report["summary"]["errors"] and not report["summary"]["unchecked"]:
+                parser.error("没有此编号的目录条目")
+            output = render(report)
+    else:
+        output = json.dumps(report, ensure_ascii=False, indent=2) if args.json else render(report)
+    print(output)
     if report["summary"]["errors"]:
         return 1
     if report["summary"]["unchecked"]:

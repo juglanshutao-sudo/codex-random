@@ -1,0 +1,154 @@
+{
+  "model_id": "5b7080e4ba1944c1ab6fe0b7cfdc7a964e36a189f77d9d9509c3a9bfbfb57f38",
+  "training_digest": "01136985795f9e6914bb81abd0f7e7bfaae177b62230cca47f6cefb04925bfd1",
+  "method": "leave_one_training_source_group_out",
+  "active_policy": {
+    "min_coverage": 0.35,
+    "min_known": 2,
+    "min_margin": 1.0
+  },
+  "learnable_documents": 109,
+  "audit_only_ids": [],
+  "scored_groups": {
+    "36cfr-1226.10": 1,
+    "36cfr-1226.12": 1,
+    "36cfr-1226.14": 4,
+    "36cfr-1226.18": 6,
+    "36cfr-1226.24": 4,
+    "36cfr-1226.26": 7,
+    "36cfr-1234.10": 8,
+    "36cfr-1234.12": 6,
+    "36cfr-1234.14": 3,
+    "36cfr-1234.22": 6,
+    "36cfr-1234.30": 4,
+    "36cfr-1234.34": 2,
+    "36cfr-1236.40": 5,
+    "36cfr-1236.42": 8,
+    "36cfr-1236.44": 9,
+    "36cfr-1236.46": 9,
+    "36cfr-1236.48": 6,
+    "36cfr-1236.50": 5,
+    "36cfr-1236.54": 7,
+    "36cfr-1236.56": 8
+  },
+  "skipped_groups": [],
+  "policies": [
+    {
+      "min_margin": 0.0,
+      "evaluated": 109,
+      "proposed": 102,
+      "correct": 92,
+      "wrong_proposals": 10,
+      "abstained": 7,
+      "coverage": 0.9357798165137615,
+      "accuracy_among_proposals": 0.9019607843137255,
+      "by_label": {
+        "digitization": {
+          "evaluated": 57,
+          "proposed": 55,
+          "correct": 50,
+          "wrong_proposals": 5,
+          "abstained": 2,
+          "coverage": 0.9649122807017544,
+          "accuracy_among_proposals": 0.9090909090909091
+        },
+        "disposition": {
+          "evaluated": 23,
+          "proposed": 20,
+          "correct": 15,
+          "wrong_proposals": 5,
+          "abstained": 3,
+          "coverage": 0.8695652173913043,
+          "accuracy_among_proposals": 0.75
+        },
+        "facilities": {
+          "evaluated": 29,
+          "proposed": 27,
+          "correct": 27,
+          "wrong_proposals": 0,
+          "abstained": 2,
+          "coverage": 0.9310344827586207,
+          "accuracy_among_proposals": 1.0
+        }
+      }
+    },
+    {
+      "min_margin": 1.0,
+      "evaluated": 109,
+      "proposed": 85,
+      "correct": 81,
+      "wrong_proposals": 4,
+      "abstained": 24,
+      "coverage": 0.7798165137614679,
+      "accuracy_among_proposals": 0.9529411764705882,
+      "by_label": {
+        "digitization": {
+          "evaluated": 57,
+          "proposed": 49,
+          "correct": 47,
+          "wrong_proposals": 2,
+          "abstained": 8,
+          "coverage": 0.8596491228070176,
+          "accuracy_among_proposals": 0.9591836734693877
+        },
+        "disposition": {
+          "evaluated": 23,
+          "proposed": 13,
+          "correct": 11,
+          "wrong_proposals": 2,
+          "abstained": 10,
+          "coverage": 0.5652173913043478,
+          "accuracy_among_proposals": 0.8461538461538461
+        },
+        "facilities": {
+          "evaluated": 29,
+          "proposed": 23,
+          "correct": 23,
+          "wrong_proposals": 0,
+          "abstained": 6,
+          "coverage": 0.7931034482758621,
+          "accuracy_among_proposals": 1.0
+        }
+      }
+    },
+    {
+      "min_margin": 4.0,
+      "evaluated": 109,
+      "proposed": 49,
+      "correct": 49,
+      "wrong_proposals": 0,
+      "abstained": 60,
+      "coverage": 0.44954128440366975,
+      "accuracy_among_proposals": 1.0,
+      "by_label": {
+        "digitization": {
+          "evaluated": 57,
+          "proposed": 31,
+          "correct": 31,
+          "wrong_proposals": 0,
+          "abstained": 26,
+          "coverage": 0.543859649122807,
+          "accuracy_among_proposals": 1.0
+        },
+        "disposition": {
+          "evaluated": 23,
+          "proposed": 6,
+          "correct": 6,
+          "wrong_proposals": 0,
+          "abstained": 17,
+          "coverage": 0.2608695652173913,
+          "accuracy_among_proposals": 1.0
+        },
+        "facilities": {
+          "evaluated": 29,
+          "proposed": 12,
+          "correct": 12,
+          "wrong_proposals": 0,
+          "abstained": 17,
+          "coverage": 0.41379310344827586,
+          "accuracy_among_proposals": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from spine_walk import audit
+from spine_walk import audit, entry_report
 from examples.editor_roundtrip import edit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +116,50 @@ class Workflow(unittest.TestCase):
         self.assertEqual(r['summary']['reachable'], 22)
         r = self.copy({DOC: [(b'http://www.w3.org/1999/xhtml', b'urn:fake')]})
         self.assertIn('CONTENT_ROOT', self.codes(r))
+
+    def test_heading_links_are_outside_contents_list(self):
+        r = self.copy({NAV: [(b'<h2>THE CONTENTS</h2>', b'<h2><a href="missing.xhtml">INDEX</a></h2>')]})
+        self.assertEqual(r['summary']['toc'], 22)
+        self.assertEqual(r['summary']['errors'], 0)
+
+    def test_inline_image_names_and_text_tails(self):
+        for inner, expected in [
+            ('<img src="x" alt="Catalogue"/>', 'Catalogue'),
+            ('<em>First</em> <img alt="picture" src="x"/> and <b>last</b>', 'First picture and last'),
+            ('<img src="x" title="Preview"/>', 'Preview'),
+        ]:
+            with self.subTest(inner=inner):
+                r = self.copy({NAV: [(b'>BIBLIOGRAPHY</a>', ('>'+inner+'</a>').encode())]})
+                self.assertEqual(r['renditions'][0]['toc'][1]['label'], expected)
+
+    def test_orphan_links_do_not_form_a_toc(self):
+        r = self.copy({NAV: [(b'<ol id="tocList">', b'<ol xmlns="urn:other" id="tocList">')]})
+        self.assertIn('TOC_STRUCTURE', self.codes(r))
+
+    def test_editor_coordinates_disambiguate_equal_labels(self):
+        report = self.copy({NAV: [(b'>BIBLIOGRAPHY</a>', b'>Chapter</a>'),
+                                  (b'>INTRODUCTORY</a>', b'>Chapter</a>')]})
+        first, second = report['renditions'][0]['toc'][1:3]
+        self.assertEqual(first['breadcrumb'], second['breadcrumb'])
+        self.assertEqual(first['list_path'], [1, 1])
+        self.assertEqual(second['list_path'], [1, 2])
+        self.assertNotEqual(first['source_id'], second['source_id'])
+        self.assertIn('toc > ol/li[1] > ol/li[2] > a', entry_report(report, 3))
+
+    def test_heading_group_and_cli_location(self):
+        report = audit(SAMPLE)
+        entry = report['renditions'][0]['toc'][4]
+        self.assertEqual(entry['list_path'], [1, 3, 1, 1])
+        self.assertEqual(entry['breadcrumb'][-3:],
+                         ['Abram S. Isaacs', '190 A FOUR-LEAVED CLOVER', 'I. The Rabbi and the Diadem'])
+        p = subprocess.run([sys.executable, ROOT/'spine_walk.py', SAMPLE, '--entry', '5'],
+                           capture_output=True, text=True, check=True)
+        self.assertIn('EPUB/s04.xhtml#pgepubid99001', p.stdout)
+        edit(SAMPLE, self.path)
+        broken = audit(self.path)
+        self.assertIn('MISSING_ID', entry_report(broken, 2))
+        self.assertNotIn('MISSING_ID', entry_report(broken, 3))
+        self.assertEqual(broken['renditions'][0]['issues'][0]['toc_index'], 2)
 
     def test_malformed_input(self):
         self.path.write_bytes(b'not a zip')
