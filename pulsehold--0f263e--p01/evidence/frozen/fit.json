@@ -1,0 +1,65 @@
+{
+  "comparator": "adjusted",
+  "days": [
+    24,
+    24,
+    32
+  ],
+  "fit_residual_counts": {
+    "steady": {
+      "-30": 11,
+      "-15": 66,
+      "0": 136,
+      "15": 75,
+      "30": 14
+    },
+    "variable": {
+      "-75": 14,
+      "-60": 27,
+      "-45": 23,
+      "-30": 35,
+      "-15": 34,
+      "0": 23,
+      "15": 35,
+      "30": 30,
+      "45": 20,
+      "60": 28,
+      "75": 5
+    }
+  },
+  "fixed_s": 120,
+  "grid_s": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120
+  ],
+  "main_claim_supported": true,
+  "offset_s": 30,
+  "parameters": {
+    "command": "study",
+    "error_scale": 1.0,
+    "headway": 600,
+    "load_scale": 1.0,
+    "max_hold": 120,
+    "seed": 4101,
+    "shift": 60
+  },
+  "primary_ci95": [
+    -5.543615734127491,
+    -2.0170939012891758
+  ],
+  "primary_delta": -3.7803548177083335,
+  "pulses_per_day": 24,
+  "tune_scores": {
+    "adjusted": 29.7138671875,
+    "depart": 45.87065972222222,
+    "fixed": 36.693359375,
+    "point": 34.042317708333336
+  }
+}
