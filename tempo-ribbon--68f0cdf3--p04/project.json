@@ -1,0 +1,48 @@
+{
+  "project_id": "20261201-68f0cdf3-P04",
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P04",
+  "name": "时距带 · Tempo Ribbon",
+  "path": "tempo-ribbon--68f0cdf3--p04",
+  "category": "F",
+  "type": "exploratory_research",
+  "owner": "/root/p04",
+  "status": "深化版本待复验",
+  "version": "V3",
+  "purpose": "研究传感器采样时间的可辨识性",
+  "action": "对可复现输入运行五种时钟对齐，导出完整对齐区间并解释反例",
+  "mechanism": "已知连续时间变形、带状动态规划、成对多种子对照与解析误差下界",
+  "technology": "Python 标准库科研 CLI，Matplotlib 可选绘图",
+  "keywords": [
+    "DTW",
+    "时间规整",
+    "时钟漂移",
+    "传感器仿真"
+  ],
+  "run": "python3 run.py grid --out replay",
+  "evidence": [
+    "PROTOCOL.md",
+    "STAGES.md",
+    "evidence/v1-files.sha256",
+    "evidence/grid/decisions.json",
+    "evidence/v3-files.sha256",
+    "evidence/directions/direction-summary.csv",
+    "evidence/v3-tests.txt"
+  ],
+  "demo": "evidence/paths.png",
+  "data_version": "clock-grid-v1 + direction-crossover-v3",
+  "project_path": "tempo-ribbon--68f0cdf3--p04",
+  "title": "时距带",
+  "core_mechanism": "带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例",
+  "inputs_outputs": "成对序列 → 对齐路径、误差与访问量",
+  "exploratory": true,
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "fa7eeda8a085e7f0d13837c674fae29d6aa38921",
+    "final": "9d65659bb54d75fbe295266162dcbfe0b00fc4f6"
+  },
+  "verified_result": "在预定轻度漂移组，带宽 8 的 MAE 较线性低 86.12%，使用全窗口 16.93% 的单元。",
+  "demand_evidence": null,
+  "review": "REVIEW.md"
+}

@@ -19,6 +19,7 @@ python -m pip install -r requirements.txt
 python edition.py --plate narrows --seed 741 --out pulls --png
 python edition.py --plate caldera --seed 1932 --sites 5200 --out pulls --png
 python edition.py --plate skerries --seed 28 --sites 3600 --tide .49 --out pulls --png
+python edition.py --plate skerries --seed 28 --sites 3600 --tide .49 --out pulls --png --dpi 300
 ```
 
 | 参数 | 可选范围 | 手感 |
@@ -28,13 +29,17 @@ python edition.py --plate skerries --seed 28 --sites 3600 --tide .49 --out pulls
 | `--tide` | 0.28…0.62，默认 0.42 | 越高覆没的陆地越多 |
 | `--sites` | 128…8500，默认 4300 | 调整划痕数，较少的刻点下刀更宽 |
 | `--passes` | 0…80，默认 16 | 从随机选点逐次移向质心，0 保留原始采样 |
+| `--format-version` | 1、2、3，默认 3 | 重现旧版的出刀、泳线与题签；旧版文件加版本后缀 |
+| `--dpi` | 配合 `--png`，72…600 | 按纸幅输出带 DPI 的数字打样，文件名附分辨率；300 dpi 时为 2835 × 2539 像素 |
 | `--out` | 目录 | 一组同名 SVG、JSON 与可选 PNG；重跑相同参数会替换同名文件 |
+
+从 V2 起，题签明印潮位、松弛次数、种子、点数、版本和 12 位配方摘要。分离出来的截图或纸张也能判别。摘要取自按键名排序的 JSON 配方的 SHA-256 前 12 位。
 
 同名 JSON 保存每轮能量、空单元数、拉印参数和 SVG 的 SHA-256。SVG 内也带生成配方，可离线查看并交付。若要改变印样，只改一个参数再对照两张图。
 
 ## 下刀与验样
 
-三组原创椭圆脊在连续扭曲的多尺度噪声场中抬升，再按水位分出水陆。在步长为 2 的固定格网上，正密度来自陆地、背坡与窄滩。每个非零样本把质量交给最近的刻点。每轮把刻点移到辖区样本的加权质心，空单元从剩余加权误差最大的样本补回。每个质心获得一枚或两枚弯曲的透镜形切口，由局部梯度定向。海上的潮线取决于海岸距离，外海的水纹沿连续弯曲的波带断开。
+三组原创椭圆脊在连续扭曲的多尺度噪声场中抬升，再按水位分出水陆。在步长为 2 的固定格网上，正密度来自陆地、背坡与窄滩。每个非零样本把质量交给最近的刻点。每轮把刻点移到辖区样本的加权质心，空单元从剩余加权误差最大的样本补回。每个质心获得一枚或两枚弯曲的透镜形切口，由局部梯度定向。海上的潮线取决于海岸距离，外海的水纹沿连续弯曲的波带断开。V3 使水纹在边缘逐渐收刀。过于接近相邻刻点的切口会在内缩沃罗诺伊边界剪裁并柔化边角，其余保留原始二次曲线。
 
 能量为样本的质量加权平均最近中心平方距离，单位是印面坐标平方。它衡量采样误差，视觉判读另看成图。这里没有输入真实岸线，未做实体印刷和墨色校准。
 
@@ -42,9 +47,17 @@ python edition.py --plate skerries --seed 28 --sites 3600 --tide .49 --out pulls
 python check_core.py
 python -m pip install pillow==13.0.0
 python check_editions.py
+python check_labels.py --proof /tmp/archipelago-labels.png
+python check_print.py --proof /tmp/archipelago-cuts.png
 ```
 
-第一个命令核对手算质心、重复初始点、最近距离、能量轨迹以及同种重跑。第二项检验重建三份 SVG、解析内部配方并解码随附 PNG。原始输出保存在 [V0 记录](evidence/v0-core.json) 和 [V1 记录](evidence/v1-editions.json)。[构图比较与预定试验](evidence/plan.md) · [参考对照](evidence/references.md) · [阶段记录](evidence/rounds.md)。
+第一个命令核对手算质心、重复初始点、最近距离、能量轨迹以及同种重跑。第二项检验重建三份 SVG、解析内部配方并解码随附 PNG。标签验算还原三张 V1，并用逐字节哈希比对旧版。物理尺度脚本调用 Inkscape 重出初版与新版，用 300 dpi 单墨版实际像素检查细刀相接。
+
+![外礁同一区域的 300 dpi 初版与第三版](evidence/print-comparison.png)
+
+《外礁》上参与共同连通块的深色主刀中心由 1,504 减为 0。两次均测量相同的 2,375 个中心，各有 5 个落在抗锯齿覆盖率不足一半的像素中。相同阈值下深色面积减少约 39%，背坡变浅，丘脊的短刀更容易分辨。此数值只来自该版指定墨层的数字打样。
+
+[题签相邻参数对照](evidence/label-comparison.png) · [V0 数值](evidence/v0-core.json) · [V1 归档](evidence/v1-editions.json) · [V3 复刻](evidence/v3-editions.json) · [300 dpi 实测](evidence/v3-print.json)。[构图比较与预定试验](evidence/plan.md) · [参考对照](evidence/references.md) · [阶段记录](evidence/rounds.md)。
 
 ## 来源与权利
 

@@ -1,0 +1,26 @@
+{
+  "name": "电台文字校样 · RDS Typesetter",
+  "project_id": "20261201-c7149f02-P08",
+  "owner": "/root/p08",
+  "category": "C",
+  "mechanisms": [
+    "per-PI RadioText epochs",
+    "address-indexed byte witnesses",
+    "line-cursor replay",
+    "capture-bound proof editions",
+    "source-anchored editorial boundaries"
+  ],
+  "entrypoint": "python -B desk.py --help",
+  "status": "V3",
+  "purpose": "Trace RDS RadioText truncation and mixed copy to specific records and export inspected messages.",
+  "demo": "examples/shift.hex",
+  "evidence": [
+    "docs/iterations.md",
+    "docs/references.md",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "examples/edition.json",
+    "evidence/v3.txt",
+    "examples/revised-edition.json"
+  ]
+}

@@ -18,7 +18,7 @@ CATEGORIES = dict(zip("ABCDEFG", ("视觉与交互作品", "完整游戏", "实�
                                    "AI 工作流应用", "工程与科研", "基础系统")))
 STATES = {"registered": "已登记", "in_progress": "在研", "in_review": "审查中",
           "blocked": "阻塞", "replaced": "已替换", "branch_saved": "仅分支已保存",
-          "delivered": "已交付", "completed": "已完成"}
+          "reviewed": "独立复验通过", "delivered": "已交付", "completed": "已完成"}
 
 
 def text(value):
@@ -106,8 +106,11 @@ def generate(root, ref):
         if saved:
             version = text(data.get("version"))
             parts.append((markdown(version) + " · " if version else "") + f"项目树 `{objects[folder][:12]}`")
+            if folder + "/evidence/desktop.png" in objects:
+                parts.append("!" + link(name + " · 桌面运行截图", folder + "/evidence/desktop.png"))
             materials = saved_links(folder, "运行说明", "README.md")
             materials += saved_links(folder, "演示", data.get("demo"))
+            materials += saved_links(folder, "移动视图", "evidence/mobile.png")
             evidence = saved_links(folder, "验证材料", data.get("evidence"))
             materials += evidence or saved_links(folder, "验证材料", "evidence")
             reviews = saved_links(folder, "审查", data.get("review"), data.get("reviews"),
@@ -124,7 +127,9 @@ def generate(root, ref):
     summary = [f"# 实验室作品 · {BATCH}", "统计采用各项目负责人保存的事实元数据与主智能体验收标记。"
                "下方列出各槽位在本次 Git 快照中的进度。", "| 验收项 | 数量 |",
                "| --- | ---: |", f"| 已交付项目 | {counts['delivered']} / 16 |",
-               f"| 探索研发达标项目 | {counts['research']} / 4 |", f"| 需求有据达标项目 | {counts['demand']} / 4 |"]
+               f"| 探索研发达标项目（至少 4 项） | {counts['research']} |", f"| 需求有据达标项目（至少 4 项） | {counts['demand']} |"]
+    if BATCH_PATH + "/report.md" in objects:
+        summary[1] += " [交付报告与复现结果](report.md)"
     return "\n\n".join(summary[:2] + ["\n".join(summary[2:])] + records) + "\n"
 
 

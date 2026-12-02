@@ -3,27 +3,28 @@ from collections import defaultdict, deque
 from itertools import combinations
 
 
-def pair_obstruction(table, letter_count):
-    """Reverse-search pairs that can reach the diagonal, returning a closed obstruction."""
+def analyze_pairs(table, letter_count):
+    """Compute each mergeable pair's distance to equality and any closed obstruction."""
     pairs = list(combinations(range(len(table)), 2))
     reverse = defaultdict(list)
-    mergeable = set()
+    distance = {}
     for i, j in pairs:
         for k in range(letter_count):
             u, v = sorted((table[i][k], table[j][k]))
             if u == v:
-                mergeable.add((i, j))
+                distance[i, j] = 1
             else:
                 reverse[u, v].append((i, j))
-    queue = deque(mergeable)
+    queue = deque(distance)
     while queue:
-        for source in reverse.pop(queue.popleft(), ()):
-            if source not in mergeable:
-                mergeable.add(source)
+        pair = queue.popleft()
+        for source in reverse.pop(pair, ()):
+            if source not in distance:
+                distance[source] = distance[pair] + 1
                 queue.append(source)
-    witness = next((pair for pair in pairs if pair not in mergeable), None)
+    witness = next((pair for pair in pairs if pair not in distance), None)
     if witness is None:
-        return None
+        return distance, None
     orbit = {witness}
     queue.append(witness)
     while queue:
@@ -33,7 +34,33 @@ def pair_obstruction(table, letter_count):
             if image not in orbit:
                 orbit.add(image)
                 queue.append(image)
-    return witness, sorted(orbit)
+    return distance, (witness, sorted(orbit))
+
+
+def construct_witness(machine, table, distance):
+    """Concatenate pair-merging paths until the current image is a singleton."""
+    active = set(range(len(table)))
+    word = []
+    while len(active) > 1:
+        selected = min(combinations(sorted(active), 2), key=distance.__getitem__)
+        remaining = distance[selected]
+        while remaining:
+            left, right = selected
+            for k, letter in enumerate(machine.alphabet):
+                x, y = sorted((table[left][k], table[right][k]))
+                next_distance = 0 if x == y else distance[x, y]
+                if next_distance == remaining - 1:
+                    word.append(letter)
+                    active = {table[q][k] for q in active}
+                    selected = (x, y)
+                    remaining = next_distance
+                    break
+            else:
+                raise AssertionError("no descending transition for mergeable pair")
+    hardest = max(distance, key=distance.__getitem__)
+    return {"word": word, "target": machine.states[next(iter(active))],
+            "lower_bound_pair": [machine.states[i] for i in hardest],
+            "pair_lower_bound": distance[hardest]}
 
 
 def step(mask, column):
@@ -59,7 +86,7 @@ def result_path(machine, end, parent):
             "trace": path[::-1], "subsets_stored": len(parent)}
 
 
-def solve(machine, max_subsets=100000, max_pair_work=1000000):
+def solve(machine, max_subsets=100000, max_pair_work=1000000, fallback=False):
     if max_subsets < 1 or max_pair_work < 1:
         raise ValueError("both search budgets must be positive")
     n = len(machine.states)
@@ -77,12 +104,14 @@ def solve(machine, max_subsets=100000, max_pair_work=1000000):
                 "needed_pair_work": pair_work, "max_pair_work": max_pair_work}
     index = {label: i for i, label in enumerate(machine.states)}
     table = [[index[machine.transitions[q][a]] for a in machine.alphabet] for q in machine.states]
-    obstruction = pair_obstruction(table, k)
+    distance, obstruction = analyze_pairs(table, k)
     if obstruction is not None:
         pair, orbit = obstruction
         return {"status": "impossible", "pair": [machine.states[i] for i in pair],
                 "orbit": [[machine.states[i], machine.states[j]] for i, j in orbit]}
 
+    if not fallback:
+        del distance
     columns = [[1 << row[j] for row in table] for j in range(k)]
     queue = deque([full])
     while queue:
@@ -92,8 +121,11 @@ def solve(machine, max_subsets=100000, max_pair_work=1000000):
             if image in parent:
                 continue
             if len(parent) >= max_subsets:
-                return {"status": "limited", "synchronizing": True, "stage": "subsets",
-                        "subsets_stored": len(parent), "max_subsets": max_subsets}
+                limited = {"status": "limited", "synchronizing": True, "stage": "subsets",
+                           "subsets_stored": len(parent), "max_subsets": max_subsets}
+                if fallback:
+                    limited["reset_witness"] = construct_witness(machine, table, distance)
+                return limited
             parent[image] = (mask, letter)
             if image.bit_count() == 1:
                 return result_path(machine, image, parent)

@@ -1,0 +1,26 @@
+{
+  "project_id": "20261201-88bbedb1-P10",
+  "title": "Meniscus Alphabet",
+  "category": "A",
+  "purpose": "阅读与印制逐字显隐的双行诗，比较外部液位如何改变同一诗行的片段",
+  "main_user_action": "翻读九张 A3 版画、并置三次曝光，或替换诗行、管径和接触角重制一版",
+  "core_mechanism": "给每个词柱按 Jurin 高度求独立液位，再用弯月面路径裁出直体和斜体两层诗行",
+  "inputs_outputs": "原创成对诗行、逐词管径、接触角与液池高度 → 单页版画、连续三联阅读版、线性诗文及逐管高度表",
+  "technical_form": "Python CLI、参数化矢量 PDF、CSV",
+  "keywords": [
+    "视觉诗",
+    "毛细作用",
+    "矢量版画",
+    "Jurin 定律",
+    "艺术家书"
+  ],
+  "project_path": "projects/meniscus-alphabet--88bb--p10",
+  "owner": "/root/p10",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/reading-strip.png",
+  "review": "notes/review.md",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P10"
+}

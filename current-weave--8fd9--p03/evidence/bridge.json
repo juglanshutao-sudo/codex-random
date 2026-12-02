@@ -28,33 +28,93 @@
   "deletions": [
     {
       "edge": "upper-in",
+      "edge_ohm": "1",
+      "current_A": "6/11",
+      "endpoint_ohm": "7/11",
+      "leverage": "7/11",
+      "denominator": "4/11",
+      "bypass_ohm": "7/4",
+      "prediction_kind": "finite_reroute",
+      "predicted_outcome": "increased",
+      "predicted_delta_ohm": "9/11",
+      "before_status": "connected",
+      "outcome": "increased",
       "after_status": "connected",
       "after_ohm": "2",
-      "delta_ohm": "9/11"
+      "delta_ohm": "9/11",
+      "prediction_exact": true
     },
     {
       "edge": "upper-out",
+      "edge_ohm": "1",
+      "current_A": "7/11",
+      "endpoint_ohm": "8/11",
+      "leverage": "8/11",
+      "denominator": "3/11",
+      "bypass_ohm": "8/3",
+      "prediction_kind": "finite_reroute",
+      "predicted_outcome": "increased",
+      "predicted_delta_ohm": "49/33",
+      "before_status": "connected",
+      "outcome": "increased",
       "after_status": "connected",
       "after_ohm": "8/3",
-      "delta_ohm": "49/33"
+      "delta_ohm": "49/33",
+      "prediction_exact": true
     },
     {
       "edge": "lower-in",
+      "edge_ohm": "1",
+      "current_A": "5/11",
+      "endpoint_ohm": "7/11",
+      "leverage": "7/11",
+      "denominator": "4/11",
+      "bypass_ohm": "7/4",
+      "prediction_kind": "finite_reroute",
+      "predicted_outcome": "increased",
+      "predicted_delta_ohm": "25/44",
+      "before_status": "connected",
+      "outcome": "increased",
       "after_status": "connected",
       "after_ohm": "7/4",
-      "delta_ohm": "25/44"
+      "delta_ohm": "25/44",
+      "prediction_exact": true
     },
     {
       "edge": "lower-out",
+      "edge_ohm": "2",
+      "current_A": "4/11",
+      "endpoint_ohm": "10/11",
+      "leverage": "5/11",
+      "denominator": "6/11",
+      "bypass_ohm": "5/3",
+      "prediction_kind": "finite_reroute",
+      "predicted_outcome": "increased",
+      "predicted_delta_ohm": "16/33",
+      "before_status": "connected",
+      "outcome": "increased",
       "after_status": "connected",
       "after_ohm": "5/3",
-      "delta_ohm": "16/33"
+      "delta_ohm": "16/33",
+      "prediction_exact": true
     },
     {
       "edge": "cross",
+      "edge_ohm": "1",
+      "current_A": "-1/11",
+      "endpoint_ohm": "6/11",
+      "leverage": "6/11",
+      "denominator": "5/11",
+      "bypass_ohm": "6/5",
+      "prediction_kind": "finite_reroute",
+      "predicted_outcome": "increased",
+      "predicted_delta_ohm": "1/55",
+      "before_status": "connected",
+      "outcome": "increased",
       "after_status": "connected",
       "after_ohm": "6/5",
-      "delta_ohm": "1/55"
+      "delta_ohm": "1/55",
+      "prediction_exact": true
     }
   ]
 }

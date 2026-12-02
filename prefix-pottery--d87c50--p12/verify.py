@@ -4,6 +4,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from audit_sweep import sweep
 from demo import build
 from pottery import optimal_lengths
 
@@ -28,6 +29,10 @@ def main():
             if (scratch / name).read_bytes() != (root / "examples" / name).read_bytes():
                 raise RuntimeError(f"published example mismatch: {name}")
         print(f"{len(files)} published artifacts rebuilt byte-for-byte")
+        sweep(scratch)
+        for name in ("audit-models.json", "audit-costs.csv"):
+            if (scratch / name).read_bytes() != (root / "evidence" / name).read_bytes():
+                raise RuntimeError(f"independent audit output mismatch: {name}")
 
 
 if __name__ == "__main__":

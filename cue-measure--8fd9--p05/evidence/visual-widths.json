@@ -1,0 +1,40 @@
+{
+  "input_sha256": "bb005c87e9c29f8615da29dc0999d0755bfc6fb6be11c67167f6ccd2e098bbeb",
+  "engine": "156.0.8078.79",
+  "font_css": "DejaVu Sans",
+  "size_px": 24,
+  "limit_px": 90,
+  "cues": [
+    {
+      "id": "narrow",
+      "start": 0,
+      "end": 1,
+      "lines": [
+        "iiiiiiii"
+      ],
+      "max_line_px": 53.34375,
+      "overflow": false
+    },
+    {
+      "id": "wide",
+      "start": 1,
+      "end": 2,
+      "lines": [
+        "WWWWWWWW"
+      ],
+      "max_line_px": 189.84375,
+      "overflow": true
+    },
+    {
+      "id": "dialog",
+      "start": 2,
+      "end": 4,
+      "lines": [
+        "-Hello!",
+        "-Hello."
+      ],
+      "max_line_px": 79.125,
+      "overflow": false
+    }
+  ]
+}

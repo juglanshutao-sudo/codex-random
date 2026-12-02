@@ -21,6 +21,18 @@ def near(actual, expected, label, atol=2e-12, rtol=1e-10):
             f"{label}: got {actual}, expected {expected}")
 
 
+def verify_orders(rows):
+    by_case = {(r["field"], r["method"], float(r["ratio"]), int(r["n"])): r for r in rows}
+    for (field, method, ratio, n), row in by_case.items():
+        coarse = by_case.get((field, method, ratio, n // 2))
+        label = f"{field}/{method}/{ratio}/N={n} fitted order"
+        if coarse is None:
+            require(row["order"] == "", f"{label}: coarsest grid must have no order")
+            continue
+        actual_order = math.log2(float(coarse["relative_rms"]) / float(row["relative_rms"]))
+        near(row["order"], actual_order, label)
+
+
 def validate(folder):
     conv = read(folder, "convergence")
     rotations = read(folder, "equal_radius")
@@ -59,7 +71,6 @@ def validate(folder):
     require(seen == wanted, "incomplete convergence matrix")
 
     seen = set()
-    rotation_errors = {}
     wanted = set(itertools.product(("5,0","4,3"), (1/6, 337/3750), (120, 240)))
     for r in rotations:
         key = (r["field"], float(r["ratio"]), int(r["n"]))
@@ -76,14 +87,12 @@ def validate(folder):
         near(r["relative_rms"], predicted, f"{key} RMS")
         near(r["first_mode_error"], predicted, f"{key} projection")
         require(0 <= float(r["mass_drift"]) < 2e-13, f"{key} mean")
-        rotation_errors[key] = (float(r["relative_rms"]), r["order"])
         if key[2] == 240:
             tuned = (key[0], key[1]) in (("5,0",1/6),("4,3",337/3750))
             near(r["order"], 4 if tuned else 2, f"{key} order", atol=.2, rtol=0)
     require(seen == wanted, "incomplete equal-wavelength matrix")
-    for (mode, ratio, n), (error, order) in rotation_errors.items():
-        if n == 240:
-            near(order, math.log2(rotation_errors[(mode, ratio, 120)][0]/error), f"{mode} fitted order")
+    verify_orders(conv)
+    verify_orders(rotations)
 
     seen = set()
     wanted = set(itertools.product(("checker", "low", "seeded"), methods[:2], (.24,.25,.26), range(81)))

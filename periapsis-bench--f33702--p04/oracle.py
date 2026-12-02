@@ -27,8 +27,15 @@ def residual_sign_audit(e, M, E):
                     same_sign=bool(mp.sign(value) == mp.sign(reference_value)))
 
 
+def working_digits(M, minimum=90):
+    # The first nonlinear correction can be O(M**3). Relative to an O(M)
+    # root, distinguishing it from the linear solution costs ~2 log10(1/M).
+    return minimum + (max(0, math.ceil(-2 * math.log10(abs(M)))) if M else 0)
+
+
 def reference(e, M, digits=90):
     # Multiprecision direct sine, with no Taylor polynomial or binary64 Newton.
+    digits = working_digits(M, digits)
     with mp.workdps(digits):
         ecc, mean = exact(e), abs(exact(M))
         if mean == 0 or ecc == 0:
@@ -50,7 +57,7 @@ def reference(e, M, digits=90):
 
 
 def metrics(e, M, E, ref):
-    with mp.workdps(90):
+    with mp.workdps(working_digits(M)):
         ecc, mean, Eout = exact(e), exact(M), exact(E)
         tx = mp.cos(ref) - ecc
         ty = mp.sqrt(1 - ecc ** 2) * mp.sin(ref)
@@ -71,7 +78,8 @@ def metrics(e, M, E, ref):
         return dict(float_residual=abs(residual(E, e, M)),
                     ref_residual=float(residual_mp),
                     ref_residual_decimal=mp.nstr(residual_mp, 19),
-                    E_error=float(abs(Eout - ref)), true_anomaly=nu,
+                    E_error=float(abs(Eout - ref)),
+                    E_error_decimal=mp.nstr(abs(Eout - ref), 19), true_anomaly=nu,
                     angle_error=float(abs(wrapped)), x=x, y=y,
                     position_error=float(position_mp),
                     position_error_over_radius=float(position_mp / mp.hypot(tx, ty)))

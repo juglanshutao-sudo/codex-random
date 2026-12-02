@@ -20,10 +20,11 @@
       "distinct_from_related_projects": "与单步事件定位及共轭梯度残差无关，考察线性辛积分中周期组合的稳定边界；225对照不同积分器，本题固定同一积分器，只改交替步长并给出 Floquet 带边证据",
       "claim_sequence": 529,
       "research": true,
-      "status": "awaiting_independent_review",
+      "status": "awaiting_retest",
       "reviews": [],
       "versions": {
-        "V1": "cba9d34410fadbe9a4111902ee6a3bd943dffea3"
+        "V1": "cba9d34410fadbe9a4111902ee6a3bd943dffea3",
+        "V2": "41fa220043be66c6d9f7757f60f1d543306e375e"
       }
     },
     {
@@ -39,10 +40,12 @@
       "distinct_from_related_projects": "现有演员替补是带互斥决策的游戏，本题测量排程启发式与精确下界",
       "claim_sequence": 530,
       "research": true,
-      "status": "awaiting_independent_review",
+      "status": "awaiting_final_retest",
       "reviews": [],
       "versions": {
-        "V1": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee"
+        "V1": "46e88f82c7ed6b411abe1f394da0d6a899f8ceee",
+        "V2": "510b701943d9242e1d16bd43f29a8ff72ec9c813",
+        "V3": "ca1dcb54376c2ec7041da14b9ad388ece1169529"
       }
     },
     {
@@ -77,11 +80,12 @@
       "distinct_from_related_projects": "现有抽样研究估计有限总体或物种，本题检验两组概率差的区间校准",
       "claim_sequence": 532,
       "research": true,
-      "status": "awaiting_retest",
+      "status": "awaiting_final_retest",
       "reviews": [],
       "versions": {
         "V1": "df0325424d398ad86dbf53ddc365d0de1ba775d1",
-        "V2": "4cdb387de0b733ed0ad1b9bb5f5f68427073427e"
+        "V2": "4cdb387de0b733ed0ad1b9bb5f5f68427073427e",
+        "V3": "60ec3c715d42b0eb7e88e1f68f54740c1bdb0797"
       }
     },
     {
@@ -97,12 +101,23 @@
       "distinct_from_related_projects": "不同于通用 CSV 行映射，需要处理测井头、倒序采样与通道单位",
       "claim_sequence": 533,
       "research": false,
-      "status": "awaiting_retest",
-      "reviews": [],
+      "status": "accepted",
+      "reviews": [
+        {
+          "reviewer": "/root",
+          "role": "功能与实现、修正复验",
+          "path": "reviews/lead.md",
+          "audited_final": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec"
+        }
+      ],
       "versions": {
         "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73",
-        "V2": "1b25de68f182d8f081133ba4b61dff189b96c3a2"
-      }
+        "V2": "1b25de68f182d8f081133ba4b61dff189b96c3a2",
+        "V3": "a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec"
+      },
+      "demo": "evidence/forge/depth.csv",
+      "run": "python3 -B splice.py merge examples/forge/plan.json result",
+      "next_action": "终验通过；以当前代码和证据更新远端展示"
     },
     {
       "slot": "P06",
@@ -117,9 +132,11 @@
       "distinct_from_related_projects": "区别于历史折页拼版，关注沟通词汇的图可达性及原图位置信息",
       "claim_sequence": 534,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+      }
     },
     {
       "slot": "P07",
@@ -134,9 +151,11 @@
       "distinct_from_related_projects": "历史木轮项目做图样配准，此题操作标准档案格式的逐年换算与无损观测值回读",
       "claim_sequence": 535,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "91f82734311489a4b789759ee268c8ec5eec02ee"
+      }
     },
     {
       "slot": "P08",
@@ -151,9 +170,11 @@
       "distinct_from_related_projects": "历史电磁/光谱可视化与此不同，本题交付可重新导入的双端口测量数据；311单测量文件的指标不能恢复去除两侧夹具后的待测设备",
       "claim_sequence": 536,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b"
+      }
     },
     {
       "slot": "P09",
@@ -168,9 +189,11 @@
       "distinct_from_related_projects": "区别于已有竞价与车场，控制信息的邻接路径和到达时机；269的宾客更新意见，本题两条消息各仅转发一次并要求某人永不知情",
       "claim_sequence": 537,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "cc0bc2f1e4bd83e0d3d434effa07f428fab559bf"
+      }
     },
     {
       "slot": "P10",
@@ -185,9 +208,11 @@
       "distinct_from_related_projects": "区别于递归文法铺图，局部块的时间反演可精确复原原态；443用二阶异或及上帧回代，本题为单格阵列的交错 Margolus 块内置换艺术",
       "claim_sequence": 538,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "fb95f695f6cbfbdfde75854f50684c244c407f97"
+      }
     },
     {
       "slot": "P11",
@@ -202,9 +227,11 @@
       "distinct_from_related_projects": "与历史色光实验不同，此题处理实际舞台地址空间；离线，不控制实物",
       "claim_sequence": 539,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "bd72fc64d2c950e8edc4bb429fb1451a7e247e9f"
+      }
     },
     {
       "slot": "P12",
@@ -219,9 +246,11 @@
       "distinct_from_related_projects": "相近活字游戏处理库存，此题实际读取字体并检查字对定位；登记152比较子集前后字形，本题同一字体内切换字距功能测字对位置",
       "claim_sequence": 540,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "b098600bbb22fbd586e6e13c82f00c169547d53b"
+      }
     },
     {
       "slot": "P13",
@@ -236,9 +265,11 @@
       "distinct_from_related_projects": "不同于解析器与 Datalog，验证可达标识和事件消费上的全局代价；登记109枚举死锁，本题把外部观测轨迹与网同步并给出最小偏差",
       "claim_sequence": 541,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "cb6930aa40855c2f3d5d2e4c53b6a8293fee5532"
+      }
     },
     {
       "slot": "P14",
@@ -253,9 +284,11 @@
       "distinct_from_related_projects": "有骰子登记仅用于游戏决策，此题学习不可见面概率及核验总和卷积，不做竞技策略；区别于按两两胜负学习偏好",
       "claim_sequence": 542,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+      }
     },
     {
       "slot": "P15",
@@ -270,9 +303,11 @@
       "distinct_from_related_projects": "与有理数计票和类型合一不同，此题实现物理量纲等价与群基",
       "claim_sequence": 543,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+      }
     },
     {
       "slot": "P16",
@@ -287,9 +322,11 @@
       "distinct_from_related_projects": "区别于版本化数值账本和可逆解释机，此题处理并发序列的合并语义",
       "claim_sequence": 544,
       "research": false,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "06e13ccad12dc5d31a95b676741eb806b5b7df51"
+      }
     }
   ]
 }

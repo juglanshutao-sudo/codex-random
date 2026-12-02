@@ -40,6 +40,11 @@ class TrellisTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             encode((0, 2))
 
+    def test_extreme_binary64_preserves_ml(self):
+        self.assertEqual(decode([-1.5e308] * 4 + [1.5e308] * 2, "soft"), (1,))
+        # Only the smallest subnormal breaks the tie between the two messages.
+        self.assertEqual(decode([1.5e308, -math.ulp(0.), -1.5e308, 0, 0, 0], "soft"), (1,))
+
     def test_paired_counts(self):
         self.assertEqual(exact_p(0, 0), 1)
         self.assertEqual(exact_p(3, 0), 0.125)

@@ -47,6 +47,45 @@ class Command(unittest.TestCase):
             self.assertEqual(chosen("--require","my-tool", "--pre")["version"], "1.11rc1")
             self.assertEqual(chosen("--require","my-tool==1.11rc1")["version"], "1.11rc1")
 
+    def test_nearest_witness_brute_force_and_fallback(self):
+        import random
+        from itertools import product
+        from packaging.tags import Tag
+        from wheel_tags import AXES, Target, coordinates
+        rng = random.Random(7)
+        universe = [Tag(*values) for values in product(("cp39","cp310","py3"), ("abi3","none","cp39"),
+                                                      ("win32","any","linux_x86_64"))]
+        for _ in range(150):
+            sample = rng.sample(universe, 12)
+            target = Target({tag:i for i,tag in enumerate(sample[:7], 1)})
+            offered = sample[7:]
+            result = target.nearest(offered)
+            pairs = []
+            for tag in offered:
+                for other,rank in target.prefs.items():
+                    diff = [axis for axis,a,b in zip(AXES,coordinates(tag),coordinates(other)) if a != b]
+                    pairs.append((len(diff),rank,str(tag),str(other),diff))
+            _,rank,tag,other,diff = min(pairs)
+            self.assertEqual(result, {"rank":rank,"offered":tag,"target":other,"different":diff})
+        p = self.call("check","--inventory",ROOT/"examples/wheels.txt","--target",ROOT/"examples/windows-x64.json",
+                      "--require","MarkupSafe>=3","--format","json")
+        self.assertEqual(p.returncode,0)
+        cell = json.loads(p.stdout)["cells"][0]
+        self.assertEqual(cell["newer_without_matching_tag"],["3.0.2"])
+        self.assertEqual([r["nearest"]["different"] for r in cell["candidates"] if "nearest" in r],
+                         [["platform"],["platform"]])
+
+    def test_duplicate_target_fields_are_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            inventory, target = self.make_inputs(Path(d), ["x-1-py3-none-any.whl"], ["py3-none-any"])
+            for raw in ['{"name":"win","tags":["cp38-abi3-win_amd64"],"tags":["py3-none-any"]}',
+                        '{"name":"linux","name":"win","tags":["py3-none-any"]}']:
+                target.write_text(raw)
+                p = self.call("check", "--inventory",inventory, "--target",target, "--require","x")
+                self.assertEqual(p.returncode, 2)
+                self.assertFalse(p.stdout)
+                self.assertIn("重复字段", p.stderr)
+
     def test_missing_reason_and_exit(self):
         with tempfile.TemporaryDirectory() as d:
             inventory, target = self.make_inputs(Path(d), ["x-2.0a1-py3-none-any.whl"], ["py3-none-any"])

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from chamber import analyze, validate
+from chamber import analyze, sweep_rows, validate
 
 
 def load(path):
@@ -53,13 +53,6 @@ def show(report):
         print("\nA veto member must belong to every winning coalition.")
 
 
-def sweep_rows(members, first, last):
-    for q in range(first, last + 1):
-        for row in analyze(members, q)['members']:
-            yield (q, row['name'], row['weight'], row['swings'], row['banzhaf'],
-                   row['absolute_banzhaf'], row['pivotal_orders'], row['shapley_shubik'])
-
-
 def main():
     parser = argparse.ArgumentParser(description='Explain pivotal voting power in a weighted yes/no assembly.')
     subs = parser.add_subparsers(dest='mode', required=True)
@@ -84,10 +77,6 @@ def main():
         else:
             total = sum(w for _, w in members)
             last = total if args.last is None else args.last
-            if not 1 <= args.first <= last <= total:
-                raise ValueError(f'sweep requires 1 <= first <= last <= {total}')
-            if last - args.first >= 1000:
-                raise ValueError('request at most 1000 consecutive quotas using --first and --last')
             rows = list(sweep_rows(members, args.first, last))
             out = csv.writer(sys.stdout, lineterminator='\n')
             out.writerow(('quota','member','weight','swings','banzhaf','absolute_banzhaf','pivotal_orders','shapley_shubik'))

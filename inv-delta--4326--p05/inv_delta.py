@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 
+from sarif import sarif_report
 from inventory import InputError, Inventory, OBJECT_TYPE, read_inventory
 
 
@@ -109,7 +110,7 @@ def main(argv=None):
     parser.add_argument("old", type=Path, help="baseline objects.inv")
     parser.add_argument("new", type=Path, help="candidate objects.inv")
     parser.add_argument("--watch", type=Path, help="UTF-8 TSV of exact inventory keys")
-    parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--format", choices=["text", "json", "sarif"], default="text")
     parser.add_argument("--fail-on", choices=["loss", "loss-or-move", "never"], default="loss")
     parser.add_argument("--allow-project-change", action="store_true",
                         help="allow different Project headers")
@@ -127,8 +128,11 @@ def main(argv=None):
         else:
             print(f"inv-delta: {exc}", file=sys.stderr)
         return 2
-    print(json.dumps(report, ensure_ascii=False, indent=2)
-          if args.format == "json" else render(report))
+    if args.format == "text":
+        print(render(report))
+    else:
+        document = sarif_report(report, args.new, args.watch) if args.format == "sarif" else report
+        print(json.dumps(document, ensure_ascii=False, indent=2))
     return int(report["blockers"] > 0)
 
 

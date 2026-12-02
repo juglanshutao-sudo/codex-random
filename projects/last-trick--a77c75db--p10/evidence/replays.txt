@@ -1,0 +1,20 @@
+trump-win.json | H | target 3 | NS can force 3
+  1. S H5 W HJ N HK E H9 | winner N | NS 1
+  2. N CQ E S7 S CK W CJ | winner S | NS 2
+  3. S CA W C6 N S2 E S3 | winner S | NS 3
+  made, 3/3. First lost opportunity: none
+trump-loss.json | H | target 3 | NS can force 3
+  1. S CA W CJ N CQ E H9 | winner E | NS 0
+  2. E S7 S CK W HJ N S2 | winner W | NS 0
+  3. W C6 N HK E S3 S H5 | winner N | NS 1
+  down, 1/3. First lost opportunity: play 1 S CA: 3 -> 1
+nt-win.json | N | target 3 | NS can force 3
+  1. N H6 E H3 S H9 W H8 | winner S | NS 1
+  2. S S4 W S3 N C6 E C9 | winner S | NS 2
+  3. S S8 W C2 N C7 E CT | winner S | NS 3
+  made, 3/3. First lost opportunity: none
+nt-loss.json | N | target 3 | NS can force 3
+  1. N C6 E C9 S S4 W C2 | winner E | NS 0
+  2. E CT S S8 W S3 N C7 | winner E | NS 0
+  3. E H3 S H9 W H8 N H6 | winner S | NS 1
+  down, 1/3. First lost opportunity: play 1 N C6: 3 -> 1

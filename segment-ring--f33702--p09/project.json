@@ -8,7 +8,7 @@
   "mechanism": "外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样",
   "path": "segment-ring--f33702--p09",
   "owner": "/root/p09",
-  "status": "reviewed",
+  "status": "completed",
   "run": "python3 -B press.py examples/copper-beech.json \"$(mktemp -d)\"",
   "verify": "python3 -B -m unittest discover -s tests -v",
   "demo": "examples/packet/layer-02-belly.svg",
@@ -23,8 +23,9 @@
     "p11"
   ],
   "acceptance": {
-    "delivered": false,
+    "delivered": true,
     "demand": true,
     "research": false
-  }
+  },
+  "delivery_commit": "68cf0bec2995977aeb32c50a4edbc614ce14be87"
 }

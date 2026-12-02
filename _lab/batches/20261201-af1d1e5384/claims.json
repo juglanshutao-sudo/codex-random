@@ -1,0 +1,242 @@
+[
+  {
+    "slot": "P01",
+    "title": "Crossing Drift",
+    "project_path": "crossing-drift--af1d--p01",
+    "category": "F",
+    "purpose": "Locate oscillator threshold crossings",
+    "core_mechanism": "Compare linear and cubic Hermite event localization on analytic versus Verlet endpoints across phases, with exact crossing clock",
+    "inputs_outputs": "phase, solver, step → event-time errors and counterexamples",
+    "distinct_from_related_projects": [
+      "Neither phase-walk sampling nor clock calibration studies trajectory contamination in event localization; saddle-gap compares angular coordinates near a separatrix, here exact versus integrated endpoints isolate reconstruction error."
+    ],
+    "claim_sequence": 990,
+    "claim_event_id": "b187b0ad32744c4baac84421b855aa87",
+    "owner": "/root/p01"
+  },
+  {
+    "slot": "P02",
+    "title": "Shard Census",
+    "project_path": "shard-census--af1d--p02",
+    "category": "G",
+    "purpose": "Choose a merge protocol for distributed sketches",
+    "core_mechanism": "Compare eager vs lazy paged ordered bottom-k merge including payload and round trips under overlapping shards",
+    "inputs_outputs": "shards, overlap, page size → exact signature, transport and error ledger",
+    "distinct_from_related_projects": [
+      "sketch-census studies register bias, not merge transport with identical signatures"
+    ],
+    "claim_sequence": 991,
+    "claim_event_id": "7cf25d59ce6a4851acaa3801b2efea1d",
+    "owner": "/root/p02"
+  },
+  {
+    "slot": "P03",
+    "title": "Horner Witness",
+    "project_path": "horner-witness--af1d--p03",
+    "category": "F",
+    "purpose": "Audit digits lost near repeated polynomial roots",
+    "core_mechanism": "Compensated Horner with error-free transforms versus ordinary evaluation against exact dyadic oracle and locked condition bands",
+    "inputs_outputs": "coefficients, dyadic points → per-case error ratios and rejection decision",
+    "distinct_from_related_projects": [
+      "sum-order studies sums; root-census counts roots; residual-ledger studies iterative linear solves"
+    ],
+    "claim_sequence": 992,
+    "claim_event_id": "c79649a3d99b4bfc80f4975ba7f2bc86",
+    "owner": "/root/p03"
+  },
+  {
+    "slot": "P04",
+    "title": "Interface Ledger",
+    "project_path": "interface-ledger--af1d--p04",
+    "category": "F",
+    "purpose": "Measure what interface location knowledge buys at fixed quadrature cost",
+    "core_mechanism": "Compare open Gauss panels on known piecewise interfaces, equal evaluations in four arms and offset sensitivity",
+    "inputs_outputs": "analytic profiles, interface error, call budgets → measured error and cost",
+    "distinct_from_related_projects": [
+      "hidden-peak tests undetected mass, here interface position is supplied and perturbed"
+    ],
+    "claim_sequence": 993,
+    "claim_event_id": "de90f930610e4a6089b5f7803ff39d7b",
+    "owner": "/root/p04"
+  },
+  {
+    "slot": "P05",
+    "title": "Berger Desk",
+    "project_path": "berger-desk--af1d--p05",
+    "category": "C",
+    "purpose": "Arbiters prepare and audit a round robin",
+    "core_mechanism": "Generate Berger pairings and compare imported round, colors, byes, repeated opponents plus scoring",
+    "inputs_outputs": "seeded roster and rounds CSV → discrepancy witnesses and standings",
+    "distinct_from_related_projects": [
+      "No existing pairing audit; parcel-vote redistributes ballots"
+    ],
+    "claim_sequence": 994,
+    "claim_event_id": "87af73fc98ac4c1b911ebec25ef03d38",
+    "owner": "/root/p05"
+  },
+  {
+    "slot": "P06",
+    "title": "Night Submission",
+    "project_path": "night-submission--af1d--p06",
+    "category": "C",
+    "purpose": "Photometrists preflight AAVSO Extended submissions",
+    "core_mechanism": "Interpret header and delimiter directives, observation field dependencies, non-detections and comparison star metadata with row evidence",
+    "inputs_outputs": "submission text → validation report with original line and field",
+    "distinct_from_related_projects": [
+      "phase-watch solves cadence after observation; this audits submission syntax and dependencies"
+    ],
+    "claim_sequence": 995,
+    "claim_event_id": "a076c106cce345fd826974237cbfc93e",
+    "owner": "/root/p06"
+  },
+  {
+    "slot": "P07",
+    "title": "Term Ferry",
+    "project_path": "term-ferry--af1d--p07",
+    "category": "C",
+    "purpose": "Curators migrate obsolete ontology identifiers in annotations",
+    "core_mechanism": "Follow OBO alt_id and replaced_by chains, distinguish consider suggestions from automatic replacements, retain branch and cycle evidence",
+    "inputs_outputs": "local OBO plus annotation IDs → auditable old-to-current mapping and unresolved review list",
+    "distinct_from_related_projects": [
+      "Other catalog tools match rows or geometry; this preserves explicit ontology replacement semantics"
+    ],
+    "claim_sequence": 996,
+    "claim_event_id": "c9026b17fbdf4970ac65c4b53150b6fc",
+    "owner": "/root/p07"
+  },
+  {
+    "slot": "P08",
+    "title": "Ladder Fit",
+    "project_path": "ladder-fit--af1d--p08",
+    "category": "C",
+    "purpose": "Electronics prototypers select passive divider components",
+    "core_mechanism": "Choose resistor pairs from available stock, rank loaded outputs and bound extremes over component tolerances",
+    "inputs_outputs": "target voltage, source, load and inventory → feasible part pairs, current and worst corners",
+    "distinct_from_related_projects": [
+      "Other circuit study measures network resistance; this sizes a loaded divider from real stock"
+    ],
+    "claim_sequence": 997,
+    "claim_event_id": "ee94edd0616d4824a40daa54a92d600e",
+    "owner": "/root/p08"
+  },
+  {
+    "slot": "P09",
+    "title": "Twist Domino",
+    "project_path": "twist-domino--af1d--p09",
+    "category": "B",
+    "purpose": "Play a two-player tile drafting duel around a twisted band",
+    "core_mechanism": "Draft oriented double-ended domino ribbons to extend paired lanes; the final twisted seam cross-matches lane values, with limited swaps and a searched opponent",
+    "inputs_outputs": "seed, placements → closed circuit score and move replay",
+    "distinct_from_related_projects": [
+      "halfturn-courier solves directional navigation; players here draft competing tile inventories and score paired junctions"
+    ],
+    "claim_sequence": 998,
+    "claim_event_id": "2cdb3d7b9206404dac393dc4ea49f471",
+    "owner": "/root/p09"
+  },
+  {
+    "slot": "P10",
+    "title": "Burr Field",
+    "project_path": "burr-field--af1d--p10",
+    "category": "A",
+    "purpose": "Print reproducible digital mezzotint states",
+    "core_mechanism": "Accumulate directional rocker tooth passes, burnish with masks and print successive states with common plate texture",
+    "inputs_outputs": "seed, paths, masks → plate proofs and tonal-change series",
+    "distinct_from_related_projects": [
+      "growth-press evolves a boundary, here burr density is raised and burnished"
+    ],
+    "claim_sequence": 999,
+    "claim_event_id": "161af95acc3e490bb0c064bed80501b0",
+    "owner": "/root/p10"
+  },
+  {
+    "slot": "P11",
+    "title": "Taper Atelier",
+    "project_path": "taper-atelier--af1d--p11",
+    "category": "D",
+    "purpose": "Paper artists develop a stepped shade into printable templates",
+    "core_mechanism": "Unroll each conical frustum to annular sectors or rectangular cylinders, place registration ticks and tabs with scale witness",
+    "inputs_outputs": "radius-height profile → measurable SVG cutting pattern and assembly schedule",
+    "distinct_from_related_projects": [
+      "Different from folding a zine, constructs metric surfaces from a piecewise conical silhouette"
+    ],
+    "claim_sequence": 1000,
+    "claim_event_id": "cb98398db0e94b13be7e317e4fe62ef9",
+    "owner": "/root/p11"
+  },
+  {
+    "slot": "P12",
+    "title": "Stem Apprentice",
+    "project_path": "stem-apprentice--af1d--p12",
+    "category": "E",
+    "purpose": "Separate a local percussion mix using labeled solo sound examples",
+    "core_mechanism": "Learn nonnegative spectral templates from solo stems; constrained mixture inference and soft masks reconstruct auditionable sources",
+    "inputs_outputs": "training WAVs plus mix → separated WAVs, model and residual measurements",
+    "distinct_from_related_projects": [
+      "OCR/text classification and chord decoding do not reconstruct independent audio stems"
+    ],
+    "claim_sequence": 1001,
+    "claim_event_id": "4bf4892ec49f4ea1a654437ee3f1c2bc",
+    "owner": "/root/p12"
+  },
+  {
+    "slot": "P13",
+    "title": "Cell Reckoner",
+    "project_path": "cell-reckoner--af1d--p13",
+    "category": "G",
+    "purpose": "Run a recalculating workbook and explain edit impacts",
+    "core_mechanism": "Parse cell formulas, replace dependency edges, dirty propagation, strongly connected cycle witnesses and downstream error recovery",
+    "inputs_outputs": "workbook and edit stream → values, recomputation trace, cycle proof",
+    "distinct_from_related_projects": [
+      "Datalog computes relational closure; here dependency edits can invalidate cells and recover cycles"
+    ],
+    "claim_sequence": 1002,
+    "claim_event_id": "28ba087b1abe4a4482458c6c0171876c",
+    "owner": "/root/p13"
+  },
+  {
+    "slot": "P14",
+    "title": "Splice Folio",
+    "project_path": "splice-folio--af1d--p14",
+    "category": "G",
+    "purpose": "Inspect a text buffer across divergent edits",
+    "core_mechanism": "Persistent piece-table versions referencing immutable chunks, branch, splice and coordinate lookup with Unicode semantics",
+    "inputs_outputs": "text and revision commands → reconstructed versions plus provenance spans",
+    "distinct_from_related_projects": [
+      "Other systems reconcile blocks on disk; this edits durable text versions and resolves character ownership"
+    ],
+    "claim_sequence": 1003,
+    "claim_event_id": "726ba021754c43d88e0c1bbd3c893647",
+    "owner": "/root/p14"
+  },
+  {
+    "slot": "P15",
+    "title": "Escapement Room",
+    "project_path": "escapement-room--af1d--p15",
+    "category": "B",
+    "purpose": "Solve timing puzzles by assembling clock stages",
+    "core_mechanism": "Route periodic pulses through configurable ratio wheels and gated pawls, match chimes against multiple deadlines and replay event trace",
+    "inputs_outputs": "level and wheel configuration → animated chime trace, stars and unlocks",
+    "distinct_from_related_projects": [
+      "Separate from static gear ratios and bell arranging, goals specify an ordered periodic event sequence"
+    ],
+    "claim_sequence": 1004,
+    "claim_event_id": "5e5c7a62a22a461893234110a32de72e",
+    "owner": "/root/p15"
+  },
+  {
+    "slot": "P16",
+    "title": "Tableau Post",
+    "project_path": "tableau-post--af1d--p16",
+    "category": "G",
+    "purpose": "Explore permutation and word correspondences",
+    "core_mechanism": "Forward semistandard row insertion with recording tableaux and reverse bumping, trace two-way recovery",
+    "inputs_outputs": "word or tableau pair → inverse word or step-by-step shape certificate",
+    "distinct_from_related_projects": [
+      "Unlike exact cover and ordering systems it implements the RSK word/tableau bijection"
+    ],
+    "claim_sequence": 1005,
+    "claim_event_id": "3368ef1b00e041c6a16d5c51c7b1b734",
+    "owner": "/root/p16"
+  }
+]

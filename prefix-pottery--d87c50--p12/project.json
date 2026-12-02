@@ -17,13 +17,17 @@
     "binary format",
     "canonical Huffman"
   ],
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "3db73f019a32390d43441ec71a7b9dacc8b513a4",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
   "exploratory": false,
   "demand_evidence": false,
-  "run": "python -B verify.py",
-  "demo": "evidence/v1.txt",
+  "run": "python prefix.py audit examples/counts.json --max-bits 4",
+  "demo": "evidence/audit-costs.csv",
   "verification": "python -B verify.py",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ]
 }

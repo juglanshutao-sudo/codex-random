@@ -9,7 +9,7 @@
   "purpose": "概率实验者",
   "core_mechanism": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
   "inputs_outputs": "类别权重、抽样次数 → 真值、误差与模拟",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "b0726ac2f0a6b723d8452f852320c918e5dc6f44",
   "run": "python3 collision.py case --weights 5,2,2 --draws 4 --fractions",
@@ -52,5 +52,6 @@
       "urn.py": "29aa643d554f8ad375940764406f841e3406a3453b865e1468b361250635184e",
       "v0.py": "417951d2e42a8aee56a1faa3296948a2a78d36386fb17cb61ecb9cec1b76cab1"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

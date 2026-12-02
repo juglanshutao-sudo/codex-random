@@ -106,10 +106,15 @@ const GardenArt = (() => {
     if(f===1){pixelLine(c,x-2,y-2,x+2,y+2,ink);pixelLine(c,x+2,y-2,x-2,y+2,ink);rect(c,x,y-4,1,3,ink);}
     if(f===2){rect(c,x-3,y-1,1,4,ink);rect(c,x,y-4,1,7,ink);rect(c,x+3,y-2,1,5,ink);}
   }
-  function plate(c,x,y,f,active=false) {
+  function plate(c,x,y,f,active=false,occupied=false) {
     const p=palette[f];rect(c,x-7,y+2,15,5,'#485848');rect(c,x-8,y-4,17,7,p.dark);rect(c,x-5,y-7,11,12,p.dark);
     rect(c,x-6,y-4,13,7,p.mid);rect(c,x-4,y-6,9,10,p.mid);rect(c,x-4,y-6,9,1,p.light);
-    glyph(c,x,y-1,f,p.dark);if(active) {rect(c,x-9,y-5,1,3,p.light);rect(c,x+9,y-5,1,3,p.light);}
+    if(occupied){
+      // Exposed platform edges and a front mark stay visible beneath the keeper.
+      rect(c,x-13,y+3,27,6,p.dark);rect(c,x-12,y+2,25,4,p.mid);
+      rect(c,x-13,y,4,4,p.light);rect(c,x+10,y,4,4,p.light);
+      rect(c,x-4,y+4,9,6,p.dark);glyph(c,x,y+7,f,p.light);
+    }else glyph(c,x,y-1,f,p.dark);if(active) {rect(c,x-9,y-5,1,3,p.light);rect(c,x+9,y-5,1,3,p.light);}
   }
   function gate(c,x,y,f,open) {
     const p=palette[f];
@@ -117,7 +122,14 @@ const GardenArt = (() => {
     for(const side of [-1,1]) {
       const px=x+side*10;rect(c,px-2,y-5,5,12,'#3f4142');rect(c,px-1,y-5,3,11,p.dark);rect(c,px-1,y-7,3,3,p.light);rect(c,px,y-10,1,3,p.mid);
     }
-    if(open){for(const side of [-1,1]){pixelLine(c,x+side*10,y-4,x+side*7,y,p.mid,2);rect(c,x+side*7,y-1,2,2,p.light);}glyph(c,x,y+2,f,'#536552');return;}
+    if(open){
+      rect(c,x-6,y-4,13,9,'#acb095');rect(c,x-5,y-5,11,1,'#c5c5a6');
+      for(const side of [-1,1]){
+        const edge=x+side*10;rect(c,edge-2,y-5,5,10,p.mid);rect(c,edge-2,y-6,5,2,p.light);
+        pixelLine(c,edge,y+2,edge+side*3,y-2,p.dark,2);rect(c,edge+side*3,y-4,2,3,p.light);
+      }
+      glyph(c,x,y,f,p.dark);return;
+    }
     for(let i=-9;i<9;i+=3){pixelLine(c,x+i,y+2,x+i+4,y-6,p.dark,2);pixelLine(c,x+i,y-3,x+i+3,y+1,p.mid);rect(c,x+i+2,y-7,1,4,p.light);}
     rect(c,x-2,y-9,5,5,p.dark);glyph(c,x,y-8,f,p.light);
   }
@@ -148,15 +160,15 @@ const GardenArt = (() => {
       if(t!=='#')stone(c,x,y,seed);else moss(c,x,y,random(seed));
     }));
     rows.forEach((row,iy)=>[...row].forEach((t,ix)=>{const x=X0+ix*DX+15,y=Y0+iy*DY+10;
-      if('abc'.includes(t)) {const f='abc'.indexOf(t);plate(c,x,y,f,Boolean(state.mask&(1<<f)));}
+      if('abc'.includes(t)) {const f='abc'.indexOf(t);plate(c,x,y,f,Boolean(state.mask&(1<<f)),ix===state.x&&iy===state.y);}
       if('ABC123'.includes(t)){const inv='123'.includes(t), f=(inv?'123':'ABC').indexOf(t);gate(c,x,y,f,Boolean(state.mask&(1<<f))!==inv);}
       if(t==='E')flower(c,x,y);
-      if(ix===state.x&&iy===state.y)keeper(c,x,y,state.face);
+      if(ix===state.x&&iy===state.y)keeper(c,x,y-('abc'.includes(t)?5:0),state.face);
     }));
   }
   function icon(canvas,kind,f=0) {
     const c=canvas.getContext('2d');c.clearRect(0,0,32,32);
-    if(kind==='plate')plate(c,16,18,f);if(kind==='gate')gate(c,16,21,f,false);if(kind==='flower')flower(c,16,22);if(kind==='keeper')keeper(c,15,23);
+    if(kind==='plate')plate(c,16,18,f);if(kind==='gate'||kind==='open')gate(c,16,21,f,kind==='open');if(kind==='flower')flower(c,16,22);if(kind==='keeper')keeper(c,15,23);
   }
   function cellAt(canvas,clientX,clientY) {
     const b=canvas.getBoundingClientRect();return {x:Math.floor(((clientX-b.left)*W/b.width-X0)/DX),y:Math.floor(((clientY-b.top)*H/b.height-Y0)/DY)};

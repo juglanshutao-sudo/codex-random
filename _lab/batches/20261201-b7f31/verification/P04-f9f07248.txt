@@ -1,0 +1,16 @@
+P04 source commit b82793b8c783e620a12f9d92c7fc78352f227155 tree f9f07248bd6709fcb4fcb62c3679acd31f855f9a
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest -v
+test_all_subsets_and_direct_coverage (test_ballot.ExactChecks.test_all_subsets_and_direct_coverage) ... ok
+test_binomial_by_independent_bernoulli_updates (test_ballot.ExactChecks.test_binomial_by_independent_bernoulli_updates) ... ok
+test_cli_bad_input_and_recovery (test_ballot.ExactChecks.test_cli_bad_input_and_recovery) ... ok
+test_edges_and_unsafe_case (test_ballot.ExactChecks.test_edges_and_unsafe_case) ... ok
+test_full_study_byte_equivalence (test_ballot.ExactChecks.test_full_study_byte_equivalence) ... ok
+test_nist_reference_table (test_ballot.ExactChecks.test_nist_reference_table) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.585s
+
+OK
+
+exit 0

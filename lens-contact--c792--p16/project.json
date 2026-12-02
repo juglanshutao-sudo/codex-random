@@ -1,0 +1,66 @@
+{
+  "project_id": "20261201-c79237b0b4-P16",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "category": "D",
+  "purpose": "Photographers",
+  "core_mechanism": "按实际放大与观看条件制作景深卡，标出近远界和无穷远",
+  "main_user_action": "Generate a printable depth-of-field focus scale for a camera/lens",
+  "inputs_outputs": "focal length, print conditions → subject interval and calibrated printable focus chart",
+  "project_path": "lens-contact--c792--p16",
+  "title": "景深随身卡",
+  "status": "研发与独立复验通过",
+  "source_revision": "e53c97d607334b3c5fbd5265106a8d477417e9c8",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P16-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P16/1",
+  "evidence": [
+    "evidence/V0.sha256",
+    "evidence/V1.sha256",
+    "evidence/V2.sha256",
+    "evidence/V3.sha256",
+    "evidence/check_eight.py",
+    "evidence/check_print.py",
+    "evidence/eight-stops.png",
+    "evidence/ridge.json",
+    "evidence/ridge.pdf",
+    "evidence/ridge.png",
+    "evidence/v0.txt",
+    "evidence/v0_probe.py",
+    "evidence/v1-print.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1-to-v2.patch",
+    "evidence/v2-layout.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v2-to-v3.patch",
+    "evidence/v3-layout.txt",
+    "evidence/v3-print.txt",
+    "evidence/v3-tests.txt",
+    "evidence/valley.json",
+    "evidence/valley.pdf",
+    "evidence/valley.png"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P16-review.md",
+  "reviewers": [
+    "/root/field_review"
+  ],
+  "version": "V3",
+  "summary": "按实际放大与观看条件制作景深卡，标出近远界和无穷远",
+  "demo": "evidence/ridge.pdf",
+  "run": "python3 focus.py examples/ridge.json --pdf my-card.pdf",
+  "exploratory": false,
+  "demand_evidence": "RESEARCH.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
+}

@@ -3,7 +3,6 @@ import argparse
 import csv
 import json
 import shutil
-import sys
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
@@ -11,12 +10,13 @@ from tempfile import mkdtemp
 import numpy as np
 from PIL import Image, PngImagePlugin
 from solver import decode, encode, solve
+from calibration import estimate, parse_readings, write_chart
+from contracts import validate_png, validate_settings
 
 PRESETS = {
     'ideal': [[1, 0, 0], [0, .5, .5]],
     'leaky': [[.92, .065, .015], [.06, .68, .26]],
 }
-LIMIT = 4_194_304
 VIEWS = ('red', 'cyan')
 
 
@@ -47,11 +47,7 @@ def fresh_directory(destination):
 
 def read_gray(path):
     with Image.open(path) as im:
-        if im.width * im.height > LIMIT:
-            raise ValueError(f'{path}: input exceeds {LIMIT} pixels')
-        if (im.format != 'PNG' or im.mode != 'L' or getattr(im, 'n_frames', 1) != 1
-                or 'transparency' in im.info or 'icc_profile' in im.info):
-            raise ValueError(f'{path}: use a single opaque 8-bit sRGB grayscale PNG without ICC')
+        validate_png(path,im,'L')
         return np.array(im)
 
 
@@ -63,20 +59,8 @@ def pair(a, b):
 
 
 def check_settings(settings):
-    if not isinstance(settings, dict) or settings.get('version') != 1:
-        raise ValueError('folio.json: expected version 1')
-    matrix = np.asarray(settings.get('matrix'), dtype=float)
-    if matrix.shape != (2,3) or not np.isfinite(matrix).all() or np.any(matrix < 0):
-        raise ValueError('matrix: expected two finite nonnegative RGB rows')
-    if not np.allclose(matrix.sum(axis=1), 1, atol=1e-9, rtol=0):
-        raise ValueError('matrix: normalize each filter row to sum to 1')
-    bounds = np.asarray([settings.get('rgb_low'),settings.get('rgb_high')])
-    if (bounds.shape != (2,3) or bounds.dtype.kind not in 'iu' or np.any(bounds < 0)
-            or np.any(bounds > 255) or np.any(bounds[0] > bounds[1])):
-        raise ValueError('rgb_low/rgb_high: use ordered integer RGB bounds within 0..255')
-    if not isinstance(settings.get('profile_source'), str) or not settings['profile_source'].strip():
-        raise ValueError('profile_source: describe the origin of the filter coefficients')
-    return matrix, decode(bounds[0]), decode(bounds[1])
+    validate_settings(settings)
+    return np.array(settings['matrix'],dtype=float), decode(settings['rgb_low']), decode(settings['rgb_high'])
 
 
 def new(args):
@@ -142,6 +126,34 @@ def render(args):
         print(f'{name:>4}  RMSE {values["rmse"]:.6f}   max |error| {values["max_abs"]:.6f}')
 
 
+def chart(args):
+    with fresh_directory(args.output) as stage:
+        write_chart(stage)
+    print(f'{args.output}: eight display patches and a blank meter readings sheet')
+
+
+def calibrate(args):
+    settings=json.loads((args.project/'folio.json').read_text(encoding='utf-8'))
+    validate_settings(settings)
+    red,cyan=pair(args.project/'red.png',args.project/'cyan.png')
+    readings=parse_readings(args.readings)
+    diagnostic=estimate(readings,args.kind,args.source,args.tolerance)
+    with fresh_directory(args.output) as stage:
+        write_json(stage/'calibration.json',diagnostic)
+        shutil.copyfile(args.readings,stage/'readings.csv')
+        if diagnostic['status']=='accepted':
+            settings['matrix']=[row['row'] for row in diagnostic['filters']]
+            settings['profile_source']=f'{args.kind} / {args.source}'
+            validate_settings(settings)
+            write_json(stage/'folio.json',settings)
+            save_png(stage/'red.png',red)
+            save_png(stage/'cyan.png',cyan)
+    if diagnostic['status']=='rejected':
+        failed=', '.join(diagnostic['failed_checks'])
+        raise ValueError(f'held-out tolerance exceeded for {failed}; see {args.output}/calibration.json')
+    print(f'{args.output}: accepted {len(diagnostic["held_out"])} held-out patches; {args.kind} readings')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
@@ -152,9 +164,18 @@ def main():
     run=commands.add_parser('render',help='reopen a project and write a fresh proof package')
     run.add_argument('project',type=Path)
     run.add_argument('output',type=Path)
+    patch=commands.add_parser('chart',help='generate small-area sRGB patches and a measurement CSV')
+    patch.add_argument('output',type=Path)
+    fit=commands.add_parser('calibrate',help='derive a project response from patch readings and check held-out patches')
+    fit.add_argument('project',type=Path)
+    fit.add_argument('readings',type=Path)
+    fit.add_argument('output',type=Path)
+    fit.add_argument('--kind',choices=['measured','simulated'],required=True)
+    fit.add_argument('--source',required=True,help='identify device, filter, meter and conditions')
+    fit.add_argument('--tolerance',type=float,default=.02,help='maximum absolute held-out error (default 0.02)')
     args=parser.parse_args()
     try:
-        (new if args.command=='new' else render)(args)
+        {'new':new,'render':render,'chart':chart,'calibrate':calibrate}[args.command](args)
     except (OSError, ValueError, TypeError, Image.DecompressionBombError) as error:
         parser.exit(2, f'Filter Folio: {error}\n')
 

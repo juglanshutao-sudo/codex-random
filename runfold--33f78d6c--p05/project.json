@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33f78d6c-P05",
+  "batch_id": "20261201-33f78d6c",
+  "slot": "P05",
+  "name": "Runfold",
+  "category": "C",
+  "project_path": "runfold--33f78d6c--p05",
+  "summary": "声音档案员检查并批量编辑 WAVE 标记。按 RIFF 分块对照 cue 与 adtl 并保留无关内容。",
+  "purpose": "声音档案员检查并批量编辑 WAVE 标记",
+  "core_mechanism": "按 RIFF 分块对照 cue 与 adtl 并保留无关内容",
+  "inputs_outputs": "带标记的 WAV 与编辑表→重建 WAV、审计结果",
+  "conditions": "Python",
+  "owner": "/root/p05",
+  "research": false,
+  "keywords": [
+    "需求",
+    "C",
+    "runfold"
+  ],
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_commit": "2500e5f3817b4f36f75f4327e4429e25751711f2",
+  "source": "README.md",
+  "review": null,
+  "evidence": null,
+  "demo": null
+}

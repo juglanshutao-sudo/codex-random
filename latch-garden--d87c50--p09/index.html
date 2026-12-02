@@ -12,10 +12,11 @@
 <main>
 <div class="play-layout">
 <section class="intro" aria-labelledby="title"><div class="eyebrow"><span class="dot"></span><span id="chapter"></span></div><h1 id="title"></h1><p id="lesson"></p>
-<div class="key"><h2 class="smallcap">Field key</h2><div class="key-list"><div><canvas data-icon="plate" width="32" height="32"></canvas><span id="plate-label">Rose plate</span></div><div><canvas data-icon="gate" width="32" height="32"></canvas><span>Thorn gate</span></div><div><canvas data-icon="flower" width="32" height="32"></canvas><span>Moonflower</span></div></div></div>
+<div class="desktop-controls"><span class="keycap" aria-hidden="true">↑ ↓ ← →</span> Arrow keys or WASD to move</div>
+<div class="key"><div class="key-heading"><h2 class="smallcap">Field key</h2><span class="goal-key"><canvas id="goal-icon" width="32" height="32" aria-hidden="true"></canvas>Moonflower</span></div><table class="family-key" aria-label="Plate families and gate shapes in this chamber"><thead><tr><th scope="col">Family</th><th scope="col">Plate</th><th scope="col">Closed gate</th><th scope="col">Open gate</th></tr></thead><tbody id="families"></tbody></table></div>
 </section>
 <section class="play" aria-label="Chamber play area"><div class="board-frame"><div class="scene"><canvas id="board" width="384" height="236" tabindex="0" role="application" aria-label="Garden board" aria-describedby="accessible-state"></canvas></div><div class="board-foot"><div class="stepbox"><span class="smallcap">Steps</span><strong id="steps">00</strong></div><div class="edit"><button id="undo" title="Undo the last step (Z)"><span aria-hidden="true">↶</span> Undo</button><button id="restart" title="Restart this chamber (R)"><span aria-hidden="true">⟳</span> Restart</button></div></div></div>
-<div class="input-line"><div class="move-hint"><span class="arrowkeys" aria-hidden="true">↑ ↓ ← →</span><span class="desktop-hint">Arrow keys or WASD to move</span><span class="mobile-hint">Tap an adjacent stone or use the arrows.</span></div><div id="notice" role="status"></div></div>
+<div class="input-line"><div class="mobile-hint">Tap an adjacent stone or use the arrows.</div><div id="notice" role="status"></div></div>
 <div id="dpad" aria-label="Movement controls"><button class="up" data-dir="U" aria-label="Move up">↑</button><button class="left" data-dir="L" aria-label="Move left">←</button><button class="down" data-dir="D" aria-label="Move down">↓</button><button class="right" data-dir="R" aria-label="Move right">→</button></div>
 <p class="sr" id="accessible-state" aria-live="polite"></p></section>
 </div>

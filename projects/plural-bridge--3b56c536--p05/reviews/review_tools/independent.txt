@@ -1,0 +1,23 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpu3643za9/original.po --rule 'nplurals=2; plural=n==1;' --out /tmp/tmpu3643za9/reversed 
+ 0 1 plural entries, 0 fuzzy. Review /tmp/tmpu3643za9/reversed/review.json
+ 
+{"domain": "all nonnegative integers", "tail_start": 2, "tail_period": 1, "enumerated_counts": 3, "edges": [{"old": 0, "new": 1, "least_n": 1}, {"old": 1, "new": 0, "least_n": 0}]} [{'new': 0, 'status': 'copied', 'split_review': False, 'candidates': [{'old': 1, 'least_n': 0, 'text': 'plusieurs'}], 'output': 'plusieurs'}, {'new': 1, 'status': 'copied', 'split_review': False, 'candidates': [{'old': 0, 'least_n': 1, 'text': 'un'}], 'output': 'un'}]
+compiled GNUTranslations ['plusieurs', 'un', 'plusieurs', 'plusieurs', 'plusieurs']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpu3643za9/original.po --rule 'nplurals=2; plural=n==1 || n==88001 ? 1 : 0;' --out /tmp/tmpu3643za9/distant 
+ 0 1 plural entries, 1 fuzzy. Review /tmp/tmpu3643za9/distant/review.json
+ 
+{"domain": "all nonnegative integers", "tail_start": 88002, "tail_period": 1, "enumerated_counts": 88003, "edges": [{"old": 0, "new": 1, "least_n": 1}, {"old": 1, "new": 0, "least_n": 0}, {"old": 1, "new": 1, "least_n": 88001}]} [{'new': 0, 'status': 'copied', 'split_review': True, 'candidates': [{'old': 1, 'least_n': 0, 'text': 'plusieurs'}], 'output': 'plusieurs'}, {'new': 1, 'status': 'conflict', 'split_review': True, 'candidates': [{'old': 0, 'least_n': 1, 'text': 'un'}, {'old': 1, 'least_n': 88001, 'text': 'plusieurs'}], 'output': ''}]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpu3643za9/original.po --rule 'nplurals=2; plural=n*n!=1;' --out /tmp/tmpu3643za9/unsupported 
+ 2  plural-bridge: unsupported syntax at '*n!=1'
+
+independent reader sees flags ['c-format', 'fuzzy']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B bridge.py /tmp/tmpu3643za9/original.po --rule 'nplurals=2; plural=n==1;' --out /tmp/tmpu3643za9/blank-flag 
+ 0 1 plural entries, 0 fuzzy. Review /tmp/tmpu3643za9/blank-flag/review.json
+ 
+worksheet False ['copied', 'copied']
+reopened flags ['c-format', 'fuzzy'] compiled ['items', 'item', 'items', 'items', 'items']
+Traceback (most recent call last):
+  File "/workspace/scratch/reviews/P05/review_tools/probe.py", line 48, in <module>
+    assert entry['candidate_fuzzy'] and all(s['status']=='source_fuzzy' for s in entry['slots']), 'lost original fuzzy state'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: lost original fuzzy state

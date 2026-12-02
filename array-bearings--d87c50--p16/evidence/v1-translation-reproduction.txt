@@ -1,0 +1,7 @@
+board-8k fractional relative curve difference 5.61e-16 maximizers 37…37 (1 grid points) -> 37…37 (1 grid points)
+board-8k integer relative curve difference 0.361 maximizers 21…57 (37 grid points) -> 4…12 (9 grid points)
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/array-bearings--d87c50--p16/translation_check.py", line 26, in <module>
+    assert error < 2e-12 and np.array_equal(*peaks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -11,15 +11,27 @@
   "path": "grade-parcel--a83f6b--p08",
   "owner": "/root/p08",
   "exploratory": false,
-  "status": "V1 独立审查中",
-  "acceptance": "pending",
+  "status": "研发与独立复验通过",
+  "acceptance": "passed",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "5672b647-f009-4205-9dc1-334b4ad6166f",
   "versions": {
-    "v1": "c974beee5d468a09507cf26578a7aae2614d2cec"
+    "v1": "c974beee5d468a09507cf26578a7aae2614d2cec",
+    "final": "5d2944e7b81d9797a48ca575af9ea6d4ddd57476"
   },
-  "version": "c974beee5d468a09507cf26578a7aae2614d2cec",
-  "demo": "examples/parcel/manifest.json",
+  "version": "5d2944e7b81d9797a48ca575af9ea6d4ddd57476",
+  "demo": "evidence/v3-receipt.txt",
   "source": "README.md",
-  "run": "python grade_parcel.py audit examples/shots.csv examples/night-train.ccc --json"
+  "run": "python grade_parcel.py verify examples/parcel --sources examples/shots.csv examples/night-train.ccc",
+  "review": "docs/reviews/README.md",
+  "reviews": [
+    {
+      "reviewer": "/root/workflows",
+      "role": "workflows",
+      "revision": "5d2944e7b81d9797a48ca575af9ea6d4ddd57476",
+      "verdict": "pass",
+      "report": "docs/reviews/P08-workflows-final.md"
+    }
+  ],
+  "demand_evidence": "README.md"
 }

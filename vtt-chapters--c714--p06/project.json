@@ -1,0 +1,28 @@
+{
+  "name": "音书章节账本 · Chapterbook",
+  "project_id": "20261201-c7149f02-P06",
+  "category": "C",
+  "purpose": "把分卷录音与逻辑章标编译成出版制作可复验的 DAISY 风格 SMIL 导航序列",
+  "user_action": "提供按序 WAV 和全书章标，生成并复查章节片段和帧账本",
+  "mechanisms": [
+    "有理数累计时钟",
+    "半开区间分段与采样帧取整",
+    "SMIL 回读逐帧覆盖、次序及源媒体完整性核对"
+  ],
+  "entrypoint": "python3 chapterbook.py --help",
+  "technology": "Python standard library CLI, PCM WAV, SMIL XML, TSV",
+  "directory": "vtt-chapters--c714--p06",
+  "status": "V3 implementation ready for independent verification",
+  "version": "V3",
+  "demo": "demo/book.json",
+  "demo_output": "demo/edition/book.smil",
+  "evidence": [
+    "docs/iterations.md",
+    "docs/references.md",
+    "evidence/v0.txt",
+    "evidence/v1-cli.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-compare.txt"
+  ]
+}

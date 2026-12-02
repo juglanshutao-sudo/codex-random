@@ -16,16 +16,30 @@
     "兼容性",
     "文档引用"
   ],
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
   "run": "python3 inv_delta.py examples/old.inv examples/new.inv --watch examples/watch.tsv",
-  "demo": "evidence/harbor-watch.json",
-  "verified_code": "bcc9bc846dfbd8d5676c0ec60518d8e2e01fffc5",
+  "demo": "evidence/harbor.sarif",
+  "verified_code": "4623b378f4f3d7a477ebd75f6a9579b45abb41f1",
   "evidence": [
     "evidence/python-full-summary.json",
-    "evidence/python-watch.json"
+    "evidence/python-watch.json",
+    "evidence/harbor.sarif",
+    "examples/cpython/python-3.13.inv"
   ],
   "exploration": false,
   "demand_evidence": "https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html",
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P05-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p15",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P05-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P05-final.md"
 }

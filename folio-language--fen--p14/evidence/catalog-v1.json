@@ -1,0 +1,36 @@
+{
+  "catalog_sha256": {
+    "gimp30-es": "a0884812dedf7857e911e29f9f498efddbf47336d86fe155720b825664a1c5d0",
+    "gimp30-fr": "6525cd80314da0fcb4cea65c37688b4093b693aeb91d705736f3bf7caeb946f2",
+    "git-es": "ca1be098d97bd200234b8c4343d00bf8af25077801d7926e7b98df5ee333e583",
+    "git-fr": "06ed4c87da440d5e66e1a27db533fb2071d8bf91000dad3160d6da17ed093ac3",
+    "gtk30-es": "28f6f78f379d0fa3303dcb8479327e634d3c7cfd59acebfe41e12783485857dd",
+    "gtk30-fr": "b1881e469f668fc735151417b5859ca6174a600e753771033323873307bf9d7b"
+  },
+  "model": "f804d791e8d0bbe7a177c0c20246c06304ca9668549f9a7e8723855e1db50985",
+  "result": {
+    "accepted": 35,
+    "confusion": {
+      "en": {
+        "ABSTAIN": 56,
+        "en": 4
+      },
+      "es": {
+        "ABSTAIN": 46,
+        "es": 14
+      },
+      "fr": {
+        "ABSTAIN": 43,
+        "fr": 17
+      }
+    },
+    "correct_accepted": 35,
+    "coverage": 0.19444444444444445,
+    "documents": 9,
+    "out_of_scope": 0,
+    "out_of_scope_rejected": 0,
+    "precision_accepted": 1.0,
+    "raw_accuracy_on_known": 0.8777777777777778,
+    "segments": 180
+  }
+}

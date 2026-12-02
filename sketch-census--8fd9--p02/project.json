@@ -15,12 +15,32 @@
   "owner": "/root/p02",
   "claim_sequence": 98,
   "coordination_commit": "53696282a16ee0cac2bb663534ac790f1d99a23b",
-  "status": "in_review",
-  "version": "V1",
+  "status": "reviewed",
+  "version": "V3",
   "exploration": true,
   "demand_evidence": [],
-  "references": [],
-  "review": [],
-  "evidence": [],
-  "v1_commit": "b23c9f0cfef8df194df7bb6b8f6ae8809c9134bf"
+  "references": [
+    "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf",
+    "https://arxiv.org/pdf/1702.01284",
+    "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/"
+  ],
+  "review": "../_lab/batches/20261202-8fd9f3ac07/reviews/P02/science_methods.md",
+  "evidence": [
+    "sketch-census--8fd9--p02/RESULTS.md",
+    "sketch-census--8fd9--p02/evidence/V3-reproduction.txt"
+  ],
+  "v1_commit": "b23c9f0cfef8df194df7bb6b8f6ae8809c9134bf",
+  "verified_code_commit": "34d892f5b93812e84f117f96d4799bd9e0472b27",
+  "run": "python3 -B census.py estimate examples/ids.txt",
+  "demo": "evidence/frontier.png",
+  "reviews": [
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P02/science_methods.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P02/science_repro.md",
+    "_lab/batches/20261202-8fd9f3ac07/reviews/P02/science_sources.md"
+  ],
+  "reviewers": [
+    "/root/science_methods",
+    "/root/science_repro",
+    "/root/science_sources"
+  ]
 }

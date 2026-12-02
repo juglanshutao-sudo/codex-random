@@ -1,0 +1,387 @@
+{
+  "class": "Open Green",
+  "race": "1",
+  "course": "Green butterfly",
+  "course_id": "G",
+  "reference": "matching OK split lists",
+  "controls": [
+    "31",
+    "45",
+    "31",
+    "80"
+  ],
+  "runners": [
+    {
+      "id": "C1/P1/R1",
+      "name": "Asha West",
+      "status": "OK",
+      "additional_punches": [],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": "50",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "125",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[3]",
+          "seconds": "170",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": "260",
+          "issue": null
+        },
+        {
+          "source": "Result/Time",
+          "seconds": "300",
+          "issue": null
+        }
+      ],
+      "timed_legs": 5,
+      "known_behind_best_seconds": "21",
+      "complete_behind_best_seconds": "21"
+    },
+    {
+      "id": "C1/P2/R1",
+      "name": "Bram Vale",
+      "status": "OK",
+      "additional_punches": [],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": "55",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "120",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[3]",
+          "seconds": "170",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": "260",
+          "issue": null
+        },
+        {
+          "source": "Result/Time",
+          "seconds": "294",
+          "issue": null
+        }
+      ],
+      "timed_legs": 5,
+      "known_behind_best_seconds": "15",
+      "complete_behind_best_seconds": "15"
+    },
+    {
+      "id": "C1/P3/R1",
+      "name": "Inez Reed",
+      "status": "MissingPunch",
+      "additional_punches": [
+        {
+          "source": "SplitTime[3]",
+          "code": "31",
+          "seconds_as_written": "160"
+        }
+      ],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": null,
+          "issue": "missing punch"
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "145",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": "185",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[5]",
+          "seconds": "275",
+          "issue": null
+        },
+        {
+          "source": "Result/Time",
+          "seconds": "310",
+          "issue": null
+        }
+      ],
+      "timed_legs": 3,
+      "known_behind_best_seconds": "1",
+      "complete_behind_best_seconds": null
+    },
+    {
+      "id": "C1/P4/R1",
+      "name": "Otis Lake",
+      "status": "DidNotFinish",
+      "additional_punches": [],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": "50",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "130",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[3]",
+          "seconds": null,
+          "issue": "missing punch"
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": null,
+          "issue": "missing punch"
+        },
+        {
+          "source": "Result/Time",
+          "seconds": null,
+          "issue": "no eligible finish"
+        }
+      ],
+      "timed_legs": 2,
+      "known_behind_best_seconds": "15",
+      "complete_behind_best_seconds": null
+    }
+  ],
+  "legs": [
+    {
+      "leg": 1,
+      "from": "Start",
+      "to": "31#1",
+      "timed": 3,
+      "best_seconds": "50",
+      "entries": [
+        {
+          "id": "C1/P1/R1",
+          "seconds": "50",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P4/R1",
+          "seconds": "50",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P2/R1",
+          "seconds": "55",
+          "rank": 3,
+          "behind_best_seconds": "5",
+          "issues": []
+        },
+        {
+          "id": "C1/P3/R1",
+          "seconds": null,
+          "rank": null,
+          "behind_best_seconds": null,
+          "issues": [
+            "missing punch"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": 2,
+      "from": "31#1",
+      "to": "45",
+      "timed": 3,
+      "best_seconds": "65",
+      "entries": [
+        {
+          "id": "C1/P2/R1",
+          "seconds": "65",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P1/R1",
+          "seconds": "75",
+          "rank": 2,
+          "behind_best_seconds": "10",
+          "issues": []
+        },
+        {
+          "id": "C1/P4/R1",
+          "seconds": "80",
+          "rank": 3,
+          "behind_best_seconds": "15",
+          "issues": []
+        },
+        {
+          "id": "C1/P3/R1",
+          "seconds": null,
+          "rank": null,
+          "behind_best_seconds": null,
+          "issues": [
+            "missing punch"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": 3,
+      "from": "45",
+      "to": "31#2",
+      "timed": 3,
+      "best_seconds": "40",
+      "entries": [
+        {
+          "id": "C1/P3/R1",
+          "seconds": "40",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P1/R1",
+          "seconds": "45",
+          "rank": 2,
+          "behind_best_seconds": "5",
+          "issues": []
+        },
+        {
+          "id": "C1/P2/R1",
+          "seconds": "50",
+          "rank": 3,
+          "behind_best_seconds": "10",
+          "issues": []
+        },
+        {
+          "id": "C1/P4/R1",
+          "seconds": null,
+          "rank": null,
+          "behind_best_seconds": null,
+          "issues": [
+            "missing punch"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": 4,
+      "from": "31#2",
+      "to": "80",
+      "timed": 3,
+      "best_seconds": "90",
+      "entries": [
+        {
+          "id": "C1/P1/R1",
+          "seconds": "90",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P2/R1",
+          "seconds": "90",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P3/R1",
+          "seconds": "90",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P4/R1",
+          "seconds": null,
+          "rank": null,
+          "behind_best_seconds": null,
+          "issues": [
+            "missing punch"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": 5,
+      "from": "80",
+      "to": "Finish",
+      "timed": 3,
+      "best_seconds": "34",
+      "entries": [
+        {
+          "id": "C1/P2/R1",
+          "seconds": "34",
+          "rank": 1,
+          "behind_best_seconds": "0",
+          "issues": []
+        },
+        {
+          "id": "C1/P3/R1",
+          "seconds": "35",
+          "rank": 2,
+          "behind_best_seconds": "1",
+          "issues": []
+        },
+        {
+          "id": "C1/P1/R1",
+          "seconds": "40",
+          "rank": 3,
+          "behind_best_seconds": "6",
+          "issues": []
+        },
+        {
+          "id": "C1/P4/R1",
+          "seconds": null,
+          "rank": null,
+          "behind_best_seconds": null,
+          "issues": [
+            "missing punch",
+            "no eligible finish"
+          ]
+        }
+      ]
+    }
+  ],
+  "event": "Pine Hollow practice",
+  "input_sha256": "97b6801fd2bbe0e1fadd55dd620ade322c81363ce8040132d9c1627bcc2bfb89",
+  "result_list_status": "Complete",
+  "standings_scope": "Complete list — training ranks among eligible runners"
+}

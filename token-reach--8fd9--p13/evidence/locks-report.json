@@ -1,0 +1,218 @@
+{
+  "format": "tokenreach/1",
+  "model": {
+    "name": "两台设备反序申请两把锁",
+    "places": [
+      "a_idle",
+      "b_idle",
+      "a_wait",
+      "b_wait",
+      "x_free",
+      "y_free"
+    ],
+    "initial": {
+      "a_idle": 1,
+      "b_idle": 1,
+      "x_free": 1,
+      "y_free": 1
+    },
+    "transitions": [
+      {
+        "id": "a_get_x",
+        "take": {
+          "a_idle": 1,
+          "x_free": 1
+        },
+        "put": {
+          "a_wait": 1
+        }
+      },
+      {
+        "id": "b_get_y",
+        "take": {
+          "b_idle": 1,
+          "y_free": 1
+        },
+        "put": {
+          "b_wait": 1
+        }
+      },
+      {
+        "id": "a_finish",
+        "take": {
+          "a_wait": 1,
+          "y_free": 1
+        },
+        "put": {
+          "a_idle": 1,
+          "x_free": 1,
+          "y_free": 1
+        }
+      },
+      {
+        "id": "b_finish",
+        "take": {
+          "b_wait": 1,
+          "x_free": 1
+        },
+        "put": {
+          "b_idle": 1,
+          "x_free": 1,
+          "y_free": 1
+        }
+      }
+    ]
+  },
+  "query": {
+    "target": null,
+    "max_states": 10000,
+    "max_depth": null
+  },
+  "complete": true,
+  "omissions": {
+    "depth": 0,
+    "states": 0
+  },
+  "nodes": [
+    {
+      "id": 0,
+      "marking": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "depth": 0,
+      "deadlock": false,
+      "enabled_count": 2,
+      "omitted": {
+        "depth": 0,
+        "states": 0
+      }
+    },
+    {
+      "id": 1,
+      "marking": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "depth": 1,
+      "deadlock": false,
+      "enabled_count": 2,
+      "omitted": {
+        "depth": 0,
+        "states": 0
+      }
+    },
+    {
+      "id": 2,
+      "marking": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "depth": 1,
+      "deadlock": false,
+      "enabled_count": 2,
+      "omitted": {
+        "depth": 0,
+        "states": 0
+      }
+    },
+    {
+      "id": 3,
+      "marking": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "depth": 2,
+      "deadlock": true,
+      "enabled_count": 0,
+      "omitted": {
+        "depth": 0,
+        "states": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": 0,
+      "via": "a_get_x",
+      "to": 1
+    },
+    {
+      "from": 0,
+      "via": "b_get_y",
+      "to": 2
+    },
+    {
+      "from": 1,
+      "via": "b_get_y",
+      "to": 3
+    },
+    {
+      "from": 1,
+      "via": "a_finish",
+      "to": 0
+    },
+    {
+      "from": 2,
+      "via": "a_get_x",
+      "to": 3
+    },
+    {
+      "from": 2,
+      "via": "b_finish",
+      "to": 0
+    }
+  ],
+  "deadlock": {
+    "verdict": "found",
+    "witness": {
+      "steps": [
+        "a_get_x",
+        "b_get_y"
+      ],
+      "markings": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "target": null
+}

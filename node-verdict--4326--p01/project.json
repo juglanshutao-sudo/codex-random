@@ -15,17 +15,41 @@
     "插值",
     "放大因子"
   ],
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
   "run": "python3 experiment.py reproduced",
   "demo": "comparison.png",
-  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "verified_code": "a930142d72273e9c1e34a177ed3c9deb0dad45ec",
   "evidence": [
     "PROTOCOL.md",
     "evidence/hypotheses.json",
-    "evidence/points.csv.gz"
+    "evidence/points.csv.gz",
+    "evidence/continuous.json",
+    "evidence/summary.csv"
   ],
   "exploration": true,
   "demand_evidence": null,
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "role": "literature",
+      "reviewer": "/root/p04",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P01-literature.md"
+    },
+    {
+      "role": "method",
+      "reviewer": "/root/p03",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P01-method.md"
+    },
+    {
+      "role": "reproduce",
+      "reviewer": "/root/p06",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P01-reproduce.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p13",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P01-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P01-final.md"
 }

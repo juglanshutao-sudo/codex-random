@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "interval": "[start,stop)",
+  "unique_bytes": 27912,
+  "maps": [
+    {
+      "id": "init-0000",
+      "resource": "reel.mp4",
+      "start": 0,
+      "stop": 826
+    }
+  ],
+  "segments": [
+    {
+      "sequence": 70,
+      "discontinuity_sequence": 5,
+      "duration": "1.000000",
+      "title": "Opening",
+      "resource": "reel.mp4",
+      "start": 826,
+      "stop": 9907,
+      "map": "init-0000"
+    },
+    {
+      "sequence": 71,
+      "discontinuity_sequence": 5,
+      "duration": "1.000000",
+      "title": "Middle",
+      "resource": "reel.mp4",
+      "start": 9907,
+      "stop": 18644,
+      "map": "init-0000"
+    },
+    {
+      "sequence": 72,
+      "discontinuity_sequence": 6,
+      "duration": "1.000000",
+      "title": "Closing",
+      "resource": "reel.mp4",
+      "start": 18644,
+      "stop": 27912,
+      "map": "init-0000"
+    }
+  ],
+  "physical": [
+    {
+      "resource": "reel.mp4",
+      "start": 0,
+      "stop": 27912
+    }
+  ]
+}

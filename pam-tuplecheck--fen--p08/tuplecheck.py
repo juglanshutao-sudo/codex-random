@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Inspect or split concatenated Netpbm P7 images without changing their bytes."""
 import argparse
+from array import array
 from contextlib import nullcontext
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
-import struct
 import sys
 import tempfile
 
@@ -109,18 +109,25 @@ def frames(stream, output=None):
                 if writer:
                     writer.write(block)
                 digest.update(block)
-                samples = block if sample_size == 1 else (n for n, in struct.iter_unpack(">H", block))
+                if sample_size == 1:
+                    samples = block
+                else:
+                    samples = array("H")
+                    samples.frombytes(block)
+                    if sys.byteorder == "little":
+                        samples.byteswap()
                 base = (pos - raster_start) // sample_size
-                for i, sample in enumerate(samples):
+                if max(samples) > maximum:
+                    i = next(i for i, value in enumerate(samples) if value > maximum)
                     plane = (base + i) % depth
-                    if sample > maximum:
-                        y, x = divmod((base + i) // depth, width)
-                        raise PamError(frame, pos + i * sample_size,
-                                       f"sample {sample} exceeds MAXVAL {maximum} at ({x},{y}), plane {plane}")
-                    if sample < lows[plane]:
-                        lows[plane] = sample
-                    if sample > highs[plane]:
-                        highs[plane] = sample
+                    y, x = divmod((base + i) // depth, width)
+                    raise PamError(frame, pos + i * sample_size,
+                                   f"sample {samples[i]} exceeds MAXVAL {maximum} at ({x},{y}), plane {plane}")
+                for first in range(min(depth, len(samples))):
+                    plane = (base + first) % depth
+                    group = samples[first::depth]
+                    lows[plane] = min(lows[plane], min(group))
+                    highs[plane] = max(highs[plane], max(group))
                 pos += len(block)
         row = dict(frame=frame, start=start, raster_start=raster_start, end=end, width=width,
                    height=height, depth=depth, maxval=maximum, tuple_type=tuple_type,
@@ -131,9 +138,9 @@ def frames(stream, output=None):
         start, frame = end, frame + 1
 
 
-def report(stream, rows):
+def report(stream, rows, *, live=False):
     for row in rows:
-        print(json.dumps(row, separators=(",", ":")), file=stream)
+        print(json.dumps(row, separators=(",", ":")), file=stream, flush=live)
 
 
 def split(stream, destination):
@@ -164,7 +171,7 @@ def main():
             if args.action == "split":
                 split(stream, args.directory)
             else:
-                report(sys.stdout, frames(stream))
+                report(sys.stdout, frames(stream), live=True)
     except (OSError, PamError) as error:
         parser.exit(2, f"tuplecheck: {error}\n")
 

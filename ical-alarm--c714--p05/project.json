@@ -1,0 +1,23 @@
+{
+  "name": "提醒清单 · iCalendar Alarm Audit",
+  "project_id": "20261201-c7149f02-P05",
+  "owner": "/root/p05",
+  "category": "C",
+  "mechanisms": [
+    "UID matching",
+    "RFC 5545 VALARM expansion",
+    "timezone-aware duration arithmetic",
+    "multiset schedule differences",
+    "embedded VTIMEZONE to TZif"
+  ],
+  "entrypoint": "alarm_audit.py",
+  "status": "V3 implemented; independent verification pending",
+  "purpose": "Compare the declared alarm schedules in two calendar exports before retiring the original calendar.",
+  "demo": "examples/report.json",
+  "evidence": [
+    "docs/iterations.md",
+    "docs/sources.md",
+    "docs/public-exports-v1.txt",
+    "docs/public-exports-v3.txt"
+  ]
+}

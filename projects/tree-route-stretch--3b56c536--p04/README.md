@@ -76,3 +76,9 @@ These are finite seeded comparisons on two fixed grids and six example terminal 
 - Elkin, Emek, Spielman and Teng define edge stretch by tree distance over edge length and give a low-average-stretch construction. On these unit grid edges their per-edge definition equals our adjacent-pair ratio. Their guarantees concern their construction and an average. Our empirical endpoint is a replicate tail, with individual means also recorded. SIAM holds copyright to the 2008 paper. [Lower-Stretch Spanning Trees](https://www.cs.bgu.ac.il/~elkinm/sicomp_final.pdf)
 
 The source code, generated synthetic records, configurations and figure are original to this project. The linked documents are attributed as references. See the [MIT license](LICENSE) and [iteration record](ITERATIONS.md).
+
+## An exact comparison between mean and tail stretch
+
+Run `python3 -B census.py 4 3 /tmp/new-census` to enumerate all 2,415 spanning trees of a 4×3 open grid. Each row contains its edge mask, exact mean stretch and 95th percentile. A smaller mean can come with a larger tail. In the published edge order, mask 16339 has mean 33/17 and p95 of 7, while mask 128362 has mean 35/17 and p95 of 5. The edge order in the JSON lets readers reconstruct both trees.
+
+The 64 trees that preserve every root distance form a proper subset of all trees. Shuffling BFS neighbor order does not imply all those trees have equal probability. On a separate 3×2 ladder the independent reviewers enumerated 15 spanning trees; both sampled families had median p95 of 3. This counterexample limits the interpretation of the 10×10 comparison. [All 4×3 tree masks](evidence/census/trees.csv) · [Independent ladder experiment](reviews/research_reproduction/report.md)

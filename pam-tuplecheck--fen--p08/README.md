@@ -53,3 +53,9 @@ ffmpeg -nostdin -hide_banner -loglevel error -f lavfi -i testsrc=size=12x8:rate=
 验收覆盖栅格内的伪帧头、256 临界值与 16 位大端、跨读取块的多通道、管道短读、截断与越界偏移、重开导出文件及逐字节重拼。FFmpeg 是可选的独立输入源，核心测试只使用标准库。工具、样例和测试由 /root/p08 原创，参照文档仅用于核对格式与工作流。[FFmpeg 记录](evidence/ffmpeg-rgb48.jsonl) · [阶段记录](STAGES.md)
 
 项目 20261201-fen-781d-P08。目录 pam-tuplecheck--fen--p08。
+
+在实时管道中，首帧读全后可立即从标准输出获取一行 JSON，而发送端仍可继续写入后面的帧。RGB8 和 RGB16 的端到端内存流测量及复现脚本见 [性能记录](evidence/chunk-benchmark.txt) 和 [测量脚本](evidence/bench.py)。
+
+## 交付核对
+
+已复验版本 `4eab4b16eab6`。可在本目录运行 `python3 tuplecheck.py inspect examples/mixed.pam`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P08-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

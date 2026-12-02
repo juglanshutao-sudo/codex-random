@@ -23,7 +23,7 @@ TOKENS = re.compile(
     r'(?P<space>\s+)|(?P<escape>^%[^\n]*)|'
     r'(?P<tag>\[(?P<key>[A-Za-z][A-Za-z0-9_+#=:-]*)\s+"(?P<value>(?:\\["\\]|[^"\\\r\n])*)"\s*\])|'
     r'(?P<brace>\{[^}]*\})|(?P<semicolon>;[^\n]*)|(?P<open>\()|(?P<close>\))|'
-    r'(?P<number>\d+\.+)|(?P<nag>\$\d+|[!?]+)|(?P<word>[^\s(){};\[\]$!?]+)|(?P<bad>.)',
+    r'(?P<number>\d+\.+)|(?P<nag>\$\d+|[!?]+)|(?P<word>\*|[^\s(){};\[\]$!?*]+)|(?P<bad>.)',
     re.MULTILINE,
 )
 

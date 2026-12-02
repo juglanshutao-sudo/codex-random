@@ -1,0 +1,3 @@
+original ['a-recto', 'a-verso', 'b-recto'] range -> canvas -> text: [('observations', 'Observations'), ('east-pier', 'East pier'), ('east-pier', 'a-recto', '06:20   East pier'), ('east-pier', 'a-verso', '11:45   East pier'), ('west-pier', 'West pier'), ('west-pier', 'b-recto', '17:10   West pier')]
+rebound ['b-recto', 'a-verso', 'a-recto'] range -> canvas -> text: [('observations', 'Observations'), ('east-pier', 'East pier'), ('east-pier', 'a-recto', '06:20   East pier'), ('east-pier', 'a-verso', '11:45   East pier'), ('west-pier', 'West pier'), ('west-pier', 'b-recto', '17:10   West pier')]
+Range IDs, membership and labels are identical after rebinding

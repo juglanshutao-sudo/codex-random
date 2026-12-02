@@ -1,0 +1,78 @@
+SNAPSHOT REPLAY
+Initial invariant   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  1  A          begin at snapshot v0
+  2  B          begin at snapshot v0
+  3  C          begin at snapshot v0
+  4  A          read y=1 from v0 by initial store into r
+  5  B          read z=1 from v0 by initial store into r
+  6  C          read x=1 from v0 by initial store into r
+  7  A          buffer x=0 (r=1 tested == 1)
+  8  B          buffer y=0 (r=1 tested == 1)
+  9  C          buffer z=0 (r=1 tested == 1)
+ 10  A          commit v1 with x=0 | x=0, y=1, z=1 → sum 2, required ≥ 1 (holds)
+ 11  B          commit v2 with y=0 | x=0, y=0, z=1 → sum 1, required ≥ 1 (holds)
+ 12  C          commit v3 with z=0 | x=0, y=0, z=0 → sum 0, required ≥ 1 (violated)
+
+COMMITTED VERSIONS
+x: 1@v0(initial store) → 0@v1(A)
+y: 1@v0(initial store) → 0@v2(B)
+z: 1@v0(initial store) → 0@v3(C)
+
+VERSION ORDER
+0/6 serial orders preserve the observed source writers and per-key version order.
+A cycle of required precedences:
+  A → B on y: read v0 at step 4, next version v2 committed at step 11
+  B → C on z: read v0 at step 5, next version v3 committed at step 12
+  C → A on x: read v0 at step 6, next version v1 committed at step 10
+
+SERIAL REPLAYS OF COMMITTED PROGRAMS
+A → B → C: x=0, y=0, z=1 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  A: read y=1, write x=0
+    commit v1 (step 4) with x=0 | x=0, y=1, z=1 → sum 2, required ≥ 1 (holds)
+  B: read z=1, write y=0
+    commit v2 (step 8) with y=0 | x=0, y=0, z=1 → sum 1, required ≥ 1 (holds)
+  C: read x=0, skip z
+    commit v3 (step 12) with (empty) | x=0, y=0, z=1 → sum 1, required ≥ 1 (holds)
+A → C → B: x=0, y=0, z=1 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  A: read y=1, write x=0
+    commit v1 (step 4) with x=0 | x=0, y=1, z=1 → sum 2, required ≥ 1 (holds)
+  C: read x=0, skip z
+    commit v2 (step 8) with (empty) | x=0, y=1, z=1 → sum 2, required ≥ 1 (holds)
+  B: read z=1, write y=0
+    commit v3 (step 12) with y=0 | x=0, y=0, z=1 → sum 1, required ≥ 1 (holds)
+B → A → C: x=1, y=0, z=0 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  B: read z=1, write y=0
+    commit v1 (step 4) with y=0 | x=1, y=0, z=1 → sum 2, required ≥ 1 (holds)
+  A: read y=0, skip x
+    commit v2 (step 8) with (empty) | x=1, y=0, z=1 → sum 2, required ≥ 1 (holds)
+  C: read x=1, write z=0
+    commit v3 (step 12) with z=0 | x=1, y=0, z=0 → sum 1, required ≥ 1 (holds)
+B → C → A: x=1, y=0, z=0 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  B: read z=1, write y=0
+    commit v1 (step 4) with y=0 | x=1, y=0, z=1 → sum 2, required ≥ 1 (holds)
+  C: read x=1, write z=0
+    commit v2 (step 8) with z=0 | x=1, y=0, z=0 → sum 1, required ≥ 1 (holds)
+  A: read y=0, skip x
+    commit v3 (step 12) with (empty) | x=1, y=0, z=0 → sum 1, required ≥ 1 (holds)
+C → A → B: x=0, y=1, z=0 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  C: read x=1, write z=0
+    commit v1 (step 4) with z=0 | x=1, y=1, z=0 → sum 2, required ≥ 1 (holds)
+  A: read y=1, write x=0
+    commit v2 (step 8) with x=0 | x=0, y=1, z=0 → sum 1, required ≥ 1 (holds)
+  B: read z=0, skip y
+    commit v3 (step 12) with (empty) | x=0, y=1, z=0 → sum 1, required ≥ 1 (holds)
+C → B → A: x=0, y=1, z=0 | final invariant True | match False
+  initial   x=1, y=1, z=1 → sum 3, required ≥ 1 (holds)
+  C: read x=1, write z=0
+    commit v1 (step 4) with z=0 | x=1, y=1, z=0 → sum 2, required ≥ 1 (holds)
+  B: read z=0, skip y
+    commit v2 (step 8) with (empty) | x=1, y=1, z=0 → sum 2, required ≥ 1 (holds)
+  A: read y=1, write x=0
+    commit v3 (step 12) with x=0 | x=0, y=1, z=0 → sum 1, required ≥ 1 (holds)
+
+0/6 orders match committed read values, write decisions and final cells.

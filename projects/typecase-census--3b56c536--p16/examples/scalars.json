@@ -1,0 +1,52 @@
+{
+  "schema": "typecase-census/v1",
+  "normalization": "literal",
+  "requested": [
+    "U+0020",
+    "U+0058",
+    "U+0065",
+    "U+0301",
+    "U+1F642"
+  ],
+  "candidates": [
+    {
+      "id": "Edge",
+      "sha256": "d97389c6b6ed6d9f263a86c3590a7fd986ab060efb0fc6a75b593b8cea2f84fd",
+      "preferred_cmap": {
+        "platform": 3,
+        "encoding": 10,
+        "format": 12
+      },
+      "requested_hits": 4
+    }
+  ],
+  "optimization": {
+    "status": "incomplete",
+    "lower_bound": 1,
+    "upper_bound": 1,
+    "node_budget": 0,
+    "nodes_visited": 0,
+    "tie_resolved": false
+  },
+  "selected": [
+    "Edge"
+  ],
+  "unresolved": [
+    "U+0058"
+  ],
+  "witnesses": [
+    {
+      "id": "Edge",
+      "assigned": [
+        "U+0020",
+        "U+0065",
+        "U+0301",
+        "U+1F642"
+      ],
+      "private_scalar": "U+0020",
+      "membership_gids": {
+        "Edge": 4
+      }
+    }
+  ]
+}

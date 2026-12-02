@@ -1,0 +1,75 @@
+{
+  "analysis": "broadband raw Schroeder integral",
+  "duration_s": 1.2,
+  "noise_tail_fraction": 0.1,
+  "noise_tail_samples": 960,
+  "tail_mean_square_fs": 3.15474327637677e-05,
+  "fits": {
+    "EDT": {
+      "range_db": [
+        0,
+        -10
+      ],
+      "status": "accepted",
+      "seconds": 0.6037089662082791,
+      "reasons": [],
+      "points": 806,
+      "start_s": 0.0,
+      "end_s": 0.100625,
+      "slope_db_s": -99.38563671969723,
+      "intercept_db": -0.009865660457024639,
+      "r_squared": 0.9999933440478496,
+      "rms_residual_db": 0.0074573454715222975,
+      "endpoint_background_margin_db": 17.896962311497795,
+      "post_window_active_s": 1.09925
+    },
+    "T20": {
+      "range_db": [
+        -5,
+        -25
+      ],
+      "status": "rejected",
+      "seconds": null,
+      "reasons": [
+        "noise_margin_below_10_db"
+      ],
+      "points": 1810,
+      "start_s": 0.050125,
+      "end_s": 0.27625,
+      "slope_db_s": -90.62950635630725,
+      "intercept_db": -0.932091718926193,
+      "r_squared": 0.997078567190317,
+      "rms_residual_db": 0.32040609854576224,
+      "endpoint_background_margin_db": 3.654502764135441,
+      "post_window_active_s": 0.923625
+    },
+    "T30": {
+      "range_db": [
+        -5,
+        -35
+      ],
+      "status": "rejected",
+      "seconds": null,
+      "reasons": [
+        "noise_margin_below_10_db",
+        "insufficient_observed_tail",
+        "poor_linearity"
+      ],
+      "points": 7505,
+      "start_s": 0.050125,
+      "end_s": 0.988125,
+      "slope_db_s": -23.454194048475017,
+      "intercept_db": -14.94585922357466,
+      "r_squared": 0.7547235604714084,
+      "rms_residual_db": 3.620966938259636,
+      "endpoint_background_margin_db": 0.04420950424558445,
+      "post_window_active_s": 0.21175
+    }
+  },
+  "sample_rate_hz": 8000,
+  "bits": 24,
+  "channels": 1,
+  "channel": 1,
+  "start_frame": 0,
+  "source_frames": 9600
+}

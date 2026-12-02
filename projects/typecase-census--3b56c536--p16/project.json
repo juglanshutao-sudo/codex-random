@@ -1,0 +1,15 @@
+{
+  "project_id": "20261201-3b56c536-P16",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "Typecase Census",
+  "category": "G",
+  "mechanism": "Preferred Unicode sfnt cmap extraction, bounded exact minimum set cover, private scalar witnesses and independent exhaustive verification.",
+  "summary": "Select a minimum font bundle for a document and inspect missing scalars, byte digests and optional Ed25519-signed evidence.",
+  "status": "review_pending",
+  "version": "V1",
+  "entry": "typecase.py",
+  "verify_argv": ["python3", "-B", "verify.py"],
+  "evidence": ["evidence/v0.json", "evidence/trials.csv", "evidence/installed-smoke.json", "evidence/trap-verification.json", "evidence/verification-v1.txt", "examples/trap.json", "examples/scalars.json", "examples/trap.ed25519", "examples/demo-public.pem", "docs/methods.md", "docs/iterations.md"]
+}

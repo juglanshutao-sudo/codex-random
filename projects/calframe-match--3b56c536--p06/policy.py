@@ -12,6 +12,12 @@ FIELDS = {
 }
 VARIABLE = {"exposure_s", "temperature_C"}
 PROFILE_FIELDS = (set(COMMON) - {"width", "height"}) | VARIABLE | {"kind", "filter", "train"}
+OPTIONAL_MATCH_FIELDS = ("roi_x", "roi_y", "readout_mode")
+
+def match_fields(kind, profile):
+    return FIELDS[kind] + tuple(f for f in OPTIONAL_MATCH_FIELDS if f in profile["aliases"])
+
+
 FACT_UNITS = {"exposure_s": {"s", "ms", "us"}, "temperature_C": {"c", "k"}}
 NUMBER = re.compile(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d+)?)\s*([a-zA-Z]*)")
 
@@ -58,8 +64,10 @@ def load_profile(path):
         raise ValueError("unknown_labels must be an array of nonempty sentinel labels")
     p["unknown_labels"] = sorted({label.strip().casefold() for label in p["unknown_labels"]})
     aliases = p["aliases"]
-    if not isinstance(aliases, dict) or set(aliases) != PROFILE_FIELDS:
+    if not isinstance(aliases, dict) or not PROFILE_FIELDS <= set(aliases) <= PROFILE_FIELDS | set(OPTIONAL_MATCH_FIELDS):
         raise ValueError("aliases must define " + ", ".join(sorted(PROFILE_FIELDS)))
+    if ("roi_x" in aliases) != ("roi_y" in aliases):
+        raise ValueError("declare both ROI origin axes or neither")
     keys = {"NAXIS1", "NAXIS2"}
     for names in aliases.values():
         if not isinstance(names, list) or not names:
@@ -109,7 +117,7 @@ def normalize(field, key, raw, profile):
         if raw.casefold() not in mapping:
             raise ValueError("unmapped profile label")
         return mapping[raw.casefold()]
-    if field in {"detector", "train"}:
+    if field in {"detector", "train", "readout_mode"}:
         if raw.endswith("&"):
             raise ValueError("continued long string unsupported")
         return raw
@@ -130,6 +138,8 @@ def normalize(field, key, raw, profile):
         raise ValueError("unexpected unit")
     if field in {"width","height","bin_x","bin_y"} and (value < 1 or value != value.to_integral_value()):
         raise ValueError("expected a positive integer")
+    if field in {"roi_x","roi_y"} and (value < 0 or value != value.to_integral_value()):
+        raise ValueError("expected a non-negative integer detector origin")
     return canonical_number(value)
 
 

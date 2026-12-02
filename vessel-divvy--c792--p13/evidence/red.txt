@@ -1,0 +1,45 @@
+test_bad_certificate_rejected (test_divvy.Workflow.test_bad_certificate_rejected) ... FAIL
+test_file_mode_keeps_existing_input (test_divvy.Workflow.test_file_mode_keeps_existing_input) ... FAIL
+test_fractions_no_goods_and_duplicate_agent (test_divvy.Workflow.test_fractions_no_goods_and_duplicate_agent) ... FAIL
+test_input_and_duplicate_keys (test_divvy.Workflow.test_input_and_duplicate_keys) ... ok
+test_ring_rotates_in_correct_direction (test_divvy.Workflow.test_ring_rotates_in_correct_direction) ... FAIL
+
+======================================================================
+FAIL: test_bad_certificate_rejected (test_divvy.Workflow.test_bad_certificate_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_divvy.py", line 33, in test_bad_certificate_rejected
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/vessel-divvy--c792--p13/divvy.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_file_mode_keeps_existing_input (test_divvy.Workflow.test_file_mode_keeps_existing_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_divvy.py", line 78, in test_file_mode_keeps_existing_input
+    self.assertEqual(invoke('allocate',case,'-o',cert).returncode, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_fractions_no_goods_and_duplicate_agent (test_divvy.Workflow.test_fractions_no_goods_and_duplicate_agent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_divvy.py", line 63, in test_fractions_no_goods_and_duplicate_agent
+    self.assertEqual(d.returncode, 0, d.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/vessel-divvy--c792--p13/divvy.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_ring_rotates_in_correct_direction (test_divvy.Workflow.test_ring_rotates_in_correct_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/vessel-divvy--c792--p13/tests/test_divvy.py", line 24, in test_ring_rotates_in_correct_direction
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/vessel-divvy--c792--p13/divvy.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.128s
+
+FAILED (failures=4)

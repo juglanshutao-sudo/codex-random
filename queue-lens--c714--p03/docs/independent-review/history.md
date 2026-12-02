@@ -1,0 +1,9 @@
+# G3 independent replication · Queue Lens
+
+**Pass at 13d1100e8a522287194d8f56bbc999cf70bf6903.** Reviewer `/root/history`, Linux x86_64 and Python 3.12.14. I did not author or edit this project.
+
+I ran `python -B study.py MAIN`, then `python -B phase.py study MAIN/traces.zip PHASES` into fresh temporary directories. Both `diff -qr MAIN evidence/study` and `diff -qr PHASES evidence/phases` returned zero, including the entire 60-trajectory archive. Nine tests passed via `python -B -m unittest`. Registered paired gaps were −.00096 for homogeneous Poisson, −.69912 for renewal, +.17378 for alternating intensity. The alternating phases yielded +.17953723 composition and −.00575924 within-phase bias. Bounds are conditional on the stated model and windows.
+
+For an independent raw-data check I reopened all 60 trace CSVs in the regenerated ZIP and each primary row of replicates.csv. For each event I computed start=max(previous finish, arrival) and finish=start+duration. I counted arrivals strictly before the previous finish and used math.fsum to add intersections of service intervals with [400,2400). This avoids deriving time-busy by subtraction of idle duration. The largest difference from the reported primary paired gaps was 2.22e-16.
+
+For a hand-worked boundary case I supplied arrival/service pairs (0,3),(3,1),(3,6),(10,3) and ran `python -B queue_lens.py measure ties.csv --start 3 --end 10`. At time 3 a departure precedes two simultaneous arrivals. Only the second of those arrivals observed an occupied system, and the arrival at 10 fell outside the window. Output counted 2 arrivals, time busy 1, arrival busy .5 and paired gap −.5. Occupancy 1 took 6 units, occupancy 2 took 1. Running `python -B phase.py measure ties.csv --start 3 --end 10 --block 3` gave a zero-arrival phase of duration 3 with null conditional arrival probability, composition gap 5.55e-17 and within-phase gap −.5. I found no open discrepancy in these cases.

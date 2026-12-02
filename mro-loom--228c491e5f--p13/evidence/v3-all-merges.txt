@@ -1,0 +1,27 @@
+Merge object
+Merge Store
+  MRO(object) = object
+  bases(Store) = object
+  take object from MRO(object), bases(Store)
+Merge Audit
+  MRO(Store) = Store > object
+  bases(Audit) = Store
+  take Store from MRO(Store), bases(Audit)
+  take object from MRO(Store)
+Merge Compress
+  MRO(Store) = Store > object
+  bases(Compress) = Store
+  take Store from MRO(Store), bases(Compress)
+  take object from MRO(Store)
+Merge Writer
+  MRO(Audit) = Audit > Store > object
+  MRO(Compress) = Compress > Store > object
+  bases(Writer) = Audit > Compress
+  take Audit from MRO(Audit), bases(Writer)
+    Store blocked: MRO(Compress) requires Compress first
+  take Compress from MRO(Compress), bases(Writer)
+  take Store from MRO(Audit), MRO(Compress)
+  take object from MRO(Audit), MRO(Compress)
+MRO Writer > Audit > Compress > Store > object
+write owner Audit
+  declaration chain Audit > Compress > Store

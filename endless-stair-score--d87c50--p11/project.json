@@ -10,12 +10,16 @@
   "core_mechanism": "用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。",
   "purpose": "Sound artists design editable auditory staircases with an apparent continuous rise or fall",
   "inputs_outputs": "Editable section score → rendered stereo WAV, timing ledger and spectral checks",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "515fdc0af6f3ed919cc02c9011fef272585cbf94",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
   "exploratory": false,
   "demand_evidence": false,
-  "run": "python stair.py examples/the-third-landing.json take",
-  "demo": "examples/the-third-landing/cue.wav",
-  "review": "REVIEW.md"
+  "run": "python stair.py examples/freight-return.json take",
+  "demo": "examples/freight-return/cue.wav",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p16",
+    "/root"
+  ]
 }

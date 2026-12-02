@@ -1,0 +1,52 @@
+--- range_reel.py
++++ range_reel.py
+@@ -113,6 +113,7 @@
+     sequence: int
+     period: int
+     segments: list[Segment]
++    independent: bool = False
+ 
+ 
+ def parse(text):
+@@ -185,7 +186,7 @@
+                     raise ReelError("duplicate ENDLIST")
+                 ended = True
+             elif line == "#EXT-X-INDEPENDENT-SEGMENTS":
+-                pass
++                seen.add(tag)
+             elif tag == "#EXT-X-KEY" and attributes(value) == {"METHOD": "NONE"}:
+                 pass
+             elif line.startswith("#"):
+@@ -210,7 +211,7 @@
+     for seg in segments:
+         if Decimal(seg.duration).to_integral_value(rounding=ROUND_HALF_UP) > target:
+             raise ReelError(f"segment {seg.number}: rounded EXTINF exceeds TARGETDURATION")
+-    return Playlist(target, version, seq, period, segments)
++    return Playlist(target, version, seq, period, segments, "#EXT-X-INDEPENDENT-SEGMENTS" in seen)
+ 
+ 
+ def coverage(spans):
+@@ -285,6 +286,8 @@
+                  f"#EXT-X-TARGETDURATION:{playlist.target}", "#EXT-X-PLAYLIST-TYPE:VOD",
+                  f"#EXT-X-MEDIA-SEQUENCE:{playlist.sequence}",
+                  f"#EXT-X-DISCONTINUITY-SEQUENCE:{playlist.period}"]
++        if playlist.independent:
++            lines.append("#EXT-X-INDEPENDENT-SEGMENTS")
+         mapped = {}
+         files = []
+         period = playlist.period
+--- tests/test_range_reel.py
++++ tests/test_range_reel.py
+@@ -113,6 +113,12 @@
+                          [(s.duration, s.title, s.period, s.number) for s in data.segments])
+         self.assertEqual(json.loads((self.out / "plan.json").read_text()), ledger)
+ 
++    def test_declared_independent_segments_survive(self):
++        (self.root / "one.ts").write_bytes(b"one")
++        data = playlist("#EXT-X-INDEPENDENT-SEGMENTS\n" + segment("one.ts"))
++        extract(data, self.root, self.out)
++        self.assertTrue(parse((self.out / "index.m3u8").read_text()).independent)
++
+     def test_failed_read_leaves_no_output(self):
+         (self.root / "a").write_bytes(b"12345")
+         data = playlist(segment("a", "3@2") + "\n" + segment("a", "1"))

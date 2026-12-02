@@ -9,6 +9,7 @@ import numpy as np
 
 from bench import read_counts
 from intervals import evaluate, newcombe, prior
+from exact_baselines import support
 from study import limits, sample, scenarios
 
 BASE = Path(__file__).parent
@@ -98,6 +99,29 @@ class Checks(unittest.TestCase):
             for i in (0,13,27):
                 x0,_,x1,_=sample(cases[i],i,False)
                 np.testing.assert_array_equal(raw[f"case{i:02}"],np.stack((x0,x1),axis=1))
+
+    def test_separate_baselines_on_all_count_pairs(self):
+        n0,n1=10,25
+        x0,x1=np.indices((n0+1,n1+1))
+        x0,x1=x0.ravel(),x1.ravel()
+        methods,_=evaluate(x0,np.full_like(x0,n0),x1,np.full_like(x1,n1),**CHOICE)
+        for name in ["newcombe","agresti_caffo","jeffreys"]:
+            calculated=np.stack(methods[name],axis=-1).reshape(n0+1,n1+1,2)
+            np.testing.assert_allclose(calculated,support(name,n0,n1),atol=2e-14,rtol=0)
+
+    def test_ablation_pairing_and_refinement(self):
+        with (BASE/"results/arm_ablation.csv").open() as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),240)
+        ref={(r["scenario"],r["line"]):int(r["hits"]) for r in rows if r["arm_borrowing"]=="neither"}
+        for r in rows:
+            self.assertEqual(int(r["hits"])-ref[(r["scenario"],r["line"])],int(r["gained"])-int(r["lost"]))
+        with (BASE/"results/grid_sensitivity.csv").open() as f:
+            grid=list(csv.DictReader(f))
+        self.assertEqual(len(grid),60)
+        for r in grid:
+            self.assertLessEqual(float(r["max_endpoint_change"]),2/512+1e-12)
+            self.assertLessEqual(abs(int(r["fine_hits"])-int(r["coarse_hits"])),int(r["changed_membership"]))
 
     def test_export_shape_and_conservation(self):
         with (BASE/"results/cells.csv").open() as f:

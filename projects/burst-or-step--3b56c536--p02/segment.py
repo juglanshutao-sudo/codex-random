@@ -86,6 +86,8 @@ def fit(samples, levels, penalty, min_length=1, cap=None):
         objective = scores[n][0] / cost_den
     except OverflowError:
         raise ValueError("optimal objective exceeds the JSON float range") from None
+    if scores[n][0] > 0 and objective == 0:
+        raise ValueError("positive optimal objective would underflow the JSON float range")
     return {"objective": objective, "cuts": [s["start"] for s in segments[1:]],
             "segments": segments}
 

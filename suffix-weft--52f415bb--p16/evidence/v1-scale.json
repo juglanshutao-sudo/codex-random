@@ -1,0 +1,89 @@
+{
+  "python": "3.12.14",
+  "cases": [
+    {
+      "case": "fado",
+      "words": 3,
+      "codepoints": 9,
+      "comparisons": 12,
+      "compatible_edges": 5,
+      "discovered_residuals": 3,
+      "cert_bytes_utf8": 319,
+      "verdict": "ambiguous",
+      "solve_ms": 0.063,
+      "check_ms": 0.047
+    },
+    {
+      "case": "seven",
+      "words": 3,
+      "codepoints": 7,
+      "comparisons": 15,
+      "compatible_edges": 7,
+      "discovered_residuals": 4,
+      "cert_bytes_utf8": 355,
+      "verdict": "ambiguous",
+      "solve_ms": 0.044,
+      "check_ms": 0.039
+    },
+    {
+      "case": "delayed",
+      "words": 3,
+      "codepoints": 5,
+      "comparisons": 6,
+      "compatible_edges": 2,
+      "discovered_residuals": 1,
+      "cert_bytes_utf8": 178,
+      "verdict": "unique",
+      "solve_ms": 0.021,
+      "check_ms": 0.021
+    },
+    {
+      "case": "nested-24",
+      "words": 24,
+      "codepoints": 300,
+      "comparisons": 828,
+      "compatible_edges": 276,
+      "discovered_residuals": 23,
+      "cert_bytes_utf8": 629,
+      "verdict": "unique",
+      "solve_ms": 0.267,
+      "check_ms": 0.321
+    },
+    {
+      "case": "nested-64",
+      "words": 64,
+      "codepoints": 2080,
+      "comparisons": 6048,
+      "compatible_edges": 2016,
+      "discovered_residuals": 63,
+      "cert_bytes_utf8": 2689,
+      "verdict": "unique",
+      "solve_ms": 1.573,
+      "check_ms": 2.164
+    },
+    {
+      "case": "nested-160",
+      "words": 160,
+      "codepoints": 12880,
+      "comparisons": 38160,
+      "compatible_edges": 12720,
+      "discovered_residuals": 159,
+      "cert_bytes_utf8": 14161,
+      "verdict": "unique",
+      "solve_ms": 10.022,
+      "check_ms": 14.538
+    },
+    {
+      "case": "nested-320",
+      "words": 320,
+      "codepoints": 51360,
+      "comparisons": 153120,
+      "compatible_edges": 51040,
+      "discovered_residuals": 319,
+      "cert_bytes_utf8": 53761,
+      "verdict": "unique",
+      "solve_ms": 40.892,
+      "check_ms": 65.55
+    }
+  ]
+}

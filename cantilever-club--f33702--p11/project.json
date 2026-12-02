@@ -8,12 +8,25 @@
   "mechanism": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演",
   "path": "cantilever-club--f33702--p11",
   "owner": "/root/p11",
-  "status": "in_review",
+  "status": "completed",
   "run": "python3 -m http.server 18111 --bind 127.0.0.1",
   "verify": "node tests/engine.cjs && python3 tests/browser.py",
   "demo": "index.html",
   "research": false,
   "demand": false,
   "docs": "docs/stages.md",
-  "core_mechanism": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演"
+  "core_mechanism": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "e946bf7e5aea0e5928657cd6325a9a06e0c33973",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p09",
+    "visual_review"
+  ],
+  "acceptance": {
+    "delivered": true,
+    "demand": false,
+    "research": false
+  },
+  "delivery_commit": "ddc60f55554aa69267e7d85023aaf05df6193871"
 }

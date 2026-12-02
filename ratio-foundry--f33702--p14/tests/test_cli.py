@@ -53,3 +53,22 @@ class CLI(unittest.TestCase):
         exhausted = cli("examples/catalog-3938.json", "--budget", "10")
         self.assertEqual((exhausted.returncode, exhausted.stdout), (3, ""))
         self.assertIn("10", exhausted.stderr)
+
+    def test_committed_example_outputs_are_reproducible(self):
+        for fmt, extension in [("report", "txt"), ("json", "json"), ("csv", "csv")]:
+            stored = (ROOT / "evidence" / f"catalog.{extension}").read_bytes()
+            fresh = cli("examples/catalog-3938.json", "--format", fmt)
+            self.assertEqual(fresh.returncode, 0)
+            self.assertEqual(stored, fresh.stdout.encode())
+
+    def test_first_acceptable_stage_and_inclusive_threshold(self):
+        job = dict(stock={"20": 2, "80": 2}, target="16", max_stages=2)
+        for tolerance, expected in [("3/4", 1), ("0.7499", 2), (0, 2)]:
+            result = cli("-", "--format", "json", stdin=json.dumps({**job, "tolerance": tolerance}))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["first_acceptable_stages"], expected)
+        job.update(tolerance=0, max_stages=1)
+        report = json.loads(cli("-", "--format", "json", stdin=json.dumps(job)).stdout)
+        self.assertIsNone(report["first_acceptable_stages"])
+        self.assertEqual(report["status"], "nearest")

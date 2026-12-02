@@ -1,0 +1,25 @@
+{
+  "N": 48,
+  "n": 13,
+  "bad_at_least": 47,
+  "beta": "1/4",
+  "exact": {
+    "cutoff": 11,
+    "actual": {
+      "fraction": "0",
+      "decimal": 0.0
+    }
+  },
+  "binomial": {
+    "cutoff": 12,
+    "actual": {
+      "fraction": "13/48",
+      "decimal": 0.2708333333333333
+    },
+    "predicted": {
+      "fraction": "1719192762587628116881/7180192468708211294208",
+      "decimal": 0.2394354705782599
+    }
+  },
+  "binomial_exceeds_budget": true
+}

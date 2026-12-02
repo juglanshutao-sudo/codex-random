@@ -1,0 +1,41 @@
+MESSAGE      TYPE FLAG  LINES        STATUS       END       COPY
+A501.1       2A   0        3–6     ready        CR        "NEWS PM"
+B702.1       2B   0        4–7     ready        CR        "HI"
+A501.2       2A   1        9–11    conflict     CR        "O×EN"
+A501.3       2B   1       13–13    partial      CR        "··"
+MESSAGE      TYPE FLAG  LINES        STATUS       END       COPY
+A501.1       2A   0        3–6     ready        CR        "NEWS PM"
+B702.1       2B   0        4–7     ready        CR        "HI"
+A501.2       2A   1        9–9     partial      unknown   "OPEN····························································"
+A501.3       2A   1       10–11    ready        CR        "OVEN"
+A501.4       2B   1       13–13    partial      CR        "··"
+ LINE  GROUPS A–D             TYPE  MESSAGE     SEG PAYLOAD
+    3  A501 2001 2050 4D0D    2A    A501.1      1  20504D0D
+    5  A501 0000 0000 5049    0A    other group
+    6  A501 2000 4E45 5753    2A    A501.1      0  4E455753
+    9  A501 2010 4F50 454E    2A    A501.2      0  4F50454E
+   10  A501 2010 4F56 454E    2A    A501.3      0  4F56454E  editorial split: "Exercise: begin the second spelling at its first observation"
+   11  A501 2011 0D20 2020    2A    A501.3      1  0D202020
+   13  A501 2811 A501 0D20    2B    A501.4      1  0D20
+Verified 1 selected message(s) against 706c624b76235d1588bcf03c24a00ec4b34db659a1198829d78602887452091d
+Verified 2 selected message(s) against 706c624b76235d1588bcf03c24a00ec4b34db659a1198829d78602887452091d
+test_competing_termination (test_desk.Assembly.test_competing_termination) ... ok
+test_control_character_stays_visible (test_desk.Assembly.test_control_character_stays_visible) ... ok
+test_cr_at_zero (test_desk.Assembly.test_cr_at_zero) ... ok
+test_every_jack_order (test_desk.Assembly.test_every_jack_order) ... ok
+test_flag_toggles_back (test_desk.Assembly.test_flag_toggles_back) ... ok
+test_interleaved_flag_and_width (test_desk.Assembly.test_interleaved_flag_and_width) ... ok
+test_real_broadcasts (test_desk.Assembly.test_real_broadcasts) ... ok
+test_rejects_truncated_block (test_desk.Assembly.test_rejects_truncated_block) ... ok
+test_repeats_and_tail_after_cr (test_desk.Assembly.test_repeats_and_tail_after_cr) ... ok
+test_replay_cursor (test_desk.Assembly.test_replay_cursor) ... ok
+test_anchors_are_checked (test_desk.EditorialBoundaries.test_anchors_are_checked) ... ok
+test_replay_marks_manual_boundary (test_desk.EditorialBoundaries.test_replay_marks_manual_boundary) ... ok
+test_split_releases_only_supported_copy (test_desk.EditorialBoundaries.test_split_releases_only_supported_copy) ... ok
+test_held_selection_does_not_publish_partial_file (test_desk.Workflow.test_held_selection_does_not_publish_partial_file) ... ok
+test_verify_and_reject_tampering (test_desk.Workflow.test_verify_and_reject_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.949s
+
+OK

@@ -34,3 +34,24 @@ export function study() {
   };
   return {runs, checks};
 }
+
+// Post-protocol sweep: keep the same solve/stop policy as the registered trials.
+export function sensitivity() {
+  const rows = [];
+  for (const [nx, ny] of [[12, 8], [24, 16], [24, 32]]) {
+    for (const field of ['mixed', 'midband']) {
+      const p = problem(nx, ny, field);
+      const weights = [
+        ['gauss-seidel', 1], ['below', p.optimalOmega - 0.05],
+        ['spectral', p.optimalOmega], ['above', p.optimalOmega + 0.05],
+      ];
+      for (const tol of [1e-3, 1e-10]) {
+        for (const [setting, omega] of weights) {
+          const {result} = solve(p, {omega, tol});
+          rows.push({setting, ...result, gapToGridError: Math.abs(result.actual - result.gridError)});
+        }
+      }
+    }
+  }
+  return rows;
+}

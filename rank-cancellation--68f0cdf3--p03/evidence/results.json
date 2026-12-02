@@ -1,0 +1,267 @@
+{
+  "exhaustive": [
+    {
+      "prime": 3,
+      "total": 16,
+      "deficient": 8,
+      "expected": 8
+    },
+    {
+      "prime": 5,
+      "total": 256,
+      "deficient": 64,
+      "expected": 64
+    },
+    {
+      "prime": 7,
+      "total": 1296,
+      "deficient": 216,
+      "expected": 216
+    }
+  ],
+  "groups": [
+    {
+      "support": "cycle4",
+      "prime": 5,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        67,
+        58,
+        50,
+        56
+      ],
+      "deficient": 231,
+      "total": 1024,
+      "fraction": 0.2255859375,
+      "expected": 0.25,
+      "wilson95": [
+        0.201039,
+        0.252184
+      ]
+    },
+    {
+      "support": "cycle4",
+      "prime": 5,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "deficient": 1024,
+      "total": 1024,
+      "fraction": 1.0,
+      "expected": 1,
+      "wilson95": [
+        0.996263,
+        1.0
+      ]
+    },
+    {
+      "support": "cycle4",
+      "prime": 11,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        31,
+        28,
+        31,
+        30
+      ],
+      "deficient": 120,
+      "total": 1024,
+      "fraction": 0.1171875,
+      "expected": 0.1,
+      "wilson95": [
+        0.098903,
+        0.138334
+      ]
+    },
+    {
+      "support": "cycle4",
+      "prime": 11,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "deficient": 1024,
+      "total": 1024,
+      "fraction": 1.0,
+      "expected": 1,
+      "wilson95": [
+        0.996263,
+        1.0
+      ]
+    },
+    {
+      "support": "cycle4",
+      "prime": 31,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        5,
+        4,
+        12,
+        10
+      ],
+      "deficient": 31,
+      "total": 1024,
+      "fraction": 0.0302734375,
+      "expected": 0.03333333333333333,
+      "wilson95": [
+        0.021408,
+        0.04265
+      ]
+    },
+    {
+      "support": "cycle4",
+      "prime": 31,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "deficient": 1024,
+      "total": 1024,
+      "fraction": 1.0,
+      "expected": 1,
+      "wilson95": [
+        0.996263,
+        1.0
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 5,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 5,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 11,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 11,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 31,
+      "model": "independent",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    },
+    {
+      "support": "triangle4",
+      "prime": 31,
+      "model": "row_col_factors",
+      "structural_rank": 4,
+      "per_seed_deficient": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deficient": 0,
+      "total": 1024,
+      "fraction": 0.0,
+      "expected": 0,
+      "wilson95": [
+        0,
+        0.003737
+      ]
+    }
+  ],
+  "H1": true,
+  "H2": true,
+  "control": true
+}

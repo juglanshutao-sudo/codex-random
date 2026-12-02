@@ -1,0 +1,11 @@
+solve /tmp/tmpiwfh8_oi/independent.cnf -o /tmp/tmpiwfh8_oi/relocatable.json -> 0 
+verify /tmp/tmpiwfh8_oi/independent.cnf /tmp/tmpiwfh8_oi/copied.json -> 0 Verified UNSAT: 64 core clauses, 64 deletion witnesses, 64 assignments exhausted.
+closed six-cube: 64 core clauses, correct duplicate occurrence 66; all 64 witnesses checked independently
+verify /tmp/tmpiwfh8_oi/independent.cnf /tmp/tmpiwfh8_oi/copied.json -> 2 error: deletion witness for 2 disagrees with clause 2
+solve /tmp/tmpiwfh8_oi/independent.cnf -o /tmp/tmpiwfh8_oi/copied.json -> 0 
+verify /tmp/tmpiwfh8_oi/independent.cnf /tmp/tmpiwfh8_oi/copied.json -> 0 Verified SAT: model satisfies all 65 clauses.
+one opened corner: [False, False, True, True, False, True, False]
+verify /tmp/tmpiwfh8_oi/independent.cnf /tmp/tmpiwfh8_oi/copied.json -> 2 error: certificate belongs to different input bytes
+solve /tmp/tmpiwfh8_oi/independent.cnf -o /tmp/tmpiwfh8_oi/relocatable.json -> 2 error: profile limit: 14 variables, 128 clauses
+opposite certificate fields repair 2 error: unexpected certificate fields: ['core', 'witnesses']
+opposite certificate fields chain 2 error: unexpected certificate fields: ['model']

@@ -1,0 +1,28 @@
+{
+  "name": "署名核对簿 · ORCID Roll",
+  "project_id": "20261201-c7149f02-P07",
+  "category": "C",
+  "owner": "/root/p07",
+  "mechanisms": [
+    "ORCID MOD 11-2",
+    "position-level author evidence",
+    "identifier-only grouping",
+    "same-name conflict review",
+    "same-work repeated identifier quarantine"
+  ],
+  "entrypoint": "audit.py",
+  "status": "V3 implemented; independent review tracked separately",
+  "purpose": "Audit Crossref authorship identity evidence for institutional publication data maintenance.",
+  "demo": "examples/report/summary.json",
+  "evidence": [
+    "docs/iterations.md",
+    "docs/sources.md",
+    "tests/test_audit.py",
+    "examples/report/signatures.csv",
+    "examples/report/id_conflicts.csv"
+  ],
+  "version": "3",
+  "main_user_action": "Trace name variants and ambiguities back to the deposited author position",
+  "technical_form": "Offline Python CLI and UTF-8 CSV audits",
+  "project_path": "orcid-roll--c714--p07"
+}

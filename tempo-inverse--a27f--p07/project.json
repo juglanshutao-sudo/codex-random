@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P07",
+  "project_id": "20261201-a27f6d49-P07",
+  "title": "Tempo Inverse · 给 MIDI 时间线定位",
+  "category": "C",
+  "purpose": "音乐编辑按实际时长定位MIDI节拍位置",
+  "owner": "/root/p07",
+  "path": "tempo-inverse--a27f--p07",
+  "core_mechanism": "合并速度事件并使用有理数双向映射，报告量化残差和同刻冲突",
+  "version": "7f29e873a808f40d3b08a3003e8e92ec4f553ccd",
+  "status": "独立复核通过",
+  "run": "python tempo_cli.py examples/cue.mid --tick 480",
+  "demo": "evidence/bounds.txt",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ],
+  "review_status": "独立复核通过"
+}

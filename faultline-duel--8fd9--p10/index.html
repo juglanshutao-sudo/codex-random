@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e7"><title>断层对弈 · 地质策略棋</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="shell mast"><div class="brand"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="#a34731" d="M1 13 19 2l17 9-18 11z"/><path fill="#384e46" d="m1 18 17 9 18-11v4L18 31 1 22z"/><path fill="#384e46" d="m1 13 17 9 18-11v3L18 25 1 16z"/></svg>岩相游戏室</div><nav aria-label="对局工具"><button id="choose">勘区选择</button><button id="replays">棋谱</button><button id="rules">玩法<span class="desk">手册</span></button></nav></div></header>
+<main class="shell"><section class="hero" aria-labelledby="title"><div class="landscape"></div><div class="hero-copy"><div class="kicker"><i></i> 地质策略棋</div><h1 id="title">断层对弈</h1><p>轮流切开岩芯，对手无缝可切时你就获胜。</p></div><div class="plate" aria-hidden="true">封面版画 · 砂岩峡谷</div></section>
+<div class="grid">
+<section id="board" class="board" aria-labelledby="board-title"><div class="board-head"><div><div class="kicker" id="sampleid"></div><h2 id="board-title">岩芯剖面</h2></div><span class="turn" id="turn" aria-live="polite"></span></div>
+<div class="legend"><span><i class="key seamkey"></i>可切岩缝</span><span><i class="key lockkey">×</i>固结禁切</span><span><i class="key fadedkey"></i>长度不足</span></div>
+<div id="rows"></div>
+<div id="control" class="control"><div class="control-copy"><b id="selection"></b><small id="instruction"></small></div><div class="buttons"><button id="hint" class="secondary">提示</button><button id="commit" class="primary">确认切割 <span aria-hidden="true">↗</span></button></div></div>
+<div id="replayBar" class="control" hidden><div><b id="replayState"></b><small id="replayCaption" aria-live="polite"></small></div><div class="buttons"><button id="prev" aria-label="上一手">←</button><button id="next" aria-label="下一手">→</button><button id="live" class="primary">回到对局</button></div></div>
+<div id="studyEntry" hidden><div><b>本局胜机</b><small>回到关键一手，对照实战与保胜切法。</small></div><button id="studyOpen">分析本局 ↗</button></div>
+<p id="message" role="status" hidden></p></section>
+<aside><div class="journal"><div class="journal-title"><span class="bookicon" aria-hidden="true">▤</span><h2>勘探手记</h2><span class="leaf" aria-hidden="true">FIELD LOG</span></div><div class="side-head"><span>勘区</span><b id="site"></b></div><div class="side-head"><span>对手</span><b id="opponent"></b></div><div class="side-head"><span>最短子段</span><b id="minsize"></b></div><div class="record-head"><h3>切割记录</h3><span id="count"></span></div><ol id="log"></ol><button id="review" class="text-button">查看完整棋谱 <span>↗</span></button></div></aside>
+</div><footer><span>岩相游戏室 · 断层对弈</span><span id="saveState">本机自动存档</span></footer></main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="dismiss" aria-label="关闭窗口">×</button></div><div id="dialogBody"></div></dialog>
+</body></html>

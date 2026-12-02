@@ -56,7 +56,7 @@ function route(s) {
   let items = G.rivals.map((r, i) => {
     const played = s.results.filter(v=>v.table===i);
     const complete = played.length===3, won = played.filter(v=>v.win).length>=2;
-    return '<span class="stop '+(s.table===i && s.phase!=="finish"?"active ":"")+(complete && won?"won":"")+'"><span class="dot">'+(complete?(won?"✓":"×"):i+1)+'</span> '+r.name+'</span>';
+    return '<span class="stop '+(s.table===i && s.phase!=="finish"?"active ":"")+(complete && won?"won":"")+'"><span class="dot">'+(complete?(won?"✓":"×"):i+1)+'</span> <span class="rival-name"><span class="article">The </span>'+r.name.slice(4)+'</span></span>' ;
   }).join('<i class="join" aria-hidden="true"></i>');
   return '<div class="route" aria-label="Tour progress">'+items+'<span class="reserve"><b>◆</b> Redraws '+s.reserve+'/2</span></div>';
 }
@@ -64,22 +64,24 @@ function heading(s,title,subtitle,brief="") {
   return '<div class="section-head"><div><div class="section-kicker">Table '+(s.table+1)+' of 3 · '+G.rivals[s.table].name+'</div><h2>'+title+'</h2><p>'+subtitle+'</p></div>'+brief+'</div>';
 }
 function draft(s){
-  const opening=G.opener(s.seed,s.table), selected=playback?[]:picked;
-  const brief='<aside class="brief"><strong>Opening die · '+G.dice[opening].name+'</strong><p>'+G.rivals[s.table].rule+'</p></aside>';
-  let html=heading(s,"Draft your lineup","Pick three dice in play order. Select a die again to remove it.",brief);
+  const opening=G.opener(s.seed,s.table);
+  const selected=playback ? playback[frame+1].order : picked;
+  const brief='<aside class="brief"><strong>Opening die · '+G.dice[opening].name+'</strong><p>'+G.rivals[s.table].rule+'</p>'+(s.table<2?'<p class="club-order">Club order · Garnet → Ochre → Jade → Lapis ↻</p>':'')+'</aside>' ;
+  let html=heading(s,playback?"Recorded lineup":"Draft your lineup",playback?"The three marked dice were committed in this order.":"Pick three dice in play order. Select a die again to remove it.",brief);
   html+='<div class="cards">'+G.dice.map((d,i)=>{
     const at=selected.indexOf(i), marked=at>=0;
-    return '<button data-pick="'+i+'" class="pick '+(marked?"selected":"")+'" aria-pressed="'+marked+'" '+(playback?"disabled":"")+' style="--tint:'+tints[i]+'"><div class="plate">'+miniature(i,d.faces[3])+'<span aria-hidden="true" class="ordinal">'+(marked?ordinals[at]:"+")+'</span></div><div class="info"><h3>'+d.name+'</h3><div class="faces">'+d.faces.join(" · ")+'</div><div class="odds">'+pct(G.chance(i,opening),72)+' vs opening die</div></div></button>';
+    return '<button data-pick="'+i+'" class="pick '+(marked?"selected":"")+'" aria-pressed="'+marked+'" '+(playback?"disabled":"")+' style="--tint:'+tints[i]+'"><div class="plate">'+miniature(i,d.faces[3])+'<span aria-hidden="true" class="ordinal">'+(marked?ordinals[at]:playback?"":"+")+'</span></div><div class="info"><h3>'+d.name+'</h3><div class="faces">'+d.faces.join(" · ")+'</div><div class="odds">'+pct(G.chance(i,opening),72)+' vs opening die</div></div></button>';
   }).join("")+'</div>';
   const names=[0,1,2].map(i=>selected[i]===undefined?"—":G.dice[selected[i]].name);
-  return html+'<div class="draft-foot"><div><span class="label">Your order · '+selected.length+'/3</span><strong>'+names.join(" &nbsp;→&nbsp; ")+'</strong></div><button id="lock" class="primary" '+(selected.length<3 || playback?"disabled":"")+'>Lock lineup &amp; roll</button></div>';
+  return html+'<div class="draft-foot"><div><span class="label">Your order · '+selected.length+'/3</span><strong>'+names.join(" &nbsp;→&nbsp; ")+'</strong></div>'+(playback?'':'<button id="lock" class="primary" '+(selected.length<3?"disabled":"")+'>Lock lineup &amp; roll</button>')+'</div>';
 }
 function match(s) {
   const r=s.current, resolved=s.phase==="result";
   const own=resolved?r.final:r.original;
   const title=resolved?(r.win?"Duel won":"Duel lost"):"The dice are down";
-  const sub="Duel "+(s.duel+1)+" of 3 · "+pct(G.chance(r.you,r.rival),72)+" starting win chance";
-  const pane=(id,value,side)=>'<div class="face">'+miniature(id,value)+'<div><span class="label">'+side+'</span><strong>'+value+' <small>·</small> '+G.dice[id].name+'</strong><span class="caption">Faces '+G.dice[id].faces.join(" / ")+'</span></div></div>';
+  const completed=s.results.filter(x=>x.table===s.table), wins=completed.filter(x=>x.win).length;
+  const sub="Duel "+(s.duel+1)+" of 3 · Table score "+wins+"–"+(completed.length-wins)+" · "+pct(G.chance(r.you,r.rival),72)+" starting win chance";
+  const pane=(id,value,side)=>'<div class="face">'+miniature(id,value)+'<div><span class="label">'+side+'</span><strong>'+value+' <small>·</small> '+G.dice[id].name+'</strong><span class="caption">Faces '+G.dice[id].faces.join(" · ")+'</span></div></div>';
   let html=heading(s,title,sub)+'<div class="match">'+pane(r.you,own,"Your cast")+'<span class="versus">vs.</span>'+pane(r.rival,r.enemy,"Rival cast")+'</div>';
   if(resolved) {
     let detail= r.redraw?"Redrew "+r.original+" → "+r.final+". ":"Kept "+r.original+". ";
@@ -89,12 +91,16 @@ function match(s) {
   }
   const status=r.original===r.enemy?"Tied · a coin settles a keep":r.original>r.enemy?"Ahead · keeping wins":"Behind · keeping loses";
   const odds=pct(G.redrawChance(r.you,r.enemy),12);
-  return html+'<div class="action-panel"><div><strong>'+status+'</strong><p>A redraw replaces only your face. '+odds+' chance to win against '+r.enemy+'.</p></div><div class="buttons"><button class="secondary" id="redraw" '+(!s.reserve||playback?"disabled":"")+'>Redraw · 1 token</button><button id="keep" class="primary" '+(playback?"disabled":"")+'>Keep '+r.original+'</button></div></div>';
+  const tour=TourOdds.compare(TourOdds.publicPosition(s));
+  const guide='<details class="tour-odds"><summary>Compare tour win chances</summary><div><p><b>Keep '+pct(tour.keep,1)+'</b> · '+
+    (tour.redraw===null?'Redraw unavailable':'<b>Redraw '+pct(tour.redraw,1)+'</b>')+
+    '</p><p>Chance to win the tour if you repeat this lineup at later tables and spend future tokens optimally. Unknown opponents and casts are averaged over their possible outcomes.</p></div></details>';
+  return html+'<div class="action-panel"><div><strong>'+status+'</strong><p><b>'+odds+' redraw win chance</b> against '+r.enemy+'. Only your face changes.</p></div><div class="buttons"><button class="secondary" id="redraw" '+(!s.reserve||playback?"disabled":"")+'>Redraw · 1 token</button><button id="keep" class="primary" '+(playback?"disabled":"")+'>Keep '+r.original+'</button></div></div>'+guide;
 }
 function ending(s) {
   const n=G.tableWins(s.results);
   return '<div class="ending"><div class="section-kicker">Final scorecard</div><h2>'+(n>=2?"Tour won":"Tour lost")+'</h2><p>You took '+n+' of 3 tables and won '+s.results.filter(r=>r.win).length+' of 9 duels.</p>'+
-    '<div class="result-grid">'+G.rivals.map((r,t)=>'<div class="slip"><h3>'+r.name+'</h3><ul>'+s.results.filter(v=>v.table===t).map(v=>'<li><span>'+G.dice[v.you].name+' · '+v.final+' / '+v.enemy+'</span><strong class="'+(v.win?"win":"loss")+'">'+(v.win?"Won":"Lost")+'</strong></li>').join("")+'</ul></div>').join("")+'</div><div class="buttons"><button class="primary" id="watch">Watch replay</button><button class="secondary" id="download">Download scorecard</button></div></div>';
+    '<div class="result-grid">'+G.rivals.map((r,t)=>'<div class="slip"><h3>'+r.name+'</h3><ul>'+s.results.filter(v=>v.table===t).map(v=>'<li><span>'+G.dice[v.you].name+' · '+v.final+' / '+v.enemy+'</span><strong class="'+(v.win?"win":"loss")+'">'+(v.win?"Won":"Lost")+(v.tie?" on coin":"")+'</strong></li>').join("")+'</ul></div>').join("")+'</div><div class="buttons"><button class="primary" id="watch">Watch replay</button><button class="secondary" id="download">Download scorecard</button></div></div>';
 }
 function save() {
   const card=G.pack(state);write(currentKey,card);
@@ -114,6 +120,7 @@ function download(s) {
 }
 function render() {
   const s=viewed();
+  document.body.classList.toggle("in-play",s.phase!=="draft" || Boolean(playback));
   $("play").innerHTML=route(s)+(s.phase==="draft"?draft(s):s.phase==="finish"?ending(s):match(s));
   $("seed-label").textContent="Tour seed · "+s.seed;
   const bar=$("replaybar");bar.hidden=!playback;

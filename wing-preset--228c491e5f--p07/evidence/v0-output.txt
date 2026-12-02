@@ -1,0 +1,5 @@
+baseline ({'K1': 'Ana', 'K2': 'Bo'}, [])
+changed ({'K1': 'L', 'K2': 'Bo'}, [('Q4', 'K1', 'L', 'R')])
+runner ({'K1': 'Ana', 'K2': 'Bo'}, [])
+same-cue input-order sensitivity ({'K1': 'R', 'K2': 'R'}, [])
+same-cue input-order sensitivity ({'K1': 'Ana', 'K2': 'R'}, [('Q5', 'K1', 'L', 'Ana')])

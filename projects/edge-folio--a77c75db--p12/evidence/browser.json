@@ -1,0 +1,30 @@
+{
+  "demo_roundtrip": "标准版式通过 · 双面重组 · 0 / 714240 像素有差异。",
+  "fault_register": "both faces exact for slots 4, 5, and independent slot 13; mobile tap returns to swapped leaf",
+  "mobile": {
+    "viewport": "390x844",
+    "fan": "40",
+    "overflow": false,
+    "reopen": "pass"
+  },
+  "independent_readback": {
+    "tested_pixels": 158720,
+    "different_pixels": 0,
+    "bleed_px": 6
+  },
+  "pdf_samples": 128,
+  "pdf_max_channel_error": 5,
+  "layout_tamper": {
+    "translated_mm": 8,
+    "observed_css_px": 30.236,
+    "rejected": [
+      "strip transform",
+      "print-only CSS",
+      "crop mark"
+    ]
+  },
+  "swapped_strips": "标准版式通过 · 双面重组 · 9920 / 158720 像素有差异。",
+  "invalid_inputs": "wrong version, duplicate leaf, different pitch rejected",
+  "contain_reopen": "all source pixels preserved, 40 px white mat on both sides, fit restored",
+  "browser": "156.0.8078.79"
+}

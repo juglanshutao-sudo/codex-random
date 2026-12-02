@@ -1,0 +1,63 @@
+{
+  "seconds_per_rank": 3.78,
+  "guide": [
+    {
+      "rank": "flute",
+      "from_seconds": 0.0
+    },
+    {
+      "rank": "principal",
+      "from_seconds": 3.78
+    },
+    {
+      "rank": "reed",
+      "from_seconds": 7.56
+    },
+    {
+      "rank": "bourdon",
+      "from_seconds": 11.34
+    }
+  ],
+  "spectrum": {
+    "flute": {
+      "d4_harmonics_relative_to_fundamental": [
+        1.0,
+        0.0349,
+        0.3535,
+        0.0191,
+        0.1319,
+        0.0146
+      ]
+    },
+    "principal": {
+      "d4_harmonics_relative_to_fundamental": [
+        1.0,
+        0.5505,
+        0.2696,
+        0.2454,
+        0.123,
+        0.0757
+      ]
+    },
+    "reed": {
+      "d4_harmonics_relative_to_fundamental": [
+        1.0,
+        0.5736,
+        0.9365,
+        0.8955,
+        0.4794,
+        0.5663
+      ]
+    },
+    "bourdon": {
+      "d4_harmonics_relative_to_fundamental": [
+        1.0,
+        0.0998,
+        0.2666,
+        0.0381,
+        0.0754,
+        0.0
+      ]
+    }
+  }
+}

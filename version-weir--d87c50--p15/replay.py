@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 
+from dependencies import describe_edge
 from scenario import load
 from weir import analyze
 
@@ -45,15 +46,26 @@ def report(run):
     for key, versions in run["versions"].items():
         chain = " → ".join(f"{v['value']}@v{v['version']}({v['writer'] or 'initial store'})" for v in versions)
         lines.append(f"{key}: {chain}")
+    graph = run["version_order"]
+    lines.append("\nVERSION ORDER")
+    lines.append(f"{len(graph['compatible_serial_orders'])}/{len(run['serial'])} serial orders preserve "
+                 "the observed source writers and per-key version order.")
+    if graph["cycle"]:
+        lines.append("A cycle of required precedences:")
+        lines.extend("  " + describe_edge(edge) for edge in graph["cycle"])
     lines.append("\nSERIAL REPLAYS OF COMMITTED PROGRAMS")
     for serial in run["serial"]:
         order = " → ".join(serial["order"]) or "(empty)"
         match = serial["matches_observations"] and serial["matches_final"]
-        lines.append(f"{order}: {cells(serial['final'])} | invariant {serial['invariant']['holds']} | match {match}")
-        for name in serial["order"]:
+        lines.append(f"{order}: {cells(serial['final'])} | final invariant {serial['final_invariant']['holds']} | match {match}")
+        lines.append("  initial   " + score(serial["initial_invariant"]))
+        for commit in serial["commits"]:
+            name = commit["tx"]
             calls = [f"{kind} {key}={value}" if value is not None else f"skip {key}"
                      for kind, key, value in serial["observations"][name]]
             lines.append(f"  {name}: {', '.join(calls) or '(empty program)'}")
+            lines.append(f"    commit v{commit['version']} (step {commit['step']}) with "
+                         f"{cells(commit['writes'])} | {score(commit['invariant'])}")
     count = len(run["matching_serial_orders"])
     lines.append(f"\n{count}/{len(run['serial'])} orders match committed read values, write decisions and final cells.")
     return "\n".join(lines)

@@ -83,3 +83,7 @@ The study takes a fresh output directory. In a CSV input, each row represents a 
 - [Iteration evidence](ROUNDS.md) and [hand-fixture output](evidence/fixture-output.csv) document the implementation checks.
 
 These are results for independent constant-rate failure and censoring clocks, a specific fleet size and two administrative schedules. Staggered stopping was randomly allocated. Informative observation loss, dependent latent failure times, repairs and extrapolation past observation require different assumptions.
+
+## Source and license provenance
+
+The project authors implemented the estimators and simulator and constructed the five-machine tied-event fixture by hand. The fleet records, estimates and stress-test tables come from the seeded simulations documented in the protocol. The figure plots those results. The analysis uses CPython’s standard library under the Python Software Foundation License Agreement and applicable bundled notices. The optional plot uses Matplotlib 3.10.8 under its Matplotlib License Agreement. This project and the repository root contain no separate license grant for the project-authored code or data. [Python license](https://docs.python.org/3/license.html) · [Matplotlib license](https://matplotlib.org/stable/project/license.html)

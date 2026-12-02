@@ -75,6 +75,22 @@ class Handoff(unittest.TestCase):
                 self.assertIn(expected, result.stderr)
                 self.assertFalse(self.out.exists())
 
+    def test_prefixed_grade_preserves_extension_context(self):
+        self.ccc.write_bytes((ROOT / "examples/prefixed.ccc").read_bytes())
+        self.shots.write_bytes((ROOT / "examples/prefixed.csv").read_bytes())
+        result = self.run_cli("pack", self.shots, self.ccc, self.out)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = (self.out / "Q_019.cc").read_bytes()
+        self.assertIn(b"<ColorCorrection ", data)
+        self.assertNotIn(b"<g:SOPNode", data)
+        tree = ET.fromstring(data)
+        self.assertEqual(tree.tag, "{urn:ASC:CDL:v1.2}ColorCorrection")
+        self.assertEqual(tree.get("{urn:production:camera}id"), "int-07")
+        memo = tree.find("{urn:production:camera}Memo")
+        self.assertEqual(memo.find("{urn:production:camera}Filter").text, "ND.6")
+        self.assertEqual(memo.find("Free").text, "Rain")
+        self.assertEqual(tree.find(".//{urn:ASC:CDL:v1.2}Offset").text, "-0.013 0.021 +0.005")
+
     def test_csv_cases(self):
         for rows, expected in [
             ("", "no shots"), ("A1,cabin/warm\na1,cabin/warm", "collides"),
@@ -87,6 +103,71 @@ class Handoff(unittest.TestCase):
                 self.assertEqual(result.returncode, 1)
                 self.assertIn(expected, result.stderr)
                 self.assertFalse(self.out.exists())
+
+    def test_receipt_verification(self):
+        result = self.run_cli("pack", self.shots, self.ccc, self.out)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        receipt = self.run_cli("verify", self.out)
+        self.assertEqual(receipt.returncode, 0, receipt.stderr)
+        source_check = self.run_cli("verify", self.out, "--sources", self.shots, self.ccc)
+        self.assertEqual(source_check.returncode, 0, source_check.stderr)
+        cc = self.out / "NT_034B.cc"
+        original = cc.read_bytes()
+        for replacement, message in [
+            ((self.out / "NT_021A.cc").read_bytes(), "contains grade"),
+            (original.replace(b"0.910", b"1.112"), "CDL parameters"),
+            (original.replace(b"match wide shot", b"rewrite the note"), "SHA-256"),
+        ]:
+            with self.subTest(message=message):
+                cc.write_bytes(replacement)
+                check = self.run_cli("verify", self.out)
+                self.assertEqual(check.returncode, 1, check.stderr)
+                self.assertIn(message, check.stderr)
+        cc.unlink()
+        cc.symlink_to(self.ccc)
+        self.assertIn("regular sidecar", self.run_cli("verify", self.out).stderr)
+        self.assertEqual(self.ccc.read_bytes(), COLLECTION)
+        cc.unlink()
+        self.assertIn("regular sidecar", self.run_cli("verify", self.out).stderr)
+        cc.write_bytes(original)
+        extra = self.out / "stray.cc"
+        extra.write_bytes(original)
+        self.assertIn("unexpected parcel entry", self.run_cli("verify", self.out).stderr)
+        extra.unlink()
+        # A self-consistent package may still describe a different cut.
+        manifest = self.out / "manifest.json"
+        entry = json.loads(manifest.read_bytes())
+        entry["assignments"].reverse()
+        manifest.write_text(json.dumps(entry))
+        self.assertEqual(self.run_cli("verify", self.out).returncode, 0)
+        check = self.run_cli("verify", self.out, "--sources", self.shots, self.ccc)
+        self.assertEqual(check.returncode, 1, check.stderr)
+        self.assertIn("ordered shot assignments", check.stderr)
+        self.shots.write_bytes(SHOTS + b"NT_050A,cabin/warm\n")
+        self.assertIn("source filenames or SHA-256", self.run_cli(
+            "verify", self.out, "--sources", self.shots, self.ccc).stderr)
+
+    def test_receipt_schema_and_ambiguous_namespace(self):
+        self.assertEqual(self.run_cli("pack", self.shots, self.ccc, self.out).returncode, 0)
+        path = self.out / "manifest.json"
+        raw = path.read_text()
+        for bad, message in [
+            (raw.replace('"format":', '"format": 17, "format":'), "duplicate key"),
+            (raw.replace("NT_021A.cc", "../../unrelated.xml"), "invalid or colliding file"),
+            (raw.replace('"assignments": [', '"assignments": [null,'), "invalid shot name"),
+            ('{"format":"grade-parcel/1","assignments":[{}]}', "missing source records"),
+        ]:
+            path.write_text(bad)
+            result = self.run_cli("verify", self.out)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn(message, result.stderr)
+        for substitute, diagnostic in [
+            (b'</Power><Power xmlns="urn:camera">4 5 6</Power>', "foreign unprefixed Power"),
+            ("\u00a0</Power>".encode(), "invalid decimal"),
+        ]:
+            with self.assertRaisesRegex(ParcelError, diagnostic):
+                read_collection(COLLECTION.replace(b"</Power>", substitute))
+
 
     def test_existing_output_and_missing_source(self):
         self.out.mkdir()

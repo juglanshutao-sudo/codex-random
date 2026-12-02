@@ -1,6 +1,6 @@
-✔ unequal spacing: mode oracle and both converged solvers agree with dense elimination (7.55307ms)
-✔ first SOR sweep uses the new west neighbor; Jacobi uses zero initial neighbors (0.280953ms)
-✔ relative residual stops at its first crossing; final trace agrees with the field (3.213464ms)
+✔ unequal spacing: mode oracle and both converged solvers agree with dense elimination (8.380959ms)
+✔ first SOR sweep uses the new west neighbor; Jacobi uses zero initial neighbors (0.363103ms)
+✔ relative residual stops at its first crossing; final trace agrees with the field (7.459266ms)
 ℹ tests 3
 ℹ suites 0
 ℹ pass 3
@@ -8,7 +8,9 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 15.971989
+ℹ duration_ms 23.291318
 CLI: one-sweep mode, exhausted budget and five rejected inputs passed.
 runs.csv: 11 rows reproduced.
 traces.csv: 286 rows reproduced.
+All published checks, CSV-based decisions and a capped counterfactual verified.
+Reproduced all 48 post-protocol relaxation trials and their error bounds.

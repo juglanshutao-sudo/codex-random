@@ -15,17 +15,41 @@
     "卷积码",
     "配对检验"
   ],
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成 · 已整合验证",
   "run": "python3 experiment.py replay 2 41 14",
-  "demo": "README.md",
-  "verified_code": "bcc9bc846dfbd8d5676c0ec60518d8e2e01fffc5",
+  "demo": "evidence/two-bit/conditions.csv",
+  "verified_code": "f146d210db209ec2764f58323c37cf584d41b37e",
   "evidence": [
     "PROTOCOL.md",
     "evidence/frames.csv",
-    "evidence/summary.csv"
+    "evidence/summary.csv",
+    "evidence/two-bit/conditions.csv",
+    "evidence/two-bit/frames.csv"
   ],
   "exploration": true,
   "demand_evidence": null,
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "role": "literature",
+      "reviewer": "/root/p08",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P04-literature.md"
+    },
+    {
+      "role": "method",
+      "reviewer": "/root/p07",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P04-method.md"
+    },
+    {
+      "role": "extra",
+      "reviewer": "/root",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P04-extra.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p14",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P04-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P04-final.md"
 }

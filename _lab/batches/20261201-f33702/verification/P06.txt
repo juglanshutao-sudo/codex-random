@@ -1,0 +1,22 @@
+P06 c7bbf345c8fc36df4e8dd87c8f26f99bb3d77b31
+
+$ python -B -m unittest discover -s tests -v
+test_civil_date_that_reappears_after_midnight (test_attribution.AttributionAudit.test_civil_date_that_reappears_after_midnight) ... ok
+test_counterfactual_calendar_without_exceptions (test_attribution.AttributionAudit.test_counterfactual_calendar_without_exceptions) ... ok
+test_night_origin_destination_even_if_other_date_not_compared (test_attribution.AttributionAudit.test_night_origin_destination_even_if_other_date_not_compared) ... ok
+test_skipped_civil_date (test_attribution.AttributionAudit.test_skipped_civil_date) ... ok
+test_each_window_has_one_phase_across_all_subintervals (test_review.ReviewRegressions.test_each_window_has_one_phase_across_all_subintervals) ... ok
+test_uncertain_route_count_and_route_typo (test_review.ReviewRegressions.test_uncertain_route_count_and_route_typo) ... ok
+test_exception_precedence_and_dates_only (test_semantics.TimetableSemantics.test_exception_precedence_and_dates_only) ... ok
+test_exclusive_end_and_unknown_phase (test_semantics.TimetableSemantics.test_exclusive_end_and_unknown_phase) ... ok
+test_passenger_midnight_and_clock_changes (test_semantics.TimetableSemantics.test_passenger_midnight_and_clock_changes) ... ok
+test_agency_christmas_and_route_exports (test_workflow.PublicWorkflow.test_agency_christmas_and_route_exports) ... ok
+test_exception_only_late_and_frequency_evidence (test_workflow.PublicWorkflow.test_exception_only_late_and_frequency_evidence) ... ok
+test_invalid_feed_preserves_existing_export (test_workflow.PublicWorkflow.test_invalid_feed_preserves_existing_export) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.586s
+
+OK
+
+exit 0

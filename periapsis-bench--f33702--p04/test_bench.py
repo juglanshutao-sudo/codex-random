@@ -64,6 +64,18 @@ class KeplerTests(unittest.TestCase):
             for method in ("mean", "cubic", "bisect", "tight"):
                 self.assertEqual(solve(e, M, method).E, float(reference(e,M)))
 
+    def test_oracle_resolves_sub_ulp_root_corrections(self):
+        for M in (1e-80, 1e-160, 1e-300, math.ulp(0.)):
+            e = 1 - 2.**-53
+            E = M / (1 - e)
+            m = metrics(e, M, E, reference(e, M))
+            with mp.workdps(80):
+                error = mp.mpf(m["E_error_decimal"])
+                bound = mp.mpf(m["ref_residual_decimal"]) / (1 - e)
+                self.assertGreater(error, 0)
+                self.assertLessEqual(error, bound * (1 + mp.mpf("1e-16")))
+                self.assertGreater(error, bound * (1 - mp.mpf("1e-16")))
+
     def test_reviewed_wrong_sign_is_auditable(self):
         cmd = [sys.executable, str(Path(__file__).with_name("bench.py")), "sign",
                "0x1.fffffffffffffp-1", "0x1.658b42bc95019p-6", "0.51"]

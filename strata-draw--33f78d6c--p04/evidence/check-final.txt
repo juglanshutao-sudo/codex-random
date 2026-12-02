@@ -1,0 +1,29 @@
+$ sha256sum -c evidence/v1.sha256
+strata_draw.py: OK
+check.py: OK
+docs/protocol.md: OK
+evidence/main/census.csv: OK
+evidence/main/draws.csv.gz: OK
+evidence/main/exact.csv: OK
+evidence/main/run.json: OK
+evidence/main/summary.csv: OK
+$ python -B strata_draw.py run --seed 20261201 --reps 1200 --out TEMP/main
+57600 draws, TEMP/main/summary.csv
+$ diff -qr evidence/main TEMP/main
+$ python -B check.py TEMP/main
+PASS 13 exhaustive integer allocation budgets; exact FPC variance from 12 possible samples
+PASS 57600 records; 48 cells; census truth, draw cost, replication IDs and pilot misses
+$ python -B binary_risk.py --experiment TEMP/main --out TEMP/binary
+5 binary risk comparisons and 4 exact binomial intervals in TEMP/binary
+$ diff -qr evidence/binary TEMP/binary
+$ python -B check_binary.py
+test_archived_h3_from_original_draws (__main__.BinaryRiskTests.test_archived_h3_from_original_draws) ... ok
+test_exact_risk_against_unit_by_unit_two_wave_enumeration (__main__.BinaryRiskTests.test_exact_risk_against_unit_by_unit_two_wave_enumeration) ... ok
+test_interval_endpoints_and_published_small_sample (__main__.BinaryRiskTests.test_interval_endpoints_and_published_small_sample) ... ok
+test_review_values_and_homogeneous_risk (__main__.BinaryRiskTests.test_review_values_and_homogeneous_risk) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.174s
+
+OK
+PASS original and supplemental artifacts byte-identical in clean rerun

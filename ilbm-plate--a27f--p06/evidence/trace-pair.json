@@ -1,0 +1,80 @@
+[
+  {
+    "input": "indices-01.ilbm",
+    "color_sha256": "9e9f61caf101bffb06c4ebbedcfcadac7cd29e89eb93136c989166df6b7728c5",
+    "mask_sha256": "1bb20e618729683633b7b0627e014ea6e8a2a98b9710b631caee8584ab788778",
+    "pixel": {
+      "x": 0,
+      "y": 0,
+      "index": 0,
+      "rgb": [
+        18,
+        52,
+        86
+      ],
+      "opaque": true,
+      "opacity_source": "no mask",
+      "transparent_index": null,
+      "palette_byte_offset": 48,
+      "planes": [
+        {
+          "plane": 0,
+          "role": "color",
+          "plane_row_span": [
+            88,
+            90
+          ],
+          "kind": "raw",
+          "packet_span": [
+            88,
+            90
+          ],
+          "source_byte_offset": 88,
+          "source_byte": 64,
+          "bit_number": 7,
+          "bit": 0
+        }
+      ],
+      "source_sha256": "14072a837345d48e28fb2d70a0cfd30a486c783a8cc2234e476ecb2c0947435a"
+    }
+  },
+  {
+    "input": "indices-10.ilbm",
+    "color_sha256": "9e9f61caf101bffb06c4ebbedcfcadac7cd29e89eb93136c989166df6b7728c5",
+    "mask_sha256": "1bb20e618729683633b7b0627e014ea6e8a2a98b9710b631caee8584ab788778",
+    "pixel": {
+      "x": 0,
+      "y": 0,
+      "index": 1,
+      "rgb": [
+        18,
+        52,
+        86
+      ],
+      "opaque": true,
+      "opacity_source": "no mask",
+      "transparent_index": null,
+      "palette_byte_offset": 51,
+      "planes": [
+        {
+          "plane": 0,
+          "role": "color",
+          "plane_row_span": [
+            88,
+            90
+          ],
+          "kind": "raw",
+          "packet_span": [
+            88,
+            90
+          ],
+          "source_byte_offset": 88,
+          "source_byte": 128,
+          "bit_number": 7,
+          "bit": 1
+        }
+      ],
+      "source_sha256": "ec9a79a40778db1fe836b2ae9eb9c4479df1ee022f68496a4659e74168e96234"
+    }
+  }
+]

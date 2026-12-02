@@ -1,0 +1,47 @@
+{
+  "mode": "check",
+  "status": "confluent",
+  "limit": 10000,
+  "peaks": [
+    {
+      "source": "abc",
+      "kind": "overlap",
+      "paths": [
+        [
+          {
+            "rule": "ab",
+            "at": 0,
+            "to": "pc"
+          },
+          {
+            "rule": "pc",
+            "at": 0,
+            "to": "x"
+          }
+        ],
+        [
+          {
+            "rule": "bc",
+            "at": 1,
+            "to": "aq"
+          },
+          {
+            "rule": "aq",
+            "at": 0,
+            "to": "x"
+          }
+        ]
+      ],
+      "seen": [
+        2,
+        2
+      ],
+      "complete": [
+        true,
+        true
+      ],
+      "status": "joined",
+      "common": "x"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "rows": 9324,
+  "exact_over_budget": 0,
+  "binomial_over_budget": 2,
+  "groups": {
+    "up_to_quarter": {
+      "count": 2205,
+      "different": 169,
+      "same_risk_different_cutoff": 0,
+      "binomial_actual_higher": 1,
+      "binomial_actual_lower": 168,
+      "rate": "169/2205"
+    },
+    "quarter_to_half": {
+      "count": 2205,
+      "different": 910,
+      "same_risk_different_cutoff": 23,
+      "binomial_actual_higher": 1,
+      "binomial_actual_lower": 886,
+      "rate": "26/63"
+    },
+    "over_half": {
+      "count": 4410,
+      "different": 3821,
+      "same_risk_different_cutoff": 1182,
+      "binomial_actual_higher": 0,
+      "binomial_actual_lower": 2639,
+      "rate": "3821/4410"
+    }
+  },
+  "max_excess": "1/48",
+  "worst_first_in_design_order": {
+    "N": "48",
+    "n": "13",
+    "D": "47",
+    "beta": "1/4",
+    "exact_cutoff": "11",
+    "binomial_cutoff": "12",
+    "exact_risk": "0",
+    "binomial_actual_risk": "13/48",
+    "binomial_predicted_risk": "1719192762587628116881/7180192468708211294208"
+  },
+  "high_minus_low": "387/490",
+  "H1_supported": true,
+  "H2_supported": false,
+  "H3_supported": true
+}

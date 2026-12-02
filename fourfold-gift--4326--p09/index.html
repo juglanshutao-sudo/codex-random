@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e6"><title>赠子成列 · Fourfold</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header class="mast"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h1>赠子成列</h1><div class="latin">Fourfold Gift</div></div></div>
+<nav><button id="rules" class="text-btn">玩法</button><button id="menu" class="outline">对局菜单 <span aria-hidden="true">☰</span></button></nav></header>
+<section class="turn" aria-live="polite"><div><div class="context" id="context"></div><h2 id="headline"></h2><p id="prompt"></p></div><div class="turn-icon" id="turn-icon" aria-hidden="true"></div></section>
+<div class="table">
+<section class="board-side"><div class="section-head"><h3>对弈棋盘</h3><span class="counter" id="filled"></span></div>
+<div class="board-frame"><div class="numbers" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div><div class="letters" aria-hidden="true"><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="board" id="board" aria-label="棋盘"></div></div>
+<div id="line-proof" aria-live="polite"></div>
+<div class="board-foot"><span id="board-tip"></span><button id="replay" class="text-btn"><span aria-hidden="true">↶</span> 复盘</button></div>
+</section>
+<section class="reserve"><div class="section-head"><h3>棋子盘</h3><span class="counter" id="available"></span></div>
+<div class="rack" id="rack" aria-label="棋子盘"></div>
+<div class="selection"><div class="selection-label" id="selection-label"></div><div id="details"></div></div>
+<button id="confirm" class="primary"></button>
+<button id="strategy" class="strategy text-btn">查看局势</button>
+</section></div>
+<footer><span id="save-note" role="status">本机自动保存</span><span>4 × 4 · 双人抽象棋</span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="close" aria-label="关闭">×</button></div><div id="dialog-body"></div></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<script type="module" src="app.mjs"></script></body></html>

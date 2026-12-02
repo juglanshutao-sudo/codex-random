@@ -1,0 +1,824 @@
+{
+  "hypotheses": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  },
+  "cases": {
+    "high-overlap": {
+      "input": {
+        "name": "high-overlap",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "p": [
+          "49/100",
+          "31/100",
+          "1/5"
+        ],
+        "q": [
+          "9/20",
+          "7/20",
+          "1/5"
+        ],
+        "payoff": [
+          "0",
+          "2",
+          "-1"
+        ]
+      },
+      "methods": {
+        "independent": {
+          "mean": "-2/25",
+          "variance": "3267/1250",
+          "covariance": "0",
+          "agreement": "369/1000",
+          "joint": [
+            [
+              "441/2000",
+              "343/2000",
+              "49/500"
+            ],
+            [
+              "279/2000",
+              "217/2000",
+              "31/500"
+            ],
+            [
+              "9/100",
+              "7/100",
+              "1/25"
+            ]
+          ],
+          "theoretical_batch_variance": "3267/160000",
+          "observed_mean": -0.0810089111328125,
+          "observed_batch_variance": 0.020444894023604124,
+          "observed_agreement": 0.3665313720703125,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "maximal": {
+          "mean": "-2/25",
+          "variance": "96/625",
+          "covariance": "123/100",
+          "agreement": "24/25",
+          "joint": [
+            [
+              "9/20",
+              "1/25",
+              "0"
+            ],
+            [
+              "0",
+              "31/100",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/5"
+            ]
+          ],
+          "theoretical_batch_variance": "3/2500",
+          "observed_mean": -0.080810546875,
+          "observed_batch_variance": 0.0012273321879586595,
+          "observed_agreement": 0.9595947265625,
+          "paired_mse_diff": -0.01918038845062256,
+          "paired_mse_diff_ci95": [
+            -0.02144689290596219,
+            -0.01691388399528293
+          ]
+        },
+        "label-cdf": {
+          "mean": "-2/25",
+          "variance": "96/625",
+          "covariance": "123/100",
+          "agreement": "24/25",
+          "joint": [
+            [
+              "9/20",
+              "1/25",
+              "0"
+            ],
+            [
+              "0",
+              "31/100",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/5"
+            ]
+          ],
+          "theoretical_batch_variance": "3/2500",
+          "observed_mean": -0.080810546875,
+          "observed_batch_variance": 0.0012273321879586595,
+          "observed_agreement": 0.9595947265625,
+          "paired_mse_diff": -0.01918038845062256,
+          "paired_mse_diff_ci95": [
+            -0.02144689290596219,
+            -0.01691388399528293
+          ]
+        },
+        "payoff-cdf": {
+          "mean": "-2/25",
+          "variance": "96/625",
+          "covariance": "123/100",
+          "agreement": "24/25",
+          "joint": [
+            [
+              "9/20",
+              "1/25",
+              "0"
+            ],
+            [
+              "0",
+              "31/100",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/5"
+            ]
+          ],
+          "theoretical_batch_variance": "3/2500",
+          "observed_mean": -0.080810546875,
+          "observed_batch_variance": 0.0012273321879586595,
+          "observed_agreement": 0.9595947265625,
+          "paired_mse_diff": -0.01918038845062256,
+          "paired_mse_diff_ci95": [
+            -0.02144689290596219,
+            -0.01691388399528293
+          ]
+        }
+      }
+    },
+    "middle-common": {
+      "input": {
+        "name": "middle-common",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "p": [
+          "1/5",
+          "4/5",
+          "0"
+        ],
+        "q": [
+          "1/5",
+          "0",
+          "4/5"
+        ],
+        "payoff": [
+          "0",
+          "1",
+          "-1"
+        ]
+      },
+      "methods": {
+        "independent": {
+          "mean": "8/5",
+          "variance": "8/25",
+          "covariance": "0",
+          "agreement": "1/25",
+          "joint": [
+            [
+              "1/25",
+              "0",
+              "4/25"
+            ],
+            [
+              "4/25",
+              "0",
+              "16/25"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "1/400",
+          "observed_mean": 1.6032562255859375,
+          "observed_batch_variance": 0.0026333427709142754,
+          "observed_agreement": 0.039459228515625,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "maximal": {
+          "mean": "8/5",
+          "variance": "16/25",
+          "covariance": "-4/25",
+          "agreement": "1/5",
+          "joint": [
+            [
+              "1/5",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4/5"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "1/200",
+          "observed_mean": 1.60369873046875,
+          "observed_batch_variance": 0.00520216835454952,
+          "observed_agreement": 0.198150634765625,
+          "paired_mse_diff": 0.002566885948181152,
+          "paired_mse_diff_ci95": [
+            0.0020378704874120025,
+            0.003095901408950302
+          ]
+        },
+        "label-cdf": {
+          "mean": "8/5",
+          "variance": "16/25",
+          "covariance": "-4/25",
+          "agreement": "1/5",
+          "joint": [
+            [
+              "1/5",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "4/5"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "1/200",
+          "observed_mean": 1.60369873046875,
+          "observed_batch_variance": 0.00520216835454952,
+          "observed_agreement": 0.198150634765625,
+          "paired_mse_diff": 0.002566885948181152,
+          "paired_mse_diff_ci95": [
+            0.0020378704874120025,
+            0.003095901408950302
+          ]
+        },
+        "payoff-cdf": {
+          "mean": "8/5",
+          "variance": "6/25",
+          "covariance": "1/25",
+          "agreement": "0",
+          "joint": [
+            [
+              "0",
+              "0",
+              "1/5"
+            ],
+            [
+              "1/5",
+              "0",
+              "3/5"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "3/1600",
+          "observed_mean": 1.60369873046875,
+          "observed_batch_variance": 0.002145155068712925,
+          "observed_agreement": 0.0,
+          "paired_mse_diff": -0.000484156608581543,
+          "paired_mse_diff_ci95": [
+            -0.0006831286927338465,
+            -0.00028518452442923947
+          ]
+        }
+      }
+    },
+    "identical": {
+      "input": {
+        "name": "identical",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "p": [
+          "1/4",
+          "1/2",
+          "1/4"
+        ],
+        "q": [
+          "1/4",
+          "1/2",
+          "1/4"
+        ],
+        "payoff": [
+          "2",
+          "-1",
+          "0"
+        ]
+      },
+      "methods": {
+        "independent": {
+          "mean": "0",
+          "variance": "3",
+          "covariance": "0",
+          "agreement": "3/8",
+          "joint": [
+            [
+              "1/16",
+              "1/8",
+              "1/16"
+            ],
+            [
+              "1/8",
+              "1/4",
+              "1/8"
+            ],
+            [
+              "1/16",
+              "1/8",
+              "1/16"
+            ]
+          ],
+          "theoretical_batch_variance": "3/128",
+          "observed_mean": -0.0103607177734375,
+          "observed_batch_variance": 0.023416302442084088,
+          "observed_agreement": 0.3754730224609375,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "maximal": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "3/2",
+          "agreement": "1",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 1.0,
+          "paired_mse_diff": -0.023477911949157715,
+          "paired_mse_diff_ci95": [
+            -0.02602127328221332,
+            -0.02093455061610211
+          ]
+        },
+        "label-cdf": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "3/2",
+          "agreement": "1",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 1.0,
+          "paired_mse_diff": -0.023477911949157715,
+          "paired_mse_diff_ci95": [
+            -0.02602127328221332,
+            -0.02093455061610211
+          ]
+        },
+        "payoff-cdf": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "3/2",
+          "agreement": "1",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 1.0,
+          "paired_mse_diff": -0.023477911949157715,
+          "paired_mse_diff_ci95": [
+            -0.02602127328221332,
+            -0.02093455061610211
+          ]
+        }
+      }
+    },
+    "disjoint": {
+      "input": {
+        "name": "disjoint",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "p": [
+          "1/2",
+          "1/2",
+          "0",
+          "0"
+        ],
+        "q": [
+          "0",
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        "payoff": [
+          "0",
+          "3",
+          "3",
+          "0"
+        ]
+      },
+      "methods": {
+        "independent": {
+          "mean": "0",
+          "variance": "9/2",
+          "covariance": "0",
+          "agreement": "0",
+          "joint": [
+            [
+              "0",
+              "0",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "9/256",
+          "observed_mean": 0.0003204345703125,
+          "observed_batch_variance": 0.03355119722929953,
+          "observed_agreement": 0.0,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "maximal": {
+          "mean": "0",
+          "variance": "9/2",
+          "covariance": "0",
+          "agreement": "0",
+          "joint": [
+            [
+              "0",
+              "0",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "9/256",
+          "observed_mean": 0.0003204345703125,
+          "observed_batch_variance": 0.03355119722929953,
+          "observed_agreement": 0.0,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "label-cdf": {
+          "mean": "0",
+          "variance": "9",
+          "covariance": "-9/4",
+          "agreement": "0",
+          "joint": [
+            [
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "9/128",
+          "observed_mean": -0.003570556640625,
+          "observed_batch_variance": 0.07010622920355451,
+          "observed_agreement": 0.0,
+          "paired_mse_diff": 0.03649628162384033,
+          "paired_mse_diff_ci95": [
+            0.029430079161374332,
+            0.043562484086306336
+          ]
+        },
+        "payoff-cdf": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "9/4",
+          "agreement": "0",
+          "joint": [
+            [
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 0.0,
+          "paired_mse_diff": -0.0334857702255249,
+          "paired_mse_diff_ci95": [
+            -0.037230245657841325,
+            -0.029741294793208476
+          ]
+        }
+      }
+    },
+    "flat": {
+      "input": {
+        "name": "flat",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "p": [
+          "1/4",
+          "1/2",
+          "1/4"
+        ],
+        "q": [
+          "1/2",
+          "1/4",
+          "1/4"
+        ],
+        "payoff": [
+          "7",
+          "7",
+          "7"
+        ]
+      },
+      "methods": {
+        "independent": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "0",
+          "agreement": "5/16",
+          "joint": [
+            [
+              "1/8",
+              "1/16",
+              "1/16"
+            ],
+            [
+              "1/4",
+              "1/8",
+              "1/8"
+            ],
+            [
+              "1/8",
+              "1/16",
+              "1/16"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 0.3161163330078125,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "maximal": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "0",
+          "agreement": "3/4",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "1/4",
+              "1/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 0.7488250732421875,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "label-cdf": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "0",
+          "agreement": "3/4",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "1/4",
+              "1/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 0.7488250732421875,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "payoff-cdf": {
+          "mean": "0",
+          "variance": "0",
+          "covariance": "0",
+          "agreement": "3/4",
+          "joint": [
+            [
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "1/4",
+              "1/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4"
+            ]
+          ],
+          "theoretical_batch_variance": "0",
+          "observed_mean": 0.0,
+          "observed_batch_variance": 0.0,
+          "observed_agreement": 0.7488250732421875,
+          "paired_mse_diff": 0.0,
+          "paired_mse_diff_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-3b56c536-P08",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "Batch Balance",
+  "category": "C",
+  "mechanism": "Exact signed subset sums and componentwise exclusive maximum-cardinality allocation with bounded alternate-witness searches",
+  "summary": "Offline CSV reconciliation CLI identifies globally forced and ambiguous posting groups, exports competing component witnesses and reports incomplete proofs.",
+  "status": "review_pending",
+  "version": "V1",
+  "entry": "batch_balance.py",
+  "verify_argv": ["python3", "-B", "verify.py"],
+  "evidence": ["evidence/v0.json", "evidence/sample-review/review.json", "evidence/sample-review/witnesses.csv", "evidence/pinned-review/review.json", "evidence/capped-review/review.json", "evidence/oracle-trials.json", "ITERATIONS.md"],
+  "environment": "CPython 3.12.14, standard library only"
+}

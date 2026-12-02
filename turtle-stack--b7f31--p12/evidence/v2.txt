@@ -1,0 +1,17 @@
+step 7 source line 8 active source lines [3, 4, 6]
+{"device": [-5.0, 9.0], "local": [1.0, 4.0], "local_in_range": true, "preimage": "point", "rank": 2}
+step 14 source line 15 active source lines [3, 4, 13]
+{"anchor": [0.0, 4.0], "device": [-5.0, 11.0], "direction": [1.0, 0.0], "preimage": "line", "rank": 1, "reason": "one local direction collapses to zero"}
+step 14 source line 15 active source lines [3, 4, 13]
+{"device": [-5.0, 10.0], "preimage": "empty", "rank": 1, "reason": "the device point lies outside the image line"}
+step 17 source line 18 active source lines [3, 4]
+{"device": [-5.0, 9.0], "local": [-2.0, 12.0], "local_in_range": true, "preimage": "point", "rank": 2}
+test_mirror_stack_and_restoration (test_inverse.InverseTests.test_mirror_stack_and_restoration) ... ok
+test_singular_oblique_and_unreachable (test_inverse.InverseTests.test_singular_oblique_and_unreachable) ... ok
+test_small_scale_and_outside_supported_domain (test_inverse.InverseTests.test_small_scale_and_outside_supported_domain) ... ok
+test_total_collapse (test_inverse.InverseTests.test_total_collapse) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK

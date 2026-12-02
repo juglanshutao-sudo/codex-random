@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P16",
+  "project_id": "20261201-68f0cdf3-P16",
+  "project_path": "sine-stack--68f0cdf3--p16",
+  "title": "正弦规量块组",
+  "category": "F",
+  "owner": "/root/p16",
+  "purpose": "计量实训者选择量块堆出指定正弦规角度",
+  "core_mechanism": "在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值",
+  "inputs_outputs": "正弦规参数与量块料架 → 量块组合、实际角度和公差包络",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "bf3f933e5e0c8dea0f23a386b2f6ad72e4f4e8b4"
+  },
+  "demo": "examples/bench.json",
+  "run": "python3 sine_stack.py examples/bench.json",
+  "demand_evidence": "README.md",
+  "review": "REVIEW.md"
+}

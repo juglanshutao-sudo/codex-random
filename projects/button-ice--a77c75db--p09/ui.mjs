@@ -23,7 +23,18 @@ function graphics(g,stones=g.stones,trace=null,ghost=null){
   board.draw({stones,trace,ghost,team:sideToPlay(g),outline:!active});
 }
 function message(text){$('message').textContent=text;}
+function replayFocus(){
+  const focused=document.activeElement;
+  return $('summary').contains(focused) ? focused.id : '';
+}
+function restoreReplayFocus(id){
+  if(!id||document.activeElement!==document.body)return;
+  const control=$(id);
+  if(control&&!control.disabled)control.focus({preventScroll:true});
+  else if(!active&&replayIndex!==null)$('action').focus({preventScroll:true});
+}
 function render(){
+  const focused=replayFocus();
   const g=shown(), side=sideToPlay(g), over=matchOver(g), endOver=g.turn===6, watching=replayIndex!==null;
   const tally=totals(g), current=score(g.stones);
   $('redScore').textContent=tally.red;$('blueScore').textContent=tally.blue;
@@ -34,6 +45,7 @@ function render(){
   $('angle').value=angle;$('power').value=power;
   for(const btn of document.querySelectorAll('[data-spin]'))btn.setAttribute('aria-pressed',String(+btn.dataset.spin===spin));
   const hasInput=!watching&&!endOver&&!over;
+  document.querySelector('.linemark').hidden = !(hasInput && side === 'red' && !active);
   $('controls').hidden=!hasInput;$('summary').hidden=hasInput;
   for(const el of $('controls').querySelectorAll('button,input'))el.disabled=active||side==='blue';
   $('turnPill').textContent=watching?'回放':over?'已完赛':endOver?'本局结束':'第 '+(g.turn+1)+' / 6 投';
@@ -60,6 +72,7 @@ function render(){
   const previous=g.log.at(-1);
   $('logLine').textContent=lastLine || (previous?'上次投掷 · '+describe(previous):'等待第一投。珊瑚队先手，海蓝队持后手壶。');
   $('scoreSheet').textContent=g.ends.map(r=>'第 '+r.end+' 局　'+resultText(r)).join('　｜　');
+  restoreReplayFocus(focused);
   if(!active)graphics(g,g.stones,null,hasInput&&side==='red'?readShot():null);
 }
 function describe(s){return formatAngle(s.angle)+' · 力度 '+s.power+' · '+({'-1':'左旋','0':'直推','1':'右旋'}[s.spin]);}
@@ -72,7 +85,8 @@ function animate(g,result,token){
     let lastIndex=-1;
     function frame(now){
       if(token!==epoch){resolve();return;}
-      const pos=Math.min(1,(now-start)/duration);
+      // The browser's frame timestamp can precede a click in that same frame.
+      const pos=Math.max(0,Math.min(1,(now-start)/duration));
       const index=Math.min(result.frames.length-1,Math.floor(pos*(result.frames.length-1)));
       if(index!==lastIndex){
         for(let i=lastIndex+1;i<=index;i++){const point=result.frames[i].find(s=>s.id===id);if(point)trail.push(point);}
@@ -110,14 +124,14 @@ function beginReplay(){if(active||!game.log.length)return;cancel();replayIndex=0
 function leaveReplay(){cancel();replayIndex=null;lastLine='';render();scheduleComputer();}
 async function playRecorded(){
   if(active||replayIndex===null||replayIndex>=game.log.length)return;
-  const token=epoch,index=replayIndex;
+  const token=epoch,index=replayIndex,focused=replayFocus();
   let g=replayState(index);if(g.turn===6)g=nextEnd(g);
   const s=game.log[index],{result}=submit(g,s,true);
   active=true;render();await animate(g,result,token);
   if(token!==epoch)return;
   active=false;replayIndex=index+1;lastLine='回放第 '+replayIndex+' 投 · '+names[sideToPlay(g)]+' · '+describe(s);
   if(replayIndex===game.log.length)auto=false;
-  render();if(auto)playRecorded();
+  render();restoreReplayFocus(focused);if(auto)playRecorded();
 }
 $('action').onclick=()=>{
   if(replayIndex!==null){leaveReplay();return;}

@@ -1,0 +1,176 @@
+{
+  "old_rule": "nplurals=2; plural=(n != 1);",
+  "new_rule": "nplurals=2; plural=(n == 1 ? 1 : 0);",
+  "proof": {
+    "domain": "all nonnegative integers",
+    "tail_start": 2,
+    "tail_period": 1,
+    "enumerated_counts": 3,
+    "edges": [
+      {
+        "old": 0,
+        "new": 1,
+        "least_n": 1
+      },
+      {
+        "old": 1,
+        "new": 0,
+        "least_n": 0
+      }
+    ]
+  },
+  "entries": [
+    {
+      "context": "cart",
+      "msgid": "%d item",
+      "msgid_plural": "%d items",
+      "candidate_fuzzy": false,
+      "source_slots": {
+        "0": "%d parcel",
+        "1": "%d parcels"
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 0,
+              "text": "%d parcels"
+            }
+          ],
+          "output": "%d parcels"
+        },
+        {
+          "new": 1,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "%d parcel"
+            }
+          ],
+          "output": "%d parcel"
+        }
+      ]
+    },
+    {
+      "context": "manifest",
+      "msgid": "%d item",
+      "msgid_plural": "%d items",
+      "candidate_fuzzy": false,
+      "source_slots": {
+        "0": "%d cargo",
+        "1": "%d cargo"
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 0,
+              "text": "%d cargo"
+            }
+          ],
+          "output": "%d cargo"
+        },
+        {
+          "new": 1,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "%d cargo"
+            }
+          ],
+          "output": "%d cargo"
+        }
+      ]
+    },
+    {
+      "context": null,
+      "msgid": "day",
+      "msgid_plural": "days",
+      "candidate_fuzzy": true,
+      "source_slots": {
+        "0": "jour",
+        "1": "jours"
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "source_fuzzy",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 0,
+              "text": "jours"
+            }
+          ],
+          "output": ""
+        },
+        {
+          "new": 1,
+          "status": "source_fuzzy",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "jour"
+            }
+          ],
+          "output": ""
+        }
+      ]
+    },
+    {
+      "context": null,
+      "msgid": "fare",
+      "msgid_plural": "fares",
+      "candidate_fuzzy": true,
+      "source_slots": {
+        "0": "tarif",
+        "1": ""
+      },
+      "slots": [
+        {
+          "new": 0,
+          "status": "source_incomplete",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 1,
+              "least_n": 0,
+              "text": ""
+            }
+          ],
+          "output": ""
+        },
+        {
+          "new": 1,
+          "status": "copied",
+          "split_review": false,
+          "candidates": [
+            {
+              "old": 0,
+              "least_n": 1,
+              "text": "tarif"
+            }
+          ],
+          "output": "tarif"
+        }
+      ]
+    }
+  ]
+}

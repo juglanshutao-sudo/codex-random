@@ -36,6 +36,35 @@ class SpokeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bounded_parameters(self.L, self.mu, self.modes, self.hz, limit)
 
+    def test_exact_two_mode_boundary(self):
+        for second, expected, zero in [('200.00000003', 'feasible', False),
+                                      ('199.99999997', 'no_nonnegative_solution', None),
+                                      ('200', 'feasible', True)]:
+            with self.subTest(second=second):
+                answer = bounded_parameters('.24', '.02', [1, 2], ['100', second], '0')
+                self.assertEqual(answer['status'], expected)
+                if expected == 'feasible':
+                    self.assertEqual(answer['zero_rigidity_possible'], zero)
+                    for parameter in ('tension_N', 'rigidity_N_m2'):
+                        self.assertEqual(*answer[parameter])
+                    self.assertEqual(answer['rigidity_N_m2'][0] == 0., zero)
+
+    def test_three_mode_boundaries(self):
+        tests = [(['99', '200', '303'], '.01', 'feasible', True),
+                 (['99', '200', '303.00000000000000000000001'], '.01', 'feasible', False),
+                 (['101', '200', '297'], '.01', 'feasible', True),
+                 (['101', '200', '296.99999999999999999999999'], '.01', 'no_nonnegative_solution', None),
+                 (['100', '200.00000003', '300.0000002'], '0', 'no_nonnegative_solution', None)]
+        for values, bound, status, zero in tests:
+            for modes, hz in [([1, 2, 3], values), ([3, 2, 1], values[::-1])]:
+                with self.subTest(hz=hz):
+                    answer = bounded_parameters('.24', '.02', modes, hz, bound)
+                    self.assertEqual(answer['status'], status)
+                    if status == 'feasible':
+                        self.assertEqual(answer['zero_rigidity_possible'], zero)
+                        for parameter in ('tension_N', 'rigidity_N_m2'):
+                            self.assertLessEqual(*answer[parameter])
+
     def test_calibration_invariance(self):
         hz = np.vstack((self.hz, self.hz * [1.002, .999, 1.004, .997]))
         baseline = refit(self.L, self.mu, hz)

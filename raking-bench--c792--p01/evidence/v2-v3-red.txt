@@ -1,0 +1,97 @@
+test_decimal_precision_and_infeasibility (test_refinements.BoundsTests.test_decimal_precision_and_infeasibility) ... ERROR
+test_support_narrows_and_pins_cells (test_refinements.BoundsTests.test_support_narrows_and_pins_cells) ... ERROR
+test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) ... 
+  test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e-50]]) ... ERROR
+  test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e-308]]) ... ERROR
+  test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e+308]]) ... ERROR
+  test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e-200, 1e+200]]) ... ERROR
+test_integer_margins_have_exact_feasibility (test_refinements.NumericRangeTests.test_integer_margins_have_exact_feasibility) ... FAIL
+
+======================================================================
+ERROR: test_decimal_precision_and_infeasibility (test_refinements.BoundsTests.test_decimal_precision_and_infeasibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 39, in test_decimal_precision_and_infeasibility
+    from bounds import cell_bounds
+ModuleNotFoundError: No module named 'bounds'
+
+======================================================================
+ERROR: test_support_narrows_and_pins_cells (test_refinements.BoundsTests.test_support_narrows_and_pins_cells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 31, in test_support_narrows_and_pins_cells
+    from bounds import cell_bounds
+ModuleNotFoundError: No module named 'bounds'
+
+======================================================================
+ERROR: test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e-50]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 15, in test_extreme_seed_target_units
+    output = compare(seed, rows, cols)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 80, in compare
+    by_row = rescale_lines(table, rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 54, in rescale_lines
+    raise ValueError("scaling underflows a positive cell; rescale the input")
+ValueError: scaling underflows a positive cell; rescale the input
+
+======================================================================
+ERROR: test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e-308]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 15, in test_extreme_seed_target_units
+    output = compare(seed, rows, cols)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 80, in compare
+    by_row = rescale_lines(table, rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 54, in rescale_lines
+    raise ValueError("scaling underflows a positive cell; rescale the input")
+ValueError: scaling underflows a positive cell; rescale the input
+
+======================================================================
+ERROR: test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e+308, 1e+308]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 15, in test_extreme_seed_target_units
+    output = compare(seed, rows, cols)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 80, in compare
+    by_row = rescale_lines(table, rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 49, in rescale_lines
+    mass = fsum(line)
+           ^^^^^^^^^^
+OverflowError: intermediate overflow in fsum
+
+======================================================================
+ERROR: test_extreme_seed_target_units (test_refinements.NumericRangeTests.test_extreme_seed_target_units) (seed=[[1e-200, 1e+200]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 15, in test_extreme_seed_target_units
+    output = compare(seed, rows, cols)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 80, in compare
+    by_row = rescale_lines(table, rows)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/raking-bench--c792--p01/raking.py", line 54, in rescale_lines
+    raise ValueError("scaling underflows a positive cell; rescale the input")
+ValueError: scaling underflows a positive cell; rescale the input
+
+======================================================================
+FAIL: test_integer_margins_have_exact_feasibility (test_refinements.NumericRangeTests.test_integer_margins_have_exact_feasibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/raking-bench--c792--p01/test_refinements.py", line 23, in test_integer_margins_have_exact_feasibility
+    self.assertEqual(out["status"], "infeasible")
+AssertionError: 'evaluated' != 'infeasible'
+- evaluated
++ infeasible
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1, errors=6)

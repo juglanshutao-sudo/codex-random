@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2ecdf"><title>Button Escrow · A game for two</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
 <body><main class="wrap">
-<header><div class="brand"><span class="brandmark" aria-hidden="true">✳</span><h1>Button Escrow</h1></div><button type="button" id="rules" class="quiet">How to play <span aria-hidden="true">?</span></button></header>
-<div class="intro"><div><p class="kicker">A two-player strategy game</p><h2>The button table<span>.</span></h2><p>Take the pot or sweeten it for your rival. Most points after seven lots wins.</p></div><div class="dealmark">Deal number<strong id="deal-id"></strong></div></div>
+<header><div class="brand"><span class="brandmark" aria-hidden="true"></span><h1>Button Escrow</h1></div><button type="button" id="rules" class="quiet">How to play <span aria-hidden="true">?</span></button></header>
+<div class="intro"><div><p class="kicker">A two-player strategy game</p><h2>Take it or pass<span>.</span></h2><p>Take the pot or sweeten it for your rival. Most points after seven lots wins.</p></div><div class="dealmark">Deal number<strong id="deal-id"></strong></div></div>
 <p id="notice" class="notice" role="status" hidden></p>
 <div class="layout"><section class="game" aria-label="Game board">
 <div class="mat">
@@ -14,6 +14,8 @@
 <div class="moves" id="moves"><button id="take" class="decision take"><span>Take the pot <b aria-hidden="true">↙</b></span><small id="take-detail"></small></button><button id="pass" class="decision pass"><span>Pass &amp; raise <b aria-hidden="true">↗</b></span><small id="pass-detail"></small></button></div>
 <div id="end-actions" class="moves" hidden><button id="new" class="decision take"><span>New deal <b aria-hidden="true">↗</b></span><small>Shuffle seven more lots</small></button><button id="retry" class="decision pass"><span>Retry this deal <b aria-hidden="true">↺</b></span><small>Same lots, fresh score</small></button></div>
 <div id="replay-actions" class="replay-actions" hidden><button id="back" class="quiet">← Previous</button><span id="frame"></span><button id="forward" class="quiet">Next →</button><button id="live" class="quiet">Exit replay</button></div>
+<div id="analysis" class="analysis" hidden><h4>Decision review</h4><p id="analysis-text"></p><table><thead><tr><th>Action</th><th>Points now</th><th>Final margin<sup>*</sup></th></tr></thead><tbody id="analysis-body"></tbody></table><small id="analysis-foot"></small></div>
+<button id="finish-review" class="quiet" hidden>Review this deal →</button>
 <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 </section>
 <aside class="scorecard"><div class="scoreheading"><p class="kicker">Match ledger</p><h3>Scorecard</h3></div><div class="players" id="players"></div><div class="rates"><h4>Button values</h4><table><thead><tr><th>Color</th><th>You</th><th>Rival</th></tr></thead><tbody id="rate-rows"></tbody></table></div></aside>

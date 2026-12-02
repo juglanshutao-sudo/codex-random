@@ -1,0 +1,13 @@
+# Sources, rights and scope
+
+Inspected on 2026-12-01.
+
+| Reference | Observed capability and consequence for this desk |
+|---|---|
+| [Redsea component tests at b16943e](https://github.com/windytan/redsea/blob/b16943e17f6b954c87a70a35307691fc1bf5b735/test/components-hex.cc#L185) and [decoder](https://github.com/windytan/redsea/blob/b16943e17f6b954c87a70a35307691fc1bf5b735/src/station.cc#L415) | Reference strings tied to recorded JACK, YLE Vega and Radio Krka groups. The upstream component suite marks its terminal-first JACK case may-fail. Here all six orders must agree. Redsea also supports demodulation, RT+ and heuristic short strings beyond this desk's scope. The suite supplies expectations, not execution of Redsea. |
+| [Redsea RadioText field survey](https://github.com/windytan/redsea/wiki/Some-RadioText-research) | A 455-station collection documents CR, capacity padding, unusual short unterminated texts and a 2B station sending zeroes in block C. That evidence motivates distinct completion rules and displaying a C′ mismatch in the group ledger. It does not measure demand among editors directly. |
+| [v4l-utils group-2 decoder](https://github.com/gjasny/v4l-utils/blob/master/lib/libv4l2rds/libv4l2rds.c) | The library extracts the address and flag from B, resets on a flag change, uses C/D for 2A and D for 2B, and checks consecutive segments. This desk retains nonconsecutive addresses and shows every competing byte and source line. We inspected the source without linking or copying it. |
+| [Linux V4L2 RDS interface](https://docs.kernel.org/userspace-api/media/v4l/dev-rds.html) | The driver interface carries block identities and corrected/error status along with the two data bytes. A four-word hex log lacks those status flags. Results describe what was present in the supplied log, not reception quality. No kernel code is included. |
+| [Redsea G0 mapping](https://github.com/windytan/redsea/blob/b16943e17f6b954c87a70a35307691fc1bf5b735/src/text/rdsstring.cc#L38) | Adopted the default G0 character mapping, including the EBU characters that differ from ASCII. The per-file permission notice accompanies the table. Unsupported control bytes remain visible and block export. |
+
+The numerical group fixtures in `examples/jack.hex`, `vega.hex` and `krka.hex` are transcribed from Redsea's tests. The upstream [MIT notice](redsea-MIT.txt) and the G0 mapping's [ISC-style notice](redsea-ISC.txt) are included. Station identifiers and short transmitted strings serve solely as evidence of the recorded groups. No broadcast audio or artwork is included. The shift capture, desk implementation and tests are original except for the noted table and fixture-based expectations. See the project [license](../LICENSE).

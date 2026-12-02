@@ -11,6 +11,8 @@ class Oracle:
                                      for v, n in group.items()})
                        for side, index in (("left", view.left), ("right", view.right))}
         self.join, self.groups = self.rebuild()
+        if self.join != view.join or self.groups != view.by_left:
+            raise ArithmeticError("初始视图与全量重算不同")
 
     def rebuild(self):
         right_keys = defaultdict(list)

@@ -55,11 +55,15 @@ def compile_score(score):
     elapsed, frame, pitch = 0.0, 0, 0.0
     rows = []
     for index, section in enumerate(sections, 1):
-        fields(section, ["name", "seconds", "travel_oct"], CONTROLS, f"section {index}")
+        fields(section, ["name", "seconds", "travel_oct"], [*CONTROLS, "motion"], f"section {index}")
         name(section["name"], "section name")
         seconds = number(section["seconds"], (.15, 120), "seconds")
         travel = number(section["travel_oct"], (-64, 64), "travel_oct")
-        if abs(travel) > 4 * seconds:
+        motion = section.get("motion", "steady")
+        if motion not in ("steady", "push", "brake"):
+            raise ValueError(f"section {index}: motion must be steady, push or brake")
+        peak_multiplier = 1 if motion == "steady" else 2
+        if peak_multiplier * abs(travel) > 4 * seconds:
             raise ValueError(f"section {index}: travel exceeds four octaves/second")
         for key in CONTROLS.keys() & section.keys():
             number(section[key], CONTROLS[key], key)
@@ -92,6 +96,7 @@ def blocks(score, rows, block_size=4096):
         length = row["end_frame"] - row["start_frame"]
         rate = section["travel_oct"] * sr / length
         slope = rate * np.log(2)
+        motion = section.get("motion", "steady")
         end_patch = {k: section.get(k, v) for k, v in start_patch.items()}
         for offset in range(0, length, block_size):
             size = min(block_size, length - offset)
@@ -102,8 +107,16 @@ def blocks(score, rows, block_size=4096):
             patch = {k: v + (end_patch[k] - v) * blend for k, v in start_patch.items()}
             first_oct = row["start_oct"] + rate * offset / sr
             octave = first_oct + rate * t[:-1]
-            center = np.log2(patch["center_hz"] / REFERENCE)
             travel_end = first_oct + rate * size / sr
+            if motion != "steady":
+                # Samples and interval midpoints share the same continuous path.
+                fraction = (offset + np.arange(2 * size + 1) / 2) / length
+                progress = fraction ** 2 if motion == "push" else fraction * (2 - fraction)
+                trajectory = row["start_oct"] + section["travel_oct"] * progress
+                octave = trajectory[:-1:2]
+                middle_oct = trajectory[1::2]
+                first_oct, travel_end = trajectory[0], trajectory[-1]
+            center = np.log2(patch["center_hz"] / REFERENCE)
             # Track identities are permanent across audible sections. A dropped
             # identity has crossed both a zero-valued edge and an extra guard band.
             low = math.floor(min(center - patch["span_oct"]) - max(first_oct, travel_end)) - 1
@@ -117,7 +130,12 @@ def blocks(score, rows, block_size=4096):
                 weight = (1 + np.cos(np.pi * np.clip(distance / patch["span_oct"], -1, 1))) * .5
                 f0 = REFERENCE * 2 ** (voice + first_oct)
                 freq = REFERENCE * np.exp2(voice + octave)
-                cycles = phases.get(voice, (voice * .381966011 + .173) % 1) + f0 * cycle_time
+                initial_phase = phases.get(voice, (voice * .381966011 + .173) % 1)
+                if motion == "steady":
+                    cycles = initial_phase + f0 * cycle_time
+                else:
+                    increments = REFERENCE * np.exp2(voice + middle_oct) / sr
+                    cycles = initial_phase + np.r_[0., np.cumsum(increments)]
                 following[voice] = cycles[-1] % 1
                 angle = 2 * np.pi * cycles[:-1]
                 tone = np.sin(angle) * audible(freq, sr)

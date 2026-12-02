@@ -1,0 +1,9 @@
+# Iteration record
+
+## V0 — the adjacent-turn risk
+
+**Goal.** Find out whether using only the current turn pitch can falsely promise safe land. **Change.** The standalone probe writes and reads a 37 Hz mono impulse WAV, uses 41 RPM, a partial last turn and deliberately changing pitch. **Test.** Run `python3 experiments/pitch_probe.py`. The 13 [raw angle trials](evidence/v0-probe.json) compare current-pitch subtraction to a radius-derived sampled oracle and the minimum of the two endpoints. Current-pitch subtraction overstates one lower bound by 55 µm. The endpoint method reproduces the sampled oracle throughout this probe. **Remaining.** General PCM ingestion, adaptive authoring and an inspectable paper proof.
+
+## V1 — calibrated proof from a passage
+
+**Goal.** Trace each clearance on the print to two actual PCM time windows. **Change.** Added exact sample-held windows, a bounded preview schedule, calibrated radial strips, a vector print and CSV/JSON diagnostics. The project ships an original mixed-dynamics passage and its decoded/rasterized outputs. **Test.** Run `python3 -B verify.py`. Both analytic amplitude cases pass at 41 and 100/3 RPM, a localized impulse touches exactly two pair cells, 8–32-bit sample extrema decode correctly, and infeasible budget/pitch cases produce deficits. The independent equal-angle oracle probes 23,418 signed sample comparisons in the exported example. Endpoint error is below 5 × 10⁻¹³ µm. The visually inspected 1280 × 972 PNG shows the two layouts, location, clearance diagram and pitch trace. [Raw trial data](evidence/v1-trials.json). **Remaining.** The print selects the fixed layout's weakest sector. The manual playhead in the SimuLathe reference suggests a meaningful next experiment in choosing a source time and inspecting its neighbors. Independent review pending.

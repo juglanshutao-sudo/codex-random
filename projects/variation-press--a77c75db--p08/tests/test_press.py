@@ -32,6 +32,11 @@ class VariationPressTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         return json.loads((self.out / "index.json").read_text())
 
+    def test_asterisk_terminates_a_move_without_whitespace(self):
+        self.source.write_text("1.e4 e5*")
+        self.build()
+        self.assertEqual(cli("verify", self.source, self.out).returncode, 0)
+
     def test_replay_every_card_against_the_original_tree(self):
         idx = self.build()
         self.assertEqual(len(idx["cards"]), 9)

@@ -1,0 +1,269 @@
+Independent clean Git archive. Reviewer /root. ink-archipelago--d87c50--p10 acb547bdf68d1dd0c49ac5aa8af7722789ef4909
+$ python -B check_core.py
+{
+  "seed": 741,
+  "samples": 35455,
+  "marks": 1400,
+  "grid_step": 2,
+  "known_centroid": [
+    [
+      1.0,
+      1.5
+    ]
+  ],
+  "empty_fixture": [
+    {
+      "step": 0,
+      "mean_squared_distance": 7.5,
+      "empty_cells": 2
+    },
+    {
+      "step": 1,
+      "mean_squared_distance": 0.5416666666666666,
+      "empty_cells": 0
+    },
+    {
+      "step": 2,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    },
+    {
+      "step": 3,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    },
+    {
+      "step": 4,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    }
+  ],
+  "oracle_points": 177,
+  "seed_repeat_exact": true,
+  "lloyd": [
+    {
+      "step": 0,
+      "mean_squared_distance": 27.609898577241253,
+      "empty_cells": 0
+    },
+    {
+      "step": 1,
+      "mean_squared_distance": 18.63175235496441,
+      "empty_cells": 0
+    },
+    {
+      "step": 2,
+      "mean_squared_distance": 16.886207973989176,
+      "empty_cells": 0
+    },
+    {
+      "step": 3,
+      "mean_squared_distance": 16.12649399390702,
+      "empty_cells": 0
+    },
+    {
+      "step": 4,
+      "mean_squared_distance": 15.725137960805652,
+      "empty_cells": 0
+    },
+    {
+      "step": 5,
+      "mean_squared_distance": 15.467650347318049,
+      "empty_cells": 0
+    },
+    {
+      "step": 6,
+      "mean_squared_distance": 15.297365537611359,
+      "empty_cells": 0
+    },
+    {
+      "step": 7,
+      "mean_squared_distance": 15.175854599953718,
+      "empty_cells": 0
+    },
+    {
+      "step": 8,
+      "mean_squared_distance": 15.092060252032374,
+      "empty_cells": 0
+    },
+    {
+      "step": 9,
+      "mean_squared_distance": 15.026572573884552,
+      "empty_cells": 0
+    },
+    {
+      "step": 10,
+      "mean_squared_distance": 14.976302589270837,
+      "empty_cells": 0
+    },
+    {
+      "step": 11,
+      "mean_squared_distance": 14.932404974514583,
+      "empty_cells": 0
+    },
+    {
+      "step": 12,
+      "mean_squared_distance": 14.904240309754135,
+      "empty_cells": 0
+    }
+  ]
+}
+exit 0
+
+$ python -B check_editions.py
+[
+  {
+    "plate": "caldera",
+    "size": [
+      1200,
+      1075
+    ],
+    "png_rgb_stddev": [
+      39.024473764621064,
+      32.09600488905648,
+      26.438605238478825
+    ],
+    "svg_sha256": "3a37aeb0706ec79148111bc960af084ddbc8afdf32bd8c768afb2b3355cba19b",
+    "byte_exact_regeneration": true,
+    "energy_first": 6.497956334938401,
+    "energy_last": 3.6960488053061473,
+    "last_empty": 0
+  },
+  {
+    "plate": "narrows",
+    "size": [
+      1200,
+      1075
+    ],
+    "png_rgb_stddev": [
+      41.70542334190775,
+      33.00528168296522,
+      33.19419566241084
+    ],
+    "svg_sha256": "0c8ae742c45d7dc3e3b0bd0d339337deb59aff656b24582b67ab14127ecf2db4",
+    "byte_exact_regeneration": true,
+    "energy_first": 8.594776453755923,
+    "energy_last": 4.9276130008188845,
+    "last_empty": 0
+  },
+  {
+    "plate": "skerries",
+    "size": [
+      1200,
+      1075
+    ],
+    "png_rgb_stddev": [
+      34.21799395745759,
+      31.712552384440702,
+      30.250301548871004
+    ],
+    "svg_sha256": "cb6643e591daae1496878ada852fbfbf12cb9cc08b3bbdadb7e24b2e0a46cd18",
+    "byte_exact_regeneration": true,
+    "energy_first": 6.290517568122914,
+    "energy_last": 3.548442591433126,
+    "last_empty": 0
+  }
+]
+exit 0
+
+$ python -B check_labels.py
+{
+  "visible_captions": [
+    [
+      "Seed 741 \u00b7 4,300 sites",
+      "Tide 0.42 \u00b7 0 passes",
+      "v3 / 2CA2F4-E7C5DF"
+    ],
+    [
+      "Seed 741 \u00b7 4,300 sites",
+      "Tide 0.42 \u00b7 16 passes",
+      "v3 / BCE1AB-F85058"
+    ],
+    [
+      "Seed 741 \u00b7 4,300 sites",
+      "Tide 0.42000000000000004 \u00b7 16 passes",
+      "v3 / 1FAAE7-0ACE6C"
+    ]
+  ],
+  "archived_v1_sha256": [
+    "8fa3d40714a23250e07c8231b07959ac440528ae2a60dc5b7d718931306a0d60",
+    "16635eb8cf4818c5f1e4433e153c84c265387a7e08b107c0cbff7c21b9806466",
+    "1a2bd87e8a5e6e3554e3f112d5788a353b1ecb4498b9a27af8e80126ede168ef"
+  ]
+}
+exit 0
+
+$ python -B check_print.py
+
+** (process:22925): WARNING **: 18:55:37.925: Unable to create profile directory (Read-only file system) (30)
+
+** (inkscape:22925): WARNING **: 18:55:37.930: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.
+** Message: 18:55:38.346: Cannot create profile directory /home/agent/.config/inkscape.
+** Message: 18:55:38.346: Inkscape will run with default settings, and new settings will not be saved.
+
+** (inkscape:22925): WARNING **: 18:55:38.435: Could not create directory '/home/agent/.config/inkscape'
+
+** (inkscape:22925): WARNING **: 18:55:38.435: Could not create extension error log file '/home/agent/.config/inkscape/extension-errors.log'
+
+** (inkscape:22925): WARNING **: 18:55:38.542: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
+
+** (process:22931): WARNING **: 18:55:39.410: Unable to create profile directory (Read-only file system) (30)
+
+** (inkscape:22931): WARNING **: 18:55:39.415: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.
+** Message: 18:55:39.425: Cannot create profile directory /home/agent/.config/inkscape.
+** Message: 18:55:39.425: Inkscape will run with default settings, and new settings will not be saved.
+
+** (inkscape:22931): WARNING **: 18:55:39.495: Could not create directory '/home/agent/.config/inkscape'
+
+** (inkscape:22931): WARNING **: 18:55:39.495: Could not create extension error log file '/home/agent/.config/inkscape/extension-errors.log'
+
+** (inkscape:22931): WARNING **: 18:55:39.545: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
+
+** (process:23063): WARNING **: 18:55:42.879: Unable to create profile directory (Read-only file system) (30)
+
+** (inkscape:23063): WARNING **: 18:55:42.885: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.
+** Message: 18:55:42.893: Cannot create profile directory /home/agent/.config/inkscape.
+** Message: 18:55:42.893: Inkscape will run with default settings, and new settings will not be saved.
+
+** (inkscape:23063): WARNING **: 18:55:42.957: Could not create directory '/home/agent/.config/inkscape'
+
+** (inkscape:23063): WARNING **: 18:55:42.957: Could not create extension error log file '/home/agent/.config/inkscape/extension-errors.log'
+
+** (inkscape:23063): WARNING **: 18:55:43.086: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
+
+** (process:23069): WARNING **: 18:55:43.884: Unable to create profile directory (Read-only file system) (30)
+
+** (inkscape:23069): WARNING **: 18:55:43.889: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.
+** Message: 18:55:43.899: Cannot create profile directory /home/agent/.config/inkscape.
+** Message: 18:55:43.899: Inkscape will run with default settings, and new settings will not be saved.
+
+** (inkscape:23069): WARNING **: 18:55:43.959: Could not create directory '/home/agent/.config/inkscape'
+
+** (inkscape:23069): WARNING **: 18:55:43.959: Could not create extension error log file '/home/agent/.config/inkscape/extension-errors.log'
+
+** (inkscape:23069): WARNING **: 18:55:44.039: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
+{
+  "v1": {
+    "principal_centers": 2375,
+    "centers_below_half_coverage": 5,
+    "centers_in_shared_components": 1504,
+    "worst_component_center_count": 192,
+    "dark_coverage_pixels": 144963,
+    "proof_pixels": [
+      2835,
+      2539
+    ]
+  },
+  "v3": {
+    "principal_centers": 2375,
+    "centers_below_half_coverage": 5,
+    "centers_in_shared_components": 0,
+    "worst_component_center_count": 1,
+    "dark_coverage_pixels": 88301,
+    "proof_pixels": [
+      2835,
+      2539
+    ]
+  }
+}
+exit 0

@@ -46,8 +46,9 @@ const DiceClub = (() => {
   }
   function opener(seed, table) { return randomIndex(seed, "opening/" + table, 4); }
   function lineup(seed, table, order) {
-    const start = opener(seed, table);
-    const serve = randomIndex(seed, "serve/" + table, 2);
+    return tacticalLineup(table, order, opener(seed, table), randomIndex(seed, "serve/" + table, 2));
+  }
+  function tacticalLineup(table, order, start, serve) {
     if (table === 0) {
       const second = (start + 1 + serve) % 4;
       return [start, second, (second + 1) % 4];
@@ -116,6 +117,6 @@ const DiceClub = (() => {
     requireThat(!complete || frames.at(-1).phase === "finish", "A replay requires a finished tour.");
     return frames;
   }
-  return { dice, rivals, initial, act, pack, unpack, chance, redrawChance, opener, lineup, tableWins };
+  return { dice, rivals, initial, act, pack, unpack, chance, redrawChance, opener, lineup, tacticalLineup, tableWins };
 })();
 if (typeof module !== "undefined") module.exports = DiceClub;

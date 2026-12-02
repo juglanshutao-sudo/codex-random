@@ -1,0 +1,4 @@
+# One hot bit circulates; order of register declarations is arbitrary.
+reg a 1 c
+reg b 0 a
+reg c 0 b

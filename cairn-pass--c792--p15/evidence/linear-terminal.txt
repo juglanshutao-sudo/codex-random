@@ -1,0 +1,43 @@
+CAIRN PASS  /  Kalah
+Short opening | human: both | search: guide
+Enter a pit, or type help.
+
+South store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North to sow | legal pits 1 2 3 4 5 6
+North > 4
+North 4 lands in North store. North plays again.
+
+South store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North store 1
+Pits 1=3, 2=3, 3=3, 4=0, 5=4, 6=4
+North to sow | legal pits 1 2 3 5 6
+North > hint
+Hint: North 6 lands in South 3.
+Searched 317 nodes, up to 5 sows.
+
+South store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North store 1
+Pits 1=3, 2=3, 3=3, 4=0, 5=4, 6=4
+North to sow | legal pits 1 2 3 5 6
+North > undo
+Move 0 of 1.
+
+South store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North to sow | legal pits 1 2 3 4 5 6
+North > redo
+Move 1 of 1.
+
+South store 0
+Pits 1=3, 2=3, 3=3, 4=3, 5=3, 6=3
+North store 1
+Pits 1=3, 2=3, 3=3, 4=0, 5=4, 6=4
+North to sow | legal pits 1 2 3 5 6
+North > quit
