@@ -122,26 +122,83 @@ def cent_settlement(bids, assign, prices, total, d):
             "cents_to_add": residual}
 
 
-def solve(obj):
+def global_settlement(bids, assign, prices, total, d):
+    local = cent_settlement(bids, assign, prices, total, d)
+    if local["status"] != "no_adjacent_rounding":
+        return local
+    # Any EF integer solution lies in these bounds: sum the n path inequalities.
+    n = len(prices)
+    low = [math.ceil(Fraction(total + sum(d[j][i] for j in range(n)), n)) for i in range(n)]
+    high = [(total - sum(d[i])) // n for i in range(n)]
+    # Search a narrow box near the exact solution first, then the entire domain.
+    near_low = [max(l, math.floor(v) - 1) for l, v in zip(low, prices)]
+    near_high = [min(h, math.ceil(v) + 1) for h, v in zip(high, prices)]
+    stack = [(low, high), (near_low, near_high)]
+    nodes = 0
+    while stack and nodes < 4096:
+        lower, upper = stack.pop()
+        nodes += 1
+        # Closure propagates every bound, including equality between locked rooms.
+        lower = [max(lower[j] + d[j][i] for j in range(n)) for i in range(n)]
+        upper = [min(upper[j] - d[i][j] for j in range(n)) for i in range(n)]
+        if any(l > h for l, h in zip(lower, upper)) or not sum(lower) <= total <= sum(upper):
+            continue
+        if sum(lower) == total or sum(upper) == total:
+            return {"status": "payable", "prices_cents": lower if sum(lower) == total else upper}
+        pivot = max(range(n), key=lambda i: upper[i] - lower[i])
+        mid = (lower[pivot] + upper[pivot]) // 2
+        left, right = upper.copy(), lower.copy()
+        left[pivot], right[pivot] = mid, mid + 1
+        halves = [(lower, left), (right, upper)]
+        if prices[pivot] <= mid:
+            halves.reverse()
+        stack.extend(halves)
+    return {"status": "search_limit" if stack else "impossible_by_search", "nodes": nodes}
+
+
+def pricing(bids, assign, total, d, strategy):
+    floor = [max(column) for column in zip(*d)]
+    if strategy == "baseline":
+        return normalized(floor, total), {"strategy": strategy}
+    if strategy != "maximin":
+        raise ValueError("unknown pricing strategy")
+    # For minimum utility t, every feasible price[j] <= cap[j] - t.
+    # The cap vector itself satisfies all price differences by closure.
+    cap = [min(bids[i][a] - d[j][a] for i, a in enumerate(assign)) for j in range(len(bids))]
+    t = Fraction(sum(cap) - total, len(bids))
+    return [h - t for h in cap], {"strategy": strategy, "cap_cents": cap, "minimum_net": str(t)}
+
+def solve(obj, strategy="maximin"):
     people, rooms, bids, total = instance(obj)
     value, ways, assign = matching(bids)
     d = price_bounds(bids, assign)
     base = [max(column) for column in zip(*d)]
-    prices = normalized(base, total)
-    return {"schema": "room-dividends/1", "people": people, "rooms": rooms,
+    prices, objective = pricing(bids, assign, total, d, strategy)
+    return {"schema": "room-dividends/2", "objective": objective, "people": people, "rooms": rooms,
             "assignment": list(assign), "welfare_cents": value, "optimal_matchings": ways,
             "prices_cents": list(map(str, prices)), "sum_cents": str(sum(prices)),
             "nonnegative_prices_possible": sum(base) <= total,
             "pairwise": checks(bids, assign, prices),
-            "settlement": cent_settlement(bids, assign, prices, total, d)}
+            "settlement": global_settlement(bids, assign, prices, total, d)}
+
+
+def same_json(left, right):
+    # JSON booleans and floating numbers must not impersonate integer indices or amounts.
+    return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
 def verify(obj, cert):
     """Verify the EF claim directly with declared bids. No matching search needed for EF."""
     people, rooms, bids, total = instance(obj)
     n = len(people)
-    if not isinstance(cert, dict) or cert.get("schema") != "room-dividends/1":
+    if not isinstance(cert, dict) or cert.get("schema") not in ("room-dividends/1", "room-dividends/2"):
         raise ValueError("unknown certificate schema")
+    fields = {"schema","people","rooms","assignment","welfare_cents","optimal_matchings",
+              "prices_cents","sum_cents","nonnegative_prices_possible","pairwise","settlement"}
+    if cert["schema"] == "room-dividends/2":
+        fields.add("objective")
+    if set(cert) != fields:
+        raise ValueError("certificate fields differ from schema")
     if cert.get("people") != people or cert.get("rooms") != rooms:
         raise ValueError("person/room order differs")
     a = cert.get("assignment")
@@ -157,16 +214,26 @@ def verify(obj, cert):
     for row in rows:
         if Fraction(row["slack"]) < 0:
             raise ValueError(f"envy: {people[row['person']]} prefers {rooms[row['room']]}")
-    if cert.get("pairwise") != rows:
+    if not same_json(cert.get("pairwise"), rows):
         raise ValueError("pairwise certificate differs from recomputation")
     d = price_bounds(bids, a)
     value = sum(bids[i][j] for i, j in enumerate(a))
-    if cert.get("welfare_cents") != value or cert.get("optimal_matchings") != matching(bids)[1]:
+    if not same_json(cert.get("welfare_cents"), value) or not same_json(cert.get("optimal_matchings"), matching(bids)[1]):
         raise ValueError("matching summary differs")
     possible = sum(max(c) for c in zip(*d)) <= total
     if cert.get("nonnegative_prices_possible") is not possible:
         raise ValueError("nonnegative-price summary differs")
-    if cert.get("settlement") != cent_settlement(bids, a, p, total, d):
+    if cert["schema"] == "room-dividends/2":
+        objective = cert.get("objective")
+        if not isinstance(objective, dict):
+            raise ValueError("missing pricing objective")
+        expected_p, expected_obj = pricing(bids, a, total, d, objective.get("strategy"))
+        if p != expected_p or not same_json(objective, expected_obj):
+            raise ValueError("pricing objective certificate differs")
+        settlement = global_settlement(bids, a, p, total, d)
+    else:
+        settlement = cent_settlement(bids, a, p, total, d)
+    if not same_json(cert.get("settlement"), settlement):
         raise ValueError("cent settlement differs")
     return len(rows)
 
@@ -183,6 +250,9 @@ def money(cents):
 def explain(cert):
     people, rooms = cert["people"], cert["rooms"]
     print(f"总租 {money(cert['sum_cents'])} · 并列最优指派 {cert['optimal_matchings']} 种")
+    objective = cert["objective"]
+    if objective["strategy"] == "maximin":
+        print(f"最差住户的净效用已最大化，为 {money(objective['minimum_net'])}")
     for i, j in enumerate(cert["assignment"]):
         print(f"  {people[i]} → {rooms[j]}   {money(cert['prices_cents'][j])}")
     print("逐对净效用（自己的房间 − 候选房间，单位为分）")
@@ -191,14 +261,23 @@ def explain(cert):
               f"{row['own_net']} − ({row['other_net']}) = {row['slack']}")
     if any(Fraction(v) < 0 for v in cert["prices_cents"]):
         print("负房租表示其他住户向该房住户支付补贴。")
+        if cert["nonnegative_prices_possible"]:
+            print("如需全非负的精确价格，可选择 --strategy baseline。")
+        else:
+            print("在此总租下，任何无嫉妒精确价格都需要补贴。")
     settlement = cert["settlement"]
     if settlement["status"] == "payable":
         print("可按整分支付（房间顺序） " + "、".join(map(money, settlement["prices_cents"])))
+        if any(v < 0 for v in settlement["prices_cents"]):
+            print("整分结算中的负数为该房住户收到的补贴。")
     elif settlement["status"] == "impossible_by_congruence":
         print(f"无法同时整分支付、保持总租和无嫉妒。固定差额扣除后为 "
               f"{settlement['total_minus_offsets']} 分，必须是 {settlement['divisor']} 的倍数。")
     else:
-        print("逐房间向上或向下取整均无法满足约束。更远的整分价格仍可能可行。")
+        if settlement["status"] == "impossible_by_search":
+            print(f"穷尽全部整分可行区间（{settlement['nodes']} 个搜索节点），无可支付解。")
+        else:
+            print(f"已检查 {settlement['nodes']} 个搜索节点，整分可行性仍未判定。")
 
 
 def main():
@@ -206,6 +285,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     s = sub.add_parser("solve", help="求解；默认输出中文解释")
     s.add_argument("input")
+    s.add_argument("--strategy", choices=("baseline", "maximin"), default="maximin",
+                   help="基准价或最大化最差住户净效用（默认）")
     s.add_argument("--json", action="store_true", help="向标准输出写出完整 JSON 证书")
     v = sub.add_parser("verify", help="据原始输入逐对复算已保存的证书")
     v.add_argument("input")
@@ -214,7 +295,7 @@ def main():
     try:
         obj = load(args.input)
         if args.command == "solve":
-            cert = solve(obj)
+            cert = solve(obj, args.strategy)
             if args.json:
                 print(json.dumps(cert, ensure_ascii=False, indent=2))
             else:

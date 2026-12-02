@@ -1,5 +1,14 @@
 {
-  "schema": "room-dividends/1",
+  "schema": "room-dividends/2",
+  "objective": {
+    "strategy": "maximin",
+    "cap_cents": [
+      65000,
+      58000,
+      39000
+    ],
+    "minimum_net": "4000"
+  },
   "people": [
     "阿禾",
     "小林",
@@ -18,9 +27,9 @@
   "welfare_cents": 162000,
   "optimal_matchings": 1,
   "prices_cents": [
-    "60000",
-    "51000",
-    "39000"
+    "61000",
+    "54000",
+    "35000"
   ],
   "sum_cents": "150000",
   "nonnegative_prices_possible": true,
@@ -28,73 +37,73 @@
     {
       "person": 0,
       "room": 0,
-      "own_net": "5000",
-      "other_net": "5000",
+      "own_net": "4000",
+      "other_net": "4000",
       "slack": "0"
     },
     {
       "person": 0,
       "room": 1,
-      "own_net": "5000",
-      "other_net": "3000",
-      "slack": "2000"
-    },
-    {
-      "person": 0,
-      "room": 2,
-      "own_net": "5000",
-      "other_net": "-8000",
-      "slack": "13000"
-    },
-    {
-      "person": 1,
-      "room": 0,
-      "own_net": "7000",
-      "other_net": "3000",
+      "own_net": "4000",
+      "other_net": "0",
       "slack": "4000"
     },
     {
+      "person": 0,
+      "room": 2,
+      "own_net": "4000",
+      "other_net": "-4000",
+      "slack": "8000"
+    },
+    {
+      "person": 1,
+      "room": 0,
+      "own_net": "4000",
+      "other_net": "2000",
+      "slack": "2000"
+    },
+    {
       "person": 1,
       "room": 1,
-      "own_net": "7000",
-      "other_net": "7000",
+      "own_net": "4000",
+      "other_net": "4000",
       "slack": "0"
     },
     {
       "person": 1,
       "room": 2,
-      "own_net": "7000",
-      "other_net": "-10000",
-      "slack": "17000"
+      "own_net": "4000",
+      "other_net": "-6000",
+      "slack": "10000"
     },
     {
       "person": 2,
       "room": 0,
-      "own_net": "0",
-      "other_net": "0",
-      "slack": "0"
+      "own_net": "4000",
+      "other_net": "-1000",
+      "slack": "5000"
     },
     {
       "person": 2,
       "room": 1,
-      "own_net": "0",
-      "other_net": "0",
-      "slack": "0"
+      "own_net": "4000",
+      "other_net": "-3000",
+      "slack": "7000"
     },
     {
       "person": 2,
       "room": 2,
-      "own_net": "0",
-      "other_net": "0",
+      "own_net": "4000",
+      "other_net": "4000",
       "slack": "0"
     }
   ],
   "settlement": {
     "status": "payable",
     "prices_cents": [
-      60000,
-      51000,
-      39000
+      61000,
+      54000,
+      35000
     ]
   }
 }

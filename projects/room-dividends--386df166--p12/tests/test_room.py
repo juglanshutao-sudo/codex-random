@@ -50,3 +50,66 @@ class RentTests(unittest.TestCase):
             bad[key] = value
             with self.assertRaises(ValueError):
                 verify(obj, bad)
+
+    def test_json_type_confusion(self):
+        obj = dict(people=["P"], rooms=["R"], values_cents=[[1]], total_cents=0)
+        for invalid_zero, invalid_one in [(False, True), (0.0, 1.0)]:
+            for field in ("welfare_cents", "optimal_matchings", "pairwise", "settlement"):
+                c = solve(obj)
+                if field == "pairwise":
+                    c[field][0]["room"] = invalid_zero
+                elif field == "settlement":
+                    c[field]["prices_cents"] = [invalid_zero]
+                else:
+                    c[field] = invalid_one
+                with self.subTest(field=field, invalid=type(invalid_one)):
+                    with self.assertRaises(ValueError):
+                        verify(obj, c)
+
+    def test_small_price_grid(self):
+        # Every price at the maximin optimum is an integer multiple of 1/n.
+        # With bids in [-2, 3], EF bounds every pairwise price gap by 5.
+        import itertools
+        rng = random.Random(12)
+        for n in (2, 3):
+            names = list(map(str, range(n)))
+            for _ in range(15):
+                v = [[rng.randint(-2, 3) for _ in names] for _ in names]
+                total = rng.randint(0, 4)
+                obj = dict(people=names, rooms=names, values_cents=v, total_cents=total)
+                cert = solve(obj)
+                a = cert["assignment"]
+                best, integral = None, False
+                for first in itertools.product(range(-5*n, total*n+5*n+1), repeat=n-1):
+                    scaled = (*first, total*n-sum(first))
+                    own = [v[i][r]*n-scaled[r] for i, r in enumerate(a)]
+                    if all(own[i] >= v[i][r]*n-scaled[r] for i in range(n) for r in range(n)):
+                        best = min(own) if best is None else max(best, min(own))
+                        integral |= all(x % n == 0 for x in scaled)
+                self.assertEqual(Fraction(cert["objective"]["minimum_net"]), Fraction(best, n))
+                self.assertEqual(cert["settlement"]["status"] == "payable", integral)
+
+    def test_farther_cents(self):
+        obj = load(ROOT / "examples/farther-cents.json")
+        cert = solve(obj)
+        p = cert["settlement"]["prices_cents"]
+        self.assertEqual(sum(p), 6)
+        self.assertEqual(p[0], p[1])
+        self.assertEqual(p[2], p[3])
+        self.assertEqual(p[3], p[4])
+        self.assertTrue(any(x not in (1,2) for x in p))
+        self.assertEqual(verify(obj, cert), 25)
+
+    def test_price_gap_excludes_all_integer_settlements(self):
+        obj = load(ROOT / "examples/narrow-gap.json")
+        c = solve(obj)
+        self.assertEqual(c["settlement"]["status"], "impossible_by_search")
+        self.assertEqual(verify(obj, c), 25)
+
+    def test_legacy_certificate_and_maximin_claim(self):
+        obj = load(ROOT / "examples/courtyard.json")
+        self.assertEqual(verify(obj, load(ROOT / "evidence/v1-courtyard.json")), 9)
+        c = solve(obj)
+        c["objective"]["minimum_net"] = "0"
+        with self.assertRaises(ValueError):
+            verify(obj, c)

@@ -13,7 +13,7 @@ LETTERS = "ABCDEF"
 GROUPS = ("1", "2", "3", "4", "5", "6", "envoi")
 DEFAULT = ["BE", "DC", "FA"]
 WORD = r"[^\W_]+(?:['-][^\W_]+)*"
-PHRASE = re.compile(rf"{WORD}(?: +{WORD})*")
+PHRASE = re.compile(rf"{WORD}(?:[ \t]+{WORD})*")
 TRANS = str.maketrans({"’": "'", "‘": "'", "‐": "-", "‑": "-"})
 GAP = "⟦write⟧"
 
@@ -41,6 +41,9 @@ def lexicon(spec):
     if not isinstance(spec, dict):
         raise ValueError("metadata must be a JSON object")
     title = spec.get("title")
+    lang = spec.get("lang", "en")
+    if not isinstance(lang, str) or not re.fullmatch(r"[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*", lang):
+        raise ValueError("lang must be a language tag such as en or fr-CA")
     words = spec.get("words")
     if not isinstance(title, str) or not title.strip() or len(title.splitlines()) != 1:
         raise ValueError("give the poem a one-line title")
@@ -64,7 +67,7 @@ def lexicon(spec):
         for entry in [word, *others]:
             if not isinstance(entry, str) or not PHRASE.fullmatch(fold(entry)):
                 raise ValueError(f"{key} needs words separated by spaces, got {entry!r}")
-            value = fold(entry)
+            value = " ".join(fold(entry).split())
             if value in owners:
                 raise ValueError(f"{entry!r} already belongs to {owners[value]}")
             owners[value] = key
@@ -76,7 +79,15 @@ def read_draft(path):
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     if len(lines) < 2 or lines[0] != MAGIC:
         raise ValueError("missing #!returning-words/1 header")
-    spec = json.loads(lines[1])
+    def distinct(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate metadata key {key!r}")
+            result[key] = value
+        return result
+
+    spec = json.loads(lines[1], object_pairs_hook=distinct)
     lexicon(spec)
     groups = {}
     group = None
@@ -96,10 +107,10 @@ def read_draft(path):
 
 
 def trim_end(line):
-    end = len(line.rstrip())
-    while end and unicodedata.category(line[end - 1]).startswith("P"):
+    end = len(line)
+    while end and (line[end - 1].isspace() or unicodedata.category(line[end - 1]).startswith("P")):
         end -= 1
-    return line[:end].rstrip()
+    return line[:end]
 
 
 def occurrences(text, spellings, terminal=False):
@@ -143,13 +154,58 @@ def proof(spec, groups):
     return errors, variants
 
 
-def scaffold(spec):
+def manuscript(spec, groups):
     lines = [MAGIC, json.dumps(spec, ensure_ascii=False)]
-    for group, row in slots(spec):
-        lines.extend(["", f"%% {group}"])
-        for pair in row:
-            lines.append(" ".join([GAP, *[spec["words"][LETTERS.index(k)] for k in pair]]))
+    for group in GROUPS:
+        lines.extend(["", f"%% {group}", *groups[group]])
     return "\n".join(lines) + "\n"
+
+
+def restore(spec, reading_path):
+    # The clean edition uses a blank line between title and stanzas. Keep all
+    # verse indentation; discard only the empty lines that separate sections.
+    blocks = []
+    block = []
+    for line in reading_path.read_text(encoding="utf-8-sig").splitlines():
+        if line.strip():
+            if line.startswith("%% "):
+                raise ValueError("a reading-copy line cannot start with the reserved %% section marker")
+            block.append(line)
+        elif block:
+            blocks.append(block)
+            block = []
+    if block:
+        blocks.append(block)
+    if len(blocks) != 8 or len(blocks[0]) != 1:
+        raise ValueError("reading copy needs a one-line title and seven blank-separated stanzas")
+    revised = dict(spec, title=blocks[0][0])
+    lexicon(revised)
+    return manuscript(revised, dict(zip(GROUPS, blocks[1:])))
+
+
+def compare(spec, groups, other_path, letter):
+    revised, after = read_draft(other_path)
+    if revised["words"] != spec["words"] or revised["envoi"] != spec["envoi"]:
+        raise ValueError("collation requires the same six words and envoi order")
+    if spec["title"] != revised["title"]:
+        print(f"Title  − {spec['title']}\n       + {revised['title']}")
+    changes = 0
+    for group, row in slots(spec):
+        old, new = groups[group], after[group]
+        if len(old) != len(row) or len(new) != len(row):
+            raise ValueError(f"§{group}: restore the expected line count before collating by position")
+        for idx, (pair, (_, before), (_, current)) in enumerate(zip(row, old, new), 1):
+            if before != current and (letter is None or letter in pair):
+                print(f"§{group}.{idx}  {pair}\n  − {before}\n  + {current}")
+                changes += 1
+    print(f"{changes} changed verse lines" + (f" in the {letter} route" if letter else ""))
+
+
+def scaffold(spec):
+    words = dict(zip(LETTERS, spec["words"]))
+    groups = {g: [" ".join([GAP, *(words[k] for k in pair)]) for pair in row]
+              for g, row in slots(spec)}
+    return manuscript(spec, groups)
 
 
 def edition(spec, groups, fmt):
@@ -160,7 +216,7 @@ def edition(spec, groups, fmt):
     esc = html.escape
     blocks = "".join("<section>" + "".join(f"<div>{esc(line)}</div>" for line in s) + "</section>" for s in stanzas)
     return f"""<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{esc(spec.get('lang', 'en'))}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <style>
 :root{{color-scheme:light}}body{{background:#f8f5ec;color:#242828;margin:0}}
@@ -184,13 +240,22 @@ def run():
     new = commands.add_parser("new", help="create an editable 39-line manuscript")
     new.add_argument("path", type=Path)
     new.add_argument("--title", required=True)
+    new.add_argument("--lang", default="en", help="language tag for the reading edition")
     new.add_argument("--words", nargs=6, required=True)
     new.add_argument("--envoi", nargs=3, default=DEFAULT, metavar="PAIR")
     for name, helptext in (("score", "show the end-word route"), ("proof", "check the draft"),
                            ("trace", "read one returning word across the poem"),
-                           ("export", "typeset a checked manuscript")):
+                           ("export", "typeset a checked manuscript"),
+                           ("restore", "bring an edited plain-text reading copy back into a draft"),
+                           ("collate", "compare two drafts line by line on the same route")):
         cmd = commands.add_parser(name, help=helptext)
         cmd.add_argument("path", type=Path)
+        if name == "restore":
+            cmd.add_argument("reading", type=Path, help="edited plain-text edition")
+            cmd.add_argument("output", type=Path, help="new draft; original preserved")
+        if name == "collate":
+            cmd.add_argument("revised", type=Path)
+            cmd.add_argument("--letter", choices=list(LETTERS), help="compare only this route")
         if name == "trace":
             cmd.add_argument("letter", choices=list(LETTERS))
         if name == "export":
@@ -198,11 +263,17 @@ def run():
             cmd.add_argument("--format", choices=("txt","html"), required=True)
     args = parser.parse_args()
     if args.cmd == "new":
-        spec = dict(title=args.title, words=args.words, envoi=args.envoi, variants={})
+        spec = dict(title=args.title, lang=args.lang, words=args.words, envoi=args.envoi, variants={})
         lexicon(spec)
         write_new(args.path, scaffold(spec))
         return 0
     spec, groups = read_draft(args.path)
+    if args.cmd == "restore":
+        write_new(args.output, restore(spec, args.reading))
+        return 0
+    if args.cmd == "collate":
+        compare(spec, groups, args.revised, args.letter)
+        return 0
     if args.cmd == "score":
         print("   ".join(f"{k} {w}" for k, w in zip(LETTERS, spec["words"])))
         for g, row in slots(spec):
