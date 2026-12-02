@@ -68,6 +68,10 @@ def main():
         whitespace.write_bytes(b"(;FF[4]GN[First\r\nsecond]N[soft\\\nwrap]C[a\tb\n\rc])")
         ws = json.loads(run("audit", whitespace))["games"][0][0]["properties"]
         assert (ws["GN"], ws["N"], ws["C"]) == (["First second"], ["softwrap"], ["a b\nc"])
+        for breaks in (b"\r\n\r", b"\n\r\n", b"\r\n\\\n\r", b"\n\r\\\r\n\n"):
+            multiple = b"(;FF[4]GN[a"+breaks+b"b]C[a"+breaks+b"b])"
+            props = states(multiple)[0].props
+            assert props["GN"] == ["a  b"] and props["C"] == ["a\n\nb"]
         ws_out = work / "typed-export.sgf"
         run("extract", whitespace, ws_out)
         assert whitespace.read_bytes()[1:-1] in ws_out.read_bytes()

@@ -7,7 +7,7 @@ import re
 SPACE = re.compile(rb"[ \t\r\n\v\f]*")
 IDENT = re.compile(rb"[A-Z]+")
 DELIM = re.compile(rb"[\\\]]")
-ESCAPE = re.compile(rb"\\(\r\n|\n\r|[\s\S])")
+VALUE_TOKEN = re.compile(rb"\\(\r\n|\n\r|[\s\S])|\r\n|\n\r|[\r\n]")
 
 
 class Syntax(ValueError):
@@ -103,8 +103,14 @@ TEXT = {"C", "GC"}
 
 def decode(values, codec):
     def text(key, raw):
-        raw = ESCAPE.sub(lambda m: b"" if m[1] in (b"\r\n", b"\n\r", b"\r", b"\n") else m[1], raw)
-        value = raw.decode(codec).replace("\r\n", "\n").replace("\n\r", "\n").replace("\r", "\n")
+        def unescape(match):
+            escaped = match[1]
+            if escaped is None:
+                return b"\\n"
+            if escaped.startswith((b"\\r", b"\\n")):
+                return b""
+            return escaped
+        value = VALUE_TOKEN.sub(unescape, raw).decode(codec)
         if key in SIMPLE_TEXT or key in TEXT:
             value = re.sub(r"[\t\v\f]", " ", value)
             if key in SIMPLE_TEXT:
