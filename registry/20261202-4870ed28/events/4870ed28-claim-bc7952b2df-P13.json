@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "双槽迁居",
+  "category": "G",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P13",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1610,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "系统程序员重放双候选地址哈希的放置过程",
+  "main_user_action": "系统程序员重放双候选地址哈希的放置过程",
+  "core_mechanism": "寻找增广搬迁路并在无解时提取超容量局部连通分量的可验见证",
+  "inputs_outputs": "键及两处候选→表、移动轨迹或不足证书",
+  "distinct_from_related_projects": [
+    "一般哈希探测没有局部容量不可行证书"
+  ],
+  "project_path": "eviction-atlas--4870ed28--p13",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

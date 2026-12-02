@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "卒徒",
+  "category": "B",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P12",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1609,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "玩家对弈三线六卒棋，调阅机器历次失败后改变的选择",
+  "main_user_action": "玩家对弈三线六卒棋，调阅机器历次失败后改变的选择",
+  "core_mechanism": "失败回溯消除 matchbox 着法，持久训练记录与精确博弈 oracle 并列，支持重玩",
+  "inputs_outputs": "玩家落子与训练种子→完整棋局、学习履历和复盘",
+  "distinct_from_related_projects": [
+    "普通棋类 AI 无失败棋盒学习可观察机制"
+  ],
+  "project_path": "pawn-apprentice--4870ed28--p12",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

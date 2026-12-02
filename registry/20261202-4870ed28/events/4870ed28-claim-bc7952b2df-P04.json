@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "周期交织",
+  "category": "F",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P04",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1601,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "交叉试验设计者比较顺序残留偏差",
+  "main_user_action": "交叉试验设计者比较顺序残留偏差",
+  "core_mechanism": "Williams 序列与循环拉丁方在一阶前序作用及退出下的可估性与偏差比较",
+  "inputs_outputs": "处理数、后效、退出→平衡矩阵和对比风险",
+  "distinct_from_related_projects": [
+    "普通平衡分配不检查有向前序及脱落后的估计"
+  ],
+  "project_path": "period-braid--4870ed28--p04",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

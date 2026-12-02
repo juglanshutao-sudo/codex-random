@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "终端能力谱",
+  "category": "C",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P08",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1605,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "终端维护者检查两份 terminfo 源的继承变更影响",
+  "main_user_action": "终端维护者检查两份 terminfo 源的继承变更影响",
+  "core_mechanism": "解析并比较 tic 在隔离数据库编译前后各终端别名的最终能力及继承扩散",
+  "inputs_outputs": "源文件、终端列表→受影响的终端与能力、值变化",
+  "distinct_from_related_projects": [
+    "terminal-loom 执行单个参数串，本项做继承源变化的编译前后影响分析"
+  ],
+  "project_path": "cap-inheritance--4870ed28--p08",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

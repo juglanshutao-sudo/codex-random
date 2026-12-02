@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "上传三联单",
+  "category": "C",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P07",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1604,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "打包者在 Debian 上传前核对 changes 引用的工件目录",
+  "main_user_action": "打包者在 Debian 上传前核对 changes 引用的工件目录",
+  "core_mechanism": "按 Debian 多个校验段的文件键连接声明尺寸、散列和真实字节，追溯声明互相矛盾及本地缺件",
+  "inputs_outputs": ".changes 与目录→逐工件跨段诊断和状态码",
+  "distinct_from_related_projects": [
+    "通用 BagIt 清单无 Debian Files 的 section/priority 与多校验段一致性"
+  ],
+  "project_path": "upload-triptych--4870ed28--p07",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

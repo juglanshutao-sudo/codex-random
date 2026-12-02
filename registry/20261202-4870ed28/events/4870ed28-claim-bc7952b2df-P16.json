@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "逆栈频码",
+  "category": "G",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P16",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1613,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "系统学习者压缩字节串并逐步逆解",
+  "main_user_action": "系统学习者压缩字节串并逐步逆解",
+  "core_mechanism": "静态整频模型与字节归一化 rANS 状态栈，含可交换二进制帧与复算轨迹",
+  "inputs_outputs": "字节样本→模型帧、恢复字节、状态记录",
+  "distinct_from_related_projects": [
+    "前缀码用树路径，rANS 用可逆整数状态与边流"
+  ],
+  "project_path": "stack-frequency--4870ed28--p16",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

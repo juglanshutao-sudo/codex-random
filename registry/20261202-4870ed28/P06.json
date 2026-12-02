@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "测试余迹",
+  "category": "C",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P06",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1603,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "测试维护者预演移除测试上下文",
+  "main_user_action": "测试维护者预演移除测试上下文",
+  "core_mechanism": "从 coverage.py JSON 反演行到上下文集合，判断失去最后执行见证与仍有替代测试的行",
+  "inputs_outputs": "带 contexts 的真实报告、选择器→逐行剩余证据",
+  "distinct_from_related_projects": [
+    "LCOV 合并与补丁覆盖没有测试删除反事实"
+  ],
+  "project_path": "context-remnant--4870ed28--p06",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

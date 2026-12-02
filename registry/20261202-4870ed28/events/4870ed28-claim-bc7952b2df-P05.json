@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "署名迁移簿",
+  "category": "C",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P05",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1602,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "仓库维护者比较同一批 commit 的两份 mailmap",
+  "main_user_action": "仓库维护者比较同一批 commit 的两份 mailmap",
+  "core_mechanism": "按同一原始作者集合构造前后规范身份的分裂合并流及见证提交",
+  "inputs_outputs": "仓库、版本范围、两张映射→身份流与提交证据",
+  "distinct_from_related_projects": [
+    "改写历史或计数排行均未给出双侧见证流"
+  ],
+  "project_path": "byline-roll--4870ed28--p05",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "等努力计数林",
+  "category": "F",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P03",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1600,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "收藏调查者以共同抽样量比较两个类别频数表",
+  "main_user_action": "收藏调查者以共同抽样量比较两个类别频数表",
+  "core_mechanism": "精确无放回稀释曲线，用同等努力检测丰富度排序翻转",
+  "inputs_outputs": "频数表、样本量→稀释曲线及逆转见证",
+  "distinct_from_related_projects": [
+    "重捕推断未知个体；本项估计已知有限表的等努力类别数"
+  ],
+  "project_path": "count-canopy--4870ed28--p03",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}

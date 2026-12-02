@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "配对投签簿",
+  "category": "F",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P02",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1599,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "实验设计者重排同一组固定潜在结果",
+  "main_user_action": "实验设计者重排同一组固定潜在结果",
+  "core_mechanism": "配对投签与全平衡投签的精确零分布对照，在保留边际值的配对改变下一类错误大小",
+  "inputs_outputs": "固定成对结局→两种检验的大小与观察证书",
+  "distinct_from_related_projects": [
+    "频率拟合的对象是值；本项比较条件随机化空间"
+  ],
+  "project_path": "pairflip-ledger--4870ed28--p02",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:46:21.982170+00:00"
+}
