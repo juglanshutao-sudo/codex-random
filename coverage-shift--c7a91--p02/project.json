@@ -24,7 +24,7 @@
   "project_path": "coverage-shift--c7a91--p02",
   "owner": "/root/p02",
   "version": "3.0.0",
-  "status": "review",
+  "status": "已完成",
   "entrypoint": "study.py",
   "run": "python study.py run --out my-study",
   "evidence": [
@@ -45,10 +45,16 @@
   ],
   "result": "在声明范围内获得支持",
   "demo": "evidence/reference/coverage.png",
-  "review": "reviews/review_method.md",
+  "review": "reviews/README.md",
   "reviews": [
     "reviews/review_literature.md",
     "reviews/review_method.md",
     "reviews/review_replay.md"
+  ],
+  "stage": "V3",
+  "independent_review_records": [
+    "reviews/final-literature.md",
+    "reviews/final-method.md",
+    "reviews/final-replay.md"
   ]
 }

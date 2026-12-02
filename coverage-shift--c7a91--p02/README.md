@@ -95,3 +95,5 @@ python study.py replay --seed 115621 --block 0 --shift 1 --include-reference --o
 维护入口是 [study.py](study.py)。元数据列出负责人、版本、复现入口和证据位置。[project.json](project.json)
 
 原创源码、说明及模拟生成物采用 MIT 许可。参考论文保留原作者权利，项目未引入第三方研究数据。[LICENSE](LICENSE)
+
+[最终独立复验与首轮问题记录](reviews/README.md)
