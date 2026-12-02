@@ -188,12 +188,16 @@
       "title": "环针谱",
       "category": "D",
       "owner": "/root/p13",
-      "status": "V1 已冻结，独立评审与修正中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null,
-      "source_commit": "c9a7e031213a15bd820076d1823b043911e82f56",
-      "evidence": "README.md"
+      "reviews": [
+        "reviews/final.md",
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": "1dbf4b04f7c5618f621708ba2c53c953b2171aa5",
+      "source_commit": "1dbf4b04f7c5618f621708ba2c53c953b2171aa5",
+      "evidence": "evidence/visual/tidepool.pdf",
+      "demand_evidence": "evidence/design.md"
     },
     "P14": {
       "directory": "inkdie--13021313--p14",

@@ -5,8 +5,8 @@
   "category": "D",
   "purpose": "Proofread continuous-round crochet designs and print a hook-side worksheet and parent stitch chart.",
   "core_mechanism": "Expand nested repeats with source spans and occurrence paths; consume ordered previous-round stitch tops and emit bidirectional ancestry and cyclic traversal.",
-  "status": "V3 ready for release verification",
-  "version": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
+  "version": "3.0",
   "keywords": [
     "crochet",
     "round notation",
@@ -17,5 +17,6 @@
   "directory": "stitchround--13021313--p13",
   "run": "stitchround.py",
   "demo": "demo/print.html",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "1dbf4b04f7c5618f621708ba2c53c953b2171aa5"
 }
