@@ -10,13 +10,14 @@ assert.equal(state.actions.length,0);
 act('z1');act('draw');act('draw');
 assert.equal(state.load,12);
 assert.deepEqual(S.census(state),[3,4,0,3]);
+assert.deepEqual(S.outlook(state),{n:10,fault:3,draw:99,sieve:135,bank:120});
 fail('z2');act('bank');act('z2');act('sieve');
 assert.equal(state.sieves,1);assert.equal(state.shift,2);assert.equal(state.load,0);
 assert.equal(state.bags[2].length,11);
 act('draw');act('draw');act('bank');act('draw');act('z0');act('draw');act('bank');
 assert.equal(state.done,true);assert.equal(state.bank,25);fail('draw');
 assert.deepEqual(S.restore(S.pack(state)),state);
-for(const bad of [{},null,{...S.pack(state),actions:[...state.actions,'draw']},{...S.pack(state),actions:['draw','z1']},{...S.pack(state),seed:'不合规则'}])
+for(const bad of [{},null,{...S.pack(state),actions:[...state.actions,'draw']},{...S.pack(state),actions:['draw','z1']},{...S.pack(state),seed:'不合规则'},{...S.pack(state),mode:['gale']},{...S.pack(state),mode:undefined}])
   assert.throws(()=>S.restore(bad));
 const empty=S.initial('TINY');empty.bags=[[2],[],[]];S.step(empty,'draw');
 assert.deepEqual([empty.done,empty.bank,empty.ledger.at(-1).reason],[true,6,'empty']);
@@ -46,6 +47,10 @@ for(const [mode,m] of Object.entries(S.modes)) for(const [policy,v] of Object.en
         const dest=ratings.indexOf(Math.max(...ratings));
         if(dest!==s.zone) S.step(s,'z'+dest);
       }
+      const o=S.outlook(s);
+      const bag=s.bags[s.zone];
+      assert.equal(o.draw,bag.reduce((sum,t)=>sum+(t===3?0:s.load+S.gains[t]),0));
+      assert.equal(o.sieve,bag.reduce((sum,t)=>sum+s.load+S.gains[t],0));
       const act=s.load>=v.threshold || (s.load>0 && s.bank+s.load>=m.quota)?'bank':
         (s.load>=v.protect && s.sieves>0?'sieve':'draw');
       S.step(s,act);

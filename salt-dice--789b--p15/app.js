@@ -7,7 +7,7 @@
   try {
     const saved=localStorage.getItem(key);
     if(saved) game=Salt.restore(JSON.parse(saved));
-  } catch { storageMessage='上次航记无法读取；请导出航记以保留进度。'; }
+  } catch { storageMessage='未能读取本地航记。可从「航记与设置」打开备份续航。'; }
   let playback=null;
   const state=()=>playback?playback.view:game;
   const prefix=n=>String(n).padStart(2,'0');
@@ -34,7 +34,7 @@
     $('shift').textContent=s.done?'航程结束':'第 '+prefix(s.shift)+' / '+prefix(m.shifts)+' 班';
     $('lock').textContent=s.done?m.name+'难度':(s.locked?'已入场，本班固定勘探区':'选区后取样，首次取样锁定本班地区');
     $('regions').replaceChildren(...Salt.regions.map((region,i)=>{
-      const b=document.createElement('button');b.innerHTML='<span class="zonecode">'+prefix(i+1)+'</span>'+region.name+'<small>'+region.en+'</small>';
+      const b=document.createElement('button');const odds=Salt.outlook(s,i); b.innerHTML='<span class="zonecode">'+prefix(i+1)+'</span>'+'<span>'+region.name+'</span><small>'+(odds.n?'塌陷 '+odds.fault+'/'+odds.n:'袋空')+'</small>';
       b.setAttribute('aria-pressed',String(i===s.zone));b.disabled=!!playback || s.done || s.locked || !s.bags[i].length;
       b.onclick=()=>{if(i!==s.zone){act('z'+i);$('regions').children[i].focus();}};return b;
     }));
@@ -50,7 +50,10 @@
       $('bank').textContent='封存 '+s.load+' 份';$('bank').disabled=!!playback || !s.load;
       $('draw').disabled=!!playback;
       $('sieve').textContent='用筛取样　·　余 '+s.sieves+' 包';$('sieve').disabled=!!playback || !s.sieves;
-      $('sieveHint').textContent='花 1 包保住本次塌陷的盐样，可继续采。全程不补给。';
+      const o=Salt.outlook(s);
+      $('sieveHint').textContent=s.sieves?'本抽免塌陷损失。无论抽到什么都花 1 包，用后余 '+(s.sieves-1)+' 包，后续 '+(m.shifts-s.shift)+' 班不补给。':'筛料用尽，接下来的班次只能普通取样或封存。';
+      const rows=[['立即封存',o.bank,'保留筛料'],['普通取样',o.draw,'遇塌陷本班结束'],['用筛取样',o.sieve,s.sieves?'花 1 包，遇塌陷可继续':'筛料用尽']];
+      $('outlook').innerHTML=rows.map(([label,num,tip])=>'<div><b>'+label+'</b><span>'+(label==='用筛取样' && !s.sieves?'—':(num/o.n).toFixed(2)+' 份')+'</span><small>'+tip+'</small></div>').join('')+'<p>按剩余 '+o.n+' 枚逐枚等权计算，只看这次行动后的平均可保收获。封存确定入库；两种取样尚未入库。</p>';
     }
     $('end').hidden=!s.done;
     if(s.done){
@@ -60,13 +63,14 @@
     const last=s.events.at(-1),lastShift=s.ledger.at(-1);
     let note=last?eventText(last):'第一步：选一个勘探区，再取样。盐样一旦封存就安全。';
     if(last && lastShift?.reason==='empty' && last.shift===lastShift.shift) note+=' 样袋已空，自动封存 '+lastShift.kept+' 份。';
-    $('notice').textContent=(storageMessage?storageMessage+' ':'')+note;
+    $('notice').textContent=note; $('storage').textContent=storageMessage; $('storage').hidden=!storageMessage;
     $('entries').textContent=s.events.length+' 条';
     $('history').replaceChildren(...s.events.slice().reverse().map(e=>{const li=document.createElement('li');li.textContent=eventText(e);return li;}));
     $('stamp').textContent=m.name+' / '+s.seed;
     $('reviewNav').hidden=!playback;
     if(playback){
       $('progress').textContent='重放 '+playback.cursor+' / '+playback.data.actions.length;
+      $('continueReplay').disabled=s.done;
       $('prev').disabled=!playback.cursor;$('next').disabled=playback.cursor===playback.data.actions.length;
     }
   }
@@ -82,9 +86,13 @@
   }
   $('draw').onclick=()=>act('draw');$('bank').onclick=()=>act('bank');$('sieve').onclick=()=>act('sieve');
   const review=document.createElement('div');review.id='reviewNav';review.hidden=true;
-  review.innerHTML='<strong id="progress"></strong><button id="prev">上一步</button><button id="next">下一步</button><button id="exitReplay">返回航程</button>';
+  review.innerHTML='<strong id="progress"></strong><button id="prev">上一步</button><button id="next">下一步</button><button id="continueReplay">从此步续航</button><button id="exitReplay">返回航程</button>';
   $('regions').before(review);$('prev').onclick=()=>seek(-1);$('next').onclick=()=>seek(1);
   $('exitReplay').onclick=()=>{playback=null;render();$('settings').focus();};
+  $('continueReplay').onclick=()=>{
+    show('从此步续航','<p>将以重放的当前步骤开始操作，并替换此浏览器的当前航程。</p><button id="confirmResume" class="primary">替换进度并续航</button>');
+    $('confirmResume').onclick=()=>{game=Salt.restore(Salt.pack(playback.view));playback=null;storageMessage='';persist();$('dialog').close();render();$('draw').focus();};
+  };
   function show(title,content){
     $('dlgTitle').textContent=title;$('dlgBody').innerHTML=content;
     if(!$('dialog').open) $('dialog').showModal();
@@ -92,7 +100,7 @@
   $('close').onclick=()=>$('dialog').close();
   $('rules').onclick=()=>show('勘探规则','<p><b>选区。</b>每班可到一个地区，第一次取样后锁定。同一区的样袋贯穿整次航程，抽走的样本不放回。</p><p><b>取样。</b>盐花值 1 份，晶簇值 3 份，盐核值 6 份。图版列出每类剩余枚数。分数是条件风险：剩余塌陷数除以袋中总数。</p><p><b>封存。</b>主动封存把本班收获永久入库，结束这一班。普通取样遇塌陷会失去本班全部收获，并结束本班。样袋耗尽时，存活的收获自动封存。</p><p><b>筛料。</b>在抽取前决定用筛，无论抽到什么都消耗一包。如果抽到塌陷，本班收获保留且可以继续。航程内不补给。</p><p><b>交割。</b>最后一班结束（或所有袋已空）后，以累计封存是否达到合同目标判定胜负。通过「航记与设置」可比较三个难度或重放航程。</p>');
   $('settings').onclick=()=>{
-    show('航记与设置','<p>当前航程自动保存在本浏览器。可将种子、难度和动作导出，供他人逐步重放。</p><button id="export">导出当前航记</button><button id="watch">重放当前航程</button><label for="file">打开航记以重放</label><input id="file" type="file" accept=".json,application/json"><p role="alert" id="dlgErr"></p><hr><label for="mode">新航程难度</label><select id="mode"></select><p id="modeDesc"></p><label for="seed">新航程种子（1–32 位英文、数字、- 或 _）</label><input id="seed" type="text" maxlength="32" spellcheck="false"><button id="fresh">生成种子</button><button id="restart" class="primary">替换进度并开航</button>');
+    show('航记与设置','<p>允许本地存储时自动保存。导出航记可在另一浏览器重放或从选定步骤续航。</p><button id="export">导出当前航记</button><button id="watch">重放当前航程</button><label for="file">打开航记以重放</label><input id="file" type="file" accept=".json,application/json"><p role="alert" id="dlgErr"></p><hr><label for="mode">新航程难度</label><select id="mode"></select><p id="modeDesc"></p><label for="seed">新航程种子（1–32 位英文、数字、- 或 _）</label><input id="seed" type="text" maxlength="32" spellcheck="false"><button id="fresh">生成种子</button><button id="restart" class="primary">替换进度并开航</button>');
     const mode=$('mode'),seed=$('seed');seed.value=game.seed;
     for(const [k,m] of Object.entries(Salt.modes)){const option=document.createElement('option');option.value=k;option.textContent=m.name;mode.append(option);}
     mode.value=game.mode;
@@ -107,9 +115,15 @@
     };
     $('watch').onclick=()=>startReplay(Salt.pack(game));
     $('file').onchange=async e=>{
-      const file=e.target.files[0];if(!file)return;
-      try{if(file.size>64000) throw Error('航记文件超过 64 KB');startReplay(JSON.parse(await file.text()));}
-      catch{$('dlgErr').textContent='航记格式或动作顺序无效，当前进度已保留。';}
+      const input=e.target,file=input.files[0];if(!file)return;
+      $('dlgErr').textContent='';
+      try{
+        if(file.size>64000) throw Error('航记文件超过 64 KB');
+        const content=await file.text();
+        if(!input.isConnected || !$('dialog').open || input.files[0]!==file) return;
+        startReplay(JSON.parse(content));
+      }
+      catch{if(input.isConnected && $('dialog').open && input.files[0]===file) $('dlgErr').textContent='航记格式或动作顺序无效，当前进度已保留。';}
     };
   };
   new ResizeObserver(()=>{if(!state().done) drawPlate($('plate'),state().zone);}).observe($('plate'));

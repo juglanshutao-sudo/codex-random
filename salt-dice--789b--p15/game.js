@@ -35,7 +35,7 @@ const Salt = (() => {
     return bag;
   }
   function initial(seed,mode='charter') {
-    if(typeof seed!=='string' || !/^[A-Za-z0-9_-]{1,32}$/.test(seed) || !Object.hasOwn(modes,mode)) throw Error('种子或难度不合规则');
+    if(typeof seed!=='string' || !/^[A-Za-z0-9_-]{1,32}$/.test(seed) || typeof mode!=='string' || !Object.hasOwn(modes,mode)) throw Error('种子或难度不合规则');
     const m=modes[mode];
     const bags=regions.map((r,i)=>shuffled(seed+'|'+i, r.counts.map((n,t)=>n+(t===3?m.extra:0))));
     return {seed,mode,bags,zone:0,locked:false,shift:1,routeStart:0,bank:0,load:0,sieves:m.sieves,
@@ -43,6 +43,14 @@ const Salt = (() => {
   }
   function census(s,zone=s.zone) {
     return s.bags[zone].reduce((acc,t)=>(acc[t]++,acc),[0,0,0,0]);
+  }
+  // Numerators for expected recoverable holdings after just one action.
+  // Enumeration includes loss of the entire held load on each unguarded fault.
+  function outlook(s,zone=s.zone) {
+    const counts=census(s,zone);
+    const n=counts.reduce((a,b)=>a+b,0);
+    const gain=counts.reduce((a,b,t)=>a+b*gains[t],0);
+    return {n,fault:counts[3],draw:gain+s.load*(n-counts[3]),sieve:gain+s.load*n,bank:s.load*n};
   }
   function settle(s,reason) {
     const lost=reason==='fault'?s.load:0;
@@ -90,11 +98,11 @@ const Salt = (() => {
     return {format:'salt-expedition/1',seed:s.seed,mode:s.mode,actions:[...s.actions]};
   }
   function restore(data) {
-    if(!data || data.format!=='salt-expedition/1' || !Array.isArray(data.actions) || data.actions.length>512) throw Error('无法读取这份航记');
+    if(!data || typeof data.mode!=='string' || data.format!=='salt-expedition/1' || !Array.isArray(data.actions) || data.actions.length>512) throw Error('无法读取这份航记');
     const s=initial(data.seed,data.mode);
     for(const a of data.actions) step(s,a);
     return s;
   }
-  return {regions,types,gains,modes,initial,census,step,pack,restore};
+  return {regions,types,gains,modes,initial,census,outlook,step,pack,restore};
 })();
 if(typeof module!=='undefined') module.exports=Salt;
