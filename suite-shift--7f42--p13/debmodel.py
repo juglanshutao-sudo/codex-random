@@ -4,6 +4,7 @@ from __future__ import annotations
 import gzip
 import lzma
 import re
+import zlib
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
@@ -68,8 +69,14 @@ def compare(a, b):
 def validate_version(value):
     if not re.fullmatch(VERSION, value):
         raise ValueError(f"invalid Debian version {value!r}")
-    if ":" in value and not re.match(r"^[0-9]+:", value):
-        raise ValueError(f"invalid epoch in {value!r}")
+    if ":" in value:
+        epoch, remainder = value.split(":", 1)
+        digits = epoch.lstrip("0")
+        if (not epoch.isdigit() or len(digits) > 10 or
+                (len(digits) == 10 and digits > "2147483647")):
+            raise ValueError(f"invalid epoch in {value!r}")
+        if not re.match(r"[0-9]", remainder):
+            raise ValueError(f"upstream version must start with a digit in {value!r}")
     if "-" in value and not re.fullmatch(r"[A-Za-z0-9+.~]+", value.rsplit("-", 1)[1]):
         raise ValueError(f"invalid Debian revision in {value!r}")
     return value
@@ -186,8 +193,11 @@ def parse(text, arch="amd64"):
 def read(path, arch):
     path = Path(path)
     opener = {".xz": lzma.open, ".gz": gzip.open}.get(path.suffix, open)
-    with opener(path, "rt", encoding="utf-8") as stream:
-        return parse(stream.read(), arch)
+    try:
+        with opener(path, "rt", encoding="utf-8") as stream:
+            return parse(stream.read(), arch)
+    except (OSError, ValueError, EOFError, lzma.LZMAError, zlib.error) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 class Universe:

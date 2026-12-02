@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from debmodel import Universe, compare, parse, read
-from suite_shift import analyze, changed
+from suite_shift import analyze, changed, publish
 
 FIX = ROOT / "examples"
 SCRIPT = ROOT / "suite_shift.py"
@@ -99,6 +99,83 @@ class CLI(unittest.TestCase):
             os.link(a, link)
             self.assertEqual(cli("compare", a, b, "libgcc-s1", "-o", link).returncode, 2)
             self.assertEqual(gzip.decompress(a.read_bytes()), original)
+
+    def test_replay_validates_both_outputs_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a, b = root / "before", root / "after"
+            a.write_bytes((FIX / "real/bookworm.Packages").read_bytes())
+            b.write_bytes((FIX / "real/trixie.Packages").read_bytes())
+            export, out = root / "old.Packages", root / "old.json"
+            export.write_bytes(b"prior export")
+            out.write_bytes(b"prior report")
+            symlink = root / "input-symlink"
+            symlink.symlink_to(a)
+            hardlink = root / "input-hardlink"
+            os.link(b, hardlink)
+            alias = root / "output-hardlink"
+            os.link(export, alias)
+            hashes = {p: p.read_bytes() for p in (a, b, export, out)}
+            for first, second in [(export, a), (symlink, out), (export, hardlink),
+                                  (export, alias), (export, export), (export, root),
+                                  (export, root / "no-parent/report"), (root, out)]:
+                result = cli("replay", a, b, "liblzma-dev", "--apply", "liblzma5",
+                             "--export", first, "-o", second)
+                self.assertEqual(result.returncode, 2, (first, second, result.stderr))
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual({p: p.read_bytes() for p in hashes}, hashes, (first, second))
+            retry = cli("replay", a, b, "liblzma-dev", "--apply", "liblzma5", "--export", export, "-o", out)
+            self.assertEqual(retry.returncode, 0, retry.stderr)
+            self.assertFalse(json.loads(out.read_text())["result"]["ok"])
+            self.assertFalse(Universe(read(export, "amd64")).solve("liblzma-dev")["ok"])
+
+    def test_second_publish_failure_rolls_back_first(self):
+        from unittest.mock import patch
+        replace = os.replace
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / "Packages", Path(tmp) / "report.json"
+            second.write_text("old report")
+            def fail_second(source, dest):
+                if dest == second:
+                    raise OSError("simulated failed second publication")
+                return replace(source, dest)
+            for existed in [False, True]:
+                if existed:
+                    first.write_text("old index")
+                with patch("suite_shift.os.replace", side_effect=fail_second):
+                    with self.assertRaisesRegex(OSError, "second publication"):
+                        publish([(first, "new index"), (second, "new report")], [])
+                self.assertEqual(first.exists(), existed)
+                if existed:
+                    self.assertEqual(first.read_text(), "old index")
+                self.assertEqual(second.read_text(), "old report")
+                self.assertEqual(set(Path(tmp).iterdir()), {first, second} if existed else {second})
+
+    def test_corrupt_and_truncated_compressed_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for ext, pack in (("xz", lzma.compress), ("gz", gzip.compress)):
+                path = Path(tmp) / ("index." + ext)
+                for payload in (b"bad", pack(stanza("aa").encode())[:-7]):
+                    path.write_bytes(payload)
+                    r = cli("compare", path, path, "aa")
+                    self.assertEqual(r.returncode, 2, r.stderr)
+                    self.assertIn(str(path), r.stderr)
+                    self.assertNotIn("Traceback", r.stderr)
+
+    def test_version_epoch_requires_valid_upstream(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "Packages"
+            for version in ["1:", "1:foo", "1:~rc", "2147483648:2"]:
+                for text in [stanza("ab", version), stanza("ab", fields=f"Depends: ab (= {version})")]:
+                    p.write_text(text)
+                    result = cli("compare", p, p, "ab")
+                    self.assertEqual(result.returncode, 2, (version, result.stdout))
+                    self.assertIn(version, result.stderr)
+            for version in ["1:1:2", "00000000000000001:1-1", "2147483647:3"]:
+                p.write_text(stanza("ab", version))
+                result = cli("compare", p, p, "ab")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["before"]["plan"]["ab"], version)
 
     def test_bad_batch_and_initially_broken(self):
         a, b = (FIX / "lab" / f"{s}.Packages" for s in ("before", "after"))

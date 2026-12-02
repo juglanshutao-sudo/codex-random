@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 
 from debmodel import Universe, read
@@ -113,20 +114,50 @@ def analyze(before, after, target, batch, essential):
             "subsets": [table[i] for i in sorted(table)]}
 
 
-def write_output(path, content, inputs):
-    if path is None:
-        sys.stdout.write(content)
-        return
-    path = Path(path)
-    if any(path.resolve() == p.resolve() or (path.exists() and path.samefile(p)) for p in inputs):
-        raise ValueError("output must be distinct from inputs and other outputs")
-    with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as tmp:
+def publish(outputs, inputs):
+    """Stage every file before replacing any. Restore old files on an ordinary publish error."""
+    protected = list(inputs)
+    for path, _ in outputs:
+        if path is None:
+            continue
+        if any(os.path.realpath(path) == os.path.realpath(other) or
+               (path.exists() and other.exists() and path.samefile(other)) for other in protected):
+            raise ValueError(f"{path}: output aliases an input or another output")
+        if not path.parent.is_dir():
+            raise ValueError(f"{path}: output directory does not exist")
+        if os.path.lexists(path) and not path.is_file():
+            raise ValueError(f"{path}: expected a regular file destination")
+        protected.append(path)
+
+    with ExitStack() as cleanup:
+        staged = []
+        for path, data in outputs:
+            if path is None:
+                continue
+            temp = Path(cleanup.enter_context(tempfile.TemporaryDirectory(dir=path.parent)))
+            new = temp / "new"
+            new.write_text(data, encoding="utf-8")
+            old = None
+            if os.path.lexists(path) and len(outputs) > 1:
+                old = temp / "old"
+                os.link(path, old, follow_symlinks=False)
+            staged.append((path, new, old))
+        published = []
         try:
-            tmp.write(content)
-            tmp.flush()
-            os.replace(tmp.name, path)
-        finally:
-            Path(tmp.name).unlink(missing_ok=True)
+            for path, new, old in staged:
+                os.replace(new, path)
+                published.append((path, old))
+            for path, data in outputs:
+                if path is None:
+                    sys.stdout.write(data)
+                    sys.stdout.flush()
+        except OSError:
+            for path, old in reversed(published):
+                if old is None:
+                    path.unlink()
+                else:
+                    os.replace(old, path)
+            raise
 
 
 def run(args):
@@ -137,7 +168,7 @@ def run(args):
     base = {"schema": "suiteshift/1", "target": args.target, "architecture": args.arch,
             "essential": "include" if args.include_essential else "ignore",
             "input_sha256": [hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.before, args.after)]}
-    inputs = [args.before, args.after]
+    outputs = []
     if args.command == "compare":
         batch = available if args.batch is None else changes_only(args.batch, available)
         base.update(analyze(before, after, args.target, batch, args.include_essential))
@@ -146,12 +177,10 @@ def run(args):
         mixed = migrate(before, after, names)
         base.update({"apply": names, "result": Universe(mixed).solve(args.target, args.include_essential)})
         if args.export:
-            if args.output and args.output.resolve() == args.export.resolve():
-                raise ValueError("JSON and Packages outputs must be distinct")
             content = "\n\n".join(mixed[n].stanza() for n in sorted(mixed)) + "\n"
-            write_output(args.export, content, inputs)
-            inputs.append(args.export)
-    write_output(args.output, json.dumps(base, indent=2, ensure_ascii=False) + "\n", inputs)
+            outputs.append((args.export, content))
+    outputs.append((args.output, json.dumps(base, indent=2, ensure_ascii=False) + "\n"))
+    publish(outputs, [args.before, args.after])
 
 
 def main():

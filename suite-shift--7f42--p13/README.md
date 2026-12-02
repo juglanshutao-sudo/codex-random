@@ -20,7 +20,7 @@ Bookworm 的开发包精确依赖 `liblzma5 (= 5.4.1-1+deb12u1)`。迁移前见�
 - `compare BEFORE AFTER TARGET [--batch NAME ...]`。先从 BEFORE 开始，选中的二进制名字整个替换为 AFTER 对应记录，也可新增或移除。批次之外的名字始终来自 BEFORE。省略批次时选取所有建模字段有差异的二进制名字。每批最多 12 个，最多 4096 种迁移。较大批次会明确报错，可指定要调查的名字。
 - `replay BEFORE AFTER TARGET --apply NAME ... [--export Packages] [-o REPORT]`。省略迁移集合即可查询基线。导出只保留求解所需关系，用于独立求解。它没有软件包文件或下载所需元数据。
 - 输入为 UTF-8 的 Packages，可带 .gz 或 .xz。默认 `--arch amd64`，接受该架构和 all。同名只允许一条记录，包括 Architecture: all 和 native 的重名。TARGET 必须在两份输入之一以真实包名出现。两端都找不到的名字按输入错误处理。
-- 两个命令默认忽略 Essential 的隐式依赖，与 Dose 的 `--deb-ignore-essential` 对齐。用 `--include-essential` 可要求共安装所有出现的 Essential: yes 包。二进制仓库摘录难以代表完整基础系统，请据实际仓库解释。命令成功计算即退出 0（包括算出 broken），输入错误退出 2。JSON 默认写 stdout。
+- 两个命令默认忽略 Essential 的隐式依赖，与 Dose 的 `--deb-ignore-essential` 对齐。用 `--include-essential` 可要求共安装所有出现的 Essential: yes 包。二进制仓库摘录难以代表完整基础系统，请据实际仓库解释。同时写 Packages 和 JSON 时先校验两个目标并准备两份内容，再分别原子替换。普通发布错误会恢复已替换的文件；两个路径之间的系统崩溃可能留下不同批次的产物。命令成功计算即退出 0（包括算出 broken），输入错误退出 2。JSON 默认写 stdout。
 - 报告含两份输入文件的 SHA256。掩码从 0 开始，第 i 位对应 `batch[i]`，`subsets` 按掩码排序。每个子集都实际求解。状态分为 regression、installable、initially-broken、repaired。基线已经损坏时没有回归原因，基线可装且全批可装时仍可看到中途失败组合。`reason_samples` 记录最多 20 个不同的死路原因；完整失败可用所列迁移名 replay 再交 Dose 求解。
 
 ## 从失败找到一起迁移的包
