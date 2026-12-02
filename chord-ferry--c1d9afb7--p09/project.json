@@ -1,0 +1,33 @@
+{
+  "project_id": "20261201-c1d9afb7-P09",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P09",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "玩家在声部限制下完成终止式",
+  "core_mechanism": "有限声部移动和共同音规则构成回合解题",
+  "inputs_outputs": "和弦手牌 → 声部与结局",
+  "title": "和声渡口 · Chord Ferry",
+  "directory": "chord-ferry--c1d9afb7--p09",
+  "main_user_action": "选票、预览三条声部、启航或撤回，寻找最低移动费用。",
+  "keywords": [
+    "声部连接",
+    "和弦",
+    "有限预算",
+    "共同音",
+    "回合解谜"
+  ],
+  "technical_form": "离线静态网页 / 原生 Web Audio",
+  "status": "V1 待独立审查",
+  "version": "V1",
+  "run": "python3 -m http.server 8090 --bind 127.0.0.1",
+  "entry": "index.html",
+  "demo": "evidence/desktop.png",
+  "evidence": [
+    "evidence/route-proof.json",
+    "evidence/browser.json",
+    "evidence/desktop.png",
+    "evidence/mobile.png"
+  ],
+  "exploratory": false
+}
