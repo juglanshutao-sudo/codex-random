@@ -99,8 +99,14 @@ function render() {
   $('control').hidden=cursor!==null;$('replayBar').hidden=cursor===null;
   if(cursor!==null) {
     $('replayState').textContent='复盘 · 第 '+cursor+' / '+game.moves.length+' 手';
+    const last=v.moves.at(-1);
+    const moveLabel=last?rec(last,cursor-1).label:'';
+    $('replayCaption').textContent=!legal.length && last
+      ? who(cursor-1)+'在 '+moveLabel+' 切下最后一刀。'+who(cursor)+'没有合法切口，'+who(cursor-1)+'获胜。'
+      : last?who(cursor-1)+'切开 '+moveLabel+'。还有 '+legal.length+' 个合法切口。':'初始剖面，共 '+legal.length+' 个合法切口。';
     $('prev').disabled=cursor===0;$('next').disabled=cursor===game.moves.length;
   }
+  $('studyEntry').hidden=legal.length!==0;
   selectionView();
 }
 function markWin() {
@@ -142,7 +148,7 @@ document.addEventListener('keydown',event=>{
   n.focus();
 });
 function modal(title,html) {
-  clearTimeout(timer);$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;
+  clearTimeout(timer);$('dialog').classList.remove('study-dialog');$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;
   if(!$('dialog').open) $('dialog').showModal();
 }
 $('dismiss').onclick=()=>$('dialog').close();
@@ -183,5 +189,46 @@ $('replays').onclick=()=>{
       message='已逐手校验并载入 '+game.moves.length+' 手棋谱。';render();scheduleAI();
     } catch(error) {$('ioState').textContent='导入失败：'+error.message+'。当前对局已保留。';event.target.value='';}
   };
+};
+function moveName(m) {return letter(m.r)+'·'+pad(m.x);}
+function studyFrame(sample,variant) {
+  const {before,actual,alternative,index,startValue}=sample;
+  const move=variant==='actual'?actual:alternative;
+  const after=E.play(before,move.r,move.x);
+  const score=E.value(after), replies=E.moves(after);
+  const actor=who(index), opponent=who(index+1);
+  const left=move.x-move.lo, right=move.hi-move.x;
+  $('studyFrame').innerHTML='<div class="study-move"><b>'+moveName(move)+'　'+left+' 格 + '+right+' 格</b><span>局面值 '+startValue+' → '+score+'</span></div><div id="studyRock"></div><p id="studyReason"></p><div id="studyReplies"></div>';
+  const illustration=buildRow(E.segments(after)[move.r],replies,false);
+  illustration.querySelector('[data-x="'+move.x+'"]').classList.add('study-cut');
+  $('studyRock').append(illustration);
+  const proof=$('studyReplies');
+  if (score!==0) {
+    const counter=E.best(after);
+    $('studyReason').textContent='这刀把必胜局面交给了'+opponent+'。对方可以切 '+moveName(counter)+'，将局面值从 '+score+' 变为 0。';
+  } else if (!replies.length) {
+    $('studyReason').textContent='这刀之后，'+opponent+'没有合法切口。'+actor+'切下最后一刀，立即获胜。';
+  } else {
+    $('studyReason').textContent='这刀保住了胜机。'+opponent+'还有 '+replies.length+' 种应对，每一种都让'+actor+'有办法继续控制最后一刀。';
+    proof.innerHTML='<label for="studyReply">试算对方的下一手</label><select id="studyReply"></select><p id="studyAnswer" aria-live="polite"></p>';
+    for (const [i,reply] of replies.entries()) $('studyReply').add(new Option(moveName(reply)+'　'+(reply.x-reply.lo)+' + '+(reply.hi-reply.x)+' 格',String(i)));
+    const explain=()=>{
+      const reply=replies[Number($('studyReply').value)], response=E.play(after,reply.r,reply.x), answer=E.best(response);
+      const retained=E.play(response,answer.r,answer.x);
+      $('studyAnswer').textContent=opponent+'切 '+moveName(reply)+' 后，'+actor+'可回切 '+moveName(answer)+'。'+(E.moves(retained).length?'局面值再次归零。':'对方再无合法切口，这就是最后一刀。');
+    };
+    $('studyReply').onchange=explain;explain();
+  }
+  for(const button of document.querySelectorAll('[data-variant]')) button.setAttribute('aria-pressed',String(button.dataset.variant===variant));
+}
+$('studyOpen').onclick=()=>{
+  const sample=E.lesson(game);if(!sample)return;
+  const number=sample.index+1, actor=who(sample.index);
+  const summary=sample.missed?'首次错过胜机':'双方都守住了已有胜机';
+  const detail=sample.missed?'当时'+actor+'可以控制最后一刀。切换下方两种走法，观察给对方留下的局面。':'第 '+number+' 手是本局首次成功保胜的切割，看看对方接下来能怎么走。';
+  modal('本局胜机','<div class="study-head"><span class="kicker">'+E.sections[game.level].name+' · 第 '+number+' 手 · '+actor+'</span><h3>'+summary+'</h3><p>'+detail+'</p></div><div class="variants" aria-label="走法对照"><button data-variant="actual">实战切法</button>'+(sample.missed?'<button data-variant="alternative">保胜切法</button>':'')+'</div><div id="studyFrame"></div><p class="study-foot">局面值为 0 时，轮到落子的一方无法保证获胜。推演只用于复盘，原棋谱保留所有实战着手。</p>');
+  $('dialog').classList.add('study-dialog');
+  for(const button of document.querySelectorAll('[data-variant]')) button.onclick=()=>studyFrame(sample,button.dataset.variant);
+  studyFrame(sample,'actual');
 };
 render();scheduleAI();

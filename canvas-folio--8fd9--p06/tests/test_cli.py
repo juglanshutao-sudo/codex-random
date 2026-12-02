@@ -105,6 +105,80 @@ class PublishTest(unittest.TestCase):
         p.symlink_to(self.src)
         self.invalid("symbolic link")
 
+    def test_old_inventory_has_no_navigation_tree(self):
+        del self.data["toc"]
+        report = self.build()
+        self.assertNotIn("toc", report)
+        doc = json.loads((self.out / "manifest.json").read_text())
+        self.assertNotIn("structures", doc)
+        self.assertEqual(report, self.cli("check", self.out))
+
+    def test_nested_mixed_members_and_reorder(self):
+        old = self.data["toc"]["items"].pop(0)
+        self.data["toc"]["items"].insert(
+            0,
+            {
+                "key": "field-sequence",
+                "label": {"en": ["Field sequence"]},
+                "items": ["b-recto", old],
+            },
+        )
+        before = self.build()
+        first = json.loads((self.out / "manifest.json").read_text())
+        self.out = self.root / "new-order"
+        for page in self.data["pages"]:
+            page["order"] = 4 - page["order"]
+        after = self.build()
+        second = json.loads((self.out / "manifest.json").read_text())
+        self.assertEqual(first["structures"], second["structures"])
+        self.assertEqual(first["items"], list(reversed(second["items"])))
+        self.assertEqual(before["toc"], after["toc"])
+        self.assertEqual(after["toc"], self.data["toc"])
+
+    def test_dangling_page_ref_and_retry(self):
+        section = self.data["toc"]["items"][0]
+        section["items"].append("unknown-leaf")
+        self.invalid("toc.items[0].items[2]: unknown page")
+        section["items"].pop()
+        self.assertEqual(self.build(), self.cli("check", self.out))
+
+    def test_duplicate_section_key(self):
+        self.data["toc"]["items"][1]["key"] = self.data["toc"]["items"][0]["key"]
+        self.invalid("duplicate range key")
+
+    def test_empty_section(self):
+        self.data["toc"]["items"][1]["items"] = []
+        self.invalid("expected chapter or page entries")
+
+    def test_duplicate_ref_in_one_section(self):
+        self.data["toc"]["items"][1]["items"] *= 2
+        self.invalid("duplicate page in section")
+
+    def test_malformed_generated_range_diagnostics(self):
+        self.build()
+        path = self.out / "manifest.json"
+        original = path.read_text()
+        for mutation, error in [
+            ("external", "unexpected Canvas namespace"),
+            ("local", "unknown page key"),
+            ("stub", "missing label"),
+            ("id", "duplicate range key"),
+        ]:
+            with self.subTest(mutation=mutation):
+                doc = json.loads(original)
+                sections = doc["structures"][0]["items"]
+                ref = sections[0]["items"][0]
+                if mutation == "external":
+                    ref["id"] = "https://foreign.example/canvas/a-recto"
+                elif mutation == "local":
+                    ref["id"] = ref["id"].replace("a-recto", "missing")
+                elif mutation == "stub":
+                    del sections[0]["label"]
+                else:
+                    sections[0]["id"] = sections[1]["id"]
+                path.write_text(json.dumps(doc))
+                self.assertIn(error, self.cli("check", self.out, ok=False))
+
     def test_no_overwrite(self):
         self.out.mkdir()
         (self.out / "original").write_text("existing")

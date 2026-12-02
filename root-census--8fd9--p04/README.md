@@ -56,7 +56,7 @@ python3 -B verify_certificate.py results/stress-certificates.jsonl
 
 ## 哪些输入使精确运算变重
 
-28 个压力输入包含 38 个不同根位置。其解析答案与独立回读均通过。[冻结预案](STRESS_DESIGN.md) · [压力实验原始表](results/stress.csv) · [逐根证书](results/stress-certificates.jsonl)
+28 个压力输入分别计数后共有 38 条根位置记录，跨输入去重后有 15 个不同坐标。其解析答案与独立回读均通过。[冻结预案](STRESS_DESIGN.md) · [压力实验原始表](results/stress.csv) · [逐根证书](results/stress-certificates.jsonl)
 
 | 控制实验 | 观测的变化 |
 |---|---|

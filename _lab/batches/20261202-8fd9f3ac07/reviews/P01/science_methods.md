@@ -68,3 +68,55 @@ for k in (2,8,20):
 ```
 
 签署 `/root/science_methods`。
+
+## V3 最终方法复核
+
+**通过，M1 已关闭。** 审查版本 `1b535c3cce1b91119666fa4dc8eab2619119b0ce`。在该提交的独立归档中重跑前述 V1 脚本及 `python3 -B -m unittest -q`，16 项测试通过。V3 保留了原协议的固定样本量结果，并补报区间跨度。三个固定样本量的平均跨度 231.53、38.60、13.48 与 V1 复核完全一致。
+
+执行 `python3 -B gap_sweep.py /tmp/gap.csv` 和 `python3 -B serial.py sequential-study --out /tmp/seq`，60 个缺口设计、24 个查看位置与方法的组合、760 行停抽轨迹，三份 CSV 与归档逐字节一致。另用下面的容斥计算独立检查全程覆盖，避免复用开发者的动态规划。每个查看点发生漏盖，等价于该时点之前的所有标签都在一个低号范围内；不同查看点的这些范围嵌套，因此可直接计数其交集。24 个全程覆盖分子与单次覆盖、平均跨度全部一致。N=20 时普通与分摊预算程序停抽的覆盖条数分别为 264/380 与 332/380。N=100 十次查看的全程覆盖率由 78.88% 增至 97.56%，最后一次平均跨度由 29.92 增至 60.38。范围限定为均匀无放回抽样、已定最大查看次数；观察过程与假设相符。
+
+下面是独立复核代码，从本项目目录以 `python3 -B` 运行。
+
+~~~python
+import csv,itertools,math
+from fractions import Fraction as F
+from functools import lru_cache
+C=math.comb; P=math.perm
+rows=lambda f:list(csv.DictReader(open("evidence/"+f+".csv")))
+@lru_cache(None)
+def upper(m,k,alpha):
+    u=m
+    while F(C(m,k),C(u+1,k))>alpha: u+=1
+    return u
+for r in rows("gap-placement"):
+    a=int(r["first_missing"]); frame=[i for i in range(1,101) if not a<=i<a+40]; k=8
+    probs=[F(C(j,k-1),C(60,k)) for j in range(k-1,60)]
+    m=frame[k-1:]; u=[upper(i,k,F(1,20)) for i in m]
+    err=[i-100 for i in m]; corrected=[F(9*i,8)-101 for i in m]
+    stats=[sum(p*x for p,x in zip(probs,stat)) for stat in [err,[x*x for x in err],corrected,[x*x for x in corrected],[q>=100 for q in u],[q-x for q,x in zip(u,m)]]]
+    assert stats==[F(r[f]) for f in ("max_bias","max_mse","corrected_bias","corrected_mse","coverage","mean_width")]
+for r in rows("sequential"):
+    n,k,alpha=int(r["n"]),int(r["look"]),F(r["local_alpha"])
+    cut=[max((m for m in range(j,n+1) if F(C(m,j),C(n,j))<=alpha),default=j-1) for j in range(1,k+1)]
+    total=P(n,k); joint=0
+    # Inclusion-exclusion across sets "first j labels all fall within its cutoff".
+    for m in range(k+1):
+        for lks in itertools.combinations(range(1,k+1),m):
+            v=1; prev=0
+            for j in lks:
+                space=cut[j-1]-prev
+                v*=P(space,j-prev) if space>=j-prev else 0
+                prev=j
+            joint+=(-1)**m*v*P(n-prev,k-prev)
+    assert joint==int(r["all_look_hits"]) and F(joint,total)==F(r["joint_coverage"])
+    assert total-P(cut[-1],k)==int(r["look_hits"])
+    width=sum(F(C(m-1,k-1),C(n,k))*(upper(m,k,alpha)-m) for m in range(k,n+1))
+    assert width==F(r["mean_width"])
+for r in rows("stopping"):
+    a,b=int(r["first"]),int(r["second"]); alpha=F(1,5) if r["method"]=="per_look" else F(1,10)
+    u,v=upper(a,1,alpha),upper(max(a,b),2,alpha); fixed=(u>=20,v>=20)
+    assert [u,v,int(fixed[0]),int(fixed[1]),int(fixed[0] if a<=4 else fixed[1]),int(all(fixed))]==[int(r[f]) for f in ("upper_first","upper_second","hit_first","hit_second","hit_stopped","hit_both")]
+print("60 gap frameworks; 24 inclusion-exclusion joint coverages and widths; 760 stopping paths passed")
+~~~
+
+最终签署 `/root/science_methods`，2026-12-02 UTC。

@@ -9,6 +9,8 @@ from collections import Counter
 from pathlib import Path
 
 from bitmap_font import read_font
+from proof_archive import load, pbm, proof_bytes, seal
+from proof_diff import compare
 
 
 def bounds(points):
@@ -78,17 +80,6 @@ def audit(font, copy, width, height, x_start, baseline, step):
             "missing": dict(missing), "lines": lines, "rows_hex": [r.hex() for r in pixels]}
 
 
-def proof_bytes(report):
-    if report.get("format") != "glyph-ration/1":
-        raise ValueError("无法识别校样格式")
-    w, h = report["screen"]
-    screen_size(f"{w}x{h}")
-    rows = [bytes.fromhex(s) for s in report["rows_hex"]]
-    if len(rows) != h or any(len(row) != (w + 7) // 8 for row in rows):
-        raise ValueError("存档的位图尺寸不符")
-    return f"P4\n{w} {h}\n".encode() + b"".join(rows)
-
-
 def atomic_write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as file:
@@ -110,6 +101,13 @@ def summary(report):
               f"裁掉 {line['clipped']} px  缺字 {', '.join(missing) or '无'}")
 
 
+def open_proof(path):
+    report, bits = load(path)
+    if report["format"] == "glyph-ration/1":
+        print(f"{path.name}：旧版存档无像素摘要，已复核逐字汇总。", file=sys.stderr)
+    return report, bits
+
+
 def main():
     parser = argparse.ArgumentParser(description="字模点验 · 单色嵌入式显示 UTF-8 校样")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -125,6 +123,11 @@ def main():
     show = sub.add_parser("show", help="重读保存的校样，可导出 1:1 PBM")
     show.add_argument("report", type=Path)
     show.add_argument("--pbm", type=Path)
+    diff = sub.add_parser("diff", help="比较同屏旧稿与新稿")
+    diff.add_argument("before", type=Path)
+    diff.add_argument("after", type=Path)
+    diff.add_argument("--pbm", type=Path, help="仅显示点亮或熄灭的位置")
+    diff.add_argument("--strict", action="store_true", help="缺字次数或同行裁切增加时返回 3")
     args = parser.parse_args()
     try:
         if args.cmd == "check":
@@ -139,16 +142,25 @@ def main():
                 raise ValueError("输出路径与输入重合")
             report = audit(font, c, w, h, args.x, base, step)
             report["sources"] = {"bdf": [args.font.name, digest(f)], "utf8": [args.copy.name, digest(c)]}
+            seal(report)
             atomic_write(args.out, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
             summary(report)
             return 3 if args.strict and (report["missing"] or any(l["clipped"] for l in report["lines"])) else 0
-        report = json.loads(args.report.read_text(encoding="utf-8"))
-        pbm = proof_bytes(report)
+        if args.cmd == "diff":
+            old, old_bits = open_proof(args.before)
+            new, new_bits = open_proof(args.after)
+            if args.pbm and args.pbm.resolve() in (args.before.resolve(), args.after.resolve()):
+                raise ValueError("PBM 路径与存档重合")
+            changed, regression = compare(old, new, old_bits, new_bits)
+            if args.pbm:
+                atomic_write(args.pbm, pbm(*old["screen"], changed))
+            return 3 if args.strict and regression else 0
+        report, bits = open_proof(args.report)
+        if args.pbm and args.pbm.resolve() == args.report.resolve():
+            raise ValueError("PBM 路径与存档重合")
         summary(report)
         if args.pbm:
-            if args.pbm.resolve() == args.report.resolve():
-                raise ValueError("PBM 路径与存档重合")
-            atomic_write(args.pbm, pbm)
+            atomic_write(args.pbm, pbm(*report["screen"], bits))
         return 0
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"字模点验：{exc}", file=sys.stderr)
