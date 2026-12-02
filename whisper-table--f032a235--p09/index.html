@@ -6,15 +6,15 @@
 <p class="lede">Arrange the guests. Send two secrets to the right ears.</p></div>
 <div class="picker"><label for="level">Invitation</label><select id="level"></select></div></div>
 <div class="layout"><section class="play" aria-label="Seating and playback">
-<div class="board" id="board"><div class="orbit" aria-hidden="true"></div><div class="still"><canvas id="still" width="480" height="260" aria-hidden="true"></canvas><i id="table-status"></i></div><div id="seats"></div></div>
-<div class="board-foot"><span id="instruction" role="status"></span><div class="legend"><span>↻ Clockwise</span><span>↺ Counterclockwise</span><span>· Hold</span></div></div>
+<div id="summary" aria-label="Invitation conditions"></div><div class="board" id="board"><div class="orbit" aria-hidden="true"></div><div class="still"><canvas id="still" width="480" height="260" aria-hidden="true"></canvas><i id="table-status"></i></div><div id="seats"></div></div>
+<div class="board-foot"><span id="instruction" role="status"></span><div class="legend"><span>› Clockwise</span><span>‹ Counterclockwise</span><span>– Hold</span></div></div>
 <div class="transport"><div class="beats" aria-label="Playback position"></div><button class="primary" id="advance"></button></div>
 </section><aside aria-label="Invitation details"><div class="goals-head"><span class="kicker">The invitation</span></div><h2>Your conditions</h2><ol id="goals"></ol>
 <div class="trace"><div class="trace-head"><h3>Whisper trail</h3><span id="beat-count"></span></div><div id="trail" aria-live="polite"></div></div>
 </aside></div><footer><span>Each guest forwards each secret once.</span><button id="restart">Restore opening seats</button></footer></main>
 <dialog id="rules"><form method="dialog"><button class="close" aria-label="Close rules">×</button></form><p class="kicker">At the table</p><h2>How to play</h2><ol class="rules">
 <li><b>Choose the neighbors.</b> Tap two place cards to swap them. Alma, the host, stays in seat 1.</li>
-<li><b>Read the three marks.</b> Each guest’s card shows their direction on beats 1, 2 and 3. ↻ sends clockwise, ↺ sends counterclockwise, and · waits.</li>
+<li><b>Read the three marks.</b> Each guest’s card shows their direction on beats 1, 2 and 3. › sends clockwise, ‹ sends counterclockwise, and – waits.</li>
 <li><b>Pass each secret once.</b> Everyone sends all their unforwarded secrets before anyone receives. A newly heard secret can travel on the next beat. Hearing it again never renews the right to send.</li>
 <li><b>Meet all three conditions.</b> Deliver Ruby and Pearl by their deadlines. Keep the forbidden secret from its named guest through beat 3.</li>
 </ol><p>Use the beat controls to revisit a delivery. Choose “Edit seats” to try a different arrangement.</p></dialog>

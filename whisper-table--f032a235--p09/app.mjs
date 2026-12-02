@@ -4,7 +4,7 @@ import {drawStill,portrait} from './drawing.mjs';
 
 const $=id=>document.getElementById(id);
 const storeKey='whisper-table/replay-v1';
-const marks={'+':'↻','-':'↺','.':'·'};
+const marks={'+':'›','-':'‹','.':'–'};
 const actions={'+':'clockwise','-':'counterclockwise','.':'hold'};
 const glyph=['◆','○'];
 const fmtNum=n=>String(n).padStart(2,'0');
@@ -28,7 +28,7 @@ levels.forEach((l,i)=>{const o=new Option(fmtNum(i+1)+' · '+l.title,l.id);picke
 picker.addEventListener('change',()=>{const l=levels.find(l=>l.id===picker.value);apply(makeReplay(l,l.start,0));update();});
 function seatClick(chair) {
   if(beat!==0||chair===0)return;
-  if(selected===null){selected=chair;instruction='Choose a second guest to swap with '+guests[seats[chair]]+'.';}
+  if(selected===null){selected=chair;instruction='Choose a partner for '+guests[seats[chair]]+'. '+level.directions[seats[chair]].split('').map((d,i)=>(i+1)+' '+actions[d]).join(' · ')+'.';}
   else if(selected===chair){selected=null;instruction='Selection cleared. Choose two guests to swap.';}
   else {
     const a=guests[seats[selected]],b=guests[seats[chair]];
@@ -52,12 +52,18 @@ function showSeats(frame) {
     b.append(canvas);
     const name=document.createElement('span');name.className='seat-name';name.textContent=guests[person];b.append(name);
     const marksEl=document.createElement('span');marksEl.className='marks';
-    score.forEach((d,i)=>{const s=document.createElement('span');s.className='mark'+(beat===i+1?' active':'');s.textContent=marks[d];marksEl.append(s);});b.append(marksEl);
+    score.forEach((d,i)=>{const s=document.createElement('span');s.className='mark'+(beat===i+1?' active':'');s.textContent=marks[d];s.dataset.beat=i+1;s.title='Beat '+(i+1)+' · '+actions[d];marksEl.append(s);});b.append(marksEl);
     const hand=document.createElement('span');hand.className='hand';
     if(held.length) {
       for(const t of held){const s=document.createElement('span');s.className=t===0?'ruby':'pearl';s.textContent=glyph[t]+' '+topics[t]+' ';hand.append(s);}
     }else hand.textContent=person===0?'FIXED HOST':'';
-    b.append(hand);b.addEventListener('click',()=>seatClick(chair));into.append(b);
+    b.append(hand);
+    const roles=frame.messages.flatMap(({from,to,topic})=>{
+      if(from===person)return ['Send '+glyph[topic]];
+      if(to===person)return ['Hear '+glyph[topic]];
+      return [];
+    });
+    if(roles.length){const badge=document.createElement('span');badge.className='route-role';badge.textContent=roles.join(' · ');b.append(badge);}b.addEventListener('click',()=>seatClick(chair));into.append(b);
   });
 }
 function goalRow(icon,kind,label,detail,status,fail) {
@@ -70,6 +76,8 @@ function goalRow(icon,kind,label,detail,status,fail) {
   li.append(content);return li;
 }
 function renderGoals(frame) {
+  const {who:avoid,topic:secret}=level.forbid;
+  $('summary').textContent=level.goals.map(({who,by},t)=>topics[t]+' → '+guests[who]+' ≤ '+by).concat(topics[secret]+' avoids '+guests[avoid]).join('   /   ');
   const ol=$('goals');ol.replaceChildren();
   level.goals.forEach(({who,by},t)=>{
     const first=frame.heard[who][t];

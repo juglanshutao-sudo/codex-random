@@ -62,6 +62,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
         for _ in range(3):
             page.locator('#advance').click()
         assert page.locator('.result').inner_text() == 'Invitation fulfilled.'
+        assert 'already heard' in page.locator('#trail').inner_text()
+        assert page.locator('.route-role').count() == 2
         screenshot(page, 'resolved.png')
         page.reload()
         assert page.locator('.result').inner_text() == 'Invitation fulfilled.'
@@ -89,8 +91,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
         mobile=phone.new_page()
         mobile.goto(page.url)
         mobile.locator('.seat-name').first.wait_for()
+        assert mobile.locator('#summary').bounding_box()['y'] < mobile.locator('#board').bounding_box()['y'] < 844
+        assert 'Ruby avoids Cleo' in mobile.locator('#summary').inner_text()
         screenshot(mobile,'mobile.png')
         mobile.locator('[data-chair="2"]').tap()
+        assert '1 counterclockwise' in mobile.locator('#instruction').inner_text()
         mobile.locator('[data-chair="3"]').tap()
         assert mobile.locator('.seat-name').all_text_contents()[2:4] == ['Cleo','Felix']
         mobile.locator('#advance').tap()
