@@ -69,6 +69,21 @@
     "path": "aisle-ledger--18dc73--p04"
   },
   {
+    "title": "报警游程实验室",
+    "summary": "对二元观测的整数反射 CUSUM 与连续缺陷规则做吸收状态的有理数传播，按有限时正常误报上限选阈值并评估暂态脉冲。",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "alarm-runlength--60acf055--p04/project.json",
+    "source_sha256": "204b62a93f58c8e221c26653a1afbaa7fde1abea2c7e9c8b06ab96aebe86c256",
+    "project_id": "20261201-60acf055-P04",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/study/grid.csv",
+    "run": "python -B alarm.py study examples/shift.json",
+    "batch_id": "20261201-60acf055",
+    "path": "alarm-runlength--60acf055--p04"
+  },
+  {
     "title": "Album Balance",
     "summary": "连贯专辑整体整合响度和逐轨true peak共同约束单一增益并复测",
     "category": "C",
@@ -2093,6 +2108,20 @@
     "run": "python play.py replay examples/03-lost-majority.json --coach",
     "batch_id": "20261201-228c491e5f",
     "path": "crease-parliament--228c491e5f--p11"
+  },
+  {
+    "title": "Crofton Gauge · 栅格周长量规",
+    "summary": "连续几何逐姿态采样、四族全线交叉计数与带线距权重的离散 Crofton 积分",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "crofton-gauge--60acf055--p03/project.json",
+    "source_sha256": "ee40950dc817c0252beb8a4fbfc149dee403378f6e8a66011b6fec3be423b567",
+    "project_id": "20261201-60acf055-P03",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-cli.txt",
+    "batch_id": "20261201-60acf055",
+    "path": "crofton-gauge--60acf055--p03"
   },
   {
     "title": "穿越曲线 · Crossing Curve",
@@ -9961,6 +9990,21 @@
     "path": "resistance-ledger--33bd978d--p01"
   },
   {
+    "title": "截止线前，要重启吗？",
+    "summary": "在硬截止时间与固定重启开销下精确连乘独立运行时长的生存概率，并用路径枚举复核。",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "restart-horizon--60acf055--p02/project.json",
+    "source_sha256": "da643e3c9e11942fcefb8a3a778aa87af7d9c5ed2d29aa9b6c5acb21d5e5be56",
+    "project_id": "20261201-60acf055-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/mixed.txt",
+    "run": "python3 -B restart.py case examples/bimodal.csv --deadline 12 --cost 8",
+    "batch_id": "20261201-60acf055",
+    "path": "restart-horizon--60acf055--p02"
+  },
+  {
     "title": "重试采石场",
     "summary": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
     "category": "C",
@@ -11508,6 +11552,21 @@
     "run": "python3 spillway.py run examples/pressure.json --args 101 -41 23 --timeline --trace",
     "batch_id": "20261201-6e0609a3",
     "path": "spillway-ir--6e0609a3--p16"
+  },
+  {
+    "title": "Spin Window · 有限伊辛环的热化窗口",
+    "summary": "枚举有限铁磁环，按相同单点预算传播两种马尔可夫核的完整概率分布，比较能量、磁化与总变差的入带时间。",
+    "category": "F",
+    "status": "已完成并通过独立复验",
+    "source": "spin-window--60acf055--p01/project.json",
+    "source_sha256": "59f96b2eba2e7e1c0eccc9068462c4630c12fe3205f2772dee4d18b7a0ba60ef",
+    "project_id": "20261201-60acf055-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/readings.png",
+    "run": "python3 -B spin_window.py --study examples/study.json --out run-study",
+    "batch_id": "20261201-60acf055",
+    "path": "spin-window--60acf055--p01"
   },
   {
     "title": "转瞬印社 · Spindle Atlas",

@@ -493,9 +493,10 @@
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · completed。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练 [体验](../../trail-likelihood--8fd9--p12/evidence/trail-review.png) [审查](../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
 - [Word Pair Atelier · 双语词对齐工作台](../../word-pair-atelier--bcb7c28963--p11/) · 审查中。含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性 [体验](../../word-pair-atelier--bcb7c28963--p11/evidence/heldout-score.json)
 
-## 工程与科研（190）
+## 工程与科研（194）
 
 - [Aisle Ledger · 巷道拣选巡回](../../aisle-ledger--18dc73--p04/) · 已完成 · 独立复验通过。BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估 [体验](../../aisle-ledger--18dc73--p04/evidence/detours.json) [审查](../../aisle-ledger--18dc73--p04/docs/retest.md)
+- [报警游程实验室](../../alarm-runlength--60acf055--p04/) · 已完成并通过独立复验。对二元观测的整数反射 CUSUM 与连续缺陷规则做吸收状态的有理数传播，按有限时正常误报上限选阈值并评估暂态脉冲。 [体验](../../alarm-runlength--60acf055--p04/evidence/study/grid.csv) [审查](../../alarm-runlength--60acf055--p04/REVIEW.md)
 - [Alias Observatory](../../alias-observatory--e9485e--p01/) · 研发与独立评审通过。异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验 · aliasing、active sampling、experimental design [体验](../../alias-observatory--e9485e--p01/evidence/v1/recovery.png) [审查](../../alias-observatory--e9485e--p01/docs/reviews/)
 - [别名表的重建成本 · Alias Toll](../../alias-toll--a9e47c31--p01/) · 已通过独立评审与复验。整数别名表与前缀二分的构造和查询成本分解 [体验](../../alias-toll--a9e47c31--p01/evidence/focus-report.txt) [审查](../../alias-toll--a9e47c31--p01/docs/review-p04.md)
 - [短弧量规 · Arc Calipers](../../arc-calipers--d87c50--p03/) · 已完成。从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 · partial arc、coordinate metrology、circle fitting、uncertainty [体验](../../arc-calipers--d87c50--p03/evidence/summary.csv) [审查](../../arc-calipers--d87c50--p03/REVIEW.md)
@@ -526,6 +527,7 @@
 - [资源拥塞排程 · Congestion Calendar](../../congestion-calendar--f032a235--p02/) · 已交付 · 独立终验通过。串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较 [体验](../../congestion-calendar--f032a235--p02/results/j30-summary.txt) [审查](../../congestion-calendar--f032a235--p02/reviews/README.md)
 - [守恒缺读账本 · Countergap Ledger](../../countergap-ledger--18dc73--p01/) · 已完成 · 独立复验通过。历史单小时相位权重、容量截断后的整数分摊和固定总量的逐时锐界 · 累计读数、守恒、缺测、时序分解、可辨识性 [体验](../../countergap-ledger--18dc73--p01/evidence/example.csv) [审查](../../countergap-ledger--18dc73--p01/docs/retest.md)
 - [缺卡归因 · coupon-cabinet](../../coupon-cabinet--b7f31--p02/) · 研发及独立复验通过。带权子集整数动态规划、均匀计数链及种子化逐卡抽样 [体验](../../coupon-cabinet--b7f31--p02/evidence/bottlenecks.json) [审查](../../coupon-cabinet--b7f31--p02/../_lab/batches/20261201-b7f31/report.md)
+- [Crofton Gauge · 栅格周长量规](../../crofton-gauge--60acf055--p03/) · 已完成并通过独立复验。连续几何逐姿态采样、四族全线交叉计数与带线距权重的离散 Crofton 积分 [体验](../../crofton-gauge--60acf055--p03/evidence/v3-cli.txt) [审查](../../crofton-gauge--60acf055--p03/REVIEW.md)
 - [穿越曲线 · Crossing Curve](../../crossing-curve--6e0609a3--p03/) · 研发与独立验收通过。Newman–Ziff 增量并查集首次连通阈值与独立定占据 BFS 对照 [体验](../../crossing-curve--6e0609a3--p03/evidence/crossing.png) [审查](../../crossing-curve--6e0609a3--p03/docs/reviews/README.md)
 - [Crossing Drift](../../crossing-drift--af1d--p01/) · 已通过独立复验。在解析轨迹和速度 Verlet 轨迹上分别以线性、三次 Hermite 插值定位阈值穿越，并与精确时钟对照。 · 振荡器、阈值穿越、事件定位、Hermite、速度Verlet、数值积分、插值误差 [体验](../../crossing-drift--af1d--p01/evidence/crossing-drift.png) [审查](../../crossing-drift--af1d--p01/../_lab/batches/20261201-af1d1e5384/reviews/P01-final.md)
 - [并路电阻簿](../../current-weave--8fd9--p03/) · completed。Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流 [体验](../../current-weave--8fd9--p03/evidence/bridge.json) [审查](../../current-weave--8fd9--p03/../_lab/batches/20261202-8fd9f3ac07/reviews/P03/science_methods.md)
@@ -637,6 +639,7 @@
 - [折射首达 · Refracted Arrival](../../refracted-arrival--7e32a9--p03/) · 已完成。严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差 · 折射、费马走时、Snell、参数网格 [体验](../../refracted-arrival--7e32a9--p03/README.md) [审查](../../refracted-arrival--7e32a9--p03/review.md)
 - [回算预算 · Replay Budget](../../replay-budget--a27f--p01/) · 独立复核通过。按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较 · 自动微分、检查点、重算、离线日程、成本预测 [体验](../../replay-budget--a27f--p01/evidence/forecast.png) [审查](../../replay-budget--a27f--p01/docs/review-reproduce.md)
 - [热阻账本](../../resistance-ledger--33bd978d--p01/) · 研发与独立审查通过。非均匀半单元串联热阻、算术面值和闭式误差归因 [体验](../../resistance-ledger--33bd978d--p01/evidence/results.png) [审查](../../resistance-ledger--33bd978d--p01/reviews/README.md)
+- [截止线前，要重启吗？](../../restart-horizon--60acf055--p02/) · 已完成并通过独立复验。在硬截止时间与固定重启开销下精确连乘独立运行时长的生存概率，并用路径枚举复核。 [体验](../../restart-horizon--60acf055--p02/evidence/mixed.txt) [审查](../../restart-horizon--60acf055--p02/REVIEW.md)
 - [重根清点](../../root-census--8fd9--p04/) · completed。比较固定网格变号扫描与精确有理 Sturm 计数、平方自由分解及区间隔离 [体验](../../root-census--8fd9--p04/results/stress.csv) [审查](../../root-census--8fd9--p04/../_lab/batches/20261202-8fd9f3ac07/reviews/P04/science_methods.md)
 - [志愿顺位](../../roster-rank--62de97--p04/) · 已通过独立复验。在可列举小图上比较串行独裁匹配与增广路匹配、校验覆盖与志愿等级 [体验](../../roster-rank--62de97--p04/evidence/rank-witnesses.json) [审查](../../roster-rank--62de97--p04/reviews/README.md)
 - [封路之后](../../route-repair--52f415bb--p03/) · 已交付。LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验 [体验](../../route-repair--52f415bb--p03/evidence/pop-ratios.png) [审查](../../route-repair--52f415bb--p03/reviews/)
@@ -656,6 +659,7 @@
 - [遥测积分边界](../../slewbound-quadrature--deda--p01/) · 已通过独立复验。精确积分裁剪的分段 Lipschitz 包络，导出可达端点见证 [体验](../../slewbound-quadrature--deda--p01/evidence/demo.json) [审查](../../slewbound-quadrature--deda--p01/../_lab/batches/20261201-deda2bae/reviews/P01/)
 - [盘点时隙 · Slot Census](../../slot-census--7c41--p04/) · 已完成。标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本 · RFID、ALOHA、Monte Carlo [体验](../../slot-census--7c41--p04/evidence/sensitivity.json) [审查](../../slot-census--7c41--p04/reviews/README.md)
 - [跨齿测量册](../../span-micrometer--228c491e5f--p15/) · 研发与独立复验通过。用公法线与基节约束反算表观变位、识别量测不可辨性 [体验](../../span-micrometer--228c491e5f--p15/examples/work-order.txt) [审查](../../span-micrometer--228c491e5f--p15/reviews/README.md)
+- [Spin Window · 有限伊辛环的热化窗口](../../spin-window--60acf055--p01/) · 已完成并通过独立复验。枚举有限铁磁环，按相同单点预算传播两种马尔可夫核的完整概率分布，比较能量、磁化与总变差的入带时间。 [体验](../../spin-window--60acf055--p01/evidence/readings.png) [审查](../../spin-window--60acf055--p01/REVIEW.md)
 - [Spoke Fork](../../spoke-fork--a83f6b--p04/) · 已交付。利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例 [体验](../../spoke-fork--a83f6b--p04/docs/bounded-geometry.md) [审查](../../spoke-fork--a83f6b--p04/docs/reviews/README.md)
 - [Stack Scope · 尺寸链公差研究台](../../stack-scope--a27f--p12/) · 独立复核通过。带符号尺寸链、确定性极值见证与独立分布采样 · 尺寸链、非对称公差、蒙特卡洛、方差贡献 [体验](../../stack-scope--a27f--p12/evidence/v3-study.txt) [审查](../../stack-scope--a27f--p12/docs/review.md)
 - [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)

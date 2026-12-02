@@ -1,0 +1,7 @@
+Null budget 0.05 across 40 inspections; change starts at inspection 11.
+cusum threshold 6: risk 0.04761719020773097, next more sensitive risk 0.09474974364222996
+run   threshold 3: risk 0.03381862772276573, next more sensitive risk 0.3022846129922935
+Exact budget interval (copy endpoints as strings): [476171902077309740495999258135681230801/10000000000000000000000000000000000000000, 947497436422299577899423746108190816103/10000000000000000000000000000000000000000).
+Focus p=0.4, length=12; conditional detection:
+  cusum 0.5539928783288272, run 0.3813922723559361, higher cusum
+Wrote 36 scenarios, 1080 candidate rows and 160 focus timeline rows to /tmp/P04-60/v2/case.

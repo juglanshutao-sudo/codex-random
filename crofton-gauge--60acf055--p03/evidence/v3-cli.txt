@@ -1,0 +1,63 @@
+$ python3 -B diagnostics.py
+ImageDev Table 1 | pitch 1, phase (0,0), closed disk, center inclusion
+diameter    published      measured    pixels       H,V,D+,D-
+       3         8.04       10.2660         9    (6, 6, 10, 10)
+      11        33.94       33.9396        97    (22, 22, 30, 30)
+      31        96.46       96.4557       749    (62, 62, 86, 86)
+      55       171.92      171.9193      2377    (110, 110, 154, 154)
+[exit 0]
+
+$ python3 -B gauge.py measure ellipse --width 32 --height 8 --pitch 2 --angle 45 --phase 0 0 --explain
+pixels=49  H,V,D+,D-=(22, 22, 10, 42)
+truth=68.6273742  quadrature_bound=6.4e-07
+method          estimate     abs error    signed %
+edges                 88       19.3726    +28.2287
+crofton2          69.115      0.487664     +0.7106
+crofton4         63.4363       5.19112     -7.5642
+Signed contributions (% of truth)
+method        continuous    direction %      grid %     total %
+edges            93.2952     +35.9446     -7.7159    +28.2287
+crofton2         73.2739      +6.7707     -6.0601     +0.7106
+crofton4         68.0529      -0.8371     -6.7271     -7.5642
+[exit 0]
+
+$ python3 -B gauge.py measure ellipse --width 32 --height 8 --angle=-1e-16
+pixels=193  H,V,D+,D-=(18, 66, 66, 66)
+truth=68.6273742  quadrature_bound=6.4e-07
+method          estimate     abs error    signed %
+edges                 84       15.3726    +22.4001
+crofton2         65.9734       2.65393     -3.8672
+crofton4         69.6405       1.01313     +1.4763
+[exit 0]
+
+$ python3 -B gauge.py measure rectangle --width 10 --height 4 --angle=-1e-15
+pixels=55  H,V,D+,D-=(10, 22, 30, 30)
+truth=28  quadrature_bound=0
+method          estimate     abs error    signed %
+edges                 32             4    +14.2857
+crofton2         25.1327       2.86726    -10.2402
+crofton4         29.2272       1.22718     +4.3828
+[exit 0]
+
+$ python3 -B analyze.py /tmp/review-60-methods-p03/moved
+error: unregistered case: ('oval_4_1', 1.125, 0.0, 0.0, 0.0)
+[exit 2]
+
+$ diff -qr evidence/study /tmp/P03-60/replay-v3
+[exit 0]
+
+$ python3 -B analyze.py /tmp/P03-60/replay-v3
+Primary | physical width 32, pitch 1, 128 angle/phase cases per ellipse
+shape         method      mean abs %   worst abs %    worst angle, px, py
+oval_2_1      edges         27.4069       34.1804    (33.75, 0.0, 0.0)
+oval_2_1      crofton2       2.0692        5.3851    (33.75, 0.0, 0.0)
+oval_2_1      crofton4       0.6242        1.8359    (22.5, 0.0, 0.5)
+oval_4_1      edges         26.8626       39.8859    (45.0, 0.5, 0.5)
+oval_4_1      crofton2       4.5457       10.7338    (0.0, 0.0, 0.25)
+oval_4_1      crofton4       1.0824        3.5755    (0.0, 0.0, 0.5)
+H1: supported on the specified grid
+H2: refuted; 462/1920 cases where four fails strict improvement
+Largest reversal (shape, pitch, degrees, px, py): ('oval_4_1', 2.0, 45.0, 0.0, 0.0)
+two=0.7106% four=7.5642%  gap=6.8536 percentage points
+[exit 0]
+
