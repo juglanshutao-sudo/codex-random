@@ -1,0 +1,12 @@
+{
+  "id": "20261201-7cd83307-P15",
+  "status": "v1-ready-for-review",
+  "version": "1.0.0",
+  "title": "Thermal Daybook",
+  "category": "C",
+  "summary": "A local IGC flight-log continuity and altitude-source audit for soaring logbook keepers.",
+  "mechanism": "Parse B fixes in recorder order, honor declared decimal seconds, reconstruct bounded midnight transitions and split valid coverage before comparing GNSS and pressure altitude.",
+  "entrypoint": "python3 daybook.py samples/midnight.igc",
+  "evidence": ["evidence/v0.txt","evidence/sample-export/audit.json","evidence/sample-export/fixes.csv","evidence/recorded-check.json"],
+  "reviews": []
+}
