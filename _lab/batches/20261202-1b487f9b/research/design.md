@@ -1,0 +1,2 @@
+批内实读 codex-designer feat/codex-wish-native @ 8485e3bc873d5c6395afc0cfbcbae52560ca8ce3：SKILL.md、references/design-methodology.md、craft-patterns.md、Wish参考和 scripts/codex_wish.py。首屏交互形成操作—计算/状态—可见反馈；四个方向需在排版、空间组织、材质或交互隐喻上有差异。主动提供操作清晰度、键盘焦点、触屏与减少动效、适用时的状态恢复。稳定后截桌面、窄屏、关键动作后的真图。盲审第一轮仅给用户目标与图像，不向审查者展示代码/自评；再以真实操作重现证据并复验。按实验室 4.1 第10.2条，重要问题继续修正。
+https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3
