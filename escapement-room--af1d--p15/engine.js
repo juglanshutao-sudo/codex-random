@@ -78,7 +78,43 @@
     }
     return { stars: maxEarly === 0 ? 3 : maxEarly === 1 ? 2 : 1, at: goals.length, reason: "matched" };
   }
-  const api = { levels, defaults, normalize, simulate, judge };
+  // Locate a real pulse state at the first score divergence. Counterfactuals
+  // only test whether a single stage could suppress that particular strike.
+  function locateMismatch(level, raw, run) {
+    const result = judge(level.goals, run.events);
+    if (result.stars) return null;
+    const cfg = normalize(level,raw);
+    const goal = level.goals[result.at], event = run.events[result.at];
+    const absent = goal && !run.events.some(e=>e.bell===goal.bell && e.tick===goal.due);
+    const missingAtDeadline = absent && (!event || event.tick >= goal.due);
+    const tick = missingAtDeadline || !event ? goal.due : event.tick;
+    const bell = missingAtDeadline || !event ? goal.bell : event.bell;
+    const voice = bell === "A" ? 0 : 1, state = run.frames[tick-1].stages[voice];
+    let stage;
+    if (!state.input) stage = "drive";
+    else if (!state.release) stage = "wheel";
+    else if (!state.open) stage = "pawl";
+    else {
+      stage = "bell";
+      const w = level.wheels[voice];
+      const alternatives = [];
+      if (voice===1) for (const route of level.routes) {
+        if (route!==cfg.route) alternatives.push(["drive",{...cfg,route}]);
+      }
+      for (const [key,part,choices] of [["ratios","wheel",w.ratios],["phases","pawl",w.phases]]) {
+        for (const value of choices) {
+          if (value===cfg[key][voice]) continue;
+          const values = [...cfg[key]]; values[voice]=value;
+          alternatives.push([part,{...cfg,[key]:values}]);
+        }
+      }
+      for(const [part,variant] of alternatives) {
+        if(!simulate(level,variant).frames[tick-1].stages[voice].strike) {stage=part;break;}
+      }
+    }
+    return {tick, voice, stage, stroke:result.at+1, missingAtDeadline:!!missingAtDeadline};
+  }
+  const api = { levels, defaults, normalize, simulate, judge, locateMismatch };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else window.Escapement = api;
 })();

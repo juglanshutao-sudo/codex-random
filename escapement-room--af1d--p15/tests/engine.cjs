@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const {levels, defaults, normalize, simulate, judge} = require("../engine.js");
+const {levels, defaults, normalize, simulate, judge, locateMismatch} = require("../engine.js");
 const expected = [
   "A4 A8 A12", "A2-4 A6-8 A10-12", "B3 A4 B6 A8 B9 A12 B12",
   "A2 A6 B6 A10 A14 B14", "A6 A9 B9 A12 A15 B15 A21 A24 B24"
@@ -30,7 +30,17 @@ for (const [i, level] of levels.entries()) {
       assert.equal(s.strike, s.open && s.release);
       if (!s.input) assert.equal(s.release, false);
     }
-    scores[judge(level.goals, run.events).stars]++;
+    const verdict=judge(level.goals, run.events);
+    scores[verdict.stars]++;
+    const where=locateMismatch(level,config,run);
+    if(verdict.stars) assert.equal(where,null);
+    else {
+      assert.ok(where.tick>=1 && where.tick<=level.ticks);
+      assert.equal(where.stroke,verdict.at+1);
+      assert.ok(["drive","wheel","pawl","bell"].includes(where.stage));
+      const state=run.frames[where.tick-1].stages[where.voice];
+      if(where.missingAtDeadline) assert.equal(state.strike,false);
+    }
   }
   assert.ok(scores[3] > 0);
   distributions.push(scores);
@@ -50,3 +60,9 @@ for (const [events,reason] of [
 ]) assert.equal(judge(target,events).reason,reason);
 assert.deepEqual(normalize(level,{route:"?",ratios:["2",-2],phases:[99,null]}), defaults(level));
 console.log("Frozen score, solvability, routing, gate rejection, verdict and deterministic replay checks passed.");
+
+const initialStage=(level)=>locateMismatch(level,defaults(level),simulate(level,defaults(level)));
+assert.equal(initialStage(levels[0]).stage,"wheel");
+assert.equal(initialStage(levels[1]).stage,"pawl");
+assert.deepEqual(initialStage(levels[3]),{tick:2,voice:1,stage:"drive",stroke:2,missingAtDeadline:false});
+console.log("All 328 settings produce an in-range first divergence or a clean score; known wheel, gate, and input faults located.");

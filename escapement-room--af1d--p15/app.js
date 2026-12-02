@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const {levels, normalize, simulate, judge} = window.Escapement;
+  const {levels, normalize, simulate, judge, locateMismatch} = window.Escapement;
   const $ = id => document.getElementById(id);
   const KEY = "escapement-room:v1";
   const roman = ["I","II","III","IV","V"];
@@ -26,6 +26,7 @@
   data.best = levels.map((_, i) => i < reachable ? starsAt(i) : 0);
   let index = Number.isInteger(data.level) && data.level >= 0 && data.level < openCount() ? data.level : 0;
   let level, cfg, run, cursor=0, visited=0, voice=0, timer=null, reviewing=false;
+  let signalPart="drive", compareRoutes=false, diagnosis=null;
   let sound = data.sound === true, audio=null, verdictKey=null;
   function save() {
     data.level=index; data.sound=sound;
@@ -50,6 +51,9 @@
       const val=g.early===g.due?String(g.due):g.early+"–"+g.due;
       return '<span class="goal-chip '+(g.bell==="B"?"b":"")+'" aria-label="Stroke '+(i+1)+', '+(g.bell==="A"?"brass":"silver")+', beat '+val+'"><span class="symbol" aria-hidden="true">'+(g.bell==="A"?"◆":"●")+'</span>'+g.bell+' '+val+'</span>';
     }).join("");
+    signalPart="drive";compareRoutes=false;diagnosis=null;
+    $("inspect-voice").replaceChildren(...level.wheels.map((_,i)=>new Option(names[i],i)));
+    $("inspect-voice").disabled=level.wheels.length===1;
     buildTrace(); buildSettings(); update(); save();
     if (focus) { $("title").setAttribute("tabindex","-1"); $("title").focus(); }
   }
@@ -69,7 +73,7 @@
     for (const option of items) {
       const id = "opt-"+label.replaceAll(" ","-")+"-"+option;
       const b=button(format(option),{id,"aria-pressed":value===option}); b.disabled=reviewing;
-      b.onclick=()=>{if(option===value)return; pause(); change(option); cursor=visited=0;
+      b.onclick=()=>{if(option===value)return; pause(); change(option); cursor=visited=0;diagnosis=null;compareRoutes=false;
         run=simulate(level,cfg); buildSettings(); update(); save(); $(id)?.focus();};
       group.append(b);
     }
@@ -176,7 +180,7 @@
     $("readout").textContent=(reviewing?"Saved replay · ":"")+traceText;
     $("progress").textContent=data.best.slice(0,levels.length).filter((_,i)=>starsAt(i)>0).length+" of "+levels.length+" movements tuned";
     $("sound").textContent=sound?"Sound on":"Sound off";$("sound").setAttribute("aria-pressed",String(sound));
-    verdict();
+    verdict();updateInspection();
   }
   function verdict() {
     const v=$("verdict");
@@ -198,11 +202,82 @@
       note.textContent="Score calls for "+want+". Recorded "+got+".";
     }
     message.append(head,note);v.replaceChildren(message);
+    if(!result.stars) {
+      const jump=button("Locate mismatch",{id:"locate"});
+      jump.onclick=inspectMismatch;v.append(jump);
+    }
     if(result.stars&&!reviewing) {
       const more=index+1<levels.length, b=button(more?"Next movement →":"View movements");
       b.className="primary";b.id="next";b.onclick=()=>more?load(index+1,true):library();v.append(b);
     }
   }
+  function inspectMismatch() {
+    const found=locateMismatch(level,cfg,run);
+    if(!found)return;
+    pause();cursor=found.tick;voice=found.voice;signalPart=found.stage;diagnosis=found;
+    compareRoutes=false;$("inspection").open=true;
+    buildSettings();update();save();$("signal-"+signalPart).focus();
+  }
+  function routeName(route) { return route==="brass"?"Brass output":"Master pulse"; }
+  function updateInspection() {
+    if(!$("inspection").open)return;
+    const s=cursor?run.frames[cursor-1].stages[voice]:null;
+    const w=level.wheels[voice],r=cfg.ratios[voice];
+    const src=voice===1?cfg.route:"master";
+    $("inspect-voice").value=voice;
+    const values=s?{drive:s.input?"Pulse received":"No pulse",wheel:s.release?"Released":"Held",pawl:s.open?"Open":"Shut",bell:s.strike?"Struck":"Silent"}:{};
+    document.querySelectorAll(".signal button").forEach(b=>{
+      b.setAttribute("aria-pressed",String(b.dataset.part===signalPart));
+      b.querySelector("span").textContent=values[b.dataset.part]||"At rest";
+    });
+    const detail=$("signal-detail");
+    if(!s)detail.textContent="Record a beat to inspect its input, wheel release, pawl and bell.";
+    else if(signalPart==="drive") {
+      detail.textContent=routeName(src)+(s.input?" supplied one pulse":" supplied no pulse")+" on beat "+cursor+".";
+      if(src==="brass")detail.textContent+=" Brass train on this beat: "+describe(run.frames[cursor-1].stages[0]).toLowerCase()+".";
+    } else if(signalPart==="wheel") {
+      detail.textContent=s.count+" cumulative input"+(s.count===1?"":"s")+" at ÷"+r+". "+
+        (s.release?"A full turn released a pulse.":!s.input?"Without a new input the wheel held its position.":(r-s.count%r)+" more input"+(r-s.count%r===1?"":"s")+" needed for the next release.");
+    } else if(signalPart==="pawl") {
+      detail.textContent="Slot "+(s.slot+1)+" of "+w.mask.length+" was "+(s.open?"open":"shut")+" on master beat "+cursor+". "+
+        (!s.release?"No wheel release reached this pawl.":s.open?"The release passed through.":"The pawl blocked the release.");
+    } else detail.textContent=names[voice]+" "+(s.strike?"rang when the release passed an open pawl.":!s.input?"stayed silent because the wheel received no input.":!s.release?"stayed silent because the wheel had no release.":"stayed silent because the pawl blocked the release.");
+    const diagnostic=diagnosis && cursor===diagnosis.tick && voice===diagnosis.voice;
+    $("diagnosis").hidden=!diagnostic;
+    if(diagnostic) {
+      const focus={drive:"input source",wheel:"wheel",pawl:"pawl",bell:"bell output"}[diagnosis.stage];
+      const what=diagnosis.missingAtDeadline?"missed its deadline":"diverged from the score";
+      $("diagnosis").textContent="Stroke "+diagnosis.stroke+" "+what+". Inspect the "+focus+" on beat "+cursor+".";
+    }
+    $("find-mismatch").hidden=visited!==level.ticks||!!judge(level.goals,run.events).stars;
+    $("upstream").hidden=!s||src!=="brass";
+    const canCompare=s && voice===1 && level.routes.length>1;
+    $("compare").hidden=!canCompare;
+    const showComparison=!!canCompare && compareRoutes;
+    $("compare").setAttribute("aria-expanded",String(showComparison));
+    $("route-comparison").hidden=!showComparison;
+    if(showComparison) {
+      $("route-comparison").replaceChildren();
+      for(const route of level.routes) {
+        const current=route===cfg.route;
+        const state=current?s:simulate(level,{...cfg,route}).frames[cursor-1].stages[voice];
+        const line=document.createElement("p"),label=document.createElement("strong");
+        label.textContent=routeName(route)+(current?" (as set)":" (alternative)");
+        line.append(label," · "+state.count+" total input"+(state.count===1?"":"s")+" · "+describe(state).toLowerCase());
+        $("route-comparison").append(line);
+      }
+    }
+  }
+  $("inspection").addEventListener("toggle",updateInspection);
+  $("inspect-voice").onchange=e=>{voice=Number(e.target.value);buildSettings();update();};
+  document.querySelectorAll(".signal button").forEach(b=>{b.onclick=()=>{signalPart=b.dataset.part;updateInspection();};});
+  $("find-mismatch").onclick=inspectMismatch;
+  $("upstream").onclick=()=>{
+    voice=0;const upstream=run.frames[cursor-1].stages[0];
+    signalPart=!upstream.release?"wheel":!upstream.open?"pawl":"bell";
+    buildSettings();update();$("signal-"+signalPart).focus();
+  };
+  $("compare").onclick=()=>{compareRoutes=!compareRoutes;updateInspection();};
   function chime() {
     if(!sound||!audio)return;
     const bells=run.events.filter(e=>e.tick===cursor);

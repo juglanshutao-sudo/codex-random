@@ -27,6 +27,22 @@
     <div class="trace-scroll" tabindex="0" aria-label="Scrollable pulse trace"><div id="trace-grid"></div></div>
     <div class="trace-bottom"><p id="readout"></p><div class="transport"><button id="rewind" title="Return to the beginning">Rewind</button><button id="replay">Replay</button></div></div>
     <div id="verdict" role="status" aria-live="polite"></div>
+    <details id="inspection">
+      <summary>Inspect signal path</summary>
+      <div class="inspect-body">
+        <div class="inspect-head"><label>Train <select id="inspect-voice" aria-label="Inspect signal train"></select></label><button id="find-mismatch" hidden>Locate first mismatch</button></div>
+        <p id="diagnosis" hidden></p>
+        <div class="signal" role="group" aria-label="Inspect a signal stage">
+          <button id="signal-drive" data-part="drive"><b>Input</b><span></span></button>
+          <button id="signal-wheel" data-part="wheel"><b>Wheel</b><span></span></button>
+          <button id="signal-pawl" data-part="pawl"><b>Pawl</b><span></span></button>
+          <button id="signal-bell" data-part="bell"><b>Bell</b><span></span></button>
+        </div>
+        <p id="signal-detail"></p>
+        <div class="inspect-actions"><button id="upstream" hidden>Follow brass output</button><button id="compare" aria-expanded="false" hidden>Compare input routes</button></div>
+        <div id="route-comparison" hidden></div>
+      </div>
+    </details>
   </section>
   <div class="foot"><span id="progress"></span><span id="saved">Progress saved on this device</span></div>
 </main>
