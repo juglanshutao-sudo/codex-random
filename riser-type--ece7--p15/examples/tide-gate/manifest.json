@@ -1,0 +1,739 @@
+{
+  "name": "Tide Gate",
+  "units": "mm",
+  "sheet_order": "R01 at the bottom; rows top down; columns left to right",
+  "eye_mm": [
+    720,
+    3400,
+    640
+  ],
+  "witness_eye_mm": [
+    1220,
+    1850,
+    1100
+  ],
+  "frame_mm": [
+    165,
+    714,
+    1110,
+    680
+  ],
+  "risers": [
+    {
+      "riser": 1,
+      "file": "risers/R01.svg",
+      "panel_mm": [
+        1440,
+        112
+      ],
+      "front_depth_mm": 0,
+      "top_elevation_mm": 112,
+      "visible_height_mm": 112,
+      "art_window_mm": [
+        165.0,
+        0.0,
+        1110.0,
+        78.0
+      ],
+      "candidate_paths": 4
+    },
+    {
+      "riser": 2,
+      "file": "risers/R02.svg",
+      "panel_mm": [
+        1440,
+        109
+      ],
+      "front_depth_mm": 205,
+      "top_elevation_mm": 221,
+      "visible_height_mm": 109,
+      "art_window_mm": [
+        131.536765,
+        0.0,
+        1176.926471,
+        109.0
+      ],
+      "candidate_paths": 6
+    },
+    {
+      "riser": 3,
+      "file": "risers/R03.svg",
+      "panel_mm": [
+        1440,
+        114
+      ],
+      "front_depth_mm": 415,
+      "top_elevation_mm": 335,
+      "visible_height_mm": 114,
+      "art_window_mm": [
+        97.257353,
+        0.0,
+        1245.485294,
+        114.0
+      ],
+      "candidate_paths": 9
+    },
+    {
+      "riser": 4,
+      "file": "risers/R04.svg",
+      "panel_mm": [
+        1440,
+        110
+      ],
+      "front_depth_mm": 623,
+      "top_elevation_mm": 445,
+      "visible_height_mm": 110,
+      "art_window_mm": [
+        63.304412,
+        0.0,
+        1313.391176,
+        110.0
+      ],
+      "candidate_paths": 6
+    },
+    {
+      "riser": 5,
+      "file": "risers/R05.svg",
+      "panel_mm": [
+        1440,
+        113
+      ],
+      "front_depth_mm": 828,
+      "top_elevation_mm": 558,
+      "visible_height_mm": 113,
+      "art_window_mm": [
+        29.841176,
+        0.0,
+        1380.317647,
+        113.0
+      ],
+      "candidate_paths": 3
+    },
+    {
+      "riser": 6,
+      "file": "risers/R06.svg",
+      "panel_mm": [
+        1440,
+        110
+      ],
+      "front_depth_mm": 1038,
+      "top_elevation_mm": 668,
+      "visible_height_mm": 110,
+      "art_window_mm": [
+        0.0,
+        0.0,
+        1440.0,
+        110.0
+      ],
+      "candidate_paths": 3
+    },
+    {
+      "riser": 7,
+      "file": "risers/R07.svg",
+      "panel_mm": [
+        1440,
+        112
+      ],
+      "front_depth_mm": 1244,
+      "top_elevation_mm": 780,
+      "visible_height_mm": 110.700315,
+      "art_window_mm": [
+        0.0,
+        38.924706,
+        1440.0,
+        71.77561
+      ],
+      "candidate_paths": 1
+    }
+  ],
+  "a4_tiles": [
+    {
+      "page": 1,
+      "riser": 1,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 2,
+      "riser": 1,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 3,
+      "riser": 1,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 4,
+      "riser": 1,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 5,
+      "riser": 1,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 6,
+      "riser": 1,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        112
+      ]
+    },
+    {
+      "page": 7,
+      "riser": 2,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        109
+      ]
+    },
+    {
+      "page": 8,
+      "riser": 2,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        109
+      ]
+    },
+    {
+      "page": 9,
+      "riser": 2,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        109
+      ]
+    },
+    {
+      "page": 10,
+      "riser": 2,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        109
+      ]
+    },
+    {
+      "page": 11,
+      "riser": 2,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        109
+      ]
+    },
+    {
+      "page": 12,
+      "riser": 2,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        109
+      ]
+    },
+    {
+      "page": 13,
+      "riser": 3,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        114
+      ]
+    },
+    {
+      "page": 14,
+      "riser": 3,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        114
+      ]
+    },
+    {
+      "page": 15,
+      "riser": 3,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        114
+      ]
+    },
+    {
+      "page": 16,
+      "riser": 3,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        114
+      ]
+    },
+    {
+      "page": 17,
+      "riser": 3,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        114
+      ]
+    },
+    {
+      "page": 18,
+      "riser": 3,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        114
+      ]
+    },
+    {
+      "page": 19,
+      "riser": 4,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 20,
+      "riser": 4,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 21,
+      "riser": 4,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 22,
+      "riser": 4,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 23,
+      "riser": 4,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 24,
+      "riser": 4,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        110
+      ]
+    },
+    {
+      "page": 25,
+      "riser": 5,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        113
+      ]
+    },
+    {
+      "page": 26,
+      "riser": 5,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        113
+      ]
+    },
+    {
+      "page": 27,
+      "riser": 5,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        113
+      ]
+    },
+    {
+      "page": 28,
+      "riser": 5,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        113
+      ]
+    },
+    {
+      "page": 29,
+      "riser": 5,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        113
+      ]
+    },
+    {
+      "page": 30,
+      "riser": 5,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        113
+      ]
+    },
+    {
+      "page": 31,
+      "riser": 6,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 32,
+      "riser": 6,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 33,
+      "riser": 6,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 34,
+      "riser": 6,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 35,
+      "riser": 6,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        110
+      ]
+    },
+    {
+      "page": 36,
+      "riser": 6,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        110
+      ]
+    },
+    {
+      "page": 37,
+      "riser": 7,
+      "row": 1,
+      "column": 1,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 38,
+      "riser": 7,
+      "row": 1,
+      "column": 2,
+      "offset_mm": [
+        267,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 39,
+      "riser": 7,
+      "row": 1,
+      "column": 3,
+      "offset_mm": [
+        534,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 40,
+      "riser": 7,
+      "row": 1,
+      "column": 4,
+      "offset_mm": [
+        801,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 41,
+      "riser": 7,
+      "row": 1,
+      "column": 5,
+      "offset_mm": [
+        1068,
+        0
+      ],
+      "tile_mm": [
+        275,
+        112
+      ]
+    },
+    {
+      "page": 42,
+      "riser": 7,
+      "row": 1,
+      "column": 6,
+      "offset_mm": [
+        1335,
+        0
+      ],
+      "tile_mm": [
+        105,
+        112
+      ]
+    }
+  ]
+}

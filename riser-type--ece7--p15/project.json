@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-ece7f16465-P15",
+  "title": "阶上字 · Riser Type",
+  "category": "D",
+  "purpose": "把单一观察点的矢量图稿转换为直排楼梯逐级实尺寸印刷模板与安装校样。",
+  "main_user_action": "录入各级实测尺寸、眼点和图稿，运行制版并按阶次打印。",
+  "core_mechanism": "用仰角可见域裁剪平行立面，逆投影矢量轮廓；从已写出的模板正向重建设计视点与偏移视点。",
+  "keywords": ["anamorphosis", "阶梯装置", "视点变形", "矢量裁剪", "实尺寸印刷", "拼页"],
+  "status": "v1_review_pending",
+  "version": "V1",
+  "run": "python riser.py examples/flight.json -o my-print",
+  "review": "待独立审查",
+  "evidence": ["evidence/v0.json", "evidence/proof.png", "evidence/tests.txt", "evidence/iterations.md", "evidence/references.md", "examples/tide-gate/manifest.json", "examples/tide-gate/roll-1to1.pdf", "examples/tide-gate/a4-tiles.pdf"]
+}
