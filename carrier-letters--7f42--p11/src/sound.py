@@ -111,6 +111,8 @@ def vocode(dry, material, bands=32):
 
 
 def flac(path, audio):
+    if not np.all(np.isfinite(audio)):
+        raise ValueError("cannot encode non-finite audio samples")
     pcm = np.rint(np.clip(audio, -1, 32767/32768) * 32768).astype("<i2")
     channels = audio.shape[1] if audio.ndim == 2 else 1
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "s16le",

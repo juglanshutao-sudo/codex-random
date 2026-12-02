@@ -103,6 +103,9 @@ def main():
     streams = {s["codec_type"]:s for s in film["streams"]}
     check(streams["video"]["codec_name"]=="h264" and streams["audio"]["channels"]==2,"film streams")
     check(abs(float(streams["audio"]["duration"])-len(x)/RATE)<.01,"film duration")
+    check(abs(float(streams["video"]["start_time"]))<.001 and
+          abs(float(streams["video"]["duration"])-len(x)/RATE)<.041,
+          "video must begin with the audio and end within one frame")
     check([s["tags"]["title"] for s in film["chapters"]]==[s["name"] for s in score["scenes"]],"chapters")
     for real, written in zip(film["chapters"],meta["chapters"]):
         check(abs(float(real["start_time"])*1000-written["start_ms"])<1,"chapter offset")
@@ -137,7 +140,8 @@ def main():
         "solo_checks":comp_data,"files_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(base.iterdir()) if p.is_file()}}
     if args.playback:
-        report["playback"]=playback(base/"master.flac",pcm,base)
+        (ROOT/".work").mkdir(exist_ok=True)
+        report["playback"]=playback(base/"master.flac",pcm,ROOT/".work")
     if args.save:
         args.save.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False))

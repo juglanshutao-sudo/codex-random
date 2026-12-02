@@ -8,6 +8,7 @@ import tempfile
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
+from src.relay import join_scenes
 from src.sound import RATE, carrier, edge_fade, flac, level, rms, speech, vocode
 
 ROOT = Path(__file__).resolve().parent
@@ -88,11 +89,11 @@ def caption_film(out, chapters, tmp):
     chapter_file(tmp/"chapters.ini", chapters)
     # The centre trace is driven by the final recording. Both caption lines are burned in.
     filters = ("[0:a]showwaves=s=864x94:mode=cline:rate=25:colors=0xdc855f|0x8db2a1,"
-               "format=rgb24,pad=960:400:48:67:color=0x101715[plate];"
+               "setpts=PTS-STARTPTS,format=rgb24,pad=960:400:48:67:color=0x101715[plate];"
                "[plate]drawtext=font=DejaVu Sans:text='CARRIER LETTERS':"
                "fontsize=18:fontcolor=0xd7ded7:x=48:y=28,"
                "subtitles=filename=captions.vtt:force_style='FontName=Noto Sans CJK SC,"
-               "FontSize=15,Outline=0,Shadow=0,MarginV=22,PrimaryColour=&H00E0EBE9' [video]")
+               "FontSize=25,Outline=0,Shadow=0,MarginV=30,PrimaryColour=&H00E0EBE9' [video]")
     subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i","master.flac","-f",
         "ffmetadata","-i",str(tmp/"chapters.ini"),"-filter_complex_threads","1","-filter_complex",filters,
         "-map","[video]","-map","0:a","-map_chapters","1","-map_metadata","1",
@@ -125,6 +126,12 @@ def main():
                 pause = np.zeros(round((1.1 if label=="Wet" else .48)*RATE))
                 comparison.extend((example,pause))
                 comp_offset += len(example) + len(pause)
+        join_scenes(master,score["relays"],score["seed"])
+        for i,relay in enumerate(score["relays"]):
+            departure = (i+1)*6-1
+            arrival = departure+1
+            cues[departure].update(zip(("en","zh"), relay["leaving"]))
+            cues[arrival].update(en=f"{score['scenes'][i+1]['mark']} · {score['scenes'][i+1]['name']} / {relay['arriving'][0]}", zh=relay['arriving'][1])
         stereo_master = np.concatenate(master)
         # One gain across the full piece retains section-to-section dynamics.
         gain = .84 / np.max(abs(stereo_master))
