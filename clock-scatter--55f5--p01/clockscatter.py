@@ -18,37 +18,58 @@ class Estimate:
 
 
 class Trace:
-    """Keep missing positions explicit and reuse gap counts across scales."""
+    """Indexed binary64 frequency samples with exact dyadic prefix sums."""
 
     def __init__(self, samples):
-        self.samples = tuple(samples)
+        ratios = []
         self.missing = [0]
+        self.samples = tuple(samples)
         for value in self.samples:
-            if value is not None and not math.isfinite(value):
-                raise ValueError("samples must be finite numbers or None for gaps")
+            if value is None:
+                ratios.append((0, 1))
+            elif isinstance(value, int):
+                ratios.append((value, 1))
+            else:
+                value = float(value)
+                if not math.isfinite(value):
+                    raise ValueError("samples must be finite numbers or None for gaps")
+                ratios.append(value.as_integer_ratio())
             self.missing.append(self.missing[-1] + (value is None))
+        # All binary64 denominators are powers of two. A common scale keeps the
+        # prefix sums and even cancelling, extreme-valued differences exact.
+        self.scale = max((denominator for _, denominator in ratios), default=1)
+        self.prefix = [0]
+        for numerator, denominator in ratios:
+            scaled = numerator * (self.scale // denominator)
+            self.prefix.append(self.prefix[-1] + scaled)
 
-    def estimate(self, m, method="overlap"):
+    def starts(self, m, method):
         if type(m) is not int or m <= 0:
             raise ValueError("m must be a positive integer")
         if method not in METHODS:
             raise ValueError(f"method must be one of {METHODS}")
         stride = 1 if method == "overlap" else m
-        starts = range(0, len(self.samples)-2*m+1, stride)
-        terms = []
-        for start in starts:
-            if self.missing[start+2*m] != self.missing[start]:
-                continue
-            # Difference first so a large constant frequency offset cancels.
-            delta = math.fsum((self.samples[k+m]-self.samples[k])/m
-                              for k in range(start,start+m))
-            terms.append((0.5*delta)*delta)
-        if not terms:
-            return Estimate(None,0,len(starts))
-        value = math.fsum(x/len(terms) for x in terms)
-        if not math.isfinite(value):
-            raise ValueError("variance exceeds the numeric range; rescale the trace")
-        return Estimate(value,len(terms),len(starts))
+        return range(0, len(self.prefix) - 2*m, stride)
+
+    def valid_starts(self, m, starts):
+        return (i for i in starts if self.missing[i+2*m] == self.missing[i])
+
+    def estimate(self, m, method="overlap"):
+        starts = self.starts(m, method)
+        sum_squares = 0
+        count = 0
+        for i in self.valid_starts(m, starts):
+            contrast = self.prefix[i+2*m] - 2*self.prefix[i+m] + self.prefix[i]
+            sum_squares += contrast * contrast
+            count += 1
+        if count == 0:
+            return Estimate(None, 0, len(starts))
+        denominator = 2 * count * (m * self.scale)**2
+        try:
+            value = sum_squares / denominator
+        except OverflowError as exc:
+            raise ValueError("variance exceeds the numeric range; rescale the trace") from exc
+        return Estimate(value, count, len(starts))
 
 
 def estimate(samples, m, method="overlap"):
