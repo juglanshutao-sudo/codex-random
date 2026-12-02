@@ -13,10 +13,14 @@
   ],
   "project_path": "projects/ocr-jury--b50fa832--p16",
   "schema_version": "1.0",
-  "status": "development",
+  "status": "under_review",
   "exploratory": false,
   "review": [],
-  "version": null,
+  "version": "V3",
   "title_zh": "异读校本",
-  "summary_zh": "用本地训练的字符误差模型合并多份 OCR 识读结果，呈现原文出处和不确定性。"
+  "summary_zh": "用本地训练的字符误差模型合并多份 OCR 识读结果，呈现原文出处和不确定性。",
+  "source_commit": "ae4e06cddb776710924cc88531f8f09b9e7ee8da",
+  "instructions": "README.md",
+  "evidence_path": "evidence",
+  "review_path": "reviews"
 }
