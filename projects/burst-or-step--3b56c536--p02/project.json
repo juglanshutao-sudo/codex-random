@@ -8,7 +8,7 @@
   "mechanism": "Exact finite-grid optimal partitioning under squared and capped squared losses",
   "summary": "Paired offline experiments measure when a transient on a calibrated instrument acquires a segment, how many extra boundaries it creates and what happens to genuine short states.",
   "audience": "Instrumentation and signal analysts",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "README.md",
   "evidence": [
@@ -26,5 +26,18 @@
     "python3",
     "-B",
     "verify.py"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/research_literature/report.md",
+    "reviews/research_literature/retest-715604eb.md",
+    "reviews/research_methods/review-927b8bdf.md",
+    "reviews/research_methods/retest-567da97e.md",
+    "reviews/research_reproduction/report.md",
+    "reviews/research_reproduction/retest-715604eb.md"
+  ],
+  "demo": "results/duration-response.png",
+  "run": "README.md",
+  "core_mechanism": "在同一条已知真值的波形上比较普通与截断平方损失。"
 }

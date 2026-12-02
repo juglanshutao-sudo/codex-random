@@ -7,7 +7,7 @@
   "category": "A",
   "mechanism": "Four-neighbour diffusion-limited attachment with parent records and distance-engraved pigment plates",
   "summary": "Grow three mineral impressions and inspect 2,520 attachments and 8,109 launch endings in an offline reader.",
-  "status": "review_pending",
+  "status": "已完成",
   "version": "V3",
   "entry": "README.md",
   "screenshot": "edition-0073/triptych.png",
@@ -31,5 +31,14 @@
   "verify_argv": [
     "python",
     "verify.py"
-  ]
+  ],
+  "verified_commit": "715604ebd399dfabb9732cadd137c14b8f400fdf",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/review_creative/report.md",
+    "reviews/review_creative/retest-715604eb.md"
+  ],
+  "demo": "edition-0073/triptych.png",
+  "run": "README.md",
+  "core_mechanism": "用四邻扩散附着生成三幅版画，可以按原始投放与沉积记录回放。"
 }
