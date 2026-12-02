@@ -9,7 +9,7 @@ import re
 import statistics as st
 import tempfile
 
-from model import Camera, crossing, estimates, simulate, theory
+from model import Camera, crossing, estimates, information_bounds, simulate, theory
 
 
 CAMERA_FIELDS = ("diffusion", "interval", "exposure", "sigma", "frames")
@@ -93,6 +93,19 @@ def write_results(cases, dest):
     lengths = sorted({c[1].frames for c in cases})
     writerows("crossings.csv", ("frames","increments","r_lower","r_upper"),
               ((frames, frames-1, *crossing(frames)) for frames in lengths))
+    precision = []
+    for (_, cam, _, _), r in zip(cases, reports):
+        fixed, joint = information_bounds(cam)
+        observed = ("one" if r["hi95"] < 0 else "cve" if r["lo95"] > 0
+                    else "unresolved")
+        risk = r["mse_gap_exact"]
+        exact = "one" if risk < 0 else "cve" if risk > 0 else "tie"
+        reduced = ((cam.sigma**2-cam.diffusion*cam.exposure/3)/(cam.diffusion*cam.interval)
+                   if cam.diffusion else None)
+        precision.append((r["case"], reduced, exact, observed, fixed, joint,
+                          r["cve_rmse_exact"]/joint if joint else None))
+    writerows("precision.csv", ("case","reduced_error","exact_lower_mse","mc_lower_mse_95",
+              "cr_sd_known_sigma","cr_sd_unknown_sigma","cve_sd_over_joint_bound"),precision)
     return reports
 
 

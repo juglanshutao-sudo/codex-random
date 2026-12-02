@@ -25,6 +25,8 @@ python -B check_shutter.py > midpoint-replay.csv
 python -B plot_study.py my-study/summary.csv precision-replay.png
 ```
 
+V1 冻结表用于历史复算。V3 正常运行会增加 precision.csv，解析差列采用 V2 的稳定公式；原始正种子轨迹保持逐值可重放。
+
 把 `examples/study.csv` 复制为自己的计划，保持表头，修改各行的参数。帧数是实际观测数，最少三帧。每条轨迹的随机种子为该行种子加从零开始的轨迹编号。对单条原始记录重放时，将该种子传给 `run`，使用同一行的相机参数与至少两次重复，查新输出的首条示范轨迹即可。示范结果存于 [evidence/v1/study](evidence/v1/study)。
 
 | 输出 | 含义与复核入口 |
@@ -33,6 +35,7 @@ python -B plot_study.py my-study/summary.csv precision-replay.png
 | tracks.csv.gz | 每条轨迹一个带种子的记录。step2 为平均平方步长，lag1 为相邻步长乘积均值，one 与 cve 为两项扩散估计。解压后为标准 CSV |
 | example-tracks.csv | 每条件首条轨迹，逐帧给出起始时间、真实起点、曝光平均位置、含噪观测；最后一列可重算估计 |
 | summary.csv | 两法的平均偏差、RMSE、负估计比例（neg），实测与解析的步长二阶矩和 lag1。mse_gap、paired_se、lo95、hi95 给出成对 MSE 差、标准误和区间。exact 后缀代表解析值 |
+| precision.csv | V3 精度读数。列出解析优胜者和区间判读、已知或待估定位方差时的扩散系数标准差下界以及 CVE 与联合下界的比值 |
 | crossings.csv | 每种轨长下 MSE 差为零的标准化误差根，见下文的物理范围。三帧一行为线性方程，空白表示第二根不存在 |
 
 ## 测量模型与解析对照
@@ -81,3 +84,30 @@ V1 对 −2…2 五个整数种子实际只生成三条不同轨迹。V2 为所�
 python -B check_revisions.py > review-cases-replay.csv
 python -B -m unittest test_revisions -v
 ```
+
+### V3 满曝光补测与可达到的精度
+
+独立评审指出 V1 的满曝光行只取了零定位噪声。评审后追加固定 Δt=τ=D=1 的七个条件，共 7168 条轨迹，覆盖抵消点左侧、中心、右侧及解析交点附近。新结果单独归档，V1 的 12 行计划仍可独立复核。[补测计划](examples/full-exposure.csv) · [成对差和区间](evidence/v3/full-exposure/summary.csv) · [判读与精度下界](evidence/v3/full-exposure/precision.csv)
+
+| 标准化误差 r | 帧数 | 实测差的近似 95% 区间 | 精确 MSE 差 | 判读 |
+|---:|---:|---:|---:|---|
+| −1/3 | 9 | [−0.474, −0.308] | −0.408 | 一步估计获益 |
+| −1/3 | 65 | [+0.049, +0.066] | +0.050 | CVE 获益 |
+| 约 0 | 9 | [−0.685, −0.451] | −0.571 | 一步估计获益 |
+| 约 0 | 65 | [−0.068, −0.053] | −0.063 | 一步估计获益 |
+| +2/3 | 9 | [−0.337, +0.066] | −0.204 | 模拟未分辨 |
+| +2/3 | 65 | [+0.341, +0.398] | +0.386 | CVE 获益 |
+| +0.25 | 65 | [+0.003, +0.026] | −0.00059 | 此次模拟误判方向 |
+
+最后一行是有意放在反转点 r≈0.25116 附近的反例。1024 次重复得到的近似 95% 区间排除了真实差。precision.csv 并列给出两个判读，区间跨零时记为 unresolved。蒙特卡洛区间不能保证每次覆盖，尤其当真实效果接近零时。
+
+有限轨迹的相机参数决定了无偏估计能达到的精度。依照 Berglund 的高斯似然及 Michalet/Berglund 的有限长度思路，V3 另外回答“若事先标定 σ，精度还能提高多少”。对 m 个**位移**的高斯似然使用正弦模态 j=1…m。取 uⱼ=1−cos[πj/(m+1)]，第 j 个协方差特征值为 λⱼ=2[D(Δt−τuⱼ/3)+σ²uⱼ]。令 g、h 分别是 log λ 对 D、σ² 的导数。若 σ 已知，D 的 Cramér–Rao 标准差下界为 √2/‖g‖。若两者共同待估，则先扣除 g 在 h 方向上的投影，用剩余向量的长度代入。自动测试另以稠密矩阵直接求逆构造 Fisher 信息，无需正弦谱。[计算](model.py) · [独立矩阵核对](test_precision.py) · [有限长度参考](https://pmc.ncbi.nlm.nih.gov/articles/PMC4917385/)
+
+65 帧、σ=1 时，已标定 σ 的下界为 0.314，共同待估时为 0.359，实测方法 CVE 的解析标准差为 0.390，距共同待估下界约 8.6%。这些数值描述已知时序、恒定扩散、单轴位移且局部无偏的估计。一步估计一般有偏，其 RMSE 不参与该比值。D=0 位于参数边界，下界两栏留空；σ=0 且 D>0 时只列已标定下界。校准误差、轨迹约束或非矩形照明需另建似然。
+
+```bash
+python -B shutter_walk.py study --plan examples/full-exposure.csv --out my-full-exposure
+python -B -m unittest -v
+```
+
+[补测示范轨迹](evidence/v3/full-exposure/example-tracks.csv) · [原始估值](evidence/v3/full-exposure/tracks.csv.gz) · [12 项测试结果](evidence/v3/tests.txt) · [独立评审报告](reviews/)

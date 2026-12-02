@@ -103,3 +103,28 @@ def crossing(frames):
     q = 1 - (7 - 2/(m-1))/(m-1) + 8/m
     root = math.sqrt(l*l - 4*q*c)
     return (-l-root)/(2*q), (-l+root)/(2*q)
+
+
+def information_bounds(camera):
+    """Finite-track one-axis Gaussian Cramér–Rao SD bounds in units of D."""
+    d, dt = camera.diffusion, camera.interval
+    if d == 0:
+        return None, None  # Parameter-space boundary.
+    noise = camera.sigma**2
+    m = camera.frames-1
+    signal_scores = []
+    noise_scores = []
+    for j in range(1,m+1):
+        # These sine modes diagonalize both the covariance and its derivatives.
+        u = 2*math.sin(math.pi*j/(2*(m+1)))**2
+        exposure_factor = dt - camera.exposure*u/3
+        scale = d*exposure_factor + noise*u
+        signal_scores.append(exposure_factor/scale)
+        noise_scores.append(u/scale)
+    fixed = math.sqrt(2/math.fsum(g*g for g in signal_scores))
+    if noise == 0:
+        return fixed, None
+    slope = (math.fsum(g*h for g,h in zip(signal_scores,noise_scores))
+             / math.fsum(h*h for h in noise_scores))
+    efficient = math.fsum((g-slope*h)**2 for g,h in zip(signal_scores,noise_scores))
+    return fixed, math.sqrt(2/efficient)
