@@ -16,7 +16,7 @@ python3 leafdelta.py scan /path/to/catalogued catalogued.json
 python3 leafdelta.py diff intake.json catalogued.json > handoff.txt
 ```
 
-快照输出放在源目录外，父目录须已存在。成功输出根摘要并原子替换指定的清单文件。有无差异均返回 0，输入、I/O 或格式错误返回 2。样例的两份快照及两种报告可独立重建：
+快照输出放在源目录外，父目录须已存在。默认仅创建新清单。写入既有路径会以 2 退出，原文件和符号链接均保留。明确更新使用 `python3 leafdelta.py scan /path/to/catalogued catalogued.json --replace`，此时原子替换目标目录项；目标是符号链接时，其指向的文件保持原样。两个普通扫描同时发布到同一新路径，只有一个成功。两个都显式替换时，最后一次原子替换决定最终版本。文件系统须支持同目录硬链接才能以默认方式发布。scan 成功打印完整根摘要。diff 有无差异均返回 0，输入、I/O 或格式错误返回 2。样例的两份快照及两种报告可独立重建：
 
 ```sh
 work=$(mktemp -d)
@@ -24,6 +24,29 @@ python3 -B tools/specimen.py "$work"
 diff -r examples "$work"
 python3 -B -m unittest discover -s tests -v
 ```
+
+## 接收方核验
+
+发件方将 scan 输出的一行根摘要另存到可信交接记录。接收方从该记录取得摘要，可先验清单，再挂载实体目录核对。下列命令第一行只需随附样例，第二行的路径应换成待验的馆藏目录。
+
+```sh
+python3 leafdelta.py verify examples/intake.json --root 0269bda913a029891d957498ea75b82b610709d7317ad6bcf021b42c194e5cc8
+python3 leafdelta.py verify intake.json --root "$(cat trusted-root.txt)" --tree /mnt/intake --json
+python3 -B tools/verify_handoff.py
+```
+
+`--root` 和 `--tree` 至少给一项。核验先检查清单的完整性，再比较另存根摘要，最后才扫描现场目录。仅给 `--tree` 可以查现场变化，来源身份仍需可信交接记录。根摘要是 scan 打印的根对象标识，直接对整个 JSON 文件运行 sha256sum 得到的是清单文件字节摘要。
+
+| verify 退出码 | 状态 | 接收方看到的证据 |
+|---:|---|---|
+| 0 | `verified` | 所请求的检查一致，列出已经比较的完整摘要。 |
+| 1 | `tree_changed` | 完整现场扫描成功，根摘要改变；给出按路径分量排序的第一处差异、种类和两侧摘要、大小或链接目标。新增或消失的整棵目录以目录入口报告。 |
+| 2 | `invalid_request` / `snapshot_unreadable` | 缺参数、摘要格式错误或清单无法读取。 |
+| 3 | `root_mismatch` | 清单内部有效，但与单独保存的可信摘要不同。 |
+| 4 | `invalid_snapshot` | 清单 JSON、对象结构、引用或对象摘要无效。 |
+| 5 | `scan_failed` | 现场目录读不到、含不支持的类型或在扫描期间变化。现场差异不能由本次扫描确定。 |
+
+核验结果默认写到标准输出。`--json` 返回 `leaf-delta/verification-1` 对象。需要所有移动与重复候选时，将现场树扫描到新文件，使用 diff 比较两份清单。[交接实录](evidence/verification-handoff.txt)
 
 ## 如何读报告
 
