@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-cedar9ac7-P15",
+  "batch_id": "20261201-cedar9ac7",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "project_path": "projects/kiln-shelf-cards--cedar9ac7--p15",
+  "purpose": "完成双面陶片互补图符的桌面解谜战役",
+  "main_user_action": "完成双面陶片互补图符的桌面解谜战役",
+  "core_mechanism": "旋转并翻转共边陶片使横纵符文链同时达标，用解证与最少操作提示",
+  "category": "B",
+  "title": "窑架 · Kiln Shelf",
+  "inputs_outputs": "局面和动作→关卡星级与可复玩的谜面",
+  "status": "已通过研发与独立审查",
+  "version": "V3",
+  "research": false,
+  "run": "python3 -m http.server 8015 --bind 127.0.0.1",
+  "demo": "downloads/kiln-shelf-offline.zip",
+  "review": "reviews/p16.md",
+  "reviews": [
+    "reviews/p16.md"
+  ],
+  "evidence": [
+    "evidence/archive.json",
+    "evidence/design.md",
+    "evidence/solution-cards.json",
+    "evidence/v0.json",
+    "evidence/v1-browser.json",
+    "evidence/v1-desktop.png",
+    "evidence/v1-mobile.png",
+    "evidence/v1-solved.png",
+    "evidence/v1.sha256",
+    "evidence/v2-browser.json",
+    "evidence/v2-desktop.png",
+    "evidence/v2-mobile.png",
+    "evidence/v2-solved.png",
+    "evidence/v2.sha256",
+    "evidence/v3-browser.json",
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png",
+    "evidence/v3-solved.png",
+    "evidence/v3-trace.png",
+    "evidence/v3.sha256"
+  ],
+  "verified_tree_commit": "721f15c8961c710367735f54e5938f4ee9527e4d",
+  "quota": {
+    "research": false,
+    "documented_demand": false
+  },
+  "coordination_event": "9f11beb9d436e73e77a58911bd070b1983a6f748"
+}

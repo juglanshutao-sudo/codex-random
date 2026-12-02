@@ -8,6 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import corpus
 
 from scipy.io import wavfile
 
@@ -27,6 +30,16 @@ class TapTest(unittest.TestCase):
             tr,ts=set(fold["train_dates"]),set(fold["test_dates"])
             self.assertFalse(tr & ts)
             self.assertEqual({r["date"] for r in predictions if int(r["fold"])==fold["fold"]},ts)
+
+    def test_single_audition_does_not_need_annotation_server(self):
+        sid = "2015-03-25-00-42-28"
+        with tempfile.TemporaryDirectory() as folder, patch.object(corpus, "RemoteZip", side_effect=AssertionError("archive contacted")), patch.object(corpus, "restore_audio") as restore:
+            cache = Path(folder)
+            corpus.fetch(cache, sid)
+        out, row, pcm = restore.call_args.args
+        self.assertEqual((out, row["id"]), (cache, sid))
+        self.assertTrue(row["url"].endswith(sid + "_denoised_thumb.mp4"))
+        self.assertEqual(pcm, "e4890f79c7e039fdad8ef2f3875d37eedfc1abb4ef876db64327c564d7d01e8c")
 
     def test_feedback_and_protected_outputs(self):
         with tempfile.TemporaryDirectory() as folder:

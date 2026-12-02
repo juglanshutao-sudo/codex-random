@@ -24,7 +24,7 @@ python tap.py listen user-752adc50ed47c8001c65 --out learned.wav
 
 ## 找回真实错判，亲自复听
 
-留出实验中，2015 年 3 月 25 日的一击陶瓷被判为金属，票份额高达 0.84898。恢复并导出这一例只需要一段源媒体。播放器直接打开 `ceramic-error.wav`；在有音频设备与 ffplay 的系统上也可用 `listen ... --play`。
+留出实验中，2015 年 3 月 25 日的一击陶瓷被判为金属，票份额高达 0.84898。单段模式只向作者站请求这一段预览，校验解码后的 PCM SHA-256，再按随库的人工事件索引定位试听。播放器直接打开 `ceramic-error.wav`；在有音频设备与 ffplay 的系统上也可用 `listen ... --play`。
 
 ```sh
 python corpus.py audio-cache --only 2015-03-25-00-42-28
@@ -59,7 +59,7 @@ python evaluate.py rerun-v1 --policy v1
 cmp rerun-v3/predictions.csv evidence/v3/predictions.csv
 ```
 
-要从作者录音重提特征，下载到 `audio-cache`。脚本通过 HTTP Range 从约 20 GB 的 ZIP 取时间表，另下载入选预览并以 FFmpeg 解为 16 kHz 单声道。已在空缓存恢复上面的陶瓷错例，解码 WAV 与时间表逐字节匹配最初取样。若作者服务器关闭 Range，脚本会报错。完整特征已随仓库提供。[媒体和页面分类索引](data/sources.csv) · [PCM 与标签摘要](data/digests.csv)
+全量重建需要 93 段录音和作者标注。脚本从约 20 GB 的官方 ZIP 用 HTTP Range 提取缺少的时间表，核对每份原表的 SHA-256，并将入选预览解码为 16 kHz 单声道再核对 PCM 摘要。若标签站点返回 503 或关闭 Range，全量重提需等待其恢复。单段试听另可直接从作者预览站取回一段 WAV，使用已随库的真实标签和时间。[媒体和页面分类索引](data/sources.csv) · [PCM 与标签摘要](data/digests.csv)
 
 ```sh
 python corpus.py audio-cache
@@ -76,6 +76,7 @@ python v0.py audio-cache
 - **V1** 完成定位、四材质预测、三条示范检索、拒答、试听导出、教例重标及重训回执。原分类器与输入表的哈希可定位冻结版本。[V1 代码及数据摘要](evidence/v1.sha256)
 - **V2** 独立评审发现试听导出路径可能覆盖原音或教学数据库。修复后，导出先检查源、状态库及其链接别名，临时文件重开校验后替换目标。评审实测两入口、两类受保护文件、三种路径形式共 12 个组合，原文件哈希不变。[独立报告](reviews/p11.md)
 - **V3** 加入按训练日期估计的距离拒答范围。独立重跑的全部逐击 CSV、分折与汇总 JSON 与作者结果逐字节相同。纯静音和持续 400 Hz 正弦均得到拒答；真实陶瓷反例的幅值减半，定位和归一化特征在本次测量中相同。[静音](evidence/v3/silence.json) · [持续音](evidence/v3/sine.json) · [增益探针](evidence/v3/gain.json) · [最终摘要](evidence/final.sha256)
+- **V4** 整合评审遇到标签站点的 503，发现单段试听曾错误依赖整份 ZIP 的目录。修订后，从空缓存恢复指定陶瓷录音时仅请求一次作者预览，缓存写入一个经 SHA-256 验证的 WAV。随后导出的第 13 个事件重新解码为 16 kHz、4,400 样点。[真实请求与 PCM 摘要](evidence/preview-restore.json)
 - Owens、Isola、McDermott、Torralba、Adelson、Freeman 的 *Visually Indicated Sounds* 提供可核验的真实敲击和刮擦任务。项目从 Greatest Hits 取真实行为、逐次标签与可回听示例。`data/hits.csv` 是本项目对音频裁切、归一化、变换所得的测量，并附事件标签；数据按作者标注的 CC BY 4.0 署名和许可。仓库只包含原创演示声样，真实原音在本机按需恢复。[作者项目](https://andrewowens.com/vis/) · [材质预览](https://andrewowens.com/vis/hits.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Agarwal、Traer、Schwartz、McDermott 的冲击声研究包含模态参数拟合与振动物体配对实验，展示了两碰撞物体同时变化带来的物性估计困难。由此设计有音高和不同衰减的合成操作样例，并把玻璃与金属的混淆作为音频反例保留。项目未复跑其 MATLAB 实验。[作者固定版本说明和数据目录](https://github.com/mcdermottLab/impact-sound-perception/tree/d632128714a8e294c180dbd899db3a79d505ca9e)
 - scikit-learn 的 StratifiedGroupKFold 文档说明分层受组互斥条件约束。我们按日期分层分组，逐折断言日期和录音互斥，用原始预测呈现稀有材质和类别不平衡。实际检查了所装版本的分组器与 ExtraTreesClassifier 的接口和训练行为。[分组验证](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) · [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html)

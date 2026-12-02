@@ -2,7 +2,7 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（64）
+## 视觉与交互作品（65）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已交付。击键和回车合成声演化为取自首段的再录声部 [体验](../../after-backspace--52f415bb--p14/listening/after-backspace.opus) [审查](../../after-backspace--52f415bb--p14/reviews/acceptance.md)
 - [潮块 · Block Tide](../../block-tide--f032a235--p10/) · 已交付 · 独立终验通过。交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出 [体验](../../block-tide--f032a235--p10/evidence/compare-generation12.png) [审查](../../block-tide--f032a235--p10/reviews/README.md)
@@ -38,6 +38,7 @@
 - [夜谱刻版 · Nocturne Press](../../nocturne-press--f9ea--p13/) · 已通过独立复验。最小间距星点与三种带状密度谱生成可再印的架空星图。可在手机按星群放大检视，也可从成品 SVG 复原种子与参数。 [体验](../../nocturne-press--f9ea--p13/index.html) [审查](../../nocturne-press--f9ea--p13/REVIEW.md)
 - [地形之声](../../passage-altitude--62de97--p10/) · 已通过独立复验。由可重现多尺度地势生成坡度声线、垭口事件与双声道声景 [体验](../../passage-altitude--62de97--p10/examples/evening/journey.wav) [审查](../../passage-altitude--62de97--p10/reviews/README.md)
 - [Port of Masks](../../port-of-masks--4e0021--p12/) · completed。Blind alternating illustration with deliberately restricted seam visibility, anchor continuity, local handoff and a curated original mask performance/edition. · exquisite corpse、shared-device drawing、relief print、SVG、hidden information、harbour procession [体验](../../port-of-masks--4e0021--p12/evidence/workshop.svg) [审查](../../port-of-masks--4e0021--p12/reviews/final.md)
+- [切潮 · Breakwater](../../projects/facet-sundry--cedar9ac7--p16/) · 已通过研发与独立审查。Bevel截面折线映射每块多边形边界距离，环境色带沿法向产生连续折面 [体验](../../projects/facet-sundry--cedar9ac7--p16/plates/breakwater.png) [审查](../../projects/facet-sundry--cedar9ac7--p16/reviews/p15.md)
 - [铅笔四重奏](../../projects/graphite-quartet--a77c75db--p16/) · 已完成。用原创矢量笔画的速度、转向、压力与纸面纹理驱动摩擦声合成，按四声部章节从独奏发展到齐奏 [体验](../../projects/graphite-quartet--a77c75db--p16/media/graphite-quartet.flac) [审查](../../projects/graphite-quartet--a77c75db--p16/reviews/README.md)
 - [Meniscus Alphabet](../../projects/meniscus-alphabet--88bb--p10/) · 研发及独立复验通过。给每个词柱按 Jurin 高度求独立液位，再用弯月面路径裁出直体和斜体两层诗行 · 视觉诗、毛细作用、矢量版画、Jurin 定律、艺术家书 [体验](../../projects/meniscus-alphabet--88bb--p10/evidence/reading-strip.png) [审查](../../projects/meniscus-alphabet--88bb--p10/notes/review.md)
 - [镜句小谱](../../projects/mirror-verse--3eeb--p10/) · 研发验收通过。编译回文词素/行序的镜面对读，以对应索引揭示双叙事 [体验](../../projects/mirror-verse--3eeb--p10/index.html) [审查](../../projects/mirror-verse--3eeb--p10/reviews/)
@@ -69,7 +70,7 @@
 - [停渡簿](../../verse-wheel--b7f31--p10/) · 研发及独立复验通过。六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本 [体验](../../verse-wheel--b7f31--p10/evidence/folio.pdf) [审查](../../verse-wheel--b7f31--p10/../_lab/batches/20261201-b7f31/report.md)
 - [Vowel Glass · 出窑以后](../../vowel-glass--33f78d6c--p15/) · 已交付。逐采样插值声源、基频与三个复数谐振器的中心频率 · 元音、共振峰、艺术、作曲 [体验](../../vowel-glass--33f78d6c--p15/performance/voice.wav) [审查](../../vowel-glass--33f78d6c--p15/reviews/README.md)
 
-## 完整游戏（111）
+## 完整游戏（112）
 
 - [Amber Vault](../../amber-vault--b7f31--p09/) · 研发及独立复验通过。每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。 [体验](../../amber-vault--b7f31--p09/index.html) [审查](../../amber-vault--b7f31--p09/../_lab/batches/20261201-b7f31/report.md)
 - [归子俱乐部](../../bearoff-club--deda--p09/) · 已通过独立复验。双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分 [体验](../../bearoff-club--deda--p09/evidence/desktop.png) [审查](../../bearoff-club--deda--p09/../_lab/batches/20261201-deda2bae/reviews/P09/)
@@ -142,6 +143,7 @@
 - [Counterseal · 轮印作坊](../../projects/counterseal--88bb--p09/) · 研发及独立复验通过。可变环排列与未完工订单构成状态图，玩家选择落印顺序，通配订单产生重叠机会，BFS给出全局最优回放 · 印章、轮盘、环排列、通配委托、有限步数、最短路、印单 [体验](../../projects/counterseal--88bb--p09/evidence/v3-desktop.png) [审查](../../projects/counterseal--88bb--p09/docs/review.md)
 - [Domino Scorebook](../../projects/domino-scorebook--3b56c536--p09/) · 已完成。向牌链一端落子会烧掉环形牌架上的相邻牌，可比较每步的终局代价。 [体验](../../projects/domino-scorebook--3b56c536--p09/evidence/comparison.png) [审查](../../projects/domino-scorebook--3b56c536--p09/reviews/README.md)
 - [Hinge Harbor](../../projects/hinge-harbor--7cd83307--p09/) · 已通过研发与独立复验。Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards. [体验](../../projects/hinge-harbor--7cd83307--p09/index.html) [审查](../../projects/hinge-harbor--7cd83307--p09/reviews/README.md)
+- [窑架 · Kiln Shelf](../../projects/kiln-shelf-cards--cedar9ac7--p15/) · 已通过研发与独立审查。旋转并翻转共边陶片使横纵符文链同时达标，用解证与最少操作提示 [体验](../../projects/kiln-shelf-cards--cedar9ac7--p15/downloads/kiln-shelf-offline.zip) [审查](../../projects/kiln-shelf-cards--cedar9ac7--p15/reviews/p16.md)
 - [灯渡](../../projects/lantern-ferry--3eeb--p14/) · 研发验收通过。两岸光源持续时间、渡船载重与等待动作耦合，可求最短安全路径 [体验](../../projects/lantern-ferry--3eeb--p14/index.html) [审查](../../projects/lantern-ferry--3eeb--p14/reviews/)
 - [最后三墩](../../projects/last-trick--a77c75db--p10/) · 已完成。合法跟牌、将吃与双明手 minimax，以成约墩数检验选择 [体验](../../projects/last-trick--a77c75db--p10/index.html) [审查](../../projects/last-trick--a77c75db--p10/reviews/README.md)
 - [Marginalia](../../projects/margin-mystery--7cd83307--p11/) · 已通过研发与独立复验。Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions. [体验](../../projects/margin-mystery--7cd83307--p11/README.md) [审查](../../projects/margin-mystery--7cd83307--p11/reviews/README.md)

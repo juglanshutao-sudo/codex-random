@@ -9799,6 +9799,21 @@
     "path": "projects/exit-witness--7cd83307--p13"
   },
   {
+    "title": "切潮 · Breakwater",
+    "summary": "Bevel截面折线映射每块多边形边界距离，环境色带沿法向产生连续折面",
+    "category": "A",
+    "status": "已通过研发与独立审查",
+    "source": "projects/facet-sundry--cedar9ac7--p16/project.json",
+    "source_sha256": "d1832f2c15fad72e1e4863e84bdf8b4e6baade5e073123eaf84d31bb4d6feb2e",
+    "project_id": "20261201-cedar9ac7-P16",
+    "version": "V3",
+    "review": "reviews/p15.md",
+    "demo": "plates/breakwater.png",
+    "run": "python cut.py new-print.png --width 800",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/facet-sundry--cedar9ac7--p16"
+  },
+  {
     "title": "铅笔四重奏",
     "summary": "用原创矢量笔画的速度、转向、压力与纸面纹理驱动摩擦声合成，按四声部章节从独奏发展到齐奏",
     "category": "A",
@@ -9960,6 +9975,21 @@
       "时长模型"
     ],
     "path": "projects/keyhand-reader--88bb--p12"
+  },
+  {
+    "title": "窑架 · Kiln Shelf",
+    "summary": "旋转并翻转共边陶片使横纵符文链同时达标，用解证与最少操作提示",
+    "category": "B",
+    "status": "已通过研发与独立审查",
+    "source": "projects/kiln-shelf-cards--cedar9ac7--p15/project.json",
+    "source_sha256": "c96dea6dbe664ff1c048bc6d03a68f8ede612494fcca70280a1175a304dfb843",
+    "project_id": "20261201-cedar9ac7-P15",
+    "version": "V3",
+    "review": "reviews/p16.md",
+    "demo": "downloads/kiln-shelf-offline.zip",
+    "run": "python3 -m http.server 8015 --bind 127.0.0.1",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/kiln-shelf-cards--cedar9ac7--p15"
   },
   {
     "title": "灯渡",
@@ -11017,9 +11047,9 @@
     "category": "E",
     "status": "已通过研发与独立审查",
     "source": "projects/tap-timbre--cedar9ac7--p12/project.json",
-    "source_sha256": "431b0c3a314836f5850ffe753dbae107753bf2ff9f5072300246bd0041db4c98",
+    "source_sha256": "5a1fd81705bd8428e3aa212cc0ac2d74f261f48870137dac480b1531488de876",
     "project_id": "20261201-cedar9ac7-P12",
-    "version": "V3",
+    "version": "V4",
     "review": "reviews/p11.md",
     "demo": "evidence/held-out.png",
     "run": "python tap.py predict demo/resonator.wav",
