@@ -4753,6 +4753,21 @@
     "path": "projects/heat-compass--a77c75db--p02"
   },
   {
+    "title": "Inversion Toll · 错序损失账本",
+    "summary": "用确切交叉乘积逐对证明超额成本，按真值比率的前缀树汇总并直接定位有界证人",
+    "category": "F",
+    "status": "reviewed",
+    "source": "projects/inversion-toll--cedar9ac7--p04/project.json",
+    "source_sha256": "071aca18a17e2ed857eb0e44b4d8ee22f61076543b344886d659718410088e22",
+    "project_id": "20261201-cedar9ac7-P04",
+    "version": "V3",
+    "review": "reviews/p01.md",
+    "demo": "evidence/press.json",
+    "run": "python toll.py examples/press.csv --repairs",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/inversion-toll--cedar9ac7--p04"
+  },
+  {
     "title": "跳距铸字机",
     "summary": "汇编器解析标签，对短/长相对跳转做单调布局松弛，并用解码器和小虚拟机核对字节",
     "category": "G",
@@ -4838,6 +4853,21 @@
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
     "path": "projects/majority-circuit--88bb--p02"
+  },
+  {
+    "title": "Mass Round · 分到整件之后",
+    "summary": "Common-phase systematic rounding, exact arc covariance, event-swept group laws and a constructive minimum-variance order.",
+    "category": "F",
+    "status": "已通过研发与独立审查",
+    "source": "projects/mass-round--cedar9ac7--p02/project.json",
+    "source_sha256": "476879a943e8a2a888b19fc1a036a5b8f1d6e53f9f41862118c9389d3efea74c",
+    "project_id": "20261201-cedar9ac7-P02",
+    "version": "V3",
+    "review": "reviews/p01.md",
+    "demo": "evidence/order-effects.png",
+    "run": "python mass_round.py examples/alternating.json --group A",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/mass-round--cedar9ac7--p02"
   },
   {
     "title": "Median Furnace · 中位数熔炉",
@@ -5050,6 +5080,21 @@
     "path": "projects/queue-glass--88bb--p04"
   },
   {
+    "title": "Rank Bracket · 缺赛名次实验",
+    "summary": "Regularized Bradley–Terry and smoothed win rates on the same masked schedule; exact two-pool offset witnesses.",
+    "category": "F",
+    "status": "已通过研发与独立审查",
+    "source": "projects/rank-bracket--cedar9ac7--p01/project.json",
+    "source_sha256": "69d0960df284c86847cb6a718ff67fc0ef75906941900d4eaac62022dda186f1",
+    "project_id": "20261201-cedar9ac7-P01",
+    "version": "V3",
+    "review": "reviews/p02.md",
+    "demo": "evidence/offset.json",
+    "run": "python rank.py example.json",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/rank-bracket--cedar9ac7--p01"
+  },
+  {
     "title": "纪录停时",
     "summary": "固定观察段后比较严格新纪录、平纪录接纳、随机打散并列，在多重集排列上精确核算最优值命中率",
     "category": "F",
@@ -5149,6 +5194,36 @@
     "path": "projects/scene-eighths--3eeb--p05"
   },
   {
+    "title": "sf-zone-atlas",
+    "summary": "联结 SoundFont preset 与 instrument 按键及力度区间并追溯样本来源",
+    "category": "C",
+    "status": "已通过研发与独立审查",
+    "source": "projects/sf-zone-atlas--cedar9ac7--p05/project.json",
+    "source_sha256": "92d315202223a14ca08f58b760ca72e83e2860e451a07a5af4baca87357a5492",
+    "project_id": "20261201-cedar9ac7-P05",
+    "version": "V3",
+    "review": "reviews/p02.md",
+    "demo": "examples/coverage.svg",
+    "run": "python atlas.py examples/two-reeds.sf2 --preset 0:0 --at 64:90",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/sf-zone-atlas--cedar9ac7--p05"
+  },
+  {
+    "title": "shelf-life-frontier",
+    "summary": "逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿",
+    "category": "F",
+    "status": "已通过研发与独立审查",
+    "source": "projects/shelf-life-frontier--cedar9ac7--p03/project.json",
+    "source_sha256": "2fc08af430fbd9007bde75554af37563095aef22489fd82de9789c2c550a0fa7",
+    "project_id": "20261201-cedar9ac7-P03",
+    "version": "V3",
+    "review": "reviews/p02.md",
+    "demo": "evidence/demo-result.json",
+    "run": "python -B shelf.py demo.json",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/shelf-life-frontier--cedar9ac7--p03"
+  },
+  {
     "title": "货架影子",
     "summary": "删失泊松似然与销售均值在库存相关条件下的配对实验",
     "category": "F",
@@ -5204,6 +5279,21 @@
     "run": "python stitch.py examples/shorebird.json my-heron --max-stitch-mm 2.5",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/stitch-graph--3eeb--p12"
+  },
+  {
+    "title": "Tar Pax Map · 归档块图",
+    "summary": "按物理记录扫描、按作用域合并带来源的属性、用半开区间与来源地址反查成员",
+    "category": "C",
+    "status": "已通过研发与独立审查",
+    "source": "projects/tar-pax-map--cedar9ac7--p06/project.json",
+    "source_sha256": "69b95c4de638b6b7184cad3cc257ab16fa9bb0d0233401aaa85d36d500d8739e",
+    "project_id": "20261201-cedar9ac7-P06",
+    "version": "V3",
+    "review": "reviews/p04.md",
+    "demo": "evidence/record-query.txt",
+    "run": "python tar_map.py examples/intake.tar --byte 520",
+    "batch_id": "20261201-cedar9ac7",
+    "path": "projects/tar-pax-map--cedar9ac7--p06"
   },
   {
     "title": "Theta Ledger",

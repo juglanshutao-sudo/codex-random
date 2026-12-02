@@ -106,7 +106,7 @@
 - [耳语席 · Whisper Table](../../whisper-table--f032a235--p09/) · V3 已保存，待终验。座次约束、按回合的邻座耳语传播和可回放的胜负判定 [体验](../../whisper-table--f032a235--p09/evidence/route-replay.png) [审查](../../whisper-table--f032a235--p09/reviews/README.md)
 - [烛影小剧场](../../wick-press--4326--p16/) · 已完成 · 已整合验证。Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放 [体验](../../wick-press--4326--p16/evidence/desktop.png) [审查](../../wick-press--4326--p16/../_lab/batches/20261201-43268cd3/reviews/P16-final.md)
 
-## 实用独立软件（137）
+## 实用独立软件（139）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 已完成。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav) [审查](../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md)
 - [静态库成员架](../../ar-shelf--62de97--p08/) · 已通过独立复验。解析 ar 名称表、奇数填充和成员顺序，以 occurrence 标识提取 [体验](../../ar-shelf--62de97--p08/evidence/pick-verify.txt) [审查](../../ar-shelf--62de97--p08/reviews/README.md)
@@ -195,7 +195,9 @@
 - [复数见证](../../projects/plural-witness--3eeb--p06/) · 研发验收通过。解释受限gettext表达式并为索引给出数量见证 [体验](../../projects/plural-witness--3eeb--p06/evidence/django.json) [审查](../../projects/plural-witness--3eeb--p06/reviews/)
 - [Relation Rings · 面边界排查](../../projects/relation-rings--88bb--p06/) · 研发及独立复验通过。按角色追踪无向节点图的独立环，以完整几何分配孔洞、校核节点身份并处理共边内环 [体验](../../projects/relation-rings--88bb--p06/evidence/relation-rings.png) [审查](../../projects/relation-rings--88bb--p06/docs/review.md)
 - [分场八分尺](../../projects/scene-eighths--3eeb--p05/) · 研发验收通过。按声明的版宽、行距和分页规则安排行块，逐场分配八分之一页并揭示取整误差 [体验](../../projects/scene-eighths--3eeb--p05/examples/tide-breakdown/strips.csv) [审查](../../projects/scene-eighths--3eeb--p05/reviews/)
+- [sf-zone-atlas](../../projects/sf-zone-atlas--cedar9ac7--p05/) · 已通过研发与独立审查。联结 SoundFont preset 与 instrument 按键及力度区间并追溯样本来源 [体验](../../projects/sf-zone-atlas--cedar9ac7--p05/examples/coverage.svg) [审查](../../projects/sf-zone-atlas--cedar9ac7--p05/reviews/p02.md)
 - [Split Journal · 拆分对账簿](../../projects/split-journal--88bb--p07/) · 研发及独立复验通过。逐行保留来源，按整数分守恒与双向唯一候选配对，用绑定原文件和策略的凭据决定消歧 [体验](../../projects/split-journal--88bb--p07/evidence/payday.txt) [审查](../../projects/split-journal--88bb--p07/reviews/independent.md)
+- [Tar Pax Map · 归档块图](../../projects/tar-pax-map--cedar9ac7--p06/) · 已通过研发与独立审查。按物理记录扫描、按作用域合并带来源的属性、用半开区间与来源地址反查成员 [体验](../../projects/tar-pax-map--cedar9ac7--p06/evidence/record-query.txt) [审查](../../projects/tar-pax-map--cedar9ac7--p06/reviews/p04.md)
 - [棋谱变例拆页](../../projects/variation-press--a77c75db--p08/) · 已完成。解析 SAN 与递归注释变例，恢复各分支局面并导出带 FEN 的独立练习及原路径 [体验](../../projects/variation-press--a77c75db--p08/examples/book/index.json) [审查](../../projects/variation-press--a77c75db--p08/reviews/README.md)
 - [轮包择验](../../projects/wheel-tags--3eeb--p07/) · 研发验收通过。展开wheel压缩兼容标签并按每个目标有序标签计算最佳可用包与空缺 [体验](../../projects/wheel-tags--3eeb--p07/evidence/final-report.json) [审查](../../projects/wheel-tags--3eeb--p07/reviews/)
 - [指卡复核台](../../punch-desk--228c491e5f--p05/) · 研发与独立复验通过。按有序赛道匹配指卡序列保留重复点错序及补打证据 [体验](../../punch-desk--228c491e5f--p05/evidence/v3-example/appeals.html) [审查](../../punch-desk--228c491e5f--p05/reviews/README.md)
@@ -338,7 +340,7 @@
 - [主题灯片](../../topic-lantern--4326--p13/) · 已完成 · 已整合验证。文本非负矩阵分解，在词袋上学习主题因子并将新文本投影，输出可审阅证据和留出指标 [体验](../../topic-lantern--4326--p13/evidence/editor-index.md) [审查](../../topic-lantern--4326--p13/../_lab/batches/20261201-43268cd3/reviews/P13-final.md)
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · in_review。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
-## 工程与科研（129）
+## 工程与科研（133）
 
 - [Aisle Ledger · 巷道拣选巡回](../../aisle-ledger--18dc73--p04/) · 已完成 · 独立复验通过。BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估 [体验](../../aisle-ledger--18dc73--p04/evidence/detours.json) [审查](../../aisle-ledger--18dc73--p04/docs/retest.md)
 - [Alias Observatory](../../alias-observatory--e9485e--p01/) · 研发与独立评审通过。异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验 [体验](../../alias-observatory--e9485e--p01/evidence/v1/recovery.png) [审查](../../alias-observatory--e9485e--p01/docs/reviews/)
@@ -411,13 +413,17 @@
 - [Detentbench](../../projects/detentbench--3b56c536--p14/) · review_pending。Find the first polling interval that hides a rotary encoder detent, in a motion recipe or a recorded pair of logic levels.
 - [正反读数台](../../projects/drift-chopper--a77c75db--p03/) · 已完成。同一模拟传感器按 AB 与 ABBA 极性反转序列测量，比较线性漂移抵消及不等间距时间加权方法在二次漂移下的失效 [体验](../../projects/drift-chopper--a77c75db--p03/evidence/timing-sweep.svg) [审查](../../projects/drift-chopper--a77c75db--p03/reviews/README.md)
 - [热场罗盘](../../projects/heat-compass--a77c75db--p02/) · 已完成。研究二维五点显式格式截断误差的角向抵消点及其随模态旋转的变化，用傅里叶算子分离时空误差 [体验](../../projects/heat-compass--a77c75db--p02/results/heat-compass.png) [审查](../../projects/heat-compass--a77c75db--p02/reviews/README.md)
+- [Inversion Toll · 错序损失账本](../../projects/inversion-toll--cedar9ac7--p04/) · reviewed。用确切交叉乘积逐对证明超额成本，按真值比率的前缀树汇总并直接定位有界证人 [体验](../../projects/inversion-toll--cedar9ac7--p04/evidence/press.json) [审查](../../projects/inversion-toll--cedar9ac7--p04/reviews/p01.md)
 - [Majority Circuit · 多数循环](../../projects/majority-circuit--88bb--p02/) · 研发及独立复验通过。对六项偏好直方图进行精确枚举，以多项式系数还原有编号选票的概率质量，并用有编号序列、独立动态规划与解析式校验 [体验](../../projects/majority-circuit--88bb--p02/evidence/cycle-rates.png) [审查](../../projects/majority-circuit--88bb--p02/docs/review.md)
+- [Mass Round · 分到整件之后](../../projects/mass-round--cedar9ac7--p02/) · 已通过研发与独立审查。Common-phase systematic rounding, exact arc covariance, event-swept group laws and a constructive minimum-variance order. [体验](../../projects/mass-round--cedar9ac7--p02/evidence/order-effects.png) [审查](../../projects/mass-round--cedar9ac7--p02/reviews/p01.md)
 - [Median Furnace · 中位数熔炉](../../projects/median-furnace--88bb--p03/) · 研发及独立复验通过。对双侧污染计数条件化，用均匀顺序统计量联合矩算出精确有理数风险，以配对模拟与反向案例检查优势交点 [体验](../../projects/median-furnace--88bb--p03/evidence/crossovers.png) [审查](../../projects/median-furnace--88bb--p03/docs/review.md)
 - [带噪罗盘](../../projects/noisy-compass--3eeb--p02/) · 研发验收通过。误答概率错设下比较后验中位数询问与多数二分 [体验](../../projects/noisy-compass--3eeb--p02/evidence/hypotheses.json) [审查](../../projects/noisy-compass--3eeb--p02/reviews/)
 - [Panel Rank Weighting](../../projects/panel-rank-weighting--3b56c536--p01/) · review_pending。A matched 480-profile study tests top-choice recovery when 13 of 16 ballots share a panel. Compare named profiles and inspect all optimal heads.
 - [Queue Glass · 队列剖面镜](../../projects/queue-glass--88bb--p04/) · 研发及独立复验通过。在同一有限到达序列中比较非抢占 FCFS、真时长 SJF 及受控对数相关性的预测 SJF [体验](../../projects/queue-glass--88bb--p04/evidence/queue-glass.png) [审查](../../projects/queue-glass--88bb--p04/REVIEW.md)
+- [Rank Bracket · 缺赛名次实验](../../projects/rank-bracket--cedar9ac7--p01/) · 已通过研发与独立审查。Regularized Bradley–Terry and smoothed win rates on the same masked schedule; exact two-pool offset witnesses. [体验](../../projects/rank-bracket--cedar9ac7--p01/evidence/offset.json) [审查](../../projects/rank-bracket--cedar9ac7--p01/reviews/p02.md)
 - [纪录停时](../../projects/record-stop--3eeb--p01/) · 研发验收通过。固定观察段后比较严格新纪录、平纪录接纳、随机打散并列，在多重集排列上精确核算最优值命中率 [体验](../../projects/record-stop--3eeb--p01/evidence/summary.json) [审查](../../projects/record-stop--3eeb--p01/reviews/)
 - [Rounded Bootstrap Coverage](../../projects/rounded-bootstrap-coverage--3b56c536--p03/) · review_pending。In the specified n=51, width=2, offset=0.4 normal cell, raw percentile coverage of the latent median exceeded rounded coverage by 86.7 percentage points across 1,000 paired samples.
+- [shelf-life-frontier](../../projects/shelf-life-frontier--cedar9ac7--p03/) · 已通过研发与独立审查。逐批到期与最低剩余寿命匹配，比较FEFO和预留规则对照离线精确分配前沿 [体验](../../projects/shelf-life-frontier--cedar9ac7--p03/evidence/demo-result.json) [审查](../../projects/shelf-life-frontier--cedar9ac7--p03/reviews/p02.md)
 - [货架影子](../../projects/shelf-shadow--3eeb--p04/) · 研发验收通过。删失泊松似然与销售均值在库存相关条件下的配对实验 [体验](../../projects/shelf-shadow--3eeb--p04/evidence/week.json) [审查](../../projects/shelf-shadow--3eeb--p04/reviews/)
 - [Theta Ledger](../../projects/theta-ledger--88bb--p01/) · 研发及独立复验通过。由两个 bottom-k 恢复并集采样，与多盐 MinHash 在相同 64 位槽预算下作配对比较 [体验](../../projects/theta-ledger--88bb--p01/evidence/comparison.png) [审查](../../projects/theta-ledger--88bb--p01/reviews/README.md)
 - [Tree Route Stretch](../../projects/tree-route-stretch--3b56c536--p04/) · review_pending。Compare seeded tree-route detours with exact graph distances and reconstruct the journeys behind the largest stretches.
