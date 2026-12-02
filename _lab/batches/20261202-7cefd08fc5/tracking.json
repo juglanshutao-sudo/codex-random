@@ -18,6 +18,14 @@
         "--out",
         "{output}"
       ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
     ]
   },
   "P02": {
@@ -38,6 +46,14 @@
         "tests/reproduce.py",
         "{output}"
       ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
     ]
   },
   "P03": {
@@ -58,6 +74,14 @@
         "study/reproduce.py",
         "{output}"
       ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
     ]
   },
   "P04": {
@@ -74,6 +98,14 @@
         "experiments/reproduce.py",
         "{output}"
       ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
     ]
   },
   "P05": {
@@ -89,6 +121,11 @@
         "python3",
         "verify.py"
       ]
+    ],
+    "launch": [
+      "python3",
+      "slot_season.py",
+      "examples/cabinet.json"
     ]
   },
   "P06": {
@@ -104,6 +141,13 @@
         "python3",
         "verify.py"
       ]
+    ],
+    "launch": [
+      "python3",
+      "yardstick.py",
+      "serve",
+      "--port",
+      "{port}"
     ]
   },
   "P07": {
@@ -119,6 +163,12 @@
         "python3",
         "verify.py"
       ]
+    ],
+    "launch": [
+      "python3",
+      "booth.py",
+      "--port",
+      "{port}"
     ]
   },
   "P08": {
@@ -134,6 +184,12 @@
         "python3",
         "verify.py"
       ]
+    ],
+    "launch": [
+      "python3",
+      "studio.py",
+      "--port",
+      "{port}"
     ]
   },
   "P09": {
@@ -148,6 +204,14 @@
         "node",
         "tests/rules.cjs"
       ]
+    ],
+    "launch": [
+      "python3",
+      "-m",
+      "http.server",
+      "{port}",
+      "--bind",
+      "127.0.0.1"
     ]
   },
   "P10": {
