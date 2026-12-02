@@ -4425,6 +4425,21 @@
     "path": "projects/caption-clearance--3b56c536--p07"
   },
   {
+    "title": "复写纸回声",
+    "summary": "逐点笔压按纸层门槛传递，固定种子控制断线与纤维，观看、重放、导出共享四张印版。",
+    "category": "A",
+    "status": "ready_for_review",
+    "source": "projects/carbon-echo--8c7d55fa--p10/project.json",
+    "source_sha256": "52a5af8e5f586b41dfddc7fa3757e4a5aee722e9d87a3c38190028153a08b91d",
+    "project_id": "20261201-8c7d55fa-P10",
+    "version": "v3.0.0-rc1",
+    "review": null,
+    "demo": "index.html",
+    "run": "python3 -m http.server 8210 --bind 127.0.0.1",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/carbon-echo--8c7d55fa--p10"
+  },
+  {
     "title": "酒样分类边界簿",
     "summary": "离线训练可重载多类线性模型，求选择性锁定特征下跨过成对判别面的最小标准化改变量，重新预测验证候选",
     "category": "E",
@@ -4671,6 +4686,39 @@
     "path": "projects/ledger-ctc--3eeb--p15"
   },
   {
+    "title": "擦边透光",
+    "summary": "圆透镜解析基线与稳定弓形级数对照，用独立高精度积分复算掠触极限",
+    "category": "F",
+    "status": "awaiting_independent_review",
+    "source": "projects/lens-contact--8c7d55fa--p01/project.json",
+    "source_sha256": "ebe928e5dd653121e88f2563800c28fd1b0533e88de4d1776ffaa0ab7ecec0bf",
+    "project_id": "20261201-8c7d55fa-P01",
+    "version": "V3-author",
+    "review": [],
+    "demo": "results/diagnostic.png",
+    "run": "python study.py run && python study.py sensitivity && python plot.py",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/lens-contact--8c7d55fa--p01"
+  },
+  {
+    "title": "最后一部电梯",
+    "summary": "一个动作推进一分钟。候梯和乘梯时限、载客容量与并车路线共同决定得分及结局。",
+    "category": "B",
+    "status": "ready_for_independent_review",
+    "source": "projects/lift-docket--8c7d55fa--p09/project.json",
+    "source_sha256": "880f48206a4ab25325c11dc896c0cd8aa3ca4407e5cae3ee9f301e5638fc9c23",
+    "project_id": "20261201-8c7d55fa-P09",
+    "version": "1.1.0",
+    "review": {
+      "status": "pending",
+      "author_verification": "notes/verification.md"
+    },
+    "demo": "index.html",
+    "run": "python -m http.server 8099 --bind 127.0.0.1",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/lift-docket--8c7d55fa--p09"
+  },
+  {
     "title": "环点账簿",
     "summary": "解析RIFF smpl循环并保留音频与未知块，导出可核对的区间",
     "category": "D",
@@ -4761,6 +4809,21 @@
     "path": "projects/mirror-verse--3eeb--p10"
   },
   {
+    "title": "隐态轨记",
+    "summary": "训练高斯隐马模型并比较逐点与序列解码，输出后验和可回查区段",
+    "category": "E",
+    "status": "ready_for_independent_review",
+    "source": "projects/motion-states--8c7d55fa--p12/project.json",
+    "source_sha256": "30e71974f45371682afc220484d0263f83755af71b47a511bfd78680131b77db",
+    "project_id": "20261201-8c7d55fa-P12",
+    "version": "0.3.0",
+    "review": null,
+    "demo": "evidence/holdouts.png",
+    "run": "python motion_states.py --help",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/motion-states--8c7d55fa--p12"
+  },
+  {
     "title": "带噪罗盘",
     "summary": "误答概率错设下比较后验中位数询问与多数二分",
     "category": "F",
@@ -4774,6 +4837,21 @@
     "run": "python experiment.py --out run",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/noisy-compass--3eeb--p02"
+  },
+  {
+    "title": "有址表窗",
+    "summary": "按重复行列跨距跳过并核对合并覆盖，区分公式缓存及空单元格",
+    "category": "C",
+    "status": "ready_for_independent_review",
+    "source": "projects/ods-slice--8c7d55fa--p06/project.json",
+    "source_sha256": "6e3ae98081a46c7eea9f551112b00dbb778afbad2ff9be228e80120e43b2cf3d",
+    "project_id": "20261201-8c7d55fa-P06",
+    "version": "1.0.0-rc1",
+    "review": null,
+    "demo": "evidence/example.txt",
+    "run": "python ods_slice.py slice examples/dispatch.ods --sheet Shipments --range B1:F4",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/ods-slice--8c7d55fa--p06"
   },
   {
     "title": "Panel Rank Weighting",
@@ -5134,6 +5212,21 @@
     "run": "python variation_press.py verify examples/lesson.pgn examples/book",
     "batch_id": "20261201-a77c75db",
     "path": "projects/variation-press--a77c75db--p08"
+  },
+  {
+    "title": "转盘密窗",
+    "summary": "按角度布置读数扇区、设计遮罩窗口与定位孔，编译成可剪装印件",
+    "category": "D",
+    "status": "ready_for_independent_review",
+    "source": "projects/volvelle-desk--8c7d55fa--p11/project.json",
+    "source_sha256": "309b2311a66f1e927187e2664ed17a38018e0f93c96be8a978418f9a9d68b63d",
+    "project_id": "20261201-8c7d55fa-P11",
+    "version": "1.0.0-rc1",
+    "review": null,
+    "demo": "sample/print.pdf",
+    "run": "python volvelle.py build examples/cabinet.json -o my-edition",
+    "batch_id": "20261201-8c7d55fa",
+    "path": "projects/volvelle-desk--8c7d55fa--p11"
   },
   {
     "title": "轮包择验",

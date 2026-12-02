@@ -1,0 +1,30 @@
+[
+  {
+    "title": "散场铃", "clock": "22:40", "opening": "散场铃响，把最后一卷胶片送到楼上。", "start": 1, "limit": 10,
+    "people": [
+      {"id":"a","name":"胶片员","from":1,"to":3,"release":0,"close":2,"ride":4},
+      {"id":"b","name":"裁缝","from":2,"to":3,"release":2,"close":4,"ride":1},
+      {"id":"c","name":"报幕员","from":3,"to":1,"release":5,"close":7,"ride":2}
+    ]
+  },
+  {
+    "title": "逆向客流", "clock": "23:10", "opening": "送收工的人下楼，也要给返程的两位留座。", "start": 4, "limit": 12,
+    "people": [
+      {"id":"a","name":"灯光师","from":4,"to":1,"release":0,"close":2,"ride":5},
+      {"id":"b","name":"鼓手","from":3,"to":1,"release":1,"close":4,"ride":3},
+      {"id":"c","name":"服装师","from":2,"to":3,"release":3,"close":9,"ride":2},
+      {"id":"d","name":"巡场员","from":1,"to":4,"release":6,"close":8,"ride":6}
+    ]
+  },
+  {
+    "title": "午夜谢幕", "clock": "23:45", "opening": "同层两张反向的票，谁能多等一会儿？", "start": 2, "limit": 14,
+    "people": [
+      {"id":"a","name":"放映员","from":2,"to":4,"release":0,"close":1,"ride":3},
+      {"id":"b","name":"场记","from":3,"to":4,"release":1,"close":4,"ride":1},
+      {"id":"c","name":"琴师","from":4,"to":1,"release":3,"close":5,"ride":5},
+      {"id":"d","name":"化妆师","from":3,"to":2,"release":5,"close":7,"ride":1},
+      {"id":"e","name":"引座员","from":2,"to":1,"release":0,"close":9,"ride":1},
+      {"id":"f","name":"夜班经理","from":1,"to":3,"release":9,"close":11,"ride":2}
+    ]
+  }
+]

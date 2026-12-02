@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171d25" />
+    <title>最后一部电梯 · 海棠剧院</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <div class="wordmark">
+          <span class="mark" aria-hidden="true">Ⅲ</span> 海棠剧院
+          <span class="mast-en" lang="en">BEGONIA THEATRE</span>
+        </div>
+        <nav>
+          <button id="shifts">班次册</button><button id="help">乘务手册</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">深夜场 · 电梯调度谜题</p>
+          <h1>最后一部<span>电梯</span></h1>
+          <p id="opening"></p>
+        </div>
+        <div class="clock">
+          <small>开班时间</small><strong id="clock"></strong>
+        </div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <div class="layout">
+        <section class="tower-panel" aria-label="剧院剖面与操作">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THEATRE SECTION</p>
+              <h2>剧院剖面</h2>
+            </div>
+            <span id="carinfo"></span>
+          </div>
+          <div id="tower"></div>
+          <div class="controls">
+            <div id="board-options"></div>
+            <div class="motion">
+              <button data-act="down">↓ 下行一层</button
+              ><button data-act="up">↑ 上行一层</button
+              ><button data-act="wait">· 等一分钟</button>
+            </div>
+          </div>
+          <div class="feedback">
+            <span aria-hidden="true">▸</span>
+            <div id="feedback" role="status"></div>
+          </div>
+        </section>
+        <aside class="manifest">
+          <div class="ticket-head">
+            <p class="eyebrow">PASSENGER MANIFEST</p>
+            <div class="act-title">
+              <h2 id="shiftname"></h2>
+              <strong id="actno"></strong>
+            </div>
+          </div>
+          <div class="stats">
+            <div><small>当前分钟</small><b id="time"></b></div>
+            <div><small>调度得分</small><b id="score"></b></div>
+            <div><small>已送达</small><b id="served"></b></div>
+          </div>
+          <div class="contract-title">
+            <h3>乘客合约</h3>
+            <span>按分钟计</span>
+          </div>
+          <ul id="tickets"></ul>
+          <div id="ending" hidden>
+            <h3 id="grade"></h3>
+            <p id="enddetail"></p>
+            <button id="next"></button>
+          </div>
+          <div class="ticket-foot">
+            <button id="history">调度记录</button
+            ><button id="restart">重新排班</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="dialog-head">
+        <h2 id="modal-title"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
