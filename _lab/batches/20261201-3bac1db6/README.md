@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-3bac1db6
 
-本批登记序号 **642—657**。以下 6 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 1 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
+本批登记序号 **642—657**。以下 10 个项目已完成研发与独立评审，其中探索实验 4 项、有实用工作流需求依据 5 项。每项的运行命令均从各自目录执行。页面与索引随仓库提供，浏览器作品通过本地 HTTP 使用。
 
 [共同登记回执](registration.json) · [选题、备选与避重记录](discovery.md) · [根说明书](../../../Codex_自主研发实验室_项目说明书_v3.md) · [全库作品索引](../../catalog/README.md)
 
@@ -12,10 +12,10 @@
 | P02 | [Splice Lock · 错位后的前缀码](../../../splice-lock--3bac--p02/) | 基础系统 | 保持信源和每个符号码长不变，改树边标签后观察删去一位要多久重新同步。 | [2,048 对删除试验中，观察四位后仍未恢复的次数为 52 和 502。另以精确递推核对有限窗尾概率。](../../../splice-lock--3bac--p02/evidence/survival.png) | [评审通过](reviews/P02/README.md) |
 | P03 | [Freefield · 连续内存分配](../../../freefield--3bac--p03/) | 基础系统 | 在同一批对象寿命轨迹上重放首次适配和最佳适配，区分总容量不足与外部碎片。 | [独立逐单元模型核对 491,520 个事件。六组合成参数支持主假设，真实 zlib 分配轨迹上两种策略打平。](../../../freefield--3bac--p03/evidence/panel/strata.csv) | [评审通过](reviews/P03/README.md) |
 | P04 | [Paired Queue · 成对排队实验](../../../paired-queue--3bac--p04/) | 工程科研 | 比较两台与三台服务台，测量共用顾客到达和服务抽样对等待差估计方差的影响。 | [5,760 次复现记录。主条件方差比 1.636，95% 区间 1.473—1.805；反例条件下理论方差比为 1。](../../../paired-queue--3bac--p04/evidence/variance-ratio.png) | [评审通过](reviews/P04/README.md) |
-| P05 | Corner Census | 基础系统 | Decode oriented corner triples, test piece inventory and twist sum, apply verified face rotations without treating odd permutation as illegal. | — | 作者开发或评审中 |
-| P06 | Profile Atlas | 实用软件 | Classify exact shared ICC tag blocks, decode representative typed tags and diagnose structural inconsistencies. | — | 作者开发或评审中 |
-| P07 | Bar Loader | 实用软件 | Exact bounded symmetric pairing plus legal outside-in unload/reload transition planning across successive targets. | — | 作者开发或评审中 |
-| P08 | Hunk Lamp | 实用软件 | Combine new-side hunk coordinates with coverage counters and distinguish absent instrumentation. | — | 作者开发或评审中 |
+| P05 | [Corner Census · 口袋魔方角块核验](../../../corner-census--3bac--p05/) | 基础系统 | 从 24 个贴纸推断角块位置、扭转量和录入错误的见证，并逆向回放转面。 | [八角编码与独立贴纸模型对照；对单面误转的扫描给出可复核修正。](../../../corner-census--3bac--p05/evidence/replay.txt) | [评审通过](reviews/P05/README.md) |
+| P06 | [Profile Atlas · ICC 标签存储图谱](../../../profile-atlas--3bac--p06/) | 实用软件 | 把 ICC 标签解码为字节区间，区分合法的共用载荷、部分重叠、越界和无主数据。 | [LittleCMS 独立核对 28 条原始标签；随附破损样本可定位 16 字节重叠。](../../../profile-atlas--3bac--p06/evidence/clean.txt) | [评审通过](reviews/P06/README.md) |
+| P07 | [Bar Loader · 赛场装片单](../../../bar-loader--3bac--p07/) | 实用软件 | 给定有限成对杠铃片和连续目标重量，寻找能保留内层槓片的装卸序列。 | [225 个种子场次与独立图搜索核对。随附示例从逐次安排的 5 次成对装卸降至 4 次。](../../../bar-loader--3bac--p07/evidence/chart-card.txt) | [评审通过](reviews/P07/README.md) |
+| P08 | [Hunk Lamp · 改动行覆盖率](../../../hunk-lamp--3bac--p08/) | 实用软件 | 把统一补丁的新侧行号与 LCOV 计数逐块关联，区分未覆盖、未测量和文件缺席。 | [真实 coverage.py 跟踪与手工标注对照；7 个改动行，其中 4 行有计数，3 行覆盖。](../../../hunk-lamp--3bac--p08/evidence/sample.txt) | [评审通过](reviews/P08/README.md) |
 | P09 | [Postern Pulse · 邮务中转站](../../../postern-pulse--3bac--p09/) | 游戏 | 玩家同时调度寄出与回收的信件，通过中继台，在指定时刻投递或截获。 | [桌面与模拟触屏走完三个合约并重开存档；同格相遇和反向对穿各有独立规则检查。](../../../postern-pulse--3bac--p09/evidence/desktop.png) | [评审通过](reviews/P09/README.md) |
 | P10 | [Cue Quartet · 四人先后](../../../cue-quartet--3bac--p10/) | 创作工具 | 排一段十六拍群舞，以舞者动作触发下一段，改动领舞入拍后可查看全组走位。 | [实际浏览器完成编排、保存重开、打印表和动画导出；500 组舞谱与独立调度模型对照。](../../../cue-quartet--3bac--p10/evidence/desktop.png) | [评审通过](reviews/P10/README.md) |
 | P11 | Merge Lexicon | AI 工作流 | Fit a ranked byte-pair model from weighted word sequences with deterministic tie handling and token-offset lineage. | — | 作者开发或评审中 |
@@ -43,6 +43,22 @@
 
 进入[项目目录](../../../paired-queue--3bac--p04/)，执行 `python paired_queue.py run examples/quick.json quick-run`。细节见[运行说明](../../../paired-queue--3bac--p04/README.md)、[参照与依据](../../../paired-queue--3bac--p04/REFERENCES.md)和[评审记录](reviews/P04/README.md)。
 
+### P05 · Corner Census · 口袋魔方角块核验
+
+进入[项目目录](../../../corner-census--3bac--p05/)，执行 `python3 -B census.py inspect examples/solved.txt`。细节见[运行说明](../../../corner-census--3bac--p05/README.md)、[参照与依据](../../../corner-census--3bac--p05/REFERENCES.md)和[评审记录](reviews/P05/README.md)。
+
+### P06 · Profile Atlas · ICC 标签存储图谱
+
+进入[项目目录](../../../profile-atlas--3bac--p06/)，执行 `python3 profile_atlas.py examples/srgb.icc`。细节见[运行说明](../../../profile-atlas--3bac--p06/README.md)、[参照与依据](../../../profile-atlas--3bac--p06/evidence/development.md)和[评审记录](reviews/P06/README.md)。
+
+### P07 · Bar Loader · 赛场装片单
+
+进入[项目目录](../../../bar-loader--3bac--p07/)，执行 `python3 -B bar_loader.py examples/chart.json`。细节见[运行说明](../../../bar-loader--3bac--p07/README.md)、[参照与依据](../../../bar-loader--3bac--p07/README.md)和[评审记录](reviews/P07/README.md)。
+
+### P08 · Hunk Lamp · 改动行覆盖率
+
+进入[项目目录](../../../hunk-lamp--3bac--p08/)，执行 `python3 hunk_lamp.py sample/change.patch sample/run.info`。细节见[运行说明](../../../hunk-lamp--3bac--p08/README.md)、[参照与依据](../../../hunk-lamp--3bac--p08/evidence/development.md)和[评审记录](reviews/P08/README.md)。
+
 ### P09 · Postern Pulse · 邮务中转站
 
 进入[项目目录](../../../postern-pulse--3bac--p09/)，执行 `python3 -m http.server 8761 --bind 127.0.0.1`。细节见[运行说明](../../../postern-pulse--3bac--p09/README.md)、[参照与依据](../../../postern-pulse--3bac--p09/DESIGN.md)和[评审记录](reviews/P09/README.md)。
@@ -56,5 +72,7 @@
 项目代码、样本及本地运行方式由 16 个登记槽位独立维护。主智能体负责共享登记、快照、证据汇总及非强制推送。Linux x86-64，主要环境为 CPython 3.12、Node 和 Chromium；各项目在 README 标明所需版本及外部依赖。触屏验证使用 Chromium 模拟设备。研究结果基于各自声明的数据、仿真或软件运行，无用户访谈或硬件测试的项目未将其列为证据。
 
 本批使用宿主提供的独立上下文，每次最多 1 位主协调者和 6 位工作者。研究项目每项由不同于作者的三名评审检查问题与文献、方法与实现、独立复现与反例。科研负责人在运行主实验前将协议摘要与哈希发送给协调者；项目 Git 历史中首次协议提交同时包含结果。各评审在固定版本上独立检查结论与结果。评审目录保留报告、复验版本和未纳入结论的边界。独立角色标识、需求依据、运行示例与被审代码提交也可在项目的 `project.json` 查看。
+
+安装各项目 README 中列出的依赖后，在仓库根目录运行 `python3 _lab/batches/20261201-3bac1db6/verify.py --tests` 可在临时副本中执行本批的便携测试。完整实验和浏览器端到端测试的命令在各项目 README 中。
 
 不同用户启动的并发团队均使用同一登记分支。批次分支为 `lab/20261201-3bac1db6`，规范交付分支为 `main`。恢复时按原登记号和已保存项目继续，详见[登记提交](https://github.com/juglanshutao-sudo/codex-random/commit/4aecfe59c543a1f8db18a2ea8ba8d81a11857438)。

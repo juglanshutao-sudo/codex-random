@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-3bac1db6-P07",
+  "batch_id": "20261201-3bac1db6",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "Bar Loader · 赛场装片单",
+  "name": "Bar Loader",
+  "category": "C",
+  "core_mechanism": "给定有限成对杠铃片和连续目标重量，寻找能保留内层槓片的装卸序列。",
+  "purpose": "Club weightlifting meet loaders check how to reach successive requested weights with finite plate pairs.",
+  "main_user_action": "Enter bar, collars, inventory and a series of attempts, get the two sleeve stacks and inside-out change instructions.",
+  "inputs_outputs": "Bar specifications, plate pairs and target list to stacks, plate moves, infeasibility and inventory ledger.",
+  "path": "bar-loader--3bac--p07",
+  "status": "研发与独立评审通过",
+  "version": "49cd4f5276955c16e6a1ada8ae095c8dfdb0bf88",
+  "run": "python3 -B bar_loader.py examples/chart.json",
+  "demo": "evidence/chart-card.txt",
+  "review": "../_lab/batches/20261201-3bac1db6/reviews/P07/README.md",
+  "reviewers": [
+    "/root/toolsreview"
+  ],
+  "evidence": "225 个种子场次与独立图搜索核对。随附示例从逐次安排的 5 次成对装卸降至 4 次。",
+  "reference_comparison": "README.md",
+  "exploratory": false,
+  "demand_evidence": "README.md",
+  "verification_commands": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ]
+}
