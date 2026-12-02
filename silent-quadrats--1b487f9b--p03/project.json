@@ -1,0 +1,14 @@
+{
+  "title": "听不见的样方",
+  "category": "F",
+  "core_mechanism": "单季占域率与条件检出率的重复访问历史似然和可识别性",
+  "project_id": "20261202-1b487f9b-P03",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "/root/p03",
+  "keywords": ["占域模型", "重复访问", "似然剖面", "可辨识性", "野外调查设计"],
+  "status": "awaiting_independent_review",
+  "version": "V1",
+  "run": "python3 quadrats.py examples/two_A.csv",
+  "demo": "results/likelihood.png",
+  "review": "reviews/"
+}
