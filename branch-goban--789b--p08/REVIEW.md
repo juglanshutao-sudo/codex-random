@@ -13,3 +13,7 @@
 ## 独立复现附件
 
 - [/root/p13 · 复验](reviews/final/p13/README.md)
+
+## V4 原批次深化
+
+任务 `789b-v4-p08-repair` r1 的作者复现与修订已记录。当前修订等待独立复验。前述独立结论对应 V1–V3。[修前与修后证据](evidence/iterations.md)

@@ -1,0 +1,188 @@
+[
+  {
+    "arguments": [
+      "compare",
+      "fixtures/ko-order.sgf",
+      "--at",
+      "#4",
+      "--with",
+      "#8"
+    ],
+    "returncode": 0,
+    "stdout": {
+      "shared_node": 1,
+      "left": {
+        "node": 4,
+        "line": [
+          2,
+          3,
+          4
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0,
+        "simple_ko_forbidden": "cc"
+      },
+      "right": {
+        "node": 8,
+        "line": [
+          6,
+          7,
+          8
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0,
+        "simple_ko_forbidden": null
+      },
+      "changed_points": []
+    },
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "compare",
+      "fixtures/ko-passes.sgf",
+      "--at",
+      "#4",
+      "--with",
+      "#8"
+    ],
+    "returncode": 0,
+    "stdout": {
+      "shared_node": 1,
+      "left": {
+        "node": 4,
+        "line": [
+          2,
+          3,
+          4
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0,
+        "simple_ko_forbidden": "cc"
+      },
+      "right": {
+        "node": 8,
+        "line": [
+          6,
+          7,
+          8
+        ],
+        "next": "W",
+        "moves": 3,
+        "prisoners_by_black": 1,
+        "prisoners_by_white": 0,
+        "simple_ko_forbidden": null
+      },
+      "changed_points": []
+    },
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "audit",
+      "fixtures/invalid-charset-collection.sgf"
+    ],
+    "returncode": 1,
+    "stdout": {
+      "schema": "branch-goban/1",
+      "policy": "simple-ko/no-suicide",
+      "source_sha256": "8190cc378609d94932ef6415954c7c5c89f71a1d5ea41e583af4ec2a74dd9f56",
+      "games": [
+        [
+          {
+            "id": 1,
+            "parent": null,
+            "children": [
+              2
+            ],
+            "line": 1,
+            "byte": 1,
+            "action": "annotation",
+            "properties": {},
+            "warnings": [],
+            "status": "encoding",
+            "detail": "unrecognized CA encoding",
+            "cause": 1
+          },
+          {
+            "id": 2,
+            "parent": 1,
+            "children": [],
+            "line": 1,
+            "byte": 17,
+            "action": "annotation",
+            "properties": {},
+            "warnings": [],
+            "status": "blocked",
+            "detail": "ancestor #1 failed",
+            "cause": 1
+          }
+        ],
+        [
+          {
+            "id": 1,
+            "parent": null,
+            "children": [
+              2
+            ],
+            "line": 1,
+            "byte": 23,
+            "action": "annotation",
+            "properties": {
+              "FF": [
+                "4"
+              ],
+              "SZ": [
+                "3"
+              ]
+            },
+            "warnings": [],
+            "status": "ok",
+            "moves": 0,
+            "capture": [],
+            "by_black": 0,
+            "by_white": 0,
+            "next": "B",
+            "board": [
+              "...",
+              "...",
+              "..."
+            ]
+          },
+          {
+            "id": 2,
+            "parent": 1,
+            "children": [],
+            "line": 1,
+            "byte": 34,
+            "action": "B aa",
+            "properties": {
+              "B": [
+                "aa"
+              ]
+            },
+            "warnings": [],
+            "status": "ok",
+            "moves": 1,
+            "capture": [],
+            "by_black": 0,
+            "by_white": 0,
+            "next": "W",
+            "board": [
+              "X..",
+              "...",
+              "..."
+            ]
+          }
+        ]
+      ]
+    },
+    "stderr": ""
+  }
+]

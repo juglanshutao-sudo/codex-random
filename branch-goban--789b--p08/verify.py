@@ -76,7 +76,12 @@ def main():
         run("extract", whitespace, ws_out)
         assert whitespace.read_bytes()[1:-1] in ws_out.read_bytes()
         comparison = json.loads(run("compare", lesson, "--at", "1.1", "--with", "1.2"))
-        assert comparison == json.loads(Path("evidence/variation-diff.json").read_text())
+        assert comparison == json.loads(Path("evidence/v4/variation-diff.json").read_text())
+        legacy = json.loads(Path("evidence/variation-diff.json").read_text())
+        assert comparison["shared_node"] == legacy["shared_node"]
+        assert comparison["changed_points"] == legacy["changed_points"]
+        for side in ("left", "right"):
+            assert {k: comparison[side][k] for k in legacy[side]} == legacy[side]
         assert comparison["shared_node"] == 2 and comparison["left"]["line"] == [3, 4, 5]
         assert [(p["point"], p["left"], p["right"]) for p in comparison["changed_points"]] == [
             ("aa", ".", "O"), ("ee", "X", ".")]

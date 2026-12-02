@@ -76,7 +76,8 @@ def compare(left, right):
         pos = path[-1].pos
         return dict(node=path[-1].node.id, line=[r.node.id for r in path[shared:]],
                     next=pos.next_player, moves=pos.moves,
-                    prisoners_by_black=pos.taken_black, prisoners_by_white=pos.taken_white)
+                    prisoners_by_black=pos.taken_black, prisoners_by_white=pos.taken_white,
+                    simple_ko_forbidden=pos.simple_ko_forbidden())
     symbols = ".XO"
     changes = [dict(point=a.label(i), left=symbols[x], right=symbols[y])
                for i, (x, y) in enumerate(zip(a.board, b.board)) if x != y]
