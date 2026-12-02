@@ -1,0 +1,35 @@
+{
+  "baseline": "e94dca6e13e451c4b6dbdb9ddc6c999476ceb0f1",
+  "coverage": {
+    "total": 1183,
+    "unique_paths": 1183,
+    "v3": 1120,
+    "unique_v3_ids": 1120,
+    "batches": 70,
+    "projects_per_batch": 16,
+    "historical": 63
+  },
+  "observed": {
+    "source_and_readme": 1183,
+    "v3_review_pointer_resolves": 1120,
+    "v3_demo_pointer_resolves": 1113,
+    "v3_demo_field_empty": 7,
+    "v3_run_field_empty": 58,
+    "tracked_paths": 43572
+  },
+  "interpretation": "Read-only Git tree + catalog lookup. Missing catalog fields are triage leads, not an assertion that a project cannot run or lacks artifacts. Existing review pointers are not a fresh audit. All 63 legacy projects checked for source and README; not held to the V3 metadata schema.",
+  "next_tasks": [
+    {
+      "task_id": "dot-v4-full-entry-run-audit",
+      "revision": 1,
+      "target_role": "independent read-only reviewer",
+      "scope": "58 V3 catalog rows with no run field, verify README and available launch path; classify known evidence versus needs runtime test"
+    },
+    {
+      "task_id": "dot-v4-full-entry-demo-audit",
+      "revision": 1,
+      "target_role": "independent read-only reviewer",
+      "scope": "7 V3 catalog rows with no demo field, inspect README and Git tree for usable delivery; verify meaningful distinction between no pointer and actual absence"
+    }
+  ]
+}
