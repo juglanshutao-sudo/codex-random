@@ -46,3 +46,5 @@ python -B -m unittest discover -s tests -v
 ## 来源与归属
 
 项目负责人为批次 20261201-7f42d6a9 的 P07。原创新代码、中文说明及 `field-log.gpx`、`midnight-scopes.gpx` 两份合成边界样本使用 MIT 许可。驾车原件及其派生输出按上游 Apache 2.0 使用。原件的 SHA-256 为 `7c624f58f0675d00f780e258f0004ae7868429c8c9e577f38afda2974b507fe6`。上游文件保持原样。[固定版本来源](https://github.com/tkrajina/gpxpy/blob/120b03988024816a789458383eb9e2fea3b4b3b1/test_files/around-visnjan-with-car.gpx) · [上游许可](samples/gpxpy-LICENSE.txt) · [上游 NOTICE](samples/gpxpy-NOTICE.txt) · [本项目许可](LICENSE)
+
+[独立审查、发现的问题与复验](reviews/README.md)

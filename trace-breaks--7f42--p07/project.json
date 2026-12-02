@@ -15,9 +15,9 @@
   "owner_task": "/root/p07",
   "path": "trace-breaks--7f42--p07",
   "technical_form": "Python CLI / lxml",
-  "status": "待独立复验",
-  "version": "12b46fc448e3",
-  "source_commit": "12b46fc448e30b37e9b42122dde7419ec4350637",
+  "status": "研发与独立复验通过",
+  "version": "c43c2a211d6e",
+  "source_commit": "c43c2a211d6ea6148f5d7e0bd8e1b07fb4cfcfc5",
   "entrypoint": "trace_breaks.py",
   "run": "python trace_breaks.py scan samples/field-log.gpx --seconds 300 --meters 500 -o scan.json",
   "demo": "evidence/drive-both.json",
@@ -30,5 +30,9 @@
     "GPX",
     "轨迹连续性",
     "分段"
+  ],
+  "review": "reviews/README.md",
+  "independent_review_tasks": [
+    "/root/review_workflows"
   ]
 }
