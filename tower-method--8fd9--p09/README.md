@@ -85,3 +85,5 @@ python3 tests/check_midi.py
 项目负责人为 P09。notation.py 编译换位，tower.py 负责触段、证明与导出。源码、原创文档与生成的样例采用 [MIT 许可证](LICENSE)。引用网站的资料仍按原站条款使用。
 
 [独立评审、反例与复验记录](../_lab/batches/20261202-8fd9f3ac07/reviews/P09/)
+
+练习音轨使用 Tim Brechbill、David Bolton 的 TimGM6mb 音色库。Debian 将该 SF2 文件标注为 GPL-2；本目录随谱提供合成的 MP3。音色库可从 Debian 软件包取得。[Debian 音色库来源](https://packages.debian.org/source/stable/timgm6mb-soundfont)
