@@ -36,7 +36,13 @@ def cases():
         yield Case("flat", 18, 0.0, seed)
 
 
-def acquire(case):
+def acquire(case, *, direction=None):
+    # Original grid uses seed parity. Passing a sign explicitly holds the same
+    # latent waveform and sampled noise realizations fixed between directions.
+    if direction is None:
+        direction = case.direction
+    if direction not in (-1, 1):
+        raise ValueError("direction must be -1 or 1")
     # Independent, deterministically seeded streams per signal draw and sensor.
     shape = Random(3 * case.seed)
     ref_noise = Random(3 * case.seed + 1)
@@ -56,7 +62,7 @@ def acquire(case):
         raise ValueError(f"unknown signal {case.signal!r}")
 
     last = LENGTH - 1
-    truth = [j + case.direction * case.drift * sin(pi*j/last) for j in range(LENGTH)]
+    truth = [j + direction * case.drift * sin(pi*j/last) for j in range(LENGTH)]
     truth[0], truth[-1] = 0.0, float(last)
     reference = [waveform(j/last) + case.noise * ref_noise.gauss(0, 1) for j in range(LENGTH)]
     query = [waveform(i/last) + case.noise * query_noise.gauss(0, 1) for i in truth]

@@ -23,15 +23,33 @@ class Alignment:
 def validate(reference, query):
     if len(reference) != len(query) or not reference:
         raise ValueError("expected nonempty series with equal lengths")
-    if not all(isfinite(x) for series in (reference, query) for x in series):
-        raise ValueError("both series must be finite")
+    try:
+        finite = all(isfinite(x) for series in (reference, query) for x in series)
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise ValueError("both series must contain finite float values")
+
+
+def squared_difference(x, y):
+    # Positive infinite cost can be ignored if a finite DTW path bypasses it.
+    try:
+        return (float(x) - float(y)) ** 2
+    except OverflowError:
+        return inf
+
+
+def checked_cost(cost):
+    if not isfinite(cost):
+        raise ValueError("minimum squared cost exceeds the finite float range")
+    return cost
 
 
 def linear(reference, query):
     validate(reference, query)
     n = len(reference)
-    return Alignment([(j, j) for j in range(n)],
-                     sum((x - y) ** 2 for x, y in zip(reference, query)), n)
+    cost = checked_cost(sum(squared_difference(x, y) for x, y in zip(reference, query)))
+    return Alignment([(j, j) for j in range(n)], cost, n)
 
 
 def dtw(reference, query, radius=None):
@@ -52,7 +70,7 @@ def dtw(reference, query, radius=None):
         stop = min(n, i + radius + 1)
         costs, directions = [], bytearray()
         for j in range(start, stop):
-            local = (x - query[j]) ** 2
+            local = squared_difference(x, query[j])
             cells += 1
             if i == j == 0:
                 costs.append(local)
@@ -68,6 +86,7 @@ def dtw(reference, query, radius=None):
         parents.append((start, directions))
         prev_start, previous = start, costs
 
+    final_cost = checked_cost(previous[-1])
     i = j = n - 1
     path = [(i, j)]
     while i or j:
@@ -79,7 +98,7 @@ def dtw(reference, query, radius=None):
             j -= 1
         path.append((i, j))
     path.reverse()
-    return Alignment(path, previous[-1], cells)
+    return Alignment(path, final_cost, cells)
 
 
 def error_stats(truth, estimated):

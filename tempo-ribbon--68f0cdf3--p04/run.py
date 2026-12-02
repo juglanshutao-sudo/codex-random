@@ -99,6 +99,51 @@ def experiment(out):
     print(blob, end="")
 
 
+def paired_directions(out):
+    """Post-review crossover on the two chirp panels of the original study."""
+    out.mkdir(parents=True, exist_ok=True)
+    pairs, summary = [], []
+    with TemporaryDirectory(dir=out) as work:
+        stage = Path(work)
+        with compressed_text(stage/"direction-sensors.csv.gz") as handle:
+            writer = csv.writer(handle, lineterminator="\n")
+            writer.writerow(["drift", "noise", "seed", "j", "reference", "query_pos",
+                             "query_neg", "truth_pos", "truth_neg"])
+            for drift, noise in ((6, 0.12), (18, 0.0)):
+                for seed in SEEDS:
+                    case = Case("chirp", drift, noise, seed)
+                    reference, positive, truth_pos = acquire(case, direction=1)
+                    _, negative, truth_neg = acquire(case, direction=-1)
+                    for j in range(len(reference)):
+                        writer.writerow([drift, noise, seed, j, reference[j], positive[j],
+                                         negative[j], truth_pos[j], truth_neg[j]])
+                    for method in METHODS:
+                        result_pos = align(reference, positive, method)
+                        result_neg = align(reference, negative, method)
+                        pos = measure(result_pos, truth_pos, method)
+                        neg = measure(result_neg, truth_neg, method)
+                        pairs.append({"drift":drift, "noise":noise, "seed":seed, "method":method,
+                                      "mae_pos":pos["mae"], "mae_neg":neg["mae"],
+                                      "delta_pos_minus_neg":pos["mae"] - neg["mae"],
+                                      "cost_pos":result_pos.squared_cost,
+                                      "cost_neg":result_neg.squared_cost, "cells_each":result_pos.cells})
+                for method in METHODS:
+                    group = [p for p in pairs if p["drift"] == drift and p["method"] == method]
+                    differences = [p["delta_pos_minus_neg"] for p in group]
+                    summary.append({"drift":drift, "noise":noise, "method":method,
+                                    "pairs":len(group), "mean_pos":fmean(p["mae_pos"] for p in group),
+                                    "mean_neg":fmean(p["mae_neg"] for p in group),
+                                    "mean_delta":fmean(differences), "min_delta":min(differences),
+                                    "max_delta":max(differences),
+                                    "higher_pos":sum(d > 1e-12 for d in differences),
+                                    "higher_neg":sum(d < -1e-12 for d in differences)})
+        save_table(stage/"direction-pairs.csv", pairs)
+        save_table(stage/"direction-summary.csv", summary)
+        for path in sorted(stage.iterdir()):
+            os.replace(path, out/path.name)
+    print(f"{len(pairs)} paired method comparisons, {2*len(pairs)} alignments; results in {out}")
+
+
 def inspect(case, method, out):
     reference, query, truth = acquire(case)
     result = align(reference, query, method)
@@ -117,6 +162,23 @@ def inspect(case, method, out):
         save_table(out, rows)
 
 
+def observations(path, method):
+    reference, query = [], []
+    with path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        if not {"reference", "query"}.issubset(reader.fieldnames or ()):
+            raise ValueError("CSV requires reference and query columns")
+        for row in reader:
+            try:
+                x, y = float(row["reference"]), float(row["query"])
+            except (TypeError, ValueError):
+                raise ValueError(f"row {reader.line_num} must have two numeric readings") from None
+            reference.append(x)
+            query.append(y)
+    result = align(reference, query, method)
+    print(json.dumps(asdict(result), allow_nan=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Reproduce a controlled synthetic time-alignment experiment.")
     sub = parser.add_subparsers(dest="action", required=True)
@@ -129,11 +191,23 @@ def main():
     trace.add_argument("--seed", type=int, choices=SEEDS, default=0)
     trace.add_argument("--method", choices=METHODS, default="r8")
     trace.add_argument("--out", type=Path, help="write per-query estimates and full matched spans as CSV")
+    crossover = sub.add_parser("directions", help="compare opposite clock directions with identical noise seeds")
+    crossover.add_argument("--out", type=Path, required=True, help="output directory")
+    custom = sub.add_parser("align", help="align two observed series from a CSV without using truth")
+    custom.add_argument("input", type=Path, help="CSV with reference,query columns")
+    custom.add_argument("--method", choices=METHODS, default="full")
     args = parser.parse_args()
-    if args.action == "grid":
-        experiment(args.out)
-    else:
-        inspect(Case(args.signal,args.drift,args.noise,args.seed), args.method,args.out)
+    try:
+        if args.action == "grid":
+            experiment(args.out)
+        elif args.action == "directions":
+            paired_directions(args.out)
+        elif args.action == "align":
+            observations(args.input, args.method)
+        else:
+            inspect(Case(args.signal,args.drift,args.noise,args.seed), args.method,args.out)
+    except (ValueError, OSError, csv.Error) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
