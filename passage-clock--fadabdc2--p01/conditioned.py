@@ -2,11 +2,11 @@
 import argparse
 from fractions import Fraction
 import json
-from math import lcm, sqrt
+from math import sqrt
 from pathlib import Path
 from random import Random
 
-from model import profiles, rational_bvp, transitions
+from model import integer_thresholds, profiles, rational_bvp, transitions
 from passage import seed_for, standard_error, wilson, write_table
 
 
@@ -22,11 +22,7 @@ def doob(left, right, h):
 
 def integer_kernel(down, up):
     """Use integer draws; arbitrarily small rational transitions retain support."""
-    kernel = []
-    for a, b in zip(down, up):
-        denominator = lcm(a.denominator, b.denominator)
-        kernel.append((denominator, int(a * denominator), int((a + b) * denominator)))
-    return kernel
+    return [integer_thresholds(a, b) for a, b in zip(down, up)]
 
 
 def sample_batch(kernel, start, n, seed):

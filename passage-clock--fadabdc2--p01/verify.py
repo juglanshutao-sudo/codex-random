@@ -4,15 +4,67 @@ from fractions import Fraction
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from check_conditioning import verify_conditioning
 from model import profiles, rational_bvp, transitions
-from passage import study
+from passage import simulate, study
 
 ROOT = Path(__file__).resolve().parent
 
 
+def check_plain_sampler_support():
+    """Force each exact integer boundary through the real trajectory loop."""
+    big = 10**17
+    grid = 2**53
+
+    def force(down, up, denominator, tickets, hits, steps):
+        remaining = iter(tickets)
+
+        class Controlled:
+            def randrange(self, stop):
+                assert stop == denominator, (stop, denominator)
+                ticket = next(remaining)
+                assert 0 <= ticket < stop
+                return ticket
+
+            def random(self):
+                raise AssertionError("extreme transition must use integer sampling")
+
+        with patch("passage.Random", return_value=Controlled()):
+            row = simulate([down], [up], 1, 1, 0)
+        assert next(remaining, None) is None
+        assert (row["hits"], row["steps"]) == (hits, steps)
+
+    # Binary64 merges the two rising-move thresholds at one.
+    rare = Fraction(1, big)
+    force(1-rare, rare, big, [big-2], 0, 1)
+    force(1-rare, rare, big, [big-1], 1, 1)
+    # Left endpoint and first right ticket for a rare downward move.
+    force(rare, 1-rare, big, [0], 0, 1)
+    force(rare, 1-rare, big, [1], 1, 1)
+    # A one-ticket hold at the top of the range, followed by a right exit.
+    down = Fraction(1, 2)
+    force(down, 1-down-rare, big, [big//2-1], 0, 1)
+    force(down, 1-down-rare, big, [big-2], 1, 1)
+    force(down, 1-down-rare, big, [big-1, big//2], 1, 2)
+    # Half a grid spacing at 1/4 still has distinct floating thresholds.
+    small = Fraction(1, 2*grid)
+    down = Fraction(1, 4)
+    assert float(down) < float(down+small)
+    force(down, small, 2*grid, [grid//2], 1, 1)
+    force(down, small, 2*grid, [grid//2+1, grid//2-1], 0, 2)
+    # Exactly one grid spacing remains representable on the seeded float arm.
+    with patch("passage.Random") as rng:
+        rng.return_value.random.return_value = 1-1/grid
+        row = simulate([1-Fraction(1,grid)], [Fraction(1,grid)], 1, 1, 0)
+        assert row["hits"] == 1 and row["steps"] == 1
+        rng.return_value.randrange.assert_not_called()
+
+
 def main():
+    check_plain_sampler_support()
+    print("PASS: forced plain-walk up, down and hold boundaries on both sides of the 53-bit grid")
     cfg = json.loads((ROOT/"study.json").read_text())
     with TemporaryDirectory() as tmp:
         replay = Path(tmp)

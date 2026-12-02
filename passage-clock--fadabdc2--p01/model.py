@@ -1,6 +1,6 @@
 """Finite birth–death boundary problems in rational and floating arithmetic."""
 from fractions import Fraction
-from math import isfinite
+from math import isfinite, lcm
 
 ZERO = Fraction(0)
 ONE = Fraction(1)
@@ -23,6 +23,12 @@ def transitions(spec):
     right = [(1 - hold) * value for value in embedded]
     left = [(1 - hold) * (1 - value) for value in embedded]
     return left, right
+
+
+def integer_thresholds(down, up):
+    """Integer ticket count, first upward ticket and first holding ticket."""
+    denominator = lcm(down.denominator, up.denominator)
+    return denominator, int(down * denominator), int((down + up) * denominator)
 
 
 def rational_bvp(left, right, forcing, upper):

@@ -10,7 +10,7 @@ from pathlib import Path
 from random import Random
 from statistics import NormalDist
 
-from model import matrix_bvp, profiles, rational_bvp, transitions
+from model import integer_thresholds, matrix_bvp, profiles, rational_bvp, transitions
 
 
 def seed_for(seed, case, batch):
@@ -18,16 +18,33 @@ def seed_for(seed, case, batch):
     return int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big")
 
 
+FLOAT_DRAW_SPACING = Fraction(1, 2**53)
+
+
+def plain_thresholds(down, up):
+    """Preserve ordinary seeded draws; resolve sub-grid move or hold mass exactly."""
+    move = down + up
+    hold = 1 - move
+    lower, upper = float(down), float(move)
+    tiny = any(0 < mass < FLOAT_DRAW_SPACING for mass in (down, up, hold))
+    collapsed = ((down > 0 and lower == 0.0) or
+                 (up > 0 and lower == upper) or
+                 (hold > 0 and upper == 1.0))
+    if tiny or collapsed:
+        return integer_thresholds(down, up)
+    return None, lower, upper
+
+
 def simulate(left, right, start, n, seed):
     width = len(left) + 1
-    rates = [(float(a), float(a + b)) for a, b in zip(left, right)]
+    rates = [plain_thresholds(a, b) for a, b in zip(left, right)]
     rng = Random(seed)
     hits = total = squares = upper = upper_squares = 0
     for _ in range(n):
         position, steps = start, 0
         while 0 < position < width:
-            down, move = rates[position - 1]
-            draw = rng.random()
+            denominator, down, move = rates[position - 1]
+            draw = rng.random() if denominator is None else rng.randrange(denominator)
             if draw < down:
                 position -= 1
             elif draw < move:
