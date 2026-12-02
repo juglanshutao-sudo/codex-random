@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-0c9c263bc407-P05",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P05",
+  "name": "Return Bus · 远端返送校线台",
+  "owner": "/root/p05",
+  "category": "C",
+  "purpose": "直播和录音工程师在彩排前核对每位远端嘉宾的 mix-minus 返送",
+  "main_user_action": "输入工程接线，追查自返、缺声或重复送线，试听返送，并通过独占测试音核对实采端口",
+  "core_mechanism": "在有向无环送线图传播精确有理数增益、路径数和路径证据，以展开矩阵渲染交错 PCM16 并测量同步回采增益",
+  "keywords": ["audio", "mix minus", "remote guest", "linear gain", "PCM", "bus routing"],
+  "project_path": "return-bus--0c9c--p05",
+  "technology": "Python 3.10+ 标准库命令行；可选 FFmpeg 脉冲基线",
+  "version": "V3",
+  "status": "independently_verified",
+  "demand_driven": true,
+  "exploratory": false,
+  "entry": "README.md",
+  "demo": "evidence/to-london.wav",
+  "evidence": "docs/stages.md",
+  "review": "reviews/p04.md",
+  "sources": "docs/workflow.md"
+}

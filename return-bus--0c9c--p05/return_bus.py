@@ -9,6 +9,7 @@ import struct
 import sys
 import tempfile
 import wave
+from contextlib import ExitStack
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -141,11 +142,44 @@ def weights(row):
     return d, [(i, int(gain*d)) for i, gain in enumerate(gains) if gain]
 
 
+def read_patch(path):
+    # Keep the fixed-point spelling available to the validator, even at 1e-8.
+    return json.loads(path.read_text(encoding="utf-8"), parse_float=str)
+
+
+def validate_riff(stream, frame_bytes):
+    """wave rounds down partial frames. Check declared and physical bounds first."""
+    stream.seek(0, 2)
+    size = stream.tell()
+    stream.seek(0)
+    header = stream.read(12)
+    require(len(header) == 12 and header[:4] == b"RIFF" and header[8:] == b"WAVE",
+            "expected RIFF/WAVE")
+    end = 8 + int.from_bytes(header[4:8], "little")
+    require(end <= size, "truncated RIFF container")
+    while stream.tell() + 8 <= end:
+        tag, length = struct.unpack("<4sI", stream.read(8))
+        offset = stream.tell()
+        require(offset + length <= end, "chunk exceeds RIFF bounds")
+        if tag == b"data":
+            require(length % frame_bytes == 0, "data chunk ends in a partial PCM frame")
+            return
+        stream.seek(offset + length + (length % 2))
+    raise ValueError("missing WAV data chunk")
+
+
 def render(cert, source, target):
     require(cert["routing_ok"], "render refused: repair routing findings with audit")
     require(not target.exists() and not target.is_symlink(), f"output directory exists: {target}")
     require(target.parent.is_dir(), "parent directory must exist")
-    with wave.open(str(source), "rb") as inp:
+    with source.open("rb") as raw:
+        validate_riff(raw, 2*len(cert["inputs"]))
+        raw.seek(0)
+        return render_stream(cert, raw, target)
+
+
+def render_stream(cert, raw, target):
+    with wave.open(raw, "rb") as inp:
         channels, width, rate, total, _, _ = inp.getparams()
         require(width == 2 and inp.getcomptype() == "NONE", "input must be 16-bit PCM WAV")
         require(channels == len(cert["inputs"]), f"expected {len(cert['inputs'])} channels, got {channels}")
@@ -156,7 +190,6 @@ def render(cert, source, target):
         with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
             stage = Path(tmp, "returns")
             stage.mkdir()
-            from contextlib import ExitStack
             with ExitStack() as stack:
                 writers, meters = {}, {}
                 for name, _, _ in rows:
@@ -205,7 +238,7 @@ def main(argv=None):
             cmd.add_argument("output", type=Path, help="new directory")
     args = parser.parse_args(argv)
     try:
-        data = json.loads(args.patch.read_text(encoding="utf-8"))
+        data = read_patch(args.patch)
         if args.action == "plan":
             print(dump(template(data)), end="")
             return 0
