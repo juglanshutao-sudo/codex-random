@@ -28,7 +28,7 @@
       const x=225+12*i, h=(s.heat-150)*.35+(i%2)*4;
       art+='<path d="M'+x+' 145q-6-6 2-'+h+'q1 12 6 16q6 6-1 11Z" fill="'+(i%2?"#eea95f":"#c56d45")+'"/>';
     }
-    jobs.forEach((j,i)=>{art+=bread(Oven.recipes[sh.orders[j.i][0]].kind,158+i*130,122,1.02,"#dfae72",ink);});
+    jobs.forEach(j=>{art+=bread(Oven.recipes[sh.orders[j.i][0]].kind,158+j.slot*130,122,1.02,"#dfae72",ink);});
     return art+'</svg>';
   }
   window.Draw={oven,breadIcon(kind){return '<svg viewBox="0 0 60 40" aria-hidden="true">'+bread(kind,3,4,1,"#deb27c")+'</svg>';}};

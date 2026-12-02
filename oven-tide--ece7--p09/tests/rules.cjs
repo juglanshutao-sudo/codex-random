@@ -9,6 +9,9 @@ let expiry=g.replay(0,["wait","wait","wait"]);
 assert.equal(expiry.jobs[0].state,"lost");assert.ok(!g.reason(expiry,1));
 let occupied=g.replay(0,["load:1","load:0"]);
 assert.equal(occupied.jobs.filter(j=>j.state==="oven").length,2);
+assert.equal(occupied.jobs[1].slot,0);assert.equal(occupied.jobs[0].slot,1);
+let retained=g.replay(0,["load:0","load:1"]);
+assert.equal(retained.jobs[1].slot,1);assert.equal(retained.jobs[0].state,"sold");
 let held=g.replay(2,["load:0","heat:180","wait","load:2","wait"]);
 assert.equal(held.jobs[2].left,1); // 200 and 190 count while heating away
 let paused=g.step(held,"wait");

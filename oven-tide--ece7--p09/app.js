@@ -46,7 +46,7 @@ function ticket(i){
   const range=clock(lo)+"–"+clock(hi);
   const cells=Array.from({length:sh.length},(_,t)=>'<i class="'+(lo<=t && t<=hi?"window ":"")+(t===s.t?"now":"")+'"></i>').join("");
   const state=why || "送入炉";
-  const label=why?'<span class="state '+(job.state==="lost"?"expired":job.state)+'">'+state+'</span>':'<button data-action="load:'+i+'" aria-label="'+r.name+'送入炉">送入炉 ↗</button>';
+  const label=why?'<span class="state '+("job-"+job.state)+'">'+state+'</span>':'<button data-action="load:'+i+'" aria-label="'+r.name+'送入炉">送入炉 ↗</button>';
   return '<article class="ticket">'+Draw.breadIcon(r.kind)+'<div><h3>'+r.name+'</h3><p>'+r.heat+'° · 烘 '+r.turns+' 轮</p><p>入炉 '+range+'</p><span class="strip" aria-hidden="true">'+cells+'</span></div>'+label+'</article>';
 }
 function render(){
@@ -63,7 +63,7 @@ function render(){
   const active=s.jobs.map((j,i)=>({i,...j})).filter(j=>j.state==="oven");
   $("load").textContent=active.length+" / 2";
   $("drawing").innerHTML=Draw.oven(s);
-  $("racks").innerHTML=[0,1].map(n=>'<span class="rack"><i>'+String.fromCharCode(65+n)+'</i>'+(!active[n]?"空炉位":dish(active[n].i).name+" · 余 "+active[n].left+" 轮")+'</span>').join("");
+  $("racks").innerHTML=[0,1].map(n=>{const job=active.find(j=>j.slot===n);return '<span class="rack"><i>'+String.fromCharCode(65+n)+'</i>'+(!job?"空炉位":dish(job.i).name+" · 余 "+job.left+" 轮")+'</span>';}).join("");
   $("thermostat").innerHTML=g.settings.map(h=>'<button aria-label="设为 '+h+' 度" data-action="heat:'+h+'" aria-pressed="'+(s.target===h)+'" '+(done || s.target===h?"disabled":"")+'>'+h+'°</button>').join("");
   $("wait").disabled=done;
   $("drift").textContent=done?"本班结束":s.heat===s.target?"每轮最多升降 10°C":"下轮实温 "+(s.heat+Math.sign(s.target-s.heat)*10)+"° → 目标 "+s.target+"°";

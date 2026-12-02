@@ -47,20 +47,21 @@
     if(act.startsWith("heat:")) s.target=Number(act.slice(5));
     if(act.startsWith("load:")){
       const i=Number(act.slice(5)), r=recipes[sh.orders[i][0]];
-      s.jobs[i]={state:"oven",left:r.turns};
+      const slot=s.jobs.some(j=>j.state==="oven" && j.slot===0)?1:0;
+      s.jobs[i]={state:"oven",left:r.turns,slot};
     }
     // Bake at the temperature shown at turn start. Heat changes at turn end.
     s.jobs.forEach((j,i)=>{
       if(j.state==="oven" && Math.abs(s.heat-recipes[sh.orders[i][0]].heat)<=10){
         j.left--;
-        if(!j.left) j.state="sold";
+        if(!j.left) {j.state="sold"; delete j.slot;}
       }
     });
     s.heat+=Math.sign(s.target-s.heat)*10;
     s.t++;
     s.jobs.forEach((j,i)=>{
       if(j.state==="rack" && s.t>sh.orders[i][2]) j.state="lost";
-      if(s.t>=sh.length && j.state!=="sold") {j.state="lost"; j.left=0;}
+      if(s.t>=sh.length && j.state!=="sold") {j.state="lost"; j.left=0; delete j.slot;}
     });
     return s;
   }
