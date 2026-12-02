@@ -15,6 +15,8 @@ CASES = [
     (["trace", "--file", "examples/omega.lambda", "--steps", "2"], 0),
     (["trace", "--file", "examples/church-two.lambda", "--steps", "4"], 0),
     (["replay", "evidence/capture.json", "--step", "1", "--indices"], 0),
+    (["replay", "evidence/capture.json", "--step", "0", "--explain"], 0),
+    (["replay", "evidence/cross-scope.json", "--step", "0", "--indices", "--explain"], 0),
     (["trace", "λx."], 2),
 ]
 for args, code in CASES:

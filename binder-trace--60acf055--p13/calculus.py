@@ -144,7 +144,23 @@ def free_names(t):
     return free_names(t.fn) | free_names(t.arg)
 
 
-def render(t, *, indices=False, highlight=None):
+def locate(t, path):
+    """Follow a path in a valid syntax tree, tracking the active scope depth."""
+    depth = 0
+    for direction in path:
+        if direction == "B" and isinstance(t, Lam):
+            t = t.body
+            depth += 1
+        elif direction == "L" and isinstance(t, App):
+            t = t.fn
+        elif direction == "R" and isinstance(t, App):
+            t = t.arg
+        else:
+            raise ValueError("invalid syntax-tree path")
+    return t, depth
+
+
+def render(t, *, indices=False, highlight=None, at=""):
     """Render the entire tree so even a selected open subterm has its context."""
     forbidden = free_names(t)
     names = []
@@ -173,7 +189,8 @@ def render(t, *, indices=False, highlight=None):
             return "⟦" + value + "⟧"
         return "(" + value + ")" if own < precedence else value
 
-    return visit(t, 0, 0, "")
+    selected, depth = locate(t, at)
+    return visit(selected, depth, 0, at)
 
 
 def shift(t, amount, cutoff=0):

@@ -24,6 +24,20 @@ outer 每次挑最左最外红式，一步得到 answer。inner 每次挑最左�
 
 路径从 root 开始，L、R 分别进入应用的函数、实参，B 进入抽象体。每帧的 ⟦ ⟧ 标出该帧中所选的整个应用。β 表示这一步已执行，pending 表示停在该红式前。--indices 中 #0 对应最近绑定器，#1 向外再走一个；'y 中的前缀表示自由名。FV 可以在丢弃参数后缩小。
 
+## 观察一次移位
+
+~~~sh
+python -B binder.py replay evidence/cross-scope.json --step 0 --indices --explain
+~~~
+
+这一步把 λz.b z v0 传给 λx.λw.x (w a)。先沿 replace 行右侧的路径，在下一帧找到插进去的实参。它跨过 w，索引行从 λ.#1 #0 'v0 变成 λ.#2 #0 'v0：b 要多跨一层，z 仍由自己的 λ 绑定，自由名字 v0 仍可辨认。reindex 行从另一路径展示 a 的 #3 减为 #2，因为被约简的 λx 已经消失。每条箭头左边的地址属于当前帧，右边属于下一帧。global free 只列在整道题中自由的名字。重新运行下式，可看到完整前后两帧。[实录](evidence/v3-lesson.txt)
+
+~~~sh
+python -B binder.py trace --file examples/cross-scope.lambda --steps 1 --indices --explain
+~~~
+
+当同一绑定器有多次引用时，replace 为每次引用单列一行。如果参数被丢弃，会显示 discard。到达预算或规模边界时只提示尚待执行的红式。
+
 ## 保存、复核与修改题目
 
 ~~~sh
@@ -33,7 +47,7 @@ python -B binder.py replay evidence/capture.json
 python -B binder.py trace '(\x.x) ((\a.a) z)' --strategy inner --steps 1
 ~~~
 
-replay 从保存的源项、策略和步数重新计算，并逐字段核对帧、红式位置、自由变量和终态。--step 0 是输入；省略 --step 会列出所有帧。普通 trace 和 replay 只读取输入。保存时为 shell 重定向选择新的文件名。alpha 比较结果相同返回 0、不同返回 1。语法、步数、输入文件或回放错误返回 2；trace 的三种规约终态都返回 0，便于记录部分推导。
+replay 从保存的源项、策略和步数重新计算，并逐字段核对帧、红式位置、自由变量和终态。--step 0 是输入；省略 --step 会列出所有帧。读取指定帧会显示该帧的动作、已经走过的步数和单独标出的全程终态。回放会拒绝任意层级的重复字段。格式 binder-trace/1 可重开 V1 的存档。普通 trace 和 replay 只读取输入。保存时为 shell 重定向选择新的文件名。alpha 比较结果相同返回 0、不同返回 1。语法、步数、输入文件或回放错误返回 2；trace 的三种规约终态都返回 0，便于记录部分推导。
 
 [练习目录](examples) 中每个 UTF-8 文件是一道可修改的题。shadow 把实参穿过两层同名绑定器，fresh 把 v0、v1 同时用作自由名，siblings 提供两个互不包含的红式，church-two 从后继函数规约得到 Church 数字 2。omega 和 discard 可以配对练习预算的含义。[真实终端记录](evidence/session.txt)
 
@@ -56,15 +70,17 @@ name   ::= [A-Za-z_][A-Za-z_0-9']*
 ~~~sh
 python -B stages/v0/probe.py
 python -B checks/check.py
+python -B checks/replay_regression.py
+python -B checks/explain_check.py
 python -B checks/session.py
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/v3.sha256
 ~~~
 
-对照器使用另一套命名树、独立的语法读取、带新鲜名字的代换，以及先枚举全部红式再筛选路径的方法。逐帧检查 α 关系、自由名、回读、路径、状态。枚举 x、y 字母表上 1–8 节点的全部项，再加入固定种子的较大项与练习。结果见 [验证记录](evidence/v1-checks.txt) 与 [迭代记录](iterations.md)。这些有界检查不能替代任意项的机械化证明。
+对照器使用另一套命名树、独立的语法读取、带新鲜名字的代换，以及先枚举全部红式再筛选路径的方法。逐帧检查 α 关系、自由名、回读、路径、状态。枚举 x、y 字母表上 1–8 节点的全部项，再加入固定种子的较大项与练习。结果见 [V3 验证记录](evidence/v3-checks.txt) 与 [迭代记录](iterations.md)。这些有界检查不能替代任意项的机械化证明。
 
 ## 对照与来源
 
-- Waterloo 的 DeBruijn 讲义以 0 和 1 对比访问哪个外围绑定器，并解释如何把自由引用关联到上下文。这里的自由变量直接保留名字，所以输入开项可以脱离外部上下文进行回读。其依类型编码比本项目的运行时边界检查更强。[Waterloo, §16](https://cs.uwaterloo.ca/~plragde/747/notes/DeBruijn.html)
+- Waterloo 的 DeBruijn 讲义以 0 和 1 对比访问哪个外围绑定器，并解释如何把自由引用关联到上下文。这里的自由变量直接保留名字，所以输入开项可以脱离外部上下文进行回读。V3 的逐引用替换视图将移位的前后索引与命名实参放在同一帧对照。其依类型编码比本项目的运行时边界检查更强。[Waterloo, §16](https://cs.uwaterloo.ca/~plragde/747/notes/DeBruijn.html)
 - Ben Lynn 的解释器提供可运行样例、λ 前缀和按优先级的打印。我们沿用常见结合规则，把单个红式和两种策略的差异写入可重放的课堂记录；练习保存在文本文件。[Lambda Calculus](https://theory.stanford.edu/~blynn/lambda/)
 - Stony Brook 的讲义用树图说明一个项可能有多个 β 红式，区分 normal order 和忽略抽象体的求值，并给出错误替换跨过同名绑定器的反例。这里用可定位的 B/L/R 路径表达树图上的选择，用独立命名代换复核遮蔽。[CSE 526 handout，页 5–7](https://www3.cs.stonybrook.edu/~cram/cse526/Spring20/Lectures/untyped-lambda-handout.pdf)
 

@@ -4,13 +4,10 @@ import json
 from pathlib import Path
 import sys
 
+from lesson import address, explain
 from calculus import MAX_SOURCE, MAX_STEPS, frames, free_names, parse, render
 
 FORMAT = "binder-trace/1"
-
-
-def address(path):
-    return None if path is None else ".".join(["root", *path])
 
 
 def record(source, strategy, budget):
@@ -29,7 +26,7 @@ def record(source, strategy, budget):
             "budget": budget, "frames": rows, "status": rows[-1]["action"]}
 
 
-def show(data, indices, only=None):
+def show(data, indices, only=None, *, explain_steps=False):
     print(f"source  {data['source'].strip()}")
     print(f"strategy {data['strategy']}  |  budget {data['budget']}")
     for row in data["frames"]:
@@ -42,7 +39,13 @@ def show(data, indices, only=None):
         if row["selected"] is not None:
             label = "β" if row["action"] == "reduce" else "pending"
             print(f"    {label} @ {row['selected']}   {row['focus']}")
-    print(f"{data['status']}  |  {len(data['frames']) - 1} β steps")
+        if explain_steps:
+            for line in explain(row):
+                print("    " + line)
+    if only is not None:
+        row = data["frames"][only]
+        print(f"frame {only}  |  {row['action']}  |  {only} β steps taken")
+    print(f"complete trace  |  {data['status']}  |  {len(data['frames']) - 1} β steps")
 
 
 def read_utf8(path, limit):
@@ -53,8 +56,17 @@ def read_utf8(path, limit):
     return data
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate trace field {key!r}")
+        result[key] = value
+    return result
+
+
 def replay(path):
-    saved = json.loads(read_utf8(path, 96_000_000))
+    saved = json.loads(read_utf8(path, 96_000_000), object_pairs_hook=unique_fields)
     if not isinstance(saved, dict) or saved.get("format") != FORMAT:
         raise ValueError(f"expected {FORMAT} trace")
     if not isinstance(saved.get("source"), str):
@@ -77,6 +89,7 @@ def main(argv=None):
     formats = tr.add_mutually_exclusive_group()
     formats.add_argument("--json", action="store_true", help="save a replayable UTF-8 JSON trace")
     formats.add_argument("--indices", action="store_true", help="show #bound and 'free forms")
+    tr.add_argument("--explain", action="store_true", help="show substitution sites and index shifts")
     alpha = modes.add_parser("alpha", help="compare named terms up to binder renaming")
     alpha.add_argument("left")
     alpha.add_argument("right")
@@ -84,6 +97,7 @@ def main(argv=None):
     rep.add_argument("path")
     rep.add_argument("--step", type=int, help="show one frame (0 is the input)")
     rep.add_argument("--indices", action="store_true")
+    rep.add_argument("--explain", action="store_true", help="show substitution sites and index shifts")
     args = parser.parse_args(argv)
     try:
         if args.mode == "alpha":
@@ -93,18 +107,20 @@ def main(argv=None):
             print("alpha_equivalent" if same else "alpha_different")
             return 0 if same else 1
         if args.mode == "trace":
+            if args.json and args.explain:
+                raise ValueError("use --explain on the text trace or on replay")
             source = read_utf8(args.file, MAX_SOURCE) if args.file else args.term
             data = record(source, args.strategy, args.steps)
             if args.json:
                 json.dump(data, sys.stdout, ensure_ascii=False, indent=2)
                 print()
             else:
-                show(data, args.indices)
+                show(data, args.indices, explain_steps=args.explain)
         else:
             data = replay(args.path)
             if args.step is not None and not 0 <= args.step < len(data["frames"]):
                 raise ValueError(f"frame must be 0–{len(data['frames']) - 1}")
-            show(data, args.indices, args.step)
+            show(data, args.indices, args.step, explain_steps=args.explain)
         return 0
     except (ValueError, OSError, RecursionError) as exc:
         print(f"binder: {exc}", file=sys.stderr)
