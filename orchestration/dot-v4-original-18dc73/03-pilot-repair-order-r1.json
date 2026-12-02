@@ -1,0 +1,16 @@
+{
+  "task_id": "18dc73-P10-orientation",
+  "revision": 1,
+  "predecessor": "18dc73-P10-audit r1",
+  "mode": "deepen_existing",
+  "writer": "original batch main session",
+  "implementation_target": "original P10/P15 V3 finisher if reachable, otherwise delegated scoped implementation assistant within original main session",
+  "scope": "sliceform-theatre--18dc73--p10/ only",
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "evidence": "Independent reader /root/v4_pilot_audit found that after cutting a B plate from the asymmetric ridge edition, the ID survives but its near/far direction is ambiguous. Reversing B05 gives 13.797 mm interference with A02. All nine ridge B plates exhibit collisions when reversed; pear and fish controls tested by reviewer.",
+  "goal": "Make the front/back orientation unambiguous for a maker holding a detached B strip. Verify coordinate and assembly conventions, communicate a single coherent direction on placement, cut parts and assembly guide. Deliver refreshed default output and variable-geometry regressions with real PDF readback including safe retained clearances, geometrical ground truth and failure handling. Preserve filenames, scale, slots, and earlier evidence/history. Update relevant project-owned metadata and docs.",
+  "acceptance": "Reproduce wrong orientation at baseline. Use new final PDF and a valid nondefault asymmetric edition to locate every necessary orientation witness inside the retained paper and free of other labels/slots. Check assembly guide and placement page match actual geometry. Verify correct and reversed controls; original CLI and valid sheet layouts remain usable. Independent reviewer reruns and examines rendered files. Physical paper untested.",
+  "dispatch": "intent saved; no source changes until explicit receipt",
+  "index": "central Dot owns shared index; no shared index writes",
+  "recorded_at_utc": "2026-12-02T17:56:31.008346+00:00"
+}
