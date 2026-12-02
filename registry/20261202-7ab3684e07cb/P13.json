@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P13",
+  "slot": "P13",
+  "title": "像素反求语言",
+  "slug": "pixel-retrace",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-7ab3684e07cb-P13-1",
+  "claim_sequence": 1430,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "纹样作者修改目标格并追溯可解释的最小源码更改",
+  "main_user_action": "运行小语言、提出像素目标、比较补丁副作用、重放",
+  "core_mechanism": "前向执行记录来源，在有界源码编辑域反向枚举，以改动及连带像素排序给出歧义",
+  "inputs_outputs": "源程序和像素要求→补丁、差分与重算纹样",
+  "distinct_from_related_projects": [
+    "织谱反推和纹理等价类均无源程序回写和编辑代价证据"
+  ],
+  "project_path": "pixel-retrace--7ab368--p13",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.418398+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P02",
+  "slot": "P02",
+  "title": "窗移噪声显微镜",
+  "slug": "frame-noise",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-7ab3684e07cb-P02-1",
+  "claim_sequence": 1419,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "信号研究者区分可逆 STFT 的平均与最坏扰动增益",
+  "main_user_action": "调节窗、步长及扰动方向，核对恢复误差",
+  "core_mechanism": "从循环全频帧的逐相位覆盖量预测伪逆算子增益，分别对照 SVD 和实测系数噪声",
+  "inputs_outputs": "窗与位移→谱界、RMS、失效条件",
+  "distinct_from_related_projects": [
+    "Sonogram Letterpress 和 Spectral Void 处理声音编辑，本项检验可逆帧的两种噪声放大"
+  ],
+  "project_path": "frame-noise--7ab368--p02",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.415643+00:00"
+}

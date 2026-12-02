@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P05",
+  "slot": "P05",
+  "title": "岩芯取样回溯簿",
+  "slug": "splice-recall",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-7ab3684e07cb-P05-1",
+  "claim_sequence": 1422,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "海洋岩芯馆员查明拼接深度表修订影响哪些既存实体样品",
+  "main_user_action": "导入两版拼接映射和样品区间，逐件核对",
+  "core_mechanism": "以不可变孔芯段内坐标为锚，分割跨接缝区间并标出缺段、重叠和归属改变",
+  "inputs_outputs": "两版尺度表与样品→带物理出处的迁移/复核清单",
+  "distinct_from_related_projects": [
+    "SPLAT 用当前拼接法选样；本题审计已经取走的样品在尺度修订前后的位置"
+  ],
+  "project_path": "splice-recall--7ab368--p05",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.416619+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P16",
+  "slot": "P16",
+  "title": "比较器修理间",
+  "slug": "comparator-ward",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-7ab3684e07cb-P16-1",
+  "claim_sequence": 1433,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "算法学习者诊断并限额修复比较交换网络",
+  "main_user_action": "运行网络、读失败输入、尝试替换或补一道并验证",
+  "core_mechanism": "位并行零一穷举产生反例，按层约束搜索修补并将证据重放到任意数值输入",
+  "inputs_outputs": "网络与预算→故障向量、修补候选和全输入证书",
+  "distinct_from_related_projects": [
+    "Boolean Cofactor 处理决策图变量排序，此项验证及修补比较交换网络拓扑"
+  ],
+  "project_path": "comparator-ward--7ab368--p16",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.418824+00:00"
+}

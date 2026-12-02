@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P07",
+  "slot": "P07",
+  "title": "双人语料合稿台",
+  "slug": "tier-accord",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-7ab3684e07cb-P07-1",
+  "claim_sequence": 1424,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "田野语言记录员合并同一祖本的 ELAN 双人标注",
+  "main_user_action": "输入三份 EAF，解决每字段冲突，重开合稿",
+  "core_mechanism": "按注释引用、时槽和父子约束做三方合并，处理删除对修改、ID 碰撞并验证外键",
+  "inputs_outputs": "祖本及两分支→裁决文件、合并 EAF 与来源",
+  "distinct_from_related_projects": [
+    "tier-splice 改时间轴，tier-relay 追祖先；本题合并并发编辑和解决冲突"
+  ],
+  "project_path": "tier-accord--7ab368--p07",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.417002+00:00"
+}

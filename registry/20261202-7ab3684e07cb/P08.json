@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P08",
+  "slot": "P08",
+  "title": "井口基点修订簿",
+  "slug": "well-datum",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-7ab3684e07cb-P08-1",
+  "claim_sequence": 1425,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "水文记录员查出测点复测对历史发布水位的影响",
+  "main_user_action": "重放分期测点与新旧修订，核对受影响测读",
+  "core_mechanism": "从带有效期的基准高程、测点与量尺方向逐笔复算，区分无依据转换与真实修订",
+  "inputs_outputs": "现场原尺读数和测点账→两版水位、修订区间、复核清单",
+  "distinct_from_related_projects": [
+    "通用时间段拼接和传感器漂移均不处理测点修订链与逐笔水位回算"
+  ],
+  "project_path": "well-datum--7ab368--p08",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.417171+00:00"
+}

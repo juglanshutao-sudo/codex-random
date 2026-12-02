@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P01",
+  "slot": "P01",
+  "title": "双突发交织台",
+  "slug": "burst-loom",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-7ab3684e07cb-P01-1",
+  "claim_sequence": 1418,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "链路编码研究者比较相同冗余成本下连续、轮转与错相三种排布",
+  "main_user_action": "输入块尺寸和双段擦除间隔，逐包重放恢复与失败",
+  "core_mechanism": "按组计算单校验可辨识性，穷举相位并核对模区间预测",
+  "inputs_outputs": "数据与擦除几何→实际解码、反例与区间图表",
+  "distinct_from_related_projects": [
+    "Stripe Salvage 做 RS 文件重组；这里检验擦除间隔如何击穿固定等成本分组"
+  ],
+  "project_path": "burst-loom--7ab368--p01",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.415349+00:00"
+}

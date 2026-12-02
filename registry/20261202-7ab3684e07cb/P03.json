@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P03",
+  "slot": "P03",
+  "title": "四格运费实验场",
+  "slug": "monge-freight",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-7ab3684e07cb-P03-1",
+  "claim_sequence": 1420,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "运筹研究者检验局部费用条件对贪心运输的预测力",
+  "main_user_action": "改变边际供需并重放西北角计划与最优运输",
+  "core_mechanism": "四格交换证据、整数运输精确枚举及构造见证区分固定边际和全体边际",
+  "inputs_outputs": "费用矩阵与边际→运输表、代价差和证据",
+  "distinct_from_related_projects": [
+    "Mass Ruler 比较直方图候选排名；不检查局部费用违反与固定边际失优"
+  ],
+  "project_path": "monge-freight--7ab368--p03",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.415950+00:00"
+}

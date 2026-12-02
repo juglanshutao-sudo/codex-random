@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P06",
+  "slot": "P06",
+  "title": "有声书补录单",
+  "slug": "overlay-retake",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-7ab3684e07cb-P06-1",
+  "claim_sequence": 1423,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "有声 EPUB 编辑在文本改版后保留可复用的人声",
+  "main_user_action": "核对旧 SMIL 片段及新版有序文本锚点，审阅动作",
+  "core_mechanism": "结合文字、上下文和确定锚点做单调对齐，重复语句与改词产生不同裁决",
+  "inputs_outputs": "两版书与旧时段→可复用关联、歧义、新录清单",
+  "distinct_from_related_projects": [
+    "SMIL Clock 和 Chapterbook 计算时轴，本工具迁移实际文本修订后旧录音资产的使用依据"
+  ],
+  "project_path": "overlay-retake--7ab368--p06",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.416774+00:00"
+}

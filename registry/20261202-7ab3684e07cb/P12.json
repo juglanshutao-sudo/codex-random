@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P12",
+  "slot": "P12",
+  "title": "错洗牌局",
+  "slug": "shuffle-oath",
+  "category": "A",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-7ab3684e07cb-P12-1",
+  "claim_sequence": 1429,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "玩家从两叠的真实自由交织中找出或挑战牌组不变量",
+  "main_user_action": "分牌、逐张交织、预测与揭示、重放或导出",
+  "core_mechanism": "保序交织与周期牌种、切牌/反转约束共同产生 Gilbreath 组内见证与反例",
+  "inputs_outputs": "周期牌组与玩家洗序→预言结果、见证及复播记录",
+  "distinct_from_related_projects": [
+    "传统洗牌概率与普通牌戏不要求玩家构造保序交织并验证分组不变量"
+  ],
+  "project_path": "shuffle-oath--7ab368--p12",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.418237+00:00"
+}

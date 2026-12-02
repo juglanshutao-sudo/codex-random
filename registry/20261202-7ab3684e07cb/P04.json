@@ -1,0 +1,26 @@
+{
+  "schema_version": "4.1",
+  "protocol_version": "lab/coordination",
+  "batch_id": "20261202-7ab3684e07cb",
+  "project_id": "20261202-7ab3684e07cb-P04",
+  "slot": "P04",
+  "title": "重根误差账",
+  "slug": "bernstein-ledger",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-7ab3684e07cb-P04-1",
+  "claim_sequence": 1421,
+  "based_on_coordination_commit": "aefaccc0d6c867cf73a61569f09080f6a5d249fe",
+  "transaction_id": "2771b24eedbb4c2b934625bdefeadbf1",
+  "purpose": "数值计算者追溯多重根附近的错误符号",
+  "main_user_action": "改变根、阶数和机器输入，分离两种误差",
+  "core_mechanism": "以两个独立有理目标校核系数舍入及实际浮点求值，成对比较基底求和与 de Casteljau",
+  "inputs_outputs": "根与浮点参数→精确误差分解、变号图与失败例",
+  "distinct_from_related_projects": [
+    "Chord Error 比较曲线细分几何误差，此题研究数值求值和存储多项式变化"
+  ],
+  "project_path": "bernstein-ledger--7ab368--p04",
+  "work_branch": "lab/batch-20261202-7ab3684e07cb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:54.416400+00:00"
+}
