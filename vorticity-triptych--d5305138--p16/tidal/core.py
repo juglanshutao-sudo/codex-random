@@ -269,41 +269,14 @@ class Fluid:
         return self.last_metrics
 
     def state_hash(self):
-        h = hashlib.sha256()
-        h.update(NUMERICAL_VERSION.encode())
-        h.update(str(self.frame).encode())
-        h.update(canonical(self.score).encode())
-        h.update(json.dumps(asdict(self.cfg),sort_keys=True).encode())
-        for a in (self.u,self.v,self.p,self.dye):
-            h.update(a.dtype.str.encode()); h.update(str(a.shape).encode()); h.update(a.tobytes())
-        return h.hexdigest()
+        from .checkpoint import state_hash
+        return state_hash(self)
 
     def save(self,path):
-        path = Path(path); path.parent.mkdir(parents=True,exist_ok=True)
-        metadata = {'version':NUMERICAL_VERSION,'config':asdict(self.cfg),'score':self.score,
-                    'frame':self.frame,'gap':self.gap,'score_hash':score_hash(self.score),
-                    'state_hash':self.state_hash()}
-        temporary = path.with_name(path.stem+'.pending.npz')
-        np.savez_compressed(temporary,u=self.u,v=self.v,p=self.p,dye=self.dye,
-                            metadata=np.array(json.dumps(metadata,ensure_ascii=False)))
-        temporary.replace(path)
+        from .checkpoint import save
+        save(self,path)
 
     @classmethod
     def load(cls,path):
-        with np.load(path,allow_pickle=False) as z:
-            metadata=json.loads(str(z['metadata']))
-            if metadata['version'] != NUMERICAL_VERSION:
-                raise ValueError('Checkpoint numerical version does not match this solver.')
-            if metadata['score_hash'] != score_hash(metadata['score']):
-                raise ValueError('Checkpoint score hash mismatch.')
-            obj=cls(Config(**metadata['config']),metadata['score'])
-            obj.set_geometry(metadata['gap'])
-            for name in ('u','v','p','dye'):
-                value=z[name]
-                if value.shape != getattr(obj,name).shape or not np.isfinite(value).all():
-                    raise ValueError(f'Invalid checkpoint field {name}.')
-                setattr(obj,name,value.copy())
-            obj.frame=metadata['frame']
-        if obj.state_hash()!=metadata['state_hash']:
-            raise ValueError('Checkpoint state checksum mismatch.')
-        return obj
+        from .checkpoint import load
+        return load(cls,path)

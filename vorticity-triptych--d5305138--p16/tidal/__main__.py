@@ -89,7 +89,8 @@ def main():
                 raise ValueError('Resume would exceed the score end at frame 1728.')
             for _ in range(args.frames):sim.step()
             sim.save(args.output)
-            result={'frame':sim.frame,'state_sha256':sim.state_hash(),'checkpoint':str(args.output)}
+            result={'frame':sim.frame,'state_sha256':sim.state_hash(),'checkpoint':str(args.output),
+                    'migration':sim.checkpoint_origin}
         else:
             result=verify_media(args.output)
         print(json.dumps(result,ensure_ascii=False,indent=2))

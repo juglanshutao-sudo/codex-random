@@ -1,0 +1,130 @@
+{
+  "source_commit": "a5fb2bfd4ba7f92733f80edd2d6a9c3dd68c746c",
+  "kind": "root artifact rehydration, not independent review",
+  "existing_byte_equal": [
+    "ack-negative/decisions.json",
+    "ack-negative/events.jsonl",
+    "ack-negative/manifest.json",
+    "ack-negative/verification.json",
+    "ack-protected/decisions.json",
+    "ack-protected/events.jsonl",
+    "ack-protected/manifest.json",
+    "ack-protected/verification.json",
+    "ack-replayed/decisions.json",
+    "ack-replayed/events.jsonl",
+    "ack-replayed/manifest.json",
+    "ack-replayed/verification.json",
+    "alias-negative/decisions.json",
+    "alias-negative/events.jsonl",
+    "alias-negative/manifest.json",
+    "alias-negative/verification.json",
+    "alias-protected/decisions.json",
+    "alias-protected/events.jsonl",
+    "alias-protected/manifest.json",
+    "alias-protected/verification.json",
+    "alias-replayed/decisions.json",
+    "alias-replayed/events.jsonl",
+    "alias-replayed/manifest.json",
+    "alias-replayed/verification.json",
+    "mixed/decisions.json",
+    "mixed/events.jsonl",
+    "mixed/manifest.json",
+    "mixed/verification.json",
+    "replayed/decisions.json",
+    "replayed/events.jsonl",
+    "replayed/manifest.json",
+    "replayed/verification.json",
+    "timeline.svg"
+  ],
+  "existing_different_not_overwritten": [
+    "summary.json",
+    "transcript.txt"
+  ],
+  "restored": [
+    {
+      "path": "evidence/recovery/demo/ack-negative/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/ack-negative/recovered.bin",
+      "bytes": 8,
+      "sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+    },
+    {
+      "path": "evidence/recovery/demo/ack-protected/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/ack-protected/recovered.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/ack-replayed/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/ack-replayed/recovered.bin",
+      "bytes": 8,
+      "sha256": "bfa38f1d3d811f11deb1dcab32e190096eee299815c01783b12863f8e4308836"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-negative/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-negative/recovered.bin",
+      "bytes": 12,
+      "sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-protected/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-protected/recovered.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-replayed/input.bin",
+      "bytes": 12,
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2"
+    },
+    {
+      "path": "evidence/recovery/demo/alias-replayed/recovered.bin",
+      "bytes": 12,
+      "sha256": "39b13013ed9f06e74a7428cd7690ec2879312322f8818f64da49250d9c28d891"
+    },
+    {
+      "path": "evidence/recovery/demo/mixed/input.bin",
+      "bytes": 513,
+      "sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9"
+    },
+    {
+      "path": "evidence/recovery/demo/mixed/recovered.bin",
+      "bytes": 513,
+      "sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9"
+    },
+    {
+      "path": "evidence/recovery/demo/preview.png",
+      "bytes": 151844,
+      "sha256": "9f4fd99bddb31e4e761c5df88153d9951c0796a681aa6a05efd4371509b14c10"
+    },
+    {
+      "path": "evidence/recovery/demo/replayed/input.bin",
+      "bytes": 513,
+      "sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9"
+    },
+    {
+      "path": "evidence/recovery/demo/replayed/recovered.bin",
+      "bytes": 513,
+      "sha256": "63ad5f348b3fe763d9672f1176da27e5e8047b2903222f50c3292e4cd22d7af9"
+    }
+  ]
+}

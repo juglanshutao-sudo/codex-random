@@ -1,0 +1,23 @@
+F.F
+======================================================================
+FAIL: test_force_preserves_foreign_and_marker_directories (test_review_fixes.ReviewFixes.test_force_preserves_foreign_and_marker_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/tests/test_review_fixes.py", line 35, in test_force_preserves_foreign_and_marker_directories
+    with self.assertRaises(ScoreError):export_score(s,p,fps=1,formats=['sheet'],overwrite=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+======================================================================
+FAIL: test_valid_export_and_mixed_directory (test_review_fixes.ReviewFixes.test_valid_export_and_mixed_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/tests/test_review_fixes.py", line 44, in test_valid_export_and_mixed_directory
+    with self.assertRaises(ScoreError):export_score(s,p,end=1,fps=2,formats=['sheet'],overwrite=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ScoreError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.587s
+
+FAILED (failures=2)

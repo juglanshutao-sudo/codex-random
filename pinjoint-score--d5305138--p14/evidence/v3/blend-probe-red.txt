@@ -1,0 +1,15 @@
+{
+  "method": "blend_solved_unit_links_rejected",
+  "endpoint": [
+    0.5,
+    0.5
+  ],
+  "length": 0.7071067811865476,
+  "required_length": 1.0,
+  "error": 0.2928932188134524
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/pinjoint-score--d5305138--p14/tools/v3_blend_probe.py", line 5, in <module>
+    assert abs(length-1)<1e-9,'Blend end-goal tasks, then solve; blended solved points shorten rigid bones.'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Blend end-goal tasks, then solve; blended solved points shorten rigid bones.

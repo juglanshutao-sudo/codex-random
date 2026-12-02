@@ -78,7 +78,7 @@ def main(argv=None):
             return 0
         if cmd=="audit":
             score=load(Path(args.export)/"recipe.json")
-            try: frames=json.loads((Path(args.export)/"poses.json").read_text())
+            try: frames=json.loads((Path(args.export)/"poses.json").read_text(), parse_constant=lambda token: (_ for _ in ()).throw(ScoreError(f"poses.json: forbidden JSON number {token}")))
             except (OSError,json.JSONDecodeError) as e: raise ScoreError(f"Cannot read poses.json: {e}") from e
             report=audit(score,frames,step_limit=args.step_limit)
             _print(report)
