@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-386df166",
+  "project_id": "20261202-386df166-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "740100b8-7175-4144-86b2-a038e7734b4a-P08",
+  "transaction_id": "740100b8-7175-4144-86b2-a038e7734b4a",
+  "attempt_id": "740100b8-7175-4144-86b2-a038e7734b4a",
+  "claim_sequence": 1417,
+  "based_on_coordination_commit": "dbfb61ced4106141bfc98dfca49fdfcaa519a1d2",
+  "purpose": "使用站点逐日径流记录的水文学者",
+  "main_user_action": "按日期复核完整水文年，选择超越概率，比较整段与典型年历时曲线",
+  "core_mechanism": "按10月至次年9月隔离完整水文年，以历时排序分别计算合并日流量与逐年同概率流量中位数，报告闰日、零流量与缺年原因",
+  "inputs_outputs": "站点逐日流量及日期→覆盖审计、概率曲线与两种聚合差异",
+  "distinct_from_related_projects": [
+    "前一题从一次横断面算总流量，新题从多年已测逐日流量的排序估计持续时长；历史缺测工具不比较这两种历时曲线。"
+  ],
+  "project_path": "projects/duration-yearbook--386df166--p08",
+  "work_branch": "batch/20261202-386df166",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:42:47.035137+00:00",
+  "replaces_claim_event": "0dffd3aa-51e5-4237-ae5f-53055af00402-P08",
+  "blocker_or_next_action": "开展核心验证并冻结首轮评审基线。",
+  "title": "Duration Yearbook · 水文年流量历时簿",
+  "category": "C"
+}
