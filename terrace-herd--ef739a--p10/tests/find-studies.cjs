@@ -11,7 +11,7 @@ function forced(s,side,d) {
   const child=m=>forced(e.next(s,m),side,d-1);
   return s.turn===side?actions.some(child):actions.every(child);
 }
-for(let game=0;game<3000&&Object.keys(found).length<3;game++){
+for(let game=0;game<3000&&Object.keys(found).length<4;game++){
   let s=e.initial(), log=[],keys=[e.key(s)];
   for(let ply=0;ply<85;ply++){
     const actions=e.moves(s);
@@ -21,9 +21,13 @@ for(let game=0;game<3000&&Object.keys(found).length<3;game++){
       const name=s.turn===e.G?'lock':'leap';
       if(winNow.length===1&&actions.length>=3&&!found[name] && (name!=='lock'||s.placed===20))
         found[name]={prefix:log.slice(),answer:[winNow[0].from,winNow[0].to]};
-      if(!winNow.length && s.placed===20 && s.turn===e.T && s.taken===4 && !found.fork){
+      if(!winNow.length && s.placed===20 && s.turn===e.T && s.taken===4 && !(found.fork && found.branch)){
         const winning=actions.filter(m=>forced(e.next(s,m),e.T,2));
-        if(winning.length===1)found.fork={prefix:log.slice(),answer:[winning[0].from,winning[0].to]};
+        if(winning.length===1){
+          const fixture={prefix:log.slice(),answer:[winning[0].from,winning[0].to]};
+          if(!found.fork) found.fork=fixture;
+          if(!found.branch && actions.length>=3) found.branch=fixture;
+        }
       }
     }
     const ranked=actions.map(m=>{
@@ -38,5 +42,5 @@ for(let game=0;game<3000&&Object.keys(found).length<3;game++){
     log.push([m.from,m.to]);s=e.next(s,m);keys.push(e.key(s));
   }
 }
-if(Object.keys(found).length!==3)throw Error('Missing a study');
+if(Object.keys(found).length!==4)throw Error('Missing a study');
 console.log(JSON.stringify(found));

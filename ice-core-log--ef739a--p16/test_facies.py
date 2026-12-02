@@ -1,6 +1,4 @@
 import copy
-import csv
-import io
 import json
 from pathlib import Path
 import subprocess
@@ -90,6 +88,16 @@ class TreeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read_logs(p,["x"],True)
 
+    def test_training_header_required_even_if_other_logs_available(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "logs.csv"
+            path.write_text("Well Name,Depth,Facies,GR,RHOB\nA,1,X,3,\n")
+            with self.assertRaisesRegex(ValueError, "RH0B"):
+                read_logs(path,["GR","RH0B"],True)
+            rows = read_logs(path,["GR","RHOB"],True)
+            self.assertEqual(fit(rows,["GR","RHOB"],3,1)["medians"],[3,None])
+            self.assertEqual(read_logs(path,["GR","ALT"],False)[0].values,(3,None))
+
     def test_full_workflow_and_leakage(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
@@ -128,6 +136,33 @@ class TreeTests(unittest.TestCase):
                 edits.write_text(header+body)
                 self.assertEqual(cli("correct",pred,edits,success=False),"")
             cli("train",data,"--split",split,"--out",path/"run",success=False)
+
+    def test_crosscheck_outer_wells_never_fit_their_own_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/"data.csv"
+            header = "Well Name,Depth,x,Facies\n"
+            rows = [f"{w},{i},{i+offset},{'sand' if i == 0 else 'shale'}\n"
+                    for offset,w in enumerate("ABCD") for i in (0,1)]
+            def run(lines):
+                p.write_text(header+"".join(lines))
+                return subprocess.run([sys.executable,"-B",str(HERE/"facies.py"),"crosscheck",
+                                       str(p),"--features","x","--min-leaf","1"],
+                                      capture_output=True,text=True)
+            result = json.loads(run(rows).stdout)
+            self.assertEqual((len(result["folds"]),result["pooled"]["pruned"]["samples"]),(4,8))
+            for fold in result["folds"]:
+                groups = [fold["test_well"],*fold["validation_wells"],*fold["train_wells"]]
+                self.assertEqual((len(groups),set(groups)),(4,set("ABCD")))
+            first = result["folds"][0]
+            self.assertEqual(first["training_medians"],{"x":3.5})
+            self.assertEqual(first["validation_wells"],["B","C"])
+            changed = ["A,0,9999,unseen\n","A,1,-9999,unseen\n",*rows[2:]]
+            repeated = json.loads(run(changed).stdout)["folds"][0]
+            for field in ("training_medians","leaves_grown","leaves_pruned","majority_label"):
+                self.assertEqual(first[field],repeated[field])
+            invalid = run(rows[:6])
+            self.assertEqual(invalid.returncode,2)
+            self.assertIn("at least four",invalid.stderr)
 
     def test_frozen_benchmark(self):
         m = validate_model(json.loads((HERE/"evidence/force-run/model.json").read_text()))

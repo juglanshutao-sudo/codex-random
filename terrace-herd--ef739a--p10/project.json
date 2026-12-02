@@ -12,7 +12,30 @@
   "claim_event_id": "20261202-ef739a/P10/1",
   "claim_sequence": 490,
   "title": "山坡围虎 · Terrace Herd",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "V3 已实现，已完成规则与浏览器复验",
+  "version": "V3",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "name": "Terrace Herd",
+  "schema_version": "1.0",
+  "form": "离线浏览器策略棋",
+  "keywords": [
+    "Bagh-Chal",
+    "非对称围猎棋",
+    "残局拆解",
+    "极小极大搜索"
+  ],
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 8000",
+  "verification": "node tests/engine.cjs && python3 tests/study_oracle.py && python3 tests/browser.py",
+  "evidence": [
+    "DESIGN.md",
+    "evidence/V1.md",
+    "evidence/V2-V3.md",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/study-variations.png",
+    "evidence/v3-tests.txt",
+    "evidence/v3-browser.txt",
+    "evidence/oracle.json"
+  ]
 }

@@ -5,10 +5,12 @@
     free:{name:'自由对弈', note:'从山坡四角开局，山羊先行。'},
     leap:{name:'残局一 · 断径', note:'执虎。在羊阵中找出通向第五只羊的跳路。'},
     lock:{name:'残局二 · 封山', note:'执羊。移动一只羊，封住四虎最后的出口。'},
-    fork:{name:'残局三 · 双关', note:'执虎。先调整虎位，让羊群下一手顾此失彼。'}
+    fork:{name:'残局三 · 双关', note:'执虎。虎只剩一步可走，找出羊方所有应手留下的跳路。'},
+    branch:{name:'残局四 · 岔口', note:'执虎。五种首着中只有一种能保证下一回合吃到第五羊。'}
   };
   const saveKey = 'terrace-herd-v1', names = ['空点','山羊','山虎'];
   let scenario = 'free', human = E.G, level = 'ridge', records = [], states = [], seen = [];
+  let guiding = false, guide;
   let selected = -1, reviewing = null, pointer = 12, timer, worker = null, epoch = 0, hint = '';
   const current = () => states.at(-1);
   const end = () => E.outcome(current(),seen);
@@ -28,7 +30,7 @@
     const initial = startPosition(id);
     const replayed = E.restore(initial,history);
     cancelBot(); scenario = id; human = player; level = difficulty; records = history.slice();
-    states = replayed; seen = states.map(E.key); selected = -1; reviewing = null; hint = '';
+    states = replayed; seen = states.map(E.key); guiding=false; selected = -1; reviewing = null; hint = '';
   }
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
@@ -65,6 +67,22 @@
     }
     $('roads').innerHTML='<path class="net" d="'+paths+'"/>'+labels;
   }
+  function drawStudyMove(m) {
+    const svg=$('roads');
+    svg.querySelector('.study-trace')?.remove();
+    if(!m) return;
+    const [x,y]=pos(m.from), [u,v]=pos(m.to), ns='http://www.w3.org/2000/svg';
+    const g=document.createElementNS(ns,'g');g.setAttribute('class','study-trace');
+    const stroke=m.over>=0?'#a64d28':'#637b47';
+    const line=document.createElementNS(ns,'path');
+    line.setAttribute('d','M'+x+' '+y+'L'+u+' '+v);line.setAttribute('stroke',stroke);
+    line.setAttribute('stroke-width','1.15');line.setAttribute('stroke-dasharray','1.8 1');
+    g.append(line);
+    const ring=document.createElementNS(ns,'circle');
+    ring.setAttribute('cx',x);ring.setAttribute('cy',y);ring.setAttribute('r','2.15');
+    ring.setAttribute('fill','none');ring.setAttribute('stroke',stroke);ring.setAttribute('stroke-width','.8');
+    g.append(ring);svg.append(g);
+  }
   function setTabStops(){Array.from($('points').children).forEach((b,i)=>b.tabIndex=i===pointer?0:-1);}
   function board(s,moves,last) {
     const dest = selected<0?[]:moves.filter(m=>m.from===selected);
@@ -86,22 +104,28 @@
     return names[side]+' '+E.coord(a)+' → '+E.coord(b)+(over?'，跳吃 '+E.coord((a+b)/2):'');
   }
   function render() {
-    const ply=reviewing??records.length, s=states[ply], moves=E.moves(s), result=E.outcome(s,seen.slice(0,ply+1),moves);
+    const frame=guiding ? guide.frame() : null;
+    const ply=frame?.step??reviewing??records.length, s=frame?.state??states[ply], moves=E.moves(s);
+    const result=E.outcome(s,guiding?[]:seen.slice(0,ply+1),moves);
     const past=reviewing!==null, bot=!past&&botTurn(), side=result?.winner||s.turn;
-    board(s,moves,records[ply-1]);
+    const last=frame?.last;
+    board(s,moves,guiding?(last?[last.from,last.to]:null):records[ply-1]);
+    drawStudyMove(last);
     $('stage-name').textContent=study[scenario].name;
     $('reserve').textContent=20-s.placed+' / 20'; $('taken').textContent=s.taken+' / 5'; $('trapped').textContent=E.pressure(s).trapped+' / 4';
-    $('latest').textContent=describe(ply);
-    $('board-state').textContent=(past?'回看':'棋局')+' · 第 '+ply+' 手 · '+(s.placed===20?'移动阶段':'投放阶段');
-    $('turn-kicker').textContent=past?'REPLAY':result?'GAME RESULT':'CURRENT TURN';
+    $('latest').textContent=frame?.description??describe(ply);
+    $('board-state').textContent=(guiding?'残局拆解':past?'回看':'棋局')+' · 第 '+ply+' 手 · '+(s.placed===20?'移动阶段':'投放阶段');
+    $('turn-kicker').textContent=guiding?'STUDY':past?'REPLAY':result?'GAME RESULT':'CURRENT TURN';
     $('sigil').innerHTML=icon(side,'medal');
     $('who').textContent=result?(result.winner?names[result.winner]+'胜':'和棋'):names[s.turn]+'回合';
-    $('actor').textContent=past?'棋谱回放':result?(result.winner===0?'双方和棋':human===0?'对局结束':human===result.winner?'你赢了':'电脑获胜'):human===0?'同桌双人':bot?'电脑执'+(s.turn===E.T?'虎':'羊'):'你执'+(s.turn===E.T?'虎':'羊');
-    const phaseText=s.turn===E.G && s.placed<20?'点击一个空交点，放下一只山羊。':selected>=0?'点击标出的落点走子，菱形表示跳吃。':'先选一枚己方棋子，再点相连的空交点。';
-    $('instruction').textContent=result?(result.reason==='capture'?'山虎已捕获第五只山羊。':result.reason==='repeat'?'同一方行棋的相同局面第三次出现。':names[s.turn]+'已经没有合法行动。'):past?describe(ply):hint||(bot?'正在推演下一步。':phaseText);
-    $('next-study').hidden=past||!result;
-    $('next-study').textContent=human===result?.winner&&scenario!=='fork'&&scenario!=='free'?'下一残局 →':'重新对弈';
-    $('replay').hidden=past; const pane=$('replay-pane');
+    $('actor').textContent=guiding?'解法演示':past?'棋谱回放':result?(result.winner===0?'双方和棋':human===0?'对局结束':human===result.winner?'你赢了':'电脑获胜'):human===0?'同桌双人':bot?'电脑执'+(s.turn===E.T?'虎':'羊'):'你执'+(s.turn===E.T?'虎':'羊');
+    const phaseText=s.turn===E.G && s.placed<20?'点击一个空交点，放下一只山羊。':selected>=0?'点击标出的落点走子，菱形表示跳吃。':s.turn===E.T?'选一只虎。可沿线走一步，或直线跳过一只羊，落到羊后的空点。':'先选一只羊，再点相连的空交点。';
+    $('instruction').textContent=result?(result.reason==='capture'?'山虎已捕获第五只山羊。':result.reason==='repeat'?'同一方行棋的相同局面第三次出现。':names[s.turn]+'已经没有合法行动。'):guiding?(last?'正在演示 '+frame.description+'。':'选择第一手或逐步查看应对。'):past?describe(ply):hint||(bot?'正在推演下一步。':phaseText);
+    $('next-study').hidden=guiding||past||!result;
+    $('next-study').textContent=human===result?.winner&&scenario!=='branch'&&scenario!=='free'?'下一残局 →':'重新对弈';
+    $('guide-pane').hidden=!guiding;
+    $('guide-open').hidden=scenario==='free'||past||guiding;
+    $('replay').hidden=past||guiding; const pane=$('replay-pane');
     pane.hidden=!past;
     if(past) { $('scrub').max=records.length; $('scrub').value=ply; $('ply-number').textContent=ply+' / '+records.length;
       $('prev').disabled=ply===0; $('next').disabled=ply===records.length; }
@@ -113,7 +137,7 @@
   }
   function schedule() {
     cancelBot();
-    if(reviewing!==null||end()||!botTurn()||$('modal').open) return;
+    if(guiding||reviewing!==null||end()||!botTurn()||$('modal').open) return;
     const revision=epoch;
     const apply=m=>{if(revision===epoch && m && reviewing===null && !$('modal').open)commit(m);};
     timer=setTimeout(()=>{
@@ -129,7 +153,7 @@
     },200);
   }
   function press(i) {
-    if(reviewing!==null||end()||botTurn()) return;
+    if(guiding||reviewing!==null||end()||botTurn()) return;
     const s=current(), moves=E.moves(s);
     const m=moves.find(m=>m.from===selected&&m.to===i);
     if(m){commit(m);return;}
@@ -153,10 +177,14 @@
     $('begin').onclick=()=>{const id=$('scenario').value;reset(id,id==='free'?Number($('side').value):startPosition(id).turn,$('level').value);
       store(); $('modal').close(); render(); schedule();};
   }
-  function review(p){reviewing=Math.max(0,Math.min(records.length,p));selected=-1;hint='';cancelBot();render();}
+  function review(p){
+    const entering=reviewing===null, control=document.activeElement;
+    reviewing=Math.max(0,Math.min(records.length,p));selected=-1;hint='';cancelBot();render();
+    if(entering || control.disabled) $('scrub').focus({preventScroll:true});
+  }
   $('newgame').onclick=newGame;
-  $('rules').onclick=()=>open('玩法','<ol class="help-list"><li><b>执羊围虎。</b>羊先行，每回合在空交点放一只。二十只羊全部上场后，每回合选一只，沿线走到相邻空点。</li><li><b>执虎破围。</b>虎从四角出发，每回合可沿线走一步，或沿直线跳过一只相邻的羊，落在其后的空点。每手最多捕羊一只，可以放弃跳吃。</li><li><b>胜负。</b>捕到五羊，虎胜。轮到行棋的一方如全无合法行动即告负。移动阶段同方行棋的相同局面第三次出现则和棋。</li><li><b>操作。</b>点击交点；键盘可用 Tab 进入棋盘，用方向键选点、Enter 落子。标点为可走位置，菱形为跳吃。</li></ol>');
-  $('next-study').onclick=()=>{const next={leap:'lock',lock:'fork'}[scenario];
+  $('rules').onclick=()=>open('玩法','<ol class="help-list"><li><b>执羊围虎。</b>羊先行，每回合在空交点放一只。二十只羊全部上场后，每回合选一只，沿线走到相邻空点。</li><li><b>执虎破围。</b>虎从四角出发，每回合可沿线走一步，或沿直线跳过一只相邻的羊，落在其后的空点。每手最多捕羊一只，可以放弃跳吃。</li><li><b>胜负。</b>捕到五羊，虎胜。轮到行棋的一方如全无合法行动即告负。移动阶段同方行棋的相同局面第三次出现则和棋。</li><li><b>操作。</b>点击交点；键盘可用 Tab 进入棋盘，用方向键选点、Enter 落子。空心圆是相邻落点，菱形是跳吃落点。棋子旁的红点标出最近一手。</li></ol>');
+  $('next-study').onclick=()=>{const next={leap:'lock',lock:'fork',fork:'branch'}[scenario];
     const id=end()?.winner===human&&next?next:scenario;reset(id,id==='free'?human:startPosition(id).turn,level);store();render();schedule();};
   $('modal').querySelector('.close').onclick=()=>$('modal').close();
   $('modal').addEventListener('close',schedule);
@@ -166,6 +194,13 @@
   pane.innerHTML='<div class="replay-row"><button id="prev">上一手</button><strong id="ply-number"></strong><button id="next">下一手</button><button id="live">返回棋局</button></div><input id="scrub" type="range" aria-label="回放手数" min="0" step="1">';
   document.querySelector('.under').after(pane);
   $('replay').onclick=()=>review(records.length);$('prev').onclick=()=>review(reviewing-1);$('next').onclick=()=>review(reviewing+1);
-  $('scrub').oninput=()=>review(+$('scrub').value);$('live').onclick=()=>{reviewing=null;render();schedule();};
+  $('scrub').oninput=()=>review(+$('scrub').value);$('live').onclick=()=>{reviewing=null;render();$('replay').focus({preventScroll:true});schedule();};
+  guide=TerraceStudyGuide($('guide-pane'),render,()=>{
+    guiding=false;render();$('guide-open').focus({preventScroll:true});schedule();
+  });
+  $('guide-open').onclick=()=>{
+    cancelBot();selected=-1;hint='';guiding=true;
+    guide.start(states[0],['fork','branch'].includes(scenario)?3:1);
+  };
   setupBoard(); render(); schedule();
 })();

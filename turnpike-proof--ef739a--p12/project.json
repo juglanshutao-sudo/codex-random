@@ -12,8 +12,8 @@
   "claim_event_id": "20261202-ef739a/P12/1",
   "claim_sequence": 492,
   "title": "距离还原簿 · Turnpike Proof",
-  "status": "review_pending",
-  "version": "V1",
+  "status": "independently_reviewed",
+  "version": "V3",
   "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
   "schema_version": "1.0",
   "name": "Turnpike Proof",
@@ -33,6 +33,11 @@
     "evidence/v0.txt",
     "evidence/tests-v1.txt",
     "evidence/homometric.json",
-    "evidence/verification.json"
+    "evidence/verification.json",
+    "evidence/v2/tests.txt",
+    "evidence/v3/comparison.txt",
+    "evidence/v3/search.jsonl",
+    "evidence/v3/tests.txt",
+    "evidence/v3/review-replay.txt"
   ]
 }

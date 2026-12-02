@@ -29,3 +29,42 @@ python3 -B -m unittest -v
 `verify` 先逐行验证点号、距离和重数，要求每个无序点对恰出现一次，然后从所有可能的左端距离中按升序选择内点。每次选点时检查到两端和已选内点的距离是否可扣减，据此独立枚举所有可行坐标。它排除漏报、重复和伪造的无解报告。该算法无需扫描整数区间 1..W，超大坐标也可处理。两种搜索在最坏情况下均可能指数增长，验证器可能比初次求解更慢。整数距离须精确，缺失、测量误差和同坐标多点超出模型。
 
 V0 对 Bloom 例独立穷举 1,820 把尺。V1 测试枚举直径 1..10 的 1,023 种有端点摆法，得到 558 个不同距离袋，逐一比较全部解。另穷举 210 个长度为 6、元素为 1..5 的袋子，含无解输入；测试还会修改见证和删除解，确认检测有效。[设计、三项来源与验收](DESIGN.md) · [V0 原始输出](evidence/v0.txt) · [V1 测试](evidence/tests-v1.txt)
+
+## 限定搜索工作（V2）
+
+P01 的独立评审用 8,008 个候选袋和六类伪造证书核验了正确性，并指出大规模组合搜索缺少时间保证。两个命令都可加 `--max-states K`。这里的一个状态是从 DFS 待办栈取出并处理一次的节点，包含叶节点。读文件、计数、检验证书，以及一个节点内逐一试候选所花的工作另外发生；K 不承诺具体秒数或内存上限。省略上限会完成全搜索，`--stats` 可以单独打开计数。
+
+```sh
+python3 turnpike.py solve examples/homometric.json --max-states 0
+python3 turnpike.py solve examples/homometric.json --max-states 9 > /tmp/limited-rulers.json
+python3 turnpike.py verify examples/homometric.json /tmp/limited-rulers.json --max-states 10
+python3 turnpike.py verify examples/homometric.json /tmp/limited-rulers.json --max-states 90
+```
+
+第一例返回 `incomplete`，尚未报告任何解，仍有一个状态等待探索。第二例完成求解。第三例已核对两组逐对见证，独立枚举尚未结束，输出 `"verified":false`。第四例完成独立核验。遇到部分解算报告时，验证器检查已经列出的每个见证，返回 `partial_report`。两类未完成结果退出状态均为 3；完整返回 0，非法输入或证书返回 2。若由三角数或唯一最大距离条件直接证明无解，零预算也可返回完整空集。
+
+`states` 表示已展开状态数，`pending` 表示中断时栈中待处理的状态数；`candidate_tests` 和 `rejected` 分别是尝试的点和违反约束的点数；`revisits` 是求解器跳过的已访问状态数。独立验证器按升序扩展，不会重复构造同一有向序列。各端口使用相同的状态限额定义，各算法一个状态内的候选数可能不同。[V2 测试](evidence/v2/tests.txt) · [V2 有界验证示例](evidence/v2/limited-verification.json)
+
+## 镜像去重减少了多少工作（V3）
+
+设 P 是已放的点集。把每个点 x 换成 W−x 会保留 P 内所有距离，两种状态具有完全相同的剩余袋。P 的任意补全经反射会成为另一状态的补全，最终规范坐标相同。求解器现在以两方向中字典序较小的一方作为访问记录的键，只扩展先到的一方。独立验证器保留原有的升序枚举，便于交叉检查。
+
+同一数据上比较 V2 的有向状态键与 V3 的镜像键，完整搜索、同样的候选顺序及其余检查均保持一致。137 个袋子的全部规范解在两种求解和独立核验中逐项相同。下表是实际展开节点的总数。
+
+| 样例 | 袋子数 | 有解数 | V2 有向状态 | V3 镜像状态 | 独立核验 |
+|---|---:|---:|---:|---:|---:|
+| Bloom 反例 | 1 | 1 | 17 | 9 | 90 |
+| 连续刻度，3..18 点 | 16 | 16 | 216 | 152 | 152 |
+| 聚集刻度，7..10 点 | 40 | 40 | 1149 | 599 | 23591 |
+| 稀疏刻度，7..10 点 | 40 | 40 | 572 | 306 | 3943 |
+| 稀疏例的一个最短距离增加 1 | 40 | 0 | 180 | 110 | 2429 |
+
+聚集与稀疏例复用 0..39 的种子，每次从整数范围内无放回抽样。变更一个距离的 40 个实例均完成搜索后证明无解。这里只测节点，镜像比较需要额外的坐标变换。无解时仍可能要展开指数多的状态。
+
+```sh
+python3 -B compare_search.py /tmp/turnpike-search.jsonl
+cmp /tmp/turnpike-search.jsonl evidence/v3/search.jsonl
+python3 -B -m unittest -v
+```
+
+V1 基线来自提交 ae7b846。将 [V2 补丁](evidence/v2/from-v1.patch) 应用到该版本的 turnpike.py 可还原有界搜索中间阶段；V3 默认合并镜像。额外测试遍历 Bloom 两种算法的每个状态截断位置，检查未完成与完整判决及 CLI 退出码，并重跑独立评审的 8,008 个袋子和 128 个抽取实例。[逐例数据](evidence/v3/search.jsonl) · [测试](evidence/v3/tests.txt) · [评审脚本复验](evidence/v3/review-replay.txt)

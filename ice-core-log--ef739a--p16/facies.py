@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Train, inspect and review a well-grouped facies classification tree."""
 import argparse
+from copy import deepcopy
 from collections import Counter
 import csv
 from decimal import Decimal, InvalidOperation
@@ -47,7 +48,8 @@ def read_csv(path, required):
 
 def read_logs(path, names, labeled):
     result, seen = [], set()
-    for line, row in read_csv(path, {WELL,DEPTH,TARGET} if labeled else {WELL,DEPTH}):
+    required = {WELL, DEPTH, TARGET, *names} if labeled else {WELL, DEPTH}
+    for line, row in read_csv(path, required):
         try:
             well, depth = row[WELL].strip(), row[DEPTH].strip()
             key = canonical(well, depth)
@@ -100,7 +102,7 @@ def dumps(value):
     return json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
-def train(args):
+def parameters(args):
     features = args.features
     if (len(features) != len(set(n.casefold() for n in features))
             or any(not n.strip() or n.casefold() in {WELL.casefold(), DEPTH.casefold(), TARGET.casefold()}
@@ -108,20 +110,27 @@ def train(args):
         raise ValueError("features must be distinct log names; well, depth and target are reserved")
     if not 1 <= args.depth <= 30 or args.min_leaf < 1:
         raise ValueError("depth must be in 1..30 and min-leaf positive")
+    return features
+
+
+def grow_training(training, validation, features, args):
+    if any(not any(v is not None for v in r.values) for r in training):
+        raise ValueError("training sample has no observed logs")
+    model = fit(training, features, args.depth, args.min_leaf)
+    if not any(any(m is not None and x is not None for m,x in zip(model["medians"],r.values)) for r in validation):
+        raise ValueError("validation wells have no observed training-active logs")
+    return model
+
+
+def train(args):
+    features = parameters(args)
     if args.out.exists():
         raise ValueError(f"output directory already exists: {args.out}")
     rows = read_logs(args.logs, features, True)
     split = json.loads(args.split.read_text(encoding="utf-8"))
     groups = partition(rows, split)
-    model = fit(groups["train"], features, args.depth, args.min_leaf)
-    if any(not any(v is not None for v in r.values) for r in groups["train"]):
-        raise ValueError("training sample has no observed logs")
-    held = groups["test"]
-    validation = groups["validation"]
-    if not any(any(m is not None and x is not None for m,x in zip(model["medians"],r.values)) for r in validation):
-        raise ValueError("validation wells have no observed training-active logs")
-    # Capture unpruned tree before validation. Score held-out wells only after freezing the pruned model.
-    from copy import deepcopy
+    held, validation = groups["test"], groups["validation"]
+    model = grow_training(groups["train"], validation, features, args)
     unpruned = deepcopy(model)
     audit = prune(model, validation)
     validate_model(model)
@@ -154,6 +163,56 @@ def train(args):
     print(f"{len(rows)} samples; {report['leaves']['grown']} -> {report['leaves']['pruned']} leaves")
     for key, score in report["test"].items():
         print(f"{key:18}  {score['correct']}/{score['samples']}  accuracy {score['accuracy']:.4f}  macro-F1 {score['macro_f1']:.4f}")
+
+
+def crosscheck(args):
+    """Hold out each well once; rotate the two inner pruning wells over the remaining ones."""
+    features = parameters(args)
+    rows = read_logs(args.logs, features, True)
+    by_well = {}
+    for row in rows:
+        by_well.setdefault(row.well.casefold(), []).append(row)
+    ordered = sorted(by_well)
+    if len(ordered) < 4:
+        raise ValueError("crosscheck needs at least four distinct wells")
+    records = []
+    all_labels, all_majority, all_predicted = [], [], []
+    for i, held_well in enumerate(ordered):
+        rotated = ordered[i:] + ordered[:i]
+        val_names, train_names = rotated[1:3], rotated[3:]
+        train_rows = [r for n in train_names for r in by_well[n]]
+        val_rows = [r for n in val_names for r in by_well[n]]
+        model = grow_training(train_rows, val_rows, features, args)
+        n_grown = leaves(model["tree"])
+        prune(model, val_rows)
+        # Outer records are first passed to inference after fixing medians, splits and pruning.
+        test_rows = by_well[held_well]
+        actual = [r.label for r in test_rows]
+        guesses = [predict(model, r)["predicted"] for r in test_rows]
+        baseline = [model["tree"]["prediction"]] * len(actual)
+        model_score = metrics(actual, guesses)
+        majority_score = metrics(actual, baseline)
+        records.append({"test_well":test_rows[0].well,
+                        "train_wells":[by_well[n][0].well for n in train_names],
+                        "validation_wells":[by_well[n][0].well for n in val_names],
+                        "leaves_grown":n_grown, "leaves_pruned":leaves(model["tree"]),
+                        "training_medians":dict(zip(features,model["medians"])),
+                        "majority_label":baseline[0], "majority":majority_score, "pruned":model_score,
+                        "extra_correct":model_score["correct"] - majority_score["correct"]})
+        all_labels.extend(actual)
+        all_predicted.extend(guesses)
+        all_majority.extend(baseline)
+    n = len(records)
+    report = {"input_sha256":hashlib.sha256(args.logs.read_bytes()).hexdigest(),
+              "protocol":{"features":features,"max_depth":args.depth,"min_leaf":args.min_leaf,
+                          "order":"sorted casefolded well names; following two wells prune"},
+              "folds":records,
+              "pooled":{"pruned":metrics(all_labels,all_predicted),"majority":metrics(all_labels,all_majority)},
+              "mean_well_accuracy":{k:sum(f[k]["accuracy"] for f in records)/n for k in ("pruned","majority")},
+              "well_counts":{"improved":sum(f["extra_correct"]>0 for f in records),
+                             "unchanged":sum(f["extra_correct"]==0 for f in records),
+                             "worsened":sum(f["extra_correct"]<0 for f in records)}}
+    sys.stdout.write(dumps(report))
 
 
 def model_file(path):
@@ -226,6 +285,12 @@ def main():
     p.add_argument("--depth", type=int, default=8)
     p.add_argument("--min-leaf", type=int, default=10)
     p.set_defaults(run=train)
+    p = sub.add_parser("crosscheck", help="export nested whole-well sensitivity results as JSON")
+    p.add_argument("logs", type=Path)
+    p.add_argument("--features", nargs="+", default=DEFAULTS)
+    p.add_argument("--depth", type=int, default=8)
+    p.add_argument("--min-leaf", type=int, default=10)
+    p.set_defaults(run=crosscheck)
     p = sub.add_parser("predict", help="export JSON Lines predictions and traversed thresholds")
     p.add_argument("model", type=Path)
     p.add_argument("logs", type=Path)

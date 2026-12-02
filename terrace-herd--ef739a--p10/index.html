@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1e5"><title>山坡围虎 · Terrace Herd</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="studies.js"></script><script defer src="app.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f1e5"><title>山坡围虎 · Terrace Herd</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="studies.js"></script><script defer src="study-analysis.js"></script><script defer src="study-guide.js"></script><script defer src="app.js"></script></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -13,7 +13,7 @@
 <div class="layout">
 <section aria-label="棋盘" class="play">
 <div class="scene"><div class="scene-tag" id="stage-name">自由对弈</div><div id="table" class="table"><svg id="roads" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none"></svg><div id="points" aria-label="二十五个交点"></div></div></div>
-<div class="under"><strong id="board-state" aria-live="polite"></strong><button class="textbtn" id="replay">回看棋谱 <span>↗</span></button></div>
+<div class="under"><strong id="board-state" aria-live="polite"></strong><div class="study-links"><button class="textbtn" id="guide-open" hidden>拆解残局</button><button class="textbtn" id="replay">回看棋谱 <span>↗</span></button></div></div><section id="guide-pane" class="guide-pane" aria-label="残局拆解" hidden></section>
 </section>
 <aside><section class="turn"><div class="eyebrow" id="turn-kicker">CURRENT TURN</div><div class="turn-title"><div><h2 id="who"></h2><p id="actor"></p></div><span id="sigil"></span></div><p id="instruction" aria-live="polite"></p><button id="next-study" hidden>下一局 →</button></section>
 <section class="tally"><h3>棋势</h3><div class="stat"><span>待上场的羊</span><b id="reserve"></b></div><div class="stat"><span>虎已捕羊</span><b id="taken"></b></div><div class="stat"><span>受困的虎</span><b id="trapped"></b></div></section>
