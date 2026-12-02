@@ -2,7 +2,7 @@
   "id": "20261201-7cd83307-P05",
   "title": "Subtitle Spool",
   "category": "C",
-  "status": "awaiting-independent-retest",
+  "status": "已通过研发与独立复验",
   "version": "3.0.0",
   "summary": "Read legacy EBU STL as a cue manifest and a frame-labelled editorial transcript.",
   "mechanism": "Join physical TTI text ranges, preserve private block provenance, decode the declared CCT and interpret first-block timing using the DFC.",
@@ -19,8 +19,12 @@
     "evidence/v2.sha256",
     "evidence/v3.sha256"
   ],
-  "review": [
-    "reviews/p09-v1.md",
-    "history.md"
-  ]
+  "review": "reviews/README.md",
+  "project_id": "20261201-7cd83307-P05",
+  "batch_id": "20261201-7cd83307",
+  "project_path": "projects/stl-caption-ledger--7cd83307--p05",
+  "core_mechanism": "Join extension blocks, decode declared character table and extract timecodes using the display standard, retaining TTI byte provenance.",
+  "validated_commit": "750aa890c391114e121815b6f3baa05258c0fc46",
+  "owner": "/root/p05",
+  "demo": "evidence/night-quay.txt"
 }
