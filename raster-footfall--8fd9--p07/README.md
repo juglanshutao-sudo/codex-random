@@ -53,3 +53,14 @@ python3 footfall.py --size 24 16 --world examples/tilted.pgw locate 400005 38000
 ### 精确交接边界坐标
 
 在命令之间传递坐标时，从 `inspect` 的 `outer_corners_xy_decimal` 或 `pixel` 的 `xy_decimal` 复制两个十进制字符串交给 `locate`。这些字段保留投影坐标的全部有效数字，即使像元边长带小数且原点坐标很大，恰落在分界线上的点也依旧归属正确。数值字段可用于一般 GIS 展示，通常会被读取为二进制双精度。
+
+## 为裁切图像生成定位文件
+
+接收只保留原图一块区域的扫描件时，用原始起始列、起始行、宽、高生成六行 world file。行列从零计，区域由整数像元组成。输出保留原旋转与切变，新的原点是裁切图左上像元的中心。
+
+```sh
+python footfall.py --image examples/tilted.png window 3 2 7 5 > tile.wld
+python footfall.py --size 7 5 --world tile.wld inspect
+```
+
+测试将同一区域交给 GDAL `gdal_translate -of VRT -srcwin 3 2 7 5`，独立读回尺寸 7×5 与六个仿射系数均相同。[生成的定位文件](evidence/window.wld) · [回读结果](evidence/window.json)

@@ -59,6 +59,21 @@ class FootfallTests(unittest.TestCase):
             _, hit, _ = self.run_cli(*args, "locate", *proj["xy_decimal"])
             self.assertEqual(hit["cell_col_row"], expected)
 
+    def test_window_worldfile_handoff_roundtrips_rotated_pixel_centers(self):
+        args = ["--image", EX/"tilted.png"] if shutil.which("gdalinfo") else ["--size", "24", "16", "--world", EX/"tilted.pgw"]
+        result = subprocess.run([sys.executable, str(ROOT/"footfall.py"), *map(str,args),
+                                 "window", "3", "2", "7", "5"], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.world.write_text(result.stdout)
+        subset = Grid.load(self.world, (7, 5))
+        for col, row in [(0, 0), (6, 4), (-F(1, 2), -F(1, 2))]:
+            self.assertEqual(subset.xy(col, row), self.rot.xy(col + 3, row + 2))
+        for window in [(22, 0, 3, 4), (0, -1, 1, 1), (1, 1, 0, 2)]:
+            cmd = [sys.executable, str(ROOT/"footfall.py"), *map(str,args), "window", *map(str,window)]
+            rejected = subprocess.run(cmd, text=True, capture_output=True)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertEqual(rejected.stdout, "")
+
     def test_half_open_edges_exact(self):
         for col, row, cell in [
             ("-0.5","-0.5",[0,0]), ("0.5","1.5",[1,2]),

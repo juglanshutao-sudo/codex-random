@@ -190,6 +190,8 @@ def cli(argv=None):
         # argparse's built-in recognizer misses negative scientific notation.
         q._negative_number_matcher = NUMBER
         q.add_argument("point", nargs=2, metavar="坐标", help="，".join(labels))
+    window = sub.add_parser("window", help="为整数像元窗口输出六行 world file")
+    window.add_argument("window", type=int, nargs=4, metavar="整数", help="起始列 起始行 窗宽 窗高")
     sub.add_parser("geojson", help="导出 WGS84 图幅外缘")
     args = p.parse_args(argv)
     try:
@@ -203,6 +205,14 @@ def cli(argv=None):
             size, world = args.size, args.world
         grid = Grid.load(world, size)
         crs = (args.crs or "未指定").upper()
+        if args.action == "window":
+            col, row, width, height = args.window
+            if min(col, row) < 0 or min(width, height) <= 0 or col + width > grid.width or row + height > grid.height:
+                raise InputError("窗口必须完整位于源图像内，宽高须为正数")
+            origin = grid.xy(col, row)
+            for pair in ((grid.a, grid.d), (grid.b, grid.e), origin):
+                print(*decimal_pair(pair), sep="\n")
+            return 0
         if args.action == "inspect":
             result = grid.inspect()
             result["outer_corners_xy_decimal"] = {k: decimal_pair(v) for k, v in result["outer_corners_xy"].items()}
