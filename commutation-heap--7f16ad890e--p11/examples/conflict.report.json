@@ -1,0 +1,46 @@
+{
+  "format": "heaptrace/1",
+  "equivalent": false,
+  "left_layers": [
+    [
+      "open"
+    ],
+    [
+      "read:amber",
+      "read:blue"
+    ],
+    [
+      "commit"
+    ]
+  ],
+  "right_layers": [
+    [
+      "open"
+    ],
+    [
+      "read:amber"
+    ],
+    [
+      "commit"
+    ],
+    [
+      "read:blue"
+    ]
+  ],
+  "proof": {
+    "kind": "projection",
+    "letters": [
+      "commit",
+      "read:blue"
+    ],
+    "left": [
+      "read:blue",
+      "commit"
+    ],
+    "right": [
+      "commit",
+      "read:blue"
+    ],
+    "first_difference": 0
+  }
+}
