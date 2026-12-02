@@ -6,7 +6,19 @@
     "title": "晶面消隐",
     "path": "facet-envelope--7cefd08fc5--p01",
     "category": "F",
-    "code_commit": "b0bda388"
+    "code_commit": "b0bda388",
+    "checks": [
+      [
+        "node",
+        "check.mjs"
+      ],
+      [
+        "python3",
+        "reproduce.py",
+        "--out",
+        "{output}"
+      ]
+    ]
   },
   "P02": {
     "status": "审查中",
@@ -15,7 +27,18 @@
     "title": "评分席位",
     "path": "rater-budget--7cefd08fc5--p02",
     "category": "F",
-    "code_commit": "22a79a0d"
+    "code_commit": "22a79a0d",
+    "checks": [
+      [
+        "node",
+        "tests/boundaries.js"
+      ],
+      [
+        "python3",
+        "tests/reproduce.py",
+        "{output}"
+      ]
+    ]
   },
   "P03": {
     "status": "审查中",
@@ -24,7 +47,18 @@
     "title": "波带焦线",
     "path": "zone-plate-focus--7cefd08fc5--p03",
     "category": "F",
-    "code_commit": "9b920a28"
+    "code_commit": "9b920a28",
+    "checks": [
+      [
+        "node",
+        "tests/limits.mjs"
+      ],
+      [
+        "python3",
+        "study/reproduce.py",
+        "{output}"
+      ]
+    ]
   },
   "P04": {
     "status": "审查中",
@@ -33,7 +67,14 @@
     "title": "递减捕获",
     "path": "depletion-passes--7cefd08fc5--p04",
     "category": "F",
-    "code_commit": "b0bda388"
+    "code_commit": "b0bda388",
+    "checks": [
+      [
+        "python3",
+        "experiments/reproduce.py",
+        "{output}"
+      ]
+    ]
   },
   "P05": {
     "status": "审查中",
@@ -42,7 +83,13 @@
     "title": "木芯余量",
     "path": "slot-season--7cefd08fc5--p05",
     "category": "C",
-    "code_commit": "001f0d8f"
+    "code_commit": "001f0d8f",
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ]
   },
   "P06": {
     "status": "审查中",
@@ -51,7 +98,13 @@
     "title": "让时终点",
     "path": "yardstick-finish--7cefd08fc5--p06",
     "category": "C",
-    "code_commit": "971bc0b0"
+    "code_commit": "971bc0b0",
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ]
   },
   "P07": {
     "status": "审查中",
@@ -60,7 +113,13 @@
     "title": "放映场记卡",
     "path": "reel-cuecard--7cefd08fc5--p07",
     "category": "C",
-    "code_commit": "8acee7da"
+    "code_commit": "8acee7da",
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ]
   },
   "P08": {
     "status": "审查中",
@@ -69,7 +128,13 @@
     "title": "跨页拼印",
     "path": "poster-seams--7cefd08fc5--p08",
     "category": "C",
-    "code_commit": "34ae30a2"
+    "code_commit": "34ae30a2",
+    "checks": [
+      [
+        "python3",
+        "verify.py"
+      ]
+    ]
   },
   "P09": {
     "status": "已登记",
@@ -77,7 +142,13 @@
     "version": "selection",
     "title": "锚堆棋",
     "path": "cairn-drift--7cefd08fc5--p09",
-    "category": "B"
+    "category": "B",
+    "checks": [
+      [
+        "node",
+        "tests/rules.cjs"
+      ]
+    ]
   },
   "P10": {
     "status": "已登记",
