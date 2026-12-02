@@ -4,6 +4,7 @@
 <body><main>
 <header><div><h1>Graft <em>Table</em></h1><div class="subtitle"><b>果 枝 台</b><i></i><span>四季嫁接棋</span></div></div>
 <img class="plate" alt="" src="pear.svg"><nav><button id="rules">玩法手册</button><button id="new">新果园 ↗</button></nav></header>
+<section id="recoveryBanner" hidden><h2>棋谱需要恢复</h2><p id="recoverySummary"></p><button id="openRecovery">查看恢复选项</button></section>
 <div class="strip"><div id="season"></div><div class="metrics"><span>树液 <b id="sap"></b></span><span>总分 <b id="score"></b></span></div></div>
 <div id="conflict" role="alert" hidden>另一个标签已写入新棋谱。当前页保留原局。<button id="sync">载入最新棋谱</button></div>
 <div class="layout">
@@ -19,8 +20,9 @@
 <div id="reviewPanel" hidden><label for="scrub">查看手数 <b id="cursor"></b></label><input id="scrub" type="range" min="0" step="1"><p id="action"></p><button id="resume">返回当前果园</button></div>
 </section></aside></div>
 <div id="end" hidden></div>
-<footer><span id="status" role="status" aria-live="polite"></span><div class="footActions"><button id="transfer">棋谱交接</button><button id="restart">同种重开</button></div></footer>
+<footer><span id="status" role="status" aria-live="polite"></span><div class="footActions"><button id="archive" hidden>下载恢复原件</button><button id="transfer">棋谱交接</button><button id="restart">同种重开</button></div></footer>
 </main>
+<dialog id="repair" aria-labelledby="repairTitle"><h2 id="repairTitle">恢复棋谱</h2><p>以下记录已逐手核验。选一份接续，或从新果园开始。确认前，现有记录保留原样。</p><fieldset id="sources"><legend>选择要使用的记录</legend></fieldset><p id="repairStatus" role="status"></p><div class="transferActions"><button id="applyRecovery" disabled>确认选择</button><button id="reloadSources" hidden>重新读取记录</button><button id="rawDownload">下载原始记录</button><button id="cancelRecovery">稍后处理</button></div></dialog>
 <dialog id="handoff"><h2>棋谱交接</h2><p>复制下方棋谱即可在另一台设备接着玩。接收时粘贴棋谱，再核对园号、手数与总分。</p><label for="record">园号与行动记录</label><textarea id="record" spellcheck="false" maxlength="10000"></textarea><p id="receipt" role="status"></p><div class="transferActions"><button id="selectRecord">全选棋谱</button><button id="inspect">核验棋谱</button><button id="accept" hidden>接续此局</button><button id="dismiss">关闭</button></div></dialog>
 <dialog id="manual"><h2>玩法手册</h2><p>四季各有三手。点击骰子查看枝形，旋转后点棋盘上的加号，立即接枝。树液最多存 5 滴。</p><dl class="rules"><dt>枝端如何相接？</dt><dd>至少一个枝口须接上砧木网络。与已有枝相邻的每一侧必须同时有口或同时无口。枝口不能朝向园外。短果枝只有一口，会封住该生长方向。</dd><dt>封住枝端怎么办？</dt><dd>选弯生、直生、三叉或轮生枝，可换下橙圈标出的短果枝。新枝需保留原接口，另耗 1 滴树液，并扣除旧枝果分。已经兑现的委托保留。</dd><dt>树液从哪来？</dt><dd>养根消耗一手，增加 2 滴。进入新季增加 1 滴。重果枝耗 2 滴，三叉枝与轮生枝耗 1 滴。旋转免费。</dd><dt>两份季约如何选择？</dt><dd>每季第一手前可查看两份公开委托，并预选其一。第一手接枝或养根时正式签订。此后三手之内只评所签目标；四季全部报价列在下表。</dd><dt>怎样结算？</dt><dd>果实逐枝相加，接通菱形果圃每座 4 分，每新增一个独立回路 3 分。第 3、6、9、12 手之后检查当季委托；错过即失效。冬季的根路按砧木至最远枝的最短路径计算。</dd></dl>
 <div id="calendar"></div><button id="close">返回果园</button></dialog>
