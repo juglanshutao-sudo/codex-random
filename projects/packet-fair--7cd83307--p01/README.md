@@ -1,5 +1,7 @@
 # Deficit Clock
 
+本批交付核对已通过。被审版本、复验命令与结论见[独立评审记录](reviews/README.md)。
+
 Replay a packet-arrival CSV through packet round robin (RR) and deficit round robin (DRR). Compare how many bytes each flow received before a common deadline, inspect queue delays, and locate the exact service decision responsible for a difference.
 
 ## Run

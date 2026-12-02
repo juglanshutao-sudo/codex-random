@@ -2,7 +2,7 @@
   "id": "20261201-7cd83307-P01",
   "title": "Deficit Clock",
   "category": "F",
-  "status": "ready-for-independent-retest",
+  "status": "已通过研发与独立复验",
   "version": "V3",
   "project_path": "projects/packet-fair--7cd83307--p01",
   "summary": "A paired experiment on byte-service fairness and sparse-flow wait.",
@@ -34,5 +34,12 @@
     "docs/p03-v1.md",
     "docs/p04-v1.md"
   ],
-  "iterations": "docs/iterations.md"
+  "iterations": "docs/iterations.md",
+  "project_id": "20261201-7cd83307-P01",
+  "batch_id": "20261201-7cd83307",
+  "core_mechanism": "Persist round credits and charge actual packet bytes against packet round robin; measure active shares and delay under bursts.",
+  "review": "reviews/README.md",
+  "validated_commit": "c631112e80de6a776e0fc4a38890247f7eb3176b",
+  "owner": "/root/p01",
+  "demo": "evidence/sensitivity"
 }
