@@ -46,3 +46,7 @@ The compressed [observations table](evidence/results/observations.csv.gz) contai
 The positive-time clock is derived from `asin(level) − phase + 2πk`. An upward bracket satisfies `q_left < level <= q_right` and is shared by both locators. The Hermite solver performs 52 bisections on the normalized step. Each estimate is matched to the nearest target within half a period; losing one event therefore leaves later event numbers intact. This matching policy assumes accumulated phase drift below half a cycle. Endpoint sign checks can miss within-step pairs and tangencies. The run covers nonstiff, unit-amplitude oscillation and known endpoint velocities. Exact-sample, RK4, and near-peak controls each address one assumption of the comparison.
 
 Use `trace --source exact --level 0.9999` to inspect the missed crossings. The numerical methods, source capabilities and limitations of the comparison are recorded in the [protocol](PROTOCOL.md). The [V0 probe](evidence/v0.txt) isolates one bracket and the Verlet frequency shift. The [V1 test log](evidence/tests-v1.txt) records the analytic rotation, spline cross-check, endpoint ownership, and missing-event regression.
+
+### 起点边界和相位归因
+
+V2 对上升轨迹在初始采样值附近使用半角恒等式。初始值相等时，左开区间将下一整周期作为第一次事件；高一个可表示数时保留极小的正时刻。48 个相邻边界输入均有完整的八次事件，原始实验输出逐字节复现。V3 用 Verlet 离散旋转角 2 asin(h/2) 校正第八次事件的时钟，分离累计频率误差。四个步长的中位绝对误差缩小 48.14 至 49.27 倍，剩余误差仍包含初始相位与振幅误差。这一事后诊断只针对单位频率振子。运行 `python crossing.py phase-control`。[数值明细](evidence/phase-control.json)
