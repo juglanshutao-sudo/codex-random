@@ -2,7 +2,9 @@
 
 一幅可以重新切面的原创玻璃版画。主浪从画面左下抬起，穿过橘日，向右折回。印版中的每个大台面、窄斜面和碎片都来自可编辑的凸多边形。
 
-![切潮版画](evidence/v1.png)
+[![切潮，默认青绿配方](plates/preview.png)](plates/breakwater.png)
+
+[3600 × 4500 印刷母版](plates/breakwater.png) · [A4 原寸局部样张 PDF](plates/press-proof.pdf) · [赭红配方样张](plates/ember.png)
 
 ## 印一版
 
@@ -12,10 +14,19 @@
 python -m pip install -r requirements.txt
 python cut.py breakwater.png
 python cut.py full.png --width 3600
-python cut.py ember.png --palette ember --light 152 --bevel 22
+python proof.py full.png proof-a4.pdf
+python cut.py ember.png --width 640 --palette ember --light 152 --bevel 22 --profile single
 ```
 
-输出是 RGB PNG，写入 300 ppi 建议分辨率和完整参数；3600 × 4500 相当于 12 × 15 英寸。可调整的切宽为 2–36 个制版坐标单位，光向以度表示，360° 为一个周期。印版与浏览缩图使用同一个渲染器。图像是 RGB 数字样张，纸张、墨水和显示器各有色差。
+母版为 300 ppi 的 RGB PNG，成品尺寸 12 × 15 英寸（30.48 × 38.10 厘米）。PNG 内的 Recipe 字段保存版本、配方和源几何的 SHA256。A4 PDF 把母版浪冠局部按 1:1 放置，另附全图缩览和该配方的真实截面。打印选“实际大小”或 100%，用直尺量页面底部的 50 mm 线。该校样已经栅格化复核，尚未经实体打印机和纸张打样。
+
+| 制版参数 | 可选值 | 可见变化 |
+|---|---|---|
+| `--bevel` | 2–36 | 改变每条边向台面内收的宽度 |
+| `--light` | 任意有限角度，360° 循环 | 环境亮带在不同朝向的斜面之间转移 |
+| `--profile` | `terrace`（默认）、`classic`、`single` | 两道水平阶面、三段连续斜坡或一道长坡 |
+| `--palette` | `lagoon`（默认）、`ember` | 调换玻璃、纸张和周围环境的色版 |
+| `--width` | 320–5000 像素 | 成品宽度，原始长宽比固定为 4:5 |
 
 ## 改轮廓
 
@@ -25,7 +36,20 @@ python cut.py ember.png --palette ember --light 152 --bevel 22
 {"format":1,"pieces":[{"vertices":[[80,340],[560,165],[620,482],[160,626]],"glass":"teal","bevel":1.2}]}
 ```
 
-环境按镜面反射方向采色，截面沿最近边垂线向内爬升，三段高度斜率不同，最终接入平坦台面。背景的太阳、印点和潮痕在玻璃中加色、沿斜面位移。单位为画面单位，效果是印刷风格化的几何近似。
+从每个像素量到凸轮廓各边的内侧距离，最短的一条给出朝向。高度折线的局部斜率决定法向，镜面反射方向在冷暖色带中采色。背景的太阳、网点和潮痕另经染色与斜面位移。截面按像素覆盖范围计算，小尺寸画芯另以两倍分辨率采样。该模型用于纸版图像，未模拟三维多次反射或真实玻璃的光谱。
+
+## 版本与复现
+
+| 阶段 | 实际输出及结果 |
+|---|---|
+| V0 | [最小截面实验](evidence/v0.py)检验同距异向、连续高度、台面及外侧符号。[六处取样](evidence/v0.txt) |
+| V1 | 手排 60 块玻璃，完成双配色和大幅导出。[首次样张](evidence/v1.png) |
+| V2 | 盲审指出日轮在浪冠下几乎消失，重置圆弧位置与浅色玻璃透射比例。功能审发现循环重排顶点会改变颜色，统一顶点顺序。四边形轮换由 50,129 个差异像素降至 0。[第二版](evidence/v2.png) · [独立报告](reviews/p15.md) |
+| V3 | 将 GIA 阶梯形切面的平行层次用于浪冠，在斜面间切入两个小平台。增加单坡、三坡备选及实际尺寸印样。[同位置局部对照](evidence/v3-comparison.png) |
+
+`python verify.py` 在临时目录实际导出并读取不同轮廓、光向、截面、切宽与色版，检查周期性、非法输入保全、内置配方与原样重现。[本次运行记录](evidence/v3-tests.json)
+
+要按本次环境重印相同文件，可使用 Python 3.12.14、NumPy 2.3.5 和 Pillow 13.0.0（带 FreeType）。上面的 `full.png`、`proof-a4.pdf`、`ember.png` 即交付文件对应的配方。缩览图使用 `python cut.py preview.png --width 800`。本机重新渲染的母版和 PDF 均与交付文件逐字节一致。
 
 ## 参照与材料
 

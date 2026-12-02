@@ -162,15 +162,18 @@ def pane(region,x,y,v,normals,pigment,width,light,c,scale,profile):
 
 def image_for(pieces,width,cut,angle,colors,profile):
     scale = width/800
-    picture_scale = scale*.96
+    sampling = 2 if width <= 1600 else 1
+    picture_scale = scale*.96*sampling
     height = round(width*1.25)
     paper = tuple(colors['paper'].astype(int))
     out = Image.new('RGB',(width,height),paper)
     left,top = round(40*scale),round(48*scale)
     pw,ph = round(720*scale),round(768*scale)
-    xs = (np.arange(pw,dtype=np.float32)+.5)/picture_scale
-    for start in range(0,ph,96):
-        ys = (np.arange(start,min(start+96,ph),dtype=np.float32)+.5)/picture_scale
+    sw,sh = pw*sampling,ph*sampling
+    art = Image.new('RGB',(sw,sh)) if sampling>1 else out
+    xs = (np.arange(sw,dtype=np.float32)+.5)/picture_scale
+    for start in range(0,sh,96):
+        ys = (np.arange(start,min(start+96,sh),dtype=np.float32)+.5)/picture_scale
         x,y = xs[None,:],ys[:,None]
         rgb = backdrop(x,y,colors)
         for v,normals,pigment,mul in pieces:
@@ -183,7 +186,12 @@ def image_for(pieces,width,cut,angle,colors,profile):
                 pane(rgb[a:b,i:j],x[:,i:j],y[a:b],v,normals,pigment,
                      cut*mul,angle,colors,picture_scale,profile)
         tile = Image.fromarray(np.rint(np.clip(rgb,0,255)).astype(np.uint8))
-        out.paste(tile,(left,top+start))
+        if sampling==1:
+            out.paste(tile,(left,top+start))
+        else:
+            art.paste(tile,(0,start))
+    if sampling>1:
+        out.paste(art.resize((pw,ph),Image.Resampling.LANCZOS),(left,top))
     draw = ImageDraw.Draw(out)
     ink = tuple(colors['ink'].astype(int))
     def place(pos,label,size,*,anchor='la'):

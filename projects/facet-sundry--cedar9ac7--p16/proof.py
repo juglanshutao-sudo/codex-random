@@ -16,7 +16,7 @@ def make_proof(master):
     if any(abs(d-300) > .1 for d in master.info.get('dpi',(0,0))):
         raise ValueError('input must carry a 300 ppi print resolution')
     recipe = json.loads(master.info.get('Recipe','{}'))
-    if recipe.get('renderer_version') != RENDERER or recipe.get('profile') not in PROFILES:
+    if not isinstance(recipe,dict) or recipe.get('renderer_version') != RENDERER or recipe.get('profile') not in PROFILES:
         raise ValueError('expected a version 3 Breakwater print with a known profile')
     page = Image.new('RGB',(2480,3508),'#f5f1e7')
     draw = ImageDraw.Draw(page)
