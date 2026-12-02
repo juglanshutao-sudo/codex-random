@@ -142,6 +142,16 @@ def main():
         features = json.loads((Path(work)/"lines.geojson").read_text())["features"]
         svg = ET.parse(Path(work)/"map.svg").getroot()
         assert len(svg.findall("{http://www.w3.org/2000/svg}polyline")) == len(features)
+    with TemporaryDirectory() as work:
+        args = [sys.executable, "-B", "saddle.py", "examples/saddle-curve.json",
+                "--level=-1", "--level=0", "--level=1", "--map", "--out"]
+        dest = Path(work)/"refined"
+        subprocess.run(args+[str(dest), "--curve-error=.002"], cwd=ROOT, check=True, capture_output=True)
+        for name in ["lines.geojson", "cells.json", "map.svg"]:
+            assert (dest/name).read_bytes() == (ROOT/"evidence/curves"/name).read_bytes(), name
+        chord = Path(work)/"chords"
+        subprocess.run(args+[str(chord)], cwd=ROOT, check=True, capture_output=True)
+        assert (chord/"map.svg").read_bytes() == (ROOT/"evidence/curve-chords.svg").read_bytes()
     v0 = subprocess.check_output([sys.executable, "evidence/v0.py"], cwd=ROOT)
     assert v0 == (ROOT/"evidence/v0.json").read_bytes()
     observed = ROOT/"evidence/oracle.json"
@@ -150,7 +160,9 @@ def main():
     assert json.loads(observed.read_text()) == cases
     print(f"PASS · 16 masks · {len(cases)} analytic hyperbolas · {sym} symmetries + sign inversion")
     print("PASS · critical cross · shared-edge plane · 2 analytic rings · equality · masking · exact arithmetic")
-    print(f"PASS · V0 counterexample and V1 exports reproduced · {len(features)} paths · SVG/GeoJSON/witness round-trip")
+    print(f"PASS · V0 counterexample and V1 exports reproduced · {len(features)} paths · SVG/GeoJSON/witness round-trip", flush=True)
+    for check in ("verify_handoff.py", "verify_curve.py"):
+        subprocess.run([sys.executable, "-B", check], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

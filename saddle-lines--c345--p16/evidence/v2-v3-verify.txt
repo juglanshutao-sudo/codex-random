@@ -1,0 +1,11 @@
+PASS · 16 masks · 180 analytic hyperbolas · 8 symmetries + sign inversion
+PASS · critical cross · shared-edge plane · 2 analytic rings · equality · masking · exact arithmetic
+PASS · V0 counterexample and V1 exports reproduced · 8 paths · SVG/GeoJSON/witness round-trip
+PASS R1: vertical line x=382.500 inside [175.500,589.500]; both critical branches meet marker at (486,264)
+PASS R2: second job rejected; original bundle and unrelated file preserved; clean empty-directory retry; no partial files after write failure
+PASS R3: malformed and nonfinite levels / invalid tolerances exit 2 with usage and no traceback
+Q sign +1: chord / .03 / .002 max local deviation 0.18856181, 0.00871327, 0.00087256 vertices [4, 12, 41]
+Q sign -1: chord / .03 / .002 max local deviation 0.11654365, 0.00626542, 0.00068506 vertices [4, 12, 38]
+closed nonuniform grid: 93 vertices, max local deviation 0.00082262
+masked nonuniform grid: 70 vertices, max local deviation 0.00082262
+PASS: analytic extremum and 257 samples per chord, both saddle signs, fixed endpoints and topology, stitched ring, mask, plane, critical cross and level edge.

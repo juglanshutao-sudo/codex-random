@@ -1,4 +1,4 @@
-"""Render a static SVG plate directly from the exported coordinates and witnesses."""
+"""Render a static SVG plate directly from the exact coordinates and witnesses."""
 from fractions import Fraction
 from html import escape
 import math
@@ -65,14 +65,14 @@ def render(grid, lines, report):
         rings = sum(f["properties"]["closed"] for f in paths)
         label(777,y+20,f"{len(paths)-rings} open   ·   {rings} closed",13)
         for feature in paths:
-            pts = [xy(Fraction(a),Fraction(b)) for a,b in feature["geometry"]["coordinates"]]
+            pts = [xy(a,b) for a,b in feature["geometry"]["coordinates"]]
             points = " ".join(f"{x:.3f},{y:.3f}" for x,y in pts)
             svg.append(f'<polyline fill="none" stroke="{color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" points="{points}"/>')
         for cell in level["cells"]:
             if "saddle" in cell:
                 marked[tuple(cell["rc"])] = cell["saddle"]["xy"]
     for a,b in marked.values():
-        x,y = xy(Fraction(a),Fraction(b))
+        x,y = xy(a,b)
         svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" stroke="#263731" stroke-width="2" fill="#fbfaf6"/>')
     label(737,height-130,"○   Bilinear saddle",16)
     label(737,height-102,"Tint shows cell mean",13)

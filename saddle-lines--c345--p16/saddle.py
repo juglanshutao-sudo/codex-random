@@ -2,12 +2,14 @@
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import json
 import math
 from pathlib import Path
-import sys
+from tempfile import TemporaryDirectory
+
+from bilinear import branch_points
 
 
 def number(value):
@@ -70,7 +72,7 @@ def cell_segments(values, level):
     return pairs, (determinant, critical, determinant/k)
 
 
-def stitch(segments, positions, centers):
+def stitch(segments, positions, interiors):
     adjacency = defaultdict(list)
     for sid, (a, b) in enumerate(segments):
         adjacency[a].append(sid)
@@ -90,9 +92,11 @@ def stitch(segments, positions, centers):
             used.add(sid)
             trail.append(sid)
             a, b = segments[sid]
+            points = interiors.get(sid, [])
+            if node == b:
+                points = list(reversed(points))
             node = b if node == a else a
-            points = [centers[sid], positions[node]] if sid in centers else [positions[node]]
-            for point in points:
+            for point in [*points, positions[node]]:
                 if coords[-1] != point:
                     coords.append(point)
         if len(coords) > 1:
@@ -102,11 +106,13 @@ def stitch(segments, positions, centers):
     return paths, collapsed
 
 
-def trace(grid, levels):
+def trace_exact(grid, levels, curve_error=None):
+    if curve_error is not None and curve_error <= 0:
+        raise ValueError("curve error must be positive")
     features = []
     traces = []
     for index, level in enumerate(map(number, levels)):
-        positions, centers, segments, cells = {}, {}, [], []
+        positions, interiors, segments, cells = {}, {}, [], []
         for r in range(len(grid.y) - 1):
             for col in range(len(grid.x) - 1):
                 z = grid.z
@@ -126,7 +132,7 @@ def trace(grid, levels):
                 vertices = ((x0,y0), (x1,y0), (x1,y1), (x0,y1))
                 if saddle is not None:
                     q, (u,v), critical_value = saddle
-                    center = [float(lerp(x0,x1,u)), float(lerp(y0,y1,v))]
+                    center = [lerp(x0,x1,u), lerp(y0,y1,v)]
                     cell["saddle"] = {"Q": str(q), "xy": center,
                                       "value_minus_level": str(critical_value)}
                 for pair in pairs:
@@ -137,13 +143,19 @@ def trace(grid, levels):
                             continue
                         j = (i+1) % 4
                         t = (level-values[i])/(values[j]-values[i])
-                        positions[key] = [float(lerp(h,k,t)) for h,k in zip(vertices[i],vertices[j])]
+                        positions[key] = [lerp(h,k,t) for h,k in zip(vertices[i],vertices[j])]
                     segments.append(edge_keys)
                     cell["segments"].append({"id": sid, "sides": "".join("SENW"[i] for i in pair),
                                              "edges": edge_keys})
                     if saddle is not None and saddle[0] == 0:
-                        centers[sid] = center
-        paths, collapsed = stitch(segments, positions, centers)
+                        interiors[sid] = [center]
+                    elif curve_error is not None:
+                        local = [((x-x0)/(x1-x0), (y-y0)/(y1-y0))
+                                 for x,y in (positions[key] for key in edge_keys)]
+                        points = branch_points(values, level, *local, curve_error)
+                        if points:
+                            interiors[sid] = [[lerp(x0,x1,u), lerp(y0,y1,v)] for u,v in points]
+        paths, collapsed = stitch(segments, positions, interiors)
         for j, (coords, trail, closed) in enumerate(paths):
             features.append({"type": "Feature", "id": f"L{index}-P{j}",
                              "properties": {"level": float(level), "level_exact": str(level),
@@ -151,7 +163,56 @@ def trace(grid, levels):
                              "geometry": {"type": "LineString", "coordinates": coords}})
         traces.append({"level_exact": str(level), "cells": cells, "edge_xy": positions,
                        "collapsed_trails": collapsed})
-    return {"type": "FeatureCollection", "features": features}, {"levels": traces}
+    report = {"levels": traces}
+    if curve_error is not None:
+        report["curve_error"] = {"exact": str(curve_error), "units": "normalized_cell"}
+    return {"type": "FeatureCollection", "features": features}, report
+
+
+def binary_output(lines, report):
+    """Round only at the export boundary. Keep the witness for collapsed paths."""
+    exported = []
+    for feature in lines["features"]:
+        rounded = []
+        for x, y in feature["geometry"]["coordinates"]:
+            point = [float(x), float(y)]
+            if not rounded or rounded[-1] != point:
+                rounded.append(point)
+        if len(rounded) < 2:
+            level = int(feature["id"].split("-")[0][1:])
+            report["levels"][level]["collapsed_trails"].append(feature["properties"]["segments"])
+            continue
+        feature["geometry"]["coordinates"] = rounded
+        exported.append(feature)
+    lines["features"] = exported
+    for layer in report["levels"]:
+        for key, point in layer["edge_xy"].items():
+            layer["edge_xy"][key] = list(map(float, point))
+        for cell in layer["cells"]:
+            if "saddle" in cell:
+                cell["saddle"]["xy"] = list(map(float, cell["saddle"]["xy"]))
+    return lines, report
+
+
+def trace(grid, levels, curve_error=None):
+    return binary_output(*trace_exact(grid, levels, curve_error))
+
+
+def decimal_arg(text):
+    try:
+        value = Decimal(text)
+        if value.is_finite() and math.isfinite(float(value)):
+            return value
+    except (InvalidOperation, ValueError):
+        pass
+    raise argparse.ArgumentTypeError("expected a finite decimal number within binary64 range")
+
+
+def positive_error(text):
+    value = decimal_arg(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("curve error must be positive")
+    return Fraction(value)
 
 
 def dump(path, data):
@@ -161,19 +222,28 @@ def dump(path, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("grid", type=Path, help="JSON with z (south row first), optional increasing x and y")
-    parser.add_argument("--level", type=Decimal, action="append", required=True, help="repeat for multiple levels")
+    parser.add_argument("--level", type=decimal_arg, action="append", required=True, help="repeat for multiple levels")
     parser.add_argument("--out", type=Path, required=True, help="directory for lines.geojson and cells.json")
     parser.add_argument("--map", action="store_true", help="also write a static field map to map.svg")
+    parser.add_argument("--curve-error", type=positive_error, help="maximum curve deviation in normalized cell coordinates")
     args = parser.parse_args()
     try:
         grid = Grid.read(json.loads(args.grid.read_text(), parse_float=Decimal))
-        lines, witnesses = trace(grid, args.level)
-        args.out.mkdir(exist_ok=True, parents=True)
-        dump(args.out/"lines.geojson", lines)
-        dump(args.out/"cells.json", witnesses)
-        if args.map:
-            from fieldmap import render
-            (args.out/"map.svg").write_text(render(grid, lines, witnesses))
+        if args.out.is_symlink() or (args.out.exists() and
+                (not args.out.is_dir() or any(args.out.iterdir()))):
+            raise ValueError("output must be a new or empty directory")
+        lines, witnesses = trace_exact(grid, args.level, args.curve_error)
+        args.out.parent.mkdir(exist_ok=True, parents=True)
+        with TemporaryDirectory(dir=args.out.parent, prefix=".saddle-") as stage:
+            bundle = Path(stage)/"export"
+            bundle.mkdir()
+            if args.map:
+                from fieldmap import render
+                (bundle/"map.svg").write_text(render(grid, lines, witnesses))
+            binary_output(lines, witnesses)
+            dump(bundle/"lines.geojson", lines)
+            dump(bundle/"cells.json", witnesses)
+            bundle.rename(args.out)
         print(f"{len(lines['features'])} paths · {len(witnesses['levels'])} levels · {args.out}")
     except (OSError, ValueError, ArithmeticError) as error:
         parser.exit(2, f"input/output error: {error}\n")
