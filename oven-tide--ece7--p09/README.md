@@ -25,6 +25,14 @@ python3 -m http.server 8099 --bind 127.0.0.1
 
 [桌面实机](evidence/desktop.png) · [手机实机](evidence/mobile.png) · [晚班通关单](evidence/win.png)
 
+## 班记回放与接班
+
+点击页脚的「班记文件」，「导出当前班记」会生成可保存、可分享的 JSON。用「打开 JSON」选择文件后，可拖动回放位置或逐轮向前、向后查看每一步的实温、目标炉温、炉位与交付数。班记同时标出动作轮初和出炉轮末，例如「06:40 等待一轮 → 06:45 乡村麦包出炉交付」。
+
+想试另一条排程，可先拖到关键决策之前，点「从此轮接班」，确认后由这一步继续。接班会替换该班次的本地进度。打开和预览文件只读取记录。可手工修改 JSON 中的动作后再打开，遇到非法动作会显示出错轮次。早期仅含 `id` 与 `actions` 的文件仍可读取。
+
+[导出的集市班满分班记](evidence/exports/oven-tide-shift-2-turn-14.json) · [回放界面](evidence/replay.png) · [偏温停烤现场](evidence/paused.png)
+
 ## 复现
 
 Node.js 运行规则检查、关卡搜索和一局完整回放。演示动作和三个班次均为原创夹具。浏览器端和命令行共用同一份规则。
@@ -37,10 +45,11 @@ node tests/replay.cjs examples/morning.json
 
 示范回放输出「清晨第一炉 · 12 轮 · 4/4 单 · 收班」。动作文件里 `load:0` 是送入第 1 单，`heat:200` 是设目标 200°C，`wait` 是等待。
 
-实机复验需要 Python、Playwright 和 Chromium。脚本自行绑定一个临时本地端口，拦截跨站请求，操作正常界面并覆盖三张截图。可用环境变量 `CHROMIUM` 指定浏览器可执行文件。
+实机复验需要 Python、Playwright 和 Chromium。脚本自行绑定一个临时本地端口，拦截跨站请求，操作正常界面并输出运行截图和实际下载的班记。可用环境变量 `CHROMIUM` 指定浏览器可执行文件。
 
 ```sh
 python3 -B tests/browser.py
+python3 -B tests/contrast.py
 ```
 
 本机实测环境有 Chromium 的本地文件 URL 管理策略，因此实机验收走上面的回环 HTTP 入口。存档随浏览器站点数据管理，清理站点数据会清空班次。未在 iOS Safari 真机验证。

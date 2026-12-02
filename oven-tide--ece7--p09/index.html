@@ -9,7 +9,16 @@
 </section>
 <section class="orders" aria-labelledby="orderTitle"><div class="orderHead"><h2 id="orderTitle">发酵单</h2><span id="count"></span></div><div class="tickets" id="tickets"></div></section>
 </div>
-<footer><div class="last" role="status"><b>班记</b><span id="log"></span></div><div class="footerActions"><button id="undo">撤销上轮</button><button id="reset">重开本班</button></div></footer><p id="saveNote" role="status"></p>
+<footer><div class="last" role="status"><b>班记</b><span id="log"></span></div><div class="footerActions"><button id="records">班记文件</button><button id="undo">撤销上轮</button><button id="reset">重开本班</button></div></footer><p id="saveNote" role="status"></p>
 </main>
+<dialog id="archive" aria-labelledby="archiveTitle"><div class="dialogIn">
+<h2 id="archiveTitle">班记文件</h2>
+<p>导出当前班次，或打开一份班记逐轮回放。</p>
+<div class="fileTools"><button id="exportReplay">导出当前班记</button><label class="importLabel">打开 JSON<input id="importReplay" type="file" accept=".json,application/json"></label></div>
+<p id="fileFeedback" role="status"></p>
+<section id="playback" aria-labelledby="replayTitle"><h3 id="replayTitle"></h3><div class="scrubber"><label for="seek">回放位置</label><output id="position" for="seek"></output></div><input id="seek" type="range" min="0" value="0" step="1">
+<div class="replayNumbers" id="replayNumbers"></div><div id="replayRacks" class="replayRacks"></div><p id="playNote"></p>
+<div class="fileTools"><button id="backStep">上一步</button><button id="nextStep">下一步</button><button id="branch">从此轮接班</button></div></section>
+<div class="closeArchive"><button id="closeArchive">返回工作台</button></div></div></dialog>
 <dialog id="dialog"><div class="dialogIn"><h2 id="dialogTitle"></h2><div id="dialogText"></div><div id="dialogActions"></div></div></dialog>
 <script src="oven.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>

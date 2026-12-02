@@ -5,10 +5,30 @@
   "purpose": "在有发酵窗口、热惯性和两个共享炉位的面包房中完成三个班次",
   "main_user_action": "阅读工单，逐轮装入面包、设定炉温或等待，收班后回看动作或重玩",
   "core_mechanism": "每步五分钟，先以起始实温烘烤再向目标移动十度，入炉窗口与两炉位约束共同决定排程",
-  "keywords": ["回合制", "排程", "烘焙", "热惯性", "离线游戏"],
-  "status": "awaiting_review",
-  "version": "V1",
+  "keywords": [
+    "回合制",
+    "排程",
+    "烘焙",
+    "热惯性",
+    "离线游戏"
+  ],
+  "status": "awaiting_independent_retest",
+  "version": "V3",
   "run": "python3 -m http.server 8099 --bind 127.0.0.1，访问 http://127.0.0.1:8099/",
-  "review": "V1 作者验证完成，独立评审待进行",
-  "evidence": ["evidence/process.md", "evidence/v0.ndjson", "evidence/rules.txt", "evidence/browser.txt", "evidence/desktop.png", "evidence/mobile.png", "evidence/win.png", "examples/morning.json"]
+  "review": "独立盲审及试玩提出的对比度、停烤说明、时间戳均已修正，已通过作者实机回归，待独立复验",
+  "evidence": [
+    "evidence/process.md",
+    "evidence/v0.ndjson",
+    "evidence/rules.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/win.png",
+    "examples/morning.json",
+    "evidence/contrast.txt",
+    "evidence/paused.png",
+    "evidence/replay.png",
+    "evidence/replay-check.txt",
+    "evidence/exports/oven-tide-shift-2-turn-14.json"
+  ]
 }

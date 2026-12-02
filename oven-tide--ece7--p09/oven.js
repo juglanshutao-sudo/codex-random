@@ -67,9 +67,18 @@
   }
   function replay(id,actions) {
     if(!Number.isInteger(id) || !shifts[id] || !Array.isArray(actions) || actions.length>shifts[id].length) throw Error("班次记录格式有误");
-    return actions.reduce((s,a)=>step(s,a),start(id));
+    return actions.reduce((s,a,i)=>{
+      if(!legal(s).includes(a)) throw Error("第 "+(i+1)+" 轮动作不可执行");
+      return step(s,a);
+    },start(id));
   }
-  const api={recipes,shifts,settings,start,score,ended,reason,legal,step,replay};
+  function validateRecording(record){
+    if(!record || typeof record!=="object" || Array.isArray(record)) throw Error("无效的班记文件");
+    const versioned="format" in record || "version" in record;
+    if(versioned && (record.format!=="oven-tide" || record.version!==1)) throw Error("未知班记格式或版本");
+    return replay(record.id,record.actions);
+  }
+  const api={recipes,shifts,settings,start,score,ended,reason,legal,step,replay,validateRecording};
   if(typeof module==="object" && module.exports) module.exports=api;
   else root.Oven=api;
 })(globalThis);

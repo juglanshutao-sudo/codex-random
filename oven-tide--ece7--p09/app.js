@@ -15,18 +15,27 @@ function save(){
   try{localStorage.setItem(SAVE,JSON.stringify({v:1,id,paths}));}
   catch{notice="当前浏览器无法保存进度，可在本页继续游戏。";}
 }
-function clock(t){const mins=g.shifts[id].start+t*5;return [Math.floor(mins/60),mins%60].map(n=>String(n).padStart(2,"0")).join(":");}
-function dish(i){return g.recipes[g.shifts[id].orders[i][0]];}
-function actionName(a){return a==="wait"?"等待一轮":a.startsWith("heat:")?"调至 "+a.slice(5)+"°":dish(Number(a.slice(5))).name+"入炉";}
+function clock(t,shift=id){const mins=g.shifts[shift].start+t*5;return [Math.floor(mins/60),mins%60].map(n=>String(n).padStart(2,"0")).join(":");}
+function dish(i,shift=id){return g.recipes[g.shifts[shift].orders[i][0]];}
+function actionName(a,shift=id){return a==="wait"?"等待一轮":a.startsWith("heat:")?"调至 "+a.slice(5)+"°":dish(Number(a.slice(5)),shift).name+"入炉";}
+function turnLine(prev,next,action){
+  const shift=next.id, events=[];
+  next.jobs.forEach((job,i)=>{
+    if(job.state===prev.jobs[i].state) return;
+    const name=dish(i,shift).name;
+    if(job.state==="sold") events.push(name+"出炉交付");
+    if(job.state==="lost"){
+      const missedWindow=prev.jobs[i].state==="rack" && next.t>g.shifts[shift].orders[i][2];
+      events.push(name+(missedWindow?"错过入炉窗口":"收班前未完成"));
+    }
+  });
+  const actionTime=clock(prev.t,shift)+" "+actionName(action,shift);
+  return actionTime+(events.length?" → "+clock(next.t,shift)+" "+events.join("、"):"");
+}
 function history(){
   let prev=g.start(id);
-  return paths[id].map(a=>{
-    const next=g.step(prev,a), news=[];
-    next.jobs.forEach((j,i)=>{
-      if(j.state==="sold" && prev.jobs[i].state!=="sold") news.push(dish(i).name+"出炉");
-      if(j.state==="lost" && prev.jobs[i].state!=="lost") news.push(dish(i).name+"错过交付");
-    });
-    const line=clock(prev.t)+" "+actionName(a)+(news.length?"；"+news.join("、"):"");
+  return paths[id].map(action=>{
+    const next=g.step(prev,action), line=turnLine(prev,next,action);
     prev=next;return line;
   });
 }
@@ -45,8 +54,9 @@ function ticket(i){
   const sh=g.shifts[id],r=dish(i),job=s.jobs[i], [,lo,hi]=sh.orders[i],why=g.reason(s,i);
   const range=clock(lo)+"–"+clock(hi);
   const cells=Array.from({length:sh.length},(_,t)=>'<i class="'+(lo<=t && t<=hi?"window ":"")+(t===s.t?"now":"")+'"></i>').join("");
-  const state=why || "送入炉";
-  const label=why?'<span class="state '+("job-"+job.state)+'">'+state+'</span>':'<button data-action="load:'+i+'" aria-label="'+r.name+'送入炉">送入炉 ↗</button>';
+  const paused=job.state==="oven" && Math.abs(s.heat-r.heat)>10;
+  const state=paused?"停烤 · 余 "+job.left+" 轮<small>恢复 "+(r.heat-10)+"–"+(r.heat+10)+"°</small>":why || "送入炉";
+  const label=why?'<span class="state '+("job-"+job.state+(paused?" paused":""))+'">'+state+'</span>':'<button data-action="load:'+i+'" aria-label="'+r.name+'送入炉">送入炉 ↗</button>';
   return '<article class="ticket">'+Draw.breadIcon(r.kind)+'<div><h3>'+r.name+'</h3><p>'+r.heat+'° · 烘 '+r.turns+' 轮</p><p>入炉 '+range+'</p><span class="strip" aria-hidden="true">'+cells+'</span></div>'+label+'</article>';
 }
 function render(){
@@ -99,3 +109,73 @@ $("undo").onclick=()=>{paths[id].pop();save();render();};
 $("reset").onclick=confirmReset;
 $("help").onclick=()=>modal("炉班手册",'<p>把发酵好的面包在收班前全部烤好。阅读与思考时，游戏时钟停住。</p><ol><li><b>看单。</b>入炉时段含首尾时刻。超时仍在架上的面团会过发。</li><li><b>入炉。</b>实温恰好等于单上温度，且有空位，便可装入一单。一次动作推进五分钟。</li><li><b>控温。</b>选目标温度算一轮。先以本轮起始实温烘烤，再向目标升降 10°C。等待也会推进一轮。</li><li><b>出炉。</b>实温距配方 ±10°C 以内累计一轮，差距更大则暂停烘烤。烤满轮数自动交付，无需另行操作。</li></ol><p>每班独立自动保存。撤销可回到上一轮。</p>',[["回到工作台"]]);
 render();
+
+// A replay preview operates on a copy. Writing a branch is a separate confirmed action.
+let archive=null, cursor=0, readRequest=0;
+function setPreview(shift,actions,position){
+  archive={id:shift,actions:[...actions]};
+  cursor=position;
+  showFrame();
+}
+function showFrame(){
+  const shift=archive.id, actions=archive.actions, frame=g.replay(shift,actions.slice(0,cursor));
+  const sh=g.shifts[shift], current=cursor ? actions[cursor-1] : null;
+  $("replayTitle").textContent=sh.name+" · 回放";
+  $("seek").max=actions.length;$("seek").value=cursor;$("seek").disabled=!actions.length;
+  $("position").textContent=cursor+" / "+actions.length+" 轮";
+  $("replayNumbers").textContent=clock(cursor,shift)+"　实温 "+frame.heat+"° / 目标 "+frame.target+"°　交付 "+g.score(frame)+" / "+sh.orders.length;
+  const baking=frame.jobs.map((j,i)=>({i,...j})).filter(j=>j.state==="oven");
+  $("replayRacks").textContent=baking.length?baking.map(j=>{
+    const recipe=dish(j.i,shift), paused=Math.abs(frame.heat-recipe.heat)>10;
+    return String.fromCharCode(65+j.slot)+" 炉位　"+recipe.name+" · "+(paused?"停烤，":"")+"余 "+j.left+" 轮";
+  }).join(" / "):"A、B 炉位空闲";
+  let note="开班";
+  if(current){
+    const prev=g.replay(shift,actions.slice(0,cursor-1));
+    note=turnLine(prev,frame,current);
+  }
+  $("playNote").textContent=note;
+  $("backStep").disabled=cursor===0;$("nextStep").disabled=cursor===actions.length;
+}
+$("records").onclick=()=>{
+  readRequest++;
+  $("importReplay").value="";$("fileFeedback").textContent="";
+  setPreview(id,paths[id],paths[id].length);
+  $("archive").showModal();
+};
+$("archive").onclose=()=>{readRequest++;};
+$("closeArchive").onclick=()=>$("archive").close();
+$("seek").oninput=e=>{cursor=Number(e.target.value);showFrame();};
+$("backStep").onclick=()=>{if(cursor){cursor--;showFrame();}};
+$("nextStep").onclick=()=>{if(cursor<archive.actions.length){cursor++;showFrame();}};
+$("exportReplay").onclick=()=>{
+  const recording={format:"oven-tide",version:1,id,actions:[...paths[id]]};
+  const file=new Blob([JSON.stringify(recording,null,2)+"\n"],{type:"application/json"});
+  const link=document.createElement("a"),url=URL.createObjectURL(file);
+  link.href=url;link.download="oven-tide-shift-"+(id+1)+"-turn-"+paths[id].length+".json";
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $("fileFeedback").textContent="已导出 "+g.shifts[id].name+"，共 "+paths[id].length+" 轮。";
+};
+$("importReplay").onchange=async e=>{
+  const file=e.target.files[0], request=++readRequest;
+  if(!file) return;
+  try{
+    if(file.size>16384) throw Error("文件超过 16 KiB");
+    const record=JSON.parse(await file.text());
+    if(request!==readRequest) return;
+    g.validateRecording(record);
+    setPreview(record.id,record.actions,0);
+    $("fileFeedback").textContent="已打开 "+file.name+"。拖动刻度或逐轮查看。";
+  }catch(err){
+    if(request===readRequest) $("fileFeedback").textContent="无法打开："+(err instanceof SyntaxError?"JSON 语法有误":err.message)+"。";
+  }finally{if(request===readRequest) e.target.value="";}
+};
+$("branch").onclick=()=>{
+  const shift=archive.id, actions=archive.actions.slice(0,cursor);
+  $("archive").close();
+  modal("从第 "+cursor+" 轮接班？","<p>「"+g.shifts[shift].name+"」的当前进度将替换为这一轮的局面。其他班次可照常继续。</p>",[
+    ["返回回放",()=>$("archive").showModal()],
+    ["确认接班",()=>{paths[shift]=actions;switchTo(shift);}]
+  ]);
+};
