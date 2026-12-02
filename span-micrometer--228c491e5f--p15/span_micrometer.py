@@ -94,7 +94,7 @@ class Gear:
     def contact(self, w):
         if w <= 0:
             return "nonpositive-span"
-        if self.gauge and not encloses(*[self.gauge[0], w, self.gauge[1]]):
+        if self.gauge and not encloses(self.gauge[0], w, self.gauge[1]):
             return "outside-instrument-range"
         if self.active and not encloses(self.active[0], self.radius(w), self.active[1]):
             return "outside-active-flank"
@@ -111,24 +111,37 @@ class Gear:
                 "deviation_limits_mm": self.limits, "inverse_thinning_mm": self.prior}
 
 
+def first_true_k(last, condition):
+    lo, hi = 1, last + 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if condition(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
+def side(value, limits):
+    if limits is None or encloses(limits[0], value, limits[1]):
+        return 0
+    return -1 if value < limits[0] else 1
+
+
 def plan(g):
-    # W increases strictly with k. Invert the two bounds to avoid scanning every tooth.
+    # Search monotone contact radii with exactly the same rounded bounds used at inspection.
     target_w = 2 * g.r * math.sin(g.a)
     k_float = 1 + (target_w - g.width(1)) / g.pitch
     theoretical = min(g.z, max(1, math.floor(k_float + .5)))
     valid = None
     selected = None
     if g.active:
-        def tangent_span(radius):
-            return 2 * math.sqrt(radius - g.rb) * math.sqrt(radius + g.rb)
+        def sides(k):
+            w = g.width(k)
+            return side(g.radius(w), g.active), side(w, g.gauge)
 
-        left, right = map(tangent_span, g.active)
-        if g.gauge:
-            left, right = max(left, g.gauge[0]), min(right, g.gauge[1])
-        k_low = 1 + (left - g.width(1)) / g.pitch
-        k_high = 1 + (right - g.width(1)) / g.pitch
-        lo = max(1, math.ceil(k_low - 8 * math.ulp(max(1, abs(k_low)))))
-        hi = min(g.z, math.floor(k_high + 8 * math.ulp(max(1, abs(k_high)))))
+        lo = first_true_k(g.z, lambda k: min(sides(k)) >= 0)
+        hi = first_true_k(g.z, lambda k: max(sides(k)) > 0) - 1
         if lo <= hi:
             valid = [lo, hi]
             selected = min(hi, max(lo, theoretical))
@@ -145,13 +158,16 @@ def inverse(g, used):
         return {"status": "no-usable-readings", "x_interval": None}
     offsets = [r["residual_mm"] + g.offset for r in used]
     mean = statistics.mean(offsets)
-    lo = max(d - r["bound_mm"] for d, r in zip(offsets, used))
-    hi = min(d + r["bound_mm"] for d, r in zip(offsets, used))
+    lower = [(d - r["bound_mm"], r["index"]) for d, r in zip(offsets, used)]
+    upper = [(d + r["bound_mm"], r["index"]) for d, r in zip(offsets, used)]
+    lo, lower_row = max(lower, key=lambda bound: bound[0])
+    hi, upper_row = min(upper, key=lambda bound: bound[0])
     result = {"x_interval": None, "n": len(used), "offset_mean_mm": mean,
               "x_at_zero_thinning": mean / g.gain, "common_offset_mm": None,
+              "lower_bound_row": lower_row, "upper_bound_row": upper_row,
               "x_per_mm_thinning": g.co / g.gain}
     if lo > hi:
-        if lo - hi > 8 * math.ulp(max(1, *(r["span_mm"] for r in used))):
+        if lo - hi > 8 * math.ulp(max(1, max(r["span_mm"] for r in used))):
             return {**result, "status": "inconsistent", "interval_gap_mm": lo - hi}
         lo = hi = (lo + hi) / 2
     result["common_offset_mm"] = [lo, hi]
@@ -160,6 +176,39 @@ def inverse(g, used):
     xmin = (lo + g.prior[0] * g.co) / g.gain
     xmax = (hi + g.prior[1] * g.co) / g.gain
     return {**result, "status": "conditional", "x_interval": [xmin, xmax]}
+
+
+def same_position_pitch(g, used):
+    positions = {}
+    for row in used:
+        sets = positions.setdefault(row["position"], {})
+        sets.setdefault(row["k"], []).append(row)
+    checks = []
+    for pos, sets in positions.items():
+        spans = {}
+        for k, repeats in sets.items():
+            low = max(r["span_mm"] - r["bound_mm"] for r in repeats)
+            high = min(r["span_mm"] + r["bound_mm"] for r in repeats)
+            if low > high and encloses(high, low, high):
+                low = high = (low + high) / 2
+            spans[k] = (low, high)
+        counts = sorted(sets)
+        for a, b in zip(counts, counts[1:]):
+            alo, ahi = spans[a]
+            blo, bhi = spans[b]
+            bounds = None
+            status = "inconsistent-repeats"
+            if alo <= ahi and blo <= bhi:
+                bounds = [(blo - ahi) / (b - a), (bhi - alo) / (b - a)]
+                # Compare widths at their original scale before taking a difference.
+                w_delta = (b - a) * g.pitch
+                eps = 8 * math.ulp(max(1, abs(bhi), abs(ahi)))
+                ok = blo - ahi - eps <= w_delta <= bhi - alo + eps
+                status = "compatible" if ok else "base-pitch-mismatch"
+            checks.append({"position": pos, "low_k": a, "high_k": b, "interval_mm": bounds,
+                           "low_rows": [r["index"] for r in sets[a]],
+                           "high_rows": [r["index"] for r in sets[b]], "status": status})
+    return checks
 
 
 def inspect(g, readings):
@@ -203,7 +252,7 @@ def inspect(g, readings):
     return {**plan(g), "rows": rows, "used_count": len(used),
             "residual_mean_mm": statistics.mean(residuals) if used else None,
             "residual_range_mm": max(residuals) - min(residuals) if used else None,
-            "inverse": inverse(g, used)}
+            "pitch_checks": same_position_pitch(g, used), "inverse": inverse(g, used)}
 
 
 def load_csv(path):
@@ -252,13 +301,20 @@ def render(r):
               f" {row['nominal_mm']:11.5f} {row['residual_mm']:+10.5f}   {row['contact']} / {row['decision']}")
     print(f"Usable: {r['used_count']}/{len(r['rows'])} | mean residual {fmt(r['residual_mean_mm'])} mm"
           f" | peak-to-peak residual {fmt(r['residual_range_mm'])} mm")
+    if r["pitch_checks"]:
+        print("\nSAME-POSITION SPAN DIFFERENCES   |   expected base pitch (mm):", fmt(r["base_pitch_mm"]))
+        for check in r["pitch_checks"]:
+            print(f"{check['position']}  k={check['low_k']}→{check['high_k']}  "
+                  f"pitch (mm): {bounds(check['interval_mm'])}  {check['status']}"
+                  f"  [rows {check['low_rows']} / {check['high_rows']}]")
     a = r["inverse"]
     print("\nCOMMON OFFSET / INVERSE   |  " + a["status"])
     if "offset_mean_mm" in a:
         print(f"Compatible offset (mm): {bounds(a['common_offset_mm'])}")
         print(f"Mean-fit family: x = {fmt(a['x_at_zero_thinning'])} + {fmt(a['x_per_mm_thinning'])} × thinning_mm")
         if "interval_gap_mm" in a:
-            print(f"Shared interval misses by {fmt(a['interval_gap_mm'])} mm. Check locations, k, and bounds.")
+            print(f"Shared interval misses by {fmt(a['interval_gap_mm'])} mm.")
+            print(f"Lower edge from reading {a['lower_bound_row']}; upper edge from reading {a['upper_bound_row']}.")
         if a["x_interval"] is not None:
             print(f"External thinning assumption (mm): {bounds(r['inverse_thinning_mm'])}"
                   f"  |  conditional x: {bounds(a['x_interval'])}")

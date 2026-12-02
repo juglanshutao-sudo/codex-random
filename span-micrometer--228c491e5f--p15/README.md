@@ -50,3 +50,17 @@ W(k)  = W₀(k) + 2mx sin α − t cos α
 - TBK 手册 5.4.5 写明平行测面须接触未经修形的渐开线。项目据此把有效区和量程纳入计划及每行数据的可用条件。这里使用图纸给出的有效区；TBK 还提供完整齿廓及公差计算。[TBK 工程手册](https://www.tbksoft.com/fileadmin/dokumente/tbk/etc/HTMLHandbuch/en/HTMLHandbuchch5.html)
 
 适用条件为圆柱外齿、直齿、两侧对称的理想渐开线。计算未包含测砧接触变形、温度修正、齿轮副实际侧隙或计量校准。参照来自公开手册及文章，未运行厂商软件。验收包括三组厂家名义值、基节不变量、有限接触区、不同跨数及位置的公差处理、修薄未知与区间矛盾，以及正常 CLI 读写流程。[可执行探针](evidence/probe.py) · [测试](tests/test_span.py) · [阶段证据](evidence/stages.md)
+
+## 复核同位置的跨数变化
+
+同一圆周标记若测了两个不同跨数，就可以用净跨度差除以跨数差，得到局部基节的相容区间。测量时应使用一致的中心方位或记录基准。不同跨数仍会覆盖不同的齿，局部节距、齿形以及测量条件都会影响这个差值。同位置同跨数的重复读数先求区间交集；交集为空时单列重复读数冲突。每个鉴别项保留来源行号。若全工单的共同偏移交集为空，报告给出两条互斥边界的来源行号和最小缺口。
+
+```sh
+python3 span_micrometer.py inspect examples/pinion.json examples/diagnostic-readings.csv
+python3 -B evidence/identifiability.py
+python3 -B evidence/involute_oracle.py
+```
+
+诊断用例含三个带标记的圆周位置。A、B 两组各自的跨数差都容许名义基节，但两处的整体偏移不同。C 跨 3 至 5 齿所容许的基节为 2.970–2.974 mm，超出预期值 2.952131 mm。检验员据此可以复查 C 的跨数、所跨齿面和读数。该诊断比较数据相容性，原因仍需实物排查。[诊断用读数](examples/diagnostic-readings.csv) · [生成报告](evidence/v3-diagnostic.txt)
+
+同一组六个合成读数对应 q = 0.076374–0.078374 mm。修薄无外部约束时只能列出参数关系；修薄范围 0–0.2 mm 时，x 可在 0.111651–0.389323 之间；修薄固定为 0.1 mm 后，x 范围缩至 0.249025–0.251949。所有区间均以给定误差界和均匀齿厚模型为条件。[三种条件的实跑结果](evidence/v3-inverse.txt)
