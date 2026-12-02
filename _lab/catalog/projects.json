@@ -167,6 +167,21 @@
     "path": "amber-vault--b7f31--p09"
   },
   {
+    "title": "Ancestor Slots 家谱重复祖先审阅",
+    "summary": "解析人物与家庭交叉引用，按代传播路径计数，检测环并保留两条证据路径。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "ancestor-slots--6f39c2--p07/project.json",
+    "source_sha256": "f4854f61d4705f19df112b03ef6a4dec6c5c6ef9b41de72d0d0a7bd4db06ffdd",
+    "project_id": "20261201-6f39c2-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/river.txt",
+    "run": "python3 ancestor_slots.py report fixtures/river.ged R --depth 4",
+    "batch_id": "20261201-6f39c2",
+    "path": "ancestor-slots--6f39c2--p07"
+  },
+  {
     "title": "Anchor Diff | 文本锚点实验",
     "summary": "Unique common lines are ordered by LIS. Linear-space Hirschberg LCS solves gaps, with global LCS and SequenceMatcher baselines.",
     "category": "G",
@@ -1483,6 +1498,21 @@
     "demo": "print/rulebook.pdf",
     "batch_id": "20261201-60acf055",
     "path": "candle-invoice--60acf055--p12"
+  },
+  {
+    "title": "千花玻璃兽谱",
+    "summary": "有向无环配方树；截面坐标递归逆变换，按外包颜色与有序子棒的形状填充。",
+    "category": "D",
+    "status": "独立复验通过",
+    "source": "cane-bestiary--6f39c2--p10/project.json",
+    "source_sha256": "e413b0657cff54eadcb1178e68a72ca7d90c6b932d31515d5b6fe86b5db54d57",
+    "project_id": "20261201-6f39c2-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "在项目目录运行 python3 -m http.server 8000 --bind 127.0.0.1，浏览器打开 http://127.0.0.1:8000/",
+    "batch_id": "20261201-6f39c2",
+    "path": "cane-bestiary--6f39c2--p10"
   },
   {
     "title": "Cantilever Club",
@@ -3166,6 +3196,21 @@
     "path": "dart-finish--f9ea--p10"
   },
   {
+    "title": "沉默电台双人案",
+    "summary": "枚举排列并按角色证词筛选信息集；根据可证真/假/未知生成电报答复，两个信息集的交集锁定次序。",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "dead-air-duet--6f39c2--p11/project.json",
+    "source_sha256": "2ae324c30c7c1e4bfd4dcf3b640505719e2f6ea9839eda2c3267feca5c32174e",
+    "project_id": "20261201-6f39c2-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "print/last-ferry/00-rules.pdf",
+    "run": "阅读规则并分别打开两份角色册",
+    "batch_id": "20261201-6f39c2",
+    "path": "dead-air-duet--6f39c2--p11"
+  },
+  {
     "title": "Deadline Glass",
     "summary": "独立事件队列模拟抢占式EDF和固定优先级",
     "category": "F",
@@ -3811,6 +3856,21 @@
     "demo": "evidence/cli.txt",
     "batch_id": "20261201-60acf055",
     "path": "epoch-ribbon--60acf055--p05"
+  },
+  {
+    "title": "EPW Gaps 建筑气象缺测定位",
+    "summary": "解析 EPW 八行标头和逐时记录，将字段专用哨兵值与时间轴空槽分别编码，按运行序列识别缺测区间，按月汇总。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "epw-gaps--6f39c2--p08/project.json",
+    "source_sha256": "3214619f58aa56e0253356ef34642cf601b20fabb87b1aefc1872ecd6fceefba",
+    "project_id": "20261201-6f39c2-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/audit.txt",
+    "run": "python3 epw_gaps.py examples/month-seam.epw --fields dry_bulb,global_horizontal,wind_speed",
+    "batch_id": "20261201-6f39c2",
+    "path": "epw-gaps--6f39c2--p08"
   },
   {
     "title": "Escapement Room",
@@ -4477,6 +4537,21 @@
     "source": "forkleaf-key/README.md",
     "source_sha256": "d32ac0cce2ed577379e4a94e5e0be4cb99c34610848de97eea1a5baa2c6f23a8",
     "path": "forkleaf-key"
+  },
+  {
+    "title": "ForkLeg 定向赛分段复盘",
+    "summary": "将累计秒数差分，以有序控制点序列划分叉线，用打卡状态中断差分链；只在同一路线及位置聚合，再计算秩与中位数。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "forkleg--6f39c2--p06/project.json",
+    "source_sha256": "5f265b2a99ca8e7b45ce17c8ad6e19dff7cbf984bf04e4b7a867ca4ac1705403",
+    "project_id": "20261201-6f39c2-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/coach-101.txt",
+    "run": "python3 forkleg.py examples/pine-loop.xml --runner 101 -f coach",
+    "batch_id": "20261201-6f39c2",
+    "path": "forkleg--6f39c2--p06"
   },
   {
     "title": "Form Collision Ledger",
@@ -7125,6 +7200,21 @@
     "path": "loom-lift--7f42--p08"
   },
   {
+    "title": "LoopLedger 针织线圈生命周期追踪器",
+    "summary": "解释 knit、tuck、xfer、drop、rack 子集，在前后针床维护线圈栈，记录穿套祖先和转移位置。",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "loopledger--6f39c2--p15/project.json",
+    "source_sha256": "4cb914892dac45bb9cbc0bcbcd22ab446f05f1c6e25d02d7f230618db7640fe5",
+    "project_id": "20261201-6f39c2-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/f0-line11.json",
+    "run": "python3 loopledger.py examples/swatch.k --at 11 --needle f0",
+    "batch_id": "20261201-6f39c2",
+    "path": "loopledger--6f39c2--p15"
+  },
+  {
     "title": "失位字",
     "summary": "从二元 VT 综合征还原单删码字及所有可能的删除位置，用独立校验器核对来源参数、等位段和算术。",
     "category": "G",
@@ -8236,6 +8326,21 @@
     "path": "ora-proof--ece7--p05"
   },
   {
+    "title": "四畦果园",
+    "summary": "以水井为锚的连通多格区域精确覆盖；局部计数反馈，撤销，全盘核验。",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "orchard-commons--6f39c2--p09/project.json",
+    "source_sha256": "84b204a19d309750a18cf28b38b744f7213a1f2c85120eb18807aad964e8d704",
+    "project_id": "20261201-6f39c2-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "在项目目录运行 python3 -m http.server 8000 --bind 127.0.0.1，浏览器打开 http://127.0.0.1:8000/",
+    "batch_id": "20261201-6f39c2",
+    "path": "orchard-commons--6f39c2--p09"
+  },
+  {
     "title": "署名核对簿 · ORCID Roll",
     "summary": "校验 ORCID MOD 11-2，按作品署名位置建证据图，只以有效标识合并人名并呈现同名歧义",
     "category": "C",
@@ -8453,6 +8558,21 @@
     "path": "palette-apprentice--7ef6--p16"
   },
   {
+    "title": "Palette Pact 配色约束求解器",
+    "summary": "以相对亮度验证每条边，在量化候选色集上分支定界，并报告导致不可行的边组。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "palette-pact--6f39c2--p14/project.json",
+    "source_sha256": "66279b8c51ca6f0377cd24fb0db3b7343598da28bd567f45f172483998c72295",
+    "project_id": "20261201-6f39c2-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/counter.result.json",
+    "run": "python3 palette.py examples/counter.json",
+    "batch_id": "20261201-6f39c2",
+    "path": "palette-pact--6f39c2--p14"
+  },
+  {
     "title": "Palette Tide · 归航灯",
     "summary": "在不变的索引矩阵上以整数时钟独立旋转不重叠色带，合成最小公倍周期，复用单份压缩索引数据输出逐刻局部色表 GIF。",
     "category": "D",
@@ -8648,6 +8768,21 @@
       "selective prediction"
     ],
     "path": "patch-by-ear--18dc73--p14"
+  },
+  {
+    "title": "PatchKiln 缺损照片的图像块字典",
+    "summary": "无监督训练小图像块原子，按每块可见像素投影并用正交匹配追踪求稀疏系数，重叠融合到未知区域，已知像素原样输出。",
+    "category": "E",
+    "status": "独立复验通过",
+    "source": "patch-kiln--6f39c2--p13/project.json",
+    "source_sha256": "3999e545d875357ba83de059ad1830f5ad2150c5f494deda657822b155c85224",
+    "project_id": "20261201-6f39c2-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/block-detail.png",
+    "run": "python3 patchkiln.py restore evidence/damaged.png evidence/mask.png examples/model.npz result.png",
+    "batch_id": "20261201-6f39c2",
+    "path": "patch-kiln--6f39c2--p13"
   },
   {
     "title": "Patch Parlor",
@@ -9018,6 +9153,21 @@
     "run": "bash verify.sh",
     "batch_id": "20261201-789b5e3a",
     "path": "pinch-mean--789b--p02"
+  },
+  {
+    "title": "等和骰子的补集对偶与循环谱",
+    "summary": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "pip-cycle-atlas--6f39c2--p03/project.json",
+    "source_sha256": "e1cad0e7a23aa9aa1618a134fe0612b93df35056a5fb3c499d6e63fd1d774671",
+    "project_id": "20261201-6f39c2-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/stock-irregular.json",
+    "run": "python3 atlas.py solve 4 10 22 --distinct",
+    "batch_id": "20261201-6f39c2",
+    "path": "pip-cycle-atlas--6f39c2--p03"
   },
   {
     "title": "Pip Parlor · 骰社",
@@ -12027,6 +12177,21 @@
     "path": "relay-hex--a83f6b--p10"
   },
   {
+    "title": "连续批次的继电器合检",
+    "summary": "虚拟夹具用 OR 返回一组是否含断路件。用两态平稳 Markov 链求各连续组阴性概率，以动态规划最小化有限批长的期望总检测数，检查逐件确认与单件终组的成本；和同一物理顺序下假设独立的最优组规划及全逐件检测比较。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "relay-pool-trials--6f39c2--p01/project.json",
+    "source_sha256": "6dc74227400ab1028ac1019394d282ed760f1211e34877b10525aaeb9f419281",
+    "project_id": "20261201-6f39c2-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/calibration.csv",
+    "run": "python3 relay.py plan --count 193 --cap 32 --rate .05 --rho .75",
+    "batch_id": "20261201-6f39c2",
+    "path": "relay-pool-trials--6f39c2--p01"
+  },
+  {
     "title": "Relevance Desk",
     "summary": "语料拟合 TF-IDF 与 Rocchio 反馈，保留标签、排名变化和原文证据",
     "category": "E",
@@ -12398,6 +12563,21 @@
     "run": "python roll_inspect.py examples/lot.json examples/defects.csv --contract examples/contract.json --out receiving-27",
     "batch_id": "20261201-228c491e5f",
     "path": "roll-inspect--228c491e5f--p14"
+  },
+  {
+    "title": "RoomRotor 稳定搭档配对与反证",
+    "summary": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "roomrotor--6f39c2--p16/project.json",
+    "source_sha256": "0c10c7fcb53a60d3a92a2056343ec27d00515b4f8e45c8afbf76de71c5b50a61",
+    "project_id": "20261201-6f39c2-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/two-rotations.certificate.json",
+    "run": "python3 roomrotor.py solve examples/two-rotations.json",
+    "batch_id": "20261201-6f39c2",
+    "path": "roomrotor--6f39c2--p16"
   },
   {
     "title": "Roomtone · 回声测绘室",
@@ -12834,6 +13014,21 @@
       "benchmark"
     ],
     "path": "scar-front--ef739a--p01"
+  },
+  {
+    "title": "Score Cues 排练号索引",
+    "summary": "解包 MXL，再把各声部按书写小节与分数四分音符坐标对齐；按方向标记切段，识别休止、延音和多声部游标回退，定位每种乐器的新起音。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "score-cues--6f39c2--p05/project.json",
+    "source_sha256": "55d0353fe3113e4762f1899f168ee16ee4a2c3b08d4aa091abc2161f629c0eea",
+    "project_id": "20261201-6f39c2-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/duo-timing.csv",
+    "run": "python3 score_cues.py examples/duo.musicxml --timing",
+    "batch_id": "20261201-6f39c2",
+    "path": "score-cues--6f39c2--p05"
   },
   {
     "title": "Score Tie · 瑞士制同分复核",
@@ -14087,6 +14282,21 @@
     "path": "spindle-atlas"
   },
   {
+    "title": "字脊诗摺",
+    "summary": "按原词序选择脊字，用动态规划保留可续接路径，重组翼词；逐对脊字复核禁用字母。",
+    "category": "D",
+    "status": "独立复验通过",
+    "source": "spine-poem--6f39c2--p12/project.json",
+    "source_sha256": "652277b154221c2fd98e4a6c7e9654fc9223f3c1b2080438b537f6dde21b8f12",
+    "project_id": "20261201-6f39c2-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "在浏览器打开 index.html",
+    "batch_id": "20261201-6f39c2",
+    "path": "spine-poem--6f39c2--p12"
+  },
+  {
     "title": "Spine Walk",
     "summary": "在 EPUB 容器、包清单、spine 与导航内部目标间解析有向引用",
     "category": "C",
@@ -15180,6 +15390,21 @@
     "path": "tag-loom--33f78d6c--p11"
   },
   {
+    "title": "异质计数的尾部抽样",
+    "summary": "用二分求统一 log-odds 偏移令新分布期望落在阈值处，以对数似然比回权；动态规划独立计算尾概率和估计器二阶矩。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "tail-tilt-bench--6f39c2--p04/project.json",
+    "source_sha256": "ae609e8bfa60bfc9943bc442dc5135ddf772bfdc378794918f93e5da8ed2a259",
+    "project_id": "20261201-6f39c2-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/optimal.txt",
+    "run": "python3 -B bench.py",
+    "batch_id": "20261201-6f39c2",
+    "path": "tail-tilt-bench--6f39c2--p04"
+  },
+  {
     "title": "声场交班单 · Take Roll",
     "summary": "在 RIFF 块中解析 iXML 与 bext，展开多轨元数据并标记冲突和缺项",
     "category": "C",
@@ -15811,6 +16036,21 @@
       "语料校读"
     ],
     "path": "topic-lantern--4326--p13"
+  },
+  {
+    "title": "沙堆雪崩的两把尺",
+    "summary": "每格达四粒即向四邻各送一粒，越界进入汇点。核对串行及并行最终格高、逐格总倾倒和汇点损失；同步步开始时的每个不稳定格仅倾倒一次。用总倾倒和非空同步轮数作两种严重度。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "toppling-clocks--6f39c2--p02/project.json",
+    "source_sha256": "04a09fd01ee05631aa50d40960837043465c5222105b98d2e82d3aa371456163",
+    "project_id": "20261201-6f39c2-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/reversal.png",
+    "run": "python3 sandpile.py examples/reversal.json",
+    "batch_id": "20261201-6f39c2",
+    "path": "toppling-clocks--6f39c2--p02"
   },
   {
     "title": "Torus Seeds",

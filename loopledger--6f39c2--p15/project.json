@@ -1,0 +1,41 @@
+{
+  "slot": "P15",
+  "project_id": "20261201-6f39c2-P15",
+  "name": "LoopLedger 针织线圈生命周期追踪器",
+  "project_path": "loopledger--6f39c2--p15",
+  "purpose": "在小样上逐行定位翻针、漏针和意外掉圈。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "G",
+  "discipline": "纺织机器指令解释",
+  "core_mechanism": "解释 knit、tuck、xfer、drop、rack 子集，在前后针床维护线圈栈，记录穿套祖先和转移位置。",
+  "main_user_action": "输入针织指令，检查某针的现存线圈与形成路径。",
+  "inputs_outputs": "Knitout 子集 .k → 线圈图、逐针回放、出错源码行及针床状态。",
+  "owner": "/root/p15",
+  "is_research": false,
+  "demand_source": "Knitout 面向机器和仿真器；CMU 维护的二维可视化器展示了编程者查看指令结果的需求。",
+  "references": [
+    "https://textiles-lab.github.io/knitout/knitout.html",
+    "https://github.com/textiles-lab/knitout-live-visualizer",
+    "https://github.com/textiles-lab/knitout-visualizer"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 loopledger.py examples/swatch.k --at 11 --needle f0",
+  "demo": "examples/f0-line11.json",
+  "evidence": [
+    "examples/f0-line11.json",
+    "evidence/v3-compare.jsonl",
+    "evidence/v3-tests.txt"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "78a74c7d609d7d6f589982ef46c4bfb0c9f3986a",
+  "v1_review_commit": "335e50c3039021edec5d4688a704a3181d289c6b",
+  "reviewers": [
+    "p14"
+  ],
+  "final_reviewers": [
+    "p14"
+  ]
+}

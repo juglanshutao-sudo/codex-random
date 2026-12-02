@@ -1,0 +1,43 @@
+{
+  "slot": "P13",
+  "project_id": "20261201-6f39c2-P13",
+  "name": "PatchKiln 缺损照片的图像块字典",
+  "project_path": "patch-kiln--6f39c2--p13",
+  "purpose": "从独立照片学习局部纹理，把有缺损掩膜的灰度照片补回并评估局限。",
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "category": "E",
+  "discipline": "离线无监督学习与图像恢复",
+  "core_mechanism": "无监督训练小图像块原子，按每块可见像素投影并用正交匹配追踪求稀疏系数，重叠融合到未知区域，已知像素原样输出。",
+  "main_user_action": "训练纹理字典、输入照片和掩膜、比较修补图及基线。",
+  "inputs_outputs": "干净训练照片、待修复图与缺损掩膜 → 字典与重构图、仅缺损区域的误差评估。",
+  "owner": "/root/p13",
+  "is_research": false,
+  "demand_source": "scikit-learn 提供词典学习修复图像的教程及可离线获取的真实样本图，持续可复现小规模恢复实验。",
+  "references": [
+    "https://pubmed.ncbi.nlm.nih.gov/18229804/",
+    "https://www.ipol.im/pub/art/2021/286/",
+    "https://scikit-learn.org/stable/auto_examples/decomposition/plot_image_denoising.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_sample_images.html"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "review": "reviews/README.md",
+  "run": "python3 patchkiln.py restore evidence/damaged.png evidence/mask.png examples/model.npz result.png",
+  "demo": "evidence/block-detail.png",
+  "evidence": [
+    "evidence/block-detail.png",
+    "evidence/benchmark.json",
+    "evidence/comparison.png"
+  ],
+  "research_conclusion": null,
+  "implementation_commit": "1502273eba388d63bbeec7d27654dd9e278f2c8c",
+  "v1_review_commit": "8d10a8a0b838ca229c9ebbdae3913dd69cca3ee2",
+  "reviewers": [
+    "research_methods"
+  ],
+  "final_reviewers": [
+    "p08",
+    "p11"
+  ]
+}
