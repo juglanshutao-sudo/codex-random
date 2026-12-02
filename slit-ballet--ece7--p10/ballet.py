@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -80,7 +81,12 @@ def scan(src, score_file, dest):
     if height * score["width"] > 48_000_000:
         raise ValueError("edition exceeds 48 million output pixels")
     strips = plan(score,width,len(names))
-    picture = expose(frames,strips,width,height,len(names))
+    sources = []
+    def fingerprinted():
+        for name, frame in zip(names, frames, strict=True):
+            sources.append({"name":name, "decoded_rgb_sha256":hashlib.sha256(frame.tobytes()).hexdigest()})
+            yield frame
+    picture = expose(fingerprinted(),strips,width,height,len(names))
     with TemporaryDirectory(dir=dest.parent) as tmp:
         edition = Path(tmp) / "edition"
         edition.mkdir()
@@ -90,8 +96,10 @@ def scan(src, score_file, dest):
             writer.writerow(["output_x","frame_index","filename","source_x_top","source_x_bottom"])
             for x,(index,top,bottom) in enumerate(strips):
                 writer.writerow([x,index,names[index],top,bottom])
-        receipt = {"format":1,"source_size":[width,height],"frame_count":len(names),
+        receipt = {"format":2, "sources":sources,"source_size":[width,height],"frame_count":len(names),
                    "time_unit":"frame index","scan":score}
+        receipt["output_sha256"] = {name:hashlib.sha256((edition/name).read_bytes()).hexdigest()
+                                    for name in ("print.png","map.csv")}
         (edition/"recipe.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n")
         if dest.exists():
             raise FileExistsError(f"destination exists: {dest}")
@@ -116,8 +124,28 @@ def main():
     printer.add_argument("source",type=Path)
     printer.add_argument("score",type=Path)
     printer.add_argument("output",type=Path, help="new edition folder")
+    verifier = modes.add_parser("verify", help="重新解码源帧并按保存配方逐项校对")
+    verifier.add_argument("source", type=Path)
+    verifier.add_argument("output", type=Path, help="existing edition folder")
     args = parser.parse_args()
     try:
+        if args.operation == "verify":
+            original = read_score(args.output/"recipe.json")
+            with TemporaryDirectory() as tmp:
+                score = Path(tmp)/"score.json"
+                score.write_text(json.dumps(original["scan"]))
+                copy = Path(tmp)/"replay"
+                scan(args.source, score, copy)
+                regenerated = read_score(copy/"recipe.json")
+                if original["format"] not in (1,2):
+                    raise ValueError("unknown edition format")
+                if original["format"] == 2 and original != regenerated:
+                    raise ValueError("source, exposure settings or edition fingerprint differs")
+                for name in ("map.csv", "print.png"):
+                    if (copy/name).read_bytes() != (args.output/name).read_bytes():
+                        raise ValueError(f"replayed {name} differs from edition")
+            print("Replayed source and verified print and map; receipt format", original["format"])
+            return
         if args.output.exists() or args.output.is_symlink():
             raise FileExistsError(f"destination exists: {args.output}")
         if args.operation=="dance":
