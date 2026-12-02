@@ -20,6 +20,21 @@
 
 [全部分组](results/strata.csv) · [逐次数据](results/trials.csv) · [汇总及判据](results/summary.json) · [实验前协议、三项来源和差距](evidence/protocol.md)
 
+## 区分旁瓣、热噪声与测光误差
+
+**哪一颗是误报？** 单亮源控制衡量亮源旁瓣导致的第二个假峰。另做 64 次纯噪声空场，28 对和 112 对各 32 次，dirty 及 CLEAN 都没有峰超过门限。每幅图按全场像素计算 RMS，再按种子求平均，结果分别为 0.010118/0.009203 和 0.010045/0.009698。两方法使用相同绝对门限 0.05，5σ 中的 σ 来自脏图理论热噪声。这些有限样本不足以标定两者的虚警率。[64 个空场的完整记录](results/noise-only.csv)
+
+**能否确定位置？** 两个世界各有一颗 1 Jy 亮源，位置为 (y,x)=(9,10) 或 (9,42)。两者的独立正演脏图仅相差 7.36×10⁻¹⁶。用同一份观测做 CLEAN，两种世界均报 (9,10) 处 1.00778 Jy。第一种世界命中，第二种世界漏检且多报一颗。[两种天空的评分与实际目录](results/alias/alias-worlds.json) · [该观测的全部数组](results/alias/case.npz)
+
+**候选定位后，峰值还能改进多少？** 保持每幅图盲选的候选位置固定，使用同一观测的复能见度联合拟合实数通量。将相位矩阵的实部、虚部纵向拼接，用最小二乘解各候选通量；每行附候选数、矩阵秩和条件数。矩阵秩不足时不报告不可唯一确定的系数。以下均为弱源绝对误差中位数，单位 Jy。
+
+| 候选来自 | 命中 / 全部 | 全部场景，峰值 → 拟合 | 仅本方法命中，峰值 → 拟合 |
+| --- | ---: | ---: | ---: |
+| dirty | 1/64 | 0.210000 → 0.210000 | 0.301437 → 0.039826 |
+| CLEAN | 43/64 | 0.019386 → 0.012533 | 0.011160 → 0.006887 |
+
+128 个方法-场景组合均满列秩。seed 29、间距 4 px 的 CLEAN 候选弱源峰值为 0.161572 Jy，拟合为 0.204920 Jy；seed 3、间距 8 px 的 dirty 候选峰值为 0.511437，拟合为 0.170174 Jy。拟合不能找回未被报告的候选。两个方法命中的是不同样本，最后一列仅供方法内比较。[主条件逐源诊断](results/primary-flux-refit.csv)
+
 ## 复现和试用
 
 在本目录运行。验证环境为 CPython 3.12.14、NumPy 2.3.5、SciPy 1.17.0 和 Matplotlib 3.10.8。在干净的 Python 环境先用以下命令安装依赖。输出目录由调用者指定。
@@ -29,10 +44,11 @@ python -m pip install -r requirements.txt
 python verify.py
 python experiment.py sweep --out replay
 python experiment.py case --pairs 28 --sigma .01 --separation 8 --seed 12 --out trial12
-python experiment.py case --pairs 28 --sigma .01 --single --alias --seed 0 --out ambiguous
+python experiment.py case --single --alias --origin 9 10 --seed 17 --out ambiguous
+python experiment.py case --pairs 28 --sigma .01 --separation 4 --seed 29 --out fitted29
 ```
 
-完整扫参生成 384 次双源和 128 次单源观测。case 命令写六联图、逐源评分和包含带符号 uv 格点、复能见度、真位置与图像数组的 case.npz。用 `numpy.load("trial12/case.npz")` 重新读入；图中 y 向上、x 向右，数组索引为 [y, x]。选择器和限制见 `python experiment.py case --help`。所有数据在本地生成。
+完整扫参生成 384 次双源和 128 次单源观测，另加 64 次纯噪声控制。每次 case 另存 flux-refit.csv。case 命令写六联图、逐源评分和包含带符号 uv 格点、复能见度、真位置与图像数组的 case.npz。用 `numpy.load("trial12/case.npz")` 重新读入；图中 y 向上、x 向右，数组索引为 [y, x]。选择器和限制见 `python experiment.py case --help`。所有数据在本地生成。
 
 ## 怎样核对
 
@@ -45,4 +61,4 @@ python experiment.py case --pairs 28 --sigma .01 --single --alias --seed 0 --out
 
 负责人为 20261202-0c9c263bc407 批 P02，项目目录为 sidelobe-ledger--0c9c--p02。机制、绘图和数据由本项目独立编写或生成；没有复制参考实现或论文图片。三项参照和各自的对照目标见[协议](evidence/protocol.md)。工具实际使用了 Python、NumPy FFT、SciPy 峰值滤波与 Matplotlib。依赖分别沿用各自的 NumPy BSD、SciPy BSD 和 Matplotlib 许可证。代码许可沿用项目仓库已有授权范围。
 
-[研发与运行记录](evidence/iterations.md) · [数值校验](evidence/v1-verify.txt)
+[问题与已有工作独审](reviews/sources-p07.md) · [方法独审](reviews/method-p06.md) · [复现与反例独审](reviews/reproduction-p03.md) · [研发与运行记录](evidence/iterations.md) · [数值校验](evidence/v1-verify.txt)

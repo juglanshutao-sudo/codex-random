@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 
 import numpy as np
-from imaging import (CENTER, N, baselines, beams, clean, distance, extract, observe,
+from controls import alias_witness, noise_controls
+from photometry import diagnose
+from imaging import (N, baselines, beams, clean, extract, observe,
                      score, visibility)
 
 FLUXES = [1., .21]
@@ -16,9 +18,9 @@ DISTANCES = (2, 4, 8)
 SEEDS = range(32)
 
 
-def scene(count, sigma, separation, seed, single=False, alias=False):
+def scene(count, sigma, separation, seed, single=False, alias=False, origin=ORIGIN):
     uv = baselines(count, seed, alias)
-    positions = [ORIGIN] if single else [ORIGIN, (ORIGIN[0], ORIGIN[1]+separation)]
+    positions = [origin] if single else [origin, (origin[0], (origin[1]+separation)%N)]
     fluxes = FLUXES[:len(positions)]
     psf, restoring = beams(uv)
     dirty, vis = observe(uv, positions, fluxes, sigma, seed)
@@ -128,17 +130,24 @@ def main():
     parser.add_argument('--sigma',type=float,choices=NOISES,default=.01)
     parser.add_argument('--separation',type=int,choices=DISTANCES,default=4)
     parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--origin',type=int,nargs=2,metavar=('Y','X'),default=ORIGIN)
     parser.add_argument('--single',action='store_true')
     parser.add_argument('--alias',action='store_true')
     args=parser.parse_args()
+    if any(i<0 or i>=N for i in args.origin):
+        parser.error('origin must lie inside the 64-pixel grid')
     if args.seed < 0:
         parser.error("seed must be nonnegative")
     args.out.mkdir(parents=True,exist_ok=True)
     if args.mode=='case':
-        rows,data=scene(args.pairs,args.sigma,args.separation,args.seed,args.single,args.alias)
+        rows,data=scene(args.pairs,args.sigma,args.separation,args.seed,args.single,args.alias,tuple(args.origin))
         write_csv(args.out/'catalog-scores.csv',rows)
+        write_csv(args.out/'flux-refit.csv',diagnose(data))
         subtitle=f"{args.pairs} pairs, σ={args.sigma}, seed {args.seed}"
-        if args.alias: subtitle+="  /  even u only"
+        if args.alias:
+            subtitle+="  /  even u only"
+            witness=alias_witness(data,args.sigma,args.seed)
+            (args.out/'alias-worlds.json').write_text(json.dumps(witness,indent=2)+'\n')
         example_plot(data,args.out/'case.png',subtitle)
         uv,pos,psf,dirty,rec,cats,vis=data
         np.savez_compressed(args.out/'case.npz',uv=uv,truth_yx=pos,visibility=vis,psf=psf,
@@ -146,14 +155,21 @@ def main():
         print(args.out/'catalog-scores.csv')
         return
     rows=[]
+    fits=[]
     for seed in SEEDS:
         for count in COUNTS:
             for sigma in NOISES:
                 for sep in DISTANCES:
-                    rows.extend(scene(count,sigma,sep,seed)[0])
+                    trial,data=scene(count,sigma,sep,seed)
+                    rows.extend(trial)
+                    if count==28 and sigma==.01 and sep in (4,8):
+                        fits.extend(dict(seed=seed,separation=sep,**d) for d in diagnose(data))
                 rows.extend(scene(count,sigma,0,seed,single=True)[0])
     write_csv(args.out/'trials.csv',rows)
+    write_csv(args.out/'primary-flux-refit.csv',fits)
     write_csv(args.out/'strata.csv',summarize(rows))
+    blank=noise_controls(SEEDS,COUNTS,.01)
+    write_csv(args.out/'noise-only.csv',blank)
     summary=report(rows)
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+"\n")
     example_plot(scene(28,.01,4,0)[1],args.out/'example.png',"28 pairs, σ=0.01, separation 4 px, seed 0")

@@ -2,6 +2,11 @@
 import numpy as np
 from imaging import N, baselines, beams, clean, dirty_map, extract, observe, score, visibility
 
+from controls import alias_witness
+from experiment import scene
+from photometry import fit_catalog
+
+
 def main():
     uv = baselines(28, 0)
     psf, gaussian = beams(uv)
@@ -24,6 +29,13 @@ def main():
     assert len(alias)==112 and np.all(alias[:,1]%2==0)
     discrepancy=np.max(abs(visibility(alias,[(3,12)],[1.])-visibility(alias,[(3,44)],[1.])))
     assert discrepancy<1e-12
+    witness=alias_witness(scene(28,.01,4,17,True,True,(9,10))[1],.01,17)
+    assert witness['dirty_difference'] < 1e-12
+    assert [w['methods']['clean']['matched'] for w in witness['worlds']]==[[True],[False]]
+    two_aliases=[((3,12),1.),((3,44),1.)]
+    fitted,rank,cond=fit_catalog(alias,visibility(alias,[(3,12)],[1.]),two_aliases)
+    assert fitted is None and rank==1 and cond is None
+    print("Shared-observation alias scoring and rank-deficient fit checks passed.")
     print(f"Offset impulse max error {error:.3g}; residual identity {identity:.3g}; alias difference {discrepancy:.3g}.")
     print("Conjugate pair count, unit peak, CLEAN flux, source association, missed flux, alias checks passed.")
 
