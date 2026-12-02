@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "window-courier"
+version = "1.0.1"
+description = "Finite-sequence Selective Repeat simulation, exact replay and independent byte oracle"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+window-courier = "window_courier.cli:main"
+
+[tool.setuptools]
+packages = ["window_courier"]

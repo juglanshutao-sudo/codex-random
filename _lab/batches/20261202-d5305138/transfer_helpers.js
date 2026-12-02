@@ -1,0 +1,73 @@
+/* ChatGPT functions.exec orchestration helpers. Evaluate this expression in that
+   runtime; GitHub credentials stay inside the connector. Branch updates are leased.
+   This is batch infrastructure, not a separately counted project. */
+(function () {
+  const root = "/workspace/scratch/d530513807aa";
+  const repository = "juglanshutao-sudo/codex-random";
+
+  async function readText(path, count) {
+    if (!/^[A-Za-z0-9_./-]+$/.test(path) || !path.startsWith(root + "/")) throw Error("Unexpected local path");
+    const parts = [];
+    for (let start = 0; start < count; start += 300000) {
+      const jobs = [];
+      for (let offset = start; offset < Math.min(start + 300000, count); offset += 50000) {
+        jobs.push(tools.exec_command({cmd: `python3 -c 'from pathlib import Path; print(Path("${path}").read_text()[${offset}:${offset + 50000}],end="")'`, shell: "bash", login: false, max_output_tokens: 40000}));
+      }
+      for (const result of await Promise.allSettled(jobs)) {
+        if (result.status !== "fulfilled" || result.value.exit_code !== 0) throw Error("Local text read failed");
+        parts.push(result.value.output);
+      }
+    }
+    const text = parts.join("");
+    if (text.length !== count) throw Error(`Text length mismatch ${text.length}/${count}`);
+    return text;
+  }
+
+  async function uploadOne(entry) {
+    if (!/^[0-9a-f]{40}$/.test(entry.sha)) throw Error("Invalid blob SHA");
+    const prep = await tools.exec_command({cmd: `python3 -c 'import base64,subprocess,pathlib; b=subprocess.check_output(["git","cat-file","blob","${entry.sha}"],cwd="${root}/codex-random"); p=base64.b64encode(b); pathlib.Path("${root}/upload-blob.b64").write_bytes(p); print(len(p))'`, shell: "bash", login: false, max_output_tokens: 100});
+    if (prep.exit_code !== 0) throw Error(prep.output);
+    const length = Number(prep.output.trim()), chunks = [];
+    for (let start = 0; start < length; start += 196608) {
+      const jobs = [];
+      for (let offset = start; offset < Math.min(start + 196608, length); offset += 32768) {
+        jobs.push(tools.exec_command({cmd: `python3 -c 'with open("${root}/upload-blob.b64","rb") as f: f.seek(${offset}); print(f.read(32768).decode(),end="")'`, shell: "bash", login: false, max_output_tokens: 40000}));
+      }
+      for (const result of await Promise.allSettled(jobs)) {
+        if (result.status !== "fulfilled" || result.value.exit_code !== 0) throw Error("Blob chunk read failed");
+        chunks.push(result.value.output);
+      }
+    }
+    const content = chunks.join("");
+    if (content.length !== length) throw Error("Base64 length mismatch");
+    const result = await tools.mcp__codex_apps__github_create_blob({repository_full_name: repository, content, encoding: "base64"});
+    if (result.structuredContent?.sha !== entry.sha) throw Error("Blob SHA mismatch: " + JSON.stringify(result).slice(0, 700));
+    const saved = await tools.exec_command({cmd: `python3 - <<'PY'\nimport json\nfrom pathlib import Path\np=Path("${root}/codex-random/_lab/batches/20261202-d5305138/transfers/blob-receipts.json")\nd=json.loads(p.read_text());d['objects']=sorted(set(d['objects'])|{"${entry.sha}"});q=p.with_suffix('.tmp');q.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n');q.replace(p)\nPY`, shell: "bash", login: false, max_output_tokens: 100});
+    if (saved.exit_code !== 0) throw Error("Blob exists, but receipt persistence failed: " + saved.output);
+    const done = load("active_uploaded") || {};
+    done[entry.sha] = true;
+    store("active_uploaded", done);
+    notify({uploaded: entry.path, bytes: entry.bytes, verified_objects: Object.keys(done).length});
+    return entry.sha;
+  }
+
+  async function publishProjection(path, count, label) {
+    const transfer = JSON.parse(await readText(path, count));
+    const attached = transfer.attached_entries || [];
+    const result = await tools.mcp__codex_apps__github_create_tree({repository_full_name: repository, base_tree_sha: transfer.base_tree, tree_elements: [...transfer.entries, ...attached]});
+    const tree = result.structuredContent?.sha;
+    if (tree !== (transfer.uploaded_projection_tree || transfer.inline_tree)) throw Error("Projection tree mismatch: " + JSON.stringify(result).slice(0, 700));
+    const remaining = transfer.pending_blobs.length - attached.length;
+    const commit = await tools.mcp__codex_apps__github_create_commit({repository_full_name: repository, parent_sha: transfer.base_commit, tree_sha: tree, message: label + "\n\nDevelopment checkpoint; " + remaining + " artifact paths remain pending. Local snapshot " + transfer.target_commit + "; expected complete tree " + transfer.target_tree + ". This is not final delivery."});
+    const sha = commit.structuredContent?.sha;
+    if (!sha) throw Error("Commit creation failed: " + JSON.stringify(commit).slice(0, 700));
+    const update = await tools.mcp__codex_apps__github_update_ref({repository_full_name: repository, branch_name: "lab/20261202-d5305138", sha, expected_sha: transfer.base_commit, force: false});
+    if (update.structuredContent?.success !== true) throw Error("Conditional update rejected: " + JSON.stringify(update).slice(0, 1000));
+    store("media_transfer", transfer);
+    store("media_partial_tree", tree);
+    store("media_partial_commit", sha);
+    return {commit: sha, partial_tree: tree, remaining, target: transfer.target_commit};
+  }
+
+  return {readText, uploadOne, publishProjection};
+})()

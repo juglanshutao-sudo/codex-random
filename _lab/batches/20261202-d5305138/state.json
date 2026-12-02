@@ -7,7 +7,7 @@
       "slot": "P01",
       "path": "bridge-ratio--d5305138--p01",
       "owner": "/root/p01",
-      "stage": "V3-recovery-active",
+      "stage": "V3-ready-A-C-B-recheck-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -27,7 +27,7 @@
       "slot": "P02",
       "path": "sqrt-observer--d5305138--p02",
       "owner": "/root/p02",
-      "stage": "V3-active",
+      "stage": "V3-ready-A-C-B-recheck-pending",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -47,7 +47,7 @@
       "slot": "P03",
       "path": "constraint-rig--d5305138--p03",
       "owner": "/root/p03",
-      "stage": "V1-B-reviewed-V3-pending",
+      "stage": "V3-active",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -67,7 +67,7 @@
       "slot": "P04",
       "path": "singularity-route--d5305138--p04",
       "owner": "/root/p04",
-      "stage": "V1-B-reviewed-V3-pending",
+      "stage": "V3-active",
       "review_assignments": [
         {
           "reviewer": "/root/research_b",
@@ -127,7 +127,7 @@
       "slot": "P09",
       "path": "window-courier--d5305138--p09",
       "owner": "/root/p09",
-      "stage": "unpublished-V1-reconstruction-pending",
+      "stage": "V1-reconstruction-active",
       "review_assignments": [],
       "remote_delivery": null
     },
@@ -216,5 +216,13 @@
     "original_path_restored": true,
     "unpublished_results_require_reconstruction": true
   },
-  "owners_dispatched": 16
+  "owners_dispatched": 16,
+  "orchestration_reset": {
+    "observed_and_checked_utc": "2026-12-02 07:11:41 UTC",
+    "filesystem_preserved": true,
+    "local_head_when_checked": "eeac85a3202cdc83a18bdb75361996d269ce7fc2",
+    "remote_head_when_checked": "af33b82f3fff367ef3a86b4080caaeaf7e571533",
+    "verified_blob_receipts_recovered": 80,
+    "uncertain_three_blobs_checked_absent_before_retry": true
+  }
 }

@@ -1,0 +1,10 @@
+{"actual_hex": "000102030405060700", "alias_observed": true, "expected_hex": "000102030405060708", "late_duplicate_tick": 9, "lifetime": 100, "space": 8, "window": 4}
+Traceback (most recent call last):
+  File "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/experiments/v0_serial_alias.py", line 26, in <module>
+    main()
+  File "/workspace/scratch/d530513807aa/codex-random/window-courier--d5305138--p09/experiments/v0_serial_alias.py", line 22, in main
+    assert delivered == expected, "old seq=0 payload aliased the next cycle despite W=M/2"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: old seq=0 payload aliased the next cycle despite W=M/2
+
+ACTUAL_EXIT=1
