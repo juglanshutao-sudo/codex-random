@@ -86,6 +86,19 @@ class Edition(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check(dst,ROOT/"examples"/"nautilus.png")
 
+    def test_white_original_and_empty_view(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"white.png"
+            Image.new("RGB",(100,100),"white").save(source)
+            dst=Path(tmp)/"white-ink"
+            make(source,dst,Setup(),72)
+            _,stats=check(dst,source)
+            self.assertAlmostEqual(stats["visible_rgb_mean_absolute_error_0_255"],0.,places=2)
+            invisible=Path(tmp)/"empty-view"
+            make(source,invisible,Setup(mirror_height=.001),72)
+            with self.assertRaisesRegex(ValueError,"可见比例"):
+                check(invisible,source)
+
     def test_transparency(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"a.png"

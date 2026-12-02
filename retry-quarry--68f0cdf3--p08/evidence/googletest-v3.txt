@@ -1,0 +1,14 @@
+重试采石场  /  JUnit 运行轨迹
+运行顺序  normal → include-disabled
++ 通过  F 失败  R 重试恢复  S 跳过  - 缺测  ? 歧义  . 范围未采集
+
++ +  gtest-linux / AllTests / Ledger / Ledger / Balance [batch_test.cc]
+S F  gtest-linux / AllTests / Ledger / Ledger / DISABLED_Release [batch_test.cc]  单次失败、跳过
+   include-disabled  include-disabled.xml#1  failure  batch_test.cc:4\nFailed\nrelease check failed\n
+S S  gtest-linux / AllTests / Ledger / Ledger / Remote [batch_test.cc]  跳过
+F F  gtest-linux / AllTests / Ledger / Ledger / Validation [batch_test.cc]  持续失败
+   normal  normal.xml#2  failure  batch_test.cc:8\nExpected equality of these values:\n  3 + 4\n    Which is: 7\n  8\n; batch_test.cc:9\nExpected equality of these values:\n  4 + 5\n    Which is: 9\n  10\n
+   include-disabled  include-disabled.xml#2  failure  batch_test.cc:8\nExpected equality of these values:\n  3 + 4\n    Which is: 7\n  8\n; batch_test.cc:9\nExpected equality of these values:\n  4 + 5\n    Which is: 9\n  10\n
+
+身份总数 4   成败混合 0  持续失败 1  单次失败 1  缺测 0  歧义 0  跳过 2
+门禁  已通过

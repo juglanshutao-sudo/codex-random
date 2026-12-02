@@ -10,15 +10,20 @@
   "core_mechanism": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
   "inputs_outputs": "图片与叠化谱 → 双托盘装片单、操作时序、连续预演",
   "exploratory": false,
-  "version": "V1",
-  "status": "独立评审中",
-  "release_ready": false,
-  "verified_commit": null,
+  "version": "V3",
+  "status": "独立复验通过",
+  "release_ready": true,
+  "verified_commit": "99050a11efce0f10b1a46d81048dc600b2f60de6",
   "code_commits": {
-    "V1": "f5c64461002afcc51f2e64c05f1a9f73eda8ec4e"
+    "V1": "f5c64461002afcc51f2e64c05f1a9f73eda8ec4e",
+    "final": "99050a11efce0f10b1a46d81048dc600b2f60de6"
   },
   "demo": "demo/print/projection.mp4",
   "run": "参见 README.md 的编排与预演命令",
   "demand_evidence": "docs/design.md",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "verified_result": "22 秒成片实际解码 528 帧，排练记录能定位提前 50 ms 走片和晚 101 ms 就绪。",
+  "reviewers": [
+    "/root/experience_review"
+  ]
 }
