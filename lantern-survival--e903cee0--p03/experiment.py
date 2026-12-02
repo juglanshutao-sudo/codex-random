@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import fmean, stdev
 
+from population import population_curve
 from naive import baselines
 from survival import risk_table, integrate
 
@@ -82,6 +83,23 @@ def summary(raw):
                        versus_full=fmean(paired) if paired else None)
 
 
+def paired_shifts(raw):
+    """Pair by sample size, horizon and seed before calculating sampling variation."""
+    independent = {(r["n"], r["horizon"], r["seed"]): r["km"]
+                   for r in raw if r["regime"] == "independent"}
+    groups = defaultdict(list)
+    for row in raw:
+        if row["regime"] in ("fragile_early", "durable_early"):
+            baseline = independent[row["n"], row["horizon"], row["seed"]]
+            diffs = groups[row["n"], row["horizon"], row["regime"]]
+            if baseline is not None and row["km"] is not None:
+                diffs.append(row["km"] - baseline)
+    for (n, horizon, regime), diffs in groups.items():
+        yield dict(n=n, horizon=horizon, regime=regime, defined_pairs=len(diffs),
+                   shift=fmean(diffs) if diffs else None,
+                   paired_mcse=stdev(diffs)/math.sqrt(len(diffs)) if len(diffs)>1 else None)
+
+
 def write_rows(path, rows):
     rows = iter(rows)
     first = next(rows)
@@ -100,6 +118,8 @@ def main():
     rows = list(trials())
     write_rows(dest / "trials.csv", rows)
     write_rows(dest / "summary.csv", summary(rows))
+    write_rows(dest / "paired.csv", paired_shifts(rows))
+    write_rows(dest / "population.csv", (r for name in REGIMES for r in population_curve(name)))
 
 
 if __name__ == "__main__":

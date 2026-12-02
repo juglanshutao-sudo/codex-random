@@ -7,3 +7,7 @@ Implemented both naive baselines and CSV input. Four device observations with fo
 ## V1 — tied risk sets and matched-cohort simulation
 
 Implemented product-limit steps, exact rectangular integration, explicit unavailable tails, and a latent two-class geometric generator. Checked every ordering of the example by hand-integrated area, plus no-censoring identities, zero-day events, a tail-sum check on the analytic target and malformed inputs. Added 1,920 replicate-condition-horizon observations and 90 aggregation rows. Of the 640 cohort/mechanism pairs, 485 contain at least one day with both events and censors. Reversing the withdrawal rule reversed KM bias at day 12. [Results](../evidence/summary.csv)
+
+## V2 — distinguish finite-cohort error from the limiting effect
+
+The question, method and replication reviewers independently recovered the direction of the bias. Two requested a population comparator and Monte Carlo precision that respects shared cohorts. The protocol now records that “small” independent error had no prespecified numerical acceptance margin. Added an exact rational risk-mass calculation to recover the pooled population limit at every day and the original 50:50 class-standardized target. Paired contrasts match sample size, horizon and seed before aggregation. At n=360 and day 12, both resulting shifts match the independent reviewers' calculation to six decimal places. [Daily oracle](../evidence/population.csv) · [Paired estimates and precision](../evidence/paired.csv)

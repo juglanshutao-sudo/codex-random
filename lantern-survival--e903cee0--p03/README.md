@@ -44,3 +44,15 @@ The sweep crosses two cohort sizes, three horizons and five follow-up rules over
 These are synthetic devices in a discrete two-class population. The design specifies exactly when events and withdrawals are observed. The simulation investigates right censoring with entry at time zero and one type of failure. Generalization to field telemetry would require checking the reporting process, follow-up support and hidden failure risks. The generator gives estimators only observed times and event indicators. [Protocol and three source studies](docs/protocol.md) · [Development record](docs/iterations.md)
 
 Optional figure regeneration uses Matplotlib via `python plot_results.py`.
+
+## Population limit and precision of the shift
+
+At the start of day d, a class with daily failure probability p contributes risk mass 0.5×(1−p)^(d−1)×Pr(C≥d | class). Weight the two failure probabilities by these risk masses, update the pooled survival, and add each day's pre-failure survival to the area. Day 3 withdrawals first change the observed risk set on day 4. The original 50:50 class mixture recovers the target by integrating each class's survival separately and averaging its area. This standardization would need observed classes, their target proportions, independent withdrawal within class and continued observation in each class through the horizon.
+
+| Withdrawal | Infinite-cohort KM bias, day 12 | n=360 KM minus independent, same seed | Paired MCSE |
+| --- | ---: | ---: | ---: |
+| Independent | 0.000 days | Reference | — |
+| Fragile early | +0.411 days | +0.386 days | 0.014 days |
+| Durable early | −0.766 days | −0.750 days | 0.024 days |
+
+The oracle confirms persistence in the specified population. “Small” independent bias in the finite sweep is a descriptive observation. The Monte Carlo uncertainty in a shift uses the 64 within-seed differences. [Population calculation](evidence/population.csv) · [Paired comparisons](evidence/paired.csv)
