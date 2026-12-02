@@ -15,10 +15,12 @@
   "distinct_from_related_projects": [
     "较早词法器是正则最长匹配，本题处理定长 BCD 数值编码与精度"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立评审中",
+  "version": "V1",
   "exploratory": false,
   "review": null,
-  "demo": null,
-  "run": null
+  "demo": "examples/ledger.csv",
+  "run": "python3 -B ledger.py decode examples/layout.json examples/ledger.bin /tmp/ledger.csv",
+  "source_version": "c226069fe535648c0299a12d76666b197b1ecf73",
+  "stages": "evidence/stages.md"
 }

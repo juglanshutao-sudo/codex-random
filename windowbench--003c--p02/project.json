@@ -15,10 +15,17 @@
   "distinct_from_related_projects": [
     "先前不等距周期搜索测日混叠，本题测固定均匀样本的幅值与窗瓣遮蔽"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立复验中",
+  "version": "V3",
   "exploratory": true,
-  "review": null,
-  "demo": null,
-  "run": null
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P02-method.md",
+  "demo": "results/findings.svg",
+  "run": "python3 -B windowbench.py run --out /tmp/windowbench-study",
+  "source_version": "c89f5a2a4036a2170fc91d4ec2dc81167907ccc6",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P02-method.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P02-reproduction.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P02-sources.md"
+  ],
+  "stages": "evidence/stages.md"
 }

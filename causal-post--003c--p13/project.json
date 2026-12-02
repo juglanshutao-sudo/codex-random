@@ -15,10 +15,12 @@
   "distinct_from_related_projects": [
     "先前时钟工具重建已发生事件的偏序；本系统在线缓冲、释放及幂等广播，验证可观察的投递语义"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立评审中",
+  "version": "V1",
   "exploratory": false,
   "review": null,
-  "demo": null,
-  "run": null
+  "demo": "examples/reunion.txt",
+  "run": "python3 -B causal_post.py run examples/reunion.json",
+  "source_version": "3a4387a64d6b0c1251e6fac9aacd6cf81bcb4333",
+  "stages": "evidence/stages.md"
 }

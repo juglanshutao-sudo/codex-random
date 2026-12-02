@@ -15,10 +15,15 @@
   "distinct_from_related_projects": [
     "较早批次负责 BagIt 文件完整性，本题核查采集坐标的空间意义"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立评审中",
+  "version": "V1",
   "exploratory": false,
-  "review": null,
-  "demo": null,
-  "run": null
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P06-practical.md",
+  "demo": "examples/worked/summary.json",
+  "run": "python3 -B screen.py examples/occurrence.txt examples/institutions.csv /tmp/specimen-screen --radius-m 100",
+  "source_version": "f95169c96c3470a6f32f502ed85f4fb4db9339af",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P06-practical.md"
+  ],
+  "stages": "evidence/stages.md"
 }

@@ -15,10 +15,17 @@
   "distinct_from_related_projects": [
     "铁路时刻表冲突没有加权选择与有向换型目标"
   ],
-  "status": "已登记",
-  "version": "立项",
+  "status": "独立复验中",
+  "version": "V3",
   "exploratory": true,
-  "review": null,
-  "demo": null,
-  "run": null
+  "review": "../_lab/batches/20261201-003cd6c1/reviews/P04-method.md",
+  "demo": "examples/bridge.json",
+  "run": "python3 changeover.py solve examples/bridge.json --trace",
+  "source_version": "693fb910e3f45fe96449ce49b92bd67871d4537a",
+  "reviews": [
+    "../_lab/batches/20261201-003cd6c1/reviews/P04-method.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P04-reproduction.md",
+    "../_lab/batches/20261201-003cd6c1/reviews/P04-sources.md"
+  ],
+  "stages": "evidence/stages.md"
 }
