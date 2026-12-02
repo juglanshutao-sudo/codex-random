@@ -1,0 +1,186 @@
+{
+  "scope": "Original 70 batches only. These are scoped project results, never complete deep verification of all 16 projects in any batch.",
+  "owner_usage_hold": true,
+  "main_repairs_and_inherited_merges": [
+    {
+      "batch": "20261201-atlas-6e2fc8",
+      "pr": 8,
+      "merge": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+      "verified_main_blob": "01e8d927728feb49ee5c6cff87e47587cc38f00b",
+      "evidence_class": "Dot-coordinated scoped repair"
+    },
+    {
+      "batch": "20261201-c7149f02",
+      "pr": 9,
+      "merge": "ffc799c6f9ac7059c8b19f51bfd679052fa3cca9",
+      "verified_main_blob": "6d53fd24e93d896e203e996749e3062f4f11cafd",
+      "evidence_class": "Dot-coordinated scoped repair"
+    },
+    {
+      "batch": "20261201-a27f6d49",
+      "pr": 10,
+      "merge": "9ad3661446ff9ebe8a4cdf4476a9cb39c3783c71",
+      "verified_main_blob": "8fe0c15fc2fa5c38c4001527122fb3089eb00edc",
+      "evidence_class": "Dot-coordinated scoped repair"
+    },
+    {
+      "batch": "20261202-3eeb2655",
+      "pr": 11,
+      "merge": "c1f5c7923a524167cfa536bb393e26ff6a3187db",
+      "verified_main_blob": "eab7a975456c72f4bbdbe48dd7c49f16349d0377",
+      "evidence_class": "reused earlier independent receipt; reread final Main"
+    },
+    {
+      "batch": "20261201-atlas-6e2fc8",
+      "pr": 12,
+      "merge": "dbb17f2dcd6e76b9435fd3e01cbc7dccbdd3edd2",
+      "verified_main_blob": "a77d47fb8ee9896a15b61ed335e65ceab4403082",
+      "evidence_class": "reused earlier independent receipt; reread final Main"
+    },
+    {
+      "batch": "20261201-3b56c536",
+      "pr": 13,
+      "merge": "889b047cb40efaddc849bfcf20700a56d5507b3e",
+      "evidence_class": "scoped repair, previously verified"
+    },
+    {
+      "batch": "20261202-bcb7c28963",
+      "pr": 14,
+      "merge": "6a9ed0c60612a03f514b80f1b1f437002fcb7355",
+      "evidence_class": "scoped repair, previously verified"
+    },
+    {
+      "batch": "20261201-8c7d55fa",
+      "pr": 15,
+      "merge": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+      "evidence_class": "scoped repair, previously verified"
+    },
+    {
+      "batch": "20261201-228c491e5f",
+      "scope": "P10 Blocking Folio stale save",
+      "candidate": "b54b0a97ab428b8d611d97a266bc2a119585fb67",
+      "state": "scoped-repair-delivered",
+      "pr": 16,
+      "merge": "436ec0b8cd312866dffca63d97bc39883b2d591d",
+      "evidence": "Independent baseline/candidate transaction harness reproduced loss and preserved A, stale rejection, legacy migrations, export codec, aborted writes and 10 one-winner races; 13 existing Node checks. Owner Chromium and Firefox. Main app.js and archive.js blobs match. No independent browser runtime."
+    },
+    {
+      "batch": "20261201-a93e6c",
+      "scope": "P16 Graft Table corrupt-primary recovery",
+      "candidate": "b9e567eb8682da169b7ac5849441ce4f446aa3a8",
+      "state": "scoped-repair-delivered",
+      "pr": 17,
+      "merge": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+      "evidence": "Independent baseline/candidate action handlers reproduced lost four-move mirror and verified candidate exact bytes, opened recovery, fifth move, aborted sixth, legacy and normal play. Existing Node test counts 5+960+960 per pin. Owner Chromium. Main UI and entry blobs match. No independent browser runtime."
+    },
+    {
+      "batch": "20261201-33f78d6c",
+      "scope": "Bridgecut Studio P10 save/reopen",
+      "state": "scoped-repair-delivered",
+      "candidate": "dd3a5d77863c0ddb1b68f7c3ffd8b0fcdaf104ab",
+      "pr": 18,
+      "merge": "991f86260edd8eef744fc55a9da8bb21613a309f",
+      "evidence": "Independent Node ran exact baseline and candidate handlers and geometry. All five checkpoints reopened at candidate, three over 3,000 rejected on old. Exact 3,000,000 UTF-8 byte boundary, no stale overwrite, quota fallback and SVG bytes verified. Owner Chromium and offline run. Main studio.js and offline.zip blobs match."
+    },
+    {
+      "batch": "20261202-7e32a9",
+      "scope": "Hankel Decay P01",
+      "merge": "abd80ab3a1d67ae71c59b75522767fde233e58b2",
+      "verified_main_blob": "0e140100fd5d8ba22a8201bbfecab38d32c00d75",
+      "evidence_class": "Inherited merge, independent 1,536 synthetic trials and 7 tests, prior filesystem evidence not rerun independently"
+    }
+  ],
+  "owner_read_only_results_independently_accepted": [
+    {
+      "batch": "20261201-88bbedb1",
+      "scope": "P09 Counterseal four-step proof",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original owner Chromium generated PNG 760×540, hash a19e0ddc57f86862a821caaf4ee3be74d1a7b50d767c1abc501ad96923f03617. Independent real app handlers and Canvas model assert symbols, ordering and PNG download wiring. Browser raster independently untested."
+    },
+    {
+      "batch": "20261201-b50fa832",
+      "scope": "P09 Orpheum alternate cast",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original owner Chromium imports and replays case 03. Independent Node and direct fixture replay agree 46 commands/18 GO, Yu 18/18 and 3/3, Li 12/18 and 1/3. Mobile and independent browser runtime not verified."
+    },
+    {
+      "batch": "20261201-6e0609a3",
+      "scope": "P10 Cushion Run",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Original desktop Chromium plus independent pinned actual Node tests and witness replay. Upper rail y=11, stops (664.323071,126.575722); direct second shot without own rail reaches same point and is rejected. No mobile or other stages claimed."
+    },
+    {
+      "batch": "20261201-f032a235",
+      "scope": "P09 Whisper Table",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Owner Chromium imports and exports exact winning replay and reproduces Ruby to Cleo leak; independent pinned engine 6/6, three delivered/repeat ticks, leak remains losing despite deadlines, no same-beat relay, repeat grants no sending rights; 132-byte serializer output equals pinned fixture."
+    },
+    {
+      "batch": "20261201-fd6c785e3e",
+      "scope": "P12 Echo Conservatory",
+      "state": "scoped-read-only-verification-accepted",
+      "evidence": "Owner and separate independent CLI rerun: look/pulse/undo restores 4/8 and silence after 3/7, same tile prevents movement; exact match for 7 rooms and 41 beats, SHA-256 6d116207365ac48a05f5797938fe47d5ed790d47181f4bb9814aceebb067df64."
+    }
+  ],
+  "independent_review_only": {
+    "baseline": "9e8fb3fea3cd0077ddff8a890b8120a559c1eb6d",
+    "environment": "Independent engine/app harness and oracle runs. No actual browser layout or original-owner completion for these eight.",
+    "rows": [
+      {
+        "batch": "20261201-deda2bae",
+        "project": "Bearoff Club",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned probe covered dice maxima, forced higher die, oversize and 80 endgames. Actual app handlers opened 4/1, replayed and reopened exact save with simulated DOM/storage."
+      },
+      {
+        "batch": "20261201-cedar9ac7",
+        "project": "Kiln Shelf",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned certificate and real app callbacks in harness: 3 row east edges then 3 column south edges, clearing old; A2 costs zero, three-step solution earns three stars. Existing original draft preserved."
+      },
+      {
+        "batch": "20261201-55f5acddbf",
+        "project": "Quarterfall",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned Node study and custom comparison: lane 3 wins before tilt, lane 4 draws with double line after tilt, live state unchanged."
+      },
+      {
+        "batch": "20261202-ef739a",
+        "project": "Terrace Herd",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned oracle byte-exact; C2→C3 uniquely wins within horizon, 10 defenses and 13 winning replies. No verified owner turn."
+      },
+      {
+        "batch": "20261201-ece7f16465",
+        "project": "Oven Tide",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned replay 12 rounds/4 deliveries; actual handlers import shift 2, preview/cancel make zero writes, confirm replaces only that shift; bake before temperature change."
+      },
+      {
+        "batch": "20261201-003cd6c1",
+        "project": "Emberline",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned rules and actual handlers: three sites/325, all-wait loses D3 in round 3, replay/trial leave best and live save unchanged."
+      },
+      {
+        "batch": "20261201-7ef6eccb27",
+        "project": "Jury Carousel",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned engine matching ballots, one exchange, codec round-trip and invalid cases; same final seats yield 2 vs 4 yes votes."
+      },
+      {
+        "batch": "20261202-8fd9f3ac07",
+        "project": "Faultline Duel",
+        "state": "independent-scope-pass-owner-not-completed",
+        "summary": "Pinned oracle and strategy, third mistake identified, replies checked; actual app handler preserves save on malformed or unknown imports, engine rejects fixed seam."
+      }
+    ]
+  },
+  "counts": {
+    "merged_scopes": 12,
+    "distinct_merged_batches": 11,
+    "owner_read_only_batches": 5,
+    "terminal_scope_batches": 16,
+    "original_batches": 70
+  }
+}
