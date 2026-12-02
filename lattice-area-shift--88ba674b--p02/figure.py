@@ -27,7 +27,8 @@ def plot(folder, output):
         ax.tick_params(axis='both', length=0, pad=6)
     teal, ochre = '#076960', '#b76519'
     fig.text(.045,.914,'Turning a thin strip changes grid precision',size=21,weight='bold')
-    fig.text(.046,.854,'Equal point budgets   /   4,096 independent translations or draws per method and condition',
+    repeats = len(groups[0][1]['lattice'])
+    fig.text(.046,.854,f'Equal point budgets   /   {repeats:,} independent translations or draws per method and condition',
              size=11,color='#405354')
     ratios.set_title('Variance relative to IID', loc='left', fontsize=13, weight='bold', pad=12)
     ratios.axvline(1,color='#78827c',lw=1,ls='--')
@@ -36,8 +37,15 @@ def plot(folder, output):
         labels.append(f"{case.m}  /  " + (f'strip {case.angle:g}°' if case.shape=='rect' else 'disk'))
         for row, color, marker, delta in zip(summarize(case,samples)[1:],(teal,ochre),('o','s'),(-.11,.11)):
             ratio = row['ratio']
-            ratios.errorbar(ratio, i+delta, xerr=[[ratio-row['lower95']],[row['upper95']-ratio]],
-                            color=color, marker=marker, ms=5, capsize=3, lw=1.6)
+            if ratio is None or ratio <= 0:
+                ratios.text(.02, i+delta, 'undefined' if ratio is None else '0',
+                            transform=ratios.get_yaxis_transform(), color=color, fontsize=8)
+                continue
+            lo, hi = row['lower95'], row['upper95']
+            ratios.plot(ratio, i+delta, color=color, marker=marker, ms=5)
+            if lo is not None and hi is not None and lo > 0:
+                ratios.hlines(i+delta, lo, hi, color=color, lw=1.6)
+                ratios.plot([lo, hi], [i+delta]*2, '|', color=color, ms=6)
     ratios.set(yticks=range(6),yticklabels=labels,xscale='log',xlabel='Sample variance / IID sample variance')
     ratios.invert_yaxis()
     ratios.set_xticks([.03,.1,.3,1,3,10],labels=['.03','.1','.3','1','3','10'])
@@ -65,4 +73,7 @@ if __name__ == '__main__':
     p.add_argument('folder',type=Path)
     p.add_argument('output',type=Path)
     args=p.parse_args()
-    plot(args.folder,args.output)
+    try:
+        plot(args.folder,args.output)
+    except (ValueError, OSError, KeyError) as exc:
+        p.exit(2, f'error: {exc}\n')
