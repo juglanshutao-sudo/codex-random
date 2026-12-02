@@ -1,0 +1,16 @@
+# Production notebook
+
+## V0 · Can the row carry a note?
+
+The fixture placed one post at the top of two 3–4–5 triangles, with a six-metre direct route. The reflection arrived at 29.154519 ms. Depositing a unit hit at 48 kHz put weight on samples 1399 and 1400. The amplitude centroid recovered 1399.416909621. A separate one-sided uniform row increased the neighboring arrival interval from 0.1874 to 2.0843 ms. This established the digital placement and showed why the far end can give a lower pitch. Reproduce with `python -m evidence.v0`. [Captured output](evidence/V0.txt)
+
+## V1 · Three scenes and a listener's edition
+
+Wrote, timed and synthesized three original percussion scenes. Exported three stereo masters and six level-matched studies, score JSON, printable maps and playback playlist. Full WAV regeneration uses the same score and gain. Performed second-movement cue correction after comparing the reduced cycle to its six-event parent. The printed map was rasterized and the three pages inspected.
+
+* Ran `python render.py --format mp3 --out listen` and `python render.py --out /tmp/d79-p11/pcm`. Full-file stereo levels for both renders appear in [the render log](evidence/V1-render.txt).
+* Six automated checks cover geometry, fractional placement, route interpolation, PCM recombination, invalid routes, saved/edited score reproduction, existing outputs and a mid-render release overrun. The last case verifies removal of staged partial files. [Test log](evidence/V1-tests.txt)
+* Decoded every shipped MP3 to interleaved stereo PCM. ffplay separately ran timed excerpts of each file through SDL's disk audio device. Captured channel levels from the playback sink distinguish each mix from its two studies. All nine files have side-channel energy; no decoded peaks hit full scale. [Decode and actual player output](evidence/V1-playback.txt)
+* This environment supplied a file-backed audio device. Physical headphone monitoring and subjective listener reports remain unverified. The playback check documents decoded sound and signal arriving at the player output.
+
+Verification dependencies are FFmpeg, ffprobe and ffplay with the SDL disk driver; these are separate from the listening edition itself. The saved scores, synthesis and geometry were authored for this edition. No recordings, melodies or figures were copied from the research sources.
