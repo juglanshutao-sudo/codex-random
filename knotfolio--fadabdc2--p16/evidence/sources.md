@@ -14,3 +14,8 @@ These observations come from public first-hand instructions and reference docume
 The four symbols in [potter-pass.json](inputs/potter-pass.json) are our numerical transcription of the first two described hand passes in Potter's tutorial. With A–E left to right, E crosses over D, then under C. A crosses over B, then under E. The expected end is B E A C D. Colors, names and the serialization are original. The linked author's words, illustrations and photographs are not embedded.
 
 The [Undertow score](../examples/undertow.json) is an original 28-crossing composition for five labeled cords. Flood advances from both margins, Slack water breaks the rhythm and carries a turn over the page seam, Ebb restores the outer-pass pattern, and Landfall ends off the starting order. The project includes no third-party art, data tables or fonts. PDF readers use fonts embedded by the installed renderer; SVG files request locally available typefaces.
+
+
+## Recovery comparison
+
+NRICH asks how often the bottom of a plait repeats its appearance. The V3 recovery example gives that question an operational test: the same five labeled ends occur at two distinct positions, with different visible last crossings and different next moves. The finder retains both until the maker supplies another observation. Waddington's four-color, five-strand example motivates tagging the physical identities before using the finder. A software-generated bookmark records the selected state of the score. Actual handling of a partially braided sample was outside the available workspace.

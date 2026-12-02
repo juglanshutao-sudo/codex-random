@@ -53,7 +53,7 @@ def strand(parent, x1, x2, y, code, palette, face=False, height=40):
     add(parent, "path", **attrs, stroke=palette[code], stroke_width=4.6)
 
 
-def render_sheet(score, events, initial, page, pages, direction, total):
+def render_sheet(score, events, initial, page, pages, direction, total, origins):
     outgoing = events[-1].after if events else initial
     root = ET.Element("svg", {
         "xmlns": "http://www.w3.org/2000/svg", "width": "210mm", "height": "297mm",
@@ -78,7 +78,7 @@ def render_sheet(score, events, initial, page, pages, direction, total):
          14, RUST, MONO, text_anchor="end", font_weight="bold")
     line(root, 44, 76, 750, 76, DARK, 1.5)
     text(root, 41, 142, name, fit(name, 65, 700, 1), family=SERIF)
-    instruction = ("Start at the loose ends. Lift the named top cord and slide the crossing apart."
+    instruction = ("Keep the original face up. From the loose end, lift the top cord and slide the crossing apart."
                    if returning else "Anchor the cords. Work down the chart, making one crossing on each row.")
     text(root, 45, 174, instruction, 15)
     threads = score["threads"]
@@ -95,10 +95,10 @@ def render_sheet(score, events, initial, page, pages, direction, total):
         text(root, x + 25, y, label, fit(label, 14, cell-31, 0.63),
              family=MONO, font_weight="bold")
     line(root, 44, 258, 750, 258, DARK, 1.1)
-    tag(root, 44, 283, "STEP")
+    tag(root, 44, 283, "UNDO / M" if returning else "STEP")
     tag(root, 115, 283, "CORD CHART  /  READ DOWN")
     tag(root, 437, 283, "HAND MOVEMENT")
-    tag(root, 616, 283, "SECTION")
+    tag(root, 616, 283, "MAKE SECTION" if returning else "SECTION")
     line(root, 44, 296, 750, 296)
     spacing = min(56, 294 / (n-1))
     xs = [round(257 + (i - (n-1)/2) * spacing, 2) for i in range(n)]
@@ -115,8 +115,13 @@ def render_sheet(score, events, initial, page, pages, direction, total):
         y = top + k * 40
         line(root, 44, y, 92, y)
         line(root, 425, y, 750, y)
-        text(root, 44, y + 25, f"{e.number:02}", 15, family=MONO)
+        source = origins[k] if returning else e
+        text(root, 44, y + (16 if returning else 25), f"{e.number:02}", 15, family=MONO)
         group = add(root, "g", data_step=e.number, data_over=e.over)
+        if returning:
+            group.set("data-make-step", str(source.number))
+            group.set("data-make-pass", str(source.repeat))
+            text(root, 44, y + 32, f"M {source.number}", 11, RUST, MONO, **{"class": "make-row"})
         for pos, code in enumerate(state):
             if code != e.over:
                 strand(group, xs[pos], xs[e.after.index(code)], y, code, palette)
@@ -127,7 +132,7 @@ def render_sheet(score, events, initial, page, pages, direction, total):
         text(root, 539, y + 24, f"{src} → {dst}", 13, QUIET, MONO)
         if e.entering or k == 0:
             text(root, 616, y+17, e.section, fit(e.section, 14, 131, .61), family=MONO, font_weight="bold")
-            text(root, 616, y+32, f"pass {e.repeat}", 11, QUIET, MONO)
+            text(root, 616, y+32, f"pass {source.repeat}", 11, QUIET, MONO)
         state = e.after
     bottom = top + 40 * len(events)
     if not events:
@@ -146,7 +151,7 @@ def render_sheet(score, events, initial, page, pages, direction, total):
     line(root, 44, 979, 750, 979, DARK, 1.2)
     tag(root, 44, 1006, "READING THE SCORE")
     text(root, 44, 1034, "The first letter passes on top. Lane numbers run left to right.", 15)
-    hint = ("Keep the original face up as you undo each crossing from the free end."
+    hint = ("M gives the original make row. Section and pass refer to the make sheet."
             if returning else "Tag matching colors with their letters before you start.")
     text(root, 44, 1058, hint, 15)
     line(root, 44, 1074, 750, 1074)

@@ -133,7 +133,7 @@ def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def write_pass(directory, score, events, start, direction):
+def write_pass(directory, score, events, start, direction, origins=None):
     directory.mkdir()
     with (directory / "ledger.tsv").open("w", encoding="utf-8", newline="") as ledger, \
             (directory / "threads.tsv").open("w", encoding="utf-8", newline="") as thread_log:
@@ -152,12 +152,24 @@ def write_pass(directory, score, events, start, direction):
         for track in per_cord.values():
             tracks.writerows(track)
 
+    if origins is not None:
+        with (directory / "crosswalk.tsv").open("w", encoding="utf-8", newline="") as stream:
+            lookup = csv.writer(stream, delimiter="\t", lineterminator="\n")
+            lookup.writerow(("unmake_step", "unmake_sheet", "unmake_pass", "make_step",
+                             "make_sheet", "section", "make_pass"))
+            for undo, source in zip(events, origins):
+                lookup.writerow((undo.number, (undo.number-1)//PAGE_ROWS+1, undo.repeat,
+                                 source.number, (source.number-1)//PAGE_ROWS+1,
+                                 source.section, source.repeat))
+
     page_count = max(1, math.ceil(len(events) / PAGE_ROWS))
     for i in range(page_count):
         offset = PAGE_ROWS * i
         incoming = events[offset - 1].after if offset else start
         group = events[offset:offset + PAGE_ROWS]
-        page = render_sheet(score, group, incoming, i + 1, page_count, direction, len(events))
+        page_origins = origins[offset:offset + PAGE_ROWS] if origins is not None else []
+        page = render_sheet(score, group, incoming, i + 1, page_count,
+                            direction, len(events), page_origins)
         (directory / f"sheet-{i + 1:04}.svg").write_text(page, encoding="utf-8")
     return page_count
 
@@ -184,7 +196,7 @@ def build(source, destination):
         staging = Path(temp) / "folio"
         staging.mkdir()
         pages = write_pass(staging / "make", score, forward, start, "make")
-        write_pass(staging / "unmake", score, backward, finish, "unmake")
+        write_pass(staging / "unmake", score, backward, finish, "unmake", forward[::-1])
         dump(staging / "inverse.json", inverse)
         dump(staging / "manifest.json", dict(title=score["title"], crossings=len(forward),
              pages_per_direction=pages, start=start, finish=finish, restored=restored,
