@@ -26,18 +26,22 @@ function bead(d){return '<span class="bead c'+d+'" aria-label="'+names[Number(d)
 function beads(s){return '<span class="beads">'+[...s].map(bead).join("")+'</span>';}
 function render(){
   const phase=Wick.phase(log),active=phase==="playing",n=log.turns.length;
-  $("seed").textContent="#"+log.seed;$("rounds").textContent=n+" / "+Wick.limit+" 幕";
+  $("seed").textContent="#"+log.seed;$("rounds").textContent="已猜 "+n+" / "+Wick.limit;
   $("remaining").textContent=(log.turns.at(-1)?.remaining??1296).toLocaleString("en-US");
   $("draft-title").textContent=active?"第 "+(n+1)+" 幕 · 排珠":phase==="won"?"猜中了，谢幕！":"八幕已尽，揭晓珠序";
   $("stage-caption").textContent=active?"点选彩珠，或先点珠位回改":"幕后珠序 · 场次 #"+log.seed;
+  const last=log.turns.at(-1);
+  $("last-note").hidden=!last;
+  if(last) $("last-note").textContent="上幕 · "+last.exact+" 同位，"+last.near+" 异位　|　剩 "+last.remaining+" 种";
   const slots=active?draft:[...Wick.secret(log.seed)];
   $("sockets").innerHTML=slots.map((d,i)=>'<button class="socket '+(active&&i===cursor?"active":"")+'" data-slot="'+i+'" '+(active?'aria-pressed="'+(i===cursor)+'"':'disabled')+' aria-label="第 '+(i+1)+' 位，'+(d?names[Number(d)-1]:"空")+'"><small>0'+(i+1)+'</small>'+(d?bead(d):'<span class="vacant">·</span>')+'</button>').join("");
   $("controls").hidden=!active;$("submit").disabled=draft.includes("");
   $("hint-box").hidden=!hintGuess;
   if(hintGuess) {
     const pool=Wick.candidates(log.turns);
-    const worst=Math.max(...Wick.distribution(pool,hintGuess));
-    $("hint-box").innerHTML='试排 '+beads(hintGuess)+'。在当前线索下，无论得到哪种反馈，最多剩 '+worst+' 种。<br><button id="adopt">填入这串</button>';
+    const worst=Wick.forecast(pool,hintGuess).worst;
+    const purpose=pool.includes(hintGuess)?"这串也是候选答案。":"这串已排除，用来区分剩余候选。";
+    $("hint-box").innerHTML='试排 '+beads(hintGuess)+'。在当前线索下，无论得到哪种反馈，最多剩 '+worst+' 种。'+purpose+'<br><button id="adopt">填入这串</button>';
     $("adopt").onclick=()=>{draft=[...hintGuess];cursor=3;hintGuess="";render();persist();};
   }
   $("log").innerHTML=n?log.turns.map((t,i)=>'<div class="entry"><span class="ordinal">'+String(i+1).padStart(2,"0")+'</span>'+beads(t.guess)+'<span class="marks" aria-label="同位 '+t.exact+'，异位 '+t.near+'"><b>'+t.exact+'</b> / '+t.near+'</span></div>').join(""):'<p class="empty">提交第一串珠序后，这里会记下同位、异位和剩余候选。</p>';
@@ -61,8 +65,38 @@ function submit(){
 function dialog(html){$("dialog-content").innerHTML=html;if(!modal.open)modal.showModal();}
 function showReplay(){
   const t=archive.turns[step-1],n=archive.turns.length;
-  dialog('<p class="eyebrow">VERIFIED REPLAY</p><h2>逐幕回看</h2><p>场次 #'+archive.seed+' · '+(Wick.phase(archive)==="won"?"已解":Wick.phase(archive)==="lost"?"八幕未解":"进行中")+'</p><div class="analysis-box"><strong>'+(step?"第 "+step+" 幕":"开场")+'</strong><p>'+(t?beads(t.guess)+'　同位 '+t.exact+' / 异位 '+t.near:'六色四位，允许重复。')+'</p><span>本幕之后剩 '+(t?t.remaining:1296)+' 种</span></div><p><button id="prev" '+(!step?"disabled":"")+'>上一幕</button> <button id="next" '+(step===n?"disabled":"")+'>下一幕</button>　'+step+' / '+n+'</p>');
-  $("prev").onclick=()=>{step--;showReplay();};$("next").onclick=()=>{step++;showReplay();};
+  const history=archive.turns.slice(0,step);
+  const pool=Wick.candidates(history);
+  const finished=t?.exact===4 || step===Wick.limit;
+  dialog(`
+    <p class="eyebrow">VERIFIED REPLAY</p><h2>逐幕回看</h2>
+    <p>场次 #${archive.seed} · 已核验 ${n} 幕</p>
+    <div class="analysis-box">
+      <strong>${step?"第 "+step+" 幕":"开场"}</strong>
+      <p>${t?beads(t.guess)+"　同位 "+t.exact+" / 异位 "+t.near:"六色四位，允许重复。"}</p>
+      <span>本幕之后剩 ${pool.length} 种</span>
+    </div>
+    <p><button id="prev" ${!step?"disabled":""}>上一幕</button>
+      <button id="next" ${step===n?"disabled":""}>下一幕</button>　${step} / ${n}</p>
+    ${finished?"":`<details id="try-branch"><summary>换一串会怎样？</summary>
+      <p>只用截至本幕的线索，预演下一串可能收到的全部反馈。</p>
+      <form id="branch-form"><label for="branch-code">试排四位珠序</label>
+      <input id="branch-code" inputmode="numeric" maxlength="4" placeholder="例如 1122" autocomplete="off">
+      <button type="submit">预演分支</button></form>
+      <div id="branch-result" role="status"></div></details>`}`);
+  $("prev").onclick=()=>{step--;showReplay();};
+  $("next").onclick=()=>{step++;showReplay();};
+  if(!finished) $("branch-form").onsubmit=e=>{
+    e.preventDefault();
+    const guess=$("branch-code").value.trim();
+    if(!/^[1-6]{4}$/.test(guess)){
+      $("branch-result").textContent="请输入四位数字，每位在 1 到 6 之间。";
+      return;
+    }
+    const {sizes,worst,expected}=Wick.forecast(pool,guess);
+    const lines=sizes.map((n,i)=>n?`<tr><td>${Math.floor(i/5)} / ${i%5}</td><td><i style="width:${100*n/worst}%"></i></td><td>${n}</td></tr>`:"").join("");
+    $("branch-result").innerHTML=`<p>最坏剩 <b>${worst}</b> 种；各候选等可能时平均剩 <b>${expected.toFixed(1)}</b> 种。</p><table class="branches"><thead><tr><th scope="col">同位 / 异位</th><th></th><th scope="col">候选数</th></tr></thead><tbody>${lines}</tbody></table>`;
+  };
 }
 $("palette").innerHTML=names.map((name,i)=>'<button class="color-key" data-color="'+(i+1)+'">'+bead(String(i+1))+name+'</button>').join("");
 $("palette").onclick=e=>{const b=e.target.closest("[data-color]");if(b)place(b.dataset.color);};
@@ -71,9 +105,12 @@ $("erase").onclick=erase;$("submit").onclick=submit;
 $("hint").onclick=()=>{hintGuess=Wick.hint(Wick.candidates(log.turns));render();};
 document.addEventListener("keydown",e=>{
   if(modal.open||e.ctrlKey||e.metaKey||e.altKey||Wick.phase(log)!=="playing")return;
-  if(/^[1-6]$/.test(e.key)){e.preventDefault();place(e.key);}
+  if(/^[1-6]$/.test(e.key)){
+    e.preventDefault();place(e.key);
+    if(!draft.includes(""))$("submit").focus({preventScroll:true});
+  }
   else if(e.key==="Backspace"){e.preventDefault();erase();}
-  else if(e.key==="Enter"&&(e.target===document.body||e.target.closest("#stage"))&&(!e.target.closest("button")||e.target.closest("[data-slot],[data-color],#submit"))){e.preventDefault();submit();}
+  else if(e.key==="Enter"&&e.target===document.body){e.preventDefault();submit();}
 });
 $("rules").onclick=()=>dialog('<h2>怎么玩</h2><p>排出四颗珠子后提交。同色可以多次出现。每次查询消耗一幕，八幕内四位全部猜中即胜。</p><p><b>同位</b>表示颜色和位置都对。<b>异位</b>表示颜色正确但位置不同。每颗珠只计一次，反馈不指出具体位置。</p><div class="analysis-box">若幕后为 1122，排 1111 得同位 2、异位 0；排 2211 得同位 0、异位 4。</div><p>推理提示只用过往反馈。两人输入同一场次便可各自挑战同一珠序。</p>');
 $("new").onclick=()=>{

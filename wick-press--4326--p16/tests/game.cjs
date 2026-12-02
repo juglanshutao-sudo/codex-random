@@ -24,3 +24,19 @@ const pool=w.narrow(w.codes,"1122",5);
 assert.equal(pool.length,256);
 assert.equal(w.distribution(pool,"1344").reduce((a,b)=>a+b),256);
 console.log("种子极值、重复色、胜负八幕、胜后续写、三类记录篡改、非法码及候选分桶通过。");
+// Paper's three-observation example prepares a seven-candidate state.
+// No surviving candidate separates all seven, but an excluded probe does.
+const seven=w.candidates([
+  {guess:"1122",exact:1,near:0},
+  {guess:"1344",exact:0,near:1},
+  {guess:"3526",exact:1,near:2}
+]);
+assert.equal(seven.length,7);
+assert.equal(w.forecast(seven,w.candidateHint(seven)).worst,2);
+assert.equal(w.hint(seven),"1462");
+assert.equal(w.forecast(seven,"1462").worst,1);
+assert(!seven.includes("1462"));
+const blind=w.forecast(pool,"1344");
+assert.equal(blind.sizes[1],44);
+assert.equal(blind.sizes.reduce((sum,n)=>sum+n),256);
+console.log("七候选难例：候选内最坏剩 2，候选外探针 1462 将七种可能完全分开；公开分支总数与候选池一致。");

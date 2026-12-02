@@ -35,7 +35,7 @@ SUITES = {
     "P13": [DISCOVER, "python3 lantern.py fit fixtures/federalist.jsonl reproduced", "diff -qr evidence/edition reproduced", "python3 lantern.py predict reproduced/model.json.gz --input fixtures/unseen.jsonl > projections.jsonl", "cmp projections.jsonl evidence/new-projections.jsonl", "python3 stability.py fixtures/federalist.jsonl reproduced > stability.json", "cmp stability.json evidence/stability.json"],
     "P14": [DISCOVER, "python3 stable_pair.py partners fixtures/partner-gap.json A --side left > partners.json", "cmp partners.json evidence/partners.json"],
     "P15": [DISCOVER, "python3 beat.py examples/decade.net examples/decade.json --vcd counter.vcd > counter.csv", "cmp counter.csv evidence/decade.csv", "python3 tests/read_wave.py counter.csv counter.vcd", "python3 tests/hdl_reference.py"],
-    "P16": ["node tests/probe.cjs", "node tests/game.cjs", BROWSER],
+    "P16": ["node tests/probe.cjs --full", "node tests/game.cjs", "node tests/strategies.cjs > strategies.json", "cmp strategies.json evidence/strategies.json", BROWSER],
 }
 
 

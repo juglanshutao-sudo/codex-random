@@ -71,7 +71,7 @@ const Wick = (() => {
     for(const item of pool) sizes[row[indexes.get(item)]]++;
     return Array.from(sizes);
   }
-  function hint(pool) {
+  function candidateHint(pool) {
     if(pool.length===1) return pool[0];
     if(pool.length===codes.length) return "1122";
     let best=pool[0], worst=Infinity;
@@ -81,6 +81,31 @@ const Wick = (() => {
     }
     return best;
   }
-  return {codes,feedback,limit,secret,fresh,phase,narrow,candidates,play,verify,distribution,hint};
+  // Compare all legal probes. Among equal worst buckets prefer a possible
+  // solution, then the smallest code in the usual digit order.
+  function hint(pool) {
+    if(pool.length<=2) return pool[0];
+    if(pool.length===codes.length) return "1122";
+    const ids=pool.map(c=>indexes.get(c)), possible=new Set(pool);
+    let best=pool[0], bound=pool.length;
+    for(const guess of codes) {
+      const row=table(guess), buckets=new Uint16Array(21);
+      let peak=0;
+      for(const id of ids) {
+        const size=++buckets[row[id]];
+        if(size>peak) peak=size;
+        if(peak>bound) break;
+      }
+      if(peak<bound || (peak===bound && possible.has(guess) && !possible.has(best))) {
+        bound=peak;best=guess;
+      }
+    }
+    return best;
+  }
+  function forecast(pool,guess) {
+    const sizes=distribution(pool,guess);
+    return {sizes,worst:Math.max(...sizes),expected:sizes.reduce((s,n)=>s+n*n,0)/pool.length};
+  }
+  return {codes,feedback,limit,secret,fresh,phase,narrow,candidates,play,verify,distribution,hint,candidateHint,forecast};
 })();
 if(typeof module !== "undefined") module.exports=Wick;

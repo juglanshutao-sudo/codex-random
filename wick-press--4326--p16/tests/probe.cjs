@@ -15,7 +15,8 @@ function consume(a,b) {
   }
   return exact*5+elsewhere;
 }
-const small=codes.filter(s=>/^[123]+$/.test(s));
+const full=process.argv.includes("--full");
+const small=full?codes:codes.filter(s=>/^[123]+$/.test(s));
 let pairs=0;
 for(const a of small) for(const b of small) {
   assert.equal(feedback(a,b),consume(a,b));
@@ -24,4 +25,4 @@ for(const a of small) for(const b of small) {
 assert.equal(feedback("2532","3523"),7);
 assert.equal(feedback("1122","1111"),10);
 assert.equal(feedback("1122","2211"),4);
-console.log(pairs+" 个三色四位有序对与逐珠划销法一致；论文重复色样例精确 1、异位 2。");
+console.log(pairs+" 个"+(full?"六色":"三色")+"四位有序对与逐珠划销法一致。论文重复色样例精确 1、异位 2。");
