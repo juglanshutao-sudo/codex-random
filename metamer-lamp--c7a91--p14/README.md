@@ -62,3 +62,5 @@ python tests/browser.py
 | V3 | 为补足换灯后固定反射曲线不能解释 XYZ 差异的教学缺口，增加六段带符号贡献、X/Y/Z 选择和逐纳米 CSV 列。按浏览器导出数据独立计算每波长贡献及三组分的全部 18 个波段。18 行参考值、当前值、变化量与表格均在 0.000501 以内，三个总变化与原积分的 XYZ 差在 10⁻⁹ 以内。实际恢复包含 X 贡献视图的 JSON，并用 390px 触摸切到 Y；D65/A 切换前后反射率曲线路径一致。 | [桌面贡献](evidence/desktop-contributions.png) · [手机贡献](evidence/mobile-contributions.png) · [分段原始数值与操作记录](evidence/browser.json)。实测使用桌面 Chromium 和手机尺寸触摸模拟；未进行校准物理灯箱或实体手机测量。 |
 
 设计选择见[四个方向及取舍](evidence/design.md)。演示源在 index.html、style.css、src/app.mjs，模型与可移植文件格式在 src/color.mjs。
+
+[最终独立复验与首轮问题记录](reviews/README.md)
