@@ -1,0 +1,111 @@
+{
+  "takes": 6,
+  "summary": {
+    "learned": {
+      "true_pairs": 30,
+      "reference_pairs": 31,
+      "predicted_pairs": 31,
+      "exact_takes": 5,
+      "pair_f1": 0.967741935483871
+    },
+    "baseline": {
+      "true_pairs": 29,
+      "reference_pairs": 31,
+      "predicted_pairs": 31,
+      "exact_takes": 4,
+      "pair_f1": 0.9354838709677419
+    }
+  },
+  "by_take": [
+    {
+      "piece": "quarry-echo",
+      "take": "repeated pitch, late omission",
+      "reference": "MMDMMM",
+      "learned": {
+        "path": "MMDMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      },
+      "baseline": {
+        "path": "MDMMMM",
+        "wrong_links": 2,
+        "missed_links": 2
+      }
+    },
+    {
+      "piece": "glass-thread",
+      "take": "ornament and wrong note",
+      "reference": "MMIMMMM",
+      "learned": {
+        "path": "MMIMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      },
+      "baseline": {
+        "path": "MMIMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      }
+    },
+    {
+      "piece": "pine-step",
+      "take": "missing first score note",
+      "reference": "DMMMMM",
+      "learned": {
+        "path": "DMMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      },
+      "baseline": {
+        "path": "DMMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      }
+    },
+    {
+      "piece": "chalk-bird",
+      "take": "accelerando",
+      "reference": "MMMDMMM",
+      "learned": {
+        "path": "MMDMMMM",
+        "wrong_links": 2,
+        "missed_links": 2
+      },
+      "baseline": {
+        "path": "MMDMMMM",
+        "wrong_links": 2,
+        "missed_links": 2
+      }
+    },
+    {
+      "piece": "two-bells",
+      "take": "hidden early release",
+      "reference": "MDMM",
+      "learned": {
+        "path": "MDMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      },
+      "baseline": {
+        "path": "MDMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      }
+    },
+    {
+      "piece": "octave-desk",
+      "take": "transposed keyboard",
+      "reference": "MMMMMM",
+      "learned": {
+        "path": "MMMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      },
+      "baseline": {
+        "path": "MMMMMM",
+        "wrong_links": 0,
+        "missed_links": 0
+      }
+    }
+  ]
+}

@@ -613,6 +613,28 @@
     "path": "bell-orchard--e903cee0--p05"
   },
   {
+    "title": "Bell Rota",
+    "summary": "对交接、占手和休止窗口求受约束分配，报告不可行乐句",
+    "category": "D",
+    "status": "已完成",
+    "source": "bell-rota--b19e--p13/project.json",
+    "source_sha256": "987cc2741650292caa119a202195dfc99b9efb02dc23f676be3a19ce88a1427f",
+    "project_id": "20261201-b19e74a3-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/gallery.txt",
+    "run": "python bell_rota.py plan examples/gallery.json --format chart",
+    "batch_id": "20261201-b19e74a3",
+    "keywords": [
+      "handbell",
+      "rehearsal",
+      "dynamic programming",
+      "Hall witness",
+      "resource scheduling"
+    ],
+    "path": "bell-rota--b19e--p13"
+  },
+  {
     "title": "Berger Desk",
     "summary": "按 Berger 表重建轮次、执白执黑与轮空，逐行核对对手及成绩，再生成积分、交叉表和逐轮排名。",
     "category": "C",
@@ -733,6 +755,28 @@
     "run": "python3 -B experiment.py --out reproduced --repeats 5",
     "batch_id": "20261202-bcb7c28963",
     "path": "bitmap-census--bcb7c28963--p04"
+  },
+  {
+    "title": "Bitter Rectangle",
+    "summary": "偏序理想移步，转置规范化与必胜/必败策略树",
+    "category": "B",
+    "status": "已完成",
+    "source": "bitter-rectangle--b19e--p16/project.json",
+    "source_sha256": "0a5c1087c21d7d0b8653a8481d71f86531171da86a09b42f0d8ee3482e211c5d",
+    "project_id": "20261201-b19e74a3-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261201-b19e74a3",
+    "keywords": [
+      "Chomp",
+      "Ferrers diagram",
+      "strategy DAG",
+      "transposition",
+      "impartial game"
+    ],
+    "path": "bitter-rectangle--b19e--p16"
   },
   {
     "title": "Blade Ledger · 基刃账本",
@@ -1928,6 +1972,21 @@
     "path": "causal-post--003c--p13"
   },
   {
+    "title": "Causal Postmarks",
+    "summary": "按消息匹配与进程内次序传播向量时钟，输出因果证明或并发证书",
+    "category": "G",
+    "status": "已完成",
+    "source": "causal-postmarks--b19e--p14/project.json",
+    "source_sha256": "a9b85ea63e132ccd9e543d9722c529f78574860cd1fd612415469f237213b608",
+    "project_id": "20261201-b19e74a3-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/compare-edit-read.json",
+    "run": "python postmarks.py audit examples/desk.jsonl examples/editor.jsonl examples/press.jsonl",
+    "batch_id": "20261201-b19e74a3",
+    "path": "causal-postmarks--b19e--p14"
+  },
+  {
     "title": "孔隙目录 · Cavity Catalog",
     "summary": "正反并查集计算闭像素方块的 H0 和 H1，独立洪泛提供阈值区域位置",
     "category": "G",
@@ -2858,6 +2917,21 @@
     "path": "cover-ledger--d389ba24--p05"
   },
   {
+    "title": "Coverage Joinery",
+    "summary": "按源、行和分支身份聚合计数，区别未执行与未知，报告不能对齐的记录",
+    "category": "C",
+    "status": "已完成",
+    "source": "coverage-joinery--b19e--p07/project.json",
+    "source_sha256": "103b70651abea4eb6fdb7f7108cfc22488f479c0c2e49d10d5ac15882c6da92a",
+    "project_id": "20261201-b19e74a3-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v1/merged.info",
+    "run": "python joinery.py merge examples/negative.info examples/range.info --out joined",
+    "batch_id": "20261201-b19e74a3",
+    "path": "coverage-joinery--b19e--p07"
+  },
+  {
     "title": "迁移分布的覆盖率",
     "summary": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
     "category": "F",
@@ -3526,6 +3600,21 @@
     "path": "decimal-witness--7c41--p16"
   },
   {
+    "title": "Delay Ladder",
+    "summary": "Elmore 一阶矩传播与阶跃半幅过零时间对照并分析极点分布",
+    "category": "F",
+    "status": "已完成",
+    "source": "delay-ladder--b19e--p04/project.json",
+    "source_sha256": "d752b744dbb09d5cb862cc5d843b12df855a6ca5017c933d2b62200db7ed263a",
+    "project_id": "20261201-b19e74a3-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v1/result.png",
+    "run": "python ladder.py study --out run",
+    "batch_id": "20261201-b19e74a3",
+    "path": "delay-ladder--b19e--p04"
+  },
+  {
     "title": "收敛折镜",
     "summary": "Aitken Δ² 对有理单模、双模与振荡序列作三点外推，精确分离有限窗口近退化、输入舍入和 binary64 运算误差。",
     "category": "F",
@@ -3831,6 +3920,21 @@
     "run": "python3 -m http.server 3000",
     "batch_id": "20261202-7e32a9",
     "path": "double-bastion--7e32a9--p10"
+  },
+  {
+    "title": "Drift Null",
+    "summary": "以 Hadamard 三阶相位差与 Allan 二阶相位差的趋势消除阶数及含噪响应作配对试验",
+    "category": "F",
+    "status": "已完成",
+    "source": "drift-null--b19e--p01/project.json",
+    "source_sha256": "2bdd775f5e616fdd3951d7f7e8563ed17bffba5aa8106af8607e1067acb892c1",
+    "project_id": "20261201-b19e74a3-P01",
+    "version": "V4",
+    "review": "reviews/README.md",
+    "demo": "evidence/study/summary.csv",
+    "run": "python drift_null.py analyze evidence/study/example-ramp.csv --m 4 16 48 64",
+    "batch_id": "20261201-b19e74a3",
+    "path": "drift-null--b19e--p01"
   },
   {
     "title": "漂移报警实验",
@@ -4254,6 +4358,21 @@
     "run": "python shoot.py render demo take-01",
     "batch_id": "20261201-deda2bae",
     "path": "exposure-ledger--deda--p15"
+  },
+  {
+    "title": "Exposure Weights",
+    "summary": "将 OGIP GTI 的时间系统、零点与单位对齐，对时间箱求覆盖并集及曝光归一化",
+    "category": "C",
+    "status": "已完成",
+    "source": "exposure-weights--b19e--p05/project.json",
+    "source_sha256": "1f047bb0fc14e14dba4046ff76dad840446d8ad8926c9b2c84471452d8aa48d2",
+    "project_id": "20261201-b19e74a3-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/rxte-report.json",
+    "run": "python exposure_weights.py examples/rxte-bins.fits examples/xte_test.evt.gz --gti-hdu 2 --json --gaps",
+    "batch_id": "20261201-b19e74a3",
+    "path": "exposure-weights--b19e--p05"
   },
   {
     "title": "Facet Ledger",
@@ -5297,6 +5416,21 @@
     "run": "python3 -B folio.py predict examples/model.json examples/turn.json",
     "batch_id": "20261201-003cd6c1",
     "path": "gesture-folio--003c--p08"
+  },
+  {
+    "title": "Gibbs Margin",
+    "summary": "普通傅里叶截断与 Fejér 加权抑制振铃，比较过冲和跃变宽度",
+    "category": "F",
+    "status": "已完成",
+    "source": "gibbs-margin--b19e--p03/project.json",
+    "source_sha256": "e963d41655af070be4dc5585f6a2af0d6a2cbf6106339ec7eb53d5af633f0252",
+    "project_id": "20261201-b19e74a3-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/step-response.png",
+    "run": "python margin.py experiment my-run",
+    "batch_id": "20261201-b19e74a3",
+    "path": "gibbs-margin--b19e--p03"
   },
   {
     "title": "小样本基尼系数实验室",
@@ -6574,6 +6708,21 @@
       "回放"
     ],
     "path": "jug-calendar--f9ea--p12"
+  },
+  {
+    "title": "Junction Log",
+    "summary": "用 type K ITS-90 正向函数将冷端温度转等效电势，相加后求单调反解",
+    "category": "C",
+    "status": "已完成",
+    "source": "junction-log--b19e--p06/project.json",
+    "source_sha256": "838eccea08db6b369598d743df7142c955f21aa17cb810a3e1cde37d5cdfbdf1",
+    "project_id": "20261201-b19e74a3-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sample-audit.csv",
+    "run": "python junction_log.py reading 24.904 25",
+    "batch_id": "20261201-b19e74a3",
+    "path": "junction-log--b19e--p06"
   },
   {
     "title": "旋席剧场 · Jury Carousel",
@@ -12524,6 +12673,21 @@
     "path": "rack-and-reckon--789b--p09"
   },
   {
+    "title": "Rack Reuse",
+    "summary": "按单位大小收益进行带老化的驱逐，与字节容量相同的 LRU 配对",
+    "category": "G",
+    "status": "已完成",
+    "source": "rack-reuse--b19e--p02/project.json",
+    "source_sha256": "3a959c0f0369e00d35b5ade2b3987f1fa39bde85a40874714300ac78e8c96670",
+    "project_id": "20261201-b19e74a3-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v1/summary.csv",
+    "run": "python rack.py replay examples/large-reuse.csv --capacity 3",
+    "batch_id": "20261201-b19e74a3",
+    "path": "rack-reuse--b19e--p02"
+  },
+  {
     "title": "辐射冷却时间 · Radiant Rest",
     "summary": "Stefan-Boltzmann 非线性积分与固定线化传热系数的偏差，检验温差范围与反例",
     "category": "F",
@@ -13300,6 +13464,21 @@
     "path": "ripple-lantern--a9f31e--p16"
   },
   {
+    "title": "Ripple Plate",
+    "summary": "对点源的距离、波长和相位求相干叠加并映射双色等值墨面",
+    "category": "A",
+    "status": "已完成",
+    "source": "ripple-plate--b19e--p10/project.json",
+    "source_sha256": "200408e6dd11d5af8eb1c069f2fa985449f41e73b472cda6b9588189e3a20e99",
+    "project_id": "20261201-b19e74a3-P10",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261201-b19e74a3",
+    "path": "ripple-plate--b19e--p10"
+  },
+  {
     "title": "引文异本",
     "summary": "以 DOI 或题名、作者和年份提议跨库重复项，人工批准后逐字段选择来源，导出前预览间接合并。",
     "category": "C",
@@ -13864,6 +14043,28 @@
     "run": "python3 score_cues.py examples/duo.musicxml --timing",
     "batch_id": "20261201-6f39c2",
     "path": "score-cues--6f39c2--p05"
+  },
+  {
+    "title": "Score Step",
+    "summary": "训练匹配/插入/删除代价并用动态规划回溯，可审计每个音符路径",
+    "category": "E",
+    "status": "已完成",
+    "source": "score-step--b19e--p11/project.json",
+    "source_sha256": "606d250cc00fee191abed458330716cdb09ceda263f1018d003e0eb2f72ea8bc",
+    "project_id": "20261201-b19e74a3-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "README.md",
+    "run": "python score_step.py demo",
+    "batch_id": "20261201-b19e74a3",
+    "keywords": [
+      "MIDI",
+      "monophonic",
+      "CRF",
+      "Viterbi",
+      "music alignment"
+    ],
+    "path": "score-step--b19e--p11"
   },
   {
     "title": "Score Tie · 瑞士制同分复核",
@@ -14860,6 +15061,21 @@
     "path": "skew-stencil--7c41--p02"
   },
   {
+    "title": "Sky Sentence",
+    "summary": "按 talker/signal、序号及时间分组重组多句观测",
+    "category": "C",
+    "status": "已完成",
+    "source": "sky-sentence--b19e--p08/project.json",
+    "source_sha256": "507036948561d7a27f799dd6f0b8e4cdcb9efebdc8a6dcc55c375261190e6d99",
+    "project_id": "20261201-b19e74a3-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v1-trimble.jsonl",
+    "run": "python sky_sentence.py --grouping shared-pages examples/trimble-alloy.nmea",
+    "batch_id": "20261201-b19e74a3",
+    "path": "sky-sentence--b19e--p08"
+  },
+  {
     "title": "天际线题册",
     "summary": "行候选置换与列约束、唯一解计数及线索最小化",
     "category": "B",
@@ -15619,6 +15835,21 @@
       "State Lens"
     ],
     "path": "state-lens--7c41--p14"
+  },
+  {
+    "title": "Statement Relay",
+    "summary": "按账户和 FITID 解析 CORRECTFITID/CORRECTACTION，保留原始记录与替换删除因果",
+    "category": "C",
+    "status": "已完成",
+    "source": "statement-relay--b19e--p15/project.json",
+    "source_sha256": "36eb36bb0b056c6d11aa0457fa01bfb607f54866b9100e1109d02533b793c8d5",
+    "project_id": "20261201-b19e74a3-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/trace-clean.txt",
+    "run": "python relay.py --db demo.sqlite import examples/01-open.ofx examples/02-overlap.ofx",
+    "batch_id": "20261201-b19e74a3",
+    "path": "statement-relay--b19e--p15"
   },
   {
     "title": "Station Thread",
@@ -17027,6 +17258,28 @@
     "path": "tilepatch--e9485e--p02"
   },
   {
+    "title": "Tilt Orchard",
+    "summary": "同向同步移动、障碍停靠与占位，有限步预算，解路径验证",
+    "category": "B",
+    "status": "已完成",
+    "source": "tilt-orchard--b19e--p09/project.json",
+    "source_sha256": "ba2aa220a2324522c0e1898dfdce7ee72e40c2254ed8328210c87c401cd91dd8",
+    "project_id": "20261201-b19e74a3-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261201-b19e74a3",
+    "keywords": [
+      "tilt puzzle",
+      "simultaneous movement",
+      "breadth-first search",
+      "campaign",
+      "replay"
+    ],
+    "path": "tilt-orchard--b19e--p09"
+  },
+  {
     "title": "Timewitness · 工期约束证书",
     "summary": "Integer simple temporal network, labelled Bellman–Ford cycles, reweighted shortest paths and independent report replay.",
     "category": "G",
@@ -17062,6 +17315,21 @@
     "run": "python3 concord.py examples/CG6400-cs.tmx --from en --to cs -q 'Help menu' --mode phrase",
     "batch_id": "20261202-a9f31e",
     "path": "tm-concord--a9f31e--p06"
+  },
+  {
+    "title": "Token Mill",
+    "summary": "Thompson NFA、子集确定化与最长匹配/规则优先级",
+    "category": "G",
+    "status": "已完成",
+    "source": "token-mill--b19e--p12/project.json",
+    "source_sha256": "00a4da755d53a230276948adebb0cd70b6f85b400e0563f9c15f963c7d43f4a2",
+    "project_id": "20261201-b19e74a3-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/scan.json",
+    "run": "python token_mill.py table examples/compact.json --compact",
+    "batch_id": "20261201-b19e74a3",
+    "path": "token-mill--b19e--p12"
   },
   {
     "title": "变迁可达簿",

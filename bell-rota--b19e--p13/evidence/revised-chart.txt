@@ -1,0 +1,17 @@
+Gallery steps · crowded pickup  |  FEASIBLE
+13 strikes  |  8 pickups after preloading
+
+ATTACK   RING ms   DAMP ms   HAND             BELL         INSTRUCTION
+     0         0       550   Ada.L            C5           preload
+     1         0       520   Ada.R            E5           preload
+     2         0       900   Bo.L             G5           preload
+     3         0       550   Bo.R             B5           preload
+     4       770      1000   Ada.R            D5           pick up at 530 ms
+     5       770      1000   Bo.R             F5           pick up at 550 ms
+     6      1300      1600   Bo.R             G5           pick up at 1080 ms (from Bo.L via table)
+     7      1300      1680   Bo.L             A5           pick up at 1000 ms
+     8      1700      2000   Ada.L            D5           pick up at 1440 ms (from Ada.R via table)
+     9      1700      2000   Ada.R            F5           pick up at 1460 ms (from Bo.R via table)
+    10      2300      2800   Ada.L            C5           pick up at 2040 ms
+    11      2300      2800   Ada.R            E5           pick up at 2060 ms
+    12      2300      2800   Bo.L             A5           keep

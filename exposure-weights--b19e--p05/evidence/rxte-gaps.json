@@ -1,0 +1,108 @@
+{
+  "schema": "exposure-weights/1",
+  "epoch_mjd": "49354.000696574074",
+  "bins": {
+    "file": "examples/rxte-bins.fits",
+    "hdu": 1,
+    "clock": {
+      "mjdref": "49354.000696574074",
+      "timezero_s": "442759503.37842941",
+      "timeunit": "s",
+      "timesys": "TT",
+      "reference_position": "TOPOCENTER",
+      "telescope": null,
+      "clockapp": true
+    }
+  },
+  "gti": {
+    "file": "examples/xte_test.evt.gz",
+    "hdu": 2,
+    "clock": {
+      "mjdref": "49353.00069657407400",
+      "timezero_s": "3.37842941",
+      "timeunit": "s",
+      "timesys": "TT",
+      "reference_position": "TOPOCENTER",
+      "telescope": null,
+      "clockapp": true
+    },
+    "input_rows": 1,
+    "union_intervals": 1,
+    "union_s": "1226"
+  },
+  "warnings": [
+    "Both local clocks lack TELESCOP. Independently confirm the observing location."
+  ],
+  "rows": [
+    {
+      "row": 1,
+      "start_s": "442759503.37842941",
+      "stop_s": "442759803.37842941",
+      "duration_s": "300",
+      "good_s": "264",
+      "fracexp": "0.88",
+      "counts": 223,
+      "rate_count_s": "0.8446969696969696969696969696969696969697",
+      "flag": "ok",
+      "gaps_s": [
+        [
+          "442759503.37842941",
+          "442759539.37842941"
+        ]
+      ]
+    },
+    {
+      "row": 2,
+      "start_s": "442759803.37842941",
+      "stop_s": "442760103.37842941",
+      "duration_s": "300",
+      "good_s": "300",
+      "fracexp": "1",
+      "counts": 245,
+      "rate_count_s": "0.8166666666666666666666666666666666666667",
+      "flag": "ok",
+      "gaps_s": []
+    },
+    {
+      "row": 3,
+      "start_s": "442760103.37842941",
+      "stop_s": "442760403.37842941",
+      "duration_s": "300",
+      "good_s": "300",
+      "fracexp": "1",
+      "counts": 226,
+      "rate_count_s": "0.7533333333333333333333333333333333333333",
+      "flag": "ok",
+      "gaps_s": []
+    },
+    {
+      "row": 4,
+      "start_s": "442760403.37842941",
+      "stop_s": "442760703.37842941",
+      "duration_s": "300",
+      "good_s": "300",
+      "fracexp": "1",
+      "counts": 262,
+      "rate_count_s": "0.8733333333333333333333333333333333333333",
+      "flag": "ok",
+      "gaps_s": []
+    },
+    {
+      "row": 5,
+      "start_s": "442760703.37842941",
+      "stop_s": "442761003.37842941",
+      "duration_s": "300",
+      "good_s": "62",
+      "fracexp": "0.2066666666666666666666666666666666666667",
+      "counts": 43,
+      "rate_count_s": "0.6935483870967741935483870967741935483871",
+      "flag": "ok",
+      "gaps_s": [
+        [
+          "442760765.37842941",
+          "442761003.37842941"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Final independent literature and scope review
+
+Reviewer `/root/p11`. Target `1524b6acb868e6d32a06f8474fafa12e473507dc`. I extracted this exact project from its Git archive into a separate temporary directory and executed the checks there. I had no implementation role.
+
+**L1 closed.** The README now calls the 98%/75% thresholds retrospective pole diagnostics, reports nearby sampled pole shares and explains the topology limitation using the opposite signs at different nodes in Gupta Table 1. It also offers an estimate from component values alone. Its summation uses cumulative resistance and downstream capacitance; fitting a gamma median needs a scalar quantile calculation. No eigensystem or simulated waveform is required by the `estimate` path. [Gupta et al., Table 1 and §II](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1995/dac95/pdffiles/21_2.pdf)
+
+**V3 scope.** I reran `ladder.py compare --out /tmp/p11-final-delay` from the archive. Its 54-row moment table reproduced byte-for-byte. The additional 18 circuits were marked exploratory. In the 36 registered rows the worst absolute relative error fell from 24.91% to 3.89%; nine single-stage parameter rows tie. On 500/500 Ω and 0.5/1.5 pF, I also ran `ladder.py estimate`: E=1.75 ns, variance/E²=0.877551, shape=1.139535 and gamma median=1.272846 ns. An endpoint transfer without finite zeros factors into first-order stages, giving variance Στᵢ²=tr(B²). This explains the moment matching but does not turn a gamma median into a proved bound. The README retains the known upper bound for E and correctly calls the fitted median an approximation. [Elmore's original moment treatment](https://courses.ece.ucsb.edu/ECE125/125_W11Banerjee/Lectures/JApplPhys_19_55.pdf)
+
+**Verdict.** Pass for the ideal stepped, passive, unbranched ladders and specific grids. No topology-independent sign assertion, speed benchmark or full-chip accuracy guarantee follows.

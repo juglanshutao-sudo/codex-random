@@ -1,0 +1,9 @@
+# Final independent literature and scope review
+
+Reviewer `/root/p11`. Target `a7c045d38d86b618100b6ab33f19030fe2654249`. I extracted this exact project from its Git archive into a separate temporary directory and executed the checks there. I had no implementation role.
+
+**L1 closed.** I checked the new pairing ledger at seed 11, capacity 65,536. The three layouts share the ordered-ID hash 9f09eb1a… but offer 13,494,272, 27,202,560 and 46,111,744 bytes. Their within-layout saved-byte differences are +914,432, −563,200 and −1,643,520. The README now gives both the traffic volumes and differences. This respects Cao and Irani's distinction between the request-hit and traffic-related objectives. [Original results](https://static.usenix.org/publications/library/proceedings/usits97/full_papers/cao/cao_html/node13.html)
+
+**V3 scope.** I regenerated the 45-row locality CSV with `python -B locality.py` and compared it byte-for-byte to the archive. Using only raw hit-byte counters and requested bytes, I obtained mean shuffled-layout percentage-point differences of −3.357035, −2.931260 and +0.847171 for windows 1, 16 and 128. Under the large-hot layout the 128-window mean was +0.049836. Prewarm and scored event multisets are kept separately. The new reversal concerns temporal regrouping of the same events within synthetic windows; Breslau's observation of short-term correlations in measured traffic motivates the question but does not establish that these block sizes fit any measured trace. The project preserves this distinction. [Breslau et al., author abstract](https://pages.cs.wisc.edu/~cao/papers/zipf-implications.html)
+
+**Verdict.** Pass within the synthetic populations, declared admission policy and finite grid. The direction change rules out interpreting the initial large-hot disadvantage as a general property of the policy.

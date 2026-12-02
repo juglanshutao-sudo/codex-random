@@ -1,0 +1,31 @@
+{
+  "seed": 20261201,
+  "repetitions": 1024,
+  "samples": 192,
+  "dt_s": 2.0,
+  "sigma": 1e-11,
+  "factors": [
+    1,
+    4,
+    16,
+    48,
+    64
+  ],
+  "conditions_a_q": {
+    "noise": [
+      0.0,
+      0.0
+    ],
+    "ramp": [
+      5e-13,
+      0.0
+    ],
+    "curve": [
+      0.0,
+      2e-15
+    ]
+  },
+  "generator": "PCG64",
+  "numpy": "2.3.5",
+  "python": "3.12.14"
+}

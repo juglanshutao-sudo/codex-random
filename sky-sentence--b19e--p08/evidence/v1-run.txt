@@ -1,0 +1,28 @@
+Linux-6.18.64-x86_64-with-glibc2.41
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+$ python sky_sentence.py --strict examples/interleaved.log
+rc=0 reopened_records=4
+{'type': 'summary', 'grouping': 'talker', 'max_lines': 64, 'span_ns': 2000000000, 'lines': 6, 'accepted': 6, 'rejected': 0, 'ignored': 0, 'complete': 3, 'partial': 0, 'ambiguous': 0}
+$ python sky_sentence.py --grouping shared-pages examples/trimble-alloy.nmea
+rc=0 reopened_records=3
+{'type': 'summary', 'grouping': 'shared-pages', 'max_lines': 64, 'span_ns': 2000000000, 'lines': 8, 'accepted': 7, 'rejected': 1, 'ignored': 0, 'complete': 0, 'partial': 1, 'ambiguous': 0}
+$ python -m unittest discover -s tests -v
+test_absent_empty_hex_and_zero_signals_stay_separate (test_audit.StreamAudit.test_absent_empty_hex_and_zero_signals_stay_separate) ... ok
+test_bad_fields_and_framing (test_audit.StreamAudit.test_bad_fields_and_framing) ... ok
+test_cli_strict_error_recovery (test_audit.StreamAudit.test_cli_strict_error_recovery) ... ok
+test_clock_discontinuities_and_changed_header (test_audit.StreamAudit.test_clock_discontinuities_and_changed_header) ... ok
+test_corrected_counterfactual_shared_numbering (test_audit.StreamAudit.test_corrected_counterfactual_shared_numbering) ... ok
+test_count_and_identity_integrity (test_audit.StreamAudit.test_count_and_identity_integrity) ... ok
+test_duplicate_conflicts_preserve_both_wires (test_audit.StreamAudit.test_duplicate_conflicts_preserve_both_wires) ... ok
+test_golden_interleaving_cli_save_and_reopen (test_audit.StreamAudit.test_golden_interleaving_cli_save_and_reopen) ... ok
+test_line_and_exact_nanosecond_windows (test_audit.StreamAudit.test_line_and_exact_nanosecond_windows) ... ok
+test_new_first_leaves_boundary_evidence (test_audit.StreamAudit.test_new_first_leaves_boundary_evidence) ... ok
+test_orphan_not_grafted_to_late_first (test_audit.StreamAudit.test_orphan_not_grafted_to_late_first) ... ok
+test_padding_and_sparse_observations (test_audit.StreamAudit.test_padding_and_sparse_observations) ... ok
+test_shuffled_tail_is_order_invariant (test_audit.StreamAudit.test_shuffled_tail_is_order_invariant) ... ok
+test_trimble_as_published (test_audit.StreamAudit.test_trimble_as_published) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.109s
+
+OK

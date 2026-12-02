@@ -1,0 +1,9 @@
+sample_id,measured_mv,cold_c,anchor_c,note,cold_emf_mv,compensated_mv,hot_c,anchor_delta_c,status,detail
+TI-1,24.904,25,623.5,TI SBAA274A worked example,1.0002423545675625,25.90424235456756,623.5256308269227,0.025630826922679262,ok,
+LAB-2,1.1,23,50,thermocouples_reference README example,0.9192804141153149,2.019280414115315,49.90792803025306,-0.09207196974693943,ok,
+FIX-3,-1.48415,0,-38.8344,"NIST mercury point, rounded voltage",0.0,-1.48415,-38.83452350653897,-0.00012350653896930908,ok,
+ISO-4,0,-32,-32,isothermal junctions,-1.2309356804946228,-1.2309356804946228,-32.0,0.0,ok,
+CJC-5,0.2,1400,,out-of-range cold sensor,,,,,cold_out_of_range,"temperature is outside the Type K domain [-270, 1372] °C"
+ADC-6,OPEN,20,,logger open-circuit sentinel,0.7981196990620152,,,,invalid_voltage,measured_mv requires a finite differential in mV
+EMF-7,61,20,,voltage exceeds reference domain,0.7981196990620152,61.79811969906201,,,emf_out_of_range,"compensated EMF outside [-6.45773795274, 54.8863640253] mV"
+QC-8,0,21,22,deliberate anchor offset,0.8384682851862324,0.8384682851862324,21.0,-1.0,anchor_mismatch,absolute residual exceeds 0.1 °C

@@ -1,0 +1,17 @@
+Gallery steps · quartet of hands  |  FEASIBLE
+13 strikes  |  8 pickups after preloading
+
+ATTACK   RING ms   DAMP ms   HAND             BELL         INSTRUCTION
+     0         0       550   Ada.L            C5           preload
+     1         0       520   Ada.R            E5           preload
+     2         0       900   Bo.L             G5           preload
+     3         0       550   Bo.R             B5           preload
+     4       800      1030   Ada.R            D5           pick up at 560 ms
+     5       800      1030   Bo.R             F5           pick up at 580 ms
+     6      1250      1550   Bo.R             G5           pick up at 1030 ms (from Bo.L via table)
+     7      1250      1630   Bo.L             A5           pick up at 950 ms
+     8      1650      1950   Ada.L            D5           pick up at 1390 ms (from Ada.R via table)
+     9      1650      1950   Ada.R            F5           pick up at 1410 ms (from Bo.R via table)
+    10      2250      2750   Ada.L            C5           pick up at 1990 ms
+    11      2250      2750   Ada.R            E5           pick up at 2010 ms
+    12      2250      2750   Bo.L             A5           keep

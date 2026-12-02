@@ -1,0 +1,102 @@
+$ gcc -O0 --coverage grade.c -o grade
+
+$ ./grade -2
+-1
+
+$ gcov -bc grade.c
+File 'grade.c'
+Lines executed:70.00% of 10
+Branches executed:66.67% of 6
+Taken at least once:50.00% of 6
+Calls executed:100.00% of 2
+Creating 'grade.c.gcov'
+
+Lines executed:70.00% of 10
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m gcovr --lcov-test-name negative --lcov-format-version 1.x --lcov raw.info
+(INFO) Reading coverage data...
+(INFO) Writing coverage report...
+
+$ gcc -O0 --coverage grade.c -o grade
+
+$ ./grade 7 12
+1
+2
+
+$ gcov -bc grade.c
+File 'grade.c'
+Lines executed:90.00% of 10
+Branches executed:100.00% of 6
+Taken at least once:83.33% of 6
+Calls executed:100.00% of 2
+Creating 'grade.c.gcov'
+
+Lines executed:90.00% of 10
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m gcovr --lcov-test-name range --lcov-format-version 2.0 --lcov raw.info
+(INFO) Reading coverage data...
+(INFO) Writing coverage report...
+
+$ gcc -O0 --coverage grade.c -o grade
+
+$ ./grade 7
+1
+
+$ gcov -bc grade.c
+File 'grade.c'
+Lines executed:80.00% of 10
+Branches executed:100.00% of 6
+Taken at least once:66.67% of 6
+Calls executed:100.00% of 2
+Creating 'grade.c.gcov'
+
+Lines executed:80.00% of 10
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m gcovr --lcov-test-name repeat --lcov-format-version 2.0 --lcov raw.info
+(INFO) Reading coverage data...
+(INFO) Writing coverage report...
+
+$ gcc -O0 --coverage grade.c -o grade
+
+$ ./grade -2
+-1
+
+$ ./grade 7 12
+1
+2
+
+$ ./grade 7
+1
+
+$ gcov -bc grade.c
+File 'grade.c'
+Lines executed:100.00% of 10
+Branches executed:100.00% of 6
+Taken at least once:100.00% of 6
+Calls executed:100.00% of 2
+Creating 'grade.c.gcov'
+
+Lines executed:100.00% of 10
+
+$ gcc --version
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ gcov --version
+gcov (Debian 14.2.0-19) 14.2.0
+JSON format version: 2
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m gcovr --version
+gcovr 8.6
+
+Copyright (c) 2013-2026 the gcovr authors
+Copyright (c) 2013 Sandia Corporation.
+Under the terms of Contract DE-AC04-94AL85000 with Sandia Corporation,
+the U.S. Government retains certain rights in this software.

@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P15",
+  "slot": "P15",
+  "title": "Statement Relay",
+  "category": "C",
+  "project_path": "statement-relay--b19e--p15",
+  "owner": "/root/p15",
+  "purpose": "记账人员对多次下载的同一账户对账单去重并查找更正",
+  "main_user_action": "读取 OFX 交易标识与冲正链，跟踪哪些条目仍然有效",
+  "core_mechanism": "按账户和 FITID 解析 CORRECTFITID/CORRECTACTION，保留原始记录与替换删除因果",
+  "inputs_outputs": "OFX 报表→有效分录与可审计的重复、更正、矛盾链",
+  "distinct_from_related_projects": "transaction allocation projects split third-party bill amounts; this folds bank-issued correction events",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "bbb1325e8493e393270a10ff89ef70afe48b51d0",
+  "research": false,
+  "demo": "evidence/trace-clean.txt",
+  "review": "reviews/README.md",
+  "run": "python relay.py --db demo.sqlite import examples/01-open.ofx examples/02-overlap.ofx",
+  "iterations": "docs/development.md",
+  "verified_source_commit": "1c976f7eb7ba834e743cc08a645d27358f7731a7",
+  "verified_files": {
+    "fitid_trace.py": "1258472e0ffaba176cb832e3513c51925f7ecc8e950cbc8c1ec8006c250df89b",
+    "ledger.py": "1e9e5a5895319568a4334699aaf2943c659a39b6b3056b5a67c9fb7432ce2d58",
+    "ofx_reader.py": "ed60783920643ba8cd21fa7a1ad82c38884363e902e85349adcb38f69b1dab71",
+    "relay.py": "2a3074a2590aa575a5f90c8e5181051e4597b4f2a25fbc2aff82c2ee165516b6",
+    "tests/test_cycles.py": "16fa69d2bfd3e8236c5690f0811dae76494dd0fab62c95842b78ffe0d438c3a6",
+    "tests/test_relay.py": "812d8e5ae45db6c8965c959311afdb2aea933ac3c3f13eead037b2ade0625ebe",
+    "tools/audit_demo.py": "d890496b125d2202b3892fe2084685af48101e74a3febf6c8ab6f8287095141d",
+    "tools/make_examples.py": "7a1f0d2aade64479c71ea6cd5257c3036285ef7c1080f84d27f3ce89dec5f639",
+    "tools/validate_dtd.py": "95d66698cfa2e4858427d67cc9ac38e6f5e4afd7b92143b7e7d6996969597beb"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/reproduce",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/trace-conflict.txt",
+    "evidence/trace-clean.txt"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "将跨月 OFX 更正追溯到原始分录，区分同号异账户、真正的循环与受循环影响的后继。"
+}

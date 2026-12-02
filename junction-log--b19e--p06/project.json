@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P06",
+  "slot": "P06",
+  "title": "Junction Log",
+  "category": "C",
+  "project_path": "junction-log--b19e--p06",
+  "owner": "/root/p06",
+  "purpose": "热电偶记录仪用户将毫伏差及冷端测温转换为热端温度",
+  "main_user_action": "导入测量日志并逐行核对参考结点补偿",
+  "core_mechanism": "用 type K ITS-90 正向函数将冷端温度转等效电势，相加后求单调反解",
+  "inputs_outputs": "差分 mV 和冷端摄氏度→热端温度、补偿分解、量程诊断",
+  "distinct_from_related_projects": "其他批规范化微波 S 参数，本项核对可溯源热电偶转换",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "7bc379b3a2eb7da27acf774323efcd6b67044730",
+  "research": false,
+  "demo": "evidence/sample-audit.csv",
+  "review": "reviews/README.md",
+  "run": "python junction_log.py reading 24.904 25",
+  "iterations": "evidence/iterations.md",
+  "verified_source_commit": "e607499129f1a1bbc68136622d354f0bd635c345",
+  "verified_files": {
+    "checks/probe.py": "cfb20eb6e83a2687d441ee97c8fce888d05bc97a94d26d25e2eb9e5ea905ab4a",
+    "checks/test_cli.py": "6287989b4446d97e6f8eded9ff0f8bf3ee8a20b62d885ab73cc249d03598e220",
+    "junction_log.py": "d5574a157f450008090ad08d38b25c06cd00dca7f6b32c59457f327a6489105e",
+    "type_k.py": "c9a1bf1309da3f3a85a8863d43e2a6b7c2aba9282975d2cb530175b882315f68"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p13",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/ti-range.json",
+    "evidence/sample-audit.csv"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "复现 TI 的 623.5 °C 热电偶案例，保留冷端补偿过程，并把两种测量公差传播至温度上下界。"
+}

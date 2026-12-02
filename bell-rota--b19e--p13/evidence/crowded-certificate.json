@@ -1,0 +1,39 @@
+{
+  "status": "impossible",
+  "certificate": {
+    "at_ms": 720,
+    "frontier_states": 1,
+    "prefix_sizes": [
+      1
+    ],
+    "reason": "no_matching",
+    "hall_groups": [
+      {
+        "attacks": [
+          4,
+          5
+        ],
+        "hands": [],
+        "states": 1,
+        "example_delays": [
+          {
+            "attack": 4,
+            "later_ready_ms": {
+              "Ada.L": 810,
+              "Ada.R": 760
+            }
+          },
+          {
+            "attack": 5,
+            "later_ready_ms": {
+              "Ada.R": 760,
+              "Bo.L": 1200,
+              "Bo.R": 770
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "score_sha256": "47c15247b81dd98e9ce08b141977d1395a628e245487bf95fecddeac7d9d7dd8"
+}

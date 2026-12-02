@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P12",
+  "slot": "P12",
+  "title": "Token Mill",
+  "category": "G",
+  "project_path": "token-mill--b19e--p12",
+  "owner": "/root/p12",
+  "purpose": "语言作者定义可执行的词法规则并找出不易察觉的冲突",
+  "main_user_action": "编译有限正则规则，分词并输出有歧义的最短输入",
+  "core_mechanism": "Thompson NFA、子集确定化与最长匹配/规则优先级",
+  "inputs_outputs": "规则+输入→词元流、状态和冲突见证",
+  "distinct_from_related_projects": "peg-witness 比较有序语法树，本项构建词法 DFA",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "69cfdfaf4793d1a913dd86853a254f8e2dd63957",
+  "research": false,
+  "demo": "evidence/scan.json",
+  "review": "reviews/README.md",
+  "run": "python token_mill.py table examples/compact.json --compact",
+  "iterations": "README.md",
+  "verified_source_commit": "f838b1fb3ee5c746b64fa17bd0c3556695a05328",
+  "verified_files": {
+    "mill.py": "7eb53953e55ee2d8485227bc328eb9918a642e355261241348590dacfdf2eb37",
+    "tests/test_export.py": "ff2adfff3e2ac913ca6fb5aec3ce17b88a5c5304f71f6f6822ce203067a68e63",
+    "tests/test_mill.py": "d692c53e70100c1ba9bd86b17d225de7eeadc62c01c97a802042a8eb7405c9f3",
+    "tests/v0.py": "7e45a0c93ed2d357b79e569199516d2552560862de9b0ce85d5dc3b6c99fe966",
+    "token_mill.py": "a29768e05bf6cff8b8ab9f7c0a02df2f8c66db043cf9cbbf1d0bc8a9488184c7"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p13",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/compact-table.json",
+    "evidence/scan.json"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "编译词法规则并给出最短冲突词；示例 DFA 从 9 态缩至 5 态，导出表保留跳过动作与全部接受标签。"
+}

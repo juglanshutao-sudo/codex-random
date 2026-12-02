@@ -1,0 +1,37 @@
+{
+  "trace_sha256": "0f055711e3d1de7924fbe19f02ae8b55fccdb1fa2f14aa85c98d8dbd092cf3f5",
+  "capacity": 3,
+  "warmup": 0,
+  "metrics": {
+    "lru": {
+      "requests": 4,
+      "hits": 1,
+      "requested_bytes": 6,
+      "hit_bytes": 2,
+      "evictions": 1,
+      "bypasses": 0,
+      "object_hit_ratio": 0.25,
+      "byte_hit_ratio": 0.3333333333333333
+    },
+    "gd-unit": {
+      "requests": 4,
+      "hits": 0,
+      "requested_bytes": 6,
+      "hit_bytes": 0,
+      "evictions": 2,
+      "bypasses": 0,
+      "object_hit_ratio": 0.0,
+      "byte_hit_ratio": 0.0
+    },
+    "gd-bytes": {
+      "requests": 4,
+      "hits": 1,
+      "requested_bytes": 6,
+      "hit_bytes": 2,
+      "evictions": 1,
+      "bypasses": 0,
+      "object_hit_ratio": 0.25,
+      "byte_hit_ratio": 0.3333333333333333
+    }
+  }
+}

@@ -1,0 +1,22 @@
+test_every_three_node_graph_against_repeated_reachability (test_cycles.CycleOracle.test_every_three_node_graph_against_repeated_reachability) ... ok
+test_archive_hash_checked_before_reporting (test_relay.Ledger.test_archive_hash_checked_before_reporting) ... ok
+test_conflict_fork_and_orphan_only_withhold_connected_entries (test_relay.Ledger.test_conflict_fork_and_orphan_only_withhold_connected_entries) ... ok
+test_csv_quotes_fields_and_leading_zero_ids (test_relay.Ledger.test_csv_quotes_fields_and_leading_zero_ids) ... ok
+test_currency_change_within_chain_held (test_relay.Ledger.test_currency_change_within_chain_held) ... ok
+test_cycle_and_correction_of_delete_are_quarantined (test_relay.Ledger.test_cycle_and_correction_of_delete_are_quarantined) ... ok
+test_cycle_witnesses_exclude_downstream_changes_and_separate_cycles (test_relay.Ledger.test_cycle_witnesses_exclude_downstream_changes_and_separate_cycles) ... ok
+test_exact_decimal_and_duplicate_normalization (test_relay.Ledger.test_exact_decimal_and_duplicate_normalization) ... ok
+test_foreign_currency_and_malformed_correction_rejected (test_relay.Ledger.test_foreign_currency_and_malformed_correction_rejected) ... ok
+test_invalid_batch_is_atomic (test_relay.Ledger.test_invalid_batch_is_atomic) ... ok
+test_invalid_statement_dates_reject_and_roll_back_whole_batch (test_relay.Ledger.test_invalid_statement_dates_reject_and_roll_back_whole_batch) ... ok
+test_late_target_releases_hold_and_archive_replay_is_idempotent (test_relay.Ledger.test_late_target_releases_hold_and_archive_replay_is_idempotent) ... ok
+test_report_without_database_does_not_create_one (test_relay.Ledger.test_report_without_database_does_not_create_one) ... ok
+test_trace_held_variant_differences_and_missing_target (test_relay.Ledger.test_trace_held_variant_differences_and_missing_target) ... ok
+test_trace_ignores_delete_payload_when_calculating_contribution (test_relay.Ledger.test_trace_ignores_delete_payload_when_calculating_contribution) ... ok
+test_trace_separates_equal_fitids_and_accounts_for_each_revision (test_relay.Ledger.test_trace_separates_equal_fitids_and_accounts_for_each_revision) ... ok
+test_v0_all_arrival_orders_converge (test_relay.Ledger.test_v0_all_arrival_orders_converge) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.664s
+
+OK

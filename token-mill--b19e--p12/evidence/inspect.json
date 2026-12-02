@@ -1,0 +1,107 @@
+{
+  "nfa_states": 29,
+  "dfa_states": 9,
+  "alphabet_classes": 7,
+  "rules": [
+    {
+      "name": "SPACE",
+      "priority": 0,
+      "skip": true,
+      "status": "selectable",
+      "win": "\t",
+      "loss": null
+    },
+    {
+      "name": "IF",
+      "priority": 1,
+      "skip": false,
+      "status": "selectable",
+      "win": "if",
+      "loss": null
+    },
+    {
+      "name": "NAME",
+      "priority": 2,
+      "skip": false,
+      "status": "selectable",
+      "win": "a",
+      "loss": "if"
+    },
+    {
+      "name": "OLD_IF",
+      "priority": 3,
+      "skip": false,
+      "status": "shadowed",
+      "win": null,
+      "loss": "if"
+    },
+    {
+      "name": "EQ",
+      "priority": 4,
+      "skip": false,
+      "status": "selectable",
+      "win": "=",
+      "loss": null
+    },
+    {
+      "name": "EQEQ",
+      "priority": 5,
+      "skip": false,
+      "status": "selectable",
+      "win": "==",
+      "loss": null
+    },
+    {
+      "name": "NUMBER",
+      "priority": 6,
+      "skip": false,
+      "status": "selectable",
+      "win": "0",
+      "loss": null
+    }
+  ],
+  "conflicts": [
+    {
+      "pair": [
+        "IF",
+        "NAME"
+      ],
+      "input": "if",
+      "state": 8,
+      "winner": "IF",
+      "accepts": [
+        "IF",
+        "NAME",
+        "OLD_IF"
+      ]
+    },
+    {
+      "pair": [
+        "IF",
+        "OLD_IF"
+      ],
+      "input": "if",
+      "state": 8,
+      "winner": "IF",
+      "accepts": [
+        "IF",
+        "NAME",
+        "OLD_IF"
+      ]
+    },
+    {
+      "pair": [
+        "NAME",
+        "OLD_IF"
+      ],
+      "input": "if",
+      "state": 8,
+      "winner": "IF",
+      "accepts": [
+        "IF",
+        "NAME",
+        "OLD_IF"
+      ]
+    }
+  ]
+}

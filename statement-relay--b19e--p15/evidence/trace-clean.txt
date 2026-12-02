@@ -1,0 +1,22 @@
+FITID C-7 | 2 matching account(s)
+
+000000001//0001/CHECKING | active
+  C-7 POST: USD change -4.25, contribution -4.25
+  C-8 REPLACE on C-7: USD change 0.3, contribution -3.95
+  C-9 REPLACE on C-8: USD change 0.2, contribution -3.75
+  Evidence for C-7: 1 variant(s)
+    20260201120000.000[-5:EST] POST USD -4.25
+      01-open.ofx [statement 1, row 1] 4dc74440598f20dba1f5e528b576546b3c1622430e96c760c4036b7edf04341c
+  Evidence for C-8: 1 variant(s)
+    20260201120000.000[-5:EST] REPLACE on C-7 USD -3.95
+      03-final.ofx [statement 1, row 2] 214bfc427c744ea140c27c0ef1d47d0c7bf761015a00406af8c8042defc25cbc
+      02-overlap.ofx [statement 1, row 2] 51480a1dc6ba699d7d5b3f82369e4631f75e64429beeef8035997ed78f46400b
+  Evidence for C-9: 1 variant(s)
+    20260201120000.000[-5:EST] REPLACE on C-8 USD -3.75
+      03-final.ofx [statement 1, row 1] 214bfc427c744ea140c27c0ef1d47d0c7bf761015a00406af8c8042defc25cbc
+
+000000001//0002/CHECKING | active
+  C-7 POST: EUR change 20.2, contribution 20.2
+  Evidence for C-7: 1 variant(s)
+    20260201120000.000[-5:EST] POST EUR 20.2
+      01-open.ofx [statement 2, row 1] 4dc74440598f20dba1f5e528b576546b3c1622430e96c760c4036b7edf04341c

@@ -1,0 +1,12 @@
+{"step": 1, "scored": true, "id": "A", "size": 1, "policy": "lru", "outcome": "miss", "victims": [], "resident_bytes": 1}
+{"step": 1, "scored": true, "id": "A", "size": 1, "policy": "gd-unit", "outcome": "miss", "victims": [], "resident_bytes": 1}
+{"step": 1, "scored": true, "id": "A", "size": 1, "policy": "gd-bytes", "outcome": "miss", "victims": [], "resident_bytes": 1}
+{"step": 2, "scored": true, "id": "B", "size": 2, "policy": "lru", "outcome": "miss", "victims": [], "resident_bytes": 3}
+{"step": 2, "scored": true, "id": "B", "size": 2, "policy": "gd-unit", "outcome": "miss", "victims": [], "resident_bytes": 3}
+{"step": 2, "scored": true, "id": "B", "size": 2, "policy": "gd-bytes", "outcome": "miss", "victims": [], "resident_bytes": 3}
+{"step": 3, "scored": true, "id": "C", "size": 1, "policy": "lru", "outcome": "miss", "victims": ["A"], "resident_bytes": 3}
+{"step": 3, "scored": true, "id": "C", "size": 1, "policy": "gd-unit", "outcome": "miss", "victims": ["B"], "resident_bytes": 2}
+{"step": 3, "scored": true, "id": "C", "size": 1, "policy": "gd-bytes", "outcome": "miss", "victims": ["A"], "resident_bytes": 3}
+{"step": 4, "scored": true, "id": "B", "size": 2, "policy": "lru", "outcome": "hit", "victims": [], "resident_bytes": 3}
+{"step": 4, "scored": true, "id": "B", "size": 2, "policy": "gd-unit", "outcome": "miss", "victims": ["A"], "resident_bytes": 3}
+{"step": 4, "scored": true, "id": "B", "size": 2, "policy": "gd-bytes", "outcome": "hit", "victims": [], "resident_bytes": 3}

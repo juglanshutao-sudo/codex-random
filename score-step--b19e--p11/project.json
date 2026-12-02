@@ -1,0 +1,62 @@
+{
+  "title": "Score Step",
+  "project_id": "20261201-b19e74a3-P11",
+  "batch_id": "20261201-b19e74a3",
+  "category": "E",
+  "path": "score-step--b19e--p11",
+  "version": "V3",
+  "status": "已完成",
+  "core_mechanism": "训练匹配/插入/删除代价并用动态规划回溯，可审计每个音符路径",
+  "audience": "音乐信息检索与演奏分析研究者",
+  "keywords": [
+    "MIDI",
+    "monophonic",
+    "CRF",
+    "Viterbi",
+    "music alignment"
+  ],
+  "demo": "README.md",
+  "run": "python score_step.py demo",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/evaluation.json",
+    "test_score_step.py",
+    "evidence/v2/tests.txt",
+    "evidence/v3/tests.txt",
+    "evidence/v3/source-comparison.json",
+    "evidence/v3/confirmed-rehearsal.txt",
+    "ITERATIONS.md"
+  ],
+  "slot": "P11",
+  "project_path": "score-step--b19e--p11",
+  "owner": "/root/p11",
+  "purpose": "音乐研究者对齐有漏音错音的单声部演奏与乐谱",
+  "main_user_action": "以标注配对训练模型，将演奏分配到乐谱位置",
+  "inputs_outputs": "乐谱、演奏和训练对→对齐、误差与置信线索",
+  "distinct_from_related_projects": "chord-notary 推断和弦标签，本项训练序列编辑模型定位谱面",
+  "v1_source_commit": "b498ccf2d7960b707a0f0cc4f879524df94108e8",
+  "research": false,
+  "review": "reviews/README.md",
+  "iterations": "ITERATIONS.md",
+  "verified_source_commit": "508a36f9e025ecd31d612f18772b75d5eacbe078",
+  "verified_files": {
+    "alignment.py": "1d096ff53723f3155146af0b7fade93c1243030cad16c5c589123919ce75df6b",
+    "score_step.py": "0b1efe89ae2d5433a0a46aa5043741b6f7c585bef1788e72a329231b4a49b6cc",
+    "source_benchmark.py": "c408ef172c7b45095df28d6aad91a56771934278bbd219b8445de2e3c74fcc2b",
+    "test_anchors.py": "b4528494ddc5a55c8f63beea706c4516e5905139073bd7b6f9c272c0f1fe9ecc",
+    "test_review.py": "24ce8be1104147453d6d77b9a0d44921ce5328b5eda9d532b56bbfed4fbb01ae",
+    "test_score_step.py": "29a8167983eea781972781c345b618e242fe33ed30d81047ff62f7c4fec13858"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p13",
+      "path": "reviews/final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/v3/source-comparison.json",
+    "README.md"
+  ],
+  "demand_evidence": "README.md",
+  "release_summary": "对外部示例的 63 对音符，固定基线找回 61 对，学习模型找回 59 对；每曲确认一对后找回 60 对。可追查人工校正如何改变路径。"
+}

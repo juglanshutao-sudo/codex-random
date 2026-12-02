@@ -1,0 +1,52 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P03",
+  "slot": "P03",
+  "title": "Gibbs Margin",
+  "category": "F",
+  "project_path": "gibbs-margin--b19e--p03",
+  "owner": "/root/p03",
+  "purpose": "研究带限逼近间断时的过冲与边界宽度",
+  "main_user_action": "对同一周期信号按相同谐波预算作比较",
+  "core_mechanism": "普通傅里叶截断与 Fejér 加权抑制振铃，比较过冲和跃变宽度",
+  "inputs_outputs": "解析周期信号→近似剖面、过冲、宽度与平滑信号损失",
+  "distinct_from_related_projects": "foldback-bench 比较重采样，本项比较间断的频谱求和",
+  "status": "已完成",
+  "version": "V3",
+  "v1_source_commit": "321021b52156c79e8bd92de99945d899042fdfae",
+  "research": true,
+  "demo": "evidence/step-response.png",
+  "review": "reviews/README.md",
+  "run": "python margin.py experiment my-run",
+  "iterations": "ITERATIONS.md",
+  "verified_source_commit": "ea40b28fd999563839d94b4853930b1155092325",
+  "verified_files": {
+    "continuous_checks.py": "d4d08705f1c4645507cd2b8bb1ba8e2d4b63727873007605b71dbfc28ca93ab5",
+    "diagnostics.py": "27c200e616436b4ee99cf65196f6dadbeb7b1cf9c95b72f45c7cd04f7610061c",
+    "figure.py": "6523f4a47bc33e8cd352298d6597df0c4b6233e97ebb0f693f6aa8c472a2f93f",
+    "gibbs.py": "3f5b33317bd7e38451649768dfdd13500da3e905aaea32c9d8fd8a0eb45ce874",
+    "margin.py": "089c6448e790da1d0370820a6a33199ea82861071643847db0b3e67ff4481256",
+    "pilot.py": "0269ffda1f3d4c49d1e674f881da28df79b1008fd9bb62fbe82016c3610357d4",
+    "review_checks.py": "9c388bbaa52733a1963585f6f547abf9ae0a5755abace4c5c75ada79ba0ea22b"
+  },
+  "review_records": [
+    {
+      "reviewer": "/root/p11",
+      "path": "reviews/literature-final.md"
+    },
+    {
+      "reviewer": "/root/methods",
+      "path": "reviews/method-final.md"
+    },
+    {
+      "reviewer": "/root/reproduce",
+      "path": "reviews/reproduction-final.md"
+    }
+  ],
+  "evidence_files": [
+    "evidence/continuous.csv",
+    "evidence/step-response.png"
+  ],
+  "demand_evidence": null,
+  "release_summary": "对同一跃变比较过冲与边缘宽度，用连续域误差界核查网格可能漏掉的峰。"
+}
