@@ -1,0 +1,16 @@
+{
+  "task_id": "dot-v4-7c41-P07-repair",
+  "revision": 2,
+  "replaces": "pilot-repair-r1 (implementation completed, prior candidate saved in Git; review declined on mixed forms)",
+  "mode": "deepen_existing",
+  "project_id": "20261201-7c41e938-P07",
+  "baseline": "4126da5d3dcfe0dc69546ef44ed2e32eac890173",
+  "target": "original /root/p07, previous task completed; remains single writer on acceptance",
+  "allowed": [
+    "course-crate--7c41--p07/ excluding project.json and reviews/"
+  ],
+  "integration": "original batch primary",
+  "finding": "First four cases now pass. New mixed-input oracle observes differences from normative IMS CP §4.2 when existing resource anchor coexists with query-leading item parameters, and explicit empty query delimiter is lost. mixed.json and mixed_probe.py in reviewer evidence.",
+  "acceptance": "Verify normative text, implement the specified literal construction for SCORM 2004. Preserve version-specific contract and promised behavior for SCORM 1.2 where applicable; explain any previous query-before-fragment compatibility interpretation and intentional corrections. Preserve empty query delimiters during base resolution when URI resolution requires it. Eight mixed case oracle + original four + six upstream controls, independent cross-format output and regression. Evidence otherwise supports proposing a narrower exception to reviewer, without claiming full conformance.",
+  "dispatch": "prepared before second delivery"
+}
