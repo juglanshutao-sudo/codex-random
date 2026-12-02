@@ -340,7 +340,29 @@
       "owner": "/root/p10",
       "research": false,
       "demand": false,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "fa31b324ae30d0e7d2f8529733902d769d0a8ff0",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "fa31b324ae30d0e7d2f8529733902d769d0a8ff0"
+        }
+      ],
+      "evidence": [
+        "works/contact-print.jpg",
+        "works/the-pleated-hour.gif",
+        "works/needle/print.png",
+        "works/needle/map.csv",
+        "evidence/v1.txt",
+        "tests/verify_editions.py",
+        "works/hold/recipe.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P11": {
       "title": "断句抄手",
@@ -348,7 +370,33 @@
       "owner": "/root/p11",
       "research": false,
       "demand": true,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "6e70cf7297daf8b2138ab182e2e03ead93fa8633",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "6e70cf7297daf8b2138ab182e2e03ead93fa8633"
+        }
+      ],
+      "evidence": [
+        "evidence/protocol.md",
+        "evidence/v0.json",
+        "evidence/tests.txt",
+        "examples/feedback.json",
+        "examples/accepted.json",
+        "SOURCES.md",
+        "ITERATIONS.md",
+        "evidence/extension-plan.md",
+        "evidence/v3.json",
+        "evidence/tests-current.txt",
+        "examples/model-v3.json"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P12": {
       "title": "时段语法",
@@ -408,7 +456,35 @@
       "owner": "/root/p15",
       "research": false,
       "demand": true,
-      "state": "registered"
+      "state": "verified",
+      "verified_version": "ccb1d9dc4903e9bfe4470235b1bd69d6cb22289a",
+      "reviews": [
+        {
+          "file": "reviews/creation.md",
+          "agent": "/root/review_creation",
+          "revision": "ccb1d9dc4903e9bfe4470235b1bd69d6cb22289a"
+        }
+      ],
+      "evidence": [
+        "evidence/v0.json",
+        "evidence/proof.png",
+        "evidence/tests.txt",
+        "evidence/iterations.md",
+        "evidence/references.md",
+        "examples/tide-gate/manifest.json",
+        "examples/tide-gate/roll-1to1.pdf",
+        "examples/tide-gate/a4-tiles.pdf",
+        "evidence/v2-tests.txt",
+        "evidence/survey-pdf-check.json",
+        "examples/tide-gate/standing-guide.pdf",
+        "examples/tide-gate/view-scan.json",
+        "examples/tide-gate/view-grid.csv"
+      ],
+      "later_documentation": [
+        "project.json",
+        "REVIEW.md",
+        "README.md"
+      ]
     },
     "P16": {
       "title": "谱牒年界",

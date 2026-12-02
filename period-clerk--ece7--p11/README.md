@@ -85,3 +85,5 @@ cmp work/comparison.json evidence/v3.json
 新版模型用 NFC 规范化并折叠空白后的 SHA-256 检查同文异名。源文件 SHA-256、反馈校验、字符偏移和切分始终使用未经规范化的原文本。旧格式 `period-clerk.logistic.v1` 仍支持切段与已知位置的编辑。它只保存旧指纹，评分会提示用原标签重训；执行 `train --candidates punctuation` 可生成带新指纹的原标点方案。默认 `train` 使用 V3 的完整候选。
 
 本项目 P11，类别 E，作者为本批次独立开发者 `/root/p11`。核心分类器见 [core.py](core.py)，命令入口见 [clerk.py](clerk.py)。V1 的作者验收覆盖训练、持久化、原文复核、回灌、输入错误与按文档计分。V1 独立评审发现的规范等价泄漏和接受稿命令问题已在 V2 修正；V3 作者复验见 [16 项测试](evidence/tests-current.txt)。
+
+[独立审查、受审版本与复现记录](REVIEW.md)

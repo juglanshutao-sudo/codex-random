@@ -12,10 +12,10 @@
     "缩写",
     "可追溯偏移"
   ],
-  "status": "v3_ready_for_retest",
+  "status": "研发及独立复验通过",
   "version": "V3",
   "run": "python3 clerk.py segment examples/model-v3.json examples/bulletin.txt --id glasshouse",
-  "review": "V1 独立评审指出规范等价泄漏及命令不一致，V2 修正、V3 深化完成；待独立复验",
+  "review": "REVIEW.md",
   "evidence": [
     "evidence/protocol.md",
     "evidence/v0.json",
@@ -28,5 +28,7 @@
     "evidence/v3.json",
     "evidence/tests-current.txt",
     "examples/model-v3.json"
-  ]
+  ],
+  "batch_id": "20261201-ece7f16465",
+  "verified_version": "6e70cf7297daf8b2138ab182e2e03ead93fa8633"
 }

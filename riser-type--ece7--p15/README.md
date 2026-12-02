@@ -69,3 +69,5 @@ PYTHONDONTWRITEBYTECODE=1 python tests/check_survey.py examples/tide-gate
 [实际运行与阶段记录](evidence/iterations.md) · [需求和参照比较](evidence/references.md) · [V0 数值结果](evidence/v0.json) · [测试输出](evidence/tests.txt)
 
 算法实现、SVG 样作、测量夹具和生成的制版文件为本项目原创。FontTools（MIT）负责解析 SVG 路径，ReportLab（BSD）写入 PDF。测试使用 PyMuPDF（AGPL 或商业许可），制作预览图使用 Inkscape。依赖均独立安装。项目没有随附外部图像、字体文件或参照项目源码。
+
+[独立审查、受审版本与复现记录](REVIEW.md)

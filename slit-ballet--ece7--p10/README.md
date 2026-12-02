@@ -53,3 +53,5 @@ python plate.py works my-contact-print.jpg
 扫描配方使用 `"time_unit":"elapsed_ms"` 时，读取 GIF 各帧延迟。静态帧序列可给出顺序相同的正整数 durations_ms 数组。时间边界属于下一帧，终点属于最后一帧，支持正扫、倒扫和定格。默认设置按帧号进行，沿用原作的视觉节奏。运行 `python ballet.py verify examples/hold.gif works/hold` 可重放 100/800/100 毫秒的三色样片。11 个采样列分别落在三帧的数量为 1、8、2。verify 同时检查源帧身份、导出列坐标及 PNG。[演示配方与时间记录](works/hold/recipe.json)
 
 旧版回执支持帧号时钟，核对源尺寸、帧数、扫描参数及重放的坐标表和 PNG。该版回执缺少源帧指纹，未被采样的源像素身份只能使用新版回执核验。
+
+[独立审查、受审版本与复现记录](REVIEW.md)
